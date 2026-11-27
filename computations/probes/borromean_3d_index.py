@@ -297,6 +297,7 @@ class IndexTriangulation:
                 P += bl * np.array(self.cusp_rows[l])
         adm = []
         empty_run = 0
+        prev_dmin = None
         R = 0
         while R <= rmax:
             box = np.array(list(itertools.product(range(-R, R + 1), repeat=dim)),
@@ -314,7 +315,21 @@ class IndexTriangulation:
                 for pos, ki in zip(self.basic_edges, kk):
                     kvec[pos] = int(ki)
                 adm.append(kvec)
-            empty_run = 0 if len(good) else empty_run + 1
+            # An empty shell counts toward the stop only once the shell's
+            # minimum degree has stopped falling.  For a large peripheral
+            # class b the admissible set sits away from the origin, so the
+            # first shells are empty while their minimum degree still
+            # decreases; counting them truncated the sum (found 2026-11-27:
+            # m004 I(4,1) came out 0 instead of q + O(q^4), breaking
+            # I(b) = I(-b)).
+            dmin = int(D.min()) if len(D) else None
+            if len(good):
+                empty_run = 0
+            elif prev_dmin is None or dmin is None or dmin >= prev_dmin:
+                empty_run += 1
+            else:
+                empty_run = 0
+            prev_dmin = dmin
             if empty_run >= empty_shells_to_stop:
                 break
             R += 1
