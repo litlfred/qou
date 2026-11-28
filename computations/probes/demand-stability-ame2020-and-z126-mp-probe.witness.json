@@ -1,0 +1,145 @@
+{
+  "engine": "mpmath+qou-clarabel-mpfr",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T17:29:27.731772+00:00",
+  "commitSha": "4d250c3bb4fa6f7b8f76100ede7ab63fe5ddf504",
+  "assertions": [
+    {
+      "name": "ame2020_all_3558_solved_mpfr",
+      "computed": "3558",
+      "expected": "3558",
+      "passed": true,
+      "source": "100% of empirical AME2020 nuclides (3,558/3,558) solved with 512-bit MPFR NF + 320-bit MpfrFloat LP dual"
+    },
+    {
+      "name": "ame2020_z82_lead_all_43_solved",
+      "computed": "43",
+      "expected": "43",
+      "passed": true,
+      "source": "all 43 empirical Z=82 lead isotopes in AME2020 solved without overflow (f64 solved 0/43)"
+    },
+    {
+      "name": "z126_superheavy_shell_solved",
+      "computed": "59",
+      "expected": "59",
+      "passed": true,
+      "source": "superheavy magic proton shell Z=126 (N=126..184, A<=310) solved with 0 overflows"
+    },
+    {
+      "name": "z126_shell_non_empty",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "non-vacuous positivity guard on Z=126 shell"
+    },
+    {
+      "name": "he3_eminus_channel_demand_closed",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-95",
+      "source": "He-3 (Z=2, N=1) has positive e^- coordinate nf_he3[5] > 0 (zero e^- demand; full 6-channel compound-shift demand = 0.14301233 recorded in data)"
+    },
+    {
+      "name": "free_neutron_exceeds_proton_demand",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "nfDemandMag(n) > nfDemandMag(p) > 0 at proton-pinned q_0"
+    },
+    {
+      "name": "typed_crossing_square_nn_identity",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-100",
+      "source": "C_nn^2 == 1 - h_A * C_nn verified across all 6 H_3(q_0) NF basis coordinates"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "demand-stability-ame2020-and-z126-mp-probe",
+  "scriptFile": "demand_stability_ame2020_and_z126_mp_probe.py",
+  "scriptHash": "eb842b821c0e",
+  "scriptCommitSha": "4d250c3bb4fa6f7b8f76100ede7ab63fe5ddf504",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/demand_stability_ame2020_and_z126_mp_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/demand_stability_ame2020_and_z126_mp_probe.py"
+  },
+  "description": "Empirical AME2020 (3,558 nuclides up to Z=118, A=295) + superheavy Z=126 shell (59 isotopes up to A=310) 512-bit MPFR normal-form and 320-bit MpfrFloat LP-dual sweep plus 85-dps cross-checks of QOU.Confinement.demand_stability (qou-j540 Option C).",
+  "parameters": {
+    "ame2020_total_nuclides": 3558,
+    "ame2020_z82_isotopes": 43,
+    "z126_shell_isotopes": 59,
+    "distinct_A_solved": 310
+  },
+  "data": {
+    "pb208_sample": {
+      "Z": 82,
+      "N": 126,
+      "A": 208,
+      "nf_str": [
+        "7.508541067802318452986612338514553277580782572629296353298346364732410235998579572434e499",
+        "-5.145330546420833420761382164417167430063687338429444189317382636022615610288378410086e499",
+        "-6.764580475003444466458247468422801600637955295546054185638520822995787652537606763922e499",
+        "-1.496212141771695624462825648865563567898493699232095382552717102374900261339856030785e500",
+        "4.635520931461826960055070869338232288735806379333442427072536578046631678909420138426e499",
+        "1.347964886057835926316254149287770114096107475292819802140582473842714014395266610757e500"
+      ],
+      "nf_net_str": "-1.248321579298729455643661420765118002408915921405515398706366801561223817363879663431e499",
+      "nf_net_log10_abs_str": "499.096326478074379999747623317"
+    },
+    "og294_sample": {
+      "Z": 118,
+      "N": 176,
+      "A": 294,
+      "nf_str": [
+        "-1.936592402755900762313545456465461803601150904050101179450058206189133856869395257823e1017",
+        "1.327076397007273177959300186299139728622785661243280971082108813613697522022217648616e1017",
+        "1.744711504007063237908055835760768338864839852238222833141526018666119459309895661672e1017",
+        "3.859009800643968721778216878469154099638593917294212071450064795194777777931362002976e1017",
+        "-1.195587390067833852457944102164551105518229764237697690018591838573153255017949552151e1017",
+        "-3.476652487379850104092335502463328779012850431528053432378167572461781374868778660211e1017"
+      ],
+      "nf_net_str": "3.219654214547204187817478394357204789939883309598635738268820102505262725073518430806e1016",
+      "nf_net_log10_abs_str": "1016.50780923170268446275606421"
+    },
+    "z126_n184_sample": {
+      "Z": 126,
+      "N": 184,
+      "A": 310,
+      "nf_str": [
+        "-2.898262879163679411429349208820162265448671319986360424436071257445745169181752614518e1131",
+        "1.986074226933519730793889756492546944443042885593226892545670744473466413971898533530e1131",
+        "2.611098019490839499810818034173190392237339334126297876634680021787313336801588115229e1131",
+        "5.775311748675668428607231415214201170875675024250832270664832955731915094081715970037e1131",
+        "-1.789290584280696710282332996587652512323479433966494159087631449827384273412574777992e1131",
+        "-5.203083949930627932251015388138975221411675685276010180362239046224698040760695518781e1131"
+      ],
+      "nf_net_str": "4.818465817250236052492416123331485083722308047414922759592419684948673615001797075038e1130",
+      "nf_net_log10_abs_str": "1130.68290878239591486913454599"
+    },
+    "dem_proton_85dps": "0.1621506633617270982961200325082415751148258591228122654737199124997506595079401261862",
+    "dem_neutron_85dps": "0.2586499051652785604067899785308924771597439481481326031706701926242573411019751994859",
+    "dem_he3_compound_shift_85dps": "0.1430123327697202137132770909829163307966612867927593098844995622017781709936262994725"
+  }
+}
