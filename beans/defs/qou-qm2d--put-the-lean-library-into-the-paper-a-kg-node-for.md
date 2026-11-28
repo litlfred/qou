@@ -5,7 +5,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-28T20:57:55Z
-updated_at: 2026-11-28T20:59:43Z
+updated_at: 2026-11-28T21:23:39Z
 parent: qou-lpep
 ---
 
@@ -30,3 +30,16 @@ Do not write blocks for a topic while the Lean reorg is moving its modules; chec
 - Backfill need not wait. Every Lean move PR carries an old-to-new name map and rewrites every lean.ref in the same commit, so blocks written against current names are repaired automatically.
 - **New blocks must use the full declaration name** (namespace path, e.g. `qou:QOU.Mass.BrunnianBindingChannel.X`), never module-path-plus-short-name (`BraidKnotOctonion.BrunnianBindingChannel.X`). Many of the 526 stale refs have that wrong shape.
 - Stable names now: UGB, and Leitner2005 except RingTheory/FormalGroup, Algebra/Lie/SkewedPoisson and RingTheory/GroebnerShirshov/LiePBW. Phase 3 (mathlib-contrib) and phase 4 (QOU regroup) are still to come.
+
+
+## Triage rule (owner chose "Triage helpers first", 2026-11-28)
+
+Before writing any block for a topic, triage its modules:
+
+1. List them: `python3 -I scripts/lean-kg-coverage.py --topic <T>` prints decls, theorem/lemma count, how many library modules import it, and the file.
+2. Candidates for `internal` are modules with few theorems that other Lean imports (80 modules have 0 theorems and >=1 importer; 397 have <=2). Read the module docstring and declarations; the signals only nominate.
+3. Mark `internal` only if the module states no paper result: orders, encodings, tactic support, data plumbing. A module that states an axiom, a refutation, or a named theorem is NOT internal, however few theorems it has.
+4. Set `disposition: "internal"` and a `reason` naming the evidence on the module's entry in `docs/audits/lean-kg-coverage.json`, then `--write` (keeps it) and lower the baseline with `scripts/lint-gates.sh --only lean-kg --write-baseline`.
+5. Only then write blocks for the rest, stating what the Lean proves (no stubs, Rule 13a).
+
+First pass, UGB + Leitner2005 (26 modules): only `UGB.GrobnerShirshov.AlgOps` is internal (shortLex well-foundedness + generic deg-lex order). `StrongMultiplicativity` has 0 theorems but states the axiomatised tensor GS basis, so it stays needs-block. `Flatness` carries the `gs_implies_flat_false` refutation, so it stays. Leitner2005.DistPresentation (38 theorems) stays. The other 22 UGB modules state many theorems each and need blocks.
