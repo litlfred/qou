@@ -1,13 +1,13 @@
 ---
 # qou-zkia
 title: 887 sidecar entries claim a Lean sibling fails to compile; measured ~86% false
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:39:37Z
-updated_at: 2026-10-04T15:16:07Z
+updated_at: 2026-11-28T15:29:32Z
 parent: qou-5vkl
 ---
 
@@ -128,3 +128,5 @@ now keys on the gate's signatures rather than on wording.
 - The gate is not wired into any workflow. CI is `workflow_dispatch`-only under
   the Actions-billing directive, so it is a hand-run preflight like
   `precision-gates.sh`.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10043` (`claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128` @ `3da1373c284e`) onto `origin/main` at `740a99bd6058f78f9afa99c782c3057755a3d148` (`MISSING: 0`, fixed dead `content/**/*.qa.json` glob across `3,611` sidecars). Marked `completed`.

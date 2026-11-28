@@ -1,7 +1,7 @@
 ---
 # qou-zzwm
 title: The C->D excision left published accuracy figures behind — my mass table was the first, not the only
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-08-30T08:06:31Z
-updated_at: 2026-11-27T14:18:53Z
+updated_at: 2026-11-28T15:29:32Z
 parent: qou-cdx1
 ---
 
@@ -329,3 +329,5 @@ unreproducible under the convention they are actually computed in.
 - Branch: `feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1`
 - Commit 1 (code + probe): `b5de63778dc1a1dd5f06089955f845fb94bba20f`
 - Commit 2 (witness): `cda43c1b21fb03c917cb1d6c4ebc184aeff1e706` (`scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18`)
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10043` (`claude/drain-zufe-zzwm-zkia-precision-and-sidecar-qa-20261128` @ `3da1373c284e`) onto `origin/main` at `740a99bd6058f78f9afa99c782c3057755a3d148` (`MISSING: 0`). Marked `completed`.
