@@ -1,17 +1,17 @@
-Assume $(\mathbf{C}, A, \tau)$ represents a valid quantum universe placing $A$ on the classical 2-torus $\Sigma_1$ (genus $g = 1$). Its Euler characteristic is
+Assume $(\mathbf{C}, A, \tau)$ represents a valid :refterm[quantum universe]{#quantum-universe} placing $A$ on the classical 2-torus $\Sigma_1$ (genus $g = 1$). Its Euler characteristic is
 
 $$
   \chi(A) = 2 - 2g = 0.
 $$
 
-**The global NS obstruction vanishes.**
-Under the global surface definition ([NS-regular QOU](#def:ns-regular-qou)), the NS obstruction is the global Euler class of the Reeb bundle $\xi$ on $\mathcal{S} = \Sigma_1$, whose degree is $\deg e(\xi) = \mathrm{tr}(\kappa_0) = \chi(A) = 0$. Hence the global class vanishes directly in $H^2(\Sigma_1, \mathbb{Z}) \cong \mathbb{Z}$:
+**The global :refterm[NS obstruction]{#ns-obstruction} vanishes.**
+Under the global surface definition ([NS-regular QOU](#def:ns-regular-qou)), the NS obstruction is the global Euler class of the :refterm[Reeb bundle]{#reeb-bundle} $\xi$ on $\mathcal{S} = \Sigma_1$, whose degree is $\deg e(\xi) = \mathrm{tr}(\kappa_0) = \chi(A) = 0$. Hence the global class vanishes directly in $H^2(\Sigma_1, \mathbb{Z}) \cong \mathbb{Z}$:
 
 $$
   \mathrm{NS}(A) = e(\xi) = 0 \in H^2(\Sigma_1, \mathbb{Z}),
 $$
 
-and for every integer $n \geq 1$ its Kummer reduction $\chi(A) \bmod n \in H^2(\Sigma_1, \mu_n)$ vanishes identically ([Kummer specialisation](#prop:ns-kummer-specialisation)). Restricting $\kappa_0$ to a one-dimensional collision locus $\Sigma$ would give $0$ vacuously on every curve because $H^2(\Sigma, \cdot) = 0$; defined on the global surface $\mathcal{S}$, $\mathrm{NS}(A) = 0$ on $\Sigma_1$ contrasts non-degenerately with $\mathrm{NS}(A) = -6 \neq 0$ on Bring's surface $\Sigma_4$.
+and for every integer $n \geq 1$ its Kummer reduction $\chi(A) \bmod n \in H^2(\Sigma_1, \mu_n)$ vanishes identically ([Kummer specialisation](#prop:ns-kummer-specialisation)). Restricting $\kappa_0$ to a one-dimensional collision locus $\Sigma$ would give $0$ vacuously on every curve because $H^2(\Sigma, \cdot) = 0$; defined on the global surface $\mathcal{S}$, $\mathrm{NS}(A) = 0$ on $\Sigma_1$ contrasts non-degenerately with $\mathrm{NS}(A) = -6 \neq 0$ on :refterm[Bring's surface]{#brings-surface} $\Sigma_4$.
 
 The torus quantum universe is therefore categorically **NS-regular**.
 

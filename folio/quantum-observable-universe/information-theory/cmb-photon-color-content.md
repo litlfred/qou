@@ -8,7 +8,7 @@ $$
   \qquad \varphi_0, \varphi_1, \varphi_{01} \in R.
 $$
 
-Here $\mathbf{1}$ is the degree-$0$ photon identity, $\sigma_0, \sigma_1$ are the Hecke generators, and $\sigma_0\sigma_1^{-1} = \sigma_0\sigma_1 - h\sigma_0$ is the chiral pair-production vertex ([photon](#def:photon)). Each generator maps to a polarization mode on the exceptional divisor $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$. The generator $\sigma_0$ provides horizontal polarization; $\sigma_1$ provides vertical.
+Here $\mathbf{1}$ is the degree-$0$ photon identity, $\sigma_0, \sigma_1$ are the Hecke generators, and $\sigma_0\sigma_1^{-1} = \sigma_0\sigma_1 - h\sigma_0$ is the chiral pair-production vertex ([photon](#def:photon)). Each generator maps to a polarization mode on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$. The generator $\sigma_0$ provides horizontal polarization; $\sigma_1$ provides vertical.
 
 ## Decomposition by jet degree
 
