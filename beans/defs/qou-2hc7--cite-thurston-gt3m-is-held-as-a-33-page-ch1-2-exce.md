@@ -1,13 +1,13 @@
 ---
 # qou-2hc7
 title: 'CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:02:44Z
-updated_at: 2026-11-21T12:54:01Z
+updated_at: 2026-11-28T21:39:30Z
 parent: qou-1qhv
 ---
 
@@ -77,3 +77,8 @@ Status stays in-progress until PR #8818 merges.
 ## 2026-11-21 — PR #8818 merged
 
 The cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 10 (`c2e3c1fb`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
+- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`

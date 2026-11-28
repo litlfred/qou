@@ -1,13 +1,13 @@
 ---
 # qou-iryu
 title: 'CITE: no CR / contact / Sasakian source is held OR registered — U — 34 content files, 10 uncited blocks, ContactDistributionRank.lean:91'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:04:09Z
-updated_at: 2026-10-04T15:14:45Z
+updated_at: 2026-11-28T21:39:30Z
 parent: qou-mub3
 ---
 
@@ -74,3 +74,8 @@ the layer.
 `Galicki`, `Dragomir`, `Bryant` return 0. No agent has worked this.
 
 Found by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 10 (`c2e3c1fb`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
+- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`

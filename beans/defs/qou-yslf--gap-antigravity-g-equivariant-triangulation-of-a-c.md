@@ -1,7 +1,7 @@
 ---
 # qou-yslf
 title: 'GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean
     - mathlib-gap
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-11-27T22:16:42Z
+updated_at: 2026-11-28T21:39:30Z
 parent: qou-6qbv
 ---
 
@@ -54,3 +54,8 @@ Correction: the split-out beans are qou-gu23 (monodromy as voltages) and qou-0nr
 
 
 2026-11-27: owner ruling (map-first, docs/coordination/owner-rulings.md). The chain is restated on the finite Bring map: QOU/BringsSurface/BringMapChain.lean proves chi = 30 - 60 + 24 = -6 by counting cosets, plus connectedness, free S5 action on darts (cyclic stabilisers), free A5 action on edges, and agreement with BringRegularMap and HeckeMapFaceSize.bring_VEF (dual convention). Content block lem:bring-map-euler-characteristic. Radó/monodromy (qou-0nr6, qou-gu23) are now backup. Still open: why QOU selects this map (no axiom gives the extremality yet), and A5 is not free on faces of this map.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 7 (`d24ec6e1`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`
+- **Branch:** `claude/drain-m3tr-yslf-equivariant-triangulation-20261128`

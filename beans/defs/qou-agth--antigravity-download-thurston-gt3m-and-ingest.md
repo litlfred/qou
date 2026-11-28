@@ -1,7 +1,7 @@
 ---
 # qou-agth
 title: 'Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/'
-status: todo
+status: in-progress
 type: task
 priority: high
 owner: Antigravity
@@ -11,7 +11,7 @@ parent: qou-1qhv
 blocking:
     - qou-2hc7
 created_at: 2026-11-22T11:00:00Z
-updated_at: 2026-11-22T12:00:00Z
+updated_at: 2026-11-28T21:39:30Z
 ---
 
 Owner request 2026-11-22 (thread "cite-intake"): put the Thurston download as a
@@ -49,3 +49,8 @@ cannot be checked against the held excerpt. The `thurston1978` entry in
   PDF https://arxiv.org/pdf/2509.02365v3 . Registered as `mcphail-snyder-2025`
   (PR #8861); cited by `QOU/QBeta/McPhailSnyderBridgeExclusion.lean`. After
   ingesting, add a `library` block to `folio/references/mcphail-snyder-2025.json`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 10 (`c2e3c1fb`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
+- **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`

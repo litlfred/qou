@@ -1,7 +1,7 @@
 ---
 # mlgp
 title: 'Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - mathlib-gap
     - hyperbolic-volume
 created_at: 2026-08-09T19:45:00Z
-updated_at: 2026-10-04T15:14:34Z
+updated_at: 2026-11-28T21:39:30Z
 parent: qou-c8p8
 ---
 
@@ -564,3 +564,8 @@ banner-marked — the doc had the correction in it and the correction was not wh
 reader looking for open work would land. The binding scale rides on the VC for **8₁₁**, which stays open (see
 `qou-b5h9`); `5₂` is not in that chain. So: conditionality stated more sharply, numbers
 unmoved.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 1 (`487a37fa`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`
+- **Branch:** `claude/drain-mlgp-rivin-affine-concavity-20261128`

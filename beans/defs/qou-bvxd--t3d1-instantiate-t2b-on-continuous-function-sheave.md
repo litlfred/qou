@@ -1,11 +1,11 @@
 ---
 # qou-bvxd
 title: 'T3/D1: instantiate T2b on continuous-function sheaves + Čech first Chern class infrastructure'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-10-12T20:38:54Z
-updated_at: 2026-11-28T00:15:00Z
+updated_at: 2026-11-28T21:39:30Z
 parent: qou-533l
 ---
 
@@ -67,3 +67,8 @@ Still open: (i) independence of [c₁] ∈ Ȟ² from the chosen refinement (need
 
 PR #9867 (merged), QOU/Transcendental/MathlibExt/CechChernRefinementIndep.lean. cechChern_indep_refinement: two open refinements with real lifts give the same class in Ȟ², on any space; the gauge h_p = γ_{R₂p R₁p} has real logs after refinement, with no paracompactness needed. exists_unique_cechChern: on a paracompact Hausdorff space every U(1)-cocycle has a unique c₁ ∈ Ȟ²(X; C(-,ℤ)). Item (i) of the previous note is closed.
 Still open: Ȟ²(X; C(-,ℤ)) ≅ H²(X; ℤ); FiberBundle comparison; c₁ = e = χ (Poincaré–Hopf).
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 6 (`292fbece`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws16-stalled-prs`
+- **Branch:** `claude/drain-bvxd-cech-chern-colimit-bundles-20261128`

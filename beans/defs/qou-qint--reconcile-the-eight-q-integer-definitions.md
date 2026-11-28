@@ -1,13 +1,13 @@
 ---
 # qou-qint
 title: Reconcile the 8 q-integer definitions — `qInt` names two conventions
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T13:40:00Z
-updated_at: 2026-11-24T01:32:08Z
+updated_at: 2026-11-28T21:39:30Z
 parent: qou-4cu3
 ---
 
@@ -387,3 +387,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8348, closed o
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-09: "consolidate(qou-qint): the Laurent twist, and closing the census at 47 of 55"). The work may be partly or fully done. Read the bean before you close it.
 
 Batch 3 audit (b0f4d4a4056): bridged TowerFibreLaplacian & T35TenLinchpinFromH3 qInt defs -> 19/20 bare qInt sites canonical/bridged; QCollatz 0-instance class preserved.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)
+- **Holder:** Sibling 2 (`96be6f9a`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase`
+- **Branch:** `claude/drain-qint-balanced-vs-geometric-20261128`
