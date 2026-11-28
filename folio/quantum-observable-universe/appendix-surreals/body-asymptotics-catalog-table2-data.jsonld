@@ -13,7 +13,7 @@
   ],
   "label": "tbl:body-asymptotics-catalog-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:body-asymptotics-catalog",
+  "title": "Pointwise Navier--Stokes jet-divergence scaling in $\\omega$-order form",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-body-asymptotics-catalog"
   ],

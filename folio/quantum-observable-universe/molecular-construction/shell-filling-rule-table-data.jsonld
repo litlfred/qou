@@ -13,7 +13,7 @@
   ],
   "label": "tbl:shell-filling-rule-table-data",
   "kind": "table",
-  "title": "Data table from prop:shell-filling-rule",
+  "title": "Valence-electron braid generator assignments for carbon, nitrogen, and oxygen",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-filling-rule"
   ],

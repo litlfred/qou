@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-heavy-atom-examples-table6-data",
   "kind": "table",
-  "title": "Data table 6 from tm-heavy-atom-examples",
+  "title": "Magic-number shell occupancies for ${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$ decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-heavy-atom-examples"
   ],
