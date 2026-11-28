@@ -608,6 +608,7 @@ export default chapter({
         "ideal-tetrahedron-law-of-sines",
         "state-integral-residue-holomorphic-blocks",
         "huygens-abel-catalan-period-bridge",
+        "categorical-polyjets-and-q-perturbations",
         "birthday-axioms-underdetermine",
         "mass-volume-factorization",
         "reeb-bundle-complement-equals-volume",
