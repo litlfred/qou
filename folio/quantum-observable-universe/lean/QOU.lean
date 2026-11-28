@@ -2226,3 +2226,6 @@ import QOU.Core.SurrealInfinitesimalTautochroneAndDyadicCuts
 import QOU.Observations.QBirchSwinnertonDyer
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.FluidDynamics.kelvin_dispersion_derivation
+import QOU.Confinement.lp_dual_stability
+import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
+import QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge
