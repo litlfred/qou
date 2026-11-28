@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 /-!
 # The Cartier step: a divided-power bialgebra is `Dist(G)` of a formal group law
 
-Stage 1 of the formalisation of [fred2005, Thm 3.7]
+Stage 1 of the formalisation of [leitner2005, Thm 3.7]
 ([`thm:skew-poisson-integration`](../../../quantum-observable-universe/models-of-qous/skew-poisson-integration.md)).
 
 Let `U` be a bialgebra over a commutative ring `R` with a basis `b = (δx^J)_{J ∈ ι →₀ ℕ}`
@@ -34,7 +34,7 @@ The proof has two halves.
 
 Everything is sorry-free and over a general commutative ring.
 
--- Ref: [fred2005]
+-- Ref: [leitner2005]
 -/
 
 namespace QOU.FormalGroups
@@ -463,7 +463,7 @@ theorem repr_mul (hb0 : b 0 = 1) (u v : U) :
   simpa using key (b.repr u) (b.repr v)
 
 include hΔ in
-/-- **Cartier step of [fred2005, Thm 3.7].** A bialgebra `U` with a basis `δx^J` such that
+/-- **Cartier step of [leitner2005, Thm 3.7].** A bialgebra `U` with a basis `δx^J` such that
 `δx^0 = 1` and `Δ(δx^J) = Σ_{A+B=J} δx^A ⊗ δx^B` is the distribution algebra of a formal
 group law: the tuple `F_j = Σ c(A, B, e_j) X^A Y^B` built from its structure constants is a
 formal group law, and `b.repr : U ≃ Dist(F)` is multiplicative and unital. -/

@@ -23,7 +23,7 @@ reduction relations defined in `Basic.lean`:
 
 - Bergman, *The diamond lemma for ring theory*, Adv. Math. 29 (1978).
 - Bokut, *Imbeddings into simple associative algebras*, Algebra i Logika 15 (1976).
-- [fred2005, §3, Proposition 3.8].
+- [leitner2005, §3, Proposition 3.8].
 -/
 
 

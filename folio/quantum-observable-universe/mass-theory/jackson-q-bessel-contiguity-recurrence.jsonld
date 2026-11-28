@@ -17,6 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-curve"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jackson-q-bessel-contiguity"
+  ],
   "cites": [
     "references/jackson1905"
   ],

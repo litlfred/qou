@@ -131,6 +131,16 @@ nice -n 15 python3 scripts/lean-kg-detangler.py --summary-only
 
 Full architecture options & baseline metrics live in [`docs/audits/2026-11-23-lean-kg-detangler-and-reservoir-options.md`](../../docs/audits/2026-11-23-lean-kg-detangler-and-reservoir-options.md).
 
+### Library-wide `#lint` and the lint ratchet — `scripts/lint-gates.sh`
+
+`lake exe runLinter MathlibExt` checks **zero** declarations: each community library's root module imports nothing, so the `#lint`-clean invariant in §4 had never been measured. [`scripts/lint-gates.sh`](../../scripts/lint-gates.sh) measures it. For each library it writes an aggregator module that imports every module with an olean into a temp symlink farm (the shape `lean-overlay-env.sh` uses, never a partial `LEAN_PATH` root), compiles it with `lean` directly (never `lake build`), and runs Batteries `runLinter` on it. Nothing is written under `folio/`. It needs a warm `.lake` (§2D) and skips the Lean rows with a note when there is none.
+
+```bash
+nice -n 15 bash scripts/lint-gates.sh --only lean-lint,lean-bp,lean-sorry
+```
+
+The same script covers the other languages (ruff, clippy, rustfmt, shellcheck, actionlint, eslint). It is report-only: it exits 1 only when a count rises above [`scripts/lint-baseline.json`](../../scripts/lint-baseline.json). It runs in the post-merge QA sweep, not before a merge (owner ruling 2026-11-27). Baseline 2026-11-28: `MathlibExt` 164 findings in 4810 declarations (docBlame, unusedArguments, dupNamespace lead). A library whose aggregator does not compile against a stale cache is skipped, not failed. Drain order: community libraries to 0 critical best-practice findings, then `MathlibExt` docBlame and unusedArguments.
+
 ---
 
 ## 4. Two-Tier Community Packaging Standards (Mathlib4 + Lean Reservoir)
@@ -162,4 +172,5 @@ Non-QOU-specific mathematics developed in this repository follows a strict Two-T
 - [ ] `nice -n 15 python3 scripts/lean-best-practices-lint.py --diff` exits 0 (`critical=0`)
 - [ ] `bash scripts/check-sidecars.sh` inspected for §7c base-ring & QA sidecar criteria
 - [ ] `nice -n 15 python3 scripts/lean-kg-detangler.py --summary-only` confirms zero new `Tier-A/B -> QOU.*` cut-edges
+- [ ] `nice -n 15 bash scripts/lint-gates.sh --only lean-lint,lean-bp,lean-sorry` shows no row `ROSE` (needs a warm `.lake` for `lean-lint`)
 - [ ] Inspected `git status` and `git diff --name-status` (zero `.olean`/`.ilean`/`.trace` artifacts or sparse-checkout deletions)

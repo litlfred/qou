@@ -24,8 +24,10 @@ use rug::{ops::Pow, Assign, Float};
 /// MPFR rounds up to the nearest precision; we round up `bits = ceil(dps · log₂(10))`.
 #[inline]
 pub fn dps_to_bits(dps: u32) -> u32 {
-    // log₂(10) ≈ 3.3219..., +2 buffer for guard bits.
-    ((dps as f64) * 3.32193 + 2.0).ceil() as u32
+    // Exact integer arithmetic, no floating point: 3.32193 = 332193/100000
+    // is a deliberate upper bound for log₂(10) = 3.3219280948..., so the
+    // result is never below the exact ceil(dps · log₂ 10). +2 guard bits.
+    ((dps as u64 * 332_193).div_ceil(100_000) + 2) as u32
 }
 
 #[derive(Clone, Debug)]

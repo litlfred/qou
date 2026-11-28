@@ -80,7 +80,7 @@ end TwistedFrobeniusHopf
 | `conjecture` | Optional (§3b-cond) | `lean: { ref: "qou:QOU.<Subgraph>.<ConjectureClass>" }` |
 | `prose`, `equation`, `diagram`, `table` | N/A | Omit `lean` field |
 
-Parse and validate URIs via [`schemas/lean-packages.ts`](../../schemas/lean-packages.ts) (`qou`, `ugb`, `fred2005`).
+Parse and validate URIs via [`schemas/lean-packages.ts`](../../schemas/lean-packages.ts) (`qou`, `ugb`, `leitner2005`).
 
 ---
 

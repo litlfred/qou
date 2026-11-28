@@ -300,7 +300,7 @@ target, mode = {}, "none"
 try:
     idx = json.load(open(ld / "kg-index.json", encoding="utf-8"))
     mods = [m if isinstance(m, str) else m.get("name") or m.get("module") for m in idx["modules"]]
-    lib_roots = tuple(r + "." for r in ("QOU", "UGB", "Fred2005"))
+    lib_roots = tuple(r + "." for r in ("QOU", "UGB", "Leitner2005"))
     for name, mi, *_ in json.load(open(ld / "kg-names.json", encoding="utf-8")):
         mod = mods[mi]
         # a block sibling may restate a library declaration: prefer the library one
