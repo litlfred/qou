@@ -2297,3 +2297,4 @@ import QOU.Core.OntologicalTranscriptionAndCountingTower
 import QOU.Observations.LocalInfinitesimalJetAndHaloRigidity
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
+import QOU.Confinement.NucleonConventionDPositivity
