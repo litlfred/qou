@@ -55825,7 +55825,7 @@ The matrix identity $T^{n+1} = T \cdot T^n$ directly yields $(T^{n+1})_{21} =\al
 
 The coefficient $q - q^{-1}$ in the recurrence defines the \textbf{Hecke deformation}. This is the identical parameter controlling parity violation (\hyperref[prop:parity-violation-skein]{Lee--Yang--Wu}). At $q = 1$, the recurrence degenerates to $\hat{V}(n+1) = \hat{V}(n-1)$ (period 2, erasing shell structure).
 
-\paragraph{The Rydberg formula}
+\paragraph{Shell energies (not the Rydberg formula)}
 
 The energy of shell $n$ in hydrogen is:
 
@@ -55856,7 +55856,7 @@ For the dominant term ($n \gg 1$):
   \cdot \lambda_+^n \cdot (\lambda_+ - 1)
 \]
 
-The \textbf{Rydberg scaling} $E_n \propto 1/n^2$ emerges in the regime $\lambda_+ \approx 1 + \epsilon$ with $\epsilon = \lambda_+ - 1 \ll 1$. At the aether parameter $q$, $\epsilon = 0.1073$. For low shells ($n = 1, 2, 3, \ldots$):
+In the regime $\lambda_+ = 1 + \epsilon$ with $\epsilon = \lambda_+ - 1$ small (at the aether parameter $q$, $\epsilon = 0.1073$), for low shells ($n = 1, 2, 3, \ldots$):
 
 \[
   \lambda_+^n \approx e^{n\epsilon}
@@ -55875,7 +55875,7 @@ The binding energy at shell $n$ (relative to ionization) is:
   e^{-n\epsilon}
 \]
 
-For small $\epsilon$, this approximates $1/n^2$ over the relevant range ($n = 1$ to $\sim 7$). The exact formula is the \textbf{exponential} $\lambda_+^{-n}$. This reproduces the Rydberg formula to the precision of low-$n$ hydrogen spectroscopy.
+This ladder is \textbf{geometric}: $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) =\allowbreak{} \lambda_+\allowbreak{}^{-(n-1)}$. It is not the Rydberg ladder $1/n^2$. No geometric ladder $r^{\,n-1}$ equals $1/n^2$ for all $n \ge 1$ (\texttt{geometric\_\allowbreak{}ne\_\allowbreak{}rydberg}, \texttt{QOU/\allowbreak{}Mass\allowbreak{}Theory/\allowbreak{}Gamma\allowbreak{}Gamma\allowbreak{}Stage\allowbreak{}Ladder.\allowbreak{}lean}). At the aether parameter the ratios for $n = 2, 3, 4$ are $0.901, 0.812, 0.731$, against $0.25, 0.111, 0.0625$. A derived $1/n^2$ ladder is open.
 
 The entire shell structure is encoded in the eigenvalues of $T_{\gamma e}(q)$, a $2 \times 2$ matrix with polynomial entries in $q$. $\square$
 \end{proof}
@@ -71055,7 +71055,7 @@ At the \refterm{aether-parameter}{aether parameter} $q$, the dominant eigenvalue
 $\lambda_+ = 1.1073$ governs shell energy scaling via the
 Chebyshev recurrence
 $\hat{V}(n+\allowbreak{}1, q) =\allowbreak{} (q -\allowbreak{} q^{-1}) \hat{V}(n, q) +\allowbreak{} \hat{V}(n-\allowbreak{}1, q)$,
-reproducing the Rydberg formula $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+\allowbreak{}^{-n} \approx\allowbreak{} 1/n^2$ for low shells.  Sub-shell
+giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+\allowbreak{}^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell
 structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model
 (\hyperref[conj:orbital-space-normal-bundle]{normal-bundle orbital space}); on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
 (\hyperref[conj:hydrogen-shell-writhe]{shell--writhe correspondence}), the corresponding two-component orbital multiplicity and $1/n^2$ energy derivations remain open.
@@ -75944,12 +75944,14 @@ Body block & Bound (as written) & $\ordw$-form \\
   \label{conj:bigbang-heatdeath}
   \blockannot[spec]{conj:bigbang-heatdeath}{QOU.Observations.AppendixSurreals.BigBangHeatDeath}{quantum-observable-universe/appendix-surreals/bigbang-heatdeath.md}
   \uses{conj:classical-limit-stpart}
-The QOU framework is parameter-time-symmetric: the \refterm{aether} $q \in \mathbb{R}_{>0}$ controls all dimensionful constants but does not evolve. A cosmological reading would identify $q$-flow with cosmic time $t$, with two endpoints:
+The QOU framework is parameter-time-symmetric: the \refterm{aether} $q \in \mathbb{R}_{>0}$ controls all dimensionful constants but does not evolve. A cosmological reading would identify $q$-flow with cosmic time $t$, with $q$ decreasing along $t$ and two endpoints:
 
 \begin{itemize}
-  \item \textbf{Big Bang}: $q \to 1^+$ ($c_q \to \infty$, all states causally connected).
-  \item \textbf{Heat death}: $q \to \infty$ ($\hbar_q \to 1$, quantum scale saturates classical scale).
+  \item \textbf{Big Bang}: $q \to \infty$ ($\hbar_q \to 1$, quantum scale saturates classical scale). For $h^2 = (q - q^{-1})^2 \ge 1$ no odd vertex power, and so no nucleon, passes the confinement test.
+  \item \textbf{Heat death}: $q \to 1^+$ ($c_q \to \infty$, all states causally connected). At $q = 1$ the γγ product $V^3$ is the vacuum, braids reduce to permutations and the mass scale vanishes, so the end state is massless.
 \end{itemize}
+
+The massless end state is what conformal cyclic cosmology requires of the end of an aeon. Along this direction $c_q = 1/(q-1)$ grows monotonically, so the arrow of time can be read as the direction of growing causal reach. That reading is an interpretation, not a derivation.
 
 Both endpoints are singular limits in the archimedean sense. Standard physics treats these as unattainable.
 
@@ -75958,14 +75960,15 @@ The Big Bang and heat-death endpoints are the standard-part of evaluation at spe
 Let $\mathbf{QOU}_{1 + \varepsilon}$ be the surreal QOU at $q = 1 + \varepsilon$. Define
 
 \[
-  \mathbf{BigBang}_{1 + \varepsilon} := \mathrm{St}_{\mathrm{QOU}}(\mathbf{QOU}_{1 + \varepsilon}).
+  \mathbf{HeatDeath}_{1 + \varepsilon} := \mathrm{St}_{\mathrm{QOU}}(\mathbf{QOU}_{1 + \varepsilon}).
 \]
 
 \begin{enumerate}
-  \item \textbf{Big Bang as named-surreal evaluation}: There is a functor $\mathbf{BigBang} :=\allowbreak{} \mathbf{BigBang}_{1 + \varepsilon}\big\vert _{\varepsilon \to 0^+}$. This is evaluation at a specific transfinite surreal $\varepsilon^\omega$, composed with $\mathrm{St}$.
-  \item \textbf{Heat death as evaluation at $q = \omega$}: $\mathbf{HeatDeath} :=\allowbreak{} \mathrm{St}_{\mathrm{QOU}}(\mathbf{QOU}_{q = \omega})$.
-  \item \textbf{Both functors are well-defined}: The QOU mass formula and $\mathcal{Q}$-value derivations are rational in $q$, evaluating at any non-zero, non-pole element of $\mathbf{No}$. $\mathbf{BigBang}$ yields massless particles and equivalent knots. $\mathbf{HeatDeath}$ yields classical/quantum identification.
-  \item \textbf{Approximation by intermediate $\varepsilon$}: $\mathbf{QOU}_{1 + \varepsilon}$ for finite real $\varepsilon$ approximates $\mathbf{BigBang}$ to leading order.
+  \item \textbf{Heat death as named-surreal evaluation}: There is a functor $\mathbf{HeatDeath} :=\allowbreak{} \mathbf{HeatDeath}_{1 + \varepsilon}\big\vert _{\varepsilon \to 0^+}$. This is evaluation at a specific transfinite surreal $\varepsilon^\omega$, composed with $\mathrm{St}$.
+  \item \textbf{Big Bang as evaluation at $q = \omega$}: $\mathbf{BigBang} :=\allowbreak{} \mathrm{St}_{\mathrm{QOU}}(\mathbf{QOU}_{q = \omega})$.
+  \item \textbf{Both functors are well-defined}: The QOU mass formula and $\mathcal{Q}$-value derivations are rational in $q$, evaluating at any non-zero, non-pole element of $\mathbf{No}$. $\mathbf{HeatDeath}$ yields massless particles and equivalent knots. $\mathbf{BigBang}$ yields classical/quantum identification.
+  \item \textbf{Approximation by intermediate $\varepsilon$}: $\mathbf{QOU}_{1 + \varepsilon}$ for finite real $\varepsilon$ approximates $\mathbf{HeatDeath}$ to leading order.
+  \item \textbf{Aeon crossover (speculative)}: in conformal cyclic cosmology the massless end of one aeon is identified with the start of the next. Here that would identify $\mathbf{HeatDeath}$ of one aeon with $\mathbf{BigBang}$ of the next, which needs a map sending $q \to 1^+$ to $q \to \infty$. The involution $q \mapsto q/(q-1)$ does this and fixes $q = 2$, but nothing in the corpus derives it.
 \end{enumerate}
 
 If true, cosmological endpoints become objects in the category of archimedean QOUs. The Big Bang singularity is resolved into the standard-part of a surreal QOU. Observables near either endpoint are computed by perturbation in $\varepsilon$. Cosmological-time evolution $t \mapsto \mathbf{QOU}_{q(t)}$ becomes a functor from surreal times to archimedean QOUs.
