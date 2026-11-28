@@ -142,7 +142,7 @@
       "title": "Predicted Particle Spectra",
       "pages": [
         668,
-        744
+        745
       ],
       "path": "predicted-spectra.pdf"
     },
@@ -150,8 +150,8 @@
       "slug": "observations",
       "title": "Physical Observations",
       "pages": [
-        745,
-        807
+        746,
+        808
       ],
       "path": "observations.pdf"
     },
@@ -159,7 +159,7 @@
       "slug": "molecular-construction",
       "title": "Molecular Construction from Nucleon Braids",
       "pages": [
-        808,
+        809,
         822
       ],
       "path": "molecular-construction.pdf"
