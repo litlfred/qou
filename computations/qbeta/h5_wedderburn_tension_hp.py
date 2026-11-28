@@ -2,7 +2,8 @@ import sys
 from pathlib import Path
 
 # Add repo tools to path
-repo_root = Path(__file__).resolve().parent.parent.parent.parent
+repo_root = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), Path(__file__).resolve().parent.parent.parent.parent)
 sys.path.insert(0, str(repo_root / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp
