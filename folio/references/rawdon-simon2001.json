@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rawdon-simon2001",
+  "library": {
+    "docId": "arxiv-math-0108215v1",
+    "dir": "library/arxiv-math-0108215v1",
+    "pdf": "library/arxiv-math-0108215v1/0108215v1.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 4,
+    "arxiv": "math/0108215v1"
+  },
+  "type": "article",
+  "title": "Moebius energy of thick knots",
+  "author": [
+    {
+      "family": "Rawdon",
+      "given": "Eric J."
+    },
+    {
+      "family": "Simon",
+      "given": "Jonathan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0108215",
+  "note": "arXiv:math/0108215 [math.GT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-math-0108215v1/. Rated supporting in the bean qou-jl8h library relevance triage (related representation theory)."
+}

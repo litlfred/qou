@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dimofte2017",
+  "library": {
+    "docId": "arxiv-1608.02961v3",
+    "dir": "library/arxiv-1608.02961v3",
+    "pdf": "library/arxiv-1608.02961v3/1608.02961v3.pdf",
+    "stage": "candidates",
+    "pages": 33,
+    "sections": 12,
+    "arxiv": "1608.02961v3"
+  },
+  "type": "article-journal",
+  "title": "Perturbative and nonperturbative aspects of complex Chern-Simons Theory",
+  "author": [
+    {
+      "family": "Dimofte",
+      "given": "Tudor"
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "50",
+  "issue": "44",
+  "page": "443009",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1088/1751-8121/aa6a5b",
+  "URL": "https://doi.org/10.1088/1751-8121/aa6a5b",
+  "note": "arXiv:1608.02961 [hep-th]. Crossref-verified DOI 10.1088/1751-8121/aa6a5b. Held at library/arxiv-1608.02961v3/. Rated supporting in the bean qou-jl8h library relevance triage (complex Chern-Simons review, 3d-3d correspondence, complex volume)."
+}

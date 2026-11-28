@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ferreira2009",
+  "library": {
+    "docId": "arxiv-0809.4303v2",
+    "dir": "library/arxiv-0809.4303v2",
+    "pdf": "library/arxiv-0809.4303v2/0809.4303v2.pdf",
+    "stage": "candidates",
+    "pages": 12,
+    "sections": 2,
+    "arxiv": "0809.4303v2"
+  },
+  "type": "article-journal",
+  "title": "Exact vortex solutions in an extended Skyrme-Faddeev model",
+  "author": [
+    {
+      "family": "Ferreira",
+      "given": "L. A."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2009",
+  "issue": "05",
+  "page": "001-001",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1088/1126-6708/2009/05/001",
+  "URL": "https://doi.org/10.1088/1126-6708/2009/05/001",
+  "note": "arXiv:0809.4303 [hep-th]. Crossref-verified DOI 10.1088/1126-6708/2009/05/001. Held at library/arxiv-0809.4303v2/. Rated supporting in the bean qou-jl8h library relevance triage (exact vortex solutions in extended Skyrme-Faddeev)."
+}

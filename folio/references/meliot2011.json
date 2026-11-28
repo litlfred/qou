@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "meliot2011",
+  "library": {
+    "docId": "arxiv-1105.0091v1",
+    "dir": "library/arxiv-1105.0091v1",
+    "pdf": "library/arxiv-1105.0091v1/1105.0091v1.pdf",
+    "stage": "candidates",
+    "pages": 70,
+    "sections": 8,
+    "arxiv": "1105.0091v1"
+  },
+  "type": "article",
+  "title": "A central limit theorem for the characters of the infinite symmetric group and of the infinite Hecke algebra",
+  "author": [
+    {
+      "family": "Méliot",
+      "given": "Pierre-Loïc"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1105.0091",
+  "note": "arXiv:1105.0091 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1105.0091v1/. Rated supporting in the bean qou-jl8h library relevance triage (CLT for characters of S_infinity and infinite Hecke algebra)."
+}
