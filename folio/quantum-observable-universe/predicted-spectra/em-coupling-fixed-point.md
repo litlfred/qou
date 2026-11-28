@@ -6,10 +6,10 @@ $$
   \qquad
   H \;=\; \frac{[2]_q}{8\pi},
   \qquad
-  h \;=\; \frac{q-1}{q}.
+  h \;=\; q - q^{-1}.
 $$
 
-*Assume the $\mathcal{O}(\alpha^2)$ normalization hypothesis holds at $(q,\alpha)$. The exact $\mathcal{O}(\alpha^2)$ self-energy normalization of the coupling equation is $H\cdot(1-h^2\alpha)$. This is the archimedean image of a class in the Bloch group $B_3(\mathbb{C})$. Consequently, $\alpha$ solves the self-consistent fixed point:*
+*Here $h$ is the Hecke structure constant of [the Hecke-algebra convention](#rem:hecke-algebra-from-braiding), not the quantity $\hbar_q = 1 - q^{-1}$. Assume the $\mathcal{O}(\alpha^2)$ normalization hypothesis holds at $(q,\alpha)$. The exact $\mathcal{O}(\alpha^2)$ self-energy normalization of the coupling equation is $H\cdot(1-h^2\alpha)$. This is the archimedean image of a class in the Bloch group $B_3(\mathbb{C})$. Consequently, $\alpha$ solves the self-consistent fixed point:*
 
 $$
   \frac{1}{\alpha}
