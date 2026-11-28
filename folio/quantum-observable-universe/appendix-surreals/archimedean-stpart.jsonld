@@ -31,7 +31,7 @@
     "QOU-axioms",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.ArchimedeanIsStandardPart",
+  "leanRef": "qou:QOU.AppendixSurreals.ArchimedeanIsStandardPart",
   "text": "archimedean-stpart.md",
   "provenance": "authored"
 }

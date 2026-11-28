@@ -32,7 +32,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:BraidKnotOctonion.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths",
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicOrbitSumAllDepths.orbit_sum_all_depths",
   "text": "cyclotomic-orbit-sum-all-depths.md",
   "provenance": "authored"
 }

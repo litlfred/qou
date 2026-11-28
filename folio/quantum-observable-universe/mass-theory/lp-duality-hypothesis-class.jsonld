@@ -32,7 +32,7 @@
   "defines": [
     "lp-duality-hypothesis-class"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HasFiniteLPDuality",
+  "leanRef": "qou:QOU.BraidKnot.HasFiniteLPDuality",
   "text": "lp-duality-hypothesis-class.md",
   "provenance": "authored"
 }

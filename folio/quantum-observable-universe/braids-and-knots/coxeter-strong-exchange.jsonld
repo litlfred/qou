@@ -24,7 +24,7 @@
     "exchange-property",
     "reflection-cocycle"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.CoxeterReflectionCocycle.strong_exchange",
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.strong_exchange",
   "text": "coxeter-strong-exchange.md",
   "provenance": "authored"
 }

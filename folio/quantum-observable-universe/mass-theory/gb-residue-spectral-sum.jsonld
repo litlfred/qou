@@ -28,7 +28,7 @@
     "quantum-dilogarithm",
     "cohomology"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.gb_residue_spectral_sum",
+  "leanRef": "qou:QOU.BraidKnot.gb_residue_spectral_sum",
   "text": "gb-residue-spectral-sum.md",
   "leanSource": "gb-residue-spectral-sum.lean",
   "provenance": "authored"

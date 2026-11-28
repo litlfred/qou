@@ -33,7 +33,7 @@
     "color-flavor-locking",
     "neutron-star"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.first_order_transition",
+  "leanRef": "qou:QOU.Archimedean.first_order_transition",
   "text": "color-superconductivity-borromean.md",
   "leanSource": "color-superconductivity-borromean.lean",
   "provenance": "authored"

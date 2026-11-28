@@ -28,7 +28,7 @@
     "q-value",
     "topological-mass"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.quantum_dilogarithm_volume",
+  "leanRef": "qou:QOU.Archimedean.quantum_dilogarithm_volume",
   "text": "quantum-dilogarithm-volume.md",
   "leanSource": "quantum-dilogarithm-volume.lean",
   "provenance": "authored"

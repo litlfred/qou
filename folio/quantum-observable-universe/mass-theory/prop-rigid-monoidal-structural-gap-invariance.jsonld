@@ -27,7 +27,7 @@
     "convention-invariance",
     "categorical-unification"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.RigidMonoidalStructuralGapInvariance",
+  "leanRef": "qou:QOU.BraidKnot.RigidMonoidalStructuralGapInvariance",
   "text": "prop-rigid-monoidal-structural-gap-invariance.md",
   "leanSource": "prop-rigid-monoidal-structural-gap-invariance.lean",
   "provenance": "authored"

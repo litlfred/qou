@@ -30,7 +30,7 @@
   "defines": [
     "typed-crossing-operator"
   ],
-  "leanRef": "qou:QOU.Braiding.TypedCrossingOperator",
+  "leanRef": "qou:TypedCrossingOperator",
   "text": "typed-crossing-operator.md",
   "leanSource": "typed-crossing-operator.lean",
   "provenance": "authored"

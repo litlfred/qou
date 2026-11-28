@@ -30,7 +30,7 @@
     "axiom-relaxation",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.InfinitesimalFrobenius",
+  "leanRef": "qou:QOU.AppendixSurreals.InfinitesimalFrobenius",
   "text": "infinitesimal-frobenius.md",
   "provenance": "authored"
 }

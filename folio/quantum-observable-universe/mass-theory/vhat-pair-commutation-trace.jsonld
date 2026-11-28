@@ -31,7 +31,7 @@
     "jet-tower",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.VhatPairCommutationTrace",
+  "leanRef": "qou:QOU.BraidKnot.VhatPairCommutationTrace",
   "text": "vhat-pair-commutation-trace.md",
   "leanSource": "vhat-pair-commutation-trace.lean",
   "provenance": "authored"

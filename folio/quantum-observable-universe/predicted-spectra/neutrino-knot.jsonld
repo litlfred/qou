@@ -28,7 +28,7 @@
   "defines": [
     "neutrino-knot"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.Neutrino",
+  "leanRef": "qou:QOU.Archimedean.Neutrino",
   "text": "neutrino-knot.md",
   "leanSource": "neutrino-knot.lean",
   "provenance": "authored"

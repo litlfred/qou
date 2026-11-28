@@ -33,7 +33,7 @@
     "self-duality",
     "hilbert-space-completeness"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.spectral_decomposition_qvalue",
+  "leanRef": "qou:QOU.Archimedean.spectral_decomposition_qvalue",
   "text": "spectral-decomposition-qvalue.md",
   "leanSource": "spectral-decomposition-qvalue.lean",
   "provenance": "authored"

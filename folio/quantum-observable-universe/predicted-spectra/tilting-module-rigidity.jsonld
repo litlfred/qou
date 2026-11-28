@@ -22,7 +22,7 @@
     "tilting-module",
     "rigidity"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.tilting_module_rigidity",
+  "leanRef": "qou:QOU.Archimedean.tilting_module_rigidity",
   "text": "tilting-module-rigidity.md",
   "leanSource": "tilting-module-rigidity.lean",
   "provenance": "authored"

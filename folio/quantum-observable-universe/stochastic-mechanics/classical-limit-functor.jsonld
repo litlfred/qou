@@ -31,7 +31,7 @@
   "defines": [
     "classical-limit-functor"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor",
   "text": "classical-limit-functor.md",
   "leanSource": "classical-limit-functor.lean",
   "provenance": "authored"

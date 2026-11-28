@@ -28,7 +28,7 @@
     "categorical-action",
     "mathlib"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.PolynomialBarInvolution.barPoly_involutive",
+  "leanRef": "qou:QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive",
   "text": "polynomial-bar-involution.md",
   "leanSource": "polynomial-bar-involution.lean",
   "provenance": "authored"

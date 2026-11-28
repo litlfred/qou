@@ -31,7 +31,7 @@
     "artin-wedderburn",
     "cell-content"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.PieceA.trace_centralC2_specht_module",
+  "leanRef": "qou:QOU.BraidKnot.PieceA.trace_centralC2_specht_module",
   "text": "piece-a-specht-character-trace.md",
   "provenance": "authored"
 }

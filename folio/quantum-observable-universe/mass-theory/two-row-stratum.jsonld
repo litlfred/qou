@@ -28,7 +28,7 @@
   "defines": [
     "two-row-stratum"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TwoRowStratum.TwoRowStratum",
+  "leanRef": "qou:QOU.BraidKnot.TwoRowStratum.TwoRowStratum",
   "text": "two-row-stratum.md",
   "leanSource": "two-row-stratum.lean",
   "provenance": "authored"

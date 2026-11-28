@@ -27,7 +27,7 @@
     "colored-jones",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.DoorVParityNoIdentity.doorV_parity_no_identity",
+  "leanRef": "qou:QOU.Mass.DoorVParityNoIdentity.doorV_parity_no_identity",
   "text": "c1-ggm-bar-parity-faces.md",
   "provenance": "authored"
 }

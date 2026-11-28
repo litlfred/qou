@@ -12,7 +12,7 @@ export default definition({
     "flavor",
     "skein",
   ],
-  lean: { ref: "qou:QOU.Braiding.TypedCrossingOperator",
+  lean: { ref: "qou:TypedCrossingOperator",
     validation: "not_checked",
   },
   // The operator is defined per *pair* of strands. That this is enough to

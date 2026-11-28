@@ -26,7 +26,7 @@
     "classical-limit",
     "hecke-degeneration"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.ClassicalLimitDegeneration",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration",
   "text": "feynman-classical-limit.md",
   "leanSource": "feynman-classical-limit.lean",
   "provenance": "authored"

@@ -31,7 +31,7 @@
     "descent-decomposition",
     "exceptional-divisor"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.isEmCoupling_iff",
+  "leanRef": "qou:QOU.Archimedean.isEmCoupling_iff",
   "text": "em-coupling-projection.md",
   "provenance": "authored"
 }
