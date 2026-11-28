@@ -71,6 +71,29 @@ Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contai
 5. **Many-body.** The A = 3 relaxation is degenerate (collisions thread: 27 unconfined local minima of the Lagrangian height). The A = 4 (alpha) level was not computed across q. The H₁₂ character caches exist only at the proton pin.
 6. **Not distinctive.** "Free nucleons before bound pairs" is qualitatively the deuterium bottleneck of standard Big Bang nucleosynthesis. Hydrogen dominance by itself does not separate this model from the standard one.
 
+## 4a. Does a pure-photon start fix q? (owner, 2026-11-28)
+
+Owner: *"starting from pure photon, no γγ production yet maybe... should determine q"*.
+
+**One reading settles it, using a theorem already in the corpus.** `vtx_three_sub_one` (`GammaGammaVertexOrder.lean`, sorry-free) gives
+
+    V³ − 1 = h² · ((2 + h²)·V + 1),     h = q − q⁻¹.
+
+The γγ product `V³ = γ₊γ₋` (the Borromean nucleon) differs from the vacuum by exactly `h²` times an invertible-generic matrix. So **"the γγ product is still the vacuum" holds if and only if `h = 0`, that is `q = 1`.** A pure-photon state with no γγ production is the point `q = 1`. Away from it, every γγ product is non-trivial. This is the corpus reading `Big Bang: q → 1⁺` (`appendix-surreals/bigbang-heatdeath`), now derived from the photon, not asserted.
+
+**A second photon-only threshold, the golden ratio.** On the (2,1) block, `ℝ[V] = span{1, V}` (where the photons `γ(0,0,φ) = 1 + φV` live) has `V² = tV − 1` with `t = −1 − h²`.
+- For `h² < 1` (`1 < q < φ`), `t² < 4`, so `ℝ[V] ≅ ℂ` is a field. Every non-zero photon in it is invertible, and `V` is a rotation by `θ`.
+- For `h² ≥ 1` (`q ≥ φ`), `ℝ[V] ≅ ℝ × ℝ` has zero divisors. Some real photon `1 + φV` is singular, namely `φ + 1/φ = 1 + h²`, and `V` is a boost.
+
+This edge is the same `q = φ` as `vertexPow_feasible_iff_even`. The field property is elementary (the discriminant of `x² − tx + 1`) and is not separately formalised here.
+
+**Consequence for the two readings in §4 item 4:**
+
+- **If the bang is the pure-photon point `q = 1`**, then q rises toward `q₀ ≈ 1.10998` and, toward heat death, `q → ∞`. Near the bang the confined set is the clean period-3 one, and bonded pairs are confined, so there is **no hydrogen-only window near the bang**. The window `(q_D, q_N]` is crossed in the **future**, in the order *bonded pairs unconfined (q > q_D), then nucleons unconfined (q > q_N), then even powers only (q ≥ φ)*. That is a late "melt", not a primordial hydrogen epoch. Under this reading the route does not explain hydrogen-dominated LRD gas, except through a local excursion of `q_local` upward to about 1.5, and no mechanism for that is derived.
+- **If the bang is extreme q relaxing down** (the owner's first picture), the start is in the boost regime `q ≥ φ`, where photons have zero divisors and the γγ product is far from the vacuum. That conflicts with "pure photon, no γγ production yet" on the reading above.
+
+So, on this reading of "no γγ production", the pure-photon criterion favours `q → 1⁺`, which is the corpus direction, and that removes the primordial hydrogen-only window. Other readings of "pure photon" (for example, no confined non-trivial word at all) were not tested.
+
 ## 5. Comparison boundary (not used above)
 
 Little red dots appear at `z ≈ 4–9` (about 0.5–1.5 Gyr after the bang), with local analogues at `z ≈ 0.1`. Some show He I 10830 absorption, so their gas is not hydrogen-only. Any primordial window at the bang is long over by then. Linking the window to LRDs would need a local `q_local` excursion toward `q_N` late in cosmic time, and no mechanism for one is derived. Sources: Inayoshi & Ho, arXiv:2512.03130; arXiv:2507.10659.
