@@ -88,6 +88,19 @@ def main() -> int:
                 mod_file[f[len(base):-len(".lean")].replace("/", ".")] = f
 
     decls_of: dict[str, int] = Counter(src["decls"].values())
+    # Triage signals: how many library modules import this one, and how many
+    # theorem/lemma declarations it states (a helper is imported and states few).
+    IMPORT = re.compile(r"^import\s+(.+)$", re.M)
+    THM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s", re.M)
+    imported_by: Counter = Counter()
+    theorems: dict[str, int] = {}
+    for mod, f in mod_file.items():
+        text = (ROOT / f).read_text(encoding="utf-8", errors="replace")
+        for line in IMPORT.findall(text):
+            for dep in line.split():
+                if dep in mod_file and dep != mod:
+                    imported_by[dep] += 1
+        theorems[mod] = len(THM.findall(text))
     covering: dict[str, set[str]] = defaultdict(set)
     for ts in (ROOT / "folio").glob("*/*/*.ts"):
         text = ts.read_text(encoding="utf-8", errors="replace")
@@ -109,6 +122,8 @@ def main() -> int:
             "file": f,
             "topic": topic(mod),
             "decls": n,
+            "theorems": theorems.get(mod, 0),
+            "imported_by": imported_by.get(mod, 0),
             "status": status,
             "blocks": sorted(covering.get(mod, ())),
             "file_sha": hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:12],
@@ -141,7 +156,8 @@ def main() -> int:
         t = args[args.index("--topic") + 1]
         for m in open_:
             if entries[m]["topic"] == t:
-                print(f"{m}\t{entries[m]['decls']}\t{entries[m]['file']}")
+                e = entries[m]
+                print(f"{m}\t{e['decls']} decls\t{e['theorems']} thms\timported by {e['imported_by']}\t{e['file']}")
         return 0
     by = defaultdict(Counter)
     for e in entries.values():
