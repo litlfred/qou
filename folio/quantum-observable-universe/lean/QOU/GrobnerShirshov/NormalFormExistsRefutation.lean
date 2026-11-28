@@ -48,7 +48,7 @@ Gröbner–Shirshov basis. Strengthening the confluence hypothesis cannot rescue
 the statement, because the failure is about coefficients, not about overlaps.
 -/
 
-namespace UGB.GrobnerShirshov.NormalFormExistsRefutation
+namespace QOU.GrobnerShirshov.NormalFormExistsRefutation
 
 open UGB.GrobnerShirshov AlgElement
 
@@ -155,4 +155,4 @@ theorem sys_not_unit_lc : ¬ (∀ r ∈ sys.rules, IsUnit (r.lc degLexOrder)) :=
   rw [hu] at h1
   omega
 
-end UGB.GrobnerShirshov.NormalFormExistsRefutation
+end QOU.GrobnerShirshov.NormalFormExistsRefutation

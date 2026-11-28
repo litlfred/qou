@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.QuadraticPBW
+import QOU.GrobnerShirshov.QuadraticPBW
 
 set_option linter.unusedSectionVars false
 

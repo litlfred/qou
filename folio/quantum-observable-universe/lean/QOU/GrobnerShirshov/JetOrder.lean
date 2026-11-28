@@ -1,7 +1,7 @@
 import UGB.GrobnerShirshov.Basic
 import UGB.GrobnerShirshov.AlgOps
 import UGB.GrobnerShirshov.CompositionLemma
-import UGB.GrobnerShirshov.Flatness
+import QOU.GrobnerShirshov.Flatness
 import Mathlib.Order.WellFoundedSet
 import Mathlib.Data.List.Lex
 import Mathlib.Data.Prod.Lex

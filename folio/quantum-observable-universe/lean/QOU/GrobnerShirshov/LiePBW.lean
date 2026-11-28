@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.SplayPBW
+import QOU.GrobnerShirshov.SplayPBW
 import Mathlib.Algebra.Lie.Basic
 import Mathlib.LinearAlgebra.Basis.Basic
 

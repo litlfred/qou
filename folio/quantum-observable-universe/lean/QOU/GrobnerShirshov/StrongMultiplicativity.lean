@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.Flatness
+import QOU.GrobnerShirshov.Flatness
 
 /-!
 # Tensor-product presentation, and what strong multiplicativity is

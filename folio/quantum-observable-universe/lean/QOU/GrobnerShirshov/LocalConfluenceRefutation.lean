@@ -27,7 +27,7 @@ apart. The repair is the same hypothesis, `IsUnit (r.lc ord)` for every rule,
 which `local_confluence` now carries. Bean `qou-n2un`.
 -/
 
-namespace UGB.GrobnerShirshov.LocalConfluenceRefutation
+namespace QOU.GrobnerShirshov.LocalConfluenceRefutation
 
 open UGB.GrobnerShirshov AlgElement SU2Gen
 
@@ -201,4 +201,4 @@ theorem sys_not_unit_lc : ¬ (∀ r ∈ sys.rules, IsUnit (r.lc degLexOrder)) :=
   rw [hu] at h1
   omega
 
-end UGB.GrobnerShirshov.LocalConfluenceRefutation
+end QOU.GrobnerShirshov.LocalConfluenceRefutation

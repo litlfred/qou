@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.BlockSplayPBW
+import QOU.GrobnerShirshov.BlockSplayPBW
 import UGB.GrobnerShirshov.AlgOps
 import Mathlib.Algebra.MonoidAlgebra.Support
 
