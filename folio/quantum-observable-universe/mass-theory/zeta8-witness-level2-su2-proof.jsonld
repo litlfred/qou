@@ -13,7 +13,7 @@
   ],
   "label": "prf:zeta8-witness-level2-su2",
   "kind": "proof",
-  "title": "Proof of zeta8 witness level2 su2",
+  "title": "Proof of Level-2 SU(2) Verlinde witness at $q = \\zeta_8$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-zeta8-witness-level2-su2"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:observability-q-independent",
   "kind": "proof",
-  "title": "Proof of observability q independent",
+  "title": "Proof of Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-observability-q-independent"
   ],

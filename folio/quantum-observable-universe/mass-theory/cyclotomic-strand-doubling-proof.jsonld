@@ -13,7 +13,7 @@
   ],
   "label": "prf:cyclotomic-strand-doubling",
   "kind": "proof",
-  "title": "Proof of cyclotomic strand doubling",
+  "title": "Proof of Cyclotomic doubling identity: $\\Phi_8(X) = \\Phi_4(X^2)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-strand-doubling"
   ],

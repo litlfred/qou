@@ -46,7 +46,7 @@ At a branch point $p$, the Krull dimension of the centre is $0$, so the
 base is a point.  The QOU data reduces to the fiber: the Frobenius--Hopf
 algebra $A$ at parameter $q(p)$, with the involution
 $\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$ of
-[fibre adjoint involution](#prop:fiber-adjoint-involution).  $\square$
+[fibre adjoint involution](#prop:fiber-adjoint-involution).
 
 *Item (6): Lifting criterion.*
-This is proved for a central extension of presheaves of groups that is exact and central on every section group, and a cocycle with a local lift on overlaps. The obstruction is a 2-cocycle. Its class does not depend on the local lift, and it is compatible with refinement of the cover.
+This is proved for a central extension of presheaves of groups that is exact and central on every section group, and a cocycle with a local lift on overlaps. The obstruction is a 2-cocycle. Its class does not depend on the local lift, and it is compatible with refinement of the cover. $\square$

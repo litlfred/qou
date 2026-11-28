@@ -8,5 +8,6 @@ export default definition({
     validation: "not_checked",
   },
   uses: ["def:frobenius-hopf-aether", "def:categorical-reeb"],
+  examples: ["ex:categorical-reeb-derivation-su2"],
   tags: ["reeb", "derivation", "observer-drift", "contact-geometry"],
 });

@@ -37,11 +37,11 @@ result from combinatorics: the minimum number of adjacent
 transpositions to realise $\pi$ equals $\mathrm{inv}(\pi)$,
 the number of pairs $(i, j)$ with $i < j$ and
 $\pi(i) > \pi(j)$.  Each crossing deposits
-$q + q^{-1}$ in the colour fibre.  $\square$
+$q + q^{-1}$ in the colour fibre.
 
 **Example: three socks.**
 
 See [Table](#tbl:sorting-color-energy-table-data).
 
 At $q = q_0$: sorting three fully reversed socks costs
-$3 \times 2.011 = 6.033$ action units in the colour fibre.
+$3 \times 2.011 = 6.033$ action units in the colour fibre. $\square$

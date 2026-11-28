@@ -37,17 +37,6 @@ export default folio({
       url: "/viewer/#/view/speculative-open-problems",
     }),
     paperRef({
-      dir: "bach2013-double-slit",
-      title: "Controlled Double-Slit Electron Diffraction",
-      description:
-        "Full realization of Feynman's double-slit thought experiment: " +
-        "controlled single/double slit electron diffraction with " +
-        "single-electron buildup (6235 events). Benchmark dataset for " +
-        "the QOU two-mode scattering prediction.",
-      tags: ["experimental", "double-slit", "electron-diffraction", "imported"],
-      url: "/viewer/#/view/bach2013-double-slit",
-    }),
-    paperRef({
       dir: "unital-groebner-bases",
       title: "Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings",
       description:
@@ -57,14 +46,14 @@ export default folio({
       url: "/viewer/#/view/unital-groebner-bases",
     }),
     paperRef({
-      dir: "fred2005-formal-groups",
+      dir: "leitner2005-formal-groups",
       title: "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
       description:
         "Skew-Poisson integration on formal groups over Z_p: " +
         "lifts commutative formal groups to non-commutative ones via " +
         "Gröbner-Shirshov deformation and strong multiplicativity.",
       tags: ["formal-groups", "skew-poisson", "formalization"],
-      url: "/viewer/#/view/fred2005-formal-groups",
+      url: "/viewer/#/view/leitner2005-formal-groups",
     }),
     paperRef({
       dir: "visualizer",

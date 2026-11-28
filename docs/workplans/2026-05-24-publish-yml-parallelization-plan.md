@@ -128,7 +128,7 @@ This 4-PR sequence is safer than a one-shot rewrite, and each Phase delivers mea
 
 1. **GHCR write token**: Phase B requires pushing the prebuilt image to GHCR. The repo already publishes the `paper-assistant` image to GHCR (`build-lean-mcp.yml`), so the credentials/policy are presumably in place. Confirm before Phase B starts.
 2. **Image refresh cadence**: when do we rebuild the `paper-builder` image? On every TeX Live security patch? Monthly? On manifest changes? Suggest: monthly + on `Dockerfile` changes.
-3. **Parallel-per-paper extension**: the folio currently has 3 papers (QOU, UGB, fred2005); Phase 3a could fan out per-paper (3 parallel `latexmk` jobs). Worth it? Probably yes once Phase C is stable; defer to Phase D.
+3. **Parallel-per-paper extension**: the folio currently has 3 papers (QOU, UGB, leitner2005); Phase 3a could fan out per-paper (3 parallel `latexmk` jobs). Worth it? Probably yes once Phase C is stable; defer to Phase D.
 4. **Job dependencies**: the proposed DAG has `paper-pdf → diff-pdf` and `paper-pdf → per-chapter-split`. Confirm this matches the actual data flow (e.g. is the diff-PDF generation independent of the per-chapter split?).
 
 ## Related workplan items

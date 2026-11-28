@@ -13,7 +13,7 @@
   ],
   "label": "prf:binding-error-amplification",
   "kind": "proof",
-  "title": "Proof of binding error amplification",
+  "title": "Proof of Binding-energy error amplification: $\\mathcal{A} = M_{\\mathrm{atom}}/B$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-binding-error-amplification"
   ],

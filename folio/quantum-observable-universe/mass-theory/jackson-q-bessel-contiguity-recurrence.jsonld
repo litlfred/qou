@@ -17,13 +17,19 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-curve"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jackson-q-bessel-contiguity"
+  ],
+  "cites": [
+    "references/jackson1905"
+  ],
   "tags": [
     "q-bessel",
     "su-q-1-1",
     "contiguity-recurrence",
     "fibre-level"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.qbessel_first_kind_coeff_closed_form",
+  "leanRef": "qou:QOU.QBeta.qbessel_first_kind_coeff_closed_form",
   "text": "jackson-q-bessel-contiguity-recurrence.md",
   "provenance": "authored"
 }

@@ -62,7 +62,7 @@ REPO = Path(__file__).resolve().parent.parent
 PKGS = [
     ("folio/quantum-observable-universe/lean", "QOU"),
     ("folio/unital-groebner-bases/lean", "UGB"),
-    ("folio/fred2005-formal-groups/lean", "Fred2005"),
+    ("folio/leitner2005-formal-groups/lean", "Leitner2005"),
 ]
 
 

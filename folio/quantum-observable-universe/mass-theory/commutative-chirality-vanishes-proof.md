@@ -10,7 +10,6 @@ otherwise). The product $h_{\mathrm{A}}^2 \Phi_3 \to 0 \cdot \Phi_3 = 0$.
 
 For the quantum 3-integer:
 $\lim_{q \to 1}[3]_q = \lim_{q \to 1}(q^2 + 1 + q^{-2}) = 3$.
-$\square$
 
 **Companion reading.**
 The crossing-energy interpretation of the commutative limit
@@ -33,4 +32,4 @@ limit (consistent with the chirality channel being the unique
 S-odd carrier), and that the wrong-sign binding for $Z = N$
 fully-paired atoms (D, ${}^{4}\mathrm{He}$) is **not** a $q$-deformation artefact
 but a structural feature of $\Phi_1$ in the symmetric group
-algebra $\mathbb{C}[S_n] = H_n(1)$.
+algebra $\mathbb{C}[S_n] = H_n(1)$. $\square$

@@ -88,7 +88,7 @@ $c_\lambda \in \mathbb{R}$ that arises as a τ-extracted
 observable from a Frobenius-positivity-constrained LP is a
 **shadow price** $u_\lambda^*$ of the corresponding constraint.
 This is not a derivation; it is the structure of the
-observation frame in a Frobenius-self-dual category. $\square$
+observation frame in a Frobenius-self-dual category.
 
 **Corollary (mass-formula coefficients are LP-dual variables).**
 By [mass-coefficient-shadow-price](#prop:mass-coefficient-shadow-price),
@@ -105,4 +105,4 @@ $$
 
 where $u^{(\ell)*}$ is the optimal LP-dual at filtration level
 $\ell$ (see
-mass-formula-iterative-lp-dual).
+mass-formula-iterative-lp-dual). $\square$

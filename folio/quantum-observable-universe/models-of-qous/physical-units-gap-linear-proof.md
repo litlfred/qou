@@ -7,10 +7,10 @@ Direct computation:
 $\Delta_q / \hbar_q^2
 = \tfrac{1}{2}(q - q^{-1})(q-1)^2 \cdot q^2/(q-1)^2
 = \tfrac{1}{2}\,q^2\,(q - q^{-1})
-= \tfrac{1}{2}\,q\,(q^2 - 1)$. $\square$
+= \tfrac{1}{2}\,q\,(q^2 - 1)$.
 
 A mass gap in physical units is therefore a first-order-in-$h$
 phenomenon, in agreement with the first-order Reeb coupling
 $(1 - q^{-1})$ of the
 [categorical Dirac operator](#def:categorical-dirac-operator).  The
-identity is verified numerically to fifty digits.
+identity is verified numerically to fifty digits. $\square$

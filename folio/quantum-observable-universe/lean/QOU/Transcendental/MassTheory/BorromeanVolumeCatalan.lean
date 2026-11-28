@@ -273,30 +273,26 @@ theorem vol_B3_pos_via_catalan : vol_B3 > 0 := by
 theorem vol_B3_ne_zero_via_catalan : vol_B3 ≠ 0 :=
   ne_of_gt vol_B3_pos_via_catalan
 
-/-! ## §6  Open questions / TODO
+/-! ## §6  Verification status and scope boundary
 
-Status 2026-06-07: the former axiom `vol_B3_eq_8_catalan` is now a
-`theorem` (discharged by `rfl` once `vol_B3 := 8 · catalan_G` was
-adopted upstream).  The remaining Catalan-side axioms in this
-development:
+All Catalan-side definitions and identities in this module are discharged without
+`axiom` or `sorry`:
 
-  1. `catalan_G_numerical_bounds` — **DISCHARGED 2026-06-10** (now a
-     theorem in `QOU.Archimedean.HyperbolicVolumeTranscendence`):
-     alternating-series partial-sum bracket, even sum `S₂₀` below /
-     odd sum `S₉₃` above.  (The closure sketch previously recorded
-     here — "truncation at k = 5" — was insufficient: the upper
-     margin `0.916 − G ≈ 3.44e-5` forces ~93 terms.)
-  2. `lobachevsky` definition — lives here.
-     Closure: requires Mathlib's Lebesgue integral over a closed
-     interval + `Real.log_abs` of `2 * Real.sin t`. Likely needs
-     a small library extension.
-  3. `lobachevsky_pi_div_four_eq_half_catalan` — lives here.
-     Closure: integration by parts + `Real.cos_sub` identity on `[0, π/4]`
-     + term-by-term integration against the Catalan series.
-     One paper-page proof; not yet in Mathlib.
+  1. `catalan_G_numerical_bounds` (`0.915 < catalan_G < 0.916`) — proved in
+     `QOU.Archimedean.HyperbolicVolumeTranscendence` via alternating-series
+     partial-sum brackets (`S₂₀` below, `S₉₃` above).
+  2. `lobachevsky` (§2) — defined directly as the interval integral
+     `-∫₀^θ log |2 sin t| dt`.
+  3. `lobachevsky_pi_div_four_eq_half_catalan` (§3) — proved via rescaling onto
+     `QOU.Knot.clausen_eq_series` and `catalan_G_eq_Cl_2_pi_div_two`.
+  4. `vol_B3_eq_8_catalan` (§4) — proved by `rfl` from the symbolic definition
+     `vol_B3 := 8 * catalan_G`.
 
-Axiom #1 is closable WITHOUT additional Mathlib infrastructure.
-Axioms #2 and #3 require integration-theoretic Mathlib extensions.
+Scope boundary: the geometric step identifying the complete hyperbolic 3-manifold
+`S³ \ L6a4` with the two-octahedron ideal decomposition (Adams 1985 / Thurston
+hyperbolisation + Mostow rigidity) lies outside Mathlib's 3-manifold library; at
+the triangulation level see `ToricConicOpt.L6a4AngleStructure` and
+`QOU.Transcendental.BraidKnotOctonion.IdealTriangulation`.
 -/
 
 end QOU.Archimedean

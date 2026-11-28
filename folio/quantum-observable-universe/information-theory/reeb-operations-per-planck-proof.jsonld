@@ -13,7 +13,7 @@
   ],
   "label": "prf:reeb-operations-per-planck",
   "kind": "proof",
-  "title": "Proof of reeb operations per planck",
+  "title": "Proof of Discrete iterations per Reeb circuit",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck"
   ],

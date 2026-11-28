@@ -124,7 +124,7 @@ from lean_decl_scan import (            # noqa: E402  (path set above)
 DEFAULT_ROOTS = [
     "folio/quantum-observable-universe",
     "folio/unital-groebner-bases",
-    "folio/fred2005-formal-groups",
+    "folio/leitner2005-formal-groups",
 ]
 
 # Proper names and theory labels that denote work done OUTSIDE this corpus.

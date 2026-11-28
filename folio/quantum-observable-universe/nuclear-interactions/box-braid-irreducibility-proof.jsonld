@@ -13,7 +13,7 @@
   ],
   "label": "prf:box-braid-irreducibility",
   "kind": "proof",
-  "title": "Proof of box braid irreducibility",
+  "title": "Proof of the $\\gamma\\gamma \\to \\nu\\nu^{\\sigma}$ box braid is irreducible",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility"
   ],

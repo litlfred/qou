@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-08T08:00:30.770967+00:00",
-  "commitSha": "9df38bc4548fb05ed626e51e2605446a04caf161",
+  "computedAt": "2026-11-28T16:20:35.533614+00:00",
+  "commitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
   "assertions": [
     {
       "name": "markov_normalization_recomputed_weights",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 666,
+  "durationMs": 434,
   "computation": "carrier-table-convention-d-rederivation",
   "scriptFile": "carrier_table_convention_d_rederivation.py",
-  "scriptHash": "ed652d68f893",
-  "scriptCommitSha": "3b95e967cd8269dd2067a7db7a6961228a698f98",
+  "scriptHash": "e6d88b2b353d",
+  "scriptCommitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -42,18 +43,18 @@
   },
   "description": "Independent convention-D re-derivation of the carrier table's m_e*S and A columns for the four anchors. y_lambda is RECOMPUTED from y_lambda_su_n and theta is REBUILT from chi/dim, so the probe's expected literals are not checked against the probe's own output. 5Li/6Li are out of scope: their free chi comes from the probe's own LR path, which would not be a cross-check.",
   "data": {
-    "me_S_MeV_D": "0.0765103132524122493380872660144419496472277536698370076497699",
-    "A_req_D": "29.0753769712197974976469895209471174911109256120301881751066",
-    "me_S_MeV_T": "0.0575129044325467163740565178769306542415344660560758037137947",
-    "A_req_T": "147.476401751675879201847321891050467947001125337957085618334",
-    "me_S_MeV_3He": "0.0710270876768346015043912937989856308955852044283285922742064",
-    "A_req_3He": "108.663350454635489935054941011749290196545338511949648262839",
-    "me_S_MeV_4He": "0.0402837411144582207793958966851045664558730944124716051629434",
-    "A_req_4He": "702.409002172949015630237257059509579098889305928003359590309",
-    "me_S_MeV_5Li": "0.183621265925826874580158554108879553722185350392267465745638",
-    "A_req_5Li": "143.396585178952926385201224106940520308588955949484736741386",
-    "me_S_MeV_6Li": "0.194666300634013132960079740994996106858611107041877088693375",
-    "A_req_6Li": "164.352983006293592331312890099908325913683372220789956903186",
+    "me_S_MeV_D": "0.0765103132525508299703913187775714082249938898173517024841614",
+    "A_req_D": "29.0753769711671342166609324029573728549335246006243013194050",
+    "me_S_MeV_T": "0.0575129044326021421542617794012997023390112723484004531832424",
+    "A_req_T": "147.476401751533754669803732926576848171925189867600659809803",
+    "me_S_MeV_3He": "0.0710270876768704402478288898076742967201846580078502628247373",
+    "A_req_3He": "108.663350454580660741498108214271605475310830970043335707707",
+    "me_S_MeV_4He": "0.0402837411144572091616940987590745107186865876979142809226023",
+    "A_req_4He": "702.409002172966654741224527325656534447877320506672024373748",
+    "me_S_MeV_5Li": "0.183621265925826874580158554108879553722185350392265385180516",
+    "A_req_5Li": "143.396585178952926385201224106940520308588955949486361531043",
+    "me_S_MeV_6Li": "0.194666300634013132960079740994996106858611107041873884021370",
+    "A_req_6Li": "164.352983006293592331312890099908325913683372220792662545620",
     "scope_note": "D/T/3He/4He rebuild theta from the cached per-block free AND atom chi. 6Li has no cached free chi, so its free half comes from chi_free_via_frobenius -- the power-sum/Murnaghan-Nakayama route, which forms no Littlewood-Richardson coefficient and is therefore independent of the probe's LR path. 5Li is still excluded: no independent check was built for it."
   },
   "q0Anchor": "proton",

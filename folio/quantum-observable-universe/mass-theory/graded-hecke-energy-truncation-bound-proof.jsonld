@@ -13,7 +13,7 @@
   ],
   "label": "prf:graded-hecke-energy-truncation-bound",
   "kind": "proof",
-  "title": "Proof of graded hecke energy truncation bound",
+  "title": "Proof of Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-graded-hecke-energy-truncation-bound"
   ],

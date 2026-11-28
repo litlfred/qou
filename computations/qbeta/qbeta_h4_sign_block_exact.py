@@ -3,7 +3,8 @@ from pathlib import Path
 import mpmath as mp
 
 # Add repo tools to path
-repo_root = Path(__file__).resolve().parent.parent.parent.parent
+repo_root = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), Path(__file__).resolve().parent.parent.parent.parent)
 sys.path.insert(0, str(repo_root / "tools" / "qou-substrate" / "python"))
 
 from qou_substrate.constants import q_at, MASS_RATIO_P_E_STR, MASS_RATIO_MU_E_STR, M_P_MEV, M_N_MEV, M_E_MEV

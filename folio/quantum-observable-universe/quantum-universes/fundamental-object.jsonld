@@ -17,6 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2"
+  ],
   "cites": [
     "references/deligne1990"
   ],

@@ -119,7 +119,7 @@ const SCRIPT_REL = "content/pipeline/lean-vacuity-axiom-audit.ts";
 const LAKE_ROOTS: Record<string, string> = {
   qou: "folio/quantum-observable-universe/lean",
   ugb: "folio/unital-groebner-bases/lean",
-  fred2005: "folio/fred2005-formal-groups/lean",
+  leitner2005: "folio/leitner2005-formal-groups/lean",
 };
 
 type Category =

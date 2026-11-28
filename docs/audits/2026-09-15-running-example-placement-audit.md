@@ -35,3 +35,14 @@ Three qualifications, so the counts are not over-read. First, `def:chern-charact
 ## 4. What this audit does and does not decide
 
 It establishes the coverage numbers and repairs the back-links. It does **not** write the missing examples: which of the 47 uncovered definitions deserve an SU(2) example is an editorial choice about the reader's path, and the style guide's rule ("examples are the reader's own") argues for the ones that touch second-year material first — `def:categorical-point` (points of $\mathrm{Spec}\,\mathcal{O}(\mathrm{SU}(2))$ are group elements), `def:categorical-reeb-derivation` (the Reeb field of the Hopf fibration), `def:fundamental-object` ($V = \mathbb{C}^{2}$), `def:tannaka-dual` (Tannaka–Krein for a compact group), `def:weight-decomposition` (weights of $V_n$). Those five are the recommendation, recorded on bean `qou-zq1r`; they are queued, not written.
+
+## 5. Enactment & Lean Braiding Closure (2026-11-28, `qou-zq1r`)
+
+1. **Five second-year `ex:*-su2` blocks authored and back-linked (`examples[]` + chapter manifests + `.jsonld`):**
+   - `ex:fundamental-object-su2` → `def:fundamental-object` (`quantum-universes/fundamental-object-su2.{ts,md}`)
+   - `ex:tannaka-dual-su2` → `def:tannaka-dual` (`quantum-universes/tannaka-dual-su2.{ts,md}`)
+   - `ex:categorical-point-su2` → `def:categorical-point` (`quantum-observable-universes/categorical-point-su2.{ts,md}`)
+   - `ex:categorical-reeb-derivation-su2` → `def:categorical-reeb-derivation` (`quantum-observable-universes/categorical-reeb-derivation-su2.{ts,md}`)
+   - `ex:weight-decomposition-def-su2` → `def:weight-decomposition` (`quantum-observable-universes/weight-decomposition-def-su2.{ts,md}`)
+2. **Non-symmetric $q \neq 1$ braiding formalised in `quantum-universe-su2.lean` (`0 sorry`, `[CommRing R]`):**
+   - Added `su2RMatrix`, `su2Flip`, `su2Flip_involutive`, `su2RMatrix_sq_sub_id`, `su2RMatrix_hecke_quadratic`, `su2RMatrix_not_symmetric`, `su2Braid_yang_baxter` (on $V^{\otimes 3}$), and `SU2BraidedUniverseFamily R` (`su2BraidedUniverseFamily`).

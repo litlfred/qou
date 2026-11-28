@@ -13,7 +13,7 @@ $$
 $$
 
 Since $\dim(V) = 2$ and $\chi(\Sigma_4) = 2 - 2 \cdot 4 = -6$,
-the identity $-12 = 2 \cdot (-6)$ holds. $\square$
+the identity $-12 = 2 \cdot (-6)$ holds.
 
 The complete non-abelian Stokes chain connecting the three layers:
 
@@ -26,4 +26,4 @@ The complete non-abelian Stokes chain connecting the three layers:
 The *Bring bridge factor* $\tfrac{2G}{3} = \tfrac{4}{3}\,\Lambda(\pi/4)$
 converts the algebraic per-cell curvature $-\tfrac{3}{2}$ to the
 geometric per-cell volume $-G$ (Catalan constant), where $\Lambda$
-is the Lobachevsky function and $G = \mathrm{Vol}(\mathcal{B}_3)/8$.
+is the Lobachevsky function and $G = \mathrm{Vol}(\mathcal{B}_3)/8$. $\square$

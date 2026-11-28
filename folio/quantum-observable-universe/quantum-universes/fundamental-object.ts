@@ -6,6 +6,7 @@ export default definition({
   title: "Fundamental object",
   lean: { ref: "qou:QOU.FundamentalObject", validation: "not_checked" },
   uses: ["def:rigid-monoidal-category"],
+  examples: ["ex:fundamental-object-su2"],
   cites: ["deligne1990"],
   tags: [
     "category-theory",

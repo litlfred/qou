@@ -13,7 +13,7 @@
   ],
   "label": "prf:eos-borromean-cfl",
   "kind": "proof",
-  "title": "Proof of eos borromean cfl",
+  "title": "Proof of Equation of state: Borromean hadronic matter vs CFL quark matter",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-eos-borromean-cfl"
   ],

@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-categorical-reeb-derivation-su2"
+  ],
   "tags": [
     "reeb",
     "derivation",

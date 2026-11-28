@@ -1,26 +1,16 @@
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
+set_option autoImplicit false
 
 /-!
-# Normal form of the Hecke mass element (conjecture class)
+# Normal form of the Hecke mass element (conjecture class, §3b)
 
-This file axiomatizes `conj:mass-element-nf` as a Lean `class`
-following the §3b conditional-class pattern from AGENTS.md.
-
-**Conjecture (informal):** For any particle with braid representative
-$\beta \in H_3(R, q)$, the Hecke mass element $\Phi_{\mathrm{mass}}(\beta)$
-has the NF decomposition
-
-$$
-  \Phi_{\mathrm{mass}}(\beta)
-  = a_1(\beta)\,(\sigma_0 + \sigma_1)
-  + a_3(\beta)\,(L_+ + L_-)
-  + a_5(\beta)\, e^-
-$$
-
-with $a_0 = 0$ (the $\gamma$ coefficient vanishes — photon masslessness).
+Content-bearing §3b conjecture carrier for `conj:mass-element-nf` over an ordered
+commutative ring `R` (`qou-enyo` hygiene upgrade: replaces `gamma_zero : True`
+with genuine photon-channel coefficient `a₀ : R` satisfying `a₀ = 0`, and removes
+the fabricated unit-coefficient global instance per `AGENTS.md §3b`).
 
 ## References
 - [leitner2026] conj:mass-element-nf
@@ -32,48 +22,67 @@ namespace QOU.BraidKnot
 
 -- Ref: [leitner2026] conj:mass-element-nf
 
-/-- Enumeration of the four NF basis elements of $H_3(R, q)$
+/-- Enumeration of the four NF basis elements of `H₃(R, q)`
     relevant to the mass element decomposition. -/
 inductive MassNFBasis : Type
   | gamma      -- degree 0 (identity / photon channel)
   | sigma01    -- degree 1 (σ₀ + σ₁ crossing channels)
   | LpLm       -- degree 2 (L₊ + L₋ mixed channels)
   | eMinus     -- degree 3 (e⁻ channel)
+  deriving DecidableEq
 
-/-- **HeckeMassNF** — the conjectural class.
+/-- **HeckeMassNF** — content-bearing §3b conjectural class (no global instance).
 
-    An instance for braid data `β` asserts that the Hecke mass element
-    decomposes in the NF basis with vanishing $\gamma$ coefficient and
-    positive coefficients $a_1, a_3, a_5 > 0$. -/
+    An instance for braid data `β` over `R` asserts that the Hecke mass element
+    decomposes in the 4-channel NF basis with vanishing `γ` coefficient `a₀ = 0`
+    (photon masslessness) and strictly positive massive-channel coefficients
+    `a₁, a₃, a₅ > 0`. -/
 -- Ref: [leitner2026] conj:mass-element-nf
 -- Ref: [leitner2026] def:hecke-mass-element
-class HeckeMassNF (β : Type*) where
-  /-- NF coefficient for the σ₀ + σ₁ channel (degree 1). -/
-  a₁ : ℝ
-  /-- NF coefficient for the L₊ + L₋ channel (degree 2). -/
-  a₃ : ℝ
-  /-- NF coefficient for the e⁻ channel (degree 3). -/
-  a₅ : ℝ
-  /-- The γ coefficient vanishes (photon masslessness). -/
-  gamma_zero : True  -- structural: a₀ = 0 by filtration
-  /-- All NF coefficients are positive for massive particles. -/
+class HeckeMassNF (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (β : Type*) where
+  /-- NF coefficient `a₀` for the `γ` (identity / photon) channel (degree 0). -/
+  a₀ : R
+  /-- NF coefficient `a₁` for the `σ₀ + σ₁` channel (degree 1). -/
+  a₁ : R
+  /-- NF coefficient `a₃` for the `L₊ + L₋` channel (degree 2). -/
+  a₃ : R
+  /-- NF coefficient `a₅` for the `e⁻` channel (degree 3). -/
+  a₅ : R
+  /-- Photon masslessness: the identity/photon NF channel vanishes (`a₀ = 0`). -/
+  gamma_zero : a₀ = 0
+  /-- Strict positivity of the three massive NF channels. -/
   a₁_pos : 0 < a₁
   a₃_pos : 0 < a₃
   a₅_pos : 0 < a₅
 
-/-- **Unit-coefficient skeleton instance.**  Sets each NF channel
-    coefficient `(a₁, a₃, a₅) = (1, 1, 1)`; positivity closes by
-    `norm_num`.  Encodes none of the actual NF-decomposition content
-    (the genuine coefficients are q-rational functions of the braid
-    word) but discharges the §3b-cond hypothesis. -/
--- Ref: [leitner2026] conj:mass-element-nf §"Skeleton"
-instance canonical (β : Type*) : HeckeMassNF β where
-  a₁ := 1
-  a₃ := 1
-  a₅ := 1
-  gamma_zero := trivial
-  a₁_pos := by norm_num
-  a₃_pos := by norm_num
-  a₅_pos := by norm_num
+namespace HeckeMassNF
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {β : Type*} [M : HeckeMassNF R β]
+
+/-- Coordinate evaluation of the 4-channel NF decomposition on `MassNFBasis`. -/
+def coeff : MassNFBasis → R
+  | .gamma => M.a₀
+  | .sigma01 => M.a₁
+  | .LpLm => M.a₃
+  | .eMinus => M.a₅
+
+/-- Under `[HeckeMassNF R β]`, the `γ`-channel coordinate vanishes identically. -/
+theorem coeff_gamma_eq_zero : coeff (R := R) (β := β) .gamma = 0 :=
+  M.gamma_zero
+
+/-- Under `[HeckeMassNF R β]`, the total NF coefficient sum reduces to `a₁ + a₃ + a₅`
+    and is strictly positive. -/
+theorem coeff_sum_pos :
+    coeff (R := R) (β := β) .gamma + coeff (R := R) (β := β) .sigma01 +
+        coeff (R := R) (β := β) .LpLm + coeff (R := R) (β := β) .eMinus =
+      M.a₁ + M.a₃ + M.a₅ ∧
+    0 < M.a₁ + M.a₃ + M.a₅ := by
+  refine ⟨?_, ?_⟩
+  · simp only [coeff, M.gamma_zero, zero_add]
+  · exact add_pos (add_pos M.a₁_pos M.a₃_pos) M.a₅_pos
+
+end HeckeMassNF
 
 end QOU.BraidKnot

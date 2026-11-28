@@ -13,7 +13,7 @@
   ],
   "label": "prf:b1-soft-sharpness-theorem",
   "kind": "proof",
-  "title": "Proof of b1 soft sharpness theorem",
+  "title": "Proof of Soft sharpness of the depth correspondence is theorem-level — via Borel + polylog non-vanishing",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-soft-sharpness-theorem"
   ],

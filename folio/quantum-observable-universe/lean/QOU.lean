@@ -43,8 +43,8 @@ import QOU.EightfoldWay.Sym2AdjointSpinTwo
 --   - `proof-objects.json` in the repo root tracks formalization status
 --   - LeanBlueprint macros in the LaTeX source link to declarations here
 
--- NOTE: Fred2005 has moved to folio/fred2005-formal-groups/lean/
--- import Fred2005
+-- NOTE: Leitner2005 has moved to folio/leitner2005-formal-groups/lean/
+-- import Leitner2005
 
 import QOU.Core.Basic
 import QOU.Core.LawvereCut
@@ -752,6 +752,7 @@ import QOU.InformationTheory.CountingDecisionBarrier
 import HeckeTemperleyLieb.GCTMultiplicityObstruction
 import QOU.InformationTheory.MagnitudeAxisBoundary
 import QOU.InformationTheory.CountingModuliGrade
+import QOU.InformationTheory.QouPNeqNp
 import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.PolyGrowthAlgebra
 import QOU.InformationTheory.MagnitudeTraceCommutator
@@ -2164,8 +2165,13 @@ import QOU.Nuclear.CoulombRingLedger
 import QOU.Nuclear.CoulombRingMu
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.IsobaricBetaWritheCoulombStep
+import QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand
 import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
+import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
+import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
+import QOU.MassTheory.PhysicsProofGapsClosure
+import QOU.Observations.NVTowerDepthNinetyBridge
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.BringTessellationNonAbelianStokes
@@ -2196,3 +2202,79 @@ import BraidKnotOctonion.FourOneQZeilbergerBarParity
 import QOU.MassTheory.RingEnergyDlogJetPairCancellation
 import QOU.Transcendental.MassTheory.DilogPartBAECapstone
 import QOU.Core.CatalanConstantTermPeriodResidues
+import QOU.MassTheory.GradedBindingFunctionalPairTerm
+import QOU.MassTheory.UICPerBlockLogPairTerm
+import QOU.EightfoldWay.MesonKaonPionSchwingerBridge
+import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
+import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
+import QOU.Transcendental.EightfoldWay.MesonTwoGateConditionalBridgeReal
+import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
+import MathlibExt.MotivicPeriodFiltration
+import QOU.Core.GrothendieckPeriodConjecture
+import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge
+import QOU.Core.UqSl2HochschildComplex
+import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
+import QOU.Core.HuygensTautochroneAndAbelCatalanBridge
+import QOU.Nuclear.QBetaSixStrandHaarCatalanSynthesis
+import QOU.Core.GaroufalidisZagierTorsionDenominators
+import BraidKnotOctonion.jet_convergence_classical_limit
+import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
+import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
+import QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures
+import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
+import QOU.Transcendental.Confinement.WedderburnCatalanConfinementBridge
+import QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges
+import QOU.BringsSurface.QRHExplicitFormulaAndReebPeriodicity
+import QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
+import QOU.Core.SurrealInfinitesimalTautochroneAndDyadicCuts
+import QOU.Observations.QBirchSwinnertonDyer
+import QOU.BringsSurface.HqBiFiltration.BiFiltration
+import QOU.FluidDynamics.kelvin_dispersion_derivation
+import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
+import QOU.Core.HyperbolicVolumeAndPeriodConjectureBridge
+import QOU.BringsSurface.BringTetraplecticMotivicBridge
+import MathlibExt.DividedPowerHurwitzRing
+import QOU.Core.DenominatorFreeCommRingFormulations
+import QOU.InformationTheory.QGameOfLife
+import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
+import QOU.Confinement.lp_dual_stability
+import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
+import QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge
+import QOU.BraidsAndKnots.SkeinResolutionObstruction
+import QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
+import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
+import QOU.Core.ObservableSubcategory
+import QOU.BraidsAndKnots.CompoundBetaShellCalibration
+import QOU.MassTheory.BreitWheelerPairProduction
+import QOU.InformationTheory.HorizonFunctor
+import QOU.InformationTheory.CMBFunctor
+import QOU.Observations.BlowupCalculus
+import QOU.MassTheory.CategoricalMassMarkov
+import QOU.BraidsAndKnots.BraidTwistFlip
+import QOU.Confinement.ColorTubeFibers
+import QOU.BraidsAndKnots.MagicShellCouplingKappa
+import QOU.MassTheory.QMomentum
+import QOU.BraidsAndKnots.IsotopeKnot
+import QOU.StandardModel.Su2Generators
+import QOU.MassTheory.TypedGarsideElement
+import QOU.MassTheory.QValueTransition
+import QOU.MassTheory.TransferMatrixOperator
+import QOU.MassTheory.QuarkAntiquarkProduction
+import QOU.BraidsAndKnots.InterfaceComposition
+import QOU.Core.Intent
+import QOU.StandardModel.QuaternionicSpectralResolvents
+import QOU.Observations.ElectronShellCapacity
+import QOU.BringsSurface.QVonMangoldtFunction
+import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4
+import QOU.BringsSurface.BringLiftingObstructionRoutes
+import QOU.BraidsAndKnots.ConfinementLevelFiltration
+import QOU.MassTheory.ClassicalTraceFloor
+import QOU.MassTheory.ClassicalTraceFloorParity
+import QOU.InformationTheory.GeometryOfIncompleteness
+import QOU.Confinement.RungSelection
+import QOU.BraidsAndKnots.HeckeAnyonicSubstrate
+import QOU.Confinement.operator_selection_lp
+import QOU.Confinement.ConfinementLPHomogeneity
+import BraidKnotOctonion.LevelLocalPathSumSupport
+import QOU.BraidsAndKnots.ConfinementLevel
+import QOU.BraidsAndKnots.DressedParticle

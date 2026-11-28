@@ -57,7 +57,9 @@ from typing import Optional
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
-for p in (str(HERE), str(HERE.parent.parent.parent / "tools" / "qou-substrate" / "python")):
+_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parent.parent.parent)
+for p in (str(HERE), str(_QOU_ROOT / "tools" / "qou-substrate" / "python")):
     if p not in sys.path:
         sys.path.insert(0, p)
 

@@ -59,6 +59,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+import time
 from itertools import combinations
 from pathlib import Path
 
@@ -78,6 +79,10 @@ from witness_base import WitnessBuilder  # noqa: E402
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 
 Q0 = Q_MP
+
+# Wall clock for the progress lines (AGENTS.md long-compute logging
+# discipline, bean qou-uz7q). Display only: no computed value reads it.
+_T0 = time.monotonic()
 
 
 # ── Atom data ────────────────────────────────────────────────
@@ -156,6 +161,7 @@ def cached_wedderburn(atom_label: str, q_val: float):
     Z, N = info["Z"], info["N"]
     print(f"  [{atom_label} q={q_val:.4f}] computing Wedderburn sum…",
           flush=True)
+    _t_w = time.monotonic()
     from wedderburn_jones_markov import (  # noqa: E402
         global_wedderburn_sum_q_hecke_seminormal,
     )
@@ -169,7 +175,8 @@ def cached_wedderburn(atom_label: str, q_val: float):
     cache = {"trM_total": trM_total, "weight_by_shape": weight_by_shape}
     _WEDDERBURN_CACHE[key] = cache
     print(f"  [{atom_label} q={q_val:.4f}] tr_M = {trM_total:+.6e}, "
-          f"{len(weight_by_shape)} partitions",
+          f"{len(weight_by_shape)} partitions "
+          f"({time.monotonic() - _t_w:.1f}s; elapsed {time.monotonic() - _T0:.1f}s)",
           flush=True)
     return cache
 
@@ -328,9 +335,17 @@ def main() -> int:
     print("=" * 60)
     q_sweep_q = [float(Q0), 1.05, 1.001]
     sweep = []
-    for q_v in q_sweep_q:
+    n_sweep = len(q_sweep_q) * len(atoms)
+    t_sweep = time.monotonic()
+    for i_q, q_v in enumerate(q_sweep_q):
         per_atom_q = []
-        for atom in atoms:
+        for i_a, atom in enumerate(atoms):
+            done = i_q * len(atoms) + i_a
+            if done:
+                el = time.monotonic() - t_sweep
+                print(f"  [sweep {done}/{n_sweep}] q={q_v:.4f} {atom}: "
+                      f"elapsed {el:.1f}s, ETA {el / done * (n_sweep - done):.1f}s",
+                      flush=True)
             try:
                 r = per_atom_lp(atom, q_v, stratum="two_row", ell=5)
             except Exception:
@@ -439,7 +454,7 @@ def main() -> int:
     )
 
     out = wb.save()
-    print(f"\nWrote: {out}")
+    print(f"\nWrote: {out}  (total {time.monotonic() - _T0:.1f}s)")
     return 0
 
 

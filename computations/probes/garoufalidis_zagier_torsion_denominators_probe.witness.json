@@ -1,0 +1,127 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T16:38:16.090765+00:00",
+  "commitSha": "4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2",
+  "assertions": [
+    {
+      "name": "omega_k(4_1) = z_k * (2*pi/(3*sqrt(3)))^k holds identically for k = 1..9",
+      "computed": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "z_1 = 11/24 splits into 1-loop Feynman (2/24) + Euler-Maclaurin (9/24)",
+      "computed": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "denom(24^k * z_k) = [1, 1, 5, 1, 35, 5, 25, 35, 385], all coprime to 6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "(2m)! * z_{2m} = [1, 147, 155919, 627382323] in Z and denom(k! * z_k) is 3-free for k in {2,4,5,6,7,8,9}",
+      "computed": "1",
+      "expected": "1",
+      "passed": true
+    },
+    {
+      "name": "exp(sum_{k=1}^9 z_k (24 v)^k) reproduces OEIS A301732 / A301733 in lowest terms for n = 0..9",
+      "computed": "1",
+      "expected": "1",
+      "passed": true
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "garoufalidis_zagier_torsion_denominators_probe",
+  "scriptFile": "garoufalidis_zagier_torsion_denominators_probe.py",
+  "scriptHash": "fd9d8cb425b1",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/garoufalidis_zagier_torsion_denominators_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/garoufalidis_zagier_torsion_denominators_probe.py"
+  },
+  "description": "Garoufalidis-Zagier 1-loop Reidemeister-torsion rescaling u = 2*pi/(3*sqrt(3)), the 24^k Bernoulli-prime denominator law, even-rung factorial integrality, and exact OEIS A301732 / A301733 exponential-cumulant bridge for omega_1..omega_9(4_1) (bean qou-oeis; Lean companion QOU.Core.GaroufalidisZagierTorsionDenominators).",
+  "data": {
+    "substrate_pin": "proton",
+    "q0_80dps": "1.10997858275138080759166909561076887987449912187357873607281",
+    "torsion_unit_u_80dps": "1.20919957615614523372938550509477048818937749872849371704659",
+    "z41_rationals_k1_to_k9": [
+      "11/24",
+      "1/2",
+      "1081/720",
+      "49/8",
+      "110011/3360",
+      "51973/240",
+      "32729683/19200",
+      "69709147/4480",
+      "860118209659/5322240"
+    ],
+    "scaled_24k_denominators": [
+      1,
+      1,
+      5,
+      1,
+      35,
+      5,
+      25,
+      35,
+      385
+    ],
+    "even_rung_factorial_integers": {
+      "2": 1,
+      "4": 147,
+      "6": 155919,
+      "8": 627382323
+    },
+    "oeis_A301732_n0_to_n9": [
+      "1",
+      "11",
+      "697",
+      "724351",
+      "278392949",
+      "244284791741",
+      "1140363907117019",
+      "212114205337147471",
+      "367362844229968131557",
+      "44921192873529779078383921"
+    ],
+    "oeis_A301733_n0_to_n9": [
+      1,
+      1,
+      1,
+      5,
+      5,
+      7,
+      35,
+      5,
+      5,
+      275
+    ],
+    "lean_module": "QOU.Core.GaroufalidisZagierTorsionDenominators",
+    "primary_reference": "Garoufalidis, arXiv:1201.3314 (OEIS A301732, A301733)"
+  }
+}

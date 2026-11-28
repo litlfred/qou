@@ -1,15 +1,24 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-06T10:35:45.398087+00:00",
-  "commitSha": "53c2900b12568a2c1bbad4d9dc87bf25b58a7a51",
-  "assertions": [],
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T16:20:34.157542+00:00",
+  "commitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "assertions": [
+    {
+      "name": "all_77_partitions_present",
+      "computed": "77",
+      "expected": "77",
+      "passed": true,
+      "tolerance": "0",
+      "source": "p(12) = 77 partitions of S_12 evaluated losslessly via chi_q_via_gp"
+    }
+  ],
   "allPassed": true,
-  "durationMs": 585111,
+  "durationMs": 480170,
   "computation": "chi-at-q0-rust-lossless-helium-4",
   "scriptFile": "chi_4he_via_rust_lossless.py",
-  "scriptHash": "2dfa4abf5e5f",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "60ce4d51abe3",
+  "scriptCommitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -32,18 +42,24 @@
     ],
     "reproduce": "python3 -u computations/chi_4he_via_rust_lossless.py"
   },
-  "description": "Lossless ⁴He per-λ χ at q_0 via Rust chi_q_via_gp (all 77 partitions, no max_dim cap). Completes the lossless matrix-M active-set inputs for A≤4. Sign-only convention; matches the matrix-M backend.",
+  "description": "Lossless ⁴He per-λ χ at q_0 (proton pin, 80 dps) via Rust chi_q_via_gp (all 77 partitions, no max_dim cap). Completes the lossless matrix-M active-set inputs for A≤4. Sign-only convention; matches the matrix-M backend.",
+  "parameters": {
+    "q_0": "1.1099785827513808075916690956107688798744991218735787360728142401817989635744830",
+    "dps": 80
+  },
   "data": {
     "atom": "helium-4",
     "n_strands": 12,
     "n_partitions": 77,
-    "tr_M_at_q0": "1.296539788905008853709577074263780588634279281454226192106720498390741",
-    "cache_path": "/home/user/qou/computations/chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json",
+    "tr_M_at_q0": "1.2965397889050088537095770742637805886342792814529658522708765214941715715669461",
+    "cache_path": "/Users/litlfred/space_cats/qou-wt/main-base/computations/chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json",
     "lean_uniqueness_ref": {
       "nucleus": "helium-4",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

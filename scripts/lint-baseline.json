@@ -1,0 +1,42 @@
+{
+  "_comment": [
+    "Per-tool lint counts for scripts/lint-gates.sh, measured 2026-11-28 on origin/main 14fddee18 (bean qou-p52r).",
+    "A RATCHET: lint-gates.sh exits 1 only when a count rises above the number here. Counts drain, never grow.",
+    "Lower an entry with `scripts/lint-gates.sh --write-baseline` (it never raises one). Never hand-raise a number to make a run green.",
+    "lean-lint:QCalculus, HeckeTemperleyLieb and BraidKnotOctonion have no entry: their aggregators did not compile against the 2026-11-28 olean cache, which predates the community-library moves. The first warm run that measures them adds them."
+  ],
+  "measured": {
+    "date": "2026-11-28",
+    "commit": "14fddee18",
+    "tools": {
+      "ruff": "0.16.9",
+      "clippy": "0.1.97",
+      "actionlint": "1.7.12",
+      "shellcheck": "0.11.0",
+      "lean": "v4.24.0"
+    }
+  },
+  "counts": {
+    "actionlint": 0,
+    "clippy:error": 0,
+    "clippy:warning": 448,
+    "eslint:error": 55,
+    "eslint:warning": 0,
+    "lean-axiom": 45,
+    "lean-bp:QOU": 933,
+    "lean-bp:community": 15,
+    "lean-lint:CompactQuantumMetrics": 18,
+    "lean-lint:MathlibExt": 164,
+    "lean-lint:ToricConicOpt": 9,
+    "lean-lint:TwistedFrobeniusHopf": 7,
+    "lean-sorry": 3,
+    "ruff:E9": 0,
+    "ruff:F401": 2606,
+    "ruff:F403": 2,
+    "ruff:F63": 0,
+    "ruff:F7": 0,
+    "ruff:F82": 201,
+    "rustfmt:files": 109,
+    "shellcheck:error": 2
+  }
+}

@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:hecke-baer-star-generic",
-  title: "Proof of hecke baer star generic",
+  title: "Proof of Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$",
   uses: ["prop:hecke-baer-star-generic"],
   authorNotes: [
     { kind: "note", date: "2026-11-24", body: "Relocated from the block prose by the reading-order drain (qou-d4kh): [Frobenius Gram matrix and dual construction in $H_3(q)$](#prop:frobenius-gram-matrix)" },

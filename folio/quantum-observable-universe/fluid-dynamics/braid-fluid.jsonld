@@ -23,6 +23,7 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
   "cites": [
+    "references/arnold1966",
     "references/moffatt1969",
     "references/birman-williams1983",
     "references/ghys2007",

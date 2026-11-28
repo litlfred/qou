@@ -17,6 +17,7 @@ export default proposition({
     "def:quantum-planck-constant",
     "def:categorical-action",
   ],
+  proofs: ["prf:observation-energy"],
   authorNotes: [
     {
       kind: "note",

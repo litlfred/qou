@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-beta-q-eq-one-shadow-gate",
   "kind": "proof",
-  "title": "Proof of q beta q eq one shadow gate",
+  "title": "Proof of $\\mathfrak{Q}_\\beta$ precision-ladder $\\S 4(c)$ formalize-first gate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-q-eq-one-shadow-gate"
   ],

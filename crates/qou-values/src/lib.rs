@@ -252,4 +252,83 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn binary_splitting_vol41_and_catalan_250dps_bit_identical_and_sub_300us() {
+        use rug::float::Constant;
+        use std::time::Instant;
+
+        let cfg250 = PrecisionConfig::new(250);
+        let prec = cfg250.prec_bits;
+
+        // Warm up once, then measure median / average over 10 runs at 250 dps (`prec_bits = 930`)
+        let _ = math::vol_4_1_binary_split_certified(prec);
+        let t0 = Instant::now();
+        let mut last = None;
+        for _ in 0..10 {
+            last = Some(math::vol_4_1_binary_split_certified(prec));
+        }
+        let avg_us = t0.elapsed().as_micros() as f64 / 10.0;
+        let (v41_bs, n_max, rem_num, rem_den) = last.unwrap();
+
+        // Independent 1024-bit Clausen-zeta reference:
+        // Cl_2(pi/3) = (pi/3)(1 - ln(pi/3)) + (pi/3) * sum_{k>=1} 2 * zeta(2k) / (2k(2k+1) * 36^k)
+        let ref_prec = prec + 96;
+        let pi_r = Float::with_val(ref_prec, Constant::Pi);
+        let theta = pi_r / math::f_i64(ref_prec, 3);
+        let one_r = math::f_i64(ref_prec, 1);
+        let inv36 = math::f_i64(ref_prec, 1) / math::f_i64(ref_prec, 36);
+        let mut p36 = inv36.clone();
+        let mut ser = math::f_i64(ref_prec, 0);
+        let eps = math::f_i64(ref_prec, 1) >> (ref_prec - 8);
+        for k in 1..=400usize {
+            let tk = (2 * k) as u32;
+            let z2k = Float::with_val(ref_prec, Float::zeta_u(tk));
+            let den = math::f_u128(ref_prec, u128::from(tk) * u128::from(tk + 1));
+            let term = (math::f_i64(ref_prec, 2) * z2k * &p36) / den;
+            ser += &term;
+            if term.clone().abs() < eps {
+                break;
+            }
+            p36 *= &inv36;
+        }
+        let v41_ref = Float::with_val(
+            prec,
+            math::f_i64(ref_prec, 2) * (&theta * (&one_r - theta.clone().ln()) + &theta * ser),
+        );
+
+        // 1. Exact bit-identity at `prec` bits (and 250-dps string identity!)
+        assert_eq!(
+            math::fmt_sig(&v41_bs, 250),
+            math::fmt_sig(&v41_ref, 250),
+            "250-dps Vol(4_1) binary-splitting string mismatch"
+        );
+        assert_eq!(v41_bs, v41_ref, "Vol(4_1) binary-splitting MPFR bit-level mismatch");
+
+        // 2. Certified rational remainder bound <= 2 / (3 * 4^N * (2N + 3)^2) < 1e-280
+        assert!(n_max > 450);
+        let bound_f = Float::with_val(ref_prec, &rem_num) / Float::with_val(ref_prec, &rem_den);
+        assert!(
+            bound_f < math::f_str(ref_prec, "1e-280"),
+            "remainder bound too loose at 250 dps: {}",
+            bound_f.to_string_radix(10, Some(10))
+        );
+
+        // 3. Speed target: < 0.3 ms (300 us) at 250 dps in release builds (allow generous 2,000 us in debug)
+        let limit_us = if cfg!(debug_assertions) { 5_000.0 } else { 300.0 };
+        assert!(
+            avg_us < limit_us,
+            "Vol(4_1) 250-dps binary-splitting took {avg_us:.1} us >= {limit_us:.1} us"
+        );
+
+        // 4. First-principles Lupas binary-splitting Catalan G matches MPFR Constant::Catalan to 250 dps & bit-exact
+        let cat_bs = math::catalan(prec);
+        let cat_mpfr = Float::with_val(prec, Constant::Catalan);
+        assert_eq!(
+            math::fmt_sig(&cat_bs, 250),
+            math::fmt_sig(&cat_mpfr, 250),
+            "250-dps Catalan G binary-splitting string mismatch"
+        );
+        assert_eq!(cat_bs, cat_mpfr, "Catalan G binary-splitting MPFR bit-level mismatch");
+    }
 }
