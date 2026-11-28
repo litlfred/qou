@@ -2202,3 +2202,4 @@ import QOU.EightfoldWay.MesonKaonPionSchwingerBridge
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.EightfoldWay.MesonTwoGateConditionalBridgeReal
+import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
