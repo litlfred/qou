@@ -34,6 +34,7 @@ export default chapter({
           renamedFrom: ["sec:chapter-overview"],
           blocks: [
             "intro-document-outline",
+            "intro-reference-assets",
             "chapter-overview",
           ],
         }),
