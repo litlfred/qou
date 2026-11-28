@@ -16,6 +16,10 @@
   "title": "Proof of genus-filtration ideal characterisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
+    "papers/quantum-observable-universe/blocks/lem-genus-from-hecke-completeness",
+    "papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank",
+    "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus",
+    "papers/quantum-observable-universe/blocks/lem-genus-ideal-characterisation",
     "papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient"
   ],
   "tags": [
