@@ -2265,3 +2265,4 @@ import QOU.Core.Intent
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.Observations.ElectronShellCapacity
 import QOU.BringsSurface.QVonMangoldtFunction
+import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4
