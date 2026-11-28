@@ -752,6 +752,7 @@ import QOU.InformationTheory.CountingDecisionBarrier
 import HeckeTemperleyLieb.GCTMultiplicityObstruction
 import QOU.InformationTheory.MagnitudeAxisBoundary
 import QOU.InformationTheory.CountingModuliGrade
+import QOU.InformationTheory.QouPNeqNp
 import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.PolyGrowthAlgebra
 import QOU.InformationTheory.MagnitudeTraceCommutator
@@ -2164,6 +2165,7 @@ import QOU.Nuclear.CoulombRingLedger
 import QOU.Nuclear.CoulombRingMu
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.IsobaricBetaWritheCoulombStep
+import QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand
 import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
