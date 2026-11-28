@@ -25,7 +25,8 @@
 #              the LaTeX PDF (scripts/build-paper-pdf.sh; pandoc PDF is not
 #              used for this paper, see that script's header) and the Word
 #              .docx (document-export.ts docx), plus an index.html listing them.
-#   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /accuracy/.
+#   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
+#              (/accuracy/ redirects there).
 #   beans      (site) the work plan, /beans/ (cat-harness-tools beans-board.ts).
 #   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
@@ -183,7 +184,20 @@ accuracy)
   # Owner ruling 2026-11-27: no red gates except JSON-LD KG publication. The page is
   # rendered from the current witnesses; the strict --check (ACCURACY.md drift,
   # stale witnesses) is reported to QA and never stops the publish.
-  python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/accuracy/index.html"
+  # Under en/ like every other page of the site (owner, 2026-11-28: "accuracy/
+  # should also have an en/ version an be properly harnessed"); /accuracy/
+  # stays as a redirect, so links already out there keep working.
+  python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/en/accuracy/index.html"
+  mkdir -p "$DIR/accuracy"
+  cat > "$DIR/accuracy/index.html" <<'HTML'
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Accuracy</title>
+<meta name="folio-navbar" content="none">
+<meta http-equiv="refresh" content="0; url=../en/accuracy/">
+<link rel="canonical" href="../en/accuracy/">
+<script>location.replace("../en/accuracy/"+location.search+location.hash)</script>
+</head><body><p>Moved to <a href="../en/accuracy/">en/accuracy/</a>.</p></body></html>
+HTML
   python3 scripts/generate-accuracy-scorecard.py --check --qa-report \
     || echo "::warning::site-step accuracy: --check failed (reported, not gated; see test/results/compute-qa/accuracy-scorecard.json)"
   ;;
