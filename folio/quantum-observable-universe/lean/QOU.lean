@@ -2212,5 +2212,8 @@ import QOU.Core.UqSl2HochschildComplex
 import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.Core.HuygensTautochroneAndAbelCatalanBridge
 import QOU.Nuclear.QBetaSixStrandHaarCatalanSynthesis
+import QOU.Core.GaroufalidisZagierTorsionDenominators
+import BraidKnotOctonion.jet_convergence_classical_limit
+import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
 import QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures

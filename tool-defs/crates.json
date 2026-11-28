@@ -479,6 +479,53 @@
       ],
       "defaultFeatures": [],
       "features": []
+    },
+    {
+      "id": "crate-qou-visualizer-core",
+      "name": "qou-visualizer-core",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "Apache-2.0",
+      "path": "crates/qou-visualizer-core",
+      "manifestPath": "crates/qou-visualizer-core/Cargo.toml",
+      "description": "Lightweight pure-Rust physics, interferometry, and topological network library for QOU interactive visualizers",
+      "workspaceMember": true,
+      "libCrateTypes": [
+        "rlib"
+      ],
+      "bins": [
+        {
+          "name": "qou-visualizer-cli",
+          "path": "src/bin/qou-visualizer-cli.rs",
+          "requiredFeatures": [
+            "serde"
+          ]
+        }
+      ],
+      "defaultFeatures": [
+        "serde"
+      ],
+      "features": [
+        "serde"
+      ]
+    },
+    {
+      "id": "crate-qou-visualizer-wasm",
+      "name": "qou-visualizer-wasm",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "Apache-2.0",
+      "path": "crates/qou-visualizer-wasm",
+      "manifestPath": "crates/qou-visualizer-wasm/Cargo.toml",
+      "description": "Thin WebAssembly bindings for qou-visualizer-core",
+      "workspaceMember": false,
+      "libCrateTypes": [
+        "cdylib",
+        "rlib"
+      ],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
     }
   ]
 }
