@@ -50,7 +50,7 @@
       "coverage": {
         "visualiser": [
           {
-            "ref": "accuracy/index.html",
+            "ref": "en/accuracy/index.html",
             "title": "Accuracy",
             "writer": [
               "scripts/generate-accuracy-scorecard.py"
