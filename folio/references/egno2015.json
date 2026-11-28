@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "egno2015",
+  "type": "book",
+  "title": "Tensor Categories",
+  "author": [
+    {
+      "family": "Etingof",
+      "given": "Pavel"
+    },
+    {
+      "family": "Gelaki",
+      "given": "Shlomo"
+    },
+    {
+      "family": "Nikshych",
+      "given": "Dmitri"
+    },
+    {
+      "family": "Ostrik",
+      "given": "Victor"
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "collection-title": "Mathematical Surveys and Monographs",
+  "collection-number": "205",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1090/surv/205",
+  "URL": "https://doi.org/10.1090/surv/205",
+  "note": "AMS Mathematical Surveys and Monographs 205; metadata verified via CrossRef (DOI 10.1090/surv/205). Cited for §2.10 (dual objects and non-degenerate pairings in rigid monoidal categories)."
+}

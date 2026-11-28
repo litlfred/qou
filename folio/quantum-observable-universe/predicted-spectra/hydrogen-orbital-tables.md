@@ -39,7 +39,7 @@ $$
   =  -\frac{13.6 \text{ eV}}{n^2}.
 $$
 
-In the backup reading this recovers the Rydberg formula from the R-I crossing energy on the Hopf link Seifert surface.
+In the backup reading this is a heuristic for the Rydberg formula from the R-I crossing energy on the Hopf link Seifert surface, not a derivation; the 13.6 eV scale is a measured input used only at comparison.
 
 **Hydrogen spectral series as level transitions.**
 

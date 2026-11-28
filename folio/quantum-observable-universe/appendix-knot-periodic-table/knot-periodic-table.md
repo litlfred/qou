@@ -80,7 +80,7 @@ At the :refterm[aether parameter]{#aether-parameter} $q$, the dominant eigenvalu
 $\lambda_+ = 1.1073$ governs shell energy scaling via the
 Chebyshev recurrence
 $\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)$,
-reproducing the Rydberg formula $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n} \approx 1/n^2$ for low shells.  Sub-shell
+giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell
 structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model
 ([normal-bundle orbital space](#conj:orbital-space-normal-bundle)); on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
 ([shell--writhe correspondence](#conj:hydrogen-shell-writhe)), the corresponding two-component orbital multiplicity and $1/n^2$ energy derivations remain open.

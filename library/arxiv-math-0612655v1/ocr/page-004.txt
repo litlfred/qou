@@ -1,0 +1,49 @@
+1 Preliminaries: nearly Kahler manifolds and 3-
+symmetric spaces
+
+Nearly Kahler manifolds are a type of almost Hermitian manifolds i.e. 2n-
+dimensional real manifolds with a U(n)-structure (a U(n)-reduction of the frame
+bundle) or equivalently, with a pair of tensors (g,J) or (g,w), where g is a
+Riemannian metric, J an almost complex structure compatible with g in the
+sense that
+
+VX,Y ETM, g(JX, JY) =9(X,Y)
+
+(J is orthogonal with respect to g pointwise) and w is a differential 2-form,
+called the Kahler form, related to g, J by
+
+VX,Y ETM, w(X,Y)=g(JX,Y)
+
+Associated with g there is the well-known Levi-Civita connection, V, met-
+ric preserving and torsion-free. But nearly Kahler manifolds, as every almost
+Hermitian manifolds, have another natural connection V, called the intrinsic
+connection or the canonical Hermitian connection, which shall be of consider-
+able importance in the sequel. Let so(M) be the bundle of skew-symmetric
+endomorphisms of the tangent spaces (the adjoint bundle of the metric struc-
+ture). The set of metric connections of (M,g) is an affine space SO modelled
+on the space of sections of T*M @so(M). Then, the set U of Hermitian connec-
+tions (i.e. connections which preserve both the metric and the almost complex
+structure or the Kahler form) is an affine subspace of SO with vector space
+T(T*M @u(M)), where u(M) is the subbundle of so(M/) formed by the endo-
+morphisms which commute with J (or in other words, the adjoint bundle of the
+U(n)-structure). Finally, we denote by u(/)+ the orthogonal complement of
+u(M) in so(M), identified with the bundle of skew-symmetric endomorphisms
+of TM, anti-commuting with J.
+
+Definition 1.1. The canonical Hermitian connection V is the projection of
+Vv € SO onU. Equivalently, it is the unique Hermitian connection such that
+V—V is a 1-form with values in u(M)+.
+
+The difference 7 = V — V is known explicitely:
+1
+VX €TM, nx= 57° (VxJ)
+
+It measures the failure of the U(n)-structure to admit a torsion-free connection,
+in other words its torsion or its 1-jet (see [12]). Thus, it can be used (or
+Vw, or VJ) to classify almost Hermitian manifolds as in [26]. For example,
+Kahler manifolds are defined by V itself being a Hermitian connection: V = V.
+Equivalently, because 7 determines dw and the Nijenhuis tensor N, w is closed
+and J is integrable.
+
+Definition 1.2. Let M be an almost Hermitian manifold. The following con-
+ditions are equivalent and define a nearly Kahler manifold:

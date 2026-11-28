@@ -23,6 +23,9 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
   "cites": [
     "references/woronowicz1987-twisted-su2",
+    "references/woronowicz1989",
+    "references/forster1981",
+    "references/farkas-kra1992",
     "references/braden-disney-hogg-2022"
   ],
   "text": "brings-is-qou-verification.md",

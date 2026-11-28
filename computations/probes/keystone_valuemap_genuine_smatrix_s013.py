@@ -40,7 +40,7 @@ VERDICT this makes possible (the s013 value step, settled at this level):
   classes) lives at SUPPORT level only: as functions, the 4 colours span just 2 independent
   components (α=4≡α=1, α=3≡α=2 — verified in round 2 and again here via (3.3)/(3.1)).
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694  (math-ph/0405028; eqs. 2.11,
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004  (math-ph/0405028; eqs. 2.11,
 #      2.12, 3.1, 3.8, 4.2, 5.5, 5.8, Thm 14)
 # Ref: [lawrence-zagier-1999] https://doi.org/10.4310/AJM.1999.v3.n1.a5
 """

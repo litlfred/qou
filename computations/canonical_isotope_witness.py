@@ -14,9 +14,9 @@ Layers (per `docs/coordination/show-mass-sweep-table.md`):
        wall, anything heavier requires the Rust path. We **reuse**
        existing canonical-mass-table-extended values rather than
        recompute.
-  L2 — α-cluster recursion `B(nα) = n·B(⁴He) + C(n,2)·c_αα` via
-       `alpha_cluster_recursion.py`. Covers Z = N, A = 4n: ⁴He,
-       ⁸Be, ¹²C, ¹⁶O, ²⁰Ne, ²⁴Mg, ²⁸Si, ³²S, ³⁶Ar, ⁴⁰Ca.
+  L2 — Lean-backed 3D tetrahedral α-simplex coordination (`qou-n0so` / `qou-pg2f`)
+       via `tetrahedral_alpha_simplex.py` (replaces retired `alpha_cluster_recursion.py`).
+       Covers Z = N, A = 4n: ⁴He, ⁸Be, ¹²C, ¹⁶O, ²⁰Ne, ²⁴Mg, ²⁸Si, ³²S, ³⁶Ar, ⁴⁰Ca.
   L3 — paper-six-term sweep (off by default; future extension).
   L4 — composite mass M(A, Z) = N·m_n + Z·m_p − B(A, Z) using
        Borromean nucleon masses + any-layer B.
@@ -118,9 +118,24 @@ def load_layer1() -> dict:
 
 
 def load_layer2() -> dict:
-    """Load the L2 α-cluster recursion witness."""
-    path = _pb.witness_path("alpha-cluster-recursion.witness.json", HERE / "alpha")
-    return json.loads(path.read_text()) if path.exists() else {}
+    """Build the L2 3D tetrahedral α-simplex cluster rows (`qou-n0so` / `qou-pg2f`)."""
+    from tetrahedral_alpha_simplex import ALPHA_CLUSTER_SYMBOLS, alpha_simplex_cluster_binding
+
+    rows = []
+    for (z_val, n_val) in ALPHA_CLUSTER_SYMBOLS:
+        res = alpha_simplex_cluster_binding(z_val, n_val)
+        if res.get("applicable"):
+            rows.append(
+                {
+                    "Z": z_val,
+                    "N": n_val,
+                    "A": z_val + n_val,
+                    "B_pred_MeV": fmt(res["B_pred_MeV"]),
+                    "method": res["method"],
+                    "lean_module": res["lean_module"],
+                }
+            )
+    return {"data": {"rows": rows}}
 
 
 def load_layer3() -> dict:
@@ -344,10 +359,10 @@ def assemble_row(
         
         # 1. Canonical macroscopic strong binding from the q-CLT colour-weighted form
         # (extrapolation of the Markov trace magic volume)
-        b_strong = float(qclt_binding(Z, N, colour_weighted=True))
-        
+        b_strong = _as_mpf(qclt_binding(Z, N, colour_weighted=True))
+
         # 2. Subtract the canonical Coulomb repulsion
-        e_coulomb = coulomb_energy_mev(Z, A)
+        e_coulomb = _as_mpf(coulomb_energy_mev(Z, A))
         
         l4_pred = b_strong - e_coulomb
 
@@ -509,7 +524,7 @@ def emit_z_shard(
             "err in MeV / % / ppm; L4 composite mass M = N·m_n "
             "+ Z·m_p − B (when nucleon masses + B are available). "
             "L1 source: canonical-mass-table-extended.witness.json; "
-            "L2 source: alpha-cluster-recursion.witness.json; "
+            "L2 source: tetrahedral_alpha_simplex (tetrahedral-alpha-simplex-coordination-probe.witness.json); "
             "nucleon masses: m-p-borromean-verification-50dps.witness.json."
         )
         .add_parameter("Z", Z)
@@ -617,7 +632,7 @@ def main(argv: list[str] | None = None) -> int:
     shards_written: list[tuple[int, Path]] = []
     upstreams = [
         _pb.witness_path("canonical-mass-table-extended.witness.json", HERE),
-        _pb.witness_path("alpha-cluster-recursion.witness.json", HERE / "alpha"),
+        _pb.witness_path("tetrahedral-alpha-simplex-coordination-probe.witness.json", HERE / "probes"),
         _pb.witness_path("low-isotope-binding-sweep.witness.json", HERE / "sweeps"),
         _pb.witness_path("m-p-borromean-verification-50dps.witness.json", HERE),
         HERE / "data" / "ame2020.json",

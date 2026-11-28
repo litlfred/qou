@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "butruille2005",
+  "library": {
+    "docId": "arxiv-math-0401152v2",
+    "dir": "library/arxiv-math-0401152v2",
+    "pdf": "library/arxiv-math-0401152v2/0401152v2.pdf",
+    "stage": "candidates",
+    "pages": 22,
+    "sections": 9,
+    "arxiv": "math/0401152v2"
+  },
+  "type": "article-journal",
+  "title": "Classification des variétés approximativement kähleriennes homogènes",
+  "author": [
+    {
+      "family": "Butruille",
+      "given": "Jean-Baptiste"
+    }
+  ],
+  "container-title": "Annals of Global Analysis and Geometry",
+  "volume": "27",
+  "issue": "3",
+  "page": "201-225",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10455-005-1581-x",
+  "URL": "https://arxiv.org/abs/math/0401152",
+  "note": "arXiv:math/0401152v2 (Crossref-verified DOI 10.1007/s10455-005-1581-x), ingested with fra+eng OCR and LaTeX headings at library/arxiv-math-0401152v2/ (22 pp., 9 sections, 11 candidates). Proves the Gray-Wolf conjecture in dimension 6 (Theoremes 1.1-1.2): the only simply connected 6-dimensional homogeneous strictly nearly-Kahler manifolds are S^3 x S^3, S^6 = G_2/SU(3) (§7, Prop. 7.1), CP^3, and F(1,2) = SU(3)/T^2."
+}

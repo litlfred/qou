@@ -55,7 +55,7 @@ open Filter Topology Real
 
 /-- The symmetric q-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`, the convention of the
 C1 probe's `_q_int`. -/
-noncomputable def qInt (q : ℝ) (n : ℕ) : ℝ := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+noncomputable def qIntBal (q : ℝ) (n : ℕ) : ℝ := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
 
 section Basic
 
@@ -65,7 +65,7 @@ theorem sub_inv_pos (hq : 1 < q) : 0 < q - q⁻¹ := by
   have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   linarith
 
-theorem qInt_pos (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) : 0 < qInt q n := by
+theorem qInt_pos (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) : 0 < qIntBal q n := by
   have hn0 : n ≠ 0 := by omega
   have h1 : 1 < q ^ n := one_lt_pow₀ hq hn0
   have hqi0 : 0 ≤ q⁻¹ := inv_nonneg.mpr (by linarith)
@@ -73,14 +73,14 @@ theorem qInt_pos (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) : 0 < qInt q n := by
   exact div_pos (by linarith) (sub_inv_pos hq)
 
 /-- `[n]_q · q ≤ [n+1]_q`: consecutive q-integers grow by at least a factor `q`. -/
-theorem qInt_mul_le_succ (hq : 1 < q) (n : ℕ) : qInt q n * q ≤ qInt q (n + 1) := by
+theorem qInt_mul_le_succ (hq : 1 < q) (n : ℕ) : qIntBal q n * q ≤ qIntBal q (n + 1) := by
   have hh := sub_inv_pos hq
   have hq0 : 0 < q := by linarith
   have hqi : q⁻¹ ≤ q := by
     have := inv_lt_one_of_one_lt₀ hq
     linarith
   have hpow : 0 ≤ q⁻¹ ^ n := pow_nonneg (inv_nonneg.mpr hq0.le) n
-  unfold qInt
+  unfold qIntBal
   rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hh]
   have : q⁻¹ ^ (n + 1) ≤ q * q⁻¹ ^ n := by
     rw [pow_succ']
@@ -91,22 +91,22 @@ theorem qInt_mul_le_succ (hq : 1 < q) (n : ℕ) : qInt q n * q ≤ qInt q (n + 1
 
 /-- `[n]_q = qⁿ·(1 − (q⁻ⁿ)²)/(q − q⁻¹)`. -/
 theorem qInt_eq (hq : 1 < q) (n : ℕ) :
-    qInt q n = q ^ n * (1 - (q⁻¹ ^ n) ^ 2) / (q - q⁻¹) := by
+    qIntBal q n = q ^ n * (1 - (q⁻¹ ^ n) ^ 2) / (q - q⁻¹) := by
   have hq0 : q ≠ 0 := by positivity
   have hqn : q ^ n * q⁻¹ ^ n = 1 := by
     rw [← mul_pow, mul_inv_cancel₀ hq0, one_pow]
-  unfold qInt
+  unfold qIntBal
   congr 1
   have : q ^ n * (q⁻¹ ^ n) ^ 2 = q⁻¹ ^ n := by
     rw [sq, ← mul_assoc, hqn, one_mul]
   rw [mul_sub, mul_one, this]
 
-theorem tendsto_qInt_atTop (hq : 1 < q) : Tendsto (qInt q) atTop atTop := by
+theorem tendsto_qInt_atTop (hq : 1 < q) : Tendsto (qIntBal q) atTop atTop := by
   have hh := sub_inv_pos hq
   have hq0 : 0 < q := by linarith
-  have hlow : ∀ n : ℕ, (q ^ n - 1) / (q - q⁻¹) ≤ qInt q n := by
+  have hlow : ∀ n : ℕ, (q ^ n - 1) / (q - q⁻¹) ≤ qIntBal q n := by
     intro n
-    unfold qInt
+    unfold qIntBal
     have : q⁻¹ ^ n ≤ 1 := pow_le_one₀ (inv_nonneg.mpr hq0.le)
       (inv_lt_one_of_one_lt₀ hq).le
     gcongr
@@ -118,7 +118,7 @@ theorem tendsto_qInt_atTop (hq : 1 < q) : Tendsto (qInt q) atTop atTop := by
 
 /-- `log [n]_q − n·log q → −log(q − q⁻¹)`. -/
 theorem tendsto_log_qInt_sub (hq : 1 < q) :
-    Tendsto (fun n : ℕ => Real.log (qInt q n) - n * Real.log q) atTop
+    Tendsto (fun n : ℕ => Real.log (qIntBal q n) - n * Real.log q) atTop
       (𝓝 (-Real.log (q - q⁻¹))) := by
   have hh := sub_inv_pos hq
   have hq0 : 0 < q := by linarith
@@ -281,15 +281,15 @@ variable {q : ℝ} {k : ℕ} {b : ℕ → ℝ}
 /-- The C1-type recurrence with offset `k`: `[m+k]_q · b_{m+2} = b_{m+1} + b_m`.
 C1 is `k = 2`. -/
 def IsC1Solution (q : ℝ) (k : ℕ) (b : ℕ → ℝ) : Prop :=
-  ∀ m, qInt q (m + k) * b (m + 2) = b (m + 1) + b m
+  ∀ m, qIntBal q (m + k) * b (m + 2) = b (m + 1) + b m
 
 /-- Step 1 of the proof: `r_{m+2} ≤ 1/[m+k+1]_q + q⁻¹ r_m` for `r_m = b_{m+1}/b_m`. -/
 theorem ratio_two_step_le (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
     (hrec : IsC1Solution q k b) (m : ℕ) :
-    b (m + 3) / b (m + 2) ≤ 1 / qInt q (m + k + 1) + q⁻¹ * (b (m + 1) / b m) := by
+    b (m + 3) / b (m + 2) ≤ 1 / qIntBal q (m + k + 1) + q⁻¹ * (b (m + 1) / b m) := by
   have hq0 : 0 < q := by linarith
-  set Q := qInt q (m + k) with hQ
-  set Q' := qInt q (m + k + 1) with hQ'
+  set Q := qIntBal q (m + k) with hQ
+  set Q' := qIntBal q (m + k + 1) with hQ'
   have hQp : 0 < Q := qInt_pos hq (by omega)
   have hQ'p : 0 < Q' := qInt_pos hq (by omega)
   have hQQ : Q * q ≤ Q' := qInt_mul_le_succ hq (m + k)
@@ -325,7 +325,7 @@ theorem tendsto_ratio_zero (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
     (hrec : IsC1Solution q k b) :
     Tendsto (fun m => b (m + 1) / b m) atTop (𝓝 0) := by
   have hq0 : 0 < q := by linarith
-  have hε : Tendsto (fun m : ℕ => 1 / qInt q (m + k + 1)) atTop (𝓝 0) := by
+  have hε : Tendsto (fun m : ℕ => 1 / qIntBal q (m + k + 1)) atTop (𝓝 0) := by
     have := (tendsto_qInt_atTop hq).comp (tendsto_add_atTop_nat (k + 1))
     simpa [Function.comp, add_assoc] using this.inv_tendsto_atTop
   refine tendsto_zero_of_two_step_contraction (ρ := q⁻¹)
@@ -349,7 +349,7 @@ theorem two_step_increment_tendsto (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < 
     simpa using hc.tendsto.comp (tendsto_const_nhds.add hr)
   have hQ := (tendsto_log_qInt_sub hq).comp (tendsto_add_atTop_nat k)
   have hsum : Tendsto (fun m : ℕ =>
-      ((Real.log (qInt q (m + k)) - ((m + k : ℕ) : ℝ) * Real.log q)
+      ((Real.log (qIntBal q (m + k)) - ((m + k : ℕ) : ℝ) * Real.log q)
         - Real.log (1 + b (m + 1) / b m)) / Real.log q) atTop
       (𝓝 ((-Real.log (q - q⁻¹) - 0) / Real.log q)) :=
     (hQ.sub hlog1).div_const _
@@ -358,10 +358,10 @@ theorem two_step_increment_tendsto (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < 
   rw [hlim] at hsum
   refine hsum.congr' ?_
   filter_upwards with m
-  have hQp : 0 < qInt q (m + k) := qInt_pos hq (by omega)
+  have hQp : 0 < qIntBal q (m + k) := qInt_pos hq (by omega)
   have hb0 := hb m; have hb1 := hb (m + 1); have hb2 := hb (m + 2)
   -- b_{m+2} = b_m (1 + r_m) / [m+k]_q
-  have hrel : b (m + 2) = b m * (1 + b (m + 1) / b m) / qInt q (m + k) := by
+  have hrel : b (m + 2) = b m * (1 + b (m + 1) / b m) / qIntBal q (m + k) := by
     have := hrec m
     field_simp
     linarith
@@ -450,7 +450,7 @@ theorem IsC1Solution.shift (hrec : IsC1Solution q k b) :
 `b₀` itself may be negative. -/
 theorem pos_of_nonneg_init (hq : 1 < q) (hk : 1 ≤ k) (hrec : IsC1Solution q k b)
     (h1 : 0 ≤ b 1) (h01 : 0 < b 0 + b 1) : ∀ m, 0 < b (m + 2) := by
-  have hdiv : ∀ m, b (m + 2) = (b (m + 1) + b m) / qInt q (m + k) := by
+  have hdiv : ∀ m, b (m + 2) = (b (m + 1) + b m) / qIntBal q (m + k) := by
     intro m
     have hQ := qInt_pos hq (n := m + k) (by omega)
     have := hrec m
