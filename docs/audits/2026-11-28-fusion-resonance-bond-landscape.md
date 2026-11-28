@@ -27,6 +27,7 @@
 | unconfined cost | `h = −(bonds) + μ` off the confined set, `μ ≥ 0` formal, `μ = ∞` impassable | collision-barrier report, `h_μ = crossings + μ·viol` |
 | isospin | none: p and n are the same vertex | confinement (reading 3) is p/n symmetric, thread "Tie confinement to γγ production", PR #10153 |
 | Coulomb | only in the Gamow layer (§4) | derived Form-B α (`nucleon_split_two_scale_probe` cubic) |
+| elastic channel | always open, never crosses a gap (`allowed_self`) | χ_λ is a class function (trace cyclicity, Mathlib `Matrix.trace_mul_comm`, per Wedderburn block); crystal case `QOU.Observations.CrystalPhotonCollision.hidden_collision_invariant`, PR #10144 |
 
 The height here is the **bond count**, not the crossing count of the collision-barrier probe.
 That is deliberate: a crossing count rises when a bond is added (each bond is a word of four
