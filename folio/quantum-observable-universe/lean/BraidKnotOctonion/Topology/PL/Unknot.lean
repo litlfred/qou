@@ -154,22 +154,21 @@ theorem PolygonalLink.deltaEquiv_single_rotateBy (P : Polygon E) (hP : P.IsSimpl
 /-- **Deleting a chain of collinear vertices.** If the vertices `f 0, …, f (k - 1)` appended to
 the list `l` each lie on the segment from the previous vertex to the first vertex `l[0]`, they
 can be removed one by one. -/
-theorem PolygonalLink.deltaEquiv_single_dropChain (l : List E) (hl : 3 ≤ l.length) (f : ℕ → E)
-    (hf : ∀ j, f j ∈ segment ℝ (if j = 0 then l[l.length - 1]'(by omega) else f (j - 1))
-      (l[0]'(by omega))) :
-    ∀ (k : ℕ) (hs : (Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j)
+theorem PolygonalLink.deltaEquiv_single_dropChain (l : List E) (hl : 3 ≤ l.length) (f : ℕ → E) :
+    ∀ (k : ℕ), (∀ j < k, f j ∈ segment ℝ (if j = 0 then l[l.length - 1]'(by omega) else f (j - 1))
+      (l[0]'(by omega))) → ∀ (hs : (Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j)
       (by simp; omega)).IsSimple), ∃ h : (Polygon.ofList l hl).IsSimple,
         DeltaEquiv (PolygonalLink.single _ hs) (PolygonalLink.single _ h) := by
   intro k
   induction k with
   | zero =>
-    intro hs
+    intro _ hs
     have e : l ++ List.ofFn (fun j : Fin 0 => f j) = l := by simp
     refine ⟨(Polygon.ofList_congr _ e) ▸ hs, ?_⟩
     rw [PolygonalLink.single_congr (Polygon.ofList_congr _ e) hs]
     exact Relation.EqvGen.refl _
   | succ k ih =>
-    intro hs
+    intro hf hs
     have hlen : 3 ≤ (l ++ List.ofFn fun j : Fin k => f j).length := by simp; omega
     set M := Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j) hlen
     have e : M.subdivideLast (f k) = Polygon.ofList (l ++ List.ofFn fun j : Fin (k + 1) => f j)
@@ -192,9 +191,9 @@ theorem PolygonalLink.deltaEquiv_single_dropChain (l : List E) (hl : 3 ≤ l.len
         · rw [List.getElem_append_right (by simp; omega)]
           simp only [List.getElem_ofFn, List.length_append, List.length_ofFn]
           congr 1; omega
-      rw [h1, h2]; exact hf k
+      rw [h1, h2]; exact hf k (by omega)
     obtain ⟨hM, hd⟩ := PolygonalLink.deltaEquiv_single_dropCollinear M (f k) hQ hc
-    obtain ⟨h, hd'⟩ := ih hM
+    obtain ⟨h, hd'⟩ := ih (fun j hj => hf j (by omega)) hM
     refine ⟨h, ?_⟩
     rw [← PolygonalLink.single_congr e hQ hs]
     exact Relation.EqvGen.trans _ _ _ hd hd'
