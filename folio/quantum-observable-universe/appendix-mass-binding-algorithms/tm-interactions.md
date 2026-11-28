@@ -36,13 +36,9 @@ Appending one generator $\sigma_i$ to the chain, $M_i^{(n+1)} = T_{pp}\,M_i^{(n)
 
 ## 4. Pair creation ($\gamma\gamma \to e^- e^+$)
 
-Pair creation is a chirality-changing crossing replacement of the same form as $\beta^+$. Its transfer-matrix difference is:
+Pair creation is not a crossing replacement. Two photons fuse by the product $\gamma(\varphi)\,\gamma(\psi)$ in $H_3(q)$ ([Breit--Wheeler process](#def:breit-wheeler-pair-production)). The operator is $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$. The coefficient of the electron word $e^- = \sigma_0\sigma_1\sigma_0$ in the product is $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$, so pair creation needs the vertex term of at least one photon.
 
-$$
-  \Delta_{\mathrm{pair}}(q) = T_{e^- e^+}(q) - T_{\gamma\gamma}(q) = T_{\mathrm{mix}}(q) - T_{pp}(q) = -\Delta_\beta(q)
-$$
-
-It consumes a two-photon crossing and produces a particle–antiparticle crossing. A single photon cannot pair-produce in vacuum. The matrix change equals $\beta^+$ decay.
+The initial state carries no crossing matrix (§3), so a difference $T_{e^-e^+} - T_{\gamma\gamma}$ is not defined. The identity $T_{\mathrm{mix}} - T_{pp} = -\Delta_\beta$ still holds between crossing matrices. It compares the $e^-e^+$ crossing with a same-chirality crossing, and it is not the pair-creation operator.
 
 ## 5. Double beta decay ($2\beta$)
 

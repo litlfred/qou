@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:lie-transfer-integrated",
+  interprets: "prop:drinfeld-kohno-enveloping-algebra",
   title: "Lie algebras, differential operators and difference equations in one filtered picture",
   uses: ["prop:transfer-matrix-difference-equation", "prop:kz-flat-every-n", "prop:drinfeld-kohno-enveloping-algebra", "prop:photon-vertex-cube-commutator", "prop:photon-vertex-lie-invisible", "prop:photon-vertex-sl2", "prop:photon-augmentation-jet", "prop:baxterised-hecke-ybe", "prop:quantum-torus-q-difference-kernel", "prop:skew-poisson-integration", "rem:enveloping-algebra"],
   cites: ["kohno1987", "drinfeld1991", "blanes-casas-oteo-ros2009"],

@@ -27,6 +27,7 @@
     "papers/quantum-observable-universe/blocks/prop-skew-poisson-integration",
     "papers/quantum-observable-universe/blocks/rem-enveloping-algebra"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-enveloping-algebra",
   "cites": [
     "references/kohno1987",
     "references/drinfeld1991",

@@ -88,8 +88,8 @@ Each quark is an unknot strand of $\mathcal{B}_3$ ([up quark](#def:up-quark)); t
 
 | Interaction | $K_1$ | $K_2$ | Physical |
 |-------------|-------|-------|----------|
-| $e$-$\mathfrak{p}$ | $T_{2,3}$ | $\mathcal{B}_3$ | Electron-nucleus Coulomb |
-| $e$-$e$ | $T_{2,3}$ | $T_{2,3}$ | Electron-electron repulsion |
+| $e$-$\mathfrak{p}$ | $\sigma_0\sigma_1\sigma_0$ (Hopf closure) | $\mathcal{B}_3$ | Electron-nucleus Coulomb |
+| $e$-$e$ | $\sigma_0\sigma_1\sigma_0$ | $\sigma_0\sigma_1\sigma_0$ | Electron-electron repulsion |
 The photon is not a knot, so it has no row in this table: it is an element of $H_3(q)$, treated in the next subsection.
 
 ### The photon acts by left multiplication on $H_3(q)$
@@ -135,7 +135,7 @@ This is a 2$\times$2 matrix with polynomial entries in $q$.
 | $\beta^-$ decay | $\Delta_\beta = T_{\mathrm{mix}} - T_{nn}$ | $\mathfrak{d} \to \mathfrak{u}$ crossing change |
 | $\beta^+$ decay | $-\Delta_\beta = T_{\mathrm{mix}} - T_{pp}$ | $\mathfrak{u} \to \mathfrak{d}$ crossing change |
 | Photon absorption | $L_\gamma$, left multiplication on $H_3(q)$ | photon word appended |
-| Pair creation | $\Delta_{\mathrm{pair}} = T_{ee} - T_{\gamma\gamma}$ | $\gamma \to e^+ e^-$ |
+| Pair creation | $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$ | $\gamma\gamma \to e^- e^+$ ([Breit--Wheeler](#def:breit-wheeler-pair-production)) |
 
 For beta decay, $\Delta_\beta$ is **universal**
 ([beta decay matrix](#prop:beta-decay-transfer-matrix)):
