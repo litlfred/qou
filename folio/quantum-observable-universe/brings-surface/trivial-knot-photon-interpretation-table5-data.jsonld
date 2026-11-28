@@ -13,7 +13,7 @@
   ],
   "label": "tbl:trivial-knot-photon-interpretation-table5-data",
   "kind": "table",
-  "title": "Table 5 from rem:trivial-knot-photon-interpretation",
+  "title": "Channel decomposition and normal-form coefficients of the two-photon product",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-trivial-knot-photon-interpretation"
   ],
