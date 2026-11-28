@@ -273,7 +273,12 @@
         "Aiston, A. K.",
         "Morton, H. R."
       ],
-      "dcterms:issued": "1997",
+      "dcterms:issued": "1998",
+      "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+      "bibo:volume": "7",
+      "bibo:issue": "4",
+      "bibo:pages": "463-487",
+      "bibo:doi": "10.1142/S0218216598000243",
       "dcterms:identifier": "https://arxiv.org/abs/q-alg/9702017"
     },
     {
@@ -633,6 +638,23 @@
       "bibo:pages": "69-95",
       "bibo:doi": "10.1016/j.adt.2011.12.006",
       "dcterms:identifier": "https://doi.org/10.1016/j.adt.2011.12.006"
+    },
+    {
+      "@id": "references/apery1979",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Irrationalité de $\\zeta(2)$ et $\\zeta(3)$",
+      "dcterms:creator": [
+        "Apéry, Roger"
+      ],
+      "dcterms:issued": "1979",
+      "dcterms:publisher": "Société Mathématique de France",
+      "dcterms:isPartOf": "Astérisque",
+      "bibo:volume": "61",
+      "bibo:pages": "11-13",
+      "dcterms:identifier": "http://www.numdam.org/item/AST_1979__61__11_0/"
     },
     {
       "@id": "references/arcus2011",
@@ -1910,6 +1932,24 @@
       ],
       "dcterms:issued": "2019",
       "dcterms:identifier": "https://arxiv.org/abs/1905.02045"
+    },
+    {
+      "@id": "references/beukers1979",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Note on the Irrationality of $\\zeta(2)$ and $\\zeta(3)$",
+      "dcterms:creator": [
+        "Beukers, Frits"
+      ],
+      "dcterms:issued": "1979",
+      "dcterms:isPartOf": "Bulletin of the London Mathematical Society",
+      "bibo:volume": "11",
+      "bibo:issue": "3",
+      "bibo:pages": "268-272",
+      "bibo:doi": "10.1112/blms/11.3.268",
+      "dcterms:identifier": "https://doi.org/10.1112/blms/11.3.268"
     },
     {
       "@id": "references/bezdek-reid2013",
@@ -3672,6 +3712,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/0706.3688"
     },
     {
+      "@id": "references/chamseddine-connes-2012-resilience",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Resilience of the Spectral Standard Model",
+      "dcterms:creator": [
+        "Chamseddine, Ali H.",
+        "Connes, Alain"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2012",
+      "bibo:issue": "9",
+      "bibo:pages": "104",
+      "bibo:doi": "10.1007/JHEP09(2012)104",
+      "dcterms:identifier": "https://arxiv.org/abs/1208.1030"
+    },
+    {
       "@id": "references/chanda2023",
       "@type": [
         "fabio:Work",
@@ -4131,6 +4190,24 @@
       "dcterms:identifier": "https://doi.org/10.1017/S0143385700004934"
     },
     {
+      "@id": "references/connes-lott1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Particle models and noncommutative geometry",
+      "dcterms:creator": [
+        "Connes, Alain",
+        "Lott, John"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Nuclear Physics B - Proceedings Supplements",
+      "bibo:volume": "18B",
+      "bibo:pages": "29-47",
+      "bibo:doi": "10.1016/0920-5632(91)90120-4",
+      "dcterms:identifier": "https://doi.org/10.1016/0920-5632(91)90120-4"
+    },
+    {
       "@id": "references/connes1994",
       "@type": [
         "fabio:Work",
@@ -4454,6 +4531,25 @@
       "bibo:pages": "057",
       "bibo:doi": "10.3842/SIGMA.2010.057",
       "dcterms:identifier": "https://arxiv.org/abs/0906.1267"
+    },
+    {
+      "@id": "references/dabrowski-sitarz2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dirac operator on the standard Podleś quantum sphere",
+      "dcterms:creator": [
+        "Dąbrowski, Ludwik",
+        "Sitarz, Andrzej"
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Banach Center Publications",
+      "bibo:volume": "61",
+      "bibo:issue": "1",
+      "bibo:pages": "49-58",
+      "bibo:doi": "10.4064/bc61-0-4",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0209048"
     },
     {
       "@id": "references/dabrowski-landi-sitarz-vansuijlekom-varilly2005",
@@ -5105,6 +5201,25 @@
       "bibo:doi": "10.1112/plms/s3-52.1.20"
     },
     {
+      "@id": "references/dipper-james1987",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Blocks and Idempotents of Hecke Algebras of General Linear Groups",
+      "dcterms:creator": [
+        "Dipper, Richard",
+        "James, Gordon"
+      ],
+      "dcterms:issued": "1987",
+      "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
+      "bibo:volume": "s3-54",
+      "bibo:issue": "1",
+      "bibo:pages": "57-82",
+      "bibo:doi": "10.1112/plms/s3-54.1.57",
+      "dcterms:identifier": "https://doi.org/10.1112/plms/s3-54.1.57"
+    },
+    {
       "@id": "references/dixon1994",
       "@type": [
         "fabio:Work",
@@ -5435,6 +5550,46 @@
       "dcterms:identifier": "https://arxiv.org/abs/2208.14188"
     },
     {
+      "@id": "references/dubois-violette-kerner-madore1990b",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Noncommutative differential geometry and new models of gauge theory",
+      "dcterms:creator": [
+        "Dubois-Violette, Michel",
+        "Kerner, Richard",
+        "Madore, John"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Journal of Mathematical Physics",
+      "bibo:volume": "31",
+      "bibo:issue": "2",
+      "bibo:pages": "323-330",
+      "bibo:doi": "10.1063/1.528917",
+      "dcterms:identifier": "https://doi.org/10.1063/1.528917"
+    },
+    {
+      "@id": "references/dubois-violette-kerner-madore1990a",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Noncommutative differential geometry of matrix algebras",
+      "dcterms:creator": [
+        "Dubois-Violette, Michel",
+        "Kerner, Richard",
+        "Madore, John"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Journal of Mathematical Physics",
+      "bibo:volume": "31",
+      "bibo:issue": "2",
+      "bibo:pages": "316-322",
+      "bibo:doi": "10.1063/1.528916",
+      "dcterms:identifier": "https://doi.org/10.1063/1.528916"
+    },
+    {
       "@id": "references/dubois-violette2016",
       "@type": [
         "fabio:Work",
@@ -5587,6 +5742,25 @@
       "bibo:volume": "40",
       "bibo:pages": "309-315",
       "dcterms:identifier": "https://arxiv.org/abs/math/9901120"
+    },
+    {
+      "@id": "references/dupont-sah1982",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Scissors congruences, II",
+      "dcterms:creator": [
+        "Dupont, Johan L.",
+        "Sah, Chih-Han"
+      ],
+      "dcterms:issued": "1982",
+      "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
+      "bibo:volume": "25",
+      "bibo:issue": "2",
+      "bibo:pages": "159-195",
+      "bibo:doi": "10.1016/0022-4049(82)90035-4",
+      "dcterms:identifier": "https://doi.org/10.1016/0022-4049(82)90035-4"
     },
     {
       "@id": "references/dupuis-girelli2013",
@@ -5947,6 +6121,25 @@
         "Evans, N.W.",
         "Berger, M.A."
       ]
+    },
+    {
+      "@id": "references/faddeev-reshetikhin-takhtajan1988",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Quantization of Lie Groups and Lie Algebras",
+      "dcterms:creator": [
+        "Faddeev, L. D.",
+        "Reshetikhin, N. Yu.",
+        "Takhtajan, L. A."
+      ],
+      "dcterms:issued": "1988",
+      "dcterms:publisher": "Academic Press",
+      "dcterms:isPartOf": "Algebraic Analysis",
+      "bibo:pages": "129-139",
+      "bibo:doi": "10.1016/B978-0-12-400465-8.50019-5",
+      "dcterms:identifier": "https://doi.org/10.1016/B978-0-12-400465-8.50019-5"
     },
     {
       "@id": "references/faddeev1995",
@@ -8074,6 +8267,26 @@
       "dcterms:identifier": "https://arxiv.org/abs/2405.12762"
     },
     {
+      "@id": "references/gould-zhang-bracken1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Generalized Gelfand invariants and characteristic identities for quantum groups",
+      "dcterms:creator": [
+        "Gould, M. D.",
+        "Zhang, R. B.",
+        "Bracken, A. J."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Journal of Mathematical Physics",
+      "bibo:volume": "32",
+      "bibo:issue": "9",
+      "bibo:pages": "2298-2303",
+      "bibo:doi": "10.1063/1.529152",
+      "dcterms:identifier": "https://doi.org/10.1063/1.529152"
+    },
+    {
       "@id": "references/gouveia-parrilo-thomas2010",
       "@type": [
         "fabio:Work",
@@ -8682,6 +8895,25 @@
       ],
       "dcterms:issued": "2009",
       "dcterms:identifier": "https://arxiv.org/abs/math/0408078"
+    },
+    {
+      "@id": "references/hajac-majid1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Projective module description of the $q$-monopole",
+      "dcterms:creator": [
+        "Hajac, Piotr M.",
+        "Majid, Shahn"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "206",
+      "bibo:issue": "2",
+      "bibo:pages": "247-264",
+      "bibo:doi": "10.1007/s002200050704",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9803003"
     },
     {
       "@id": "references/hakimoglu-brown2025",
@@ -10661,6 +10893,24 @@
       ]
     },
     {
+      "@id": "references/kirillov-reshetikhin1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Representations of the algebra U_q(sl(2)), q-orthogonal polynomials and invariants of links",
+      "dcterms:creator": [
+        "Kirillov, A. N.",
+        "Reshetikhin, N. Yu."
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:publisher": "World Scientific",
+      "dcterms:isPartOf": "New Developments in the Theory of Knots",
+      "bibo:pages": "202-256",
+      "bibo:doi": "10.1142/9789812798329_0012",
+      "dcterms:identifier": "https://doi.org/10.1142/9789812798329_0012"
+    },
+    {
       "@id": "references/kirillov1995",
       "@type": [
         "fabio:Work",
@@ -10785,6 +11035,23 @@
       "dcterms:creator": [
         "Klein, Nico"
       ]
+    },
+    {
+      "@id": "references/klimyk-schmudgen1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Quantum Groups and Their Representations",
+      "dcterms:creator": [
+        "Klimyk, Anatoli",
+        "Schmüdgen, Konrad"
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-3-642-60896-4",
+      "bibo:isbn": "978-3-540-63452-2",
+      "dcterms:identifier": "https://doi.org/10.1007/978-3-642-60896-4"
     },
     {
       "@id": "references/kobayashi1963",
@@ -10945,6 +11212,24 @@
         "Kontsevich, Maxim"
       ],
       "dcterms:issued": "1995-12-07"
+    },
+    {
+      "@id": "references/kontsevich-zagier2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Periods",
+      "dcterms:creator": [
+        "Kontsevich, Maxim",
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:publisher": "Springer",
+      "dcterms:isPartOf": "Mathematics Unlimited — 2001 and Beyond",
+      "bibo:pages": "771-808",
+      "bibo:doi": "10.1007/978-3-642-56478-9_39",
+      "dcterms:identifier": "https://doi.org/10.1007/978-3-642-56478-9_39"
     },
     {
       "@id": "references/kontsevich-2003",
@@ -13451,7 +13736,12 @@
         "Morton, Hugh R.",
         "Lukac, Sascha G."
       ],
-      "dcterms:issued": "2001",
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Journal of Knot Theory and Its Ramifications",
+      "bibo:volume": "12",
+      "bibo:issue": "3",
+      "bibo:pages": "395-416",
+      "bibo:doi": "10.1142/S0218216503002536",
       "dcterms:identifier": "https://arxiv.org/abs/math/0108011"
     },
     {
@@ -13792,6 +14082,41 @@
       "bibo:doi": "10.1016/0021-8693(92)90139-D"
     },
     {
+      "@id": "references/murphy1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Representations of Hecke Algebras of Type An",
+      "dcterms:creator": [
+        "Murphy, G. E."
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "173",
+      "bibo:issue": "1",
+      "bibo:pages": "97-121",
+      "bibo:doi": "10.1006/jabr.1995.1079",
+      "dcterms:identifier": "https://doi.org/10.1006/jabr.1995.1079"
+    },
+    {
+      "@id": "references/nahm2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Conformal Field Theory and Torsion Elements of the Bloch Group",
+      "dcterms:creator": [
+        "Nahm, Werner"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:publisher": "Springer",
+      "dcterms:isPartOf": "Frontiers in Number Theory, Physics, and Geometry II",
+      "bibo:pages": "67-132",
+      "bibo:doi": "10.1007/978-3-540-30308-4_2",
+      "dcterms:identifier": "https://doi.org/10.1007/978-3-540-30308-4_2"
+    },
+    {
       "@id": "references/nakayama1939",
       "@type": [
         "fabio:Work",
@@ -13915,6 +14240,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/0707.1889"
     },
     {
+      "@id": "references/nazarov-tarasov1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Yangians and Gelfand–Zetlin Bases",
+      "dcterms:creator": [
+        "Nazarov, Maxim",
+        "Tarasov, Vitaly"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Publications of the Research Institute for Mathematical Sciences",
+      "bibo:volume": "30",
+      "bibo:issue": "3",
+      "bibo:pages": "459-478",
+      "bibo:doi": "10.2977/prims/1195165907",
+      "dcterms:identifier": "https://doi.org/10.2977/prims/1195165907"
+    },
+    {
       "@id": "references/necas-ruzicka-sverak1996",
       "@type": [
         "fabio:Work",
@@ -13980,6 +14324,24 @@
       "bibo:pages": "223-262",
       "bibo:doi": "10.1007/BF02099427",
       "dcterms:identifier": "https://doi.org/10.1007/BF02099427"
+    },
+    {
+      "@id": "references/nesterenko1996",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Modular functions and transcendence questions",
+      "dcterms:creator": [
+        "Nesterenko, Yuri V."
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:isPartOf": "Sbornik: Mathematics",
+      "bibo:volume": "187",
+      "bibo:issue": "9",
+      "bibo:pages": "1319-1348",
+      "bibo:doi": "10.1070/SM1996v187n09ABEH000158",
+      "dcterms:identifier": "https://doi.org/10.1070/SM1996v187n09ABEH000158"
     },
     {
       "@id": "references/neumann-reid",
@@ -15524,6 +15886,24 @@
       "bibo:doi": "10.1016/S0196-8858(03)00093-9"
     },
     {
+      "@id": "references/rivoal2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "La fonction zêta de Riemann prend une infinité de valeurs irrationnelles aux entiers impairs",
+      "dcterms:creator": [
+        "Rivoal, Tanguy"
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "Comptes Rendus de l'Académie des Sciences - Series I - Mathematics",
+      "bibo:volume": "331",
+      "bibo:issue": "4",
+      "bibo:pages": "267-270",
+      "bibo:doi": "10.1016/S0764-4442(00)01624-4",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0008051"
+    },
+    {
       "@id": "references/rizo-schaeffer-fry-vallejo2020",
       "@type": [
         "fabio:Work",
@@ -16434,6 +16814,24 @@
       "bibo:issue": "10",
       "bibo:pages": "106023",
       "bibo:doi": "10.1103/PhysRevD.108.106023"
+    },
+    {
+      "@id": "references/sirlin1980",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Radiative corrections in the $\\mathrm{SU}(2)_L \\times \\mathrm{U}(1)$ theory: A simple renormalization framework",
+      "dcterms:creator": [
+        "Sirlin, Alberto"
+      ],
+      "dcterms:issued": "1980",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "22",
+      "bibo:issue": "4",
+      "bibo:pages": "971-981",
+      "bibo:doi": "10.1103/PhysRevD.22.971",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.22.971"
     },
     {
       "@id": "references/smith2010",
@@ -17510,7 +17908,12 @@
         "Viro, O. Y."
       ],
       "dcterms:issued": "1992",
-      "dcterms:isPartOf": "Topology"
+      "dcterms:isPartOf": "Topology",
+      "bibo:volume": "31",
+      "bibo:issue": "4",
+      "bibo:pages": "865-902",
+      "bibo:doi": "10.1016/0040-9383(92)90015-A",
+      "dcterms:identifier": "https://doi.org/10.1016/0040-9383(92)90015-A"
     },
     {
       "@id": "references/turaev-virelizier2010",
@@ -18808,17 +19211,6 @@
       ]
     },
     {
-      "@id": "references/zagier-dilogarithm",
-      "@type": [
-        "fabio:Work",
-        "bibo:Chapter"
-      ],
-      "dcterms:title": "The dilogarithm function",
-      "dcterms:creator": [
-        "Zagier, Don"
-      ]
-    },
-    {
       "@id": "references/zagier1986",
       "@type": [
         "fabio:Work",
@@ -18855,6 +19247,23 @@
       "bibo:volume": "89",
       "bibo:pages": "391-430",
       "bibo:doi": "10.1007/978-1-4612-0457-2_19"
+    },
+    {
+      "@id": "references/zagier-dilogarithm",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "The dilogarithm function",
+      "dcterms:creator": [
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:publisher": "Springer",
+      "dcterms:isPartOf": "Frontiers in Number Theory, Physics, and Geometry II",
+      "bibo:pages": "3-65",
+      "bibo:doi": "10.1007/978-3-540-30308-4_1",
+      "dcterms:identifier": "https://doi.org/10.1007/978-3-540-30308-4_1"
     },
     {
       "@id": "references/zagier2010",

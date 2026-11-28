@@ -13,7 +13,7 @@
   ],
   "label": "prf:knot-volumes-verification",
   "kind": "proof",
-  "title": "Knot volume verification (SnapPy)",
+  "title": "Knot volume check (SnapPy; a numerical check, not a proof)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
     "papers/quantum-observable-universe/blocks/sec-hyperbolic-volumes-prose"

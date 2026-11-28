@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/90884432225e17a4191dfa3df9f8bb80d88fb652",
-  "sourceCommitSha": "90884432225e17a4191dfa3df9f8bb80d88fb652",
-  "sourceTree": "4718b8fca10bfb505247befdaedbc0fc0daa9213",
-  "sourceCommitAt": "2026-11-28T15:04:48+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/fe2859ce1c333a99609b66312d59f8dade9953e4",
+  "sourceCommitSha": "fe2859ce1c333a99609b66312d59f8dade9953e4",
+  "sourceTree": "ef9aad4c3bc77d7193e554b925397c8285151126",
+  "sourceCommitAt": "2026-11-28T15:20:34+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -380,7 +380,7 @@
     "Lane": 9,
     "ProcessNode": 47,
     "GraphTypology": 18,
-    "QaAttestation": 1008,
+    "QaAttestation": 1025,
     "Subgraph": 20,
     "Tool": 267
   },
@@ -3157,6 +3157,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/aiston-morton-1997",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference aiston-morton-1997",
+      "description": "The bib-verification judgements recorded for reference aiston-morton-1997, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/aiston-morton-1997.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/alvarez-gaume-moore-vafa1986",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference alvarez-gaume-moore-vafa1986",
@@ -3208,6 +3217,15 @@
       "description": "The bib-verification judgements recorded for reference andre-baldassarri2002, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/andre-baldassarri2002.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/apery1979",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference apery1979",
+      "description": "The bib-verification judgements recorded for reference apery1979, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/apery1979.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -3577,6 +3595,15 @@
       "description": "The bib-verification judgements recorded for reference besser2000, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/besser2000.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/beukers1979",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference beukers1979",
+      "description": "The bib-verification judgements recorded for reference beukers1979, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/beukers1979.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -4219,6 +4246,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/dipper-james1987",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference dipper-james1987",
+      "description": "The bib-verification judgements recorded for reference dipper-james1987, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/dipper-james1987.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/divizio-ramis-sauloy-zhang",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference divizio-ramis-sauloy-zhang",
@@ -4336,6 +4372,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/dupont-sah1982",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference dupont-sah1982",
+      "description": "The bib-verification judgements recorded for reference dupont-sah1982, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/dupont-sah1982.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/dupuis-girelli2013",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference dupuis-girelli2013",
@@ -4396,6 +4441,15 @@
       "description": "The bib-verification judgements recorded for reference faddeev-kashaev-volkov2000, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/faddeev-kashaev-volkov2000.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/faddeev-reshetikhin-takhtajan1988",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference faddeev-reshetikhin-takhtajan1988",
+      "description": "The bib-verification judgements recorded for reference faddeev-reshetikhin-takhtajan1988, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/faddeev-reshetikhin-takhtajan1988.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -4984,6 +5038,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/gould-zhang-bracken1991",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference gould-zhang-bracken1991",
+      "description": "The bib-verification judgements recorded for reference gould-zhang-bracken1991, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/gould-zhang-bracken1991.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/grassi-gu-marino2019qsw",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference grassi-gu-marino2019qsw",
@@ -5443,6 +5506,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/kirillov-reshetikhin1989",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference kirillov-reshetikhin1989",
+      "description": "The bib-verification judgements recorded for reference kirillov-reshetikhin1989, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/kirillov-reshetikhin1989.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/kirillov1995",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference kirillov1995",
@@ -5539,6 +5611,15 @@
       "description": "The bib-verification judgements recorded for reference kontsevich-soibelman-2008, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/kontsevich-soibelman-2008.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/kontsevich-zagier2001",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference kontsevich-zagier2001",
+      "description": "The bib-verification judgements recorded for reference kontsevich-zagier2001, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/kontsevich-zagier2001.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -6028,6 +6109,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/morton-lukac-2001",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference morton-lukac-2001",
+      "description": "The bib-verification judgements recorded for reference morton-lukac-2001, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/morton-lukac-2001.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/morton1986",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference morton1986",
@@ -6154,6 +6244,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/murphy1995",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference murphy1995",
+      "description": "The bib-verification judgements recorded for reference murphy1995, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/murphy1995.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/nahm2007",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference nahm2007",
+      "description": "The bib-verification judgements recorded for reference nahm2007, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/nahm2007.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/navon2021",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference navon2021",
@@ -6172,12 +6280,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/nazarov-tarasov1994",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference nazarov-tarasov1994",
+      "description": "The bib-verification judgements recorded for reference nazarov-tarasov1994, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/nazarov-tarasov1994.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/nekrasov2002",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference nekrasov2002",
       "description": "The bib-verification judgements recorded for reference nekrasov2002, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/nekrasov2002.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/nesterenko1996",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference nesterenko1996",
+      "description": "The bib-verification judgements recorded for reference nesterenko1996, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/nesterenko1996.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -6421,6 +6547,15 @@
       "description": "The bib-verification judgements recorded for reference rivin2003, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/rivin2003.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/rivoal2000",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference rivoal2000",
+      "description": "The bib-verification judgements recorded for reference rivoal2000, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/rivoal2000.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -6721,6 +6856,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/turaev-viro1992",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference turaev-viro1992",
+      "description": "The bib-verification judgements recorded for reference turaev-viro1992, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/turaev-viro1992.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/turaev2010",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "bib-verification attestation: reference turaev2010",
@@ -6844,6 +6988,15 @@
       "description": "The bib-verification judgements recorded for reference weil1948, each pinned to the hash it attested.",
       "sourceKind": "bib-verification",
       "sourcePath": "test/attestations/bib-verification/reference/weil1948.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/bib-verification/reference/wenzl1988",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "bib-verification attestation: reference wenzl1988",
+      "description": "The bib-verification judgements recorded for reference wenzl1988, each pinned to the hash it attested.",
+      "sourceKind": "bib-verification",
+      "sourcePath": "test/attestations/bib-verification/reference/wenzl1988.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -12187,7 +12340,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 22569,
+      "fileCount": 22596,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -12219,7 +12372,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 1188,
+      "fileCount": 1209,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -12237,7 +12390,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 11268,
+      "fileCount": 11276,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -12253,7 +12406,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code"
       ],
       "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
-      "fileCount": 281,
+      "fileCount": 283,
       "inSubgraph": "https://litlfred.github.io/qou/directory/crates"
     },
     {
@@ -12320,7 +12473,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 1008,
+      "fileCount": 1025,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -12475,7 +12628,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Fred2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 4458,
+      "fileCount": 4464,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

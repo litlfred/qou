@@ -403,12 +403,17 @@
     "issued": {
       "date-parts": [
         [
-          1997
+          1998
         ]
       ]
     },
+    "container-title": "Journal of Knot Theory and Its Ramifications",
+    "volume": "7",
+    "issue": "4",
+    "page": "463-487",
+    "DOI": "10.1142/S0218216598000243",
     "URL": "https://arxiv.org/abs/q-alg/9702017",
-    "note": "Both the 1997 Version 1.5 preprint (dated January 10, 1997, held at library/hecidem/ from upload hecidem.pdf) and the 2019 Version 1.6 arXiv revision (arXiv:q-alg/9702017v2, 7 Feb 2019, held at library/arxiv-q-alg-9702017v2/ from upload 9702017v2.pdf) are ingested 2026-11-18 from the owner uploads (commit 521b87dca7, epic qou-s4ws). Journal reference not on page 1 and not added. Metadata read from page 1 of the PDFs; nothing added from memory. HUMAN-REVIEW: unreviewed."
+    "note": "Both the 1997 Version 1.5 preprint (dated January 10, 1997, held at library/hecidem/ from upload hecidem.pdf) and the 2019 Version 1.6 arXiv revision (arXiv:q-alg/9702017v2, 7 Feb 2019, held at library/arxiv-q-alg-9702017v2/ from upload 9702017v2.pdf) are ingested 2026-11-18 from the owner uploads (commit 521b87dca7, epic qou-s4ws). Published journal metadata verified via Crossref REST API (2026-11-28): J. Knot Theory Ramifications 7(4), 463-487 (1998), DOI 10.1142/S0218216598000243."
   },
   {
     "id": "aitken1956",
@@ -982,6 +987,30 @@
     "DOI": "10.1016/j.adt.2011.12.006",
     "URL": "https://doi.org/10.1016/j.adt.2011.12.006",
     "note": "Measured rms charge radii, used ONLY as a labelled comparison input by computations/probes/coulomb_measured_radius_comparison_probe.py (bean qou-usft): 3He 1.9661(30) fm, 4He 1.6755(28) fm. Never a model input."
+  },
+  {
+    "id": "apery1979",
+    "type": "article-journal",
+    "title": "Irrationalité de $\\zeta(2)$ et $\\zeta(3)$",
+    "author": [
+      {
+        "family": "Apéry",
+        "given": "Roger"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "container-title": "Astérisque",
+    "publisher": "Société Mathématique de France",
+    "volume": "61",
+    "page": "11-13",
+    "URL": "http://www.numdam.org/item/AST_1979__61__11_0/",
+    "note": "Astérisque 61 (1979), Journées Arithmétiques de Luminy (1978), Soc. Math. France, 11-13 (NUMDAM AST_1979__61__11_0; pre-DOI volume). Establishes irrationality of zeta(3) and re-proves irrationality of zeta(2) via three-term Holonomic recurrences beating lcm(1..n)^3 and lcm(1..n)^2 denominator growth."
   },
   {
     "id": "arcus2011",
@@ -2970,6 +2999,31 @@
     },
     "URL": "https://arxiv.org/abs/1905.02045",
     "note": "arXiv:1905.02045 [math.NT]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-1905.02045v3/. Rated core in the 2026-11-22 relevance triage of uncited library papers. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
+  },
+  {
+    "id": "beukers1979",
+    "type": "article-journal",
+    "title": "A Note on the Irrationality of $\\zeta(2)$ and $\\zeta(3)$",
+    "author": [
+      {
+        "family": "Beukers",
+        "given": "Frits"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "container-title": "Bulletin of the London Mathematical Society",
+    "volume": "11",
+    "issue": "3",
+    "page": "268-272",
+    "DOI": "10.1112/blms/11.3.268",
+    "URL": "https://doi.org/10.1112/blms/11.3.268",
+    "note": "Bull. London Math. Soc. 11(3) (1979), 268-272. Verified via Crossref REST API (DOI 10.1112/blms/11.3.268) (2026-11-28). Re-proves Apéry's irrationality of zeta(2) and zeta(3) via Legendre-polynomial multiple integrals on [0,1]^2 and [0,1]^3, exhibiting the exact lcm(1..n)^s denominator-growth threshold."
   },
   {
     "id": "bezdek-reid2013",
@@ -5786,6 +5840,34 @@
     "note": "arXiv:0706.3688. Ingested 2026-11-15 as library/arxiv-0706.3688v1/ (session for epic qou-s4ws). Title/authors/journal ref from the arXiv API record. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "chamseddine-connes-2012-resilience",
+    "type": "article-journal",
+    "title": "Resilience of the Spectral Standard Model",
+    "author": [
+      {
+        "family": "Chamseddine",
+        "given": "Ali H."
+      },
+      {
+        "family": "Connes",
+        "given": "Alain"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2012",
+    "issue": "9",
+    "page": "104",
+    "DOI": "10.1007/JHEP09(2012)104",
+    "URL": "https://arxiv.org/abs/1208.1030"
+  },
+  {
     "id": "chanda2023",
     "type": "article",
     "title": "Floer cohomology and higher mutations",
@@ -6518,6 +6600,33 @@
     "note": "Introduces the spectral distance formula on the state space of a noncommutative algebra from bounded commutators with a Dirac operator."
   },
   {
+    "id": "connes-lott1990",
+    "type": "article-journal",
+    "title": "Particle models and noncommutative geometry",
+    "author": [
+      {
+        "family": "Connes",
+        "given": "Alain"
+      },
+      {
+        "family": "Lott",
+        "given": "John"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B - Proceedings Supplements",
+    "volume": "18B",
+    "page": "29-47",
+    "DOI": "10.1016/0920-5632(91)90120-4",
+    "URL": "https://doi.org/10.1016/0920-5632(91)90120-4"
+  },
+  {
     "id": "connes1994",
     "type": "book",
     "title": "Noncommutative Geometry",
@@ -7036,6 +7145,34 @@
     "DOI": "10.3842/SIGMA.2010.057",
     "URL": "https://arxiv.org/abs/0906.1267",
     "note": "arXiv:0906.1267. Connects Monge–Kantorovich–Rubinstein Wasserstein-1 optimal transport to Connes' spectral distance on commutative and finite noncommutative state spaces."
+  },
+  {
+    "id": "dabrowski-sitarz2003",
+    "type": "article-journal",
+    "title": "Dirac operator on the standard Podleś quantum sphere",
+    "author": [
+      {
+        "family": "Dąbrowski",
+        "given": "Ludwik"
+      },
+      {
+        "family": "Sitarz",
+        "given": "Andrzej"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "container-title": "Banach Center Publications",
+    "volume": "61",
+    "issue": "1",
+    "page": "49-58",
+    "DOI": "10.4064/bc61-0-4",
+    "URL": "https://arxiv.org/abs/math/0209048"
   },
   {
     "id": "dabrowski-landi-sitarz-vansuijlekom-varilly2005",
@@ -8106,6 +8243,34 @@
     "DOI": "10.1112/plms/s3-52.1.20"
   },
   {
+    "id": "dipper-james1987",
+    "type": "article-journal",
+    "title": "Blocks and Idempotents of Hecke Algebras of General Linear Groups",
+    "author": [
+      {
+        "family": "Dipper",
+        "given": "Richard"
+      },
+      {
+        "family": "James",
+        "given": "Gordon"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the London Mathematical Society",
+    "volume": "s3-54",
+    "issue": "1",
+    "page": "57-82",
+    "DOI": "10.1112/plms/s3-54.1.57",
+    "URL": "https://doi.org/10.1112/plms/s3-54.1.57"
+  },
+  {
     "id": "dixon1994",
     "type": "book",
     "title": "Division Algebras: Octonions, Quaternions, Complex Numbers and the Algebraic Design of Physics",
@@ -8615,6 +8780,70 @@
     "note": "PDF library/arxiv-2208.14188v2/ — authors and JHEP 05 (2023) 086 DOI verified."
   },
   {
+    "id": "dubois-violette-kerner-madore1990b",
+    "type": "article-journal",
+    "title": "Noncommutative differential geometry and new models of gauge theory",
+    "author": [
+      {
+        "family": "Dubois-Violette",
+        "given": "Michel"
+      },
+      {
+        "family": "Kerner",
+        "given": "Richard"
+      },
+      {
+        "family": "Madore",
+        "given": "John"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "31",
+    "issue": "2",
+    "page": "323-330",
+    "DOI": "10.1063/1.528917",
+    "URL": "https://doi.org/10.1063/1.528917"
+  },
+  {
+    "id": "dubois-violette-kerner-madore1990a",
+    "type": "article-journal",
+    "title": "Noncommutative differential geometry of matrix algebras",
+    "author": [
+      {
+        "family": "Dubois-Violette",
+        "given": "Michel"
+      },
+      {
+        "family": "Kerner",
+        "given": "Richard"
+      },
+      {
+        "family": "Madore",
+        "given": "John"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "31",
+    "issue": "2",
+    "page": "316-322",
+    "DOI": "10.1063/1.528916",
+    "URL": "https://doi.org/10.1063/1.528916"
+  },
+  {
     "id": "dubois-violette2016",
     "type": "article-journal",
     "title": "Exceptional quantum geometry and particle physics",
@@ -8858,6 +9087,35 @@
     "page": "309-315",
     "URL": "https://arxiv.org/abs/math/9901120",
     "note": "arXiv:math/9901120v3 (revised June 2010). Owner upload 2026-09-07. Corrects Hatcher–Oertel's table of boundary slopes for Montesinos knots of at most 10 crossings; notation follows [HO] and Rolfsen. Used here for the 5_2 = K(3/7) row, slopes {0, 4, 10}: an independent held source, with Rolfsen's convention, that the two-bridge triangulation derived from the Farey word RL (slopes {-10,-4,0}) is the mirror of the Rolfsen 5_2 (qou-lrvc). The Topology placement is recalled and not verified in-sandbox."
+  },
+  {
+    "id": "dupont-sah1982",
+    "type": "article-journal",
+    "title": "Scissors congruences, II",
+    "author": [
+      {
+        "family": "Dupont",
+        "given": "Johan L."
+      },
+      {
+        "family": "Sah",
+        "given": "Chih-Han"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1982
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "25",
+    "issue": "2",
+    "page": "159-195",
+    "DOI": "10.1016/0022-4049(82)90035-4",
+    "URL": "https://doi.org/10.1016/0022-4049(82)90035-4",
+    "note": "J. Pure Appl. Algebra 25(2) (1982), 159-195. Verified via Crossref REST API (DOI 10.1016/0022-4049(82)90035-4) (2026-11-28). Establishes the pre-Bloch group P(C) modulo the 5-term relation, the Steinberg wedge homomorphism z wedge (1 - z) -> Lambda^2 C^*, and the Bloch-Wigner dilogarithm regulator on hyperbolic 3-polytopes."
   },
   {
     "id": "dupuis-girelli2013",
@@ -9429,6 +9687,38 @@
       }
     ],
     "note": "PDF library/1992evansberger/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "faddeev-reshetikhin-takhtajan1988",
+    "type": "chapter",
+    "title": "Quantization of Lie Groups and Lie Algebras",
+    "author": [
+      {
+        "family": "Faddeev",
+        "given": "L. D."
+      },
+      {
+        "family": "Reshetikhin",
+        "given": "N. Yu."
+      },
+      {
+        "family": "Takhtajan",
+        "given": "L. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "container-title": "Algebraic Analysis",
+    "publisher": "Academic Press",
+    "page": "129-139",
+    "DOI": "10.1016/B978-0-12-400465-8.50019-5",
+    "URL": "https://doi.org/10.1016/B978-0-12-400465-8.50019-5",
+    "note": "Expanded journal exposition published in Algebra i Analiz 1(1), 178-206 (1989); English translation in Leningrad Mathematical Journal 1(1), 193-225 (1990)."
   },
   {
     "id": "faddeev1995",
@@ -12809,6 +13099,38 @@
     "note": "arXiv:2405.12762 (DOI 10.48550/arXiv.2405.12762); published in Math. Program. Comput. (DOI 10.1007/s12532-026-00320-7)"
   },
   {
+    "id": "gould-zhang-bracken1991",
+    "type": "article-journal",
+    "title": "Generalized Gelfand invariants and characteristic identities for quantum groups",
+    "author": [
+      {
+        "family": "Gould",
+        "given": "M. D."
+      },
+      {
+        "family": "Zhang",
+        "given": "R. B."
+      },
+      {
+        "family": "Bracken",
+        "given": "A. J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "32",
+    "issue": "9",
+    "page": "2298-2303",
+    "DOI": "10.1063/1.529152",
+    "URL": "https://doi.org/10.1063/1.529152"
+  },
+  {
     "id": "gouveia-parrilo-thomas2010",
     "type": "article-journal",
     "title": "Theta bodies for polynomial ideals",
@@ -13789,6 +14111,34 @@
     },
     "URL": "https://arxiv.org/abs/math/0408078",
     "note": "arXiv:math/0408078v2 [math.GT] (3 Apr 2009). Journal reference not on page 1 and not added. Ingested 2026-11-18 as library/arxiv-math-0408078v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  },
+  {
+    "id": "hajac-majid1999",
+    "type": "article-journal",
+    "title": "Projective module description of the $q$-monopole",
+    "author": [
+      {
+        "family": "Hajac",
+        "given": "Piotr M."
+      },
+      {
+        "family": "Majid",
+        "given": "Shahn"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "206",
+    "issue": "2",
+    "page": "247-264",
+    "DOI": "10.1007/s002200050704",
+    "URL": "https://arxiv.org/abs/math/9803003"
   },
   {
     "id": "hakimoglu-brown2025",
@@ -16889,6 +17239,36 @@
     "note": "PDF library/kirbycal/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "kirillov-reshetikhin1989",
+    "type": "chapter",
+    "title": "Representations of the algebra U_q(sl(2)), q-orthogonal polynomials and invariants of links",
+    "author": [
+      {
+        "family": "Kirillov",
+        "given": "A. N."
+      },
+      {
+        "family": "Reshetikhin",
+        "given": "N. Yu."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "New Developments in the Theory of Knots",
+    "publisher": "World Scientific",
+    "page": "202-256",
+    "DOI": "10.1142/9789812798329_0012",
+    "URL": "https://doi.org/10.1142/9789812798329_0012",
+    "collection-title": "Advanced Series in Mathematical Physics",
+    "collection-number": 11,
+    "note": "Originally appeared in Infinite Dimensional Lie Algebras and Groups (Luminy-Marseille 1988), Adv. Ser. Math. Phys. 7, World Scientific (1989), pp. 285-339; reprinted with DOI 10.1142/9789812798329_0012 in New Developments in the Theory of Knots (1990), pp. 202-256."
+  },
+  {
     "id": "kirillov1995",
     "type": "article-journal",
     "title": "Dilogarithm identities",
@@ -17067,6 +17447,33 @@
     ],
     "genre": "Dissertation",
     "note": "PDF library/klein-few-body-systems-in-lattice-effective-field-theory-the/ - Author read from the doc-id, not the extracted page; verify before citing. No year printed."
+  },
+  {
+    "id": "klimyk-schmudgen1997",
+    "type": "book",
+    "title": "Quantum Groups and Their Representations",
+    "author": [
+      {
+        "family": "Klimyk",
+        "given": "Anatoli"
+      },
+      {
+        "family": "Schmüdgen",
+        "given": "Konrad"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "DOI": "10.1007/978-3-642-60896-4",
+    "ISBN": "978-3-540-63452-2",
+    "URL": "https://doi.org/10.1007/978-3-642-60896-4",
+    "publisher-place": "Berlin, Heidelberg"
   },
   {
     "id": "kobayashi1963",
@@ -17326,6 +17733,34 @@
     },
     "publisher-place": "Université Paris-Sud, Orsay",
     "note": "Original introduction of motivic integration. Defines the motivic measure on arc spaces valued in the dimension-completed Grothendieck ring of varieties, and proves the change-of-variables formula for blow-ups used to compute QOU's topological mass."
+  },
+  {
+    "id": "kontsevich-zagier2001",
+    "type": "chapter",
+    "title": "Periods",
+    "author": [
+      {
+        "family": "Kontsevich",
+        "given": "Maxim"
+      },
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "container-title": "Mathematics Unlimited — 2001 and Beyond",
+    "publisher": "Springer",
+    "page": "771-808",
+    "DOI": "10.1007/978-3-642-56478-9_39",
+    "URL": "https://doi.org/10.1007/978-3-642-56478-9_39",
+    "note": "In Mathematics Unlimited — 2001 and Beyond, Springer, Berlin, Heidelberg (2001), 771-808. Verified via Crossref REST API (DOI 10.1007/978-3-642-56478-9_39) (2026-11-28). Defines the ring of effective periods, states Conjecture 1 (all algebraic relations among periods come from linearity, change of variables, and Stokes/Newton-Leibniz), and records that transcendence of weight-2 dilogarithm / hyperbolic 3-manifold volume periods remains open."
   },
   {
     "id": "kontsevich-2003",
@@ -21090,12 +21525,17 @@
     "issued": {
       "date-parts": [
         [
-          2001
+          2003
         ]
       ]
     },
+    "container-title": "Journal of Knot Theory and Its Ramifications",
+    "volume": "12",
+    "issue": "3",
+    "page": "395-416",
+    "DOI": "10.1142/S0218216503002536",
     "URL": "https://arxiv.org/abs/math/0108011",
-    "note": "arXiv:math/0108011v1 [math.GT] (2 Aug 2001). Journal reference not on page 1 and not added. Ingested 2026-11-18 as library/arxiv-math-0108011v1/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+    "note": "arXiv:math/0108011v1 [math.GT] (2 Aug 2001), ingested 2026-11-18 as library/arxiv-math-0108011v1/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Published journal metadata verified via Crossref REST API (2026-11-28): J. Knot Theory Ramifications 12(3), 395-416 (2003), DOI 10.1142/S0218216503002536."
   },
   {
     "id": "morton2006-categorified-algebra-qm",
@@ -21580,6 +22020,54 @@
     "DOI": "10.1016/0021-8693(92)90139-D"
   },
   {
+    "id": "murphy1995",
+    "type": "article-journal",
+    "title": "The Representations of Hecke Algebras of Type An",
+    "author": [
+      {
+        "family": "Murphy",
+        "given": "G. E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Journal of Algebra",
+    "volume": "173",
+    "issue": "1",
+    "page": "97-121",
+    "DOI": "10.1006/jabr.1995.1079",
+    "URL": "https://doi.org/10.1006/jabr.1995.1079"
+  },
+  {
+    "id": "nahm2007",
+    "type": "chapter",
+    "title": "Conformal Field Theory and Torsion Elements of the Bloch Group",
+    "author": [
+      {
+        "family": "Nahm",
+        "given": "Werner"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Frontiers in Number Theory, Physics, and Geometry II",
+    "publisher": "Springer",
+    "page": "67-132",
+    "DOI": "10.1007/978-3-540-30308-4_2",
+    "URL": "https://doi.org/10.1007/978-3-540-30308-4_2",
+    "note": "In Frontiers in Number Theory, Physics, and Geometry II, Springer, Berlin, Heidelberg (2007), 67-132; arXiv:hep-th/0404120. Verified via Crossref REST API (DOI 10.1007/978-3-540-30308-4_2) (2026-11-28). Formulates Nahm's conjecture relating modularity of q-hypergeometric characters to torsion in the Bloch group B(C); resolves lean-ref [nahm2007] in NahmBlochBridge.lean and TwistKnotNahm.lean."
+  },
+  {
     "id": "nakayama1939",
     "type": "article-journal",
     "title": "On Frobeniusean Algebras. II",
@@ -21776,6 +22264,34 @@
     "URL": "https://arxiv.org/abs/0707.1889"
   },
   {
+    "id": "nazarov-tarasov1994",
+    "type": "article-journal",
+    "title": "Yangians and Gelfand–Zetlin Bases",
+    "author": [
+      {
+        "family": "Nazarov",
+        "given": "Maxim"
+      },
+      {
+        "family": "Tarasov",
+        "given": "Vitaly"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Publications of the Research Institute for Mathematical Sciences",
+    "volume": "30",
+    "issue": "3",
+    "page": "459-478",
+    "DOI": "10.2977/prims/1195165907",
+    "URL": "https://doi.org/10.2977/prims/1195165907"
+  },
+  {
     "id": "necas-ruzicka-sverak1996",
     "type": "article-journal",
     "title": "On Leray's self-similar solutions of the Navier-Stokes equations",
@@ -21873,6 +22389,31 @@
     "DOI": "10.1007/BF02099427",
     "URL": "https://doi.org/10.1007/BF02099427",
     "note": "The algebraic index theorem for deformation quantisations: the trace on the deformed algebra evaluated through the Chern character and the A-hat class. Cited by rem:trace-ledger and by the 2026-09-15 analysis §9. Ingested 2026-09-15 (owner upload 8a3c9a474; library directory download-3)."
+  },
+  {
+    "id": "nesterenko1996",
+    "type": "article-journal",
+    "title": "Modular functions and transcendence questions",
+    "author": [
+      {
+        "family": "Nesterenko",
+        "given": "Yuri V."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Sbornik: Mathematics",
+    "volume": "187",
+    "issue": "9",
+    "page": "1319-1348",
+    "DOI": "10.1070/SM1996v187n09ABEH000158",
+    "URL": "https://doi.org/10.1070/SM1996v187n09ABEH000158",
+    "note": "Sb. Math. 187(9) (1996), 1319-1348 (Russian original Mat. Sb. 187(9) (1996), 65-96). Verified via Crossref REST API (DOI 10.1070/SM1996v187n09ABEH000158) (2026-11-28). Proves algebraic independence of at least three of pi, exp(pi*sqrt(d)), and Ramanujan Eisenstein values using differential Ramanujan systems + height/multiplicity estimates; cited in SurrealGradingPrune.lean."
   },
   {
     "id": "neumann-reid",
@@ -24211,6 +24752,31 @@
     "note": "Recasts hyperbolic-geometry realization problems (angle structures, circle patterns, Delaunay/Voronoi metric problems) as linear and convex programs; §3 develops the linear-programming duality used to certify feasibility. Source for the LP weak-duality inequality formalized sorry-free in `QOU.Optimization.lp_weak_duality` / `lp_duality_gap_nonneg`, which is the proved backing for the `duality_gap ≥ 0` assertion carried by every QOU LP/SDP-dual witness. Cited bibliographically for the abstract duality statement.PDF library/arxiv-math-9907032v1/ — joined 2026-08-16. This branch had drafted a separate entry [rivin1999] for the same paper from the library copy; main registered it independently with fuller metadata, so that draft was dropped and the library join moved here. "
   },
   {
+    "id": "rivoal2000",
+    "type": "article-journal",
+    "title": "La fonction zêta de Riemann prend une infinité de valeurs irrationnelles aux entiers impairs",
+    "author": [
+      {
+        "family": "Rivoal",
+        "given": "Tanguy"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "container-title": "Comptes Rendus de l'Académie des Sciences - Series I - Mathematics",
+    "volume": "331",
+    "issue": "4",
+    "page": "267-270",
+    "DOI": "10.1016/S0764-4442(00)01624-4",
+    "URL": "https://arxiv.org/abs/math/0008051",
+    "note": "C. R. Acad. Sci. Paris Sér. I Math. 331(4) (2000), 267-270; arXiv:math/0008051. Verified via Crossref REST API (DOI 10.1016/S0764-4442(00)01624-4) (2026-11-28). Proves infinitely many odd zeta values are Q-linearly independent via hypergeometric linear forms overcoming lcm(1..n)^s denominator growth."
+  },
+  {
     "id": "rizo-schaeffer-fry-vallejo2020",
     "type": "article-journal",
     "title": "Galois action on the principal block and cyclic Sylow subgroups",
@@ -25592,6 +26158,30 @@
     "page": "106023",
     "DOI": "10.1103/PhysRevD.108.106023",
     "note": "PDF library/physrevd108106023/ — full 6-author list and journal metadata verified against APS / arXiv record."
+  },
+  {
+    "id": "sirlin1980",
+    "type": "article-journal",
+    "title": "Radiative corrections in the $\\mathrm{SU}(2)_L \\times \\mathrm{U}(1)$ theory: A simple renormalization framework",
+    "author": [
+      {
+        "family": "Sirlin",
+        "given": "Alberto"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "22",
+    "issue": "4",
+    "page": "971-981",
+    "DOI": "10.1103/PhysRevD.22.971",
+    "URL": "https://doi.org/10.1103/PhysRevD.22.971"
   },
   {
     "id": "smith2010",
@@ -27176,7 +27766,12 @@
       ]
     },
     "container-title": "Topology",
-    "note": "Cited from mass-theory/pachner-pentagon-borromean.ts beside [pachner1991] and [kashaev1997] — the Pachner-move invariance of a state sum is precisely the Turaev-Viro setting, which is the identification evidence. Authors from the hyphenated key; family Turaev corroborated by the existing `reshetikhin-turaev1990` and `turaev2010` entries. Year 1992 from the key. UNVERIFIED: volume, issue and page range, plus DOI — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+    "volume": "31",
+    "issue": "4",
+    "page": "865-902",
+    "DOI": "10.1016/0040-9383(92)90015-A",
+    "URL": "https://doi.org/10.1016/0040-9383(92)90015-A",
+    "note": "Cited from mass-theory/pachner-pentagon-borromean.ts. Verified via Crossref REST API & doi.org handle API (2026-11-28): Topology 31(4), 865-902 (1992), DOI 10.1016/0040-9383(92)90015-A."
   },
   {
     "id": "turaev-virelizier2010",
@@ -29059,18 +29654,6 @@
     "note": "PDF library/yuasa-rims-kokyuroku-2163-05/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
-    "id": "zagier-dilogarithm",
-    "type": "chapter",
-    "title": "The dilogarithm function",
-    "author": [
-      {
-        "family": "Zagier",
-        "given": "Don"
-      }
-    ],
-    "note": "PDF library/zagier-the-dilogarithm-function/ — The standard survey. No year printed on the held copy."
-  },
-  {
     "id": "zagier1986",
     "type": "chapter",
     "title": "Hyperbolic Manifolds and Special Values of Dedekind Zeta-Functions",
@@ -29134,6 +29717,30 @@
     "collection-title": "Progress in Mathematics",
     "publisher-place": "Boston, MA",
     "note": "Metadata checked against the Springer landing page 2026-11-22."
+  },
+  {
+    "id": "zagier-dilogarithm",
+    "type": "chapter",
+    "title": "The dilogarithm function",
+    "author": [
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Frontiers in Number Theory, Physics, and Geometry II",
+    "publisher": "Springer",
+    "page": "3-65",
+    "DOI": "10.1007/978-3-540-30308-4_1",
+    "URL": "https://doi.org/10.1007/978-3-540-30308-4_1",
+    "note": "In Frontiers in Number Theory, Physics, and Geometry II, Springer, Berlin, Heidelberg (2007), 3-65. Held in library/zagier-the-dilogarithm-function/. Publisher metadata verified via Crossref REST API (DOI 10.1007/978-3-540-30308-4_1) (2026-11-28). Authoritative monograph-chapter on the 5-term relation, Bloch group B(F), hyperbolic 3-manifold volumes, Nahm's conjecture, and the quantum dilogarithm."
   },
   {
     "id": "zagier2010",

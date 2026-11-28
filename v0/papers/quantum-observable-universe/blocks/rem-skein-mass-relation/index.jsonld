@@ -13,7 +13,7 @@
   ],
   "label": "rem:skein-mass-relation",
   "kind": "remark",
-  "title": "$q$-Deformed Skein Relation (Observation)",
+  "title": "The Jones polynomial obeys the skein relation; the mass does not",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-skein-decomposition",
     "papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists",

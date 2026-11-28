@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1783,
+      "count": 1781,
       "unit": "open beans"
     }
   },
@@ -2976,14 +2976,14 @@
     {
       "id": "bday",
       "title": "Audit what the birthday axioms actually establish — they admit a two-valued model",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-6qbv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T01:35:00Z",
-      "updatedAt": "2026-11-22T22:20:00Z",
+      "updatedAt": "2026-11-28T14:35:24Z",
       "preview": "Follows from the finding proved in `QOU/AppendixSurreals/HyperrealLimitTransfer.lean`\n(bean `hypr`):\n\n> `flatBirthday x := if x = 0 then 0 else 1` — **two-valued** — satisfies **all six**\n> birthday axioms of `SurrealField` (`QOU/AppendixSurreals/Basic.lean:54`).\n> `surrealFieldHyperreal : SurrealField ℝ*` is a sorry-free term over it.\n\n**The consequence, which is the reason for this bean.** Any t",
       "file": "beans/defs/bday--audit-what-the-birthday-axioms-actually-establish.md"
     },
@@ -3529,7 +3529,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T14:35:24Z",
       "preview": "§3b conjecture-class Lean carrier `instance : DiophantineBirthday := sorry` at folio/quantum-observable-universe/lean/QOU/AppendixSurreals/DiophantineBirthday.lean:50. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: famous-open (aspirational §3b encoding). Track backing/derivation status; advance only via genuine derivation or owner-directed ",
       "file": "beans/defs/cj1b7--conjecture-diophantinebirthday.md"
     },
@@ -62281,14 +62281,14 @@
     {
       "id": "qou-qexu",
       "title": "q-RH: QExplicitFormula is uninhabitable — proved for empty spectrum, general case open",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-4fqg",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T06:30:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T14:16:13Z",
       "preview": "`QExplicitFormula` (`q-geometric-langlands/explicit-formula.lean`) formalises\nthe q-explicit formula with the spectral side as a **finite** `List\nReebEigenvalue`. In that form it holds for **no** datum with an empty spectrum,\nwhatever its ideals, `Ω_q` and `q > 1`. Proved:\n`not_qExplicitFormula_of_nil_spectrum`, `#print axioms` clean.\n\n## Why the question got asked at all\n\n`not_qExplicitFormula_em",
       "file": "beans/defs/qou-qexu--explicit-formula-class-uninhabitable-finite-spectrum.md"
     },
@@ -65798,7 +65798,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T14:11:39Z",
+      "updatedAt": "2026-11-28T14:35:24Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -88205,13 +88205,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 124,
-        "open": 247,
-        "inProgress": 176,
+        "closed": 125,
+        "open": 246,
+        "inProgress": 175,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.33423180592991913
+        "share": 0.33692722371967654
       },
       {
         "id": "qou-vkmt",
@@ -88490,13 +88490,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 90,
-        "open": 303,
+        "closed": 91,
+        "open": 302,
         "inProgress": 181,
-        "todo": 121,
+        "todo": 120,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.22900763358778625
+        "share": 0.23155216284987276
       },
       {
         "id": "qou-u8fj",
@@ -88545,8 +88545,8 @@
       }
     ],
     "orphanOpen": 138,
-    "openTotal": 1783,
-    "coveredOpen": 1637,
+    "openTotal": 1781,
+    "coveredOpen": 1635,
     "duplicateIds": 0
   }
 }

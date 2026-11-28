@@ -475,8 +475,14 @@ ID  - aiston-morton-1997
 AU  - Aiston, A. K.
 AU  - Morton, H. R.
 TI  - Idempotents of Hecke algebras of type A
-PY  - 1997
-DA  - 1997
+T2  - Journal of Knot Theory and Its Ramifications
+PY  - 1998
+DA  - 1998
+VL  - 7
+IS  - 4
+SP  - 463
+EP  - 487
+DO  - 10.1142/S0218216598000243
 UR  - https://arxiv.org/abs/q-alg/9702017
 ER  - 
 
@@ -1014,6 +1020,20 @@ AU  - 317–328
 TI  - FPSAC 2011, Reykjavík, Iceland
 DA  - D:20110611
 AB  - In this paper we establish a new combinatorial formula for zonal polynomials in terms of power-sums. The proof relies on the sign-reversing involution principle. We deduce from it formulas for zonal characters, which are deﬁned as suitably normalized coefﬁcients in the expansion of zonal polynomials in terms of power-sum symmetric functions. These formulas are analogs of recent developments on irreducible character values of symmetric groups. The existence of such formulas could have been predicted from the work of M. Lassalle who formulated two positivity conjectures for Jack characters, which we prove in the special case of zonal polynomials. Résumé. Dans cet article, nous établissons une nouvelle formule combinatoire pour les polynômes zonaux en fonction des fonctions puissance. La preuve utilise le principe de l’involution changeant les signes. Nous en déduisons des formules pour les caractères zonaux, qui sont déﬁnis comme les coefﬁcients des polynômes zonaux écrits sur la base des fonctions puissance, normalisés de manière appropriée. Ces formules sont des analogues de développements récents sur les caractères du groupe symétrique. L’existence de telles formules aurait pu être prédite à partir des travaux de M. Lassalle, qui a proposé deux conjectures de positivité sur les caractères de Jack, que nous prouvons dans le cas particulier des polynômes zonaux.
+ER  - 
+
+TY  - JOUR
+ID  - apery1979
+AU  - Apéry, Roger
+TI  - Irrationalité de $\zeta(2)$ et $\zeta(3)$
+T2  - Astérisque
+PY  - 1979
+DA  - 1979
+PB  - Société Mathématique de France
+VL  - 61
+SP  - 11
+EP  - 13
+UR  - http://www.numdam.org/item/AST_1979__61__11_0/
 ER  - 
 
 TY  - JOUR
@@ -2492,6 +2512,21 @@ TI  - Modularity and value distribution of quantum invariants of hyperbolic knot
 PY  - 2019
 DA  - 2019
 UR  - https://arxiv.org/abs/1905.02045
+ER  - 
+
+TY  - JOUR
+ID  - beukers1979
+AU  - Beukers, Frits
+TI  - A Note on the Irrationality of $\zeta(2)$ and $\zeta(3)$
+T2  - Bulletin of the London Mathematical Society
+PY  - 1979
+DA  - 1979
+VL  - 11
+IS  - 3
+SP  - 268
+EP  - 272
+DO  - 10.1112/blms/11.3.268
+UR  - https://doi.org/10.1112/blms/11.3.268
 ER  - 
 
 TY  - JOUR
@@ -4387,6 +4422,21 @@ UR  - https://arxiv.org/abs/0706.3688
 ER  - 
 
 TY  - JOUR
+ID  - chamseddine-connes-2012-resilience
+AU  - Chamseddine, Ali H.
+AU  - Connes, Alain
+TI  - Resilience of the Spectral Standard Model
+T2  - Journal of High Energy Physics
+PY  - 2012
+DA  - 2012
+VL  - 2012
+IS  - 9
+SP  - 104
+DO  - 10.1007/JHEP09(2012)104
+UR  - https://arxiv.org/abs/1208.1030
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2301.08311v4
 AU  - CHANDA, SOHAM
 TI  - FLOER COHOMOLOGY AND HIGHER MUTATIONS
@@ -5017,6 +5067,21 @@ DO  - 10.1017/S0143385700004934
 UR  - https://doi.org/10.1017/S0143385700004934
 ER  - 
 
+TY  - JOUR
+ID  - connes-lott1990
+AU  - Connes, Alain
+AU  - Lott, John
+TI  - Particle models and noncommutative geometry
+T2  - Nuclear Physics B - Proceedings Supplements
+PY  - 1991
+DA  - 1991
+VL  - 18B
+SP  - 29
+EP  - 47
+DO  - 10.1016/0920-5632(91)90120-4
+UR  - https://doi.org/10.1016/0920-5632(91)90120-4
+ER  - 
+
 TY  - BOOK
 ID  - connes1994
 AU  - Connes, Alain
@@ -5356,6 +5421,22 @@ VL  - 6
 SP  - 057
 DO  - 10.3842/SIGMA.2010.057
 UR  - https://arxiv.org/abs/0906.1267
+ER  - 
+
+TY  - JOUR
+ID  - dabrowski-sitarz2003
+AU  - Dąbrowski, Ludwik
+AU  - Sitarz, Andrzej
+TI  - Dirac operator on the standard Podleś quantum sphere
+T2  - Banach Center Publications
+PY  - 2003
+DA  - 2003
+VL  - 61
+IS  - 1
+SP  - 49
+EP  - 58
+DO  - 10.4064/bc61-0-4
+UR  - https://arxiv.org/abs/math/0209048
 ER  - 
 
 TY  - JOUR
@@ -6115,6 +6196,22 @@ DO  - 10.1112/plms/s3-52.1.20
 ER  - 
 
 TY  - JOUR
+ID  - dipper-james1987
+AU  - Dipper, Richard
+AU  - James, Gordon
+TI  - Blocks and Idempotents of Hecke Algebras of General Linear Groups
+T2  - Proceedings of the London Mathematical Society
+PY  - 1987
+DA  - 1987
+VL  - s3-54
+IS  - 1
+SP  - 57
+EP  - 82
+DO  - 10.1112/plms/s3-54.1.57
+UR  - https://doi.org/10.1112/plms/s3-54.1.57
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-th-9211141v1
 AU  - Distributions, Level-Spacing
 AU  - Kernel, the Airy
@@ -6471,6 +6568,40 @@ UR  - https://arxiv.org/abs/2208.14188
 ER  - 
 
 TY  - JOUR
+ID  - dubois-violette-kerner-madore1990b
+AU  - Dubois-Violette, Michel
+AU  - Kerner, Richard
+AU  - Madore, John
+TI  - Noncommutative differential geometry and new models of gauge theory
+T2  - Journal of Mathematical Physics
+PY  - 1990
+DA  - 1990
+VL  - 31
+IS  - 2
+SP  - 323
+EP  - 330
+DO  - 10.1063/1.528917
+UR  - https://doi.org/10.1063/1.528917
+ER  - 
+
+TY  - JOUR
+ID  - dubois-violette-kerner-madore1990a
+AU  - Dubois-Violette, Michel
+AU  - Kerner, Richard
+AU  - Madore, John
+TI  - Noncommutative differential geometry of matrix algebras
+T2  - Journal of Mathematical Physics
+PY  - 1990
+DA  - 1990
+VL  - 31
+IS  - 2
+SP  - 316
+EP  - 322
+DO  - 10.1063/1.528916
+UR  - https://doi.org/10.1063/1.528916
+ER  - 
+
+TY  - JOUR
 ID  - dubois-violette2016
 AU  - Dubois-Violette, Michel
 TI  - Exceptional quantum geometry and particle physics
@@ -6621,6 +6752,22 @@ TI  - A table of boundary slopes of Montesinos knots
 DA  - D:20211116
 UR  - https://arxiv.org/abs/math/9901120
 AB  - This note corrects errors in Hatcher and Oertel’s table of boundary slopes of Montesinos knots which have projec- tions with 10 or fewer crossings.
+ER  - 
+
+TY  - JOUR
+ID  - dupont-sah1982
+AU  - Dupont, Johan L.
+AU  - Sah, Chih-Han
+TI  - Scissors congruences, II
+T2  - Journal of Pure and Applied Algebra
+PY  - 1982
+DA  - 1982
+VL  - 25
+IS  - 2
+SP  - 159
+EP  - 195
+DO  - 10.1016/0022-4049(82)90035-4
+UR  - https://doi.org/10.1016/0022-4049(82)90035-4
 ER  - 
 
 TY  - JOUR
@@ -7052,6 +7199,22 @@ TI  - Discrete Heisenberg–Weyl group and modular group
 DA  - D:20241126
 UR  - https://arxiv.org/abs/hep-th/9504111
 AB  - It is shown that the generators of two discrete Heisenberg-Weyl groups with irra- tional rotation numbers θ and −1/θ generate the whole algebra B of bounded operators on L2(R). The natural action of the modular group in B is implied. Applications to dynamical algebras appearing in lattice regularization and some duality principles are discussed.
+ER  - 
+
+TY  - CHAP
+ID  - faddeev-reshetikhin-takhtajan1988
+AU  - Faddeev, L. D.
+AU  - Reshetikhin, N. Yu.
+AU  - Takhtajan, L. A.
+TI  - Quantization of Lie Groups and Lie Algebras
+T2  - Algebraic Analysis
+PY  - 1988
+DA  - 1988
+PB  - Academic Press
+SP  - 129
+EP  - 139
+DO  - 10.1016/B978-0-12-400465-8.50019-5
+UR  - https://doi.org/10.1016/B978-0-12-400465-8.50019-5
 ER  - 
 
 TY  - JOUR
@@ -9461,6 +9624,23 @@ UR  - https://arxiv.org/abs/2405.12762
 ER  - 
 
 TY  - JOUR
+ID  - gould-zhang-bracken1991
+AU  - Gould, M. D.
+AU  - Zhang, R. B.
+AU  - Bracken, A. J.
+TI  - Generalized Gelfand invariants and characteristic identities for quantum groups
+T2  - Journal of Mathematical Physics
+PY  - 1991
+DA  - 1991
+VL  - 32
+IS  - 9
+SP  - 2298
+EP  - 2303
+DO  - 10.1063/1.529152
+UR  - https://doi.org/10.1063/1.529152
+ER  - 
+
+TY  - JOUR
 ID  - gouveia-parrilo-thomas2010
 AU  - Gouveia, João
 AU  - Parrilo, Pablo A.
@@ -10181,6 +10361,22 @@ TI  - The Polyanalytic Ginibre Ensembles
 DA  - D:20181101
 UR  - https://arxiv.org/abs/1106.2975
 AB  - For integers n, q = 1, 2, 3, . . ., let Poln,q denote the C-linear space of polynomials in z and ¯z, of degree ≤n −1 in z and of degree ≤q −1 in ¯z. We supply Poln,q with the inner product structure of L2  C, e−m|z|2dA  , where dA(z) = dxdy π , z = x + iy; the resulting Hilbert space is denoted by Polm,n,q. Here, it is assumed that m is a positive real. We let Km,n,q denote the reproducing kernel of Polm,n,q, and study the associated determinantal process, in the limit as m, n →+∞while n = m + O(1); the number q, the degree of polyanalyticity, is kept ﬁxed. We call these processes polyanalytic Ginibre ensembles, because they generalize the Ginibre ensemble – the eigenvalue process of random (normal) matrices with Gaussian weight. A possible interpretation is that we permit a few higher Landau levels. We consider local blow-ups of the polyanalytic Ginibre ensem- bles around points in the spectral droplet, which is here the closed unit disk ¯D := {z ∈C : |z| ≤1}. We obtain asymptotics for the blow-up process, using a blow-up to characteristic distance m−1/2; the typical distance is the same both for interior and for boundary points of ¯D. This amounts to obtaining the asymp- totical behavior of the generating kernel Km,n,q. Following [2], the asymptotics of the Km,n,q is rather conveniently expressed in terms of the Berezin measure (and density) dB⟨z⟩ m,n,q(w) := B⟨z⟩ m,n,q(w)dA(w), B⟨z⟩ m,n,q(w) = |Km,n,q(z, w)|2 Km,n,q(z, z) e−m|z|2. For interior points |z| < 1, we obtain that dB⟨z⟩ m,n,q(w) →dδz in the weak-star sense, where δz denotes the unit point mass at z. Moreover, if we blow up to the scale of m−1/2 around z, we get convergence to a measure which is Gaussian for q = 1, but exhibits more complicated Fresnel zone behavior for q > 1. In contrast, for exterior points |z| > 1, we have instead that dB⟨z⟩ m,n,q(w) →dω(w, z, De), where dω(w, z, De) is the harmonic measure at z with respect to the exterior disk De := {w ∈C : |w| > 1}. For boundary points, |z| = 1,
+ER  - 
+
+TY  - JOUR
+ID  - hajac-majid1999
+AU  - Hajac, Piotr M.
+AU  - Majid, Shahn
+TI  - Projective module description of the $q$-monopole
+T2  - Communications in Mathematical Physics
+PY  - 1999
+DA  - 1999
+VL  - 206
+IS  - 2
+SP  - 247
+EP  - 264
+DO  - 10.1007/s002200050704
+UR  - https://arxiv.org/abs/math/9803003
 ER  - 
 
 TY  - JOUR
@@ -12451,6 +12647,21 @@ TI  - A Calculus for Framed Links in S^3
 DA  - Tue Feb 22
 ER  - 
 
+TY  - CHAP
+ID  - kirillov-reshetikhin1989
+AU  - Kirillov, A. N.
+AU  - Reshetikhin, N. Yu.
+TI  - Representations of the algebra U_q(sl(2)), q-orthogonal polynomials and invariants of links
+T2  - New Developments in the Theory of Knots
+PY  - 1990
+DA  - 1990
+PB  - World Scientific
+SP  - 202
+EP  - 256
+DO  - 10.1142/9789812798329_0012
+UR  - https://doi.org/10.1142/9789812798329_0012
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-hep-th-9408113v2
 AU  - KIRILLOV, ANATOL N.
@@ -12564,6 +12775,19 @@ TY  - THES
 ID  - klein-fewbody
 AU  - Klein, Nico
 TI  - Few-body systems in lattice effective field theory
+ER  - 
+
+TY  - BOOK
+ID  - klimyk-schmudgen1997
+AU  - Klimyk, Anatoli
+AU  - Schmüdgen, Konrad
+TI  - Quantum Groups and Their Representations
+PY  - 1997
+DA  - 1997
+PB  - Springer
+DO  - 10.1007/978-3-642-60896-4
+SN  - 978-3-540-63452-2
+UR  - https://doi.org/10.1007/978-3-642-60896-4
 ER  - 
 
 TY  - JOUR
@@ -12764,6 +12988,21 @@ AU  - Kontsevich, Maxim
 TI  - Lecture at Orsay
 PY  - 1995
 DA  - 1995/12/07
+ER  - 
+
+TY  - CHAP
+ID  - kontsevich-zagier2001
+AU  - Kontsevich, Maxim
+AU  - Zagier, Don
+TI  - Periods
+T2  - Mathematics Unlimited — 2001 and Beyond
+PY  - 2001
+DA  - 2001
+PB  - Springer
+SP  - 771
+EP  - 808
+DO  - 10.1007/978-3-642-56478-9_39
+UR  - https://doi.org/10.1007/978-3-642-56478-9_39
 ER  - 
 
 TY  - JOUR
@@ -15510,8 +15749,14 @@ ID  - morton-lukac-2001
 AU  - Morton, Hugh R.
 AU  - Lukac, Sascha G.
 TI  - The Homfly polynomial of the decorated Hopf link
-PY  - 2001
-DA  - 2001
+T2  - Journal of Knot Theory and Its Ramifications
+PY  - 2003
+DA  - 2003
+VL  - 12
+IS  - 3
+SP  - 395
+EP  - 416
+DO  - 10.1142/S0218216503002536
 UR  - https://arxiv.org/abs/math/0108011
 ER  - 
 
@@ -15881,6 +16126,21 @@ DO  - 10.1016/0021-8693(92)90139-D
 ER  - 
 
 TY  - JOUR
+ID  - murphy1995
+AU  - Murphy, G. E.
+TI  - The Representations of Hecke Algebras of Type An
+T2  - Journal of Algebra
+PY  - 1995
+DA  - 1995
+VL  - 173
+IS  - 1
+SP  - 97
+EP  - 121
+DO  - 10.1006/jabr.1995.1079
+UR  - https://doi.org/10.1006/jabr.1995.1079
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0605242v1
 TI  - N-Fold Integer Programming
 DA  - D:20181029
@@ -15898,6 +16158,20 @@ TI  - Two-variable q-Legendre polynomials
 DA  - D:20250128
 DO  - 10.15330/cmp.17.1.14-26
 UR  - https://doi.org/10.15330/cmp.17.1.14-26
+ER  - 
+
+TY  - CHAP
+ID  - nahm2007
+AU  - Nahm, Werner
+TI  - Conformal Field Theory and Torsion Elements of the Bloch Group
+T2  - Frontiers in Number Theory, Physics, and Geometry II
+PY  - 2007
+DA  - 2007
+PB  - Springer
+SP  - 67
+EP  - 132
+DO  - 10.1007/978-3-540-30308-4_2
+UR  - https://doi.org/10.1007/978-3-540-30308-4_2
 ER  - 
 
 TY  - JOUR
@@ -16009,6 +16283,22 @@ UR  - https://arxiv.org/abs/0707.1889
 ER  - 
 
 TY  - JOUR
+ID  - nazarov-tarasov1994
+AU  - Nazarov, Maxim
+AU  - Tarasov, Vitaly
+TI  - Yangians and Gelfand–Zetlin Bases
+T2  - Publications of the Research Institute for Mathematical Sciences
+PY  - 1994
+DA  - 1994
+VL  - 30
+IS  - 3
+SP  - 459
+EP  - 478
+DO  - 10.2977/prims/1195165907
+UR  - https://doi.org/10.2977/prims/1195165907
+ER  - 
+
+TY  - JOUR
 ID  - necas-ruzicka-sverak1996
 AU  - Nečas, Jindřich
 AU  - Růžička, Michael
@@ -16067,6 +16357,21 @@ SP  - 223
 EP  - 262
 DO  - 10.1007/BF02099427
 UR  - https://doi.org/10.1007/BF02099427
+ER  - 
+
+TY  - JOUR
+ID  - nesterenko1996
+AU  - Nesterenko, Yuri V.
+TI  - Modular functions and transcendence questions
+T2  - Sbornik: Mathematics
+PY  - 1996
+DA  - 1996
+VL  - 187
+IS  - 9
+SP  - 1319
+EP  - 1348
+DO  - 10.1070/SM1996v187n09ABEH000158
+UR  - https://doi.org/10.1070/SM1996v187n09ABEH000158
 ER  - 
 
 TY  - GEN
@@ -17932,6 +18237,21 @@ DO  - 10.1016/S0196-8858(03)00093-9
 ER  - 
 
 TY  - JOUR
+ID  - rivoal2000
+AU  - Rivoal, Tanguy
+TI  - La fonction zêta de Riemann prend une infinité de valeurs irrationnelles aux entiers impairs
+T2  - Comptes Rendus de l'Académie des Sciences - Series I - Mathematics
+PY  - 2000
+DA  - 2000
+VL  - 331
+IS  - 4
+SP  - 267
+EP  - 270
+DO  - 10.1016/S0764-4442(00)01624-4
+UR  - https://arxiv.org/abs/math/0008051
+ER  - 
+
+TY  - JOUR
 ID  - ant-v14-n7-s-p09
 AU  - Rizo, Noelia
 AU  - Fry, A. A. Schaeffer
@@ -19080,6 +19400,21 @@ VL  - 108
 IS  - 10
 SP  - 106023
 DO  - 10.1103/PhysRevD.108.106023
+ER  - 
+
+TY  - JOUR
+ID  - sirlin1980
+AU  - Sirlin, Alberto
+TI  - Radiative corrections in the $\mathrm{SU}(2)_L \times \mathrm{U}(1)$ theory: A simple renormalization framework
+T2  - Physical Review D
+PY  - 1980
+DA  - 1980
+VL  - 22
+IS  - 4
+SP  - 971
+EP  - 981
+DO  - 10.1103/PhysRevD.22.971
+UR  - https://doi.org/10.1103/PhysRevD.22.971
 ER  - 
 
 TY  - JOUR
@@ -20491,6 +20826,12 @@ TI  - State sum invariants of 3-manifolds and quantum 6j-symbols
 T2  - Topology
 PY  - 1992
 DA  - 1992
+VL  - 31
+IS  - 4
+SP  - 865
+EP  - 902
+DO  - 10.1016/0040-9383(92)90015-A
+UR  - https://doi.org/10.1016/0040-9383(92)90015-A
 ER  - 
 
 TY  - JOUR
@@ -21964,12 +22305,6 @@ TI  - The Dilogarithm Function
 DA  - D:20070716
 ER  - 
 
-TY  - CHAP
-ID  - zagier-dilogarithm
-AU  - Zagier, Don
-TI  - The dilogarithm function
-ER  - 
-
 TY  - GEN
 ID  - zagier-the-dilogarithm-function
 AU  - Zagier, Don
@@ -22011,6 +22346,20 @@ VL  - 89
 SP  - 391
 EP  - 430
 DO  - 10.1007/978-1-4612-0457-2_19
+ER  - 
+
+TY  - CHAP
+ID  - zagier-dilogarithm
+AU  - Zagier, Don
+TI  - The dilogarithm function
+T2  - Frontiers in Number Theory, Physics, and Geometry II
+PY  - 2007
+DA  - 2007
+PB  - Springer
+SP  - 3
+EP  - 65
+DO  - 10.1007/978-3-540-30308-4_1
+UR  - https://doi.org/10.1007/978-3-540-30308-4_1
 ER  - 
 
 TY  - CHAP

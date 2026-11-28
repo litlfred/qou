@@ -14,6 +14,9 @@
   "label": "prop:confinement-categorical",
   "kind": "proposition",
   "title": "Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
+  ],
   "leanRef": "qou:QOU.MassTheory.confinement_categorical",
   "text": "confinement-categorical.md",
   "provenance": "authored"

@@ -16,7 +16,7 @@
   "title": "Proof of confinement categorical",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
-    "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula"
+    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
   ],
   "text": "confinement-categorical-proof.md",
   "provenance": "authored"
