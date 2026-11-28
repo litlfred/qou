@@ -26,7 +26,7 @@ N=27
 def mat(f):
     M=sp.zeros(N,N)
     for j,t in enumerate(idx):
-        w={s:0 for s in idx}; w[t]=1
+        w={s:sp.Integer(0) for s in idx}; w[t]=sp.Integer(1)
         out=f(w)
         for s in idx:
             if out[s]!=0: M[pos[s],j]=out[s]
@@ -36,7 +36,7 @@ def Rv(v,a,b):  # v dict on pairs
 def R12(w): return {(a,b,c):Rv({(x,y):w[(x,y,c)] for x in range(3) for y in range(3)},a,b) for (a,b,c) in idx}
 def R23(w): return {(a,b,c):Rv({(x,y):w[(a,x,y)] for x in range(3) for y in range(3)},b,c) for (a,b,c) in idx}
 i=0  # simple root 0: colours 0,1
-kd=lambda x: q if x==i else (1/q if x==i+1 else 1)
+kd=lambda x: q if x==i else (1/q if x==i+1 else sp.Integer(1))
 def DE3(w): return {(a,b,c):(kd(b)*kd(c)*w[(i+1,b,c)] if a==i else 0)+(kd(c)*w[(a,i+1,c)] if b==i else 0)+(w[(a,b,i+1)] if c==i else 0) for (a,b,c) in idx}
 def DF3(w): return {(a,b,c):(w[(i,b,c)] if a==i+1 else 0)+(w[(a,i,c)]/kd(a) if b==i+1 else 0)+(w[(a,b,i)]/(kd(a)*kd(b)) if c==i+1 else 0) for (a,b,c) in idx}
 mR12,mR23,E,F=[mat(f) for f in (R12,R23,DE3,DF3)]
@@ -93,6 +93,7 @@ checks = {
     "T_eps_eq_eps": (Te-ev).applyfunc(sp.simplify).is_zero_matrix,
     "T_on_V_corrected_swap": T1 == sp.Matrix([[0,1,0],[-q,0,0],[0,0,1]]),
     "swaps_colour_content": ok,
+    "no_floats": not any(e.has(sp.Float) for e in T),
     "not_monomial_on_V3": not all(sp.simplify(T[k,j])==0 for j in range(N) for k in range(N) if P[k,j]==0),
 }
 for k,v in checks.items(): print(f"{k}: {'PASS' if v else 'FAIL'}")
