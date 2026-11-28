@@ -9,6 +9,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import QOU.MassTheory.B3SignOneRoot
+import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
 # Euler–Poincaré Obstructions and Pauli–Wigner Extensive Cell-Sum Carriers for Nuclear `b₃`
@@ -398,12 +399,22 @@ section QuantumSimplexCellKernels
 variable {F : Type*} [Field F]
 
 /-- Balanced Laurent quantum integer `[j]_q` on Wigner column indices `j ∈ {0, 1, 2, 3}`. -/
-def qInt (q : F) : Nat → F
+def qIntBal (q : F) : Nat → F
   | 0 => 0
   | 1 => 1
   | 2 => q + q⁻¹
   | 3 => q ^ 2 + 1 + q⁻¹ ^ 2
   | _ => 0
+
+/-- **Bridge to the canonical balanced bracket (`qou-qint`)** on Wigner column indices `j ≤ 3`. -/
+theorem qIntBal_eq_canonical {q : F} (hq : q ≠ 0) (hs : q - q⁻¹ ≠ 0) :
+    qIntBal q 0 = QOU.QInteger.qIntBal q 0 ∧
+    qIntBal q 1 = QOU.QInteger.qIntBal q 1 ∧
+    qIntBal q 2 = QOU.QInteger.qIntBal q 2 ∧
+    qIntBal q 3 = QOU.QInteger.qIntBal q 3 := by
+  refine ⟨by simp [qIntBal], ?_, (QOU.QInteger.qIntBal_two q hs).symm,
+    (QOU.QInteger.qIntBal_three q hq hs).symm⟩
+  rw [qIntBal, QOU.QInteger.qIntBal_def, pow_one, pow_one, div_self hs]
 
 /-- Balanced quantum 2-simplex (triangle) cell kernel `binom(j, 2)_q = [j]_q [j-1]_q / [2]_q`
 on `j ∈ {0, 1, 2, 3}`. -/
@@ -421,31 +432,31 @@ def qBinom3 : Nat → F
 
 /-- Verification that `qBinom2 q j * [2]_q = [j]_q * [j - 1]_q` for all `j ∈ {1, 2, 3}`. -/
 theorem qBinom2_defining_rel (q : F) :
-    qBinom2 q 1 * qInt q 2 = qInt q 1 * qInt q 0 ∧
-    qBinom2 q 2 * qInt q 2 = qInt q 2 * qInt q 1 ∧
-    qBinom2 q 3 * qInt q 2 = qInt q 3 * qInt q 2 := by
-  unfold qBinom2 qInt
+    qBinom2 q 1 * qIntBal q 2 = qIntBal q 1 * qIntBal q 0 ∧
+    qBinom2 q 2 * qIntBal q 2 = qIntBal q 2 * qIntBal q 1 ∧
+    qBinom2 q 3 * qIntBal q 2 = qIntBal q 3 * qIntBal q 2 := by
+  unfold qBinom2 qIntBal
   refine ⟨by ring, by ring, by ring⟩
 
 /-- Closed form in `ℚ(q)` for `b₃` of the `[j]_q` cell carrier: `(q - 1)² / q`. -/
 theorem qInt_b3_eq {q : F} (hq : q ≠ 0) :
-    b3Sym (pauliWignerCellSum (qInt q) 1 1) (pauliWignerCellSum (qInt q) 1 2) =
+    b3Sym (pauliWignerCellSum (qIntBal q) 1 1) (pauliWignerCellSum (qIntBal q) 1 2) =
       (q - 1) ^ 2 / q := by
-  have h0 : qInt q 0 = 0 := rfl
+  have h0 : qIntBal q 0 = 0 := rfl
   rw [pauliWigner_b3_eq h0]
-  unfold qInt
+  unfold qIntBal
   field_simp [hq]
   ring
 
 /-- Closed form in `ℚ(q)` for `b₄` of the `[j]_q` cell carrier:
 `(q - 1)² (q² - q + 1) / q²`. -/
 theorem qInt_b4_eq {q : F} (hq : q ≠ 0) :
-    b4Sym (pauliWignerCellSum (qInt q) 1 1) (pauliWignerCellSum (qInt q) 1 2)
-      (pauliWignerCellSum (qInt q) 2 2) =
+    b4Sym (pauliWignerCellSum (qIntBal q) 1 1) (pauliWignerCellSum (qIntBal q) 1 2)
+      (pauliWignerCellSum (qIntBal q) 2 2) =
       (q - 1) ^ 2 * (q ^ 2 - q + 1) / q ^ 2 := by
-  have h0 : qInt q 0 = 0 := rfl
+  have h0 : qIntBal q 0 = 0 := rfl
   rw [pauliWigner_b4_eq h0]
-  unfold qInt
+  unfold qIntBal
   field_simp [hq]
   ring
 
@@ -469,21 +480,21 @@ theorem qBinom2_cumulants_eq {q : F} (hq : q ≠ 0) :
 /-- Wenzl-normalised unsigned quantum simplex cell kernel
 `φ_qSimplex(j) = ∑_{d=1}^3 binom(j, d)_q / [d + 1]_q`. -/
 def qSimplexKernel (q : F) (j : Nat) : F :=
-  qInt q j / qInt q 2 + qBinom2 q j / qInt q 3 +
+  qIntBal q j / qIntBal q 2 + qBinom2 q j / qIntBal q 3 +
     qBinom3 j / (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)
 
 /-- Graded Euler–Poincaré alternating counterpart
 `φ_epQSimplex(j) = ∑_{d=1}^3 (-1)^{d-1} binom(j, d)_q / [d + 1]_q`. -/
 def epQSimplexKernel (q : F) (j : Nat) : F :=
-  qInt q j / qInt q 2 - qBinom2 q j / qInt q 3 +
+  qIntBal q j / qIntBal q 2 - qBinom2 q j / qIntBal q 3 +
     qBinom3 j / (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3)
 
 /-- Unconditional positivity of `[j]_q` cumulants `b₃ > 0` and `b₄ > 0` for all `q > 0, q ≠ 1`. -/
 theorem qInt_b3_and_b4_pos [LinearOrder F] [IsStrictOrderedRing F]
     {q : F} (hq0 : 0 < q) (hq1 : q ≠ 1) :
-    0 < b3Sym (pauliWignerCellSum (qInt q) 1 1) (pauliWignerCellSum (qInt q) 1 2) ∧
-    0 < b4Sym (pauliWignerCellSum (qInt q) 1 1) (pauliWignerCellSum (qInt q) 1 2)
-      (pauliWignerCellSum (qInt q) 2 2) := by
+    0 < b3Sym (pauliWignerCellSum (qIntBal q) 1 1) (pauliWignerCellSum (qIntBal q) 1 2) ∧
+    0 < b4Sym (pauliWignerCellSum (qIntBal q) 1 1) (pauliWignerCellSum (qIntBal q) 1 2)
+      (pauliWignerCellSum (qIntBal q) 2 2) := by
   have hqne : q ≠ 0 := ne_of_gt hq0
   have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hq1)
   have hcyc : 0 < q ^ 2 - q + 1 := by
@@ -507,14 +518,14 @@ theorem qSimplex_b2_and_b3_eq [LinearOrder F] [IsStrictOrderedRing F]
     nlinarith
   have hq2ne : q ^ 2 + 1 ≠ 0 := ne_of_gt hq2pos
   have hq4ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt hq4pos
-  have h0 : qSimplexKernel q 0 = 0 := by unfold qSimplexKernel qInt qBinom2 qBinom3; simp
+  have h0 : qSimplexKernel q 0 = 0 := by unfold qSimplexKernel qIntBal qBinom2 qBinom3; simp
   refine ⟨?_, ?_⟩
   · rw [pauliWignerCellSum_deuteron h0]
-    unfold qSimplexKernel qInt qBinom2 qBinom3
+    unfold qSimplexKernel qIntBal qBinom2 qBinom3
     field_simp [hqne, hq2ne]
     ring
   · rw [pauliWigner_b3_eq h0]
-    unfold qSimplexKernel qInt qBinom2 qBinom3
+    unfold qSimplexKernel qIntBal qBinom2 qBinom3
     field_simp [hqne, hq2ne, hq4ne]
     ring
 
@@ -556,9 +567,9 @@ theorem epQSimplex_b3_eq [LinearOrder F] [IsStrictOrderedRing F]
   have hq2ne : q ^ 2 + 1 ≠ 0 := ne_of_gt (by nlinarith)
   have h4 : 0 ≤ q ^ 4 := by positivity
   have hq4ne : q ^ 4 + q ^ 2 + 1 ≠ 0 := ne_of_gt (by nlinarith)
-  have h0 : epQSimplexKernel q 0 = 0 := by unfold epQSimplexKernel qInt qBinom2 qBinom3; simp
+  have h0 : epQSimplexKernel q 0 = 0 := by unfold epQSimplexKernel qIntBal qBinom2 qBinom3; simp
   rw [pauliWigner_b3_eq h0]
-  unfold epQSimplexKernel qInt qBinom2 qBinom3
+  unfold epQSimplexKernel qIntBal qBinom2 qBinom3
   field_simp [hqne, hq2ne, hq4ne]
   ring
 
@@ -691,14 +702,14 @@ theorem exists_extensiveShellCarrierHypotheses_rat :
     cellKernel := qSimplexKernel (111 / 100 : ℚ)
     energyScale := 4227 / 1000
     scale_pos := by norm_num
-    kernel_zero := by unfold qSimplexKernel qInt qBinom2 qBinom3; norm_num
+    kernel_zero := by unfold qSimplexKernel qIntBal qBinom2 qBinom3; norm_num
     kernel_strict_convex_two := by
       have hpos := qSimplex_b3_pos (F := ℚ) (q := 111 / 100) (by norm_num)
       have h0 : qSimplexKernel (111 / 100 : ℚ) 0 = 0 := by
-        unfold qSimplexKernel qInt qBinom2 qBinom3; norm_num
+        unfold qSimplexKernel qIntBal qBinom2 qBinom3; norm_num
       exact (pauliWigner_b3_pos_iff h0).mp hpos
     kernel_two_pos := by
-      unfold qSimplexKernel qInt qBinom2 qBinom3
+      unfold qSimplexKernel qIntBal qBinom2 qBinom3
       norm_num
   }⟩
 

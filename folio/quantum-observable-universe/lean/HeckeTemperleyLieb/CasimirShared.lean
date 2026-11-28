@@ -74,26 +74,26 @@ attribute [instance] QuantumSu2.instRing
 
 /-- The q-integer [n]_q = (qⁿ - 1)/(q - 1). -/
 -- Ref: [lusztig1993]
-noncomputable def QuantumSu2.qInt (qs : QuantumSu2) (n : ℕ) : R_q :=
+noncomputable def QuantumSu2.qIntGeo (qs : QuantumSu2) (n : ℕ) : R_q :=
   (qs.q ^ n - 1) / (qs.q - 1)
 
 /-- [1]_q = 1 for all q ≠ 1. -/
 -- Ref: [lusztig1993]
-theorem qInt_one (qs : QuantumSu2) : qs.qInt 1 = 1 := by
-  unfold QuantumSu2.qInt; simp [pow_one, div_self (sub_ne_zero.mpr qs.q_ne_one)]
+theorem qInt_one (qs : QuantumSu2) : qs.qIntGeo 1 = 1 := by
+  unfold QuantumSu2.qIntGeo; simp [pow_one, div_self (sub_ne_zero.mpr qs.q_ne_one)]
 
 /-- [2]_q = q + 1. -/
 -- Ref: [lusztig1993]
-theorem qInt_two (qs : QuantumSu2) : qs.qInt 2 = qs.q + 1 := by
-  unfold QuantumSu2.qInt
+theorem qInt_two (qs : QuantumSu2) : qs.qIntGeo 2 = qs.q + 1 := by
+  unfold QuantumSu2.qIntGeo
   have h : qs.q - 1 ≠ 0 := sub_ne_zero.mpr qs.q_ne_one
   field_simp; ring
 
 /-- **Step recurrence for classical q-integers (`xbz0`).** For any `qs : QuantumSu2`
 and `n : ℕ`, `[n + 1]_q = q · [n]_q + 1`. -/
 theorem qInt_succ (qs : QuantumSu2) (n : ℕ) :
-    qs.qInt (n + 1) = qs.q * qs.qInt n + 1 := by
-  dsimp [QuantumSu2.qInt]
+    qs.qIntGeo (n + 1) = qs.q * qs.qIntGeo n + 1 := by
+  dsimp [QuantumSu2.qIntGeo]
   have h : qs.q - 1 ≠ 0 := sub_ne_zero.mpr qs.q_ne_one
   rw [pow_add, pow_one]
   field_simp

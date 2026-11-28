@@ -2303,3 +2303,4 @@ import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
+import QOU.Core.QIntegerConventionBridge
