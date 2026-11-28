@@ -1202,7 +1202,7 @@ categorical connections, jet objects, and the Hodge star
 universe to a \emph{quantum observable universe} — adding observability,
 measurability, and the volume constraint that forces
 $\mathrm{SU}_2(R)$ as the gauge group — is the subject of
-\hyperref[chap:qou]{Chapter 3}.
+\hyperref[chap:qou]{Chapter 2}.
 
 \phantomsection\label{sec:scheme-notation}
 Every construction in this paper is formulated once over an
@@ -2500,7 +2500,7 @@ Every tensor automorphism $g \in G$ of the fibre functor $\tau$ satisfies the vo
 \begin{proof}[{Proof: volume constraint forces $\det(g_V) = 1$}]
   \label{prf:su2-emergence-volume-determinant}
   \blockannot[drafted]{prf:su2-emergence-volume-determinant}{}{quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant-proof.md}
-  \uses{lem:su2-emergence-volume-determinant}
+  \uses{lem:su2-emergence-volume-determinant, def:quantum-observable-universe}
 \textbf{Proof.}
 The gauge group $G$ is defined via Tannaka--Krein duality as
 the group scheme of tensor-preserving natural automorphisms of the fibre
@@ -2527,9 +2527,11 @@ commutative diagram of $R$-modules
 \end{tikzcd}
 \end{equation}
 
-The volume constraint requires a non-degenerate epimorphism
-$\epsilon \colon \Lambda^2 V \to\allowbreak{} \mathbf{1}$, which forces
-$\mathrm{rank}(V) = 2$: the epimorphism is non-degenerate only
+The volume constraint requires $\epsilon \colon \Lambda^2 V \to\allowbreak{} \mathbf{1}$
+to be an isomorphism $\Lambda^2 V \cong \mathbf{1}$, not only an
+epimorphism (an epimorphism allows any rank $r \geq 2$; see the
+\hyperref[def:quantum-observable-universe]{quantum observable universe}). This
+forces $\mathrm{rank}(V) = 2$: $\epsilon$ is an isomorphism only
 when $\Lambda^2 V$ has rank $1$, and
 $\mathrm{rank}(\Lambda^2 V) =\allowbreak{} \binom{r}{2}$ equals $1$ precisely
 for $r = 2$ (see the \hyperref[def:fundamental-object]{fundamental object}). Thus
@@ -43546,6 +43548,7 @@ matching the empirical closed form $D(u) =\allowbreak{} 2^{2A+1} \cdot u^{18Z + 
 \phantomsection\label{rem:bound-state-frobenius-self-dual-channel}\begin{proposition}[{Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)}]
   \label{prop:confinement-categorical}
   \blockannot[compiled]{prop:confinement-categorical}{QOU.MassTheory.confinement_categorical}{quantum-observable-universe/mass-theory/confinement-categorical.md}
+  \uses{prop:spectral-sequence-collapse}
 \emph{The collapse of the GB-filtration spectral sequence operates as the categorical analog of color confinement. Only central elements survive to the $E_\infty$-page. Colored non-central elements vanish cohomologically.}
 
 The Frobenius integral factors through the center via the Wedderburn projection $\pi_Z$ and Plancherel weight $\mu$. Consequently, every physical observable partitions into a sum of discrete Wedderburn residues.
@@ -43717,11 +43720,11 @@ At low strata ($k \leq 3$), the restricted Frobenius integral routes through dis
 \textbf{One caution on citing the identity.} The identity (i) is $\sum_\lambda f^\lambda q^{-\kappa_\lambda} \dim_q(\lambda) =\allowbreak{} [n]_q!$ — the $q^{-\kappa_\lambda}$ is part of it. A "Molien weight" written as $f^\lambda\dim_q(\lambda)$ without that factor is a different object and is \textbf{not} normalised: with $\dim_q$ in the balanced convention it sums to $\approx 0.922$ at $n = 6$ at $q_0$, and $\approx 0.061$ at $q = 2$, rather than $1$. (In the fake-degree convention the power of $q$ already sits inside $\dim_q$, and the plain sum is exactly $1$: it is the same identity.)
 \end{proposition}
 
-\begin{proposition}[{Unified curvature-rank mass formula (clarifies six terms + Term 7)}]
-  \label{prop:unified-curvature-rank-mass-formula}
-  \blockannot[compiled]{prop:unified-curvature-rank-mass-formula}{QOU.WedderburnMass.unified_curvature_rank_mass}{quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula.md}
+\begin{conjecture}[{Unified curvature-rank mass formula (clarifies six terms + Term 7)}]
+  \label{conj:unified-curvature-rank-mass-formula}
+  \blockannot[spec]{conj:unified-curvature-rank-mass-formula}{QOU.WedderburnMass.unified_curvature_rank_mass}{quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula.md}
   \uses{prop:plancherel-term-7-formulation}
-\emph{The categorical mass decomposes perfectly over discrete GB-filtration depths $k$:}
+\textbf{Conjecture.} \emph{The categorical mass decomposes over discrete GB-filtration depths $k$:}
 
 \[
   \mathfrak{m}_{q,\mathcal{K}}(\mathcal{T})
@@ -43733,11 +43736,15 @@ At low strata ($k \leq 3$), the restricted Frobenius integral routes through dis
 \]
 
 The sum organizes the individual stratum contributions via q-deformed Wedderburn block weights.
-\end{proposition}
+
+Two things are open: that each central idempotent $e_\lambda$ carries a
+GB-filtration depth $\mathrm{depth}(\lambda)$ indexed by the partition, and
+the values of the coefficients $\alpha_k$.
+\end{conjecture}
 
 \begin{table}[htbp]
   \centering
-  \caption{Data table from prop:unified-curvature-rank-mass-formula}
+  \caption{Data table from conj:unified-curvature-rank-mass-formula}
   \label{tbl:unified-curvature-rank-mass-formula-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cl>{\raggedright\arraybackslash}p{0.704\linewidth}}
@@ -43759,7 +43766,7 @@ $k \geq 4$ & Term 7 & $\mathfrak{m}^{\geq 4}$ (\hyperref[prop:plancherel-term-7-
 \begin{proof}[{Proof of confinement categorical}]
   \label{prf:confinement-categorical}
   \blockannot[drafted]{prf:confinement-categorical}{}{quantum-observable-universe/mass-theory/confinement-categorical-proof.md}
-  \uses{prop:confinement-categorical, prop:unified-curvature-rank-mass-formula}
+  \uses{prop:confinement-categorical, conj:unified-curvature-rank-mass-formula}
 \emph{Proof.} Transport everything along the Wedderburn isomorphism
 $\Phi : A \xrightarrow{\sim} \prod_\lambda \mathrm{Mat}_{f^\lambda}(K)$,
 which holds because $q$ is not a root of unity. Write $x_\lambda$ for the
@@ -43823,12 +43830,12 @@ at $k \geq 1$ they lie in the $k$-th commutator stratum. The chirality
 channel $D_q^2 = 0$ supplies the persistent gauge-invariant background
 analogous to the gluon condensate.}
 
-\textbf{Predictive consequence.}
+\textbf{Conditional on the \hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula} (a conjecture) — predictive consequence.}
 
 \emph{The hadron mass formula
-(\hyperref[prop:unified-curvature-rank-mass-formula]{unified mass formula})
+(\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula})
 $\mathfrak{m}_{q,\mathcal{K}} =\allowbreak{} \sum_k \alpha_k \cdot \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
-is, read through this proposition, a sum over confinement
+would be, if that conjecture holds, a sum over confinement
 layers. Term $k$ of the formula is the contribution of the
 curvature-rank-$k$ confinement stratum. The rank-3 chirality residue
 ($\mathrm{Vol}(6_1) \cdot \vert (q;q)_3\vert $) and the rank-$\geq 4$ universal
@@ -43839,7 +43846,7 @@ are confinement residues, not independent ingredients.}
 \phantomsection\label{rem:phi-q-categorical-truncation-argument}\begin{proposition}[{Plancherel weights define a probability distribution: $\sum_\lambda w_\lambda = 1$, $0 \leq w_\lambda \leq 1$}]
   \label{prop:plancherel-weight-boundedness}
   \blockannot[compiled]{prop:plancherel-weight-boundedness}{QOU.BraidsAndKnots.BraidKnot.plancherel_weight_boundedness}{quantum-observable-universe/mass-theory/plancherel-weight-boundedness.md}
-  \uses{prop:unified-curvature-rank-mass-formula}
+  \uses{prop:wedderburn-trace-identity}
 \emph{For semisimple $A = H_n(R, q)$, the canonical Plancherel weights $w_\lambda(1) =\allowbreak{} (\dim V_\lambda)^2/n!$ fulfill strict probability-distribution conditions:}
 
 \begin{enumerate}
@@ -43893,11 +43900,13 @@ dimensions $f_\lambda$.)  Dividing by $n!$ proves (2).  Each summand
 is a non-negative ratio bounded by the total sum, proving (1).
 $\square$
 
-\textbf{Corollary (convergence of curvature-rank functionals).}
+\textbf{Conditional on the \hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula}.} The bound below concerns the defined strata sum only; it does not use, and does not establish, the conjectured decomposition of the mass into those strata.
+
+\textbf{Consequence for the curvature-rank functionals.}
 \emph{The strata-sum
 $\mathfrak{m}^{(k)}_{q,\mathcal{K}}(\mathcal{T}) =\allowbreak{} \sum_{\lambda \in \Lambda_k} w_\lambda \cdot \log\bigl|\!\int_{A_\lambda}\!\rho(\beta_\mathcal{K}) \cdot \mathcal{T}\bigr|$
 of the unified mass formula
-(\hyperref[prop:unified-curvature-rank-mass-formula]{unified mass formula})
+(\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula})
 is bounded by $\sup_{\lambda \in \Lambda_k} \bigl|\log \bigl|\!\int_{A_\lambda}\!\cdot\bigr|\bigr| \cdot \sum_{\lambda \in \Lambda_k} w_\lambda \leq\allowbreak{} \sup |\log|\!\int|\!|$, since
 $\sum_{\lambda \in \Lambda_k} w_\lambda \leq\allowbreak{} \sum_\lambda w_\lambda =\allowbreak{} 1$.}
 
@@ -43948,7 +43957,7 @@ that does sum to $1$).  Binning by GB-depth
 (\hyperref[conj:curvature-rank-gb-stratification]{curvature-rank stratification})
 gives the curvature-rank decomposition
 $\mathfrak{m}_{q,\mathcal{K}} =\allowbreak{} \sum_k \alpha_k \cdot \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
-(\hyperref[prop:unified-curvature-rank-mass-formula]{unified mass formula}).}
+(\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula}).}
 
 \textbf{Frobenius duality of strata.}
 \emph{The Frobenius pairing $\langle a, b \rangle =\allowbreak{} \int_A a \cdot b$ gives
@@ -44142,63 +44151,7 @@ not work.
 \]
 \end{proposition}
 
-\phantomsection\label{rem:chirality-residue-mass-term-interpretation}\begin{proof}[{Proof of unified curvature rank mass formula}]
-  \label{prf:unified-curvature-rank-mass-formula}
-  \blockannot[drafted]{prf:unified-curvature-rank-mass-formula}{}{quantum-observable-universe/mass-theory/unified-curvature-rank-mass-formula-proof.md}
-  \uses{prop:unified-curvature-rank-mass-formula}
-\emph{Proof.}
-
-By \hyperref[prop:spectral-sequence-collapse]{spectral sequence collapse},
-$\mathrm{HH}^k(H_n(R, q)) = 0$ for $k \geq 1$ at generic $q$, so only
-$\mathrm{HH}^0 =\allowbreak{} Z(H_n(R, q)) =\allowbreak{} \bigoplus_\lambda R \cdot e_\lambda$
-survives the GB-filtration spectral sequence.
-\hyperref[conj:curvature-rank-gb-stratification]{Curvature-rank stratification}
-stratifies $H_n(R, q)$ by the curvature rank of \textbf{words}; that
-$e_\lambda$ carries a GB-depth $\mathrm{depth}(\lambda)$ indexed by the
-\emph{partition} is a further identification, not stated there and assumed
-here.
-Granting it, the centre splits as $Z = \bigoplus_{k} Z_k$ with $Z_k$ the
-depth-$k$ direct summand. The block-restricted Frobenius integral
-$\int_{A_\lambda} =\allowbreak{} \int_A \circ\, e_\lambda$
-(\hyperref[conj:knot-factor-frobenius-pairing]{Markov–Frobenius pairing})
-extracts the $\lambda$-component. Wedderburn-weighted logarithms of
-those components, binned by depth, give the $\mathfrak{m}^{(k)}$
-functionals. $\square$
-
-\textbf{Mapping to the "six terms + Term 7" labelling.}
-\emph{The seven named terms each map to a curvature-rank stratum or
-partial sum:}
-
-See \hyperref[tbl:unified-curvature-rank-mass-formula-table-data]{Table}.
-
-\emph{The Term 6 / Term 7 split is historical: Term 6 was originally a
-catch-all "jet-prefix at depth $\geq 3$" before stratum-by-stratum
-decomposition was available. In the unified picture, Term 6 $=
-\mathfrak{m}^{(3)}$ and Term 7 $= \mathfrak{m}^{\geq 4}$ are two
-adjacent strata of the same tower. Future work should reference
-$\mathfrak{m}^{(k)}$ uniformly.}
-
-\textbf{Chirality / non-chirality refinement.}
-
-\emph{Per \hyperref[prop:chirality-residue-mass-term]{prop},
-the mass tower further splits along the signed-content predicate
-$c_\lambda = 0$ (chirality cells, where $D_q^2(\lambda) = 0$):}
-
-\[
-  \mathfrak{m}_{q,\mathcal{K}}(\mathcal{T})
-  \;=\;
-  \mathfrak{m}^{\mathrm{chir}}_{q,\mathcal{K}}(\mathcal{T})
-  \;+\;
-  \mathfrak{m}^{\neg\mathrm{chir}}_{q,\mathcal{K}}(\mathcal{T}).
-\]
-
-\emph{The chirality part is the gauge-invariant background contribution;
-empirically it accounts for $\sim 3\%$ of the binding energy of $^4$He
-(the formal derivation witness) and dominates the deepest
-curvature-rank strata.}
-\end{proof}
-
-\begin{proposition}[{$E_\infty$-page identifications with the six mass-formula terms}]
+\phantomsection\label{rem:chirality-residue-mass-term-interpretation}\phantomsection\label{rem:unified-curvature-rank-mass-formula-sketch}\begin{proposition}[{$E_\infty$-page identifications with the six mass-formula terms}]
   \label{prop:e-infinity-page-identifications}
   \blockannot[compiled]{prop:e-infinity-page-identifications}{QOU.BraidsAndKnots.e_infinity_identifications}{quantum-observable-universe/mass-theory/e-infinity-page-identifications.md}
   \uses{conj:jet-prefix-gb-filtration, prop:chirality-from-frobenius-self-pairing}
@@ -44942,7 +44895,7 @@ observable on $A$ factors through the centre $Z(A) =\allowbreak{} \bigoplus_\lam
 (enumeration), every
 $\lambda \vdash n$ enters exactly one stratum.  The unified mass
 formula
-(\hyperref[prop:unified-curvature-rank-mass-formula]{unified mass formula})
+(\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula})
 identifies each historical Bethe--Weizsäcker term with its
 $k$-stratum, and Plancherel boundedness
 (\hyperref[prop:plancherel-weight-boundedness]{Plancherel boundedness})
@@ -44988,9 +44941,9 @@ fitting interpretation is replaced by structural derivation.
 \toprule
 Bethe--Weizsäcker term & Stratum $\Lambda_k$ & Forced prefactor $\alpha_k$ & Reference \\
 \midrule
-$\lambda_V$ (volume) & $\Lambda_0 = \{(n)\}$ & trivial-block Markov trace & \hyperref[prop:unified-curvature-rank-mass-formula]{Term 1 / descended} \\
-$\lambda_S$ (surface) & $\Lambda_1 = \{(n{-}1, 1)\}$ & hook-stratum log-character & \hyperref[prop:unified-curvature-rank-mass-formula]{Term 2 / single-gen tower} \\
-$\lambda_{\mathrm{pair}}$ (pairing) & $\Lambda_2 \ni (n{-}2, 2), (n{-}2, 1, 1)$ & pair-stratum Plancherel sum & \hyperref[prop:unified-curvature-rank-mass-formula]{Term 3 / pair-gen tower} \\
+$\lambda_V$ (volume) & $\Lambda_0 = \{(n)\}$ & trivial-block Markov trace & \hyperref[conj:unified-curvature-rank-mass-formula]{Term 1 / descended} \\
+$\lambda_S$ (surface) & $\Lambda_1 = \{(n{-}1, 1)\}$ & hook-stratum log-character & \hyperref[conj:unified-curvature-rank-mass-formula]{Term 2 / single-gen tower} \\
+$\lambda_{\mathrm{pair}}$ (pairing) & $\Lambda_2 \ni (n{-}2, 2), (n{-}2, 1, 1)$ & pair-stratum Plancherel sum & \hyperref[conj:unified-curvature-rank-mass-formula]{Term 3 / pair-gen tower} \\
 $\lambda_{\mathrm{Wigner}}$ ($Z = N$ pairing) & $\Lambda_3$ chirality-cell sub-stratum & self-conjugate restricted weight & \hyperref[prop:wigner-np-pairing]{Wigner $np$ pairing} \\
 $\lambda_{\mathrm{shell}}$ (shell correction) & $\Lambda_{\geq 4}$ universal tail & $m_e \cdot 8 G$ from gravity prefactor & \hyperref[prop:plancherel-term-7-formulation]{Term 7} \\
 $a_\mathcal{K}$ (knot factor) & $\Lambda_2$ chirality projection & normalised Gram pairing $G_{\beta, \beta^*} / G_{\mathbf{1}, \mathbf{1}}$ & \hyperref[prop:knot-factor-spectral-form]{knot factor spectral form} \\
@@ -53515,7 +53468,7 @@ $S^2 = \mathcal{S}_p$ (base) & exceptional divisor / colour space & \hyperref[de
 $/3$ & three color tubes / chromaticity primaries on Bring & \hyperref[rem:q-chromaticity]{q-chromaticity} \\
 $g = 4$ in $2g/(4\pi(g{-}1))$ & Bring's surface genus & \hyperref[prop:force-carrier-bring-uniqueness]{force-carrier-bring-uniqueness} \\
 Spectral sequence collapse & $\mathrm{HH}^k = 0$ for $k \ge 1$ & \hyperref[prop:spectral-sequence-collapse]{spectral sequence collapse} \\
-Stratum prefactors & depth-$k$ Plancherel-weighted Markov pairings & \hyperref[prop:unified-curvature-rank-mass-formula]{unified mass formula} \\
+Stratum prefactors & depth-$k$ Plancherel-weighted Markov pairings & \hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula} \\
 Closed-form $y_\lambda$ & Wenzl bridge for Markov-trace coefficients & \hyperref[prop:y-lambda-closed-form-wenzl-bridge]{y-lambda Wenzl bridge} \\
 \bottomrule
 \end{tabular}
@@ -58250,22 +58203,34 @@ Applying the algebraic topological mass formula (\hyperref[prop:topological-mass
 \]
 so $1/q = 1 - 0.09908 = 0.9009$ and $q \approx 1.10998$.
 
-The Skein relation acts as the mass-functional analogue of the Kauffman bracket recursion. At each crossing in the color-exchange diagram of a hadron, the three resolutions $L_+$, $L_-$, and $L_0$ satisfy $q\mathcal{M}(L_+\allowbreak{}) -\allowbreak{} q^{-1}\mathcal{M}(L_-\allowbreak{}) =\allowbreak{} (q^{1/2}-\allowbreak{}q^{-1/2})\mathcal{M}(L_0)$. This relation descends from the $q$-deformed $\mathrm{SU}(2)$ Chern--Simons functional on the $1$-jet bundle prolongation of the CR manifold (\hyperref[chap:path-integrals-braiding]{Chapter}). $\square$
+The relation fixes $q$ only. No skein relation holds for the mass functional
+itself: see \hyperref[rem:skein-mass-relation]{the remark} for the figure-eight
+counterexample. $\square$
 \end{proof}
 
-\begin{proof}[{Knot volume verification (SnapPy)}]
+\begin{proof}[{Knot volume check (SnapPy; a numerical check, not a proof)}]
   \label{prf:knot-volumes-verification}
   \blockannot[drafted]{prf:knot-volumes-verification}{}{quantum-observable-universe/observations/knot-volumes-verification.md}
   \uses{def:three-calibration-discipline, sec:hyperbolic-volumes-prose}
-Hyperbolic volumes are verified independently using SnapPy 3.3.
+\textbf{Scope.} What follows is a numerical check, not a proof. SnapPy 3.3
+recomputes the hyperbolic volumes quoted elsewhere in the paper for
+comparison; no step of the mass chain is derived here, and a SnapPy
+agreement is evidence about a floating-point computation rather than a
+theorem.
 
-\textbf{Verified assertions}:
+Where a closed form is known, it is the value of record, and SnapPy only
+checks it:
 
-See \hyperref[tbl:knot-volumes-verification-table1-data]{Table 1}.
+\begin{itemize}
+  \item $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 6\,\Lambda(\pi/3) \approx\allowbreak{} 2.0298832128$, two regular ideal tetrahedra.
+  \item $\mathrm{Vol}(\text{Borromean rings}) =\allowbreak{} 16\,\Lambda(\pi/4) =\allowbreak{} 8G \approx\allowbreak{} 7.3277247534$, with $G$ Catalan's constant (two regular ideal octahedra).
+  \item Torus knots and links, including $3_1$, $5_1$, $7_1$ and the Hopf link, are not hyperbolic, and their volume is $0$ by definition.
+  \item $\mathrm{Vol}(5_2) \approx\allowbreak{} 2.8281220883$ has no closed form of this kind. It is a sum of Bloch–Wigner values at the shape parameters of an ideal triangulation (a root of a cubic), so here the SnapPy value is the one used.
+\end{itemize}
 
-\textbf{Derived quantities}:
+\textbf{Checked values}: see \hyperref[tbl:knot-volumes-verification-table1-data]{Table 1}.
 
-See \hyperref[tbl:knot-volumes-verification-table2-data]{Table 2}.
+\textbf{Derived quantities}: see \hyperref[tbl:knot-volumes-verification-table2-data]{Table 2}.
 \end{proof}
 
 \begin{table}[htbp]
@@ -59730,7 +59695,7 @@ At macroscopic and cosmological scales, the same graded-trace residue that gener
   \label{prf:gravity-spectral-prefactor}
   \blockannot[drafted]{prf:gravity-spectral-prefactor}{}{quantum-observable-universe/observations/gravity-spectral-prefactor-proof.md}
   \uses{prop:gravity-spectral-prefactor}
-\emph{Proof.} The unified mass formula (\hyperref[prop:unified-curvature-rank-mass-formula]{unified mass formula}) decomposes mass as $\sum_k \alpha_k \mathfrak{m}^{(k)}_{q,\mathcal{K}}$. For $k \geq 4$, no specific hyperbolic-knot ideal remains in the centre $Z(A)$ (\hyperref[prop:plancherel-term-7-formulation]{universal residue}). The surviving structure is the dualizing-complex residue. Its normalisation is $\alpha = m_e \cdot 8 G$ by the Planck-unit convention. Solving for $G$ yields the displayed expression. $\square$
+\emph{Proof.} The unified mass formula (\hyperref[conj:unified-curvature-rank-mass-formula]{unified mass formula}) decomposes mass as $\sum_k \alpha_k \mathfrak{m}^{(k)}_{q,\mathcal{K}}$. For $k \geq 4$, no specific hyperbolic-knot ideal remains in the centre $Z(A)$ (\hyperref[prop:plancherel-term-7-formulation]{universal residue}). The surviving structure is the dualizing-complex residue. Its normalisation is $\alpha = m_e \cdot 8 G$ by the Planck-unit convention. Solving for $G$ yields the displayed expression. $\square$
 
 \textbf{Connection to aether geometry.}
 
@@ -79721,7 +79686,6 @@ Label & Title & Chapter \\
 \hyperref[prop:two-filtration-bridge-small-cases]{prop} & Two-filtration bridge map verified at small partitions ($n \leq 4$) & Ch 19 \\
 \hyperref[prop:he4-two-row-dominance]{prop} & Two-row stratum carries $\ge 80\%$ of $\mathrm{tr}_M(\beta_{^4\mathrm{He}})$ at $q_0$ (exactly $1$ empirically) & Ch 11 \\
 \hyperref[prop:type-b-folded-crystal-combinatorics]{prop} & Type-B folded crystal combinatorics: $c(\lambda) + c(\lambda^T) = 0$ summand-by-summand & Ch 14 \\
-\hyperref[prop:unified-curvature-rank-mass-formula]{prop} & Unified curvature-rank mass formula (clarifies six terms + Term 7) & Ch 11 \\
 \hyperref[prop:unified-iterative-correction]{prop} & Unified iterative LP-dual correction: per-step Wedderburn projection over all partitions $\lambda \vdash k$ for $k = 2, \ldots, K$, starting at $A = 1$ (no special cases) & Ch 11 \\
 \hyperref[prop:delta-max-uniform-bound]{prop} & Uniform bound on the per-level jet residual $\vert \Delta^{(n)}\vert $ & Ch 11 \\
 \hyperref[prop:nuclear-groebner-reduction]{prop} & Unique nuclear normal form via Gröbner reduction in $H_n(q)$ & Ch 12 \\
@@ -79975,6 +79939,7 @@ Label & Title & Chapter \\
 \hyperref[conj:lqg-entropy-qdim-partition-pole]{conj} & Horizon entropy as the $q$-dimension partition-function pole & Ch 13 \\
 \hyperref[conj:infinitesimal-frobenius]{conj} & Infinitesimal Frobenius pairing: $\int_A \circ \mu =\allowbreak{} \mathrm{id} +\allowbreak{} O(\varepsilon)$ & Ch 26 \\
 \hyperref[conj:infinitesimal-observability]{conj} & Infinitesimal observability: $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) \leq\allowbreak{} \varepsilon$ & Ch 25 \\
+\hyperref[conj:unified-curvature-rank-mass-formula]{conj} & Unified curvature-rank mass formula (clarifies six terms + Term 7) & Ch 11 \\
 \hyperref[conj:vacuum-epsilon]{conj} & Infinitesimal vacuum: $\mathrm{Geom}(\bigcirc) =\allowbreak{} \varepsilon$ & Ch 25 \\
 \hyperref[conj:inter-nucleon-channel-color-tube]{conj} & Inter-nucleon Hecke channel assignment from Bring color-tube weighting & Ch 6 \\
 \hyperref[conj:single-volume-irrationality]{conj} & Irrationality of a single hyperbolic knot volume & Ch 14 \\
