@@ -2,12 +2,12 @@
 |:----:|-----|:---:|------|-----------|--------|-----|
 | 0 | value | — | $\varnothing$ | **Photon** | (self) | No knot, no transport; fiber value only |
 | 1 | linear | 0 | $0_1$ | **Neutrino** $\nu$ | $\nu^{\sigma}$ (orientation) | Unknot; amphichiral; framing distinguishes $\nu/\nu^{\sigma}$ |
-| 2 | quadratic | 0 | $L2a1$ | **Gluon** | (self) | Hopf link; linking number requires curvature |
-| 3 | cubic | 3 | $3_1$ | **Electron** $e^-$, **up** $u$ | **Positron** $e^+$, **down** $u^{\sigma}$ | Trefoil is chiral ($T_{2,3} \neq T_{2,3}^{\sigma}$); mirror = antiparticle |
-| 3 | cubic | 3 | $3_1^{\sigma}$ | **Positron** $e^+$, **down** $d$ | **Electron** $e^-$, $d^{\sigma}$ | Right trefoil; opposite chirality |
-| 4 | quartic | 4 | $4_1$ | **Higgs** $H$ (mass mechanism) | (self) | Figure-eight is amphichiral ($H = H^{\sigma}$) |
+| 2 | quadratic | 2 | $L2a1$ ($2^2_1$) | **Gluon** ($B_2$); primary $e^-$ ($\sigma_0\sigma_1\sigma_0 \in B_3$) | (self) / $e^+$ | Hopf link; linking number requires curvature |
+| 3 | cubic | 3 | $3_1$ | Backup **electron** $e^-$, partner of **up** $u$ | Backup $e^+$, partner of $d$ | Trefoil is chiral ($T_{2,3} \neq T_{2,3}^{\sigma}$); two-strand backup and quark partner |
+| 3 | cubic | 3 | $3_1^{\sigma}$ | Backup **positron** $e^+$, partner of **down** $d$ | Backup $e^-$, $d^{\sigma}$ | Right trefoil; opposite chirality |
+| 4 | quartic | 4 | $4_1$; $4^2_1$ | **Higgs** $H$ ($4_1$); primary **muon** $\mu^-$ ($T(2,4)$) | (self) / $\mu^+$ | Amphichiral $4_1$ mass mechanism; Solomon link from $\sigma_0^4\sigma_1^{-1} \in B_3$ |
 | 4 | quartic | 0+0+0 | $\mathcal{B}_3$ | **Proton** $p$, **neutron** $n$ | $p^{\sigma}$, $n^{\sigma}$ | Borromean link of 3 quarks; linking requires quartic |
-| 5 | quintic | 5 | $5_1$ | **Muon** $\mu^-$, **charm** $c$ | $\mu^+$, $c^{\sigma}$ | Cinquefoil; chiral, genus 2 |
-| 5 | quintic | 5 | $5_1^{\sigma}$ | **Antimuon** $\mu^+$, **strange** $s$ | $\mu^-$, $s^{\sigma}$ | Mirror cinquefoil |
-| 7 | septic | 7 | $7_1$ | **Tau** $\tau^-$, **bottom** $b$ | $\tau^+$, $b^{\sigma}$ | Third-generation torus knot |
+| 5 | quintic | 5 | $5^2_1$; $5_1$ | Primary **tau** $\tau^-$ ($5^2_1$); backup $\mu^-$, partner of **charm** $c$ ($5_1$) | $\tau^+$; $\mu^+$, $c^{\sigma}$ | Hyperbolic Whitehead link ($\mathrm{Vol}=4G$) and chiral cinquefoil |
+| 5 | quintic | 5 | $5_1^{\sigma}$ | Backup **antimuon** $\mu^+$, partner of **strange** $s$ | $\mu^-$, $s^{\sigma}$ | Mirror cinquefoil |
+| 7 | septic | 7 | $7_1$ | Backup **tau** $\tau^-$, partner of **bottom** $b$ | $\tau^+$, $b^{\sigma}$ | Third-generation two-strand torus knot and quark partner |
 | 8 | octic | 8 | $8_{19}$ | Hopf${}^2$ **color binding** | — | $T_{3,4}$ force carrier in $H^{0,1}$ |

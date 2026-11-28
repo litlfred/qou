@@ -39,9 +39,9 @@ $$
   +  \sum_{\text{crossings}} \mathfrak{E}_{\times}(q)
 $$
 
-- **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy. The trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
-- **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. The CAL-2 calibration sets $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_q^2$ and so fixes $q_0$; this is a calibration, not a derived mass.
-- **Links**: Linking numbers contribute inter-component crossing energy.
+- **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy; in the preserved two-strand backup model the trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
+- **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. At the active proton-pinned aether parameter $q_0$, the figure-eight Higgs period coupling gives $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ as a $+211.21\;\mathrm{ppb}$ forward prediction (while the ideal-layer CAL-2 muon-ratio pin stays on hold pending rederivation from the muon carrier).
+- **Links**: Linking numbers and hyperbolic link complements govern multi-component closures, including the primary three-strand charged-lepton ladder ($e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, and $\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$ Whitehead link with $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$).
 
 ## Jones polynomial at $q = q_0$
 
