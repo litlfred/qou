@@ -13,7 +13,7 @@
   ],
   "label": "thm:equivariant-hodge-moduli-three-parameters",
   "kind": "theorem",
-  "title": "Equivariant polarised Hodge data on 2W form a three-parameter family",
+  "title": "Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-equivariant-polarised-hodge-datum"
   ],
