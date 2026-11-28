@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "wenzl1988",
+  "library": {
+    "docId": "wenzl1988",
+    "dir": "library/wenzl1988",
+    "pdf": "library/wenzl1988/wenzl1988.pdf",
+    "stage": "candidates",
+    "pages": 35,
+    "sections": 35
+  },
   "type": "article-journal",
   "title": "Hecke algebras of type $A_n$ and subfactors",
   "author": [
@@ -21,5 +29,5 @@
     ]
   },
   "DOI": "10.1007/BF01404457",
-  "note": "Wenzl's Hecke-An subfactors paper. QOU delta-q-decoration.lean inline-DOI comments cite a different Wenzl 1988 paper with DOI 10.1007/BF01393839 — added as wenzl1988b below per wrong-work-split triage 2026-05-19."
+  "note": "PDF library/wenzl1988/ — Wenzl's Hecke-An subfactors paper. QOU delta-q-decoration.lean inline-DOI comments cite a different Wenzl 1988 paper with DOI 10.1007/BF01393839 — added as wenzl1988b below per wrong-work-split triage 2026-05-19."
 }
