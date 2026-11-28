@@ -941,6 +941,8 @@
     "nucleon_chain_sets_the_transition_probe",
     "nucleon_h3_marshalling_divergence_probe",
     "nucleon_sign_block_n3_probe",
+    "nucleon_split_scale_ratio_probe",
+    "nucleon_split_two_scale_probe",
     "nucleon_word_route_divergence_probe",
     "nv1_candidate_a_doubleprime",
     "nv_categorical_derivation_probe",
