@@ -4,11 +4,12 @@ standard construction applied to the structure above. They are stated
 here in words; the mass-analysis chapter records each step with its
 algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 
-1. **From processes to braids.** A configuration of strands followed
-   through the internal time-flow traces out a braid, and composing
-   processes composes braids. The braiding of the category therefore
-   gives a representation of the braid group, and integrating it over
-   surfaces lands in the Iwahori–Hecke algebra $H_n(q)$.
+1. **From processes to braids.** Follow a few strands through the
+   internal time-flow and they trace out a braid. Doing one process
+   after another stacks their braids. The braiding of the category
+   therefore gives a representation of the [braid group](#def:braid-group) $B_n$, and
+   integrating it over surfaces lands in the Iwahori–Hecke algebra
+   $H_n(q)$ ([Hecke algebra from braiding](#rem:hecke-algebra-from-braiding)).
 
 2. **From braids to knots.** Joining the ends of a braid closes it
    into a knot or link. A theorem of Jones and Ocneanu gives a unique
