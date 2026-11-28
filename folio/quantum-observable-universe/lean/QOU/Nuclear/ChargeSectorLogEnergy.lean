@@ -101,7 +101,9 @@ theorem ratioA'_lt_two_ninths (q : ℝ) (hq : 1 < q) : ratioA' q < 2 / 9 := by
 Under A′ the electron has `−log Z_e = 6 log q + 3 log [2]_q` (`electronLogA'`) and Euler weight
 `−q∂_q log Z_e = 6 + 3(q² − 1)/(q² + 1) = (9q² + 3)/(q² + 1)` (`electronEulerA'`; the derivative is
 computed in the probe). The family `E_c = −log Z − c · q∂_q log Z` interpolates the log chart
-(`c = 0`) and the Euler mass chart (`c → ∞`), and every member is additive on split unions. The n–p
+(`c = 0`) and the Euler mass chart (`c → ∞`), and every member is additive on split unions.
+A′ is one sector normalisation among three (A, A′, B); it is not singled out by Markov invariance,
+since sector restrictions are not Markov-invariant (audit §10). The n–p
 cell `Z_n = q⁻² Z_p` gives `E_c(n) − E_c(p) = 2 log q + 2c`.
 
 `legendre_ratio_lt`: whenever the neutron is heavier (`log q + c > 0`) and the electron positive

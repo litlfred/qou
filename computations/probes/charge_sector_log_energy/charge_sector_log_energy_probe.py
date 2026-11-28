@@ -141,9 +141,30 @@ def main() -> int:
         print(norm, rows[norm]["ratio_np_over_me_exact"], "at q0:", mp.nstr(f(q0), 15),
               "| E_p/E_e:", mp.nstr(fp(q0), 10))
 
-    # Legendre family E_c = -log Z - c q d/dq log Z under A' (link-invariant, unknot = vacuum).
-    Zp_, Ze_ = weight(1, tn[1], wn, "A'"), weight(-3, te[-3], we, "A'")
     ev = lambda e: sp.lambdify(q, e, "mpmath")(q0)
+    # Legendre family E_c = -log Z - c q d/dq log Z in every normalisation; window where e and p > 0.
+    legendre_all = {}
+    for norm in ("B", "A", "A'"):
+        zp, ze = weight(1, tn[1], wn, norm), weight(-3, te[-3], we, norm)
+        le, lp = ev(-sp.log(ze)), ev(-sp.log(zp))
+        w_e, w_p = ev(-q * sp.diff(sp.log(ze), q)), ev(-q * sp.diff(sp.log(zp), q))
+        lo = -le / w_e if w_e > 0 else -mp.inf
+        hi = -lp / w_p if w_p < 0 else mp.inf
+        entry = {"c_window": [fmt(lo, dps=20), fmt(hi, dps=20)], "window_empty": bool(lo >= hi)}
+        if lo < hi:
+            entry["ratio_sup_on_window"] = fmt((2 * mp.log(q0) + 2 * hi) / (le + hi * w_e), dps=OUT_DPS)
+        legendre_all[norm] = entry
+        print("Legendre", norm, entry)
+    # Markov stabilisation changes the parity of every K-sector label (k = n - 2d), so no sector of
+    # a word on n strands has a same-label counterpart after stabilisation.
+    te4 = sector_traces(4, ELECTRON + [3])
+    parity_shift = all((k % 2) != (kk % 2) for k in te for kk in te4)
+    # Full framing-corrected traces (def:mass-identity) are Markov invariant: check on the electron.
+    full = lambda n, word: sp.simplify(q ** (-2 * writhe(word)) * sum(q ** k * v for k, v in sector_traces(n, word).items()))
+    markov_full = sp.simplify(full(3, ELECTRON) - full(4, ELECTRON + [3])) == 0
+
+    # Legendre family E_c = -log Z - c q d/dq log Z under A' (Lean bound).
+    Zp_, Ze_ = weight(1, tn[1], wn, "A'"), weight(-3, te[-3], we, "A'")
     Le, Lp = ev(-sp.log(Ze_)), ev(-sp.log(Zp_))
     we_, wp_ = ev(-q * sp.diff(sp.log(Ze_), q)), ev(-q * sp.diff(sp.log(Zp_), q))
     c_min = -Le / we_                       # electron positive above this
@@ -181,6 +202,9 @@ def main() -> int:
     wb.add_data("electron_sector_traces", {str(k): str(v) for k, v in te.items()})
     wb.add_data("normalisations", rows)
     wb.add_data("legendre_family_Aprime", legendre)
+    wb.add_data("legendre_family_all_normalisations", legendre_all)
+    wb.add_data("markov", {"sector_label_parity_flips_on_stabilisation": parity_shift,
+                           "full_framed_trace_invariant_electron": bool(markov_full)})
     wb.add_data("comparison_only", {
         "measured_np_over_me": fmt(measured, dps=20),
         "Ze_A_that_would_match": fmt(needed_Ze_A, dps=20),
@@ -207,6 +231,12 @@ def main() -> int:
                      int(all(mp.mpf(rows[k]["mass_chart_euler"]["proton_energy_over_me_at_q0"]) < 0
                              for k in rows)), 1, 0,
                      source="Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)")
+    wb.add_assertion("sector_labels_not_markov_stable", int(parity_shift), 1, 0,
+                     source="k = n - 2d changes parity with n")
+    wb.add_assertion("full_framed_trace_markov_invariant", int(markov_full), 1, 0,
+                     source="def:mass-identity")
+    wb.add_assertion("legendre_B_window_empty", int(legendre_all["B"]["window_empty"]), 1, 0,
+                     source="no c makes e and p both positive under B")
     wb.add_assertion("legendre_sup_below_lean_bound",
                      int(ratio_c(c_max) < 2 / we_ <= mp.mpf(1) / 3), 1, 0,
                      source="QOU.Nuclear.ChargeSectorLogEnergy.legendre_ratio_lt_third")

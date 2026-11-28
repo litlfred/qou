@@ -156,47 +156,61 @@ strand-end merge ceiling (binding only).
 
 ## 9. Which additive functionals are left, and the bound on all of them (owner: "close derivation gaps")
 
+> **Correction (same day, after testing Markov stabilisation, §10).** An earlier version of this
+> section said that link invariance singles out A′ and that Markov stabilisation and the vacuum
+> unknot set the per-strand and per-component constants to 0 relative to A′. That was wrong. A′ is
+> B/[2]ⁿ, and dividing by [2]ⁿ is not Markov-invariant: stabilising multiplies the total by 1/[2].
+> The invariant object is B, the full framing-corrected trace of `def:mass-identity`. §10 has the
+> corrected statement. The Lean bound below is unaffected, because it is a statement about A′
+> whatever A′'s status is.
+
 On split unions these quantities add: log Z, every q∂_q-derivative of it, the strand count n, the
-writhe w and the number of components. So the general additive energy is
+writhe w and the number of components. The general additive energy is
 
   E = −a·log Z − b·q∂_q log Z + μ·n + ν·w + κ·(components) (+ higher δ^k log Z terms).
 
-Each coefficient, and the principle that fixes it:
+The A / A′ / B choice on sectors amounts to choosing μ and ν. No principle fixes it at sector level
+(§10), so all three are reported. With c = b/a free and CAL-1 fixing a:
 
-| coefficient | fixed by | value |
-|---|---|---|
-| ν (writhe) | energy is a link invariant, so framing is corrected: normalisation A′, not A | built into A′ |
-| μ (per strand) | Markov stabilisation: the unknot on 1 and on 2 strands are the same link | μ = 0 relative to A′'s 1/[2]ⁿ |
-| κ (per component) | the unknot is the vacuum: E(unknot) = 0 | κ = 0 |
-| a | CAL-1 on the same functional | Λ = m_e/E(e) |
-| c = b/a (log chart vs mean energy) | **not fixed by any principle on record** | free |
-| higher δ^k terms (k ≥ 2) | not fixed; the n–p pure power gives 0 for them, so they only move the electron | free |
+| normalisation | c-window with E_e, E_p > 0 (at q₀) | sup of (m_n − m_p)/m_e on the window | proved bound, all q > 1 |
+|---|---|---|---|
+| B | empty | none: no c makes both positive | ratio = 1/3 for every c |
+| A | (−6.72, 1.460) | 1.226 | — |
+| A′ | (−0.431, 1.460) | 0.2621 | < 2/w_e ≤ 1/3 (`legendre_ratio_lt_third`) |
+
+Comparison only: the measured ratio is 2.531, 2.06 times the largest supremum (A).
 
 Lean, new:
 - `QOU.Nuclear.ElectronChargeSectorTrace`: σ₀σ₁σ₀ acts by q³ on the all-down sector. This discharges
   the stated trace input of `ChargeSectorWeights`.
-- `ChargeSectorLogEnergy.legendre_ratio_lt_third`: for **every** c with the neutron heavier and the
-  electron positive, (m_n − m_p)/m_e < 2/w_e ≤ 1/3, for every q > 1.
+- `ChargeSectorLogEnergy.legendre_ratio_lt_third`: under A′, for every c with the neutron heavier and
+  the electron positive, (m_n − m_p)/m_e < 2/w_e ≤ 1/3, for every q > 1.
 
-At q₀ (probe, `legendre_family_Aprime`), requiring the proton to be positive as well limits c to
-(−0.431, 1.460). The supremum of the ratio there is 0.2621, against the Lean bound 2/w_e = 0.3169.
-Comparison only: the measured ratio is 2.531, which is 9.7 times the supremum.
-
-**What this closes.** Under the principles in the table, the whole log ↔ mean-energy (Legendre) family
-of additive, link-invariant, vacuum-normalised energies is excluded for n − p, with one scale fixed by
-CAL-1. That holds for every q, not just q₀.
-
-**What is left (scope (a)).** Only two escapes remain:
+**What is left (scope (a)).** Two escapes remain, plus the coloured route of §10:
 1. **Higher Euler terms δ^k log Z, k ≥ 2.** They leave n − p unchanged and only lower the electron's
-   energy. A coefficient chosen to lower it far enough would be a fit, unless a principle fixes the
-   tower (none does; the bridge's §8 says the same).
+   energy. Their size is unfixed, so choosing it would be a fit.
 2. **A non-additive energy.** The production mass identity is one. It would need a derivation of why
    split unions do not add.
 
-Either is an owner-level change to the energy dictionary (`qou-91w7`), not a derivation step.
+## 10. Markov stabilisation: the charge sectors are not invariant, and the invariant cannot split n from p
 
-**Caveat on "link invariant".** The full framing-corrected trace is a link invariant. Its
-restriction to one K-sector is not, in general, invariant under Markov stabilisation, because
-stabilising adds a strand and moves the sector label. The table above uses invariance only to fix
-ν, μ and κ on the unknot. It does not claim that the sector weights are invariants. Proving which
-sector maps go with which under stabilisation is open.
+Probe, field `markov`:
+- **The full framing-corrected trace is Markov-invariant** (checked on the electron, σ₀σ₁σ₀ → σ₀σ₁σ₀σ₂).
+- **The sector labels are not.** On n strands the K-weights are q^(n−2d), so every label has the parity
+  of n. After stabilisation no sector has a same-label counterpart. For example, the electron's
+  K = q⁻³ sector does not exist on 4 strands. Each old sector's weight splits between the two
+  neighbouring labels.
+- **Markov plus the vacuum unknot, on full traces.** An additive energy with E(unknot) = 0 on 1 and on
+  2 strands forces μ = 0 and κ = Λ·log[2]_q. So E = −Λ log(m/[2]^c), where c is the number of
+  components. At q = 1, m = 2^c (PR #10059), so **every energy of this form vanishes at q = 1**,
+  which agrees with `qou-az9l`.
+- **But this energy cannot split n from p.** It depends on the link alone, and both nucleons close to
+  the Borromean rings, which are amphichiral. So m_n = m_p at every q (#10059 §1).
+
+**What this settles.** Splitting n from p needs more than the link. It needs labels on the strands,
+i.e. a coloured-link invariant. The K-sector restriction used in §3 to §9 is a non-invariant shadow of
+such a labelling. #10059 found the same: "restriction to a weight space is the only live one". The
+derivation gap is now precise: find a strand colouring whose coloured invariant is Markov-invariant
+and separates the K = q and K = q⁻¹ nucleons. That is the colour-states front (thread "Adopt strand
+colour states, trace impacts"; ruling 2026-11-22: the three states of a strand are the three
+colours).

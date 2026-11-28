@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T19:34:06.268818+00:00",
-  "commitSha": "d9959cb2ef873a151b6ed5c1ede3834fe2e3850e",
+  "computedAt": "2026-11-28T19:36:16.452884+00:00",
+  "commitSha": "d1ccc9f13a1f1657fc87b65783fc3c172b1f60db",
   "assertions": [
     {
       "name": "nucleon_sectors_equal_trace",
@@ -61,6 +61,30 @@
       "source": "Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)"
     },
     {
+      "name": "sector_labels_not_markov_stable",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "k = n - 2d changes parity with n"
+    },
+    {
+      "name": "full_framed_trace_markov_invariant",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "def:mass-identity"
+    },
+    {
+      "name": "legendre_B_window_empty",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "no c makes e and p both positive under B"
+    },
+    {
       "name": "legendre_sup_below_lean_bound",
       "computed": 1,
       "expected": 1,
@@ -70,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 14,
   "computation": "charge_sector_log_energy_probe",
   "scriptFile": "charge_sector_log_energy_probe.py",
-  "scriptHash": "1e04519b359e",
-  "scriptCommitSha": "d9959cb2ef873a151b6ed5c1ede3834fe2e3850e",
+  "scriptHash": "878a8b82cb97",
+  "scriptCommitSha": "a65c3550369b9d404644ac00a27bb6c6f9334f97",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -197,6 +221,35 @@
       "ratio_at_c0_log_chart": "0.076670752058811984326010995989459676041426300543714",
       "ratio_sup_on_window": "0.26209399275082489986778735635905470117370250073143",
       "lean_bound_two_over_we": "0.31686224599855853511582231593389666760979628158759"
+    },
+    "legendre_family_all_normalisations": {
+      "B": {
+        "c_window": [
+          "-0.10434072031951951232",
+          "-1.2987408292140621112"
+        ],
+        "window_empty": true
+      },
+      "A": {
+        "c_window": [
+          "-6.7194680195811170866",
+          "1.4599227650137635074"
+        ],
+        "window_empty": false,
+        "ratio_sup_on_window": "1.2263541960932443363796049043362021242940522201574"
+      },
+      "A'": {
+        "c_window": [
+          "-0.43121573874989166091",
+          "1.4599227650137635074"
+        ],
+        "window_empty": false,
+        "ratio_sup_on_window": "0.26209399275082489986778735635905470117370250073143"
+      }
+    },
+    "markov": {
+      "sector_label_parity_flips_on_stabilisation": true,
+      "full_framed_trace_invariant_electron": true
     },
     "comparison_only": {
       "measured_np_over_me": "2.5309882892198077519",
