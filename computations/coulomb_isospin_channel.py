@@ -89,9 +89,18 @@ def em_rank_split(A: int, T: Fraction, Tz: Fraction) -> dict[str, Fraction]:
 
 
 # ── the one EM scale ───────────────────────────────────────────────────────────
+_ALPHA_HBAR_C_CACHE: dict[int, "mp.mpf"] = {}
+_R_RMS_CAL3_CACHE: dict[tuple[int, int], "mp.mpf"] = {}
+
+
 def alpha_hbar_c() -> "mp.mpf":
-    from coulomb_energy import alpha_em_hbar_c_mev_fm
-    return alpha_em_hbar_c_mev_fm()
+    prec = mp.mp.prec
+    val = _ALPHA_HBAR_C_CACHE.get(prec)
+    if val is None:
+        from coulomb_energy import alpha_em_hbar_c_mev_fm
+        val = alpha_em_hbar_c_mev_fm()
+        _ALPHA_HBAR_C_CACHE[prec] = val
+    return val
 
 
 def pair_weight_mev(r_rms_fm, f=None) -> "mp.mpf":
@@ -104,8 +113,13 @@ def r_rms_cal3_conditional(A: int) -> "mp.mpf":
     """CONDITIONAL length: r_rms = sqrt(3/5)·λ̄_π·A^{1/3}, the rms radius of the uniform
     ball that `coulomb_energy.nuclear_radius_fm` uses (coefficient 1 on ħc/m_π selected,
     A^{1/3} assumed). Not derived; carried only so a number can be printed."""
-    from coulomb_energy import nuclear_radius_fm
-    return mp.sqrt(mp.mpf(3) / 5) * nuclear_radius_fm(A)
+    key = (mp.mp.prec, A)
+    val = _R_RMS_CAL3_CACHE.get(key)
+    if val is None:
+        from coulomb_energy import nuclear_radius_fm
+        val = mp.sqrt(mp.mpf(3) / 5) * nuclear_radius_fm(A)
+        _R_RMS_CAL3_CACHE[key] = val
+    return val
 
 
 def em_energy_mev(Z: int, A: int, r_rms_fm, f=None) -> "mp.mpf":

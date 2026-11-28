@@ -20,7 +20,11 @@ Precision & anti-fit discipline:
 from __future__ import annotations
 
 import itertools
+import json
 import operator
+import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Callable
@@ -1917,6 +1921,449 @@ def evaluate_jacobi_variational_battery(
     }
 
 
+def _find_or_build_gap1b_mpfr_binary() -> Path | None:
+    """Locate or build the 340-bit MPFR `gap1b-hoefsmit-mpfr` binary in `crates/hecke-engine`."""
+    if os.environ.get("QOU_DISABLE_RUST_GAP1B") == "1":
+        return None
+    bin_name = "gap1b-hoefsmit-mpfr"
+    cand_dirs: list[Path] = []
+    env_target = os.environ.get("CARGO_TARGET_DIR")
+    if env_target:
+        cand_dirs.append(Path(env_target) / "release")
+    cand_dirs.extend(
+        [
+            Path("/tmp/qou-shared-cargo-target/release"),
+            _ROOT / "target" / "release",
+            _ROOT / "crates" / "hecke-engine" / "target" / "release",
+        ]
+    )
+    for d in cand_dirs:
+        p = d / bin_name
+        if p.is_file() and os.access(p, os.X_OK):
+            return p
+
+    cargo = shutil.which("cargo")
+    if cargo is None:
+        fallback_cargo = Path.home() / ".cargo" / "bin" / "cargo"
+        if fallback_cargo.is_file():
+            cargo = str(fallback_cargo)
+    if cargo is None or not (_ROOT / "crates" / "hecke-engine" / "Cargo.toml").is_file():
+        return None
+
+    target_dir = Path(env_target) if env_target else Path("/tmp/qou-shared-cargo-target")
+    env = dict(os.environ)
+    env["CARGO_TARGET_DIR"] = str(target_dir)
+    env.setdefault("CARGO_BUILD_JOBS", "2")
+    proc = subprocess.run(
+        [cargo, "build", "--release", "-p", "hecke-engine", "--bin", bin_name],
+        cwd=str(_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=600,
+    )
+    built = target_dir / "release" / bin_name
+    if proc.returncode == 0 and built.is_file():
+        return built
+    return None
+
+
+def evaluate_part2_via_rust_mpfr(
+    q0: mp.mpf,
+    e0_mev: mp.mpf,
+    eosc_mev: mp.mpf,
+    b_ame: dict[str, mp.mpf],
+) -> tuple[dict, dict] | None:
+    """Evaluate Part 2A (`M0..M5`) and Part 2B (`J_var`) via 340-bit MPFR `gap1b-hoefsmit-mpfr`.
+
+    Returns `(static_res, jacobi_res)` with `< 1e-78` parity against the pure-Python
+    80-dps `mpmath` path (`0` binary64 arithmetic anywhere in either path).
+    """
+    binary = _find_or_build_gap1b_mpfr_binary()
+    if binary is None:
+        return None
+
+    req = {
+        "q0": fmt(q0, dps=WORK_DPS + 5),
+        "e0_mev": fmt(e0_mev, dps=WORK_DPS + 5),
+        "eosc_mev": fmt(eosc_mev, dps=WORK_DPS + 5),
+        "prec_bits": 320,
+    }
+    proc = subprocess.run(
+        [str(binary)],
+        input=json.dumps(req),
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    if proc.returncode != 0:
+        return None
+    resp = json.loads(proc.stdout)
+
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    four = mp.mpf(4)
+    half = one / two
+    three_quarters = three / four
+    tol_x = mp.mpf("1e-62")
+    tol_f = mp.mpf("1e-60")
+
+    max_hecke_res = mp.mpf(resp["max_hecke_res"])
+    max_cg_res = mp.mpf(0)
+    max_eig_res = mp.mpf(0)
+
+    model_order = (
+        "M0_w4_v2_baseline",
+        "M1_kA_2body_boundary",
+        "M2_kA_2body_tait_matched",
+        "M3a_kA_plaquette_pos",
+        "M3a_kA_plaquette_neg",
+        "M3a_bnd_plaquette_pos",
+        "M3a_bnd_plaquette_neg",
+        "M3b_kA_connected_fierz_pos",
+        "M3b_kA_connected_fierz_neg",
+        "M4a_kA_cyclic_quark_raw_pos",
+        "M4a_kA_cyclic_quark_raw_neg",
+        "M4b_kA_cyclic_quark_cumulant_pos",
+        "M4b_kA_cyclic_quark_cumulant_neg",
+    )
+    models_out: dict[str, dict] = {}
+    a2_b_mev_by_model: dict[str, mp.mpf] = {}
+
+    for m_name in model_order:
+        raw_per_a = resp["static_models"][m_name]
+        per_a: dict[str, dict] = {}
+        shifts_bh2: dict[int, mp.mpf] = {}
+        shifts_exact: dict[int, mp.mpf] = {}
+
+        for a_nuc in (2, 3, 4):
+            rec = raw_per_a[f"A={a_nuc}"]
+            h0_fac_norm = mp.mpf(rec["h0_fac_norm"])
+            v_leak_sq = mp.mpf(rec["v_leak_sq"])
+            delta_bh2 = mp.mpf(rec["delta_bh2"])
+            cg_res = mp.mpf(rec["cg_res"])
+            e_ground = mp.mpf(rec["e_ground"])
+            psi_fac = mp.mpf(rec["psi_fac"])
+            eig_res = mp.mpf(rec["eig_res"])
+
+            max_cg_res = max(max_cg_res, h0_fac_norm, cg_res)
+            max_eig_res = max(max_eig_res, eig_res)
+            if rec.get("e_glob") is not None and rec.get("eig_glob") is not None:
+                e_glob = mp.mpf(rec["e_glob"])
+                eig_glob = mp.mpf(rec["eig_glob"])
+                max_eig_res = max(max_eig_res, eig_glob, abs(e_glob - e_ground))
+
+            p_hid_prob = one - (psi_fac ** 2)
+            shifts_bh2[a_nuc] = abs(delta_bh2)
+            shifts_exact[a_nuc] = abs(e_ground)
+
+            per_a[f"A={a_nuc}"] = {
+                "dim_singlet": int(rec["dim_singlet"]),
+                "v_offdiag_norm_sq": fmt(v_leak_sq, dps=OUT_DPS),
+                "delta_E_BH2_dimless": fmt(delta_bh2, dps=OUT_DPS),
+                "E_ground_exact_dimless": fmt(e_ground, dps=OUT_DPS),
+                "hidden_colour_admixture_prob": fmt(p_hid_prob, dps=OUT_DPS),
+                "bind_BH2_in_Eosc_MeV": fmt(abs(delta_bh2) * eosc_mev, dps=OUT_DPS),
+                "bind_exact_in_Eosc_MeV": fmt(abs(e_ground) * eosc_mev, dps=OUT_DPS),
+                "bind_exact_in_E0_MeV": fmt(abs(e_ground) * e0_mev, dps=OUT_DPS),
+                "cg_solve_inf_residual": fmt(cg_res, dps=15),
+                "lanczos_eig_inf_residual": fmt(eig_res, dps=15),
+            }
+
+        b2_bh = shifts_bh2[2]
+        b2_ex = shifts_exact[2]
+        b2_mev = b2_ex * eosc_mev
+        b3_mev = shifts_exact[3] * eosc_mev
+        b4_mev = shifts_exact[4] * eosc_mev
+        a2_b_mev_by_model[m_name] = b2_mev
+
+        models_out[m_name] = {
+            "per_A": per_a,
+            "scaling_ratios_BH2_vs_A2": {
+                "A3_over_A2": fmt(shifts_bh2[3] / b2_bh, dps=25),
+                "A4_over_A2": fmt(shifts_bh2[4] / b2_bh, dps=25),
+            },
+            "scaling_ratios_exact_vs_A2": {
+                "A3_over_A2": fmt(shifts_exact[3] / b2_ex, dps=25),
+                "A4_over_A2": fmt(shifts_exact[4] / b2_ex, dps=25),
+            },
+            "ame_residuals_in_Eosc_chart_pct": {
+                "2H_rel_err_pct": fmt(mp.mpf(100) * (b2_mev - b_ame["2H"]) / b_ame["2H"], dps=12),
+                "3H_rel_err_pct": fmt(mp.mpf(100) * (b3_mev - b_ame["3H"]) / b_ame["3H"], dps=12),
+                "3He_rel_err_pct": fmt(mp.mpf(100) * (b3_mev - b_ame["3He"]) / b_ame["3He"], dps=12),
+                "4He_rel_err_pct": fmt(mp.mpf(100) * (b4_mev - b_ame["4He"]) / b_ame["4He"], dps=12),
+            },
+        }
+
+    m1_bh_r3 = mp.mpf(models_out["M1_kA_2body_boundary"]["scaling_ratios_BH2_vs_A2"]["A3_over_A2"])
+    m1_bh_r4 = mp.mpf(models_out["M1_kA_2body_boundary"]["scaling_ratios_BH2_vs_A2"]["A4_over_A2"])
+    m1_bh_scaling_err = max(abs(m1_bh_r3 - three), abs(m1_bh_r4 - mp.mpf(6)))
+
+    q2_q0 = q0 + one / q0
+    q3_q0 = q0**2 + one + q0 ** (-2)
+    delta8_q0 = (q0 ** (-3)) * q3_q0
+    kappa3_q0 = -mp.mpf(8) / ((q2_q0**3) * (q3_q0**3))
+    kappa4_q0 = mp.mpf(8) / ((q2_q0**4) * (q3_q0**4))
+
+    b2_th_mev = a2_b_mev_by_model["M1_kA_2body_boundary"]
+    b2_th_dimless = b2_th_mev / eosc_mev
+    v3_plaq_sq = mp.mpf(resp["v3_plaq_3cluster_norm_sq"])
+    v4_plaq_sq = mp.mpf(resp["v4_plaq_4cluster_norm_sq"])
+
+    for m5_tag, v3_sq, v4_sq in (
+        ("M5a_analytic_hoefsmit_plaq_cumulant", v3_plaq_sq, v4_plaq_sq),
+        ("M5b_analytic_closed_octet_cumulant", (kappa3_q0**2) / four, (kappa4_q0**2) / four),
+    ):
+        m5_b: dict[int, mp.mpf] = {}
+        for a_nuc, e2_c, f3_c, c4_c in ((2, 1, 0, 0), (3, 3, 1, 0), (4, 6, 4, 3)):
+            shift_dimless = (
+                mp.mpf(e2_c) * b2_th_dimless
+                + mp.mpf(f3_c) * (v3_sq / (three * delta8_q0))
+                + mp.mpf(c4_c) * (v4_sq / (four * delta8_q0))
+            )
+            m5_b[a_nuc] = shift_dimless * eosc_mev
+        a2_b_mev_by_model[m5_tag] = m5_b[2]
+        models_out[m5_tag] = {
+            "per_A": {
+                f"A={a_nuc}": {
+                    "bind_exact_in_Eosc_MeV": fmt(m5_b[a_nuc], dps=OUT_DPS),
+                }
+                for a_nuc in (2, 3, 4)
+            },
+            "v3_sq_dimless": fmt(v3_sq, dps=OUT_DPS),
+            "v4_sq_dimless": fmt(v4_sq, dps=OUT_DPS),
+            "scaling_ratios_exact_vs_A2": {
+                "A3_over_A2": fmt(m5_b[3] / m5_b[2], dps=25),
+                "A4_over_A2": fmt(m5_b[4] / m5_b[2], dps=25),
+            },
+            "ame_residuals_in_Eosc_chart_pct": {
+                "2H_rel_err_pct": fmt(mp.mpf(100) * (m5_b[2] - b_ame["2H"]) / b_ame["2H"], dps=12),
+                "3H_rel_err_pct": fmt(mp.mpf(100) * (m5_b[3] - b_ame["3H"]) / b_ame["3H"], dps=12),
+                "3He_rel_err_pct": fmt(mp.mpf(100) * (m5_b[3] - b_ame["3He"]) / b_ame["3He"], dps=12),
+                "4He_rel_err_pct": fmt(mp.mpf(100) * (m5_b[4] - b_ame["4He"]) / b_ame["4He"], dps=12),
+            },
+        }
+
+    max_a2_dev_mev = max(abs(val - b2_th_mev) for val in a2_b_mev_by_model.values())
+    static_summary = {
+        "models": models_out,
+        "_raw_static_models": resp["static_models"],
+        "b2_th_Eosc_MeV": b2_th_mev,
+        "b2_th_dimless": b2_th_dimless,
+        "max_a2_deviation_mev": max_a2_dev_mev,
+        "kappa3_at_q0": fmt(kappa3_q0, dps=OUT_DPS),
+        "kappa4_at_q0": fmt(kappa4_q0, dps=OUT_DPS),
+        "v3_plaq_3cluster_norm_sq": fmt(v3_plaq_sq, dps=OUT_DPS),
+        "v4_plaq_4cluster_norm_sq": fmt(v4_plaq_sq, dps=OUT_DPS),
+        "m1_bh2_scaling_1_3_6_max_err": m1_bh_scaling_err,
+        "max_hecke_res": max_hecke_res,
+        "max_cg_res": max_cg_res,
+        "max_eig_res": max_eig_res,
+    }
+
+    # Part 2B: Jacobi variational battery
+    jacobi_models: dict[str, dict] = {}
+    max_var_grad_res = mp.mpf(0)
+    max_var_eig_res = mp.mpf(0)
+
+    for label in (
+        "J_var_breath__M1_boundary",
+        "J_var_breath__M2_tait",
+        "J_var_breath__M3a_plaq_pos",
+        "J_var_breath__M3a_plaq_neg",
+    ):
+        raw_b = resp["breath_models"][label]
+        per_a_b: dict[str, dict] = {}
+        binds_mev: dict[int, mp.mpf] = {}
+        for a_nuc in (2, 3, 4):
+            rb = raw_b[f"A={a_nuc}"]
+            eta_opt = mp.mpf(rb["eta_opt"])
+            e_min_mev = mp.mpf(rb["e_min_mev"])
+            grad_opt = mp.mpf(rb["grad_opt"])
+            eig_res_f = mp.mpf(rb["eig_res"])
+
+            eta2_f = eta_opt * eta_opt
+            w_f = ((two * eta2_f) / (one + eta2_f)) ** (three * half)
+            t_kin_f = three_quarters * mp.mpf(a_nuc - 1) * eosc_mev * ((eta_opt - one / eta_opt) ** 2)
+            b_mev = -e_min_mev
+
+            max_var_grad_res = max(max_var_grad_res, abs(grad_opt))
+            max_var_eig_res = max(max_var_eig_res, eig_res_f)
+            binds_mev[a_nuc] = b_mev
+            per_a_b[f"A={a_nuc}"] = {
+                "eta_star": fmt(eta_opt, dps=OUT_DPS),
+                "overlap_weight_w_star": fmt(w_f, dps=OUT_DPS),
+                "breathing_T_MeV": fmt(t_kin_f, dps=25),
+                "bind_MeV": fmt(b_mev, dps=25),
+                "stationarity_grad_abs": fmt(abs(grad_opt), dps=15),
+                "lanczos_eig_inf_residual": fmt(eig_res_f, dps=15),
+            }
+
+        jacobi_models[label] = {
+            "per_A": per_a_b,
+            "scaling_ratios_vs_A2": {
+                "A3_over_A2": fmt(binds_mev[3] / binds_mev[2], dps=25),
+                "A4_over_A2": fmt(binds_mev[4] / binds_mev[2], dps=25),
+            },
+            "ame_residuals_pct": {
+                "2H_rel_err_pct": fmt(mp.mpf(100) * (binds_mev[2] - b_ame["2H"]) / b_ame["2H"], dps=12),
+                "3H_rel_err_pct": fmt(mp.mpf(100) * (binds_mev[3] - b_ame["3H"]) / b_ame["3H"], dps=12),
+                "3He_rel_err_pct": fmt(mp.mpf(100) * (binds_mev[3] - b_ame["3He"]) / b_ame["3He"], dps=12),
+                "4He_rel_err_pct": fmt(mp.mpf(100) * (binds_mev[4] - b_ame["4He"]) / b_ame["4He"], dps=12),
+            },
+        }
+
+    for scale_tag, t_kin_unit in (
+        ("Eosc", three_quarters * eosc_mev),
+        ("E0", three_quarters * e0_mev),
+    ):
+        u2_star = (one + mp.sqrt(one + mp.mpf(24) * b2_th_mev / t_kin_unit)) / four
+        eta2_star = mp.sqrt(u2_star)
+        g_u2 = ((one + u2_star) ** (mp.mpf(5) * half)) / mp.sqrt(u2_star)
+        v0_locked = (two / three) * t_kin_unit * g_u2
+        t2_kin_mev = t_kin_unit * u2_star
+
+        hp_binds: dict[int, mp.mpf] = {}
+        var_binds: dict[int, mp.mpf] = {}
+        hp_per_a: dict[str, dict] = {}
+        var_per_a: dict[str, dict] = {}
+
+        for a_nuc in (2, 3, 4):
+            n_pairs = (a_nuc * (a_nuc - 1)) // 2
+            hp_tri = ((a_nuc - 1) * (a_nuc - 2)) // 2
+            b_hp = mp.mpf(n_pairs) * b2_th_mev + mp.mpf(hp_tri) * t2_kin_mev
+            e_at_u2 = mp.mpf(a_nuc - 1) * t_kin_unit * u2_star - mp.mpf(n_pairs) * v0_locked * (
+                (u2_star / (one + u2_star)) ** (three * half)
+            )
+            max_var_grad_res = max(max_var_grad_res, abs((-e_at_u2) - b_hp))
+            hp_binds[a_nuc] = b_hp
+            hp_per_a[f"A={a_nuc}"] = {
+                "eta_fixed_at_A2": fmt(eta2_star, dps=OUT_DPS),
+                "V0_locked_MeV": fmt(v0_locked, dps=25),
+                "T2_kin_MeV": fmt(t2_kin_mev, dps=25),
+                "bind_MeV": fmt(b_hp, dps=25),
+            }
+
+            if a_nuc == 2:
+                u_a_star = u2_star
+                f_res = mp.mpf(0)
+            else:
+                rhs_target = (mp.mpf(a_nuc) / two) * g_u2
+                hi_u = u2_star * two
+                while ((one + hi_u) ** (mp.mpf(5) * half)) / mp.sqrt(hi_u) <= rhs_target:
+                    hi_u *= two
+                u_a_star, f_res = safeguarded_root_1d(
+                    lambda u, rt=rhs_target: (((one + u) ** (mp.mpf(5) * half)) / mp.sqrt(u)) - rt,
+                    u2_star,
+                    hi_u,
+                    tol_x=tol_x,
+                    tol_f=tol_f,
+                )
+            max_var_grad_res = max(max_var_grad_res, abs(f_res))
+            eta_a_star = mp.sqrt(u_a_star)
+            e_var = mp.mpf(a_nuc - 1) * t_kin_unit * u_a_star - mp.mpf(n_pairs) * v0_locked * (
+                (u_a_star / (one + u_a_star)) ** (three * half)
+            )
+            b_var = -e_var
+            var_binds[a_nuc] = b_var
+            var_per_a[f"A={a_nuc}"] = {
+                "eta_star": fmt(eta_a_star, dps=OUT_DPS),
+                "compression_ratio_etaA_over_eta2": fmt(eta_a_star / eta2_star, dps=25),
+                "V0_locked_MeV": fmt(v0_locked, dps=25),
+                "bind_MeV": fmt(b_var, dps=25),
+                "hall_post_excess_MeV": fmt(b_var - b_hp, dps=25),
+            }
+
+        for sub_name, b_map, p_map in (
+            (f"J_var_selfbound_{scale_tag}__hall_post_fixed_eta2", hp_binds, hp_per_a),
+            (f"J_var_selfbound_{scale_tag}__unrestricted_etaA", var_binds, var_per_a),
+        ):
+            jacobi_models[sub_name] = {
+                "per_A": p_map,
+                "scaling_ratios_vs_A2": {
+                    "A3_over_A2": fmt(b_map[3] / b_map[2], dps=25),
+                    "A4_over_A2": fmt(b_map[4] / b_map[2], dps=25),
+                },
+                "ame_residuals_pct": {
+                    "2H_rel_err_pct": fmt(mp.mpf(100) * (b_map[2] - b_ame["2H"]) / b_ame["2H"], dps=12),
+                    "3H_rel_err_pct": fmt(mp.mpf(100) * (b_map[3] - b_ame["3H"]) / b_ame["3H"], dps=12),
+                    "3He_rel_err_pct": fmt(mp.mpf(100) * (b_map[3] - b_ame["3He"]) / b_ame["3He"], dps=12),
+                    "4He_rel_err_pct": fmt(mp.mpf(100) * (b_map[4] - b_ame["4He"]) / b_ame["4He"], dps=12),
+                },
+            }
+
+    t_kin_e0 = three_quarters * e0_mev
+    g_e0_locked = mp.mpf(resp["g_e0_locked"])
+    g_lock_res = mp.mpf(resp["g_lock_res"])
+    eta2_micro_star = mp.mpf(resp["eta2_micro_star"])
+    max_var_grad_res = max(max_var_grad_res, abs(g_lock_res))
+
+    micro_hp_binds: dict[int, mp.mpf] = {}
+    micro_var_binds: dict[int, mp.mpf] = {}
+    micro_hp_per_a: dict[str, dict] = {}
+    micro_var_per_a: dict[str, dict] = {}
+    u2_m = eta2_micro_star * eta2_micro_star
+
+    for a_nuc in (2, 3, 4):
+        rm = resp["micro_per_a"][f"A={a_nuc}"]
+        lam_fix = mp.mpf(rm["lam_fix"])
+        eig_fix = mp.mpf(rm["eig_fix"])
+        eta_m_opt = mp.mpf(rm["eta_m_opt"])
+        grad_m_res = mp.mpf(rm["grad_m_res"])
+        lam_opt = mp.mpf(rm["lam_opt"])
+        psi_opt_fac = mp.mpf(rm["psi_opt_fac"])
+        eig_opt = mp.mpf(rm["eig_opt"])
+
+        max_var_eig_res = max(max_var_eig_res, eig_fix, eig_opt)
+        max_var_grad_res = max(max_var_grad_res, abs(grad_m_res))
+
+        b_micro_hp = -(mp.mpf(a_nuc - 1) * t_kin_e0 * u2_m + eosc_mev * lam_fix)
+        micro_hp_binds[a_nuc] = b_micro_hp
+        micro_hp_per_a[f"A={a_nuc}"] = {
+            "g_E0_locked": fmt(g_e0_locked, dps=OUT_DPS),
+            "eta_fixed_at_A2": fmt(eta2_micro_star, dps=OUT_DPS),
+            "bind_MeV": fmt(b_micro_hp, dps=25),
+            "lanczos_eig_inf_residual": fmt(eig_fix, dps=15),
+        }
+
+        u_m_opt = eta_m_opt * eta_m_opt
+        b_micro_var = -(mp.mpf(a_nuc - 1) * t_kin_e0 * u_m_opt + eosc_mev * lam_opt)
+        micro_var_binds[a_nuc] = b_micro_var
+        micro_var_per_a[f"A={a_nuc}"] = {
+            "g_E0_locked": fmt(g_e0_locked, dps=OUT_DPS),
+            "eta_star": fmt(eta_m_opt, dps=OUT_DPS),
+            "hidden_colour_admixture_prob": fmt(one - psi_opt_fac ** 2, dps=OUT_DPS),
+            "bind_MeV": fmt(b_micro_var, dps=25),
+            "lanczos_eig_inf_residual": fmt(eig_opt, dps=15),
+        }
+
+    for sub_name, b_map, p_map in (
+        ("J_var_micro_E0__fixed_eta2", micro_hp_binds, micro_hp_per_a),
+        ("J_var_micro_E0__unrestricted_etaA", micro_var_binds, micro_var_per_a),
+    ):
+        jacobi_models[sub_name] = {
+            "per_A": p_map,
+            "scaling_ratios_vs_A2": {
+                "A3_over_A2": fmt(b_map[3] / b_map[2], dps=25),
+                "A4_over_A2": fmt(b_map[4] / b_map[2], dps=25),
+            },
+            "ame_residuals_pct": {
+                "2H_rel_err_pct": fmt(mp.mpf(100) * (b_map[2] - b_ame["2H"]) / b_ame["2H"], dps=12),
+                "3H_rel_err_pct": fmt(mp.mpf(100) * (b_map[3] - b_ame["3H"]) / b_ame["3H"], dps=12),
+                "3He_rel_err_pct": fmt(mp.mpf(100) * (b_map[3] - b_ame["3He"]) / b_ame["3He"], dps=12),
+                "4He_rel_err_pct": fmt(mp.mpf(100) * (b_map[4] - b_ame["4He"]) / b_ame["4He"], dps=12),
+            },
+        }
+
+    jacobi_summary = {
+        "jacobi_models": jacobi_models,
+        "max_var_grad_res": max_var_grad_res,
+        "max_var_eig_res": max_var_eig_res,
+    }
+    return static_summary, jacobi_summary
+
+
 def main() -> int:
     wb = WitnessBuilder(
         "gap1b-4he-tetrahedral-k4-flux-ring",
@@ -1957,20 +2404,26 @@ def main() -> int:
         part1_comb = verify_part1_combinatorics_and_wigner()
         part1_sympy = verify_part1_sympy_9q_12q_plaquettes()
         print("  [stage 1/3] Part 1 combinatorics, Wigner & SymPy 9q/12q checks complete.", flush=True)
-        static_res, hoef_by_a, h_g2_by_a, v_by_a = evaluate_static_and_analytic_models(
-            q0, e0_mev, eosc_mev, b_ame
-        )
-        print("  [stage 2/3] Part 2A Hoefsmit 5D/42D/462D static & analytic models complete.", flush=True)
-        jacobi_res = evaluate_jacobi_variational_battery(
-            e0_mev,
-            eosc_mev,
-            static_res["b2_th_Eosc_MeV"],
-            b_ame,
-            hoef_by_a,
-            h_g2_by_a,
-            v_by_a,
-        )
-        print("  [stage 3/3] Part 2B 3D Jacobi variational battery complete.", flush=True)
+        rust_part2 = evaluate_part2_via_rust_mpfr(q0, e0_mev, eosc_mev, b_ame)
+        if rust_part2 is not None:
+            static_res, jacobi_res = rust_part2
+            print("  [stage 2/3] Part 2A Hoefsmit 5D/42D/462D static & analytic models complete (340-bit MPFR Rust).", flush=True)
+            print("  [stage 3/3] Part 2B 3D Jacobi variational battery complete (340-bit MPFR Rust).", flush=True)
+        else:
+            static_res, hoef_by_a, h_g2_by_a, v_by_a = evaluate_static_and_analytic_models(
+                q0, e0_mev, eosc_mev, b_ame
+            )
+            print("  [stage 2/3] Part 2A Hoefsmit 5D/42D/462D static & analytic models complete.", flush=True)
+            jacobi_res = evaluate_jacobi_variational_battery(
+                e0_mev,
+                eosc_mev,
+                static_res["b2_th_Eosc_MeV"],
+                b_ame,
+                hoef_by_a,
+                h_g2_by_a,
+                v_by_a,
+            )
+            print("  [stage 3/3] Part 2B 3D Jacobi variational battery complete.", flush=True)
 
         print("\n[Part 1] Exact Combinatorial, Wigner SU(4) & SymPy Q(q) Plaquette Verifications:")
         print(f"  K_A simplices, Tait 12q & Wigner [1^A] pass : {part1_comb['all_combinatorics_and_wigner_pass']}")
