@@ -2223,3 +2223,5 @@ import QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges
 import QOU.BringsSurface.QRHExplicitFormulaAndReebPeriodicity
 import QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
 import QOU.Core.SurrealInfinitesimalTautochroneAndDyadicCuts
+import QOU.InformationTheory.QGameOfLife
+import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
