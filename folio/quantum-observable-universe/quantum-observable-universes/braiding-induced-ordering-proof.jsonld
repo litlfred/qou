@@ -13,7 +13,7 @@
   ],
   "label": "prf:braiding-induced-ordering",
   "kind": "proof",
-  "title": "Proof of braiding induced ordering",
+  "title": "Proof of Degree-lexicographic well-ordering on braid words",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering"
   ],
