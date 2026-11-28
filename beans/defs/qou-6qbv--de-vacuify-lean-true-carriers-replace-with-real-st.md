@@ -1,11 +1,11 @@
 ---
 # qou-6qbv
 title: De-vacuify Lean :True carriers — replace with real statements
-status: in-progress
+status: completed
 type: epic
 priority: high
 created_at: 2026-07-11T18:40:54Z
-updated_at: 2026-11-20T18:10:00Z
+updated_at: 2026-11-28T21:26:00Z
 parent: qou-rtxm
 pr: 8189
 ---
@@ -110,3 +110,6 @@ Took ~10 from a fresh audit run on main 917b69399 (22 non-exempt candidates; 7 s
 ## 2026-11-20 — both open readings tested (PR #8685): Bring S5 lattices ranks divisible by 4 (H1 = 2 std⊗sgn); coefficient bimodules give n-independent purity. Conjecture OPEN with no reading that has content. Corpus error: substrate-cohomology-calibration-story.md:3 says 2×std, should be 2×(std⊗sgn) — not edited, awaiting owner.
 
 ## 2026-11-21 — PR #8695: status note on conj:homological-shell-condensation (kept open); Bring H^1 corrected to 2(std⊗sgn). Shell-condensation thread complete; conjecture remains OPEN.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10164 (0 real sorry milestone) (`adfcb15e36256050b493776690a4d9031f5c76d5`).

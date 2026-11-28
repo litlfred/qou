@@ -1,13 +1,13 @@
 ---
 # qou-b5w7
 title: Construct Drinfeld-Jimbo representation category for QOU exists_instance
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:19:09Z
-updated_at: 2026-11-27T22:05:00Z
+updated_at: 2026-11-28T21:26:00Z
 parent: b9cj
 ---
 
@@ -41,3 +41,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8272, closed o
 - Plan (pending Carl's tap on exact axiom text): ONE axiom set. Replace `antipode_involutive` (S²=id) with S² = θ_A (balanced twist of A), and `frobenius_symmetric` with the Nakayama-twisted trace, ν pinned to S². q=1 / trivial-twist witnesses (Z2, Trivial) satisfy it unchanged. End(V) check: S²=A⁸ on Ad = θ_{spin 1}, 1 on trivial = θ_0.
 - Backups kept: (a) relax S² in QOU, (b) negative only and park.
 - Lean consumers: fiber_adjoint_involution_exists (uses S²=id), toTwistedPivotal embeddings (CategoricalFoundations.lean:697, frobenius-hopf-substrate.lean:184, :746); witnesses Z2Witness, TrivialWitness, FrobeniusHopfNilpotentAndNonFieldModel, ChenMultiplicativeIntegralBridge.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10164 (0 real sorry milestone) (`adfcb15e36256050b493776690a4d9031f5c76d5`).
