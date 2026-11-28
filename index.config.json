@@ -106,7 +106,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "beb506f975e78646e0930a39f5f8f747c57a323b",
+          "ref": "87003480f231674b6fc797a4406f59376303b3dc",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -128,8 +128,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "beb506f975e78646e0930a39f5f8f747c57a323b",
-              "evidence": "owner message cmsg_01H9cBvdoT3vcjHkS7QAyTqgUDgUVVZDHcB5aGcBVNxaAg (y to re-pin cat-harness #1423 and core #892)"
+              "ref": "87003480f231674b6fc797a4406f59376303b3dc",
+              "evidence": "Owner approved merging the navbar and Parts fixes (decision card 'Merge both now') and re-pinning qou ('y'); core #893 completes the Parts fix that #892 began."
             }
           }
         }
