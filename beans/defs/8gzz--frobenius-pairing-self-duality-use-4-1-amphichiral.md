@@ -1,13 +1,13 @@
 ---
 # 8gzz
 title: 'Frobenius-pairing + self-duality: use 4_1 amphichirality (self-mirror) + Markov-trace Frobenius form in Â_K construction'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-30T20:35:58Z
-updated_at: 2026-11-16T19:07:00Z
+updated_at: 2026-11-28T15:38:39Z
 parent: qou-wp3h
 ---
 
@@ -21,3 +21,5 @@ parent: qou-wp3h
     - `frobeniusPairing_amphichiral_eq_trace_sq`: proves $\langle u, u \rangle = \tau(u^2)$ for amphichiral ($\sigma_A(u) = u$) elements.
     - `frobeniusPairing_mul_adjoint` and `frobeniusPairing_amphichiral_selfAdjoint`: proves $\langle x \cdot a, y \rangle = \langle x, y \cdot \sigma_A(a) \rangle$ and self-adjointness of right multiplication by an amphichiral element $u$ in the $\hat{A}_{4_1}$ module construction.
   - Status kept at `in-progress` pending PR #8160 merge and owner verification.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10044` (`claude/drain-8gzz-9tyj-zko1-galois-frobenius-20261128` @ `ef0cfcc0c87e`) onto `origin/main` at `69803b0724c3d0c22ac15fbe7ed00f55d4192a32` (`MISSING: 0`). Marked `completed`.
