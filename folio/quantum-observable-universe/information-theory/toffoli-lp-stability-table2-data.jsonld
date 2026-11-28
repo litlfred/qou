@@ -13,7 +13,7 @@
   ],
   "label": "tbl:toffoli-lp-stability-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:toffoli-lp-stability",
+  "title": "Sign regimes and linear-programming cone feasibility of Toffoli amplitudes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability"
   ],

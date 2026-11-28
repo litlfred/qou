@@ -106,7 +106,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "c27f16afdaeb1616b2361d81e39bcdaf973598e5",
+          "ref": "beb506f975e78646e0930a39f5f8f747c57a323b",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -128,8 +128,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "c27f16afdaeb1616b2361d81e39bcdaf973598e5",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
+              "ref": "beb506f975e78646e0930a39f5f8f747c57a323b",
+              "evidence": "owner message cmsg_01H9cBvdoT3vcjHkS7QAyTqgUDgUVVZDHcB5aGcBVNxaAg (y to re-pin cat-harness #1423 and core #892)"
             }
           }
         }
@@ -140,7 +140,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73",
+          "ref": "bb993e3738835231ab7dba77abfa7cf72b3c487f",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -155,9 +155,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-24",
-              "ref": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73",
-              "evidence": "litlfred 2026-11-24, owner rulings answering the four site questions: \"1 qou is platform later\" (qou becomes a standard platform layer, set up as the dth-hrh folio is). Refs are those qou's platform pin 42bd8d6 (.folio-assistant-pin) already locks, except cat-harness-tools at main 856f1e9, which carries cat-harness-tools#2510 (the `qa` declaration qou.json now uses)."
+              "on": "2026-11-28",
+              "ref": "bb993e3738835231ab7dba77abfa7cf72b3c487f",
+              "evidence": "owner message cmsg_01H9cBvdoT3vcjHkS7QAyTqgUDgUVVZDHcB5aGcBVNxaAg (y to re-pin cat-harness #1423 and core #892)"
             }
           }
         }
