@@ -75,6 +75,7 @@ def landing_source(src: Path) -> int:
         return 0
     repo = declaration().get("repository", "")
     items = [
+        '<li><a href="en/simulations/double-slit/">Double-slit simulation</a></li>',
         '<li><a href="contributing/">Contributing</a></li>',
         '<li><a href="LICENSE.txt">License (CC BY 4.0)</a></li>',
     ]
