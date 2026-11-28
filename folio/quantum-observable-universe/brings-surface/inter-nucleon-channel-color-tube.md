@@ -1,4 +1,4 @@
-**Conditional on the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture.** The canonical inter-nucleon Hecke channel assignment for the atomic braid word—currently realised as the uniform-flavor map $\mathrm{pp} \mapsto \sigma$, $\mathrm{nn} \mapsto \sigma^{-1}$, $\mathrm{pn} \mapsto \sigma_{\mathrm{avg}} = (\sigma + \sigma^{-1})/2$—is the **flavor-only projection** of a categorically-refined *color-tube weighted* assignment derived from the Bring color-tube structure on the quintic.
+**Conditional on the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture.** The canonical inter-nucleon Hecke channel assignment for the :refterm[atomic braid]{#atomic-braid} word—currently realised as the uniform-flavor map $\mathrm{pp} \mapsto \sigma$, $\mathrm{nn} \mapsto \sigma^{-1}$, $\mathrm{pn} \mapsto \sigma_{\mathrm{avg}} = (\sigma + \sigma^{-1})/2$—is the **flavor-only projection** of a categorically-refined *color-tube weighted* assignment derived from the Bring color-tube structure on the quintic.
 
 ## Setup
 
