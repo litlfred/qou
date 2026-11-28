@@ -41,8 +41,8 @@ set_option linter.unusedSectionVars false
 
 namespace Fred2005.DistPresentation
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.BlockSplay
-  UGB.GrobnerShirshov.Quadratic AlgElement QOU.FormalGroups
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
+  QOU.GrobnerShirshov.Quadratic AlgElement QOU.FormalGroups
 
 /-! ## §1  Converse of Normal-Form Basis (`(iii) ⇒ (i)` of Composition–Diamond) -/
 

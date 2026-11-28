@@ -31,9 +31,10 @@ of block multiplications in the transfer-matrix computation (`heckeStepBound` in
 
 set_option linter.unusedSectionVars false
 
-namespace UGB.GrobnerShirshov.Diamond
+namespace QOU.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
 
-open UGB.GrobnerShirshov AlgElement UGB.GrobnerShirshov.Hecke
+open UGB.GrobnerShirshov QOU.GrobnerShirshov AlgElement QOU.GrobnerShirshov.Hecke
 
 section EveryPath
 
@@ -330,4 +331,4 @@ theorem chainXi_L3_needs_two_steps (hn : 0 < 2) :
 
 end StepCount
 
-end UGB.GrobnerShirshov.Diamond
+end QOU.GrobnerShirshov.Diamond

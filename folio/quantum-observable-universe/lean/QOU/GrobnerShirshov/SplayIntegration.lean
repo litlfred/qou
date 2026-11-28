@@ -31,9 +31,10 @@ No `sorry`, no axiom beyond Lean's three.
 
 set_option linter.unusedSectionVars false
 
-namespace UGB.GrobnerShirshov.BlockSplay
+namespace QOU.GrobnerShirshov.BlockSplay
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.Quadratic AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Quadratic AlgElement
 
 universe u v w
 
@@ -289,7 +290,7 @@ theorem integrationBasis [DecidableEq k] :
 
 end Model
 
-end UGB.GrobnerShirshov.BlockSplay
+end QOU.GrobnerShirshov.BlockSplay
 
 /-! ### Presentations by a quadratic system
 
@@ -298,9 +299,10 @@ quotient map `MA G k → RingQuot (QRel d)` lies in the ideal of `d.sys`. This i
 identifies an algebra given by generators and a multiplication table (such as a free
 product of algebras with chosen bases) with the free algebra modulo `d.sys`. -/
 
-namespace UGB.GrobnerShirshov.Quadratic
+namespace QOU.GrobnerShirshov.Quadratic
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond
 
 variable {G : Type*} [DecidableEq G] {k : Type*} [CommRing k] {ord : AdmissibleOrder G}
 
@@ -357,7 +359,7 @@ theorem QuadData.inId_of_mk_eq_zero {X : MA G k}
   rw [sub_zero] at this
   exact inId_of_mem_ctxSpan _ this
 
-end UGB.GrobnerShirshov.Quadratic
+end QOU.GrobnerShirshov.Quadratic
 
 /-! ## Weighted orders with a rank in any well-founded linear order
 
@@ -368,9 +370,10 @@ exists. The versions below take the rank in any linear order with well-founded
 `<`, for example the lexicographic order on `(block, index in block)`. The proofs
 are the ones of `mkDegLexOrder` and `weightedOrder`, with `ℕ` replaced by `β`. -/
 
-namespace UGB.GrobnerShirshov.BlockSplay
-
+namespace QOU.GrobnerShirshov.BlockSplay
 open UGB.GrobnerShirshov
+
+open UGB.GrobnerShirshov QOU.GrobnerShirshov
 
 variable {G : Type*} [DecidableEq G] {β : Type*} [LinearOrder β] [WellFoundedLT β]
 
@@ -496,7 +499,7 @@ theorem weightedOrderWF_swap_lt {a b : G} (h : rank b < rank a) :
 
 end WeightedOrderWF
 
-end UGB.GrobnerShirshov.BlockSplay
+end QOU.GrobnerShirshov.BlockSplay
 
 /-! ## Normal monomials of a quadratic system
 
@@ -504,9 +507,10 @@ A monomial is in normal form exactly when no two adjacent letters form a pair th
 carries a rule. For a block splay (rules on every pair `a b` with `blk b ≤ blk a`)
 this says: the blocks increase strictly along the word. -/
 
-namespace UGB.GrobnerShirshov.Quadratic
+namespace QOU.GrobnerShirshov.Quadratic
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond
 
 variable {G : Type*} [DecidableEq G] {k : Type*} [CommRing k] {ord : AdmissibleOrder G}
   [Nontrivial k] (d : QuadData G k ord)
@@ -558,11 +562,12 @@ theorem normalFormMonomial_iff_isChain (m : Monomial G) :
     rw [d.rule_lm]
     exact h _ _ p.2
 
-end UGB.GrobnerShirshov.Quadratic
+end QOU.GrobnerShirshov.Quadratic
 
-namespace UGB.GrobnerShirshov.BlockSplay
+namespace QOU.GrobnerShirshov.BlockSplay
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond
 
 variable {G : Type*} [DecidableEq G] {k : Type*} [CommRing k] [Nontrivial k]
   {ord : AdmissibleOrder G} {ι : Type*} [LinearOrder ι]
@@ -574,4 +579,4 @@ theorem BlockData.normalFormMonomial_iff_isChain (D : BlockData G k ord ι) (m :
   rw [Quadratic.normalFormMonomial_iff_isChain]
   simp only [BlockData.quad, Set.mem_setOf_eq, not_le]
 
-end UGB.GrobnerShirshov.BlockSplay
+end QOU.GrobnerShirshov.BlockSplay

@@ -43,7 +43,8 @@ applied to two proved facts.
 
 universe v
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 open SU2Gen
 
@@ -244,4 +245,4 @@ theorem qSerre_pbw_basis [DecidableEq k] :
 
 end Basis
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

@@ -1,7 +1,7 @@
 import UGB.GrobnerShirshov.NormalForms
 
 /-!
-# `UGB.GrobnerShirshov.QSerreCriticalPairs` — discharging the q-Serre GS obligation
+# `QOU.GrobnerShirshov.QSerreCriticalPairs` — discharging the q-Serre GS obligation
 
 `qSerre_is_gs_basis` was an axiom. Bean qou-18s7 verified it by an exact symbolic
 critical-pair computation
@@ -45,7 +45,8 @@ mathematical question — a materially smaller and better-understood gap than
 "is this a Gröbner–Shirshov basis".
 -/
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 open SU2Gen
 
@@ -330,4 +331,4 @@ theorem contextMul_four_coeffEq (a b m₁ m₂ m₃ m₄ : Monomial SU2Gen)
 
 end Bridge
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

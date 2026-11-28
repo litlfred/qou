@@ -69,7 +69,8 @@ the quotient algebra is constructed; this folio does not construct it.
   4 (2014) 325–395 [bokutchen2014].
 -/
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 universe u v
 
@@ -639,4 +640,4 @@ theorem heckeRewritingSystem_isGrobnerShirshovBasis_iff {n : ℕ} (hn : 0 < n)
 
 end Hecke
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

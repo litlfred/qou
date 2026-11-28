@@ -33,9 +33,10 @@ eight expressions (derived by hand, checked here) are
 The scalar identities use only `q ≠ 0`.
 -/
 
-namespace UGB.GrobnerShirshov.QSerreGS
+namespace QOU.GrobnerShirshov.QSerreGS
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond SU2Gen
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond SU2Gen
 
 universe v
 
@@ -290,9 +291,10 @@ theorem qSerre_compositionsTrivial : CompositionsTrivial degLexOrder (sys qs) wh
     rw [toMA_of_isZero (ic.spoly_isZero_of_self (qSerre_rule_eq_of_lm_eq qs h₁ h₂ hlm))]
     exact JM.zero
 
-end UGB.GrobnerShirshov.QSerreGS
+end QOU.GrobnerShirshov.QSerreGS
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 /-- **Theorem** (Bokut–Malcolmson 1996). The seven-rule `q`-Serre system is a
     Gröbner–Shirshov basis for `U_q(su(2))` under the deg-lex order.
@@ -304,4 +306,4 @@ theorem qSerre_is_gs_basis (k : Type*) [Field k] (qs : QSerreRelations k) :
   (Diamond.isGrobnerShirshovBasis_iff_compositionsTrivial (qSerre_rules_monic k qs)).mpr
     (QSerreGS.qSerre_compositionsTrivial qs)
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

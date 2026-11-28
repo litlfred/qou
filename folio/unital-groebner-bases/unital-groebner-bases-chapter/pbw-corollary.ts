@@ -20,7 +20,7 @@ export default corollary({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: no formal proof.** No Lean statement formalizes Corollary 9, so the block carries no `lean` link. The related `UGB.UnitalGroebner.pbw_corollary` is the generic normal-form statement, and `UGB.BuchbergerPBW.ugb_pbw_corollary` (moved to `QOU.GrobnerShirshov.UqSu2PBWCorollary`) is about $U_q(\\mathfrak{su}(2))$ with q-Serre relations over a field; neither is PBW for a Lie algebra over a commutative ring. `UGB.GrobnerShirshov.LiePBW` treats a Lie algebra with a finite basis and was not reviewed against the paper's statement in this restoration.",
+      body: "**Formal status: no formal proof.** No Lean statement formalizes Corollary 9, so the block carries no `lean` link. The library declaration `UGB.UnitalGroebner.pbw_corollary`, removed on 2026-11-28 because no block linked it, was the generic normal-form statement, and `QOU.BuchbergerPBW.ugb_pbw_corollary` (module `QOU.GrobnerShirshov.UqSu2PBWCorollary`) is about $U_q(\\mathfrak{su}(2))$ with q-Serre relations over a field; neither is PBW for a Lie algebra over a commutative ring. `QOU.GrobnerShirshov.LiePBW` (moved to the QOU package on 2026-11-28) treats a Lie algebra with a finite basis and was not reviewed against the paper's statement in this restoration.",
     },
   ],
 });

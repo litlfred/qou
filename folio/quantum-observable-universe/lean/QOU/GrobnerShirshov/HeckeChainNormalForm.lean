@@ -50,9 +50,10 @@ The coefficient ring is `ℝ` because the Hecke system is defined over `ℝ`
 
 set_option linter.unusedSectionVars false
 
-namespace UGB.GrobnerShirshov.Diamond
+namespace QOU.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
 
-open UGB.GrobnerShirshov AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov AlgElement
 
 universe u v
 
@@ -187,7 +188,7 @@ theorem nf_eq_of_twoIdeal (hgs : IsGrobnerShirshovBasis G k ord sys)
 
 section HeckeChain
 
-open UGB.GrobnerShirshov.Hecke
+open QOU.GrobnerShirshov.Hecke
 
 variable {n : ℕ} (hp : HeckeParams)
 
@@ -371,4 +372,4 @@ theorem chainXi_normalForm_exists (hn : 0 < n) (L : Fin n → List (ℝ × ℝ))
 
 end HeckeChain
 
-end UGB.GrobnerShirshov.Diamond
+end QOU.GrobnerShirshov.Diamond

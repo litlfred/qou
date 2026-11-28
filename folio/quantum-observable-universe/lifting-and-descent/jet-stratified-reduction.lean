@@ -41,21 +41,21 @@ LaTeX label: `def:jet-stratified-reduction`
 - [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5
 -/
 
-namespace UGB.GrobnerShirshov.ContentBlock
+namespace QOU.GrobnerShirshov.ContentBlock
 
 /-- **S-polynomial count** at level `n+1` under jet stratification.
 
     Let `m = |Σₙ|` (descended rules) and `k = |Σ^trans|` (transient).
     Naive Buchberger checks `(m + k) choose 2 ≈ O((m+k)²)` pairs.
-    Faithful to `UGB.GrobnerShirshov.spolyCountNaive`. -/
+    Faithful to `QOU.GrobnerShirshov.spolyCountNaive`. -/
 def spolyCountNaive (m k : ℕ) : ℕ := (m + k) * (m + k - 1) / 2
 
 /-- Jet-stratified S-polynomial count: `m·k + k choose 2 ≈ O(mk + k²)`
-    pairs. Faithful to `UGB.GrobnerShirshov.spolyCountStratified`. -/
+    pairs. Faithful to `QOU.GrobnerShirshov.spolyCountStratified`. -/
 def spolyCountStratified (m k : ℕ) : ℕ := m * k + k * (k - 1) / 2
 
 /-- Pairs skipped by jet stratification: `m choose 2 ≈ O(m²)`.
-    Faithful to `UGB.GrobnerShirshov.spolySavings`. -/
+    Faithful to `QOU.GrobnerShirshov.spolySavings`. -/
 def spolySavings (m k : ℕ) : ℕ := m * (m - 1) / 2
 
 /-- The three counts partition the naive pair count: the stratified
@@ -75,4 +75,4 @@ theorem spoly_stratified_lt_naive_su2 :
     spolyCountStratified 2 2 < spolyCountNaive 2 2 := by
   decide
 
-end UGB.GrobnerShirshov.ContentBlock
+end QOU.GrobnerShirshov.ContentBlock

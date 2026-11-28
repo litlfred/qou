@@ -68,9 +68,10 @@ refutation above depends on none of them.
 -/
 
 
-namespace UGB.GrobnerShirshov.Hecke
-
+namespace QOU.GrobnerShirshov.Hecke
 open UGB.GrobnerShirshov
+
+open UGB.GrobnerShirshov QOU.GrobnerShirshov
 
 /-! ## §1  Hecke Generators -/
 
@@ -897,4 +898,4 @@ theorem threading_cost_unique (n : ℕ) (hp : HeckeParams)
     (noQuasiZerosFree_of_generator ⟨0, Nat.succ_pos n⟩) hlc
     (augmentedBraidElement hp hadron) nf₁ nf₂ h₁ h₂
 
-end UGB.GrobnerShirshov.Hecke
+end QOU.GrobnerShirshov.Hecke

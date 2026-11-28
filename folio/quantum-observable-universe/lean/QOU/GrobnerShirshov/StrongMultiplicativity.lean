@@ -32,7 +32,8 @@ What remains here is the presentation of a tensor product of two GS-presented al
 -/
 
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 universe u v
 
@@ -159,4 +160,4 @@ No Lean declaration consumed it; the only references are dated audit docs.
 -/
 
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

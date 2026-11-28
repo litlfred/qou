@@ -93,7 +93,8 @@ One thing, and it is **not** the criterion above:
 Beans qou-auq3, qou-nk5h.
 -/
 
-namespace UGB.GrobnerShirshov.Hecke
+namespace QOU.GrobnerShirshov.Hecke
+open UGB.GrobnerShirshov
 
 /-! ## §4f  The completion family -/
 
@@ -18830,4 +18831,4 @@ theorem heckeCompleted_threading_cost_unique (hp : HeckeParams) (hadron : List �
     AlgElement.CoeffEq nf₁ nf₂ :=
   heckeCompleted_normalForm_unique (Nat.succ_pos n) hp _ nf₁ nf₂ h₁ h₂
 
-end UGB.GrobnerShirshov.Hecke
+end QOU.GrobnerShirshov.Hecke

@@ -30,9 +30,10 @@ ranked alphabet (it is taken as an `AdmissibleOrder` with the two properties
 used).
 -/
 
-namespace UGB.GrobnerShirshov.Splay
+namespace QOU.GrobnerShirshov.Splay
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond
 
 universe u v w
 
@@ -369,4 +370,4 @@ theorem lie_pbw [Nontrivial k] [DecidableEq k] {L : Type w} [LieRing L] [LieAlge
       ((LieConstants.ofBasis B).splay rk hne (rankDegLex_deg rk hrk) (rankDegLex_gen rk hrk)).sys :=
   (LieConstants.ofBasis B).normalFormBasis rk hrk hne _ _
 
-end UGB.GrobnerShirshov.Splay
+end QOU.GrobnerShirshov.Splay

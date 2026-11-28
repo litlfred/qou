@@ -8,7 +8,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:jet-stratified-reduction",
   title: "Jet-stratified Gröbner--Shirshov reduction",
-  lean: { ref: "qou:UGB.GrobnerShirshov.jet_stratified_correct",
+  lean: { ref: "qou:QOU.GrobnerShirshov.jet_stratified_correct",
     validation: "not_checked",
   },
   tags: [

@@ -8,7 +8,7 @@ import MathlibExt.SplayPoisson
 /-!
 # Thm. 3.7 of arXiv:math/0602138: the PBW basis of `U = T / J` for a splay
 
-`UGB.GrobnerShirshov.BlockSplay.Model.integrationBasis` (in the `ugb` package) proves
+`QOU.GrobnerShirshov.BlockSplay.Model.integrationBasis` (in the `ugb` package) proves
 the PBW half of Thm. 3.7 for any *model*: an algebra `A` with a surjection
 `q : MA G k → A` whose kernel is the same-block ideal, and a Poisson bracket whose
 values on letters are the corrections `π(a, b)` of a strongly filtered block-splay
@@ -43,8 +43,8 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.FormalGroups.PBW
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.Quadratic
-  UGB.GrobnerShirshov.BlockSplay LinearAlgebra
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Quadratic
+  QOU.GrobnerShirshov.BlockSplay LinearAlgebra
 
 noncomputable section
 

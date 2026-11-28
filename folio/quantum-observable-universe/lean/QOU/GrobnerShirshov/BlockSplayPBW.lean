@@ -42,9 +42,10 @@ hypotheses of Thm. 1.9 (internal symmetry, `π` descends to each `Aᵢ`, Jacobi)
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Thm. 1.9 and its proof (S1, S2, S3).
 -/
 
-namespace UGB.GrobnerShirshov.BlockSplay
+namespace QOU.GrobnerShirshov.BlockSplay
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.Quadratic AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Quadratic AlgElement
 
 universe u v w
 
@@ -394,4 +395,4 @@ theorem normalFormBasis [DecidableEq k] (hA : D.AssocCondition) (hR : D.RightDer
 
 end BlockData
 
-end UGB.GrobnerShirshov.BlockSplay
+end QOU.GrobnerShirshov.BlockSplay

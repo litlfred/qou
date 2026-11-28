@@ -29,7 +29,7 @@
     "descended",
     "transient"
   ],
-  "leanRef": "qou:UGB.GrobnerShirshov.jet_stratified_correct",
+  "leanRef": "qou:QOU.GrobnerShirshov.jet_stratified_correct",
   "text": "jet-stratified-reduction.md",
   "leanSource": "jet-stratified-reduction.lean",
   "provenance": "authored"

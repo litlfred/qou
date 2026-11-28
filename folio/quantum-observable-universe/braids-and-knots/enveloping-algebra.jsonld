@@ -24,7 +24,7 @@
     "pbw",
     "quantum-group"
   ],
-  "leanRef": "qou:UGB.GrobnerShirshov.uq_pbw_basis",
+  "leanRef": "qou:QOU.GrobnerShirshov.uq_pbw_basis",
   "text": "enveloping-algebra.md",
   "provenance": "authored"
 }

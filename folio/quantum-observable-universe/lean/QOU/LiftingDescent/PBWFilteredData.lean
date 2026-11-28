@@ -28,7 +28,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.FormalGroups.PBW
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.BlockSplay
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
 
 noncomputable section
 

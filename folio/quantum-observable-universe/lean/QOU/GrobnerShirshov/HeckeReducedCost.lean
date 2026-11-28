@@ -40,9 +40,10 @@ theorems. Nothing here uses a numerical value of `q`.
 Bean `qou-078y`.
 -/
 
-namespace UGB.GrobnerShirshov.Hecke.ReducedCost
+namespace QOU.GrobnerShirshov.Hecke.ReducedCost
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Hecke
+open UGB.GrobnerShirshov QOU.GrobnerShirshov QOU.GrobnerShirshov.Hecke
 
 variable {n : ℕ}
 
@@ -179,4 +180,4 @@ theorem support_subset_of_bound_tight (t : Monomial (HeckeGen n) → ℝ) (M : �
   have := abs_eq_of_bound_tight t M f hM heq m hm hc
   exact absurd this (ne_of_lt (hstrict m hm hne))
 
-end UGB.GrobnerShirshov.Hecke.ReducedCost
+end QOU.GrobnerShirshov.Hecke.ReducedCost

@@ -49,9 +49,10 @@ No analytic argument is used: this is Bergman's diamond lemma
 (`UGB.GrobnerShirshov.Diamond`) applied to an explicit rewriting system.
 -/
 
-namespace UGB.GrobnerShirshov.Splay
+namespace QOU.GrobnerShirshov.Splay
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond AlgElement
 
 universe u v
 
@@ -383,4 +384,4 @@ theorem normalFormBasis_of_pi_eq_zero [DecidableEq k] (h : ∀ a b, d.π a b = 0
 
 end SplayData
 
-end UGB.GrobnerShirshov.Splay
+end QOU.GrobnerShirshov.Splay

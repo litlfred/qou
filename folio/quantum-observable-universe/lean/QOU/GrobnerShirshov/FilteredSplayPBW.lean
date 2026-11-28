@@ -23,9 +23,10 @@ because `R` is itself a Gröbner–Shirshov basis (associativity).
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Lemma 1.5, Lemma 1.7, Thm. 1.9.
 -/
 
-namespace UGB.GrobnerShirshov.Diamond
+namespace QOU.GrobnerShirshov.Diamond
+open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
 
-open UGB.GrobnerShirshov AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov AlgElement
 
 universe u v
 
@@ -112,11 +113,12 @@ theorem JM.mono {sys' : RewritingSystem G k} (hss : ∀ r ∈ sys.rules, r ∈ s
   | add _ _ ihF ihH => exact ihF.add ihH
   | smul c _ ih => exact ih.smul c
 
-end UGB.GrobnerShirshov.Diamond
+end QOU.GrobnerShirshov.Diamond
 
-namespace UGB.GrobnerShirshov.BlockSplay
+namespace QOU.GrobnerShirshov.BlockSplay
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.Quadratic AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Quadratic AlgElement
 
 universe u v w
 
@@ -687,4 +689,4 @@ theorem weightedOrder_swap_lt {a b : G} (h : rank b < rank a) :
 
 end WeightedOrder
 
-end UGB.GrobnerShirshov.BlockSplay
+end QOU.GrobnerShirshov.BlockSplay

@@ -33,8 +33,8 @@ with the same `q`-data; `q ↦ q₀ ∈ ℝ` is the numerical evaluation.
 
 namespace QOU.VertexAlgebra
 
-open UGB.GrobnerShirshov
-open UGB.GrobnerShirshov.Hecke
+open UGB.GrobnerShirshov QOU.GrobnerShirshov
+open QOU.GrobnerShirshov.Hecke
 
 -- ═══════════════════════════════════════════════════════════════════
 -- QU-1: Re-export the three Hecke relations from HeckeGS.lean
@@ -66,14 +66,14 @@ open UGB.GrobnerShirshov.Hecke
     previously cited Bokut & Shiao 2001, Theorem 3.5 for the claim; that theorem
     gives a GS basis for the **completed** system, obtained by adjoining
     `sᵢsᵢ₋₁⋯sⱼsᵢ → sᵢ₋₁sᵢsᵢ₋₁⋯sⱼ`, and the defining relations alone are not
-    confluent. Refuted at n = 4 in `UGB.GrobnerShirshov.Hecke.NotAGSBasis`:
+    confluent. Refuted at n = 4 in `QOU.GrobnerShirshov.Hecke.NotAGSBasis`:
     Yang–Baxter for (σ₂,σ₃) and far-commutation for (σ₃,σ₁) overlap on
     `σ₃σ₂σ₃σ₁`, and the two reductions `σ₂σ₃σ₂σ₁` and `σ₃σ₂σ₁σ₃` are both
     irreducible. Bean qou-auq3 tracks the completion.
     Ref: [kassel1995] Ch. X (Hecke algebras and Markov trace)
          — Kassel, "Quantum Groups," Springer GTM 155, 1995.
          DOI: 10.1007/978-1-4612-0783-2 -/
-#check @UGB.GrobnerShirshov.Hecke.hecke_is_gs_basis_false
+#check @QOU.GrobnerShirshov.Hecke.hecke_is_gs_basis_false
 
 -- ═══════════════════════════════════════════════════════════════════
 -- QU-2: Antipode = Hecke inverse (derived from heckeRelation)

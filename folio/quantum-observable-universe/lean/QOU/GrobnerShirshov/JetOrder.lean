@@ -39,7 +39,8 @@ S-polynomial work from `O(n²)` to `O(n)` per jet level.
 -/
 
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 universe u v
 
@@ -319,7 +320,7 @@ theorem MultiStepReduction.mono_rules
     MultiStepReduction ord sys₂ f g := by
   induction h with
   | refl => exact MultiStepReduction.refl _
-  | step _ hlast ih => exact MultiStepReduction.step ih (hlast.mono_rules hsub)
+  | step _ hlast ih => exact MultiStepReduction.step ih (SingleStepReduction.mono_rules hsub hlast)
 
 /-- **Reduction to zero transfers to a larger system.** If `f` reduces to a zero
     normal form in `sys₁`, it does so in any `sys₂ ⊇ sys₁`: the run lifts by
@@ -334,7 +335,7 @@ theorem reducesToZero_mono_rules
     (h : ∃ nf, ReducesToNF ord sys₁ f nf ∧ nf.isZero) :
     ∃ nf, ReducesToNF ord sys₂ f nf ∧ nf.isZero := by
   obtain ⟨nf, hred, hz⟩ := h
-  exact ⟨nf, ⟨hred.reduces.mono_rules hsub, isNormalForm_of_isZero hz⟩, hz⟩
+  exact ⟨nf, ⟨MultiStepReduction.mono_rules hsub hred.reduces, isNormalForm_of_isZero hz⟩, hz⟩
 
 /-- The descended rules are rules of the full system. -/
 theorem JetStratifiedSystem.descended_sub_full
@@ -553,4 +554,4 @@ theorem jet_stratified_correct
   jet_stratified_gs_criterion cfg.ord cfg.system cfg.desc_is_gs
     h_new_resolved h_inc_resolved
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

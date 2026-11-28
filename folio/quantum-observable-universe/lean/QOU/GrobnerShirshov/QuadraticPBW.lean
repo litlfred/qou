@@ -43,9 +43,10 @@ No analytic argument is used.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Thm. 1.9 (proof, ambiguities S1–S3).
 -/
 
-namespace UGB.GrobnerShirshov.Quadratic
+namespace QOU.GrobnerShirshov.Quadratic
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond AlgElement
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond AlgElement
 
 universe u v
 
@@ -275,4 +276,4 @@ theorem normalFormBasis [DecidableEq k] (h : d.OverlapCondition) :
 
 end QuadData
 
-end UGB.GrobnerShirshov.Quadratic
+end QOU.GrobnerShirshov.Quadratic

@@ -40,7 +40,7 @@ is defined by the GS normal form, not by the witness.
 namespace QOU.PhotonThreading
 
 open QOU
-open UGB.GrobnerShirshov.Hecke
+open QOU.GrobnerShirshov.Hecke
 
 /-! ## Braid word -/
 

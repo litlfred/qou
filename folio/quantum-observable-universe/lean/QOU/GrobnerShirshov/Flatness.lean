@@ -39,7 +39,8 @@ is unchanged under quantisation.
 -/
 
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 universe u v
 
@@ -168,4 +169,4 @@ theorem normal_forms_preserved
         sys_graded.rules := h_same_lm ▸ ⟨r, hr, rfl⟩
     exact h r' hr' m hm (by simp only at he; rw [he]; exact hsub)
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov

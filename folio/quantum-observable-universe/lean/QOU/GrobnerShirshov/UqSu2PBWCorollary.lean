@@ -1,14 +1,15 @@
 import QOU.GrobnerShirshov.QSerreGS
 
 /-!
-# QOU.GrobnerShirshov.UqSu2PBWCorollary (was `UGB.BuchbergerPBW.ugb_pbw_corollary`)
+# QOU.GrobnerShirshov.UqSu2PBWCorollary (was module `UGB.BuchbergerPBW.ugb_pbw_corollary`)
 
 **Moved 2026-11-28** from the `unital-groebner-bases` Lean package into QOU
 (owner ruling "Restore to paper, move extras"). It is a q-Serre / `U_q(su(2))`
 result, so it does **not** formalize Corollary 9 of Leitner–Pawloski
 (arXiv:math/0409565v2), which is PBW for a Lie algebra over a commutative
-ring; that corollary has no formal proof in the restored folio. The
-declaration name `UGB.BuchbergerPBW.ugb_pbw_corollary` is unchanged.
+ring; that corollary has no formal proof in the restored folio. Its
+declarations were renamed `UGB.BuchbergerPBW.*` -> `QOU.BuchbergerPBW.*`
+on 2026-11-28 (owner choice "PR and tidy Lean").
 
 **Real-content formalization** (replaces the former vacuous
 `class … where holds : Prop`). The PBW corollary `U𝔤 ≅ S𝔤` is stated
@@ -69,9 +70,9 @@ by `qSerre_rules_monic` — the thing that was left hanging when the system was
 opaque.
 -/
 
-namespace UGB.BuchbergerPBW
+namespace QOU.BuchbergerPBW
 
-open UGB.GrobnerShirshov
+open UGB.GrobnerShirshov QOU.GrobnerShirshov
 
 universe v
 
@@ -119,4 +120,4 @@ theorem ugb_pbw_corollary (qs : QSerreRelations k) :
         (qSerre_is_gs_basis k qs) (noQuasiZerosFree_of_generator SU2Gen.K)
         (qSerre_rules_monic k qs) f nf₁ nf₂ h₁ h₂
 
-end UGB.BuchbergerPBW
+end QOU.BuchbergerPBW

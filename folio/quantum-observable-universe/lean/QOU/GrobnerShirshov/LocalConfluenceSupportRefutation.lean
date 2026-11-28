@@ -25,9 +25,10 @@ This file uses no framework axiom.
 -/
 
 
-namespace UGB.GrobnerShirshov.SupportRefutation
+namespace QOU.GrobnerShirshov.SupportRefutation
+open UGB.GrobnerShirshov
 
-open UGB.GrobnerShirshov AlgElement SU2Gen
+open UGB.GrobnerShirshov QOU.GrobnerShirshov AlgElement SU2Gen
 
 abbrev wK : Monomial SU2Gen := [K]
 
@@ -112,4 +113,4 @@ theorem local_confluence_structural_false :
   have e₂ := MultiStepReduction.eq_of_isNormalForm (normal g₂ (fun _ => rfl)) h₂
   exact g₁_ne_g₂ (e₁.symm.trans e₂)
 
-end UGB.GrobnerShirshov.SupportRefutation
+end QOU.GrobnerShirshov.SupportRefutation

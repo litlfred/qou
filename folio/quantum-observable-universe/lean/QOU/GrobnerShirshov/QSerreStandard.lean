@@ -33,7 +33,8 @@ Results:
   relations.
 -/
 
-namespace UGB.GrobnerShirshov
+namespace QOU.GrobnerShirshov
+open UGB.GrobnerShirshov
 
 open Diamond AlgElement SU2Gen
 
@@ -313,4 +314,4 @@ theorem uq_pbw_basis [DecidableEq k] :
 
 end Uq
 
-end UGB.GrobnerShirshov
+end QOU.GrobnerShirshov
