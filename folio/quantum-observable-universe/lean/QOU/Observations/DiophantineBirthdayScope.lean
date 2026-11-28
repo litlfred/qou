@@ -71,7 +71,7 @@ open SurrealField
 
 universe u
 
-variable {K : Type u} [SurrealField K]
+variable {K : Type u} [BirthdayField K]
 
 /-! ## §1 — every real sits at birthday `≤ ω`, from the axioms
 
