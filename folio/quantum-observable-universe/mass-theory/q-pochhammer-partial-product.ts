@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-pochhammer-partial-product",
+  defines: ["q-pochhammer-partial-product"],
   title: "$q$-Pochhammer partial product $\\Phi_n(x; q)$",
   lean: {
     ref: "qou:QOU.QPochhammer.partialProduct",

@@ -13,7 +13,7 @@
   ],
   "label": "prf:interface-knot-markov-z",
   "kind": "proof",
-  "title": "Proof of interface knot markov z",
+  "title": "Proof of Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-interface-knot-markov-z"
   ],

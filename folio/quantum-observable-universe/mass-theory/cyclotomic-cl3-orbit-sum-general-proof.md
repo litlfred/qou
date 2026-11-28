@@ -63,7 +63,7 @@ $\mathrm{Cl}_3(\pi) = \sum_{j \geq 1} \cos(j\pi)/j^3 =
 Dirichlet series for $\zeta(3)$), and the other $(N - 2)/2$
 pairs contribute symmetrically.  The closed form then takes the
 form recorded above ($N = 2$ in the table below verifies
-$-\frac{3}{4}\zeta(3)$ directly).  $\square$
+$-\frac{3}{4}\zeta(3)$ directly).
 
 ### Verifications at small $N$
 
@@ -105,4 +105,4 @@ $$
 
 so as the discretisation tightens, the sum tends to the integral
 modulo boundary corrections, which include $\zeta(3)$ from the $k = 0$
-contribution $\mathrm{Cl}_3(0) = \zeta(3)$.
+contribution $\mathrm{Cl}_3(0) = \zeta(3)$. $\square$

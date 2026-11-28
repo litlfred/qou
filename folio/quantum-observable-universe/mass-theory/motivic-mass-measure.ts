@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:motivic-mass-measure",
+  defines: ["motivic-mass-measure"],
   title: "Motivic mass measure $\\mu$ on the brane arc space",
   tags: ["motivic", "mass", "lefschetz", "grobner-shirshov", "arc-space"],
   uses: ["thm:wedderburn-mass-formula"],

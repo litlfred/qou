@@ -2,13 +2,13 @@ One derives the gas constant $R_q = N_A(q) \cdot k_B$ directly from $q$ and the 
 $$
   \mathfrak{m}_{C\text{-}12}(q) = \frac{12\,\mathrm{Vol}(\mathcal{B}_3) + 6\,\delta_{\mathfrak{n}} - B_{12}(q)}{\hbar_q^2}.
 $$
-Here $\mathrm{Vol}(\mathcal{B}_3) = 7.32772\ldots$ represents the Borromean volume, $\delta_{\mathfrak{n}}$ is the neutron--proton Skein mass difference, and $B_{12}(q)$ is the nuclear binding energy evaluated from the 66-crossing transfer matrix.
+Here $\mathrm{Vol}(\mathcal{B}_3) = 7.32772\ldots$ represents the Borromean volume, $\delta_{\mathfrak{n}}$ is the neutron--proton Skein mass difference, and $B_{12}(q)$ is the nuclear binding energy evaluated from the 66-crossing :refterm[transfer matrix]{#transfer-matrix-operator}.
 
 The gas constant strictly evaluates to:
 $$
   R_q = \frac{12\,\hbar_q^3}{12\,\mathrm{Vol}(\mathcal{B}_3) + 6\,\delta_{\mathfrak{n}} - B_{12}(q)}.
 $$
-At leading order, neglecting binding energy and neutron mass corrections, this simplifies to:
+At leading order, neglecting binding energy and :refterm[neutron]{#categorical-neutron} mass corrections, this simplifies to:
 $$
   R_q \approx \frac{(q-1)^3}{q^3 \cdot \mathrm{Vol}(\mathcal{B}_3)}.
 $$
@@ -24,4 +24,4 @@ The gas constant $R$ requires precisely two inputs: the algebraic parameter $q$ 
 | $k_B$ | $1$ (natural units) | — |
 | $R$ | $12\hbar_q^3 / (12\,\mathrm{Vol}(\mathcal{B}_3) + \cdots)$ | $q$, $\mathrm{Vol}(\mathcal{B}_3)$ |
 
-The first four constants depend strictly on $q$. The gas constant $R$ additionally necessitates the Borromean topological invariant because it formally maps the aether geometry to the baryonic mass scale.
+The first four constants depend strictly on $q$. The gas constant $R$ additionally necessitates the Borromean topological invariant because it formally maps the :refterm[aether]{#aether} geometry to the baryonic mass scale.

@@ -24,6 +24,9 @@
     "monoidal-functor",
     "laplace"
   ],
+  "defines": [
+    "categorical-laplace"
+  ],
   "leanRef": "qou:QOU.CategoricalLaplace",
   "text": "categorical-laplace-transform.md",
   "leanSource": "categorical-laplace-transform.lean",

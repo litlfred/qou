@@ -1,4 +1,4 @@
-*The derived atom $\mathcal{A}(Z, N)$ is:*
+*The :refterm[derived atom]{#derived-atom} $\mathcal{A}(Z, N)$ is:*
 
 1. ***Beta-stable** if and only if, for all single nucleon exchanges $\mathfrak{p} \leftrightarrow \mathfrak{n}$ at fixed $A = Z + N$:*
 
@@ -11,7 +11,7 @@ $$
 *The stable configuration minimizes the demand magnitude at fixed $A$.*
 
 2. ***Shell-closed** if and only if $\mathrm{dem}(\mathcal{A}) = \varnothing$. All NF coefficients are non-negative.*
-3. ***Doubly magic** if both the nucleus $\mathcal{N}(Z, N)$ and the atom $\mathcal{A}(Z, N)$ have locally minimal Markov trace $\mathrm{tr}_M$ among neighboring $(Z, N)$.*
+3. ***Doubly magic** if both the :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ and the atom $\mathcal{A}(Z, N)$ have locally minimal Markov trace $\mathrm{tr}_M$ among neighboring $(Z, N)$.*
 
 The demand-free ${}^3\mathrm{He}$ and the Markov-trace-minimal ${}^4\mathrm{He}$ represent two distinct stability mechanisms: shell closure (zero demand) and action minimization (lowest trace).
 

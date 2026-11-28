@@ -1,4 +1,4 @@
-| Nucleus | Affected gens | $\prod \lvert\hat{V}^{\mathrm{par}}/\hat{V}^{\mathrm{dau}}\rvert$ | $\lvert\mathcal{M}_q\rvert^2$ rel. |
+| :refterm[Nucleus]{#stable-nucleus} | Affected gens | $\prod \lvert\hat{V}^{\mathrm{par}}/\hat{V}^{\mathrm{dau}}\rvert$ | $\lvert\mathcal{M}_q\rvert^2$ rel. |
 |---------|:---:|---:|---:|
 | ${}^{3}\mathrm{H}$ | $\sigma_0, \sigma_1$ | $1.09$ | $1.00$ (ref) |
 | ${}^{14}\mathrm{C}$ | $\sigma_0$--$\sigma_6$ | $1.72$ | $2.47$ |

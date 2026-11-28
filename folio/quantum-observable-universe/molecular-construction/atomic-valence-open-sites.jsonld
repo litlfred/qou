@@ -23,6 +23,9 @@
     "open-sites",
     "covalent-bond"
   ],
+  "defines": [
+    "atomic-valence-open-sites"
+  ],
   "leanRef": "qou:QOU.Molecular.atomicValence",
   "text": "atomic-valence-open-sites.md",
   "leanSource": "atomic-valence-open-sites.lean",

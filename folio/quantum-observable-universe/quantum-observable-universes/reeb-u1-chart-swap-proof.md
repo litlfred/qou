@@ -13,7 +13,7 @@ image is a one-dimensional connected subgroup, hence a $U(1)$.
 construction ([Constructive Reeb derivation on Bring's coordinate
 ring](#ex:categorical-reeb-brings)), the Reeb generator
 $\xi = e_3 \in \mathfrak{su}(2)$ is the infinitesimal generator of
-the maximal torus $T_q \subset G_q$. The one-parameter group
+the :refterm[maximal torus]{#maximal-torus} $T_q \subset G_q$. The one-parameter group
 $\phi_t = \exp(t \xi) \subset G_q$ is therefore exactly $T_q$
 (as a real one-parameter group). Its induced action on
 $\mathbb{P}(V) = G_q / T_q$ is the standard $T_q$-action of Step 1.
@@ -34,7 +34,6 @@ $\langle \rho_\varTheta \rangle = T_q \subset \mathrm{Aut}_{\mathbf{C}}(\mathbb{
 
 **Step 4: conclusion.** Both subgroups equal $T_q$ by Steps 2–3, so
 they are equal as subgroups of $\mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
-$\square$
 
 **Explicit parameterisation (corollary).** The two parameterisations
 differ only by a scale and sign determined by SU(2) conventions. With
@@ -50,4 +49,4 @@ $$
 consequently the chart-swap parameter $\varTheta$ and the Reeb parameter $t$
 are related by Wick rotation $\varTheta = i\,t$ (real Reeb time
 $\leftrightarrow$ imaginary chart-swap angle, recovering the
-Bargmann–Hall–Wightman forward-tube reading).
+Bargmann–Hall–Wightman forward-tube reading). $\square$

@@ -103,7 +103,7 @@ jobs:
           fi
           echo "generator: $GEN"
 
-          F=folio/bach2013-double-slit/double-slit-experiment/bach-apparatus.jsonld
+          F=folio/visualizer/overview/viz-intro.jsonld
           test -f "$F" || { echo "self-test fixture missing: $F"; exit 1; }
 
           # ARM 0, and it is the one run 1 lacked. A CLEAN tree must PASS before
@@ -137,7 +137,7 @@ jobs:
           # A non-zero exit is necessary but not sufficient: require the output to
           # NAME the file it was perturbed in, so an unrelated error cannot stand
           # in for detection.
-          if ! grep -q "bach-apparatus" /tmp/perturbed.log; then
+          if ! grep -q "viz-intro" /tmp/perturbed.log; then
             echo "SELF-TEST FAILED: --check went red but never named the perturbed file."
             echo "  So something else failed, and this arm would have accepted it."
             cat /tmp/perturbed.log; git checkout -- "$F"; exit 1

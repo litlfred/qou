@@ -21,19 +21,19 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 1,
+  "candidates": 7,
   "by_kind": {
-   "proposition": 1
+   "proposition": 7
   },
   "formalization_candidates": 0,
   "by_domain": {
-   "science": 1
+   "science": 7
   },
   "by_evidence_kind": {
-   "empirical-measurement": 1
+   "empirical-measurement": 7
   },
   "by_evidence_location": {
-   "in-paper": 1
+   "in-paper": 7
   }
  },
  "candidates": [
@@ -58,6 +58,192 @@
    "block_id": "prop-sec-front-matter-01",
    "block_iri": "library/arxiv-1210.6243v1/blocks/prop-sec-front-matter-01",
    "claim_id": "arxiv-1210.6243v1#prop-sec-front-matter-01"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "empirical-claim",
+   "number": null,
+   "name": null,
+   "statement": "A 600 eV electron beam from a thermionic tungsten filament and electrostatic lenses was collimated by a slit 2 um wide and 10 um tall placed at 16.5 cm; the double slit was 30.5 cm from the collimation slit. The patterns were magnified by an electrostatic quadrupole lens, imaged on a microchannel plate and phosphor screen, and recorded with a CCD camera.",
+   "claim_domain": "science",
+   "evidence_kind": "empirical-measurement",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Section 2, p. 3",
+   "external_refs": [],
+   "quantitative_values": [
+    "600 eV",
+    "2 um",
+    "10 um",
+    "16.5 cm",
+    "30.5 cm"
+   ],
+   "section_file": "sections/sec-001-2-experimental-setup.md",
+   "section_title": "Experimental Setup",
+   "pages": "3",
+   "formalization_candidate": false,
+   "formalization_note": "Science claim reported by the paper (in-paper empirical measurement). Empirical values are routed to compute-check for witness comparison, never wired as formal axioms.",
+   "route_to": "compute-check",
+   "extracted_by": {
+    "kind": "agent",
+    "id": "claude-code",
+    "model": "claude-opus-5-5",
+    "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "empirical-claim",
+   "number": null,
+   "name": null,
+   "statement": "The double slit consists of two 50 nm wide slits with a centre-to-centre separation of 280 nm, each 4 um tall with a 150 nm support midway along its height. The mask is 5 um wide by 10 um tall and was placed 230 um from the double slit, in a frame moved by a piezoelectric actuator. (The figure 1 caption gives the mask as 20 um tall.)",
+   "claim_domain": "science",
+   "evidence_kind": "empirical-measurement",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Section 2, p. 3; figure 1 caption, p. 6",
+   "external_refs": [],
+   "quantitative_values": [
+    "50 nm",
+    "280 nm",
+    "4 um",
+    "150 nm",
+    "5 um",
+    "10 um",
+    "20 um",
+    "230 um"
+   ],
+   "section_file": "sections/sec-001-2-experimental-setup.md",
+   "section_title": "Experimental Setup",
+   "pages": "3",
+   "formalization_candidate": false,
+   "formalization_note": "Science claim reported by the paper (in-paper empirical measurement). Empirical values are routed to compute-check for witness comparison, never wired as formal axioms.",
+   "route_to": "compute-check",
+   "extracted_by": {
+    "kind": "agent",
+    "id": "claude-code",
+    "model": "claude-opus-5-5",
+    "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "empirical-claim",
+   "number": null,
+   "name": null,
+   "statement": "With one slit open, single-slit diffraction is observed (P1, P2). Because the mask and double slit are a finite distance apart, weak double-slit diffraction appears in the negative first order of P1 and in the positive first order of P2.",
+   "claim_domain": "science",
+   "evidence_kind": "empirical-measurement",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Section 3, p. 3-4; figure 2, p. 7",
+   "external_refs": [],
+   "quantitative_values": [],
+   "section_file": "sections/sec-002-3-results.md",
+   "section_title": "Results",
+   "pages": "3-4",
+   "formalization_candidate": false,
+   "formalization_note": "Science claim reported by the paper (in-paper empirical measurement). Empirical values are routed to compute-check for witness comparison, never wired as formal axioms.",
+   "route_to": "compute-check",
+   "extracted_by": {
+    "kind": "agent",
+    "id": "claude-code",
+    "model": "claude-opus-5-5",
+    "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "empirical-claim",
+   "number": null,
+   "name": null,
+   "statement": "With the mask centred on the double slit both slits are completely open and full double-slit diffraction P12 is observed; the mask edges are 2500 nm from the centre and would affect only diffraction orders above the 60th.",
+   "claim_domain": "science",
+   "evidence_kind": "empirical-measurement",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Section 3, p. 4; figure 2, p. 7",
+   "external_refs": [],
+   "quantitative_values": [
+    "2500 nm",
+    "60th order"
+   ],
+   "section_file": "sections/sec-002-3-results.md",
+   "section_title": "Results",
+   "pages": "3-4",
+   "formalization_candidate": false,
+   "formalization_note": "Science claim reported by the paper (in-paper empirical measurement). Empirical values are routed to compute-check for witness comparison, never wired as formal axioms.",
+   "route_to": "compute-check",
+   "extracted_by": {
+    "kind": "agent",
+    "id": "claude-code",
+    "model": "claude-opus-5-5",
+    "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "empirical-claim",
+   "number": null,
+   "name": null,
+   "statement": "Build-up patterns were recorded with the mask centred, at a detection rate of about 1 Hz; at this rate and energy the mean distance between consecutive electrons was 2.3 x 10^6 m, so only one electron was in the 1 m system at a time. The quadrupole lens was set to the central five diffraction orders.",
+   "claim_domain": "science",
+   "evidence_kind": "empirical-measurement",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Section 3, p. 4",
+   "external_refs": [],
+   "quantitative_values": [
+    "1 Hz",
+    "2.3e6 m",
+    "1 m",
+    "five orders"
+   ],
+   "section_file": "sections/sec-002-3-results.md",
+   "section_title": "Results",
+   "pages": "3-4",
+   "formalization_candidate": false,
+   "formalization_note": "Science claim reported by the paper (in-paper empirical measurement). Empirical values are routed to compute-check for witness comparison, never wired as formal axioms.",
+   "route_to": "compute-check",
+   "extracted_by": {
+    "kind": "agent",
+    "id": "claude-code",
+    "model": "claude-opus-5-5",
+    "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "empirical-claim",
+   "number": null,
+   "name": null,
+   "statement": "In the build-up of figure 3, with 2, 7, 209, 1004 and 6235 electrons (a-e), the hits in a-c appear completely random, a pattern can be discerned in d, and it is clearly visible in e. The final build-up took about 2 hours.",
+   "claim_domain": "science",
+   "evidence_kind": "empirical-measurement",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Figure 3 caption, p. 8; section 3, p. 4",
+   "external_refs": [],
+   "quantitative_values": [
+    "2",
+    "7",
+    "209",
+    "1004",
+    "6235",
+    "2 h"
+   ],
+   "section_file": "sections/sec-003-4-conclusion.md",
+   "section_title": "Conclusion",
+   "pages": "6-8",
+   "formalization_candidate": false,
+   "formalization_note": "Science claim reported by the paper (in-paper empirical measurement). Empirical values are routed to compute-check for witness comparison, never wired as formal axioms.",
+   "route_to": "compute-check",
+   "extracted_by": {
+    "kind": "agent",
+    "id": "claude-code",
+    "model": "claude-opus-5-5",
+    "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+    "date": "2026-11-28"
+   }
   }
  ]
 }

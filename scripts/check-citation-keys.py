@@ -135,7 +135,7 @@ def resolves_in_repo(tail: str) -> str | None:
         m = re.match(r"^(library/[^/]+)/[^/]+\.pdf$", c, re.I)
         if m and os.path.isdir(os.path.join(REPO, m.group(1))):
             return c
-        if re.match(r"^(QOU|UGB|Fred2005)\.", c):
+        if re.match(r"^(QOU|UGB|Leitner2005)\.", c):
             return c
     return None
 

@@ -5,6 +5,7 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:atomic-braid",
+  defines: ["atomic-braid"],
   title: "Atomic braid $H_{A+Z}(q)$",
   lean: { ref: "qou:QOU.AtomicBraid.NeutralAtom",
     validation: "not_checked",

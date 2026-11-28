@@ -62,8 +62,11 @@ pub extern "C" fn qou_hecke_h(q: f64) -> f64 {
 /// Convention D (qou-m7py, 2026-08-15): the production Markov trace,
 /// matching `pyhecke.gram.TR_M`. The legacy `z³` weights are
 /// `hecke_engine::gram::trace_weights`.
+/// # Safety
+///
+/// `out` must be null or point to at least 6 writable `double`s.
 #[no_mangle]
-pub extern "C" fn qou_hecke_trace_weights(q: f64, out: *mut f64) {
+pub unsafe extern "C" fn qou_hecke_trace_weights(q: f64, out: *mut f64) {
     if out.is_null() { return; }
     let w = gram::trace_weights_markov(q);
     unsafe {
@@ -75,8 +78,11 @@ pub extern "C" fn qou_hecke_trace_weights(q: f64, out: *mut f64) {
 ///
 /// `out` must point to at least 36 contiguous `double`s. Fills:
 ///   out[i*6 + j] = G[i][j]   for i, j in 0..6
+/// # Safety
+///
+/// `out` must be null or point to at least 36 writable `double`s.
 #[no_mangle]
-pub extern "C" fn qou_hecke_gram_matrix_flat(q: f64, out: *mut f64) {
+pub unsafe extern "C" fn qou_hecke_gram_matrix_flat(q: f64, out: *mut f64) {
     if out.is_null() { return; }
     let m = gram::gram_matrix(q);
     let mut k = 0usize;
@@ -116,8 +122,13 @@ pub extern "C" fn qou_hecke_gram_det(q: f64) -> f64 {
 /// matching the Rust `&[(i32, u32)]` tuple shape.
 ///
 /// Returns 0.0 if any input pointer is null with non-zero length.
+/// # Safety
+///
+/// `shape` must point to `shape_len` readable `size_t`s, and `word_gens`
+/// and `word_exps` must each point to `word_len` readable entries
+/// (any of them may be null when its length is 0).
 #[no_mangle]
-pub extern "C" fn qou_hecke_chi_lambda_braid(
+pub unsafe extern "C" fn qou_hecke_chi_lambda_braid(
     shape: *const usize,
     shape_len: usize,
     word_gens: *const i32,
@@ -202,8 +213,13 @@ pub extern "C" fn qou_hecke_lr_coefficient(
 /// bytes plus a NUL.
 ///
 /// Returns 3 if any required pointer is null or `out_buf_len == 0`.
+/// # Safety
+///
+/// `word_signs` and `word_gens` must each point to `word_len` readable
+/// entries, `q_str` must be a valid NUL-terminated C string, and
+/// `out_buf` must point to `out_buf_len` writable bytes.
 #[no_mangle]
-pub extern "C" fn qou_hecke_tr_m_atomic_mpfr(
+pub unsafe extern "C" fn qou_hecke_tr_m_atomic_mpfr(
     word_signs: *const i8,
     word_gens: *const i32,
     word_len: usize,

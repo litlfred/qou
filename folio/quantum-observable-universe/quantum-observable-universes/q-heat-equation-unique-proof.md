@@ -8,6 +8,6 @@ $$
   \dot w(t) \;=\; \exp(t\,\Delta_q|_{V_j})\,\bigl(\Delta_q\, \pi_j u(t) + \tfrac{d}{dt}\pi_j u(t)\bigr) \;=\; 0 ,
 $$
 
-so $w$ is constant, equal to $w(0) = \pi_j u_0$. Hence $\pi_j u(t) = \exp(-t\,\Delta_q|_{V_j})\,\pi_j u_0$. This holds for every $j$, and $u(t)$ is determined by its projections. $\square$
+so $w$ is constant, equal to $w(0) = \pi_j u_0$. Hence $\pi_j u(t) = \exp(-t\,\Delta_q|_{V_j})\,\pi_j u_0$. This holds for every $j$, and $u(t)$ is determined by its projections.
 
-No semisimplicity of $\Delta_q$ is used: the matrix exponential on each $V_j$ handles a non-diagonalisable block as well.
+No semisimplicity of $\Delta_q$ is used: the matrix exponential on each $V_j$ handles a non-diagonalisable block as well. $\square$

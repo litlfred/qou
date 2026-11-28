@@ -20,12 +20,12 @@ LaTeX source: `chapters/p-adic-quantum-groups.tex`
 1. **F-Isocrystal realisation** — QOU over `ℚ_p` via F-isocrystals
 2. **Finite-field realisation** — QOU over `𝔽_p` via fusion categories
 3. **Enveloping algebra** — Lusztig integral form of `U_q(su(2))`
-4. **Witt vector lifting** — from `𝔽_p` to `ℚ_p` via [fred2005]
+4. **Witt vector lifting** — from `𝔽_p` to `ℚ_p` via [leitner2005]
 
 ## References
 
 - [lusztig1993] G. Lusztig, *Introduction to Quantum Groups*, Birkhäuser 1993.
-- [fred2005] L. Fred, PhD thesis, University of Arizona, 2005.
+- [leitner2005] F. Leitner, PhD thesis, University of Arizona, 2005.
 -/
 
 
@@ -69,12 +69,12 @@ structure PAdicQOU extends FIsocrystalData where
   frobenius_irreducible : ∀ (x y : carrier), frobenius x = x → frobenius y = y → x = y
   /-- **Surjectivity of Frobenius** (unit-root condition):
       every element has a Frobenius pre-image.
-      This encodes [fred2005, Corollary 5.3]. -/
+      This encodes [leitner2005, Corollary 5.3]. -/
   frobenius_surjective : ∀ (y : carrier), ∃ (x : carrier), frobenius x = y
   /-- **Frobenius–Verschiebung commutativity under Frobenius**:
       `F(V(F(x))) = F(F(V(x)))` on the carrier.
       This is the F-crystal form of strong multiplicativity
-      from [fred2005, Theorem 4.12]. -/
+      from [leitner2005, Theorem 4.12]. -/
   fv_comm : ∀ (x : carrier),
     frobenius (verschiebung (frobenius x)) =
     frobenius (frobenius (verschiebung x))
@@ -125,7 +125,7 @@ theorem qCommutator_classical (X P : ℝ) :
     qCommutator 1 X P = X * P - P * X := by
   unfold qCommutator; ring
 
-/-! ## §4  Witt Vector Lifting (from [fred2005]) -/
+/-! ## §4  Witt Vector Lifting (from [leitner2005]) -/
 
 /-- **Witt vector lift of the p-adic QOU**: given the `𝔽_p` realisation,
     the formal-groups integration theorem produces a `ℚ_p` realisation
@@ -136,7 +136,7 @@ theorem qCommutator_classical (X P : ℝ) :
 
     LaTeX: `\label{sec:witt-vector-lifting}`,
            `\label{def:witt-vector-lift}`.
-    Reference: [fred2005, Main Theorem]. -/
+    Reference: [leitner2005, Main Theorem]. -/
 theorem padic_qou_lifts_from_finite_field
     (ff : FiniteFieldQOU)
     (_hq : ff.root_order ≠ 1) :

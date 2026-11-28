@@ -24,6 +24,9 @@
     "fermion",
     "vacuum-drag"
   ],
+  "defines": [
+    "neutrino-knot"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.Neutrino",
   "text": "neutrino-knot.md",
   "leanSource": "neutrino-knot.lean",

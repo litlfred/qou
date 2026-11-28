@@ -1,5 +1,5 @@
 [Table](#tab:yekutieli-mapping) summarises the correspondence between the
-core structures of the Quantum Observable Universe and the formal results
+core structures of the :refterm[Quantum Observable Universe]{#quantum-observable-universe} and the formal results
 of Yekutieli on central extensions of gerbes, twisted deformation
 quantization, and nonabelian multiplicative integration.
 

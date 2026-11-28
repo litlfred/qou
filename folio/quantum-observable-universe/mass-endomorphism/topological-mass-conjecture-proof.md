@@ -6,10 +6,10 @@
  gauge holonomy with the categorical :refterm[descent]{#descent} trace for morphisms in
  the unknot class.
 
-2. **Finite blow-up locus.** Prove that the brane boundary
+2. **Finite blow-up locus.** Prove that the :refterm[brane boundary]{#brane-boundary}
  $\partial A$ has only finitely many exceptional divisors
  $\{D_i\}_{i=1}^N$ contributing non-trivially to $\mathfrak{m}(\varrho)$.
- (For a vortex, $N$ is determined by the genus of $\varrho$'s brane.)
+ (For a vortex, $N$ is determined by the genus of $\varrho$'s :refterm[brane]{#brane}.)
 
 3. **Quantum-dilogarithm evaluation.** Show that the transient
  contribution at $D_i$ equals $\bigl\lVert\Phi_q(z_i)\bigr\rVert$,

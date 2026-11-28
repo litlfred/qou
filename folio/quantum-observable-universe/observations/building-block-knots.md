@@ -1,4 +1,4 @@
-Every particle is built from knots and links embeddable on Bring's surface. The building blocks are catalogued here.
+Every particle is built from knots and links embeddable on :refterm[Bring's surface]{#brings-surface}. The building blocks are catalogued here.
 
 ## Visual convention
 

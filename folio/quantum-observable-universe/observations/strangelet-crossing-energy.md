@@ -23,7 +23,7 @@ $$
 > **Separately: the $Q$ values used in item 1 are not representable.** [The Coulomb charge](#def:coulomb-charge) is $\tfrac{1}{2}(n_+ - n_-) \in \tfrac{1}{2}\mathbb{Z}$, so $+\tfrac{2}{3}$ and $-\tfrac{1}{3}$ are outside its range for every braid word. Item 1 computes $Q$ from assigned quark charges rather than from crossing counts, so the two are distinct quantities sharing a symbol. The vanishing of the *sum* is unaffected, but it is not a statement about the crossing-count $Q$ that item 2 uses.
 
 *3. Enhanced binding per baryon.*
-*The strange quark $\mathfrak{s} \leftarrow T_{2,5}^{\sigma}$ contributes $5$ negative crossings to the Borromean braid word, versus $3$ for the down quark $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$. For each baryon unit:*
+*The strange quark $\mathfrak{s} \leftarrow T_{2,5}^{\sigma}$ contributes $5$ negative crossings to the Borromean braid word, versus $3$ for the :refterm[down quark]{#down-quark} $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$. For each baryon unit:*
 
 > The arrow is the [knot-particle dictionary](#tbl:knot-particle-dictionary-table4-data)'s **lepton-descent** relation, not an identity: that table gives the quark's *braid element in* $\mathcal{B}_3$ as a single generator, $\sigma_i$ for $\mathfrak{u}$ and $\sigma_i^{-1}$ for $\mathfrak{d}$, $\mathfrak{s}$ — consistent with [the up quark](#def:up-quark) being "the unknot distinguished by its environment". The crossing counts $5$ and $3$ are read off the descent partner and are unaffected.
 $$
@@ -38,4 +38,4 @@ $$
    >  6q^{-1}
   =  \mathfrak{E}_{\mathrm{bind}}^{(\mathrm{udd})}.
 $$
-*Strange matter has strictly more strong binding per baryon than neutron matter for all $q > 0$.*
+*Strange matter has strictly more strong binding per baryon than :refterm[neutron]{#categorical-neutron} matter for all $q > 0$.*

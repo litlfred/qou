@@ -1,6 +1,6 @@
 **Proposition.** *Let $\mathrm{CS}$ be an orientation-odd invariant of oriented 3-manifolds, with values in a linearly ordered abelian group, as the Chern–Simons part of the complex volume $\mathrm{Vol} + i\,\mathrm{CS}$ is.*
 
-1. *On the unit tangent bundle $UT(\Sigma_4)$ of Bring's surface, every isometry lifts with orientation sign $+1$. So $\mathrm{CS}$ takes the same value on the lift of the reflection as on the identity, and no hypercharge read off it changes sign under the reflection, as the reflection-odd copy of [`prop:hypercharge-sign-is-bring-orientation`](hypercharge-sign-is-bring-orientation.md) requires.*
+1. *On the unit tangent bundle $UT(\Sigma_4)$ of :refterm[Bring's surface]{#brings-surface}, every isometry lifts with orientation sign $+1$. So $\mathrm{CS}$ takes the same value on the lift of the reflection as on the identity, and no hypercharge read off it changes sign under the reflection, as the reflection-odd copy of [`prop:hypercharge-sign-is-bring-orientation`](hypercharge-sign-is-bring-orientation.md) requires.*
 2. *On a knot complement, mirroring reverses orientation and negates $\mathrm{CS}$. If $\mathrm{CS}(K) \ne 0$, the readout $Y_K = \operatorname{sgn}\mathrm{CS}(K)\cdot Y$ is $\pm Y$ and the mirror sends it to $-Y_K$, which is exactly the action of the reflection.*
 3. *If $K$ is amphichiral, then $\mathrm{CS}(K) = 0$ and $Y_K = 0$.*
 

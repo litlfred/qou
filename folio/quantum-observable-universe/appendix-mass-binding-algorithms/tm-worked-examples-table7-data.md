@@ -1,4 +1,4 @@
-This table records the single crossing $(1,2)$ at generator $\sigma_1$ for the parent nucleus ${}^3\mathrm{H}$ (tritium) in the tritium $\beta$-decay worked example. The crossing is of neutron–neutron type, so it contributes the neutron-neutron transfer matrix $T_{nn}$.
+This table records the single crossing $(1,2)$ at generator $\sigma_1$ for the parent :refterm[nucleus]{#stable-nucleus} ${}^3\mathrm{H}$ (tritium) in the tritium $\beta$-decay worked example. The crossing is of :refterm[neutron]{#categorical-neutron}–neutron type, so it contributes the neutron-neutron :refterm[transfer matrix]{#transfer-matrix-operator} $T_{nn}$.
 
 | Crossing | Parent type | Matrix |
 |----------|------------|--------|

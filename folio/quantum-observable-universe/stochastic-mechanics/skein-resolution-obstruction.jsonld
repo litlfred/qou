@@ -29,6 +29,9 @@
     "q-dependent",
     "cohomology"
   ],
+  "defines": [
+    "skein-resolution-obstruction"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction",
   "text": "skein-resolution-obstruction.md",
   "leanSource": "skein-resolution-obstruction.lean",

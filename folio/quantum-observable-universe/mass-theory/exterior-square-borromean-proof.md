@@ -19,7 +19,7 @@ by the partition $(n - 2, 1, 1)$, of dimension $\binom{n - 1}{2}$.
 For $n = 10$: $\Lambda^2 V_{(9,1)} = V_{(8,1,1)}$ of dimension
 $\binom{9}{2} = 36$.
 
-Total dimension: $9 + 36 = 45 = \binom{10}{2}$.  $\square$
+Total dimension: $9 + 36 = 45 = \binom{10}{2}$.
 
 **Corollary (Borromean interpretation).**
 *The integer $45$ in the $\alpha_{EM}$ formula
@@ -52,7 +52,7 @@ underlying combinatorial count.*
 
 **Origin of $V_{\mathrm{nat}}^{10}$.**
 
-The atomic braid for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
+The :refterm[atomic braid]{#atomic-braid} for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
 strands; for a 3-nucleon system on $9$.  The "10" comes from the
 **combined leptonic + baryonic strand structure**: 9 quark strands
 (3 nucleons $\times$ 3 quarks) + 1 lepton strand $\to$ 10 total.
@@ -65,4 +65,4 @@ the formal derivation and
 the dimension formula directly: canonical exact match to the expected
 $45 \cdot [3]_q = 136.967$ at $q_0$, with $-0.05\%$ residue
 explained by the $\delta_{CS}$ + $8q \delta_{CS}^2$ corrections per
-[alpha-em-categorical-trace](#rem:alpha-em-categorical-trace).
+[alpha-em-categorical-trace](#rem:alpha-em-categorical-trace). $\square$

@@ -1,4 +1,4 @@
-| Nucleus | $t_{1/2}^{\mathrm{pred}}$ | $t_{1/2}^{\mathrm{corr}}$ | $t_{1/2}^{\mathrm{obs}}$ | Ratio (corr/obs) |
+| :refterm[Nucleus]{#stable-nucleus} | $t_{1/2}^{\mathrm{pred}}$ | $t_{1/2}^{\mathrm{corr}}$ | $t_{1/2}^{\mathrm{obs}}$ | Ratio (corr/obs) |
 |---------|:-:|:-:|:-:|:-:|
 | ${}^{3}\mathrm{H}$ | 13.0 yr | 12.4 yr | $12.32 \pm 0.02$ yr | 1.01 |
 | ${}^{14}\mathrm{C}$ | 6800 yr | 6690 yr | $5730 \pm 40$ yr | 1.17 |

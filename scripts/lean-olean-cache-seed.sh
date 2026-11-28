@@ -6,7 +6,7 @@
 # only mathlib oleans that were REBUILT this session from the pinned source
 # (listed in $BUILT_FILE) are included — never a mix of pre-/post-pin oleans.
 # Non-mathlib package oleans (batteries/aesop/Qq/…) are rev-independent and
-# included as-is; the qou/ugb/fred2005 PAPER oleans are EXCLUDED by default
+# included as-is; the qou/ugb/leitner2005 PAPER oleans are EXCLUDED by default
 # (they go stale the moment mathlib is rebuilt, since a verification session
 # never writes them) — set SEED_PAPER=1 only right after a `lake build QOU` at
 # the pinned rev.
@@ -102,7 +102,7 @@ echo "  fresh mathlib oleans: $n_ml  (traces: $n_tr)"
 # FALLBACK: derive $BUILT_FILE from the tree itself when it is absent or empty.
 #
 # The file is written only by build-missing-mathlib-oleans.sh, and only when
-# somebody ran it. After a plain `lake build QOU UGB Fred2005` — the ordinary
+# somebody ran it. After a plain `lake build QOU UGB Leitner2005` — the ordinary
 # way to get a traced tree, and the only way to get one that passes the guard
 # below — nothing has written it, and the seeder refused with n_ml=0 even
 # though a perfectly seedable tree was sitting right there. That refusal cost
@@ -237,7 +237,7 @@ if [ "$n_ml" -eq 0 ] && [ "${SEED_PAPER:-0}" != "1" ] && [ "${SEED_ALLOW_NO_MATH
 fi
 
 # 2. non-mathlib package oleans (rev-independent).
-#    NOTE: qou/ugb/fred2005 PAPER oleans are intentionally EXCLUDED — they are
+#    NOTE: qou/ugb/leitner2005 PAPER oleans are intentionally EXCLUDED — they are
 #    only rebuilt when the paper lib itself is compiled with `-o`, which a
 #    lean-direct *verification* session does not do.  Any paper oleans present
 #    are therefore the pre-f897ebc restored set (stale); seeding them would make
@@ -275,7 +275,7 @@ case "$own_pkg" in
   mathlib) own_n=$(grep -c '/mathlib/' "$LIST" || true) ;;
   qou)     own_n=$(grep -c '/lean/QOU/' "$LIST" || true) ;;
   ugb)     own_n=$(grep -c '/lean/UGB/' "$LIST" || true) ;;
-  fred2005) own_n=$(grep -c '/lean/Fred2005/' "$LIST" || true) ;;
+  leitner2005) own_n=$(grep -c '/lean/Leitner2005/' "$LIST" || true) ;;
   *)       own_n=-1 ;;                                      # unknown: skip the check
 esac
 if [ "$own_n" = "0" ]; then

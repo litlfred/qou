@@ -150,7 +150,7 @@
     "Re-run all proton/neutron/atom witness scripts side-by-side and quantify per-witness drift between hecke_core (f64) and hecke_core_symbolic (50 dps).",
     "Decide whether to keep the parallel module long-term, or commit to a Track-A1 in-place refactor of hecke_core.py once all downstream callers are migrated.",
     "\u03b1_EM\u207b\u00b9 symbolic path still carries \u03c0\u00b2 literals; document whether the Gram-determinant ratio cancels \u03c0\u00b2 (it does in the leading order \u2014 only the residual ratio matters).",
-    "Cross-paper consideration: if UGB / Fred2005 also depend on these constants, they should switch to the symbolic API too."
+    "Cross-paper consideration: if UGB / Leitner2005 also depend on these constants, they should switch to the symbolic API too."
   ],
   "assertions": [
     {

@@ -7,7 +7,7 @@ $$
 
 The mathematical braiding strictly refuses to square cleanly back into the identity across valid simples. This functions as the absolute hallmark denoting a genuinely modular (strictly non-symmetric) tensor category. It acts as the rigid absolute prerequisite unlocking valid anyonic statistics.
 
-**Relation to the commutative limit.** The exact commutative limit executing $q \to 1$ detailed in Chapter 3 maps directly onto scaling $N \to \infty$. At this limit, the strict mathematical truncation fully opens up. All negligible morphisms cleanly vanish. The isolated braiding forcibly degenerates backward into a strictly symmetric mathematical structure. Consequently, the two specified specialisations fundamentally separate:
+**Relation to the commutative limit.** The exact commutative limit executing $q \to 1$ detailed by the [classical limit functor](#def:classical-limit-functor) maps directly onto scaling $N \to \infty$. At this limit, the strict mathematical truncation fully opens up. All negligible morphisms cleanly vanish. The isolated braiding forcibly degenerates backward into a strictly symmetric mathematical structure. Consequently, the two specified specialisations fundamentally separate:
 
 | Specialisation | $q$ | Braiding | Anyons |
 |---|---|---|---|

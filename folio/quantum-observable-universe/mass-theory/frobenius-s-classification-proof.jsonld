@@ -13,7 +13,7 @@
   ],
   "label": "prf:frobenius-s-classification",
   "kind": "proof",
-  "title": "Proof of frobenius s classification",
+  "title": "Proof of Frobenius S-eigenvalue classification of the 3-term mass formula",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-s-classification"
   ],

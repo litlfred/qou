@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-mordell-weil",
+  defines: ["categorical-mordell-weil"],
   lean: {
     ref: "qou:QOU.Observations.AppendixSurreals.CategoricalMordellWeil",
     validation: "not_checked",

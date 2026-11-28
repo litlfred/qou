@@ -1,1 +1,1 @@
-The **maximal ideal** $\mathfrak{m}_1 \subset A$ at the unit coordinate is the kernel of the evaluation homomorphism $\mathrm{ev}_1 : A \to k$ at the coordinate $z = 1$ in the spectral fiber. Write $A_{\mathfrak{m}_1}$ for the local ring at $\mathfrak{m}_1$.
+The **:defterm[maximal ideal]{#maximal-ideal-defect}** $\mathfrak{m}_1 \subset A$ at the unit coordinate is the kernel of the evaluation homomorphism $\mathrm{ev}_1 : A \to k$ at the coordinate $z = 1$ in the spectral fiber. Write $A_{\mathfrak{m}_1}$ for the local ring at $\mathfrak{m}_1$.

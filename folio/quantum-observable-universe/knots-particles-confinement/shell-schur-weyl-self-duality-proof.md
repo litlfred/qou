@@ -21,9 +21,9 @@ $$
   \#(\sigma_{\mathrm{shell}}) \;=\; \sum_\lambda x_\lambda\, e_{\lambda^*} \;=\; \sum_\lambda x_{\lambda^*}\, e_\lambda .
 $$
 
-The $e_\lambda$ are linearly independent, so $\#(\sigma_{\mathrm{shell}}) = \sigma_{\mathrm{shell}}$ if and only if $x_\lambda = x_{\lambda^*}$ for every $\lambda$. $\square$
+The $e_\lambda$ are linearly independent, so $\#(\sigma_{\mathrm{shell}}) = \sigma_{\mathrm{shell}}$ if and only if $x_\lambda = x_{\lambda^*}$ for every $\lambda$.
 
 **Scope.** Steps 1 and 3 are proved here. Step 2 is cited.
 
 **Relation to existing propositions.**
-Whether $\sigma_{\mathrm{shell}}$ is in fact $\#$-invariant is not settled here.
+Whether $\sigma_{\mathrm{shell}}$ is in fact $\#$-invariant is not settled here. $\square$

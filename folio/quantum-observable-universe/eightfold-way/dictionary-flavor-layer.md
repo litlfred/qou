@@ -55,7 +55,7 @@ doublet, where the writhe difference reproduces $\Delta I_3 = 1$
 scale-free --- that entry is derived.  Every $Y$ entry, and every quark
 row, is either open or conditional on $N = 3$.
 
-**Ordered meson content and 3-strand clasp injectivity.**  While unordered
+**Ordered :refterm[meson]{#categorical-meson} content and 3-strand clasp injectivity.**  While unordered
 multiset content collides on the neutral charmed and strange mesons
 $\bar D^0$ and $K^0$, keeping the antiquark-first orientation maps
 $\bar D^0 = (-5, +3)$ to $(5, 3)$ and $K^0 = (+3, -5)$ to $(3, 5)$ inside

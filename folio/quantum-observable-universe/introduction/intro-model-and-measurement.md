@@ -16,12 +16,12 @@ of freedom of the first cohomology of the genus-four state space
 
 - the electron mass $m_e$ fixes the unit of mass, the *scale*;
 - the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$ fixes the
-  aether parameter $q_0 \approx 1.10997858$, the *modulus* (the
-  figure-eight muon-ratio relation
-  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is held on hold pending
-  rederivation on the two-component lepton link ladder, so $m_\mu/m_e$
-  is scored as a forward comparison at $q_0$;
-  [which pin the numbers use](#rem:epistemic-status-of-calibrations));
+  aether parameter $q_0 \approx 1.10997858$, the *modulus*, through
+  the proton pin above; the older muon relation
+  $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a labelled
+  calibration, not a derivation, and $m_\mu/m_e$ is scored as a
+  forward comparison at $q_0$
+  ([which pin the numbers use](#rem:epistemic-status-of-calibrations));
 - the charged-pion mass $m_{\pi^\pm}$ fixes the one remaining
   *orthogonal* class, the meson scale.
 

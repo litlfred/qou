@@ -74,6 +74,6 @@ By definition $\overline p := p.\mathrm{comp}(-X)$; applying to $p = X$ gives $X
 *Proof.* All positive-degree terms vanish at $X = 0$; constant term is $-5/4$. $\square$
 
 **Proposition.** $c_5^{[6]}(1) = -333/256$.
-*Proof.* $-5/4 - 1/16 + 1/64 - 1/256 = -320/256 - 16/256 + 4/256 - 1/256 = -333/256$. Approximates exact $c_5(1) = -13/10 = -332.8/256$ with relative error $\approx 0.06\%$ (consistent with $O(X^8 / 4^4)$ Taylor truncation at $X = 1$). $\square$
+*Proof.* $-5/4 - 1/16 + 1/64 - 1/256 = -320/256 - 16/256 + 4/256 - 1/256 = -333/256$. Approximates exact $c_5(1) = -13/10 = -332.8/256$ with relative error $\approx 0.06\%$ (consistent with $O(X^8 / 4^4)$ Taylor truncation at $X = 1$).
 
-Future extensions: the rational-function field $\mathrm{Frac}(R[X])$, for rational-function functors realising the proved closed form $c_5 = -3/2 + 1/(X^2 + 4)$, and the formal power-series ring $R[[X]]$, for the formal power-series limit of the truncated avatars.
+Future extensions: the rational-function field $\mathrm{Frac}(R[X])$, for rational-function functors realising the proved closed form $c_5 = -3/2 + 1/(X^2 + 4)$, and the formal power-series ring $R[[X]]$, for the formal power-series limit of the truncated avatars. $\square$

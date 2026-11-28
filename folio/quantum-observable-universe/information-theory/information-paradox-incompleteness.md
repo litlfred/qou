@@ -36,9 +36,9 @@ $$
 
 The entropy scales with area because the degree-$1$ space is rich. The degree-$0$ space is empty because no complete truths cross the boundary. This asymmetry characterises any formal system powerful enough to encode self-referential computation.
 
-**Aeon boundaries as Gödel boundaries.**
-This identification extends to cosmological horizons. An aeon boundary is a locus where $A_0 = 0$. Degree-$0$ sections vanish, and the observable subcategory $\mathrm{Bun}^{\circ}$ terminates. The Big Bang state is one such boundary: the universe begins with no degree-$0$ data and accumulates it through Planck-step computation.
+**:refterm[Aeon]{#aeon} boundaries as Gödel boundaries.**
+This identification extends to cosmological horizons. An :refterm[aeon boundary]{#aeon-boundary} is a locus where $A_0 = 0$. Degree-$0$ sections vanish, and the :refterm[observable subcategory]{#observable-subcategory} $\mathrm{Bun}^{\circ}$ terminates. The :refterm[Big Bang state]{#big-bang-state} is one such boundary: the universe begins with no degree-$0$ data and accumulates it through Planck-step computation.
 
-Each aeon acts as a consistent theory: a connected component of $\mathrm{Bun}^{\circ}$ where degree-$0$ sections are non-trivial and the Frobenius pairing is non-degenerate. The aeon boundary is the expressive limit where Gödelian sentences reside. Crossing an aeon boundary transitions to a stronger theory. The degree $\geq 1$ data from the dying aeon seeds the axioms of the next.
+Each aeon acts as a consistent theory: a connected component of $\mathrm{Bun}^{\circ}$ where degree-$0$ sections are non-trivial and the :refterm[Frobenius pairing]{#frobenius-pairing} is non-degenerate. The aeon boundary is the expressive limit where Gödelian sentences reside. Crossing an aeon boundary transitions to a stronger theory. The degree $\geq 1$ data from the dying aeon seeds the axioms of the next.
 
 The universe iterates past its own incompleteness rather than resolving it. Each aeon is a consistent fragment bounded by the limit of finite derivation.

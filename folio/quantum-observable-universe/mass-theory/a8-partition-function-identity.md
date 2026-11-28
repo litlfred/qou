@@ -1,5 +1,5 @@
 *Let $a_8 \in \mathbb{Z}[X]$ denote the top-shared ($m = 8$) integer
-Habiro coefficient of the proton and neutron in the canonical
+Habiro coefficient of the :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} in the canonical
 Habiro-witness convention:*
 
 $$

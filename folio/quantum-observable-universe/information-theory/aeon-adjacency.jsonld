@@ -25,6 +25,9 @@
     "cyclic-cosmology",
     "big-bang"
   ],
+  "defines": [
+    "aeon-adjacency"
+  ],
   "leanRef": "qou:QOU.aeonAdjacent",
   "text": "aeon-adjacency.md",
   "leanSource": "aeon-adjacency.lean",

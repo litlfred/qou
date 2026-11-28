@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-connection",
+  defines: ["categorical-connection"],
   title: "Categorical connection and curvature",
   lean: { ref: "qou:QOU.CategoricalConnection",
     validation: "not_checked",

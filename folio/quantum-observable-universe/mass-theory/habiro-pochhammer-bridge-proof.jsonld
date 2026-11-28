@@ -13,7 +13,7 @@
   ],
   "label": "prf:habiro-pochhammer-bridge",
   "kind": "proof",
-  "title": "Proof of habiro pochhammer bridge",
+  "title": "Proof of Habiro–Markov bridge via Pochhammer factorisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-habiro-pochhammer-bridge"
   ],

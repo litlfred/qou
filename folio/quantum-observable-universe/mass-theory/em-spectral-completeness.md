@@ -6,7 +6,7 @@ $$
 $$
 
 Let $(\mathbf{C}, A, \tau)$ be a rigid :refterm[braided monoidal category]{#braided-monoidal-category}
-$R$-enriched with self-dual fundamental object $A$ of categorical
+$R$-enriched with self-dual :refterm[fundamental object]{#fundamental-object} $A$ of categorical
 dimension $\dim_q A = [2]_q \in R$, and $\tau \colon \mathbf{C} \to
 R\text{-mod}$ the fibre functor.
 

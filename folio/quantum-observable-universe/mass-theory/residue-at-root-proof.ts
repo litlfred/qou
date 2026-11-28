@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:residue-at-root",
-  title: "Proof of residue at root",
+  title: "Proof of Cyclotomic residues of $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — algebraic definition",
   uses: [
     // conj:gs-residue-at-root-existence removed (qou-tm3c): the projection is constructed in the proof; membership is a hypothesis of the statement.
     "prop:residue-at-root",

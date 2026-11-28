@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:molecular-hopf-chain",
+  defines: ["molecular-hopf-chain"],
   title: "Molecular Hopf chain (open)",
   tags: [
     "molecular",

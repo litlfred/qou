@@ -1,6 +1,6 @@
 *Proof.* The factorisation defines $F_\lambda$; the substance lies in the parity and the proved rungs.
 
-**Parity (even in $\hbar_q$).** The cosine envelope and every rung factor depend on $\hbar_q$ only through $\hbar_q^2$, since $u_\lambda = b_\lambda\hbar_q^2$. So $F_\lambda$, in the factorised form, is even in $\hbar_q$ by construction. The bar involution does not supply this: it sends $\hbar_q = (q-1)/q$ to $1 - q = -q\,\hbar_q$. $\square$
+**Parity (even in $\hbar_q$).** The cosine envelope and every rung factor depend on $\hbar_q$ only through $\hbar_q^2$, since $u_\lambda = b_\lambda\hbar_q^2$. So $F_\lambda$, in the factorised form, is even in $\hbar_q$ by construction. The :refterm[bar involution]{#bar-involution} does not supply this: it sends $\hbar_q = (q-1)/q$ to $1 - q = -q\,\hbar_q$. $\square$
 
 **Baseline $F_\lambda = 1$ at $q = 1$.** At $q = 1$, one has $\hbar_q = 0$, and $\rho_\lambda(\sigma_i)$ maps to the symmetric-group permutation matrix. Therefore, $\mathrm{tr}_M^{V_\lambda} = \mathrm{Tr}\,\rho_\lambda(\beta)$ and $F_\lambda(0) = 1$. $\square$
 

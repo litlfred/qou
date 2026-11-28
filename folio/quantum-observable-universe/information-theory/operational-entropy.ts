@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:operational-entropy",
+  defines: ["operational-entropy"],
   title: "Operational entropy of the Reeb dynamics",
   tags: [
     "information-theory",

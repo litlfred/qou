@@ -21,6 +21,9 @@
     "groebner-shirshov",
     "naming"
   ],
+  "defines": [
+    "confined-particle"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.ConfinedParticle",
   "text": "confined-particle.md",
   "leanSource": "confined-particle.lean",

@@ -26,4 +26,4 @@ $$
 
 See [Table 2](#tbl:cohomological-embedding-table2-data).
 
-The $6$ embeddable knots form a complete basis spanning the $5$-dimensional space of irrep characters. Every observable hadron is a composite of these 6 blocks, and every interaction is mediated by the 7 associated transfer matrices (including free propagation). Genus $4$ is the unique minimal environment that supports $\mathrm{SU}_2$ reconstruction and strong binding without introducing unobserved spurious matter.
+The $6$ embeddable knots form a complete basis spanning the $5$-dimensional space of irrep characters. Every observable :refterm[hadron]{#hadron} is a composite of these 6 blocks, and every interaction is mediated by the 7 associated transfer matrices (including free propagation). Genus $4$ is the unique minimal environment that supports $\mathrm{SU}_2$ reconstruction and strong binding without introducing unobserved spurious matter.

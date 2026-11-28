@@ -13,7 +13,7 @@
   ],
   "label": "prf:bar-apply-transfer",
   "kind": "proof",
-  "title": "Proof of bar apply transfer",
+  "title": "Proof of Bar-transfer principle: one-sided bounds on bar-invariant properties extend for free",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bar-apply-transfer"
   ],

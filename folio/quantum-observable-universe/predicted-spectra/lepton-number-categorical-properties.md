@@ -1,10 +1,10 @@
-The categorical lepton number possesses several structural properties.
+The categorical :refterm[lepton number]{#lepton-number-categorical} possesses several structural properties.
 
-Each beta decay applies the Skein relation at one crossing. This produces a smoothing $L_0^{\pm}$. It contains exactly one lepton–antilepton pair. Lepton number counts these smoothings.
+Each :refterm[beta decay]{#beta-decay-skein} applies the Skein relation at one crossing. This produces a smoothing $L_0^{\pm}$. It contains exactly one lepton–antilepton pair. Lepton number counts these smoothings.
 
 Each smoothing $L_0^{\pm}$ contributes:
 - One charged lepton ($e^- = \sigma_0\sigma_1\sigma_0$ or $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$) with lepton number $\pm 1$.
-- One neutrino or antineutrino ($K_{0_1}$ or $K_{0_1}^{\sigma}$) with lepton number $-1$.
+- One :refterm[neutrino]{#neutrino-knot} or antineutrino ($K_{0_1}$ or $K_{0_1}^{\sigma}$) with lepton number $-1$.
 
 The net lepton number of each $L_0^{\pm}$ pair is zero.
 
@@ -13,7 +13,7 @@ Lepton number is conserved by construction:
 
 1. Skein smoothings produce lepton pairs with net lepton number $0$. The nuclear sector loses one crossing. Hadrons carry lepton number $0$. The total is $\Delta L = 0$.
 2. Gröbner–Shirshov re-reduction acts within the Iwahori–Hecke algebra. It produces no smoothings. The total is $\Delta L = 0$.
-3. Markov moves change the braid representative but not the link type. The total is $\Delta L = 0$.
+3. Markov moves change the braid representative but not the :refterm[link type]{#link-type}. The total is $\Delta L = 0$.
 
 Every process expressed as a sequence of Skein relations and Hecke reductions conserves lepton number.
 
@@ -76,7 +76,7 @@ above, which requires $\Delta L = 0$ under Markov moves
 
 *The minimal-level ruling.* The escape from the first refutation was that
 states are Gröbner--Shirshov normal forms, with the observable evaluated at the
-lowest level of the aether tower. That closes the escape rather than opening
+lowest level of the :refterm[aether]{#aether} tower. That closes the escape rather than opening
 it. The table above assigns $\nu_e = K_{0_1} = T_{2,1}$, the **unknot**, whose
 braid index is $1$: its minimal-level normal form is the *empty* word, and so is
 its mirror's. At the level where the framework says observables live, $\nu_e$
@@ -100,12 +100,12 @@ crossing sum.
 | $e^-$ | $\sigma_0\sigma_1\sigma_0$ (closure: Hopf link) | $+1$ | $L_0^{-}$ charged component ($\beta^-$) |
 | $e^+$ | $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ (closure: negative Hopf link) | $-1$ | $L_0^{+}$ charged component ($\beta^+$) |
 | $\nu_e$ | $K_{0_1}$ (unknot) | $+1$ | $L_0^{+}$ neutral component ($\beta^+$) |
-| $\nu_e^{\sigma}$ | $K_{0_1}^{\sigma}$ (mirror unknot) | $-1$ | $L_0^{-}$ neutral component ($\beta^-$) |
+| $\nu_e^{\sigma}$ | $K_{0_1}^{\sigma}$ (:refterm[mirror unknot]{#antineutrino-knot}) | $-1$ | $L_0^{-}$ neutral component ($\beta^-$) |
 
 The charged lepton carries $L = \pm 1$. The neutrino carries $L = \mp 1$. Each pair sums to zero.
 
 **The $\chi = -6$ constraint.**
-In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains Bring's surface. The torus knot generators $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the backup model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the argument read the smoothing $L_0^{-}$ as decomposing into exactly these single-component closures. **This selection does not hold for the ruled electron.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. Scope-(a): this is a statement about this argument, not about lepton number, whose conservation clauses above do not use it.
+In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#brings-surface}. The :refterm[torus knot generators]{#torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the backup model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the argument read the smoothing $L_0^{-}$ as decomposing into exactly these single-component closures. **This selection does not hold for the ruled electron.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. Scope-(a): this is a statement about this argument, not about lepton number, whose conservation clauses above do not use it.
 
 **Structural origin of lepton-number conservation.**
 In the Standard Model, lepton number conservation is an accidental symmetry. Here, it is a structural invariant. The Skein relation is the unique operation that changes crossing type. It always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons. The smoothing is a topological operation on a single crossing. Each smoothing is binary.

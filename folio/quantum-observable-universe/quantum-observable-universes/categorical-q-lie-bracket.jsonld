@@ -21,6 +21,9 @@
     "lie-bracket",
     "deformation"
   ],
+  "defines": [
+    "categorical-q-lie-bracket"
+  ],
   "leanRef": "qou:QOU.CategoricalQLieBracket",
   "text": "categorical-q-lie-bracket.md",
   "leanSource": "categorical-q-lie-bracket.lean",

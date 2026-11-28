@@ -28,6 +28,9 @@
     "beta-stability",
     "lagrangian"
   ],
+  "defines": [
+    "stable-nucleus"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.Torsion.StableNucleus",
   "text": "stable-nucleus.md",
   "leanSource": "stable-nucleus.lean",

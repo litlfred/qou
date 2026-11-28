@@ -1,4 +1,4 @@
-| $p$ | $n$ | Nucleus | Closed sub-links | Shell type |
+| $p$ | $n$ | :refterm[Nucleus]{#stable-nucleus} | Closed sub-links | Shell type |
 |----:|----:|---------|------------------|------------|
 | 2 | 2 | $^4$He | $\mathcal{N}(2,2)$ is itself closed | doubly-closed |
 | 8 | 8 | $^{16}$O | $4 \times \mathcal{N}(2,2)$ | $\alpha$-cluster |

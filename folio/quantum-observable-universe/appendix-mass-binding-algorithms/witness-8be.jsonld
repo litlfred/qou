@@ -23,6 +23,9 @@
     "beryllium-8",
     "exact-polynomial"
   ],
+  "defines": [
+    "witness-8be"
+  ],
   "leanRef": "qou:QOU.MassTheory.PauliWitness.witness_8Be",
   "text": "witness-8be.md",
   "leanSource": "witness-8be.lean",

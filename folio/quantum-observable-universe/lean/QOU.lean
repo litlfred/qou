@@ -43,8 +43,8 @@ import QOU.EightfoldWay.Sym2AdjointSpinTwo
 --   - `proof-objects.json` in the repo root tracks formalization status
 --   - LeanBlueprint macros in the LaTeX source link to declarations here
 
--- NOTE: Fred2005 has moved to folio/fred2005-formal-groups/lean/
--- import Fred2005
+-- NOTE: Leitner2005 has moved to folio/leitner2005-formal-groups/lean/
+-- import Leitner2005
 
 import QOU.Core.Basic
 import QOU.Core.LawvereCut
@@ -2266,6 +2266,21 @@ import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.Observations.ElectronShellCapacity
 import QOU.BringsSurface.QVonMangoldtFunction
 import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4
+import QOU.BringsSurface.BringLiftingObstructionRoutes
+import QOU.BraidsAndKnots.ConfinementLevelFiltration
+import QOU.MassTheory.ClassicalTraceFloor
+import QOU.MassTheory.ClassicalTraceFloorParity
+import QOU.InformationTheory.GeometryOfIncompleteness
+import QOU.Confinement.RungSelection
+import QOU.BraidsAndKnots.HeckeAnyonicSubstrate
+import QOU.Confinement.operator_selection_lp
+import QOU.Confinement.ConfinementLPHomogeneity
+import BraidKnotOctonion.LevelLocalPathSumSupport
+import QOU.BraidsAndKnots.ConfinementLevel
+import QOU.BraidsAndKnots.DressedParticle
+import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
+import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
+import QOU.Confinement.demand_stability
 import BraidKnotOctonion.Vassiliev.BraidSingularSetup
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep

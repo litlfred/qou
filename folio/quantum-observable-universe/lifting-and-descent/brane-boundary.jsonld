@@ -25,6 +25,9 @@
     "kernel",
     "degeneracy-locus"
   ],
+  "defines": [
+    "brane-boundary"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.Descent.BraneBoundary",
   "text": "brane-boundary.md",
   "leanSource": "brane-boundary.lean",

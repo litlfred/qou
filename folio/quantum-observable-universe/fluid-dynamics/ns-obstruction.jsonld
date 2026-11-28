@@ -25,6 +25,9 @@
     "categorical",
     "spectral-gap"
   ],
+  "defines": [
+    "ns-obstruction"
+  ],
   "leanRef": "qou:QOU.FluidDynamics.NSObstruction",
   "text": "ns-obstruction.md",
   "leanSource": "ns-obstruction.lean",

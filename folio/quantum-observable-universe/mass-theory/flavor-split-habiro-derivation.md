@@ -8,7 +8,7 @@ $$
 
 *in structural parallel with the $\alpha_{\mathrm{EM}}$ refinement $[2]_q\,(1 - h^{2}\alpha)$.*
 
-The goal is to derive structurally, rather than merely evaluate numerically, the residual for the nucleon flavor split, treating the weak $\beta$-decay insertion the same way the photon vertex is treated in the $\alpha_{\mathrm{EM}}$ derivation ([$\alpha_{\mathrm{EM}}$ Habiro element](#prop:alpha-em-habiro-bar-involution)).
+The goal is to derive structurally, rather than merely evaluate numerically, the residual for the nucleon flavor split, treating the weak $\beta$-decay insertion the same way the :refterm[photon]{#photon} vertex is treated in the $\alpha_{\mathrm{EM}}$ derivation ([$\alpha_{\mathrm{EM}}$ Habiro element](#prop:alpha-em-habiro-bar-involution)).
 
 ## Topological parity and the Hopf antipode
 
