@@ -17,11 +17,14 @@ export default paper({
     "to be simple in terms of its edge parametrisation, show that triangles and " +
     "rectangles are unknots, and construct the closure of a braid word as an " +
     "explicit polygonal link whose components are the cycles of the braid's " +
-    "permutation. A strand fixed by that permutation closes to an unknot.",
+    "permutation. A strand fixed by that permutation closes to an unknot. Finally we " +
+    "set up embedded triangle complexes and show that the two components " +
+    "of a pure two-strand braid closure cobound an embedded annulus.",
   chapters: [
     chapterRef({ dir: "introduction" }),
     chapterRef({ dir: "polygons" }),
     chapterRef({ dir: "unknots" }),
     chapterRef({ dir: "braid-closures" }),
+    chapterRef({ dir: "surfaces" }),
   ],
 });
