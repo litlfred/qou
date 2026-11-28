@@ -51,6 +51,9 @@
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
+#   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
+#              a page plus facts.json, the values it needs read from the
+#              library entry's tables (scripts/build-double-slit-sim.py).
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
@@ -262,6 +265,14 @@ repo-files)
   mkdir -p "$DIR/contributing"
   cp LICENSE "$DIR/LICENSE.txt"
   python3 -I scripts/site-extras.py --contributing CONTRIBUTING.md --out "$DIR/contributing/index.html"
+  ;;
+simulations)
+  # The double-slit simulation, /en/simulations/double-slit/ (owner, 2026-11-28:
+  # "i only want sumulation ... we should not represent the paper - only what we
+  # need from the KG of ingested paper"). The page reads facts.json, which holds
+  # only the values the model needs, each with its row in the library entry's
+  # tables (library/arxiv-1210.6243v1/tables/). No paper page is built for it.
+  python3 -I scripts/build-double-slit-sim.py --out "$DIR/en/simulations/double-slit"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

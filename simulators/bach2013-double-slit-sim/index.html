@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-slit simulation</title>
+<style>
+:root { --bg:#fbfbf9; --fg:#1d1d1b; --mute:#6b6b66; --line:#d9d8d2; --card:#ffffff;
+        --model:#2f6fb3; --hits:#c7682b; --data:#2b8a57; --mask:#8a8a84; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+        --bg:#161615; --fg:#ecebe6; --mute:#a3a29c; --line:#3a3a37; --card:#1f1f1d;
+        --model:#6fa8e6; --hits:#e8955c; --data:#5cc48d; --mask:#77776f; } }
+:root[data-theme="dark"] { --bg:#161615; --fg:#ecebe6; --mute:#a3a29c; --line:#3a3a37; --card:#1f1f1d;
+        --model:#6fa8e6; --hits:#e8955c; --data:#5cc48d; --mask:#77776f; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; }
+main { max-width:980px; margin:0 auto; padding:20px 16px 40px; }
+h1 { font-size:1.35rem; margin:0 0 4px; }
+.sub { color:var(--mute); margin:0 0 16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+canvas { width:100%; display:block; border-radius:6px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+.row label { min-width:150px; color:var(--mute); }
+input[type=range] { flex:1; min-width:160px; }
+button { font:inherit; padding:4px 10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:6px; cursor:pointer; }
+button.on { border-color:var(--model); }
+.legend span { margin-right:14px; white-space:nowrap; }
+.sw { display:inline-block; width:12px; height:3px; vertical-align:middle; margin-right:5px; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--mute); font-weight:500; }
+code { font-size:.85em; word-break:break-all; }
+.stat { font-variant-numeric:tabular-nums; }
+#err { color:#c0392b; }
+</style>
+</head>
+<body>
+<main>
+<h1>Double-slit simulation</h1>
+<p class="sub">Electrons through two slits, one at a time, with a movable mask. Every apparatus number below is read at load time from the knowledge-graph entry of the ingested source; the page holds no paper text.</p>
+
+<div class="card">
+  <canvas id="hits" height="170"></canvas>
+  <canvas id="profile" height="260" style="margin-top:8px"></canvas>
+  <div class="legend" style="margin-top:6px">
+    <span><i class="sw" style="background:var(--model)"></i>model intensity</span>
+    <span><i class="sw" style="background:var(--hits)"></i>simulated hits (histogram)</span>
+    <span id="lgData"><i class="sw" style="background:var(--data)"></i>digitised measured profile (both slits open; hidden otherwise)</span>
+  </div>
+  <p class="stat" id="stats" style="color:var(--mute);margin:6px 0 0"></p>
+</div>
+
+<div class="card">
+  <div class="row"><label for="mask">Mask centre (nm)</label><input id="mask" type="range" min="-3000" max="3000" step="10" value="-140"><span class="stat" id="maskv"></span></div>
+  <div class="row" id="maskPresets"><label>Measured mask positions</label></div>
+  <div class="row"><label for="n">Electrons</label><input id="n" type="range" min="1" max="10000" step="1" value="6235"><span class="stat" id="nv"></span></div>
+  <div class="row" id="nPresets"><label>Measured build-up counts</label></div>
+  <div class="row"><label>Overlay</label><button id="tData" class="on">Measured profile</button><button id="reseed">New electrons</button></div>
+</div>
+
+<div class="card">
+  <strong>What the model is</strong>
+  <p style="margin:6px 0">Ideal Fraunhofer two-slit diffraction: each open slit contributes amplitude sinc(πaθ/λ)·e<sup>±iπdθ/λ</sup>, with λ the relativistic de Broglie wavelength at the beam energy. The mask is an opening of the stated width, the stated distance behind the slits; a ray from slit <i>j</i> at angle θ passes when it lands inside the opening. Hits are drawn one at a time from the resulting intensity. Nothing is fitted. The measured profile is drawn at θ = θ<sub>sim</sub>/5, the axis scale the corpus's crosscheck uses.</p>
+  <p style="margin:6px 0;color:var(--mute)">Known misses, measured in <code>computations/observations/bach2013_double_slit_reproduction.py</code>: the measured fringe contrast is about 0.31 against the model's 1, and the measured peaks are lopsided left to right. The model has no term for either.</p>
+</div>
+
+<div class="card">
+  <strong>Values read from the knowledge graph</strong>
+  <table id="facts" style="margin-top:6px"><tr><th>quantity</th><th>value</th><th>source row</th></tr></table>
+  <p id="err"></p>
+</div>
+</main>
+<script>
+"use strict";
+// Display-only arithmetic (browser doubles). The precision-carrying reproduction is the
+// mpmath script named on the page; this page only draws.
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let F = null, P = {}, data = null, seed = 20131210, showData = true;
+const TH = 1.2e-3;            // plotted half-range, rad
+const NB = 600;               // model grid points
+const NH = 120;               // histogram bins
+
+function rng(s){ return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function num(k){ return Number(F.apparatus[k].value); }
+function unitScale(u){ return {eV:1, nm:1e-9, um:1e-6, cm:1e-2, m:1}[u]; }
+
+function setup(){
+  const eV = num("energy"), mc2 = 510998.95, hc = 1239.84198e-9;          // eV, eV·m
+  P.lambda = hc / Math.sqrt(eV * (eV + 2 * mc2));
+  for (const k of ["slit_width","slit_separation","mask_width","mask_distance"])
+    P[k] = num(k) * unitScale(F.apparatus[k].unit);
+  const tb = document.getElementById("facts");
+  const names = {energy:"beam energy", slit_width:"slit width a", slit_separation:"slit separation d",
+                 mask_width:"mask opening", mask_distance:"mask distance behind slits"};
+  for (const [k, v] of Object.entries(F.apparatus))
+    tb.insertAdjacentHTML("beforeend", `<tr><td>${names[k]}</td><td>${v.value} ${v.unit}</td><td><code>${v.source}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>mask positions</td><td>${F.mask_positions.length} panels</td><td><code>${F.mask_positions[0].source.split("#")[0]}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>build-up counts</td><td>${F.buildup.map(b=>b.electrons).join(", ")}</td><td><code>${F.buildup[0].source.split("#")[0]}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>measured profile</td><td>${F.profile.intensity.length} bins</td><td><code>${F.profile.source}</code></td></tr>`);
+  tb.insertAdjacentHTML("beforeend", `<tr><td>derived: λ</td><td>${(P.lambda*1e12).toFixed(3)} pm</td><td>relativistic, from the beam energy</td></tr>`);
+  const mp = document.getElementById("maskPresets");
+  for (const m of F.mask_positions) {
+    const b = document.createElement("button");
+    b.textContent = m.label ? `${m.position_nm} (${m.label})` : m.position_nm;
+    b.onclick = () => { mask.value = m.position_nm; draw(); };
+    mp.appendChild(b);
+  }
+  const np = document.getElementById("nPresets");
+  for (const r of F.buildup) {
+    const b = document.createElement("button"); b.textContent = `${r.panel}: ${r.electrons}`;
+    b.onclick = () => { n.value = r.electrons; draw(); }; np.appendChild(b);
+  }
+  const xs = F.profile.theta_sim_mrad.map(Number), ys = F.profile.intensity.map(Number);
+  const ym = Math.max(...ys);
+  data = xs.map((x, i) => [x * 1e-3 / 5, ys[i] / ym]);
+}
+
+function sinc(x){ return Math.abs(x) < 1e-12 ? 1 : Math.sin(x) / x; }
+function passes(theta, c, xm){
+  const x = c + theta * P.mask_distance, h = P.mask_width / 2;
+  return x >= xm - h && x <= xm + h;
+}
+function model(xm){
+  const a = P.slit_width, d = P.slit_separation, L = P.lambda, out = [];
+  for (let i = 0; i < NB; i++) {
+    const t = -TH + 2 * TH * i / (NB - 1), env = sinc(Math.PI * a * t / L), ph = Math.PI * d * t / L;
+    let re = 0, im = 0;
+    if (passes(t,  d/2, xm)) { re += env * Math.cos(ph); im += env * Math.sin(ph); }
+    if (passes(t, -d/2, xm)) { re += env * Math.cos(ph); im -= env * Math.sin(ph); }
+    out.push([t, re*re + im*im]);
+  }
+  return out;
+}
+function sample(I, N){
+  const cdf = []; let s = 0; for (const [, v] of I) { s += v; cdf.push(s); }
+  if (s === 0) return [];
+  const r = rng(seed), hits = [];
+  for (let k = 0; k < N; k++) {
+    const u = r() * s; let lo = 0, hi = cdf.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cdf[m] < u) lo = m + 1; else hi = m; }
+    hits.push([I[lo][0] + (r() - .5) * 2 * TH / NB, r()]);
+  }
+  return hits;
+}
+function canvasCtx(id){
+  const c = document.getElementById(id), dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = Number(c.getAttribute("height"));
+  c.width = w * dpr; c.height = h * dpr; c.style.height = h + "px";
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [g, w, h];
+}
+const mask = document.getElementById("mask"), n = document.getElementById("n");
+function draw(){
+  if (!F) return;
+  const xm = Number(mask.value) * 1e-9, N = Number(n.value);
+  document.getElementById("maskv").textContent = `${mask.value} nm`;
+  document.getElementById("nv").textContent = N;
+  const I = model(xm), Imax = Math.max(...I.map(p => p[1]), 1e-30), hits = sample(I, N);
+  const fg = css("--fg"), mute = css("--mute"), line = css("--line");
+  // hits
+  let [g, w, h] = canvasCtx("hits"); g.clearRect(0,0,w,h);
+  g.fillStyle = css("--hits"); const rad = N > 2000 ? 0.9 : N > 300 ? 1.3 : 2.2;
+  for (const [t, y] of hits) { g.beginPath(); g.arc((t + TH) / (2*TH) * w, 6 + y * (h - 12), rad, 0, 7); g.fill(); }
+  // profile
+  [g, w, h] = canvasCtx("profile"); g.clearRect(0,0,w,h);
+  const pad = 28, X = t => (t + TH) / (2*TH) * w, Y = v => h - pad - v * (h - pad - 10);
+  g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(w, Y(0)); g.stroke();
+  g.fillStyle = mute; g.font = "12px system-ui"; g.textAlign = "center";
+  for (let m = -1; m <= 1; m += 0.5) { g.fillText(`${m} mrad`, X(m * 1e-3), h - 8); }
+  const bins = new Array(NH).fill(0);
+  for (const [t] of hits) { const b = Math.floor((t + TH) / (2*TH) * NH); if (b >= 0 && b < NH) bins[b]++; }
+  const bmax = Math.max(...bins, 1);
+  g.fillStyle = css("--hits"); g.globalAlpha = .45;
+  for (let b = 0; b < NH; b++) { const x0 = b / NH * w, v = bins[b] / bmax; g.fillRect(x0, Y(v), w / NH - 1, Y(0) - Y(v)); }
+  g.globalAlpha = 1;
+  g.strokeStyle = css("--model"); g.lineWidth = 2; g.beginPath();
+  I.forEach(([t, v], i) => { const x = X(t), y = Y(v / Imax); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  const bothOpen = passes(0, P.slit_separation/2, xm) && passes(0, -P.slit_separation/2, xm);
+  document.getElementById("lgData").style.opacity = showData && bothOpen ? 1 : .4;
+  if (showData && bothOpen) {
+    g.strokeStyle = css("--data"); g.lineWidth = 1.5; g.beginPath();
+    data.forEach(([t, v], i) => { const x = X(t), y = Y(v); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  }
+  const open = ["+d/2", "−d/2"].filter((_, j) => I.some(([t]) => passes(t, j ? -P.slit_separation/2 : P.slit_separation/2, xm)));
+  document.getElementById("stats").textContent =
+    `open in the plotted range: ${open.length ? open.join(" and ") : "neither slit"} · fringe spacing λ/d = ${(P.lambda / P.slit_separation * 1e3).toFixed(4)} mrad · ${N} electrons`;
+}
+mask.oninput = draw; n.oninput = draw;
+document.getElementById("tData").onclick = e => { showData = !showData; e.target.classList.toggle("on", showData); draw(); };
+document.getElementById("reseed").onclick = () => { seed = (seed * 7 + 13) >>> 0; draw(); };
+window.addEventListener("resize", draw);
+fetch("facts.json").then(r => { if (!r.ok) throw new Error(`facts.json: HTTP ${r.status}`); return r.json(); })
+  .then(j => { F = j; setup(); draw(); })
+  .catch(e => { document.getElementById("err").textContent = `Could not load the knowledge-graph values: ${e.message}`; });
+</script>
+</body>
+</html>
