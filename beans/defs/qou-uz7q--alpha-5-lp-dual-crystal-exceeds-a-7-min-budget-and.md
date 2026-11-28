@@ -1,13 +1,13 @@
 ---
 # qou-uz7q
 title: alpha_5_lp_dual_crystal exceeds a 7-min budget and lacks the required progress logging — but editing it drifts scriptHash for zero payload change
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T08:55:10Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T18:46:25Z
 parent: qou-5vkl
 ---
 
@@ -707,3 +707,7 @@ they were all mine.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8505, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-24: "bean(qou-uz7q): step 1 complete — 2 of 6 refuted, 4 long and none of them measured"). The work may be partly or fully done. Read the bean before you close it.
+
+
+## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
+Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.

@@ -1,13 +1,13 @@
 ---
 # qou-wc8f
 title: 'GAP: topic2 mirror-pair Phi_8 multiplicities do not reproduce on main, and the fresh values violate the documented scaling law'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:21:18Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T18:46:25Z
 parent: qou-trd0
 ---
 
@@ -118,3 +118,7 @@ until then.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-31: "research(qou-wc8f) SETTLED: the fresh column is correct -- and my own leading hypothesis was wrong"). The work may be partly or fully done. Read the bean before you close it.
+
+
+## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
+Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.

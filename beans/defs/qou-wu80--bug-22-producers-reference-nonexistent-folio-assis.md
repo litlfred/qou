@@ -1,13 +1,13 @@
 ---
 # qou-wu80
 title: 'BUG: 22 producers reference nonexistent folio-assistant/computations path (miga residue)'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T09:00:39Z
-updated_at: 2026-10-04T15:15:35Z
+updated_at: 2026-11-28T18:46:23Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,7 @@ write.
 Care required: fixing the path makes these producers runnable again, and running
 them rewrites witnesses. Do the path fix and any witness regeneration as separate,
 separately-reviewed steps.
+
+
+## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
+Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
