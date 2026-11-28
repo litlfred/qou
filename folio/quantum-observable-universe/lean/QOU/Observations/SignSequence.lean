@@ -164,48 +164,49 @@ theorem gonshor_minus_minus : gonshor [Sign.minus, Sign.minus] = -2 := by
   simp [gonshor, GonshorState.init, GonshorState.step]
   norm_num
 
-/-- Transport a Gonshor rational into any `SurrealField` via `ofReal`. -/
-noncomputable def gonshorIn (K : Type u) [SurrealField K] (s : List Sign) : K :=
+/-- Transport a Gonshor rational into any `SurrealBase` carrier via `ofReal`.
+
+    Relaxed from `[SurrealField K]` to `[SurrealBase K]` (`bday` audit): embedding a
+    dyadic rational uses only `ofReal`, never `birthday` or Conway simplicity. -/
+noncomputable def gonshorIn (K : Type u) [SurrealBase K] (s : List Sign) : K :=
   SurrealField.ofReal ((gonshor s : ℚ) : ℝ)
 
 /-- Transported Gonshor at the empty list is zero. -/
 @[simp]
-theorem gonshorIn_nil (K : Type u) [SurrealField K] :
+theorem gonshorIn_nil (K : Type u) [SurrealBase K] :
     gonshorIn K [] = 0 := by
   simp [gonshorIn, map_zero]
 
 /-- The birthday of `gonshorIn K s` is bounded by `ω`.
 
-    Proved from `birthday_ofReal_le_omega`: every real-image element
-    has surreal birthday at most `ω`.
+    Proved from `birthday_ofReal_le_omega` (`BirthdayField` upper-bound axiom alone).
 
-    NOTE.  The sharper bound `birthday ≤ (s.length : Ordinal)`
-    (Gonshor 1986, Theorem 2.1) — proved unconditionally below for
-    `s.length ≤ 1` — is *not* derivable for general `s` from the
-    abstract `SurrealField` axioms alone.  The induction step would
-    require a per-step bound on `birthday (x / 2)` (the halving move
-    in `GonshorState.step`), which is not among the axioms in
-    `QOU.AppendixSurreals.Basic` and is not implied by them.  Adding
-    such a bound would be an additional axiom on `SurrealField`, so we
-    state and prove only the universally-supported `≤ ω` form here.
+    **`bday` vacuity audit (`QOU.Transcendental.BirthdayAxiomAudit`).** Because this bound
+    uses only `BirthdayField`, it holds in the two-valued `flatBirthday ≤ 1` model on `ℝ*`
+    for trivial boundedness reasons (`flatBirthday_gonshorIn_le_omega_vacuous`); indeed even
+    Gonshor's sharper upper bound `birthday ≤ s.length` holds for all `s` in `flatBirthday`
+    (`flatBirthday_gonshorIn_le_length_all`). Genuine lower bounds forcing binary precision
+    `k ≤ birthday (m / 2^k)` live in `QOU.Observations.GenuineDyadicBirthday`
+    (`DyadicBirthdayLowerBound`, `GenuineBirthday`).
 
     Ref: [gonshor1986] Theorem 2.1 (sharper form, partial coverage below) -/
 theorem birthday_gonshorIn_le_omega
-    (K : Type u) [SurrealField K] (s : List Sign) :
+    (K : Type u) [BirthdayField K] (s : List Sign) :
     SurrealField.birthday (gonshorIn K s) ≤ Ordinal.omega0 := by
   unfold gonshorIn
   exact SurrealField.birthday_ofReal_le_omega _
 
-/-- Length bound for the empty sign sequence (n = 0): birthday is 0. -/
+/-- Length bound for the empty sign sequence (n = 0): birthday is 0 (`BirthdayField` upper bound). -/
 theorem birthday_gonshorIn_nil_le_length
-    (K : Type u) [SurrealField K] :
+    (K : Type u) [BirthdayField K] :
     SurrealField.birthday (gonshorIn K ([] : List Sign))
       ≤ (([] : List Sign).length : Ordinal) := by
   simp [gonshorIn_nil, SurrealField.birthday_zero]
 
-/-- Length bound for the singleton `[+]`: birthday is 1. -/
+/-- Length bound for the singleton `[+]`: birthday is `≤ 1` (`BirthdayField` upper bound;
+vacuous under `flatBirthday ≤ 1`, see `BirthdayAxiomAudit`). -/
 theorem birthday_gonshorIn_singleton_plus_le_length
-    (K : Type u) [SurrealField K] :
+    (K : Type u) [BirthdayField K] :
     SurrealField.birthday (gonshorIn K [Sign.plus])
       ≤ (([Sign.plus] : List Sign).length : Ordinal) := by
   -- gonshorIn K [+] = ofReal ((gonshor [+] : ℚ) : ℝ) = ofReal 1 = 1.
@@ -217,9 +218,10 @@ theorem birthday_gonshorIn_singleton_plus_le_length
   rw [h1, SurrealField.birthday_one]
   simp
 
-/-- Length bound for the singleton `[-]`: birthday is 1. -/
+/-- Length bound for the singleton `[-]`: birthday is `≤ 1` (`BirthdayField` upper bound;
+vacuous under `flatBirthday ≤ 1`, see `BirthdayAxiomAudit`). -/
 theorem birthday_gonshorIn_singleton_minus_le_length
-    (K : Type u) [SurrealField K] :
+    (K : Type u) [BirthdayField K] :
     SurrealField.birthday (gonshorIn K [Sign.minus])
       ≤ (([Sign.minus] : List Sign).length : Ordinal) := by
   -- gonshorIn K [-] = ofReal ((-1 : ℚ) : ℝ) = -1 = -(1 : K).
@@ -270,7 +272,7 @@ def signSequence
 noncomputable def signSequenceOfBraid
     (n : ℕ) (choice : HoefsmitChoice n)
     (t : StandardTableau n) (β : Braid n) (K : Type u)
-    [SurrealField K] : K :=
+    [SurrealBase K] : K :=
   gonshorIn K (signSequence n choice t β)
 
 end QOU.AppendixSurreals
