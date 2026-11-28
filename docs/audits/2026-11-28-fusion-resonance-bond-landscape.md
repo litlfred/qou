@@ -192,3 +192,76 @@ Possible follow-ups, none started: (a) rerun §3 with the trace binding of the m
 height, for A ≤ 6; (b) add Coulomb as `+ Z₁Z₂ × (unit)` on separated fragments, which needs the
 energy map; (c) a Kramers-type rate on the landscape for widths, which would need a temperature-like
 weight that nothing derives yet.
+
+## 7. Follow-up: the trace bond values as the height (owner chose this run, PR #10162)
+
+Probe `computations/probes/fusion_resonance/fusion_trace_bond_landscape_probe.py` (wall 18 s). Same
+graph model, but each bond carries the canonical trace bond energy of its type, the same values whose
+linear chain is the dashboard's `B_sym`: `b_XY = E₀·L_XY`, `L_XY = −ln(z + d_XY) − (δe_XY/2) ln(1−h)`,
+convention D, tower-summed `E₀ = 4.22748 MeV` (taken from `mass_binding_dashboard._constants` and
+`_bond_type_L`, not re-derived here). **MeV figures are conditional on the open energy map
+(`qou-91w7`); ratios are not.**
+
+    b_pp = 2.56678 MeV,   b_pn = 2.86091 MeV,   b_nn = 3.33969 MeV
+
+Ground states (maximum over all T3-confined graphs, exact enumeration, A ≤ 6):
+
+| nucleus | B model (MeV) | bonds | COMPARISON B (AME2020) |
+|---|---:|---:|---:|
+| d | 2.861 | 1 | 2.225 |
+| t | 9.062 | 3 | 8.482 |
+| ³He | 8.289 | 3 | 7.718 |
+| ⁴He | 17.350 | 6 | 28.296 |
+| ⁵He (2p3n) | 18.602 | 6 | 27.561 |
+| ⁵Li (3p2n) | 17.350 | 6 | 26.331 |
+| ⁶He | 27.369 | 9 | 29.271 |
+| ⁶Li | 26.302 | 9 | 31.994 |
+
+Q-values (MeV under the conditional E₀) for the ten reactions whose nuclei have A ≤ 6. ⁷Li and ¹¹B are
+beyond brute-force enumeration and are not reported.
+
+| reaction | Q model | COMPARISON Q (AME) | model / AME |
+|---|---:|---:|---:|
+| d+t → ⁴He+n | 5.428 | 17.589 | 0.31 |
+| d+d → t+p | 3.340 | 4.033 | 0.83 |
+| d+d → ³He+n | 2.567 | 3.269 | 0.79 |
+| d+³He → ⁴He+p | 6.201 | 18.353 | 0.34 |
+| t+t → ⁴He+2n | −0.773 | 11.332 | −0.07 |
+| ³He+³He → ⁴He+2p | 0.773 | 12.860 | 0.06 |
+| p+⁶Li → ³He+⁴He | −0.663 | 4.020 | −0.17 |
+| d+⁶Li → 2 ⁴He | 5.537 | 22.373 | 0.25 |
+| p+d → ³He | 5.428 | 5.493 | 0.99 |
+| d+d → ⁴He | 11.628 | 23.847 | 0.49 |
+
+Spearman **0.72** (bond count gave 0.55 on the full twelve), signs **8/10**.
+
+What changed against the bond count:
+
+1. **The d+d mirror branches now split, with the right sign.**
+   `Q(d+d→t+p) − Q(d+d→³He+n) = b_nn − b_pp = 0.773 MeV`; AME gives 0.764 MeV. This is the mirror
+   difference `B(t) − B(³He)` that `B_sym` already carries, now read as a branch asymmetry. It lives
+   in `L_pp ≠ L_nn`. It is **not** derived Coulomb, so it does not answer whether the measured
+   asymmetry is electromagnetic.
+2. **The few-body reactions improve and the alpha reactions do not.** The model gets 79–99 % of the
+   Q for p+d and the two d+d branches, but only 25–49 % wherever ⁴He is a product, because the model
+   ⁴He has 17.35 MeV against 28.30 measured. The missing ~11 MeV is the same alpha saturation that
+   §2 found. Per-type bond values do not supply it.
+3. **New negative: the model prefers neutron-rich clusters.** Because `b_nn > b_pn > b_pp`, a
+   four-neutron K₄ (6 nn bonds, 20.04 MeV) binds more than ⁴He (17.35 MeV). The model's A = 5
+   (2p3n) ground state is "1p3n K₄ + free p" (18.60 MeV), not ⁴He + n. That is ⁴H + p, which binds
+   ⁵He by 1.25 MeV against ⁴He+n, so the mass-5 gap of §2 is lost. At A = 6 (2p4n) a 4n cluster plus
+   a bonded pp pair appears as a metastable exit. The tetraneutron and ⁴H are unbound in nature, so
+   the per-type trace values, used on graphs instead of the chain, get the isospin ordering of the
+   bond strengths backwards. In the chain this was hidden, because a chain holds at most `N − 1` nn
+   bonds.
+4. **Barriers.** As before, d+d, d+t, d+³He and t+t have no nuclear barrier at any μ. Capture of d
+   on ⁴He is metastable from μ between 2 and 4 MeV. Its gap is 0.660 MeV at μ = 4 and saturates at
+   `b_pp = 2.567 MeV` for μ ≥ 8: the cheapest route breaks the alpha's pp bond. In MeV this is
+   conditional on E₀.
+
+Reading. The trace bond values do better than one uniform bond on the few-body Q-values and give
+the branch asymmetry its sign. But they make two things worse, both in a way that is visible: the
+⁴He saturation deficit, and nn bonds that are too strong once the graph is not a chain. A height
+that fixes both would need the many-body (≥ 3-row, α-cluster) trace terms that the dashboard lists
+as diagnostic (`B_ext^GPMT`), not a better pair value. The resonance positions are unchanged by this
+run: excited levels are still absent.
