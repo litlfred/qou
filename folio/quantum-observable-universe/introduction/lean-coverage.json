@@ -1,26 +1,26 @@
 {
   "paper": "quantum-observable-universe",
-  "total_blocks": 3485,
+  "total_blocks": 3496,
   "by_kind": {
-    "prose": 406,
-    "conjecture": 227,
     "remark": 1243,
+    "prose": 406,
+    "proposition": 644,
+    "proof": 441,
+    "conjecture": 227,
     "example": 110,
     "definition": 274,
-    "proposition": 644,
-    "proof": 437,
-    "lemma": 51,
-    "theorem": 62,
-    "diagram": 2,
+    "theorem": 69,
     "corollary": 18,
+    "lemma": 51,
+    "diagram": 2,
     "simulator": 11
   },
   "provable": {
-    "total": 775,
-    "with_lean_field": 770,
-    "with_lean_file": 770,
-    "sorry_free": 769,
-    "percent_sorry_free": 99.2
+    "total": 782,
+    "with_lean_field": 777,
+    "with_lean_file": 777,
+    "sorry_free": 777,
+    "percent_sorry_free": 99.4
   },
   "conjectures": {
     "total": 227,

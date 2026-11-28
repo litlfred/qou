@@ -803,7 +803,7 @@ conjecture, `log‖J_N(K; e^{2πi/N})‖ / N → Vol(S³∖K)/2π`, is expressib
 `QOU.MathlibExt.ExponentialGrowthRate` (`tendsto_log_norm_model`: the growth rate is `Re ζ`) and
 is deliberately **not** added here for the same reason. Citations for the conjecture itself:
 [kashaev1997] https://doi.org/10.1023/A:1007364912784, [murakami-murakami2001]
-https://doi.org/10.1007/BF02392716 — both held (`arxiv-q-alg-9601025v2`; MM2001 registered).
+https://doi.org/10.1007/BF02392716 — both held (`arxiv-q-alg-9601025v2`; `arxiv-math-9905075v2`, Theorem 4.9 & Conjecture 5.1).
 -/
 
 end QOU.Mathlib.NonAbelianStokes

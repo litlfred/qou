@@ -2302,3 +2302,4 @@ import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
+import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
