@@ -18,6 +18,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "compute_no_mpf_to_float_cast": [
@@ -34,6 +48,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "respects_archimedean_wall": [
@@ -50,6 +78,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "code_is_commented": [
@@ -68,6 +110,22 @@
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
         "severity": "minor",
         "evidence": "computations/deltalambda/magnus_omega2_markov_window_scan_probe.py:1: script lacks both a module docstring and ≥10% comment density (got 10/433 = 2.3%) — add a top-of-file `\"\"\"…\"\"\"` docstring describing purpose and inputs / outputs, or increase inline commentary"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/magnus_omega2_markov_window_scan_probe.py:1: script lacks both a module docstring and ≥10% comment density (got 10/433 = 2.3%) — add a top-of-file `\"\"\"…\"\"\"` docstring describing purpose and inputs / outputs, or increase inline commentary"
       }
     ],
     "variables_typed": [
@@ -84,6 +142,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "has_references_to_paper": [
@@ -100,6 +172,22 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/magnus_omega2_markov_window_scan_probe.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
         "severity": "minor",
         "evidence": "computations/deltalambda/magnus_omega2_markov_window_scan_probe.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
       }
@@ -120,6 +208,22 @@
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
         "severity": "minor",
         "evidence": "computations/deltalambda/magnus_omega2_markov_window_scan_probe.py:1: script `magnus_omega2_markov_window_scan_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/deltalambda/magnus_omega2_markov_window_scan_probe.py:1: script `magnus_omega2_markov_window_scan_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
       }
     ],
     "deprecated": [
@@ -136,6 +240,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "uses_library_framework_appropriately": [
@@ -152,6 +270,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "assertions_are_falsifiable": [
@@ -168,6 +300,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "7432ee583083"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ]
   }

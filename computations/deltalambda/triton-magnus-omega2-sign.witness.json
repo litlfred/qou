@@ -2,7 +2,7 @@
  "diagnostic_frame": "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, options ii+iii): the convention-D values in this witness (P_total_wenzl, z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, where every three-row weight vanishes, so they see only the two-row quotient. They are kept unchanged as a two-row diagnostic. THE result is the faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. Emitted directly by the producer per qou-uir6; no number changed.",
  "computation": "triton-magnus-omega2-sign",
  "scriptFile": "triton_magnus_omega2_sign_probe.py",
- "computedAt": "2026-11-28T22:56:41.093393+00:00",
+ "computedAt": "2026-11-28T23:01:34.941345+00:00",
  "engine": "mpmath mpf at 140 dps (H\u2089 Hoefsmit seminormal; finite-diff germ; 0 free params)",
  "free_parameters": 0,
  "inputs": {
@@ -460,8 +460,8 @@
  "wired": false,
  "notes": "Thread-A takeover follow-on: the A\u22653 half the merged deuteron-magnus-omega2 audit (2026-08-29) left untested. Same construction as deuteron_magnus_omega2_sign_probe.py (qou-dp32) on the triton (H\u2089). Cites qou-v7ro/#6077 for the sign convention; does not re-derive it.",
  "scriptHash": "b247e60827f6",
- "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
- "commitSha": "3f683ec1e4eb4810d4c21cf4dc85c6b33c2f7ba3",
+ "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+ "commitSha": "7ce040db4262798199db094de901e98a418f362c",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"

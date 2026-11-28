@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T22:56:42.528695+00:00",
-  "commitSha": "3f683ec1e4eb4810d4c21cf4dc85c6b33c2f7ba3",
+  "computedAt": "2026-11-28T23:01:37.696272+00:00",
+  "commitSha": "7ce040db4262798199db094de901e98a418f362c",
   "assertions": [
     {
       "name": "W0_sign_witnesses_emit_diagnostic_frame",
@@ -58,7 +58,7 @@
   "computation": "magnus-omega2-markov-window-scan",
   "scriptFile": "magnus_omega2_markov_window_scan_probe.py",
   "scriptHash": "7432ee583083",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -103,27 +103,27 @@
   "upstream_witness_hashes": [
     {
       "path": "deuteron-magnus-omega2-sign.witness.json",
-      "sha256": "6e15b7e1604c6ef8394c42d4418a41a467f8d274fcb4a178e3f4fae34d934279",
+      "sha256": "ad31a632f5aeb1d5131b10fcd111e34a6a107a5ab9c2f035e5a8b5dd11604920",
       "size_bytes": 11411,
-      "commitSha": "3f683ec1e4eb4810d4c21cf4dc85c6b33c2f7ba3",
-      "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
-      "computedAt": "2026-11-28T22:56:40.582140+00:00"
+      "commitSha": "7ce040db4262798199db094de901e98a418f362c",
+      "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+      "computedAt": "2026-11-28T23:01:33.886115+00:00"
     },
     {
       "path": "triton-magnus-omega2-sign.witness.json",
-      "sha256": "0a558fc25c42e1f1a958d882312cbcc0f0a2b0a2d1c116966ae23b7d054ec517",
+      "sha256": "fa4fe9fe3bed747bc91887841bddf97147a9244f519b9e392227113d098a88e9",
       "size_bytes": 15225,
-      "commitSha": "3f683ec1e4eb4810d4c21cf4dc85c6b33c2f7ba3",
-      "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
-      "computedAt": "2026-11-28T22:56:41.093393+00:00"
+      "commitSha": "7ce040db4262798199db094de901e98a418f362c",
+      "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+      "computedAt": "2026-11-28T23:01:34.941345+00:00"
     },
     {
       "path": "he4-magnus-omega2-sign.witness.json",
-      "sha256": "4b6c438c8b926bc725040658df08b08ae8e67116db880ef54455e89da69f567f",
+      "sha256": "788c2d178d23d6fb387c1afd6a30a6a2760edb306310b708f42f14003d3254f9",
       "size_bytes": 31752,
-      "commitSha": "3f683ec1e4eb4810d4c21cf4dc85c6b33c2f7ba3",
-      "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
-      "computedAt": "2026-11-28T22:56:41.625838+00:00"
+      "commitSha": "7ce040db4262798199db094de901e98a418f362c",
+      "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+      "computedAt": "2026-11-28T23:01:35.964775+00:00"
     }
   ],
   "polynomial_coefficients_ascending": {

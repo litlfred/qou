@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T22:55:21.825778+00:00",
-  "commitSha": "3f683ec1e4eb4810d4c21cf4dc85c6b33c2f7ba3",
+  "computedAt": "2026-11-28T23:01:46.298703+00:00",
+  "commitSha": "7ce040db4262798199db094de901e98a418f362c",
   "assertions": [
     {
       "name": "habiro_vs_polar_residue_85dps[3He (helium-3, A=3)]",
@@ -147,11 +147,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 23,
   "computation": "markov-pipeline-cross-validation",
   "scriptFile": "markov_pipeline_cross_validator.py",
   "scriptHash": "2198efa29eb5",
-  "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
+  "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
