@@ -29,6 +29,7 @@
     "lean-lint:MathlibExt": 164,
     "lean-lint:ToricConicOpt": 9,
     "lean-lint:TwistedFrobeniusHopf": 7,
+    "lean-refs": 526,
     "lean-sorry": 3,
     "ruff:E9": 0,
     "ruff:F401": 2606,
