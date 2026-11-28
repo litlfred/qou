@@ -326,6 +326,21 @@ run_term_links() {
   put term-links:unlinked "$n" "first uses of defined terms not wrapped in :refterm"
 }
 
+# ---------------------------------------------------------------- narrative links
+# Owner rulings 2026-11-28 (docs/coordination/owner-rulings.md): narrative
+# prose names no Lean declarations (lean.ref on the node carries them), and
+# every internal chapter / section reference is a link.
+run_lean_callouts() {
+  local n
+  n=$(python3 scripts/lean-callout-check.py --count 2>/dev/null) || { skip lean-callouts "checker failed"; return; }
+  put lean-callouts "$n" "Lean declarations named in narrative .md"
+}
+run_internal_refs() {
+  local n
+  n=$(python3 scripts/internal-ref-check.py --count 2>/dev/null) || { skip internal-refs "checker failed"; return; }
+  put internal-refs "$n" "unlinked Chapter/Section/Appendix references in .md"
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -336,6 +351,8 @@ want lean-lint  && run_lean_lint
 want lean-bp    && run_lean_bp
 want lean-sorry && run_lean_sorry
 want term-links && run_term_links
+want lean-callouts && run_lean_callouts
+want internal-refs && run_internal_refs
 
 # ---------------------------------------------------------------- compare
 python3 - "$RESULTS" "$BASELINE" "$WRITE_BASELINE" "${JSON_OUT:-}" <<'PY'
