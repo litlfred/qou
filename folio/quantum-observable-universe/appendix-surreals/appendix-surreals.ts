@@ -27,6 +27,7 @@ export default chapter({
           blocks: [
             "transcendental-accounting",
             "transcendental-accounting-table-data",
+            "grothendieck-period-proton-pin-bridge",
             "k-theory-period-rosetta",
             "borel-partial-resolution",
             "borel-partial-resolution-table2-data",
@@ -96,6 +97,8 @@ export default chapter({
         "archimedean-stpart-strategy",
         "hyperreal-limit-transfer",
         "birthday-axioms-do-not-pin-the-birthday",
+        "staged-surreal-lawvere-cuts",
+        "all-orders-saddle-and-knot-cut-separation",
       ],
     },
     {
