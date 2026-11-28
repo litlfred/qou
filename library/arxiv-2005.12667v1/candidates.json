@@ -1,0 +1,45 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-2005.12667v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "abb05ed2a9b721fd62273833d2a7bea638ddfbbbced78c082455c5263ddb6f95",
+  "file": "2005.12667v1.pdf"
+ },
+ "provenance": {
+  "title": "Circuit Quantum Electrodynamics",
+  "authors": "Alexandre Blais\u2217",
+  "arxiv": {
+   "id": "2005.12667",
+   "version": "1",
+   "primary_class": "quant-ph",
+   "stamp_date": "26 May 2020"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "example": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": null,
+   "name": null,
+   "statement": "s are T1, T2 \u223c300 \u00b5s for heavy-\ufb02uxonium qubits",
+   "section_file": "sections/sec-023-c-qubit-relaxation-and-dephasing.md",
+   "section_title": "C Qubit relaxation and dephasing",
+   "pages": "22-23",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

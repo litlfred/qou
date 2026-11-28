@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1202.4556v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1202.4556v2",
+  "contains": [
+    "library/arxiv-1202.4556v2/sections/sec-000",
+    "library/arxiv-1202.4556v2/sections/sec-001"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature — 2 sections: Extremely Low-Loss Acoustic Phonon; Temperature (K)\n\n**Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature**\n\n*Maxim Goryachev,1, 2 Daniel L. Creedon,1 Eugene N. Ivanov,1 Serge Galliou,2 Roger Bourquin,2 and Michael E*\n\n4 pp, 2 sections.\n\n**Outline.** Extremely Low-Loss Acoustic Phonons in a Quart; Temperature (K)",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-1202.4556v2",
+    "source_file": "1202.4556v2.pdf",
+    "source_sha256": "2d8e7860e6847c4bc9fdc2a342981638bdeee61b55d6521aade802ae270dd633",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}
