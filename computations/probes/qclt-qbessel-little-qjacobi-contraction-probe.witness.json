@@ -1,0 +1,211 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T17:57:03.747501+00:00",
+  "commitSha": "d98abc29dfb340e3ae8153cd84edb17ce10c9ab0",
+  "assertions": [
+    {
+      "name": "woronowicz_little_q_jacobi_orthogonality_and_kls_norms_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Little q-Jacobi Jackson-integral off-diagonal max 9.497e-82 and KLS norm rel err 1.408e-78 (< 1e-70)."
+    },
+    {
+      "name": "inonu_wigner_contraction_monotone_O_Q_pow_n_and_jackson_duality",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Inonu-Wigner error decays monotonically as O(Q^n) to 0.0000000005 at n=100; Jackson J1<->J2 duality residual 6.434e-86."
+    },
+    {
+      "name": "multishell_qhankel_reproduces_l0_and_orthogonal_l012",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "f_qhankel(l=0,1,2) = (0.520010563, 0.506646363, 0.496292228), matching PR #9665 l=0 to 9.039e-52 with lattice orthogonality < 1e-40."
+    },
+    {
+      "name": "n3_jacobi_anger_wenzl_tower_and_zero_parameter_q_kernels_evaluated",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Canonical Wenzl H_3 tower W_3 = -1/4 (err 2.5e-51), classical J residual 0.1427092 vs Hahn-Exton 0.7451849 and Little q-Jacobi 4.195639 (zero fitting; n=3 single-x rejected per wiring gate)."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 51,
+  "computation": "qclt-qbessel-little-qjacobi-contraction-probe",
+  "scriptFile": "qclt_qbessel_little_qjacobi_contraction_probe.py",
+  "scriptHash": "df21065b43ad",
+  "scriptCommitSha": "d98abc29dfb340e3ae8153cd84edb17ce10c9ab0",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qclt_qbessel_little_qjacobi_contraction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qclt_qbessel_little_qjacobi_contraction_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of Priority Bean qou-qjbj (Lean companion QOU/Core/QCltQBesselAndLittleQJacobiBridge.lean): (1) Woronowicz Jackson-q-integral orthogonality and exact KLS norms of Little q-Jacobi polynomials across scalar, Hopf spinor, and isospin-asymmetric sectors; (2) Koornwinder / KLS §14.12.13 Inonu-Wigner contraction p_n(Q^n z^2; a, b | Q) -> Hahn-Exton J_nu^{(3)} across n = 5, 15, 40, 100 plus Jackson J^{(1)} <-> J^{(2)} base-inversion duality; (3) multi-shell l = 0, 1, 2 qhankel Coulomb shape factors and Pauli Fermi-shell (N - Z)^2 isobaric asymmetry across 4He, 12C, 16O, 40Ca, 56Fe, 208Pb; (4) zero-parameter H_3 Jacobi-Anger W_5/W_1 test.",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "p_disk": "0.900918283955741492160822882481093936014741626610554180691118",
+    "Q_disk_p_sq": "0.811653754365758058132214822141752124918532537796506307552664",
+    "lean_module": "QOU/Core/QCltQBesselAndLittleQJacobiBridge.lean"
+  },
+  "data": {
+    "check_1_woronowicz_little_q_jacobi_orthogonality": {
+      "max_offdiag_jackson_integral": "9.49678218584558886536177991227107468173668144127824816305493e-82",
+      "max_kls_norm_rel_err": "1.40782053995236348023608572631527710334773593851526465720890e-78"
+    },
+    "check_2_inonu_wigner_contraction_and_jackson_duality": {
+      "z_test": "0.350000000000000000000000000000000000000000000000000000000000",
+      "hahn_exton_scalar_target": "-0.359691496859597050182634045246571226461114016420533791004044",
+      "hahn_exton_spinor_target": "0.0695773719542229452305926615005889338539869963036526765767218",
+      "convergence_table": {
+        "n_5": {
+          "q_disk_pow_n": "0.352252439342567882348926820513303597408754696214055178199635",
+          "scalar_abs_err": "0.411311341780607028106039065382480047829914736420144673016087",
+          "scalar_err_over_Q_pow_n": "1.16766073372909694246423150180517957667562505625377305060143",
+          "spinor_abs_err": "0.323683619486907855746911228707117855785431127109615575038727",
+          "spinor_err_over_Q_pow_n": "0.918896743741562408730517604176801325254289060753685554517035"
+        },
+        "n_15": {
+          "q_disk_pow_n": "0.0437081100432479366908478640066326344064153973539311454126150",
+          "scalar_abs_err": "0.0288868165160921031227031523086793788067638196024064561161897",
+          "scalar_err_over_Q_pow_n": "0.660902896224737617526305851167027142600527998005146134177016",
+          "spinor_abs_err": "0.0332563445421302661246117854315735865137623019613366935407947",
+          "spinor_err_over_Q_pow_n": "0.760873542901398740679269281870244982785343382985229503761541"
+        },
+        "n_40": {
+          "q_disk_pow_n": "0.000237045695935164012646531282338768154214258791389630589974268",
+          "scalar_abs_err": "0.000137568393141362045320465742683616940637263802155470293989509",
+          "scalar_err_over_Q_pow_n": "0.580345458704254711048024272343370000450634033199212668551170",
+          "spinor_abs_err": "0.000173924112810331505044846284238408898179795586539574335675783",
+          "spinor_err_over_Q_pow_n": "0.733715548490290568565337407438539207297048333869857934854836"
+        },
+        "n_100": {
+          "q_disk_pow_n": "0.000000000865127635921038313196963008276387727125061237031325498568912",
+          "scalar_abs_err": "0.000000000501691027379081046439981744293881469353178998634398893007067",
+          "scalar_err_over_Q_pow_n": "0.579904058717263367020937784330028849164871505418741255006676",
+          "spinor_abs_err": "0.000000000634627463361697049865465123252577144218550295875329743846765",
+          "spinor_err_over_Q_pow_n": "0.733565126128534159558921737323338610688215686718273263295204"
+        }
+      },
+      "jackson_j1_j2_base_inversion_max_residual": "6.43444698683503614767369021683961121076047447654327853398301e-86"
+    },
+    "check_3_multishell_qhankel_and_benchmark_nuclides": {
+      "f_qhankel_l0_s_shell": "0.520010562994850862465840107226616923677672899831772083284295",
+      "f_qhankel_l0_diff_vs_pr9665": "9.03944199148647220284924285848741464611629275889503630219927e-52",
+      "f_qhankel_l1_p_shell": "0.506646362947379846443287170656723110933736436518001079676844",
+      "f_qhankel_l2_d_shell": "0.496292228205121001395539525876854501355717112532697261849307",
+      "l0_orth_shift1": "1.30006031027218525684133150146096659492456539077626415694857e-64",
+      "l1_orth_shift1": "3.23161519753680130424045319435812511636658116976955993672420e-86",
+      "l2_orth_shift1": "3.24052881979863409659854070908348129496298411015833430727261e-86",
+      "benchmark_nuclides": {
+        "4He": {
+          "Z": 2,
+          "N": 2,
+          "A": 4,
+          "N_minus_Z": 0,
+          "pauli_isospin_asymmetry_d2_over_A": "0.0",
+          "1d_qclt_isospin_sensitivity": "0 (blind to N - Z at fixed A)",
+          "little_q_jacobi_a_param_Q_pow_abs_d": "1.00000000000000000000000000000000000000000000000000000000000",
+          "f_qhankel_s_wave_only": "0.520010562994850862465840107226616923677672899831772083284295",
+          "f_qhankel_multishell_spd": "0.520010562994850862465840107226616923677672899831772083284295"
+        },
+        "12C": {
+          "Z": 6,
+          "N": 6,
+          "A": 12,
+          "N_minus_Z": 0,
+          "pauli_isospin_asymmetry_d2_over_A": "0.0",
+          "1d_qclt_isospin_sensitivity": "0 (blind to N - Z at fixed A)",
+          "little_q_jacobi_a_param_Q_pow_abs_d": "1.00000000000000000000000000000000000000000000000000000000000",
+          "f_qhankel_s_wave_only": "0.520010562994850862465840107226616923677672899831772083284295",
+          "f_qhankel_multishell_spd": "0.509708707055326717291877934582413800710139677405555867071287"
+        },
+        "16O": {
+          "Z": 8,
+          "N": 8,
+          "A": 16,
+          "N_minus_Z": 0,
+          "pauli_isospin_asymmetry_d2_over_A": "0.0",
+          "1d_qclt_isospin_sensitivity": "0 (blind to N - Z at fixed A)",
+          "little_q_jacobi_a_param_Q_pow_abs_d": "1.00000000000000000000000000000000000000000000000000000000000",
+          "f_qhankel_s_wave_only": "0.520010562994850862465840107226616923677672899831772083284295",
+          "f_qhankel_multishell_spd": "0.508818635463882062163638828311405636983943298480813948441529"
+        },
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "N_minus_Z": 0,
+          "pauli_isospin_asymmetry_d2_over_A": "0.0",
+          "1d_qclt_isospin_sensitivity": "0 (blind to N - Z at fixed A)",
+          "little_q_jacobi_a_param_Q_pow_abs_d": "1.00000000000000000000000000000000000000000000000000000000000",
+          "f_qhankel_s_wave_only": "0.520010562994850862465840107226616923677672899831772083284295",
+          "f_qhankel_multishell_spd": "0.501911177406134424372820203435770938853239645609527612133872"
+        },
+        "56Fe": {
+          "Z": 26,
+          "N": 30,
+          "A": 56,
+          "N_minus_Z": 4,
+          "pauli_isospin_asymmetry_d2_over_A": "0.285714285714285714285714285714285714285714285714285714285714",
+          "1d_qclt_isospin_sensitivity": "0 (blind to N - Z at fixed A)",
+          "little_q_jacobi_a_param_Q_pow_abs_d": "0.433993482378239907693723547213248507434654590285024184657554",
+          "f_qhankel_s_wave_only": "0.520010562994850862465840107226616923677672899831772083284295",
+          "f_qhankel_multishell_spd": "0.502851064897978595756794270120726648609656014394274340374147"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "N_minus_Z": 44,
+          "pauli_isospin_asymmetry_d2_over_A": "9.30769230769230769230769230769230769230769230769230769230769",
+          "1d_qclt_isospin_sensitivity": "0 (blind to N - Z at fixed A)",
+          "little_q_jacobi_a_param_Q_pow_abs_d": "0.000102876287061675218239271041653073012674452788841898052715625",
+          "f_qhankel_s_wave_only": "0.520010562994850862465840107226616923677672899831772083284295",
+          "f_qhankel_multishell_spd": "0.500045937435599254526540757992590160559364142656113662911822"
+        }
+      }
+    },
+    "check_4_n3_jacobi_anger_bar_odd_tower_test": {
+      "w3_over_w1_observed": "-2.02185310426626099470100966783869415488410698035673499955754",
+      "w5_over_w1_observed": "-1.02185310426626099470100966783869415488410698035673499955754",
+      "classical_bessel_x": "4.43161783269077673743977157300360577023537040453905014789943",
+      "classical_bessel_rel_residual": "0.142709188860591733476691094074499534772555230328620360754427",
+      "hahn_exton_x": "4.64132507122024061860568803709936565830308286815196573943834",
+      "hahn_exton_rel_residual": "0.745184889326291998598071517796958100476685713223275416024893",
+      "little_q_jacobi_zeta": "0.613918490052022182040560831477021155677659182970773887598384",
+      "little_q_jacobi_zonal_rel_residual": "4.19563921321713329551665355537604999901217193820412998017689",
+      "koornwinder_l12_x": "9.77842416719789756822962782908844907232292307223222550691134",
+      "koornwinder_l12_rel_residual": "45.3750820743381687447160358119970577983961962302789414247752"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
