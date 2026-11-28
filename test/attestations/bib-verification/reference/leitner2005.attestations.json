@@ -3,14 +3,14 @@
   "family": "bib-verification",
   "subject": {
     "kind": "reference",
-    "id": "fred2005",
+    "id": "leitner2005",
     "path": null
   },
   "verifications": [
     {
       "position": 99,
       "entry": {
-        "id": "fred2005",
+        "id": "leitner2005",
         "status": "partial",
         "verified_at": "2026-05-19T16:00:00Z",
         "verified_by": {

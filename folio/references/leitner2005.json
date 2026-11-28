@@ -1,12 +1,12 @@
 {
   "$schema": "folio-reference/v1",
-  "id": "fred2005",
+  "id": "leitner2005",
   "type": "thesis",
   "title": "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
   "author": [
     {
-      "family": "Fred",
-      "given": "Litl"
+      "family": "Leitner",
+      "given": "Frederick"
     }
   ],
   "genre": "PhD thesis",
