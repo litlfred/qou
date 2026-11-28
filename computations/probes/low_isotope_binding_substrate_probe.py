@@ -189,18 +189,18 @@ def main() -> int:
     target_modules = [
         ("QOU.MassTheory.ClassicalTraceFloor", "QOU/MassTheory/ClassicalTraceFloor.lean"),
         ("QOU.MassTheory.ClassicalTraceFloorParity", "QOU/MassTheory/ClassicalTraceFloorParity.lean"),
-        ("QOU.BraidKnot.ConfinementLevel", "QOU/BraidKnot/ConfinementLevel.lean"),
-        ("QOU.BraidKnot.DressedParticle", "QOU/BraidKnot/DressedParticle.lean"),
-        ("QOU.BraidKnot.ConfinementLevelFiltration", "QOU/BraidKnot/ConfinementLevelFiltration.lean"),
-        ("QOU.Information.GeometryOfIncompleteness", "QOU/Information/GeometryOfIncompleteness.lean"),
-        ("QOU.OptionE.RungSelection", "QOU/OptionE/RungSelection.lean"),
-        ("QOU.BraidKnot.HeckeAnyonicSubstrate", "QOU/BraidKnot/HeckeAnyonicSubstrate.lean"),
-        ("QOU.ParticleInteractions.operator_selection_lp", "QOU/ParticleInteractions/operator_selection_lp.lean"),
-        ("QOU.Interactions.ConfinementLPHomogeneity", "QOU/Interactions/ConfinementLPHomogeneity.lean"),
-        ("QOU.Hecke.LevelLocalPathSumSupport", "QOU/Hecke/LevelLocalPathSumSupport.lean"),
-        ("QOU.Brings.HeckeMapFaceSize", "QOU/Brings/HeckeMapFaceSize.lean"),
+        ("QOU.BraidsAndKnots.ConfinementLevel", "QOU/BraidsAndKnots/ConfinementLevel.lean"),
+        ("QOU.BraidsAndKnots.DressedParticle", "QOU/BraidsAndKnots/DressedParticle.lean"),
+        ("QOU.BraidsAndKnots.ConfinementLevelFiltration", "QOU/BraidsAndKnots/ConfinementLevelFiltration.lean"),
+        ("QOU.InformationTheory.GeometryOfIncompleteness", "QOU/InformationTheory/GeometryOfIncompleteness.lean"),
+        ("QOU.Confinement.RungSelection", "QOU/Confinement/RungSelection.lean"),
+        ("QOU.BraidsAndKnots.HeckeAnyonicSubstrate", "QOU/BraidsAndKnots/HeckeAnyonicSubstrate.lean"),
+        ("QOU.Confinement.operator_selection_lp", "QOU/Confinement/operator_selection_lp.lean"),
+        ("QOU.Confinement.ConfinementLPHomogeneity", "QOU/Confinement/ConfinementLPHomogeneity.lean"),
+        ("BraidKnotOctonion.LevelLocalPathSumSupport", "BraidKnotOctonion/LevelLocalPathSumSupport.lean"),
+        ("BraidKnotOctonion.HeckeMapFaceSize", "BraidKnotOctonion/HeckeMapFaceSize.lean"),
     ]
-    braid_knot_umbrella = (lean_root / "QOU/BraidKnot.lean").read_text(encoding="utf-8")
+    braid_knot_umbrella = (lean_root / "BraidKnotOctonion.lean").read_text(encoding="utf-8")
     sorry_axiom_clean = True
     umbrella_wired = True
     for mod_name, rel_path in target_modules:
