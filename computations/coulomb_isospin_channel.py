@@ -37,6 +37,7 @@ direction), not a parameter here.
 """
 from __future__ import annotations
 
+import json
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -56,7 +57,12 @@ set_compute_dps()
 # computations/probes/coulomb-shape-factor-qbessel-probe.witness.json (PR #9665, branch
 # claude/coulomb-shape-qbessel-2026-11-27, commit dd01a5fbd4af), computed at 70 dps.
 # Pre-registered before its first run; scale-free (E_q(2) has a q^Z dilation symmetry).
-F_QHANKEL = mp.mpf("0.520010562994850862465840107226616923677672899831771179340096")
+# Read from that witness, not typed in (witness_value_copy_audit): #9665 has merged, so
+# the witness on main is the source of the 60-digit string this line used to carry.
+_SHAPE_WITNESS = HERE / "probes" / "coulomb-shape-factor-qbessel-probe.witness.json"
+with _SHAPE_WITNESS.open(encoding="utf-8") as _fh:
+    _F_QHANKEL_STR = json.load(_fh)["data"]["rows"]["primary_nu_half_p_1_over_q0"]["f"]
+F_QHANKEL = mp.mpf(_F_QHANKEL_STR)
 F_QHANKEL_PROVENANCE = ("q-Hankel J_{1/2}(p^k; p^2), p = 1/q0, full Jackson lattice; "
                         "PR #9665 witness, primary row (pre-registered)")
 # Uniform ball: E = (3/5) Q²/R and r_rms = sqrt(3/5) R, so f = (3/5)^{3/2}. Comparison only.

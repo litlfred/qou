@@ -1,0 +1,749 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1106.3614v1",
+ "source": {
+  "file": "1106.3614v1.pdf",
+  "sha256": "89ec13e4235ae02109c2e2d739c488159d1ad28ba01566b779bfe8bd4fd35ce7",
+  "bytes": 4169666,
+  "pages": 18,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:28Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1106.3614",
+   "version": "1",
+   "primary_class": "quant-ph",
+   "stamp_date": "18 Jun 2011"
+  },
+  "doi": null,
+  "title": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+  "authors_raw": "Krause,1 Simon Gr\u00f6blacher,1, 2 Markus Aspelmeyer,2 and Oskar Painter1, \u2217",
+  "title_lines": [
+   "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+   "Jasper Chan,1 T. P. Mayer Alegre,1 Amir H. Safavi-Naeini,1 Jeff T. Hill,1 Alex"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.10",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20241126234756Z"
+  },
+  "title_raw": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+   "outline": "Acknowledgements",
+   "text": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Acknowledgements",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "A Classical Derivation of Transduced Signal",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Resolved Sideband Limit",
+   "page": 7,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Quantum Mechanical Derivation of Observed Spectra",
+   "page": 8,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "a Simplified Result under RWA (2/16m2 1) and Weak-Coupling (G )",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Optomechanical Damping",
+   "page": 10,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "B Fabrication",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "C Device Parameters",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "D Experimental Setup",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "E Calibration for Mechanical Mode Thermometry",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "F EIT Measurements",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "G Analyzing the Mechanical Mode Spectra",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "H Measurement of Phonon Number and Error Analysis",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "I Estimating the Temperature Shift from Thermo-optic Effects",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "J Temperature-Dependent modifications to the intrinsic mechanical damping",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "K Photon-number dependent modifications to the intrinsic mechanical damping",
+   "page": 16,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 1,
+   "title": "L Shot Noise Considerations",
+   "page": 16,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Optomechanical resonator with phononic shield. a, Scanning electron microscope (SEM) image of the patterned Si nanobeam with external phononic bandgap shield. b, Enlarged SEM image of the central cavity region of the nanobeam. c, Top, \ufb01nite element method (FEM) simulated normalized electric \ufb01eld of",
+   "page": 2,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Experimental setup. A single tunable 1550 nm diode laser is used as the cooling and mechanical transduction beam sent into the nanobeam optomechanical resonator cavity held in a continuous \ufb02ow Helium cryostat. A wavemeter (WM) is used to track and lock the laser frequency, while a variable optical a",
+   "page": 3,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "3c",
+   "title": "Due to the high single-photon cooperativity in the system, an intracavity population of only nc \u22485 switches the system from re\ufb02ecting to transmitting for the probe beam. The corresponding dip at the center of the optical cavity resonance occurs at a two-photon detuning \u2206sl \u2261\u03c9s \u2212\u03c9l = \u03c9m and has a ban",
+   "page": 3,
+   "confidence": 0.6,
+   "evidence": [
+    "graphic"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Mechanical and optical response. a, Typical measured mechanical noise spectra around the resonance frequency of the breathing mode for low laser drive power (nc = 1.4). The blue (red) curve corresponds to the measured spectrum with laser drive blue (red) detuned by a mechanical frequency from the op",
+   "page": 4,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Optical cooling results. a, Measured mechanical mode linewidth (\u25a1), EIT transparency bandwidth (\u25e6), and predicted optomechanical damping rate estimated using the zero-point optomechanical coupling rate g/2\u03c0 = 910 kHz (red dashed line). The inset shows the measured EIT transparency window at the high",
+   "page": 5,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Expanded experimental setup to include optical switches SW1, SW2 and SW3. The blue lines indicate the optical path for the cooling measurement (the \u20190\u2019 position of each of the switches), while the dashed black lines indicate the alternative switched paths (the \u20191\u2019 position of each of the switches)",
+   "page": 11,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "11"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "a, the measured wavelength shift compared to the theoretical shift predicted by Equation (I2) for a range of cavity temperatures, using 17.6 K as the reference point. b, the measured power-dependent wavelength shift of the cavity with \ufb01tted individual contributions due to free carrier dispersion (bl",
+   "page": 15,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "15"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "a, the measured intrinsic mechanical quality factor for various cavity temperatures. b, the inferred intrinsic mechanical loss rate due to temperature, \u03b3i,T , modeled by a polynomial \ufb01t",
+   "page": 16,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "a, excess loss as a function of nc, inferred from far-red-detuned (\u2206> 5.5 GHz) measurements of \u03b3cooled. b, breakdown showing the",
+   "page": 17,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "The Qm degradation as a function of 532 nm laser power. The purple line shows the expected Qm for the bath temperature rise inferred from the wavelength shift data. The deviation of the data from this prediction suggests an additional loss channel related to the presence of free carriers",
+   "page": 17,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "a, a comparison of the measured background spectrum against the shot noise level ampli\ufb01ed by an ideal, noise-free ampli\ufb01er. b, a comparison of the measured signal-to noise ratio (SNR) to the maximum achievable SNR for the experimental setup assuming an ideal, noise-",
+   "page": 18,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "18"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 5,
+   "n_chars": 21427,
+   "n_words": 3376,
+   "label_start": null,
+   "label_end": "5"
+  },
+  {
+   "id": "sec-000-acknowledgements",
+   "number": null,
+   "title": "Acknowledgements",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 5281,
+   "n_words": 797,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-001-a-classical-derivation-of-transduced-signal",
+   "number": null,
+   "title": "A Classical Derivation of Transduced Signal",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2125,
+   "n_words": 384,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-002-1-resolved-sideband-limit",
+   "number": "1",
+   "title": "Resolved Sideband Limit",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 2993,
+   "n_words": 491,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-003-2-quantum-mechanical-derivation-of-observed-spec",
+   "number": "2",
+   "title": "Quantum Mechanical Derivation of Observed Spectra",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2052,
+   "n_words": 366,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-004-a-simplified-result-under-rwa-216m2-1-and-weak-c",
+   "number": null,
+   "title": "a Simplified Result under RWA (2/16m2 1) and Weak-Coupling (G )",
+   "level": 3,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 1371,
+   "n_words": 248,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-005-3-optomechanical-damping",
+   "number": "3",
+   "title": "Optomechanical Damping",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 1056,
+   "n_words": 168,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-006-c-device-parameters",
+   "number": null,
+   "title": "C Device Parameters",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 394,
+   "n_words": 76,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-007-d-experimental-setup",
+   "number": null,
+   "title": "D Experimental Setup",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 4287,
+   "n_words": 686,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-008-e-calibration-for-mechanical-mode-thermometry",
+   "number": null,
+   "title": "E Calibration for Mechanical Mode Thermometry",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 3395,
+   "n_words": 592,
+   "label_start": "11",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-009-f-eit-measurements",
+   "number": null,
+   "title": "F EIT Measurements",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 2849,
+   "n_words": 516,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-010-g-analyzing-the-mechanical-mode-spectra",
+   "number": null,
+   "title": "G Analyzing the Mechanical Mode Spectra",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 842,
+   "n_words": 166,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-011-h-measurement-of-phonon-number-and-error-analysi",
+   "number": null,
+   "title": "H Measurement of Phonon Number and Error Analysis",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 4164,
+   "n_words": 737,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-012-i-estimating-the-temperature-shift-from-thermo-o",
+   "number": null,
+   "title": "I Estimating the Temperature Shift from Thermo-optic Effects",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 2594,
+   "n_words": 451,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-013-j-temperature-dependent-modifications-to-the-int",
+   "number": null,
+   "title": "J Temperature-Dependent modifications to the intrinsic mechanical damping",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 803,
+   "n_words": 137,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-014-k-photon-number-dependent-modifications-to-the-i",
+   "number": null,
+   "title": "K Photon-number dependent modifications to the intrinsic mechanical damping",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 2767,
+   "n_words": 464,
+   "label_start": "16",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-015-l-shot-noise-considerations",
+   "number": null,
+   "title": "L Shot Noise Considerations",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 18,
+   "n_chars": 3469,
+   "n_words": 579,
+   "label_start": "16",
+   "label_end": "18"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 18,
+  "toc_inferred_entries": 0,
+  "figure_entries": 11,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 17,
+  "chars_total": 61869,
+  "furniture_lines_stripped": 17
+ }
+}
