@@ -145,4 +145,84 @@ theorem murphyProd_twoRow_pauli {F : Type*} [Field F] (q : F) (hq0 : q ≠ 0)
   congr 3
   exact QOU.SchurWeyl.MurphyTwoRow.twoRow_content_sum a b
 
+/-! ## Pauli's two constraints hold on the self-square
+
+On `End(V_j) = V_j ⊗ V_j*`, left multiplication `A_a = (X ↦ J_a X)` and right multiplication
+`B_a` commute (associativity) and have the same Casimir `C = j(j+1)`.  Put `L = A + B`
+(angular momentum) and `M = A − B` (the Runge–Lenz partner).  Then `L · M = 0` and
+`L² + M² = 4C`, so `L² + M² + 1 = n²`: Pauli's two constraints are identities of the self-square,
+not assumptions.  Below, in any ring, with three commuting pairs of components. -/
+
+/-- `Σ_a (A_a + B_a)(A_a − B_a) = Σ A_a² − Σ B_a²` when every `A_a` commutes with every `B_b`. -/
+theorem selfSquare_LdotM {R : Type*} [Ring R] (A B : Fin 3 → R)
+    (hc : ∀ a b, A a * B b = B b * A a) :
+    ∑ a, (A a + B a) * (A a - B a) = ∑ a, A a * A a - ∑ a, B a * B a := by
+  rw [← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [add_mul, mul_sub, mul_sub, hc a a]
+  abel
+
+/-- **`L · M = 0`** when the two Casimirs agree. -/
+theorem selfSquare_LdotM_zero {R : Type*} [Ring R] (A B : Fin 3 → R)
+    (hc : ∀ a b, A a * B b = B b * A a) (hC : ∑ a, A a * A a = ∑ a, B a * B a) :
+    ∑ a, (A a + B a) * (A a - B a) = 0 := by
+  rw [selfSquare_LdotM A B hc, hC, sub_self]
+
+/-- **`L² + M² = 2(C_A + C_B)`**, so `= 4C` when the Casimirs agree. -/
+theorem selfSquare_LsqMsq {R : Type*} [Ring R] (A B : Fin 3 → R) :
+    ∑ a, ((A a + B a) * (A a + B a) + (A a - B a) * (A a - B a))
+      = 2 * (∑ a, A a * A a + ∑ a, B a * B a) := by
+  rw [mul_add, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  noncomm_ring
+
+/-! ## The Pauli relation from scale balance
+
+The Pauli relation is what a Bohr-type scale balance produces.  Take a scale `s > 0` and the
+two-term functional `𝓔(s) = K / s² − κ / s`, with a degree `−2` term (coefficient `K`) and a
+degree `−1` term (coefficient `κ`).  Its minimum over `s` is `−κ² / (4K)`, attained at
+`s = 2K/κ`.  If the degree `−2` coefficient is the full-twist Casimir, `K = τ (4C + 1)`, then
+the minimum is `−κ² / (4τ (4C + 1))`, which is the Pauli relation with `κ_P = κ²/(4τ)`.  So
+the reciprocal in Pauli's relation is derived from the two degrees.  The inputs are the
+degrees `−2, −1` and the identification of the degree `−2` coefficient with `4C + 1`. -/
+
+/-- The two-term scale functional `K / s² − κ / s`. -/
+def scaleEnergy {K' : Type*} [Field K'] (K κ s : K') : K' := K / s ^ 2 - κ / s
+
+/-- **Scale balance.**  For `K, κ > 0` and every `s > 0`,
+`K / s² − κ / s ≥ −κ² / (4K)`. -/
+theorem scaleEnergy_ge {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (K κ s : K') (hK : 0 < K) (hs : 0 < s) :
+    -κ ^ 2 / (4 * K) ≤ scaleEnergy K κ s := by
+  unfold scaleEnergy
+  have key : K / s ^ 2 - κ / s + κ ^ 2 / (4 * K) = (2 * K - κ * s) ^ 2 / (4 * K * s ^ 2) := by
+    field_simp; ring
+  have hnn : 0 ≤ (2 * K - κ * s) ^ 2 / (4 * K * s ^ 2) := by positivity
+  have : -κ ^ 2 / (4 * K) = -(κ ^ 2 / (4 * K)) := by ring
+  linarith
+
+/-- The minimum is attained at `s = 2K/κ`. -/
+theorem scaleEnergy_at_min {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (K κ : K') (hK : 0 < K) (hκ : 0 < κ) :
+    scaleEnergy K κ (2 * K / κ) = -κ ^ 2 / (4 * K) := by
+  unfold scaleEnergy
+  have hK0 : K ≠ 0 := hK.ne'
+  have hκ0 : κ ≠ 0 := hκ.ne'
+  field_simp; ring
+
+/-- **Rydberg from scale balance.**  With the degree `−2` coefficient `τ (4C + 1)` of the
+one-row diagram `(n − 1)`, the minimum of the scale functional is `−κ² / (4τ n²)`. -/
+theorem rydberg_of_scale_balance {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (τ κ : K') (hτ : 0 < τ) (hκ : 0 < κ) (n : ℕ) (hn : 1 ≤ n) :
+    scaleEnergy (τ * ((fourCasimir (n - 1) 0 : K') + 1)) κ
+        (2 * (τ * ((fourCasimir (n - 1) 0 : K') + 1)) / κ)
+      = -κ ^ 2 / (4 * τ * (n : K') ^ 2) := by
+  have hc : ((fourCasimir (n - 1) 0 : K') + 1) = (n : K') ^ 2 := by
+    exact_mod_cast every_n_occurs n hn
+  have hn0 : (0 : K') < (n : K') ^ 2 := by
+    have : (0 : K') < n := by exact_mod_cast hn
+    positivity
+  rw [hc, scaleEnergy_at_min _ _ (by positivity) hκ]
+  ring
+
 end QOU.Observations.RydbergContentLadder

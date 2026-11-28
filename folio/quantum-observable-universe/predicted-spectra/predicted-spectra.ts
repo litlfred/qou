@@ -288,6 +288,7 @@ export default chapter({
         "shell-eigenvalue-properties",
         "rydberg-content-ladder",
         "rydberg-qdim-ladder-not-rydberg",
+        "rydberg-scale-balance",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-volume-derivation",
         "quantum-dilogarithm-volume-consequences",
