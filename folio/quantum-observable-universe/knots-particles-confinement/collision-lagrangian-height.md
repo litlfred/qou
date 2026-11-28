@@ -1,0 +1,11 @@
+[No metastability under free tunnelling](#prop:collision-no-metastability) says that a [collision gap](#def:collision-transition) between [confined particles](#def:confined-particle) needs unconfined states to cost height. The reading-3 selection supplies a candidate without a choice. It is the integer program "least crossings subject to $\chi_\lambda \ge 0$ on every live block". Its linear relaxation over mixtures of words has a dual,
+
+$$
+g(\mu) \;=\; \min_{s}\Bigl(c(s) - \textstyle\sum_\lambda \mu_\lambda\,\chi_\lambda(s)\Bigr), \qquad \mu \ge 0,
+$$
+
+which is the negative Legendre–Fenchel transform of the crossing cost $c$ as a function on character space. The maximiser $\mu^\ast$ is the shadow price of confinement. The value $g(\mu^\ast)$ is the convex-hull value, and the difference from the integer optimum is the energy that the convex (Legendre) picture cannot see. Two heights follow: the penalty $c + \mu^\ast \sum_\lambda \max(0, -\chi_\lambda)$, and the Lagrangian $L = c - \mu^\ast \cdot \chi$, which rewards positive characters as well as penalising negative ones.
+
+**One particle.** For the powers $V^k$ of the pair-production vertex $V = \sigma_0\sigma_1^{-1}$ in $H_3(q)$, the dual has a single active multiplier $\mu^\ast_{(2,1)} \approx 1.3167$. The relaxation mixes $V$ and $V^3$ with value $\approx 3.374$, against the integer value $6$. The penalty height at $\mu^\ast$ is too weak: $V^3$ is metastable under it only for weights above $\approx 2.196$. The Lagrangian height works exactly. For $k \le 12$ its local minima are the confined powers $k = 0, 3, 6, 9, 12$ and no others. The gaps rise by $\approx 7.2$–$7.8$ per added $V^3$ and fall by $\approx 1.4$–$1.8$, as the [gap threshold](#prop:collision-gap-threshold) requires.
+
+**Three bonded particles.** For the open chain of three particles with two bonds, the relaxation is degenerate: value $\approx 18.52$ against the integer value $30$, supported on unconfined mixtures. The Lagrangian height is flat across many states: 27 of its 35 local minima are unconfined, and the cost-30 integer optimum is not metastable. So the dual fixes the height of a single particle, but it does not fix the height of a bound system. The many-body height is open.

@@ -62,3 +62,32 @@ sum 0, so writhe gives no selection rule. The exceptional-divisor "reflow"
 (`approach-to-exceptional-divisor.md`, three moments) names the SDP as a
 thimble flow of a potential that the corpus never defines; this file does not
 define it either.
+
+## Round 2: μ from the LP dual (owner card, 2026-11-28)
+
+Probe `computations/probes/collision_lagrangian_height_probe.py`, witness
+`collision-lagrangian-height-probe.witness.json`. The float LP only locates the
+dual point; μ*, g* and the primal mixture are certified in mpmath (bound gap
+< 1e-15). Dual g(μ) = min_s (c − μ·χ) is the negative Legendre–Fenchel transform of
+the crossing cost on character space; integrality gap = ILP − g*.
+
+| system | μ* | g* | ILP | penalty c + μ*·viol | Lagrangian L = c − μ*·χ |
+|---|---|---|---|---|---|
+| V^k in H_3 | χ_(2,1): 1.3167 | 3.374 | 6 | only the vacuum is metastable (V³ needs μ > 2.196) | local minima = confined set {0,3,6,9,12} exactly; gaps up 7.2–7.8, down 1.4–1.8 |
+| 3-particle chain | group(8,1) 1.087, alone (2,1) 0.959 / 1.330 / 0.959 | 18.52 | 30 | mirror pair only | degenerate: 27 of 35 local minima unconfined; the cost-30 optimum is not metastable |
+
+q-scan, one particle, k ≤ 12 (scratch, not a witness): for q = 1.02, 1.05,
+1.11, 1.15 the confined powers are {0,3,6,9,12} and equal the Lagrangian minima,
+μ* ≈ 1.31–1.33. By q = 1.3 the period-3 pattern breaks (confined {0,3,5,6,8,9,11};
+L-minima {0,3,5,8,11}), and at q = 1.6 and 2 the structure is gone.
+
+So the LP dual fixes the single-particle height without a choice; it does not
+fix a many-body height. The q-Navier–Stokes viscosity ν_q = (q−1)/(2q) has no
+relation to μ* that was found; the structural analogue of μ* in Navier–Stokes is
+the pressure (the multiplier of incompressibility), not the viscosity.
+Furey 2018 (§4.3, minimal left ideal Cl(6)v): colour singlets at occupation 0 and
+3, coloured states between them, a structural parallel to the endpoint rule only.
+
+KG blocks (knots-particles-confinement, §Confined particles and shells):
+def:collision-transition, prop:collision-gap-threshold (+ proof),
+prop:collision-no-metastability (+ proof), rem:collision-lagrangian-height.
