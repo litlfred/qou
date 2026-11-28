@@ -362,12 +362,151 @@ theorem neg_logJet_c2_census [NeZero (2 : K)] (npp npn nnn : ℕ) (fpp fpn fnn :
 
 end Log
 
-#print axioms prod_c2
-#print axioms two_mul_e2_census
-#print axioms additive_census
-#print axioms logJet_mul
-#print axioms logJet_c2_prod
-#print axioms logJet_c2_census
-#print axioms neg_logJet_c2_census
+/-! ## 5. Pure order-4 (`γγ` `V³`) bond jets: vanishing lower orders and `O(h⁴)` additivity
+
+Under the `γγ` nuclear bond selection rule (`V³ = (σ_s σ_{s+1}⁻¹)³`), the classical evaluation
+satisfies `V(1)³ = id`. In the 2D Hecke/Burau hook block, `det V(q) = 1` and
+`tr V(q) = -1 - u` with `u = (q - 1)² / q = O(h²)`; at the cube-root trace `t₀ = -1` the cubic
+Chebyshev polynomial `t³ - 3t` is stationary, killing the `O(u) = O(h²)` term identically and
+pushing the first nontrivial normalized-trace deviation to `O(u²) = O(h⁴)`.
+
+Consequently each `γγ` bond factor has 4-jet `1 + dᵢ h⁴ mod h⁵` (`c₁ = c₂ = c₃ = 0`), so even
+the **bare product** across bonds has vanishing `h¹, h², h³` coefficients and an **additive**
+`h⁴` coefficient `Σᵢ dᵢ` (zero pair convolution below `h⁸`, coinciding with `log ∏` through `h⁴`). -/
+
+section PureOrder4
+
+variable {R : Type*} [CommRing R]
+
+/-- **Chebyshev stationarity at `t₀ = -1` for the `γγ` `V³` bond.**
+For any `2 × 2` unimodular operator `V` with `tr V = -1 - u` (where `u = (q - 1)² / q = O(h²)`),
+Cayley–Hamilton gives `tr(V³) = (tr V)³ - 3 (tr V) = 2 - 3 u² - u³`: the linear `O(u)` term
+cancels identically, so `(tr V³) / 2 - 1` begins at `O(u²) = O(h⁴)`. -/
+theorem v3_chebyshev_stationarity (u : R) :
+    (-1 - u) ^ 3 - 3 * (-1 - u) = 2 - 3 * u ^ 2 - u ^ 3 := by
+  ring
+
+/-- `R[h] / (h⁵)` — 4-jets `c₀ + c₁ h + c₂ h² + c₃ h³ + c₄ h⁴`. -/
+@[ext]
+structure Jet4 (R : Type*) where
+  c0 : R
+  c1 : R
+  c2 : R
+  c3 : R
+  c4 : R
+  deriving DecidableEq, Repr
+
+namespace Jet4
+
+instance : One (Jet4 R) := ⟨⟨1, 0, 0, 0, 0⟩⟩
+
+instance : Mul (Jet4 R) :=
+  ⟨fun f g =>
+    ⟨f.c0 * g.c0,
+     f.c0 * g.c1 + f.c1 * g.c0,
+     f.c0 * g.c2 + f.c1 * g.c1 + f.c2 * g.c0,
+     f.c0 * g.c3 + f.c1 * g.c2 + f.c2 * g.c1 + f.c3 * g.c0,
+     f.c0 * g.c4 + f.c1 * g.c3 + f.c2 * g.c2 + f.c3 * g.c1 + f.c4 * g.c0⟩⟩
+
+@[simp] theorem one_c0 : (1 : Jet4 R).c0 = 1 := rfl
+@[simp] theorem one_c1 : (1 : Jet4 R).c1 = 0 := rfl
+@[simp] theorem one_c2 : (1 : Jet4 R).c2 = 0 := rfl
+@[simp] theorem one_c3 : (1 : Jet4 R).c3 = 0 := rfl
+@[simp] theorem one_c4 : (1 : Jet4 R).c4 = 0 := rfl
+
+@[simp] theorem mul_c0 (f g : Jet4 R) : (f * g).c0 = f.c0 * g.c0 := rfl
+@[simp] theorem mul_c1 (f g : Jet4 R) : (f * g).c1 = f.c0 * g.c1 + f.c1 * g.c0 := rfl
+@[simp] theorem mul_c2 (f g : Jet4 R) :
+    (f * g).c2 = f.c0 * g.c2 + f.c1 * g.c1 + f.c2 * g.c0 := rfl
+@[simp] theorem mul_c3 (f g : Jet4 R) :
+    (f * g).c3 = f.c0 * g.c3 + f.c1 * g.c2 + f.c2 * g.c1 + f.c3 * g.c0 := rfl
+@[simp] theorem mul_c4 (f g : Jet4 R) :
+    (f * g).c4 =
+      f.c0 * g.c4 + f.c1 * g.c3 + f.c2 * g.c2 + f.c3 * g.c1 + f.c4 * g.c0 := rfl
+
+instance : Monoid (Jet4 R) where
+  mul_assoc a b c := by ext <;> simp <;> ring
+  one_mul a := by ext <;> simp
+  mul_one a := by ext <;> simp
+
+/-- A 4-jet of the form `1 + d h⁴ mod h⁵`: unital at `h = 0` with vanishing `h¹, h², h³`
+coefficients (the `γγ` `V³` bond profile). -/
+def IsPureOrder4 (f : Jet4 R) : Prop :=
+  f.c0 = 1 ∧ f.c1 = 0 ∧ f.c2 = 0 ∧ f.c3 = 0
+
+/-- Constructor for a pure order-4 bond factor `1 + d h⁴`. -/
+def pureOrder4 (d : R) : Jet4 R := ⟨1, 0, 0, 0, d⟩
+
+theorem isPureOrder4_one : (1 : Jet4 R).IsPureOrder4 := ⟨rfl, rfl, rfl, rfl⟩
+
+theorem isPureOrder4_pureOrder4 (d : R) : (pureOrder4 d).IsPureOrder4 :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem isPureOrder4_mul {f g : Jet4 R} (hf : f.IsPureOrder4) (hg : g.IsPureOrder4) :
+    (f * g).IsPureOrder4 := by
+  rcases hf with ⟨hf0, hf1, hf2, hf3⟩
+  rcases hg with ⟨hg0, hg1, hg2, hg3⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [hf0, hf1, hf2, hf3, hg0, hg1, hg2, hg3]
+
+theorem mul_c4_of_isPureOrder4 {f g : Jet4 R}
+    (hf : f.IsPureOrder4) (hg : g.IsPureOrder4) :
+    (f * g).c4 = f.c4 + g.c4 := by
+  rcases hf with ⟨hf0, hf1, hf2, hf3⟩
+  rcases hg with ⟨hg0, hg1, hg2, hg3⟩
+  simp [hf0, hf1, hf2, hf3, hg0, hg1, hg2, hg3]
+  ring
+
+/-- Any finite product of pure order-4 bond jets remains pure order-4: `[h¹] = [h²] = [h³] = 0`
+(in particular the Vassiliev type-two slot `[h²]` vanishes identically). -/
+theorem isPureOrder4_prod (l : List (Jet4 R)) (h : ∀ f ∈ l, f.IsPureOrder4) :
+    l.prod.IsPureOrder4 := by
+  induction l with
+  | nil => exact isPureOrder4_one
+  | cons f l ih =>
+    rw [List.prod_cons]
+    exact isPureOrder4_mul (h f (List.mem_cons_self ..))
+      (ih (fun g hg => h g (List.mem_cons_of_mem _ hg)))
+
+/-- **Order-4 additivity on `γγ` `V³` bond chains.** If every bond factor is pure order-4
+(`1 + dᵢ h⁴ mod h⁵`), the `[h⁴]` coefficient of the product is `Σᵢ dᵢ` — purely additive in the
+per-bond coefficients with zero pair convolution below `O(h⁸)`. -/
+theorem prod_pureOrder4_c4 (l : List (Jet4 R)) (h : ∀ f ∈ l, f.IsPureOrder4) :
+    l.prod.c4 = (l.map Jet4.c4).sum := by
+  induction l with
+  | nil => simp
+  | cons f l ih =>
+    have hf := h f (List.mem_cons_self ..)
+    have hl : ∀ g ∈ l, g.IsPureOrder4 := fun g hg => h g (List.mem_cons_of_mem _ hg)
+    rw [List.prod_cons, mul_c4_of_isPureOrder4 hf (isPureOrder4_prod l hl), ih hl,
+      List.map_cons, List.sum_cons]
+
+/-- Census specialization for `(n_pp, n_pn, n_nn)` pure order-4 bonds: linear in the bond
+counts, with zero cross terms. -/
+theorem prod_pureOrder4_census_c4 (npp npn nnn : ℕ) (fpp fpn fnn : Jet4 R)
+    (hpp : fpp.IsPureOrder4) (hpn : fpn.IsPureOrder4) (hnn : fnn.IsPureOrder4) :
+    (List.replicate npp fpp ++ List.replicate npn fpn ++ List.replicate nnn fnn).prod.c4
+      = (npp : R) * fpp.c4 + (npn : R) * fpn.c4 + (nnn : R) * fnn.c4 := by
+  have hall : ∀ f ∈ List.replicate npp fpp ++ List.replicate npn fpn
+      ++ List.replicate nnn fnn, f.IsPureOrder4 := by
+    intro f hf
+    simp only [List.mem_append, List.mem_replicate] at hf
+    rcases hf with (⟨_, rfl⟩ | ⟨_, rfl⟩) | ⟨_, rfl⟩ <;> assumption
+  rw [prod_pureOrder4_c4 _ hall, List.map_append, List.map_append, List.sum_append,
+    List.sum_append, List.map_replicate, List.map_replicate, List.map_replicate,
+    List.sum_replicate, List.sum_replicate, List.sum_replicate, nsmul_eq_mul,
+    nsmul_eq_mul, nsmul_eq_mul]
+
+end Jet4
+
+end PureOrder4
 
 end QOU.Mass.GradedBindingFunctionalPairTerm
+
+namespace QOU.MassTheory.GradedBindingFunctionalPairTerm
+export QOU.Mass.GradedBindingFunctionalPairTerm (
+  Jet2 e2 sq_sum_eq prod_c1 prod_c2 two_mul_e2_census additive_census
+  logJet logJet_one logJet_mul logJet_c2 logJet_prod logJet_c2_prod
+  logJet_c2_census neg_logJet_c2_census
+  v3_chebyshev_stationarity Jet4
+)
+end QOU.MassTheory.GradedBindingFunctionalPairTerm

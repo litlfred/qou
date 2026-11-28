@@ -177,12 +177,12 @@ theorem not_censusAffine_of_thirdDiff_ne_zero {g : R → R} {Z : R}
 
 end Census
 
-#print axioms twoCrossing_defect
-#print axioms twoCrossing_defect_offset_independent
-#print axioms twoCrossing_defect_eq_wPlus
-#print axioms twoCrossing_mul_iff
-#print axioms census_secondDiff
-#print axioms census_thirdDiff
-#print axioms not_censusAffine_of_thirdDiff_ne_zero
-
 end QOU.Mass.UICPerBlockLogPairTerm
+
+namespace QOU.MassTheory.UICPerBlockLogPairTerm
+export QOU.Mass.UICPerBlockLogPairTerm (
+  oneCrossing twoCrossing twoCrossing_defect twoCrossing_defect_offset_independent
+  twoCrossing_defect_eq_wPlus twoCrossing_mul_iff
+  fwd census census_secondDiff census_thirdDiff not_censusAffine_of_thirdDiff_ne_zero
+)
+end QOU.MassTheory.UICPerBlockLogPairTerm
