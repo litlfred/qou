@@ -10,7 +10,7 @@ Suppose the [algebraic independence conjecture](#conj:hyperbolic-volume-transcen
 
 **Framework consequences.**
 
-1. **Tower collapse.** The contrapositive of the [bridge theorem](#rem:yekutieli-transcendence-shadow) forces an obstruction class $\kappa_n$ to vanish. The cosimplicial filtration terminates at finite depth.
+1. **Graded-lift dichotomy.** Either the scalar dependence fails to lift across $q \to 1$ to a graded relation on the filtered tower series (inter-level archimedean cancellation), or the graded contrapositive of the [transcendence-shadow remark](#rem:yekutieli-transcendence-shadow) forces a faithful seeded tower to close at finite depth, contradicting cofinal non-vanishing of $\kappa_n$ on $n \nmid \chi(A)$.
 
 2. **Confinement.** The hadronic binding energy $\mathfrak{E}_{\mathrm{bind}}$ reduces to a finite polynomial expression in $q$. Confinement does not require the infinite-tower structure.
 

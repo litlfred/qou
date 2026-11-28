@@ -44,8 +44,8 @@ Also here:
   Stokes coefficient carried per winding class, tied to the constant
   `A_ω` of the base channel as its `w = 1` total.
 
--- Ref: [dimofte-gaiotto-gukov2013] https://doi.org/10.1007/s00220-013-1863-2
--- Ref: [garoufalidis-gu-marino2023peacock] GGM 2012.00062
+-- Ref: [dimofte-gaiotto-gukov2013] https://doi.org/10.4310/ATMP.2013.v17.n5.a3 (arXiv:1112.5179, eq. C.7)
+-- Ref: [garoufalidis-gu-marino2023peacock] https://doi.org/10.1007/s40687-023-00391-1 (arXiv:2012.00062)
 -/
 
 namespace QOU.QBeta.WindingGFTransform
