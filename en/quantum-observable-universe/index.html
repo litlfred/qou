@@ -289,12 +289,38 @@
      "ugly white padding on right"). */
   /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
      2026-11-02); a table wider than the column scrolls inside it. */
+.fa-doc { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+.fa-doc .katex { font-size: 1em; }
+.fa-doc main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+.fa-doc p, .fa-doc li { text-align: justify; hyphens: auto; }
+.fa-doc h1, .fa-doc h2, .fa-doc h3, .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+.fa-doc h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+.fa-doc h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+.fa-doc h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+.fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+.fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
+.fa-doc .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+.fa-doc .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+.fa-doc .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+.fa-doc a.fa-block-kind, .fa-doc .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+.fa-doc .cite, .fa-doc .cite a { color: inherit; opacity: 1; }
+.fa-doc :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.fa-doc :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+.fa-doc .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+.fa-doc .fa-downloads, .fa-doc .fa-one-page, .fa-doc .fa-translation-badges, .fa-doc .fa-chap-open, .fa-doc .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+.fa-doc .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+.fa-doc table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+.fa-doc th, .fa-doc td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+.fa-doc thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+.fa-doc tbody tr:nth-child(even) > td { background: none; }
+.fa-doc table a { color: inherit; }
 .fa-doc .fa-block-theorem, .fa-doc .fa-block-proposition, .fa-doc .fa-block-lemma, .fa-doc .fa-block-corollary, .fa-doc .fa-block-conjecture, .fa-doc .fa-block-claim, .fa-doc .fa-block-axiom, .fa-doc .fa-block-hypothesis, .fa-doc .fa-block-definition, .fa-doc .fa-block-proof, .fa-doc .fa-block-remark, .fa-doc .fa-block-example, .fa-doc .fa-block-notation, .fa-doc .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
 .fa-doc .fa-block-theorem p, .fa-doc .fa-block-theorem li, .fa-doc .fa-block-proposition p, .fa-doc .fa-block-proposition li, .fa-doc .fa-block-lemma p, .fa-doc .fa-block-lemma li, .fa-doc .fa-block-corollary p, .fa-doc .fa-block-corollary li, .fa-doc .fa-block-conjecture p, .fa-doc .fa-block-conjecture li, .fa-doc .fa-block-claim p, .fa-doc .fa-block-claim li, .fa-doc .fa-block-axiom p, .fa-doc .fa-block-axiom li, .fa-doc .fa-block-hypothesis p, .fa-doc .fa-block-hypothesis li { font-style: italic; }
-.fa-doc .fa-block-theorem :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-proposition :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-lemma :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-corollary :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-conjecture :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-claim :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-axiom :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-hypothesis :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex) { font-style: normal; }
+.fa-doc .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-doc .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
 .fa-doc .fa-block-theorem .fa-block-kind, .fa-doc .fa-block-proposition .fa-block-kind, .fa-doc .fa-block-lemma .fa-block-kind, .fa-doc .fa-block-corollary .fa-block-kind, .fa-doc .fa-block-conjecture .fa-block-kind, .fa-doc .fa-block-claim .fa-block-kind, .fa-doc .fa-block-axiom .fa-block-kind, .fa-doc .fa-block-hypothesis .fa-block-kind, .fa-doc .fa-block-definition .fa-block-kind, .fa-doc .fa-block-proof .fa-block-kind, .fa-doc .fa-block-remark .fa-block-kind, .fa-doc .fa-block-example .fa-block-kind, .fa-doc .fa-block-notation .fa-block-kind, .fa-doc .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
 .fa-doc .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
-.fa-doc .fa-block :is(h1, .fa-doc h2, .fa-doc h3, .fa-doc h4, .fa-doc h5, .fa-doc h6) { font-size: 1em; font-weight: 600; font-style: normal; margin: .8em 0 .2em; line-height: inherit; }
+.fa-doc .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; margin: .8em 0 .2em; line-height: inherit; }
 .fa-doc .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
 .fa-doc .fa-block pre { overflow-x: auto; max-width: 100%; }
 .fa-doc .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
@@ -386,6 +412,13 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   
 </h1>
     
+<div class="fa-front">
+<p class="fa-authors">Frederick Carl Leitner</p>
+<p class="fa-date">2026-03-21</p>
+<section class="fa-abstract" aria-label="Abstract"><p class="fa-abstract-title">Abstract</p>
+<p>This is a work in progress.  Meaningful contributions are welcome: see the <a class="fa-xref" href="#chap:authors-note">Authors' Note</a> for the contribution policy, the open problems, and a summary of how the model's mass, charge, <code class="language-math math-inline">\beta</code>-decay and binding values compare with experiment.  This monograph develops the mathematical framework of the Quantum Observable Universe (QOU): a rigid braided monoidal category equipped with a Frobenius–Hopf object <code class="language-math math-inline">A</code> and a fibre functor <code class="language-math math-inline">\tau</code> whose differential geometry is governed by a substrate parameter <code class="language-math math-inline">q</code>.  Every observable passes through a five-step categorical trace pipeline: from the categorical action <code class="language-math math-inline">\mathfrak{S}_q = \mathrm{tr}(\Phi)</code>, to the Iwahori–Hecke quotient <code class="language-math math-inline">H_n(q)</code> and its Jones–Markov trace, to hyperbolic knot complements embedded in the genus-four Bring surface <code class="language-math math-inline">\Sigma_4</code> (<code class="language-math math-inline">\chi = -6</code>), to Archimedean period evaluations at the substrate parameter <code class="language-math math-inline">q_0</code>, and finally to dimensionless mass ratios, binding energies, and couplings.  Part I establishes the categorical axioms, the five-step framing arc across Archimedean and non-Archimedean models, and the Yekutieli lifting and descent tower.  Part II develops the structural mechanics: braid and Hecke representations, the geometry of Bring's surface, the knot–particle and confinement hierarchy, the Eightfold Way flavour and octonionic colour structure, the categorical mass endomorphism and <code class="language-math math-inline">q</code>-hyperbolic kinematics, the elementary-particle and nuclear mass pipeline, many-body Gröbner–Shirshov binding, and the emergence of contact-geometric gravity.  Part III compares the resulting spectra against experimental data and extends the braid formalism to molecular and organic chemistry.  Part IV treats brane fluid dynamics, Markov-trace stochastic mechanics, information-theoretic complexity, internalised measurement, and the <code class="language-math math-inline">q</code>-geometric Langlands correspondence.</p>
+</section>
+</div>
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/quantum-observable-universe/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/quantum-observable-universe/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/quantum-observable-universe/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/quantum-observable-universe/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/quantum-observable-universe/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/quantum-observable-universe/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 <p class="fa-downloads">Download the current version: <a href="export/quantum-observable-universe-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="export/quantum-observable-universe-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="export/">all formats</a></p>
 <nav class="fa-contents" aria-label="Contents">
@@ -719,9 +752,12 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const load = (n) => {
     if (!pending.has(n)) pending.set(n, fetch("../../quantum-observable-universe/blocks/" + String(n).padStart(3, "0") + ".json")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(fill)
       .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
-    return pending.get(n);
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
   };
   // Blocks above the target fill in after it is reached (and figures and
   // math render), pushing it down the page. So jump (not the theme's smooth
@@ -842,8 +878,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
     if (!id) return Promise.resolve();
-    const c = ix.chap ? ix.chap.of[id] : undefined;
-    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) return loadChap(c).then(go);
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
     let n = ix.of[id] ?? ix.ids[id];
     const el = document.getElementById(id);
     const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
@@ -869,7 +920,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
     const pump = () => {
       if (busy) return;
-      const el = chs.find((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
       if (!el) return;
       busy = true;
       loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });

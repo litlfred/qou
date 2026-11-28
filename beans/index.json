@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1751,
+      "count": 1750,
       "unit": "open beans"
     }
   },
@@ -57561,14 +57561,14 @@
     {
       "id": "qou-odh5",
       "title": "C1 infinity: extract the TWO Stokes multipliers via q-Borel/theta resummation (leading blocks now known)",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "high",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-06T23:30:00Z",
-      "updatedAt": "2026-11-17T06:37:48Z",
+      "updatedAt": "2026-11-28T19:55:00Z",
       "preview": "## Why this matters\n\nThe 1ppq L2 two-front survey names the `c₃` closure as the shared root of\n**three of the five L2 misses** (Q_β, m_n, Δ_pn), and KC22 closed the entire\n(q-)holonomic search — the object is in the Écalle acceleration class, so\n**q-Borel / Stokes is the only surviving route**. This is that route's\nconcrete next step.\n\n## What just landed (do not redo)\n\n`computations/qbeta/c3_w2_c",
       "file": "beans/defs/qou-odh5--c1-infinity-extract-the-two-stokes-multipliers-via.md"
     },
@@ -66365,6 +66365,20 @@
       "file": "beans/defs/qou-s5ik--the-matrix-m-chi-producer-and-chi-via-rust-lossles.md"
     },
     {
+      "id": "qou-s5qs",
+      "title": "5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-dk7p",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T19:58:00Z",
+      "updatedAt": "2026-11-28T19:58:00Z",
+      "preview": "Child of qou-gfsr (item 5, option 5.2), opened alongside 5.1 (qou-28qh), not instead of it. Owner pick 2026-11-28T19:50Z on the card \"Track Stokes data as integer q-series for 4_1 in a new bean?\" (option \"Yes, open a bean under qou-gfsr\"). Thread \"Assess alien calculus for open gaps\"; report https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8.\n\n## Goal\n\nDefine the Stokes data of the figure-eight kno",
+      "file": "beans/defs/qou-s5qs--52-stokes-data-of-4-1-as-integer-q-series-3d-index.md"
+    },
+    {
       "id": "qou-s5v5",
       "title": "#7673 gap 1: Hecke quadratic for the n-point KZ generator (local monodromy at the collision divisor)",
       "status": "completed",
@@ -69225,14 +69239,14 @@
     {
       "id": "qou-tdp0",
       "title": "The WITHDRAWN resurgent/Ecalle inference is still asserted live in 1ppq-qbeta.md",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-14T19:37:12Z",
-      "updatedAt": "2026-11-27T14:18:47Z",
+      "updatedAt": "2026-11-28T19:55:00Z",
       "preview": "Found while fixing the same defect one file over, in PR #5022 (registry §3).\nCopilot flagged the registry instance; this is the un-fixed remainder.\n\n## The fact\n\nThe 2026-08-09 convergence correction\n([`2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md`](../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md))\n**withdrew** the resurgent/Écalle inference for the odd-channe",
       "file": "beans/defs/qou-tdp0--the-withdrawn-resurgentecalle-inference-is-still-a.md"
     },
@@ -70091,6 +70105,20 @@
       "updatedAt": "2026-11-24T11:20:39Z",
       "preview": "The standard resolution for a `.qa.json` conflict is: do not hand-merge\ngenerated output, let `qa-sweep` regenerate it against the merged tree\n(`local/integration-audit`). That is right for **script** criteria and\nwrong for **agent-adjudicated** ones, and nothing in the tooling marks\nthe difference at the point where an agent is choosing a resolution.\n\nMeasured instance. The #5103 takeover (`0afc0",
       "file": "beans/defs/qou-tqr9--agent-adjudicated-qa-axes-are-lost-by-regenerate-not.md"
+    },
+    {
+      "id": "qou-tr5s",
+      "title": "Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-dk7p",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T20:05:00Z",
+      "updatedAt": "2026-11-28T20:05:00Z",
+      "preview": "Owner request 2026-11-28T19:51Z, thread \"Assess alien calculus for open gaps\", verbatim: \"Add transseroes formalism.  I bet we need for.polylogarithm work\". Related: option 7 of the strangulation discussion (qou-134z, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.\n\n## Why\n\nÉcalle transseries are formal, well-ordered sums of monomials such as ",
+      "file": "beans/defs/qou-tr5s--transseries-formalism-hahn-series-with-exponential-mono.md"
     },
     {
       "id": "qou-trd0",
@@ -73901,14 +73929,14 @@
     {
       "id": "qou-vkg5",
       "title": "GAP: the Ecalle bridge equation (AlienDerivation §4) is unproved",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T13:55:07Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:55:00Z",
       "preview": "`QOU/Mathlib/AlienDerivation.lean`.\n\nIts header used to list four things the file formalizes. Items 3 and 4 were\nnever in it — a plan read as an inventory. The header now says so (PR #4771).\n\n**§3 is closed**, and the reason it was stuck is worth recording: the obstacle\nwas a single lemma missing from *Mathlib*, not from this corpus. `Derivation`\nhas `leibniz`, `leibniz_pow`, `leibniz_inv`, `leibn",
       "file": "beans/defs/qou-vkg5--gap-the-ecalle-bridge-equation-alienderivation-4-i.md"
     },
@@ -88347,14 +88375,14 @@
         "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
         "status": "in-progress",
         "epics": 0,
-        "total": 17,
+        "total": 19,
         "closed": 2,
-        "open": 15,
+        "open": 17,
         "inProgress": 5,
-        "todo": 10,
+        "todo": 12,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.11764705882352941
+        "share": 0.10526315789473684
       },
       {
         "id": "qou-10v9",
@@ -88408,13 +88436,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 96,
-        "open": 297,
-        "inProgress": 176,
-        "todo": 120,
+        "closed": 99,
+        "open": 294,
+        "inProgress": 175,
+        "todo": 118,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.24427480916030533
+        "share": 0.25190839694656486
       },
       {
         "id": "qou-0uga",
@@ -88448,8 +88476,8 @@
       }
     ],
     "orphanOpen": 42,
-    "openTotal": 1751,
-    "coveredOpen": 1702,
+    "openTotal": 1750,
+    "coveredOpen": 1701,
     "duplicateIds": 0
   }
 }
