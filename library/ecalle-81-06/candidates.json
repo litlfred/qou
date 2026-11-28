@@ -1,0 +1,40 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ecalle-81-06",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "28c59a0d75df42013c69b276e7e20c1d47423a57f964d56c5621cb9395bbe992",
+  "file": "ecalle-81-06.pdf"
+ },
+ "provenance": {
+  "title": "Les fonctions r\u00e9surgentes, Tome II: Les fonctions r\u00e9surgentes appliqu\u00e9es \u00e0 l'it\u00e9ration",
+  "authors": "LES FONCTIONS RESURGENTES",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "proposition": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "8",
+   "name": null,
+   "statement": "c.4 (Formule de Campbell-Hausdorff)",
+   "section_file": "sections/sec-004-8c-r\u00e9sultats-classique-s-relatifs-au-groupe-maxi.md",
+   "section_title": "8c : R\u00e9sultats classique s relatifs au groupe maximal ...",
+   "pages": "27-36",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}
