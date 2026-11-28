@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.QSerrePBW
+import QOU.GrobnerShirshov.QSerrePBW
 import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 set_option linter.unusedSectionVars false

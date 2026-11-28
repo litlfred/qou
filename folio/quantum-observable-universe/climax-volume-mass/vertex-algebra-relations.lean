@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.HeckeGS
+import QOU.GrobnerShirshov.HeckeGS
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith

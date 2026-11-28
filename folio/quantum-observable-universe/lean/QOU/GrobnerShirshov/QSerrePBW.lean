@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.QSerreGS
+import QOU.GrobnerShirshov.QSerreGS
 import UGB.GrobnerShirshov.NormalFormBasisProof
 import Mathlib.Data.List.Chain
 import Mathlib.Data.List.Infix

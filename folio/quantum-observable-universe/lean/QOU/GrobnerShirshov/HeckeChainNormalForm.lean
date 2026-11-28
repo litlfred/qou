@@ -1,5 +1,5 @@
 import UGB.GrobnerShirshov.DiamondLemma
-import UGB.GrobnerShirshov.HeckeCompletion
+import QOU.GrobnerShirshov.HeckeCompletion
 import Mathlib.Algebra.MonoidAlgebra.Support
 import Mathlib.Data.List.FinRange
 import Mathlib.Tactic.Module

@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.HeckeCompletion
+import QOU.GrobnerShirshov.HeckeCompletion
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset

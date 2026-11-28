@@ -1,7 +1,14 @@
-import UGB.GrobnerShirshov.QSerreGS
+import QOU.GrobnerShirshov.QSerreGS
 
 /-!
-# UGB.BuchbergerPBW.ugb_pbw_corollary
+# QOU.GrobnerShirshov.UqSu2PBWCorollary (was `UGB.BuchbergerPBW.ugb_pbw_corollary`)
+
+**Moved 2026-11-28** from the `unital-groebner-bases` Lean package into QOU
+(owner ruling "Restore to paper, move extras"). It is a q-Serre / `U_q(su(2))`
+result, so it does **not** formalize Corollary 9 of Leitner–Pawloski
+(arXiv:math/0409565v2), which is PBW for a Lie algebra over a commutative
+ring; that corollary has no formal proof in the restored folio. The
+declaration name `UGB.BuchbergerPBW.ugb_pbw_corollary` is unchanged.
 
 **Real-content formalization** (replaces the former vacuous
 `class … where holds : Prop`). The PBW corollary `U𝔤 ≅ S𝔤` is stated
@@ -11,9 +18,8 @@ on the **concrete `U_q(su(2))` instance**: the PBW monomials
 normal form. The conclusion is a concrete `isNormalForm` /
 `ReducesToNF` claim over real `SU2Gen` types — not a bare `Prop`.
 
-Content block
-[`cor:ugb-pbw`](../../../unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.md):
-*Poincaré–Birkhoff–Witt theorem over a commutative ring*.
+It was the formal sibling of the former content block `cor:ugb-pbw`
+(removed in the restoration; no block now links to this theorem).
 
 ## Manuscript statement
 
@@ -85,7 +91,6 @@ variable {k : Type v} [Field k]
     `NormalForms.pbw_monomials_are_not_all_normal_forms`. What survives is a
     statement about `ReducesToNF` over real `SU2Gen` types, and it no longer
     depends on any refuted claim. -/
--- Ref: [leitner2026] unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.ts
 theorem ugb_pbw_corollary (qs : QSerreRelations k) :
     (∀ f : AlgElement SU2Gen k,
        (∃ nf : AlgElement SU2Gen k,

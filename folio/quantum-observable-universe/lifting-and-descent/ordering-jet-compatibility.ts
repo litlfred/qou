@@ -15,6 +15,6 @@ export default proposition({
   ],
   uses: [
     "def:direct-limit-algebra",
-    "unital-groebner-bases:def:jet-stratified-reduction",
+    "def:jet-stratified-reduction",
   ],
 });

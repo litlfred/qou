@@ -1,6 +1,6 @@
 import QOU.Core.Basic
 import QOU.Core.QuantumObservableUniverse
-import UGB.GrobnerShirshov.HeckeGS
+import QOU.GrobnerShirshov.HeckeGS
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp

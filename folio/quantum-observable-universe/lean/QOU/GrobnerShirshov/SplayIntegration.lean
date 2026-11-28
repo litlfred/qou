@@ -1,5 +1,5 @@
 import UGB.GrobnerShirshov.FilteredSplayPBW
-import UGB.GrobnerShirshov.QSerreStandard
+import QOU.GrobnerShirshov.QSerreStandard
 import Mathlib.Algebra.RingQuot
 import Mathlib.LinearAlgebra.Isomorphisms
 

@@ -3,9 +3,9 @@
   "label": "def:jet-stratified-reduction",
   "kind": "definition",
   "paths": {
-    "ts": "folio/unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.ts",
-    "md": "folio/unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.md",
-    "lean": "folio/unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.lean"
+    "ts": "folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.ts",
+    "md": "folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md",
+    "lean": "folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.lean"
   },
   "source_hashes": {
     "ts": "86ae1a6f4719",

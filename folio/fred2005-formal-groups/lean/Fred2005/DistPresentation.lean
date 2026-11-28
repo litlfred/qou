@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.LiftingDescent.PBWFormalGroup
-import UGB.GrobnerShirshov.SplayIntegration
+import QOU.GrobnerShirshov.SplayIntegration
 
 /-!
 # Proposition 2.4 of arXiv:math/0602138: Gröbner–Shirshov basis and presentation of `Dist(G)`

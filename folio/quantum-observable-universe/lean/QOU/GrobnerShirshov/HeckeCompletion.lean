@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.HeckeGS
+import QOU.GrobnerShirshov.HeckeGS
 
 /-!
 # The Bokut–Shiao completion, and the fact that the counterexample *is* the missing rule

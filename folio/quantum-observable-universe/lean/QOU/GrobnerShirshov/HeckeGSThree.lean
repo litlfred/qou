@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.HeckeCompletion
+import QOU.GrobnerShirshov.HeckeCompletion
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.IntervalCases
 

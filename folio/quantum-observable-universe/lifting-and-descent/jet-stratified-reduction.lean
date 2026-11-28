@@ -5,8 +5,8 @@ import Mathlib.Data.Nat.Basic
 
 Content-block Lean sibling for `def:jet-stratified-reduction`.
 
-The full formalization lives in the `UGB` library module
-`UGB/GrobnerShirshov/JetOrder.lean`, which the content pipeline
+The full formalization lives in the library module
+`QOU/GrobnerShirshov/JetOrder.lean` (module `QOU.GrobnerShirshov.JetOrder`, moved from the `UGB` package 2026-11-28), which the content pipeline
 resolves via the Lake package (candidate-2 resolution under the
 package's Lake root). It declares:
 

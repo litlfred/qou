@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.QSerreCriticalPairs
+import QOU.GrobnerShirshov.QSerreCriticalPairs
 import UGB.GrobnerShirshov.DiamondLemma
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FieldSimp

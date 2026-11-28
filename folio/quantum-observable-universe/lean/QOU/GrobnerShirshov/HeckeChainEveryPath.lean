@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.HeckeChainNormalForm
+import QOU.GrobnerShirshov.HeckeChainNormalForm
 import Mathlib.Tactic.FinCases
 
 /-!
