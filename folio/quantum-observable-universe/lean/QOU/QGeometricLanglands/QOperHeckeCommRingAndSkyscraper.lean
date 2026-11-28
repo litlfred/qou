@@ -49,7 +49,7 @@ strictly preserving `AGENTS.md` §3b-tax (`0` global instances on `q_oper_hecke`
 
 -- Ref: [frenkel2020] Frenkel, Koroteev, Sage & Zeitlin, Adv. Math. 404 (2022) 108464, arXiv:2002.07344
 -- Ref: [koroteev-zeitlin2022] Koroteev & Zeitlin, Sel. Math. 29 (2023) 38, arXiv:2108.04184
--- Ref: [aganagic-frenkel-okounkov2018] Aganagic, Frenkel & Okounkov, Trans. Moscow Math. Soc. 79 (2018) 1-83
+-- Ref: [aganagic2018] Aganagic, Frenkel & Okounkov, Trans. Moscow Math. Soc. 79 (2018) 1-83
 -/
 
 set_option autoImplicit false
