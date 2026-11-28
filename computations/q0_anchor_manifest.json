@@ -732,6 +732,7 @@
     "knot_operator_lp_selection",
     "knot_operator_transition_convention_robustness_probe",
     "koide_lepton_ladder_proton_pin_probe",
+    "koide_topological_protection_whitehead_probe",
     "ksel1_singularity_selection_probe",
     "ksel2_favard_jacobi_probe",
     "ksel2id_friedrichs_selection_probe",

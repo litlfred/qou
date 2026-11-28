@@ -2198,3 +2198,4 @@ import QOU.Transcendental.MassTheory.DilogPartBAECapstone
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.MassTheory.GradedBindingFunctionalPairTerm
 import QOU.MassTheory.UICPerBlockLogPairTerm
+import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
