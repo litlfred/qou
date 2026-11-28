@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T17:52:04.896289+00:00",
-  "commitSha": "aacc634243df697b8284a12e75a5aa59b32d537d",
+  "computedAt": "2026-11-28T17:57:03.747501+00:00",
+  "commitSha": "d98abc29dfb340e3ae8153cd84edb17ce10c9ab0",
   "assertions": [
     {
       "name": "woronowicz_little_q_jacobi_orthogonality_and_kls_norms_85dps",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 51,
   "computation": "qclt-qbessel-little-qjacobi-contraction-probe",
   "scriptFile": "qclt_qbessel_little_qjacobi_contraction_probe.py",
   "scriptHash": "df21065b43ad",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "d98abc29dfb340e3ae8153cd84edb17ce10c9ab0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
