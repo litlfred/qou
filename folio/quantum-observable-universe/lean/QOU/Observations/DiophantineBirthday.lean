@@ -93,10 +93,20 @@ rather than the encoding, so they survive the rewrite unchanged:
   `liouville_trajectory_direction_settled`. So *wholly open* overstates what is
   open here.
 
-What remains open is the surreal content: that the sign-expansion trajectory
-computes the approximation exponent. Nothing connects `gonshor`'s length-`n`
-prefix to the dyadic approximant at denominator `2ⁿ`; `SignSequence.lean`
-explains why that induction is not available from the abstract axioms.
+* **The rational prefix-to-Liouville bridge and the `ℝ`-free dyadic birthday
+  lower bound are now built (`GonshorConvergence`, `DiophantineBirthdayTrajectory`,
+  `GenuineDyadicBirthday`, `BirthdayAxiomAudit`).** `GonshorConvergence.lean`
+  proves that `expandState α n` produces dyadic approximants `m / 2^n` whose sign
+  runs control the Diophantine exponent (`approx_exponent_of_run`), and
+  `DiophantineBirthdayTrajectory.liouvilleWith_of_frequent_runs` lifts frequent
+  runs to Mathlib's `LiouvilleWith`. On the surreal side,
+  `QOU.Observations.GenuineDyadicBirthday` supplies the `ℝ`-free `[CommRing R]`
+  lower-bound mixin `DyadicBirthdayLowerBound` (`Odd m → y * 2^k = m → k ≤ birthday y`),
+  refuting `flatBirthday` on both `ℕ` and dyadics so binary denominator complexity
+  is genuinely visible inside surreal birthdays. What remains open in
+  `conj:diophantine-birthday` (`cj1b7`) is Thue–Siegel–Roth (`RothExponent` in
+  `DiophantineBirthdayTrajectory.lean`) together with constructing the global
+  minimising rational-approximation `trajectory` parameter below.
 -/
 
 namespace QOU.AppendixSurreals

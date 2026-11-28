@@ -1595,11 +1595,13 @@ import BraidKnotOctonion.GeneratedCertifiedHigh
 -- also orphaned, so registering it here is a fix to pre-existing state rather than
 -- to this arc's additions.
 import QOU.Observations.BirthdayFaithful
+import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.DyadicBirthdayHyperreal
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
 import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.GonshorConvergence
+import QOU.Transcendental.BirthdayAxiomAudit
 -- qou-oc4v (§7c split, PR #5113): the depth-stratified FR module was split into
 -- an algebraic half ({R : Type*} [Field R]) and an archimedean sibling holding
 -- the empirical decimal variance records. Registering the sibling puts BOTH
@@ -2168,5 +2170,7 @@ import QOU.StandardModel.OqSU2HaarYukawaAndPodlesHiggs
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
+import QOU.Observations.LeptonTwoColourHabiroRatio
+import QOU.StandardModel.KoideFiniteQSectorDriftExclusion
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
 import QOU.Confinement.WedderburnCatalanBridge

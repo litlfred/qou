@@ -36,13 +36,17 @@ namespace QOU.AppendixSurreals
 
 universe u
 
-variable {K : Type u} [SurrealField K]
+variable {K : Type u} [BirthdayField K]
 variable {H : Type u} [AddCommGroup H] [Module K H]
 
 /-- A **birthday grading** on a `K`-linear hom-space `H` is an
-    ordinal-indexed filtration of `H` by `K`-submodules. -/
+    ordinal-indexed filtration of `H` by `K`-submodules.
+
+    Relaxed from `[SurrealField K]` to `[BirthdayField K]` (`bday` audit): the structure
+    consumes no Conway lower-bound axioms, and under `flatBirthday` its canonical scalar
+    filtration collapses to `⊤` at day `1` (`BirthdayAxiomAudit.flatScalarGrading_collapses_at_one`). -/
 -- Ref: [conway1976] §0, [gonshor1986] §2
-structure BirthdayGrading (K : Type u) [SurrealField K]
+structure BirthdayGrading (K : Type u) [BirthdayField K]
     (H : Type u) [AddCommGroup H] [Module K H] where
   /-- The birthday-`≤ α` submodule. -/
   filter : Ordinal → Submodule K H

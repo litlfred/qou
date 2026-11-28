@@ -306,3 +306,10 @@ required-features = ["mpfr"]
 name = "tl-cable-mpfr"
 path = "src/bin/tl_cable_mpfr.rs"
 required-features = ["mpfr"]
+
+# Full-MPFR (340-bit rug::Float, zero f64) Hoefsmit S^{[A,A,A]} + Lanczos +
+# Jacobi variational pencil evaluator for gap1b_4he_tetrahedral_k4_flux_ring_probe.py.
+[[bin]]
+name = "gap1b-hoefsmit-mpfr"
+path = "src/bin/gap1b_hoefsmit_mpfr.rs"
+required-features = ["mpfr"]
