@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T20:58:35.038547+00:00",
-  "commitSha": "303ccca7fbf2c43323c1db5fc0a278737221fc13",
+  "computedAt": "2026-11-28T21:02:37.659823+00:00",
+  "commitSha": "2604c75c6de72d6b67438e4f26ef5a37c01a0bb4",
   "assertions": [
     {
       "name": "abel_kato_commring_identity_and_window_saturation_85dps",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "adiabatic-boundary-observational-uncertainty-probe",
   "scriptFile": "adiabatic_boundary_observational_uncertainty_probe.py",
-  "scriptHash": "9255abd76f36",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d8cebdcc0f96",
+  "scriptCommitSha": "2604c75c6de72d6b67438e4f26ef5a37c01a0bb4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
