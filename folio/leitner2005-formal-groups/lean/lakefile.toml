@@ -8,6 +8,8 @@ profiler = true
 [[lean_lib]]
 name = "Leitner2005"
 srcDir = "."
+# The umbrella and every module under Leitner2005/ (RingTheory/, Algebra/, Thesis/).
+globs = ["Leitner2005.*"]
 
 [[require]]
 name = "mathlib"

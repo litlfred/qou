@@ -1,3 +1,6 @@
+-- TODO upstream: Mathlib.RingTheory.GroebnerShirshov.LiePBW
+-- Imports `UGB.GrobnerShirshov.LiePBW` (the ugb package's splay route); unavoidable until
+-- the Gröbner–Shirshov machinery itself is upstreamed.
 import UGB.GrobnerShirshov.LiePBW
 
 /-!
@@ -20,7 +23,7 @@ Scope, recorded in the blocks' notes:
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Prop. 3.2.1, Cor. 3.2.2.
 -/
 
-namespace Leitner2005.Thesis
+namespace GroebnerShirshov
 
 open UGB.GrobnerShirshov UGB.GrobnerShirshov.Splay
 
@@ -32,7 +35,7 @@ variable {G : Type u} [DecidableEq G] [Fintype G] {k : Type v} [CommRing k] [Non
 (structure constants `L`, which satisfy the Jacobi identity), and the graded lexicographic order
 by the rank `rk`, the set `{x_α x_β − x_β x_α − [x_α, x_β] | α > β}` is a Gröbner–Shirshov basis
 of the ideal it generates. -/
-theorem prop_3_2_1_of_jacobi (L : LieConstants G k) (rk : G → ℕ) (hrk : Function.Injective rk)
+theorem lie_isGrobnerShirshovBasis (L : LieConstants G k) (rk : G → ℕ) (hrk : Function.Injective rk)
     (hne : ∃ x y : G, rk y < rk x) :
     IsGrobnerShirshovBasis G k (rankDegLex rk hrk)
       (L.splay rk hne (rankDegLex_deg rk hrk) (rankDegLex_gen rk hrk)).sys :=
@@ -57,7 +60,7 @@ theorem lie_normalForm_iff_sorted (L : LieConstants G k) (rk : G → ℕ)
 commutative ring with a finite basis `B` ordered by the rank `rk`, the classes of the words
 `w₁ ⋯ wₙ` with no adjacent descent (`wᵢ ≤ wᵢ₊₁`) form a `k`-basis of
 `U𝔤 = k⟨G⟩ / (x y − y x − [x, y])`. -/
-theorem cor_3_2_2_pbw [DecidableEq k] {𝔤 : Type w} [LieRing 𝔤] [LieAlgebra k 𝔤]
+theorem lie_normalFormBasis_sorted [DecidableEq k] {𝔤 : Type w} [LieRing 𝔤] [LieAlgebra k 𝔤]
     (B : Module.Basis G k 𝔤) (rk : G → ℕ) (hrk : Function.Injective rk)
     (hne : ∃ x y : G, rk y < rk x) :
     NormalFormBasis (rankDegLex rk hrk)
@@ -65,4 +68,4 @@ theorem cor_3_2_2_pbw [DecidableEq k] {𝔤 : Type w} [LieRing 𝔤] [LieAlgebra
         (rankDegLex_gen rk hrk)).sys :=
   lie_pbw B rk hrk hne
 
-end Leitner2005.Thesis
+end GroebnerShirshov

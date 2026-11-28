@@ -1,3 +1,4 @@
+-- TODO upstream: Mathlib.RingTheory.FormalGroup.DualNumberLaws
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Tactic.LinearCombination
 
@@ -24,7 +25,7 @@ Chapter 6 construction yields these laws is not formalised here.
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Ch. 7.
 -/
 
-namespace Leitner2005.Thesis.Concluding
+namespace FormalGroup.DualNumber
 
 variable {A : Type*} [CommRing A] (p : ℕ) [Fact p.Prime] [CharP A p] (ε : A)
 
@@ -85,4 +86,4 @@ theorem H_iso_additive (hε : ε ^ 2 = 0) (h : A) (h2 : 2 * h = 1) (x y : A) :
   rw [e]
   linear_combination (-(x ^ p * y ^ p * ε)) * h2
 
-end Leitner2005.Thesis.Concluding
+end FormalGroup.DualNumber

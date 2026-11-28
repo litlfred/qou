@@ -1,7 +1,7 @@
 import QOU.LiftingDescent.FormalGroupLaw
 import QOU.LiftingDescent.PBWFormalGroup
 import MathlibExt.SplayPoisson
-import Leitner2005.DistPresentation
+import Leitner2005.Thesis.DistPresentation
 
 /-!
 # Non-commutative formal groups in positive characteristic
@@ -20,7 +20,7 @@ serves is matched by content; the two texts number differently.
 |---|---|---|---|
 | `def:formal-group`, `def:formal-group-law` | Def. 4.1.1, 4.1.2 | §2 | `NoncommutativeFormalGroup`, `CommutativeFormalGroup` |
 | `def:spl1` | Def. 6.1.5 | Def. 1.1.3 | `SkewedPoissonStructure` |
-| `rem:strong-multiplicativity-descends` | Def. 3.2.4.4, Rmk. 6.2.7 | Def. 1.11 | `Leitner2005.StrongMult.IsStronglyMultiplicative` |
+| `rem:strong-multiplicativity-descends` | Def. 3.2.4.4, Rmk. 6.2.7 | Def. 1.11 | `FormalGroup.StrongMult.IsStronglyMultiplicative` |
 | `cor:pbw` (no Lean ref) | Cor. 3.2.2 | Thm. 1.9 | `splay_pbw_basis` |
 | `prop:dist-presentation` | Prop. 5.2.2 | Prop. 2.4 | `dist_groebner_shirshov_presentation` |
 | `prop:integration` | Prop. 6.2.13 | Thm. 3.7 | `IntegrationQuotient`, `integration_commutator`, `skew_poisson_integrates` |

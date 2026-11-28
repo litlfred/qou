@@ -1,3 +1,4 @@
+-- TODO upstream: Mathlib.RingTheory.FormalGroup.StrongMultiplicativity
 import Mathlib.LinearAlgebra.TensorProduct.Associator
 import Mathlib.Algebra.Algebra.Bilinear
 
@@ -25,7 +26,7 @@ ties it to the multiplication of `A`. `(1 ⊗ τ ⊗ 1)` is
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Def. 1.11, Remark 1.12.
 -/
 
-namespace Leitner2005.StrongMult
+namespace FormalGroup.StrongMult
 
 open TensorProduct
 
@@ -112,4 +113,4 @@ theorem prim_of_isStronglyMultiplicative (Δ : A →ₗ[R] A ⊗[R] A)
 
 end
 
-end Leitner2005.StrongMult
+end FormalGroup.StrongMult
