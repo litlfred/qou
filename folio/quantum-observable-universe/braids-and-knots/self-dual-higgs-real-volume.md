@@ -1,4 +1,4 @@
-The figure-eight knot $4_1$ (the Higgs mass-scale motif) is strongly amphichiral, as tabulated by Dale Rolfsen \cite{rolfsen} and analysed in complex Chern--Simons theory by Edward Witten \cite[§5.3]{witten2011}. Under the bar-involution $\sigma\colon q \mapsto q^{-1}$, its colored Jones polynomial is fixed:
+The figure-eight knot $4_1$ (the Higgs mass-scale motif) is strongly amphichiral, as tabulated by Dale Rolfsen \cite{rolfsen} and analysed in complex Chern--Simons theory by Edward Witten \cite[§5.3]{witten2011}. Under the :refterm[bar-involution]{#bar-involution} $\sigma\colon q \mapsto q^{-1}$, its colored Jones polynomial is fixed:
 $$
   J_N(4_1; q) = J_N(4_1; q^{-1}) \qquad (\forall N).
 $$

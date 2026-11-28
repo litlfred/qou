@@ -1,4 +1,4 @@
-The nuclear stability problem is a Diophantine problem on an algebraic curve. Stable hadrons are precisely the integer solutions to an equation derived from the Skein binding Lagrangian.
+The nuclear stability problem is a Diophantine problem on an algebraic curve. Stable hadrons are precisely the integer solutions to an equation derived from the :refterm[Skein binding Lagrangian]{#skein-binding-lagrangian}.
 
 **The stability cubic.**
 
@@ -14,7 +14,7 @@ This plane curve $\mathcal{S} \subset \mathbb{A}^2$ parametrizes the locus of be
 
 **Comparison with the color fibration.**
 
-The color elliptic curve of Bring's surface is the cubic:
+The color elliptic curve of :refterm[Bring's surface]{#brings-surface} is the cubic:
 
 $$
   X^3 + (z + 1)X^2 + (z^2 + z + 1)X
@@ -25,7 +25,7 @@ in the color variable $X$ at spacetime ratio $z$. The stability cubic and the co
 
 **The $n/p$ ratio.**
 
-For each proton number $p$, the stable neutron number $n^*(p)$ satisfies:
+For each :refterm[proton]{#categorical-proton} number $p$, the stable :refterm[neutron]{#categorical-neutron} number $n^*(p)$ satisfies:
 
 $$
   \frac{n^*(p)}{p}
@@ -39,10 +39,10 @@ where $A^*(p)$ solves $p = A/(2 + cA^{2/3})$. The ratio $n/p$ is a slowly growin
 
 **Stable hadrons as integer points on an algebraic curve.**
 
-Every stable nucleus corresponds to a lattice point $(p, A) \in \mathbb{Z}^2$ on the stability cubic $\mathcal{S}$. The nuclear chart is not a phenomenological fit; it is the set of integer solutions to an algebraic equation determined by the single parameter $q$.
+Every :refterm[stable nucleus]{#stable-nucleus} corresponds to a lattice point $(p, A) \in \mathbb{Z}^2$ on the stability cubic $\mathcal{S}$. The nuclear chart is not a phenomenological fit; it is the set of integer solutions to an algebraic equation determined by the single parameter $q$.
 
 When the pairing correction lifts $\mathcal{S}$ from genus $0$ to genus $1$, the stability pairs become rational points of an elliptic curve $\mathcal{E}_p$ over $\mathbb{Q}(q)$. Mordell's theorem constrains them to a finite set. This finite constraint potentially explains why only finitely many stability pairs exist.
 
-**Connection to the aether parameter.**
+**Connection to the :refterm[aether parameter]{#aether-parameter}.**
 
 The curvature parameter $c = \lambda_C / (2a_{\mathrm{asym}})$, with $\lambda_C = (q - q^{-1})[6]_q\,\mathfrak{m}_{\mathfrak{e}}$, is controlled entirely by $q$. At $q = 1$, the stability cubic degenerates to $t^3 = 2p$, a rational parametrization where all nuclei are symmetric ($n = p$). As $q$ increases from $1$, the $ct^2$ term bends the curve. The integer solutions disperse. The structure of the nuclear chart—neutron excess, stability pairs, and even-odd staggering—emerges from a single deformation parameter.

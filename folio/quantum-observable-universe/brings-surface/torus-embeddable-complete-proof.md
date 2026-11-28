@@ -18,4 +18,4 @@ $1 < m < n$ satisfying this bound:
 This exhausts all cases. The six nontrivial torus knots listed above,
 together with the unknot, form the complete set of torus knots
 embeddable in $\Sigma_4$. No torus knot outside $\mathcal{G}$ admits
-a localized knot structure in the Descartes universe. $\square$
+a :refterm[localized knot]{#localized-knot} structure in the Descartes universe. $\square$

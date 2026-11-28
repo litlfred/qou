@@ -1,4 +1,4 @@
-The mass $\mathfrak{m}(\varrho)$ of a vortex in any quantum observable universe ([mass identity](#def:mass-identity)) decomposes as a sum of a descended holonomy contribution and finitely many transient contributions localised at the exceptional divisors of the brane boundary ([brane boundary](#def:brane-boundary)):
+The mass $\mathfrak{m}(\varrho)$ of a vortex in any :refterm[quantum observable universe]{#quantum-observable-universe} ([mass identity](#def:mass-identity)) decomposes as a sum of a descended holonomy contribution and finitely many transient contributions localised at the exceptional divisors of the brane boundary ([brane boundary](#def:brane-boundary)):
 
 $$
   \mathfrak{m}(\varrho)

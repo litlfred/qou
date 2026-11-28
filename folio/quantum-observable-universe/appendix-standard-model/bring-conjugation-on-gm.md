@@ -1,4 +1,4 @@
-**Proposition.** *Let $c$ be complex conjugation, the orientation reversal of Bring's surface. On $\mathbb{G}_m(\mathbb{C}) = \mathbb{C}^\times$:*
+**Proposition.** *Let $c$ be complex conjugation, the orientation reversal of :refterm[Bring's surface]{#brings-surface}. On $\mathbb{G}_m(\mathbb{C}) = \mathbb{C}^\times$:*
 
 1. *if $|q| = 1$, then $c(q) = q^{-1}$;*
 2. *if $q$ is real and $q > 1$, then $c(q) = q \ne q^{-1}$.*

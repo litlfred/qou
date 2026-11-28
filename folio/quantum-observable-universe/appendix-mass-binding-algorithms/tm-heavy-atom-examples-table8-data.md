@@ -10,7 +10,7 @@ shell-correction contribution: the fractional discrepancy between the
 leading-order transfer-matrix Q-value prediction and the observed
 (AME 2020) Q-value.
 
-| Nucleus | $A$ | Transition type | Magic feature | Residual |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | Transition type | Magic feature | Residual |
 |---------|:---:|----------------|---------------|:--------:|
 | ${}^{3}\mathrm{H}$ | $3$ | Mirror (superallowed) | No sub-links | **1%** |
 | ${}^{14}\mathrm{C}$ | $14$ | Shell-blocked | Breaks $n = 8$ | **17%** |

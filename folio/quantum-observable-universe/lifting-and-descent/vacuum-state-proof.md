@@ -22,7 +22,7 @@ $\varphi \colon \mathcal{A}_\infty \to R$.
 
 *Uniqueness.*
 The vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$
-of the quantum observable universe axioms implies, via Schur's lemma,
+of the :refterm[quantum observable universe]{#quantum-observable-universe} axioms implies, via Schur's lemma,
 that $\mathrm{End}_{G_q}(\mathbf{1}) \cong R$.  A $G_q$-invariant
 functional $\psi \colon \mathcal{A}_\infty \to R$ must factor through
 the $G_q$-fixed subalgebra $\mathcal{A}_\infty^{G_q}$, and the vanishing

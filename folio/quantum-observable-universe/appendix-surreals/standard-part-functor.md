@@ -1,6 +1,6 @@
 **Archimedean specialisation.** The standard-part map realizes the quotient
 $\mathbf{No}_{\mathrm{fin}} / \mathbf{No}_{\mathrm{inf}} \cong \mathbb{R}$
-and underlies the classical limit at $q = 1 + \varepsilon$; its
+and underlies the :refterm[classical limit]{#classical-limit-functor} at $q = 1 + \varepsilon$; its
 construction begins with the finite and infinitesimal surreals.
 
 An element $x \in \mathbf{No}$ is **finite** if there exists

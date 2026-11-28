@@ -1,4 +1,4 @@
-A general form collapses every crossing type into a single two-parameter family. The three nuclear crossings and the connected-sum case become special points of one matrix. Every transfer matrix has the same $2 \times 2$ structure, parameterized by two crossing coefficients $(c, d)$:
+A general form collapses every crossing type into a single two-parameter family. The three nuclear crossings and the connected-sum case become special points of one matrix. Every :refterm[transfer matrix]{#transfer-matrix-operator} has the same $2 \times 2$ structure, parameterized by two :refterm[crossing coefficients]{#chebyshev-torus-coefficients} $(c, d)$:
 
 $$
   T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix}

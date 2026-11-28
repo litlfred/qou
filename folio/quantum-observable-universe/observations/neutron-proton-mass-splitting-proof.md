@@ -1,5 +1,5 @@
-The proton possesses quark content $\mathfrak{u}\mathfrak{u}\mathfrak{d}$;
-the neutron possesses $\mathfrak{u}\mathfrak{d}\mathfrak{d}$. At the quark
+The :refterm[proton]{#categorical-proton} possesses quark content $\mathfrak{u}\mathfrak{u}\mathfrak{d}$;
+the :refterm[neutron]{#categorical-neutron} possesses $\mathfrak{u}\mathfrak{d}\mathfrak{d}$. At the quark
 level, the crossing types evaluate as:
 
 - $\mathfrak{u}\mathfrak{u}$: same-type $\to \sigma$ (eigenvalue $q$).

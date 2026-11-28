@@ -1,6 +1,6 @@
 **Existing data sets.**
 
-- CODATA recommended values of fundamental constants (electron, muon, tau masses; fine-structure constant).
+- CODATA recommended values of fundamental constants (:refterm[electron]{#electron-knot}, muon, tau masses; fine-structure constant).
 - Particle Data Group (PDG) Review of Particle Physics.
 - Precision atomic spectroscopy measurements (hydrogen, muonium, positronium).
 
@@ -11,5 +11,5 @@
 
 **Potential new experiments.**
 
-- High-precision comparisons of the electron--muon and muon--tau mass ratios against values computed from the mass identity with specific $q$ and $\chi(\mathcal{S})$.
+- High-precision comparisons of the electron--muon and muon--tau mass ratios against values computed from the :refterm[mass identity]{#mass-identity} with specific $q$ and $\chi(\mathcal{S})$.
 - Lattice calculations of QOU vortex masses to compare with QCD lattice results.

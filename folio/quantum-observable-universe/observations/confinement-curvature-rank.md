@@ -1,9 +1,9 @@
-**Remark (curvature-rank as confinement layer).**
+**Remark (:refterm[curvature-rank]{#curvature-rank} as confinement layer).**
 By [confinement-categorical](#prop:confinement-categorical), the collapse of the GB-filtration spectral sequence provides the categorical content of color confinement. Translating this algebraic statement into QCD vocabulary yields the following dictionary.
 
 **Confinement layers.**
 The GB filtration $J^0 \supset J^1 \supset \cdots$ stratifies $A = H_n(R, q)$ by curvature-rank $k = \mathrm{depth}(\lambda) - 1$. Each stratum $J^k / J^{k+1}$ acts as a confinement layer:
-- $k = 0$ (centre): elements are gauge-invariant. This forms the observable hadron content.
+- $k = 0$ (centre): elements are gauge-invariant. This forms the observable :refterm[hadron]{#hadron} content.
 - $k \geq 1$: extracting an element requires energy proportional to the curvature 2-cocycle $F$ (the combined Hecke and Yang-Baxter obstruction). This is categorically the **string tension**.
 
 **String tension = curvature 2-cocycle.**

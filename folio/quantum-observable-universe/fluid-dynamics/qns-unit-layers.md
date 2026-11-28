@@ -1,4 +1,4 @@
-The classical limit $q \to 1^+$ of the internal $q$-Navier–Stokes dynamics may be taken in two unit systems, which differ by the canonical aether scale $c_q = 1/(q-1)$. Every statement about the classical limit of a $q$-fluid quantity carries exactly one of the two layer tags below.
+The :refterm[classical limit]{#classical-limit-functor} $q \to 1^+$ of the internal $q$-Navier–Stokes dynamics may be taken in two unit systems, which differ by the canonical :refterm[aether]{#aether} scale $c_q = 1/(q-1)$. Every statement about the classical limit of a $q$-fluid quantity carries exactly one of the two layer tags below.
 
 **Algebraic layer.** Coordinates $(x, t)$ as carried by the aether: wavenumbers are the $q$-integers $[n]_q$, and the viscosity is the derived ladder quantity
 

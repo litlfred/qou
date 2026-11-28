@@ -1,7 +1,7 @@
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable
 universe and let
 $\mathcal{V}$ be a $G_q$-equivariant object in $\mathbf{C}$ over the
-brane curve $X$.  A **:defterm[$q$-flat connection]{#q-flat-connection}** on $\mathcal{V}$ is a
+:refterm[brane]{#brane} curve $X$.  A **:defterm[$q$-flat connection]{#q-flat-connection}** on $\mathcal{V}$ is a
 $q$-connection
 $\nabla_q \colon \mathcal{V} \to \Omega^1_q \otimes \mathcal{V}$
 ([categorical $q$-connection](#def:categorical-q-connection))

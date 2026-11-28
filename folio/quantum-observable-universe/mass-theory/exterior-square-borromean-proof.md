@@ -52,7 +52,7 @@ underlying combinatorial count.*
 
 **Origin of $V_{\mathrm{nat}}^{10}$.**
 
-The atomic braid for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
+The :refterm[atomic braid]{#atomic-braid} for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
 strands; for a 3-nucleon system on $9$.  The "10" comes from the
 **combined leptonic + baryonic strand structure**: 9 quark strands
 (3 nucleons $\times$ 3 quarks) + 1 lepton strand $\to$ 10 total.

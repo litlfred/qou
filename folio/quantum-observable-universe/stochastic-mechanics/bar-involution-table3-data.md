@@ -1,7 +1,7 @@
 | Symbol | Reads | Where it appears |
 |---|---|---|
 | $h = q - q^{-1} = h_{1/2}/z$ | Hecke skein parameter | every Hecke skein relation |
-| $h_{1/2} = q^{1/2} - q^{-1/2}$ | half-step Hecke skein | quantum group $\mathrm{SU}_q(2)$ |
+| $h_{1/2} = q^{1/2} - q^{-1/2}$ | half-step Hecke skein | :refterm[quantum group]{#quantum-su2} $\mathrm{SU}_q(2)$ |
 | $\sigma - \sigma^{-1}$ | anti-symmetric crossing pair | skein difference |
 | $q^n - q^{-n}$ | anti-symmetric q-monomial | $[n]_q$'s anti-sym numerator |
 | $\Phi_q(z)$ alone (compact q-Pochhammer) | compact q-dilog | $-737$ MeV mirror-nucleus pathology if used alone |
@@ -14,7 +14,7 @@
 | Reeb 1-form $\alpha$ | contact 1-form | (orientation 1-form) |
 | Curvature 2-form $d\alpha$ | contact curvature | Reeb-bundle |
 | Chern–Simons 3-form $\mathrm{CS}(A)$ (mod $\mathbb{Z}$) | CS Lagrangian | topological mass |
-| Instanton number $n = \tfrac{1}{8\pi^2}\int \mathrm{tr}(F\wedge F)$ | second Pontryagin | topological charge |
+| :refterm[Instanton]{#categorical-instanton} number $n = \tfrac{1}{8\pi^2}\int \mathrm{tr}(F\wedge F)$ | second Pontryagin | topological charge |
 | Hopf invariant | $S^3 \to S^2$ winding | bundle classification |
 | Helicity (right- vs left-handed) | chirality direction | parity-violating amplitudes |
 | Chirality residue | residue at chirality pole | [chirality-residue mass term](#prop:chirality-residue-mass-term) |

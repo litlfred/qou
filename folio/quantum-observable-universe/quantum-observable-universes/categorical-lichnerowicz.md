@@ -1,4 +1,4 @@
-Let $\nabla$ be a categorical connection on an adjoint bundle over the contact affine chart with Reeb derivation $\xi$ and $q$-Hodge star $\star_q$. Let $\mathfrak{D}_\nabla = q^{-1}\nabla + \hbar_q \, \iota_\xi \nabla$ be the categorical Dirac operator, and $\Delta_\nabla^q$ the categorical $q$-Laplacian. On the categorical-instanton saddle $\star_q F_\nabla = F_\nabla$:
+Let $\nabla$ be a :refterm[categorical connection]{#categorical-connection} on an adjoint bundle over the :refterm[contact affine chart]{#contact-affine-chart} with Reeb derivation $\xi$ and $q$-Hodge star $\star_q$. Let $\mathfrak{D}_\nabla = q^{-1}\nabla + \hbar_q \, \iota_\xi \nabla$ be the :refterm[categorical Dirac operator]{#categorical-dirac-operator}, and $\Delta_\nabla^q$ the categorical $q$-Laplacian. On the categorical-instanton saddle $\star_q F_\nabla = F_\nabla$:
 
 $$
   \Delta_\nabla^q  =  \mathfrak{D}_\nabla^2  +  \tfrac{1}{4}\,\mathrm{Sc}_q,

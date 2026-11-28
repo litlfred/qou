@@ -4,6 +4,6 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:volume-index-ii",
   title: "Volume II: Braids, Hecke Algebras and the Mass Endomorphism",
-  tags: ["notation", "index", "generated", "meqow-volume"],
+  tags: ["notation", "index", "generated", "meqou-volume"],
   meta: { indexType: "volume", volume: "II" },
 });

@@ -1,4 +1,4 @@
-*Fix a bare nuclear confined particle $P_{\mathrm{bare}}$ at level $\ell = 2$ with atomic number $Z_{\max}$. Consider the dressing chain in the confinement category:*
+*Fix a bare nuclear :refterm[confined particle]{#confined-particle} $P_{\mathrm{bare}}$ at level $\ell = 2$ with atomic number $Z_{\max}$. Consider the dressing chain in the :refterm[confinement category]{#confinement-category}:*
 $$
   P_{\mathrm{bare}}
   \;\xrightarrow{\mathrm{dress}_{S_1}}\;
@@ -8,7 +8,7 @@ $$
   \;\xrightarrow{\mathrm{dress}_{S_{Z_{\max}}}}\;
   P^{(Z_{\max})},
 $$
-*where $P^{(Z)}$ is the dressed particle with $Z$ attached electrons. Let $\sigma_F(P^{(Z)}, q)$ denote the **Frobenius stability index**, the optimal dual objective value of the confinement SDP at $P^{(Z)}$:*
+*where $P^{(Z)}$ is the :refterm[dressed particle]{#dressed-particle} with $Z$ attached electrons. Let $\sigma_F(P^{(Z)}, q)$ denote the **Frobenius stability index**, the optimal dual objective value of the confinement SDP at $P^{(Z)}$:*
 $$
   \sigma_F(P, q)
   \;:=\;

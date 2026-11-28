@@ -1,4 +1,4 @@
-*A covalent bond functions categorically as an inverse trefoil $T^{-1}$ inserted between two atomic braids $\mathcal{A}$ and $\mathcal{B}$. The molecular binding energy scales via the per-channel volume shifts:*
+*A :refterm[covalent bond]{#covalent-bond-types} functions categorically as an inverse trefoil $T^{-1}$ inserted between two atomic braids $\mathcal{A}$ and $\mathcal{B}$. The molecular binding energy scales via the per-channel volume shifts:*
 
 $$
   E_{\mathrm{bond}}

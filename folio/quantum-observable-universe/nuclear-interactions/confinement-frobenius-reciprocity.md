@@ -27,7 +27,7 @@ $$
   \langle O,\, T^\vee\rangle,
 $$
 
-*where $T^\vee = \sum_{i,j \in A^*} u_i^* (G^{-1})_{ij}\,b_j$ is the **Frobenius dual** of $T$ on the active subspace.*
+*where $T^\vee = \sum_{i,j \in A^*} u_i^* (G^{-1})_{ij}\,b_j$ is the **:refterm[Frobenius dual]{#frobenius-dual-h3}** of $T$ on the active subspace.*
 
 ## Sketch of Proof
 

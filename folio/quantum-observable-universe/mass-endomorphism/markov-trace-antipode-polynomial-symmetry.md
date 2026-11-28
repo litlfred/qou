@@ -1,4 +1,4 @@
-*Let $\mathcal{B}_p$ denote the proton braid in $B_3$ used in [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](#prop:atomic-mass-gb-nf). Let*
+*Let $\mathcal{B}_p$ denote the :refterm[proton]{#categorical-proton} braid in $B_3$ used in [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](#prop:atomic-mass-gb-nf). Let*
 
 $$
   p(q) \;=\; q^{20} + q^{18} + 2 q^{12} - 2 q^{8} - q^{2} - 1

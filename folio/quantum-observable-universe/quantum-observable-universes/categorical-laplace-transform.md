@@ -1,4 +1,4 @@
-The **:defterm[categorical Laplace transform]{#categorical-laplace}** is the monoidal functor
+The **:defterm[categorical Laplace transform]{#categorical-laplace}** is the :refterm[monoidal functor]{#monoidal-functor}
 
 $$
   \mathcal{L}\colon \bigl(\mathrm{End}_{\mathbf{C}}(A), \ast_q\bigr) \;\longrightarrow\; \bigl(\mathrm{End}_{\mathbf{C}}(A), \cdot\bigr)

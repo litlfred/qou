@@ -5,4 +5,4 @@ This construction satisfies three properties:
 
 The piece $K_S$ acts as the geometric carrier of the per-$S$ summand $\Phi_q\bigl(\bigl\lvert\prod_{i \in S} \hat{V}_i^{\mathrm{full}}\bigr\rvert\bigr)$. The empty piece is the descended level-zero carrier. All others are transient carriers. The $\Phi_q$-piece serves as the discrete unit on which archimedean realization evaluates the tower.
 
-The quantum dilogarithm $\Phi_q$ is a $q$-deformation of the Bloch-Wigner dilogarithm. The per-piece summand $\Phi_q(\lvert V_S\rvert)$ represents a class in the quantum Bloch group. The family $\{K_S\}_S$ provides the geometric stratification along which the regulator decomposes, solidifying the bridge to hyperbolic volume as a strict regulator statement.
+The quantum dilogarithm $\Phi_q$ is a $q$-deformation of the Bloch-Wigner dilogarithm. The per-piece summand $\Phi_q(\lvert V_S\rvert)$ represents a class in the :refterm[quantum Bloch group]{#quantum-bloch-group}. The family $\{K_S\}_S$ provides the geometric stratification along which the regulator decomposes, solidifying the bridge to hyperbolic volume as a strict regulator statement.

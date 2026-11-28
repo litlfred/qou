@@ -12,7 +12,7 @@ Observability does not translate into everywhere non-degeneracy of a Levi form $
 **Fluid-dynamical translation.**
 Evaluated on the [brane fluid](#sec:brane-fluid):
 
-1. **No stagnant directions.** Every spatial direction in the brane actively drives fluid dynamics. The gauge structure strictly forbids directions supporting an identically zero velocity field.
+1. **No stagnant directions.** Every spatial direction in the :refterm[brane]{#brane} actively drives fluid dynamics. The gauge structure strictly forbids directions supporting an identically zero velocity field.
 2. **No hidden laminar sectors.** If $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) \neq 0$, a gauge symmetry would render a designated direction dynamically trivial, yielding a guaranteed laminar sector. Observability precludes this: every direction forces dynamic engagement.
 3. **Vortex stretching is isotropic.** The [weight-space decomposition](#def:weight-decomposition) of the adjoint bundle lacks a trivial component. Consequently, the stretching term $(\omega \cdot \nabla)v$ applies pressure in all directions. Vorticity cannot vent into a "neutral" axis.
 

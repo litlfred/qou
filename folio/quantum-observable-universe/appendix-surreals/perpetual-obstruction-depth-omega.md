@@ -1,5 +1,5 @@
 The [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction)
-asserts that the aether's motivic Galois character is non-trivial at
+asserts that the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} is non-trivial at
 every finite place $p \nmid \chi(A)$, so the obstruction $\kappa_n$ is
 non-trivial at every Kummer level $n \nmid \chi(A)$, an infinite
 (cofinite-density) set of levels; it vanishes at the finitely many $n \mid \chi(A)$. Under the surreal lift, this infinite

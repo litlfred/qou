@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe over a commutative ring $R$ with [categorical Dirac operator](#def:categorical-dirac-operator) $\mathcal{D}_\nabla = q^{-1}\nabla + \hbar_q\,\iota_\xi\nabla$ ($\hbar_q = 1 - q^{-1}$, [quantum Planck constant](#def:quantum-planck-constant)) and [categorical Lagrangian](#def:categorical-lagrangian) $\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A)$. Grouping terms by degree $(2, 1, 0)$ in the Reeb contraction $\iota_\xi\nabla$ decomposes $\mathcal{L}_q = \mathcal{L}_2 + \mathcal{L}_1 + \mathcal{L}_0$, where
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} over a commutative ring $R$ with [categorical Dirac operator](#def:categorical-dirac-operator) $\mathcal{D}_\nabla = q^{-1}\nabla + \hbar_q\,\iota_\xi\nabla$ ($\hbar_q = 1 - q^{-1}$, [quantum Planck constant](#def:quantum-planck-constant)) and [categorical Lagrangian](#def:categorical-lagrangian) $\mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A)$. Grouping terms by degree $(2, 1, 0)$ in the Reeb contraction $\iota_\xi\nabla$ decomposes $\mathcal{L}_q = \mathcal{L}_2 + \mathcal{L}_1 + \mathcal{L}_0$, where
 
 $$
 \begin{aligned}
@@ -35,6 +35,6 @@ Energy in a quantum observable universe is defined as the Legendre transform of 
 
 | Unit chart | Clock / length normalisation | Energy observable | Exact conversion identity |
 |---|---|---|---|
-| Aether action / mass chart | Full Reeb circuit $\ell_P = \hbar_q\,t_P = 1$ | Static action $\mathfrak{S}_q$, holonomy mass $\mathfrak{m}$ | Base trace in $K$ |
+| :refterm[Aether]{#aether} action / mass chart | Full Reeb circuit $\ell_P = \hbar_q\,t_P = 1$ | Static action $\mathfrak{S}_q$, holonomy mass $\mathfrak{m}$ | Base trace in $K$ |
 | Causal-cone / worldline chart | Per-step cone speed $c_q = 1/(q - 1)$ | Rest energy $\mathfrak{E} = \mathfrak{m}\,c_q^2$ | $\mathfrak{E} = \mathfrak{m}/(q - 1)^2$ |
 | Electronic / hadronic per-tick chart | Planck circuit tick $t_P = q/(q - 1)$ | Hadronic scale $\mathfrak{E}_0$ | $\mathfrak{E}_0 = (\mathfrak{m}_e c_q^2)/t_P = \mathfrak{m}_e c_q^2 \hbar_q = \mathfrak{m}_e/\bigl(q(q - 1)\bigr)$ |

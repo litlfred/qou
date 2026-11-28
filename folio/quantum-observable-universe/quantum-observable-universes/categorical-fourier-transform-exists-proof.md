@@ -1,4 +1,4 @@
-The proof strategy is constructive. Form the operator $\mathcal{F}[f](\xi) = \mathrm{tr}_M(\exp_q(i \xi \cdot) \cdot f)$ using the categorical trace and the quantum exponential. This construction satisfies the monoidal functor properties required for the categorical Fourier transform.
+The proof strategy is constructive. Form the operator $\mathcal{F}[f](\xi) = \mathrm{tr}_M(\exp_q(i \xi \cdot) \cdot f)$ using the categorical trace and the quantum exponential. This construction satisfies the monoidal functor properties required for the :refterm[categorical Fourier transform]{#categorical-fourier}.
 
 Identical to
 ([existence of categorical Laplace transform](#prop:categorical-laplace-exists))

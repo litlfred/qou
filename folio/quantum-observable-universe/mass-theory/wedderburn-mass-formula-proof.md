@@ -130,7 +130,7 @@ $m_e$: no fitted parameter enters.
 
 Assembling: the binding functional
 $\alpha\,(\Phi_1 - 2[3]_q\,\Phi_2 + h_{\mathrm{A}}^2\,\Phi_3)$ is the weighted
-sum of the three extremal-block invariants of the atomic braid
+sum of the three extremal-block invariants of the :refterm[atomic braid]{#atomic-braid}
 established in Steps 1–3, with the weights of Step 4, added to the
 free constituent masses $Z \cdot m_{\mathfrak{p}} + N \cdot
 m_{\mathfrak{n}} + Z \cdot m_e$.
