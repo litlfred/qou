@@ -1,0 +1,2565 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-28T21:23:06.957167+00:00",
+  "commitSha": "bc2e0808d688c07eb66ceca86b58f90abd584159",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 18127,
+  "computation": "fusion-trace-bond-landscape-probe",
+  "scriptFile": "fusion_trace_bond_landscape_probe.py",
+  "scriptHash": "1f9011741226",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/fusion_resonance/fusion_trace_bond_landscape_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/fusion_resonance/fusion_trace_bond_landscape_probe.py"
+  },
+  "description": "Fusion landscape with canonical trace bond values b_XY = E0*L_XY per bond type, T3 colour cap as confinement, mu formal (MeV under the conditional E0). Measured values comparison-only.",
+  "parameters": {
+    "dps": 50
+  },
+  "data": {
+    "result": {
+      "E0_MeV_conditional": "4.2274833556290305503",
+      "bond_values_MeV": {
+        "pp": "2.5667848222371491621",
+        "pn": "2.8609110168157429049",
+        "nn": "3.3396927973662875941"
+      },
+      "nuclei": {
+        "p": {
+          "types": "p",
+          "B_trace_tait_MeV": "0.0",
+          "bonds": 0,
+          "COMPARISON_B_AME_MeV": "0.0"
+        },
+        "n": {
+          "types": "n",
+          "B_trace_tait_MeV": "0.0",
+          "bonds": 0,
+          "COMPARISON_B_AME_MeV": "0.0"
+        },
+        "d": {
+          "types": "pn",
+          "B_trace_tait_MeV": "2.86091101682",
+          "bonds": 1,
+          "COMPARISON_B_AME_MeV": "2.224566229"
+        },
+        "t": {
+          "types": "pnn",
+          "B_trace_tait_MeV": "9.061514831",
+          "bonds": 3,
+          "COMPARISON_B_AME_MeV": "8.481796284"
+        },
+        "3He": {
+          "types": "ppn",
+          "B_trace_tait_MeV": "8.28860685587",
+          "bonds": 3,
+          "COMPARISON_B_AME_MeV": "7.718041308"
+        },
+        "4He": {
+          "types": "ppnn",
+          "B_trace_tait_MeV": "17.3501216869",
+          "bonds": 6,
+          "COMPARISON_B_AME_MeV": "28.29566238"
+        },
+        "5He": {
+          "types": "ppnnn",
+          "B_trace_tait_MeV": "18.6018114425",
+          "bonds": 6,
+          "COMPARISON_B_AME_MeV": "27.56066231"
+        },
+        "5Li": {
+          "types": "pppnn",
+          "B_trace_tait_MeV": "17.3501216869",
+          "bonds": 6,
+          "COMPARISON_B_AME_MeV": "26.33066231"
+        },
+        "6He": {
+          "types": "ppnnnn",
+          "B_trace_tait_MeV": "27.369200079",
+          "bonds": 9,
+          "COMPARISON_B_AME_MeV": "29.27111937"
+        },
+        "6Li": {
+          "types": "pppnnn",
+          "B_trace_tait_MeV": "26.3021659093",
+          "bonds": 9,
+          "COMPARISON_B_AME_MeV": "31.99398693"
+        }
+      },
+      "reactions": [
+        {
+          "reaction": "d+t -> 4He+n",
+          "Q_trace_tait_MeV": "5.427695839",
+          "COMPARISON_Q_AME_MeV": "17.58929986",
+          "ratio_model_over_AME": "0.30858"
+        },
+        {
+          "reaction": "d+d -> t+p",
+          "Q_trace_tait_MeV": "3.339692797",
+          "COMPARISON_Q_AME_MeV": "4.032663826",
+          "ratio_model_over_AME": "0.82816"
+        },
+        {
+          "reaction": "d+d -> 3He+n",
+          "Q_trace_tait_MeV": "2.566784822",
+          "COMPARISON_Q_AME_MeV": "3.26890885",
+          "ratio_model_over_AME": "0.78521"
+        },
+        {
+          "reaction": "d+3He -> 4He+p",
+          "Q_trace_tait_MeV": "6.200603814",
+          "COMPARISON_Q_AME_MeV": "18.35305484",
+          "ratio_model_over_AME": "0.33785"
+        },
+        {
+          "reaction": "t+t -> 4He+2n",
+          "Q_trace_tait_MeV": "-0.7729079751",
+          "COMPARISON_Q_AME_MeV": "11.33206981",
+          "ratio_model_over_AME": "-0.068205"
+        },
+        {
+          "reaction": "3He+3He -> 4He+2p",
+          "Q_trace_tait_MeV": "0.7729079752",
+          "COMPARISON_Q_AME_MeV": "12.85957976",
+          "ratio_model_over_AME": "0.060104"
+        },
+        {
+          "reaction": "p+6Li -> 3He+4He",
+          "Q_trace_tait_MeV": "-0.6634373665",
+          "COMPARISON_Q_AME_MeV": "4.019716754",
+          "ratio_model_over_AME": "-0.16505"
+        },
+        {
+          "reaction": "d+6Li -> 2 4He",
+          "Q_trace_tait_MeV": "5.537166448",
+          "COMPARISON_Q_AME_MeV": "22.37277159",
+          "ratio_model_over_AME": "0.2475"
+        },
+        {
+          "reaction": "p+d -> 3He",
+          "Q_trace_tait_MeV": "5.427695839",
+          "COMPARISON_Q_AME_MeV": "5.493475079",
+          "ratio_model_over_AME": "0.98803"
+        },
+        {
+          "reaction": "d+d -> 4He",
+          "Q_trace_tait_MeV": "11.62829965",
+          "COMPARISON_Q_AME_MeV": "23.84652992",
+          "ratio_model_over_AME": "0.48763"
+        }
+      ],
+      "spearman_vs_AME": "0.717329",
+      "signs_correct": 8,
+      "landscapes": {
+        "A=4 (2p2n)": {
+          "types": "pnpn",
+          "by_mu": [
+            {
+              "mu_MeV": "0.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "binding": "5.721822034",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "1.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "binding": "5.721822034",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "2.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "binding": "5.721822034",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "4.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "binding": "5.721822034",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "8.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "binding": "5.721822034",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "inf",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "binding": "5.721822034",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A=5 (2p3n)": {
+          "types": "pnpnn",
+          "by_mu": [
+            {
+              "mu_MeV": "0.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 2
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 6
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "binding": "11.92242585",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "1.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 2
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 6
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "binding": "11.92242585",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "2.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 2
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 6
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "binding": "11.92242585",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "4.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 2
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 130
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "binding": "11.92242585",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          1,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "8.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 2
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 130
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "binding": "11.92242585",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          1,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "inf",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 2
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "18.60181144",
+                  "labelled": 130
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "binding": "11.92242585",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "18.60181144",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          1,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A=5 (3p2n)": {
+          "types": "pnppn",
+          "by_mu": [
+            {
+              "mu_MeV": "0.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 24
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+3He",
+                  "binding": "11.14951787",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "1.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 24
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+3He",
+                  "binding": "11.14951787",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "2.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 24
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+3He",
+                  "binding": "11.14951787",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "4.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 130
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      1,
+                      6
+                    ]
+                  ],
+                  "binding": "16.28308752",
+                  "labelled": 2
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+3He",
+                  "binding": "11.14951787",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          1,
+                          0
+                        ],
+                        [
+                          3,
+                          1,
+                          6
+                        ]
+                      ],
+                      "binding": "16.28308752",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "8.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 130
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      1,
+                      6
+                    ]
+                  ],
+                  "binding": "16.28308752",
+                  "labelled": 2
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+3He",
+                  "binding": "11.14951787",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          1,
+                          0
+                        ],
+                        [
+                          3,
+                          1,
+                          6
+                        ]
+                      ],
+                      "binding": "16.28308752",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "inf",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "17.35012169",
+                  "labelled": 130
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      1,
+                      6
+                    ]
+                  ],
+                  "binding": "16.28308752",
+                  "labelled": 2
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+3He",
+                  "binding": "11.14951787",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          0,
+                          0
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "17.35012169",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          1,
+                          0
+                        ],
+                        [
+                          3,
+                          1,
+                          6
+                        ]
+                      ],
+                      "binding": "16.28308752",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A=6 (3p3n)": {
+          "types": "pnppnn",
+          "by_mu": [
+            {
+              "mu_MeV": "0.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      9
+                    ]
+                  ],
+                  "binding": "26.30216591",
+                  "labelled": 2
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+4He",
+                  "binding": "20.2110327",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          9
+                        ]
+                      ],
+                      "binding": "26.30216591",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "1.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      9
+                    ]
+                  ],
+                  "binding": "26.30216591",
+                  "labelled": 2
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+4He",
+                  "binding": "20.2110327",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          9
+                        ]
+                      ],
+                      "binding": "26.30216591",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "2.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      9
+                    ]
+                  ],
+                  "binding": "26.30216591",
+                  "labelled": 2
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+4He",
+                  "binding": "20.2110327",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          9
+                        ]
+                      ],
+                      "binding": "26.30216591",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "4.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      9
+                    ]
+                  ],
+                  "binding": "26.30216591",
+                  "labelled": 70
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      8
+                    ]
+                  ],
+                  "binding": "23.73538109",
+                  "labelled": 180
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      3,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  "binding": "21.16859626",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "20.2110327",
+                  "labelled": 9
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      1,
+                      6
+                    ]
+                  ],
+                  "binding": "19.62278031",
+                  "labelled": 3
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+4He",
+                  "binding": "20.2110327",
+                  "metastable": true,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          9
+                        ]
+                      ],
+                      "binding": "26.30216591",
+                      "gap_MeV": "0.6603072026"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          8
+                        ]
+                      ],
+                      "binding": "23.73538109",
+                      "gap_MeV": "0.6603072026"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          3,
+                          6
+                        ],
+                        [
+                          2,
+                          0,
+                          1
+                        ]
+                      ],
+                      "binding": "21.16859626",
+                      "gap_MeV": "0.6603072026"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          1,
+                          1
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "20.2110327",
+                      "gap_MeV": "0.6603072026"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          2,
+                          1
+                        ],
+                        [
+                          3,
+                          1,
+                          6
+                        ]
+                      ],
+                      "binding": "19.62278031",
+                      "gap_MeV": "1.248559592"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "8.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      9
+                    ]
+                  ],
+                  "binding": "26.30216591",
+                  "labelled": 70
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      8
+                    ]
+                  ],
+                  "binding": "23.73538109",
+                  "labelled": 180
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      3,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  "binding": "21.16859626",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "20.2110327",
+                  "labelled": 9
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      1,
+                      6
+                    ]
+                  ],
+                  "binding": "19.62278031",
+                  "labelled": 3
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+4He",
+                  "binding": "20.2110327",
+                  "metastable": true,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          9
+                        ]
+                      ],
+                      "binding": "26.30216591",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          8
+                        ]
+                      ],
+                      "binding": "23.73538109",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          3,
+                          6
+                        ],
+                        [
+                          2,
+                          0,
+                          1
+                        ]
+                      ],
+                      "binding": "21.16859626",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          1,
+                          1
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "20.2110327",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          2,
+                          1
+                        ],
+                        [
+                          3,
+                          1,
+                          6
+                        ]
+                      ],
+                      "binding": "19.62278031",
+                      "gap_MeV": "3.155037211"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "inf",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      9
+                    ]
+                  ],
+                  "binding": "26.30216591",
+                  "labelled": 70
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      3,
+                      3,
+                      8
+                    ]
+                  ],
+                  "binding": "23.73538109",
+                  "labelled": 180
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      3,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  "binding": "21.16859626",
+                  "labelled": 3
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "20.2110327",
+                  "labelled": 9
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      1,
+                      6
+                    ]
+                  ],
+                  "binding": "19.62278031",
+                  "labelled": 3
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+4He",
+                  "binding": "20.2110327",
+                  "metastable": true,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          9
+                        ]
+                      ],
+                      "binding": "26.30216591",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          3,
+                          3,
+                          8
+                        ]
+                      ],
+                      "binding": "23.73538109",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          3,
+                          6
+                        ],
+                        [
+                          2,
+                          0,
+                          1
+                        ]
+                      ],
+                      "binding": "21.16859626",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          1,
+                          1
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "20.2110327",
+                      "gap_MeV": "2.566784822"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          2,
+                          1
+                        ],
+                        [
+                          3,
+                          1,
+                          6
+                        ]
+                      ],
+                      "binding": "19.62278031",
+                      "gap_MeV": "3.155037211"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A=6 (2p4n)": {
+          "types": "pnnpnn",
+          "by_mu": [
+            {
+              "mu_MeV": "0.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      9
+                    ]
+                  ],
+                  "binding": "27.36920008",
+                  "labelled": 42
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "binding": "18.12302966",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          9
+                        ]
+                      ],
+                      "binding": "27.36920008",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "1.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      9
+                    ]
+                  ],
+                  "binding": "27.36920008",
+                  "labelled": 42
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "binding": "18.12302966",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          9
+                        ]
+                      ],
+                      "binding": "27.36920008",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "2.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      9
+                    ]
+                  ],
+                  "binding": "27.36920008",
+                  "labelled": 42
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "binding": "18.12302966",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          9
+                        ]
+                      ],
+                      "binding": "27.36920008",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "4.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      9
+                    ]
+                  ],
+                  "binding": "27.36920008",
+                  "labelled": 70
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      8
+                    ]
+                  ],
+                  "binding": "24.98707084",
+                  "labelled": 180
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      4,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  "binding": "22.60494161",
+                  "labelled": 1
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "21.46272246",
+                  "labelled": 8
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "20.68981448",
+                  "labelled": 6
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "binding": "18.12302966",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          9
+                        ]
+                      ],
+                      "binding": "27.36920008",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          8
+                        ]
+                      ],
+                      "binding": "24.98707084",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          4,
+                          6
+                        ],
+                        [
+                          2,
+                          0,
+                          1
+                        ]
+                      ],
+                      "binding": "22.60494161",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          1,
+                          1
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "21.46272246",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          2,
+                          1
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "20.68981448",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "8.0",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      9
+                    ]
+                  ],
+                  "binding": "27.36920008",
+                  "labelled": 70
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      8
+                    ]
+                  ],
+                  "binding": "24.98707084",
+                  "labelled": 180
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      4,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  "binding": "22.60494161",
+                  "labelled": 1
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "21.46272246",
+                  "labelled": 8
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "20.68981448",
+                  "labelled": 6
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "binding": "18.12302966",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          9
+                        ]
+                      ],
+                      "binding": "27.36920008",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          8
+                        ]
+                      ],
+                      "binding": "24.98707084",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          4,
+                          6
+                        ],
+                        [
+                          2,
+                          0,
+                          1
+                        ]
+                      ],
+                      "binding": "22.60494161",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          1,
+                          1
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "21.46272246",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          2,
+                          1
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "20.68981448",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu_MeV": "inf",
+              "metastable": [
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      9
+                    ]
+                  ],
+                  "binding": "27.36920008",
+                  "labelled": 70
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      2,
+                      4,
+                      8
+                    ]
+                  ],
+                  "binding": "24.98707084",
+                  "labelled": 180
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      4,
+                      6
+                    ],
+                    [
+                      2,
+                      0,
+                      1
+                    ]
+                  ],
+                  "binding": "22.60494161",
+                  "labelled": 1
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3,
+                      6
+                    ]
+                  ],
+                  "binding": "21.46272246",
+                  "labelled": 8
+                },
+                {
+                  "components(Z,N,bonds)": [
+                    [
+                      0,
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2,
+                      6
+                    ]
+                  ],
+                  "binding": "20.68981448",
+                  "labelled": 6
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "binding": "18.12302966",
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          9
+                        ]
+                      ],
+                      "binding": "27.36920008",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          2,
+                          4,
+                          8
+                        ]
+                      ],
+                      "binding": "24.98707084",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          4,
+                          6
+                        ],
+                        [
+                          2,
+                          0,
+                          1
+                        ]
+                      ],
+                      "binding": "22.60494161",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          1,
+                          1,
+                          1
+                        ],
+                        [
+                          1,
+                          3,
+                          6
+                        ]
+                      ],
+                      "binding": "21.46272246",
+                      "gap_MeV": "0.0"
+                    },
+                    {
+                      "components(Z,N,bonds)": [
+                        [
+                          0,
+                          2,
+                          1
+                        ],
+                        [
+                          2,
+                          2,
+                          6
+                        ]
+                      ],
+                      "binding": "20.68981448",
+                      "gap_MeV": "0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "wall_s": 18
+    }
+  }
+}

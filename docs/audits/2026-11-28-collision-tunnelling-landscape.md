@@ -1,0 +1,120 @@
+# Collisions between confined states: local minima and gaps with tunnelling
+
+Owner guidance 2026-11-28 (ledger row in `docs/coordination/owner-rulings.md`):
+only endpoints of a calculation need be confined; confined states are local
+minima; a collision may or may not cover the gap between two of them.
+
+## Formal layer (Lean, sorry-free, standard axioms)
+
+`folio/quantum-observable-universe/lean/ToricConicOpt/CollisionBarrier.lean`,
+namespace `QOU.Optimization.CollisionBarrier`. Abstract: states, symmetric
+moves, height `h : S → ℕ`, predicate `Confined`, collision energy `E : ℕ`.
+`Allowed E a b`: both ends confined, and some path from `a` to `b` stays at
+height `≤ h a + E` (interior unconstrained). Proved:
+
+| theorem | content |
+|---|---|
+| `allowed_iff_gap_le` | the transition is allowed iff `E ≥ gap a b` (least sufficient energy) |
+| `allowed_threshold`, `height_diff_le_gap` | `h b ≤ h a + E`: an allowed jump never ends higher than the energy brought |
+| `allowed_mono` | more energy never forbids a transition |
+| `allowedConf_imp_allowed` | tunnelling only lowers barriers (stepwise-confined paths are a special case) |
+| `allowed_reverse` | detailed balance: `gap(a→b) − gap(b→a) = h b − h a` |
+| `reach_ultrametric` | the shared ceiling is an ultrametric: minima form a disconnectivity tree |
+| `allowed_iff_of_bottom`, `metastable_iff_global_min` | if unconfined states cost nothing beyond crossings (every state descends to a common bottom), all barriers vanish and the only metastable confined state is the global minimum |
+
+Confined = `FrobeniusFeasible` (thread "Tie confinement to γγ production"),
+not an idempotent or block. Conjugation by an invertible photon preserves every
+χ_λ, so elastic collisions never cross a gap (thread "Prove coherent q-tower
+structure survives collisions").
+
+## Consequence
+
+The last row is a negative: with crossing count as the height and free
+passage through unconfined states there are no metastable confined states.
+Unconfined interior states must cost height. The probe uses the one-parameter
+family `h_μ = crossings + μ·viol`, `viol` the negative character mass (reading
+3, convention D, proton pin), `μ ≥ 0` formal. `μ = ∞` is the old impassable
+rule (`jostle_barrier_probe`).
+
+## Probe results (model units, q at the proton pin)
+
+One particle `V^k ∈ H_3`, k = 0..12, moves k ± 1. Confined exactly at k ≡ 0 mod 3
+(viol = 1.044, 0.911, 0, 1.171, 0.772, 0, 1.291, 0.630, 0, …).
+`V^{3j+3}` is metastable iff `μ > min(2/v_{3j+2}, 4/v_{3j+1})`: V³ from μ ≈ 2.20,
+V⁶ from ≈ 2.59, V⁹ from ≈ 3.18. Gaps at μ = 3.25: vacuum → V³ 6.96, V³ → vacuum 0.96,
+V³ → V⁶ 6.51, V⁶ → V³ 0.51. Up-gaps are ≈ 6 (one V³ quantum of crossings) plus the
+down-gap, as `allowed_reverse` requires.
+
+Three-particle open chain (k_i ∈ 1..6, m_b ∈ 1..3, 1944 states): μ = 0 leaves only
+the mirror pair (3,3,3;1,2)/(3,3,3;2,1), cost 30, and they interconvert at zero
+gap. μ ≥ 3.5 recovers all 16 metastable states of the μ = ∞ rule, with finite
+gaps ≈ 6.2–7.2 per extra V³ and ≈ 12.2–12.7 for two. The mirror gap is
+`max(0, 0.0895 μ − 4)` capped at 4: the isomers tunnel through (3,3,3;1,1)
+(viol 0.0895, cost 26) unless μ > 44.7, and the old barrier 4 holds only above μ ≈ 89.
+
+## Open
+
+μ is a free formal parameter; nothing here derives it. Candidates: the LP
+dual of the reading-3 constraint (`lagr_barrier_probe`), or the
+exceptional-divisor kernel normalisation (`EDMultiplier.lean`, itself a
+choice). No momentum (conserved grading) is used: every move here has exponent
+sum 0, so writhe gives no selection rule. The exceptional-divisor "reflow"
+(`approach-to-exceptional-divisor.md`, three moments) names the SDP as a
+thimble flow of a potential that the corpus never defines; this file does not
+define it either.
+
+## Round 2: μ from the LP dual (owner card, 2026-11-28)
+
+Probe `computations/probes/collision_lagrangian_height_probe.py`, witness
+`collision-lagrangian-height-probe.witness.json`. The float LP only locates the
+dual point; μ*, g* and the primal mixture are certified in mpmath (bound gap
+< 1e-15). Dual g(μ) = min_s (c − μ·χ) is the negative Legendre–Fenchel transform of
+the crossing cost on character space; integrality gap = ILP − g*.
+
+| system | μ* | g* | ILP | penalty c + μ*·viol | Lagrangian L = c − μ*·χ |
+|---|---|---|---|---|---|
+| V^k in H_3 | χ_(2,1): 1.3167 | 3.374 | 6 | only the vacuum is metastable (V³ needs μ > 2.196) | local minima = confined set {0,3,6,9,12} exactly; gaps up 7.2–7.8, down 1.4–1.8 |
+| 3-particle chain | group(8,1) 1.087, alone (2,1) 0.959 / 1.330 / 0.959 | 18.52 | 30 | mirror pair only | degenerate: 27 of 35 local minima unconfined; the cost-30 optimum is not metastable |
+
+q-scan, one particle, k ≤ 12 (scratch, not a witness): for q = 1.02, 1.05,
+1.11, 1.15 the confined powers are {0,3,6,9,12} and equal the Lagrangian minima,
+μ* ≈ 1.31–1.33. By q = 1.3 the period-3 pattern breaks (confined {0,3,5,6,8,9,11};
+L-minima {0,3,5,8,11}), and at q = 1.6 and 2 the structure is gone.
+
+So the LP dual fixes the single-particle height without a choice; it does not
+fix a many-body height. The q-Navier–Stokes viscosity ν_q = (q−1)/(2q) has no
+relation to μ* that was found; the structural analogue of μ* in Navier–Stokes is
+the pressure (the multiplier of incompressibility), not the viscosity.
+Furey 2018 (§4.3, minimal left ideal Cl(6)v): colour singlets at occupation 0 and
+3, coloured states between them, a structural parallel to the endpoint rule only.
+
+KG blocks (knots-particles-confinement, §Confined particles and shells):
+def:collision-transition, prop:collision-gap-threshold (+ proof),
+prop:collision-no-metastability (+ proof), rem:collision-lagrangian-height.
+
+## Round 3: two particles, one bond (owner card, 2026-11-28)
+
+Probe `computations/probes/collision_two_particle_probe.py`, witness
+`collision-two-particle-probe.witness.json`. H_6, k_i in 1..6, m in 1..3 (108
+states), reading 3 on the bonded group and on each particle alone. Same certified
+dual as round 2 (bound gap 2.1e-16).
+
+- **Dual not degenerate.** μ*: group(5,1) 0.95227, alone (2,1) 1.00324 on each
+  particle; the optimal-face range of each multiplier is below 4e-9. g* = 11.088,
+  ILP = 16 at (3,3;1), integrality gap 4.912. Relaxation mixture: (1,1;1) 0.398,
+  (1,3;1) and (3,1;1) 0.259 each, (3,3;2) 0.085.
+- **Penalty at max μ\*:** only (3,3;1) is metastable.
+- **Lagrangian:** 9 strict local minima. Confined and metastable: (3,3;1),
+  (3,6;1), (6,3;1), (6,6;1). Gaps up 7.684 (= L difference 6.021 + 1.663), down
+  1.663, as detailed balance requires. Bond powers m = 2, 3 are confined but not
+  minima. Unconfined minima: (1,1;1), (1,3;1), (3,1;1) at L = g* (tied with
+  (3,3;1)), and (6,1;1), (1,6;1) at the next level.
+- **Why the ties:** complementary slackness. Every state with positive weight in
+  the optimal primal mixture has L = g* = min L. So the unconfined minima at the
+  bottom level are exactly the relaxation's support. This is a property of any LP
+  dual height, not of this system; it predicts the A = 3 flatness too.
+
+Reading: the two-particle dual is clean (unique μ*, ILP optimum metastable, a
+period-3 ladder per particle), but the dual height alone cannot separate the
+integer optimum from the relaxation's unconfined support. A separating height
+needs a term beyond the LP dual, e.g. a cutting plane or the SDP (Lasserre) lift.

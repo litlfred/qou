@@ -1,0 +1,1626 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-28T21:13:13.955606+00:00",
+  "commitSha": "80237c6c77a42169954f64846058510be228a29e",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 22343,
+  "computation": "fusion-bond-landscape-probe",
+  "scriptFile": "fusion_bond_landscape_probe.py",
+  "scriptHash": "9af72aa1ee4f",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/fusion_resonance/fusion_bond_landscape_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/fusion_resonance/fusion_bond_landscape_probe.py"
+  },
+  "description": "Fusion as a collision between Tait-confined bond graphs: bond-unit Q-values for 12 fuel reactions, the A=4,5,6 collision landscape with formal mu, and Gamow energies from the derived Form-B alpha. Measured values are comparison-only.",
+  "parameters": {
+    "dps": 60,
+    "mu_grid": [
+      "0",
+      "1/2",
+      "1",
+      "2",
+      "3",
+      "inf"
+    ]
+  },
+  "data": {
+    "result": {
+      "bond_counts": {
+        "1": {
+          "chain": 0,
+          "valence": 0,
+          "tait": 0
+        },
+        "2": {
+          "chain": 1,
+          "valence": 1,
+          "tait": 1
+        },
+        "3": {
+          "chain": 2,
+          "valence": 3,
+          "tait": 3
+        },
+        "4": {
+          "chain": 3,
+          "valence": 6,
+          "tait": 6
+        },
+        "5": {
+          "chain": 4,
+          "valence": 7,
+          "tait": 6
+        },
+        "6": {
+          "chain": 5,
+          "valence": 9,
+          "tait": 9
+        },
+        "7": {
+          "chain": 6,
+          "valence": 10,
+          "tait": 9
+        },
+        "8": {
+          "chain": 7,
+          "valence": 12,
+          "tait": 12
+        },
+        "9": {
+          "chain": 8,
+          "valence": 13,
+          "tait": 12
+        },
+        "10": {
+          "chain": 9,
+          "valence": 15,
+          "tait": 15
+        },
+        "11": {
+          "chain": 10,
+          "valence": 16,
+          "tait": 15
+        },
+        "12": {
+          "chain": 11,
+          "valence": 18,
+          "tait": 18
+        }
+      },
+      "reactions": [
+        {
+          "reaction": "d+t -> 4He+n",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 2,
+          "Q_tait_bonds": 2,
+          "COMPARISON_Q_AME2020_keV": "17589.299865"
+        },
+        {
+          "reaction": "d+d -> t+p",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 1,
+          "Q_tait_bonds": 1,
+          "COMPARISON_Q_AME2020_keV": "4032.663826"
+        },
+        {
+          "reaction": "d+d -> 3He+n",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 1,
+          "Q_tait_bonds": 1,
+          "COMPARISON_Q_AME2020_keV": "3268.90885"
+        },
+        {
+          "reaction": "d+3He -> 4He+p",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 2,
+          "Q_tait_bonds": 2,
+          "COMPARISON_Q_AME2020_keV": "18353.054841"
+        },
+        {
+          "reaction": "t+t -> 4He+2n",
+          "Q_chain_bonds": -1,
+          "Q_valence_bonds": 0,
+          "Q_tait_bonds": 0,
+          "COMPARISON_Q_AME2020_keV": "11332.06981"
+        },
+        {
+          "reaction": "3He+3He -> 4He+2p",
+          "Q_chain_bonds": -1,
+          "Q_valence_bonds": 0,
+          "Q_tait_bonds": 0,
+          "COMPARISON_Q_AME2020_keV": "12859.579762"
+        },
+        {
+          "reaction": "p+6Li -> 3He+4He",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 0,
+          "Q_tait_bonds": 0,
+          "COMPARISON_Q_AME2020_keV": "4019.716754"
+        },
+        {
+          "reaction": "d+6Li -> 2 4He",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 2,
+          "Q_tait_bonds": 2,
+          "COMPARISON_Q_AME2020_keV": "22372.771595"
+        },
+        {
+          "reaction": "p+7Li -> 2 4He",
+          "Q_chain_bonds": 0,
+          "Q_valence_bonds": 2,
+          "Q_tait_bonds": 3,
+          "COMPARISON_Q_AME2020_keV": "17346.243954"
+        },
+        {
+          "reaction": "p+11B -> 3 4He",
+          "Q_chain_bonds": -1,
+          "Q_valence_bonds": 2,
+          "Q_tait_bonds": 3,
+          "COMPARISON_Q_AME2020_keV": "8681.931454"
+        },
+        {
+          "reaction": "p+d -> 3He (+gamma)",
+          "Q_chain_bonds": 1,
+          "Q_valence_bonds": 2,
+          "Q_tait_bonds": 2,
+          "COMPARISON_Q_AME2020_keV": "5493.475079"
+        },
+        {
+          "reaction": "d+d -> 4He (+gamma)",
+          "Q_chain_bonds": 1,
+          "Q_valence_bonds": 4,
+          "Q_tait_bonds": 4,
+          "COMPARISON_Q_AME2020_keV": "23846.52992"
+        }
+      ],
+      "spearman_vs_AME": {
+        "Q_chain_bonds": "0.165567",
+        "Q_valence_bonds": "0.637142",
+        "Q_tait_bonds": "0.550588"
+      },
+      "sign_agreement_vs_AME": {
+        "Q_chain_bonds": 2,
+        "Q_valence_bonds": 9,
+        "Q_tait_bonds": 9
+      },
+      "landscape": {
+        "A=4": {
+          "n_states": 64,
+          "n_confined": 64,
+          "by_mu": [
+            {
+              "mu": "0",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "h": -2,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "1/2",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "h": -2,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "1",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "h": -2,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "2",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "h": -2,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "3",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "h": -2,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "inf",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 1
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+d",
+                  "h": -2,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A=5": {
+          "n_states": 1024,
+          "n_confined": 738,
+          "by_mu": [
+            {
+              "mu": "0",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 5
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 130
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "h": -4,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 5
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          5,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 130
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "1/2",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 5
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 130
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "h": -4,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 5
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          5,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 130
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "1",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 5
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 130
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "h": -4,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 5
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          5,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 130
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "2",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 5
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 130
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "h": -4,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 5
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          5,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 130
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "3",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 5
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 130
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "h": -4,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 5
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          5,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 130
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "inf",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 5
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      5,
+                      6
+                    ]
+                  ],
+                  "h": -6,
+                  "labelled_count": 130
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "d+t",
+                  "h": -4,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 5
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          5,
+                          6
+                        ]
+                      ],
+                      "h_exit": -6,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 130
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A=6": {
+          "n_states": 32768,
+          "n_confined": 11708,
+          "by_mu": [
+            {
+              "mu": "0",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      9
+                    ]
+                  ],
+                  "h": -9,
+                  "labelled_count": 70
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "h": -6,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+4He",
+                  "h": -7,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+d+d",
+                  "h": -3,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "1/2",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      9
+                    ]
+                  ],
+                  "h": -9,
+                  "labelled_count": 70
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "h": -6,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+4He",
+                  "h": -7,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+d+d",
+                  "h": -3,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "1",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      9
+                    ]
+                  ],
+                  "h": -9,
+                  "labelled_count": 70
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "h": -6,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+4He",
+                  "h": -7,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+d+d",
+                  "h": -3,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "2",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -7,
+                  "labelled_count": 15
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      8
+                    ]
+                  ],
+                  "h": -8,
+                  "labelled_count": 180
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      9
+                    ]
+                  ],
+                  "h": -9,
+                  "labelled_count": 70
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "h": -6,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 15
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+4He",
+                  "h": -7,
+                  "metastable": true,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 14
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+d+d",
+                  "h": -3,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 15
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "3",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -7,
+                  "labelled_count": 15
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      8
+                    ]
+                  ],
+                  "h": -8,
+                  "labelled_count": 180
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      9
+                    ]
+                  ],
+                  "h": -9,
+                  "labelled_count": 70
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "h": -6,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 15
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+4He",
+                  "h": -7,
+                  "metastable": true,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 14
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+d+d",
+                  "h": -3,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 15
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "mu": "inf",
+              "metastable_classes": [
+                {
+                  "components(size,bonds)": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ],
+                  "h": -7,
+                  "labelled_count": 15
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      8
+                    ]
+                  ],
+                  "h": -8,
+                  "labelled_count": 180
+                },
+                {
+                  "components(size,bonds)": [
+                    [
+                      6,
+                      9
+                    ]
+                  ],
+                  "h": -9,
+                  "labelled_count": 70
+                }
+              ],
+              "entrances": [
+                {
+                  "entrance": "t+t",
+                  "h": -6,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 15
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+4He",
+                  "h": -7,
+                  "metastable": true,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 14
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "1",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                },
+                {
+                  "entrance": "d+d+d",
+                  "h": -3,
+                  "metastable": false,
+                  "exits": [
+                    {
+                      "components(size,bonds)": [
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          4,
+                          6
+                        ]
+                      ],
+                      "h_exit": -7,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 15
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          8
+                        ]
+                      ],
+                      "h_exit": -8,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 180
+                    },
+                    {
+                      "components(size,bonds)": [
+                        [
+                          6,
+                          9
+                        ]
+                      ],
+                      "h_exit": -9,
+                      "gap": "0",
+                      "labelled_minima_at_gap": 70
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "gamow": {
+        "alpha_inv_form_B": "137.035999126950912420172700496",
+        "q0": "1.10997858275138080759166909561",
+        "channels": [
+          {
+            "channel": "d+t",
+            "E_G_over_me": "2.3160633555196413027",
+            "E_G_keV_via_CAL1": "1183.505944",
+            "COMPARISON_E_G_keV_CODATA_AME": "1182.161363",
+            "rel_diff": "0.001137"
+          },
+          {
+            "channel": "d+d",
+            "E_G_over_me": "1.9300527962663677523",
+            "E_G_keV_via_CAL1": "986.2549537",
+            "COMPARISON_E_G_keV_CODATA_AME": "985.765516",
+            "rel_diff": "0.0004965"
+          },
+          {
+            "channel": "d+3He",
+            "E_G_over_me": "9.2642534220785652108",
+            "E_G_keV_via_CAL1": "4734.023778",
+            "COMPARISON_E_G_keV_CODATA_AME": "4728.288454",
+            "rel_diff": "0.001213"
+          },
+          {
+            "channel": "p+d",
+            "E_G_over_me": "1.2867018641775785015",
+            "E_G_keV_via_CAL1": "657.5033024",
+            "COMPARISON_E_G_keV_CODATA_AME": "657.3944953",
+            "rel_diff": "0.0001655"
+          },
+          {
+            "channel": "p+6Li",
+            "E_G_over_me": "14.888978714054836946",
+            "E_G_keV_via_CAL1": "7608.2525",
+            "COMPARISON_E_G_keV_CODATA_AME": "7602.801179",
+            "rel_diff": "0.000717"
+          },
+          {
+            "channel": "p+7Li",
+            "E_G_over_me": "15.199165770597646049",
+            "E_G_keV_via_CAL1": "7766.75776",
+            "COMPARISON_E_G_keV_CODATA_AME": "7761.698307",
+            "rel_diff": "0.0006518"
+          },
+          {
+            "channel": "p+11B",
+            "E_G_over_me": "44.230376581104260989",
+            "E_G_keV_via_CAL1": "22601.67602",
+            "COMPARISON_E_G_keV_CODATA_AME": "22589.10876",
+            "rel_diff": "0.0005563"
+          },
+          {
+            "channel": "4He+4He",
+            "E_G_over_me": "61.761689480523768072",
+            "E_G_keV_via_CAL1": "31560.15852",
+            "COMPARISON_E_G_keV_CODATA_AME": "31343.96826",
+            "rel_diff": "0.006897"
+          },
+          {
+            "channel": "t+t",
+            "E_G_over_me": "2.8950791943995516284",
+            "E_G_keV_via_CAL1": "1479.382431",
+            "COMPARISON_E_G_keV_CODATA_AME": "1476.284117",
+            "rel_diff": "0.002099"
+          }
+        ],
+        "note": "penetrability P = exp(-sqrt(E_G/E)) depends on E/E_G only; model mu uses A*m_p (binding, n-p split omitted, rel. error <~1e-3)"
+      },
+      "wall_s": 22
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
