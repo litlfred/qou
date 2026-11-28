@@ -1417,6 +1417,7 @@
     "qbeta_zd_gap_anatomy_probe",
     "qborel_confluence_pos_probe",
     "qc_is_the_convexity_boundary_probe",
+    "qclt_qbessel_little_qjacobi_contraction_probe",
     "qgol_stability_region_convention_d",
     "qlommel_b_ladder_slope_derivation",
     "qlommel_delta_lambda_two_seed_test",
