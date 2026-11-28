@@ -2226,3 +2226,6 @@ import QOU.Core.SurrealInfinitesimalTautochroneAndDyadicCuts
 import QOU.Observations.QBirchSwinnertonDyer
 import QOU.BringsSurface.HqBiFiltration.BiFiltration
 import QOU.FluidDynamics.kelvin_dispersion_derivation
+import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
+import QOU.Core.HyperbolicVolumeAndPeriodConjectureBridge
+import QOU.BringsSurface.BringTetraplecticMotivicBridge
