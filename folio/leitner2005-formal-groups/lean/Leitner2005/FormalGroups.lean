@@ -6,26 +6,31 @@ import Leitner2005.DistPresentation
 /-!
 # Non-commutative formal groups in positive characteristic
 
-Lean names for the definitions and main theorems of F. Leitner, *Non-Commutative Formal Groups in
-Positive Characteristic*, arXiv:math/0602138 (`library/arxiv-math-0602138v1`), the owner's source
-for `[leitner2005]`. The foundational constructions live in `QOU.FormalGroups`, `QOU.FormalGroups.PBW`,
-`UGB.GrobnerShirshov`, and `Leitner2005.DistPresentation`; this file exposes them under the names
-referenced by the `leitner2005-formal-groups` chapter blocks.
+Lean names for the main constructions of F. Leitner, *Non-Commutative Formal Groups in Positive
+Characteristic*, arXiv:math/0602138 (`library/arxiv-math-0602138v1`) [leitner2006], used by the
+`leitner2005-formal-groups` folio, which mirrors the 2005 thesis [leitner2005]
+(`library/leitner2005-thesis`). The thesis's own definitions are in `Leitner2005.Thesis`. The
+foundational constructions live in `QOU.FormalGroups`, `QOU.FormalGroups.PBW`,
+`UGB.GrobnerShirshov`, and `Leitner2005.DistPresentation`.
 
-| Chapter block | Paper | Declaration |
-|---|---|---|
-| `def:commutative-formal-group` | §2, formal group; commutative | `CommutativeFormalGroup` |
-| `def:non-commutative-formal-group` | §2 ("non-commutative" = not necessarily commutative) | `NoncommutativeFormalGroup` |
-| `def:skewed-poisson-structure` | Def. 1.1.3, Poisson structure on a splay | `SkewedPoissonStructure` |
-| `def:strong-multiplicativity` | Def. 1.11, strong multiplicativity | `Leitner2005.StrongMult.IsStronglyMultiplicative` |
-| `def:grobner-shirshov-basis` | Prop. 2.4 (general notion in `ugb`) | `UGB.GrobnerShirshov.NormalFormBasis`, `Leitner2005.DistPresentation.compositionDiamond_of_unit_lc` |
-| `thm:grobner-shirshov-basis-exists` | Prop. 2.4 & Thm. 1.9, presentation of `Dist(G)` and PBW for splays | `dist_groebner_shirshov_presentation`, `splay_pbw_basis` |
-| `thm:skew-poisson-integrates` | Thm. 3.7, `U = T / J` is `Dist(G)` of a formal group `G` | `IntegrationQuotient`, `integration_commutator`, `skew_poisson_integrates` |
+The arXiv numbering in the docstrings below is the preprint's. The thesis item each declaration
+serves is matched by content; the two texts number differently.
 
-The paper works over a field of characteristic `p` throughout; all formalizations here hold
-division-free over a general commutative ring `R`.
+| Folio block | Thesis | Preprint | Declaration |
+|---|---|---|---|
+| `def:formal-group`, `def:formal-group-law` | Def. 4.1.1, 4.1.2 | §2 | `NoncommutativeFormalGroup`, `CommutativeFormalGroup` |
+| `def:spl1` | Def. 6.1.5 | Def. 1.1.3 | `SkewedPoissonStructure` |
+| `rem:strong-multiplicativity-descends` | Def. 3.2.4.4, Rmk. 6.2.7 | Def. 1.11 | `Leitner2005.StrongMult.IsStronglyMultiplicative` |
+| `cor:pbw` (no Lean ref) | Cor. 3.2.2 | Thm. 1.9 | `splay_pbw_basis` |
+| `prop:dist-presentation` | Prop. 5.2.2 | Prop. 2.4 | `dist_groebner_shirshov_presentation` |
+| `prop:integration` | Prop. 6.2.13 | Thm. 3.7 | `IntegrationQuotient`, `integration_commutator`, `skew_poisson_integrates` |
+
+Both texts work over a field of characteristic `p`; all formalizations here hold division-free
+over a general commutative ring `R`.
 
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138, Thm. 1.9, Prop. 2.4, Thm. 3.7.
+-- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Cor. 3.2.2, Prop. 5.2.2,
+--   Prop. 6.2.13.
 -/
 
 namespace Leitner2005
