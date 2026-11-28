@@ -20,7 +20,7 @@ export default theorem({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: no formal proof.** No Lean statement formalizes Theorem 2, so the block carries no `lean` link. The related declarations `UGB.Introduction.main_theorem_statement` (existence of a normal form, unique up to `CoeffEq`, over a free algebra) and `UGB.UnitalGroebner.unital_groebner_decomposition` (over a `Field`, existence only) state different and weaker results: neither gives the $R$-module isomorphism of (1) or the direct sum of (2) over an arbitrary commutative ring.",
+      body: "**Formal status: no formal proof.** No Lean statement formalizes Theorem 2, so the block carries no `lean` link. The library declarations `UGB.Introduction.main_theorem_statement` (existence of a normal form, unique up to `CoeffEq`, over a free algebra) and `UGB.UnitalGroebner.unital_groebner_decomposition` (over a `Field`, existence only), removed on 2026-11-28 because no block linked them, stated different and weaker results: neither gives the $R$-module isomorphism of (1) or the direct sum of (2) over an arbitrary commutative ring.",
     },
   ],
 });

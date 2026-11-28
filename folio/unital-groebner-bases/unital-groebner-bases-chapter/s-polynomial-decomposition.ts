@@ -20,7 +20,7 @@ export default proposition({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: no formal proof.** No Lean statement formalizes Proposition 7, so the block carries no `lean` link. The related `UGB.UnitalGroebner.s_polynomial_decomposition` and `UGB.BuchbergerPBW.s_poly_decomposition` cover only $n = 2$, over a `Field`, with nonzero leading coefficients in place of units of $R$.",
+      body: "**Formal status: no formal proof.** No Lean statement formalizes Proposition 7, so the block carries no `lean` link. The related `UGB.UnitalGroebner.s_polynomial_decomposition` and the library declaration `UGB.BuchbergerPBW.s_poly_decomposition` (removed on 2026-11-28 because no block linked it) cover only $n = 2$, over a `Field`, with nonzero leading coefficients in place of units of $R$.",
     },
   ],
 });

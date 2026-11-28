@@ -26,7 +26,7 @@ export default theorem({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: no formal proof.** No Lean statement formalizes Theorem 8, so the block carries no `lean` link. The related `UGB.UnitalGroebner.buchberger` and `UGB.BuchbergerPBW.buchberger_theorem` state confluence of reduction for a system that already satisfies `IsGrobnerShirshovBasis` (the S-polynomial condition); neither direction of the paper's equivalence is stated.",
+      body: "**Formal status: no formal proof.** No Lean statement formalizes Theorem 8, so the block carries no `lean` link. The library declarations `UGB.UnitalGroebner.buchberger` and `UGB.BuchbergerPBW.buchberger_theorem`, removed on 2026-11-28 because no block linked them, stated confluence of reduction for a system that already satisfies `IsGrobnerShirshovBasis` (the S-polynomial condition); neither direction of the paper's equivalence was stated.",
     },
   ],
 });

@@ -22,7 +22,7 @@ export default lemma({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: no formal proof.** No Lean statement formalizes Lemma 6, so the block carries no `lean` link. The related `UGB.UnitalGroebner.generator_choice` and `UGB.UnitalGroebner.lemma_generator_choice` state that a reduction step by a rewriting system uses one of its rules; that is not the lemma's claim that the divisor $h_i \\in I$ may be taken to be a generator $g_{\\gamma_i}$.",
+      body: "**Formal status: no formal proof.** No Lean statement formalizes Lemma 6, so the block carries no `lean` link. The library declarations `UGB.UnitalGroebner.generator_choice` and `UGB.UnitalGroebner.lemma_generator_choice`, removed on 2026-11-28 because no block linked them, stated that a reduction step by a rewriting system uses one of its rules; that is not the lemma's claim that the divisor $h_i \\in I$ may be taken to be a generator $g_{\\gamma_i}$.",
     },
   ],
 });
