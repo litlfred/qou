@@ -94,6 +94,27 @@ This edge is the same `q = φ` as `vertexPow_feasible_iff_even`. The field prope
 
 So, on this reading of "no γγ production", the pure-photon criterion favours `q → 1⁺`, which is the corpus direction, and that removes the primordial hydrogen-only window. Other readings of "pure photon" (for example, no confined non-trivial word at all) were not tested.
 
+## 4b. The stage ladder in q from the pure-photon point (owner: "goes in stages.. quark gluon condensate, etc")
+
+Write `θ(q) = arccos(−(1+h²)/2) = 2π/3 + δ(q)`, with `δ` increasing from `0` at `q = 1`. Since `χ_k = 2cos kθ`, the first time a power `k ≡ 2 (mod 3)` becomes confined is exactly `k·δ(q) = π/6`. Nucleons `V³` leave at `3δ = π/2`, which is the proved `q_N`. Each onset below solves `δ(q) = π/(6k)` in mpmath. The onset formula is elementary from the cosine form, but it is not formalised. The rows marked "measured" come from the probe.
+
+| q | stage | status |
+|---|---|---|
+| 1 | pure photon: `V³ = 1`, the γγ product is the vacuum | proved (`vtx_three_sub_one`) |
+| 1⁺ | nucleon defect `h²` switches on; every confined power of length `k` below `π/(6δ)` is a nucleon multiple | from the cosine form |
+| 1.0487 / 1.0695 / 1.0921 | one-component knots of length 100 / 50 / 29 first confined | onset formula |
+| 1.1038 | length 23 first confined | onset formula; matches the corpus's `k = 23` break at the pin |
+| **1.10998** | corpus pin `q₀` (CAL), between the length-23 and length-20 onsets | calibration, not derived |
+| 1.1117 / 1.1527 / 1.2312 / 1.3723 | lengths 20 / 11 / 5 / 2 (`4₁`) first confined | onset formula; 11 and 2 match the probe |
+| 1.4937 | bonded nucleon pairs `(3,3,m ≤ 40)` stop being confined | measured |
+| 1.51546 | nucleons `V³` stop being confined | proved |
+| 1.61803 (φ) | photon algebra gains zero divisors; only even powers confined | proved |
+| ∞ | heat death (corpus reading) | corpus |
+
+So, rising from `q = 1`, the confined spectrum gains single-component knots **from the longest to the shortest**, while nucleons and bonded pairs stay confined until `q ≈ 1.49`.
+
+**What is not derived.** No stage in this ladder is identified with a quark–gluon condensate. The confinement test acts on finished words, and quarks (unknot strands) carry no q-dependent criterion of their own here. Under convention D, `y_(1³) = 0` identically, so no third Wedderburn channel switches on. One could read the near-`q = 1` regime, where arbitrarily long knotted words are confined and the nucleon defect `h²` is small, as a candidate "condensate" stage. That is an interpretation, not a result, and nothing here tests it.
+
 ## 5. Comparison boundary (not used above)
 
 Little red dots appear at `z ≈ 4–9` (about 0.5–1.5 Gyr after the bang), with local analogues at `z ≈ 0.1`. Some show He I 10830 absorption, so their gas is not hydrogen-only. Any primordial window at the bang is long over by then. Linking the window to LRDs would need a local `q_local` excursion toward `q_N` late in cosmic time, and no mechanism for one is derived. Sources: Inayoshi & Ho, arXiv:2512.03130; arXiv:2507.10659.
