@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T21:44:00Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,25 +48,25 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-11-28T21:39:30Z` — `#118` PR `#10167` ALL-5-PDFs GREEN + `0/5,456` `sorry` @ `origin/main` `ec017d597d92fc4cf88aa50a17496b52379b4b99` + 11 ACTIVE LANES)
+## LIVE RELAY SNAPSHOT (`2026-11-28T21:44:00Z` — `#119` PR `#10169` `qou-oahk` LANDED + ALL-5-PDFs GREEN + `0/5,456` `sorry` @ `origin/main` `161bf94316640b4a434f495bb6ef0e4dcd0ab767` + 11 ACTIVE LANES)
 
-### §A. Continuity & Mainline QA State (`118` Session Merges: `111` `litlfred/qou` + `7` Platform KG PRs)
-- **`origin/main` Tip:** `ec017d597d92fc4cf88aa50a17496b52379b4b99` (landed `#118` PR `#10167` closing `qou-pdff` — **all 5 FOLIO PDFs `errors=0 undefined-citations=0 undefined-refs=0 latexmk-exit=0`** — on top of `622d65b23de5` `#10165` precision gates and `#117` PR `#10164` `adfcb15e3625` **`0` real `sorry` across all `5,456` `.lean` files**!).
-- **15/15 Post-Merge QA Gates + `lean-sorry-count.py` GREEN on `ec017d597d92`:** `lean-sorry-count=0/5456 real sorry`, `lean-callout-check=0`, `internal-ref-check=0`, `link-defined-terms=132/138`, `proof-of-reciprocity-audit=0 defects`, `qa-evidence-provenance-gate=PASS`, `generate-accuracy-scorecard=PASS`, `transcendental-boundary-audit=377/377 (new 0)`, `lean-kg-detangler=unassigned_modules 0 / cut_edges 15 / dir_sccs 1`, `convention-c-value-audit=PASS`, `codata-truncation-audit=218 baselined / 0 NEW`, `gen-crate-tools=PASS`, `cat check:tools=PASS`, `check-references-bib=PASS`, `bib-ledger-parity=identical`, `gen-block-jsonld=PASS`.
-- **Disk & Fetch Guard:** `/` has `~20 GiB` free; ALWAYS use refspec-scoped fetch (`git fetch origin +refs/heads/main:refs/remotes/origin/main ...`), NEVER bare `git fetch origin`.
+### §A. Continuity & Mainline QA State (`119` Session Merges: `112` `litlfred/qou` + `7` Platform KG PRs)
+- **`origin/main` Tip:** `161bf94316640b4a434f495bb6ef0e4dcd0ab767` (landed `#119` PR `#10169` closing `qou-oahk` — ingesting `arxiv-1205.4003v1` `blitvic2012-clt`, `arxiv-1111.6565v4` `blitvic2012`, `arxiv-math-0010054v1` `hitchin2000`, linking `wenzl1988`, Green 1996 `"no OA confirmed"` — on top of `#118` PR `#10167` `ec017d597d92` all-5-PDFs `errors=0` and `#117` PR `#10164` `adfcb15e3625` **`0` real `sorry` across all `5,456` `.lean` files**!).
+- **15/15 Post-Merge QA Gates + `lean-sorry-count=0/5456` GREEN on `161bf9431664`:** `lean-callout-check=0`, `internal-ref-check=0`, `link-defined-terms=132/138`, `proof-of-reciprocity-audit=0 defects`, `qa-evidence-provenance-gate=PASS`, `generate-accuracy-scorecard=PASS`, `transcendental-boundary-audit=377/377 (new 0)`, `lean-kg-detangler=unassigned_modules 0 / cut_edges 15 / dir_sccs 1`, `convention-c-value-audit=PASS`, `codata-truncation-audit=218 baselined / 0 NEW`, `gen-crate-tools=PASS`, `cat check:tools=PASS`, `check-references-bib=PASS`, `bib-ledger-parity=identical`, `gen-block-jsonld=PASS`.
+- **Disk & Fetch Guard:** `/` has `~20 GiB` free; ALWAYS use refspec-scoped fetch (`git fetch origin +refs/heads/main:refs/remotes/origin/main ...`), NEVER bare `git fetch origin`. (`merge-runner` has sparse-checkout excluding `library/` on disk — reconcile `library/INDEX.md` directly via git blobs!)
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)
-- **0 queued Ready PRs** — standing by to sequentially reconcile and merge incoming PRs from the 11 active sibling lanes (`6` OA Literature Ingest + `5` Drain-Queue lanes) as each receives Coordinator `ready: <40-hex-sha>` authorization.
+- **0 queued Ready PRs** — standing by to sequentially reconcile and merge incoming PRs from the 11 active sibling lanes (`5` OA Literature Ingest + `6` Drain-Queue lanes) as each receives Coordinator `ready: <40-hex-sha>` authorization.
 
 ### §C. 11 Active Sibling Leases & Protected Donor Worktrees (`/Users/litlfred/space_cats/qou-wt/*`)
-- **6 Active OA Literature Ingest Lanes (`status: in-progress`):**
+- **5 Active OA Literature Ingest Lanes (`status: in-progress`):**
   1. `main-base`: `Sibling 3` (`aff53963`) on **`qou-oacl`** (`claude/library-ingest-oacl-coloured-invariants-20261128` -> unblocks `qou-g71v`).
   2. `ws2-bridge-hecke` (`PROTECTED:.lake-donor`): `Sibling 4` (`b9bebe13`) on **`qou-oagn`** (`claude/library-ingest-oagn-link-genus-20261128` -> feeds `#10129` & `#10137`).
-  3. `ws7-braid-readout` (`PROTECTED:.lake-donor`): `Sibling 11` (`e98f8bcc`) on **`qou-oahk`** (`claude/library-ingest-oahk-hecke-qschur-20261128` -> unblocks `qou-cb98` & `qou-2u6r`).
-  4. `ws8-thetak-gerbes`: `Sibling 14` (`8b8d6ac5`) on **`qou-oars`** (`claude/library-ingest-oars-quantum-resonance-20261128` -> feeds coherent `q`-tower resonance thread).
-  5. `ws15-p3-p5-p6`: `Sibling 9` (`62596b78`) on **`qou-oatr`** (`claude/library-ingest-oatr-transseries-resurgence-20261128` -> unblocks `qou-tr5s` & `qou-s5qs`).
-  6. `ws12-pr9180`: `Sibling 8` (`a508bf94`) on **`qou-oamr`** (`claude/library-ingest-oamr-measured-resonance-20261128` -> 14 OA measured-resonance papers).
-- **5 Active Drain-Queue Lanes (`status: in-progress`, branched off `ec017d597d92`):**
+  3. `ws8-thetak-gerbes`: `Sibling 14` (`8b8d6ac5`) on **`qou-oars`** (`claude/library-ingest-oars-quantum-resonance-20261128` -> feeds coherent `q`-tower resonance thread).
+  4. `ws15-p3-p5-p6`: `Sibling 9` (`62596b78`) on **`qou-oatr`** (`claude/library-ingest-oatr-transseries-resurgence-20261128` -> unblocks `qou-tr5s` & `qou-s5qs`).
+  5. `ws12-pr9180`: `Sibling 8` (`a508bf94`) on **`qou-oamr`** (`claude/library-ingest-oamr-measured-resonance-20261128` -> 14 OA measured-resonance papers).
+- **6 Active Drain-Queue Lanes (`status: in-progress`):**
+  6. `ws7-braid-readout` (`PROTECTED:.lake-donor`): `Sibling 11` (`e98f8bcc`) on **`qou-cb98` + `qou-2u6r`** (`claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128`, newly unblocked by `#10169`!).
   7. `ws6-exposition-pdf`: `Sibling 10` (`c2e3c1fb`) on **`qou-agth` + `qou-2hc7` + `qou-iryu`** (`claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`).
   8. `ws5-nov19-rebase`: `Sibling 2` (`96be6f9a`) on **`qou-qint`** (`claude/drain-qint-balanced-vs-geometric-20261128`).
   9. `ws3-l2-physics`: `Sibling 7` (`d24ec6e1`) on **`qou-m3tr` + `qou-yslf`** (`claude/drain-m3tr-yslf-equivariant-triangulation-20261128`).
@@ -79,8 +79,8 @@ blocked_by:
 - **Owner-fenced historical PRs (never auto-merge or close):** `#9400, #9383, #9217, #9176, #8735, #8734, #8692, #8154, #8150, #10010`.
 
 ### §E. Bidirectional Re-Entry, OA Literature Merge Reconciliation & 2026-11-28 Owner Rulings
-1. Run `python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sha ec017d597d92` first on wake/takeover.
-2. **OA Literature Ingest Merge Reconciliation (`qou-oacl..qou-oamr`):** Each PR additively touches `library/INDEX.md`, `folio/schema/references.ts`, and `references.bib` — on merge conflicts, union `folio/schema/references.ts` `ORDER` entries, regenerate `library/INDEX.md` via `python3 scripts/summarize-library.py --index-only` (or `--apply`), run `bun scripts/check-references-bib.ts --write` + `python3 scripts/lib/bib_ledger.py --parity`, tick off ingested papers + close the ingest bean, and leave the 1-line handoff note on the consuming bean/PR (`qou-oacl -> qou-g71v`, `qou-oagn -> #10129 & #10137`, `qou-oahk -> qou-cb98 & qou-2u6r`, `qou-oars/oamr -> resonance/collision thread`, `qou-oatr -> qou-tr5s & qou-s5qs`).
+1. Run `python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sha 161bf9431664` first on wake/takeover.
+2. **OA Literature Ingest Merge Reconciliation (`qou-oacl..qou-oamr`):** Union `folio/schema/references.ts` `ORDER` entries, merge `library/INDEX.md` sorted doc rows + header count directly from git blobs (`merge-runner` sparse-excludes `library/`), run `bun scripts/check-references-bib.ts --write` + `python3 scripts/lib/bib_ledger.py --parity`, tick off ingested papers + close the ingest bean, and leave the 1-line handoff note on the consuming bean/PR.
 3. Enforce `2026-11-28` owner rulings on every merge: **proton pin ONLY** (`physical_proton`; reject any new `"q0Anchor": "muon"` / `"q0_anchor": "muon"` witnesses), **`aether` terminology**, **`MEQOU` title**, `lean-callout-check.py --check` (`0`), `internal-ref-check.py --check` (`0`), and `link-defined-terms.py --count <= 138`.
 <!-- END_LIVE_RELAY_SNAPSHOT -->
 

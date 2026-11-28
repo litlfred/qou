@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:06Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T21:44:00Z
 parent: qou-mub3
 ---
 
@@ -65,3 +65,6 @@ Found by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8475, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Literature Handoff (2026-11-28)
+- **OA Literature Handoff (`qou-oahk`, 2026-11-28, PR #10169 `161bf9431664`):** Ingested `arxiv-math-0010054v1` (`hitchin2000`) and linked `wenzl1988` on `origin/main` — inspect `library/arxiv-math-0010054v1/sections/sec-020..023`.

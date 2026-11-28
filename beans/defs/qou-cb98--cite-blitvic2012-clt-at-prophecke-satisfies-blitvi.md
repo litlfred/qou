@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:12Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T21:44:00Z
 parent: qou-mub3
 ---
 
@@ -28,3 +28,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8486, closed o
 
 
 2026-11-21 (expo-chapter): BLOCKED on source. blitvic2012-clt (arXiv:1205.4003) is not in library/ (no INDEX row, no directory) and arxiv.org is refused by this session egress proxy, so Thm 2 eq. (12) cannot be checked. The json note says library/blitvic2012.pdf holds this paper; that file does not exist on main. Next step: ingest the PDF (uploads/ -> library/), then swap the locator at hecke-satisfies-blitvic-hypothesis-proof.md:82.
+
+## Literature Handoff (2026-11-28)
+- **OA Literature Handoff (`qou-oahk`, 2026-11-28, PR #10169 `161bf9431664`):** Ingested `arxiv-1205.4003v1` (`blitvic2012-clt`) and `arxiv-1111.6565v4` (`blitvic2012`) on `origin/main` — inspect `library/arxiv-1205.4003v1/sections/sec-001-11-main-results.md:70-158` for Theorem 2 / eq. (12).
