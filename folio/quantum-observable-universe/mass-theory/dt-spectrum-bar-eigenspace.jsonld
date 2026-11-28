@@ -15,6 +15,7 @@
   "kind": "proposition",
   "title": "The DT-spectrum split is the bar-eigenspace decomposition of the $q\\to0$ Stokes constants",
   "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
     "references/garoufalidis-gu-marino2021"
   ],
   "tags": [

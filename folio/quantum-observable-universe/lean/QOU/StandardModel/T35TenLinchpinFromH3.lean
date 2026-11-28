@@ -96,18 +96,18 @@ theorem ext_char_T35 (q : K) : ((-q⁻¹) * (-q⁻¹)) ^ 5 = (q ^ 10)⁻¹ := by
   rw [neg_mul_neg, ← pow_two, ← pow_mul, inv_pow]
 
 /-- `[n]_q = q^{n−1} + q^{n−3} + ⋯ + q^{1−n}`, written as a sum over `k < n`. -/
-def qInt (n : ℕ) (q : K) : K := ∑ k ∈ Finset.range n, q ^ k * (q⁻¹) ^ (n - 1 - k)
+def qIntBal (n : ℕ) (q : K) : K := ∑ k ∈ Finset.range n, q ^ k * (q⁻¹) ^ (n - 1 - k)
 
 /-- Telescoping identity `(q − q⁻¹) · qInt n q = qⁿ − q⁻ⁿ` for every `n : ℕ`. -/
 theorem sub_inv_mul_qInt (n : ℕ) (q : K) :
-    (q - q⁻¹) * qInt n q = q ^ n - q⁻¹ ^ n := by
+    (q - q⁻¹) * qIntBal n q = q ^ n - q⁻¹ ^ n := by
   induction n with
-  | zero => simp [qInt]
+  | zero => simp [qIntBal]
   | succ m ih =>
     rcases m with _ | m
-    · simp [qInt]
-    · have hstep : qInt (m + 2) q = q⁻¹ * qInt (m + 1) q + q ^ (m + 1) := by
-        unfold qInt
+    · simp [qIntBal]
+    · have hstep : qIntBal (m + 2) q = q⁻¹ * qIntBal (m + 1) q + q ^ (m + 1) := by
+        unfold qIntBal
         rw [Finset.sum_range_succ, Finset.mul_sum]
         have hzero : m + 2 - 1 - (m + 1) = 0 := by omega
         rw [hzero, pow_zero, mul_one]
@@ -119,8 +119,8 @@ theorem sub_inv_mul_qInt (n : ℕ) (q : K) :
         rw [hexp, hexp2, pow_succ]
         ring
       calc
-        (q - q⁻¹) * qInt (m + 2) q
-            = q⁻¹ * ((q - q⁻¹) * qInt (m + 1) q) + (q - q⁻¹) * q ^ (m + 1) := by
+        (q - q⁻¹) * qIntBal (m + 2) q
+            = q⁻¹ * ((q - q⁻¹) * qIntBal (m + 1) q) + (q - q⁻¹) * q ^ (m + 1) := by
               rw [hstep]; ring
         _ = q⁻¹ * (q ^ (m + 1) - q⁻¹ ^ (m + 1)) + (q - q⁻¹) * q ^ (m + 1) := by
               rw [ih]
@@ -131,14 +131,14 @@ theorem sub_inv_mul_qInt (n : ℕ) (q : K) :
 /-- **Bridge to the canonical balanced bracket** (`qou-qint`): off the singular locus
 `q - q⁻¹ = 0`, the homogeneous sum `qInt n q` equals `QOU.QInteger.qIntBal q n`. -/
 theorem qInt_eq_canonical (n : ℕ) (q : K) (hsing : q - q⁻¹ ≠ 0) :
-    qInt n q = QOU.QInteger.qIntBal q n := by
+    qIntBal n q = QOU.QInteger.qIntBal q n := by
   rw [QOU.QInteger.qIntBal_def, eq_div_iff hsing, mul_comm]
   exact sub_inv_mul_qInt n q
 
 /-- `(q − q⁻¹)·[10]_q = q¹⁰ − q⁻¹⁰`. -/
 theorem binomial_eq_qInt_ten (q : K) (hq : q ≠ 0) :
-    (q - q⁻¹) * qInt 10 q = q ^ 10 - (q ^ 10)⁻¹ := by
-  simp [qInt, Finset.sum_range_succ]
+    (q - q⁻¹) * qIntBal 10 q = q ^ 10 - (q ^ 10)⁻¹ := by
+  simp [qIntBal, Finset.sum_range_succ]
   field_simp; ring
 
 end Hecke

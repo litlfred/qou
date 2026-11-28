@@ -13,7 +13,7 @@ open QOU.Substrate QOU.AppendixSurreals.CollatzThreeForms
 
 /-- The two spellings of the contact threshold agree. -/
 theorem contactThreshold_eq_qInt (q : ℝ) (hq1 : q ≠ 1) :
-    contactThreshold q = Real.log (qInt q 3) / Real.log (qInt q 2) := by
+    contactThreshold q = Real.log (qIntGeo q 3) / Real.log (qIntGeo q 2) := by
   rw [contactThreshold, qInt_two q hq1, qInt_three q hq1]
 
 /-- **The two-sided threshold, in the library's own `qInt` terms.** The upper half
@@ -21,8 +21,8 @@ theorem contactThreshold_eq_qInt (q : ℝ) (hq1 : q ≠ 1) :
     PR supplies. Together they are the statement that theorem's docstring had
     been claiming. -/
 theorem qInt_contactThreshold_mem_Ioo (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) :
-    1 < Real.log (qInt q 3) / Real.log (qInt q 2) ∧
-      Real.log (qInt q 3) / Real.log (qInt q 2) < 2 := by
+    1 < Real.log (qIntGeo q 3) / Real.log (qIntGeo q 2) ∧
+      Real.log (qIntGeo q 3) / Real.log (qIntGeo q 2) < 2 := by
   rw [← contactThreshold_eq_qInt q hq1]
   exact contactThreshold_mem_Ioo q hq
 
