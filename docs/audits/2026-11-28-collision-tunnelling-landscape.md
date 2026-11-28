@@ -91,3 +91,30 @@ Furey 2018 (§4.3, minimal left ideal Cl(6)v): colour singlets at occupation 0 a
 KG blocks (knots-particles-confinement, §Confined particles and shells):
 def:collision-transition, prop:collision-gap-threshold (+ proof),
 prop:collision-no-metastability (+ proof), rem:collision-lagrangian-height.
+
+## Round 3: two particles, one bond (owner card, 2026-11-28)
+
+Probe `computations/probes/collision_two_particle_probe.py`, witness
+`collision-two-particle-probe.witness.json`. H_6, k_i in 1..6, m in 1..3 (108
+states), reading 3 on the bonded group and on each particle alone. Same certified
+dual as round 2 (bound gap 2.1e-16).
+
+- **Dual not degenerate.** μ*: group(5,1) 0.95227, alone (2,1) 1.00324 on each
+  particle; the optimal-face range of each multiplier is below 4e-9. g* = 11.088,
+  ILP = 16 at (3,3;1), integrality gap 4.912. Relaxation mixture: (1,1;1) 0.398,
+  (1,3;1) and (3,1;1) 0.259 each, (3,3;2) 0.085.
+- **Penalty at max μ\*:** only (3,3;1) is metastable.
+- **Lagrangian:** 9 strict local minima. Confined and metastable: (3,3;1),
+  (3,6;1), (6,3;1), (6,6;1). Gaps up 7.684 (= L difference 6.021 + 1.663), down
+  1.663, as detailed balance requires. Bond powers m = 2, 3 are confined but not
+  minima. Unconfined minima: (1,1;1), (1,3;1), (3,1;1) at L = g* (tied with
+  (3,3;1)), and (6,1;1), (1,6;1) at the next level.
+- **Why the ties:** complementary slackness. Every state with positive weight in
+  the optimal primal mixture has L = g* = min L. So the unconfined minima at the
+  bottom level are exactly the relaxation's support. This is a property of any LP
+  dual height, not of this system; it predicts the A = 3 flatness too.
+
+Reading: the two-particle dual is clean (unique μ*, ILP optimum metastable, a
+period-3 ladder per particle), but the dual height alone cannot separate the
+integer optimum from the relaxation's unconfined support. A separating height
+needs a term beyond the LP dual, e.g. a cutting plane or the SDP (Lasserre) lift.

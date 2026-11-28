@@ -16,6 +16,7 @@ export default remark({
     witness: [
       "computations/probes/collision-lagrangian-height-probe.witness.json",
       "computations/probes/collision-tunnelling-landscape-probe.witness.json",
+      "computations/probes/collision-two-particle-probe.witness.json",
     ],
     status: "verified",
   },
