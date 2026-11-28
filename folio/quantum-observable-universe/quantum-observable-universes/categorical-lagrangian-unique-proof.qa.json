@@ -1608,6 +1608,21 @@
         "severity": "major",
         "evidence": "Templated proof-strategy preamble: 'The proof strategy rests on algebraic rigidity and the categorical action principle. We assume an arbitrary endomorphism in $\\mathrm{End}(A)$ that acts as a Lagrangian and show that enforcing the variational equations uniquely constrains it to be identical to $L_q = D^2 + \\psi^* \\otimes D \\psi$.' The body assumes no arbitrary endomorphism and enforces no variational equations; it cites uniqueness of \\mathcal{D}_\\nabla, uniqueness of \\psi^* given \\psi and the antipode, and closure under addition. Same plain-L/plain-D notation break as the exists-proof sibling.",
         "notes": "NOT fixed inline: the preamble carries a formula, so it falls outside the pure-prose small-trap threshold. Proposed: delete the preamble, matching the sibling fixes in this chapter. Flagged as the highest-value of the four: the variational characterisation the preamble invokes is exactly what prop:categorical-lagrangian-unique needs in order not to be vacuous (as written, 'any endomorphism equal to the formula coincides with \\mathcal{L}_q' is true by substitution), so deleting the preamble should be paired with a decision on whether that characterisation can be proved or the uniqueness claim should be dropped."
+      },
+      {
+        "field_hash": {
+          "md": "bd9aba7c083e",
+          "ts": "047f7783ea28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:59.707Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Removed templated strategy preamble; proof states the construction/uniqueness argument directly (qou-9iqh)."
       }
     ],
     "trap-thesis-restatement": [
@@ -1785,6 +1800,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:07:26.012Z",
+  "updated_at": "2026-11-28T22:22:59.707Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

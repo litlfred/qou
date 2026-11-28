@@ -59,7 +59,7 @@ filtration):
      unit-restriction collapse under `IsLeftRegular`, and explicit refutability on free data.
 
 -- Ref: [habiro2008] Habiro, Invent. Math. 171 (2008) 1-81
--- Ref: [ohtsuki1996] Ohtsuki, Math. Proc. Cambridge Philos. Soc. 119 (1996) 655-672
+-- Ref: [ohtsuki1996] Ohtsuki, J. Knot Theory Ramifications 5 (1996) 101-115
 -- Ref: [garoufalidis2004] Garoufalidis, Geom. Topol. Monogr. 7 (2004) 291-309
 -/
 

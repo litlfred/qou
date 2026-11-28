@@ -29,7 +29,7 @@ as an exact equality.
 ## Nature of the empirical residual
 
 The empirical table on light atoms
-([rem:mass-endomorphism-jet-tower §all-pairs vs adjacent error](#rem:mass-endomorphism-jet-tower))
+([jet-brane reformulation of the mass tower](#rem:mass-endomorphism-jet-tower), all-pairs vs adjacent error)
 shows that the all-pairs sum at jet level $0$ leaves a sub-1%
 residual to CODATA — e.g., $0.57\%$ for $^6\mathrm{Li}$, $0.86\%$
 for $^{16}\mathrm{O}$. The lemma above says **this residual is not
@@ -39,7 +39,7 @@ contribution** of the brane tower not yet captured by the level-$0$
 truncation.
 
 This is consistent with the jet-tower formula
-([eq:jet-tower-mass](#rem:mass-endomorphism-jet-tower)):
+([the jet-tower mass expansion](#rem:mass-endomorphism-jet-tower)):
 
 $$
   \mathfrak{m}(\varrho)

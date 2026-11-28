@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-interactions-table2-data",
   "kind": "table",
-  "title": "Table 2 from tm-interactions",
+  "title": "Parity-resolved amplitudes of the $2 \\times 2$ Toffoli transfer matrix",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-interactions"
   ],

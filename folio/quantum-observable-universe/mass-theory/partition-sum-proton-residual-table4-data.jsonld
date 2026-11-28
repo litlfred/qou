@@ -13,7 +13,7 @@
   ],
   "label": "tbl:partition-sum-proton-residual-table4-data",
   "kind": "table",
-  "title": "Table 4 from conj:partition-sum-proton-residual",
+  "title": "Archived proton mass-tower normalisations compared with the canonical Borromean tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual"
   ],

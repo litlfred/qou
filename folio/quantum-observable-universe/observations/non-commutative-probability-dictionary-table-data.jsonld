@@ -13,7 +13,7 @@
   ],
   "label": "tbl:non-commutative-probability-dictionary-table-data",
   "kind": "table",
-  "title": "Data table from rem:non-commutative-probability-dictionary",
+  "title": "Dictionary between classical probability spaces and the type-$\\mathrm{II}_1$ Hecke–Markov algebra",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary"
   ],

@@ -2310,5 +2310,9 @@ import QOU.Core.QIntegerConventionBridge
 import QOU.Nuclear.TetrahedralAlphaSimplexCoordination
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
+import MathlibExt.HbarQCanonical
+import HeckeTemperleyLieb.MalcevQuillenAndJucysMurphyDeformation
+import QOU.Nuclear.NucleusFlavourRankOneLedger
 import MathlibExt.StackGerbeCentralExtensionTheorem417
+import MathlibExt.MagnusChenAndAssociatorConjugation
 import HeckeTemperleyLieb.HookSquareContentAndMayaPolynomial

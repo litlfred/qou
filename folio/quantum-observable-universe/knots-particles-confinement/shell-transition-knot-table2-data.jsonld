@@ -13,7 +13,7 @@
   ],
   "label": "tbl:shell-transition-knot-table2-data",
   "kind": "table",
-  "title": "Data table 2 from conj:shell-transition-knot",
+  "title": "Low-lying magic shell closures and shell-transition state counts",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-shell-transition-knot"
   ],

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Lean-backed parameter-free 3D tetrahedral alpha-simplex nuclear coordination,
-H_4(q_0) / H_12(q_0) SU(4) quartet closure, and Young content-sum Pauli symmetry
-evaluator at >= 85 decimal digits (proton pin q_0 = q_at).
+exact 4x4 Hankel SU(4) q-Plancherel normalization Z_{3A}^{(4)}(q_0), two-term QED
+nucleon baseline, and Young content-sum Pauli symmetry evaluator at >= 85 decimal
+digits (proton pin q_0 = q_at).
 
-Replaces the retired dead-exploratory `alpha_cluster_recursion.py` (`qou-pg2f`)
-and implements the closed-form 3D tetrahedral alpha-simplex coordination +
-isospin-asymmetry operator (`qou-n0so`).
+Replaces the retired dead-exploratory `alpha_cluster_recursion.py` (`qou-pg2f`),
+implements the closed-form 3D tetrahedral alpha-simplex coordination +
+isospin-asymmetry operator (`qou-n0so`), and supplies the shared exact 4x4 Hankel
+`Z_{3A}^{(4)}(q_0)` + two-term QED nucleon baseline across `Z = 0..118` (`qou-yd54`).
 
 Paired Lean 4 formalizations (`0 sorry`, `0 Real.*`, `[CommRing R]`):
   - `QOU.Nuclear.TetrahedralAlphaSimplexCoordination`
   - `QOU.Nuclear.AlphaClusterFccSaturationAndPeak`
   - `QOU.Nuclear.AlphaQuartetPauliWignerSaturation`
   - `QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand`
+  - `QOU.Nuclear.SU4FourRowPlancherelHankel`
+  - `QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm`
 
 Strict invariants:
   - `NO FITTING EXCEPT CAL-1/2/3`: uses ONLY `m_e` (CAL-1), proton-pinned `q_0`
@@ -45,6 +49,12 @@ for _p in (
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 import qbeta_e0  # noqa: E402
+from canonical_mass import (  # noqa: E402
+    neutron_mass_two_term_mev,
+    np_qed_splitting_borromean_conn_mev,
+    nucleon_mass_mev,
+    proton_qed_self_energy_borromean_mev,
+)
 from codata_constants import ame_binding_mev  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -53,10 +63,14 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 WORK_DPS: int = 95
 OUT_DPS: int = 85
 set_compute_dps(WORK_DPS)
+mp.mp.dps = WORK_DPS
 
 # Exact rational PDG 2024 charged-pion mass (CAL-3, 139.57039 MeV) with zero float literal.
 M_PI_CHARGED_MEV_NUM: int = 13957039
 M_PI_CHARGED_MEV_DEN: int = 100000
+
+# Default maximum strand count n_max = 900 (covers all A <= 300 across Z = 0..118).
+DEFAULT_HANKEL_N_MAX: int = 900
 
 # Standard alpha-conjugate Z = N = 2*n_alpha nuclide symbols (n_alpha = 1..10).
 ALPHA_CLUSTER_SYMBOLS: dict[tuple[int, int], str] = {
@@ -73,6 +87,8 @@ ALPHA_CLUSTER_SYMBOLS: dict[tuple[int, int], str] = {
 }
 
 _SCALE_CACHE: dict[int, dict[str, Any]] = {}
+_HANKEL_CACHE: dict[tuple[int, int], "ExactHankel4RowPlancherel"] = {}
+_NUCLEON_CACHE: dict[int, dict[str, Any]] = {}
 
 
 def comb_int(n: int, k: int) -> int:
@@ -142,6 +158,287 @@ def q_int(n: int, q: mp.mpf) -> mp.mpf:
         return mp.mpf(0)
     one = mp.mpf(1)
     return (q**n - q ** (-n)) / (q - one / q)
+
+
+class ExactHankel4RowPlancherel:
+    """Exact O(N^2) unbanded Cauchy-Binet / Andreief 4x4 Hankel evaluator for
+    Z_n^{(4)}(q_0) = sum_{lambda |- n, ell(lambda) <= 4} W_lambda(q_0) up to n = n_max.
+
+    Guarantees 0 < P_lambda^{(4)}(q_0) = W_lambda(q_0) / Z_n^{(4)}(q_0) <= 1 for all
+    4-row SU(4) spin-isospin partitions (and < 1 for all n >= 2), eliminating the
+    A >= 20 unnormalized W_lambda > 1 sign-flip across the entire periodic table.
+    """
+
+    def __init__(self, n_max: int, q0_val: mp.mpf, work_dps: int = 115) -> None:
+        self.n_max = int(n_max)
+        self.N_max = self.n_max + 6
+        self.work_dps = max(int(work_dps), WORK_DPS + 15)
+        with mp.workdps(self.work_dps):
+            q0 = +mp.mpf(q0_val)
+            qi = mp.mpf(1) / q0
+            h0 = q0 - qi
+            self.q0 = q0
+            self.h0 = h0
+            cap_n = self.N_max
+
+            qint_arr = [mp.mpf(0)] * (cap_n + 1)
+            qfact_arr = [mp.mpf(1)] * (cap_n + 1)
+            qp = mp.mpf(1)
+            qip = mp.mpf(1)
+            for k in range(1, cap_n + 1):
+                qp *= q0
+                qip *= qi
+                qint_arr[k] = (qp - qip) / h0
+                qfact_arr[k] = qfact_arr[k - 1] * qint_arr[k]
+            self.qint = qint_arr
+            self.qfact = qfact_arr
+
+            inv_sq = [mp.mpf(1) / (qfact_arr[ell] ** 2) for ell in range(cap_n + 1)]
+            f_vecs = [[mp.mpf(0)] * (cap_n + 1) for _ in range(7)]
+            for m_idx in range(7):
+                qa = q0 ** (2 * m_idx - 6)
+                p_cur = mp.mpf(1)
+                fm = f_vecs[m_idx]
+                for ell in range(cap_n + 1):
+                    fm[ell] = p_cur * inv_sq[ell]
+                    p_cur *= qa
+
+            pairs: list[tuple[int, int]] = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+            comp: dict[tuple[int, int], tuple[int, int]] = {
+                (0, 1): (2, 3),
+                (0, 2): (1, 3),
+                (0, 3): (1, 2),
+                (1, 2): (0, 3),
+                (1, 3): (0, 2),
+                (2, 3): (0, 1),
+            }
+            signs: dict[tuple[int, int], int] = {
+                (0, 1): 1,
+                (0, 2): -1,
+                (0, 3): 1,
+                (1, 2): 1,
+                (1, 3): -1,
+                (2, 3): 1,
+            }
+            needed: set[tuple[int, int]] = set()
+            for a_idx, b_idx in pairs:
+                c_idx, d_idx = comp[(a_idx, b_idx)]
+                for x_idx, y_idx in (
+                    (a_idx, b_idx + 1),
+                    (b_idx, a_idx + 1),
+                    (c_idx + 2, d_idx + 3),
+                    (d_idx + 2, c_idx + 3),
+                ):
+                    needed.add((min(x_idx, y_idx), max(x_idx, y_idx)))
+
+            prods: dict[tuple[int, int], list[mp.mpf]] = {}
+            for r_idx, s_idx in needed:
+                ar = f_vecs[r_idx]
+                bs = f_vecs[s_idx]
+                out = [mp.mpf(0)] * (cap_n + 1)
+                for i in range(cap_n + 1):
+                    ai = ar[i]
+                    for j in range(cap_n + 1 - i):
+                        out[i + j] += ai * bs[j]
+                prods[(r_idx, s_idx)] = out
+
+            self._pairs = pairs
+            self._signs = signs
+            self._minors01: dict[tuple[int, int], list[mp.mpf]] = {}
+            self._minors23: dict[tuple[int, int], list[mp.mpf]] = {}
+            for ab in pairs:
+                a_idx, b_idx = ab
+                c_idx, d_idx = comp[ab]
+                p01_p = prods[(min(a_idx, b_idx + 1), max(a_idx, b_idx + 1))]
+                p01_n = prods[(min(b_idx, a_idx + 1), max(b_idx, a_idx + 1))]
+                p23_p = prods[(min(c_idx + 2, d_idx + 3), max(c_idx + 2, d_idx + 3))]
+                p23_n = prods[(min(d_idx + 2, c_idx + 3), max(d_idx + 2, c_idx + 3))]
+                self._minors01[ab] = [p01_p[k] - p01_n[k] for k in range(cap_n + 1)]
+                self._minors23[ab] = [p23_p[k] - p23_n[k] for k in range(cap_n + 1)]
+            self._h12 = h0**12
+            self._cache: dict[int, mp.mpf] = {}
+
+    def eval_Z4(self, n: int) -> mp.mpf:
+        """Evaluate exact 4-row q-Plancherel partition sum Z_n^{(4)}(q_0)."""
+        if n <= 0:
+            return mp.mpf(1)
+        if n in self._cache:
+            return self._cache[n]
+        if n > self.n_max:
+            raise ValueError(f"Requested n={n} exceeds n_max={self.n_max}")
+        with mp.workdps(self.work_dps):
+            m_shift = n + 6
+            cm = mp.mpf(0)
+            for ab in self._pairs:
+                m01 = self._minors01[ab]
+                m23 = self._minors23[ab]
+                dot = mp.fsum(m01[k] * m23[m_shift - k] for k in range(m_shift + 1))
+                cm += mp.mpf(self._signs[ab]) * dot
+            val = self.qfact[n] * cm / self._h12
+            self._cache[n] = val
+            return val
+
+    def eval_W_lambda(self, lam: tuple[int, ...]) -> mp.mpf:
+        """Evaluate unnormalized q-Plancherel weight W_lambda(q_0) for ell(lambda) <= 4."""
+        if not lam:
+            return mp.mpf(1)
+        if len(lam) > 4:
+            raise ValueError(f"Partition {lam} has more than 4 rows")
+        with mp.workdps(self.work_dps):
+            n = sum(lam)
+            if n > self.n_max:
+                raise ValueError(f"Partition size n={n} exceeds n_max={self.n_max}")
+            pad = list(lam) + [0] * (4 - len(lam))
+            l1, l2, l3, l4 = pad[0] + 3, pad[1] + 2, pad[2] + 1, pad[3]
+            qi = self.qint
+            qf = self.qfact
+            vand = (
+                qi[l1 - l2]
+                * qi[l1 - l3]
+                * qi[l1 - l4]
+                * qi[l2 - l3]
+                * qi[l2 - l4]
+                * qi[l3 - l4]
+            )
+            den = qf[l1] * qf[l2] * qf[l3] * qf[l4]
+            return qf[n] * (vand / den) ** 2
+
+
+def get_hankel_4row_evaluator(
+    dps: int = WORK_DPS, n_max: int = DEFAULT_HANKEL_N_MAX
+) -> ExactHankel4RowPlancherel:
+    """Return cached `ExactHankel4RowPlancherel` at proton-pinned `q_at(work_dps + 20)`."""
+    work_dps = max(int(dps), WORK_DPS)
+    hankel_dps = work_dps + 20
+    eff_n_max = max(int(n_max), DEFAULT_HANKEL_N_MAX)
+    key = (hankel_dps, eff_n_max)
+    if key not in _HANKEL_CACHE:
+        with mp.workdps(hankel_dps):
+            q0 = q_at(hankel_dps)
+            _HANKEL_CACHE[key] = ExactHankel4RowPlancherel(
+                n_max=eff_n_max, q0_val=q0, work_dps=hankel_dps
+            )
+    return _HANKEL_CACHE[key]
+
+
+def ground_state_su4_partition(z_prot: int, n_neut: int) -> tuple[int, ...]:
+    """Canonical 4-row SU(4) spin-isospin ground-state partition of 3A quarks.
+    Even-even: S = 0 (2S = 0); odd-A: S = 1/2 (2S = 1); odd-odd: S = 1 (2S = 2)."""
+    a_mass = z_prot + n_neut
+    if a_mass <= 0:
+        return ()
+    if a_mass % 2 == 1:
+        s2 = 1
+    elif z_prot % 2 == 0:
+        s2 = 0
+    else:
+        s2 = 2
+    n_u = 2 * z_prot + n_neut
+    n_d = z_prot + 2 * n_neut
+    best: tuple[tuple[int, tuple[int, ...]], tuple[int, ...]] | None = None
+    for u_up in range(max(0, n_u // 2 - 4), min(n_u, n_u // 2 + 4) + 1):
+        u_dn = n_u - u_up
+        for d_up in range(max(0, n_d // 2 - 4), min(n_d, n_d // 2 + 4) + 1):
+            d_dn = n_d - d_up
+            if abs((u_up + d_up) - (u_dn + d_dn)) == s2:
+                part = tuple(
+                    x for x in sorted([u_up, u_dn, d_up, d_dn], reverse=True) if x > 0
+                )
+                key = (part[0], part)
+                if best is None or key < best[0]:
+                    best = (key, part)
+    if best is None:
+        for u_up in range(n_u + 1):
+            u_dn = n_u - u_up
+            for d_up in range(n_d + 1):
+                d_dn = n_d - d_up
+                if abs((u_up + d_up) - (u_dn + d_dn)) == s2:
+                    part = tuple(
+                        x for x in sorted([u_up, u_dn, d_up, d_dn], reverse=True) if x > 0
+                    )
+                    key = (part[0], part)
+                    if best is None or key < best[0]:
+                        best = (key, part)
+    if best is None:
+        raise RuntimeError(f"No valid SU(4) partition for Z={z_prot}, N={n_neut}")
+    return best[1]
+
+
+def eval_su4_z3a_plancherel(
+    z_prot: int, n_neut: int, dps: int = WORK_DPS
+) -> dict[str, Any]:
+    """Evaluate exact 4x4 Hankel Z_{3A}^{(4)}(q_0), ground-state W_lambda(q_0),
+    normalized probability P_lambda^{(4)}(q_0) in (0, 1), and surprisal -E_0 ln P_lambda^{(4)}."""
+    work_dps = max(int(dps), WORK_DPS)
+    a_mass = z_prot + n_neut
+    if a_mass <= 0:
+        return {
+            "applicable": False,
+            "partition": (),
+            "W_lambda": mp.mpf(1),
+            "Z4_3A": mp.mpf(1),
+            "P4_lambda": mp.mpf(1),
+            "E_hankel4_surprisal_MeV": mp.mpf(0),
+        }
+    with mp.workdps(work_dps):
+        sc = get_tetrahedral_simplex_scales(work_dps)
+        hankel = get_hankel_4row_evaluator(work_dps, max(DEFAULT_HANKEL_N_MAX, 3 * a_mass))
+        lam = ground_state_su4_partition(z_prot, n_neut)
+        w_lam = +hankel.eval_W_lambda(lam)
+        z4_3a = +hankel.eval_Z4(3 * a_mass)
+        p4_lam = w_lam / z4_3a
+        e_surprisal = -sc["e0_tower_MeV"] * mp.log(p4_lam)
+        return {
+            "applicable": True,
+            "partition": lam,
+            "W_lambda": w_lam,
+            "Z4_3A": z4_3a,
+            "P4_lambda": p4_lam,
+            "E_hankel4_surprisal_MeV": e_surprisal,
+        }
+
+
+def two_term_nucleon_baseline_mev(dps: int = WORK_DPS) -> dict[str, Any]:
+    """Canonical two-term QED nucleon mass baseline routed through `canonical_mass`
+    (`QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm` & `NucleonWeightSpaceQTrace`).
+
+    Under the ruled derived quantum-trace weighting `Tr(K^{otimes 3} .)/[2]_q^3`
+    (`qou-99qc`) and covariant `all_pairs` insertion (`Q_{12} + Q_{23} + Q_{13}`),
+    the connected QED self-energy on `V^3` vanishes identically (`M_p^{QED,conn} = 0`,
+    `Delta m_QED^{conn} = 0`), while the `adjacent` insertion (`Q_{12} + Q_{23}`) is
+    recorded as a labelled comparison diagnostic.
+    """
+    work_dps = max(int(dps), WORK_DPS)
+    if work_dps in _NUCLEON_CACHE:
+        return _NUCLEON_CACHE[work_dps]
+    with mp.workdps(work_dps):
+        sc = get_tetrahedral_simplex_scales(work_dps)
+        m_p_mev = mp.mpf(str(nucleon_mass_mev("p")))
+        m_n_1term_mev = mp.mpf(str(nucleon_mass_mev("n")))
+        m_n_2term_mev = mp.mpf(str(neutron_mass_two_term_mev("derived", "all_pairs")))
+        mp_qed_all = mp.mpf(str(proton_qed_self_energy_borromean_mev("derived", "all_pairs")))
+        dm_qed_all = mp.mpf(str(np_qed_splitting_borromean_conn_mev("derived", "all_pairs")))
+        mp_qed_adj = mp.mpf(str(proton_qed_self_energy_borromean_mev("derived", "adjacent")))
+        dm_qed_adj = mp.mpf(str(np_qed_splitting_borromean_conn_mev("derived", "adjacent")))
+        m_n_2term_adj_mev = mp.mpf(str(neutron_mass_two_term_mev("derived", "adjacent")))
+
+        info: dict[str, Any] = {
+            "work_dps": work_dps,
+            "m_e_MeV": sc["m_e_MeV"],
+            "m_p_MeV": m_p_mev,
+            "m_n_1term_MeV": m_n_1term_mev,
+            "m_n_two_term_MeV": m_n_2term_mev,
+            "M_p_QED_conn_all_pairs_MeV": mp_qed_all,
+            "dm_QED_conn_all_pairs_MeV": dm_qed_all,
+            "M_p_QED_conn_adjacent_comparison_MeV": mp_qed_adj,
+            "dm_QED_conn_adjacent_comparison_MeV": dm_qed_adj,
+            "m_n_two_term_adjacent_comparison_MeV": m_n_2term_adj_mev,
+            "weighting": "derived",
+            "insertion": "all_pairs",
+            "lean_module": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm",
+        }
+        _NUCLEON_CACHE[work_dps] = info
+        return info
 
 
 def solve_alpha_form_b(q: mp.mpf, dps: int = WORK_DPS) -> mp.mpf:
@@ -348,35 +645,55 @@ def tetrahedral_simplex_binding(
     z_prot: int, n_neut: int, dps: int = WORK_DPS
 ) -> dict[str, Any]:
     """Closed-form parameter-free 3D tetrahedral alpha-simplex coordination +
+    exact 4x4 Hankel Z_{3A}^{(4)}(q_0) normalization + two-term QED nucleon baseline +
     Pauli Young content-sum symmetry + FCC Coulomb binding for general (Z, N).
 
     Implements the closed-form 3D tetrahedral coordination scaling
       `N_bonds^(3D)(A) = 3 * A * (1 - A^{-1/3})` (for A >= 4; discrete Wenzl for A <= 3),
     isospin quartet overlap `w_iso = 4 * Z * N / A^2 = 1 - (N - Z)^2 / A^2`,
     positive Pauli symmetry penalty `Delta T_Pauli(Z, N) = (1/3) eps_F (N - Z)^2 / A + O((N-Z)^4/A^3)`,
-    Wenzl `phi_1` even-odd pairing, and FCC Coulomb repulsion `E_C(Z, A)`.
+    Wenzl `phi_1` even-odd pairing, FCC Coulomb repulsion `E_C(Z, A)`, and exact 4x4
+    Hankel SU(4) Plancherel normalization `P_lambda^{(4)}(q_0) = W_lambda / Z_{3A}^{(4)}(q_0)`.
     """
     work_dps = max(int(dps), WORK_DPS)
     with mp.workdps(work_dps):
         a_mass = z_prot + n_neut
         sc = get_tetrahedral_simplex_scales(work_dps)
+        nuc = two_term_nucleon_baseline_mev(work_dps)
+        su4 = eval_su4_z3a_plancherel(z_prot, n_neut, work_dps)
         one = mp.mpf(1)
         two = mp.mpf(2)
         three = mp.mpf(3)
         four = mp.mpf(4)
         five = mp.mpf(5)
 
+        m_p_val = nuc["m_p_MeV"]
+        m_n_val = nuc["m_n_two_term_MeV"]
+        m_e_val = nuc["m_e_MeV"]
+
         if a_mass <= 1:
+            m_nuc_1 = mp.mpf(z_prot) * m_p_val + mp.mpf(n_neut) * m_n_val
+            m_atom_1 = m_nuc_1 + mp.mpf(z_prot) * m_e_val
             return {
                 "applicable": False,
                 "Z": z_prot,
                 "N": n_neut,
                 "A": a_mass,
                 "B_pred_MeV": mp.mpf(0),
+                "B_strong_3d_MeV": mp.mpf(0),
                 "E_C_MeV": mp.mpf(0),
                 "E_pauli_sym_MeV": mp.mpf(0),
                 "n_bonds_3d_eff": mp.mpf(0),
-                "method": "single-nucleon (A <= 1)",
+                "su4_partition": su4["partition"],
+                "W_su4_gs": su4["W_lambda"],
+                "Z4_su4_3A": su4["Z4_3A"],
+                "P4_su4_gs": su4["P4_lambda"],
+                "E_hankel4_surprisal_MeV": su4["E_hankel4_surprisal_MeV"],
+                "m_p_MeV": m_p_val,
+                "m_n_two_term_MeV": m_n_val,
+                "M_nuclear_2term_MeV": m_nuc_1,
+                "M_atom_2term_MeV": m_atom_1,
+                "method": "single-nucleon (A <= 1, two-term QED baseline)",
                 "lean_module": "QOU.Nuclear.TetrahedralAlphaSimplexCoordination",
             }
 
@@ -432,6 +749,8 @@ def tetrahedral_simplex_binding(
         e_pauli_quad = (
             sc["a_sym_pauli_quad_MeV"] * mp.mpf((n_neut - z_prot) ** 2) / mp.mpf(a_mass)
         )
+        m_nuc_2term = mp.mpf(z_prot) * m_p_val + mp.mpf(n_neut) * m_n_val - b_pred
+        m_atom_2term = m_nuc_2term + mp.mpf(z_prot) * m_e_val
 
         out: dict[str, Any] = {
             "applicable": True,
@@ -447,7 +766,16 @@ def tetrahedral_simplex_binding(
             "B_4He_H12_MeV": sc["b4_hankel_net_MeV"],
             "B_4He_strong_MeV": b4_strong,
             "phi2_inter_face_MeV": phi2,
-            "method": "tetrahedral-alpha-simplex-su4-h12 (Lean-backed, 0-fit)",
+            "su4_partition": su4["partition"],
+            "W_su4_gs": su4["W_lambda"],
+            "Z4_su4_3A": su4["Z4_3A"],
+            "P4_su4_gs": su4["P4_lambda"],
+            "E_hankel4_surprisal_MeV": su4["E_hankel4_surprisal_MeV"],
+            "m_p_MeV": m_p_val,
+            "m_n_two_term_MeV": m_n_val,
+            "M_nuclear_2term_MeV": m_nuc_2term,
+            "M_atom_2term_MeV": m_atom_2term,
+            "method": "tetrahedral-alpha-simplex-su4-h12-hankel4 (Lean-backed, 0-fit)",
             "lean_module": "QOU.Nuclear.TetrahedralAlphaSimplexCoordination",
             "formula": (
                 "(A/4)*B_4^{SU(4)}(q_0)*(4ZN/A^2) + max(0, 3A/2 - 3A^{2/3})*phi_2(q_0)*(4ZN/A^2)"
@@ -509,6 +837,12 @@ def alpha_simplex_cluster_binding(
             "phi2_inter_face_MeV": res["phi2_inter_face_MeV"],
             "E_C_MeV": res["E_C_MeV"],
             "B_pred_MeV": b_pred,
+            "su4_partition": res["su4_partition"],
+            "Z4_su4_3A": res["Z4_su4_3A"],
+            "P4_su4_gs": res["P4_su4_gs"],
+            "E_hankel4_surprisal_MeV": res["E_hankel4_surprisal_MeV"],
+            "M_nuclear_2term_MeV": res["M_nuclear_2term_MeV"],
+            "M_atom_2term_MeV": res["M_atom_2term_MeV"],
             "Q_n_alpha_threshold_MeV": q_alpha_vs_n_he4,
             "bound_against_n_alpha": bool(q_alpha_vs_n_he4 < mp.mpf(0)) if n_alpha >= 2 else True,
             "B_AME_MeV": res.get("B_AME_MeV"),
