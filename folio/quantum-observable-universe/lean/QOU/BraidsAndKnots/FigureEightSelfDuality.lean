@@ -213,4 +213,129 @@ theorem archimedean_selfDual_iff_im_eq_zero (V : ℂ) :
   have hre : (V.re : ℂ) = V := Complex.conj_eq_iff_re.mp h
   rw [hre]
 
+/-! ## §5. Markov-Trace Frobenius Pairing & `4₁` Amphichiral Self-Duality (bean `8gzz`)
+
+In the $\hat{A}_{4_1}$ module construction, a $(\sigma_A, \sigma)$-equivariant trace
+$\tau : A \to R$ on a ring $A$ equipped with a mirror/bar anti-involution
+$\sigma_A : A \to A$ defines the $\sigma$-sesquilinear Frobenius pairing
+$$\langle x, y \rangle_{\tau, \sigma_A} := \tau(x \cdot \sigma_A(y)).$$
+Over any `[CommRing R]` and `[Ring A]`:
+1. `figureEightWrithe_eq_zero`: writhe $w(4_1) = 1 - 1 + 1 - 1 = 0$.
+2. `sigma_frobeniusPairing`: $\sigma(\langle x, y \rangle) = \langle y, x \rangle$
+   ($\sigma$-Hermitian symmetry).
+3. `frobeniusPairing_self_barOdd_zero` & `frobeniusPairing_self_barEven_two`:
+   every diagonal pairing $\langle x, x \rangle$ is $\sigma$-fixed, with zero
+   bar-odd (Chern–Simons) face and bar-even face $2\langle x, x \rangle$.
+4. `frobeniusPairing_amphichiral_eq_trace_sq` & `frobeniusPairing_amphichiral_selfAdjoint`:
+   for an amphichiral ($\sigma_A(u) = u$) element $u$ (instantiated concretely by
+   `jonesFigureEight` under `laurentBar`), $\langle u, u \rangle = \tau(u^2)$ and
+   right multiplication by $u$ is self-adjoint under $\langle \cdot, \cdot \rangle_{\tau, \sigma_A}$. -/
+
+/-- Crossing signs of the 4-crossing braid word $\sigma_1 \sigma_2^{-1} \sigma_1 \sigma_2^{-1}$
+    of the figure-eight knot $4_1$. -/
+def figureEightCrossingSigns : List ℤ := [1, -1, 1, -1]
+
+/-- Total writhe $w(4_1) = \sum \epsilon_i$ of the figure-eight braid word. -/
+def figureEightWrithe : ℤ := figureEightCrossingSigns.sum
+
+/-- Amphichiral writhe vanishing: $w(4_1) = 1 - 1 + 1 - 1 = 0$. -/
+theorem figureEightWrithe_eq_zero : figureEightWrithe = 0 := rfl
+
+section FrobeniusPairing
+
+variable {A : Type*} [Ring A]
+
+/-- Markov-trace Frobenius pairing $\langle x, y \rangle_{\tau, \sigma_A} := \tau(x \cdot \sigma_A(y))$. -/
+def frobeniusPairing (τ : A → R) (σA : A → A) (x y : A) : R :=
+  τ (x * σA y)
+
+/-- **$\sigma$-Hermitian symmetry of the Markov-trace Frobenius form (`8gzz`).** -/
+theorem sigma_frobeniusPairing
+    (τ : A → R) (σA : A → A)
+    (hcyc : ∀ a b : A, τ (a * b) = τ (b * a))
+    (hanti : ∀ a b : A, σA (a * b) = σA b * σA a)
+    (hinv : ∀ a : A, σA (σA a) = a)
+    (hequiv : ∀ a : A, σ (τ a) = τ (σA a))
+    (x y : A) :
+    σ (frobeniusPairing τ σA x y) = frobeniusPairing τ σA y x := by
+  unfold frobeniusPairing
+  rw [hequiv, hanti, hinv, hcyc]
+
+/-- Every diagonal Frobenius pairing $\langle x, x \rangle$ is $\sigma$-fixed in $R$. -/
+theorem sigma_frobeniusPairing_self
+    (τ : A → R) (σA : A → A)
+    (hcyc : ∀ a b : A, τ (a * b) = τ (b * a))
+    (hanti : ∀ a b : A, σA (a * b) = σA b * σA a)
+    (hinv : ∀ a : A, σA (σA a) = a)
+    (hequiv : ∀ a : A, σ (τ a) = τ (σA a))
+    (x : A) :
+    σ (frobeniusPairing τ σA x x) = frobeniusPairing τ σA x x :=
+  sigma_frobeniusPairing σ τ σA hcyc hanti hinv hequiv x x
+
+/-- The bar-odd (imaginary / Chern–Simons) face of $\langle x, x \rangle$ vanishes identically. -/
+theorem frobeniusPairing_self_barOdd_zero
+    (τ : A → R) (σA : A → A)
+    (hcyc : ∀ a b : A, τ (a * b) = τ (b * a))
+    (hanti : ∀ a b : A, σA (a * b) = σA b * σA a)
+    (hinv : ∀ a : A, σA (σA a) = a)
+    (hequiv : ∀ a : A, σ (τ a) = τ (σA a))
+    (x : A) :
+    barOdd σ (frobeniusPairing τ σA x x) = 0 :=
+  selfDual_barOdd_zero σ (frobeniusPairing τ σA x x)
+    (sigma_frobeniusPairing_self σ τ σA hcyc hanti hinv hequiv x)
+
+/-- The bar-even (real / volume) face of $\langle x, x \rangle$ equals $2\langle x, x \rangle$. -/
+theorem frobeniusPairing_self_barEven_two
+    (τ : A → R) (σA : A → A)
+    (hcyc : ∀ a b : A, τ (a * b) = τ (b * a))
+    (hanti : ∀ a b : A, σA (a * b) = σA b * σA a)
+    (hinv : ∀ a : A, σA (σA a) = a)
+    (hequiv : ∀ a : A, σ (τ a) = τ (σA a))
+    (x : A) :
+    barEven σ (frobeniusPairing τ σA x x) = 2 * frobeniusPairing τ σA x x :=
+  selfDual_barEven_two σ (frobeniusPairing τ σA x x)
+    (sigma_frobeniusPairing_self σ τ σA hcyc hanti hinv hequiv x)
+
+omit [CommRing R] in
+/-- For an amphichiral ($\sigma_A(u) = u$) element $u \in A$, $\langle u, u \rangle = \tau(u^2)$. -/
+theorem frobeniusPairing_amphichiral_eq_trace_sq
+    (τ : A → R) (σA : A → A) {u : A} (hu : σA u = u) :
+    frobeniusPairing τ σA u u = τ (u * u) := by
+  unfold frobeniusPairing
+  rw [hu]
+
+omit [CommRing R] in
+/-- Adjointness of multiplication under the Frobenius pairing:
+    $\langle x \cdot a, y \rangle = \langle x, y \cdot \sigma_A(a) \rangle$. -/
+theorem frobeniusPairing_mul_adjoint
+    (τ : A → R) (σA : A → A)
+    (hanti : ∀ a b : A, σA (a * b) = σA b * σA a)
+    (hinv : ∀ a : A, σA (σA a) = a)
+    (a x y : A) :
+    frobeniusPairing τ σA (x * a) y = frobeniusPairing τ σA x (y * σA a) := by
+  unfold frobeniusPairing
+  rw [hanti, hinv, mul_assoc]
+
+omit [CommRing R] in
+/-- **Self-adjointness of amphichiral multiplication (`8gzz`)**:
+    for $\sigma_A(u) = u$, $\langle x \cdot u, y \rangle = \langle x, y \cdot u \rangle$. -/
+theorem frobeniusPairing_amphichiral_selfAdjoint
+    (τ : A → R) (σA : A → A)
+    (hanti : ∀ a b : A, σA (a * b) = σA b * σA a)
+    (hinv : ∀ a : A, σA (σA a) = a)
+    {u : A} (hu : σA u = u) (x y : A) :
+    frobeniusPairing τ σA (x * u) y = frobeniusPairing τ σA x (y * u) := by
+  rw [frobeniusPairing_mul_adjoint τ σA hanti hinv u x y, hu]
+
+omit [CommRing R] in
+/-- Concrete instantiation on `jonesFigureEight ∈ LaurentPolynomial ℤ`:
+    under `laurentBar`, `⟨J(4₁), J(4₁)⟩ = τ(J(4₁)²)`. -/
+theorem frobeniusPairing_jonesFigureEight_self
+    (τ : LaurentPolynomial ℤ → R) :
+    frobeniusPairing τ laurentBar jonesFigureEight jonesFigureEight =
+      τ (jonesFigureEight * jonesFigureEight) :=
+  frobeniusPairing_amphichiral_eq_trace_sq τ laurentBar laurentBar_jonesFigureEight.1
+
+end FrobeniusPairing
+
 end QOU.Knot.SelfDuality
