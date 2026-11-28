@@ -39,9 +39,19 @@ pub fn borromean_baryon_word(strand_offset: usize) -> BraidWord {
     BraidWord::borromean_v3(strand_offset)
 }
 
-/// Charged pion 2-strand Hopf braid word $\pi^\pm = \sigma_s^2 \in B_2$.
+/// Charged pion 3-strand braid word of `def:categorical-meson`,
+/// $\pi^\pm = (\sigma_s\sigma_{s+1})^2\sigma_{s+1}\sigma_s \in B_3$, closing to the torus knot
+/// $T(2,5)$ (owner ruling 2026-11-28: the pion is this word everywhere; the former
+/// $\sigma_s^2 \in B_2$ Hopf word is retired).
 pub fn charged_pion_word(strand_offset: usize) -> BraidWord {
-    BraidWord::from_pairs(&[(strand_offset, 1), (strand_offset, 1)])
+    BraidWord::from_pairs(&[
+        (strand_offset, 1),
+        (strand_offset + 1, 1),
+        (strand_offset, 1),
+        (strand_offset + 1, 1),
+        (strand_offset + 1, 1),
+        (strand_offset, 1),
+    ])
 }
 
 /// Ruled electron 3-strand braid word $\sigma_s \sigma_{s+1} \sigma_s \in B_3$ (closing to the Hopf link;

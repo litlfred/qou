@@ -78,22 +78,27 @@ noncomputable def alphaInvConst (q : ℝ) : ℝ :=
 noncomputable def habiroNorm (q : ℝ) : ℝ :=
   qIntReal 2 q / (8 * Real.pi)
 
-/-- The Habiro deformation parameter `h = (q−1)/q = ℏ_q` (PR #1511). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
+/-- The Hecke structure constant `h = q − q⁻¹`, from the quadratic relation
+    `σ² = h·σ + 1`. This is the `h` the fixed-point solve
+    `computations/alpha_em_4pi_fixed_point_solve.py` uses, and it is NOT the
+    mass-chain quantity `ℏ_q = 1 − q⁻¹` (they differ by the factor `q + 1`).
+    Corrected 2026-11-28 (owner decision): this definition previously read
+    `1 − q⁻¹`, which disagreed with the compute behind the scored residual. -/
+noncomputable def heckeH (q : ℝ) : ℝ := q - q⁻¹
 
 /-- **Self-consistency (fixed-point) relation** for the fine-structure
     constant at substrate parameter `q`:
 
       `1/α = T + α·H·(1 − h²·α)`,
 
-    with `T = alphaInvConst q`, `H = habiroNorm q`, `h = hbarQ q`. -/
+    with `T = alphaInvConst q`, `H = habiroNorm q`, `h = heckeH q`. -/
 def IsAlphaEmFixedPoint (q α : ℝ) : Prop :=
-  1 / α = alphaInvConst q + α * habiroNorm q * (1 - (hbarQ q) ^ 2 * α)
+  1 / α = alphaInvConst q + α * habiroNorm q * (1 - (heckeH q) ^ 2 * α)
 
 /-- The characteristic cubic `P(α) = −h²H·α³ + H·α² + T·α − 1`. Its real
     positive root is the physical `α_EM`. -/
 noncomputable def alphaCubic (q α : ℝ) : ℝ :=
-  -(hbarQ q) ^ 2 * habiroNorm q * α ^ 3 + habiroNorm q * α ^ 2
+  -(heckeH q) ^ 2 * habiroNorm q * α ^ 3 + habiroNorm q * α ^ 2
     + alphaInvConst q * α - 1
 
 /-- **Genuine derivation (sorry-free).** For any nonzero `α`, the

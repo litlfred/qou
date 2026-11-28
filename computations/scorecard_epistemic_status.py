@@ -59,8 +59,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "m_e": ("Calibration", PER_OBS, "CAL-1 anchor", "calibration input 1"),
     "m_p": ("Calibration", PER_OBS, "CAL-2 numerical anchor", "q0 pin; not scored"),
     "m_pi": ("Calibration", "AGENTS.md", "m_π (PDG)", "CAL-3 proxy; calibration input 3"),
-    "m_mu": ("Derived", PER_OBS, '"role": "validation"',
-             "proton-pinned q0 evaluated at the muon; scored as validation, no outstanding hypothesis"),
+    "m_mu": ("Calibration", RULINGS, "Keep, label it a calibration",
+             "former CAL-2 relation m_mu/m_e = Vol(4_1)/hbar_q^2, kept and labelled a calibration, not a "
+             "derivation (owner 2026-11-28); evaluated at the proton-pinned q0 for comparison only"),
     "m_tau_over_m_e": ("Conditional", KOIDE, "Koide",
                        "conditional on KoideTopologicalProtectionHypothesis"),
     "mk_over_mpi": ("Selected", MK_AUDIT, "selected",
