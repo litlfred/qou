@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-28T14:42:06Z
 parent: qou-j5ch
 ---
 
@@ -20,3 +20,5 @@ parent: qou-j5ch
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. jet_filtered_knot_factor carrier has no physics mention on main. The cited batch PR #8415 is still open and unmerged, so it is not evidence of progress.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10036` (`claude/drain-cj05-kummer-filtration-and-cj151-jet-factor-20261128` @ `014807148e46`) onto `origin/main` at `a6e28adf8051481fee4e6a33043b1ce8c8fe5692` (`MISSING: 0`, draining `[CommRing]` / `0 Real.*` theorems; kept open/in-progress per Rule 13a for §3b conjecture carrier).

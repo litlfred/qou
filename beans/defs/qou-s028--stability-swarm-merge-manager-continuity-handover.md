@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T14:35:24Z
+updated_at: 2026-11-28T14:42:06Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -238,3 +238,5 @@ Verbatim (`2026-11-28`): *"make sure you are working proton pin... no longer muo
 - **2026-11-28 (`#9764` Ruling 1A & `#9174` Ruling 3A landed)**: Merged PR `#9764` (`6ab74b99d07a` -> `67413b233f3287d18fa29a5f4363d29c99df25d1`, `qou-qexu` completed) and PR `#9174` (`000a2147469e` -> `4a828cc1b8c26095b5da8a54d97e866c76e7b7b6`, `scripts/convention-c-value-audit.py` `exit 0`, `BLOCKING: 0`!); `44` QOU PRs + `2` platform KG PRs landed in session.
 - **2026-11-28 (`#10029` Owner Ruling 2A landed)**: Merged PR `#10029` (`1e03e1ffeeb2` -> `fe2859ce1c333a99609b66312d59f8dade9953e4`, `MISSING: 0`), closed superseded `PR #9178` (branch intact) + issue `#9177`; `45` QOU PRs + `2` platform KG PRs = `47` PRs landed in session.
 - **2026-11-28 (`#10030` & `#10031` landed)**: Merged PR `#10030` (`edf4d8dfb262` -> `f1d8e26cbfdd` -> `b3a65cbaa42e34f70bdb5a679fd395f9279437b6`, Tranche 2A `gap1b_4he` + `mass_table_comprehensive` `39.6 min -> 35.2 s` + `tool-defs` refresh; note `mass-table-comprehensive.witness.json` & `gap1b-4he-tetrahedral-k4-flux-ring.witness.json` now need 35s re-stamp for `accuracy-scorecard`) and PR `#10031` (`32c827f98fa6` -> `728497a6c4f13f75a44eb7c406a9b96d8212b06b`, `bday` completed, `0 sorry`); `47` QOU PRs + `2` platform KG PRs = `49` PRs landed in session.
+
+- **2026-11-28 (`#10033`, `#10034`, `#10036` landed)**: Merged PR `#10033` (`21167212eac3` -> `30ce901fa40f9a54e72e5219b18a584627a16269`), PR `#10034` (`c89a5ca71897` -> `1a57e4453d616e131628dc4e4b83956b9973a2de`, `8ed2` & `qou-zsw6` completed), and PR `#10036` (`014807148e46` -> `a6e28adf8051481fee4e6a33043b1ce8c8fe5692`, `cj05` & `cj151` updated, `transcendental-boundary-baseline.json` shrunk); `50` QOU PRs + `2` platform KG PRs = `52` PRs landed in session.

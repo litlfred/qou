@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-28T14:42:06Z
 parent: qou-m9o4
 ---
 
@@ -19,3 +19,5 @@ parent: qou-m9o4
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Generic q_gl_kummer_filtration carrier. The Lean file has no q0/proton/photon mention (grep on main).
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10036` (`claude/drain-cj05-kummer-filtration-and-cj151-jet-factor-20261128` @ `014807148e46`) onto `origin/main` at `a6e28adf8051481fee4e6a33043b1ce8c8fe5692` (`MISSING: 0`, draining `[CommRing]` / `0 Real.*` theorems; kept open/in-progress per Rule 13a for §3b conjecture carrier).
