@@ -1,0 +1,142 @@
+{
+  "engine": "mpmath+fractions",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T17:12:54.447494+00:00",
+  "commitSha": "1173e7d58935df628243be8033851e04a5846d48",
+  "assertions": [
+    {
+      "name": "convention_d_quark_transfer_matches_closed_form_to_105_dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "PhysicsProofGapsClosure.conventionD_quark_traced_volumes_closed_form"
+    },
+    {
+      "name": "convention_d_quark_volumes_inside_2e15_lawvere_cuts_and_ordered",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "PhysicsProofGapsClosure.conventionD_quark_volumes_proton_cuts_certified"
+    },
+    {
+      "name": "h2_bare_annihilator_nonvanishing_on_dressed_channel",
+      "computed": "6.344854593289123058185061389576358867059047124252738954015150803098691744723248684831e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "PhysicsProofGapsClosure.h2_no_normalized_simultaneous_annihilator"
+    },
+    {
+      "name": "hecke_h3_noncomm_irrep_satisfies_braid_and_figure_eight_normal_form",
+      "computed": "1.268970918657824611637012277915271773411809424850547790803030160619738348944649736966e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "PhysicsProofGapsClosure.hecke_h3_figure_eight_reduction_noncomm (with non-commuting 2D H_3(q_0) matrices)"
+    },
+    {
+      "name": "hecke_h3_2d_irrep_genuinely_noncommutative_at_proton_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "||sigma_1 sigma_2 - sigma_2 sigma_1||_1 > 0.5 at q_0^{(p)}"
+    },
+    {
+      "name": "nv_ninety_unique_integer_depth_within_5pct_at_proton_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "NVTowerDepthNinetyBridge.ninety_unique_integer_depth_proton_q0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "physics-proof-gaps-and-nv-ninety-probe",
+  "scriptFile": "physics_proof_gaps_and_nv_ninety_probe.py",
+  "scriptHash": "9a5016305327",
+  "scriptCommitSha": "1173e7d58935df628243be8033851e04a5846d48",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/physics_proof_gaps_and_nv_ninety_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/physics_proof_gaps_and_nv_ninety_probe.py"
+  },
+  "description": "85-dps strictly proton-pinned verification for Beans qou-ijoi (12 physics-tied proof gaps: Convention-D quark traced volumes, H_2 bare/dressed kernel disjointness, noncommutative H_3 figure-eight normal form) and qou-lyp3 (tower depth L=90 three-way Bring/EM coincidence, integer-depth uniqueness, & EW cubic bridge).",
+  "auditOnly": "docs/audits/2026-11-28-drain-ijoi-physics-sorry-and-lyp3.md",
+  "parameters": {
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "compute_dps": 115,
+    "output_dps": 85,
+    "selectedCandidate": "none"
+  },
+  "data": {
+    "convention_d_quark_traced_volumes_proton_q0": {
+      "z_D_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "V_hat_D_uud": "0.5407025405754089838625831734635020332703052383635479761107480995148011125621702324266",
+      "V_hat_D_udd": "0.4080379978762937915505439158940500906946828589850091011890445378682439159118882243885",
+      "phi_D_uud_ln": "-0.6148859839268201470686635196742575745651002025619362241863324356701641686225786134781",
+      "phi_D_udd_ln": "-0.8963949768647557674279140754217311879205663008598934409601367532944362033957769819527",
+      "abs_delta_phi_D": "0.2815089929379356203592505557474736133554660982979572167738043176242720347731983684746",
+      "delta_m_np_model_mev": "1.054099067966887613821426376646449326476501900007139881249317628579863166664633585716",
+      "delta_m_np_codata22_mev": "1.293332509999913781939540058374404907226562500000000000000000000000000000000000000000",
+      "uud_lawvere_cut_q": [
+        "33793908785963/62500000000000",
+        "54070254057541/100000000000000"
+      ],
+      "udd_lawvere_cut_q": [
+        "408037997876293/1000000000000000",
+        "81607599575259/200000000000000"
+      ]
+    },
+    "h2_kernel_and_h3_noncomm_figure_eight_proton_q0": {
+      "u_s_bare_annihilator": "0.5519818550262050728383264292681950677830993020808955179235442833280691271334681456293",
+      "u_a_bare_annihilator": "0.4480181449737949271616735707318049322169006979191044820764557166719308728665318543707",
+      "dressed_pairing_at_bare_annihilator": "-0.4272578306063121984945250356845796300873502161802610971591514538947010462974611643370",
+      "h3_2d_commutator_l1_norm": "6.021793733414244599504983956183725631778481496968265833527864851809244056461432279815",
+      "h3_2d_figure_eight_normal_form_err": "1.268970918657824611637012277915271773411809424850547790803030160619738348944649736966e-116"
+    },
+    "nv_tower_depth_ninety_vs_ew_cubic_proton_q0": {
+      "bring_V_plus_E": 90,
+      "S5_minus_V": 90,
+      "five_cycles_times_18": 90,
+      "em_tree_classical_9_times_10": 90,
+      "nv_mp_cubic_fixed_point": "262.4181688192310888391643120778312621581997499942663449280810745200401511536307434463",
+      "r_ve_model_v_over_me": "481839.8222343606800345505400808907233884171165188094028584644849724306547331778881232",
+      "r_ve_codata22_v_over_me": "481839.8363864894288329676859669579468632925639933905056435109642275836899550470001174",
+      "leading_40_q0_pow_89": "431578.0106200524549588827339558388569128226782514986717602253302940387907714272664387",
+      "leading_40_q0_pow_90": "479042.3485747061988793804805589829684776248502465486225036380659103186758366622736470",
+      "leading_40_q0_pow_91": "531726.7471488453344414173314916849990886768930643459143737222298021109389220633416103",
+      "rel_err_L89_vs_model": "-0.1043122824121031815290916710020740860166016848208203164017212897710563817703497697668",
+      "rel_err_L90_vs_model": "-0.005805816643967268480217018016584429263602430866292639359285439389093314168569766130790",
+      "rel_err_L91_vs_model": "0.1035342506211956408709112347451828529850670029124044201796530624982314908139328260207",
+      "ew_cubic_v_mev": "246219.6435624144430547079972162686221499292057893080500808934279510544549418436034788",
+      "ew_cubic_ppb_vs_codata22": "-29.37102265128370867441369131600649308389960207419648138307443333746446321558027377972",
+      "ew_cubic_sigma_vs_codata22": "-0.1141924507255828075306112647370925192870119764816735388964191186230982885884924719200",
+      "elapsed_ns": 14979041
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(115)); muon pin on hold until rederivation."
+}
