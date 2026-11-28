@@ -5,6 +5,7 @@ import Leitner2005.Thesis
 import Leitner2005.ThesisConcluding
 import Leitner2005.ThesisDist
 import Leitner2005.ThesisGS
+import Leitner2005.ThesisPending
 import Leitner2005.ThesisSkewed
 
 /-!
