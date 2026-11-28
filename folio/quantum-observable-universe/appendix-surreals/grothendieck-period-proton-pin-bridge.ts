@@ -1,0 +1,29 @@
+import { theorem } from "../../schema/builders";
+
+export default theorem({
+  label: "thm:grothendieck-period-proton-pin-bridge",
+  title:
+    "Unconditional proton-anchor transcendence equivalence and conditional " +
+    "Grothendieck period independence across the Kummer–Bloch tuple",
+  tags: [
+    "transcendental-accounting",
+    "grothendieck-period-conjecture",
+    "schanuel-conjecture",
+    "motivic-periods",
+    "figure-eight-knot",
+    "tate-motives",
+  ],
+  lean: {
+    ref: "qou:QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.unconditional_cds1_transcendental_iff",
+    validation: "leanok",
+  },
+  uses: ["rem:transcendental-accounting"],
+  cites: ["kontsevich1995", "zagier1986", "bloch2000", "thurston1978"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Exposition block for QOU.Core.GrothendieckPeriodConjecture and QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge (PR #10055): unconditional_cds1_transcendental_iff, unconditional_artin_gpc, unconditional_tate_collapses_and_trdeg_one, baker_prime_logs_linearIndependent, unconditional_formalJet_polylog_gpc, schanuel_implies_hermite_lindemann, and conditional gpc_discharges_proton_pin_q0_transcendental_and_cds1 (encoded via uninstantiated §3b Prop classes with zero custom axioms).",
+    },
+  ],
+});
