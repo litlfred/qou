@@ -1,7 +1,7 @@
 ---
 # qou-tdp0
 title: The WITHDRAWN resurgent/Ecalle inference is still asserted live in 1ppq-qbeta.md
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-08-14T19:37:12Z
-updated_at: 2026-11-27T14:18:47Z
+updated_at: 2026-11-28T19:55:00Z
 parent: qou-frzo
 ---
 
@@ -130,3 +130,7 @@ corrects it. The corpus-grep discipline in AGENTS.md exists because agents
 trust status lines; an instruction that says "the search class is CLOSED, do
 not …" on a retracted basis will steer work wrongly and is the most expensive
 version of this bug.
+
+## 2026-11-28 — closed on owner approval (thread "Assess alien calculus for open gaps")
+
+Owner approved closing (message "y", 2026-11-28T19:46Z). Checked on main 74286dc67: `docs/coordination/1ppq-qbeta.md` lines ~1096-1100 now strike the resurgent (Écalle class) clause and route (i) and mark both WITHDRAWN 2026-08-09, with a SUPERSEDED note after them. The closure instruction on holonomic hunts stands, as the bean asked. Nothing live remains.

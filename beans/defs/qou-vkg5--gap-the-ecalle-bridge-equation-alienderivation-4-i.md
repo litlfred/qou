@@ -1,14 +1,14 @@
 ---
 # qou-vkg5
 title: 'GAP: the Ecalle bridge equation (AlienDerivation §4) is unproved'
-status: todo
+status: completed
 pr: 8199
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T13:55:07Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T19:55:00Z
 parent: qou-frzo
 ---
 
@@ -566,3 +566,7 @@ manifest graph; its natural home is a leaf block). Neither is a Stokes multiplie
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8199, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-08: "lean(qou-vkg5): the twist -- E_q is FORCED, proved; and a correction to my own structure"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-11-28 — closed on owner approval (thread "Assess alien calculus for open gaps")
+
+Owner approved closing (message "y", 2026-11-28T19:46Z). Both halves of the plan are on main: the classical bridge equation as a hypothesis field with proved consequences (`MathlibExt/AlienBridgeEquation.lean`) and the q-native form with multiplicative weight plus unipotent part (`MathlibExt/QAlienBridgeEquation.lean`), both sorry-free. The one remaining item, C1's weight at infinity, dissolved: C1 is pure isoclinic at infinity, so it has no q-alien derivations there (`BindingNoAlienPlane`, `c1_infinity_isoformalDim_eq_zero`, qou-wgnx entries 21 to 23). Leftover, no math: the header of `MathlibExt/AlienDerivation.lean` still says section 4 is unproved and should point to `AlienBridgeEquation.lean`.
