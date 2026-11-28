@@ -55,7 +55,16 @@ Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contai
 
 **Does not work, or not yet:**
 
-1. **The window is not "hydrogen only".** At `q ≈ 1.5`, the confined single-particle words include `V², V⁵, V⁷, V¹⁰` as well as `V³`, and pairs built on them (for example `(2,3,2)`, `(3,5,2)`, `(5,5,2)`) are confined. These words have no identification in the corpus. Until they are identified or excluded, the window confines more than nucleons.
+1. **The window is not "hydrogen only".** At `q ≈ 1.5`, the confined single-particle words include `V², V⁵, V⁷, V¹⁰` as well as `V³`, and pairs built on them (for example `(2,3,2)`, `(3,5,2)`, `(5,5,2)`) are confined.
+
+   **What these words are.** The closure of `V^k = (σ₀σ₁⁻¹)^k` is the Turk's-head link `Th(3,k)`. The permutation of `V` is a 3-cycle, so the closure has 3 components when `3 ∣ k` and 1 component otherwise:
+   - `k = 3` is the Borromean rings, the nucleon.
+   - `k = 2` is the figure-eight knot `4₁`.
+   - `k = 4` is `8₁₈`.
+   - `k = 5` is `10₁₂₃`.
+   - `k = 7` and `k = 10` are 14- and 20-crossing knots.
+
+   So every extra confined word in the window is a **one-component knot**, not a multi-nucleon assembly. The corpus ties `4₁` to the muon only through the CAL-2 calibration (`figure-eight-muon-anchor-reading`) and to the pion rotation (`pion-half-figure-eight`), not through a derivation. `10₁₂₃` and the longer Turk's-head knots have no identification. The window therefore admits nucleons plus some single-component knotted species, and no bonded nucleons. Whether those knots count as matter in the "hydrogen only" sense is open.
 2. **Confined is not formed.** The collision height counts crossings, and every bond adds `4m` whatever q is. No height in the corpus gives a bonded pair a binding advantage over two free nucleons. The height cannot say whether fusion happens, so it cannot give a helium-to-hydrogen ratio. Option B (the derived helium fraction) needs an energy functional with binding. The fusion-resonances thread flags the same gap as the energy map.
 3. **No time.** No `q(t)` is derived. "Slow relaxation" lengthens step 3 only qualitatively, and the window is narrow in q (width about 0.022).
 4. **Direction of q.** The corpus places the aeon boundary at `q → 1⁺` and the aether at `q₀ ≈ 1.10998`. The owner's picture has q extreme at the bang and relaxing down. If the bang is instead `q → 1⁺` and q rises to `q₀`, the window is never crossed: pairs are confined throughout. The two readings give opposite answers, and this needs an owner ruling.
