@@ -24,7 +24,7 @@ $$
   e_\mu\, x\, \beta_m \;=\; x\, e_\mu\, e_\lambda\, \beta_m ,
 $$
 
-since $e_\mu$ is central. So $e_\mu \gamma \beta_m = 0$ unless $\mu \supset \lambda$. The partitions $\mu \vdash n + 1$ with $\mu \supset \lambda$ are $(\lambda_1 + 1, \lambda_2)$, $(\lambda_1, \lambda_2 + 1)$ when $\lambda_2 < \lambda_1$, and $(\lambda_1, \lambda_2, 1)$. By Schur–Weyl duality for $\mathrm{SU}_q(2)$ \cite{kassel1995}, $H_{n+1}(q)$ acts on $V_\square^{\otimes(n+1)}$ through its two-row quotient, so the three-row component acts by zero there. This gives the stated containment. $\blacksquare$
+since $e_\mu$ is central. So $e_\mu \gamma \beta_m = 0$ unless $\mu \supset \lambda$. The partitions $\mu \vdash n + 1$ with $\mu \supset \lambda$ are $(\lambda_1 + 1, \lambda_2)$, $(\lambda_1, \lambda_2 + 1)$ when $\lambda_2 < \lambda_1$, and $(\lambda_1, \lambda_2, 1)$. By Schur–Weyl duality for $\mathrm{SU}_q(2)$ \cite{kassel1995}, $H_{n+1}(q)$ acts on $V_\square^{\otimes(n+1)}$ through its two-row quotient, so the three-row component acts by zero there. This gives the stated containment.
 
 **Scope.**
 The proposition gives a *containment* of supports, not equality. The
@@ -40,4 +40,4 @@ single photon coupling to one box.
 every braid word in the support of $\gamma$ has volume $0$. The Pieri shift is the
 *representation-theoretic* counterpart: it tracks how $\gamma$ moves
 the Wedderburn support without itself contributing to the archimedean
-volume of $\overline{\gamma}$.
+volume of $\overline{\gamma}$. $\blacksquare$

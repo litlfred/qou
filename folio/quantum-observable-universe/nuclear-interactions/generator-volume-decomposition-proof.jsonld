@@ -13,7 +13,7 @@
   ],
   "label": "prf:generator-volume-decomposition",
   "kind": "proof",
-  "title": "Proof of generator volume decomposition",
+  "title": "Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:jonquiere-cyclotomic-tate-rationality",
   "kind": "proof",
-  "title": "Proof of jonquiere cyclotomic tate rationality",
+  "title": "Proof of General Jonquière Tate-rationality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality"
   ],

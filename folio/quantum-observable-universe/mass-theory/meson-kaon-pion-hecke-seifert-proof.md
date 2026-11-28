@@ -36,7 +36,7 @@ against the data would look no different.  What the scan establishes is
 only that the a-priori exponent is not contradicted.
 
 Combining: $(q_0^5 - q_0^{-5}) \times (9/5)^2 \approx 1.0914 \times
-3.24 = 3.5361$. $\square$
+3.24 = 3.5361$.
 
 ## Computational witness
 
@@ -95,4 +95,4 @@ observable's accuracy target of $263.6$ parts per billion by a factor of
 $1{,}099$, while the canonical route sits at $51.5$ parts per billion.
 A reader who takes the $290$ ppm figure as the framework's accuracy on
 $m_K/m_\pi$ will be wrong by more than three orders of magnitude in the
-conservative direction.
+conservative direction. $\square$

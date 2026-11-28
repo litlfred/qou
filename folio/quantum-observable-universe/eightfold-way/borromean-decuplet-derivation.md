@@ -81,8 +81,8 @@ $$
 $$
 normalizing the rank-$3$ Ocneanu weights $w_\lambda(q, z_3) =
 \dim_q(V_\lambda)/[3]_q^3$ at $z_3 = q^3/[3]_q$ to
-$w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$ ($10.6690 + 2 \times 8.2641
-+ 1 = 28.1973 = [3]_{q_0}^3$ at $q_0$).
+$w_{(3)} + 2\,w_{(2,1)} + w_{(1^3)} = 1$ ($10.6690 + 2 \times 8.2641 + 1
+= 28.1973 = [3]_{q_0}^3$ at $q_0$).
 
 **Conditional on $N = 3$.**
 As with all eightfold-way content, this derivation is conditional on

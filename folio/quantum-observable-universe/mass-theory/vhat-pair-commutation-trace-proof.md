@@ -18,7 +18,7 @@ Applying $\mathrm{tr}_M$ (which is $\mathbb{Z}[q^{\pm 1/2}, z]$-
 linear) and invoking the pair Markov-trace identity
 ([prop:markov-pair-z2](#prop:markov-pair-z2)) gives the second
 equality $\mathrm{tr}_M(\hat V_i \hat V_j) = z^2$ for **all**
-$i, j$ — adjacent or not. $\square$
+$i, j$ — adjacent or not.
 
 ## Validity of the pentagon ascension
 
@@ -83,4 +83,4 @@ and the pentagon collapses to a tautology.
 The apparent tension is therefore resolved as follows: the pentagon
 identity is a feature of the **operator lift** (between adjacent
 jet levels), not of the scalar $\hat V_i$'s within a single jet
-level.
+level. $\square$
