@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berry1984",
+  "type": "article-journal",
+  "title": "Quantal phase factors accompanying adiabatic changes",
+  "author": [
+    {
+      "family": "Berry",
+      "given": "Michael Victor"
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences",
+  "volume": "392",
+  "issue": "1802",
+  "page": "45-57",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.1984.0023",
+  "URL": "https://doi.org/10.1098/rspa.1984.0023"
+}

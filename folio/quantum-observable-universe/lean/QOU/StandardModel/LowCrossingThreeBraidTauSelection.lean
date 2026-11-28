@@ -71,10 +71,10 @@ axioms).
      under **Rule 13a**.
 
 -- Ref: [birman1990] J. S. Birman, W. W. Menasco, Invent. Math. 102 (1990) 115–139
--- Ref: [franks1987] J. Franks, R. F. Williams, Trans. Amer. Math. Soc. 299 (1987) 243–253
+-- Ref: [franks1987] J. Franks, R. F. Williams, Trans. Amer. Math. Soc. 303 (1987) 97–108
 -- Ref: [morton1986] H. R. Morton, Math. Proc. Cambridge Philos. Soc. 99 (1986) 107–109
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388, Table 15.9
--- Ref: [riley1972] R. Riley, Quart. J. Math. Oxford 23 (1972) 263–283
+-- Ref: [riley1972] R. Riley, Proc. London Math. Soc. (3) 24 (1972) 217–242, doi:10.1112/plms/s3-24.2.217
 -- Ref: [zickert2009] C. K. Zickert, Duke Math. J. 150 (2009) 489–532
 -- Ref: [murakami-h2011] H. Murakami, arXiv:1102.3530
 -- Ref: [porti1997] J. Porti, Mem. Amer. Math. Soc. 128 (1997), no. 612

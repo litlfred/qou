@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "okounkov-vershik1996",
+  "type": "article-journal",
+  "title": "A new approach to representation theory of symmetric groups",
+  "author": [
+    {
+      "family": "Okounkov",
+      "given": "Andrei"
+    },
+    {
+      "family": "Vershik",
+      "given": "Anatoly"
+    }
+  ],
+  "container-title": "Selecta Mathematica, New Series",
+  "volume": "2",
+  "issue": "4",
+  "page": "581-605",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02433451",
+  "URL": "https://doi.org/10.1007/BF02433451"
+}

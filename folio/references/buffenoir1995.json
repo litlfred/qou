@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buffenoir1995",
+  "type": "article-journal",
+  "title": "Two dimensional lattice gauge theory based on a quantum group",
+  "author": [
+    {
+      "family": "Buffenoir",
+      "given": "Eric"
+    },
+    {
+      "family": "Roche",
+      "given": "Philippe"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "170",
+  "issue": "3",
+  "page": "669-698",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02099153",
+  "URL": "https://doi.org/10.1007/BF02099153"
+}
