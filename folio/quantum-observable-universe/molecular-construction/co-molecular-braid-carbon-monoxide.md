@@ -1,4 +1,4 @@
-The carbon monoxide braid is built explicitly in three stages.
+The :refterm[carbon monoxide]{#co-molecular-braid} braid is built explicitly in three stages.
 
 ### Stage 1: Build the constituent atoms
 

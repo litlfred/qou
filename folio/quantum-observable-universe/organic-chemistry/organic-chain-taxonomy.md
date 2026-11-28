@@ -1,4 +1,4 @@
-The molecular Hopf chain framework generates the standard classes of organic molecules by varying the bond-order pattern and whether the chain is open or closed.
+The :refterm[molecular Hopf chain]{#molecular-hopf-chain} framework generates the standard classes of organic molecules by varying the bond-order pattern and whether the chain is open or closed.
 
 **Bond-order classification.**
 
