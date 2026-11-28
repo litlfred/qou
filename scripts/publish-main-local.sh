@@ -61,7 +61,7 @@ rm -rf "$SITE"
 SITE_DIR="$SITE" bash scripts/build-site.sh
 
 git worktree remove --force "$PAGES" 2>/dev/null || true
-git fetch -q --depth 1 origin gh-pages
+git fetch -q --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
 git worktree add -q -B gh-pages "$PAGES" origin/gh-pages
 
 python3 scripts/site-extras.py --keep-old-root "$PAGES"

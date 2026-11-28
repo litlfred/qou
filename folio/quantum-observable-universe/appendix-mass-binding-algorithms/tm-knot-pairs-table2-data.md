@@ -1,4 +1,4 @@
-Explicit entries of the :refterm[neutron]{#categorical-neutron}–neutron :refterm[transfer matrix]{#transfer-matrix-operator} $T_{nn}(q)$ from Section 2b: the four matrix components, followed by its determinant $\det = -1$ (the product of its eigenvalues) and its trace $\mathrm{tr} = -(q - q^{-1})$, the negated Hecke amplitude $q - q^{-1}$.
+Explicit entries of the :refterm[neutron]{#categorical-neutron}–neutron :refterm[transfer matrix]{#transfer-matrix-operator} $T_{nn}(q)$ from the [knot-pair catalogue](#tm-knot-pairs): the four matrix components, followed by its determinant $\det = -1$ (the product of its eigenvalues) and its trace $\mathrm{tr} = -(q - q^{-1})$, the negated Hecke amplitude $q - q^{-1}$.
 
 | Entry | Formula |
 |:-----:|---------|
