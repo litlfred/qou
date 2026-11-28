@@ -6,16 +6,20 @@
       "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
     }
   ],
-  "@id": "papers/unital-groebner-bases/blocks/sec-ugb-intro",
+  "@id": "papers/unital-groebner-bases/blocks/sec-ugb-standing-hypothesis",
   "@type": [
     "folio-assistant-core:Prose",
     "doco:Section"
   ],
-  "label": "sec:ugb-intro",
+  "label": "sec:ugb-standing-hypothesis",
   "kind": "prose",
-  "text": "introduction.md",
+  "cites": [
+    "references/li2002"
+  ],
+  "text": "ugb-standing-hypothesis.md",
   "meta": {
-    "position": "opening"
+    "position": "opening",
+    "paperLocation": "§2, p. 2"
   },
   "provenance": "authored"
 }

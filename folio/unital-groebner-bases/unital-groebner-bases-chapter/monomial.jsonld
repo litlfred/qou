@@ -6,23 +6,24 @@
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
-  "@id": "papers/unital-groebner-bases/blocks/def-leading-terms",
+  "@id": "papers/unital-groebner-bases/blocks/def-monomial",
   "@type": [
     "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "def:leading-terms",
+  "label": "def:monomial",
   "kind": "definition",
-  "title": "Leading monomial, coefficient, and term",
-  "uses": [
-    "papers/unital-groebner-bases/blocks/def-monomial-basis"
-  ],
+  "title": "Definition 3.1 (monomial)",
   "tags": [
     "groebner-basis",
-    "algebra"
+    "monomial"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.LeadingTerm",
-  "text": "leading-terms.md",
-  "leanSource": "leading-terms.lean",
+  "leanRef": "ugb:UGB.GrobnerShirshov.Monomial",
+  "text": "monomial.md",
+  "meta": {
+    "paperNumber": "3.1",
+    "paperLocation": "§2, p. 3",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }
