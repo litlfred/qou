@@ -99,3 +99,30 @@ the factor is at least 3.8 for every q, since the ratio is bounded by 2/3.
    energy for it.
 
 No measured value enters any statement in §2 to §4.
+
+## 7. The nucleon-side scale: what is on record (step "then scale")
+
+In the additive reading, n − p = 2Λ_N log q, so matching needs Λ_N = 12.128 m_e (comparison only).
+Each scale on record, read the same way:
+
+| scale | Λ / m_e | n − p (MeV) | derived as a nucleon-sector scale? |
+|---|---|---|---|
+| electron, CAL-1 on this functional (A) | 0.477 | 0.0509 | yes, but it is the electron's |
+| proton, CAL-2 on this functional (A): Λ = m_p/(−log Z_p) | 2052.2 | 218.8 | yes, but it is the proton's |
+| E₀ = m_e/(q(q − 1)) (route T, k_BT) | 8.192 | 0.874 | no: a dimensional reading (`rem:energy-scale-planck`) |
+| α_bind = 8G·m_e | 7.328 | 0.781 | no: the binding proxy's scale |
+| U = m_e/ℏ_q² | 101.9 | 10.86 | no: the muon-pin mass unit |
+
+- One additive scale fixed by a particle reproduces that particle and nothing else. The electron gives
+  Λ ≈ 0.48 m_e and the proton gives Λ ≈ 2052 m_e, because the same functional gives
+  m_p/m_e = E_p/E_e = 0.427, not 1836.
+- So the n–p problem and the absolute-mass problem are the same problem: the corpus's large mass ratios
+  come from the linear production identity (Vol/ℏ_q²), which is not additive. They do not come from
+  any log functional.
+- None of the three intermediate scales is derived for the nucleon split. Choosing the closest one
+  would be selection against the target. This note chooses none.
+
+What would settle it is a derived energy map in which split unions add **and** mass ratios of order
+10³ appear. That is the open owner call `qou-91w7` (𝔈 is categorical; its scale "coming from CAL-1/2/3,
+hopefully", ruling 2026-11-22). This note narrows that call: within log-additive maps, the scale
+cannot be universal.
