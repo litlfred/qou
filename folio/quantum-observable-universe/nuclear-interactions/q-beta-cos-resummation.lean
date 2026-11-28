@@ -212,7 +212,6 @@ theorem eigenphase_bar_sum_eq_half_heckeH_sq (q : ℝ) (hq : q ≠ 0) :
   rw [eigenphase_bar_even_sum q hq]
   unfold heckeH
   field_simp
-  ring
 
 /-- **Convention D (`qou-q2oa`).** The standard-block `(2,1)` Wedderburn weight
     of the `H_3(q)` Markov trace at `z_D`:
