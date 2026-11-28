@@ -1,5 +1,8 @@
-The paper works over a commutative ring $R$ and not over the real
-numbers. Two reasons lead there. The first is mathematical and holds
+The paper works over a general commutative ring $R$, not over the real
+numbers alone. The real numbers are one choice of $R$, and the paper
+uses them wherever a construction needs an ordering, a limit or a
+measured value; most results, though, are proved for every $R$ at once.
+Two reasons lead there. The first is mathematical and holds
 independently of any physical reading. The second concerns what can
 actually be observed.
 
@@ -30,7 +33,7 @@ an observation is a *cut*: a located pair of lower and upper bounds, in
 the sense of Dedekind and Lawvere, and the completed real line is the
 idealisation reached only in the limit of unlimited energy.
 
-Taking the real numbers as the stage is therefore a physical
+Taking the real numbers as the only stage is therefore a physical
 assumption, not a neutral convention: it asserts that every quantity
 has infinitely many correct digits. No finite observation can justify
 that assertion. Nature may be finite and bounded, with some very large

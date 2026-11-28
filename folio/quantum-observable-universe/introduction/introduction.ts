@@ -94,7 +94,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "Why not the real numbers",
+          title: "Why a general ring, not only the real numbers",
           label: "sec:introduction-why-not-the-reals",
           blocks: [
             "intro-why-not-the-reals",
