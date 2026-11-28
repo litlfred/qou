@@ -10,4 +10,12 @@ export default example({
     "rem:instanton-on-shell",
     "rem:knot-basis-color-content",
   ],
+  cites: ["huygens1690"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Provenance: Huygens (1690, Traité de la Lumière, Ch. I & V) formulates wavefront propagation via envelopes of spherical/spheroidal secondary wavelets and birefringent ray splitting; the Reeb term (1 - q^{-1}) iota_xi nabla supplies its q-deformed vertical contact dressing.",
+    },
+  ],
 });

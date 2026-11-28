@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jackson1905",
+  "type": "article-journal",
+  "title": "The application of basic numbers to Bessel's and Legendre's functions",
+  "author": [
+    {
+      "family": "Jackson",
+      "given": "F. H."
+    }
+  ],
+  "container-title": "Proceedings of the London Mathematical Society",
+  "volume": "s2-2",
+  "issue": "1",
+  "page": "192-220",
+  "issued": {
+    "date-parts": [
+      [
+        1905
+      ]
+    ]
+  },
+  "DOI": "10.1112/plms/s2-2.1.192",
+  "URL": "https://doi.org/10.1112/plms/s2-2.1.192",
+  "note": "Proc. London Math. Soc., Series 2, Vol. 2 (1905), no. 1, 192-220. Introduces Jackson's first- and second-kind basic (q-)Bessel series J_nu^{(1)}(x; q) and J_nu^{(2)}(x; q) and their basic recurrence relations, grounding `prop:jackson-q-bessel-contiguity-recurrence` and `rem:brings-q-hyperbolic-geometry`. Verified via OpenAlex API (2026-11-28)."
+}

@@ -17,6 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-curve"
   ],
+  "cites": [
+    "references/jackson1905"
+  ],
   "tags": [
     "q-bessel",
     "su-q-1-1",

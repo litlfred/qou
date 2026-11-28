@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "garoufalidis2018",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 508,
+      "entry": {
+        "id": "garoufalidis2018",
+        "source": {
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1201.3314"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:07:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via OpenAlex & arXiv APIs (DOI 10.1007/s40687-018-0127-3, arXiv:1201.3314, Res. Math. Sci. 5(1), 11, 2018).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Source paper tabulating the asymptotic power-series rational prefactors of the 4_1 Kashaev invariant (OEIS A301732/A301733).",
+          "keyResults": [
+            {
+              "locator": "Section 2 (arXiv:1201.3314)",
+              "statement": "Computes higher-loop asymptotic coefficients D_k of <4_1>_N (11/72, 697/10368, 724351/11197440, ...).",
+              "useForFolio": "Cross-checks the unlogged Garoufalidis-Zagier loop coefficients D_1..D_9 in QOU.Core.AllOrdersSaddleAndGenericKnotCuts.",
+              "targets": [
+                "QOU.Core.AllOrdersSaddleAndGenericKnotCuts"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks / Lean formalization."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:07:00Z"
+        }
+      }
+    }
+  ]
+}

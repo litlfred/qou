@@ -19,7 +19,11 @@
     "papers/quantum-observable-universe/blocks/prop-variational-equations"
   ],
   "cites": [
-    "references/bach2013"
+    "references/merli-missiroli-pozzi1976",
+    "references/tonomura1989",
+    "references/arndt1999",
+    "references/bach2013",
+    "references/eibenberger2013"
   ],
   "tags": [
     "double-slit",
