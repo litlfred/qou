@@ -1,0 +1,119 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T16:26:46.547115+00:00",
+  "commitSha": "6033873acffdf2c2aa13e2dbe673ccd3ce8be51b",
+  "assertions": [
+    {
+      "name": "proton_pin_algebraic_lock_residual",
+      "computed": "1.53286554240293e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-98",
+      "source": "cds1 proton-pin algebraic lock at q_at(110)"
+    },
+    {
+      "name": "chouhy_solotar_cochain_syzygies_d1d0_d2d1_zero",
+      "computed": "8.36643007550508e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QOU.Core.UqSl2HochschildComplex.{d1_comp_d0, d2_comp_d1}"
+    },
+    {
+      "name": "spin1_casimir_gap_and_v2_cohomology_vanishing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Core.UqSl2HochschildComplex.spinOne_scaledCasimir_eq"
+    },
+    {
+      "name": "weight0_laurent_identity_and_hopf_hh2_slice_dim_one",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Patra 1999 / QOU.Core.UqSl2HochschildComplex.hopfDeformationEquiv"
+    },
+    {
+      "name": "nakayama_twist_nontrivial_and_bring_kummer_divisors",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Brown-Zhang 2008 / QOU.BringsSurface.qou_obstruction_reduction"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "uq-sl2-hochschild-obstruction-probe",
+  "scriptFile": "uq_sl2_hochschild_obstruction_probe.py",
+  "scriptHash": "5a142fa6523b",
+  "scriptCommitSha": "6033873acffdf2c2aa13e2dbe673ccd3ce8be51b",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/uq_sl2_hochschild_obstruction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/uq_sl2_hochschild_obstruction_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of the 4-term Chouhy-Solotar Hochschild cochain complex of U_q(sl_2), Brown-Zhang Nakayama twist eigenvalues, spin-1 V_2 Casimir exactness, and weight-0 associative-vs-Hopf HH^2 deformation slice (bean b9gl).",
+  "parameters": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "q0_anchor": "proton",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+    "mass_ratio_p_e_str": "1836.152673426",
+    "two_q_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+    "scaled_casimir_gap_v2_minus_v0_85dps": "0.08788867779369656225558483291260461158584658161811718390703501394936011496763448436346",
+    "nakayama_eigenvalue_q2_minus_1_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+    "hh_dims_counit_v0": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "hh_dims_spin1_v2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "weight0_surviving_associative_2cocycle_modes": [
+      -2,
+      -1
+    ],
+    "associative_hh2_rank_over_Z": 2,
+    "hopf_compatible_hh2_dim": 1,
+    "bring_chi_eu": -6,
+    "bring_kummer_vanishing_levels_le_12": [
+      1,
+      2,
+      3,
+      6
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
