@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T22:31:00.846303+00:00",
-  "commitSha": "fa1581346db3990d9fd8f405aa7383ccb0d8d250",
+  "computedAt": "2026-11-28T22:40:59.092622+00:00",
+  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "assertions": [
     {
       "name": "all_A_leq_4_masses_computed",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5614,
+  "durationMs": 4906,
   "computation": "mass-table-comprehensive",
   "scriptFile": "mass_table_comprehensive.py",
   "scriptHash": "9a30331ce5f1",
-  "scriptCommitSha": "cb91ad64384ebbd431833e95a9b816a2b2ba8828",
+  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,

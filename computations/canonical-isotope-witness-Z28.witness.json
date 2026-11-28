@@ -1,15 +1,15 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T22:31:48.171770+00:00",
-  "commitSha": "fa1581346db3990d9fd8f405aa7383ccb0d8d250",
+  "computedAt": "2026-11-28T22:41:32.457035+00:00",
+  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 19,
   "computation": "canonical-isotope-witness-Z28",
   "scriptFile": "canonical_isotope_witness.py",
   "scriptHash": "2be5e09cdfec",
-  "scriptCommitSha": "cb91ad64384ebbd431833e95a9b816a2b2ba8828",
+  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -1923,11 +1923,11 @@
       },
       {
         "path": "borromean-binding-recompute.witness.json",
-        "sha256": "8eea2ed9c890d1a09c6f81d73d5ff96bac5dbb848ae097b7b42beb3d8d2b8637",
+        "sha256": "a4050c663e938a56251cf99d9f97287c09cb3dac11473fbe60e32fdb434f2964",
         "size_bytes": 31289,
-        "commitSha": "fa1581346db3990d9fd8f405aa7383ccb0d8d250",
-        "scriptCommitSha": "ab86e25a2e79452ef9a812f60a455f6d0ad79f21",
-        "computedAt": "2026-11-28T22:29:03.062593+00:00"
+        "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+        "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+        "computedAt": "2026-11-28T22:40:53.835024+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",

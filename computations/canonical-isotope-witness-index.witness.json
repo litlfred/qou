@@ -1,15 +1,15 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T22:32:03.742643+00:00",
-  "commitSha": "fa1581346db3990d9fd8f405aa7383ccb0d8d250",
+  "computedAt": "2026-11-28T22:41:41.389181+00:00",
+  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "canonical-isotope-witness-index",
   "scriptFile": "canonical_isotope_witness.py",
   "scriptHash": "2be5e09cdfec",
-  "scriptCommitSha": "cb91ad64384ebbd431833e95a9b816a2b2ba8828",
+  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
