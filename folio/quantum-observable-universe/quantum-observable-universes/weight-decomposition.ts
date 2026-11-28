@@ -10,6 +10,7 @@ export default definition({
     "def:maximal-torus",
     "def:higher-forms",
   ],
+  examples: ["ex:weight-decomposition-def-su2"],
   tags: ["weight", "decomposition"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/weight-decomposition-0.svg", blockIndex: 0, hash: "4118388b90dd" },
