@@ -119,6 +119,6 @@ The conjecture asserts an involution $P$ on braid-group elements ($P^2 = \mathrm
 
 ## Status (2026-11-27): trace preservation refuted at fixed $q$
 
-The mirror with $q$ held fixed does not preserve the Markov trace. The smallest counterexample is the one-letter braid $\sigma_0 \in B_2$: $\mathrm{tr}_M(\sigma_0) = z$ while $\mathrm{tr}_M(\sigma_0^{-1}) = z - (q - q^{-1})$. Lean: `QOU.IwahoriHecke.MarkovTraceSymmetries.mirror_not_trace_preserving`, with a concrete trace on which it fails in `QOU.BraidsAndKnots.MarkovMirrorRefutation.mirror_fails_H2`.
+The mirror with $q$ held fixed does not preserve the Markov trace. The smallest counterexample is the one-letter braid $\sigma_0 \in B_2$: $\mathrm{tr}_M(\sigma_0) = z$ while $\mathrm{tr}_M(\sigma_0^{-1}) = z - (q - q^{-1})$, and the failure already occurs for a concrete trace on $H_2$.
 
-What the mirror does instead is change parameters. The inverses $\sigma_i^{-1}$ satisfy the Hecke relation with $q - q^{-1}$ replaced by $q^{-1} - q$, and the Markov trace with parameter $z$ is a Markov trace for them with parameter $z - (q - q^{-1})$. So the mirror carries the Markov trace at $(q, z)$ to the Markov trace at $(q^{-1}, z - (q - q^{-1}))$. Lean: `mirror_law`.
+What the mirror does instead is change parameters. The inverses $\sigma_i^{-1}$ satisfy the Hecke relation with $q - q^{-1}$ replaced by $q^{-1} - q$, and the Markov trace with parameter $z$ is a Markov trace for them with parameter $z - (q - q^{-1})$. So the mirror carries the Markov trace at $(q, z)$ to the Markov trace at $(q^{-1}, z - (q - q^{-1}))$.

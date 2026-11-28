@@ -19,9 +19,3 @@ injectivity of the factorial on $n \ge 2$. Then $5 - 3 = 2$. For the genus route
 
 **What stays open.** Why strand relabellings are Bring's symmetries (or the charges its
 differentials), and why three strands are colour; these are inputs here.
-
-## Lean structure
-
-`QOU.StandardModel.StrandCount`: `strandCount_eq_five`, `isospin_count`, `five_odd`,
-`bring_genus_eq_four`, `strandCount_of_genus`.
-Sorry-free.
