@@ -109,6 +109,10 @@ Base ring: `ℝ`, and the archimedean specialisation is genuine rather than
 gratuitous (§7c) — `1 < q` is used essentially, to make `q − q⁻¹`, `q² − 1` and
 `q^{2N} − 1` non-zero and to give `[N]_q > 0`, which is what lets the
 normalisation be divided by.
+
+-- Ref: [stanley1999] Stanley (1999), Enumerative Combinatorics, Vol. 2, Cambridge Univ. Press, Theorem 7.21.2 — hook-content formula for the principal specialisation s_λ(1, q, …, q^{N−1})
+-- Ref: [jones1987] Jones (1987), Hecke algebra representations of braid groups and link polynomials, Ann. of Math. 126(2), 335–388, Theorem 5.1 & §6 — Ocneanu's Markov trace family on H_n(q) and Wedderburn character weights
+-- Ref: [wenzl1988] Wenzl (1988), Hecke algebras of type A_n and subfactors, Invent. Math. 92(2), 349–383, §§2–3 — SU(N) semisimple quotient and Markov trace weights on H_n(q)
 -/
 
 namespace QOU.Eightfold.HookContentMarkovParam

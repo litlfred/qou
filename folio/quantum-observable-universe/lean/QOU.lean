@@ -53,6 +53,7 @@ import QOU.Core.TarskiSign
 import QOU.Core.TarskiSignKashaev
 import QOU.Core.KashaevHermitianCertificate
 import QOU.Core.ExteriorAntisymmetryDerivation
+import QOU.Core.ExteriorPivotalTraceAndWedgeDuality
 import QOU.Core.TarskiSignKashaevGen
 import QOU.Core.KashaevHabiroBridge
 import QCalculus.HabiroDoubleTwist
@@ -2305,4 +2306,7 @@ import QOU.Confinement.NucleonConventionDPositivity
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
 import QOU.Core.QIntegerConventionBridge
+import QOU.Nuclear.TetrahedralAlphaSimplexCoordination
+import MathlibExt.CechH2ColimitAndBundleClassification
+import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
 import MathlibExt.StackGerbeCentralExtensionTheorem417

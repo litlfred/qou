@@ -73,6 +73,8 @@ names and namespace. This module no longer imports the Bloch–Wigner function.
 -- Ref: [suslin1991] Trudy Mat. Inst. Steklova 183 (1991) 217-239.
 -- Ref: [bloch2000]  AMS CRM Monograph 11 (2000).
 -- Ref: [thurston1978] The geometry and topology of three-manifolds.
+-- Ref: [beardon1983] Beardon (1983), The Geometry of Discrete Groups, Springer GTM 91, Theorem 7.13.1 (hyperbolic triangle area = angle defect π − α − β − γ) & Theorem 10.4.3 (Gauss–Bonnet area −2πχ = 4π(g − 1)).
+-- Ref: [ratcliffe] Ratcliffe (2019), Foundations of Hyperbolic Manifolds, 3rd ed., Springer GTM 149, Theorem 3.5.5 & Theorem 9.3.1 (hyperbolic triangle area = angle defect and Gauss–Bonnet surface area).
 -/
 
 namespace QOU.Archimedean
@@ -99,6 +101,8 @@ theorem hodgeRatio_at_g4 : hodgeRatio 4 = bringZeroModeValue := by
   ring
 
 -- Ref: [riera-rodriguez-1992] pp. 180–181 (Γ* the (2,4,5) triangle group; B = Δ/Γ, genus 4)
+-- Ref: [beardon1983] Beardon (1983), The Geometry of Discrete Groups, Theorem 7.13.1 (area of a hyperbolic triangle with angles α, β, γ equals its angle defect π − α − β − γ)
+-- Ref: [ratcliffe] Ratcliffe (2019), Foundations of Hyperbolic Manifolds, Theorem 3.5.5 (hyperbolic triangle area = π − α − β − γ)
 /-- The fundamental triangle of the Bring curve is a (2, 4, 5) hyperbolic triangle.
     Its hyperbolic area is given by the angle defect: π - (π/2 + π/4 + π/5). -/
 noncomputable def bringFundamentalTriangleArea : ℝ :=
@@ -132,6 +136,8 @@ conjectural (the *physical* claim that this IR ratio contributes to `1/α_EM`, a
 the transcendence-obstructed point-evaluation `BringZeroModeBlochClass` below)
 from the *value*, which is proved here. -/
 
+-- Ref: [beardon1983] Beardon (1983), The Geometry of Discrete Groups, Theorem 10.4.3 (Gauss–Bonnet area −2πχ = 4π(g − 1) of a genus-g hyperbolic surface)
+-- Ref: [ratcliffe] Ratcliffe (2019), Foundations of Hyperbolic Manifolds, Theorem 9.3.1 (Gauss–Bonnet area −2πχ at constant curvature −1)
 /-- Gauss–Bonnet area of a genus-`g` orientable surface at constant curvature `-1`:
     `Area = -2πχ = -2π(2-2g) = 4π(g-1)`. At `g = 4` this is `12π`. -/
 noncomputable def gaussBonnetArea (g : ℝ) : ℝ := 4 * Real.pi * (g - 1)
