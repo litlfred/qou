@@ -13,7 +13,7 @@
   ],
   "label": "tbl:information-causality-table-data",
   "kind": "table",
-  "title": "Table 1 from rem:information-causality",
+  "title": "Information-theoretic causality bounds and their evaluation at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-information-causality"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:cohomological-embedding-table2-data",
   "kind": "table",
-  "title": "Data table 2 from prop:cohomological-embedding",
+  "title": "Hodge cohomology basis of Bring's surface and associated knot-particle channels",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding"
   ],
