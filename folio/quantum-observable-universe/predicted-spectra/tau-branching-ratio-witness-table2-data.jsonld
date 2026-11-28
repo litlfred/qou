@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tau-branching-ratio-witness-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:tau-branching-ratio-witness",
+  "title": "Predicted leptonic branching ratio $\\mathrm{BR}(\\tau \\to e)/\\mathrm{BR}(\\tau \\to \\mu)$ versus PDG measurement",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-tau-branching-ratio-witness"
   ],

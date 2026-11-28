@@ -19,7 +19,7 @@ in the framework's knot-operator basis:
 **Cohomological location in the framework.**
 The Hopf link lives entirely in the $E_\infty^{0, *}$ slot of the
 brane-tower spectral sequence
-([conj:mass-endomorphism](#conj:mass-endomorphism)) — the
+([the mass-endomorphism conjecture](#conj:mass-endomorphism)) — the
 *descended Markov-trace* piece.
 
 **Non-magic shells use the Hopf link.**
@@ -50,6 +50,6 @@ Selection of the active knot operator at strand count $n$ is a
 | magic | non-Hopf Bring torus knot ($T_{p, q}$ with $q \geq 3$, $p \in \{2, 3\}$) | $E_\infty^{p \geq 1, q \geq 1}$ |
 
 This matches the empirical mass-decomposition observation
-([conj:mass-endomorphism](#conj:mass-endomorphism)) that descended
+([the mass-endomorphism conjecture](#conj:mass-endomorphism)) that descended
 $\mathrm{tr}_M$ contributes $\lesssim 0.5\%$ of magic-shell binding;
 the rest is brane-tower (= higher-cohomological) contribution.

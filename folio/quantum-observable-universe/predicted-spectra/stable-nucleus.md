@@ -24,4 +24,4 @@ $$
   \mathcal{N}(Z, N)  \oplus  Z \cdot e^-,
 $$
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. This block invokes real- and complex-analytic constructs, including real-valued physical observables, real-analytic bounds, transcendental constants, and numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical or $q$-deformation identities drawn upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall and invokes real- and complex-analytic constructs, including real-valued physical observables, real-analytic bounds, transcendental constants, and numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical or $q$-deformation identities drawn upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

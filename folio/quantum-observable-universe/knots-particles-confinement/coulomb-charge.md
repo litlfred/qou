@@ -20,7 +20,7 @@ The multiplicities are not interchangeable. The symmetric $\cosh$ weight carries
 - No composite carries a negative antisymmetric coefficient, so this decomposition supplies no attractive Coulomb channel and no negative charge.
 - The vanishing locus $n_+ = n_-$ annihilates the *symmetric* term, not the antisymmetric one; the antisymmetric-to-symmetric ratio diverges there rather than vanishing.
 
-The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity with the blocks that cite this label. The rest of this block records what is known beyond the decomposition: the halved writhe is not the electric charge, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
+The identification of $Q$ with an electromagnetic charge is therefore not established by this decomposition. The name is retained for continuity of terminology. What follows establishes three structural facts beyond the decomposition: the halved writhe is not the electric charge, no braid element or invariant pair coupling produces a Coulomb pair term, and what such a term requires.
 
 **The halved writhe is not the electric charge.**
 

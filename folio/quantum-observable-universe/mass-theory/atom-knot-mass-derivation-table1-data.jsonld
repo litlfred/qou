@@ -13,7 +13,7 @@
   ],
   "label": "tbl:atom-knot-mass-derivation-table1-data",
   "kind": "table",
-  "title": "Data table 1 from conj:atom-knot-mass-derivation",
+  "title": "Dictionary between two-categorical surface holonomy data and finite-slice avatars in $H_{n_0}(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation"
   ],
