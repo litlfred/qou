@@ -171,7 +171,7 @@ theorem classicalLimit_id (x : ℝ) :
 
 /-- **Classical limit = standard-part of evaluation at `1 + ε` (`qou-g4x1` §A — genuinely proved).** -/
 -- Ref: [robinson1966] §3.2
--- Ref: [berarducci-mantova2018] Theorem 2.1
+-- Ref: [berarducci-mantova2018] §§2.2–2.3 (real subfield `ℝ ⊂ No` and Hahn-field decomposition `No = ℝ((𝔐))`, Defs. 2.5 & 2.7; held copy, library/arxiv-1503.00315v3)
 class ClassicalLimitIsStandardPart where
   limit_eq_standardPart :
     ∀ (f : ℝ → ℝ) (F : K → K),

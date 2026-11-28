@@ -1,0 +1,49 @@
+Dans l’examen de la conjecture en dimension 6 on distingue deux types d’espaces
+homogènes. Les cas où G et H sont des groupes produits des sphères S! et 5%. On veut
+démontrer qu'ils se raménent tous au cas de 5% x 5% c’est à dire, comme on le verra
+à la section suivante, que la variété admet au plus une structure SNK homogène qui
+est de plus 3-symétrique comme on souhaite. Et les cas exceptionnels de l’espace des
+drapeaux F(1,2), de l’espace projectif CP(3) et de la sphère S$ qu’on sait admettre
+eux aussi une telle structure et on voudrait démontrer en examinant la représentation
+linéaire isotropique de H qu’il n’y en n’a pas d’autre.
+
+Une telle démarche est systématique :
+
+Proposition 2.5. Soit G/H un espace homogène SNK de dimension 6. Le groupe H
+est contenu dans SU(3).
+
+Démonstration. D'abord M = G/H est un espace homogène presque hermitien, m est
+muni d’un endomorphisme de carré —1 et on le voit comme un espace vectoriel complexe
+de dimension 3. Alors Ad(H) € U(m), le groupe des transformations unitaires de m,
+exprimant que la métrique et la structure presque complexe sont invariantes, ce qui
+s'écrit encore g*w = w, où w est la forme de Kahler. Puis
+
+g'duw = d(g*w) = dw
+
+Or pour une variété SNK de dimension 6, dw est non nulle, de type (3,0) +(0,3), Ad(H)
+préserve aussi dans ce cas une 3-forme complexe sur m et doit finalement étre contenu
+dans SU(m). Oo
+
+Celui-ci étant compact, de dimension 8, les seuls groupes qui conviennent, hormis lui-
+même, sont U(1) = $1, SU(2) = Sp; = S® et leurs produits directs et leurs quotients
+finis.
+
+Pour un espace homogène on a la suite d’homotopie
+
+(8) m(G/H) > m(H) > m(G) > m(G/H) > H/H® +0
+
+Cela implique que le rang du groupe fondamental de G doit étre inférieur ou égal a celui
+du groupe fondamental de H. Et si on suppose G connexe, A l’est aussi.
+
+A partir de ces considérations on peut établir une liste des groupes À possibles et
+la liste, en regard, des couples (G,H), compatible avec ces faits. Il nous reviendra
+d’examiner cas par cas à partir de cette liste ce que l’existence de cette application
+surjective
+
+(9) o:m(H) > m(G)
+
+impose plus précisement au plongement de H dans G. Pour éviter de citer tous les
+quotients finis d’un groupe on écrit seulement la liste des algébres de Lie :
+
+Lemme 2.6. Soient G/H un espace homogène SNK simplement connexe de dimension
+6 et soient g et h les algèbres de Lie de G et H, respectivement. Elles apparaissent à la

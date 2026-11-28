@@ -68,6 +68,8 @@ Mathlib, so its centre cannot be computed here. That is the same split
 the one unavailable fact named in the narrative rather than papered over.
 
 -- Ref: [leitner2026] quantum-observable-universe/bring_tetraplectic.md
+-- Ref: [butruille2005] Thm. 1.2 & §7; [butruille2010] Thm. 1 & §4 (homogeneous nearly-Kähler S⁶ = G₂/SU(3); held copies, library/arxiv-math-0401152v2 and library/arxiv-math-0612655v1)
+-- Ref: [fernandez-gray1982] Ann. Mat. Pura Appl. 132(1), 19–45 (1982) (G₂-structures)
 -/
 
 namespace QOU.StandardModel.ColourObstruction

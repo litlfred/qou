@@ -1,0 +1,50 @@
+As a consequence, one of the real 3-forms w or ¢, together with J, determines
+the reduction of the manifold to SU(3). Now, for a nearly Kahler manifold,
+such a form is naturally given by the differential of the Kahler form. Indeed,
+because of our preliminaries, dw has type (3,0)+(0,3) (see definition [L2) and
+constant norm, since it is parallel for the metric connection V.
+
+Definition 2.1. The natural SU(3)-structure of a 6-dimensional nearly Kahler
+manifold is defined by
+
+1
+where w is the Kahler form.
+
+There is more. Hitchin has observed in that a differential 2-form w and
+a differential 3-form w, satisfying algebraic properties, are enough to define a
+reduction of the manifold to SU(3). In particular they determine the metric
+g and the almost complex structure J. Indeed, SU(3) may be seen as the
+intersection of two groups, Sp(3,R) and SL(3,C), which are themselves the
+stabilizers of two exteriors forms on R°. For the symplectic group Sp(3, R), it is
+a non-degenerate 2-form of course. As for the second group, GL(6,R) has two
+open orbits O; and Oy on A®R°. The stabilizer of the forms in the first. orbit
+is SL(3,C). To define the action of the latter, we must see R® as the complex
+vector space C*. Consequently, if a differential 3-form ~ belongs to O; at each
+point, it determines an almost complex structure J on M. Then, w, J determine
+g under certain conditions.
+
+We need to write this explicitly (after [31]). For ~ € A°, we define
+K € End(I'M) ® A® by
+
+K(X) =A(uxv Av)
+
+where A: A> + TM @ A’ is the isomorphism induced by the exterior product.
+Then, r(w) = tt K? is a section of (A°)? and it can be shown that
+
+K? =Id@r(v)
+The 3-form w belongs to O; at each point if and only if
+T(w) <0 (8)
+
+Then, for « = \/—7(w),
+
+1
+J=-K
+K
+
+is an almost complex structure on M. Moreover, the 2-form w is of type (1,1)
+with respect to J if and only if
+
+whp=0 (9)
+Finally, w has to be non degenerate
+
+wiwhw #0 (10)
