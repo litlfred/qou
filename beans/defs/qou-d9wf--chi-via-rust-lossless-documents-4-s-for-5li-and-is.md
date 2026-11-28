@@ -1,13 +1,13 @@
 ---
 # qou-d9wf
 title: chi_via_rust_lossless documents ~4 s for 5Li and is still running at 10 min — the cost model is off by >150x, with no progress output
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T13:29:22Z
-updated_at: 2026-11-28T19:00:10Z
+updated_at: 2026-11-28T19:00:56Z
 parent: qou-trd0
 ---
 
@@ -156,3 +156,6 @@ Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while
 
 ## 2026-11-28 — PR #10118 (session_01Qmmkt91SEt3Ws59KCeuxmR)
 Re-measured on main: --fresh 5Li 6Li with the default path-sum backend runs in 0.9 s wall (only the <=2-row lambda computed: 8 of 176, 10 of 385). Docstring fix, path-sum default and atomic write were already on main from qou-s7ld. Still wrong: progress cadence (every 40th of ALL shapes, silent for hours under --backend gp) and stale cost text. Now a line every ~10 s or ~5 % with elapsed and ETA; measured figure in docstring and witness description. tr_M and every chi/contribution re-ran byte-identical; witnesses restored. gp route not re-profiled (pyhecke-native maturin build failed, cargo exit 101). Complete on merge.
+
+
+## 2026-11-28 — merged in PR #10118.

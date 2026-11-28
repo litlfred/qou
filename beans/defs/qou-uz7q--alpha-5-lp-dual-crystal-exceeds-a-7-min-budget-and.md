@@ -1,13 +1,13 @@
 ---
 # qou-uz7q
 title: alpha_5_lp_dual_crystal exceeds a 7-min budget and lacks the required progress logging — but editing it drifts scriptHash for zero payload change
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T08:55:10Z
-updated_at: 2026-11-28T19:00:10Z
+updated_at: 2026-11-28T19:00:56Z
 parent: qou-5vkl
 ---
 
@@ -715,3 +715,6 @@ Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while
 
 ## 2026-11-28 — PR #10118 (session_01Qmmkt91SEt3Ws59KCeuxmR)
 With clarabel-mpfr built locally the run takes 1.8 s before the edit and 2.3 s after, exit 0, 3/3 assertions pass: the >7 min premise does not hold on main. Added elapsed/ETA lines to the q-sweep nest and the Wedderburn call (INCLUDE_4HE path) and a total on exit. Witness data and assertions identical; witness not re-committed (scriptHash drift). Note: a re-run differs from the committed witness in 40 places with or without the edit (LP solver residues; y0_star_str agrees to ~30 digits, x_star ~1e-34) — not committed. Complete on merge.
+
+
+## 2026-11-28 — merged in PR #10118.
