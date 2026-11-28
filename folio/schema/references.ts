@@ -765,6 +765,10 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "negadi1992" },
 
+  { id: "kibler1991" },
+
+  { id: "castro2015" },
+
   { id: "raychev1998" },
 
   // ── BEC vortex experiments ──────────────────────────────────────
