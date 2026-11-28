@@ -1,13 +1,13 @@
 ---
 # qou-9b3p
 title: Resolve QOU/ParticleInteractions/lp_dual_stability.lean sorries
-status: scrapped
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:14:38Z
-updated_at: 2026-10-04T15:24:06Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 REOPENED 2026-08-21 by the sorry-closure honesty audit (PR #5411).
@@ -39,3 +39,6 @@ deleted.
 
 Duplicate of `qou-etfq` (work-plan reorganisation 2026-10-04). Evidence: same file lp_dual_stability.lean
 Content is untouched; only this work item is closed.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10154 (`47558d790fbdc1db5595a84b7ea94d3d30650eb8`).

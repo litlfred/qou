@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-29T16:24:54Z
-updated_at: 2026-08-29T17:58:32Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 **Found 2026-08-29** reviewing what landed on `main`, from the SM arc (PR #5744).
@@ -124,3 +124,6 @@ what the block's proof supports.
 does **not** say the q-GoL tick is irreversible — a unitary gate is invertible,
 which is the property the automaton actually needs. The defect is that
 `_reversible` asks for the wrong one.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10085 (`d6faed8dd10aab7aecb27b29ba528b460babd08e`).

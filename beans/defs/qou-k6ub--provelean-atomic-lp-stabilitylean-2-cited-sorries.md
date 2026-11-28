@@ -1,7 +1,7 @@
 ---
 # qou-k6ub
 title: 'PROVE(lean): atomic_lp_stability.lean — 2 cited sorries [cited bertsimas1997,manuscript,wenzl1990]'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -13,7 +13,7 @@ tags:
     - lean
     - cited-sorry
 created_at: 2026-08-01T23:31:06Z
-updated_at: 2026-11-18T07:49:45Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-l2vh
 ---
 
@@ -41,3 +41,6 @@ parent: qou-l2vh
 - Branch: `feat/round83-lambdasum-taupos-pairenergy-c1eval-nobranch-43c1`
 - Commit 1 (code + probe): `e226ba66ce53cea91430549ce1efc48cd1eeef24`
 - Commit 2 (witness): `17c21a76b062fd76e16d4f84b23687e02fc0050c` (`scriptSha256 = 0635fcc96bfd3bd66e7452f9553ce1314e6829b0b1a6b7202ea86d48b4b232a6`)
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10086 (`2b39e21243d33ffb817e1c2e8acbb8dfa5bde7e2`).

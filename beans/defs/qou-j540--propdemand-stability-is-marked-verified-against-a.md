@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T13:54:58Z
-updated_at: 2026-11-24T00:32:14Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-9nnz
 ---
 
@@ -171,3 +171,6 @@ Verified 100% landed on `origin/main` (`e330ab6aa04`):
 - `folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts:114-119` repoints `prop:demand-stability` to `engine: "python+mpmath"`, `script: "computations/all_nuclides_sdp_admissibility_mp.py"`, `witness: "computations/all-nuclides-sdp-admissibility-mp.witness.json"`.
 - `folio/quantum-observable-universe/nuclear-interactions/demand-stability.md:62-69` (`## Witness scope and multi-precision grid (all-nuclides-sdp-admissibility-mp)`) scopes the 4,932-row synthetic magic-Z-dense (Z, N) grid (Z in [0, 92], N in [0, 160], `nf_overflow_count = 0`) vs the superseded 3,558-row float64 AME2020 sweep.
 - Rule 13a check: mechanical witness-repointing + population-scope note only; `PeriodicTableDemandConjecture` remains open in `demand_stability.lean`.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10094 (`aa3de38b6c6fbcb6c8438e6e1c56bcc98f211231`).

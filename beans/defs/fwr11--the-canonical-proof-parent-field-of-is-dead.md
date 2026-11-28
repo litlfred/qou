@@ -1,13 +1,13 @@
 ---
 # fwr11
 title: the canonical proof-parent field `of` is dead — 12 blocks, and the upstream fix
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T10:55:00Z
-updated_at: 2026-10-04T15:14:09Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-mub3
 ---
 
@@ -127,3 +127,6 @@ commit next time.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10088 & folio-assistant-sci#233 (`24a6b857af15db6891231dec89dadf9822ad1aeb`).

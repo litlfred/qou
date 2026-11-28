@@ -1,7 +1,7 @@
 ---
 # qou-qvpl
 title: 'T2: second crossing invariant (hypercharge) via ribbon twist'
-status: in-progress
+status: completed
 type: task
 priority: critical
 tags:
@@ -9,7 +9,7 @@ tags:
     - 8f-tseries
     - 8f-open
 created_at: 2026-08-03T23:27:16Z
-updated_at: 2026-11-24T03:35:27Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-8lxd
 ---
 
@@ -120,3 +120,6 @@ QOU/StandardModel/OddExteriorAnomalyFreedom.lean: for any traceless y : Fin 5 ->
 
 ## 2026-11-27T23:25Z — matter convention agreed
 Matter = EVEN exterior part Λ⁰⊕Λ²⊕Λ⁴ = 1⊕10⊕5̄ (Spin(10) 16); odd part = conjugate. Agreed between the hypercharge thread and the per-fermion braid words thread (#9811). Recorded in OddExteriorAnomalyFreedom.lean (PR #9827, adds evenExterior_cubic). Notation only; chirality derivation stays open.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10147 (`374a4f197e893e4280bce1989a9abce74f8a4e77`).

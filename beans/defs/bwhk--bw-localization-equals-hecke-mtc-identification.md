@@ -1,13 +1,13 @@
 ---
 # bwhk
 title: 'BWH-2: Beasley-Witten localization = Hecke MTC (the physics identification)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-10-04T15:16:49Z
+updated_at: 2026-11-28T21:10:00Z
 parent: b9cj
 ---
 
@@ -19,3 +19,6 @@ ACHIEVABLE scope-(a) instead: numerically match the two sides' modular data — 
 twist (from the Σ(2,3,5) surgery / colored-Jones side, cf. keystone_lr_amplitude_level7.py) vs the
 Hecke MTC S,T (hkmt) — an empirical corroboration of the identification, honestly labeled. The
 identification itself is either an owner modeling postulate or an open physics derivation.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10085 (`d6faed8dd10aab7aecb27b29ba528b460babd08e`).

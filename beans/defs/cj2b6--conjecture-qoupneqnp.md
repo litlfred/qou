@@ -1,13 +1,13 @@
 ---
 # cj2b6
 title: 'Conjecture carrier: QouPNeqNp (QouPNeqNp.lean) — §3b, framework/substrate §3b carrier'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-b1je
 ---
 
@@ -59,3 +59,6 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 
 
 Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10089 (`3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799`).

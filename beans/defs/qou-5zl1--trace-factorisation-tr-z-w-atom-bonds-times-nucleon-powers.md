@@ -1,11 +1,11 @@
 ---
 # qou-5zl1
 title: 'Lean: trace factorisation tr_z(W_atom) = prod_bonds (z+d_k) * P_p(z)^Z * P_n(z)^N on a concrete braided Hecke tower'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-10-12T19:00:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-59vq
 ---
 
@@ -89,3 +89,6 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-59vq`: old parent `qou-0fmb` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10147 (`374a4f197e893e4280bce1989a9abce74f8a4e77`).

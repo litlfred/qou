@@ -1,13 +1,13 @@
 ---
 # qou-jbfx
 title: 'Provable once infra exists: the LES results and what each would buy'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:14:28Z
-updated_at: 2026-10-04T15:26:00Z
+updated_at: 2026-11-28T21:10:00Z
 parent: 08a2
 ---
 
@@ -66,3 +66,6 @@ refinement of it.
 - Commit 1 (code + probe): `a9f0f1224d140032ab84905edb79a825b0ec07fe`
 - Commit 2 (`.witness.json`): `2e6c78442e063cad6ad9aa9c49b55c365f4be789`
 - PR: https://github.com/litlfred/qou/pull/8481
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via origin/main 08a2 verified (`65f0ae8b0e9234b65b1a9ff883fee1026614fc08`).

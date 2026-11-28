@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-29T16:24:07Z
-updated_at: 2026-08-30T09:41:24Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 Found by adversarial review of the q-GoL blocks on `main` (owner asked for a
@@ -279,3 +279,6 @@ whose C-frame answer happened to be the one the framework needed, has the
 shape of something reverse-engineered. That is judgement, not a finding, and
 adopting non-vanishing makes it moot — but it is why the question was worth
 asking rather than patching.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10085 (`d6faed8dd10aab7aecb27b29ba528b460babd08e`).

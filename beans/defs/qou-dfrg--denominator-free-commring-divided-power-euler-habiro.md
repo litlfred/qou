@@ -1,11 +1,11 @@
 ---
 title: "Denominator-free [CommRing R] reformulations: Hurwitz divided-power ring, Euler/Picard-Fuchs operators, Habiro Z[[u]], Cayley-Kummer & A_QOU"
-status: in-progress
+status: completed
 type: task
 priority: high
 parent: qou-s028
 created_at: 2026-11-28T17:02:20Z
-updated_at: 2026-11-28T17:02:20Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 ## Scope & Deliverables (`Sibling 8`, `ws12-pr9180`)
@@ -17,3 +17,6 @@ Formalize the 5 systematic denominator-free `[CommRing R]` reformulations (`Math
 5. **Universal finitely-presented QOU Laurent/localization $\mathbb{Z}$-algebra** $\mathcal{A}_{\mathrm{QOU}} = \mathbb{Z}[q, q^{-1}, (q-1)^{-1}, (q^2+1)^{-1}]$ hosting $F_{\mathrm{Bor}}, z_D, \hbar_q, E_0/m_e, E_{\mathrm{osc}}/m_e$ with zero `ℚ`/`ℝ`!
 
 - **2026-11-28 (in-progress)**: Assigned to `Sibling 8` in `/Users/litlfred/space_cats/qou-wt/ws12-pr9180` (immediately following `#10069` merge at `75d8d91c2eb23e8eb954847693373ffd4fcd5362`).
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10083 (`2bb8d9bc3f0c08220a3313e11239b2fda2a7dc73`).

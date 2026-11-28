@@ -1,13 +1,13 @@
 ---
 # qou-ijoi
 title: 'T4: Physics-tied sorry closure (12 remaining proof gaps)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-03T15:06:36Z
-updated_at: 2026-11-22T21:54:30Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-10v9
 ---
 
@@ -25,3 +25,6 @@ Was in-progress with no bean update since 2026-08-03 and no main commit naming i
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10084 (`83947190319f10a3ed04a4ec2e03354cfedf2a96`).

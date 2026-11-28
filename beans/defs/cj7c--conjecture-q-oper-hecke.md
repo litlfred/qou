@@ -1,13 +1,13 @@
 ---
 # cj7c
 title: 'Conjecture carrier: q_oper_hecke (q_oper_hecke.lean) — §3b, framework/substrate §3b carrier'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-m9o4
 ---
 
@@ -19,3 +19,6 @@ parent: qou-m9o4
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. q_oper_hecke carrier, no physics mention on main.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10152 (`00cf11094a376d20516a47106845ed8e0e734d93`).

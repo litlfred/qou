@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: high
 created_at: 2026-07-12T21:35:00Z
-updated_at: 2026-07-12T22:45:00Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 ## Takeover completion (2026-07-12, PR #3714, branch claude/pr-3711-handover-hpgra3)
@@ -69,3 +69,6 @@ per-block qa-sweep, PR, owner review.
   derivation JSON mixes pins). Candidate new ledger row.
 - `cross_check_trM_1ppb --strict` needs the pyhecke_native Rust wheel
   (absent in web sandboxes).
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10103 (`5c8a37a40e6d87b505cc42a5d7ea3c1b3d94431d`).

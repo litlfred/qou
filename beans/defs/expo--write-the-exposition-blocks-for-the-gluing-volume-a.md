@@ -1,7 +1,7 @@
 ---
 # expo
 title: Write the exposition blocks for the gluing / volume / surreal-transfer arc
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - exposition
     - hyperbolic-volume
 created_at: 2026-08-10T05:00:00Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-mub3
 ---
 
@@ -229,3 +229,6 @@ Was in-progress with no bean update since 2026-08-10 and no main commit naming i
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **APPLIES.** exposition of sorry-free Lean results that no block cites; pure mathematics; writing new blocks, so check with the owner before a large batch.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PRs #10087 & #10095 (`2bc8fd8daf28c9224fc07225e2c18a7138ad7dcc`).

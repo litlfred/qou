@@ -1,11 +1,11 @@
 ---
 # qou-bgq9
 title: 'QFT-2 (math): 4T relations and the braid-to-chord-diagram jet (Drinfeld–Kohno / Kontsevich)'
-status: in-progress
+status: completed
 type: task
 priority: critical
 created_at: 2026-11-19T16:48:44Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-3fjn
 ---
 
@@ -45,3 +45,6 @@ Partial: `QOU/QFTMath/InfinitesimalPureBraid.lean` on `claude/qft-math-cores-202
 ## 2026-11-27 (round 2) — U(𝔱ₙ), rank check, closure evidence (PR #9754)
 
 `QOU/StandardModel/DrinfeldKohnoAlgebra.lean`: `UT R n` = U(𝔱ₙ) for all n, universal property (`lift`, `lift_unique`), `toPerm` to R[Sₙ], and DK3/DK4 for any family, so RationalAssociator results apply. `computations/probes/chord_diagram_4t_rank_probe.py` (exact): dim 𝒜ₙ = 0, 1, 1, 3, 4 for n = 1..5 under the new 4T, matching the literature. Cyclic closure of w[t_ij, t_il + t_jl]w' lies in the 4T span in 320/320 cases. Next: the closure link as a Lean theorem (positional combinatorics), then Kohno.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10158 (`362be2297beb62cacb1e11dedb38162237a7d451`).

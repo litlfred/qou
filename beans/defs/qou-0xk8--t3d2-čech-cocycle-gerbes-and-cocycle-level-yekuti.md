@@ -1,11 +1,11 @@
 ---
 # qou-0xk8
 title: 'T3/D2: Čech-cocycle gerbes and cocycle-level Yekutieli Thm 4.17'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-10-12T20:38:55Z
-updated_at: 2026-11-27T22:07:40Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-533l
 ---
 
@@ -50,3 +50,6 @@ APPLIES. Premises checked against owner-rulings.md on origin/main (all rows to 2
 
 
 2026-11-27: PR #9770 (MathlibExt/TorsorLift.lean): exists_liftAlong_iff. A G-torsor with sections s_i on the cover has a reduction along pi : E -> G carrying sections to s_i iff its transition cocycle lifts to an E-cocycle. Sorry-free. Remaining: gerbe vs 2-cocycle comparison, Def 3.21 central extension of gerbes.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10145 (`39ddd9f8470d08cefc3e267c7412832b92f3afa4`).

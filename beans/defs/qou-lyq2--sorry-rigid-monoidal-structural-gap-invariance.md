@@ -1,13 +1,13 @@
 ---
 # qou-lyq2
 title: 'Sorry: rigid_monoidal_structural_gap_invariance'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:49:56Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-o9ge
 ---
 
@@ -28,3 +28,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed o
 **Verdict: RESCOPE.** The block defines Δ_cat = B_AME − m_e·ρ·|τ(β)|: a defined residual with a measured value (B_AME) inside the formal statement, against the 2026-11-21 ruling that measured MeV comparisons stay out of Lean, and "depends only on τ" is true by definition. The provable core is Markov-trace uniqueness up to z (Jones/Wenzl), stated without B_AME. Note it still uses convention D, consistent with current rulings.
 
 Not worked; the restatement touches a content block, so ask before editing.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10073 (`af7b655ba336766b6c12967a98d1ad371a028606`).

@@ -1,13 +1,13 @@
 ---
 # qou-aei3
 title: Resolve QOU/ParticleInteractions/atomic_lp_stability.lean sorries
-status: scrapped
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:08:05Z
-updated_at: 2026-10-04T15:24:05Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 REOPENED 2026-08-21 by the sorry-closure honesty audit (PR #5411).
@@ -39,3 +39,6 @@ deleted.
 
 Duplicate of `qou-k6ub` (work-plan reorganisation 2026-10-04). Evidence: same file atomic_lp_stability.lean
 Content is untouched; only this work item is closed.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10086 (`2b39e21243d33ffb817e1c2e8acbb8dfa5bde7e2`).

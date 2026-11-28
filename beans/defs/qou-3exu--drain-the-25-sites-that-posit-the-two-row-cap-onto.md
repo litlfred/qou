@@ -1,13 +1,13 @@
 ---
 # qou-3exu
 title: Drain the 25 sites that posit the two-row cap onto the proved lemma
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:41:44Z
-updated_at: 2026-10-04T15:18:54Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-m6dn
 ---
 
@@ -35,3 +35,6 @@ NOT drained in #5242 by scope (no mass content-block edits) and because .md edit
 ## Round 70 Formalization Progress (PR #8297)
 - Formalized `QOU.MassTheory.ThreeRowExtensiveCumulant.Bext_five_and_mayer_reconstruct` (sorry-free, 0 advisories across all 6 static vacuity audits).
 - Verified at 80-dps `mpmath` (`computations/probes/tl_uniqueness_threerow_factorisation_shadow_gluon_probe.py`, `scriptHash: 3ae4cba85e90`, Commit 1 `1f88e71305a6e71d41389edf2285daae1528f7d8`, Commit 2 / Witness `cfb7f3d64020483db10298c3ccdd51ae1d1bd7d8`, PR `litlfred/qou#8297`).
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10074 (`6674f05b316f1d0ceff500eefd209e21031269a4`).

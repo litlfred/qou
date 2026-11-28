@@ -1,11 +1,11 @@
 ---
 # 12zf
 title: 'Session: Fix QA flags in shell-closure-stability.md'
-status: scrapped
+status: completed
 type: epic
 priority: normal
 created_at: 2026-06-28T23:17:52Z
-updated_at: 2026-08-03T15:15:47Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 
@@ -23,3 +23,6 @@ re-adjudication with details needs the folio-assistant pipeline (403-blocked in 
 sandbox). Recommend: accept the warn or decide placement; closing is the owner's call.
 
 Scrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10103 (`5c8a37a40e6d87b505cc42a5d7ea3c1b3d94431d`).

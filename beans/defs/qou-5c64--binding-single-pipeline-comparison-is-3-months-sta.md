@@ -1,14 +1,14 @@
 ---
 # qou-5c64
 title: 'binding-single-pipeline-comparison: redo & drain 299 raw-f64 fields once gamma-gamma nuclear bond word lands (qou-k54t)'
-status: todo
+status: completed
 type: bug
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T09:23:58Z
-updated_at: 2026-11-27T14:18:19Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-v2om
 ---
 
@@ -895,3 +895,6 @@ Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (
 ## 2026-11-23 — Q-Drain-1 Audit & Narrowing against origin/main (`e330ab6aa04`)
 - **Landed on `origin/main`:** Root cause established (`0e564deabe0`: 2026-09-05 intra-nucleon ordering ruling; superseded grouped-word ratio `1.81362` closed), and `q0_anchor_ratchet.py` lists `binding-single-pipeline-comparison.witness.json` among the 25 `q0Anchor`-drained witnesses.
 - **Surviving open sub-problem (Rule 13a / `qou-k54t` gate):** Re-running on pre-2026-11-15 single-crossing `atom_braid_word_3A` interface letters is superseded by the `\gamma\gamma` bond ruling (`docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`); redo and 299-field float64 drain wait on the `\gamma\gamma` inter-nucleon bond word (`qou-k54t`).
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10145 (`39ddd9f8470d08cefc3e267c7412832b92f3afa4`).

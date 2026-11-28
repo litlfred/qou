@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-11-19T11:13:48Z
-updated_at: 2026-11-19T12:46:11Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-8ffl
 ---
 
@@ -22,3 +22,6 @@ Parent Epic: `qou-8ffl`. Coordinates with `qou-yd54` (*Z=0..118 isotope atlas wi
 
 ## Completed (Checkpoint 4 — 2026-11-19)
 - Executed full 80-dps parameter-free periodic-table synthesis and valley-of-stability / magic-number / drip-line sweep across `1 <= A <= 238` in `computations/probes/nuclear_wave3_periodic_table_synthesis_probe.py` (`computations/probes/nuclear-wave3-periodic-table-synthesis.witness.json`, `scriptHash: 6bd3aabab90f`, `0` float64).
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10089 (`3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799`).

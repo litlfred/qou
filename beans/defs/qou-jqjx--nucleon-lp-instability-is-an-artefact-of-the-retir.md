@@ -4,7 +4,7 @@ title: Nucleon LP instability is an artefact of the retired tr_M(e-) = z^3 weigh
 status: completed
 type: task
 created_at: 2026-08-24T20:58:50Z
-updated_at: 2026-08-24T20:58:50Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 Found while closing qou-1ngr (gluon stabiliser feasible set), 2026-08-24.
@@ -101,3 +101,6 @@ v5fp still needs an answer but can no longer rescue the split either way.
 **Not touched.** Quark content, charges, the NF coefficients themselves (the
 Hecke multiplication table does not involve `tr_M`, so they are convention-
 independent), beta decay, and the mass formula's other inputs.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10154 (`47558d790fbdc1db5595a84b7ea94d3d30650eb8`).

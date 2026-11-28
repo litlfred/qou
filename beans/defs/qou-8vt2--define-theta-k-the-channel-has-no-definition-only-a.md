@@ -1,14 +1,14 @@
 ---
 # qou-8vt2
 title: 'DEFINE ϑ_K: the channel has no definition for it, only a docstring phrase'
-status: todo
+status: completed
 pr: 8245
 type: task
 priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T00:00:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-avtq
 ---
 
@@ -970,3 +970,6 @@ The recursion c_{k+1} = Σ_{j≤d} a_j c_{k+1−j} needs d seeds, and the ladder
 * n = 2 (depth 1, one rate g_(2) = (q−q⁻¹)²): c₃(q) = a₁·c₂ = −(q−1)³(q+1)²/q^{5/2}, fully derived, no anchor. It vanishes at q = 1. That is recorded but not interpreted as a shadow-gate pass.
 * n ≥ 3: c₃ = a₁c₂ + a₂c₁ + …, which needs |Λ_n| − 1 further seeds (c₁, c₀, …) that the k ≥ 2 ladder does not define. This quantifies the earlier "underdetermined from seeds alone" note.
 ϑ_K would then follow by AV5, ϑ² = ln²q − (c₃ + Vol(4₁))/(A_ω κ). That step needs A_ω κ and Vol(4₁) (Transcendental/), and it is not taken here.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10145 (`39ddd9f8470d08cefc3e267c7412832b92f3afa4`).

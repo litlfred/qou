@@ -1,13 +1,13 @@
 ---
 # cj421
 title: 'Conjecture carrier: ConfinementNfStructureForcing (ConfinementNfStructureForcing.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-10-04T15:14:30Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-m6dn
 ---
 
@@ -22,3 +22,6 @@ parent: qou-m6dn
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-01 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10074 (`6674f05b316f1d0ceff500eefd209e21031269a4`).

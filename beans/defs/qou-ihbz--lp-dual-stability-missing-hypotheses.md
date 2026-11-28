@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T00:00:00Z
-updated_at: 2026-11-22T21:55:07Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-uot9
 ---
 
@@ -36,3 +36,6 @@ Verdict: ALREADY-DONE for claims (1) and (4), which are derived. Claims (2) and 
 ## 2026-11-22 — id renamed `lp_dual_stability` → `qou-ihbz` (bean-hygiene, owner-approved)
 
 Session https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. The old id contained underscores, which the tracker's id pattern `[A-Za-z0-9-]+` rejects, so `scripts/check-beans.sh` reported this file as having no id and every `beans` query missed it. Renamed on the owner's approval of qou-w3yy (project-chat card, 2026-11-22 21:53Z). Content unchanged; the old id stays greppable here.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10086 (`2b39e21243d33ffb817e1c2e8acbb8dfa5bde7e2`).

@@ -1,7 +1,7 @@
 ---
 # hypr
 title: Discharge conj:surreal-limit-transfer from Mathlib Hyperreal (ℝ* is a SurrealField)
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - conjecture-discharge
     - reorg-2026-10-04
 created_at: 2026-08-09T19:15:46Z
-updated_at: 2026-11-24T03:25:23Z
+updated_at: 2026-11-28T21:10:00Z
 parent: qou-3kkl
 ---
 
@@ -207,3 +207,6 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 Merged by rebase on the owner instruction "Merge those that are ready" (main 5167911a6).
 
 2026-11-22 R* dyadic-birthday rebase item completed at 08dfe533aaa (surrealLimitTransferHyperrealDyadic); 0 global instances preserved per Rule 13a.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10152 (`00cf11094a376d20516a47106845ed8e0e734d93`).

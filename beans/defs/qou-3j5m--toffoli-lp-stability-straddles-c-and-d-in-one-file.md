@@ -5,7 +5,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-29T16:33:50Z
-updated_at: 2026-08-30T14:46:15Z
+updated_at: 2026-11-28T21:10:00Z
 ---
 
 FOUND 2026-08-29 while reviewing what landed on main for the y_lambda/convention-D
@@ -788,3 +788,6 @@ Deciding the property above does not close this; it is prior to it.
 FILED SEPARATELY while running prepare-merge: qou-cr3v, two scratch_*.lean
 files on main duplicating real modules (6 un-importable FQN collisions, gate at
 63 vs baseline 57). Not this arc's, not this branch's regression.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10154 (`47558d790fbdc1db5595a84b7ea94d3d30650eb8`).
