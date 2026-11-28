@@ -1295,8 +1295,11 @@ import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.DepthFiltrationRewriteExclusion
 import MathlibExt.EndSemisimple
 import QOU.BringsSurface.zeta5_residue_monodromy
+import QOU.BringsSurface.JointGaloisBraidDischarged
+import QOU.BringsSurface.JointGaloisBraidFigure8
 
 import QOU.MassTheory.BorromeanQuark
+import QOU.MassTheory.SkeinMassLinkingCommRing
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeBloch
 import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness
@@ -2181,6 +2184,9 @@ import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.YoungDiagramCellsBridges
 import QOU.Core.HookLengthAndContentCompleteBridges
 import QOU.Nuclear.QBetaCosResummationAndBoostD
+import QOU.Core.AllOrdersSaddleAndGenericKnotCuts
+import MathlibExt.CategoricalPolyJets
+import QOU.Core.QBesselAndQJacobiPerturbationJets
 import QOU.Nuclear.URungCasoratianAndH4Leakage
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.BringsSurface.BringFourValentUqLatticeGauge
