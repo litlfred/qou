@@ -28,7 +28,7 @@
     "hecke-algebra",
     "q-AND"
   ],
-  "leanRef": "qou:QOU.Information.toffoli_lp_stable",
+  "leanRef": "qou:QOU.InformationTheory.toffoli_all_eight_orderings_cone_pos_of_one_lt",
   "text": "toffoli-lp-stability.md",
   "leanSource": "toffoli-lp-stability.lean",
   "provenance": "authored"

@@ -106,12 +106,24 @@ open QOU.Archimedean
     inductive GB reduction.
 
     C_pp² = HA · C_pp + 1
-    C_nn² = HA · C_nn + 1  (after expanding σ⁻¹ = σ - HA)
+    C_nn² = 1 - HA · C_nn  (after expanding σ⁻¹ = σ - HA)
 
-    Both are instances of σ² = HA·σ + 1. -/
+    Both follow directly from σ² = HA·σ + 1. -/
 theorem typed_crossing_square_pp (ρ : HeckeRep 3 2) (i : Fin 2) :
     ρ.gen i * ρ.gen i = HA_t • ρ.gen i + 1 :=
   ρ.hecke_rel i
+
+/-- The neutron-neutron inverse crossing square:
+    `C_nn = σ - HA · 1` satisfies `C_nn² = 1 - HA · C_nn`, matching
+    `demand-stability.md` (`C_{nn} · C_{nn} = 1 - h_A · C_{nn}`). -/
+theorem typed_crossing_square_nn (ρ : HeckeRep 3 2) (i : Fin 2) :
+    (ρ.gen i - HA_t • 1) * (ρ.gen i - HA_t • 1) =
+      (1 : TMatrix) - HA_t • (ρ.gen i - HA_t • 1) := by
+  set σ := ρ.gen i
+  have hecke : σ * σ = HA_t • σ + 1 := ρ.hecke_rel i
+  simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, smul_smul,
+             one_mul, mul_one, smul_sub, hecke]
+  module
 
 /-! The mixed crossing square identity.
     C_pn² = HA · C_pn + 1 − ¼HA²
