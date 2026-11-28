@@ -1,0 +1,66 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "chen-1977-iterated-path-integrals",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "762365a91217091b543a2b3a26a19b8643b2d7e55f6145a084db26d376ab6938",
+  "file": "chen-1977-iterated-path-integrals.pdf"
+ },
+ "provenance": {
+  "title": "Iterated path integrals",
+  "authors": "ITERATED PATH INTEGRALS1",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 3,
+  "by_kind": {
+   "theorem": 3
+  },
+  "formalization_candidates": 3
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "2.3.1",
+   "name": null,
+   "statement": "asserts that, under reasonable conditions, H(A'X^ is the real",
+   "section_file": "sections/sec-001-k-whk-4.md",
+   "section_title": "(K'-w'HK'-4",
+   "pages": "12-15",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": null,
+   "name": null,
+   "statement": "s 3.4.1 and 3.3.3 constitute the basis for this method.",
+   "section_file": "sections/sec-002-211-the-differential-graded-map-a---a-given-by-w.md",
+   "section_title": "The differential graded map A ~-> A' given by w p$w is a chain equivalence.",
+   "pages": "15-33",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": null,
+   "name": null,
+   "statement": "A4.1 is an adaptation of a theorem of Adams [1] that, for a",
+   "section_file": "sections/sec-004-0-then-there-is-an-isomorphism-of-cochain-comple.md",
+   "section_title": "Then there is an isomorphism of cochain complexes",
+   "pages": "37-41",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}
