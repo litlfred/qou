@@ -132,7 +132,7 @@ def _flavor_split_leading_sym(q):
     return (q - 1) ** 2 * (1 - q ** (-4)) / sp.Integer(3)
 
 
-def _d_weighted_at_q0() -> float:
+def _d_weighted_at_q0():
     """Numeric `d` of the colour-weighted p-n crossing at q_0.
 
     Sourced from `canonical_braid_crossings.d_for_ctype`, the module that owns
@@ -141,7 +141,7 @@ def _d_weighted_at_q0() -> float:
     disagreeing about the same crossing.
     """
     from canonical_braid_crossings import d_for_ctype
-    return float(d_for_ctype("averaged_weighted", h_q))
+    return d_for_ctype("averaged_weighted", h_q)
 
 
 def build_atom_symbolic(Z: int, N: int, *, include_inter: bool = True,
@@ -231,7 +231,7 @@ def build_atom_symbolic(Z: int, N: int, *, include_inter: bool = True,
 
 
 def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
-                        Q_beta_n_mev: float = float(_Q_BETA_N),
+                        Q_beta_n_mev=_Q_BETA_N,
                         reduce_before_trace: bool = True,
                         use_closed_form: bool = False,
                         use_transfer: bool = True,
@@ -358,8 +358,6 @@ def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
             "wall_sec": wall,
         }
 
-    div = SymbolicHeckeDivision() if reduce_before_trace else None
-
     # ── Fast path: closed-form tr_M(𝓑_K) (Phase 5q identity) ────
     # When `use_closed_form=True`, skip the symbolic H_{3A} tr_M
     # recursion entirely. The Phase 5c.1 + 5l identity gives
@@ -406,17 +404,30 @@ def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
             #      residual spread in the header was measured against these
             #      values; changing them would leave that measurement
             #      describing numbers no longer in the file.
-            def _nucleon_word(g0, g1):
+            _tau_cache = getattr(binding_canonical, "_closed_form_tau_cache", None)
+            if _tau_cache is None:
+                _tau_cache = {}
+                setattr(binding_canonical, "_closed_form_tau_cache", _tau_cache)
+            _tau_key = (
+                Q_50_DIGIT_STR,
+                tuple(_PROTON_G0),
+                tuple(_PROTON_G1),
+                tuple(_NEUTRON_G0),
+                tuple(_NEUTRON_G1),
+            )
+            if _tau_key not in _tau_cache:
                 from pyhecke.atom import grouped_word_from_chains
-                return grouped_word_from_chains(g0, g1)
-            tau_p = tr_M_via_wenzl_bridge_mpfr(
-                _nucleon_word(_PROTON_G0, _PROTON_G1),
-                3, Q_50_DIGIT_STR, dps=50,
-            )
-            tau_n = tr_M_via_wenzl_bridge_mpfr(
-                _nucleon_word(_NEUTRON_G0, _NEUTRON_G1),
-                3, Q_50_DIGIT_STR, dps=50,
-            )
+                _tau_cache[_tau_key] = (
+                    tr_M_via_wenzl_bridge_mpfr(
+                        grouped_word_from_chains(_PROTON_G0, _PROTON_G1),
+                        3, Q_50_DIGIT_STR, dps=50,
+                    ),
+                    tr_M_via_wenzl_bridge_mpfr(
+                        grouped_word_from_chains(_NEUTRON_G0, _NEUTRON_G1),
+                        3, Q_50_DIGIT_STR, dps=50,
+                    ),
+                )
+            tau_p, tau_n = _tau_cache[_tau_key]
             # `bring_color_weighted` is canonical (owner ruling 2026-08-15,
             # R3). This call was pinned to `strict_averaged`, justified as
             # matching the symbolic path's literal σ - h/2 factor — a circular
@@ -463,6 +474,7 @@ def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
                     "Z": Z, "N": N, "A": A}
     else:
         # ── Legacy symbolic path ──────────────────────────────
+        div = SymbolicHeckeDivision() if reduce_before_trace else None
         atom_elem = build_atom_symbolic(Z, N, include_inter=True,
                                           m_pp=m_pp, m_pn=m_pn, m_nn=m_nn)
         free_elem = build_atom_symbolic(Z, N, include_inter=False,
@@ -495,8 +507,8 @@ def binding_canonical(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
         free_n_terms = free_elem.n_terms()
 
         try:
-            tr_atom = complex(sp.N(tr_atom_sym.subs(q_sym, q0)))
-            tr_free = complex(sp.N(tr_free_sym.subs(q_sym, q0)))
+            tr_atom = mp.mpmathify(str(sp.N(tr_atom_sym.subs(q_sym, q0), 50)))
+            tr_free = mp.mpmathify(str(sp.N(tr_free_sym.subs(q_sym, q0), 50)))
         except Exception as e:
             return {"status": "eval_error", "error": str(e)}
 
@@ -714,7 +726,7 @@ if __name__ == "__main__":
     print("=" * 100)
     print("BINDING via CANONICAL Jones-Markov trace "
           "(prop:categorical-mass-markov)")
-    print(f"q₀ = {q0}, Q_β(n) = {float(_Q_BETA_N)} MeV (β-decay Q-value, CAL-2 proxy)")
+    print(f"q₀ = {q0}, Q_β(n) = {_Q_BETA_N} MeV (β-decay Q-value, CAL-2 proxy)")
     print("=" * 100)
     results = []
     print(f"  {'Atom':>6} {'A':>3} {'3A':>3} {'B_AME':>8} "
@@ -730,8 +742,8 @@ if __name__ == "__main__":
                   f"{r.get('error', '')[:60]}")
             results.append(r)
             continue
-        tr_a = complex(r["tr_M_atom"].replace("(", "").replace(")", ""))
-        tr_f = complex(r["tr_M_free"].replace("(", "").replace(")", ""))
+        tr_a = mp.mpmathify(r["tr_M_atom"].replace("(", "").replace(")", ""))
+        tr_f = mp.mpmathify(r["tr_M_free"].replace("(", "").replace(")", ""))
         # Proton mass from codata_constants registry (CODATA 2022, full
         # precision); was hardcoded inline as 938.272.
         M_total, dm = _mass_and_rel_err(A, r["B_MeV"], B_AME)
@@ -773,7 +785,7 @@ if __name__ == "__main__":
             "atom_markov_trace. Binding = Q_β(n)·(tr_M_free − "
             f"tr_M_atom) [SIGNED categorical difference; the double-"
             f"modulus |·|−|·| was a non-archimedean misuse] with "
-            f"Q_β(n) = {float(_Q_BETA_N):.8f} MeV (free-"
+            f"Q_β(n) = {_Q_BETA_N:.8f} MeV (free-"
             "neutron β-decay Q-value, the CAL-2 proxy — NOT CAL-3, "
             "which is P_avg^π; Q_β is a scored prediction, not an input — "
             "NOT the canonical E_0 = m_e/(q_0(q_0-1)) ≈ 4.186 MeV). "
