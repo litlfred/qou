@@ -1,0 +1,54 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "lawvere1973",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 496,
+      "entry": {
+        "id": "lawvere1973",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1007/BF02924844"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T14:40:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref REST API (DOI 10.1007/BF02924844, Rend. Sem. Mat. Fis. Milano 43 (1973) 135-166).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Foundational enriched-category paper introducing bimodule/profunctor Cauchy completion (`ev` soundness vs `coev` locatedness).",
+          "keyResults": [
+            {
+              "locator": "Sections 2-3 (pp. 135-166)",
+              "statement": "Defines enriched profunctors and Cauchy-complete Lawvere cuts via counit `ev` and unit `coev`.",
+              "useForFolio": "Direct categorical foundation of QOU.Core.LawvereCut and QOU.Core.StagedSurrealLawvereCut.",
+              "targets": [
+                "QOU.Core.LawvereCut",
+                "QOU.Core.StagedSurrealLawvereCut"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in LawvereCut.lean and StagedSurrealLawvereCut.lean."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T14:40:00Z"
+        }
+      }
+    }
+  ]
+}

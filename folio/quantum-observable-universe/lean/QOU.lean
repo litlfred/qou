@@ -2176,3 +2176,4 @@ import BraidKnotOctonion.IntegralSeminormalJucysMurphy
 import QOU.Confinement.WedderburnCatalanBridge
 import QOU.Core.GradedVolumeTowerFiltration
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
+import QOU.Core.StagedSurrealLawvereCut
