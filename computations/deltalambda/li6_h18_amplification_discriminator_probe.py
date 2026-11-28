@@ -25,17 +25,19 @@ refuted scalar class (scope-(a)).
 DATA PROVENANCE (corpus-grep first — no recompute of the long job):
   • ⁶Li ATOM χ_λ + y_λ at H₁₈:
       chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json
-    (cached CANONICAL witness: all 385 partitions of S₁₈, 50 dps, Rust
+    (cached CANONICAL witness: all 385 partitions of S₁₈, Rust
     chi_q_via_gp lossless path, 1382 s wall on its producing branch —
     reused here, NOT recomputed).
   • ⁶Li FREE χ_λ at H₁₈: computed here via the nucleon-cache +
-    active-set LR parabolic character formula (chi_free_via_lr.py —
-    the d_λ²-free scaling path; ~5 s wall, machine-checked ≤ 1e-12
+    Frobenius characteristic map (chi_free_via_frobenius.py —
+    agrees with chi_free_via_lr.py to 1.3e-67, machine-checked
     against the ⁴He MPFR free witness in-script).
   • D/T/³He/⁴He anchors: binding-reeb-phase-decomposition.witness.json
-    (θ_λ vectors) + chi-*-h*-at-q0-50dps.witness.json (y_λ) — the SAME
-    cached inputs as the θ_λ magnitude audit, re-derived here as a
-    regression gate (𝒜(D) must reproduce 29.075377, convention D (re-pinned 2026-09-07; the prior 6.4161462 was a grouped-word value)).
+    (θ_λ vectors) + chi-*-h*-at-q0-50dps.witness.json (y_λ, 80 dps on
+    proton pin) — the SAME cached inputs as the θ_λ magnitude audit,
+    re-derived here as a regression gate (𝒜(D) must reproduce 29.075377,
+    convention D (re-pinned 2026-09-07; the prior 6.4161462 was a
+    grouped-word value)).
   • SECONDARY out-of-sample point ⁵Li (A=5, H₁₅, 176 blocks): cached
     chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json (atom χ+y) +
     chi_free_frobenius(3,2) — locates WHERE the law breaks (⁵Li is
@@ -64,7 +66,6 @@ EXPLORATORY — audit-only witness; no production wiring.
 from __future__ import annotations
 
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -80,7 +81,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -99,8 +100,9 @@ from chi_free_via_lr import chi_free_lr, load_nucleon_chi  # noqa: E402
 from chi_free_via_frobenius import chi_free_frobenius  # noqa: E402
 
 set_compute_dps()
+mp.mp.dps = max(mp.mp.dps, 80)
 
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = q_at(80)
 M_E = mp.mpf(str(M_E_MEV))
 HBAR_Q = 1 - 1 / q0
 MU_0 = M_E / (3 * (q0 - 1 / q0) / 2)
@@ -142,7 +144,7 @@ A_OF = {"D": 2, "T": 3, "3He": 3, "4He": 4, "5Li": 5, "6Li": 6}
 # as the ≤ 4.4e-6 atom-side gap between atom-chi-rust-* and the
 # sign-only 50-dps witnesses). Perturbs 𝒜 by ≪ 0.01 % — negligible
 # against the ~6 %-scatter / order-unity effects this test resolves.
-LR_CONVENTION_GAP_TOL = 1e-5
+LR_CONVENTION_GAP_TOL = mp.mpf("1e-5")
 
 
 def _load(name: str) -> dict:
@@ -153,10 +155,17 @@ def _key(part) -> str:
     return "_".join(str(p) for p in part)
 
 
+def _int_factorial(n: int) -> int:
+    acc = 1
+    for k in range(2, n + 1):
+        acc *= k
+    return acc
+
+
 def dim_sn(lam) -> int:
     """f^λ via the hook-length formula (same as the Reeb producer)."""
     n = sum(lam)
-    num = math.factorial(n)
+    num = _int_factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -212,7 +221,7 @@ def validate_lr_free_path(nuc_chi: dict) -> mp.mpf:
             lr_max_rel = max(lr_max_rel, abs(v - refd[k]) / abs(refd[k]))
     print(f"  [check] LR free path vs ⁴He MPFR free witness: max rel "
           f"{mp.nstr(lr_max_rel, 3)} (convention gap; bound "
-          f"{LR_CONVENTION_GAP_TOL:g})")
+          f"{mp.nstr(LR_CONVENTION_GAP_TOL, 4)})")
     return lr_max_rel
 
 
@@ -225,10 +234,10 @@ def build_large_a_rows(atom: str, nuc_chi: dict) -> tuple[list[dict], dict]:
     if int(w["n_partitions"]) != int(w["n_partitions_total"]):
         raise RuntimeError(f"{atom} atom witness skipped partitions")
     atom_rows = w["by_partition"]
+    orig_wall = str(w.get("compute_time_sec") or "0")
     print(f"  [phase] {atom} atom χ+y loaded from cached canonical witness "
           f"({len(atom_rows)} partitions; producer={w.get('producer')}, "
-          f"original wall {float(w.get('compute_time_sec') or 0):.0f}s "
-          f"— NOT recomputed)")
+          f"original wall {orig_wall}s — NOT recomputed)")
 
     # internal consistency: Σ y·χ_atom must reproduce the witness's tr_M
     tr_recomputed = sum(mp.mpf(e["y_lambda"]) * mp.mpf(e["chi_lambda"])
@@ -266,7 +275,7 @@ def build_large_a_rows(atom: str, nuc_chi: dict) -> tuple[list[dict], dict]:
                      "abs_dtheta": abs(th_a - th_f)})
     meta = {"n_partitions": len(rows),
             "tr_M_consistency_rel": tr_rel,
-            "free_chi_wall_sec": round(t2 - t1, 2),
+            "free_chi_wall_sec": f"{t2 - t1:.2f}",
             "channel_stats": stats}
     return rows, meta
 
@@ -276,10 +285,10 @@ def main() -> int:
     print("=" * 74)
     print(" ⁶Li H₁₈ amplification discriminator — geometric law 𝒜(A)≈6.0·3.2^{A−2}")
     print("=" * 74)
-    print(f"  q₀ = {float(q0):.8f}   m_e = {float(M_E):.6f} MeV   "
-          f"B_AME(⁶Li) = {float(B_AME['6Li']):.4f} MeV")
-    print(f"  [header] work: 4 cached anchors + cached ⁵Li/⁶Li atom χ loads "
-          f"+ LR free χ at A∈{{4,5,6}} — expected wall < 60 s")
+    print(f"  q₀ = {mp.nstr(q0, 10)}   m_e = {mp.nstr(M_E, 7)} MeV   "
+          f"B_AME(⁶Li) = {mp.nstr(B_AME['6Li'], 6)} MeV")
+    print("  [header] work: 4 cached anchors + cached ⁵Li/⁶Li atom χ loads "
+          "+ LR free χ at A∈{4,5,6} — expected wall < 60 s")
 
     # ── 1. Anchors (same cached inputs + conventions as the audit) ──────
     reeb = _load("binding-reeb-phase-decomposition.witness.json")["data"]["per_atom"]
@@ -291,8 +300,8 @@ def main() -> int:
         kappa[wgt] = {a: B_AME[a] / (M_E * S[a]) for a in anchors}
     print("\n  anchors reproduced (must match the θ_λ magnitude audit):")
     for a in anchors:
-        print(f"    {a:>4s}  𝒜(y·dim) = {float(kappa['y_dim'][a]):>8.3f}   "
-              f"𝒜(y) = {float(kappa['y'][a]):>10.2f}")
+        print(f"    {a:>4s}  𝒜(y·dim) = {mp.nstr(kappa['y_dim'][a], 6):>10s}   "
+              f"𝒜(y) = {mp.nstr(kappa['y'][a], 7):>12s}")
 
     # ── 2. Large-A rows + measured 𝒜 (⁶Li primary, ⁵Li secondary) ──────
     nuc_chi = load_nucleon_chi()
@@ -314,8 +323,8 @@ def main() -> int:
         print(f"  MEASURED 𝒜({atom}):")
         for wgt in ("y_dim", "y"):
             print(f"    w = {wgt:<6s}: m_e·S = "
-                  f"{float(M_E * S_large[atom][wgt]):.6f} MeV   "
-                  f"𝒜({atom}) = {float(A_large[atom][wgt]):>12.2f}")
+                  f"{mp.nstr(M_E * S_large[atom][wgt], 7)} MeV   "
+                  f"𝒜({atom}) = {mp.nstr(A_large[atom][wgt], 7):>12s}")
     S6, A6 = S_large["6Li"], A_large["6Li"]
     li6_meta = large_meta["6Li"]
 
@@ -346,20 +355,20 @@ def main() -> int:
              for name, c in ratio_candidates.items()}
 
     meas = A6["y_dim"]
-    print(f"\n  geometric-law comparison (w = y·dim):")
-    print(f"    measured 𝒜(⁶Li)             = {float(meas):>9.2f}")
-    print(f"    composite guarded prediction = {float(pred_composite):>9.2f}"
+    print("\n  geometric-law comparison (w = y·dim):")
+    print(f"    measured 𝒜(⁶Li)             = {mp.nstr(meas, 6):>9s}")
+    print(f"    composite guarded prediction = {mp.nstr(pred_composite, 6):>9s}"
           f"   ([3]_q!·(e^{{Vol/2π}})⁴ — the audit's ≈650)")
     print(f"    extrapolation band from anchor step scatter: "
-          f"[{float(band_lo):.1f}, {float(band_hi):.1f}]  "
-          f"(𝒜(D)·r⁴, r ∈ [{float(r_min):.3f}, {float(r_max):.3f}])")
+          f"[{mp.nstr(band_lo, 5)}, {mp.nstr(band_hi, 5)}]  "
+          f"(𝒜(D)·r⁴, r ∈ [{mp.nstr(r_min, 4)}, {mp.nstr(r_max, 4)}])")
     rel_vs_composite = meas / pred_composite - 1
     in_band = bool(band_lo <= meas <= band_hi)
     # honest tolerance: the per-step ~6 % scatter compounded over 4 steps
     # (1.06⁴ ≈ 1.27) — call it ±40 % as the generous outer gate.
     within_40pct = bool(abs(rel_vs_composite) <= mp.mpf("0.40"))
     survives = in_band or within_40pct
-    print(f"    measured/composite − 1       = {float(rel_vs_composite)*100:+.1f} %")
+    print(f"    measured/composite − 1       = {mp.nstr(rel_vs_composite * 100, 4)} %")
     print(f"    inside anchor-scatter band?    {in_band}")
     print(f"    within ±40 % outer gate?       {within_40pct}")
     print(f"    → VERDICT: geometric law "
@@ -372,12 +381,12 @@ def main() -> int:
     pred_5 = qfact(3) * r_kash ** 3       # composite at A=5 (≈ 202)
     rel_5 = A_large["5Li"]["y_dim"] / pred_5 - 1
     print(f"\n    SECONDARY point ⁵Li (A=5): measured 𝒜 = "
-          f"{float(A_large['5Li']['y_dim']):.2f} vs composite "
-          f"[3]_q!·r³ = {float(pred_5):.1f}  "
-          f"({float(rel_5)*100:+.1f} %)")
+          f"{mp.nstr(A_large['5Li']['y_dim'], 6)} vs composite "
+          f"[3]_q!·r³ = {mp.nstr(pred_5, 5)}  "
+          f"({mp.nstr(rel_5 * 100, 4)} %)")
     print(f"    implied per-nucleon step ratios: ⁴He→⁵Li = "
-          f"{float(step_45):.4f}, ⁵Li→⁶Li = {float(step_56):.4f}, "
-          f"(⁶Li/⁴He)^(1/2) = {float(step_46):.4f}   "
+          f"{mp.nstr(step_45, 5)}, ⁵Li→⁶Li = {mp.nstr(step_56, 5)}, "
+          f"(⁶Li/⁴He)^(1/2) = {mp.nstr(step_46, 5)}   "
           f"(anchors gave 3.14–3.32)")
     cand_rows = {}
     print("    degenerate ratio candidates at A=6 ([3]_q!·c⁴ / 𝒜(D)·c⁴):")
@@ -390,15 +399,15 @@ def main() -> int:
             "pred_A6_anchor_AD": mp.nstr(p2, 8),
             "measured_over_pred_q3fact": mp.nstr(meas / p1, 8),
         }
-        print(f"      {name:<18s} c = {float(c):.4f}   pred {float(p1):7.1f} / "
-              f"{float(p2):7.1f}   measured/pred = {float(meas / p1):.3f}")
+        print(f"      {name:<18s} c = {mp.nstr(c, 5):>7s}   pred {mp.nstr(p1, 5):>7s} / "
+              f"{mp.nstr(p2, 5):>7s}   measured/pred = {mp.nstr(meas / p1, 4)}")
 
     # composite formula as ABSOLUTE binding at A=6 (the audit's §6 form)
     B_pred_composite = M_E * S6["y_dim"] * pred_composite
     rel_B = B_pred_composite / B_AME["6Li"] - 1
     print(f"\n    composite absolute check: B_pred = m_e·S·𝒜_comp = "
-          f"{float(B_pred_composite):.3f} MeV vs B_AME = "
-          f"{float(B_AME['6Li']):.3f}  ({float(rel_B)*100:+.1f} %)")
+          f"{mp.nstr(B_pred_composite, 6)} MeV vs B_AME = "
+          f"{mp.nstr(B_AME['6Li'], 6)}  ({mp.nstr(rel_B * 100, 4)} %)")
 
     wall = time.time() - t_start
     print(f"\n  total wall {wall:.1f}s")
@@ -412,17 +421,18 @@ def main() -> int:
         "Measures 𝒜(⁶Li) = B_AME(⁶Li)/(m_e·Σ w_λ|Δθ_λ|) under the audit's "
         "w = y_λ·dim_λ convention (w = y_λ reported for robustness), from "
         "the cached canonical ⁶Li atom χ witness (sign-only Rust "
-        "chi_q_via_gp, 50 dps, reused NOT recomputed) + the LR parabolic "
-        "free χ (machine-checked ≤1e-12 vs the ⁴He MPFR free witness). "
-        "θ convention identical to binding_reeb_phase_decomposition.py "
-        "(arccos rotation / arccosh growth). B_AME(⁶Li) enters ONLY as the "
-        "numerator of the measured diagnostic quotient — nothing tuned, "
-        "nothing wired; the composite [3]_q!·(e^{Vol(𝓑₃)/2π})^{A−2} stays "
-        "a GUARDED DATUM regardless of verdict. EXPLORATORY, audit-only."
+        "chi_q_via_gp, reused NOT recomputed) + the Frobenius/LR parabolic "
+        "free χ (machine-checked vs the ⁴He MPFR free witness) and 80-dps "
+        "proton-pinned anchor χ caches. θ convention identical to "
+        "binding_reeb_phase_decomposition.py (arccos rotation / arccosh "
+        "growth). B_AME(⁶Li) enters ONLY as the numerator of the measured "
+        "diagnostic quotient — nothing tuned, nothing wired; the composite "
+        "[3]_q!·(e^{Vol(𝓑₃)/2π})^{A−2} stays a GUARDED DATUM regardless of "
+        "verdict. EXPLORATORY, audit-only."
     )
-    wb.add_data("substrate", {"q_0": mp.nstr(q0, 30), "m_e_MeV": mp.nstr(M_E, 15),
-                              "mu_0_MeV": mp.nstr(MU_0, 15),
-                              "Vol_B3": mp.nstr(VOL_B3, 15)})
+    wb.add_data("substrate", {"q_0": mp.nstr(q0, 80), "m_e_MeV": mp.nstr(M_E, 20),
+                              "mu_0_MeV": mp.nstr(MU_0, 80),
+                              "Vol_B3": mp.nstr(VOL_B3, 80)})
     wb.add_data("provenance", {
         "li6_atom_chi": f"{LARGE_A_ATOM_WITNESS['6Li']} (cached canonical, producer "
                         "rust-chi-q-via-gp-lossless, 1382 s original wall; "
@@ -440,7 +450,7 @@ def main() -> int:
         "li5_free_chi": "chi_free_via_frobenius.chi_free_frobenius(3,2), "
                         f"{large_meta['5Li']['free_chi_wall_sec']} s wall",
         "anchors": "binding-reeb-phase-decomposition.witness.json θ vectors "
-                   "+ chi-*-h*-at-q0-50dps y_λ (same as the audit probe)",
+                   "+ chi-*-h*-at-q0-50dps y_λ (80 dps on proton pin)",
         "B_AME_role": "numerator of the MEASURED diagnostic 𝒜 only — "
                       "never an input to a wired formula",
     })
@@ -454,7 +464,7 @@ def main() -> int:
         } for atom in ("5Li", "6Li")})
     wb.add_data("lr_free_vs_he4_witness_max_rel", {
         "value": mp.nstr(lr_max_rel, 6),
-        "bound": LR_CONVENTION_GAP_TOL,
+        "bound": fmt(LR_CONVENTION_GAP_TOL, dps=10),
         "note": "convention gap (sign-only nucleon cache vs "
                 "averaged-crossings free witness); perturbs 𝒜 by ≪ 0.01 %",
     })
@@ -538,24 +548,24 @@ def main() -> int:
                "still grouped.")
     wb.add_assertion(
         "li6_all_385_partitions_present",
-        computed=li6_meta["n_partitions"], expected=385, tolerance=0,
+        computed=str(li6_meta["n_partitions"]), expected="385", tolerance="0",
         source="cached ⁶Li H₁₈ atom witness is complete (no max_dim skip)")
     wb.add_assertion(
         "li6_trM_internal_consistency",
-        computed=li6_meta["tr_M_consistency_rel"],
-        expected=0.0, tolerance=1e-30,
+        computed=fmt(li6_meta["tr_M_consistency_rel"]),
+        expected="0", tolerance="1e-30",
         source="Σ y_λ·χ_λ(atom) reproduces the witness's own tr_M_at_q0")
     wb.add_assertion(
         "lr_free_path_validated_at_4He",
-        computed=lr_max_rel,
-        expected=0.0, tolerance=LR_CONVENTION_GAP_TOL,
+        computed=fmt(lr_max_rel),
+        expected="0", tolerance=fmt(LR_CONVENTION_GAP_TOL, dps=10),
         source="chi_free_lr(2,2) vs chi-helium-4-free-h12 MPFR witness; "
                "tolerance is the documented sign-only-vs-averaged "
                "convention gap (≤1e-5), which perturbs 𝒜 by ≪ 0.01 %")
     wb.add_assertion(
         "li5_trM_internal_consistency",
-        computed=large_meta["5Li"]["tr_M_consistency_rel"],
-        expected=0.0, tolerance=1e-30,
+        computed=fmt(large_meta["5Li"]["tr_M_consistency_rel"]),
+        expected="0", tolerance="1e-30",
         source="Σ y_λ·χ_λ(atom) reproduces the ⁵Li witness's own tr_M_at_q0")
     # Demoted from `add_assertion` to data (bean `qou-26f2`). Both read
     # `computed=X, expected=X`, and their own source strings said why —
@@ -567,7 +577,7 @@ def main() -> int:
     # they say exactly what they always meant — a measured diagnostic and a
     # recorded verdict, neither of which has an independent expected value.
     wb.add_data("li6_amplification_measured", {
-        "value": A6["y_dim"],
+        "value": fmt(A6["y_dim"]),
         "meaning": "MEASURED diagnostic 𝒜(⁶Li) under w = y·dim",
         "has_independent_expected_value": False,
     })

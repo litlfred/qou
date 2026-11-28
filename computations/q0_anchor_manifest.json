@@ -277,6 +277,7 @@
     "charm_frobenius_block_projection_probe",
     "charm_mass_tower_probe",
     "chi_4he_binding_lossless",
+    "chi_4he_via_rust_lossless",
     "chi_caches_predate_the_intra_ordering_change_probe",
     "chi_free_via_frobenius",
     "chi_lambda_he4_full_partition_table",

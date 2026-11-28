@@ -90,6 +90,7 @@ export default chapter({
         "maximal-torus-remark",
         "maximal-torus-su2",
         "weight-decomposition",
+        "weight-decomposition-def-su2",
         "weight-decomposition-exists",
         "weight-decomposition-exists-proof",
         "weight-decomposition-su2",
@@ -255,6 +256,7 @@ export default chapter({
         "substrate-parameter-planck-remark",
         "categorical-reeb-derivation",
         "categorical-reeb-derivation-remark",
+        "categorical-reeb-derivation-su2",
         "reeb-flow-bridge",
         "reeb-contact-universal-computer",
         // conj:magic-numbers-bring relocated to observations/
@@ -362,6 +364,7 @@ export default chapter({
         "categorical-point",
         "categorical-point-remark",
         "categorical-point-explication",
+        "categorical-point-su2",
         "observation",
         "observation-physical-roles",
         "observation-energy",
