@@ -194,3 +194,9 @@ CAL-1. That holds for every q, not just q₀.
    split unions do not add.
 
 Either is an owner-level change to the energy dictionary (`qou-91w7`), not a derivation step.
+
+**Caveat on "link invariant".** The full framing-corrected trace is a link invariant. Its
+restriction to one K-sector is not, in general, invariant under Markov stabilisation, because
+stabilising adds a strand and moves the sector label. The table above uses invariance only to fix
+ν, μ and κ on the unknot. It does not claim that the sector weights are invariants. Proving which
+sector maps go with which under stabilisation is open.
