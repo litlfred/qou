@@ -1,0 +1,521 @@
+\newcommand{\foliorepobase}{https://github.com/litlfred/qou}
+\newcommand{\foliopagesbase}{https://litlfred.github.io/qou}
+
+
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{ccicons}          \usepackage{titlesec}         \usepackage{tikz}             \usepackage{tikz-cd}          \usepackage[dvipsnames]{xcolor}  \usepackage{booktabs}            \usepackage{array}               \usepackage{enumitem}            \setlist{noitemsep,topsep=0.5ex} \usepackage{mathrsfs}            \usepackage{textcomp}            \usepackage{newunicodechar}      \usepackage{algorithm}           \usepackage{algpseudocode}       \usepackage[normalem]{ulem}      \usepackage{microtype}           \usepackage{adjustbox}           \setlength{\emergencystretch}{3em} \usepackage{hyperref}            \usepackage{xurl}                
+
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\small,
+   xleftmargin=0pt,frame=none,samepage=false}
+
+\newcommand{\unimathsafe}[1]{\ifmmode #1\else $#1$\fi}
+\newunicodechar{✓}{\unimathsafe{\checkmark}}
+\newunicodechar{✗}{\unimathsafe{\times}}
+\newunicodechar{✔}{\unimathsafe{\checkmark}}
+\newunicodechar{★}{\unimathsafe{\bigstar}}
+\newunicodechar{°}{\ifmmode ^{\circ}\else $^{\circ}$\fi}
+\newunicodechar{ż}{\ifmmode\dot{z}\else\.z\fi}\newunicodechar{×}{\unimathsafe{\times}}
+\newunicodechar{←}{\unimathsafe{\leftarrow}}
+\newunicodechar{→}{\unimathsafe{\rightarrow}}
+\newunicodechar{≤}{\unimathsafe{\leq}}
+\newunicodechar{≥}{\unimathsafe{\geq}}
+\newunicodechar{≈}{\unimathsafe{\approx}}
+\newunicodechar{∞}{\unimathsafe{\infty}}
+\newunicodechar{Δ}{\unimathsafe{\Delta}}
+\newunicodechar{α}{\unimathsafe{\alpha}}
+\newunicodechar{β}{\unimathsafe{\beta}}
+\newunicodechar{γ}{\unimathsafe{\gamma}}
+\newunicodechar{δ}{\unimathsafe{\delta}}
+\newunicodechar{ε}{\unimathsafe{\varepsilon}}
+\newunicodechar{ζ}{\unimathsafe{\zeta}}
+\newunicodechar{η}{\unimathsafe{\eta}}
+\newunicodechar{θ}{\unimathsafe{\theta}}
+\newunicodechar{ι}{\unimathsafe{\iota}}
+\newunicodechar{κ}{\unimathsafe{\kappa}}
+\newunicodechar{λ}{\unimathsafe{\lambda}}
+\newunicodechar{μ}{\unimathsafe{\mu}}
+\newunicodechar{ν}{\unimathsafe{\nu}}
+\newunicodechar{ξ}{\unimathsafe{\xi}}
+\newunicodechar{π}{\unimathsafe{\pi}}
+\newunicodechar{ρ}{\unimathsafe{\rho}}
+\newunicodechar{σ}{\unimathsafe{\sigma}}
+\newunicodechar{τ}{\unimathsafe{\tau}}
+\newunicodechar{υ}{\unimathsafe{\upsilon}}
+\newunicodechar{φ}{\unimathsafe{\varphi}}
+\newunicodechar{χ}{\unimathsafe{\chi}}
+\newunicodechar{ψ}{\unimathsafe{\psi}}
+\newunicodechar{ω}{\unimathsafe{\omega}}
+\newunicodechar{Γ}{\unimathsafe{\Gamma}}
+\newunicodechar{Λ}{\unimathsafe{\Lambda}}
+\newunicodechar{Σ}{\unimathsafe{\Sigma}}
+\newunicodechar{Π}{\unimathsafe{\Pi}}
+\newunicodechar{Φ}{\unimathsafe{\Phi}}
+\newunicodechar{Ψ}{\unimathsafe{\Psi}}
+\newunicodechar{Ω}{\unimathsafe{\Omega}}
+\newunicodechar{≠}{\unimathsafe{\neq}}
+\newunicodechar{⊙}{\unimathsafe{\odot}}
+\newunicodechar{●}{\textbullet}
+\newunicodechar{○}{$\circ$}
+\newunicodechar{…}{\ldots}
+\newunicodechar{⚠}{\textbf{!}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{₃}{\textsubscript{3}}
+\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₅}{\textsubscript{5}}
+\newunicodechar{₆}{\textsubscript{6}}
+\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}
+\newunicodechar{₉}{\textsubscript{9}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+\newunicodechar{↔}{\unimathsafe{\leftrightarrow}}
+\newunicodechar{∈}{\unimathsafe{\in}}
+\newunicodechar{∏}{\unimathsafe{\prod}}
+\newunicodechar{−}{\unimathsafe{-}}
+\newunicodechar{ℝ}{\unimathsafe{\mathbb{R}}}
+\newunicodechar{ℓ}{\unimathsafe{\ell}}
+\newunicodechar{≡}{\unimathsafe{\equiv}}
+\newunicodechar{ᵢ}{\textsubscript{i}}            \newunicodechar{′}{\unimathsafe{{}^{\prime}}}    \newunicodechar{⁻}{\textsuperscript{$-$}}        \newunicodechar{ℂ}{\unimathsafe{\mathbb{C}}}     \newunicodechar{ℕ}{\unimathsafe{\mathbb{N}}}     \newunicodechar{ℚ}{\unimathsafe{\mathbb{Q}}}     \newunicodechar{ℤ}{\unimathsafe{\mathbb{Z}}}     \newunicodechar{⇒}{\unimathsafe{\Rightarrow}}    \newunicodechar{∀}{\unimathsafe{\forall}}        \newunicodechar{∃}{\unimathsafe{\exists}}        \newunicodechar{∎}{\unimathsafe{\blacksquare}}   \newunicodechar{∑}{\unimathsafe{\sum}}           \newunicodechar{∘}{\unimathsafe{\circ}}          \newunicodechar{∧}{\unimathsafe{\wedge}}         \newunicodechar{∨}{\unimathsafe{\vee}}           \newunicodechar{≅}{\unimathsafe{\cong}}          \newunicodechar{⊂}{\unimathsafe{\subset}}        \newunicodechar{⊆}{\unimathsafe{\subseteq}}      \newunicodechar{⊕}{\unimathsafe{\oplus}}         \newunicodechar{⊗}{\unimathsafe{\otimes}}        \newunicodechar{⟺}{\unimathsafe{\Longleftrightarrow}} \newunicodechar{⧸}{\unimathsafe{/}}              \newunicodechar{⏳}{\textbf{[pending]}}            \newunicodechar{✅}{\textbf{[done]}}               \newunicodechar{🔓}{\textbf{[open]}}               \newunicodechar{🟡}{\textbf{[!]}}                  \newunicodechar{⚪}{\textbf{[--]}}                 \newunicodechar{🟢}{\textbf{[OK]}}                 \newunicodechar{🔴}{\textbf{[X]}}                  \newunicodechar{🟠}{\textbf{[~]}}                  \newunicodechar{⟵}{\unimathsafe{\longleftarrow}}  \newunicodechar{⟹}{\unimathsafe{\Longrightarrow}} \newunicodechar{↦}{\unimathsafe{\mapsto}}          \newunicodechar{─}{\texttt{-}}                     \newunicodechar{│}{\texttt{|}}                     \newunicodechar{⋆}{\unimathsafe{\star}}            \newunicodechar{□}{\unimathsafe{\square}}          \newunicodechar{◄}{\unimathsafe{\triangleleft}}    \newunicodechar{▼}{\unimathsafe{\triangledown}}    \newunicodechar{►}{\unimathsafe{\triangleright}}   \newunicodechar{▲}{\unimathsafe{\triangle}}        \newunicodechar{ℏ}{\unimathsafe{\hbar}}            \newunicodechar{√}{\unimathsafe{\surd}}            \newunicodechar{̄}{}                                \newunicodechar{̂}{}                                \newunicodechar{·}{\unimathsafe{\cdot}}            \newunicodechar{†}{\unimathsafe{\dagger}}          \newunicodechar{⊢}{\unimathsafe{\vdash}}           \newunicodechar{↓}{\unimathsafe{\downarrow}}       \newunicodechar{⟨}{\unimathsafe{\langle}}          \newunicodechar{⟩}{\unimathsafe{\rangle}}          \newunicodechar{•}{\unimathsafe{\cdot}}            
+
+
+
+
+
+\geometry{
+  left=0.8in, right=1.5in, top=0.8in, bottom=0.8in,
+  marginparwidth=1.1in, marginparsep=0.15in,
+}
+\usepackage{marginnote}
+\renewcommand*{\marginfont}{\scriptsize}
+
+\hypersetup{pdfencoding=auto, psdextra}
+\pdfstringdefDisableCommands{\def\({}\def\){}\let\mathbf\relax
+  \let\mathrm\relax
+  \let\mathcal\relax
+  \let\mathfrak\relax
+  \let\mathbb\relax
+  \let\mathscr\relax
+  \let\boldsymbol\relax
+  \let\textstyle\relax
+  \let\Sigma\relax
+  \let\Delta\relax
+  \let\not\relax
+  \let\to\relax
+  \let\bigbowtie\relax
+}
+\makeatletter
+\renewcommand{\HyPsd@Warning}[1]{}
+\makeatother
+
+\titleclass{\chapter}{straight}       \titleformat{\chapter}[display]{\normalfont\bfseries\raggedright}{\fontsize{96pt}{96pt}\selectfont\bfseries\thechapter \hfill }{2em}{\Huge\bfseries\raggedright}\titlespacing*{\chapter}{0pt}{0pt}{2em}
+
+\titleformat{name=\chapter,numberless}[block]{\normalfont\Huge\bfseries\raggedright}{}{0pt}{\Huge\bfseries\raggedright}\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{2em}
+
+\titleformat{\section}[hang]{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0ex plus 0.3ex minus 0.2ex}{0.5ex plus 0.1ex}
+
+\titleformat{\subsection}[hang]{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.3ex minus 0.1ex}{0.4ex plus 0.1ex}
+
+\setcounter{tocdepth}{1}
+
+\newtheoremstyle{condensed}
+  {0.8ex plus 0.2ex minus 0.1ex} {0.8ex plus 0.2ex minus 0.1ex} {\itshape}                     {}                             {\bfseries}                    {.}                            {0.5em}                        {}                             
+
+\newtheoremstyle{condenseddef}
+  {0.8ex plus 0.2ex minus 0.1ex} {0.8ex plus 0.2ex minus 0.1ex} {\normalfont}                  {}                             {\bfseries}                    {.}                            {0.5em}                        {}                             
+
+\theoremstyle{condensed}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{condenseddef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+\newtheorem{algorithmblock}[theorem]{Algorithm}
+
+\renewcommand{\qedsymbol}{$\square$}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont \topsep0.8ex\@plus0.2ex\@minus0.1ex\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \itshape
+    #1\@addpunct{.}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+\providecommand{\foliorepobase}{https://github.com/OWNER/REPO}
+\providecommand{\foliopagesbase}{https://OWNER.github.io/REPO}
+\newcommand{\leandocsbase}{\foliopagesbase/lean/}
+\newcommand{\leansrcbase}{\foliorepobase/blob/main/lean/}
+\newcommand{\leansrcsearchbase}{\foliorepobase/search?q=}
+\colorlet{leanstubcolor}{BrickRed}     \colorlet{leandraftcolor}{Purple}      \colorlet{leanokcolor}{ForestGreen}    \newif\ifleantagged
+\newcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\href{\leansrcsearchbase#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
+\newcommand{\leanok}{\texorpdfstring{\textsuperscript{\textcolor{ForestGreen}{\checkmark}}}{[proved]}}
+\newcommand{\notready}{\texorpdfstring{\textsuperscript{\textcolor{BrickRed}{$\times$}}}{[not ready]}}
+\newcommand{\mathlibok}{\texorpdfstring{\textsuperscript{\textcolor{OliveGreen}{\checkmark\kern-0.3em\checkmark}}}{[mathlib]}}
+\newcommand{\uses}[1]{}            \newcommand{\proves}[1]{}          
+
+\newcommand{\trackerbase}{\foliorepobase/issues?q=}
+\newcommand{\sourcebase}{\foliorepobase/blob/main/content/}
+\newcommand{\commentbase}{\foliorepobase/issues/new?title=Comment+on+}
+
+\makeatletter
+\newcommand{\leanstatusmark}[2]{\def\lsm@s{#1}\def\lsm@stub{stubbed}\def\lsm@comp{compiled}\ifx\lsm@s\lsm@stub
+    \def\lsm@col{leanstubcolor}\def\lsm@tag{stub}\else\ifx\lsm@s\lsm@comp
+    \def\lsm@col{leanokcolor}\def\lsm@tag{ok}\else
+    \def\lsm@col{leandraftcolor}\def\lsm@tag{draft}\fi\fi
+  \href{\leansrcsearchbase #2}{\textcolor{\lsm@col}{$\boldsymbol{\forall}$\,\textbf{\tiny\lsm@tag}}}}
+\newcommand{\blockannot}[4][drafted]{\blockannot@i{#1}{#2}{#3}{#4}}
+\newcommand{\blockannotok}[3]{\blockannot@i{compiled}{#1}{#2}{#3}}
+\newcommand{\blockannot@i}[4]{\mbox{}\marginnote{\raggedright\scriptsize
+    \ifx\relax#3\relax\else
+      \leanstatusmark{#1}{#3}\,\fi
+    \ifx\relax#4\relax\else
+      \href{\sourcebase #4}{\textcolor{NavyBlue}{$\nabla$}}\,\fi
+    \ifx\relax#2\relax\else
+      \href{\trackerbase #2}{\textcolor{NavyBlue}{\#}}\,\href{\commentbase #2}{\textcolor{NavyBlue}{$+$}}\fi
+  }}
+\makeatother
+
+\newcommand{\chapterannot}[2]{\mbox{}\marginnote{\raggedright\scriptsize
+    \href{\sourcebase #1/}{\textcolor{NavyBlue}{$\nabla$ src}}\\[-0.3ex]\href{\trackerbase #2}{\textcolor{NavyBlue}{\# issues}}\\[-0.3ex]\href{\commentbase #2}{\textcolor{NavyBlue}{$+$ note}}}}
+
+\newcommand{\sectionannot}[1]{\marginnote{\raggedright\scriptsize
+    \href{\trackerbase #1}{\textcolor{NavyBlue}{\#}}\,\href{\commentbase #1}{\textcolor{NavyBlue}{$+$}}}}
+
+\newcommand{\tracker}[1]{\blockannot{#1}{}{}}
+
+\newcommand{\bcomment}[2][]{\marginnote{\raggedright\scriptsize\textcolor{BrickRed}{\textbf{note:}~\ifx\relax#2\relax\textit{(add note)}\else#2\fi \ifx\relax#1\relax\else~\textemdash~\textit{#1}\fi }}}
+\makeatletter
+\DeclareRobustCommand{\defterm}[1]{\@ifnextchar\bgroup{\defterm@two{#1}}{\defterm@one{#1}}}
+\newcommand{\defterm@one}[1]{\phantomsection\label{term:#1}\textbf{\emph{#1}}}
+\newcommand{\defterm@two}[2]{\phantomsection\label{term:#1}\textbf{\emph{#2}}}
+\DeclareRobustCommand{\refterm}[1]{\@ifnextchar\bgroup{\refterm@two{#1}}{\refterm@one{#1}}}
+\newcommand{\refterm@one}[1]{\texorpdfstring{\hyperref[term:#1]{#1}}{#1}}
+\newcommand{\refterm@two}[2]{\texorpdfstring{\hyperref[term:#1]{#2}}{#2}}
+\makeatother
+\newcommand{\proofstatuslegend}{\bigskip\noindent\textbf{Lean formalisation key} — the bold ∀ beside each
+  block links to its source on GitHub; its colour and tag give the status:\par\smallskip\noindent
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{@{}cl@{\qquad}cl@{}}
+    \textcolor{leanstubcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize stub}}
+      & Stub: \texttt{sorry}/placeholder, or vacuous/trivial per QA
+    & \textcolor{leandraftcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize draft}}
+      & Drafted: genuine statement in Lean, not yet sorry-free\\
+    \textcolor{leanokcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize ok}}
+      & Compiled: built sorry-free
+    & \textcolor{OliveGreen}{\checkmark\kern-0.3em\checkmark} & Merged into Mathlib\\
+  \end{tabular}
+  \end{adjustbox}\bigskip
+}
+
+\newif\ifshowaffiliations
+\newunicodechar{’}{'}
+\newunicodechar{⥤}{\rightrightarrows}
+
+\newcommand{\unitextsafe}[1]{\ifmmode\text{#1}\else#1\fi}
+\DeclareUnicodeCharacter{00C0}{\unitextsafe{\`A}}  \DeclareUnicodeCharacter{00C1}{\unitextsafe{\'A}}  \DeclareUnicodeCharacter{00C2}{\unitextsafe{\^A}}  \DeclareUnicodeCharacter{00C3}{\unitextsafe{\~A}}  \DeclareUnicodeCharacter{00C4}{\unitextsafe{\"A}}  \DeclareUnicodeCharacter{00C5}{\unitextsafe{\r A}}  \DeclareUnicodeCharacter{00C7}{\unitextsafe{\c C}}  \DeclareUnicodeCharacter{00C8}{\unitextsafe{\`E}}  \DeclareUnicodeCharacter{00C9}{\unitextsafe{\'E}}  \DeclareUnicodeCharacter{00CA}{\unitextsafe{\^E}}  \DeclareUnicodeCharacter{00CB}{\unitextsafe{\"E}}  \DeclareUnicodeCharacter{00CC}{\unitextsafe{\`I}}  \DeclareUnicodeCharacter{00CD}{\unitextsafe{\'I}}  \DeclareUnicodeCharacter{00CE}{\unitextsafe{\^I}}  \DeclareUnicodeCharacter{00CF}{\unitextsafe{\"I}}  \DeclareUnicodeCharacter{00D1}{\unitextsafe{\~N}}  \DeclareUnicodeCharacter{00D2}{\unitextsafe{\`O}}  \DeclareUnicodeCharacter{00D3}{\unitextsafe{\'O}}  \DeclareUnicodeCharacter{00D4}{\unitextsafe{\^O}}  \DeclareUnicodeCharacter{00D5}{\unitextsafe{\~O}}  \DeclareUnicodeCharacter{00D6}{\unitextsafe{\"O}}  \DeclareUnicodeCharacter{00D9}{\unitextsafe{\`U}}  \DeclareUnicodeCharacter{00DA}{\unitextsafe{\'U}}  \DeclareUnicodeCharacter{00DB}{\unitextsafe{\^U}}  \DeclareUnicodeCharacter{00DC}{\unitextsafe{\"U}}  \DeclareUnicodeCharacter{00DD}{\unitextsafe{\'Y}}  \DeclareUnicodeCharacter{00E0}{\unitextsafe{\`a}}  \DeclareUnicodeCharacter{00E1}{\unitextsafe{\'a}}  \DeclareUnicodeCharacter{00E2}{\unitextsafe{\^a}}  \DeclareUnicodeCharacter{00E3}{\unitextsafe{\~a}}  \DeclareUnicodeCharacter{00E4}{\unitextsafe{\"a}}  \DeclareUnicodeCharacter{00E5}{\unitextsafe{\r a}}  \DeclareUnicodeCharacter{00E7}{\unitextsafe{\c c}}  \DeclareUnicodeCharacter{00E8}{\unitextsafe{\`e}}  \DeclareUnicodeCharacter{00E9}{\unitextsafe{\'e}}  \DeclareUnicodeCharacter{00EA}{\unitextsafe{\^e}}  \DeclareUnicodeCharacter{00EB}{\unitextsafe{\"e}}  \DeclareUnicodeCharacter{00EC}{\unitextsafe{\`i}}  \DeclareUnicodeCharacter{00ED}{\unitextsafe{\'i}}  \DeclareUnicodeCharacter{00EE}{\unitextsafe{\^i}}  \DeclareUnicodeCharacter{00EF}{\unitextsafe{\"i}}  \DeclareUnicodeCharacter{00F1}{\unitextsafe{\~n}}  \DeclareUnicodeCharacter{00F2}{\unitextsafe{\`o}}  \DeclareUnicodeCharacter{00F3}{\unitextsafe{\'o}}  \DeclareUnicodeCharacter{00F4}{\unitextsafe{\^o}}  \DeclareUnicodeCharacter{00F5}{\unitextsafe{\~o}}  \DeclareUnicodeCharacter{00F6}{\unitextsafe{\"o}}  \DeclareUnicodeCharacter{00F9}{\unitextsafe{\`u}}  \DeclareUnicodeCharacter{00FA}{\unitextsafe{\'u}}  \DeclareUnicodeCharacter{00FB}{\unitextsafe{\^u}}  \DeclareUnicodeCharacter{00FC}{\unitextsafe{\"u}}  \DeclareUnicodeCharacter{00FD}{\unitextsafe{\'y}}  \DeclareUnicodeCharacter{00FF}{\unitextsafe{\"y}}  \DeclareUnicodeCharacter{0100}{\unitextsafe{\=A}}  \DeclareUnicodeCharacter{0101}{\unitextsafe{\=a}}  \DeclareUnicodeCharacter{0102}{\unitextsafe{\u A}}  \DeclareUnicodeCharacter{0103}{\unitextsafe{\u a}}  \DeclareUnicodeCharacter{0104}{\unitextsafe{\k A}}  \DeclareUnicodeCharacter{0105}{\unitextsafe{\k a}}  \DeclareUnicodeCharacter{0106}{\unitextsafe{\'C}}  \DeclareUnicodeCharacter{0107}{\unitextsafe{\'c}}  \DeclareUnicodeCharacter{0108}{\unitextsafe{\^C}}  \DeclareUnicodeCharacter{0109}{\unitextsafe{\^c}}  \DeclareUnicodeCharacter{010A}{\unitextsafe{\.C}}  \DeclareUnicodeCharacter{010B}{\unitextsafe{\.c}}  \DeclareUnicodeCharacter{010C}{\unitextsafe{\v C}}  \DeclareUnicodeCharacter{010D}{\unitextsafe{\v c}}  \DeclareUnicodeCharacter{010E}{\unitextsafe{\v D}}  \DeclareUnicodeCharacter{010F}{\unitextsafe{\v d}}  \DeclareUnicodeCharacter{0112}{\unitextsafe{\=E}}  \DeclareUnicodeCharacter{0113}{\unitextsafe{\=e}}  \DeclareUnicodeCharacter{0114}{\unitextsafe{\u E}}  \DeclareUnicodeCharacter{0115}{\unitextsafe{\u e}}  \DeclareUnicodeCharacter{0116}{\unitextsafe{\.E}}  \DeclareUnicodeCharacter{0117}{\unitextsafe{\.e}}  \DeclareUnicodeCharacter{0118}{\unitextsafe{\k E}}  \DeclareUnicodeCharacter{0119}{\unitextsafe{\k e}}  \DeclareUnicodeCharacter{011A}{\unitextsafe{\v E}}  \DeclareUnicodeCharacter{011B}{\unitextsafe{\v e}}  \DeclareUnicodeCharacter{011C}{\unitextsafe{\^G}}  \DeclareUnicodeCharacter{011D}{\unitextsafe{\^g}}  \DeclareUnicodeCharacter{011E}{\unitextsafe{\u G}}  \DeclareUnicodeCharacter{011F}{\unitextsafe{\u g}}  \DeclareUnicodeCharacter{0120}{\unitextsafe{\.G}}  \DeclareUnicodeCharacter{0121}{\unitextsafe{\.g}}  \DeclareUnicodeCharacter{0122}{\unitextsafe{\c G}}  \DeclareUnicodeCharacter{0123}{\unitextsafe{\c g}}  \DeclareUnicodeCharacter{0124}{\unitextsafe{\^H}}  \DeclareUnicodeCharacter{0125}{\unitextsafe{\^h}}  \DeclareUnicodeCharacter{0128}{\unitextsafe{\~I}}  \DeclareUnicodeCharacter{0129}{\unitextsafe{\~i}}  \DeclareUnicodeCharacter{012A}{\unitextsafe{\=I}}  \DeclareUnicodeCharacter{012B}{\unitextsafe{\=i}}  \DeclareUnicodeCharacter{012C}{\unitextsafe{\u I}}  \DeclareUnicodeCharacter{012D}{\unitextsafe{\u i}}  \DeclareUnicodeCharacter{012E}{\unitextsafe{\k I}}  \DeclareUnicodeCharacter{012F}{\unitextsafe{\k i}}  \DeclareUnicodeCharacter{0130}{\unitextsafe{\.I}}  \DeclareUnicodeCharacter{0134}{\unitextsafe{\^J}}  \DeclareUnicodeCharacter{0135}{\unitextsafe{\^j}}  \DeclareUnicodeCharacter{0136}{\unitextsafe{\c K}}  \DeclareUnicodeCharacter{0137}{\unitextsafe{\c k}}  \DeclareUnicodeCharacter{0139}{\unitextsafe{\'L}}  \DeclareUnicodeCharacter{013A}{\unitextsafe{\'l}}  \DeclareUnicodeCharacter{013B}{\unitextsafe{\c L}}  \DeclareUnicodeCharacter{013C}{\unitextsafe{\c l}}  \DeclareUnicodeCharacter{013D}{\unitextsafe{\v L}}  \DeclareUnicodeCharacter{013E}{\unitextsafe{\v l}}  \DeclareUnicodeCharacter{0143}{\unitextsafe{\'N}}  \DeclareUnicodeCharacter{0144}{\unitextsafe{\'n}}  \DeclareUnicodeCharacter{0145}{\unitextsafe{\c N}}  \DeclareUnicodeCharacter{0146}{\unitextsafe{\c n}}  \DeclareUnicodeCharacter{0147}{\unitextsafe{\v N}}  \DeclareUnicodeCharacter{0148}{\unitextsafe{\v n}}  \DeclareUnicodeCharacter{014C}{\unitextsafe{\=O}}  \DeclareUnicodeCharacter{014D}{\unitextsafe{\=o}}  \DeclareUnicodeCharacter{014E}{\unitextsafe{\u O}}  \DeclareUnicodeCharacter{014F}{\unitextsafe{\u o}}  \DeclareUnicodeCharacter{0150}{\unitextsafe{\H O}}  \DeclareUnicodeCharacter{0151}{\unitextsafe{\H o}}  \DeclareUnicodeCharacter{0154}{\unitextsafe{\'R}}  \DeclareUnicodeCharacter{0155}{\unitextsafe{\'r}}  \DeclareUnicodeCharacter{0156}{\unitextsafe{\c R}}  \DeclareUnicodeCharacter{0157}{\unitextsafe{\c r}}  \DeclareUnicodeCharacter{0158}{\unitextsafe{\v R}}  \DeclareUnicodeCharacter{0159}{\unitextsafe{\v r}}  \DeclareUnicodeCharacter{015A}{\unitextsafe{\'S}}  \DeclareUnicodeCharacter{015B}{\unitextsafe{\'s}}  \DeclareUnicodeCharacter{015C}{\unitextsafe{\^S}}  \DeclareUnicodeCharacter{015D}{\unitextsafe{\^s}}  \DeclareUnicodeCharacter{015E}{\unitextsafe{\c S}}  \DeclareUnicodeCharacter{015F}{\unitextsafe{\c s}}  \DeclareUnicodeCharacter{0160}{\unitextsafe{\v S}}  \DeclareUnicodeCharacter{0161}{\unitextsafe{\v s}}  \DeclareUnicodeCharacter{0162}{\unitextsafe{\c T}}  \DeclareUnicodeCharacter{0163}{\unitextsafe{\c t}}  \DeclareUnicodeCharacter{0164}{\unitextsafe{\v T}}  \DeclareUnicodeCharacter{0165}{\unitextsafe{\v t}}  \DeclareUnicodeCharacter{0168}{\unitextsafe{\~U}}  \DeclareUnicodeCharacter{0169}{\unitextsafe{\~u}}  \DeclareUnicodeCharacter{016A}{\unitextsafe{\=U}}  \DeclareUnicodeCharacter{016B}{\unitextsafe{\=u}}  \DeclareUnicodeCharacter{016C}{\unitextsafe{\u U}}  \DeclareUnicodeCharacter{016D}{\unitextsafe{\u u}}  \DeclareUnicodeCharacter{016E}{\unitextsafe{\r U}}  \DeclareUnicodeCharacter{016F}{\unitextsafe{\r u}}  \DeclareUnicodeCharacter{0170}{\unitextsafe{\H U}}  \DeclareUnicodeCharacter{0171}{\unitextsafe{\H u}}  \DeclareUnicodeCharacter{0172}{\unitextsafe{\k U}}  \DeclareUnicodeCharacter{0173}{\unitextsafe{\k u}}  \DeclareUnicodeCharacter{0174}{\unitextsafe{\^W}}  \DeclareUnicodeCharacter{0175}{\unitextsafe{\^w}}  \DeclareUnicodeCharacter{0176}{\unitextsafe{\^Y}}  \DeclareUnicodeCharacter{0177}{\unitextsafe{\^y}}  \DeclareUnicodeCharacter{0178}{\unitextsafe{\"Y}}  \DeclareUnicodeCharacter{0179}{\unitextsafe{\'Z}}  \DeclareUnicodeCharacter{017A}{\unitextsafe{\'z}}  \DeclareUnicodeCharacter{017B}{\unitextsafe{\.Z}}  \DeclareUnicodeCharacter{017C}{\unitextsafe{\.z}}  \DeclareUnicodeCharacter{017D}{\unitextsafe{\v Z}}  \DeclareUnicodeCharacter{017E}{\unitextsafe{\v z}}  
+
+
+\renewcommand{\sourcebase}{\foliorepobase/blob/main/folio/}
+\renewcommand{\leansrcbase}{\foliorepobase/blob/main/folio/visualizer/lean/}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont \topsep0.8ex\@plus0.2ex\@minus0.1ex\relax
+  \trivlist
+  \item[{\hskip\labelsep
+        \itshape
+    #1\@addpunct{.}}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse
+}
+\newcommand{\folioleanhref}[2]{\ifcsname folio@src@\detokenize{#1}\endcsname
+    \href{\sourcebase\csname folio@src@\detokenize{#1}\endcsname}{#2}\else\ifcsname folio@ld@\detokenize{#1}\endcsname
+    \href{\leandocsbase\csname folio@ld@\detokenize{#1}\endcsname}{#2}\else
+    \href{\leansrcsearchbase #1}{#2}\fi\fi}
+\renewcommand{\leanstatusmark}[2]{\def\lsm@s{#1}\def\lsm@stub{stubbed}\def\lsm@comp{compiled}\def\lsm@spec{spec}\ifx\lsm@s\lsm@stub
+    \def\lsm@col{leanstubcolor}\def\lsm@tag{stub}\else\ifx\lsm@s\lsm@spec
+    \def\lsm@col{leandraftcolor}\def\lsm@tag{spec}\else\ifx\lsm@s\lsm@comp
+    \def\lsm@col{leanokcolor}\def\lsm@tag{ok}\else
+    \def\lsm@col{leandraftcolor}\def\lsm@tag{draft}\fi\fi\fi
+  \folioleanhref{#2}{\textcolor{\lsm@col}{$\boldsymbol{\forall}$\,\textbf{\tiny\lsm@tag}}}}
+\renewcommand{\proofstatuslegend}{\bigskip\noindent\textbf{Lean formalisation key} — the bold $\boldsymbol{\forall}$ beside each
+  block links to its Lean declaration; its colour and tag give the status:\par\smallskip\noindent
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{@{}cl@{\qquad}cl@{}}
+    \textcolor{leanstubcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize stub}}
+      & Stub: \texttt{sorry}/placeholder, or vacuous/trivial per QA
+    & \textcolor{leandraftcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize draft}}
+      & Drafted: statement in Lean, not yet sorry-free\\
+    \textcolor{leandraftcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize spec}}
+      & Carrier: conjecture hypothesis class or refutation compiled
+    & \textcolor{leanokcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize ok}}
+      & Compiled: statement proved sorry-free\\
+  \end{tabular}
+  \end{adjustbox}\bigskip
+}
+\renewcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\folioleanhref{#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
+\makeatother
+\usepackage{multicol}
+\InputIfFileExists{lean-doc-links.tex}{}{}
+
+\InputIfFileExists{print-mode.tex}{}{}
+
+\title{QOU Visualizer}
+\author{litlfred}
+\date{2026-11-28}
+
+\hypersetup{
+  pdftitle  = {QOU Visualizer},
+  pdfauthor = {litlfred},
+  colorlinks = true,
+  linkcolor  = blue,
+  citecolor  = blue,
+  urlcolor   = blue,
+}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{0.2cm}
+{\LARGE\bfseries QOU Visualizer}\\[0.8em]
+{\large litlfred}\\[0.4em]
+{\large \today}
+\end{center}
+\vfill
+\noindent\begin{minipage}{\textwidth}
+\footnotesize\proofstatuslegend
+\par\smallskip\noindent{\footnotesize\ccby\enspace
+This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License} (CC-BY 4.0): free to share and adapt with attribution and indication of changes.}
+\end{minipage}
+\end{titlepage}
+
+\tableofcontents
+
+\clearpage
+\chapter{Overview}
+\label{chap:viz-overview}
+
+\chapterannot{visualizer/overview}{chap:viz-overview}
+\section{Introduction}
+\label{sec:viz-intro}
+\sectionannot{sec:viz-intro}
+\phantomsection\label{viz:intro}
+The QOU Visualizer provides interactive views of the mathematical structures
+described in the Quantum Observable Universe paper. Rather than duplicating
+content, it references definitions and theorems from the main paper via
+cross-references and renders them through specialized visualization modes:
+
+\begin{itemize}
+  \item \textbf{Bring's surface} — quaternionic spectral resolvents rendered as 3D
+surfaces, with controls for the torsion parameter $q$, projection mode,
+and camera orbit.
+  \item \textbf{Knot complements} — hyperbolic 3-manifold computations via the SnapPea
+kernel (compiled to WebAssembly), providing volumes, Dehn fillings,
+fundamental group presentations, and homology for knot complements in
+the particle registry.
+  \item \textbf{Double-slit interferometry} — controlled single-particle buildup,
+piezoelectric single-slit/double-slit masking ($P_1 \to P_{12} \to P_2$),
+evanescent wall-grazing $q_{\mathrm{local}}(y)$ boundary layers, cylindrical
+Jackson $q$-Bessel diffraction, photonic Golden–Julia fractal envelopes, and
+secondary Huygens wavelet rings compiled to WebAssembly.
+  \item \textbf{Evolving particle and vortex networks} — symplectic Velocity–Verlet
+simulation of deformable double-slit atomic lattices, multi-generation
+2-component lepton link clusters, quantized vortex-filament $q^{-2}$
+reconnection conserving categorical helicity $\mathcal{H}$, and Huygens's
+1673 cycloid tautochrone with evolute cheek constraints.
+  \item \textbf{Dependency graph} — the content-object DAG, showing how definitions,
+theorems, and conjectures depend on each other, with formalization status
+overlaid from the Lean build.
+\end{itemize}
+
+\section{Bring's Surface}
+\label{sec:viz-brings}
+\sectionannot{sec:viz-brings}
+\begin{definition}[{Bring's surface viewport}]
+  \label{def:viz-brings-surface}
+  \blockannot[compiled]{def:viz-brings-surface}{QOU.BringsSurface.ViewportState}{visualizer/overview/viz-brings-surface.md}
+The \textbf{Bring's surface visualizer} renders quaternionic spectral resolvents as
+interactive 3D surfaces. The viewport state is fully serialisable (see
+\texttt{Viz\allowbreak{}State} in \texttt{schemas/\allowbreak{}qou-\allowbreak{}types.\allowbreak{}ts}) and can be embedded in URLs or
+Markdown to reproduce a specific view.
+
+\textbf{Viewport parameters:}
+
+\begin{itemize}
+  \item $q$ — torsion/chirality parameter. $q = 0$ is classical; $q > 0$
+introduces chiral twist in the colour-sector coordinates
+$(\mathfrak{r}, \mathfrak{g}, \mathfrak{b})$.
+  \item \textbf{Mode} — \texttt{CP1} shows the $\mathbb{C}P^1$ exceptional fibre;
+\texttt{cone} shows the outgoing chiral tube cones.
+  \item \textbf{Camera} — spherical coordinates $(\theta, \phi, r)$ with configurable
+look-at target.
+\end{itemize}
+
+\[
+\rho(s) = s \cdot \ell_P \cdot \sigma \cdot \Xi_q, \qquad
+\psi_i(s) = \frac{2\pi i}{3} + q \cdot 2\pi s \cdot Q \cdot \gamma
+\]
+\end{definition}
+
+\section{Knot Complements}
+\label{sec:viz-knots}
+\sectionannot{sec:viz-knots}
+\begin{definition}[{Knot complement (SnapPea)}]
+  \label{def:viz-knot-complement}
+  \blockannot[compiled]{def:viz-knot-complement}{QOU.KnotComplement}{visualizer/overview/viz-knot-complement.md}
+A \textbf{knot complement} $S^3 \setminus K$ is the 3-manifold obtained by
+removing a tubular neighbourhood of a knot $K$ from the 3-sphere. When
+$K$ is hyperbolic, the complement admits a unique complete hyperbolic
+structure (by Mostow rigidity), and its volume is a topological invariant.
+
+The SnapPea kernel (\texttt{@snappea/\allowbreak{}kernel}, compiled to WebAssembly) computes:
+
+\begin{itemize}
+  \item \textbf{Hyperbolic volume} via ideal triangulations
+  \item \textbf{Dehn filling} coefficients $(m, l)$ on cusps
+  \item \textbf{Fundamental group} presentations $\pi_1(S^3 \setminus K)$
+  \item \textbf{Homology} $H_1(S^3 \setminus K; \mathbb{Z})$ via Smith normal form
+  \item \textbf{Chern–Simons invariant} (when defined)
+  \item \textbf{Canonical form} for isometry detection
+\end{itemize}
+
+In the QOU particle registry, each knot $K$ (indexed by Alexander–Briggs
+notation) corresponds to a particle, with the hyperbolic volume encoding
+the particle's mass scale.
+\end{definition}
+
+\section{Double-Slit Interferometry}
+\label{sec:viz-double-slit}
+\sectionannot{sec:viz-double-slit}
+\begin{definition}[{Double-slit interferometry viewport (Rust/WASM)}]
+  \label{def:viz-double-slit}
+  \blockannot[compiled]{def:viz-double-slit}{QOU.Observations.DoubleSlitVisualizerState}{visualizer/overview/viz-double-slit.md}
+The \textbf{Double-Slit Interferometry Visualizer} renders controlled single-particle buildup, aperture boundary-layer profiles, and two-mode scattering envelopes using a compiled WebAssembly physics kernel. All geometric lengths $(a, d, \lambda_{\mathrm{dB}}, L)$ are converted strictly into SI meters prior to wave-number evaluation, eliminating unit-scale ambiguity between nanometer apertures and picometer relativistic de Broglie wavelengths.
+
+\textbf{Core capabilities and regimes:}
+
+\begin{itemize}
+  \item \textbf{Controlled single-slit and double-slit piezoelectric mask ($P_1 \to P_{12} \to P_2$)} — reproduces both the focused-ion-beam nominal ($a = 50\,\mathrm{nm}$, $d = 280\,\mathrm{nm}$) and scanning-electron-microscope measured ($a = 62\,\mathrm{nm}$, $d = 272\,\mathrm{nm}$) $600\,\mathrm{eV}$ single-electron geometries of Bach, Pope, Liou, and Batelaan \cite{bach2013} alongside Feynman's probability-addition test $P_{12}(\theta) \neq\allowbreak{} P_1(\theta) +\allowbreak{} P_2(\theta)$ \cite{feynman1965} on the calibrated physical angle axis $\theta_{\mathrm{phys}} =\allowbreak{} \theta_{\mathrm{sim}} / 5$ ($\Delta\theta_1 =\allowbreak{} \lambda_{\mathrm{dB}}^{\mathrm{rel}} / d =\allowbreak{} 0.178764\,\mathrm{mrad}$).
+  \item \textbf{Parameter-free evanescent wall-grazing profile $q_{\mathrm{local}}(y)$} — evaluates the exact aperture average across slit width $a$ at the proton-pinned aether modulus $q_0^{(p)} = 1.1099785827513808$:
+\[
+\langle q_{\mathrm{local}} - 1 \rangle_a
+= \Delta q_{\mathrm{wall}} \, \frac{2\ell}{a}\bigl(1 - e^{-a/\ell}\bigr),
+\]
+contrasting hadronic pion-Yukawa ($\ell = r_\pi = 1.4138\,\mathrm{fm}$) and electron reduced-Compton ($\ell =\allowbreak{} \bar\lambda_{C,e} =\allowbreak{} 386.16\,\mathrm{fm}$) boundary layers against an exploratory uniform-$q$ slider.
+  \item \textbf{Massive Hodge $q_{\mathrm{eff}}^2$ and Jackson $q$-Bessel versus photonic Golden–Julia modes} — contrasts massive Hodge envelope broadening $\beta_q(\theta) =\allowbreak{} \pi a \sin\theta / \bigl(q_{\mathrm{eff}}^2 \lambda_{\mathrm{dB}} [1 +\allowbreak{} (1 -\allowbreak{} q_{\mathrm{eff}}^{-1})^2 r_\xi]\bigr)$ and cylindrical Jackson $q$-Bessel diffraction $2 J_1^{(1)}(\beta; q)/\beta$ against photonic Mandelbrot main-cardioid dynamics $c(q) =\allowbreak{} \tfrac{1}{2}e^{2\pi i q} -\allowbreak{} \tfrac{1}{4}e^{4\pi i q}$ with rational Hausdorff dimension $d_H(q) = (2q - 1)^2 / q^3$, polarization visibility $V_{\mathrm{color}} =\allowbreak{} 1 -\allowbreak{} \vert \varphi_0\psi_1 -\allowbreak{} \varphi_1\psi_0\vert ^2$, inverse-iteration balanced Julia measure $\mu_J$, and optional secondary Huygens wavelet crests $r_m =\allowbreak{} (m +\allowbreak{} \phi_0 / 2\pi) q_{\mathrm{eff}}\lambda_{\mathrm{dB}}$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[{QOU Double-Slit Interferometry Visualizer (Rust/WASM)}]
+  \label{sim:viz-double-slit}
+  \blockannot{sim:viz-double-slit}{}{visualizer/overview/viz-double-slit-sim.md}
+  \uses{def:viz-double-slit}
+Interactive WebAssembly view of controlled double-slit interferometry, comparing the focused-ion-beam nominal ($50/280\,\mathrm{nm}$) and scanning-electron-microscope measured ($62/272\,\mathrm{nm}$) single-electron profiles of Bach et al. \cite{bach2013}, continuous piezoelectric masking ($P_1 \to P_{12} \to P_2$) \cite{feynman1965}, evanescent wall-grazing $q_{\mathrm{local}}(y)$ boundary layers, cylindrical Jackson $q$-Bessel diffraction, photonic Golden–Julia cardioid envelopes, and secondary Huygens wavelet rings.
+\end{remark}
+
+\section{Evolving Particle and Vortex Networks}
+\label{sec:viz-particle-network}
+\sectionannot{sec:viz-particle-network}
+\begin{definition}[{Evolving particle \& vortex network viewport (Rust/WASM)}]
+  \label{def:viz-particle-network}
+  \blockannot[compiled]{def:viz-particle-network}{QOU.Observations.ParticleNetworkVisualizerState}{visualizer/overview/viz-particle-network.md}
+The \textbf{Evolving Particle and Vortex Network Visualizer} simulates non-rigid atomic membranes, multi-generation lepton link clusters, quantized vortex-filament reconnections, and Huygens cycloid tautochrone dynamics using a symplectic Velocity–Verlet WebAssembly engine. Every node carries its own certified particle species, rest mass, and knot or link carrier distinct from any barrier nuclide $(Z, A)$, while the local aether section relaxes smoothly inside the bounded interval $q_i(\mathbf{x}) \in [1, q_0^{(p)}]$.
+
+\textbf{Dynamical regimes and topological invariants:}
+
+\begin{itemize}
+  \item \textbf{Deformable slit-lattice transit and multi-cluster dynamics} — couples a transiting projectile ($e^-\allowbreak{}, \mu^-\allowbreak{}, p, {}^4\mathrm{He}, \mathrm{C}_{60}$) to a harmonically tethered ${}^{12}\mathrm{C}$ or ${}^{197}\mathrm{Au}$ double-slit crystal membrane, tracking relative Hamiltonian conservation $\Delta H / H_0$, non-abelian $\mathrm{SU}(2)$ Stokes triangle holonomies $\|\Omega_2(\triangle_{ijk})\|_F^2$, and Convention-D Wenzl at-most-two-row channel energies $E_\lambda = -E_0 \ln y_\lambda$.
+  \item \textbf{Quantized vortex-filament surgery and helicity conservation} — evolves closed polygonal vortex loops $\gamma_a$ \cite{enciso2017} under crossing encounters $(T_i - q)(T_i + q^{-1}) = 0$ with universal reconnection-to-pass branching ratio $P_{\mathrm{reconn}} / P_{\mathrm{pass}} =\allowbreak{} q^{-2}$, evaluating the exact Banchoff discrete Gauss linking integral $\mathrm{lk}(\gamma_a, \gamma_b) \in \mathbb{Z}$, discrete writhe $\mathrm{Wr}(\gamma_a)$, and framing twist $\mathrm{Tw}(\gamma_a)$ so that total categorical helicity
+\[
+\mathcal{H} = \Gamma^2 \Bigl(\sum_a \bigl(\mathrm{Wr}(\gamma_a) + \mathrm{Tw}(\gamma_a)\bigr) + 2\sum_{a < b} \mathrm{lk}(\gamma_a, \gamma_b)\Bigr)
+\]
+remains invariant as linking converts into coiling and Kelvin twist \cite{scheeler2014}.
+  \item \textbf{Huygens cycloid tautochrone and evolute cheek constraint (1673)} — integrates simultaneous beads along the inverted cycloid $(X(\phi), Y(\phi)) =\allowbreak{} \bigl(R(\phi +\allowbreak{} \sin\phi), R(1 -\allowbreak{} \cos\phi)\bigr)$ suspended from cycloidal evolute cheeks of string length $4R$, verifying exact amplitude-independent arrival $T_0 / 4 = \pi\sqrt{R/g}$ in intrinsic arc-length $s = 4R\sin(\phi/2)$ at $q = 1$ against nonlinear aether torsion splitting at $q = q_0^{(p)}$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[{QOU Evolving Particle \& Vortex Network Visualizer (Rust/WASM)}]
+  \label{sim:viz-particle-network}
+  \blockannot{sim:viz-particle-network}{}{visualizer/overview/viz-particle-network-sim.md}
+  \uses{def:viz-particle-network}
+Interactive WebAssembly view of evolving non-rigid particle networks, quantized vortex-filament reconnections \cite{enciso2017,scheeler2014}, and Huygens's 1673 cycloid tautochrone with evolute cheek constraints, tracking symplectic Hamiltonian conservation $\Delta H / H_0$, bounded Yukawa local aether relaxation $q_i(\mathbf{x}) \in [1, q_0^{(p)}]$, discrete Gauss linking $\mathrm{lk} \in \mathbb{Z}$, categorical helicity $\mathcal{H} =\allowbreak{} \mathrm{Wr} +\allowbreak{} \mathrm{Tw} +\allowbreak{} 2\,\mathrm{lk}$, non-abelian $\mathrm{SU}(2)$ Stokes triangle holonomies, and Convention-D Wenzl at-most-two-row channel energies $E_\lambda = -E_0 \ln y_\lambda$.
+\end{remark}
+ 
+\clearpage
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{plain}
+\begin{thebibliography}{1}
+
+\bibitem{bach2013}
+Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan.
+\newblock {Controlled double-slit electron diffraction}.
+\newblock {\em New Journal of Physics}, 15(3):033018, 2013.
+
+\bibitem{enciso2017}
+Alberto Enciso, Renato Luc{\`{a}}, and Daniel Peralta-Salas.
+\newblock {Vortex reconnection in the three dimensional Navier–Stokes
+  equations}.
+\newblock {\em Advances in Mathematics}, 309:452--486, 2017.
+
+\bibitem{feynman1965}
+Richard~P. Feynman, Robert~B. Leighton, and Matthew Sands.
+\newblock {\em {The Feynman Lectures on Physics, Vol. III: Quantum Mechanics}}.
+\newblock Addison-Wesley, 1965.
+
+\bibitem{scheeler2014}
+Martin~W. Scheeler, Wim~M. van Rees, Hridesh Kedia, Dustin Kleckner, and
+  William T.~M. Irvine.
+\newblock {Helicity conservation by flow across scales in reconnecting vortex
+  links and knots}.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  111(43):15350--15355, 2014.
+
+\end{thebibliography}
+ 
+
+\clearpage
+\chapter*{Glossary of Definitions}
+\label{app:definition-glossary}
+\addcontentsline{toc}{chapter}{Glossary of Definitions}
+Every definition in the text, alphabetically (4 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+\begin{multicols}{2}\small\raggedright
+\par\medskip{\bfseries B}\par\nopagebreak
+\hangindent=1em\hyperref[def:viz-brings-surface]{Bring's surface viewport}\dotfill\ref{def:viz-brings-surface}, p.\,\pageref{def:viz-brings-surface}\,\folioleanhref{QOU.BringsSurface.ViewportState}{$\forall$}\par
+\par\medskip{\bfseries D}\par\nopagebreak
+\hangindent=1em\hyperref[def:viz-double-slit]{Double-slit interferometry viewport (Rust/WASM)}\dotfill\ref{def:viz-double-slit}, p.\,\pageref{def:viz-double-slit}\,\folioleanhref{QOU.Observations.DoubleSlitVisualizerState}{$\forall$}\par
+\par\medskip{\bfseries E}\par\nopagebreak
+\hangindent=1em\hyperref[def:viz-particle-network]{Evolving particle \& vortex network viewport (Rust/WASM)}\dotfill\ref{def:viz-particle-network}, p.\,\pageref{def:viz-particle-network}\,\folioleanhref{QOU.Observations.ParticleNetworkVisualizerState}{$\forall$}\par
+\par\medskip{\bfseries K}\par\nopagebreak
+\hangindent=1em\hyperref[def:viz-knot-complement]{Knot complement (SnapPea)}\dotfill\ref{def:viz-knot-complement}, p.\,\pageref{def:viz-knot-complement}\,\folioleanhref{QOU.KnotComplement}{$\forall$}\par
+\end{multicols}
+ 
+\end{document}

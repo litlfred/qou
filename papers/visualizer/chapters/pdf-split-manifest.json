@@ -1,0 +1,39 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 7,
+  "outputs": [
+    {
+      "slug": "overview",
+      "title": "Overview",
+      "pages": [
+        3,
+        4
+      ],
+      "path": "overview.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        5,
+        7
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          2
+        ]
+      ],
+      "bundled_chapters": [
+        "glossary"
+      ]
+    }
+  ]
+}
