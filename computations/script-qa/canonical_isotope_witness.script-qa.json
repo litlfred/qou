@@ -2,8 +2,7 @@
   "$schema": "script-qa/v1",
   "script_path": "computations/canonical_isotope_witness.py",
   "language": "python",
-  "source_hash": "45fb3f70048a",
-  "updated_at": "2026-06-09T03:47:37.719Z",
+  "source_hash": "a042a6cb3456",
   "criteria": {
     "does_not_default_to_float": [
       {
@@ -56,6 +55,48 @@
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a",
         "severity": "major",
         "evidence": "computations/canonical_isotope_witness.py:99: bare `float(data.get(\"proton\", {}).get(\"m_p_pred_MeV…)` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision | computations/canonical_isotope_witness.py:103: bare `float(data.get(\"neutron\", {}).get(\"m_n_pred_Me…)` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision | computations/canonical_isotope_witness.py:186: bare `float(l1.get(\"prediction_MeV_50dps\"))` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision | computations/canonical_isotope_witness.py:190: bare `float(l1.get(\"B_AME_MeV\"))` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision | computations/canonical_isotope_witness.py:257: bare `float(l1[\"prediction_MeV_50dps\"])` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
       }
     ],
     "respects_archimedean_wall": [
@@ -88,6 +129,48 @@
         },
         "reviewed_at": "2026-05-24T05:15:37.031Z",
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
       }
     ],
     "code_is_commented": [
@@ -120,6 +203,48 @@
         },
         "reviewed_at": "2026-05-24T05:15:37.031Z",
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
       }
     ],
     "variables_typed": [
@@ -156,6 +281,54 @@
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a",
         "severity": "minor",
         "evidence": "computations/canonical_isotope_witness.py:412: `def emit_index(…)` has 1 parameter without type annotation: Path]] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:69: `def _as_mpf(…)` has 1 parameter without type annotation: x — add `: type` (or `: Any` if the type genuinely is untyped) | computations/canonical_isotope_witness.py:88: `def _e(…)` has 1 parameter without type annotation: x — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:69: `def _as_mpf(…)` has 1 parameter without type annotation: x — add `: type` (or `: Any` if the type genuinely is untyped) | computations/canonical_isotope_witness.py:88: `def _e(…)` has 1 parameter without type annotation: x — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:69: `def _as_mpf(…)` has 1 parameter without type annotation: x — add `: type` (or `: Any` if the type genuinely is untyped) | computations/canonical_isotope_witness.py:88: `def _e(…)` has 1 parameter without type annotation: x — add `: type` (or `: Any` if the type genuinely is untyped)"
       }
     ],
     "has_references_to_paper": [
@@ -192,6 +365,54 @@
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a",
         "severity": "minor",
         "evidence": "computations/canonical_isotope_witness.py:1: script contains no `# Ref: [key] …` citation. Add a bibliographic citation pointing to the proposition / theorem / paper section this script computes (matching the entries in `folio/schema/references.ts`), or override with a `human` reviewer `result: \"n/a\"` entry if the script is pure infrastructure"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
       }
     ],
     "connected_to_ci_pipeline": [
@@ -228,6 +449,54 @@
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a",
         "severity": "minor",
         "evidence": "computations/canonical_isotope_witness.py:1: script `canonical_isotope_witness.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:1: script `canonical_isotope_witness.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:1: script `canonical_isotope_witness.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a",
+        "severity": "minor",
+        "evidence": "computations/canonical_isotope_witness.py:1: script `canonical_isotope_witness.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
       }
     ],
     "deprecated": [
@@ -260,6 +529,48 @@
         },
         "reviewed_at": "2026-05-24T05:15:37.031Z",
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
       }
     ],
     "uses_library_framework_appropriately": [
@@ -292,6 +603,48 @@
         },
         "reviewed_at": "2026-05-24T05:15:37.031Z",
         "reviewed_sha": "b918c27dba807cf5d0bb65ef8b3e49d37d4ca55a"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
       }
     ],
     "compute_no_mpf_to_float_cast": [
@@ -324,6 +677,92 @@
         },
         "reviewed_at": "2026-06-09T03:47:37.719Z",
         "reviewed_sha": "3765bc9aa9274031018ed3d7696fc515f11274be"
+      },
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "ts": "103b12e9c294"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "944b9de909a61a3ea35c852e104abf67ac9936e3"
+      },
+      {
+        "field_hash": {
+          "ts": "a042a6cb3456"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "d4a0b79e47ba865f125650d6cda5aea7237bc27a"
       }
     ]
   }

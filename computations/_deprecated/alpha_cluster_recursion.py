@@ -40,8 +40,18 @@ del _sys, _Path, _bridge
 import json
 import sys
 from datetime import datetime, timezone
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    num = 1
+    den = 1
+    for j in range(1, min(k, n - k) + 1):
+        num *= n - min(k, n - k) + j
+        den *= j
+    return num // den
 
 import mpmath as mp  # noqa: E402
 
