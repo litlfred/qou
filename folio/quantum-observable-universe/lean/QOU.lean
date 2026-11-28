@@ -2283,6 +2283,7 @@ import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
 import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.Confinement.demand_stability
 import BraidKnotOctonion.Vassiliev.BraidSingularSetup
+import BraidKnotOctonion.Vassiliev.DrinfeldKohnoBraidToChordJet
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep
 import QOU.FluidDynamics.CrowInstabilityDispersion
