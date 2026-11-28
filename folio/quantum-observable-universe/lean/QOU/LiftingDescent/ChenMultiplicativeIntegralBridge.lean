@@ -1937,10 +1937,10 @@ theorem e00Costate_eq_adjointSection (d : ℕ) :
       (stdVec (𝟙_ (FinMatObj R)) ()) = stdVec (matObj R (d + 2)) (0, 0) := by
     rw [act_ofMat]
     rw [Fintype.sum_eq_single (0 : Fin (d + 2)) (fun a ha =>
-      Finset.sum_eq_zero fun b _ => by simp [Matrix.single_apply, Ne.symm ha])]
+      Finset.sum_eq_zero fun b _ => by simp [Matrix.single, Matrix.of_apply, Ne.symm ha])]
     rw [Fintype.sum_eq_single (0 : Fin (d + 2)) (fun b hb => by
-      simp [Matrix.single_apply, Ne.symm hb])]
-    simp [Matrix.single_apply]
+      simp [Matrix.single, Matrix.of_apply, Ne.symm hb])]
+    simp [Matrix.single, Matrix.of_apply]
   refine hom_eq_of_act_stdVec fun ⟨i, j⟩ => ?_
   simp only [QOU.adjointSection, act_comp, act_leftUnitor_inv_std, act_whiskerRight, hψ]
   change _ = act (matCounit (R := R) (d + 2))
@@ -1954,9 +1954,11 @@ theorem e00Costate_eq_adjointSection (d : ℕ) :
   · subst hi
     by_cases hj : (0 : Fin (d + 2)) = j
     · subst hj
-      simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply]
-    · simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply, Ne.symm hj, hj]
-  · simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply, Ne.symm hi, hi]
+      simp [act, e00Costate, matCounit, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply]
+    · simp [act, e00Costate, matCounit, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply, hj]
+      intro h; exact absurd (congrArg Prod.snd h).symm hj
+  · simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply, hi]
+    intro h; exact absurd (congrArg Prod.fst h).symm hi
 
 /-- Concrete normalised `CategoricalLagrangian` on `matFrobHopf (d + 2)`. -/
 def substrateLagrangian {d : ℕ} (q qinv : R) (hq : q * qinv = 1)
