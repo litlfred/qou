@@ -225,4 +225,30 @@ theorem rydberg_of_scale_balance {K' : Type*} [Field K'] [LinearOrder K'] [IsStr
   rw [hc, scaleEnergy_at_min _ _ (by positivity) hκ]
   ring
 
+/-! ## The Fock reading
+
+Fock's route reads the same `n²` as `L² + M² + 1 = −Δ_{S³} + 1` on the block `End(V_j)` of
+`L²(S³)`.  The Coulomb operator is `(−Δ + 1)^{−1/2}`, so on the block it is the positive `ω`
+with `ω² n² = 1`, i.e. `ω = 1/n`, and Fock's energy `E = −κ ω²` is `−κ/n²`.  The identification
+`E = −κ ω²` is Fock's, and is an input here. -/
+
+/-- **Fock reading.**  If `ω > 0` and `ω² · (4C + 1) = 1` on the one-row diagram `(n − 1)`,
+then `ω = 1/n` and `−κ ω² = −κ/n²`. -/
+theorem fock_coulomb_eigenvalue {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (κ ω : K') (n : ℕ) (hn : 1 ≤ n) (hω : 0 < ω)
+    (h : ω ^ 2 * ((fourCasimir (n - 1) 0 : K') + 1) = 1) :
+    ω = 1 / (n : K') ∧ -κ * ω ^ 2 = -κ / (n : K') ^ 2 := by
+  have hc : ((fourCasimir (n - 1) 0 : K') + 1) = (n : K') ^ 2 := by
+    exact_mod_cast every_n_occurs n hn
+  rw [hc] at h
+  have hnpos : (0 : K') < n := by exact_mod_cast hn
+  have hn0 : (n : K') ≠ 0 := hnpos.ne'
+  have h1 : (ω * n) ^ 2 = 1 := by rw [mul_pow]; exact h
+  have h2 : ω * n = 1 := by
+    have hp : 0 < ω * n := mul_pos hω hnpos
+    nlinarith [h1, hp]
+  have hω' : ω = 1 / (n : K') := by field_simp; linarith
+  refine ⟨hω', ?_⟩
+  rw [hω']; field_simp
+
 end QOU.Observations.RydbergContentLadder

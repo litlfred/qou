@@ -16,7 +16,8 @@
   "title": "Pauli's relation from the self-square and a two-term scale balance",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
-    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square"
+    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-qdim-ladder-not-rydberg"
   ],
   "tags": [
     "hydrogen",

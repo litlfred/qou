@@ -12,13 +12,13 @@ export default proposition({
     ref: "qou:QOU.Observations.RydbergContentLadder.rydberg_of_scale_balance",
     validation: "not_checked",
   },
-  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square"],
+  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg"],
   tags: ["hydrogen", "rydberg", "pauli", "runge-lenz", "virial", "scale-balance", "self-square"],
   authorNotes: [
     {
       kind: "note",
       date: "2026-11-28",
-      body: "Thread 'Derive the hydrogen 1/n2 ladder', bean qou-ezhl, owner route 'Runge–Lenz, Fock as fallback'. Lean: `selfSquare_LdotM_zero`, `selfSquare_LsqMsq`, `scaleEnergy_ge`, `scaleEnergy_at_min`, `rydberg_of_scale_balance` in `QOU.Observations.RydbergContentLadder`. Literature: Kibler–Négadi (1991, arXiv quant-ph/0408151) and Castro–Kullock (arXiv 1211.6578) postulate the Pauli relation and substitute q-Casimirs; neither derives it.",
+      body: "Thread 'Derive the hydrogen 1/n2 ladder', bean qou-ezhl, owner route 'Runge–Lenz, Fock as fallback'. Lean: `selfSquare_LdotM_zero`, `selfSquare_LsqMsq`, `scaleEnergy_ge`, `scaleEnergy_at_min`, `rydberg_of_scale_balance`, `fock_coulomb_eigenvalue` in `QOU.Observations.RydbergContentLadder`. Literature: Kibler–Négadi (1991, arXiv quant-ph/0408151) and Castro–Kullock (arXiv 1211.6578) postulate the Pauli relation and substitute q-Casimirs; neither derives it.",
     },
     {
       kind: "caveat",
