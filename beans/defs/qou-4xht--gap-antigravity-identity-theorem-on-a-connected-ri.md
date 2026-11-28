@@ -10,7 +10,7 @@ tags:
     - lean
     - mathlib-gap
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-11-23T20:54:09Z
+updated_at: 2026-11-28T16:05:00Z
 parent: qou-mq3p
 ---
 
@@ -51,3 +51,7 @@ ALREADY-DONE pending merge: PR #9133 (stacked on #8750) proves eq_id_of_eventual
 ## Resolution Verified on origin/main (2026-11-23)
 
 Verified resolved on `origin/main` via PR #9189 (`bdb0f07969a`, consolidating #8750 + #9133, closing #9128): Identity theorem on a connected Riemann surface (`holomorphic_eq_id_of_eq_on_open`), `hloc_of_faithful`, and `isCyclic_stabilizer_of_faithful` without `hloc` proved sorry-free in `QOU/RiemannSurface/{ChartStep,IdentityTheorem}.lean`.
+
+## 2026-11-28 completed (session_01Qmmkt7Jw9nSDCzSdsd8hLX)
+
+On main via consolidation PR #9189 (bdb0f07969, merged 2026-11-23); #9133 closed as superseded. Verified: folio/quantum-observable-universe/lean/QOU/BringsSurface/IdentityTheorem.lean and ChartStep.lean on main match the branch except the file path (moved to BringsSurface/, namespace QOU.RiemannSurface kept) and ChartStep's import line; both imported from QOU.lean. eq_id_of_eventuallyEq_id and local_effective_of_faithful discharge hloc. This bean was a Mathlib gap, not a conjecture, so closing it is allowed (13a).
