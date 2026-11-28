@@ -383,6 +383,7 @@ export default chapter({
         "crystal-probe-q",
         "substrate-telescope",
         "lattice-layout",
+        "crystal-photon-collision-invariant",
         "magnetic-friction",
         "crystal-resonance-data",
         "crystal-resonance-planned",
