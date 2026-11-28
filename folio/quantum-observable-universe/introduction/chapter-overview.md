@@ -13,13 +13,14 @@ $$
 $$
 In this language the dynamics is carried by a single endomorphism of $A$, and the action is its trace. The dynamics enters through the categorical **Dirac operator**, which blends the connection $\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\xi$):
 $$
-  \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla.
+  \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla \colon A \to A,
 $$
+with $\nabla$ and $\iota_\xi\nabla$ read as endomorphisms of $A$ ([Dirac operator](#def:categorical-dirac-operator)).
 At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the **[categorical Lagrangian](#def:categorical-lagrangian)**, an endomorphism of $A$:
 $$
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 $$
-where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. The Lagrangian exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. The [categorical action](#def:categorical-action) is its trace,
+where $\psi^{\ast} \colon A \to \mathbf{1}$ is the adjoint of $\psi$, given by $\psi^{\ast}(a) = \int_A S(\psi)\,a$ with $S$ the antipode. The Lagrangian exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. The [categorical action](#def:categorical-action) is its trace,
 $$
   \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),
 $$
