@@ -54,7 +54,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "78f33214788754a4858f942ef6379a3a8a9b0d40",
+          "ref": "2c9c322caff5583604e39f22d280ac2efabb4d9d",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -78,9 +78,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-25",
-              "ref": "78f33214788754a4858f942ef6379a3a8a9b0d40",
-              "evidence": "litlfred 2026-11-25 ~11:35Z, card answer \"Approve both (Recommended)\" to: approve pinning folio-assistant-sci 78f3321 (#222 + #221) and folio-assistant-core e2beef4 (#874 + #875) for the harness site publish; re-pin to the merge commits when they land."
+              "on": "2026-11-28",
+              "ref": "2c9c322caff5583604e39f22d280ac2efabb4d9d",
+              "evidence": "litlfred 2026-11-28T17:33:28Z: tapped \"Open qou PRs and merge all\" on decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgLcSdNTxa1PaLgsXup2yFcB), which covers opening the qou tooling PRs and re-pinning qou to the merged platform fixes: cat-harness-tools #2526 and #2528 (main 21fb2c8f), folio-assistant-sci #228 and #230 (main 2c9c322c), folio-assistant-core #879 and #880 (main bd9f4d3a)."
             }
           }
         }
@@ -91,7 +91,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "b3bc5bfd78dd93068bfdfb3f6bfec09ad9326c8e",
+          "ref": "bd9f4d3a2d73b95a0e8853489674b55d92adc4f9",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -112,9 +112,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-27",
-              "ref": "b3bc5bfd78dd93068bfdfb3f6bfec09ad9326c8e",
-              "evidence": "litlfred 2026-11-27 19:47Z 'load one chapter at a time, as reader needs/requests it' and 19:43Z card 'Both, KG rendering as a bean': pin folio-assistant-core#876 merge commit (lazy chapters, in-block headings stay in chunk)"
+              "on": "2026-11-28",
+              "ref": "bd9f4d3a2d73b95a0e8853489674b55d92adc4f9",
+              "evidence": "litlfred 2026-11-28T17:33:28Z: tapped \"Open qou PRs and merge all\" on decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgLcSdNTxa1PaLgsXup2yFcB), which covers opening the qou tooling PRs and re-pinning qou to the merged platform fixes: cat-harness-tools #2526 and #2528 (main 21fb2c8f), folio-assistant-sci #228 and #230 (main 2c9c322c), folio-assistant-core #879 and #880 (main bd9f4d3a)."
             }
           }
         }
@@ -153,7 +153,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "25cdacffd3bd113fc2c21824a7461ab62d32cff6",
+          "ref": "21fb2c8ff8202d3c6bb694f7e8ea4128c1e35281",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -171,9 +171,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-27",
-              "ref": "25cdacffd3bd113fc2c21824a7461ab62d32cff6",
-              "evidence": "litlfred 2026-11-27: asked for the QOU site \"up and running on proper harness\" (thread \"Get QOU site running on harness\") and chose \"Take every recommended option\" on the open cards, which included merging cat-harness-tools#2521 (publish a superseded run when the live root is older) and re-pinning qou to its merge commit."
+              "on": "2026-11-28",
+              "ref": "21fb2c8ff8202d3c6bb694f7e8ea4128c1e35281",
+              "evidence": "litlfred 2026-11-28T17:33:28Z: tapped \"Open qou PRs and merge all\" on decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgLcSdNTxa1PaLgsXup2yFcB), which covers opening the qou tooling PRs and re-pinning qou to the merged platform fixes: cat-harness-tools #2526 and #2528 (main 21fb2c8f), folio-assistant-sci #228 and #230 (main 2c9c322c), folio-assistant-core #879 and #880 (main bd9f4d3a)."
             }
           }
         }
