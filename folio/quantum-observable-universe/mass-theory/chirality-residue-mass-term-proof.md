@@ -2,7 +2,7 @@ The sum in the unified mass formula is over all partitions
 $\lambda \vdash n$ at fixed depth.  Partitioning each stratum's
 sum by the predicate $c_\lambda = 0$ (chirality) vs $c_\lambda \neq 0$
 yields the displayed split immediately; no analytic claim is required
-beyond the unified-formula proposition. $\square$
+beyond the unified-formula proposition.
 
 **The chirality marker $c_\lambda = 0$.**
 
@@ -76,4 +76,4 @@ is the dominant contribution at deep curvature-rank strata.  This
 provides direct empirical access to the $D_q^2 = 0$ kernel from
 nuclear binding data, and supplies the constructive form for the
 $\lambda_{\mathrm{Wigner}}$ Bethe--Weizsäcker coefficient via
-[mass-tower-coefficient-stratification](#prop:mass-tower-coefficient-stratification).*
+[mass-tower-coefficient-stratification](#prop:mass-tower-coefficient-stratification).* $\square$

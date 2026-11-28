@@ -19,7 +19,7 @@ by the partition $(n - 2, 1, 1)$, of dimension $\binom{n - 1}{2}$.
 For $n = 10$: $\Lambda^2 V_{(9,1)} = V_{(8,1,1)}$ of dimension
 $\binom{9}{2} = 36$.
 
-Total dimension: $9 + 36 = 45 = \binom{10}{2}$.  $\square$
+Total dimension: $9 + 36 = 45 = \binom{10}{2}$.
 
 **Corollary (Borromean interpretation).**
 *The integer $45$ in the $\alpha_{EM}$ formula
@@ -65,4 +65,4 @@ the formal derivation and
 the dimension formula directly: canonical exact match to the expected
 $45 \cdot [3]_q = 136.967$ at $q_0$, with $-0.05\%$ residue
 explained by the $\delta_{CS}$ + $8q \delta_{CS}^2$ corrections per
-[alpha-em-categorical-trace](#rem:alpha-em-categorical-trace).
+[alpha-em-categorical-trace](#rem:alpha-em-categorical-trace). $\square$

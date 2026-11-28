@@ -13,7 +13,7 @@
   ],
   "label": "prf:golden-skew-dual-node",
   "kind": "proof",
-  "title": "Proof of golden skew dual node",
+  "title": "Proof of Skew-dual golden node at $q = \\varphi^2$ under the bar involution $q \\leftrightarrow q^{-1}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-golden-skew-dual-node"
   ],

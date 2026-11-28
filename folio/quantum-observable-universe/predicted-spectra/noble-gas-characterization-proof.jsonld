@@ -13,7 +13,7 @@
   ],
   "label": "prf:noble-gas-characterization",
   "kind": "proof",
-  "title": "Proof of noble gas characterization",
+  "title": "Proof of Noble gas characterization: a full shell has no free linking site",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-noble-gas-characterization"
   ],

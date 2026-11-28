@@ -13,7 +13,6 @@ $$
 generic $q$ — they coincide with the symmetric-group irrep
 dimensions $f_\lambda$.)  Dividing by $n!$ proves (2).  Each summand
 is a non-negative ratio bounded by the total sum, proving (1).
-$\square$
 
 **Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula).** The bound below concerns the defined strata sum only; it does not use, and does not establish, the conjectured decomposition of the mass into those strata.
 
@@ -44,4 +43,4 @@ See [Table](#tbl:plancherel-weight-boundedness-table-data).
 Full tables for $n \in \{3, 4, 5, 6, 9, 12\}$ — including q-deformed
 dimensions, signed content (chirality marker $= 0$), and
 depth-stratified groupings used by mass-tower computations — are
-produced by the formal derivation.
+produced by the formal derivation. $\square$

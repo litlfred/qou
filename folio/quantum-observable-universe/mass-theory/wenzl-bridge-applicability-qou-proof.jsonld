@@ -13,7 +13,7 @@
   ],
   "label": "prf:wenzl-bridge-applicability-qou",
   "kind": "proof",
-  "title": "Proof of wenzl bridge applicability qou",
+  "title": "Proof of Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-applicability-qou"
   ],

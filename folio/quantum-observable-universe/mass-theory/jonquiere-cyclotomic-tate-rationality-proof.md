@@ -53,7 +53,6 @@ $$
 $$
 
 Both expressions are rational multiples of $\pi^n$ — **Tate-rational**.
-$\square$
 
 ### Verification at low depths
 
@@ -100,4 +99,4 @@ the canonical formalism,
 [witness](https://github.com/litlfred/qou/blob/main/computations/jonquiere-cyclotomic-general.witness.json):
 
 Verified at $n \in \{2, 3, 4, 5\}$ and $K \in \{3, 4, 5, 6, 7\}$ —
-20 combinations.  Max residual $4.0 \times 10^{-51}$.
+20 combinations.  Max residual $4.0 \times 10^{-51}$. $\square$

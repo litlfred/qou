@@ -13,7 +13,7 @@
   ],
   "label": "prf:spectral-sequence-collapse",
   "kind": "proof",
-  "title": "Proof of spectral sequence collapse",
+  "title": "Proof of Limit page of the GB spectral sequence for semisimple $H_n(R, q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
   ],

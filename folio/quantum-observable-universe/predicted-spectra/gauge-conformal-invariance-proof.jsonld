@@ -13,7 +13,7 @@
   ],
   "label": "prf:gauge-conformal-invariance",
   "kind": "proof",
-  "title": "Proof of gauge conformal invariance",
+  "title": "Proof of Gauge conformal invariance",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance"
   ],

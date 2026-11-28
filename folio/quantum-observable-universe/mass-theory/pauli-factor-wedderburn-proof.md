@@ -4,7 +4,7 @@ the Frobenius integral factors through the centre as
 $\int_A = \mu \circ \pi_Z$ with $\pi_Z(a) = \sum_\lambda e_\lambda
 \cdot a \cdot e_\lambda$.  Restricting to the two extremal partitions
 $\lambda = (1^n)$ (alternating) and $\lambda = (n)$ (trivial), the
-$[n]_q!$ factor cancels in the ratio.  $\square$
+$[n]_q!$ factor cancels in the ratio.
 
 **Specialisation to $H_3(R, q)$.**
 *The three irreps are $V_{(3)}$ (sym, dim $1$), $V_{(2,1)}$ (std,
@@ -19,4 +19,4 @@ $$
 $$
 
 *This identifies $F_{\mathrm{Pauli}}$ as a Wedderburn-block trace ratio rather than a
-posited statistical weight.*
+posited statistical weight.* $\square$

@@ -13,7 +13,7 @@
   ],
   "label": "prf:skein-polynomial-transfer-matrix",
   "kind": "proof",
-  "title": "Proof of skein polynomial transfer matrix",
+  "title": "Proof of the nuclear Skein polynomial as a transfer matrix product in $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
   ],

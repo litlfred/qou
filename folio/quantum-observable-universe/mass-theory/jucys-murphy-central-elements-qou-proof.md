@@ -60,7 +60,7 @@ of shape $\lambda$.
 
 By Schur's lemma (each $V_\lambda$ is irreducible), this is
 the unique scalar action of the central element $P_\ell$ on
-$V_\lambda$. $\square$
+$V_\lambda$.
 
 **Corollary (closed form for level-$\ell$ corrections).**
 The level-$\ell$ correction to the QOU mass formula is the
@@ -100,4 +100,4 @@ the normalised quantity across $A \in \{2, 3, 4\}$ is
 $\approx 482\%$ at $q_0$, and the spread is uniformly bad
 across the entire physical regime $|q| \in (1, \varphi)$.
 The structural framework (Murphy 1992 + LP-dual extraction) is
-intact; the simplest closed form is not.
+intact; the simplest closed form is not. $\square$

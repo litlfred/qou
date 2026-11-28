@@ -17,7 +17,7 @@ The RHS is real ($\zeta(n) \in \mathbb{R}$).
 - *$n$ even:* $\mathrm{Cl}_n = \mathrm{Im}\,\mathrm{Li}_n$. Taking
  imaginary part of both sides:
  $\sum_k \mathrm{Cl}_n(2\pi k/N) = \mathrm{Im}((N^{1 - n} - 1)\,\zeta(n)) = 0$
- (since $\zeta(n) \in \mathbb{R}$). $\square$
+ (since $\zeta(n) \in \mathbb{R}$).
 
 ### Verifications
 
@@ -27,4 +27,4 @@ Verified at 50 dps for $n \in \{2, 3, 4, 5\}$, $N \in \{3, 4, 5, 6, 7\}$
 
 Sample values:
 
-See [Table 1](#tbl:cyclotomic-orbit-sum-all-depths-table1-data).
+See [Table 1](#tbl:cyclotomic-orbit-sum-all-depths-table1-data). $\square$
