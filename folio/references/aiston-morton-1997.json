@@ -1,6 +1,17 @@
 {
   "$schema": "folio-reference/v1",
   "id": "aiston-morton-1997",
+  "library": {
+    "docId": "hecidem",
+    "dir": "library/hecidem",
+    "pdf": "library/hecidem/hecidem.pdf",
+    "stage": "candidates",
+    "pages": 27,
+    "sections": 27,
+    "alternates": [
+      "arxiv-q-alg-9702017v2"
+    ]
+  },
   "type": "article-journal",
   "title": "Idempotents of Hecke algebras of type A",
   "author": [
