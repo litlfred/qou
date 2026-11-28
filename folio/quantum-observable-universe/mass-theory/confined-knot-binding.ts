@@ -13,7 +13,7 @@ export default proposition({
   // chi_sym + chi_alt = 0 and the standard-channel volume z - h_A/2 follow
   // from the H_3 characters and the transfer matrix. The edge put 47 provable
   // blocks downstream of that conjecture, 20 of them through it alone.
-  uses: [],
+  uses: ["prop:three-parameters-wedderburn", "def:atomic-braid"],
   tags: [
     "binding-mechanism",
     "character-ratio",

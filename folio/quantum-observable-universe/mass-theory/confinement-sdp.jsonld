@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Confinement as semidefinite program with matrix Frobenius positivity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-lp"
+    "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "tags": [
     "semidefinite-programming",

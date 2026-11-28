@@ -8,7 +8,7 @@ export default definition({
     ref: "qou:QOU.BringsSurface.QFromEpsilon",
     validation: "not_checked",
   },
-  uses: ["def:reeb-epsilon"],
+  uses: ["def:reeb-epsilon", "def:aether-parameter"],
   tags: [
     "substrate-parameter",
     "surreal",

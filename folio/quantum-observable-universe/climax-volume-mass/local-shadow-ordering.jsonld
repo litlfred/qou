@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Local shadow-price ordering $\\preceq_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-unstable-atom"
+    "papers/quantum-observable-universe/blocks/def-unstable-atom",
+    "papers/quantum-observable-universe/blocks/def-knot-operator-energy"
   ],
   "tags": [
     "ordering",

@@ -16,7 +16,8 @@
   "title": "$q$-Local system",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction"
+    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
   ],
   "tags": [
     "geometric-langlands",

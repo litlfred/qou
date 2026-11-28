@@ -14,6 +14,9 @@
   "label": "thm:generation-completeness",
   "kind": "theorem",
   "title": "Generation completeness: all embeddable knots are reachable",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
+  ],
   "tags": [
     "completeness",
     "skein",

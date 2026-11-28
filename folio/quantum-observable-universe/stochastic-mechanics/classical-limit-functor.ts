@@ -10,6 +10,7 @@ export default definition({
   uses: [
     "def:aether-parameter-planck",
     "def:adelic-base-ring",
+    "def:motivic-base-ring",
   ],
   tags: [
     "classical-limit",

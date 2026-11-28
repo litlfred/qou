@@ -11,6 +11,7 @@ export default proposition({
   uses: [
     "prop:confinement-level-unique",
     "prop:residue-at-root",
+    "def:habiro-ring",
   ],
   tags: [
     "mass",

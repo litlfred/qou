@@ -10,6 +10,7 @@ export default proposition({
   },
   uses: [
     "prop:knot-factor-spectral-form",
+    "prop:plancherel-weight-boundedness",
   ],
   tags: [
     "mass-tower",

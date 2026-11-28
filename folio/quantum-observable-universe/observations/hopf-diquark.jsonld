@@ -14,6 +14,9 @@
   "label": "def:hopf-diquark",
   "kind": "definition",
   "title": "Hopf diquark",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+  ],
   "tags": [
     "diquark",
     "hopf",

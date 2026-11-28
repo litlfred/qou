@@ -13,6 +13,7 @@ export default proposition({
     "prop:wigner-np-pairing",
     "prop:mass-coefficient-shadow-price",
     "def:q-resolvent",
+    "prop:mass-endomorphism-tower",
   ],
   cites: [
     "kerov1996",

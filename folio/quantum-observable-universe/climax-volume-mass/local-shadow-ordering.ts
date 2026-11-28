@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering",
     validation: "not_checked",
   },
-  uses: ["def:unstable-atom"],
+  uses: ["def:unstable-atom", "def:knot-operator-energy"],
   tags: [
     "ordering",
     "shadow-price",

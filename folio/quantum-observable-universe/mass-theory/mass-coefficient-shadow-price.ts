@@ -38,6 +38,7 @@ export default proposition({
   uses: [
     "prop:wigner-coefficient-derivation",
     "prop:operator-selection-lp",
+    "prop:wedderburn-weight-canonical",
   ],
   tags: [
     "mass-formula",

@@ -12,6 +12,7 @@ export default definition({
     // rem:kummer-filtration-obstruction.
     "prop:categorical-dq-squared",
     "rem:kummer-filtration-obstruction",
+    "def:categorical-q-connection",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([q-flat connection](#def:q-flat-connection))" },

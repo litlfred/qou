@@ -15,7 +15,8 @@
   "kind": "conjecture",
   "title": "Infinitesimal Frobenius pairing: $\\int_A \\circ \\mu = \\mathrm{id} + O(\\varepsilon)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-archimedean-stpart"
+    "papers/quantum-observable-universe/blocks/conj-archimedean-stpart",
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor"
   ],
   "cites": [
     "references/robinson1966"

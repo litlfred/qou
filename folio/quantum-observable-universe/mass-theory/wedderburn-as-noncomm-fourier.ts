@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:wedderburn-as-noncomm-fourier",
+  uses: ["thm:markov-trace-product", "thm:wedderburn-mass-formula"],
   title:
     "The Wedderburn--Artin mass sum is the inverse non-commutative Fourier transform on $H_n(q)$",
   lean: {

@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.MassTheory.Archimedean.Neutrino",
     validation: "not_checked",
   },
-  uses: ["prop:torus-knot-generators"],
+  uses: ["prop:torus-knot-generators", "sec:knot-notation-convention"],
 });

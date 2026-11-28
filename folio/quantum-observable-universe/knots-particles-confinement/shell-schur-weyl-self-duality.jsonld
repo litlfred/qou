@@ -14,6 +14,11 @@
   "label": "prop:shell-schur-weyl-self-duality",
   "kind": "proposition",
   "title": "Schur-Weyl justification of shell-operator self-duality",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-stable-atom",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
   "cites": [
     "references/kassel1995",
     "references/mathas1999",

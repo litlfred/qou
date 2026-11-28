@@ -7,7 +7,13 @@ export default proposition({
     ref: "qou:QOU.BringsSurface.SurrealRateCalculus",
     validation: "not_checked",
   },
-  uses: ["lem:surreal-squeeze"],
+  uses: [
+    "lem:surreal-squeeze",
+    "rem:conway-normal-form",
+    "rem:calculus-up-to-epsilon",
+    "def:q-from-epsilon",
+    "thm:quantum-gap-collapse",
+  ],
   tags: [
     "surreal",
     "error-bounds",

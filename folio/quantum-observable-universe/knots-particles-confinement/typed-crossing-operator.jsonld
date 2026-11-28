@@ -15,7 +15,9 @@
   "kind": "definition",
   "title": "Typed crossing operator",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition"
+    "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "tags": [
     "crossing",

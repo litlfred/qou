@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean"
+    "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
   ],
   "cites": [
     "references/jones1987",

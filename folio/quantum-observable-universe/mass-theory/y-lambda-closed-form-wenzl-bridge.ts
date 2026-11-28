@@ -13,6 +13,7 @@ export default proposition({
   },
   uses: [
     // conj:alpha-k-derivation-procedure removed (qou-tm3c): the closed form is Wenzl's Schur-element formula (wenzl1988, orellana1998) with Chlouveraki's uniqueness; it avoids the linear-system route that conjecture describes.
+    "prop:wedderburn-weight-canonical",
   ],
   cites: ["wenzl1988", "orellana1998", "chlouveraki2016"],
   tags: [
