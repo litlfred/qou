@@ -5,7 +5,7 @@ $$
   \left\lfloor \frac{n_{\mathrm{total}}}{2} \right\rfloor
   \;+\; \mathbb{1}_{\mathrm{wrap}}(n_{\mathrm{total}}).
 $$
-*The wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ adds one when the half-fill cycle closes through the proton recipe's inter-nucleon interface. It is zero otherwise.*
+*The wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ adds one when the half-fill cycle closes through the :refterm[proton]{#categorical-proton} recipe's inter-nucleon interface. It is zero otherwise.*
 
 ## Structural content
 

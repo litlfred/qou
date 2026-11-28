@@ -1,4 +1,4 @@
-Evaluating the $q$-Reeb rotation angle $\theta(q) = \arg\lambda_{4_1}$, where $2\cos\theta = \mathrm{tr}M_{4_1}$, at the aether modulus $q_0$ gives a definite value. Building the $2\times 2$ Hoefsmit seminormal block of $\sigma_1,\sigma_2$ on $V_{(2,1)}$ explicitly — $\sigma_1 = \mathrm{diag}(q, -q^{-1})$, with $\sigma_2$ fixed by the braid and Hecke relations — the trace of $M_{4_1} = (\sigma_1\sigma_2^{-1})^2$ is the Laurent polynomial
+Evaluating the $q$-Reeb rotation angle $\theta(q) = \arg\lambda_{4_1}$, where $2\cos\theta = \mathrm{tr}M_{4_1}$, at the :refterm[aether]{#aether} modulus $q_0$ gives a definite value. Building the $2\times 2$ Hoefsmit seminormal block of $\sigma_1,\sigma_2$ on $V_{(2,1)}$ explicitly — $\sigma_1 = \mathrm{diag}(q, -q^{-1})$, with $\sigma_2$ fixed by the braid and Hecke relations — the trace of $M_{4_1} = (\sigma_1\sigma_2^{-1})^2$ is the Laurent polynomial
 
 $$
   \mathrm{tr}M_{4_1}(q) \;=\; q^4 - 2q^2 + 1 - 2q^{-2} + q^{-4}.

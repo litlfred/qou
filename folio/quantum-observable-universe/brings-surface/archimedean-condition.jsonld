@@ -21,6 +21,9 @@
     "archimedean-universe",
     "euler-characteristic"
   ],
+  "defines": [
+    "archimedean-condition"
+  ],
   "leanRef": "qou:QOU.ArchimedeanCondition",
   "text": "archimedean-condition.md",
   "leanSource": "archimedean-condition.lean",

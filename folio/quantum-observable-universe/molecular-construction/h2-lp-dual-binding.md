@@ -1,11 +1,11 @@
 **Conditional on [Seven-term atomic mass formula with $q$-integer coefficients](#conj:q-integer-mass-formula).**
-*The LP dual of the $H_2$ molecular braid selects the interleaved ordering $[\mathfrak{p}_1, e_2, \mathfrak{p}_2, e_1]$ as the ground state, with molecular volume:*
+*The LP dual of the $H_2$ :refterm[molecular braid]{#benzene-molecular-braid} selects the interleaved ordering $[\mathfrak{p}_1, e_2, \mathfrak{p}_2, e_1]$ as the ground state, with molecular volume:*
 
 $$
   \Phi_1^{H_2} = \sum_{i=0}^{2} \ln\lvert \hat{V}_i^{H_2} \rvert
 $$
 
-*The **primal program** minimises the Markov trace of the molecular braid over all strand orderings and electron assignments:*
+*The **primal program** minimises the Markov trace of the molecular braid over all strand orderings and :refterm[electron]{#electron-knot} assignments:*
 
 $$
   \min_{\pi \in S_4} \; \Phi_1\!\left(
@@ -14,7 +14,7 @@ $$
 $$
 
 *subject to:*
-- *Each proton appears exactly once*
+- *Each :refterm[proton]{#categorical-proton} appears exactly once*
 - *Each electron appears exactly once*
 - *The shared electron is Hopf-linked to both protons (covalent constraint)*
 

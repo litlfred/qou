@@ -1,11 +1,11 @@
 The $\beta$-decay Skein operation requires the $T_{3,5}$ weak vertex, the $10$-crossing budget, the $\mathbb{Z}/2$ involution relating $\beta^\pm$, the lepton-pair decomposition, and the $10$-crossing $Q$-value.
 
 **Setup.**
-A nucleus $\mathcal{N}(Z, N)$ is a satellite link of $A = Z + N$ Borromean components. Its braid word in $B_{3A}$ reduces to a unique Gröbner–Shirshov normal form $\mathcal{N}(Z, N)$ in the Iwahori–Hecke algebra $H_{3A}(q)$.
+A :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ is a satellite link of $A = Z + N$ Borromean components. Its braid word in $B_{3A}$ reduces to a unique Gröbner–Shirshov normal form $\mathcal{N}(Z, N)$ in the Iwahori–Hecke algebra $H_{3A}(q)$.
 
 Each nucleon is a Borromean link $\mathcal{B}_3(q_1, q_2, q_3)$ with quark strands:
-- Proton: $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$
-- Neutron: $\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$
+- :refterm[Proton]{#categorical-proton}: $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$
+- :refterm[Neutron]{#categorical-neutron}: $\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$
 
 The crossing type at each generator $\sigma_i$ depends on the quark flavours of the two strands. The $\mathfrak{u}\text{-}\mathfrak{u}$ crossing is positive. The $\mathfrak{d}\text{-}\mathfrak{d}$ crossing is negative. The $\mathfrak{u}\text{-}\mathfrak{d}$ crossing is mixed.
 

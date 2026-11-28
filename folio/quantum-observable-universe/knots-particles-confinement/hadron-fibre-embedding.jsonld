@@ -24,6 +24,9 @@
     "mobius-energy",
     "knot"
   ],
+  "defines": [
+    "hadron-fibre-embedding"
+  ],
   "leanRef": "qou:QOU.HadronFibreEmbedding",
   "text": "hadron-fibre-embedding.md",
   "leanSource": "hadron-fibre-embedding.lean",

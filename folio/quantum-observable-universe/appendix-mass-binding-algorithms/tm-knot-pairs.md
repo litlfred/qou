@@ -1,4 +1,4 @@
-A transfer matrix records how a single crossing between two knotted strands acts on the Hecke chain. Each knot pair contributes a $2 \times 2$ block determined by its crossing coefficients $c$ and $d$. Every nuclear and electromagnetic crossing reduces to one of just three classes (Section 5). This section lists every transfer matrix for each knot pair over $\mathbb{Z}[q^{\pm 1/2}]$.
+A :refterm[transfer matrix]{#transfer-matrix-operator} records how a single crossing between two knotted strands acts on the Hecke chain. Each knot pair contributes a $2 \times 2$ block determined by its :refterm[crossing coefficients]{#chebyshev-torus-coefficients} $c$ and $d$. Every nuclear and electromagnetic crossing reduces to one of just three classes (summarised at the end of this section). This section lists every transfer matrix for each knot pair over $\mathbb{Z}[q^{\pm 1/2}]$.
 
 ## 1. Trivial transfer matrices
 

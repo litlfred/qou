@@ -26,6 +26,9 @@
     "categorical",
     "quark-antiquark"
   ],
+  "defines": [
+    "categorical-meson"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalMeson",
   "text": "categorical-meson.md",
   "leanSource": "categorical-meson.lean",

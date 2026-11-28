@@ -25,13 +25,13 @@ $\sum w_\lambda(q) \neq 1$ at $q \neq 1$ in general (cf.
 for the classical Plancherel measure $w_\lambda(1) = (\dim V_\lambda)^2/n!$
 that does sum to $1$).  Binning by GB-depth
 ([curvature-rank stratification](#conj:curvature-rank-gb-stratification))
-gives the curvature-rank decomposition
+gives the :refterm[curvature-rank]{#curvature-rank} decomposition
 $\mathfrak{m}_{q,\mathcal{K}} = \sum_k \alpha_k \cdot
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
 ([unified mass formula](#conj:unified-curvature-rank-mass-formula)).*
 
 **Frobenius duality of strata.**
-*The Frobenius pairing $\langle a, b \rangle = \int_A a \cdot b$ gives
+*The :refterm[Frobenius pairing]{#frobenius-pairing} $\langle a, b \rangle = \int_A a \cdot b$ gives
 a self-duality $A \cong A^{\vee}$
 ([Yekutieli rigidity](#prop:vol-through-tau)).
 Under this duality the GB filtration
@@ -90,7 +90,7 @@ is not shown.*
 
 > **Gap.** The step above reads a grading of the **centre** by
 > *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
-> curvature rank of **words**. That identification is not stated in the cited
+> :refterm[curvature rank]{#curvature-rank} of **words**. That identification is not stated in the cited
 > proposition, and the three readings of $J^\bullet$ present in the corpus are
 > each excluded: the ideal-power reading is provably $\bot$ above degree $0$
 >; the Coxeter-length reading

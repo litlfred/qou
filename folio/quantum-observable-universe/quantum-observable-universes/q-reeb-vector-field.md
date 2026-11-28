@@ -1,4 +1,4 @@
-The categorical Reeb derivation $\xi$ deforms in the archimedean setting to $\xi_q$, acting on smooth functions $f \in C^\infty(M)$ by
+The :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $\xi$ deforms in the archimedean setting to $\xi_q$, acting on smooth functions $f \in C^\infty(M)$ by
 
 $$
   \xi_q(f) =  q^{-1}\xi(f) + (1 - q^{-1})[\xi, X_f]_q,

@@ -1,4 +1,4 @@
-**Proposition.** *Let $c$ be the central orientation-reversing isometry of Bring's surface, so the isometry group is $S_5\times C_2$ and $H^1 = [2,1,1,1]^+ \oplus [2,1,1,1]^-$ ([`prop:bring-reflection-parity`](../brings-surface/bring-reflection-parity.md)). On the copy $\varepsilon \in \{+1,-1\}$ let $(g, c^k)$ act on charge vectors by $(g,c^k)\cdot y = \varepsilon^k \operatorname{sgn}(g)\,(y\circ g^{-1})$. Let $Y = (-2,-2,-2,3,3)$. Then:*
+**Proposition.** *Let $c$ be the central orientation-reversing isometry of :refterm[Bring's surface]{#brings-surface}, so the isometry group is $S_5\times C_2$ and $H^1 = [2,1,1,1]^+ \oplus [2,1,1,1]^-$ ([`prop:bring-reflection-parity`](../brings-surface/bring-reflection-parity.md)). On the copy $\varepsilon \in \{+1,-1\}$ let $(g, c^k)$ act on charge vectors by $(g,c^k)\cdot y = \varepsilon^k \operatorname{sgn}(g)\,(y\circ g^{-1})$. Let $Y = (-2,-2,-2,3,3)$. Then:*
 
 1. *In the $+$ copy, $(01)$ and $(34)$ send $Y$ to $-Y$, with or without $c$.*
 2. *In the $-$ copy, $((01),c)$, $((34),c)$ and $((01)(34),1)$ fix $Y$.*

@@ -23,6 +23,9 @@
     "gerbe",
     "transition-function"
   ],
+  "defines": [
+    "yekutieli-triple"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple",
   "text": "yekutieli-triple.md",
   "leanSource": "yekutieli-triple.lean",

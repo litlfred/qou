@@ -25,6 +25,9 @@
     "speed-of-light",
     "operational-entropy"
   ],
+  "defines": [
+    "information-bandwidth"
+  ],
   "leanRef": "qou:QOU.Information.informationBandwidth",
   "text": "information-bandwidth.md",
   "leanSource": "information-bandwidth.lean",

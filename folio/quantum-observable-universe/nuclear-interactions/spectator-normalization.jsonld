@@ -23,6 +23,9 @@
     "fermionic",
     "factorization"
   ],
+  "defines": [
+    "spectator-normalization"
+  ],
   "leanRef": "qou:QOU.Confinement.SpectatorNormalization",
   "text": "spectator-normalization.md",
   "leanSource": "spectator-normalization.lean",

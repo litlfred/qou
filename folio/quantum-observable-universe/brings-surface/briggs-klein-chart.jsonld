@@ -21,6 +21,9 @@
     "brings-surface",
     "coordinate-chart"
   ],
+  "defines": [
+    "briggs-klein-chart"
+  ],
   "leanRef": "qou:QOU.BriggsKleinChart",
   "text": "briggs-klein-chart.md",
   "leanSource": "briggs-klein-chart.lean",

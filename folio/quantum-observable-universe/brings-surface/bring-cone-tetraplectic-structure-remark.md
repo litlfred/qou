@@ -1,4 +1,4 @@
-Bring's surface $\mathcal{B}$ is the genus-$4$ curve cut out by the vanishing of the first three power sums, with maximal automorphism group $S_5$; its affine cone $M = C(\mathcal{B})$ inherits these discrete symmetries ([tetraplectic structure on the Bring cone](#def:bring-cone-tetraplectic-structure)).
+:refterm[Bring's surface]{#brings-surface} $\mathcal{B}$ is the genus-$4$ curve cut out by the vanishing of the first three power sums, with maximal automorphism group $S_5$; its affine cone $M = C(\mathcal{B})$ inherits these discrete symmetries ([tetraplectic structure on the Bring cone](#def:bring-cone-tetraplectic-structure)).
 
 Here $m = 1$: every $4$-form on a $4$-manifold is closed, so $d\Omega = 0$ is automatic and the tetraplectic requirement reduces to a nowhere-vanishing volume form. Averaging an arbitrary initial volume form $\omega_0$ over the $S_5 \times \mathbb{Z}_2$ action produces an $S_5$-invariant tetraplectic volume form $\Omega$.
 

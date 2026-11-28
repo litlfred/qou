@@ -13,7 +13,7 @@ For $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}(2))$, the simple objects are the irre
 
 Concretely:
 - $V_0 = \mathbb{C}$ is the trivial representation.
-- $V_{1/2} = \mathbb{C}^2$ is the defining representation, functioning as the fundamental object $V$.
+- $V_{1/2} = \mathbb{C}^2$ is the defining representation, functioning as the :refterm[fundamental object]{#fundamental-object} $V$.
 - $V_1 = \mathfrak{su}(2)_{\mathbb{C}} \cong \mathbb{C}^3$ is the adjoint representation, acting as $\mathrm{Ad}(A)$.
 - $V_{3/2} = \mathrm{Sym}^3(\mathbb{C}^2) \cong \mathbb{C}^4$ corresponds to homogeneous cubics in two variables.
 

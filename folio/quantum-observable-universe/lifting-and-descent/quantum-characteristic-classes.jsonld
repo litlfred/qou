@@ -30,6 +30,9 @@
     "cohomology",
     "brane-tower"
   ],
+  "defines": [
+    "quantum-characteristic-classes"
+  ],
   "leanRef": "qou:QOU.QuantumCharacteristicClass",
   "text": "quantum-characteristic-classes.md",
   "leanSource": "quantum-characteristic-classes.lean",

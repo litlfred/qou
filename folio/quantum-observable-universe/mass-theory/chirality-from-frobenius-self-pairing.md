@@ -1,4 +1,4 @@
-*The Frobenius self-pairing chirality factor $a_K(\beta)$ satisfies:*
+*The Frobenius self-pairing :refterm[chirality factor]{#frobenius-self-pairing-chirality} $a_K(\beta)$ satisfies:*
 
 1. *For a chiral knot $K$ with writhe $w(K) \neq 0$:*
 

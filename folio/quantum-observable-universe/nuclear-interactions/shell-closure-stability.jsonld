@@ -24,7 +24,7 @@
     "frobenius-stability",
     "multi-operator-binding"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ShellClosureStability",
+  "leanRef": "qou:QOU.BraidKnot.shell_closure_terminality",
   "text": "shell-closure-stability.md",
   "provenance": "authored"
 }

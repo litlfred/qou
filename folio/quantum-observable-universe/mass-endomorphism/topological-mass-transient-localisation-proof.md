@@ -5,7 +5,7 @@ $\mathcal{A}_{n+1}^{\mathrm{trans}} = \ker\hat{\tau}_n$
 defining boundary ([brane boundary](#def:brane-boundary)), the support of
 a transient section is contained in a neighbourhood of the boundary
 $\partial \mathcal{S}_n$, which has codimension $\geq 2$ in $\mathcal{S}_n$ (item (1)) and
-whose fibre at each blow-up centre $p_i$ is the exceptional divisor
+whose fibre at each blow-up centre $p_i$ is the :refterm[exceptional divisor]{#exceptional-divisor}
 $E_i \cong \mathbb{P}^1(\mathbb{C})$ (item (2)).
 
 On the surface $\Sigma$, the transient integrand is therefore supported

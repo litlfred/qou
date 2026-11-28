@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-fourier",
+  defines: ["categorical-fourier"],
   title: "Categorical Fourier transform",
   tags: ["hopf-algebra", "grouplike", "monoidal-functor", "fourier", "peter-weyl", "tannakian"],
   lean: { ref: "qou:QOU.CategoricalFourier",

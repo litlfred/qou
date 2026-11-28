@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-instanton",
+  defines: ["categorical-instanton"],
   title: "Categorical instanton",
   tags: ["instanton", "self-dual"],
   lean: { ref: "qou:QOU.CategoricalInstanton",

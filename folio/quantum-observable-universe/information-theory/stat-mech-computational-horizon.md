@@ -17,15 +17,15 @@ The full dictionary:
 
 See [Table](#tbl:stat-mech-computational-horizon-table-data).
 
-The equation of state is computationally extractable in polynomial time. The $\ln Z_q$ calculation factors through Stirling's approximation, reducing the $N!$-fold sum to $O(N \log N)$ operations. This reduction precisely matches the condition for membership in $\mathcal{R}^{\circ}$, the polynomial observable subcategory.
+The equation of state is computationally extractable in polynomial time. The $\ln Z_q$ calculation factors through Stirling's approximation, reducing the $N!$-fold sum to $O(N \log N)$ operations. This reduction precisely matches the condition for membership in $\mathcal{R}^{\circ}$, the :refterm[polynomial observable subcategory]{#polynomial-observable-subcategory}.
 
 **The $q$-correction is degree-$1$ leakage.**
-The correction term $\hbar_q^2 \langle \mathfrak{S}_q \rangle / [2]_q$ represents the first piece of boundary information crossing from the microstate into the macroscopic equation. It originates from the $S^3$ boundary action. The Frobenius pairing at $\partial U$ generates a non-trivial $d_q^2$ correction entirely missed by a purely degree-$0$ classical computation.
+The correction term $\hbar_q^2 \langle \mathfrak{S}_q \rangle / [2]_q$ represents the first piece of boundary information crossing from the microstate into the macroscopic equation. It originates from the $S^3$ boundary action. The :refterm[Frobenius pairing]{#frobenius-pairing} at $\partial U$ generates a non-trivial $d_q^2$ correction entirely missed by a purely degree-$0$ classical computation.
 
-In jet-tower language, the classical limit $PV = NkT$ is strictly degree-$0$. The quantum correction forms the degree-$1$ term. It is structurally analogous to Hawking radiation leaking through the jet horizon.
+In jet-tower language, the :refterm[classical limit]{#classical-limit-functor} $PV = NkT$ is strictly degree-$0$. The quantum correction forms the degree-$1$ term. It is structurally analogous to Hawking radiation leaking through the :refterm[jet horizon]{#jet-horizon}.
 
 **Phase transitions are horizon crossings.**
-At the critical temperature $T_q^{(c)}$, the dominant Hecke representation abruptly jumps, and the free energy develops a sharp non-analyticity. This constitutes a computational horizon in the $(T_q, P_q)$ plane. The degree-$0$ section (the bulk phase of the system) becomes discontinuous. Simultaneously, degree $\geq 1$ data—such as correlations and critical exponents—varies continuously across the boundary.
+At the critical temperature $T_q^{(c)}$, the dominant Hecke representation abruptly jumps, and the free energy develops a sharp non-analyticity. This constitutes a :refterm[computational horizon]{#computational-horizon} in the $(T_q, P_q)$ plane. The degree-$0$ section (the bulk phase of the system) becomes discontinuous. Simultaneously, degree $\geq 1$ data—such as correlations and critical exponents—varies continuously across the boundary.
 
 The three macroscopic phases (gas, liquid, solid) correspond to three connected components of the polynomial observable subcategory in configuration space. These are distinct aeons of the partition function, separated by rigid phase boundaries where the dominant degree-$0$ algebra predictability vanishes and replaces itself.
 

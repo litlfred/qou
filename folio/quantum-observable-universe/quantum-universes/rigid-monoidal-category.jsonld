@@ -25,6 +25,9 @@
     "category-theory",
     "monoidal"
   ],
+  "defines": [
+    "rigid-monoidal-category"
+  ],
   "leanRef": "qou:QOU.RigidMonoidalCategory",
   "text": "rigid-monoidal-category.md",
   "leanSource": "rigid-monoidal-category.lean",

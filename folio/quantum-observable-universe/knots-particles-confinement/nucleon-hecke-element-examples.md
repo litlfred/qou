@@ -1,6 +1,6 @@
 The [nucleon Hecke element](#def:nucleon-hecke-element) for the two nucleons.
 
-**Proton.** For $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]$:
+**:refterm[Proton]{#categorical-proton}.** For $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]$:
 
 $$
   \mathfrak{p}
@@ -16,7 +16,7 @@ $$
 
 where $h_{\mathrm{A}} = q - q^{-1}$.
 
-**Neutron.** For $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]$:
+**:refterm[Neutron]{#categorical-neutron}.** For $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]$:
 
 $$
   \mathfrak{n}

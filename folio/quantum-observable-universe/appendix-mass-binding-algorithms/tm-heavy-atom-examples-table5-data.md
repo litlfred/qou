@@ -4,8 +4,8 @@ ${}^{60}\mathrm{Co} \to {}^{60}\mathrm{Ni}$ $\beta^-$ decay) in
 input to the shell-correction step.  Here $\tau(n)$ is the torus-knot Markov trace
 at outer-shell occupancy $n$ (the transfer weight for that shell), and
 $\log_q \tau(n)$ is its base-$q$ logarithm.  The two upper rows are the
-parent ${}^{60}\mathrm{Co}$ outer shells (proton occupancy $n = 7$,
-neutron occupancy $n = 5$); the two lower rows are the daughter
+parent ${}^{60}\mathrm{Co}$ outer shells (:refterm[proton]{#categorical-proton} occupancy $n = 7$,
+:refterm[neutron]{#categorical-neutron} occupancy $n = 5$); the two lower rows are the daughter
 ${}^{60}\mathrm{Ni}$ outer shells (proton occupancy $n = 8$, a closed
 shell, and neutron occupancy $n = 4$).
 

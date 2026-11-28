@@ -8,7 +8,7 @@ matches CODATA exactly (preserved by inter-gen direct convention,
 since free nucleons have $\Phi = 0$).
 
 **Binding under-prediction.**
-*The same formula systematically under-predicts nuclear binding energies by $30\%$ to $76\%$ across light isotopes:*
+*The same formula systematically under-predicts nuclear binding energies by $30\%$ to $76\%$ across light :refterm[isotopes]{#isotope-knot}:*
 
 See [Table 2](#tbl:derived-mass-formula-light-isotopes-table2-data).
 

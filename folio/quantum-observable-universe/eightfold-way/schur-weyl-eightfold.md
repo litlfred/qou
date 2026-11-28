@@ -49,7 +49,7 @@ The single-fibre tower of the
 [braiding](#chap:path-integrals-braiding) and
 [Bring's-surface](#chap:brings-surface) chapters has
 $\dim V = 2$ (the standard single-fibre construction yields a quantum
-form of $\mathrm{SU}(2)$; the Descartes condition $\chi(\mathcal{A}) = -6$
+form of $\mathrm{SU}(2)$; the :refterm[Descartes condition]{#archimedean-condition} $\chi(\mathcal{A}) = -6$
 is compatible with but does not uniquely force $N = 2$ --- see the
 $\chi$-rank audit).  The
 decomposition at $N = 2$ is:
@@ -143,9 +143,7 @@ $(\mathbb{Q}^6, J_6)$ with the stabilizer $\mathfrak{su}(3) \subset
 \mathrm{Der}(\mathbb{O})$ acting, every $J_6$-compatible invariant bilinear
 form vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and
 $\mathbf{3} \not\cong \bar{\mathbf{3}}$
-(`colourTriple_invariant_complexBilinear_eq_zero` in
-`QOU/StandardModel/OctonionColourTripletComplexType.lean`; two stabilizer
-elements already force it).  The underlying real $\mathbf{6}$ does carry the
+(two stabilizer elements already force it).  The underlying real $\mathbf{6}$ does carry the
 invariant norm form, and it fails exactly the $J_6$-compatibility, so the
 statement is about the complex triple.  Whether the route yields *flavour*
 $\mathrm{SU}(3)_{\mathrm{f}}$ (not just colour $\mathrm{SU}(3)_{\mathrm{c}}$)

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:classical-limit-obstruction",
+  defines: ["classical-limit-obstruction"],
   title:
     "The classical limit obstruction of a quantum universe",
   lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction",

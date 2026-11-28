@@ -1,10 +1,10 @@
-The [aether parameter](#def:aether-parameter) $q$ physicalizes wave propagation deformation. The slit material defines the brane boundary.
+The [aether parameter](#def:aether-parameter) $q$ physicalizes wave propagation deformation. The slit material defines the :refterm[brane boundary]{#brane-boundary}.
 
 Wave propagation obeys the categorical Dirac equation ([categorical Dirac operator](#def:categorical-dirac-operator)):
 
 $$\mathcal{D}_\nabla\psi =  0,$$
 
-where $\mathcal{D}_\nabla = q^{-1}\nabla + (1-q^{-1})\iota_\xi\nabla$ ([variational equations](#prop:variational-equations)). The test particle $\psi$ is a photon with color content ([color content](#rem:knot-basis-color-content)). It propagates on an instanton background ([categorical instanton](#def:categorical-instanton)).
+where $\mathcal{D}_\nabla = q^{-1}\nabla + (1-q^{-1})\iota_\xi\nabla$ ([variational equations](#prop:variational-equations)). The test particle $\psi$ is a :refterm[photon]{#photon} with color content ([color content](#rem:knot-basis-color-content)). It propagates on an instanton background ([categorical instanton](#def:categorical-instanton)).
 
 The $q$-deformed differential is:
 

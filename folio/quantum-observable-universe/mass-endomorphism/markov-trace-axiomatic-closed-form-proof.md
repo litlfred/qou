@@ -6,7 +6,7 @@ $$
 
 Thus $a_{k+1} = h a_k + b_k$ and $b_{k+1} = a_k$, with initial conditions $a_0 = 0$ and $b_0 = 1$. See [Table 1](#tbl:markov-trace-axiomatic-closed-form-table1-data) for the direct enumeration.
 
-**Step 2: Expansion of the proton word.** Using the recurrence, one expands:
+**Step 2: Expansion of the :refterm[proton]{#categorical-proton} word.** Using the recurrence, one expands:
 
 $$
   \sigma_1^7 \sigma_2^4 \;=\; (a_7 \sigma_1 + b_7)(a_4 \sigma_2 + b_4)

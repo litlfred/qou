@@ -17,7 +17,7 @@ $T(pn_{\mathrm{alt}}) = 0$, the decomposition
 $I = \tfrac12 \otimes I = \tfrac12 \;=\; (I{=}1) \oplus (I{=}0)$ of dimensions
 $3 + 1 = 2 \times 2$. The *colour system* of a pair is the summand of
 $T_1 \otimes T_1$ its interface draws on, one of
-$\mathrm{altT_1} = T_1$ or $\mathrm{symAH} = A \oplus H$. The **selection map** is
+$\mathrm{altT_1} = T_1$ or $\mathrm{symAH} = A \oplus H$. The **:defterm[selection map]{#nucleon-pair-isospin-channel}** is
 
 $$
   \mathrm{select}(p) \;=\;

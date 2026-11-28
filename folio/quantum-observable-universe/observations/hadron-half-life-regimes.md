@@ -2,7 +2,7 @@ The half-life formula ([hadron half-life](#prop:hadron-half-life)) exhibits thre
 
 | Regime | $q$ range | $(q - q^{-1})^5$ | $(q + q^{-1})$ | Half-life behaviour |
 | --- | --- | --- | --- | --- |
-| Classical | $q \to 1$ | $\to 0$ | $\to 2$ | $t_{1/2} \to \infty$: no beta decay |
+| Classical | $q \to 1$ | $\to 0$ | $\to 2$ | $t_{1/2} \to \infty$: no :refterm[beta decay]{#beta-decay-skein} |
 | Descartes | $q = q_0$ | $\approx 3.6 \times 10^{-4}$ | $\approx 2.012$ | Observed nuclear lifetimes |
 | Deep quantum | $q \to \infty$ | $\to \infty$ | $\to \infty$ | $t_{1/2} \to 0$: instantaneous decay |
 

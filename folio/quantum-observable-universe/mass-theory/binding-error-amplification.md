@@ -7,7 +7,7 @@ $$
 $$
 
 *the difference between the free-constituent mass and the bound-state mass
-$M_{\mathrm{bound}}$ (for a nucleus, the nuclear mass, without electrons),
+$M_{\mathrm{bound}}$ (for a :refterm[nucleus]{#stable-nucleus}, the nuclear mass, without electrons),
 with $0 < B \ll M_{\mathrm{bound}}$. If the predicted bound-state mass carries
 relative error $\delta$,*
 
@@ -27,4 +27,4 @@ $$
 *The error is amplified by the dimensionless factor
 $\mathcal{A} = M_{\mathrm{bound}}/B$.*
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

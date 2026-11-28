@@ -23,6 +23,9 @@
     "localized",
     "categorical"
   ],
+  "defines": [
+    "localized-hadron"
+  ],
   "leanRef": "qou:QOU.LocalizedHadron",
   "text": "localized-hadron.md",
   "leanSource": "localized-hadron.lean",

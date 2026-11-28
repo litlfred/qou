@@ -9,7 +9,7 @@ constant.
 
 The scale $\alpha = m_e \times 8G$ connects:
 
-- **Lepton sector** ($m_e$): the electron mass sets the overall
+- **Lepton sector** ($m_e$): the :refterm[electron]{#electron-knot} mass sets the overall
   energy scale.  This is the single measurement input.
 - **Baryon topology** ($8G$): the Borromean link invariant
   $\mathrm{Vol}(\mathcal{B}_3)$ encodes the three-quark

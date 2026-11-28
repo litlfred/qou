@@ -1,4 +1,4 @@
-The leading-order half-life formula ([hadron half-life](#prop:hadron-half-life)) evaluates the Skein polynomial on the nucleus alone. It treats the emitted electron as a free particle. However, the electron $e^-$ ([electron](#def:electron-knot)) traverses the Coulomb field of $Z$ protons as it exits the nucleus. Each electron-proton crossing carries a Skein weight. Evaluate the Skein polynomial on the full outgoing link $e^- \cup \mathcal{N}(Z, N)$. This generates the Coulomb enhancement.
+The leading-order half-life formula ([hadron half-life](#prop:hadron-half-life)) evaluates the Skein polynomial on the :refterm[nucleus]{#stable-nucleus} alone. It treats the emitted electron as a free particle. However, the electron $e^-$ ([electron](#def:electron-knot)) traverses the Coulomb field of $Z$ protons as it exits the nucleus. Each electron-proton crossing carries a Skein weight. Evaluate the Skein polynomial on the full outgoing link $e^- \cup \mathcal{N}(Z, N)$. This generates the Coulomb enhancement.
 
 Evaluate precisely the same Skein polynomial on the complete outgoing link rather than truncating at the weak vertex.
 
@@ -23,4 +23,4 @@ Within a single transition class of fixed $\log ft$, the QOU correctly predicts:
 2. **The $A$-dependence**: This gives $t_{1/2} \propto A^{5/3}$ at fixed $|\delta p|$ and fixed transition class.
 3. **The $q$-sensitivity**: The prediction is $\partial \ln \Gamma / \partial \ln q \approx 48$, without free parameters.
 4. **The Coulomb enhancement structure**: The term $F_q(Z, E)$ emerges directly from the Skein crossing weights. This unifies the electromagnetic and weak interactions through the single deformation parameter $q$.
-5. **The self-deformation**: A differential $\Delta q_{\mathrm{eff}}$ correction induced by the hadron linking structure is observed.
+5. **The self-deformation**: A differential $\Delta q_{\mathrm{eff}}$ correction induced by the :refterm[hadron]{#hadron} linking structure is observed.

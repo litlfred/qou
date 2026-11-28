@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:two-q-adic-valuation",
+  defines: ["two-q-adic-valuation"],
   lean: {
     ref: "qou:QOU.Core.AlgebraicSubstrate.TwoQAdicValuation",
     validation: "not_checked",

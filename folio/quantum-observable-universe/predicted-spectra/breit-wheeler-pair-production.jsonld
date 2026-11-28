@@ -27,6 +27,9 @@
     "colored-photon",
     "normal-form"
   ],
+  "defines": [
+    "breit-wheeler-pair-production"
+  ],
   "leanRef": "qou:QOU.MassTheory.BreitWheelerPairProduction",
   "text": "breit-wheeler-pair-production.md",
   "leanSource": "breit-wheeler-pair-production.lean",

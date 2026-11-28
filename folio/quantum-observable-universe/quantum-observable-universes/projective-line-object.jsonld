@@ -23,6 +23,9 @@
   "tags": [
     "projective-line"
   ],
+  "defines": [
+    "projective-line-object"
+  ],
   "leanRef": "qou:QOU.ProjectiveLineObject",
   "text": "projective-line-object.md",
   "leanSource": "projective-line-object.lean",
