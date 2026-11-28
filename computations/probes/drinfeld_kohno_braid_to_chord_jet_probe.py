@@ -543,7 +543,8 @@ def main() -> int:
     wb.add_data("holonomy_electron_deg1_residual_h1e_minus_30_85dps", mp.nstr(hol_deg1_res, OUT_DPS))
     wb.add_data("pure_braid_4t_cubic_residual_h1e_minus_30_85dps", mp.nstr(pb_4t_cubic_res, OUT_DPS))
 
-    out_path = wb.save()
+    out_path = wb.save({"q0Anchor": "independent",
+                        "q0AnchorReason": "exact braid-to-chord jet algebra; no substrate q0 is read"})
     doc = wb.build()
     print(
         f"Wrote {out_path} | allPassed={doc.get('allPassed')} | "
