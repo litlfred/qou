@@ -23,8 +23,13 @@ and so does the Plancherel block sum. **`Δtr` does not.** Measured along
     A = 4  →  7/128        A = 5  →  15/512
 
 so `Δtr = c₀(A) + c₁·ℏ_q + O(ℏ_q²)`, and at `q₀` the classical part is
-**22.46 %** of it for the deuteron, 4.88 % for `⁴He`. That fraction of any
-binding read off this observable is present with the braiding switched off.
+**85.01 %** of it for the deuteron and **9.61 %** for `⁴He` on the canonical
+Borromean word (`intra_order="borromean"`, owner ruling `qou-92u9`; **22.46 %**
+and **4.88 %** on the historical pre-2026-09-05 `grouped` word). That fraction
+of any binding read off this observable is present with the braiding switched off.
+For the general interface-parity formula `c₀(A, O) = 2^{-A}(1 - 2^{-O})` with `O`
+odd-multiplicity inter-nucleon interfaces (vanishing at `O = 0`), see
+`QOU.MassTheory.ClassicalTraceFloorParity`.
 
 This file records the **arithmetic core of the derivation** of `c₀(A)` — the
 part that is genuinely proved rather than computed.
