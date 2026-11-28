@@ -1,0 +1,146 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-28T14:28:52.036967+00:00",
+  "commitSha": "60a59ed3edba35c2cb1dedf6a699b89354f11b09",
+  "assertions": [
+    {
+      "name": "three_independent_105dps_catalan_methods_agree",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-98",
+      "source": "Euler rational acceleration (N=360) vs Ramanujan-Bradley (N=180) vs mpmath.catalan"
+    },
+    {
+      "name": "wedderburn_catalan_G_50_digit_literal_exact_rounded_match",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU/Confinement/WedderburnMassFormula.lean:80 vs 105-dps exact Catalan constant"
+    },
+    {
+      "name": "wedderburn_catalan_G_50dps_half_ulp_bound",
+      "computed": "2.13426649811962176e-51",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "5e-51",
+      "source": "qou-zsw6: |G_exact - QOU.Interactions.catalan_G| = 2.13426649811962176e-51 < 5e-51"
+    },
+    {
+      "name": "vol_B3_and_alpha_bind_50dps_truncation_residuals",
+      "computed": "1.70741319849569741e-50",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "5e-50",
+      "source": "qou-zsw6: induced 50-dps truncation error on vol_B3 = 8 G and alpha_bind = m_e * 8 G"
+    },
+    {
+      "name": "certified_lean_leibniz_12_13_enclosure_ordering",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU/Confinement/WedderburnCatalanBridge.lean S_12 < G_50 < G_exact < S_13"
+    },
+    {
+      "name": "integral_ov_seminormal_jm_eigenvalues_and_gram_det_pos_n3_n4",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": "0",
+      "source": "BraidKnotOctonion/IntegralSeminormalJucysMurphy.lean (bean 8ed2 over Z)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "catalan_g_wedderburn_crosscheck_probe",
+  "scriptFile": "catalan_g_wedderburn_crosscheck_probe.py",
+  "scriptHash": "54d3cbeedbb5",
+  "scriptCommitSha": "60a59ed3edba35c2cb1dedf6a699b89354f11b09",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "a9f23cb94545f585"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/catalan_g_wedderburn_crosscheck_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/catalan_g_wedderburn_crosscheck_probe.py"
+  },
+  "description": "105-dps 3-method witnessed cross-check of QOU.Interactions.catalan_G (50-digit literal in QOU/Confinement/WedderburnMassFormula.lean:80, bean qou-zsw6, OEIS A006752) without external .txt files, plus exact Z-valued integral Okounkov-Vershik seminormal vector verification across all partitions of n = 3, 4 (bean 8ed2, BraidKnotOctonion/IntegralSeminormalJucysMurphy.lean).",
+  "parameters": {
+    "work_dps": 105,
+    "out_dps": 60,
+    "q0_proton": "1.10997858275138080759166909561076887987449912187357873607281"
+  },
+  "data": {
+    "catalan_verification": {
+      "catalan_G_euler_rational_100dps": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694793565129261151062",
+      "catalan_G_ramanujan_bradley_100dps": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694793565129261151062",
+      "catalan_G_mpmath_100dps": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694793565129261151062",
+      "catalan_G_lean_50dps_literal": "0.91596559417721901505460351493238411077414937428167",
+      "expected_rounded_50dps_literal": "0.91596559417721901505460351493238411077414937428167",
+      "signed_residual_G_exact_minus_G50": "2.13426649811962176301977625477e-51",
+      "vol_B3_8G_80dps": "7.3277247534177521204368281194590728861931949942533770741319849569741041582100382",
+      "vol_B3_residual_8G": "1.70741319849569741041582100382e-50",
+      "alpha_bind_MeV_80dps": "3.7444596599416103247617416734754722152449524306820362648703466555806320223480952",
+      "alpha_bind_residual_MeV": "8.72486352825558063202234809525e-51",
+      "leibniz_S12": "0.9151019961827470864589841661572165756181",
+      "leibniz_S13": "0.9167019961827470864589841661572165756181"
+    },
+    "integral_ov_seminormal_n3_n4": {
+      "(3,)": {
+        "passed": true,
+        "gram_det_Z": "1"
+      },
+      "(2, 1)": {
+        "passed": true,
+        "gram_det_Z": "12"
+      },
+      "(1, 1, 1)": {
+        "passed": true,
+        "gram_det_Z": "6"
+      },
+      "(4,)": {
+        "passed": true,
+        "gram_det_Z": "1"
+      },
+      "(3, 1)": {
+        "passed": true,
+        "gram_det_Z": "576"
+      },
+      "(2, 2)": {
+        "passed": true,
+        "gram_det_Z": "48"
+      },
+      "(2, 1, 1)": {
+        "passed": true,
+        "gram_det_Z": "41472"
+      },
+      "(1, 1, 1, 1)": {
+        "passed": true,
+        "gram_det_Z": "24"
+      }
+    }
+  },
+  "caveats": [
+    "1. Discharges qou-zsw6 at mp.dps = 105 (>= 60 dps required) without any external .txt file: pure rational Euler-accelerated alternating series (N = 360, zero library constants) agrees with Ramanujan-Bradley hypergeometric series (N = 180) and mpmath.catalan to < 1e-98, certifying all 50 rounded decimal digits of QOU.Interactions.catalan_G in QOU/Confinement/WedderburnMassFormula.lean:80. 2. Discharges 8ed2 numerically alongside IntegralSeminormalJucysMurphy.lean: integral Murphy-Young transport w_int = (c_b - c_a) rho(s) v - v yields Z-linearly independent simultaneous JM eigenvectors in S^mu_Z across all shapes of n = 3, 4."
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281"
+}
