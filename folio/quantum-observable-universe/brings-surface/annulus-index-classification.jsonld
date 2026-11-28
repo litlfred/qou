@@ -17,11 +17,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
   ],
-  "cites": [
-    "references/rolfsen",
-    "references/murasugi1996",
-    "references/kawauchi1996"
-  ],
   "tags": [
     "generation",
     "two-component-link",
@@ -29,6 +24,7 @@
     "torus-link",
     "three-braid"
   ],
+  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.AnnulusHypotheses.classification",
   "text": "annulus-index-classification.md",
   "provenance": "authored"
 }

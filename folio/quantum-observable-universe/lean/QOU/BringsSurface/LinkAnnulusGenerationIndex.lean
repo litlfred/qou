@@ -35,7 +35,11 @@ one of them the closure of a single strand (`ladder_two_components` in the
 companion file checks the ladder).  So `r = 2` and the index is three-valued
 for every lepton candidate of the 2026-11-28 ruling, not only the ladder.
 
-## Classification on 3-braid closures (narrative, cited inputs)
+## Classification on 3-braid closures (expected arguments for hypotheses H1–H3)
+
+Not proved here (owner ruling 2026-11-28: no citation in place of a proof).
+The items below sketch why H1–H3 are expected; the Lean carries them as the
+fields of `AnnulusHypotheses` and derives the classification from them.
 
 Let `L` be a non-split, prime two-component closure of a 3-braid.
 
@@ -101,9 +105,10 @@ non-hyperbolic ones are composite (Hopf # trefoil, Hopf # `5₁`,
 2. **It is not connected to the Prym count `3 = g − 1`.**  Here
    `3 = 2^{r−1} + 1` with `r = 2` forced by odd 3-braids; Bring's genus does
    not enter.  The two threes are different numbers that happen to agree.
-3. Items 1–3 of the classification are cited topology (Epstein, Stallings,
-   Thurston, Rolfsen), not formalised; the Lean below checks the finite
-   arithmetic on the Alexander and braid data.
+3. Items 1–3 of the classification are unproved inputs, carried as the named
+   hypotheses H1–H3 (`AnnulusHypotheses`) and H4 (`LadderSpanHypothesis`);
+   the Lean derives the classification and the ladder values from them and
+   checks the finite arithmetic on the Alexander and braid data.
 -/
 
 namespace QOU.BringsSurface.LinkAnnulusGenerationIndex
@@ -240,5 +245,98 @@ theorem hopfTrefoil_two_components : components hopfTrefoilWord = 2 := by decide
 
 /-- So the `PSL(2,5)` order does not separate `e` from `τ`. -/
 theorem psl25_collides_e_tau : pslOrder (img5 eWord) = pslOrder (img5 tauWord) := by decide
+
+/-! ## Named unproved hypotheses (owner ruling 2026-11-28: no citation in place of a proof)
+
+The classification and the ladder evaluation use three classical facts that
+are not yet formalised. Each is a field of a class below, so every theorem
+that uses one carries it as an explicit instance hypothesis.
+
+* `cable`  (H1): if an orientation of a two-component odd-3-braid closure
+  bounds an annulus, the closure is `T(2,2k)` (the annulus core is the
+  unknotted fixed-strand component).
+* `antiparallel` (H2): `T(2,2k)` bounds an annulus in the antiparallel
+  orientation (being formalised as `QOU.MathlibExt.PL.closure_cobound`, #10156).
+* `parallel` (H3): `T(2,2k)` bounds an annulus in the parallel orientation iff
+  `|k| = 1` (its Seifert genus is `|k| - 1`, by fibredness of homogeneous
+  braid closures).
+* `span` (H4, separate class): for the three ladder links the oriented
+  Seifert genera equal the Alexander-span genera.
+-/
+
+/-- Abstract two-component closures with their annulus data and the three
+named hypotheses H1–H3. Orientation `1` is parallel, `-1` antiparallel. -/
+class AnnulusHypotheses (Link : Type) where
+  /-- `bounds L ε`: the orientation `L_ε` bounds an embedded annulus. -/
+  bounds : Link → Int → Bool
+  /-- `twist L = some k` iff `L` is the torus link `T(2,2k)`, `k ≠ 0`. -/
+  twist : Link → Option Int
+  /-- H1 (cabling, unproved here). -/
+  cable : ∀ L ε, bounds L ε = true → (twist L).isSome = true
+  /-- H2 (antiparallel annulus, pending #10156). -/
+  antiparallel : ∀ L k, twist L = some k → bounds L (-1) = true
+  /-- H3 (parallel genus `|k| - 1`, unproved here). -/
+  parallel : ∀ L k, twist L = some k → (bounds L 1 = true ↔ k.natAbs = 1)
+
+namespace AnnulusHypotheses
+
+variable {Link : Type} [AnnulusHypotheses Link]
+
+/-- The orientation-annulus index of an abstract closure. -/
+def gen (L : Link) : Nat :=
+  (if bounds L 1 = true then 0 else 1) + (if bounds L (-1) = true then 0 else 1)
+
+theorem gen_hopf (L : Link) (k : Int) (h : twist L = some k) (hk : k.natAbs = 1) :
+    gen L = 0 := by
+  have h1 := (parallel L k h).2 hk
+  have h2 := antiparallel L k h
+  simp [gen, h1, h2]
+
+theorem gen_torus (L : Link) (k : Int) (h : twist L = some k) (hk : 2 ≤ k.natAbs) :
+    gen L = 1 := by
+  have h1 : bounds L 1 = false := by
+    cases hb : bounds L 1 with
+    | false => rfl
+    | true => have := (parallel L k h).1 hb; omega
+  have h2 := antiparallel L k h
+  simp [gen, h1, h2]
+
+theorem gen_other (L : Link) (h : twist L = none) : gen L = 2 := by
+  have h1 : bounds L 1 = false := by
+    cases hb : bounds L 1 with
+    | false => rfl
+    | true => have := cable L 1 hb; simp [h] at this
+  have h2 : bounds L (-1) = false := by
+    cases hb : bounds L (-1) with
+    | false => rfl
+    | true => have := cable L (-1) hb; simp [h] at this
+  simp [gen, h1, h2]
+
+/-- The classification, conditional on H1–H3. -/
+theorem classification (L : Link) :
+    (∀ k, twist L = some k → k.natAbs = 1 → gen L = 0) ∧
+    (∀ k, twist L = some k → 2 ≤ k.natAbs → gen L = 1) ∧
+    (twist L = none → gen L = 2) :=
+  ⟨fun k h hk => gen_hopf L k h hk, fun k h hk => gen_torus L k h hk, gen_other L⟩
+
+end AnnulusHypotheses
+
+/-- H4: the oriented Seifert genera of the three ladder links equal their
+Alexander-span genera (alternating links; unproved here). -/
+class LadderSpanHypothesis (Link : Type) where
+  seifertProfile : Link → Profile
+  e : Link
+  mu : Link
+  tau : Link
+  span_e : seifertProfile e = alexProfile deltaE
+  span_mu : seifertProfile mu = alexProfile deltaMu
+  span_tau : seifertProfile tau = alexProfile deltaTau
+
+/-- The ladder evaluation, conditional on H4. -/
+theorem ladder_genIndex_of_span {Link : Type} [h : LadderSpanHypothesis Link] :
+    genIndex (h.seifertProfile h.e) = 0 ∧ genIndex (h.seifertProfile h.mu) = 1 ∧
+      genIndex (h.seifertProfile h.tau) = 2 := by
+  rw [h.span_e, h.span_mu, h.span_tau]
+  exact ladder_genIndex
 
 end QOU.BringsSurface.LinkAnnulusGenerationIndex

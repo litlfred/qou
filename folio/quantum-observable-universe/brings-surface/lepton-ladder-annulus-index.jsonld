@@ -20,9 +20,7 @@
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
   ],
   "cites": [
-    "references/rolfsen",
-    "references/kawauchi1996",
-    "references/murasugi1996"
+    "references/rolfsen"
   ],
   "tags": [
     "generation",
@@ -32,7 +30,7 @@
     "three-braid",
     "alexander-polynomial"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.ladder_genIndex",
+  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.ladder_genIndex_of_span",
   "text": "lepton-ladder-annulus-index.md",
   "provenance": "authored"
 }

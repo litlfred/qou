@@ -18,10 +18,6 @@
     "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
     "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
   ],
-  "cites": [
-    "references/rolfsen",
-    "references/murasugi1996"
-  ],
   "text": "annulus-index-classification-proof.md",
   "provenance": "authored"
 }
