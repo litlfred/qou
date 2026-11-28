@@ -67,8 +67,8 @@ The deuteron candidate $T(2, 3)$ is motivated by the following rationale:
 This is the $A\ge3$ analogue of:
 - [`meson-color-tube-uniqueness`](#prop:meson-color-tube-uniqueness)
   for $m_K / m_\pi$ (smallest non-trivial pair $\{T(2, 3), T(2, 4)\}$);
-- the T(2, k) tower for lepton + electroweak masses
-  (W k=4, Z k=6, τ k=7, H k=8).
+- the $T(2, 2m)$ electroweak torus-link sequence
+  ($W$ at $2m = 4$, $Z$ at $2m = 6$, $H$ at $2m = 8$).
 
 ## Structure of the statement
 

@@ -2284,3 +2284,4 @@ import QOU.Confinement.demand_stability
 import BraidKnotOctonion.Vassiliev.BraidSingularSetup
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep
+import QOU.FluidDynamics.CrowInstabilityDispersion
