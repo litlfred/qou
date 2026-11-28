@@ -27,6 +27,7 @@
     "lean-bp:QOU": 933,
     "lean-bp:community": 15,
     "lean-callouts": 0,
+    "lean-kg:needs-block": 4132,
     "lean-lint:CompactQuantumMetrics": 18,
     "lean-lint:MathlibExt": 164,
     "lean-lint:ToricConicOpt": 9,
