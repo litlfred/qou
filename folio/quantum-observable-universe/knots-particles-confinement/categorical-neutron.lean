@@ -54,9 +54,9 @@ theorem q₀_gt_one : (1 : ℝ) < q₀ := by unfold q₀; norm_num
     Skein resolution asymmetry between dd and uu crossings. -/
 noncomputable def neutron_mass (q : ℝ) : ℝ :=
   let vol_borromean := 7.32772475341775
-  let hbar_q := 1 - q⁻¹
+  let hbarQ := 1 - q⁻¹
   let skein_asymmetry := (1 / 2) * (q - q⁻¹)  -- crossing energy asymmetry
-  vol_borromean / hbar_q ^ 2 + skein_asymmetry
+  vol_borromean / hbarQ ^ 2 + skein_asymmetry
 
 /-- **What `neutron_mass` evaluates to at `q₀`.** A pure arithmetic fact
     about the formula above: `Vol(𝓑₃)/ℏ_q² + (q − q⁻¹)/2 ≈ 746.50` at the `q₀`

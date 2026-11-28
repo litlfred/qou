@@ -13,7 +13,7 @@
   ],
   "label": "tbl:trivial-knot-photon-interpretation-table4-data",
   "kind": "table",
-  "title": "Table 4 from rem:trivial-knot-photon-interpretation",
+  "title": "Two-photon Hecke normal-form expansion: chiral-vertex products (terms 13–16)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-trivial-knot-photon-interpretation"
   ],
