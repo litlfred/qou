@@ -15064,6 +15064,23 @@
     }
   },
   {
+    "id": "arxiv-math-0312084v1",
+    "type": "article-journal",
+    "title": "Noncommutative Hypergeometry",
+    "author": [
+      {
+        "family": "Volkov",
+        "given": "A. Yu."
+      }
+    ],
+    "issued": {
+      "raw": "D:20181031"
+    },
+    "URL": "https://arxiv.org/abs/math/0312084",
+    "abstract": "A certain special function of the generalized hypergeometric vari- ety is shown to fulﬁll a host of useful noncommutative identities.",
+    "note": "arXiv:math/0312084"
+  },
+  {
     "id": "arxiv-1904.13129v1",
     "type": "article-journal",
     "title": "On the regularity of critical points for O’Hara’s knot energies: From smoothness to analyticity",

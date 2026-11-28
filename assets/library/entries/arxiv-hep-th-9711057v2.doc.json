@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "ref cnfm",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "ref cnfm",
           "heading": false
         },
         {

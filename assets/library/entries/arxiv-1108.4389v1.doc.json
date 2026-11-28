@@ -1753,12 +1753,12 @@
       "heading": false
     },
     {
-      "term": "mathcal mirror",
-      "heading": true
-    },
-    {
       "term": "lagrangian mathcal",
       "heading": false
+    },
+    {
+      "term": "mathcal mirror",
+      "heading": true
     }
   ],
   "pageLabels": [

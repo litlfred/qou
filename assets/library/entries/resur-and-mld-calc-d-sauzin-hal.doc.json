@@ -624,10 +624,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "iπz",
-          "heading": false
-        },
-        {
           "term": "borel transform",
           "heading": false
         },
@@ -637,6 +633,10 @@
         },
         {
           "term": "countable union",
+          "heading": false
+        },
+        {
+          "term": "iπz",
           "heading": false
         },
         {

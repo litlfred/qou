@@ -950,12 +950,12 @@
           "heading": false
         },
         {
-          "term": "noncommutative",
-          "heading": true
-        },
-        {
           "term": "ﬂip map",
           "heading": false
+        },
+        {
+          "term": "noncommutative",
+          "heading": true
         },
         {
           "term": "leibniz compatible",

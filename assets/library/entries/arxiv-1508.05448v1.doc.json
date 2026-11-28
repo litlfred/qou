@@ -1163,12 +1163,12 @@
           "heading": true
         },
         {
-          "term": "spin glasses",
-          "heading": false
-        },
-        {
           "term": "matrix moments",
           "heading": true
+        },
+        {
+          "term": "spin glasses",
+          "heading": false
         },
         {
           "term": "overlap functions",

@@ -4153,9 +4153,14 @@ ID  - deturck-gluck-electrodynamics2008
 AU  - DeTurck, Dennis
 AU  - Gluck, Herman
 TI  - Electrodynamics and the Gauss linking integral on the 3-sphere and in hyperbolic 3-space
+T2  - Journal of Mathematical Physics
 PY  - 2008
 DA  - 2008
-UR  - https://arxiv.org/abs/math/0510388
+VL  - 49
+IS  - 2
+SP  - 023504
+DO  - 10.1063/1.2827467
+UR  - https://doi.org/10.1063/1.2827467
 ER  - 
 
 TY  - JOUR
@@ -13500,6 +13505,21 @@ EP  - 107
 DO  - 10.1017/S0143385700009603
 ER  - 
 
+TY  - JOUR
+ID  - ruijsenaars1997
+AU  - Ruijsenaars, S. N. M.
+TI  - First order analytic difference equations and integrable quantum systems
+T2  - Journal of Mathematical Physics
+PY  - 1997
+DA  - 1997
+VL  - 38
+IS  - 2
+SP  - 1069
+EP  - 1146
+DO  - 10.1063/1.531809
+UR  - https://doi.org/10.1063/1.531809
+ER  - 
+
 TY  - BOOK
 ID  - rutherford1948
 AU  - Rutherford, Daniel Edwin
@@ -15194,6 +15214,21 @@ DA  - 2002
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511615344
 UR  - https://doi.org/10.1017/CBO9780511615344
+ER  - 
+
+TY  - JOUR
+ID  - volkov2005
+AU  - Volkov, Alexandre Yu.
+TI  - Noncommutative Hypergeometry
+T2  - Communications in Mathematical Physics
+PY  - 2005
+DA  - 2005
+VL  - 258
+IS  - 2
+SP  - 257
+EP  - 273
+DO  - 10.1007/s00220-005-1342-5
+UR  - https://doi.org/10.1007/s00220-005-1342-5
 ER  - 
 
 TY  - JOUR

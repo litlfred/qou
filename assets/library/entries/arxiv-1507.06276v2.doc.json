@@ -2300,12 +2300,12 @@
       "heading": true
     },
     {
-      "term": "quantum symmetric",
-      "heading": true
-    },
-    {
       "term": "right coideal",
       "heading": false
+    },
+    {
+      "term": "quantum symmetric",
+      "heading": true
     },
     {
       "term": "category oint",

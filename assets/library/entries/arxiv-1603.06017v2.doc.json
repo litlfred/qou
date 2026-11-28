@@ -1582,11 +1582,11 @@
           "heading": false
         },
         {
-          "term": "style cmd",
+          "term": "begin lstlisting",
           "heading": false
         },
         {
-          "term": "begin lstlisting",
+          "term": "style cmd",
           "heading": false
         },
         {

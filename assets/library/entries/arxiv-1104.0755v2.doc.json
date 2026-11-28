@@ -191,7 +191,7 @@
           "heading": false
         },
         {
-          "term": "theta left",
+          "term": "operatorname",
           "heading": false
         }
       ],
@@ -502,7 +502,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerential equations",
+          "term": "q-painlev",
           "heading": false
         }
       ],

@@ -201,6 +201,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "commutator group-likeness",
+          "heading": false
+        },
+        {
           "term": "commutator group-like",
           "heading": false
         },
@@ -226,10 +230,6 @@
         },
         {
           "term": "cycle relation",
-          "heading": false
-        },
-        {
-          "term": "grw",
           "heading": false
         }
       ],
@@ -375,6 +375,10 @@
       "heading": false
     },
     {
+      "term": "commutator group-likeness",
+      "heading": false
+    },
+    {
       "term": "group-like series",
       "heading": false
     },
@@ -384,10 +388,6 @@
     },
     {
       "term": "algebra grt",
-      "heading": false
-    },
-    {
-      "term": "commutator lie-like",
       "heading": false
     }
   ],

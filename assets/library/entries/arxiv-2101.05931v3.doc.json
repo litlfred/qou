@@ -1188,12 +1188,12 @@
           "heading": false
         },
         {
-          "term": "utzenberger involutions",
-          "heading": false
-        },
-        {
           "term": "group action",
           "heading": true
+        },
+        {
+          "term": "utzenberger involutions",
+          "heading": false
         },
         {
           "term": "braid group",
@@ -1384,15 +1384,15 @@
           "heading": false
         },
         {
-          "term": "utzenberger involution",
-          "heading": false
-        },
-        {
           "term": "syt",
           "heading": false
         },
         {
           "term": "promotion operator",
+          "heading": false
+        },
+        {
+          "term": "utzenberger involution",
           "heading": false
         },
         {

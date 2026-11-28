@@ -1729,12 +1729,12 @@
           "heading": true
         },
         {
-          "term": "elliptic periodic",
-          "heading": false
-        },
-        {
           "term": "singular continuous",
           "heading": true
+        },
+        {
+          "term": "elliptic periodic",
+          "heading": false
         },
         {
           "term": "periodic operators",

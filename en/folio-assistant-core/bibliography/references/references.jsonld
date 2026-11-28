@@ -5329,7 +5329,7 @@
       "@id": "https://litlfred.github.io/qou/v0/references/deturck-gluck-electrodynamics2008",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Electrodynamics and the Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
       "dcterms:creator": [
@@ -5337,7 +5337,12 @@
         "Gluck, Herman"
       ],
       "dcterms:issued": "2008",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0510388"
+      "dcterms:isPartOf": "Journal of Mathematical Physics",
+      "bibo:volume": "49",
+      "bibo:issue": "2",
+      "bibo:pages": "023504",
+      "bibo:doi": "10.1063/1.2827467",
+      "dcterms:identifier": "https://doi.org/10.1063/1.2827467"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/deturck-gluck2008",
@@ -17388,6 +17393,24 @@
       "bibo:doi": "10.1017/S0143385700009603"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/ruijsenaars1997",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "First order analytic difference equations and integrable quantum systems",
+      "dcterms:creator": [
+        "Ruijsenaars, S. N. M."
+      ],
+      "dcterms:issued": "1997",
+      "dcterms:isPartOf": "Journal of Mathematical Physics",
+      "bibo:volume": "38",
+      "bibo:issue": "2",
+      "bibo:pages": "1069-1146",
+      "bibo:doi": "10.1063/1.531809",
+      "dcterms:identifier": "https://doi.org/10.1063/1.531809"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/rutherford1948",
       "@type": [
         "fabio:Work",
@@ -19572,6 +19595,24 @@
       "dcterms:publisher": "Cambridge University Press",
       "bibo:doi": "10.1017/CBO9780511615344",
       "dcterms:identifier": "https://doi.org/10.1017/CBO9780511615344"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/volkov2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Noncommutative Hypergeometry",
+      "dcterms:creator": [
+        "Volkov, Alexandre Yu."
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "258",
+      "bibo:issue": "2",
+      "bibo:pages": "257-273",
+      "bibo:doi": "10.1007/s00220-005-1342-5",
+      "dcterms:identifier": "https://doi.org/10.1007/s00220-005-1342-5"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vonkoch1901",

@@ -3998,11 +3998,11 @@
           "heading": false
         },
         {
-          "term": "containing tanx",
+          "term": "strong hyperbolicity",
           "heading": false
         },
         {
-          "term": "strong hyperbolicity",
+          "term": "containing tanx",
           "heading": false
         },
         {
@@ -5462,12 +5462,12 @@
           "heading": false
         },
         {
-          "term": "morse function",
-          "heading": false
-        },
-        {
           "term": "homology",
           "heading": true
+        },
+        {
+          "term": "morse function",
+          "heading": false
         },
         {
           "term": "attachment map",

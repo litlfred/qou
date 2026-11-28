@@ -1043,12 +1043,12 @@
           "heading": true
         },
         {
-          "term": "faddeev",
-          "heading": true
-        },
-        {
           "term": "laplace resummation",
           "heading": false
+        },
+        {
+          "term": "faddeev",
+          "heading": true
         },
         {
           "term": "arg",

@@ -309,12 +309,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cite kashaev",
-          "heading": false
-        },
-        {
           "term": "quantization",
           "heading": true
+        },
+        {
+          "term": "cite kashaev",
+          "heading": false
         },
         {
           "term": "kinematical kernel",

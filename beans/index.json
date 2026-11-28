@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1701,
+      "count": 1719,
       "unit": "open beans"
     }
   },
@@ -6288,14 +6288,14 @@
     {
       "id": "mlgp",
       "title": "Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity",
-      "status": "completed",
+      "status": "todo",
       "type": "feature",
       "priority": "high",
       "parent": "qou-c8p8",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T19:45:00Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-10-04T15:14:34Z",
       "preview": "Inventory of what Mathlib does **not** have that the volume lane needs, with what\nQOU already has in its place. Checked against the vendored Mathlib 2026-08-09.\n\n## Gap 1 — Mathlib has no Clausen and no Lobachevsky function at all\n\n`find Mathlib -iname '*Clausen*' -o -iname '*Lobachevsky*'` → **nothing**. QOU\ncarries its own: `QOU/Knot/Clausen.lean` (`clausen`, `hasDerivAt_clausen`,\nduplication, m",
       "file": "beans/defs/mlgp--mathlib-gaps-this-lane-needs-clausen-lobachevsky-a.md"
     },
@@ -9352,14 +9352,14 @@
     {
       "id": "qou-0u2a",
       "title": "Cite [dimofte-garoufalidis-2013] at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLatti…",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:35:00Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "A registered reference with zero citation sites that directly supplies the 1-loop-from-NZ-datum construction the one-loop edge-lattice file is built around.\n\n**From the source**\n- Abstract / topological invariance of the 1-loop part — The 1-loop term of the series built from a Neumann-Zagier datum is independent of the ideal triangulation and equals the non-abelian Reidemeister-Ray-Singer torsion;",
       "file": "beans/defs/qou-0u2a--cite-dimofte-garoufalidis-2013-at-contentquantum-o.md"
     },
@@ -12588,7 +12588,7 @@
     {
       "id": "qou-2hc7",
       "title": "CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-1qhv",
@@ -12597,7 +12597,7 @@
         "qou-agth"
       ],
       "createdAt": "2026-09-04T09:02:44Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-21T12:54:01Z",
       "preview": "**Class M — held, correctly attributed, but the held copy cannot support the locators.**\n\n`library/thurston/` is registered as `[thurston1978]` (Thurston, *The Geometry and\nTopology of Three-Manifolds*, Princeton lecture notes 1978). `references.ts:3636-3641`\nrecords `pages: 33, sections: 22` — and that is the whole of what is ingested:\n**22 section files, 54,841 bytes, Chapters 1–2 only** (geomet",
       "file": "beans/defs/qou-2hc7--cite-thurston-gt3m-is-held-as-a-33-page-ch1-2-exce.md"
     },
@@ -13150,7 +13150,7 @@
     {
       "id": "qou-2u6r",
       "title": "CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
@@ -13159,7 +13159,7 @@
         "qou-oahk"
       ],
       "createdAt": "2026-09-04T09:06:06Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "**Class U — the fact is named in three places and the one citation attached to it\ndoes not contain it.**\n\n`folio/quantum-observable-universe/lean/QOU/Eightfold/G2FrameDimensions.lean`\ndefers three times to the same classical input:\n\n- `:46-47` — *\"(The identity is arithmetic. That the stabiliser there **is** `G₂`\n  is classical input, not proved here.)\"*\n- `:75` — *\"the classical **Hitchin/Bryant*",
       "file": "beans/defs/qou-2u6r--cite-bryant-1987-hitchin-2000-g2-as-the-generic-3.md"
     },
@@ -14659,14 +14659,14 @@
     {
       "id": "qou-3o59",
       "title": "CITE: eight arc Lean files carry zero -- Ref: lines while deferring premises to literature — C — the sorry-free cited-not-proved surface falls through the AGENTS.md §1 gate",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T09:07:37Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-10-04T15:17:54Z",
       "preview": "**Class C — the arc's cited-not-proved surface, measured: honest prose, zero\nresolvable pointers.**\n\nNine Lean files carry the hyperbolic-volume / eightfold arc. **Eight of them have\nzero `-- Ref:` lines**, while every one contains prose deferring an input to the\nliterature:\n\n| file | `-- Ref:` lines | what it defers, and where |\n|---|---:|---|\n| `Eightfold/ContactDistributionRank.lean` | **0** | ",
       "file": "beans/defs/qou-3o59--cite-eight-arc-lean-files-carry-zero-ref-lines-whi.md"
     },
@@ -15657,14 +15657,14 @@
     {
       "id": "qou-47p1",
       "title": "Cite [hikami2005brieskorn] at folio/quantum-observable-universe/lean/QOU/BraidKnot/BWVacuumRowH…",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:34:09Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "Normalise the identifier at the 12 divergent sites to the one registered for this key — or, if the other identifier genuinely denotes a second Hikami source these probes rely on, register that source under its own key rather than overloading this one.\n\nSource: `library/arxiv-math-ph-0405028v2/0405028v2.pdf` (`hikami2005brieskorn`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaise",
       "file": "beans/defs/qou-47p1--cite-hikami2005brieskorn-at-contentquantum-observa.md"
     },
@@ -17433,14 +17433,14 @@
     {
       "id": "qou-533l",
       "title": "Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)",
-      "status": "in-progress",
+      "status": "todo",
       "type": "feature",
       "priority": "high",
       "parent": "qou-vo9t",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-12T19:14:51Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-27T21:55:00Z",
       "preview": "## Goal\nReplace the self-assuming carriers with a derived theorem. Today QOU.YekutieliLifting and QOU.YekutieliLiftingCondition carry \"lift exists iff kappa = 0\" as structure fields: assumed, not proved. The target is Yekutieli 2010, *Central Extensions of Gerbes* (arXiv 0801.0083), Thm 4.17, proved for the brane tower's actual gerbes.\n\n## Why it is large\nMathlib has no gerbes and no nonabelian H^",
       "file": "beans/defs/qou-533l--formalize-yekutieli-central-extension-of-gerbes-th.md"
     },
@@ -20006,14 +20006,14 @@
     {
       "id": "qou-6bla",
       "title": "One notation per object — consolidate the ℏ_q spelling family; the q-integer split is the literature carve-out",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-lv2z",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T12:38:14Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-10-04T15:11:02Z",
       "preview": "Owner directive, 2026-08-30: *\"lets use one notation.... consolidate different\nnames of things unless they are already existing in the lit and the point is\nto show an unknown connection.\"*\n\nSo the rule has two halves, and the second half is doing real work here.\n\n## Half one — consolidate: the ℏ_q family\n\n`ℏ_q = 1 − q⁻¹` is written under **four names** and **four equal bodies**\nacross **~38 sites*",
       "file": "beans/defs/qou-6bla--one-notation-per-object-consolidate-the-ℏ-q-spel.md"
     },
@@ -24522,14 +24522,14 @@
     {
       "id": "qou-8nmk",
       "title": "Cite [neumann-zagier1985] at folio/quantum-observable-universe/lean/QOU/Knot/NeumannZagierParit…",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:34:58Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "Add the 'Lemma 4.1(b)' locator to the bare '-- Ref: [neumann-zagier1985]' lines carrying the parity claim, so the hypothesis class's antecedent is checkable at the citation rather than only in the source.\n\n**From the source**\n- Lemma 4.1(b) — In a neighbourhood of the origin v_i = u_i * tau_i(u_1,...,u_h) with tau_i analytic and even in each argument; hence the longitude log-holonomy v is odd in t",
       "file": "beans/defs/qou-8nmk--cite-neumann-zagier1985-at-contentquantum-observab.md"
     },
@@ -27796,14 +27796,14 @@
     {
       "id": "qou-a92u",
       "title": "Cite [garoufalidis-gu-marino2021] at qou:QOU.QBeta.FiveTwoDTSpectrumSplit",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:35:31Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-27T14:18:24Z",
       "preview": "About ten Lean -- Ref: lines label [garoufalidis-gu-marino2021] with arXiv id 2012.00062, which is the separately-registered peacock companion (garoufalidis-gu-marino2023peacock), while the equation numbers they quote are from 2007.10190. Correct the inline id at those sites (or switch the key where the peacock paper is genuinely meant) so key and locator agree.\n\n**From the source**\n- eqs. (96)-(9",
       "file": "beans/defs/qou-a92u--cite-garoufalidis-gu-marino2021-at-qouqouqbetafive.md"
     },
@@ -28402,7 +28402,7 @@
     {
       "id": "qou-agth",
       "title": "Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-1qhv",
@@ -28411,7 +28411,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-11-22T11:00:00Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-22T12:00:00Z",
       "preview": "Owner request 2026-11-22 (thread \"cite-intake\"): put the Thurston download as a\nbean for Antigravity. Owner ruling 2026-11-21 (docs/coordination/owner-rulings.md\nrow 33): work that fails here on resource limits goes to Antigravity.\n\nWhy it fails here: the cloud proxy returns 403 for library.msri.org / slmath, so\nthe PDFs cannot be fetched from a Claude Code remote session.\n\n## Sources (SLMath, for",
       "file": "beans/defs/qou-agth--antigravity-download-thurston-gt3m-and-ingest.md"
     },
@@ -29591,14 +29591,14 @@
     {
       "id": "qou-aucv",
       "title": "CITE: hyperbolic-triangle area = angle defect (B1) is docstring-asserted with no source — M — EmCouplingBringZeroMode.lean:88-89, em-coupling-bring-zero-mode.md:20",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T09:06:49Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "**Class M — the one geometric input under the Bring zero-mode chain that is neither\nproved nor cited, while sixteen held sources state it.**\n\n`lean/QOU/Archimedean/EmCouplingBringZeroMode.lean` is sorry-free and proves a\nclean chain — `bringSurfaceArea_eq_gaussBonnet` (`:132`), `bringTilingEuler_eq`\n(`:206`), `bringTiling_genus_four` (`:213`), `bringTiling_b1` (`:218`),\n`bringZeroMode_fully_tiling",
       "file": "beans/defs/qou-aucv--cite-hyperbolic-triangle-area-angle-defect-b1-is-d.md"
     },
@@ -30382,14 +30382,14 @@
     {
       "id": "qou-b5ly",
       "title": "CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-1qhv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T09:06:49Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-21T12:54:01Z",
       "preview": "**Class M/U — the corpus uses Riemann–Hurwitz as arithmetic and has no key for it\nat all, while holding ten sources that state it.**\n\n**`references.ts` has no Riemann–Hurwitz entry, and no Riemann-surface textbook.**\nMeasured over all 828 ids: no `riemann`, `hurwitz`, `forster`, `miranda`,\n`farkas`, `kra`, `griffiths` entry. (`ClassicalRiemannHypothesis` in `.beans/` is a\ndifferent subject.)\n\n**Tw",
       "file": "beans/defs/qou-b5ly--cite-riemann-hurwitz-has-no-reference-key-anywhere.md"
     },
@@ -32024,14 +32024,14 @@
     {
       "id": "qou-bvxd",
       "title": "T3/D1: instantiate T2b on continuous-function sheaves + Čech first Chern class infrastructure",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-533l",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-12T20:38:54Z",
-      "updatedAt": "2026-11-28T21:39:30Z",
+      "updatedAt": "2026-11-28T00:15:00Z",
       "preview": "Owner: try all T3 designs. Front D1+Chern (owner also asked: add needed infra like Chern classes).\n\n1. Instantiate the T2b PresheafCentralExtension on presheaves of continuous functions: Z -> R -> U(1) and mu_n -> U(1) -> U(1).\n2. Define the Čech first Chern class of a U(1)-cocycle as its lifting obstruction along Z -> R -> U(1).\n3. Prove: additivity, naturality, and that the mu_n obstruction is c",
       "file": "beans/defs/qou-bvxd--t3d1-instantiate-t2b-on-continuous-function-sheave.md"
     },
@@ -32796,7 +32796,7 @@
     {
       "id": "qou-cb98",
       "title": "Cite [blitvic2012-clt] at prop:hecke-satisfies-blitvic-hypothesis",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
@@ -32805,7 +32805,7 @@
         "qou-oahk"
       ],
       "createdAt": "2026-08-08T23:35:12Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "hecke-satisfies-blitvic-hypothesis-proof.md:82 cites '[blitvic2012], eq. (1.2)', a locator that does not exist in the uploaded Blitvic document and cannot be checked against the un-uploaded one. Cite blitvic2012-clt Thm 2 eq. (12) at t=1, which the corpus can verify from its own uploads.\n\n**From the source**\n- Thm 2, eq. (12) — For a sequence satisfying the generalised commutation relation with E(",
       "file": "beans/defs/qou-cb98--cite-blitvic2012-clt-at-prophecke-satisfies-blitvi.md"
     },
@@ -34326,14 +34326,14 @@
     {
       "id": "qou-ctzi",
       "title": "CITE: nearly-Kahler homogeneous classification (Butruille 2005; Gray; Fernandez-Gray) is neither held nor registered — U — the S^6 = G2/SU(3) leg",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-8lxd",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T09:06:06Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "**Class U — a classical coset identification with nothing behind it.**\n\nThe eightfold arc's `S⁶` leg (bean `qou-uq5x`,\n`docs/audits/2026-09-04-the-g2-frame.md`, and\n`lean/QOU/Eightfold/G2FrameDimensions.lean`) rests on the identification\n**`S⁶ = G₂/SU(3)`** and on the surrounding homogeneous nearly-Kähler picture —\n`G₂/SO(4)` being the other `G₂` quotient, excluded there on isotropy grounds.\n\n**Me",
       "file": "beans/defs/qou-ctzi--cite-nearly-kahler-homogeneous-classification-butr.md"
     },
@@ -35482,14 +35482,14 @@
     {
       "id": "qou-denm",
       "title": "Ingest Kohno 1987 (Ann. Inst. Fourier 37, monodromy representations of braid groups and Yang–Baxter) and Drinfeld 1985 (Soviet Math. Dokl.) into library/ — both cited by conj:hecke-monodromy-step-two and KZPullbackHypothesis.lean, neither held",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-07T10:16:41Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-10-10T18:11:06Z",
       "preview": "Opened 2026-09-07 (KZ plan step 6, PR #7035 §B). references.ts has kohno1987 and drinfeld1985; library/ has no directory for either, so every 'Kohno–Drinfeld gives the Hecke quadratic' sentence in the corpus is unverifiable by corpus-grep path 5. Kohno 1987 is open access on NUMDAM (Annales de l'Institut Fourier); Drinfeld 1985 (Soviet Math. Doklady 32) is not open access — record as cited-only if",
       "file": "beans/defs/qou-denm--ingest-kohno-1987-ann-inst-fourier-37-monodromy-re.md"
     },
@@ -38462,7 +38462,7 @@
     {
       "id": "qou-ezhl",
       "title": "Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0",
-      "status": "in-progress",
+      "status": "todo",
       "type": "bug",
       "priority": "normal",
       "parent": "",
@@ -40967,7 +40967,7 @@
     {
       "id": "qou-g71v",
       "title": "CITE: Murakami-Murakami 2001 (Acta Math. 186) is not held — U — 63 citers, the volume conjecture's founding statement",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-1qhv",
@@ -40976,7 +40976,7 @@
         "qou-oacl"
       ],
       "createdAt": "2026-09-04T09:03:28Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-10-04T15:14:44Z",
       "preview": "**Class U — registered, cited 63 times, and not in `library/`.**\n\n**Work:** Murakami, Hitoshi & Murakami, Jun, *The colored Jones polynomials and\nthe simplicial volume of a knot*, Acta Mathematica **186** (2001) 85–104,\nDOI `10.1007/BF02392716`. arXiv preprint `math/9905075`.\n\n**Measured 2026-09-04.** `references.ts:5111` registers `murakami-murakami2001`\nwith **no `library:` block** (no `docId`).",
       "file": "beans/defs/qou-g71v--cite-murakami-murakami-2001-acta-math-186-is-not-h.md"
     },
@@ -46335,14 +46335,14 @@
     {
       "id": "qou-iryu",
       "title": "CITE: no CR / contact / Sasakian source is held OR registered — U — 34 content files, 10 uncited blocks, ContactDistributionRank.lean:91",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T09:04:09Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-10-04T15:14:45Z",
       "preview": "**Class U — and this is the strongest absence on the arc: nothing is held AND\nnothing is registered.**\n\n**Measured 2026-09-04, both directions.**\n\n*Library, all four tiers (`INDEX.md`, `summary.json`, `sections/`, `ocr/`):*\n`Sasakian` **0/0**, `Sasaki-Einstein` and `Sasaki–Einstein` **0/0**,\n`CR manifold` / `CR structure` / `CR-manifold` **0/0**, `7-manifold` /\n`seven-manifold` **0/0**, `quaternio",
       "file": "beans/defs/qou-iryu--cite-no-cr-contact-sasakian-source-is-held-or-regi.md"
     },
@@ -49957,14 +49957,14 @@
     {
       "id": "qou-khmu",
       "title": "GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-6qbv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-21T07:30:00Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-11-22T21:59:12Z",
       "preview": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.\n\n**Statement.** The corpus has A5 (and the EM involution in S5 \\ A5) acting on the fibre P(V) ≅ CP¹ (`klein-bring-icosahedral-bridge`), not on the base curve M0. The genus-4 chain needs a faithful A5 action on M0, extending",
       "file": "beans/defs/qou-khmu--gap-g2-lift-the-a5-s5-action-from-the-fibre-cp1-to.md"
     },
@@ -53026,14 +53026,14 @@
     {
       "id": "qou-m3tr",
       "title": "Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular)",
-      "status": "completed",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-6qbv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-18T19:26:09Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-11-27T22:16:42Z",
       "preview": "**For agy.** Written 2026-11-18 by the Bring-foundations thread at ofri's request (\"bean up for agy to do: C + A\"). Parent bean `qou-qhcr` must never be closed.\n\n## Context\n\nBranch `claude/bring-foundations-handover-2026-11-17` (draft PR litlfred/qou#8365, issue #8364) proves genus 4 for the QOU surface from:\nan A5 action and an S5 action on one closed surface, plus H¹ = 2W with W irreducible.\n\n- ",
       "file": "beans/defs/qou-m3tr--bring-m3-equivariant-triangulation-chi-2-2g.md"
     },
@@ -54299,14 +54299,14 @@
     {
       "id": "qou-mlgp",
       "title": "The Mathlib gap that blocks formalising the analytic half of the c_sigma derivation",
-      "status": "completed",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T22:20:00Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-22T21:33:06Z",
       "preview": "## What is and is not formalised\n\n`QOU.OneLoopPrefactorInvariance` proves the ALGEBRA of the `c_sigma`\nderivation sorry-free: `k_sq_eq_half_of_saddle`, `c_pow_four_eq_third`,\n`saddle_forces_cot`, `vdv_c_sigma_iff_tau`, `vdv_tau_sq`,\n`vdv_radical_is_gaussian_norm`, plus the `Sigma(2,3,5)` keystone tower.\n\nThe ANALYTIC input is assumed, as hypotheses `hc` and `hτ`, and is the whole of\nwhat remains o",
       "file": "beans/defs/qou-mlgp--mathlib-gap-blocking-the-analytic-half.md"
     },
@@ -55147,7 +55147,7 @@
     {
       "id": "qou-n0so",
       "title": "Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination & Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-v2om",
@@ -55156,7 +55156,7 @@
         "qou-yd54"
       ],
       "createdAt": "2026-11-19T06:42:39Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-19T06:42:39Z",
       "preview": "## Problem & 80-dps Truncation Level vs Experimental Accuracy Evidence\n\nIn `computations/probes/truncation_level_vs_accuracy_sweep_probe.py` (`truncation-level-vs-accuracy-sweep.witness.json`), the heavy-nuclide error decomposition across `56Fe`, `208Pb`, and `238U` diagnoses two opposite truncation failures in existing binding formulas:\n\n1. **Unscreened All-Pairs Borromean (`OLD m_can` in `borrom",
       "file": "beans/defs/qou-n0so--closed-form-3d-tetrahedral-alpha-simplex-nuclear-c.md"
     },
@@ -57693,17 +57693,17 @@
     {
       "id": "qou-oacl",
       "title": "Agy: fetch and ingest open-access coloured link-invariant sources (Murakami-Murakami 2001, Kuperberg sl3 spiders)",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
-      "parent": "qou-s028",
+      "parent": "",
       "blocking": [
         "qou-g71v"
       ],
       "blockedBy": [],
       "createdAt": "2026-11-28T20:45:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
-      "preview": "**For agy.** Owner request 2026-11-28 (the open-access literature thread).\n\nNeeded by: the n-p thread (\"Split n from p with a coloured invariant\"), which is testing coloured (sl2 and sl3) Markov-invariant traces on the n and p words, and work item `qou-g71v` (Murakami-Murakami is cited 63 times and is not held).\n\n## Papers\n- [x] **H. Murakami, J. Murakami**, *The colored Jones polynomials and the ",
+      "updatedAt": "2026-11-28T20:45:00Z",
+      "preview": "**For agy.** Owner request 2026-11-28 (the open-access literature thread).\n\nNeeded by: the n-p thread (\"Split n from p with a coloured invariant\"), which is testing coloured (sl2 and sl3) Markov-invariant traces on the n and p words, and work item `qou-g71v` (Murakami-Murakami is cited 63 times and is not held).\n\n## Papers\n- [ ] **H. Murakami, J. Murakami**, *The colored Jones polynomials and the ",
       "file": "beans/defs/qou-oacl--agy-ingest-oa-coloured-invariant-sources-murakami-kuperberg.md"
     },
     {
@@ -57721,91 +57721,77 @@
       "file": "beans/defs/qou-oacr--docs-stale-specht-module-status-tables-claim-stub.md"
     },
     {
-      "id": "qou-oaex",
-      "title": "Agy: fetch and ingest six-pillar exp / tangent / Magnus / KZ / q-exponential / Hasse-Schmidt / Malcev / Jucys-Murphy open-access sources",
-      "status": "in-progress",
-      "type": "task",
-      "priority": "high",
-      "parent": "qou-s028",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-28T22:02:00Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
-      "preview": "**For agy.** Owner 6-pillar literature intake request (`2026-11-28 16:59 EST`).\n\n## Active Lease (`qou-s028` Write-Ahead)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws17-oa-exp-tangent`\n- **Branch:** `claude/library-ingest-oaex-exp-tangent-six-pillars-20261128`\n\n## Six Pillars\n1. **Magnus expansion & Chen iterated integrals (\"transfer matrix = exp(Ω)\"):**\n   - [ ] Magnus (1954, CPAM 7:649)",
-      "file": "beans/defs/qou-oaex--ingest-six-pillar-exp-tangent-magnus-kz-qexp-hasse.md"
-    },
-    {
       "id": "qou-oagn",
       "title": "Agy: fetch and ingest open-access link-genus sources for the generation-count PRs (Epstein 1966, Murasugi 1958 I-II)",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "qou-s028",
+      "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T20:45:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
+      "updatedAt": "2026-11-28T20:45:00Z",
       "preview": "**For agy.** Owner request 2026-11-28 (the open-access literature thread).\n\nNeeded by: draft PRs litlfred/qou#10129 (`EssentialSeparatingLinkCount.lean`) and #10137 (`LinkAnnulusGenerationIndex.lean`), whose module docstrings cite Epstein, Farb-Margalit, Stallings, Torres, Crowell-Murasugi, Thurston and Rolfsen as unformalised pure-math inputs. None of them is in `library/`. The two below are the ",
       "file": "beans/defs/qou-oagn--agy-ingest-oa-link-genus-sources-for-generation-count.md"
     },
     {
       "id": "qou-oahk",
       "title": "Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "qou-s028",
+      "parent": "",
       "blocking": [
         "qou-2u6r",
         "qou-cb98"
       ],
       "blockedBy": [],
       "createdAt": "2026-11-28T20:45:00Z",
-      "updatedAt": "2026-11-28T21:44:00Z",
-      "preview": "**For agy.** Owner request 2026-11-28 (the open-access literature thread).\n\nSources: the library wanted lists in `docs/audits/2026-11-15-gl34-dipper-james-scoping.md` §5 and `docs/audits/2026-11-15-gl34-qschur-shortcut-scoping.md`, and open work items that say the PDF is not held.\n\n## Papers\n- [x] **N. Blitvic**, *Two-parameter non-commutative central limit theorem*, Ann. IHP Probab. Stat. (2014).",
+      "updatedAt": "2026-11-28T20:45:00Z",
+      "preview": "**For agy.** Owner request 2026-11-28 (the open-access literature thread).\n\nSources: the library wanted lists in `docs/audits/2026-11-15-gl34-dipper-james-scoping.md` §5 and `docs/audits/2026-11-15-gl34-qschur-shortcut-scoping.md`, and open work items that say the PDF is not held.\n\n## Papers\n- [ ] **N. Blitvic**, *Two-parameter non-commutative central limit theorem*, Ann. IHP Probab. Stat. (2014).",
       "file": "beans/defs/qou-oahk--agy-ingest-oa-hecke-q-schur-and-cited-not-held-sources.md"
     },
     {
       "id": "qou-oamr",
       "title": "Agy: fetch and ingest open-access papers with measured or calculated resonance numbers (materials survey: biomolecules, quartz, NV, transmons, circuit QED, spin qubits, oscillators)",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
-      "parent": "qou-s028",
+      "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T20:55:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
+      "updatedAt": "2026-11-28T20:55:00Z",
       "preview": "**For agy.** Companion to `qou-oars` (theory of resonance). Owner request 2026-11-28 (\"Bean it up for anti-gravity retrieve and ingest\"), list from the owner's materials-with-measured-resonance survey, `/mnt/project-files/crystal-photon-collision/materials-survey.md`, sent by the thread \"Prove coherent q-tower structure survives collisions\". The owner's bar: only papers that report measured or cal",
       "file": "beans/defs/qou-oamr--agy-ingest-oa-measured-resonance-materials-sources.md"
     },
     {
       "id": "qou-oars",
       "title": "Agy: fetch and ingest open-access sources on how quantum resonance happens (Dyatlov-Zworski, Zworski survey, Kuchment, Joannopoulos et al., Jensen-Nenciu)",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
-      "parent": "qou-s028",
+      "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T20:50:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
-      "preview": "**For agy.** Owner request 2026-11-28: \"What do we need from the on how quantum resonance happens?\" then \"Bean it up for anti-gravity retrieve and ingest\". List supplied by the thread \"Prove coherent q-tower structure survives collisions\", plus the coordinator's topics (resonances as poles / Gamow states, Fermi golden rule, Floquet-Bloch, photon-lattice coupling). Open access only.\n\n## Papers\n- [x",
+      "updatedAt": "2026-11-28T20:50:00Z",
+      "preview": "**For agy.** Owner request 2026-11-28: \"What do we need from the on how quantum resonance happens?\" then \"Bean it up for anti-gravity retrieve and ingest\". List supplied by the thread \"Prove coherent q-tower structure survives collisions\", plus the coordinator's topics (resonances as poles / Gamow states, Fermi golden rule, Floquet-Bloch, photon-lattice coupling). Open access only.\n\n## Papers\n- [ ",
       "file": "beans/defs/qou-oars--agy-ingest-oa-quantum-resonance-sources.md"
     },
     {
       "id": "qou-oatr",
       "title": "Agy: fetch and ingest open-access transseries / resurgence sources (Berarducci-Mantova, van der Hoeven, Edgar, Ecalle, Sauzin, Aniceto-Basar-Schiappa)",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
-      "parent": "qou-s028",
+      "parent": "",
       "blocking": [
         "qou-tr5s"
       ],
       "blockedBy": [],
       "createdAt": "2026-11-28T20:45:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
+      "updatedAt": "2026-11-28T20:45:00Z",
       "preview": "**For agy.** Owner request 2026-11-28 (the open-access literature thread): \"Bean up for agy requests for any Open Access literature.\"\n\nNeeded by: `qou-tr5s` (transseries formalism, step 5 asks for Berarducci-Mantova and an Ecalle or van der Hoeven reference), `qou-s5qs` (4_1 Stokes data as integer q-series), and the alien-calculus thread (\"Assess alien calculus for open gaps\"). All links below are",
       "file": "beans/defs/qou-oatr--agy-ingest-oa-transseries-and-resurgence-sources.md"
     },
@@ -59188,14 +59174,14 @@
     {
       "id": "qou-ozdk",
       "title": "N5 [Higher-Order GPMT Ideal & H_12(q) Cabled (3^4) Singlet Bridge]: Formalize (z - z_D)^m Filtration & Bridge H_12(q) supset H_3(q)^4 to H_4(q) Alpha Cell",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-8ffl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-19T11:13:48Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-11-20T16:40:00Z",
       "preview": "Parent Epic: `qou-8ffl`. Deduplicates and extends `qou-xsmr` (*General-K 1st-order GPMT*) and `qou-br4t` (*4x4 Hankel/Cauchy SU(4) q-Plancherel*), building directly on `N1` (`qou-ki22`).\n\n## Scope (Lane N5 — Higher-Order GPMT Ideal Filtration on `H_12(q)` / `H_{3A}(q)` & Cabled `(3^4)` Singlet Bridge)\n\n1. **80-dps Diagnostic Finding from `N1` (`h4-fulltwist-alpha-and-carbon12-groebner.witness.json",
       "file": "beans/defs/qou-ozdk--n5-higher-order-gpmt-ideal-h-12q-cabled-34-singlet.md"
     },
@@ -59932,14 +59918,14 @@
     {
       "id": "qou-pbjv",
       "title": "Infra: Hecke algebra H_n(q) as braided monoidal category in Lean (n≥3) — τ-functor F1/F2 source",
-      "status": "in-progress",
+      "status": "todo",
       "type": "feature",
       "priority": "high",
       "parent": "qou-o9ge",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-18T23:53:03Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-20T16:06:50Z",
       "preview": "The dominant Mathlib gap behind the τ-functor (PR #4028). Mathlib has no H_n(q) braided monoidal category for n≥3. Needed to state τ:C→Vec_ℝ as a genuine braided monoidal functor (F1 monoidal, F2 braided/R-matrix→braiding). Multi-week, tiered: honest §3b conjecture-classes at the apex, concrete proved slices at n=2,3 (H3.trM already sorry-free). Build the category object + braiding from the R-matr",
       "file": "beans/defs/qou-pbjv--infra-hecke-algebra-h-nq-as-braided-monoidal-categ.md"
     },
@@ -60044,14 +60030,14 @@
     {
       "id": "qou-pdff",
       "title": "Fix Paper PDF latexmk Errors on quantum-observable-universe (errors=20 -> 0) and visualizer (errors=1 -> 0)",
-      "status": "completed",
+      "status": "in-progress",
       "type": "bug",
       "priority": "high",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T21:23:30Z",
-      "updatedAt": "2026-11-28T21:38:00Z",
+      "updatedAt": "2026-11-28T21:23:30Z",
       "preview": "## Active Lease (`qou-s028` Write-Ahead)\n- **Holder:** `Sibling 10` (`c2e3c1fb`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`\n- **Branch:** `claude/fix-paper-pdf-latexmk-qou-and-visualizer-20261128`\n- **Scope:** Resolve `Paper PDF` `latexmk` compilation errors on `quantum-observable-universe` (`errors=20 -> 0`) and `visualizer` (`errors=1 -> 0`) on top of `origin/main` (`",
       "file": "beans/defs/qou-pdff--fix-paper-pdf-latexmk-qou-and-visualizer.md"
     },
@@ -60200,14 +60186,14 @@
     {
       "id": "qou-pg2f",
       "title": "N3 [Retire alpha_cluster_recursion.py & Rewire Consumers]: Excise Non-Lean 64 m_e G + Vol(7^2_1) Cluster Recursion & Wire Lean-Backed Simplicial/H_4 Compute",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-8ffl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-19T09:36:33Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-19T09:36:33Z",
       "preview": "Parent Epic: `qou-8ffl`. Coordinates with `qou-yd54` and depends on `N1` + `N2`.\n\n## Scope (Lane N3 — Retire Dead-Exploratory `alpha_cluster_recursion.py` & Rewire Live Importers)\n\n1. **Retire `computations/alpha/alpha_cluster_recursion.py`:**\n   - `alpha-cluster-recursion.witness.json` was already deprecated to `fsh-guts/deprecated/computations/` in PR #554 (`dead-exploratory`), because `B(n alph",
       "file": "beans/defs/qou-pg2f--n3-retire-alpha-cluster-recursionpy-rewire-consume.md"
     },
@@ -63220,14 +63206,14 @@
     {
       "id": "qou-qint",
       "title": "Reconcile the 8 q-integer definitions — `qInt` names two conventions",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-4cu3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T13:40:00Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-11-24T01:32:08Z",
       "preview": "Filed from the derivation in\ndocs/audits/2026-08-08-q-integer-convention-derived.md (probe:\ncomputations/q_integer_convention_derivation.py, all identities exact).\n\n## Settled first — the canonical convention is DERIVED, not chosen\n\nBALANCED [k]_q = (q^k - q^-k)/(q - q^-1), forced by three independent routes:\n  D2  bar-parity: balanced is bar-EVEN, geometric is bar-COVARIANT with weight\n      -(k-",
       "file": "beans/defs/qou-qint--reconcile-the-eight-q-integer-definitions.md"
     },
@@ -63300,20 +63286,6 @@
       "updatedAt": "2026-11-15T17:10:00Z",
       "preview": "OPENED 2026-09-07 on branch `claude/8-fold-way-qou-derivation-qj9uzv` (PR #6898), as the\nhonest exit from formalising the Ptolemy variety. `PtolemyTwist.lean` is sorry-free and\nEXIT 0; this is what it deliberately does NOT prove.\n\n## THE GAP, precisely\n\nThe Sym-squared gate for the 13 nontrivial L6a4 obstruction classes runs on two legs.\n\n- **Absolute leg (derived, and now in Lean).** Duality on r",
       "file": "beans/defs/qou-qjhc--gap-identify-the-duality-involution-on-pgl3c-reps.md"
-    },
-    {
-      "id": "qou-qjkc",
-      "title": "Escalate cited results: claim node, Lean named hypothesis, proof",
-      "status": "completed",
-      "type": "task",
-      "priority": "high",
-      "parent": "qou-1qhv",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-28T22:31:53Z",
-      "updatedAt": "2026-11-28T22:43:20Z",
-      "preview": "Owner, project thread \"Deepen literature ingestion for cited results\", 2026-11-28T22:10:58Z, verbatim: *\"update processes for ingestion. math papers should get key results (i think already does) for paper KG. if an author acutally cites a particular result then fuller KG ingestion should start. including formalization of result statment in lean at a minimum and ideally proof to build out full KG. ",
-      "file": "beans/defs/qou-qjkc--escalate-cited-results-claim-node-lean-named-hypot.md"
     },
     {
       "id": "qou-qk51",
@@ -64269,14 +64241,14 @@
     {
       "id": "qou-qzdm",
       "title": "Cite [kronheimer2004] at qou:QOU.MassTheory.qou_proton_MeV",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:35:41Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-10-04T15:17:42Z",
       "preview": "terminal-resolution.lean:81 attaches this reference to a literal the file itself labels a placeholder. A placeholder should carry the manuscript/CODATA references it already has and no external theorem citation, which reads as backing a derivation that the file explicitly says does not exist yet.\n\nSource: `kronheimer2004` (bib key; PDF not committed to this repo)\nRelevance: **undetermined** — agen",
       "file": "beans/defs/qou-qzdm--cite-kronheimer2004-at-qouqoumasstheoryqou-proton.md"
     },
@@ -66440,14 +66412,14 @@
     {
       "id": "qou-rxen",
       "title": "Remark interpreting [berarducci2018] at qou:QOU.AppendixSurreals.PolynomialEval",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-vva9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:35:37Z",
-      "updatedAt": "2026-11-28T22:07:00Z",
+      "updatedAt": "2026-10-04T15:23:43Z",
       "preview": "Re-obtain the source or re-scope the citation: two Lean sites cite 'section 2' of a document that is no longer in the tree, so the locator is currently uncheckable by any later reader.\n\nSource: `berarducci2018` (bib key; PDF not committed to this repo)\nRelevance: **undetermined** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-q",
       "file": "beans/defs/qou-rxen--remark-interpreting-berarducci2018-at-qouqouappend.md"
     },
@@ -66567,8 +66539,8 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
-      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-11-28T22:15:00Z` — `#129` `#10186` (`qint`), `#130` `#10187` (`m3tr`/`yslf`) & `#131` `#10188` (`ozdk`/`xsmr`) LANDED @ `origin/main` `4ce2dfdcdea07254fbbf5431f413e93aa8a683de`)\n\n### §A. Continuity & Mainline QA State (`131` Session Merges: `124` `litlfred/qou` + `7` Platform KG PRs)\n- **`origin/main` Tip:** `4ce2dfdcdea07254fbbf5431",
+      "updatedAt": "2026-11-28T21:26:00Z",
+      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-11-28T21:26:00Z` — HISTORIC `0` REAL `sorry` MILESTONE `#117` PR `#10164` LANDED @ `origin/main` `adfcb15e36256050b493776690a4d9031f5c76d5`)\n\n### §A. Continuity & Mainline QA State (`117` Session Merges: `110` `litlfred/qou` + `7` Platform KG PRs)\n- **`origin/main` Tip:** `adfcb15e36256050b493776690a4d9031f5c76d5` (landed `#117` PR `",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
     {
@@ -66849,7 +66821,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T19:58:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
+      "updatedAt": "2026-11-28T20:25:00Z",
       "preview": "Child of qou-gfsr (item 5, option 5.2), opened alongside 5.1 (qou-28qh), not instead of it. Owner pick 2026-11-28T19:50Z on the card \"Track Stokes data as integer q-series for 4_1 in a new bean?\" (option \"Yes, open a bean under qou-gfsr\"). Thread \"Assess alien calculus for open gaps\"; report https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8.\n\n## Goal\n\nDefine the Stokes data of the figure-eight kno",
       "file": "beans/defs/qou-s5qs--52-stokes-data-of-4-1-as-integer-q-series-3d-index.md"
     },
@@ -70607,7 +70579,7 @@
         "qou-oatr"
       ],
       "createdAt": "2026-11-28T20:05:00Z",
-      "updatedAt": "2026-11-28T21:55:00Z",
+      "updatedAt": "2026-11-28T20:05:00Z",
       "preview": "Owner request 2026-11-28T19:51Z, thread \"Assess alien calculus for open gaps\", verbatim: \"Add transseroes formalism.  I bet we need for.polylogarithm work\". Related: option 7 of the strangulation discussion (qou-134z, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.\n\n## Why\n\nÉcalle transseries are formal, well-ordered sums of monomials such as ",
       "file": "beans/defs/qou-tr5s--transseries-formalism-hahn-series-with-exponential-mono.md"
     },
@@ -77382,14 +77354,14 @@
     {
       "id": "qou-x09d",
       "title": "GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-x08k",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T20:00:00Z",
-      "updatedAt": "2026-11-28T22:00:00Z",
+      "updatedAt": "2026-11-27T20:00:00Z",
       "preview": "Owner 2026-11-27: \"What is the justification for these axioms physically? Where are they coming from?\" / \"Are these something derivable as we derived q?\" — tapped \"Yes, derive it\".\n\nDone (branch claude/derive-exterior-antisymmetry-2026-11-27, QOU/Core/ExteriorAntisymmetryDerivation.lean, sorry-free; audit docs/audits/2026-11-27-deriving-exterior-antisymmetry.md):\n- balancing fixes c on Λ²V ≅ 1 onl",
       "file": "beans/defs/qou-x09d--derive-exterior-antisymmetry-open-gaps.md"
     },
@@ -78947,14 +78919,14 @@
     {
       "id": "qou-xsmr",
       "title": "General-K H_K(q) GPMT Modified Quantum Dimension Generating Function & Mayer/Ursell Cluster Resummation",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-rgj8",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-19T06:41:41Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-11-19T06:41:41Z",
       "preview": "## Problem & 80-dps Truncation Level vs Experimental Accuracy Evidence\n\nIn `computations/probes/truncation_level_vs_accuracy_sweep_probe.py` (`truncation-level-vs-accuracy-sweep.witness.json`), the unscreened all-pairs Borromean sum in `borromean_binding_recompute.py` stops at $K=3,4$ and sums $\\binom{A}{2}$ unscreened pairs with $f_{nn} = z_D - h_0$, blowing up quadratically on medium/heavy nucli",
       "file": "beans/defs/qou-xsmr--general-k-h-kq-gpmt-modified-quantum-dimension-gen.md"
     },
@@ -81313,7 +81285,7 @@
     {
       "id": "qou-yslf",
       "title": "GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap",
-      "status": "completed",
+      "status": "todo",
       "type": "task",
       "priority": "high",
       "parent": "qou-6qbv",
@@ -81323,7 +81295,7 @@
         "qou-gu23"
       ],
       "createdAt": "2026-11-21T07:30:00Z",
-      "updatedAt": "2026-11-28T22:15:00Z",
+      "updatedAt": "2026-11-27T22:16:42Z",
       "preview": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The owner ruling of 2026-11-21 says resource-limited work goes to a bean for Antigravity.\n\n**Target.** `QOU.BringsSurface.GenusFourFromEquivariantMap.chi_eq_neg_six_of_equivariant_map` (merged, #8719) starts from a connected combinatorial map (darts D, rotation σ, fixed-point-free involution α) with G-actions. Its hypotheses: the actions",
       "file": "beans/defs/qou-yslf--gap-antigravity-g-equivariant-triangulation-of-a-c.md"
     },
@@ -88700,6 +88672,30 @@
     },
     {
       "kind": "blocked-without-expiry",
+      "bean": "qou-oacl",
+      "blocks": "qou-g71v",
+      "detail": "blocks `qou-g71v` and states no expiry, so the block cannot be told from abandoned work"
+    },
+    {
+      "kind": "blocked-without-expiry",
+      "bean": "qou-oahk",
+      "blocks": "qou-2u6r",
+      "detail": "blocks `qou-2u6r` and states no expiry, so the block cannot be told from abandoned work"
+    },
+    {
+      "kind": "blocked-without-expiry",
+      "bean": "qou-oahk",
+      "blocks": "qou-cb98",
+      "detail": "blocks `qou-cb98` and states no expiry, so the block cannot be told from abandoned work"
+    },
+    {
+      "kind": "blocked-without-expiry",
+      "bean": "qou-oatr",
+      "blocks": "qou-tr5s",
+      "detail": "blocks `qou-tr5s` and states no expiry, so the block cannot be told from abandoned work"
+    },
+    {
+      "kind": "blocked-without-expiry",
       "bean": "qou-qs0e",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -88856,12 +88852,6 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-oatr",
-      "blocks": "qou-tr5s",
-      "detail": "is completed but still blocks `qou-tr5s`, which is todo"
-    },
-    {
-      "kind": "blocker-closed",
       "bean": "qou-q377",
       "blocks": "qou-h72x",
       "detail": "is scrapped but still blocks `qou-h72x`, which is todo"
@@ -88946,13 +88936,13 @@
         "status": "in-progress",
         "epics": 23,
         "total": 838,
-        "closed": 304,
-        "open": 534,
-        "inProgress": 270,
-        "todo": 264,
+        "closed": 302,
+        "open": 536,
+        "inProgress": 268,
+        "todo": 268,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3627684964200477
+        "share": 0.360381861575179
       },
       {
         "id": "qou-lpep",
@@ -88960,14 +88950,14 @@
         "file": "beans/defs/qou-lpep--exposition-and-paper.md",
         "status": "todo",
         "epics": 8,
-        "total": 490,
-        "closed": 325,
-        "open": 165,
-        "inProgress": 24,
-        "todo": 141,
+        "total": 489,
+        "closed": 318,
+        "open": 171,
+        "inProgress": 13,
+        "todo": 158,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6632653061224489
+        "share": 0.6503067484662577
       },
       {
         "id": "qou-rtxm",
@@ -88976,13 +88966,13 @@
         "status": "in-progress",
         "epics": 22,
         "total": 468,
-        "closed": 235,
-        "open": 224,
-        "inProgress": 166,
-        "todo": 58,
+        "closed": 232,
+        "open": 227,
+        "inProgress": 165,
+        "todo": 62,
         "draft": 0,
         "unclassified": 9,
-        "share": 0.5119825708061002
+        "share": 0.5054466230936819
       },
       {
         "id": "b9cj",
@@ -89006,13 +88996,13 @@
         "status": "in-progress",
         "epics": 9,
         "total": 262,
-        "closed": 86,
-        "open": 176,
-        "inProgress": 60,
-        "todo": 116,
+        "closed": 85,
+        "open": 177,
+        "inProgress": 58,
+        "todo": 119,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3282442748091603
+        "share": 0.3244274809160305
       },
       {
         "id": "qou-5vkl",
@@ -89020,19 +89010,19 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 14,
-        "total": 544,
-        "closed": 281,
+        "total": 537,
+        "closed": 274,
         "open": 263,
         "inProgress": 152,
         "todo": 109,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.5165441176470589
+        "share": 0.5102420856610801
       }
     ],
-    "orphanOpen": 45,
-    "openTotal": 1701,
-    "coveredOpen": 1649,
+    "orphanOpen": 51,
+    "openTotal": 1719,
+    "coveredOpen": 1661,
     "duplicateIds": 0
   }
 }
