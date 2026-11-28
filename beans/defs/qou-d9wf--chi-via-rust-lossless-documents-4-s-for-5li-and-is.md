@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T13:29:22Z
-updated_at: 2026-11-28T18:46:25Z
+updated_at: 2026-11-28T19:00:10Z
 parent: qou-trd0
 ---
 
@@ -152,3 +152,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8396, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — PR #10118 (session_01Qmmkt91SEt3Ws59KCeuxmR)
+Re-measured on main: --fresh 5Li 6Li with the default path-sum backend runs in 0.9 s wall (only the <=2-row lambda computed: 8 of 176, 10 of 385). Docstring fix, path-sum default and atomic write were already on main from qou-s7ld. Still wrong: progress cadence (every 40th of ALL shapes, silent for hours under --backend gp) and stale cost text. Now a line every ~10 s or ~5 % with elapsed and ETA; measured figure in docstring and witness description. tr_M and every chi/contribution re-ran byte-identical; witnesses restored. gp route not re-profiled (pyhecke-native maturin build failed, cargo exit 101). Complete on merge.

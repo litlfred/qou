@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T08:55:10Z
-updated_at: 2026-11-28T18:46:25Z
+updated_at: 2026-11-28T19:00:10Z
 parent: qou-5vkl
 ---
 
@@ -711,3 +711,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8505, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — PR #10118 (session_01Qmmkt91SEt3Ws59KCeuxmR)
+With clarabel-mpfr built locally the run takes 1.8 s before the edit and 2.3 s after, exit 0, 3/3 assertions pass: the >7 min premise does not hold on main. Added elapsed/ETA lines to the q-sweep nest and the Wedderburn call (INCLUDE_4HE path) and a total on exit. Witness data and assertions identical; witness not re-committed (scriptHash drift). Note: a re-run differs from the committed witness in 40 places with or without the edit (LP solver residues; y0_star_str agrees to ~30 digits, x_star ~1e-34) — not committed. Complete on merge.
