@@ -9,20 +9,23 @@ the framework had per-generator V̂_i + per-braid mass tower for
 ATOMIC braids (mass_at_3A_proper.per_generator_V_hat_3A) but NOT
 for individual leptons.
 
-Per `mass-endomorphism-tower.md` §Application:
-  electron = σ_1³ in H_2 (1 generator, 3 crossings = trefoil 3_1)
-  proton   = [u,u,d] in H_3 (2 generators, 11 crossings via gluon)
-
-Muon IDENTITY knot = T(2,5) cinquefoil = σ_1⁵ in H_2 (per
-prop:s5-equivariant-torus-knots + lepton-meson-torus-knot-dictionary;
-owner-ruled 2026-06-30, docs/audits/2026-06-30-muon-knot-id-phi-q-evidence.md).
-The figure-eight 4_1 = (σ_1 σ_2⁻¹)² in H_3 is the HIGGS, not the muon;
-its volume is the Higgs-coupling mass scale in m_μ/m_e = Vol(4_1)/ℏ_q².
-Both braids are computed below only to PROBE the historical "muon=4_1"
-candidate against T(2,5) — NOT to assert muon = 4_1.
-
-Per `knot-volumes.py:84-91` (after PR #1127 fix):
-  tau = septafoil 7_1 = σ_1⁷ in H_2 (1 generator)
+Per `docs/coordination/owner-rulings.md` (rows 22, 24-27, 2026-11-28) and
+`QOU/Observations/LeptonLinkLadderReadings.lean`:
+  - Active charged-lepton ladder (least-crossing non-split prime 2-component
+    closures of odd 3-braids in B_3, at strictly proton-pinned q_0 with muon
+    pin on hold):
+      e^-  = σ_0 σ_1 σ_0          -> Hopf link 2^2_1 = T(2,2) (lk = +1, Vol = 0)
+      μ^-  = σ_0^4 σ_1^{-1}       -> Solomon link 4^2_1 = T(2,4) (lk = +2, Vol = 0)
+      τ^-  = σ_0^2 σ_1^{-1} σ_0 σ_1^{-1} -> Whitehead link 5^2_1 = L5a1 (lk = 0, Vol = 4G)
+  - Preserved backup ladder #4 (computed in this audit-only H_2 probe below;
+    kept intact per 2026-11-28 owner ruling "keep the alternatives as a fallback"):
+      electron = σ_1³ in H_2 (1 generator, 3 crossings = trefoil T(2,3) = 3_1)
+      muon     = σ_1⁵ in H_2 (1 generator, 5 crossings = cinquefoil T(2,5) = 5_1)
+      tau      = σ_1⁷ in H_2 (1 generator, 7 crossings = septafoil T(2,7) = 7_1)
+  - The figure-eight 4_1 = (σ_1 σ_2⁻¹)² in H_3 is the HIGGS Yukawa period-coupling
+    knot in m_μ/m_e = Vol(4_1)/ℏ_{q_0}² (Derived +211.21 ppb at proton q_0;
+    rem:cal2-higgs-knot-coupling), not the muon's own identity carrier. Both 4_1
+    and backup #4 T(2,5) are evaluated below strictly as audit-only diagnostics.
 
 This module:
   1. Defines canonical lepton braid words in the (c, d, gen_idx) format

@@ -33,11 +33,11 @@ The Hopf link $L2a1 = T(2, 2)$ is the simplest non-trivial link: two circles lin
 \end{tikzpicture}
 ```
 
-The full torus-link family $T(2, 2k)$ supplies the electroweak bosons: $T(2,2)$ gluon, $T(2,4)$ $W$, $T(2,6)$ $Z$, $T(2,8)$ Higgs.
+The full torus-link family $T(2, 2k)$ supplies the electroweak bosons ($T(2,2)$ gluon, $T(2,4)$ $W$, $T(2,6)$ $Z$, $T(2,8)$ Higgs), while in $B_3$ the odd three-braids $\sigma_0\sigma_1\sigma_0$, $\sigma_0^4\sigma_1^{-1}$, and $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$ close to the primary charged-lepton two-component link ladder: the positive Hopf link $2^2_1 = T(2,2)$ ($e^-$), the Solomon torus link $4^2_1 = T(2,4)$ ($\mu^-$), and the hyperbolic Whitehead link $5^2_1 = L5a1$ ($\tau^-$, $\mathrm{Vol} = 4G \approx 3.6639$).
 
-## Trefoil $3_1 = T(2,3)$
+## Trefoil $3_1 = T(2,3)$ (two-strand backup ladder)
 
-The trefoil knot is the simplest non-trivial knot, and the canonical **electron** identity. Its braid word $\sigma_0^3 \in B_2$ closes to a 3-cusp shape with three over/under crossings. The crossing energy $3 \cdot \mathfrak{E}_\times(q) = \frac{3}{2}(q - q^{-1})$ fixes the leptonic mass quantum.
+The trefoil knot is the simplest non-trivial single-component knot and serves as the two-strand backup model for the **electron** (alongside the primary three-strand word $\sigma_0\sigma_1\sigma_0 \in B_3 \to T(2,2)$) and the generation-partner label of $(\mathfrak{u}, \mathfrak{d})$. Its braid word $\sigma_0^3 \in B_2$ closes to a 3-cusp shape with three over/under crossings, with crossing energy $3 \cdot \mathfrak{E}_\times(q) = \frac{3}{2}(q - q^{-1})$.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt]
@@ -51,11 +51,11 @@ The trefoil knot is the simplest non-trivial knot, and the canonical **electron*
 \end{tikzpicture}
 ```
 
-The torus-knot family $T(2, 2k+1)$ extends to the muon $T(2,5)$, tau $T(2,7)$, and beyond.
+In the preserved two-strand comparison ladder, the torus-knot family $T(2, 2k+1)$ extends to $T(2,5)$ (backup $\mu^-$; quark-partner label of $\mathfrak{c},\mathfrak{s}$) and $T(2,7)$ (backup $\tau^-$; quark-partner label of $\mathfrak{t},\mathfrak{b}$).
 
-## Figure-eight $4_1$ — the mass mechanism
+## Figure-eight $4_1$ --- the mass mechanism
 
-The figure-eight $4_1$ is the smallest hyperbolic knot ($\mathrm{Vol}(4_1) \approx 2.0299$, the CAL-2 calibration anchor). Its braid word is $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$. The alternating positive/negative crossings give amphichirality $4_1 \cong 4_1^{\,\text{mirror}}$ (invariance under $q \mapsto q^{-1}$). This property selects $4_1$ as the **Higgs / mass mechanism**.
+The figure-eight $4_1$ is the smallest hyperbolic knot ($\mathrm{Vol}(4_1) \approx 2.0299$, entering the Higgs Yukawa period-coupling relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_{q_0}^2$, evaluated as a $+211.21\;\mathrm{ppb}$ forward prediction at the proton-pinned aether parameter $q_0$ while the CAL-2 muon-ratio pin remains on hold). Its braid word is $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$. The alternating positive/negative crossings give amphichirality $4_1 \cong 4_1^{\,\text{mirror}}$ (invariance under $q \mapsto q^{-1}$). This property selects $4_1$ as the **Higgs / mass mechanism**.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt]

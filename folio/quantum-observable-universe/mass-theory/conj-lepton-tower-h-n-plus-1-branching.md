@@ -1,4 +1,4 @@
-*Let $K_\ell$ be the canonical knot for the lepton at tower-index $m$ (electron $m=1$, muon $m=2$, tau $m=3$). The canonical mass-tower correction factor is*
+*Let $K_\ell$ denote the generation-$m$ lepton carrier (electron $m=1$, muon $m=2$, tau $m=3$, indexed on the preserved two-strand odd-winding backup tower $T(2,2m+1)$ alongside the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$). The conjectured mass-tower branching factor is*
 
 $$
   \xi_m \;=\; \frac{[2m-1]_q \cdot [m]_q}{[2m]_q}.
