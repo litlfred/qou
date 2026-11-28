@@ -63,11 +63,6 @@ export default chapter({
           ],
         }),
         section({
-          title: "Simulators",
-          label: "sec:introduction-simulations",
-          blocks: ["intro-simulations"],
-        }),
-        section({
           title: "Author's note",
           label: "sec:authors-note-status",
           blocks: [
@@ -80,6 +75,11 @@ export default chapter({
               blocks: ["authors-note-contributions"],
             }),
           ],
+        }),
+        section({
+          title: "Simulators",
+          label: "sec:introduction-simulations",
+          blocks: ["intro-simulations"],
         }),
       ],
     }),

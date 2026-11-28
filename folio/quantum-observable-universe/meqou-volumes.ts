@@ -59,6 +59,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "0.0.1 Document outline, with the reading paths for physicists and for mathematicians",
       "0.0.2 Structure of the knowledge graph: document, Lean, compute, linearized paper",
       "0.0.3 Author's note",
+      "0.0.4 Simulators, and the compute stack they run on",
       "0.1 Introduction, philosophy and motivation",
       "0.2 For the physicist",
       "0.3 For the mathematician",
