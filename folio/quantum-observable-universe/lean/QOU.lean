@@ -2181,3 +2181,6 @@ import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.YoungDiagramCellsBridges
 import QOU.Core.HookLengthAndContentCompleteBridges
 import QOU.Nuclear.QBetaCosResummationAndBoostD
+import QOU.Nuclear.URungCasoratianAndH4Leakage
+import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
+import QOU.BringsSurface.BringFourValentUqLatticeGauge
