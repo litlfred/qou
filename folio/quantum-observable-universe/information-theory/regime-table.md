@@ -1,4 +1,4 @@
-All quantitative regime claims in this chapter and Chapter 9 unify into a single table. Per-section tables covering [operational entropy](#def:operational-entropy), [information speed of light](#def:information-speed-of-light), [gravitational constant](#def:gravitational-constant), and [Hausdorff dimension recurrence](#rem:hausdorff-dimension-recurrence) are direct projections of this master table to relevant rows.
+All quantitative regime claims in this chapter and [Gravity and Spacetime Emergence](#chap:gravity-spacetime-emergence) unify into a single table. Per-section tables covering [operational entropy](#def:operational-entropy), [information speed of light](#def:information-speed-of-light), [gravitational constant](#def:gravitational-constant), and [Hausdorff dimension recurrence](#rem:hausdorff-dimension-recurrence) are direct projections of this master table to relevant rows.
 
 | Regime | $q$ | $\hbar_q$ | $c_q$ | $\eta_q$ | $d_H(q)$ | $G_q$ | Description |
 |---|---|---|---|---|---|---|---|

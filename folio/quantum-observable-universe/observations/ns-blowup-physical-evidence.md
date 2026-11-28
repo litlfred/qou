@@ -27,11 +27,11 @@ If the inflationary epoch traversed a regime where classical NS regularity faile
 ### D. Laboratory-accessible probes
 
 - **BEC vortex reconnection events** ([BEC vortex data](#rem:bec-vortex-data)): The near-blow-up moment at a vortex reconnection produces a sharp aether-reversion signature detectable as a transient violation of classical helicity conservation.
-- **High-Reynolds-number laboratory turbulence:** Intermittency exponents match the surreal-order predictions of Section A to leading standard-part order.
+- **High-Reynolds-number laboratory turbulence:** Intermittency exponents match the surreal-order predictions of the [surreal appendix](#app:surreals) to leading standard-part order.
 
 ## Quantitative handles
 
-The table below pins each qualitative prediction to a concrete observational handle from Chapter 7:
+The table below pins each qualitative prediction to a concrete observational handle from [Fluid Dynamics of the Brane](#chap:fluid-dynamics):
 
 | Signature | QOU data row | Quantitative anchor |
 |---|---|---|
