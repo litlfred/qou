@@ -1,0 +1,114 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T16:41:28.101308+00:00",
+  "commitSha": "c21a8bdff5d21b6d1ff5d5aa3bdc690b9674256a",
+  "assertions": [
+    {
+      "name": "convd_x_d_strictly_bar_even_and_rung_product_prunes_bar_odd",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "X_D(q_0^(-1)) - X_D(q_0) = 3.77e-88 (< 1e-75) and polynomial rung prune c_k = cbar_k verified."
+    },
+    {
+      "name": "four_one_qzeilberger_bar_covariance_and_apoly_branches_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "4_1 q-Zeilberger N=1..6 bar-covariance residual 4.118e-84 and A_41(x, +-1) branch residual 6.434e-86 (< 1e-75)."
+    },
+    {
+      "name": "convd_c2_even_strictly_between_minus8_and_minus7",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "c_2^(even, D) = -7.45876032789888 lies strictly in (-8, -7), missing -8 by +0.5412396721."
+    },
+    {
+      "name": "two_saddle_4_1_cumulants_positive_and_parity_split_exact",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "omega_1=0.55421647 > 0, omega_2=0.73108181 > 0, D_1=11/72 > 0, D_2=697/10368 > 0; conjugate-saddle parity split residual 3.731e-89."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 18,
+  "computation": "aj-two-saddle-bar-parity-convd-probe",
+  "scriptFile": "aj_two_saddle_bar_parity_convd_probe.py",
+  "scriptHash": "a7fe1ff8db1b",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/aj_two_saddle_bar_parity_convd_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/aj_two_saddle_bar_parity_convd_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of Bean cjo1 (Lean companion QOU/BraidsAndKnots/FourOneAJSaddleParityAndConvDRung.lean): tests whether the two conjugate AJ / Kashaev saddles of 4_1 emit c_2 = -1 (bar-odd) and c_2 = -8 (bar-even) under canonical Convention D. Establishes an unambiguous three-fold honest negative: (1) Convention D's expansion variable X_D = u * Vhat_D is strictly bar-even, pruning all bar-odd c_k slots (and 4_1's q-Zeilberger operator ratios have twist-1 bar symmetry); (2) canonical c_2^{even, D} = -887/144 - 3*sqrt(3)/4 = -7.45876032789888... misses -8 by +0.54123967... (+6.77%); (3) both 4_1 saddle cumulants (omega_1 = +0.554216..., omega_2 = +0.731081...) and unlogged Dimofte-Garoufalidis coefficients (D_1 = 11/72, D_2 = 697/10368) are strictly positive and Galois/period-incommensurable with (-1, -8).",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "lean_module": "QOU/BraidsAndKnots/FourOneAJSaddleParityAndConvDRung.lean"
+  },
+  "data": {
+    "check_1_bar_parity_prune_convd_and_qzeilberger": {
+      "x_d_q0": "0.0108476483939581462697052195150541247486857130036859019638768",
+      "x_d_bar_residual": "3.77018378134865399277755286142945969380496551359957726600567e-88",
+      "z_d_q0": "0.612688037146465251595829863945899248026308391545064759724287",
+      "z_d_bar": "0.403627738350825936164983650816224304166550896282040204342591",
+      "legacy_conv_c_bar_asymmetry_q0_sq_minus_1": "0.232052454166763931269804513535636184849681422916999801483287",
+      "qzeilberger_n1_to_6_bar_covariance_max_residual": "4.11804607157442313451116173877735117488670366498769826174913e-84",
+      "apoly_longitudinal_pm1_branch_max_residual": "6.43444698683503614767369021683961121076047447654327853398301e-86",
+      "sympy_polynomial_rung_prune_verified": true
+    },
+    "check_2_canonical_convd_c2_vs_targets": {
+      "c2_even_convd_exact_expr": "-887/144 - 3*sqrt(3)/4",
+      "c2_even_convd": "-7.45876032789888019236780697835162649742932616258000769326408",
+      "gap_from_minus_8": "0.541239672101119807632193021648373502570673837419992306735923",
+      "gap_from_minus_1": "-6.45876032789888019236780697835162649742932616258000769326408",
+      "cleared_144_c2_even_convd": "-1074.06148721743874770096420488263421562982296741152110783003",
+      "cleared_144_minus_8": "-1152.00000000000000000000000000000000000000000000000000000000",
+      "cleared_144_minus_7": "-1008.00000000000000000000000000000000000000000000000000000000"
+    },
+    "check_3_two_aj_kashaev_saddles_4_1": {
+      "vol_4_1_2cl2_pi3": "2.02988321281930725004240510854904057188337861506059958403498",
+      "n_eff_2pi_over_ln_q0": "60.2179598524791980753277313288083778406700514519646463011164",
+      "omega_1_11sqrt3pi_over_108": "0.554216472404899898792635023168436473753464686917226286979687",
+      "omega_2_2pi2_over_27": "0.731081807488100638432184518509344528541755511647465972326915",
+      "omega_3": "2.65452705694954534760901557815989934493202729775885919027771",
+      "omega_4": "13.0947749263816719467368348470412906755463695417327453028311",
+      "dg_d1_11_over_72": "0.152777777777777777777777777777777777777777777777777777777778",
+      "dg_d2_697_over_10368": "0.0672260802469135802469135802469135802469135802469135802469136",
+      "omega1_sq_288_eq_121_omega2_residual": "0.0",
+      "conjugate_saddle_sym_even_half_at_q0": "0.000202606700217637543352739076519934527449790484937053199998065",
+      "conjugate_saddle_antisym_odd_half_at_q0": "0.00921566446649543601280334587424770645062735363956297698939301",
+      "conjugate_saddle_parity_split_residual": "3.73091103362627218035278668578956948866116378949958166948478e-89",
+      "cjo1_hypothesis_verdict": "REFUTED_HONEST_NEGATIVE"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
