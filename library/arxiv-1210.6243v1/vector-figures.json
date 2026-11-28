@@ -794,6 +794,19 @@
         ],
         "between": [],
         "outside": 13
+      },
+      "narrative": {
+        "text": "Figure 2 (p. 7), mask movement. Thirteen false-colour distributions as the mask is moved across the double slit, with the mask-centre position printed on each panel: 2760 nm at the top to -2680 nm at the bottom. The pattern goes from mostly blocked, through single-slit P1 (2500 nm), to double-slit P12 (-140 nm), back to single-slit P2 (-2500 nm), and to mostly blocked. The slits are 50 nm wide and 280 nm apart; the mask has a 5 um opening. Positions: tables/table-2-fig2-mask-positions.csv.",
+        "lang": "en",
+        "state": "draft",
+        "drafted_by": {
+          "kind": "agent",
+          "id": "claude-code",
+          "model": "claude-opus-5-5",
+          "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+          "date": "2026-11-28"
+        },
+        "drafted_at": "2026-11-28"
       }
     }
   ]

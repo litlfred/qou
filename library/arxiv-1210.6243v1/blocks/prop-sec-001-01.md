@@ -1,0 +1,1 @@
+A 600 eV electron beam from a thermionic tungsten filament and electrostatic lenses was collimated by a slit 2 um wide and 10 um tall placed at 16.5 cm; the double slit was 30.5 cm from the collimation slit. The patterns were magnified by an electrostatic quadrupole lens, imaged on a microchannel plate and phosphor screen, and recorded with a CCD camera.

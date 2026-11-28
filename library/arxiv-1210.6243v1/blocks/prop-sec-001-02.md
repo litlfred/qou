@@ -1,0 +1,1 @@
+The double slit consists of two 50 nm wide slits with a centre-to-centre separation of 280 nm, each 4 um tall with a 150 nm support midway along its height. The mask is 5 um wide by 10 um tall and was placed 230 um from the double slit, in a frame moved by a piezoelectric actuator. (The figure 1 caption gives the mask as 20 um tall.)
