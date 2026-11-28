@@ -1,13 +1,13 @@
 ---
 # qou-s5qs
 title: '5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-11-28T19:58:00Z
+updated_at: 2026-11-28T20:25:00Z
 parent: qou-dk7p
 ---
 
@@ -31,3 +31,10 @@ following Garoufalidis-Gu-Marino (arXiv 2012.00062), where the 4_1 Stokes consta
 ## Scope
 
 Moves content to the algebraic side. Derives no physical number and closes no derivation gap. No empirical value in any proof.
+
+## 2026-11-28 — stage 1 on branch claude/stokes-q-series-4-1-2026-11-28 (commit 92434a208, no PR yet; owner asked first)
+
+- Lean `QCalculus/FigureEightStokesQSeries.lean`, sorry-free, axioms propext/Classical.choice/Quot.sound: G^0, G^1, E_1, W_{-1}, 2S^+, 2S^- over any CommRing as formal power series; cut-off independence proved; W_{-1}(0) = [[0,-2],[1,1]], det = 2, S^+(0) = [[1,3],[0,1]], S^-(0) = [[1,0],[-3,1]].
+- Erratum found in GGM (5.59a) as printed in the v3 TeX source held at library/arxiv-2012.00062v3: left factor's first row has the wrong sign (gives S^+(0) = [[-1,-3],[0,1]], det S^+ = -1). Fixed independently by eq. (21): rotated 3D index from the DGG tetrahedral index gives 1 - 8q - 9q^2 + 18q^3 + 46q^4 + 90q^5 + 62q^6, matching (61).
+- Probe `computations/probes/figure_eight_stokes_q_series_probe.py` + witness, int/Fraction only, 8/8 checks; det S^+ = 1 to q^8.
+- Not yet: the tetrahedral index in Lean (needs Laurent series in q^{1/2}); integrality of S^+ beyond q^0; rewiring StokesDTBPSBridge / StokesConstantQDimCategoricity (plan step 3).
