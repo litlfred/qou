@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "unknown",
+  "reason": "`python3 -m pytest` could not start (exit 2)",
+  "mode": "strict",
+  "exit_codes": [
+    2
+  ],
+  "seconds": 0.6,
+  "output_sha256": "dd4e61d25495754b9c7396eeb8a771a8d1b7bf564faf934da31842692e5fcb2f",
+  "output_head": "\n==================================== ERRORS ====================================\n__________ ERROR collecting tests/test_clarabel_batch_and_nuclides.py __________\nImportError while importing test module '/tmp/claude-0/-home-claude/9fc8d333-d5f8-56d1-a514-070a6c112eb5/scratchpad/wt3/tools/pyhecke/tests/test_clarabel_batch_and_nuclides.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntools/pyhecke/tests/test_clarabel_batch_and_nuclides.py:25: in <module>\n    from compound_shift_nf import build_atom_nf_mp  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncomputations/compound_shift_nf.py:64: in <module>\n    from hecke_core_symbolic import _ground_state_ordering  # noqa: E402",
+  "counts": {
+    "unknown": 1
+  }
+}

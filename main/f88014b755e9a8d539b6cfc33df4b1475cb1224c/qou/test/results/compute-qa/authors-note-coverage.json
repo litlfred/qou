@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "authors-note-coverage",
+  "node": "Task_Staleness",
+  "title": "Author-note Lean-coverage drift gate",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 0.0,
+  "output_sha256": "b485157fabfdbd5669d8e19266fac30976247706f4ec39d14fddebe326df663e",
+  "output_head": "error: Cannot find module '../folio-assistant/folio-assistant-sci/scripts/lean-coverage' from '/tmp/claude-0/-home-claude/9fc8d333-d5f8-56d1-a514-070a6c112eb5/scratchpad/wt3/scripts/refresh-authors-note.ts'\n\nBun v1.4.4 (Linux x64)",
+  "counts": {
+    "fail": 1
+  }
+}
