@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bettin-drappeau2019",
+  "type": "article-journal",
+  "title": "Modularity and value distribution of quantum invariants of hyperbolic knots",
+  "author": [
+    {
+      "family": "Bettin",
+      "given": "S."
+    },
+    {
+      "family": "Drappeau",
+      "given": "S."
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "volume": "382",
+  "issue": "3-4",
+  "page": "1631-1679",
+  "issued": {
+    "date-parts": [
+      [
+        2022,
+        4
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00208-021-02288-2",
+  "URL": "https://doi.org/10.1007/s00208-021-02288-2",
+  "note": "Math. Ann. 382 (2022), no. 3-4, 1631-1679; arXiv:1905.02045 [math.NT], held in full at library/arxiv-1905.02045v3/. Proves Zagier's quantum modularity conjecture (Thm. 1) for hyperbolic knots K != 7_2 with <= 7 crossings (with 4_1 constant delta_{4_1} = i*sqrt(3) in Remark 3, giving 1-loop constant -(1/4)*ln 3), proves the uniform cotangent-sum reciprocity formula for J_{4_1,0} (Thm. 2), and proves the continued-fraction law ln J_{4_1,0}(e^{2*pi*i*alpha}) ~ (Vol(4_1)/(2*pi))*Sigma_CF(alpha) and typical-conjugate asymptotic (12/pi^2)*(Vol(4_1)/(2*pi))*ln n*ln ln n (Thm. 3). Journal metadata and DOI verified via Crossref API (2026-11-28)."
+}

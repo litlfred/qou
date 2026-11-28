@@ -1,4 +1,3 @@
-*Proof.*
 The matrix identity $T^{n+1} = T \cdot T^n$ directly yields $(T^{n+1})_{21} = (T)_{11} (T^n)_{21} + (T)_{12} (T^n)_{22}$. Substitute $(T)_{11} = q - q^{-1}$ and $(T)_{12} = 1$. Using $\det T = -1$, identify $(T^n)_{22} = (T^{n-1})_{21}$. This produces the Chebyshev recurrence. $\square$
 
 The coefficient $q - q^{-1}$ in the recurrence defines the **Hecke deformation**. This is the identical parameter controlling parity violation ([Lee--Yang--Wu](#prop:parity-violation-skein)). At $q = 1$, the recurrence degenerates to $\hat{V}(n+1) = \hat{V}(n-1)$ (period 2, erasing shell structure).
@@ -13,7 +12,7 @@ $$
   E_0 \cdot \hat{V}(n, q)
 $$
 
-where $E_0$ sets the ground-state energy scale. This originates from the electron-proton crossing energy at the substrate parameter $q$.
+where $E_0$ sets the ground-state energy scale. This originates from the electron-proton crossing energy at the aether parameter $q$.
 
 The transition energy (photon energy for $n \to n+1$) is:
 
@@ -35,7 +34,7 @@ $$
   \cdot \lambda_+^n \cdot (\lambda_+ - 1)
 $$
 
-The **Rydberg scaling** $E_n \propto 1/n^2$ emerges in the regime $\lambda_+ \approx 1 + \epsilon$ with $\epsilon = \lambda_+ - 1 \ll 1$. At the substrate parameter $q$, $\epsilon = 0.1073$. For low shells ($n = 1, 2, 3, \ldots$):
+The **Rydberg scaling** $E_n \propto 1/n^2$ emerges in the regime $\lambda_+ \approx 1 + \epsilon$ with $\epsilon = \lambda_+ - 1 \ll 1$. At the aether parameter $q$, $\epsilon = 0.1073$. For low shells ($n = 1, 2, 3, \ldots$):
 
 $$
   \lambda_+^n \approx e^{n\epsilon}

@@ -10,6 +10,8 @@ The mirror operation $\sigma$ reverses all crossings. For chiral knots, it produ
 
 ## Table 1: Fundamental knots
 
+Throughout Tables 1, 3, and 5, $J(q)$ denotes the unknot-normalized Jones polynomial determined by $J(0_1) = 1$ and the skein relation $q^{-1} J(L_+) - q J(L_-) = (q^{1/2} - q^{-1/2}) J(L_0)$ (specializing the two-variable HOMFLY polynomial at $v = q$, $z = q^{1/2} - q^{-1/2}$).
+
 See [Table 1](#tbl:building-block-knots-table1-data).
 
 Torus knots have $\mathrm{Vol} = 0$. Their mass arises entirely from crossing energy at $q \neq 1$.
@@ -38,14 +40,14 @@ $$
 $$
 
 - **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy. The trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
-- **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. The figure-eight volume determines $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_q^2$, fixing $q_0$.
+- **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. The CAL-2 calibration sets $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_q^2$ and so fixes $q_0$; this is a calibration, not a derived mass.
 - **Links**: Linking numbers contribute inter-component crossing energy.
 
 ## Jones polynomial at $q = q_0$
 
 See [Table 5](#tbl:building-block-knots-table5-data).
 
-At $q = q_0$, the polynomial encodes the $q$-deformation of the knot's categorical action.
+Evaluating the exact polynomials $J(q)$ of Tables 1--3 at the proton-anchored aether parameter $q_0 \approx 1.10997858$ yields the numerical values in Table 5, encoding the $q$-deformation of each knot's categorical action.
 
 ## Table 5: Categorical action at $q = q_0$
 

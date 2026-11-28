@@ -1,6 +1,5 @@
 The Hecke algebra $H_n(R, q)$ and the Jones-Markov trace admit a direct probabilistic interpretation: each Hecke generator acts as a stochastic transition operator. The product factorization corresponds to independent one-step expectations along a Markov chain.
 
-**Proposition.**
 *Let $H_n(R, q)$ be the Iwahori-Hecke algebra.*
 
 **(i)** *Spectral idempotents.*
@@ -20,4 +19,4 @@ $$
 **(iv)** *Independence and factorization.*
 *The product formula factors as independent one-step expectations only when each generator occurs at most once in the word. Then the Markov property peels one generator at a time and $\mathrm{tr}_M(\sigma_{i_1}\cdots\sigma_{i_\ell}) = z^{\ell}$. When a generator repeats the factorisation fails: for $w = \sigma_1\sigma_2\sigma_1$, $\mathrm{tr}_M(w) = h z^2 + z$ with $h = q - q^{-1}$, not $z^3$. So in general a vertex volume is not determined locally; it depends on the other generators in the word.*
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It applies $q$-deformation identities over an abstract coefficient ring and specializes them to real-valued observables at $q_0$.

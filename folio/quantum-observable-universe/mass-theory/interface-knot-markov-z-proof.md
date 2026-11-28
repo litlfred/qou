@@ -1,4 +1,4 @@
-### Proof (Markov axiom + Hecke skein)
+*(Markov axiom and Hecke skein.)*
 
 For a positive interface generator $\sigma_g$, the **Markov axiom**
 ([Existence and non-degeneracy of the Markov trace (Jones, 1987)](#thm:jones-markov-trace)) gives
@@ -118,8 +118,8 @@ $$
   w_{p} + w_{n} = 1,
 $$
 
-with $\delta$ the substrate flavour split of
-[the substrate flavor split conjecture](#conj:flavor-split-substrate-mass). A like-flavour
+with $\delta$ the aether flavour split of
+[the aether flavor split conjecture](#conj:flavor-split-aether-mass). A like-flavour
 bond has no mean to tilt — averaging $f_{pp}$ with itself returns $f_{pp}$ for
 any weights summing to one — which is why the weighting is defined at the p-n
 interface and nowhere else.
@@ -132,7 +132,7 @@ $$
   \;=\; \frac{(q-1)^{5}(q+1)^{3}(q^{2}+1)}{12\,q^{5}},
 $$
 
-nonzero for $q \neq 1$ (about $1.67 \times 10^{-5}$ at the substrate anchor).
+nonzero for $q \neq 1$ (about $1.67 \times 10^{-5}$ at the aether anchor).
 The unweighted factor above is the only one of the two that is bar-even, and
 the derivation in this proof — trace-linearity from the single Markov axiom —
 yields that one. The weighted form requires $\delta$ as an additional input
@@ -156,10 +156,10 @@ The colour weighting uses $\varepsilon = \delta/4$, and
 $\overline{\delta} = -q^{2}\delta$, so it misses bar-oddness by exactly a factor
 of $q^{2}$ and nothing else. That factor localises: in the factored form
 $\delta \sim \hbar_q^{2}\, h_q\, [2]_q$ of
-[the closed and factored forms of the substrate flavor split](#prop:flavor-split-substrate), the Hecke
+[the closed and factored forms of the aether flavor split](#prop:flavor-split-aether), the Hecke
 crossing $h_q$ is already bar-odd and the doublet integer $[2]_q$ is bar-even,
 so the **entire** obstruction is the $\hbar_q^{2}$ prefactor — the two quanta of
-substrate Planck action.
+aether Planck action.
 
 Consequently a bar-invariant colour weighting **exists**: $\varepsilon = q\,\delta\,E/4$
 is bar-odd for *any* bar-even $E$, since $\overline{q\delta} = -q\delta$. Two
@@ -173,15 +173,15 @@ the weighting; selecting $E$ requires re-deriving the colour weighting from the
 colour-tube geometry, and no particular $E$ is asserted here. All of the above
 is checked in exact arithmetic
 (17 assertions), and the four identities that are field-theoretic rather than
-substrate-specific — $\overline{z} = z - h$, the bar-symmetriser form, the bar
+aether-specific — $\overline{z} = z - h$, the bar-symmetriser form, the bar
 defect $-(\overline{\varepsilon} + \varepsilon)h$, and the bar-even-iff-offset-bar-odd
 equivalence — are proved over an arbitrary characteristic-zero field.
 
-### Full-trace verification at convention D (4 atoms)
+### Full-trace verification at $z = q^3/(q^2+1)$ (4 atoms)
 
-$\mathrm{tr}_M$ is evaluated as $\sum_\lambda y_\lambda\,\chi_\lambda$ with the
-convention-D weights at $z = q^3/(q^2+1)$ and Hoefsmit characters in MPFR at the
-proton pin $q_0$, for $H_n$ with $n \in \{6, 9, 12\}$; averaged letters are expanded
+The Markov trace $\mathrm{tr}_M$ is evaluated as $\sum_\lambda y_\lambda\,\chi_\lambda$ with the
+two-row weights at $z = q^3/(q^2+1)$ and Hoefsmit characters in MPFR at
+$q_0$, for $H_n$ with $n \in \{6, 9, 12\}$; averaged letters are expanded
 by linearity, and the route is checked against the independent Markov-ascent trace
 before use. Census word ($p$-$n$ interface $=\sigma_g$, as listed below):
 
@@ -197,7 +197,7 @@ $\sigma_g - h(\tfrac12 - \tfrac{\delta}{4})$ instead of $\sigma_g$; with that fa
 place of $z$ the ratios are $\approx 0.50822979$, $0.20513564$, $0.31138631$ and
 $0.12568415$, again equal to the predicted product to $\le 5\times10^{-50}$ (and
 likewise for the colour-blind $\sigma_g - h/2$). The identity ($\star$) therefore holds
-at convention D on every word tested, at the $10^{-50}$ floor of the arithmetic.
+at $z = q^3/(q^2+1)$ on every word tested, at the $10^{-50}$ floor of the arithmetic.
 
 Per-atom interface census (from the canonical atom braid word):
 
@@ -233,7 +233,7 @@ at the $\mathrm{tr}_M$ level.
 The factorisation $(\star)$ isolates the **interface** contribution
 to the $\mathrm{tr}_M$ ratio.  The complementary **constit** factor —
 $\mathrm{tr}_M(\mathcal{B}_K^{\mathrm{vac}})$ at varying $Z$ — admits its own
-clean categorical form at the substrate point:
+clean categorical form at the aether point:
 $$
   \frac{\mathrm{tr}_M\!\bigl(\beta_{(Z+1, N)}^{\mathrm{constit}}\bigr)}
        {\mathrm{tr}_M\!\bigl(\beta_{(Z, N)}^{\mathrm{constit}}\bigr)}
@@ -242,16 +242,15 @@ $$
 $$
 This is the content of
 the conjectured constituent factor $2q - 1$, whose $0.033\%$ agreement was measured at the
-excised convention-C weight on the earlier grouped intra-nucleon word.
+half-argument weight $\sqrt{q}/(q+1)$ on the grouped intra-nucleon word.
 
-**The step does not survive at convention D.** The constituent product is
-multiplicative over disjoint strand blocks (checked to $10^{-50}$), so the constit
+**The step does not survive at $z = q^3/(q^2+1)$.** The constituent product is
+multiplicative over disjoint strand blocks (checked to $10^{-50}$), so the constituent
 step is the single-proton trace $\mathrm{tr}_M(\beta_p)$. At $z = q^3/(q^2+1)$ and
 $q_0$ this is $\approx 0.62932840$ on the canonical (alternating) word and
 $\approx 1.14575969$ on the grouped word, against $2q_0 - 1 \approx 1.21995717$:
 misses of $48.4\%$ and $6.1\%$. The full per-$Z$ step on the canonical word is
 correspondingly $\approx 0.38558198$, not $q^3(2q-1)/(q^2+1) \approx 0.7475$. This is a
-scope-limited negative: the identification $(2q-1)$ for the constit factor does not
-hold at convention D for either intra-nucleon ordering; it says nothing about
-whether some other closed form describes the D-frame step. The C-era formula
-$\tfrac{2q-1}{q^{1/2}+q^{-1/2}}$ is kept only as a historical form.
+scope-limited negative: the identification $(2q-1)$ for the constituent factor does not
+hold at $z = q^3/(q^2+1)$ for either intra-nucleon ordering; it says nothing about
+whether some other closed form describes the per-$Z$ step.

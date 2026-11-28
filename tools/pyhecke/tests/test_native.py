@@ -1,20 +1,30 @@
 """Tests for the PyO3 native acceleration layer.
 
 Skipped if `pyhecke_native` has not been built (requires
-`cd tools/pyhecke-native && maturin build && pip install target/wheels/*.whl`).
+`bash scripts/build-pyhecke-native.sh` or
+`cd crates/pyhecke-native && maturin build --release --out target/wheels && pip install target/wheels/*.whl`).
 """
 
 from __future__ import annotations
 
 import pytest
 
-from pyhecke import bridge
+from pyhecke import bridge, gram as _pg
 
 
-pytestmark = pytest.mark.skipif(
-    not bridge.has_native(),
-    reason="pyhecke_native wheel not installed — run `maturin build && pip install ...`",
+def _native_convergent() -> bool:
+    return bridge.has_native() and _pg._native_ok()
+
+
+_requires_convergent_native = pytest.mark.skipif(
+    not _native_convergent(),
+    reason=(
+        "pyhecke_native wheel absent or stale pre-convention-D build "
+        "(gram._native_ok() is False) — rebuild via `bash scripts/build-pyhecke-native.sh`"
+    ),
 )
+
+pytestmark = _requires_convergent_native
 
 
 def _canonical_q0() -> float:
@@ -36,14 +46,21 @@ def _canonical_q0() -> float:
     return float(_pg.q0)
 
 
-def _cargo_version() -> str:
-    """`version = "..."` from `pyhecke-native/Cargo.toml`."""
-    import re
+def _pyhecke_native_dir():
     from pathlib import Path
-    toml = (Path(__file__).resolve().parents[2]
-            / "pyhecke-native" / "Cargo.toml").read_text()
+    repo_root = Path(__file__).resolve().parents[3]
+    cand = repo_root / "crates" / "pyhecke-native"
+    if cand.is_dir():
+        return cand
+    return Path(__file__).resolve().parents[2] / "pyhecke-native"
+
+
+def _cargo_version() -> str:
+    """`version = "..."` from `crates/pyhecke-native/Cargo.toml`."""
+    import re
+    toml = (_pyhecke_native_dir() / "Cargo.toml").read_text()
     m = re.search(r'(?m)^version\s*=\s*"([^"]+)"', toml)
-    assert m, "no version in pyhecke-native/Cargo.toml"
+    assert m, "no version in crates/pyhecke-native/Cargo.toml"
     return m.group(1)
 
 
@@ -251,8 +268,7 @@ def test_native_version_bumped():
     from pathlib import Path
 
     assert pyhecke_native.__version__ == _cargo_version()
-    pyproject = (Path(__file__).resolve().parents[2]
-                 / "pyhecke-native" / "pyproject.toml")
+    pyproject = _pyhecke_native_dir() / "pyproject.toml"
     if pyproject.exists():
         m = re.search(r'(?m)^version\s*=\s*"([^"]+)"', pyproject.read_text())
         if m:

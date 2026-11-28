@@ -18,7 +18,7 @@ $$
   \to H^2(\mathcal{S}, \mathbb{G}_m) = 0.
 $$
 
-On a closed surface $H^2(\mathcal{S}, \mathbb{G}_m) = 0$, so $\partial_n$ is surjective; its source modulo $n$ is $\mathbb{Z}/n$ via the degree (the degree-zero part of $H^1(\mathcal{S}, \mathbb{G}_m)$ is divisible), and $H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$. The [specialisation driving $q = 1$](#rem:substrate-gm-torsion) projects cleanly:
+On a closed surface $H^2(\mathcal{S}, \mathbb{G}_m) = 0$, so $\partial_n$ is surjective; its source modulo $n$ is $\mathbb{Z}/n$ via the degree (the degree-zero part of $H^1(\mathcal{S}, \mathbb{G}_m)$ is divisible), and $H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$. The [specialisation driving $q = 1$](#rem:aether-gm-torsion) projects cleanly:
 
 $$
   \kappa_0 \mapsto
@@ -35,11 +35,11 @@ The resulting class avoids zero if and only if $n \nmid \kappa_0$, that is, if a
 2. The integer set $\{n : n \nmid \chi_{\mathrm{eu}}(\mathcal{S})\}$ extends to infinity (encompassing all primes not dividing $\chi_{\mathrm{eu}}(\mathcal{S})$), so the obstruction remains **persistently nonzero**, piercing infinitely many levels of the Kummer tower.
 3. The obstruction vanishes only at the finite, isolated Kummer levels $n \mid \chi_{\mathrm{eu}}(\mathcal{S})$, which align with the finite set of roots of unity where the category's truncation is compatible with the fixed Euler class.
 
-**What persistence does and does not buy (the genericity caveat).** Items 2 and 3 say the set of surviving Kummer levels is *cofinite*. That measures how **cheap** the condition is, not how strong — and here the cofiniteness is elementary arithmetic: only $n \in \{1, 2, 3, 6\}$ divide $-6$, so the obstruction persists at every other level for no reason having to do with fluid dynamics. (The analogous statement for the substrate *parameter* $q$ — a nonzero polynomial obstruction has cofinite non-vanishing locus — is a parallel fact over a different index set, not the same one, and does not support the level-indexed claim.) A cheap condition cannot **by itself** be equivalent to a uniform statement without collapsing the equivalence.
+**What persistence does and does not buy (the genericity caveat).** Items 2 and 3 say the set of surviving Kummer levels is *cofinite*. That measures how **cheap** the condition is, not how strong — and here the cofiniteness is elementary arithmetic: only $n \in \{1, 2, 3, 6\}$ divide $-6$, so the obstruction persists at every other level for no reason having to do with fluid dynamics. (The analogous statement for the aether *parameter* $q$ — a nonzero polynomial obstruction has cofinite non-vanishing locus — is a parallel fact over a different index set, not the same one, and does not support the level-indexed claim.) A cheap condition cannot **by itself** be equivalent to a uniform statement without collapsing the equivalence.
 
 Consequently "persistently nonzero" is **not** by itself evidence that the NS obstruction is a faithful regularity criterion.
 
-Note also that the divisibility structure is what makes the verdict level-dependent: at $\chi_{\mathrm{eu}}(\mathcal{S}) = -6$ the obstruction *vanishes* at levels $n \in \{1, 2, 3, 6\}$ while persisting at all others. Different restrictions of $\kappa_0$ therefore carry different verdicts at once, and the shared class transfers nothing between the Millennium legs.
+Note also that the divisibility structure is what makes the verdict level-dependent: at $\chi_{\mathrm{eu}}(\mathcal{S}) = -6$ the obstruction *vanishes* at levels $n \in \{1, 2, 3, 6\}$ while persisting at all others. Different root-of-unity specialisations of $\kappa_0$ therefore carry different Kummer verdicts at once, and non-vanishing of $\kappa_0 \bmod n$ at generic $n$ transfers no analytical blowup conclusion to the hydrodynamic limit.
 
 The regularity content therefore sits in the filtration — whether the vortex-knot complexity stays bounded — not in the non-vanishing of the class alone.
 

@@ -1,8 +1,8 @@
-import QOU.Basic
-import QOU.Glossary
+import QOU.Core.Basic
+import QOU.Core.Glossary
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import QOU.BraidKnot.KeystoneBalancedRibbon
+import BraidKnotOctonion.KeystoneBalancedRibbon
 import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
@@ -11,6 +11,9 @@ import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Basic
 import Mathlib.CategoryTheory.NatTrans
+import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
+import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+import Mathlib.CategoryTheory.Linear.LinearFunctor
 import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Ring.Basic
@@ -115,7 +118,7 @@ end FrobeniusHopfData
     category, `A` is a Frobenius–Hopf object in `C`, and `ω` is a fibre
     functor.  The deformation parameter `q` is not part of the base
     definition; it enters via the substrate parameter
-    (Definition 1.x, `SubstrateParameter`).
+    (Definition 1.x, `AetherParameter`).
 
     **Rigidity is deliberately absent here.**  A quantum universe is
     braided but need not have duals; duals are imposed one level up, on
@@ -124,7 +127,7 @@ end FrobeniusHopfData
     instance to this structure.
 
     LaTeX: `\label{def:quantum-universe}` -/
-structure QuantumUniverse (R : Type*) [CommRing R] where
+structure QuantumUniverse (R : Type w) [CommRing R] where
   /-- The monoidal category `C`. Represented as an opaque type with
       `Category` and `MonoidalCategory` instances. -/
   C : Type u
@@ -185,32 +188,32 @@ structure QuantumUniverse (R : Type*) [CommRing R] where
   [balancedInst : @QOU.BraidKnot.Balanced.BalancedCategory C catInst monInst braidedInst]
   /-- The Frobenius–Hopf object `A` in `C`. -/
   frobHopf : @FrobeniusHopfData C catInst monInst
-  /-- The fibre functor `τ : C → Type*` (abstracting `Vect_R` / `R-Mod`).
-      The paper asks for it to be exact, faithful, `R`-linear and monoidal;
-      NONE of those four is carried by this type, which is a bare functor to
-      `Type`.  Recorded rather than silently implied — the gap is real and
-      separate from the `R`-linearity of `C` now carried above. -/
-  fibreFunctor : @CategoryTheory.Functor C catInst (Type w) inferInstance
-  /-- **Faithfulness**: `ω` reflects equality of morphisms.
-      If `ω.map f = ω.map g` then `f = g`. -/
-  fibreFunctor_faithful : @CategoryTheory.Functor.Faithful C catInst (Type w) inferInstance
-    fibreFunctor
-  -- **Monoidality**: `ω` preserves the tensor product up to natural
-  -- isomorphism.  Full `MonoidalFunctor` requires
-  -- `Mathlib.CategoryTheory.Monoidal.Functor`; here we record the
-  -- constraint as a Prop witness.
-  /-- **Monoidality**: `ω(X ⊗ Y) ≅ ω(X) × ω(Y)` and `ω(𝟙) ≅ PUnit`.
-      Encoded as: the image of the unit is inhabited. -/
-  fibreFunctor_unit_inhabited : Nonempty (fibreFunctor.obj (𝟙_ C))
-  /-- **Symmetric Frobenius** (axiom 3).  A closed loop has one amplitude:
-      closing a worldline on the left and closing it on the right compute the
-      same endomorphism of the unit.  Equivalently, the Frobenius form `∫_A`
-      is symmetric and the Nakayama automorphism is trivial.
-
-      This is a genuine restriction, not a consequence of axiom 2: a Frobenius
-      algebra whose form is non-symmetric has `leftTrace ≠ rightTrace`, and
-      then "the trace of a process" — hence any mass read off a trace — would
-      depend on a drawing convention. -/
+  /-- The **transcription functor** (fibre functor) `τ : C ⥤ R-Mod` of
+      `def:quantum-universe` item 3: it transcribes each system of `C` into an
+      `R`-module and each process into a linear map.  Monoidal, faithful,
+      additive and `R`-linear, carried as the instance fields below; exactness
+      is not carried (`C` is not assumed abelian).  Kept field-for-field in sync
+      with `QOU.QuantumUniverse` in `QOU/Core/CategoricalFoundations.lean`. -/
+  fibreFunctor : @CategoryTheory.Functor C catInst (ModuleCat.{w} R) inferInstance
+  /-- `τ` is (strong) monoidal: `τ(X ⊗ Y) ≅ τX ⊗_R τY`, `τ𝟙 ≅ R`, coherently. -/
+  [fibreMonoidal : @CategoryTheory.Functor.Monoidal C catInst monInst (ModuleCat.{w} R)
+    inferInstance inferInstance fibreFunctor]
+  /-- `τ` is faithful: it loses no process. -/
+  [fibreFaithful : @CategoryTheory.Functor.Faithful C catInst (ModuleCat.{w} R) inferInstance
+    fibreFunctor]
+  /-- `τ` is additive. -/
+  [fibreAdditive : @CategoryTheory.Functor.Additive C (ModuleCat.{w} R) catInst inferInstance
+    preInst inferInstance fibreFunctor]
+  /-- `τ` is `R`-linear. -/
+  [fibreLinear : @CategoryTheory.Functor.Linear R _ C (ModuleCat.{w} R) catInst inferInstance
+    preInst inferInstance linInst inferInstance fibreFunctor]
+  /-- **Symmetric Frobenius** (axiom 3 — untwisted `ν = id` / centralizer specialization).
+      Closing a worldline on the left and closing it on the right compute the
+      same endomorphism of the unit (`ν = id`). Holds on `O(G)` at `q = 1` and
+      on the Cartan weight centralizer `[K^{⊗n}, -] = 0`; on full `O_q(SU(2))`
+      at `q ≠ ±1`, the Haar state satisfies `h_q(ab) = h_q(b ν(a))` with
+      non-trivial modular Nakayama automorphism `ν` (`TwistedQuantumUniverse` in
+      `QOU.QuantumObservableUniverse.CategoricalFoundations`). -/
   frobenius_symmetric : ∀ f : frobHopf.obj ⟶ frobHopf.obj,
     frobHopf.leftTrace f = frobHopf.rightTrace f
   /-- **The ground ring is `End(𝟙_C)`.**  The block data below lands in `R`

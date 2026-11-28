@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ describe a [QOU](#def:quantum-observable-universe) governed by [substrate parameter](#def:substrate-parameter) $q \in \mathrm{End}(\mathbf{1})$, with $q > 1$. Let $\Delta_q = d_q\delta_q + \delta_q d_q$ act as the [$q$-Laplacian](#rem:q-laplacian-interpretation) on $\Omega^k(A)$, and set the kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) > 0$.
+Let $(\mathbf{C}, A, \tau)$ describe a [QOU](#def:quantum-observable-universe) governed by [aether parameter](#def:aether-parameter) $q \in \mathrm{End}(\mathbf{1})$, with $q > 1$. Let $\Delta_q = d_q\delta_q + \delta_q d_q$ act as the [$q$-Laplacian](#rem:q-laplacian-interpretation) on $\Omega^k(A)$, and set the kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) > 0$.
 
 **Categorical statement.**
 Let $v_0 \in \ker(\delta_q|_{\Omega^1(A)})$ be a divergence-free initial velocity 1-form carrying finite [Frobenius norm](#def:frobenius-pairing) $\lVert v_0 \rVert_A^2 = \int_A v_0^\dagger \wedge v_0 < \infty$. The [q-deformed Navier--Stokes system](#def:q-navier-stokes) then admits a **unique global solution**
@@ -22,14 +22,14 @@ satisfying:
      \lVert v_0 \rVert_A^2.
    $$
 
-3. **Spectral decay**: The $\Delta_q$-eigencomponents $\hat{v}_k \in V_k \subset \Omega^1(A)$ (where $\Delta_q|_{V_k} = [k]_q^2\mathrm{id}$) satisfy
+3. **Modal balance**: The $\Delta_q$-eigencomponents $\hat{v}_k \in V_k \subset \Omega^1(A)$ (where $\Delta_q|_{V_k} = [k]_q^2\mathrm{id}$) satisfy
 
    $$
-     |\hat{v}_k(t)|  \leq 
-     |\hat{v}_k(0)|e^{-\nu_q [k]_q^2 t}.
+     \frac{d}{dt}|\hat{v}_k(t)|  \leq 
+     -\nu_q [k]_q^2 |\hat{v}_k(t)| + T_k(t),
    $$
 
-   Modes decay at a rate exponential in $k$.
+   where $T_k$ is the rate at which the advection term transfers amplitude into $V_k$. For flows with $T_k \leq 0$ along the solution, such as the linear Stokes flow and Beltrami eigenfields, this gives $|\hat{v}_k(t)| \leq |\hat{v}_k(0)|e^{-\nu_q [k]_q^2 t}$. For the nonlinear flow no single mode need decay.
 
 **Archimedean realisation.**
 Operating under the fibre functor $\tau$, the categorical solution maps directly to a smooth vector field on the [state bundle](#ex:c-quantum-observable-universe) $\mathcal{S}$:

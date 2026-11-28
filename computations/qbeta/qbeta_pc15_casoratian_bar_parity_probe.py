@@ -45,6 +45,10 @@ negative.  ADVANCE (gated on the H_4 Hoefsmit c_4^even build, bean 8we6) only if
 No anchor numerics either way.
 """
 import json, hashlib, datetime, os, sys, subprocess
+_REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+_SUBSTRATE_PY = os.path.join(_REPO_ROOT, "tools", "qou-substrate", "python")
+if _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 import sympy as sp
 
 
@@ -72,6 +76,7 @@ def main():
     a1 = -((x * q - 1) ** 2 * (x * q + 1)
            * (x**4 * q**4 - x**3 * q**3 - x**2 * q**3 - x**2 * q - x * q + 1)) \
          / (x**8 * q**2)
+    b = (x * q + 1) * (x**2 * q - 1) * (x**2 * q**3 - 1) / (x**7 * q)
 
     # Casoratian ratio  W_{N+1}/W_N = a_0 / a_2   (Abel–Heine).
     R = sp.cancel(sp.together(a0 / a2))
@@ -92,20 +97,28 @@ def main():
     shadow_val = sp.nsimplify(R_classical.subs(x, sp.Rational(111, 100)))
     shadow_positive = bool(shadow_val > 0)
 
-    # Cross-consistency: bar-parity of the individual coefficients.
+    # Cross-consistency: bar-parity of ALL FOUR individual coefficients (a0, a1, a2, b).
     def bar_ratio(expr):
         return sp.simplify(sp.cancel(sp.together(expr.subs(bar, simultaneous=True) / expr)))
-    a0_bar, a1_bar, a2_bar = bar_ratio(a0), bar_ratio(a1), bar_ratio(a2)
+    a0_bar, a1_bar, a2_bar, b_bar = bar_ratio(a0), bar_ratio(a1), bar_ratio(a2), bar_ratio(b)
+    expected_monomial = x**9 / q**3
+    uniform_bar_covariant = bool(
+        sp.simplify(a0_bar - expected_monomial) == 0
+        and sp.simplify(a1_bar - expected_monomial) == 0
+        and sp.simplify(a2_bar - expected_monomial) == 0
+        and sp.simplify(b_bar - expected_monomial) == 0
+    )
 
-    passes = bool(is_monomial and shadow_positive)
+    passes = bool(is_monomial and shadow_positive and uniform_bar_covariant)
     verdict = (
-        "PASS — structural bar-parity gate cleared; the 4_1 order-2 Casoratian ratio is "
-        "bar-even up to the monomial twist below, and its q->1 classical shadow is "
-        "positive (consistent with the measured even-channel W_2 = +102.674 > 0). "
-        "NOT excluded as the fibre kernel R(q,xi). ADVANCE is gated on a genuine c_4 rung "
-        "(H_4 Hoefsmit c_4^even build, bean 8we6): only then can the anchor-level "
-        "Casoratian W_3/W_2 be evaluated. A pass here de-risks that build; it is NOT a "
-        "closure and NOT a c_k value."
+        "PASS — structural bar-parity gate cleared (Lean-formalized in "
+        "BraidKnotOctonion/FourOneQZeilbergerBarParity.lean, bean aciw): all four operator "
+        "coefficients (a_0, a_1, a_2, b) transform uniformly by x^9/q^3 under (q,x)->(1/q,1/x), "
+        "so the Casoratian ratio a_0/a_2 has exact twist 1 and positive q->1 classical shadow (= 1). "
+        "NOTE on W_2 caveat (qou-cds1): the earlier '+102.674 > 0' quote was measured under "
+        "superseded Convention C; on canonical Convention D (proton pin), the positivity "
+        "0 < a_0(q,x), 0 < a_2(q,x) for q>1, x>1 is proved ring-generically in Lean while "
+        "ADVANCE remains gated on the genuine H_4 Hoefsmit c_4^even rung (bean 8we6)."
         if passes else
         "KILL — bar-parity gate failed (twist not a Laurent monomial, or q->1 shadow sign "
         "wrong). Append refuted class C15: the 4_1 order-2 qZeilberger operator is not the "
@@ -120,8 +133,23 @@ def main():
         "twist_is_laurent_monomial": is_monomial,
         "q_to_1_classical_shadow": str(R_classical),
         "q_to_1_shadow_sign_positive_at_x_1p11": shadow_positive,
-        "coeff_bar_ratios": {"a0": str(a0_bar), "a1": str(a1_bar), "a2": str(a2_bar)},
-        "a1_note": "corrected 2026-07-07 -- a1 bar-ratio is the monomial x^7/q^5; see correction audit",
+        "coeff_bar_ratios": {
+            "a0": str(a0_bar),
+            "a1": str(a1_bar),
+            "a2": str(a2_bar),
+            "b": str(b_bar),
+        },
+        "uniform_coeff_bar_monomial_x9_over_q3": uniform_bar_covariant,
+        "a1_note": (
+            "corrected 2026-11-28 (bean aciw) -- ALL FOUR coefficients (a0, a1, a2, b) carry "
+            "the identical bar-ratio x^9/q^3 (replacing stale 'x^7/q^5' note from pre-2026-07-07); "
+            "proved over [CommRing R] in BraidKnotOctonion/FourOneQZeilbergerBarParity.lean"
+        ),
+        "convention_d_caveat": (
+            "The numeric W_2 = +102.674 in the docstring was a Convention-C artefact (qou-cds1); "
+            "under canonical Convention D (proton pin q0 > 1), sign preservation W_{N+1}/W_N = "
+            "a_0/a_2 > 0 holds ring-generically (feA0_feA2_pos_and_casoratian_sign)."
+        ),
         "gate_passes": passes,
         "verdict": verdict,
         "distinct_from_refuted": {
@@ -153,6 +181,7 @@ def main():
         "assertions": [
             {"name": "twist_is_laurent_monomial", "passed": is_monomial},
             {"name": "q_to_1_shadow_sign_positive", "passed": shadow_positive},
+            {"name": "uniform_coeff_bar_monomial_x9_over_q3", "passed": uniform_bar_covariant},
         ],
         "allPassed": passes,
         "result": result,

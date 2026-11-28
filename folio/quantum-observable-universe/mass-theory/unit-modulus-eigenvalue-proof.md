@@ -1,4 +1,4 @@
-**Proof.** The Hecke relation $\sigma_i^2 = h\sigma_i + 1$
+The Hecke relation $\sigma_i^2 = h\sigma_i + 1$
 (where $h = q - q^{-1}$) gives each generator eigenvalues $q$
 and $-q^{-1}$ on $V_{(2,1)}$, with product $-1$; $\sigma_i^{-1}$ has
 eigenvalues $q^{-1}$ and $-q$, also with product $-1$. For a word of
@@ -50,4 +50,4 @@ The earlier "baryon--meson duality" in this section rested on
 $\theta_{\mathrm{Bor}} = \pi$. Since $\chi_{(2,1)}(\beta_{\mathrm{Bor}}) \approx +1.994$
 at $q_0$, the Borromean $(2,1)$ channel contributes with positive sign there,
 and the claimed origin of the factor $\dim V_{(2,1)} = 2$ in the proton
-substrate identity as a subtracted channel does not hold.
+aether identity as a subtracted channel does not hold.

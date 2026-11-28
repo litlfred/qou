@@ -1,6 +1,6 @@
 ## Proof
 
-Write $q_0$ for the substrate modulus, $u = b(q)\,\hbar_q^2$ for the
+Write $q_0$ for the aether modulus, $u = b(q)\,\hbar_q^2$ for the
 ladder variable of the precision-ladder factorisation
 
 $$
@@ -10,7 +10,7 @@ $$
 $$
 
 ([$c_2$ structural identity](q-beta-c-2-eq-neg-one-structural.md)),
-$u_0 \approx 8.517\times 10^{-3}$ for its substrate value, and $c_k$
+$u_0 \approx 8.517\times 10^{-3}$ for its aether value, and $c_k$
 for the pinned ladder coefficients. A candidate Habiro element $F(q)$
 is a proposed closed form for the correction factor
 $\mathfrak{Q}_\beta(q)/[Q_A(q)\cos(\alpha_{\text{eff}}(q))]$
@@ -81,7 +81,7 @@ bound the admissible threshold window.
 1. *Lower bound.* The gate must not refute legitimate fibre-level
    candidates whose archimedean evaluations swing between anchor
    pins: recorded cross-anchor swings reach $\approx 3.5\,\%$ at the
-   $c_3$ level, while the substrate variable itself shifts by only
+   $c_3$ level, while the aether variable itself shifts by only
    $2.1\times 10^{-7}$ (210 ppb) under the proton–muon re-pin,
    moving the target through the ladder by
    $\bigl(\sum_k k\,|c_k|\,u_0^k\bigr)\cdot 2.1\times 10^{-7}
@@ -99,11 +99,11 @@ fibre-level tolerance ($\S 4(a)$).
 
 **Step 4 — non-vacuity: the stabilisation direction obstruction.**
 The canonical refuted precedent is the family of trace-level
-candidates whose substrate magnitude is a power of the
+candidates whose aether magnitude is a power of the
 positive-stabilisation weight, at the canonical value
 $z = q^3/(q^2+1)$. This satisfies $z < 1$ exactly when
 $q^3 - q^2 - 1 < 0$, that is for $1 < q < \psi \approx 1.4656$ (the
-real root of $x^3 = x^2 + 1$); the substrate lies in that range, with
+real root of $x^3 = x^2 + 1$); the aether lies in that range, with
 $z(q_0) \approx 0.6127$. A candidate with $|F(q_0)| = z(q_0)^m$ after
 $m$ stabilisations therefore satisfies
 
@@ -115,7 +115,7 @@ $$
 which, at the retired $z = 1$ base target $\approx 0.998$, exceeds
 $10$ first at $m = 5$ (where it is $\approx 11.6$; at $m = 4$ it is
 $\approx 7.1$). The first rejected $m$ depends on the target: it is
-$m = 4$ at the convention-D target $\approx 1.76$. Repeated stabilisation can only
+$m = 4$ at the $z = q^3/(q^2+1)$ target $\approx 1.76$. Repeated stabilisation can only
 shrink the magnitude — it can never climb to a target of order unity,
 let alone to the linking-weight scale $\approx 2.5$ of the precedent —
 and, at that target, the gate screens out every member with $m \ge 5$
@@ -124,8 +124,3 @@ $m \le 4$ are not caught by the decade threshold; their exclusion
 rests on the direction argument itself, not on this gate.
 $\blacksquare$
 
-Under the alternative Convention-C weight
-$z = 1/(q^{1/2} + q^{-1/2})$. That weight satisfies $0 < z < 1/2$ for
-every $q > 1$ by AM–GM, which made the obstruction hold at all $q > 1$
-with first exceedance at $m = 4$ (ratio $\approx 16$). Neither holds
-at the canonical weight.

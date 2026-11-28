@@ -1,23 +1,24 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-04T00:23:53.515245+00:00",
-  "commitSha": "e50ca9c6e41e2fd0dccecc3a2d8bc1180515a65d",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-25T11:42:17.715789+00:00",
+  "commitSha": "0dead7f4afdae440e7d509b9a99a11bd713b6da3",
   "assertions": [
     {
-      "name": "deuteron_dressed_subpercent",
-      "computed": true,
-      "expected": true,
+      "name": "c1_over_c0_eq_dressing",
+      "computed": "9.0556790788267123675e-72",
+      "expected": "0",
       "passed": true,
-      "source": "exact reduction check: C1 at D must reproduce the +0.29% of probe_d_qbeta_h_invariant"
+      "tolerance": "1e-45",
+      "source": "C1/C0 = (1 - h/2) exactly; the sub-percent deuteron assertion was removed by owner ruling 2026-11-25 (qou-xj4p)"
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 14,
   "computation": "probe-d-dressing-cross-a",
   "scriptFile": "probe_d_dressing_cross_a.py",
-  "scriptHash": "157ab9bb15a6",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "2664ce6e37d5",
+  "scriptCommitSha": "d5b4067b05d093095ad6868778acfaf05c2f4cb7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,11 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.3",
+    "pyhecke_native_build": "248f1a54d4f699f2"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/probe_d_dressing_cross_a.py"
+    ],
+    "reproduce": "python3 -u computations/probes/probe_d_dressing_cross_a.py"
   },
   "description": "Cross-A discriminator for the (1−h/2) dressing on the trace-canonical transfer path: fixed a-priori candidates C0 undressed / C1 flat / C2 per-interface, evaluated at D, T, ³He, ⁴He vs AME2020. Derive-or-refute; nothing wired (Δ_λ gate).",
   "auditOnly": "docs/audits/2026-07-03-deuteron-from-scratch-error-ledger.md",
@@ -45,59 +56,67 @@
         "Z": 1,
         "N": 1,
         "A": 2,
-        "Delta_tr": "0.5951688926223434865224082",
+        "Delta_tr": "0.1470466779804084691094947",
         "B_AME_MeV": "2.2245662",
-        "C0_undressed_MeV": "2.49136589252974",
-        "C0_err_rel": 0.11993335713261351,
-        "C1_flat_MeV": "2.23094304357897",
-        "C1_err_rel": 0.0028665559959396994,
-        "C2_per_interface_MeV": "2.23094304357897",
-        "C2_err_rel": 0.0028665559959396994
+        "C0_undressed_MeV": "0.621637383662719",
+        "C0_err_rel": "-0.7205579300527362719",
+        "C1_flat_MeV": "0.556657535077185",
+        "C1_err_rel": "-0.74976805137235972015",
+        "C2_per_interface_MeV": "0.556657535077185",
+        "C2_err_rel": "-0.74976805137235972015",
+        "C_log_law_MeV": "2.8612520165436",
+        "C_log_law_err_rel": "0.2862067294484663427"
       },
       {
         "atom": "T",
         "Z": 1,
         "N": 2,
         "A": 3,
-        "Delta_tr": "0.803952844836068738644743",
+        "Delta_tr": "0.1129280144363327321132444",
         "B_AME_MeV": "8.4817962",
-        "C0_undressed_MeV": "3.36533162545136",
-        "C0_err_rel": -0.6032288979719461,
-        "C1_flat_MeV": "3.01355300786972",
-        "C1_err_rel": -0.6447034405436762,
-        "C2_per_interface_MeV": "2.69854586173885",
-        "C2_err_rel": -0.6818426429841771
+        "C0_undressed_MeV": "0.477401301413832",
+        "C0_err_rel": "-0.94371459887071661739",
+        "C1_flat_MeV": "0.42749847205433",
+        "C1_err_rel": "-0.94959812025967681665",
+        "C2_per_interface_MeV": "0.382811992903151",
+        "C2_err_rel": "-0.95486663627886373886",
+        "C_log_law_MeV": "6.69668814327555",
+        "C_log_law_err_rel": "-0.2104634460239039595"
       },
       {
         "atom": "3He",
         "Z": 2,
         "N": 1,
         "A": 3,
-        "Delta_tr": "0.8411778809672953402031262",
+        "Delta_tr": "0.1295823893450523990445223",
         "B_AME_MeV": "7.71804132",
-        "C0_undressed_MeV": "3.52115493294464",
-        "C0_err_rel": -0.5437760972048492,
-        "C1_flat_MeV": "3.15308808175106",
-        "C1_err_rel": -0.5914652499228826,
-        "C2_per_interface_MeV": "2.82349531350114",
-        "C2_err_rel": -0.6341694483826447
+        "C0_undressed_MeV": "0.54780739413885",
+        "C0_err_rel": "-0.92902248492511962216",
+        "C1_flat_MeV": "0.490545005388285",
+        "C1_err_rel": "-0.93644177517978286496",
+        "C2_per_interface_MeV": "0.439268262688694",
+        "C2_err_rel": "-0.94308552591570037154",
+        "C_log_law_MeV": "4.9322935094151",
+        "C_log_law_err_rel": "-0.36093973782779693583"
       },
       {
         "atom": "4He",
         "Z": 2,
         "N": 2,
         "A": 4,
-        "Delta_tr": "0.9119650143287085433291067",
+        "Delta_tr": "0.07817256284216317881784802",
         "B_AME_MeV": "28.2956624",
-        "C0_undressed_MeV": "3.81746855395655",
-        "C0_err_rel": -0.865086439752103,
-        "C1_flat_MeV": "3.41842799569",
-        "C1_err_rel": -0.8791889743606074,
-        "C2_per_interface_MeV": "2.74112204920793",
-        "C2_err_rel": -0.9031257155086807
+        "C0_undressed_MeV": "0.330473208282109",
+        "C0_err_rel": "-0.98832071136521231392",
+        "C1_flat_MeV": "0.295928794448404",
+        "C1_err_rel": "-0.98954154915106692794",
+        "C2_per_interface_MeV": "0.237295313659022",
+        "C2_err_rel": "-0.99161372120205173352",
+        "C_log_law_MeV": "8.76772963614704",
+        "C_log_law_err_rel": "-0.69013873885677121932"
       }
     ],
-    "verdict": "D-SPECIFIC SCALE FIX: the (1−h/2) dressing closes D to +0.29% but the best A≥3 candidate error remains 59% — the A≥3 gap is the known saturating-Δtr (extensive) deficit, NOT the scale. Scope (a): constrains scalar dressings on this route only."
+    "verdict": "NEGATIVE (owner ruling 2026-11-25, bean qou-xj4p). On the ruled inputs (convention D, alternating confinement word) the dressed raw-difference candidate C1 misses D by -74.98%; the 2026-07-04 +0.29% held only for the superseded grouped word under convention C. C0-C2 all use the raw difference tr_free*(1-r), which carries the per-nucleon self-trace tr_free. The corpus's live law E_0*log(tr_free/tr_atom) gives D 28.62%, on the single-crossing interface letters that the 2026-11-15 gamma-gamma bond ruling supersedes (a record, not a prediction). Scope (a): constrains these candidates on this route only."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

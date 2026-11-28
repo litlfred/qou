@@ -1,12 +1,10 @@
-**Conjecture (the q-difference kernel is the prolongation symbol).**
-
 The $q$-difference kernel $R(q,x)$ of the binding generating function
 ([The binding generating function's q-difference equation gives a depth-d recurrence](#prop:binding-genfun-qdifference)) **is
 the symbol of the jet-prolongation operator** $J^{n}E\to J^{n+1}E$ of the
 Seiberg--Witten connection
 ([Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation)).
 
-For jet spaces, their prolongations and the Cartan distribution, see \cite[\S1.1--1.2]{pugliese2023}. For linear $q$-difference modules, fundamental solution matrices at $0$ and $\infty$, the $q$-Borel and $q$-Laplace transforms and the resulting connection matrices, see \cite[\S2.2--2.3]{garoufalidis-wheeler-modular}.
+For jet spaces, their prolongations and the Cartan distribution, see \cite[§1.1--1.2]{pugliese2023}. For linear $q$-difference modules, fundamental solution matrices at $0$ and $\infty$, the $q$-Borel and $q$-Laplace transforms and the resulting connection matrices, see \cite[§2.2--2.3]{garoufalidis-wheeler-modular}.
 
 Its carrier is the rank-$2$ $q$-difference module $\mathcal{K}$ of the
 **binding $q$-lift recurrence**
@@ -154,7 +152,7 @@ local monodromy, not fitted numerically.
 > $2,\dots,n_0+1$ alive. The
 > distinction matters, because the Door-v alternation of the carrier
 > $\mathcal{G}$ cannot hold at every level — while $2-q^{m+1}>0$ no solution flips at two
-> consecutive pairs, so at the substrate value
+> consecutive pairs, so at the aether value
 > the alternation is absent for $m \le 5$ and persistent only from
 > $m \approx 11$ on. The conclusion above therefore stands for sums only
 > *above* that window; at the low body orders a mixed-shift $D_q$ built from
@@ -246,7 +244,7 @@ local monodromy, not fitted numerically.
 > for every $\lambda$ and at every $q$ — scope (b), the invariant being the
 > sextic's own coefficients rather than a cited analytic theorem, so this
 > covers the root-of-unity case that the rationality theorem does not. The
-> substrate asks for $\lambda = q_{0}^{2} \approx 1.2321$, which is excluded
+> aether asks for $\lambda = q_{0}^{2} \approx 1.2321$, which is excluded
 > both by that identity and by the weaker bound $\lambda^{6} = 1$ that the
 > product of the roots alone would give. This does **not** touch a
 > $q$-difference operator whose base map is not a dilation, nor the fibre

@@ -8,7 +8,7 @@ import Mathlib.CategoryTheory.Monoidal.Types.Basic
 Self-duality of the algebraic substrate: the Frobenius form induces
 a quasi-isomorphism `A ≃ ω_A•` in the derived category.
 
-LaTeX label: `thm:substrate-self-duality`
+LaTeX label: `thm:aether-self-duality`
 -/
 
 set_option autoImplicit false
@@ -25,9 +25,9 @@ universe u v
     nothing else.
 
     This is a file-local minimal carrier, **not** a Frobenius–Hopf
-    substrate.  It was named `FrobeniusHopfSubstrate` until 2026-09-15,
+    substrate.  It was named `FrobeniusHopfAether` until 2026-09-15,
     which collided — at the *fully qualified* name
-    `QOU.AlgebraicSubstrate.FrobeniusHopfSubstrate` — with the canonical
+    `QOU.AlgebraicSubstrate.FrobeniusHopfAether` — with the canonical
     eight-field structure in `frobenius-hopf-substrate.lean` and with a
     third three-field carrier in `categorical-reeb-derivation.lean`.
     Nothing imported two of the three, so the collision was latent

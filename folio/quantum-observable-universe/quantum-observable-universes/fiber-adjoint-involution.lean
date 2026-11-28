@@ -1,6 +1,6 @@
-import QOU.Basic
-import QOU.Glossary
-import QOU.QuantumObservableUniverse.CategoricalFoundations
+import QOU.Core.Basic
+import QOU.Core.Glossary
+import QOU.Core.CategoricalFoundations
 import Mathlib.CategoryTheory.Monoidal.Category
 import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.NatTrans
@@ -66,36 +66,62 @@ structure FiberAdjointInvolution (C : Type u) [CategoryTheory.Category.{v} C]
   orbit_mono : ∀ (f g : (𝟙_ C) ⟶ projLine),
     f ≫ orbit_embed = g ≫ orbit_embed → f = g
 
-/-- **Existence of the fibre–adjoint involution.**  The structure
-    `FiberAdjointInvolution` already bundles the genuine content (the orbit
-    embedding `σ`, its antipode-induced involution with `τ_Ad ≫ τ_Ad = id`,
-    the embedding/involution compatibility, and the monomorphism property).
-    The claim asserts that this bundle is *inhabited* for every
-    Frobenius–Hopf datum — not the degenerate `∃ inv, True`.
+/-- **Existence of the fibre–adjoint involution, with `τ_Ad` pinned to the antipode.**
 
-    Constructing the witness (the coadjoint-orbit embedding `P(V) ↪ Ad(A)`
-    and the antipode-induced `τ_Ad` in a general monoidal category) needs
-    massive infrastructure (categorical machinery beyond the current `QOU.Basic` API)
-    that cannot be added as a simple class field, so the body is left as an honest `sorry`.
+    The structure `FiberAdjointInvolution` alone is too weak to carry content:
+    with `projLine := A`, `orbit_embed := 𝟙` and `involution := 𝟙` every field
+    holds for every datum, even after pinning `adjointObj = fh.obj`.  So the
+    conclusion now also pins the involution to the antipode,
+    `τ_Ad = S : A ⟶ A` (owner decision 2026-11-27, thread "Prove a non-trivial
+    QOU instance exists").  With that pin the identity witness is no longer
+    available unless `S = 𝟙`.
 
-    The conclusion pins `adjointObj = fh.obj`: the adjoint bundle `Ad(A)` is
-    carried by the algebra object `A` itself. Without that constraint every
-    field can be taken to be the identity on `𝟙_ C`, which satisfies
-    `involution_sq`, `orbit_involution_compat` and `orbit_mono` trivially and
-    never mentions `fh` — so bare `Nonempty (FiberAdjointInvolution C fh)` is
-    provable for *every* category and datum, and asserts nothing. (That
-    degenerate witness was what this declaration shipped until 2026-08-09;
-    it is the same emptiness as `∃ inv, True`, reached by a different route.
-    See `docs/audits/2026-08-09-inhabitation-is-a-weak-discriminator.md`.) -/
+    **Witness.**  `P := 𝟙`, `σ := η : 𝟙 ⟶ A`, `τ_Ad := S`.
+    * `S ≫ S = 𝟙` is `antipode_involutive`;
+    * `η ≫ S = η` is `antipode_unit`, so the orbit is fixed by `τ_Ad`;
+    * `σ` is injective on global points exactly when `A` is **faithful** over
+      the scalars `End(𝟙)`: `s ≫ η = 0 → s = 0`, i.e. `r · 1_A = 0 → r = 0`.
+      This is the one hypothesis `hfaithful` (owner decision 2026-11-27).
+
+    The hypothesis is not derivable from the Frobenius–Hopf axioms and the
+    self-duality: over `R = k × k` an algebra supported on one factor has
+    `(0,1) · 1_A = 0`.  It is weaker than asking `η` for a left inverse in `C`
+    (`fiber_adjoint_involution_exists_of_leftInverse` below), which fails for
+    `A = Fun(ℤ/2, 𝔽₂)` in `Rep_{𝔽₂}(ℤ/2)`: every equivariant `A ⟶ 𝟙` is a
+    multiple of the Haar sum, which sends `1` to `2 = 0`, yet `A` is faithful.
+
+    What this does not give: the coadjoint-orbit geometry `P(V) ≅ S² ⊂ su(2)`
+    of the archimedean picture.  `P := 𝟙` is the orbit of the unit, the
+    algebraic shadow of the highest-weight orbit. -/
 
 -- Ref: [lusztig1993] Introduction to Quantum Groups
 -- Ref: [leitner2026] prop:fiber-adjoint-involution
--- Stated, not proved (bean qou-6qbv): until 2026-11-20 this was discharged by
--- projecting a context-class field whose type was this very conclusion, which
--- assumed the claim rather than proving it. The honest state is a cited sorry.
 theorem fiber_adjoint_involution_exists (C : Type u) [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (fh : FrobeniusHopfData C) :
-    ∃ inv : FiberAdjointInvolution C fh, inv.adjointObj = fh.obj := by
-  sorry
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.Preadditive C] (fh : FrobeniusHopfData C)
+    (hfaithful : ∀ s : 𝟙_ C ⟶ 𝟙_ C, s ≫ fh.unit = 0 → s = 0) :
+    ∃ inv : FiberAdjointInvolution C fh, ∃ h : inv.adjointObj = fh.obj,
+      inv.involution = CategoryTheory.eqToHom h ≫ fh.antipode ≫ CategoryTheory.eqToHom h.symm := by
+  refine ⟨FiberAdjointInvolution.mk (adjointObj := fh.obj) (projLine := 𝟙_ C)
+      fh.unit fh.antipode fh.antipode_involutive fh.antipode_unit
+      (fun f g hfg => ?_), rfl, ?_⟩
+  · have h0 : (f - g) ≫ fh.unit = 0 := by
+      rw [CategoryTheory.Preadditive.sub_comp, hfg, sub_self]
+    exact sub_eq_zero.mp (hfaithful _ h0)
+  · simp
+
+/-- A left inverse `ψ ∘ η = 𝟙` (for instance a Haar-normalised `∫_A`) makes
+    `A` faithful, so the involution exists.  Strictly weaker in scope than
+    `fiber_adjoint_involution_exists`; see the counterexample there. -/
+theorem fiber_adjoint_involution_exists_of_leftInverse (C : Type u)
+    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
+    [CategoryTheory.BraidedCategory C] [CategoryTheory.Preadditive C] (fh : FrobeniusHopfData C)
+    (hsplit : ∃ ψ : fh.obj ⟶ 𝟙_ C, fh.unit ≫ ψ = 𝟙 (𝟙_ C)) :
+    ∃ inv : FiberAdjointInvolution C fh, ∃ h : inv.adjointObj = fh.obj,
+      inv.involution = CategoryTheory.eqToHom h ≫ fh.antipode ≫ CategoryTheory.eqToHom h.symm := by
+  obtain ⟨ψ, hψ⟩ := hsplit
+  refine fiber_adjoint_involution_exists C fh fun s hs => ?_
+  calc s = s ≫ fh.unit ≫ ψ := by rw [hψ, CategoryTheory.Category.comp_id]
+    _ = 0 := by rw [← CategoryTheory.Category.assoc, hs, CategoryTheory.Limits.zero_comp]
 
 end QOU

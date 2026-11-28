@@ -1,5 +1,3 @@
-**Proposition (weak-sector spectral completeness — Hoefsmit
-$n=6$ form).**
 *Let $R$ be a commutative ring and $A$ an $R$-algebra, and let
 $\sigma_1, \sigma_3, \sigma_5 \in A$ each satisfy the Hecke relation
 $\sigma^2 = (q - q^{-1})\sigma + 1$, with $q$ and $[2]_q = q + q^{-1}$
@@ -116,7 +114,7 @@ which are idempotent, pairwise orthogonal and satisfy
 $\sum_{a,b,c} E_{abc} = \mathbf{1}$. This part is a theorem of the
 Hecke quadratic relation alone.
 
-The $T(2,8)$ pair is indexed by its link rather than by $H$, to keep it distinct from the Higgs idempotent $e_H$ of [conj:g-action-on-substrate](#conj:g-action-on-substrate), which is a rank-one idempotent on $A^{(H)}$ and not a Wedderburn block of $H_2(q)$.
+The $T(2,8)$ pair is indexed by its link rather than by $H$, to keep it distinct from the Higgs idempotent $e_H$ of [conj:g-action-on-aether](#conj:g-action-on-aether), which is a rank-one idempotent on $A^{(H)}$ and not a Wedderburn block of $H_2(q)$.
 
 The three torus links all embed in the same Bring-surface
 genus-$4$ Seifert fiber
@@ -182,7 +180,7 @@ $q = 1$.
 
 **Step 3 — Cell-content trace, not Plancherel weight.**
 
-The substrate-level structural quantity is the pure cell-content
+The aether-level structural quantity is the pure cell-content
 trace, computed directly from the eight pure-pattern
 multiplicities $(4, 2, 1, 3, 3, 1, 2, 4)$. It is a partial trace over
 the $20$ pure seminormal vectors; the full trace of

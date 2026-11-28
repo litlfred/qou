@@ -14,11 +14,11 @@ export default proposition({
     "golden-octet",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4",
+    ref: "qou:QOU.MassTheory.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4",
     validation: "not_checked",
   },
   uses: [
     "prop:golden-quartet-galois",
-    "prop:bar-t-duality-substrate",
+    "prop:bar-t-duality-aether",
   ],
 });

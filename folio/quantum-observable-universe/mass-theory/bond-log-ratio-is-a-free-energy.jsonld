@@ -1,8 +1,8 @@
 {
   "@context": [
-    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/folio/",
+      "@base": "https://litlfred.github.io/qou/v0/",
       "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
     }
   ],
@@ -16,6 +16,7 @@
   "title": "The bond log-ratio is a free-energy difference; that it is the binding energy is a separate, open claim",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/rem-canonical-trace-factorises-over-chain",
     "papers/quantum-observable-universe/blocks/rem-pn-bond-cannot-be-extremal"
   ],

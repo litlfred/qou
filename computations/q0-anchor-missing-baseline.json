@@ -1245,7 +1245,6 @@
     "computations/qbeta/qbeta-per-block-symbolic-decomposition.witness.json",
     "computations/qbeta/qbeta-per-block-uniform-rule-verify.witness.json",
     "computations/qbeta/qbeta-phi-b-real-form-pin.witness.json",
-    "computations/qbeta/qbeta-phib-2loop-bdictionary.witness.json",
     "computations/qbeta/qbeta-phib-2loop-deformed-gluing-f1-feed.witness.json",
     "computations/qbeta/qbeta-phib-a1-vs-ohtsuki-kappa1.witness.json",
     "computations/qbeta/qbeta-phib-cyclotomic-fibre-reduction.witness.json",

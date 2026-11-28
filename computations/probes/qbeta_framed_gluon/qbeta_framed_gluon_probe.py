@@ -31,6 +31,9 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 gg, mp, Q0, TOL = gsw.gg, gsw.mp, gsw.Q0, gsw.TOL
+# The sibling module already set 60 dps when it loaded; set it here too, so this
+# file states its own precision and does not depend on what it loaded first.
+mp.mp.dps = 60
 F_REQ = mp.mpf("2.40397")
 FAMILY = ((4, 8), (5, 7), (6, 5))
 RESULTS: list[tuple[str, bool, str]] = []
@@ -73,8 +76,8 @@ def main() -> int:
     core = gg.gg_word((0, 0, 0))
     e3 = gsw.eps_pair(gsw.diag_all(core, 3, Q0), 3, 3, Q0)
     ruled = e3["n"] - e3["p"]
-    check("R1_ruled_cell", abs(e3["p"] - mp.mpf("0.408718179341")) < mp.mpf("1e-11") and
-          abs(e3["n"] - mp.mpf("0.331737644740")) < mp.mpf("1e-11"),
+    check("R1_ruled_cell", abs(e3["p"] - gsw.RULED_EPS_P) < mp.mpf("1e-11") and
+          abs(e3["n"] - gsw.RULED_EPS_N) < mp.mpf("1e-11"),
           f"eps_flavour = {mp.nstr(ruled, 12)}.")
     rows, ok2 = [], True
     for n, L in FAMILY:

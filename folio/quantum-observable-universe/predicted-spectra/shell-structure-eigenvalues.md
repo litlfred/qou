@@ -1,4 +1,4 @@
-**Proposition (conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark) — shell-structure eigenvalues from photon-electron transfer matrix).**
+**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark).**
 The **eigenvalues** of the photon-electron transfer matrix $T_{\gamma e}(q)$ determine the orbital shell structure of an atom. Shell $n$ corresponds to the $n$-th power $T_{\gamma e}^n$. The shell energies satisfy a **Chebyshev recurrence** in $q$.
 
 ## The characteristic polynomial
@@ -46,7 +46,7 @@ These are the Hecke generator's eigenvalues: $\lambda^2 = h\lambda + 1$,
 i.e. $(\lambda-q)(\lambda+q^{-1}) = 0$, which identifies this operator as
 $\sigma_i$.
 
-**At the substrate parameter $q_0$:**
+**At the aether parameter $q_0$:**
 
 $$
   q - q^{-1} \approx 0.2091, \quad
@@ -113,7 +113,7 @@ $$
        {\lambda_+ - \lambda_-}
 $$
 
-where $z = q^{3}/(q^{2}+1)$ is the Markov parameter (**convention D**).
+where $z = q^{3}/(q^{2}+1)$ is the Markov parameter.
 
 Define:
 

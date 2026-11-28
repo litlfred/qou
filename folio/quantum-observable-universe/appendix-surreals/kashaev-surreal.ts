@@ -3,8 +3,8 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:kashaev-surreal",
   title:
-    "Kashaev volume conjecture as a surreal standard-part identity",
-  lean: { ref: "qou:QOU.AppendixSurreals.KashaevSurreal", validation: "stub" },
+    "Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity",
+  lean: { ref: "qou:QOU.Observations.AppendixSurreals.KashaevSurreal", validation: "stub" },
   tags: [
     "tier:famous",
     "surreal-numbers",

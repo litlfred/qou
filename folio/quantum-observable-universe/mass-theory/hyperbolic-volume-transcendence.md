@@ -1,6 +1,6 @@
 The [topological mass formula](#conj:topological-mass-formula) assigns mass
 $\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2$. Here $q$ denotes the
-[substrate parameter](#def:substrate-parameter). Three non-zero
+[aether parameter](#def:aether-parameter). Three non-zero
 hyperbolic volumes drive the Descartes universe mass spectrum:
 
 | Knot/Link | Volume | QOU identity |
@@ -12,7 +12,6 @@ hyperbolic volumes drive the Descartes universe mass spectrum:
 All torus knots (trefoil, cinquefoil, septafoil) possess zero hyperbolic
 volume. They contribute no topological mass from this channel.
 
-**Conjecture.**
 The set $\{\mathrm{Vol}(4_1),\; \mathrm{Vol}(5_2),\;
 \mathrm{Vol}(\mathcal{B}_3)\}$ is algebraically independent over
 $\mathbb{Q}[q, q^{-1}]$. There exists no non-zero polynomial
@@ -24,7 +23,7 @@ $$
 $$
 
 If the conjecture holds, the physical coefficient ring of the Descartes
-universe forms $\mathbb{Q}[q, q^{-1}][\mathrm{Vol}(4_1), \mathrm{Vol}(5_2),
+universe forms $\mathbb{Q}[q, q^{-1}][\mathrm{Vol}(4_1),\allowbreak \mathrm{Vol}(5_2),\allowbreak
 \mathrm{Vol}(\mathcal{B}_3)]$. This defines a polynomial ring in three
 transcendentals over the ground ring. The specialisation map
 $\iota \colon \mathbb{Z}[q, q^{-1}] \to \mathbb{R}$ sending

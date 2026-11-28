@@ -1,5 +1,5 @@
 **Theorem (conditional on the $B_3(\mathbb{C})$ $\mathcal{O}(\alpha^2)$ normalization class).**
-*Let $q$ be the substrate parameter and write*
+*Let $q$ be the aether parameter and write*
 
 $$
   T \;=\; q\cdot[9]_q\cdot[10]_q + \frac{2}{3\pi},
@@ -23,7 +23,5 @@ $$
   P(\alpha)
   \;=\;
   -h^2 H\,\alpha^3 + H\,\alpha^2 + T\,\alpha - 1
-  \;=\; 0,
+  \;=\; 0.
 $$
-
-*and its inverse yields CODATA-consistency: $\lvert \alpha^{-1} - 137.035999177\rvert < 10^{-3}$.*

@@ -28,6 +28,7 @@ export default chapter({
         "topological-mass-formula-context",
         "hyperbolic-volume-transcendence",
         "hecke-mass-element",
+        "hecke-mass-element-remark",
         "hecke-mass-trace",
         "hecke-mass-trace-proof",
         "hecke-generator-poly-reduction",
@@ -61,6 +62,7 @@ export default chapter({
         "wedderburn-trace-identity-proof",
         "symbolic-character-table",
         "staircase-partition",
+            "staircase-partition-remark",
         "staircase-corner-hook",
         "staircase-ew-residual",
         "staircase-corner-hook-proof",
@@ -101,7 +103,7 @@ export default chapter({
     }),
 
     section({
-      title: "Transfer Matrices, Skein Mass, and Convention-D Markov Corrections",
+      title: "Transfer Matrices, Skein Mass, and Two-Row Markov Corrections",
       label: "sec:mass-algebraic-consolidated",
       blocks: [
         "mass-algebraic-consolidated-intro",
@@ -149,6 +151,7 @@ export default chapter({
             "mass-ordering-corrected",
             "frobenius-gram-matrix",
             "frobenius-dual-h3",
+            "frobenius-dual-h3-remark",
             "frobenius-gram-matrix-table1-data",
             "frobenius-gram-matrix-table2-data",
             "frobenius-gram-matrix-context",
@@ -156,6 +159,7 @@ export default chapter({
             "em-spectral-completeness",
             "em-spectral-completeness-proof",
             "borromean-markov-trace-closed-form",
+            "borromean-colored-jones-habiro-prior-art",
             "borromean-markov-trace-closed-form-proof",
             "borromean-two-photon-factorisation",
             "trace-flavour-no-go",
@@ -169,6 +173,7 @@ export default chapter({
             "convention-d-kills-antisymmetriser-proof",
             "markov-branching-three-term",
             "hecke-radical-is-temperley-lieb",
+            "hecke-radical-is-tl-kernel",
             "markov-gram-star-positive",
             "markov-gram-bilinear-vs-star",
             "gram-degeneracy-blocks-connes",
@@ -179,7 +184,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "Bi-filtration and the adelic substrate",
+          title: "Bi-filtration and the adelic base ring",
           label: "sec:mass-algebraic-bifiltration-adelic",
           blocks: [
             "lusztig-vs-hermitian-bar",
@@ -189,7 +194,9 @@ export default chapter({
             "cellular-depth-filtration",
             "cellular-depth-filtration-proof",
             "hecke-curvature-2-cocycle",
+        "hecke-curvature-2-cocycle-remark",
             "curvature-rank",
+        "curvature-rank-remark",
             "curvature-rank-gb-stratification",
             "curvature-rank-gb-stratification-table-data",
             "curvature-rank-gb-stratification-interpretation",
@@ -231,8 +238,10 @@ export default chapter({
         "hecke-convergence-bound",
         "volume-perturbation-formula",
         "habiro-ring",
+        "habiro-ring-remark",
         "habiro-expansion-atomic",
         "z-habiro-ring",
+        "z-habiro-ring-remark",
         "quantum-dilog-convergence",
         "brane-tower-z-habiro",
         "brane-tower-z-habiro-table1-data",
@@ -263,6 +272,7 @@ export default chapter({
           blocks: [
             "two-row-stratum",
             "two-row-projection",
+            "two-row-projection-remark",
             "he4-two-row-dominance",
             "he4-channel-active-set",
             "active-set-trace-concentration",
@@ -293,18 +303,24 @@ export default chapter({
             "jet-prefix-gb-filtration-evidence",
             "bond-order-eq-jet-degree",
             "binding-manybody-jet-filtration",
+            "nuclear-body-order-tjon-band-prior-art",
             "binding-genfun-qdifference",
             "binding-genfun-qdifference-proof",
             "bond-order-eq-jet-degree-context",
             "bond-order-eq-jet-degree-proof",
             "delta-lambda-dt-index-unification",
+            "springer-fibre-convention-scope",
+            "habiro-tail-cyclotomic-iff-n-le-5",
             "cyclotomic-boundary-at-keystone",
+            "bring-curve-weyl-e8-prior-art",
             "brunnian-binding-channel",
             "jet-filtration-binding-extensive",
             "tower-geometric-lower-bound",
             "level-selection-not-linear",
             "linear-chain-bond-count",
             "alpha-cluster-activation-gate",
+            "milnor-triple-linking-seifert-prior-art",
+            "braid-third-order-winding-scope",
             "alpha-cluster-model-g-closure",
             "bk-coordination-multiplicity",
             "binding-period-involution-statistic",
@@ -322,7 +338,10 @@ export default chapter({
           label: "sec:hoefsmit-qdifference-prolongation",
           blocks: [
             "qdifference-kernel-prolongation-symbol",
+            "ramanujan-equation-connection-prior-art",
+            "birkhoff-qdifference-riemann-problem-prior-art",
             "c1-ggm-bar-parity-faces",
+            "square-series-multisummability-prior-art",
             "c1-theta-zero-locus-and-pole-divisor",
             "prolonged-periods-fixed-depth",
             "prolonged-periods-fixed-depth-proof",
@@ -333,8 +352,9 @@ export default chapter({
           ],
         }),
         section({
-          title: "Substrate cohomology calibration",
-          label: "sec:hoefsmit-substrate-cohomology-calibration",
+          title: "Aether cohomology calibration",
+          label: "sec:hoefsmit-aether-cohomology-calibration",
+          renamedFrom: ["sec:hoefsmit-substrate-cohomology-calibration"],
           blocks: [
             "substrate-cohomology-calibration-story",
             "electron-period-base",
@@ -348,6 +368,7 @@ export default chapter({
             "deuteron-binding-dressing-proton-net",
             "lr-coefficient-hecke",
             "wenzl-A-operator",
+            "wenzl-A-operator-remark",
             "hecke-1d-irrep-closed-form-character",
             "hecke-1d-irrep-closed-form-character-proof",
             "hoefsmit-V21-cos-symmetrization",
@@ -357,7 +378,7 @@ export default chapter({
     }),
 
     section({
-      title: "Complex-Volume Precision Ladder: $\operatorname{Re}(\mathfrak{V})$ and $\operatorname{Im}(\mathfrak{V})$",
+      title: String.raw`Complex-Volume Precision Ladder: $\operatorname{Re}(\mathfrak{V})$ and $\operatorname{Im}(\mathfrak{V})$`,
       label: "sec:mass-algebraic-complex-volume-ladder",
       blocks: [
         "complex-volume-ladder-intro",
@@ -378,7 +399,7 @@ export default chapter({
     }),
 
     section({
-      title: "$\mathfrak{Q}_\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion",
+      title: String.raw`$\mathfrak{Q}_\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion`,
       label: "sec:mass-algebraic-qbeta-formalize-first-gates",
       blocks: [
         "toroidal-harmonics-delta-lambda",
@@ -390,6 +411,7 @@ export default chapter({
         "q-beta-c-k-recursion-from-habiro-q-difference-interpretation",
         "q-bessel-c-k-recurrence-cfinite",
         "q-bessel-second-order-qdifference",
+        "hahn-exton-connection-prior-art",
         "jackson-q-bessel-contiguity-recurrence",
         "jackson-q-bessel-contiguity",
         "qbeta-c4-from-c3-c8-product-identity",
@@ -437,11 +459,14 @@ export default chapter({
       blocks: [
         "exceptional-divisor-reeb-intro",
         "reeb-bundle",
+        "reeb-bundle-remark",
         "reeb-exceptional-divisor",
         "vertex-operator",
+        "vertex-operator-remark",
         "vertex-operator-affine-coordinate",
         "hecke-charge-mass-duality",
         "q-reeb-flow-on-color-coords",
+        "q-reeb-flow-on-color-coords-remark",
         "six-canonical-knot-operators",
         "six-canonical-knot-operators-context",
         "six-canonical-knot-operators-table-data",
@@ -518,6 +543,7 @@ export default chapter({
         "qz-bicompletion",
         "qz-bicompletion-properties",
         "q-pochhammer-partial-product",
+        "q-pochhammer-partial-product-remark",
         "quantum-bloch-group",
         "quantum-bloch-group-framework-connection",
         "q-rogers-pentagon-archimedean",
@@ -527,7 +553,7 @@ export default chapter({
     }),
 
     section({
-      title: "Archimedean Realization ($\tau_{\mathrm{arch}}$) and Kashaev Hyperbolic Volume",
+      title: String.raw`Archimedean Realization ($\tau_{\mathrm{arch}}$) and Kashaev Hyperbolic Volume`,
       label: "sec:archimedean-realization-kashaev",
       blocks: [
         "intro-archimedean-realization-kashaev",
@@ -538,6 +564,7 @@ export default chapter({
         "vol-as-motivic-period",
         "kashaev-as-archimedean-realization",
         "phi-q-piece",
+        "phi-q-piece-remark",
         "phi-q-tower-algebraic-stratification",
         "mass-endomorphism-tower",
         "mass-endomorphism-tower-phi-q-history",
@@ -584,6 +611,7 @@ export default chapter({
         "reeb-bundle-complement-equals-volume",
         "torus-knot-zero-volume-via-reeb",
         "hyperbolic-knot-positive-volume-via-reeb",
+        "hyperbolic-volume-degeneracy-prior-art",
         "frobenius-packing-density",
         "crossing-graded-mass-expansion",
         "crossing-graded-mass-expansion-table-data",
@@ -665,6 +693,7 @@ export default chapter({
             "phi-q-resums-trace-series",
             "phi-q-resums-trace-series-table-data",
             "markov-axiom-recursive-ascent",
+            "markov-axiom-recursive-ascent-remark",
             "per-braid-mass-tower",
           ],
         }),
@@ -684,6 +713,7 @@ export default chapter({
             "rem-qstar-decay-sector-q0",
             "rem-ohtsuki-tower-bar-parity",
             "one-loop-prefactor-provenance",
+            "adjoint-torsion-derivative-duality-prior-art",
             "stokes-dt-bps-bridge",
             "aomega-fourone-dt-count",
             "dt-spectrum-bar-eigenspace",
@@ -726,6 +756,8 @@ export default chapter({
         "term6-binding-density",
         "term6-binding-density-table2-data",
         "term6-binding-density-table1-data",
+        "delta-lambda-value-vs-magnitude",
+        "tjon-universality-external",
         "habiro-residue-sum-equivalence",
         "habiro-residue-sum-equivalence-interpretation",
         "borromean-h4-categorical-derivation",
@@ -779,8 +811,9 @@ export default chapter({
 
     // ═══ ARC III — MANY-BODY NUCLEAR BINDING, GPMT CUMULANTS & PLANCHEREL / WENZL BRIDGE ═══
     section({
-      title: "Substrate Binding Setup and Frobenius Self-Duality",
-      label: "sec:substrate-binding-setup",
+      title: "Aether Binding Setup and Frobenius Self-Duality",
+      label: "sec:aether-binding-setup",
+      renamedFrom: ["sec:substrate-binding-setup"],
       blocks: [
         "nuclear-binding-beta-stability-intro",
         "wedderburn-weight-canonical",
@@ -868,7 +901,9 @@ export default chapter({
         "ks-finiteness-via-diamond-lemma",
         "delta-q-decoration",
         "q-dimension-layer",
+        "q-dimension-layer-remark",
         "torus-knot-top-channel-decoration",
+        "torus-knot-top-channel-decoration-remark",
         "alpha-basis-knot-delta-q",
         "torus-knot-delta-q-writhe",
         "force-carrier-intertwining-correspondence",
@@ -1153,7 +1188,7 @@ export default chapter({
     }),
 
     section({
-      title: "Physical Spectrum: Hadron Masses, Binding ($\operatorname{Re}\mathfrak{V}$), and Decay ($\operatorname{Im}\mathfrak{V}$)",
+      title: String.raw`Physical Spectrum: Hadron Masses, Binding ($\operatorname{Re}\mathfrak{V}$), and Decay ($\operatorname{Im}\mathfrak{V}$)`,
       label: "sec:mass-physical-face",
       blocks: [
         "mass-physical-face-intro",

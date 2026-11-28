@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "aistleitner-borda2025",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 494,
+      "entry": {
+        "id": "aistleitner-borda2025",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.4171/jems/1468"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T14:40:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref REST API (DOI 10.4171/jems/1468, J. Eur. Math. Soc. 27 (2025) 5043-5092) and arXiv API (arXiv:2110.07407).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Establishes the 1-stable Levy limit law for quantum modular forms and log J_{4_1,0}(q) at roots of unity, separating median O(ln N ln ln N) conjugates from the heavy-tailed O((ln N)^2) Weil height.",
+          "keyResults": [
+            {
+              "locator": "Main Theorems (pp. 5043-5092)",
+              "statement": "Proves Bettin-Drappeau Conjecture 2 (1-stable distribution S_1(6/pi, 1, 0)) for quantum modular forms including J_{4_1,0}.",
+              "useForFolio": "Explains the separation between typical Galois conjugates and the arithmetic mean h_Weil(J_N).",
+              "targets": [
+                "QOU.Core.StagedSurrealLawvereCut"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in StagedSurrealLawvereCut.lean and 2026-11-28 Weil-height audit."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T14:40:00Z"
+        }
+      }
+    }
+  ]
+}

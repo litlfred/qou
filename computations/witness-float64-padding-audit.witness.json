@@ -12,10 +12,10 @@
   },
   "scriptFile": "witness_float64_padding_audit.py",
   "scriptHash": "9248499631dc",
-  "scriptCommitSha": "82236be144e3afe6c18c41fdb9b26ac9e405e0d0",
-  "commitSha": "d498864a7f516542a13ea66b24fee64e03a89c09",
+  "scriptCommitSha": "c4888b0e524235b23cdb51520a0887669e8a7554",
+  "commitSha": "afd5b4e6b89a9993097f6d310b7e07a2163452ca",
   "engine": "python",
-  "computedAt": "2026-11-21T19:45:02.799196+00:00",
+  "computedAt": "2026-11-28T02:22:56.162951+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

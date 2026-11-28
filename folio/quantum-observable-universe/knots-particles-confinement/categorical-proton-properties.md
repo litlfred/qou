@@ -18,14 +18,16 @@ The proton mass derives from the muon-anchored Hecke energy of the Borromean bra
 
 $$
   \mathfrak{m}_{\mathfrak{p}} =
-  2\,\bigl(\mathfrak{m}_\mu F_{\mathrm{Bor}} - 6\, m_e\bigr)
-  + \text{Skein corrections},
+  2\,\bigl(\mathfrak{m}_\mu F_{\mathrm{Bor}} - 6\, m_e\bigr) +
+  \text{Skein corrections},
   \qquad
   \mathfrak{m}_\mu = m_e\,\frac{\mathrm{Vol}(4_1)}{\hbar_q^2},
   \quad
   F_{\mathrm{Bor}} = \lvert\mathrm{tr}_M(\beta_{\mathrm{Bor}})\rvert\,\frac{[3]_q!}{q^3}.
 $$
 
-The hyperbolic-volume dependence enters through the muon anchor $\mathrm{Vol}(4_1)$, dressed by the dimensionless Borromean factor $F_{\mathrm{Bor}}$.
+The hyperbolic-volume dependence enters through the muon anchor $\mathrm{Vol}(4_1)$, dressed by the dimensionless Borromean factor $F_{\mathrm{Bor}}$. The muon factor $m_e\,\mathrm{Vol}(4_1)/\hbar_q^2$ is the CAL-2 calibration relation, not a derived mass. Under the current lepton words (owner ruling 2026-11-28) the muon is the closure of $\sigma_0^4\sigma_1^{-1}$, the torus link $T(2,4)$, and $4_1$ is the neutral word; no result in this paper derives the relation.
 
 The Skein corrections isolate the crossing asymmetry between the $\mathfrak{u}$ and $\mathfrak{d}$ components. The pair Skein formula dictates $\mathfrak{m}_{\mathfrak{p}} = \mathcal{S}_{\mathfrak{u}\mathfrak{u}}(q) + 2\mathcal{S}_{\mathfrak{u}\mathfrak{d}}(q)$.
+
+**Gluon content and colour symmetry.** The Borromean braid $\mathcal{B}_3$ natively carries Hopf link content; this constitutes the intrinsic gluon field binding the components. The $S_3$ permutation symmetry of the color tubes guarantees the invariant structure across all color assignments.

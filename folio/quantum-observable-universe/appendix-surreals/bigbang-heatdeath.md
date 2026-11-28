@@ -1,10 +1,10 @@
-The QOU framework is parameter-time-symmetric: the substrate $q \in \mathbb{R}_{>0}$ controls all dimensionful constants but does not evolve. A cosmological reading would identify $q$-flow with cosmic time $t$, with two endpoints:
+The QOU framework is parameter-time-symmetric: the aether $q \in \mathbb{R}_{>0}$ controls all dimensionful constants but does not evolve. A cosmological reading would identify $q$-flow with cosmic time $t$, with two endpoints:
 - **Big Bang**: $q \to 1^+$ ($c_q \to \infty$, all states causally connected).
 - **Heat death**: $q \to \infty$ ($\hbar_q \to 1$, quantum scale saturates classical scale).
 
 Both endpoints are singular limits in the archimedean sense. Standard physics treats these as unattainable.
 
-**Conjecture.** The Big Bang and heat-death endpoints are the standard-part of evaluation at specific named surreals.
+The Big Bang and heat-death endpoints are the standard-part of evaluation at specific named surreals.
 
 Let $\mathbf{QOU}_{1 + \varepsilon}$ be the surreal QOU at $q = 1 + \varepsilon$. Define
 $$

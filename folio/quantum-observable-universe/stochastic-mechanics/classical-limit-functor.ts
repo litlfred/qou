@@ -3,12 +3,12 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:classical-limit-functor",
   title: "The classical limit functor $q \\to 1$",
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor",
+  lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor",
     validation: "not_checked",
   },
   uses: [
-    "def:substrate-parameter-planck",
-    "def:adelic-substrate",
+    "def:aether-parameter-planck",
+    "def:adelic-base-ring",
   ],
   tags: [
     "classical-limit",

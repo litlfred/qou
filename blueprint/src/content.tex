@@ -122,7 +122,7 @@
 \begin{proposition}[Main Commutative Diagram]
   \label{prop:main-commutative-diagram}
   \lean{QOU.main_commutative_diagram}
-  \uses{def:c-quantum-observable-universe, def:instanton, def:substrate-parameter}
+  \uses{def:c-quantum-observable-universe, def:instanton, def:aether-parameter}
   The diagram relating the Euler–Lagrange operator, jet evaluation,
   substrate coupling, and parallel transport commutes.
 \end{proposition}
@@ -130,7 +130,7 @@
 % ── Substrate Parameter ─────────────────────────────────────────
 \begin{definition}[Substrate Parameter]
   \label{def:substrate-parameter-lean}
-  \lean{QOU.SubstrateParameter}
+  \lean{QOU.AetherParameter}
   A field $q : M \to \mathbb{R}$ with $q(p) \ge 1$ for all $p$.
 \end{definition}
 
@@ -339,8 +339,8 @@
 
 % ── Substrate Parameter ───────────────────────────────────────────
 \begin{definition}[Substrate Parameter]
-  \label{def:substrate-parameter}
-  \lean{QOU.SubstrateParameter}
+  \label{def:aether-parameter}
+  \lean{QOU.AetherParameter}
   \uses{def:brings-surface, def:quantum-parameter}
   $q(p) = 1 + |\langle L_\varTheta, F_A^+\rangle|(p)$ --- couples
   chiral curvature to contact geometry on Bring's surface.
@@ -638,7 +638,7 @@
   \label{thm:topological-mass}
   \lean{QOU.MassDerivation.topological_mass_formula}
   \leanok
-  \uses{def:hyperbolic-volume, def:substrate-parameter}
+  \uses{def:hyperbolic-volume, def:aether-parameter}
   For a particle identified with knot $K$, its mass satisfies
   $m = \mathrm{Vol}(K) / \hbar_q^2$ where $\hbar_q = 1 - 1/q$.
   Proved via the eigenspace decomposition of the descent involution,

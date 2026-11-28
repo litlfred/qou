@@ -428,6 +428,9 @@ GATES=(
   # count 32,883 -> 44,937. The copies were smaller only because they were
   # stale, and were also missing the q0 anchor (8 -> 128 of 140 recorded).
   "qou-mass raw-float64|computations/witness_raw_float64_audit.py|--scan-root qou-mass/src --strict|no|yes"
+  # BLOCKING, green on arrival (0 defects across 128 .py files in tools/ + qou-mass/).
+  # Closes bean qou-4w77 without dirtying contended computations/ audit witnesses.
+  "tools/qou-mass precision|computations/audits/tools_qou_mass_precision_audit.py|--strict --no-witness|yes|yes"
   # ADVISORY, and it starts red on purpose — same terms as the audits-tree
   # entry above. `witness_provenance_audit.py` was written, works (27/27
   # self-test), ships --strict/--list, and was in NO array, so nothing ran it.
@@ -557,6 +560,19 @@ GATES=(
   # GROWS: fix by calling `nucleon_word_letters`, or ask for the legacy word by
   # name (`intra_order="grouped"` is deliberately not flagged).
   "intra-order assembly|computations/audits/intra_ordering_structural_assembly_audit.py||yes|yes"
+
+  # CODATA-2022 m_e = 0.51099895069(16) MeV carries 11 significant digits
+  # (~9.50 effective decimal digits; PlancherelNormalisationAndScaleBounds),
+  # capping every m_e-calibrated dimensional eV/keV/MeV/GeV claim at <= 11
+  # significant digits. Green on arrival after fixing 10 12-digit cells in
+  # ACCURACY.md Table 3.1a (bean qou-zufe).
+  "m_e 11-digit MeV ceiling|scripts/me-mev-precision-ceiling-audit.py|--check|yes|yes"
+
+  # Blocks QA sidecar verdicts grounded on reviewer-environment toolchain
+  # errors (foreign checkout paths, missing .oleans, statement-extractor parse
+  # errors) rather than repository facts. Green on arrival (0 live across 3,900+
+  # folio/**/*.qa.json sidecars; bean qou-zkia).
+  "QA evidence provenance|scripts/qa-evidence-provenance-gate.py|--strict|yes|yes"
 )
 
 if [ "${1:-}" = "--list" ]; then
@@ -624,7 +640,7 @@ if [ "${1:-}" = "--changed" ]; then
   # cannot make a clean checkout run the suite for no reason.
   considered=$(changed_files)
   relevant=$(printf '%s\n' "$considered" \
-             | grep -E '(\.witness\.json$|^computations/.*\.py$|^folio/.*\.(lean|ts)$)' || true)
+             | grep -E '(\.witness\.json$|^computations/.*\.py$|^folio/.*\.(lean|ts|md|qa\.json)$|^ACCURACY\.md$)' || true)
   # A SKIP IS NOT A PASS (#5495, requested by the sibling on #5453). "0 files
   # considered" and "N considered, none relevant" were the same sentence, and
   # they are not the same fact: the first means this gate examined NOTHING.

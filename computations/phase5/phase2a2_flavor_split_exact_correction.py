@@ -48,7 +48,7 @@ sys.path.insert(0, str(HERE.parent))
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_N_MEV_VALIDATION, M_MU_MEV_VALIDATION  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 
@@ -81,7 +81,7 @@ def main():
     t0 = time.time()
     set_compute_dps()
 
-    q0 = mp.mpf(Q_50_DIGIT_STR)
+    q0 = Q_MP
     m_n = mp.mpf(M_N_MEV_VALIDATION)
 
     print("=" * 70)
@@ -242,7 +242,7 @@ def main():
         "ℏ_q = (q-1)/q is the substrate Planck constant. Identifies "
         "the coefficient c₄ and checks for rational structure."
     )
-    w.set_content_block("prop:flavor-split-substrate")
+    w.set_content_block("prop:flavor-split-aether")
     # Everything below is recorded as a decimal STRING: this witness carries no
     # raw float64 today and is absent from raw-float64-baseline.json, so adding
     # a bare float here would fail the audit as a NEW dirty witness.

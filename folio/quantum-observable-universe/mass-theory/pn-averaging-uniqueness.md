@@ -1,4 +1,4 @@
-*Let $R$ be a field, $q \in R$ with $q \neq 0$ and $q^{2}+1 \neq 0$, and write $z = q^{3}/(q^{2}+1)$ (convention D) and $h = q - q^{-1}$. For a function $c$, consider the p-n interface averaging $\sigma_{c} = z - c\,h$. Then $\sigma_c$ is bar-invariant at $q$,*
+*Let $R$ be a field, $q \in R$ with $q \neq 0$ and $q^{2}+1 \neq 0$, and write $z = q^{3}/(q^{2}+1)$ and $h = q - q^{-1}$. For a function $c$, consider the p-n interface averaging $\sigma_{c} = z - c\,h$. Then $\sigma_c$ is bar-invariant at $q$,*
 
 $$
   \sigma_{c}(q) = \sigma_{c}(q^{-1}),
@@ -27,7 +27,7 @@ The QOU mass identity at $A \geq 2$ contracts a per-interface averaging function
 >   \quad (q \neq 1),
 > $$
 >
-> about $1.67 \times 10^{-5}$ at the substrate anchor, whereas the uniform form
+> about $1.67 \times 10^{-5}$ at the aether anchor, whereas the uniform form
 > is bar-invariant exactly — it is the bar-symmetriser $\tfrac12(z + \overline{z})$
 > of the p-p factor, since $\overline{z} = z - h$
 > ([Proof of interface knot markov z](#prf:interface-knot-markov-z)).
@@ -43,13 +43,13 @@ The QOU mass identity at $A \geq 2$ contracts a per-interface averaging function
 
 ### Derivation chain for the closed-form weight
 
-The substrate evaluation $w(t, t', q) = 1/(1 - h_q \cdot q^{10})$ derives from Bring's surface geometry:
+The aether evaluation $w(t, t', q) = 1/(1 - h_q \cdot q^{10})$ derives from Bring's surface geometry:
 - Bring's surface has genus $g = 4$.
 - The genus-4 force-carrier pair is $\{T(2,9), T(3,5)\}$.
 - $\alpha_{\text{shift}}(T_{p,k}) = k \cdot (p-1)$. For $T(3,5)$, $\alpha_{\text{shift}}(T(3,5)) = 10$. This specifies the pole order of $\sigma$.
 - The Bring color-tube weight inherits this derived pole order $q^{10}$.
 
-All statements above are proved: $\overline{z} = z - h$ under convention D,
+All statements above are proved: $\overline{z} = z - h$ for $z = q^{3}/(q^{2}+1)$,
 the bar-invariance criterion, the uniqueness among constant coefficients, and
 the bar-invariance of $z - h/2$. In addition, two averagings with the same
 9-pair colour weight agree. Choosing that weight is open.

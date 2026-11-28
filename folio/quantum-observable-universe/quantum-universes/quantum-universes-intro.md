@@ -1,4 +1,4 @@
-A **quantum universe** is the purely categorical substrate from which
+A **quantum universe** is the purely categorical aether from which
 the framework later reads off physics: its axioms are chosen so that,
 once observability and a volume constraint are imposed, they *force*
 $\mathrm{SU}_2(R)$ as the physical gauge group rather than assuming it.
@@ -31,4 +31,4 @@ categorical connections, jet objects, and the Hodge star
 universe to a *quantum observable universe* — adding observability,
 measurability, and the volume constraint that forces
 $\mathrm{SU}_2(R)$ as the gauge group — is the subject of
-[Chapter 3](#chap:qou).
+[Chapter 2](#chap:qou).

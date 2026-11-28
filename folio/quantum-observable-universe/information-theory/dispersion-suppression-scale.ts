@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:dispersion-suppression-scale",
   title:
-    "Archimedean suppression of the substrate $q$-dispersion below the gamma-ray-burst bounds",
+    "Archimedean suppression of the aether $q$-dispersion below the gamma-ray-burst bounds",
   uses: [
     "def:information-speed-of-light",
     "def:one-dim-qou-channel",
@@ -11,7 +11,7 @@ export default conjecture({
   ],
   cites: ["abdo2009"],
   lean: {
-    ref: "qou:QOU.Information.DispersionSuppressionScale.dispersion_suppression_scale"
+    ref: "qou:QOU.InformationTheory.DispersionSuppressionScale.dispersion_suppression_scale"
   },
   tags: [
     "dispersion",

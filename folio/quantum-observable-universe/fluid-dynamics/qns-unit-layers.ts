@@ -4,7 +4,7 @@ export default definition({
   label: "def:qns-unit-layers",
   lean: { ref: "qou:QOU.FluidDynamics.qns_unit_layers" },
   title:
-    "Unit layers of the $q$-NS classical limit: substrate (vanishing $\\nu_q$) and physical ($c_q$-rescaled, $\\nu_{\\mathrm{phys}} = 1/(2q)$)",
+    "Unit layers of the $q$-NS classical limit: aether (vanishing $\\nu_q$) and physical ($c_q$-rescaled, $\\nu_{\\mathrm{phys}} = 1/(2q)$)",
   uses: [
     "thm:q-ns-wellposedness",
   ],
@@ -13,7 +13,6 @@ export default definition({
     "classical-limit",
     "unit-convention",
     "fluid-dynamics",
-    "millennium-problem",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The substrate/physical-layer pile-up answers are, per the witness `qns-tail-pileup-probe.witness.json`." },

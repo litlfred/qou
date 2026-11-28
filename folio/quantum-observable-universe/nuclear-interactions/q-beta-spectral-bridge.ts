@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:q-beta-spectral-bridge",
   renamedFrom: ["prop:q-beta-spectral-bridge"],
   lean: {
-    ref: "qou:QOU.Interactions.q_beta_spectral_bridge",
+    ref: "qou:QOU.Confinement.Interactions.q_beta_spectral_bridge",
     validation: "not_checked",
   },
   title:
@@ -30,6 +30,12 @@ export default conjecture({
     "prediction",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-24",
+      body: "Formalisation audit (`qou-x60n`): `2026-09-04-borromean-quark-carriers-trivial.lean` (`T10`) inhabits the local `BorromeanQuark` carrier with `Q_beta_A = Q_beta_B = 0`.",
+      see: "docs/audits/2026-09-04-borromean-quark-carriers-trivial.lean",
+    },
     {
       kind: "status",
       date: "2026-11-21",

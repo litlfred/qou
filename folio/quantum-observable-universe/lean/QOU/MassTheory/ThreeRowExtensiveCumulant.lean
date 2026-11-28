@@ -46,14 +46,14 @@ no `q₀`, per §7c)
   - `forward_ratio_two : ν₄ = −2 · ν₃` — the forward 4-body/3-body magnitude ratio
     is exactly `2`, not the derived `≈ 9.75`.
 
-**Derivation seam (sorry-free ≠ derived).** `sRow3` below is a *hand-entered table*
-of the values `s_k`; the identity `sRow3 k = Σ_{λ⊢k, ℓ(λ)≥3} (−1)^{n(λ)}·f^λ` is
-verified in the companion Python probe (exact integer hook-length arithmetic), **not
-proved in Lean**.  Every theorem here is therefore Lean-proved *for this table*.  A
-citing block must say "the ≥3-row table `sRow3` gives the (−,+) order", not "Lean
-proves the ≥3-row Δ_λ stratum has (−,+) order".  This does not weaken the scope-(a)
-negative (a negative is not strengthened by formalising the table), and closing the
-seam would need SYT/hook-length combinatorics in Lean — out of scope here.
+**Derivation seam closed (`qou-jkmh`).** `sRow3` below is written as a lookup table of
+the values `s_k` so this module stays import-light (`Mathlib.Tactic` only); the exact
+hook-length / Springer-grade sum identity
+`sRow3Derived k = Σ_{λ⊢k, ℓ(λ)≥3} (−1)^{n(λ)}·f^λ = sRow3 k` for all `k ≤ 5` (together
+with `dimSYT p = dimHLF` via Frame–Robinson–Thrall) is proved sorry-free in
+`QOU.MassTheory.ThreeRowSpringerSYTDerivation` (`sRow3Derived_eq_sRow3`,
+`BextDerived_eq_Bext`, `derived_cumulants_sign_and_ratio`), matching the companion
+Python probe `computations/deltalambda/threerow_extensive_cumulant_forward_probe.py`.
 
 **Anti-fit (STRICT).** No AME value and no `q₀` appears in any statement or proof.
 The AME binding ratios enter only the companion probe/audit as fixed *targets*,
@@ -172,6 +172,17 @@ downstream citation. -/
 theorem forward_cumulants_not_derived_pattern :
     nu2 = 0 ∧ (nu3 < 0 ∧ 0 < nu4) ∧ nu4 = -2 * nu3 :=
   ⟨forward_edge_coeff_zero, forward_sign_window_opposite, forward_ratio_two⟩
+
+/-- **Five-body extensive value `Bext 5 = -16` and Mayer cluster reconstruction (`qou-3exu`).**
+At `A = 5`, `Bext 5 = C(5,3) s₃ + C(5,4) s₄ + C(5,5) s₅ = -10 - 10 + 4 = -16`, and
+the Mayer cumulants `(ν₂, ν₃, ν₄) = (0, -1, 2)` reconstruct `Salg 3` and `Salg 4` exactly. -/
+theorem Bext_five_and_mayer_reconstruct :
+    Bext 5 = -16 ∧
+    Bext 4 - 4 * Bext 3 = sRow3 4 ∧
+    3 * nu2 + nu3 = Salg 3 ∧
+    6 * nu2 + 4 * nu3 + nu4 = Salg 4 := by
+  refine ⟨?_, by decide, by decide, by decide⟩
+  norm_num [Bext, Finset.sum_range_succ, Finset.sum_range_zero, sRow3, Nat.choose]
 
 end ThreeRowExtensiveCumulant
 end QOU.MassTheory

@@ -11,10 +11,10 @@ export default proposition({
   label: "prop:confinement-categorical",
   title: "Confinement = spectral-sequence collapse (only Wedderburn-central observables survive)",
   lean: {
-    ref: "qou:QOU.WedderburnMass.confinement_categorical",
+    ref: "qou:QOU.MassTheory.confinement_categorical",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["prop:spectral-sequence-collapse"],
   computation: {
     engine: "python",
     script: "computations/atomic_chirality_residue.py",

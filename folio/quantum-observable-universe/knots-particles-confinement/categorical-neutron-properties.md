@@ -12,7 +12,7 @@ Under the Markov trace used here, with $\mathrm{tr}_M(e^-) = h z^2 + z$ from the
 
 A crossing-depth mechanism for the neutron–proton mass split is therefore open; the [gluon ledger](#rem:gluon-stabiliser-ledger) carries the full measurement.
 
-What remains invariant is the *scope* of the enumeration: every non-trivial braid word inside the crossing cap, the trefoil word $e^-$ included, is admissible and is excluded only because it does not attain the minimum of the objective.
+What remains invariant is the *scope* of the enumeration: every non-trivial braid word inside the crossing cap, the electron word $e^-$ included, is admissible and is excluded only because it does not attain the minimum of the objective.
 
 **Step 3: Neutron NF (with gluon).**
 At $q_0 \approx 1.1100$:
@@ -40,7 +40,7 @@ $$
   2\mathcal{S}_{\mathfrak{u}\mathfrak{d}}(q) + \mathcal{S}_{\mathfrak{d}\mathfrak{d}}(q)
 $$
 
-At the CODATA value $q_0$, the base mass is $\mathfrak{m}_{\mathfrak{n}}(q_0) \approx {{ qou.computations.codata-masses.data.m_n_MeV | precision: 6 }}\;\text{MeV}$ MeV, derived strictly from the substrate parameter. The resulting proton--neutron mass splitting is exactly:
+At the CODATA value $q_0$, the base mass is $\mathfrak{m}_{\mathfrak{n}}(q_0) \approx {{ qou.computations.codata-masses.data.m_n_MeV | precision: 6 }}\;\text{MeV}$ MeV, derived strictly from the aether parameter. The resulting proton--neutron mass splitting is exactly:
 
 $$
   \mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}} =

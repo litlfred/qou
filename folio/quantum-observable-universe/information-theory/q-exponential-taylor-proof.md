@@ -1,4 +1,4 @@
-*Proof.* The categorical defining equation $D_q\, \exp_q = \exp_q$, joined with the boundary condition $\exp_q(0) = 1$, determines a unique formal power series $\exp_q(x) = \sum_{n\ge 0} a_n x^n$ in $R[\![x]\!]$. The Jackson derivative acts on monomials via $D_q(x^n) = [n]_q\, x^{n-1}$. One substitutes this into the equation:
+The categorical defining equation $D_q\, \exp_q = \exp_q$, joined with the boundary condition $\exp_q(0) = 1$, determines a unique formal power series $\exp_q(x) = \sum_{n\ge 0} a_n x^n$ in $R[\![x]\!]$. The Jackson derivative acts on monomials via $D_q(x^n) = [n]_q\, x^{n-1}$. One substitutes this into the equation:
 
 $$
   D_q\,\sum_n a_n x^n
@@ -24,4 +24,4 @@ This verifies the claimed coefficient. Convergence on a neighbourhood of $0$ hol
 | $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, type $\log q$ |
 
 **Relation to physical constants.**
-Evaluating at the QOU substrate value $q_0$ ([local substrate $q$](#prop:local-substrate-q)) yields $e_{q_0}(x) = \sum x^n / [n]_{q_0}!$. This series generates the moments of the Reeb-flow distribution on $\mathcal{S}$. Because $[n]_{q_0}! \sim q_0^{\binom{n}{2}} n!_{q_0^{-1}}$ grows super-exponentially at $q_0 \approx 1.11$, the series **converges for all $x \in \mathbb{C}$**.
+Evaluating at the QOU aether value $q_0$ ([local aether $q$](#prop:local-aether-q)) yields $e_{q_0}(x) = \sum x^n / [n]_{q_0}!$. This series generates the moments of the Reeb-flow distribution on $\mathcal{S}$. Because $[n]_{q_0}! \sim q_0^{\binom{n}{2}} n!_{q_0^{-1}}$ grows super-exponentially at $q_0 \approx 1.11$, the series **converges for all $x \in \mathbb{C}$**.

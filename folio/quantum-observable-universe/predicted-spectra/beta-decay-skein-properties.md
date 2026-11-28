@@ -77,7 +77,7 @@ $$
 
 These are distinct when $\mu_a \neq \mu_b$. The asymmetry $\mathcal{S}_{ab} - \mathcal{S}_{ba} = (q - q^{-1})(\mu_a - \mu_b)/(q^{1/2} + q^{-1/2})$ is the weak asymmetry. This drives the $Q$-value.
 
-The pair Skein formula uses the excised convention-C Markov weight $1/(q^{1/2}+q^{-1/2})$. The identification $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ also relies on that convention: the C denominator is invariant under $q \leftrightarrow q^{-1}$, but the canonical weight $z = q^3/(q^2+1)$ is not. Both statements are convention-C results until the pair-Skein formula is re-derived under the canonical weight.
+Note that the pair-Skein expression above uses the bar-symmetric denominator $q^{1/2}+q^{-1/2}$ rather than the reciprocal of the Markov parameter $z = q^3/(q^2+1)$: the symmetry $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ relies on the $q \leftrightarrow q^{-1}$ invariance of $q^{1/2}+q^{-1/2}$, which $z = q^3/(q^2+1)$ does not satisfy. Re-deriving the pair-Skein weighting at $z = q^3/(q^2+1)$ remains open.
 
 ## The lepton pair from $T_{3,5}$ decomposition
 
@@ -87,7 +87,7 @@ $$
   (\sigma_0\sigma_1)^5 = e^- \cdot \bigl(e^- \cdot (\sigma_0\sigma_1)^2\bigr)
 $$
 
-(`QOU.BraidKnot.WeakVertexElectronFactor.weakVertex_eq_electron_mul`). The proof is the braid relation once: $e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3$, the full twist. So the electron accounts for $3$ of the $10$ crossings as an identity of braids, not only as a count. The antineutrino unknot $K_{0_1}$ accounts for $0$. The remaining $7$ crossings, $e^- \cdot (\sigma_0\sigma_1)^2$, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: $(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)$.
+The proof is the braid relation once: $e^- \cdot e^- = \sigma_0\sigma_1\sigma_0 \cdot \sigma_1\sigma_0\sigma_1 = (\sigma_0\sigma_1)^3$, the full twist. So the electron accounts for $3$ of the $10$ crossings as an identity of braids, not only as a count. The antineutrino unknot $K_{0_1}$ accounts for $0$. The remaining $7$ crossings, $e^- \cdot (\sigma_0\sigma_1)^2$, are the weak vertex residue. They are absorbed into R2 moves during re-reduction. The mirror vertex factors the same way through the positron: $(\sigma_0^{-1}\sigma_1^{-1})^5 = e^+ \cdot \bigl(e^+ \cdot (\sigma_0^{-1}\sigma_1^{-1})^2\bigr)$.
 
 $$
   L_0^{-} =  e^- \sqcup T_{1,0}^{\sigma}

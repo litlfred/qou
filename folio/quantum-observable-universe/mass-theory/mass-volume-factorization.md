@@ -1,10 +1,9 @@
-> **Superseded.** The scalar substrate density $\rho_q = 1/\hbar_q^2$ used below is the structurally-wrong leading-order ansatz; the operator-valued form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md)).
+> **Superseded.** The scalar aether density $\rho_q = 1/\hbar_q^2$ used below is the structurally-wrong leading-order ansatz; the operator-valued form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md)).
 
 ## Mass-volume factorization
 
 At the particle-mass scale, the formula $\mathfrak{m} = \mathrm{Vol}/\hbar_q^2$ applies the universal categorical density $\rho_q$. At the much lower nuclear-binding scale, the formula refines to use the physical Frobenius packing density $\rho_F$.
 
-**Conjecture.**
 *Let $\mathcal{K}$ be the atomic braid of a derived atom. The categorical mass endomorphism factorizes as:*
 
 $$

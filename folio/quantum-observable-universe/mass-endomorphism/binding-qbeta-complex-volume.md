@@ -1,4 +1,3 @@
-**Conjecture (complex-volume unification of mass-binding and decay).**
 *Binding and the $\beta$-decay $Q$-value form
 the real and imaginary parts of a single complex fibre observable — the
 complexified mass-endomorphism convolution-defect*
@@ -15,7 +14,7 @@ $$
 *the QOU analogue of the Neumann–Zagier complex volume
 $\mathbb{V}(K) = \mathrm{Vol}(K) + i\,\mathrm{CS}(K)$ \cite{neumann-zagier1985},
 computed simplicially as a sum of Rogers dilogarithms of the tetrahedron
-parameters \cite[Thm.~1]{neumann-cspaper}.*
+parameters \cite[Thm. 1]{neumann-cspaper}.*
 
 ## The one object
 
@@ -70,7 +69,7 @@ $$
 
 so $\cosh\lambda \pm \sinh\lambda = e^{\pm\lambda}$. The bar-even and
 bar-odd parts constitute **one element $e^{\lambda}$ read on its two
-parities**. Continue $\lambda \mapsto i\theta$ (the substrate $q$ rotated
+parities**. Continue $\lambda \mapsto i\theta$ (the aether $q$ rotated
 onto the unit circle / a root of unity) and $\cosh\to\cos$,
 $\sinh\to i\sin$: the **bar-even/bar-odd split becomes a Re/Im split**.
 That exactly constructs the complex volume:
@@ -102,7 +101,7 @@ same $\mathfrak{V}$.
 - **Literature.** Geometric complex volumes carry a quantum tower: the quantum
   hyperbolic field theory partition functions $H_N$, whose $N = 1$ member
   coincides with the Cheeger–Chern–Simons invariant and which obey surgery
-  formulas for cusped manifolds \cite[\S6, Thm.~6.4]{baseilhac-benedetti2007}.
+  formulas for cusped manifolds \cite[§6, Thm. 6.4]{baseilhac-benedetti2007}.
   $\mathfrak{V}$ is only conjecturally such a volume.
 - **Fibre-level caveat (STRICT).** At the **archimedean / observable**
   level $\mathrm{Im}(q_0)=0$
@@ -134,7 +133,7 @@ The holomorphic tie hypothesis demands that a **single** Askey-Wilson three-term
 For the bar-odd S observable ($S = c_3 + \mathrm{Vol}(4_1)$), the
 conjecture's decay side takes the concrete form
 $S(q_0) = \mathrm{Im}\,\mathfrak{V}\bigl(u(q_0)\bigr)$: the Chern–Simons
-part of the **deformed** complex volume at the substrate deformation
+part of the **deformed** complex volume at the aether deformation
 $u(q_0)$ (log meridian holonomy). The deformed volume itself is a
 theorem for $4_1$ and explicitly computable via Neumann–Zagier; the two
 open inputs — the map $u(q_0)$ and the channel identity — are taken as a
@@ -144,7 +143,7 @@ Composed with the argument identification of
 three statements are derived from these two hypotheses: the fibre-branch $\Phi_b$ phase at the
 identified argument **is** the deformed Chern–Simons part; the $\Phi_b$
 readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips
-sign between the anchors, that forces a substrate point $q^{*}$
+sign between the anchors, that forces an aether point $q^{*}$
 where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) = 0$ — the deformed complex
 volume purely real. This last is **conditional on a sign flip the data
 does not establish**: each anchor value carries a CAL-3 propagated
@@ -188,7 +187,7 @@ Conditional on the unification, the framework's mass/binding chapter and
 its $\beta$-decay chapter form **one derivation**: compute the complex
 defect $\mathfrak{V}(K)$ once. Its real part yields every binding energy. Its
 imaginary part yields every $Q$-value. The $\mathfrak{Q}_\beta$ residual
-($-43.16\%$ at the ruled convention-D base; $+0.17\%$ under the retired Form A) and the binding $\Delta_\lambda$ gap become the *same* unclosed
+($-43.16\%$ at the $z = q^3/(q^2+1)$ Markov-trace base; $+0.17\%$ under the $z = 1$ coordinate-sum Form A) and the binding $\Delta_\lambda$ gap become the *same* unclosed
 object — the imaginary and real parts of one defect — rather than two
 independent open problems.
 

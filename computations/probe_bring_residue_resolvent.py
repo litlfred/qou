@@ -20,7 +20,7 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from _precision import fmt, set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 POLE_ORDERS = [3, 4, 9, 10]  # downstream specialisations
@@ -33,7 +33,7 @@ def canonical_resolvent(q: mp.mpf, n: int) -> mp.mpf:
 
 def main() -> int:
     set_compute_dps()
-    q = mp.mpf(Q_50_DIGIT_STR)
+    q = Q_MP
     h_q = q - 1 / q
 
     w = WitnessBuilder("bring-residue-resolvent-probe", engine="mpmath")
@@ -78,12 +78,15 @@ def main() -> int:
             name=f"roundtrip_identity_n{n}",
             computed=err,
             expected="0",
-            tolerance=1e-49,
+            tolerance="1e-49",
             source=f"F_{n}·(1−h_q·q^{n}) = 1 at 50 dps",
         )
 
-    vals = [float(canonical_resolvent(q, n)) for n in POLE_ORDERS]
-    distinct_count = len(set(round(v, 20) for v in vals))
+    # Bean qou-p77d: evaluate distinctness in mpf at 40 significant digits
+    # rather than casting canonical_resolvent(q, n) to binary64 and calling
+    # round(v, 20), which is a no-op past ~17 digits on a float64.
+    vals = [canonical_resolvent(q, n) for n in POLE_ORDERS]
+    distinct_count = len({mp.nstr(v, 40) for v in vals})
     w.add_assertion(
         name="resolvent_values_distinct",
         # NOT stringified: this is a count, already serialized as a JSON int,

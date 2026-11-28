@@ -26,7 +26,7 @@ Two supersessions, in order. The earlier $c_4 = b^2 + 1/2$ form is superseded: i
 The KL decategorification governs the appearance of
 classical-limit Jones values: the mass observable lives in the KL
 classical limit of the Hecke / quantum-group representation theory, so
-Jones invariants enter at $q = 1$ rather than at substrate $q_0$.
+Jones invariants enter at $q = 1$ rather than at aether $q_0$.
 
 ## Truncation order and error estimate
 
@@ -67,21 +67,21 @@ $q_0$-independent by definition. It is not **proved**: the $N{=}2$ factor is re-
 rather than derived. And it is Taylor-exact *for that series* — the
 normalised series (cosine factor inside) has $\tilde c_2 = c_2 - 1/8 = -9/8$; $c_k$ for $k \geq 3$ are at present **structural
 near-matches** — their empirical value swings with the $q_0$ anchor
-(e.g. $c_3$: $-2.010$ at the muon-pin $q_0$, $-2.069$ at the $m_p$-pin
+(e.g. $c_3$: $-2.0202$ at the on-hold muon-ratio $q_0$, $-2.0693$ at the proton-pinned
 $q_0$), so they are not yet Taylor-exact derivations. A near-match that
 beats the experimental target is a genuine result *and* not a
 derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor
 coefficients *are* the $c_k$.
 
-## canonical precision ladder
+## Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)
 
-Verified at $q_0$ via the canonical formalism at 50 dps:
+Evaluated at 50 dps in the auxiliary phase-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ (with the muon-ratio $q_0$ pin in Tables 2–3 and the proton-pinned $q_0$ in the $N=4 \to 5$ comparison below; at the canonical Markov parameter $z = q^3/(q^2+1)$, no corresponding $c_k$ ladder has yet been derived):
 
 See [Table 2](#tbl:q-beta-categorical-precision-ladder-table2-data).
 
 The N=4 rung is the first to beat the **7.80 ppb 100$\times$ experimental
-target** (CAL-3 σ = 0.78 ppm) — with $c_3$ at tier *near-match* (see the
+target** (experimental uncertainty $\sigma = 0.78$ ppm) — with $c_3$ at tier *near-match* (see the
 truncation-order section above). N=3 lands at 13.15 ppb, above that target.
 The **signed** column is strictly decreasing at both documented pins: with
 the live $c_5 = -(b^2 + 1/2)$ every rung factor $1 + c_k u^k$ has $c_k < 0$
@@ -89,7 +89,7 @@ and is therefore below 1. **That is not what the non-monotonicity claim is
 about.** The claim
 concerns the residual *magnitude* — whether the approximation gets worse —
 and on magnitude the signature **survives, and survives only under the live
-coefficient**. At the proton pin:
+coefficient**. At the proton-mass anchor $q_0$:
 
 | $N$ | $\lvert\text{residual}\rvert$, live $c_5$ | $\lvert\text{residual}\rvert$, superseded $c_5$ |
 |---|---|---|
@@ -102,8 +102,8 @@ signed column, where $-6.1698 \to -6.2260$ is decreasing, gives the reverse
 conclusion. The ladder therefore carries a numerical signature of its own
 inexactness on the live coefficient.
 
-**Caveat:** the crossing is only $0.91\,\%$, computed with $c_3$ at the
-recorded proton extraction and at the proton pin alone, so it is not robust
+**Caveat:** the crossing is only $0.91\,\%$, computed with $c_3$ from the
+proton-mass extraction and at the proton-mass anchor alone, so it is not robust
 to a large $c_3$ move; a full settlement re-extracts $c_3$ at both pins. The
 near-match tier of $c_{k\geq3}$ rests independently on the q$_0$-anchor swing
 recorded above and does not depend on this crossing.
@@ -129,8 +129,7 @@ See [Table 3](#tbl:q-beta-categorical-precision-ladder-table3-data).
 At $N=3$ the n−p mass-split residual is **7.96 ppb**, above the 4.74 ppb
 100$\times$-experimental Δm_pn target; **$N=4$ is the first rung below
 it**, at 4.35 ppb, with $N=5$ taking off a further 0.03 ppb. The chain does not reach
-sub-ppb precision on this observable at either documented pin — an earlier
-draft of this paragraph claimed it did, on the superseded column.
+sub-ppb precision on this observable at either documented anchor.
 
 ## Open
 
@@ -162,7 +161,7 @@ canonical basis or a Khovanov–Rozansky spectral sequence.
 ## Provenance of the tables
 
 Tables 2 and 3 above are computed
-at the muon-pin (CAL-2) $q_0$, in convention C, with $c_4 = c_3 b^4$ and
+at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and
 $c_5 = -(b^2 + 1/2)$. That producer is the first in the corpus to evaluate the
 boxed five-rung product itself: the block's previously declared producer
 stops at $N=3$, carries no $c_5$, and is

@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "mahler1932",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 497,
+      "entry": {
+        "id": "mahler1932",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1515/crll.1932.166.118"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T14:40:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref REST API (DOI 10.1515/crll.1932.166.118, J. Reine Angew. Math. 166 (1932) 118-136).",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Quantitative approximation theory for exponential and logarithmic values at algebraic arguments.",
+          "keyResults": [
+            {
+              "locator": "pp. 118-136",
+              "statement": "Establishes transcendence-measure bounds in degree and height for exp/log values.",
+              "useForFolio": "Frames why O(ln N / N) approximation by degree-O(N^2) cyclotomic roots J_N^{1/N} does not reach transcendence thresholds.",
+              "targets": [
+                "QOU.Core.StagedSurrealLawvereCut"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in StagedSurrealLawvereCut.lean and 2026-11-28 Weil-height audit."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T14:40:00Z"
+        }
+      }
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 import { theorem } from "../../schema/builders";
 
 export default theorem({
-  label: "thm:substrate-parameter-exists",
-  title: "Existence of the substrate parameter",
-  lean: { ref: "qou:QOU.ArchimedeanSubstrateField.ofReebDecomposition",
+  label: "thm:aether-parameter-exists",
+  renamedFrom: ["thm:substrate-parameter-exists"],
+  title: "Existence of the aether parameter",
+  lean: { ref: "qou:QOU.ArchimedeanAetherField.ofReebDecomposition",
     validation: "not_checked",
   },
-  uses: ["def:substrate-parameter"],
-  proofs: ["prf:substrate-parameter-exists"],
+  uses: ["def:aether-parameter"],
+  proofs: ["prf:aether-parameter-exists"],
   tags: ["existence", "substrate", "deformation"],
 });

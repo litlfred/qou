@@ -10,14 +10,25 @@ export default definition({
   // declaration is `QOU.Torsion.MassIdentity`, which carries this block's own
   // LaTeX label `\label{def:mass-identity}`, and whose siblings back
   // `mass-identity-C.ts`, `mass-identity-exists.ts` and `mass-identity-unique.ts`.
-  lean: { ref: "qou:QOU.Torsion.MassTraceIdentity.massIntegrand", validation: "not_checked" },
+  lean: { ref: "qou:QOU.LiftingDescent.MassTraceIdentity.massIntegrand", validation: "not_checked" },
   title: "Mass (Frobenius form of the mass integrand)",
   tags: ["mass", "categorical-trace", "frobenius-hopf"],
   uses: [
-    "def:frobenius-pairing",
     "def:recursive-brane-tower",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-11-27",
+      body:
+        "**Mass is valued in the ring (owner ruling 2026-11-27, bean qou-5o1v, constructive item 2.1).** " +
+        "The definition no longer applies a norm: the mass is the composite $\\int_A \\circ \\Psi \\circ \\varrho \\in R$. " +
+        "`BraidKnotOctonion/MassClassRingHom.lean` proves `map_massClass`: the braid-class mass commutes with every ring " +
+        "homomorphism, so evaluation at a point is applied after the mass is computed. The absolute value and the " +
+        "logarithm of the binding law are confined to `QOU/Transcendental/MassTheory/MassComparison.lean` " +
+        "(`comparedMass`, `comparedBinding`, `comparedBinding_mul`). The quadratic `frobeniusMass` and the real-valued " +
+        "`scalarMass` were removed from the sibling `mass-identity.lean`.",
+    },
     {
       kind: "status",
       date: "2026-11-15",

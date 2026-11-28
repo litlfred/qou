@@ -1,5 +1,5 @@
 **Part I: Foundations.**
-This paper's destination is a concise table of dimensionless quantities set against measured constants—the muon-to-electron mass ratio, the kaon-to-pion mass ratio, the fine-structure constant—each computed from one algebraic skeleton and a single substrate parameter. That skeleton is the subject of Part I.
+This paper's destination is a concise table of dimensionless quantities set against measured constants—lepton and meson mass ratios, the electroweak scale, the fine-structure constant—each computed from one algebraic skeleton and a single aether parameter ([Table](#tbl:intro-sm-26-parameters)). That skeleton is the subject of Part I.
 
 [*Quantum Universes*](#chap:qu) introduces the **quantum universe** (QU): the algebraic skeleton encoded in the rigid triple
 $$
@@ -11,7 +11,7 @@ comprising a rigid monoidal category $\mathbf{C}$, a Frobenius–Hopf object $A$
 $$
   (\mathbf{C}, \varTheta, G, \mathcal{S}).
 $$
-In this language, a Lagrangian forms a categorical trace. Every action equals the trace of a single *Lagrangian endomorphism* $\Phi$ dictating the dynamics:
+In this language, a Lagrangian forms a categorical trace. Every [categorical action](#def:categorical-action) equals the trace of a single *Lagrangian endomorphism* $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ dictating the dynamics:
 $$
   \mathfrak{S} = \mathrm{tr}(\Phi).
 $$
@@ -19,7 +19,11 @@ The dynamics enters through the categorical **Dirac operator**, blending the con
 $$
   \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla.
 $$
-This reduces to the standard covariant derivative at $q = 1$. Its square decomposes—forced by the Frobenius–Hopf structure—into two curvature terms: spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). Coupling a matter state $\psi$ introduces the third. The categorical action $\mathfrak{S}_q = \mathrm{tr}(\Phi)$ sums these three components:
+This reduces to the standard covariant derivative at $q = 1$. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the Lagrangian endomorphism of a QOU, the **[categorical Lagrangian](#def:categorical-lagrangian)**
+$$
+  \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
+$$
+where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. It exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. Its first summand is bosonic: the square $\mathcal{D}_\nabla^{2}$ decomposes—forced by the Frobenius–Hopf structure—into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). Its second summand, the coupling of the matter state $\psi$, supplies the third. The categorical action $\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)$ sums these three components:
 $$
   \mathfrak{S}_q = \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl(q \cdot R_{\int}\bigr)}_{\text{gravity}} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl( F_\nabla \wedge_q \star_q F_\nabla \bigr)}_{\text{gauge}} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl(\psi^{\ast} \otimes \mathcal{D}_\nabla\psi\bigr)}_{\text{matter}}.
 $$
@@ -30,15 +34,17 @@ Here $R_{\int}$ denotes the **Frobenius–Ricci endomorphism**, $F_\nabla$ denot
 [*Lifting and Descent*](#chap:torsion) resolves global extensions of local categorical data. The quantum lifting condition states that an object admits a lift if and only if its obstruction class $\kappa(x) \in H^2(S, B)$ vanishes. The descent involution $\hat{\tau}$ decomposes the algebra into observable (descended) and pre-observable (transient) modes. The lifting obstructions reduce to the genus of the base curve: $\chi_{\mathrm{eu}}(M_0) = 2 - 2g$ with $g \geq 1$, and the Descartes condition fixes $g = 4$. The Kummer exact sequence filtrates the obstruction space, revealing an obstruction that vanishes at the levels $n \mid \chi(A)$ and persists at every other level.
 
 **Part II: Structural Mechanics.**
-[*Braids and Knots*](#chap:path-integrals-braiding) replaces continuum path integrals with discrete braid-group representations inside the Iwahori–Hecke algebra $H_n(q)$. The substrate parameter $q$ fixes the crossing energy:
+[*Braids and Knots*](#chap:path-integrals-braiding) replaces continuum path integrals with discrete braid-group representations inside the Iwahori–Hecke algebra $H_n(q)$. The aether parameter $q$ fixes the crossing energy:
 $$
   E_\times = q + q^{-1} = [2]_q.
 $$
-Specific knots map to particle identities: the unknot $0_1$ acts as the neutrino, the trefoil $3_1$ acts as the electron, and higher torus knots act as the muon and tau. The photon is a four-term Hecke element $\gamma = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Two-photon products generate the massive spectrum. The figure-eight knot volume enters the muon-to-electron mass ratio through
+Specific braids and link closures map to particle identities: the unknot $0_1$ models the neutrino, the three-strand braid $\sigma_0\sigma_1\sigma_0 \in B_3$ closing to the positive Hopf link $T(2,2)$ models the electron (with the two-strand left trefoil $T_{2,3} = 3_1$ retained as the single-component alternative), and the least-crossing two-component three-strand links $\sigma_0^4\sigma_1^{-1}$ ($T(2,4)$) and $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$ (the Whitehead link), alongside the odd $(2,n)$ torus knots, model the heavier leptons. The photon is a four-term Hecke element $\gamma = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Two-photon products generate the massive spectrum. In the topological volume model, the figure-eight knot volume enters the muon-to-electron mass candidate through
+
 $$
-  \frac{m_\mu}{m_e} = \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}}, \qquad \hbar_q = 1 - q^{-1}.
+  \frac{\mathfrak{m}_\mu}{m_e} = \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}}, \qquad \hbar_q = 1 - q^{-1}.
 $$
-The relation is used in reverse: it is inverted for $q_0$, so it is the CAL-2 calibration rather than a prediction of the ratio.
+
+Active computations fix the aether modulus $q_0 \approx 1.10997858$ solely on the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$. The figure-eight relation above is held on hold as an open rederivation target on the two-component link ladder, so evaluating $\mathrm{Vol}(4_1)/\hbar_{q_0}^{2}$ against the measured $m_\mu/m_e$ serves as a forward comparison ($+211.2\;\mathrm{ppb}$, corresponding to an $11.6\;\mathrm{ppb}$ shift in $q_0$; [which pin the numbers use](#rem:epistemic-status-of-calibrations)).
 
 [*Bring's Surface*](#chap:brings-surface) develops the geometry of the genus-four curve $\Sigma_4$ with $\chi_{\mathrm{eu}} = -6$, first Betti number $b_1 = 8$, hyperbolic Gauss–Bonnet area $12\pi$ under its $(2,4,5)$ tiling, and maximal automorphism group $S_5$. Its colour tubes provide coordinates for spacetime and electromagnetic fields, while embeddable torus knots span the homology basis and saturate at genus four.
 
@@ -46,7 +52,7 @@ The relation is used in reverse: it is inverted for $q_0$, so it is the CAL-2 ca
 
 [*The Eightfold Way and Flavor Structure*](#chap:eightfold-way) examines how these braid configurations assemble into meson and baryon multiplets. It separates two distinct objects that share the root type $A_2$: the Coxeter quotient $W(A_2) \cong S_3$ of three-strand braiding $H_3(q)$, which holds unconditionally by construction, and the flavour Lie algebra $\mathfrak{sl}_3$, which enters through quantum Schur–Weyl duality only when the fibre dimension equals $N = 3$. The chapter derives the meson octet, the Borromean decuplet, the $U$-spin Coleman–Glashow and $\Lambda$–$\Sigma^0$ relations, and the octonionic stabilizer chain $G_2 = \mathrm{Aut}(\mathbb{O}) \supset \mathrm{SU}(3)_{\mathrm{c}}$ that splits $\mathrm{Im}(\mathbb{O}) \cong \mathbb{R}^7$ into $1 \oplus 3 \oplus \bar{3}$.
 
-[*The Mass Endomorphism*](#chap:mass-endomorphism) extracts mass from the spectral data of a single categorical endomorphism $\mathcal{M}(K) \in \mathrm{End}_{\mathbf{C}}(X_K)$. Mass is a categorical invariant given by the Jones–Markov trace $\mathrm{tr}_M$ of the Hecke mass element $\Phi_{\mathrm{mass}}(\beta)$ under Convention D ($z_D = q^3/(q^2+1)$, where the three-row weight $y_{(1^3)}$ vanishes and is resolved by the Geer–Patureau-Mirand–Turaev modified trace), paired with the complex volume $\mathfrak{V}$ that separates binding energy ($\operatorname{Re}\mathfrak{V}$) from the $\beta$-decay $Q$-value ($\operatorname{Im}\mathfrak{V}$).
+[*The Mass Endomorphism*](#chap:mass-endomorphism) extracts mass from the spectral data of a single categorical endomorphism $\mathcal{M}(K) \in \mathrm{End}_{\mathbf{C}}(X_K)$. Mass is a categorical invariant given by the Jones–Markov trace $\mathrm{tr}_M$ of the Hecke mass element $\Phi_{\mathrm{mass}}(\beta)$ at the Markov parameter $z = q^3/(q^2+1)$ (where the three-row weight $y_{(1^3)}$ vanishes and is resolved by the Geer–Patureau-Mirand–Turaev modified trace), paired with the complex volume $\mathfrak{V}$ that separates binding energy ($\mathrm{Re}\,\mathfrak{V}$) from the $\beta$-decay $Q$-value ($\mathrm{Im}\,\mathfrak{V}$).
 
 [*$q$-Hyperbolic Geometry*](#chap:climax-volume-mass) connects the algebraic trace to hyperbolic complement geometry and $q$-deformed kinematics. It constructs the categorical Möbius self-avoidance energy, the crossing-energy decomposition and skein bar-antisymmetry, Lagrange resolvents and $q$-momentum, knot-operator energy, and the spectral filter governing admissible braidings. For a knot $K$ with complement volume $\mathrm{Vol}(K)$ and per-block density $\rho(K)$, the dimensionless mass ratio is the volume–density product:
 $$
@@ -63,22 +69,25 @@ The electron mass fixes the unit, so the formula is evaluated through dimensionl
 **Part III: Physical Realization.**
 [*Predicted Particle Spectra*](#chap:predicted-spectra) assigns fundamental fermions to specific knots and constructs mesons, nucleons, and the atomic shell structure from algebraic necessity.
 
-[*Physical Observations*](#chap:observations) sets the framework against measured reality. Exactly three weak-sector inputs calibrate the three degrees of freedom of $H^1 = 2W$: the scale ($m_e$), the modulus ($P_{\mathrm{skew}}^{\beta}$), and the orthogonal class ($P_{\mathrm{avg}}^{\pi}$). The modulus is overdetermined, so the numerical pin is taken on the most precisely measured ratio available, $m_p/m_e$, giving $q_0 \approx 1.10998$; the muon-to-electron ratio is then a prediction rather than the anchor. From these inputs the framework computes mass ratios, binding energies, decay $Q$-values, and the proton–neutron splitting, together with the fine-structure constant ($1/\alpha_{\mathrm{EM}} \approx 137.0359$), with no empirical nuclear tuning. That chapter reports the residual on each against the framework's own target of one hundredth of the experimental uncertainty: the kaon-to-pion mass ratio meets it, the fine-structure constant misses by a factor of $238$ and rests on three unproved structural hypotheses, the muon-to-electron ratio by $970$, and the $\beta$-decay $Q$-value and the neutron quantities derived from it by seven orders of magnitude.
+[*Physical Observations*](#chap:observations) sets the framework against measured reality. Exactly three physical inputs calibrate the three degrees of freedom of $H^1 = 2W$: the scale ($m_e$), the modulus ($m_{\mathfrak{p}}/m_e$, fixing $q_0 \approx 1.10997858$ while the figure-eight muon-ratio pin is held on hold for rederivation; [which pin the numbers use](#rem:epistemic-status-of-calibrations)), and the orthogonal meson class ($m_{\pi^\pm}$). From these inputs the framework computes mass ratios, binding energies, decay $Q$-values, and the proton–neutron splitting, together with the fine-structure constant ($1/\alpha_{\mathrm{EM}} \approx 137.0360$), with no empirical nuclear tuning. That chapter reports the residual on each against the framework's own target of one hundredth of the experimental uncertainty: the scan-selected kaon-to-pion mass ratio meets that threshold numerically, the fine-structure constant misses by a factor of $238$ in its one-loop Schwinger form and rests on two unproved kernel premises, the muon-to-electron ratio misses by $970$, and the $\beta$-decay $Q$-value and the neutron quantities derived from it miss by seven orders of magnitude.
 
 [*Molecular Construction from Nucleon Braids*](#chap:molecular-construction) and [*Organic Chemistry from Hopf Chains*](#chap:organic-chemistry) extend the formalism to molecular chemistry. Water's $104.5^\circ$ bond angle emerges from topological relaxation. Benzene's ring closure derives from the $T(2,6)$ Alexander polynomial, predicting its closure barrier from knot invariants.
 
 **Part IV: Dynamics, Information, Emergence.**
 [*Fluid Dynamics of the Brane*](#chap:fluid-dynamics) recovers a $q$-deformed Navier–Stokes equation. Stable vortices braid as knot operators, unifying fluid and algebraic dynamics. The obstruction to blow-up collapses to a single cohomology class.
 
-[*Stochastic Mechanics*](#chap:stochastic-mechanics) translates the Markov trace into a stochastic process, linking the categorical substrate to quantum diffusion.
+[*Stochastic Mechanics*](#chap:stochastic-mechanics) translates the Markov trace into a stochastic process, linking the categorical aether to quantum diffusion.
 
-[*Information-Theoretic Perspectives*](#chap:info-theory) frames QOU mechanics as Turing-complete. Confluent reductions govern the logic. The Reeb flow builds a fractal event horizon. Setting the information speed $c_q = 1/(q - 1)$ defines the energy $\mathfrak{E} = \mathfrak{m} \cdot c_q^{2}$.
+[*Information-Theoretic Perspectives*](#chap:info-theory) frames QOU mechanics as Turing-complete. Confluent reductions govern the logic. The Reeb flow builds a fractal event horizon. From the derived causal-cone speed $c_q = 1/(q - 1)$ ([information speed of light](#def:information-speed-of-light)), the worldline Legendre transform derives rest energy $E(0) = m_{\mathrm{in}} c_q^{2}$ unconditionally and $\mathfrak{E}(\beta) = \mathfrak{m}(\beta) c_q^{2}$ conditionally on equating kinematic inertia with static holonomy mass ([mass--energy equivalence](#prop:mass-energy)).
 
 [*Measurement and Observation*](#chap:measurement-observation) internalizes the observer. Observation acts as an open braid map, depositing energy equivalents into the colour fibre upon measurement.
 
-[*$q$-Geometric Langlands*](#chap:q-geometric-langlands) connects the framework to the geometric Langlands programme. The Hasse–Weil bound gives the Riemann hypothesis for the $q$-zeta function of Bring's curve.
+[*$q$-Geometric Langlands*](#chap:q-geometric-langlands) connects the framework to the geometric Langlands programme. Taking Weil's functional-equation pairing and Castelnuovo–Severi inequality as hypotheses yields the modulus bound $|\alpha_i| = q^{1/2}$ for the local zeta function of Bring's curve over $\mathbb{F}_q$, verified directly via Hasse's inequality on Cremona $50\mathrm{a}1$ for small primes.
 
-The [Glossary](#chap:glossary), [Knot-Periodic Table](#app:knot-periodic-table), and [Index of Definitions](#app:index-definitions) supply the formal reference data. This paper's hardest results meet at the obstruction class $\kappa_n \in H^2(S, B)$. The programme is to translate each $q$-deformed millennium problem—Navier–Stokes, Yang–Mills, P vs NP, Riemann, BSD—into the vanishing of a drift read off that class; the translations, not the vanishing calculation, carry the open content, and each is open separately. Sharing a class does not by itself make the verdicts agree: the evaluation maps land in different groups, and at $\chi_{\mathrm{eu}}(M_0) = -6$ two of them already disagree.
+The [Master Reference Atlas](#app:knot-periodic-table) and the [Notation, Glossary, and Index of Definitions](#chap:notation) supply the formal reference data. Speculative dictionary formulations of classical open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, $\mathrm{P}$ versus $\mathrm{NP}$, and Collatz) are separated into a companion paper so that proved algebra in this monograph is kept distinct from unproved analogies.
+
+**Reading routes.**
+Readers mainly interested in particle and nuclear computations and their comparison with experiment can read [Braids and Knots](#chap:path-integrals-braiding), the [mass chapters](#chap:mass-theory) and [Physical Observations](#chap:observations) first, taking the axioms of Part I through the concrete dictionary $\mathcal{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$. Readers interested in the axiomatics read Part I in order.
 
 **Calibration.**
 The three calibration inputs and the standard against which every comparison is judged are stated in [Mathematics and measurement](#sec:introduction-mathematics-measurement) above; every other mass ratio, binding energy, and coupling is computed rather than fitted.

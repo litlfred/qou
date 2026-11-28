@@ -65,6 +65,87 @@ chat-app / project memory. Current headline rulings: the photon form above;
 backup)**; the up quark is an unknot strand; Q_β from γγ pair production;
 two-term Lagrangian trace on the scoreboard and all β-decay routes.
 
+## 🟥 AGENT PROCESS RULES LIVE IN THE KG (owner directive 2026-11-27) — STRICT
+
+Verbatim: *"make it not a project instruction but a KG process instruction.
+NO PROJECT MEMORY.... put in KG"*. The canonical statements are KG requirement
+nodes in cat-harness. Where this file repeats one of them, the KG node wins.
+
+- **Questions:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#question-on-a-card`, `#no-close-with-open-question`,
+  `#research-paths-on-a-card` (procedure: cat-harness skill `ask-the-person`).
+- **Merging:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
+- **Tracking:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#beans-primary-tracker`.
+- **Context:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#context-stays-small`.
+- **Proofs:** [`req:content-lifecycle`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/content-lifecycle.json) `#no-measured-values-in-proofs`, `#one-nonconstructive-axiom`.
+- **Owner's commands:** cat-harness `memory/interaction.json`,
+  `users.litlfred.commands` (one paste-ready line from `~/space_cats`, branch
+  switch first).
+
+## 🟥 FAST MERGES: ONE PRE-MERGE GATE, QA AFTER (owner ruling 2026-11-27) — STRICT
+
+Verbatim: *"i dont want to have slow merge times, no red gates (excpet
+json(ld) KG publication). all QA runs after. can be agent, does not need to be
+github action w/ runner queue issues."* (and: *"current harness merge/CI
+workflow WAY TOO SLOW"*). Recorded in
+[`docs/coordination/owner-rulings.md`](docs/coordination/owner-rulings.md), 2026-11-27.
+
+- **Before a merge, only two things can block it:** the merge guard run by the
+  merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
+  advisory on a non-release merge), and the JSON-LD KG publication check
+  (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+- **Everything else runs after the merge, on `main`:** the Lean sweep,
+  `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`, producer re-runs,
+  and the site + QA publish (`site-publish.yml` on push to main;
+  `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
+  post-merge failure becomes a bean and a follow-up PR, never a revert by
+  default.
+- **No GitHub Actions merge gating on qou:** no `harness-pr-checks.yml`, no
+  Actions merge-guard callers, no required status checks.
+- **This supersedes** the Phase 1b / Phase 4 "verification gate" in §Branch +
+  PR workflow rule 10 and in `prepare-merge-auto`, wherever they make the
+  listed checks pre-merge. Those checks still run; they run after.
+- **KG node:** [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#never-self-merge`.
+
+## 🟥 REBUILD THE SITE AFTER EVERY MERGE TO MAIN (owner directive 2026-11-23) — STRICT
+
+Verbatim: *"agents should rebuild when merge to main if github actions not
+enabled"*. Actions is dispatch-only here, so a merge does not rebuild the
+site. The agent that merges runs `bash scripts/publish-main-local.sh --deploy`
+on the merged `main` and reports in the merge report whether it pushed and
+whether the Lean render (`lean/`) was rebuilt or skipped. Skill:
+[`post-merge-rebuild`](.claude/skills/local/post-merge-rebuild.md). The
+dispatchable route is `build.yml`, which calls the platform's
+`folio-staging.yml` with `build_command: bash scripts/build-site.sh`.
+
+## 🟥 CONTRIBUTION POLICY AND ATTRIBUTION (owner directive 2026-11-23) — STRICT
+
+The repository is being prepared for public release. The policy is in
+[`CONTRIBUTING.md`](CONTRIBUTING.md) §"Contribution policy"; agents enforce it
+and must not weaken it.
+
+- **Issues need evidence.** From anyone other than the owner (`litlfred`), an
+  issue must carry a Lean counterexample, a failing Python test, or a pinpoint
+  citation (theorem/equation number and page). Otherwise it is closed
+  (`issue-policy.yml` does this automatically). Do not open evidence-free
+  issues on behalf of others, and do not reopen one the check closed.
+- **A non-owner's merged PR earns authorship.** When an agent merges (or
+  prepares the merge of) a PR whose author is not `litlfred`, it must, in the
+  same PR or an immediate follow-up: add the contributor to
+  `paperIdentity.authors` in
+  [`folio/quantum-observable-universe/identity.ts`](folio/quantum-observable-universe/identity.ts)
+  and a row to [`CONTRIBUTORS.md`](CONTRIBUTORS.md) naming the PR. Ask the
+  contributor how they want to be named; default to their GitHub login.
+- **Agent attribution is not authorship.** Commits and PRs written by agents
+  carry their `Co-Authored-By` / session trailers as now; an agent is never
+  added to the paper's author list. The authors' note records the use of
+  language models.
+- **License.** Everything in the repository is CC BY 4.0 ([`LICENSE`](LICENSE)).
+  Do not add files under another license without asking the owner, and keep
+  third-party code's own notice beside it.
+- **KG validation** rules and tooling are documented in
+  [litlfred/folio-assistant-core](https://github.com/litlfred/folio-assistant-core);
+  point contributors there rather than restating its rules.
+
 ## User accessibility
 
 The repo owner is physically disabled and types with difficulty.
@@ -72,9 +153,47 @@ Adapt ALL responses accordingly:
 - **Short answers.** One-liners when possible — but read this together
   with **Terse ≠ compressed** below: "short" cuts ceremony, never
   evidence, implications, or options.
-- **Offer choices as numbered lists** so the user can reply "1" or "2".
+- **Keep foreground chat open — dispatch a subagent whenever thinking or investigation takes more than a brief moment (STRICT, owner directive 2026-11-28).** Verbatim: *"modify foreground discussion rules: if you need to think more than a brief period of time, you still dispatch agent so foreground stays open. let user know you are waiting for a report back (how long expected to take, potential outcomes). if needed ask for clarifications. once done update user"*. Operational rules (also in [`.claude/skills/local/dispatch-agent.md` §0c](.claude/skills/local/dispatch-agent.md)):
+  1. **Never block foreground chat on multi-step research or deep thinking (>1 quick lookup / ~15–20 s), even in foreground discussion mode.** Dispatch a background research/analysis subagent immediately so the foreground stays open for user input.
+  2. **Tell the user immediately upon dispatch** that you are waiting on the subagent's report, stating: (a) **expected duration (ETA)**, and (b) **potential outcomes** and what each outcome implies.
+  3. **Ask for clarifications** (via a structured `AskUserQuestion` card with `🟡` + full chat mirror below) if needed up front while the subagent runs.
+  4. **Update the user promptly** once the subagent reports back.
+- **Persistent niche-specialist research agents + selective cross-fertilization (STRICT, owner directive 2026-11-28).** Verbatim: *"updates skills: if you have queue of research agents, generally keep them researching deep into niche topic areas. so related questions go to same agent. occasionally, if hints of cross-fertilization, ask questions of multiple agents to see if connections can be made"*. Keep research agents specialized deep in coherent niche areas and route related follow-up questions to the same specialist (`send_message`) rather than spawning fresh cold agents; when a hint of cross-domain connection appears, query multiple specialists in parallel to test whether a synthesis holds (see [`.claude/skills/local/dispatch-agent.md` §0d](.claude/skills/local/dispatch-agent.md)).
+- **Evidence gathering, multi-database KG ingestion & authoring provenance (STRICT, owner directive 2026-11-28).** Verbatim: *"research agents need to also use evidence gathering skills and process (may need to add this / update this in KG) when researching a topic... write up topic areas of research, for each, develop a short list of papers, data etc needed, retrieve and ingest into KG, assess for relevancy. also make use of other databases that agent or user may have access to google scholar, DOI, arxiv, pubmed, etc... this should be a part of document authoring. provenance of paper recorded as part of notes in authoring process and linked in paper as relevant"*. Follow [`.claude/skills/local/evidence-gathering-and-provenance.md`](.claude/skills/local/evidence-gathering-and-provenance.md) and [`processes/content/evidence-gathering-and-provenance.bpmn`](processes/content/evidence-gathering-and-provenance.bpmn): (1) write up topic areas and shortlist needed papers/datasets; (2) query Crossref/DOI, arXiv, INSPIRE-HEP, PubMed, Semantic Scholar/OpenAlex/Google Scholar, and CODATA/PDG/AME2020; (3) ingest into QOU's KG (`folio/references/<key>.json` + `library/<doc-id>/` + `test/attestations/bib-verification/<key>.json` + `folio/schema/references.ts` / `references.bib`); (4) assess relevancy and in-paper theorem/measurement scope; (5) record provenance in block `authorNotes` (`kind: "note"`) during authoring and link via `cites: [...]` / `\cite{key}` in paper prose as relevant.
+- **Every question is a card with numbered options and a recommendation**: [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#question-on-a-card` (see §AGENT PROCESS RULES above).
+- **🟥 ASK WITH A CARD. NEVER WITH PROSE THE USER HAS TO ANSWER BY TYPING
+  (STRICT, owner instruction 2026-11-20).** Verbatim: *"If you have questions
+  use cards"* / *"Please tell every sibling that you can access to only use
+  cards when asking questions. I am disabled and it is really hard to type all
+  of these things out"*.
+
+  **"Card" = an `AskUserQuestion` call with clickable options.** Every question
+  put to the owner goes through one. A question asked as a chat sentence — even
+  a numbered list, even a single yes/no — is a defect, because answering it
+  costs the owner keystrokes that a click would not. This is the whole reason
+  the rule exists; it is an accessibility requirement, not a formatting
+  preference.
+
+  This **does not** relax the mirror rule below: the card's question, every
+  option label and the full evidence still go into the chat prose immediately
+  above the call, because the chat is the durable record and the card is
+  ephemeral. The card is **in addition to** the prose, never instead of it —
+  and the prose is there to be *read*, not to be answered by typing.
+
+  **The failure mode is the trailing question.** Ending a turn with *"want me
+  to also do X?"*, *"should I use A or B?"*, or *"let me know if you would
+  rather…"* forces the owner to type. Put it in a card with `multiSelect: true`
+  so "all of them" or "1 and 3" is one click, and include the no-op as an
+  option so declining is also a click. §"NAMING A DECISION IS ASKING A
+  QUESTION" below applies in full: a card is owed wherever a decision is
+  handed over, not only where a question mark appears.
+
+  **Propagate it.** The owner asked that every reachable sibling be told. A
+  session that opens or comments on a PR should state the rule there; this
+  file is the durable channel for every later session.
 - **Run commands proactively** — don't ask "shall I run X?", just run it.
 - **Branch/commit/push without asking** unless destructive.
+- **Files attached in chat are not in the repo (owner directive 2026-11-22).** When the owner attaches a file to a chat message, decide by context, or ask once with numbered options, whether it goes into `library/` (fully ingested), into `uploads/` (parked), or is used for the task only. Papers default to `library/`. Ingest fully and verify each section holds real text. The procedure lives in folio-assistant core, `skills/library/ingestion/document-intake.md` §Files attached in the agent chat (litlfred/folio-assistant-core#866); in qou the ingested-document directory is `library/`.
 - **Interpret terse/misspelled input charitably** — infer intent, don't ask for clarification on typos.
 - **Mirror every `AskUserQuestion` to chat BEFORE calling the tool (STRICT, 2026-06-09).** Write the question text, every option label, and every option description (with full evidence + trade-offs + math context) as plain chat prose *immediately above* the `AskUserQuestion` tool call. The structured tool call must mirror what is already in the chat — it does not replace it. Reasons:
   - **Cancellation/dismissal safety.** If the user dismisses the structured UI, accidentally cancels, or the question component fails to render, the full context survives in the transcript. No round-trip needed to re-state options.
@@ -497,6 +616,33 @@ Concretely:
   assessment — is a source of robustness. The cheapest way to catch a
   wrong turn is a second agent walking in from a different direction.
 
+## Handoff envelope (owner directive 2026-11-25)
+
+Verbatim: *"(improve swarm managem,etc. process, when passing to child sibling, then give them the porcess/task they are enging in , their role, your role. this should be a part of general agent to agenet communication use by swarm/merge managers, etc. .)"*
+
+Every agent-to-agent handoff opens with four to six lines before the body.
+That covers an `Agent`-tool subagent, a child session created with
+`create_session`, and a `send_message` to a sibling, swarm or merge-manager
+session:
+
+```
+PROCESS / TASK: <process or skill by name, e.g. "merge (prepare-merge-auto)",
+                "research swarm front", "library intake (document-intake)">
+                — <the task>; done when <criteria>.
+YOUR ROLE:      <merge manager | research child | verifier | …>. You decide <…>;
+                escalate <…> to <the owner directly | me>.
+MY ROLE:        <coordinator | swarm manager | …>, session <id>; reply by
+                <send_message to <id> | the PR>.
+```
+
+Then the existing body: the owner's words verbatim, constraints, fences and
+the reporting format. The rules on questions to the owner are unchanged.
+The canonical rule is the platform skill
+`folio-assistant/cat-harness/sdlc/skills/sdlc-core/agent-handoff.md` §0 (litlfred/cat-harness#1405). `dispatch-agent`, `swarm-management`, `swarm-monitor` and
+`merge-manager-watcher` point to it. Since AGENTS.md edits do not reach
+subagents in the session that makes them (§Subagents below), put the
+envelope in the prompt itself.
+
 ## Subagents with persistent memory (`.claude/agents/`)
 
 Five subagents are defined under [`.claude/agents/`](.claude/agents/), each
@@ -583,7 +729,7 @@ as it works.
 | agent | owns |
 |---|---|
 | `lean-verifier` | olean cache restore, `lean`-direct verification, sorry/axiom status |
-| `corpus-grepper` | the six-path checklist before anything is declared open / refuted |
+| `corpus-grepper` | the seven-path checklist before anything is declared open / refuted |
 | `compute-precision-auditor` | the NO-FLOAT64 gate family, witness staleness, producer health |
 | `convention-auditor` | convention C vs D, the muon/proton q₀ pin, Λ vs Cl₂, layer straddles |
 | `merge-coordinator` | branch/PR policy, sibling coordination, drive-to-green |
@@ -623,6 +769,16 @@ procedure. Memory summarises; the skill governs. Where the two disagree, the
 skill wins and the memory entry is wrong — fix it.
 
 ## Agent work-plan policy (STRICT)
+
+> **🟥 BEANS ARE THE TRACKER; GITHUB ISSUES ARE INTAKE ONLY (owner ruling 2026-11-27).**
+> Every work item an agent plans, claims, works or closes is a **bean** on the beans
+> branch, managed with the `beans` CLI and pushed with `branch-store.ts push --id beans`.
+> Do **not** open a GitHub issue to track your own work, and do not make a session epic
+> an issue. GitHub issues are the **submission channel** for the owner and for reviewers:
+> when one arrives, mirror it into a bean that cites the issue number (check before you
+> create), work the bean, and close the issue from the bean's result. Ledger row:
+> [`owner-rulings.md`](docs/coordination/owner-rulings.md), 2026-11-27. KG node:
+> [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#beans-primary-tracker`.
 
 Every session must run from a **prioritized work-plan** maintained
 as **beans** — the [`beans`](https://github.com/hmans/beans) CLI
@@ -806,6 +962,8 @@ user's last message, not the most recently mentioned file.
    parallel tool calls. Use background `Agent(run_in_background=true)`
    for independent research / triage that does not block the
    foreground task.
+
+   **Research fronts are interactive child sessions, not background agents (owner directive 2026-11-25, STRICT).** A background `Agent` cannot be steered by the owner. Any research / derivation / open-question front that may need the owner's input is launched as an interactive child session (`mcp__claude-code-remote__create_session`) that the owner can see, talk to, and that asks the owner at forks. Background agents are only for mechanical work with one right answer. When unsure, launch interactive. Procedure: [`dispatch-agent.md` §0a](.claude/skills/local/dispatch-agent.md).
 
 5. **Work the queue while idle.** When you are waiting on a
    long-running script, a background agent, a Lean build, or a CI
@@ -1285,7 +1443,8 @@ ephemeral.
 7. **ALWAYS `/prepare-merge` before merging.** Never call
    `mcp__github__merge_pull_request` directly — always run the
    `/prepare-merge` skill first (rebase, integrate, one-voice
-   review, Lean check, request Gemini + Copilot reviews). Only
+   review, Lean check; Copilot review is **no longer required**,
+   owner ruling 2026-11-22: audit checks replace it). Only
    merge after `/prepare-merge` completes AND the author gives
    **explicit** merge permission. Interpret that permission
    **strictly**: "looks good" is NOT merge permission; "merge it"
@@ -1488,7 +1647,10 @@ ephemeral.
 
     - **Phase 0:** sibling coordination (notify overlapping PRs)
     - **Phase 1:** rebase onto main, build, push
-    - **Phase 1b:** request review; wait for **Copilot** (up to 15 min)
+    - **Phase 1b:** run the audit checks (lean-direct, `scripts/precision-gates.sh`,
+      `scripts/check-sidecars.sh`, run-validate, producer re-runs). **Copilot review is
+      no longer required** (owner ruling 2026-11-22, verbatim: *"co-pilot review is no
+      longer required. We are using audit checks."*); do not request or wait for it.
     - **Phase 2:** resolve review comments
     - **Phase 3:** escalate to user if blocked
     - **Phase 4:** merge only after reviews resolved + the
@@ -1531,7 +1693,15 @@ ephemeral.
     >   content-block siblings only) — nothing but the agent checks it.
     > - **Content blocks changed** → [`scripts/check-sidecars.sh`](scripts/check-sidecars.sh)
     >   clean + `qa-sweep` on the touched criteria; math-bearing `.md`
-    >   also needs the render-QA gate.
+    >   also needs the render-QA gate. **Its knowledge-graph step is
+    >   BLOCKING** (owner, 2026-11-25, after the photon PRs left 11 block
+    >   nodes stale): it runs `scripts/gen-block-jsonld.sh --check --paper
+    >   <paper>` for every paper the branch touches and exits 1 on a stale
+    >   or missing `<block>.jsonld`. Regenerate with
+    >   `scripts/gen-block-jsonld.sh --paper <paper>`. The wrapper refuses
+    >   (exit 3) on the light platform, which would rewrite every node; the
+    >   session-start hook now replays `index.lock.json` so the root mounts
+    >   are there.
     > - **Compute changed** → the producer re-run + witness refreshed.
     >
     > Do **not** write "CI green" in a PR or merge rationale unless a
@@ -1900,7 +2070,7 @@ corpus — run the **corpus-grep checklist**:
 
    ```sh
    grep -in <topic> library/INDEX.md              # ~513 briefs (527 lines); re-count, do not trust
-   cat library/<doc-id>/summary.json              # ~300 tokens: is it worth opening?
+   scripts/summarize-library.py --show <doc-id>   # ~300 tokens: is it worth opening?
    grep -rln <topic> library/<doc-id>/sections/   # the text itself
    ```
 
@@ -1927,8 +2097,23 @@ corpus — run the **corpus-grep checklist**:
    document's own abstract, section titles and extracted claims, nothing
    written by a model — so a brief is only as good as the abstract it came
    from. Regenerate with `scripts/summarize-library.py --apply`; a
-   hand-written summary marked `provenance.kind: "agent"` survives
-   regeneration.
+   hand-written summary (`narrative.drafted_by.kind` `agent` or `human`)
+   survives regeneration.
+
+   **The tier-2 summary is the `narrative` of the entry's KG node,
+   `library/<doc-id>/manifest.jsonld` (since 2026-11-24).** It was
+   `library/<doc-id>/summary.json`, a file the platform's library gate
+   (`check:l1-complete`) does not allow in an entry. The owner ruled that
+   summaries are held as library components are elsewhere in the harness
+   (PR #9399), so each is now a platform narrative record: the brief, a
+   blank line, then the extended summary as `text`, with `state` and
+   `drafted_by` (`script` for the extractive ones, `agent` for the
+   hand-written ones). Read one with
+   `scripts/summarize-library.py --show <doc-id>` or
+   `jq -r ".narrative[0].text" library/<doc-id>/manifest.jsonld`; grep them all
+   with `grep -il <topic> library/*/manifest.jsonld` (that also matches
+   titles). Audit docs dated before the move cite the old path; read them
+   through this note.
 
    The full-text grep, for when you want it directly:
    `grep -rln <topic> library/*/sections/` — the **ingested sources**.
@@ -2050,10 +2235,34 @@ corpus — run the **corpus-grep checklist**:
    The trail to it ran `qou-8pl3` → `qou-8p1i` (scrapped) → `qou-dwsh`,
    i.e. through exactly the two statuses this note says to read.
 
-Only after **all six** grep paths return empty (modulo the
-originating file itself) may you declare the item open. Step 0 is not a
-seventh gate — it is the step that most often stops you needing the other
-six, and an empty result from it is not by itself a licence to declare
+7. **The block's own QA sidecar — read it before any grep (owner-approved
+   2026-11-22, bean `qou-tv74`).** When the item is about a specific content
+   block, open `<block>.qa.json` beside its `.md` and read every entry whose
+   `reviewer.kind` is `"agent"`:
+
+   ```sh
+   jq -r '.criteria | to_entries[] | .key as $k | .value[]
+          | select(.reviewer.kind=="agent")
+          | "\($k) [\(.result)] \(.reviewed_at): \(.evidence // .notes // "")"' \
+     folio/<paper>/<chapter>/<block>.qa.json
+   ```
+
+   Paths 1–6 cannot reach these verdicts. The sidecar sits under `folio/`,
+   but its analysis is one escaped JSON string keyed by a criterion name
+   (`trap-superlative`, `voice-branch-jargon`), not by the topic, and an
+   agent verdict is filed under whichever criterion invoked it, not the one
+   its content belongs to. Worked case: the sidecar of
+   `unified-iterative-correction-table-data` held, under the voice criterion
+   `trap-superlative`, a numerical analysis of that table's unexplained
+   fourth column, written four weeks before a hunt for the table's producer
+   ran paths 1–6 to completion and came back empty. Treat a verdict as a
+   prior agent's analysis: check its `field_hash` against the current block
+   before relying on it, since a changed block may have outdated it.
+
+Only after **all seven** paths return empty (modulo the
+originating file itself) may you declare the item open. Step 0 is not an
+eighth gate — it is the step that most often stops you needing the other
+seven, and an empty result from it is not by itself a licence to declare
 anything, because a graph that was never generated is silently empty. The source
 file's `## Status`, `Open math`, or `Phase 3 open` notes are
 **not authoritative**: the corpus is the source of truth.
@@ -3120,7 +3329,7 @@ but KL multiplicities `n^w_λ` are non-negative (KL positivity), so a
 `Σ_w n^w_λ·X_w` sum supplies at most the magnitude `|Δ_λ| = dim`,
 never the chirality sign — engine-verified at S₄ (PR #2381) and the
 mixed-sign premise Lean-proved sorry-free (PR #2416,
-`PartitionOf5.deltaSign_mixed`). Full context:
+`QOU.BraidsAndKnots.deltaSign_mixed`). Full context:
 [`docs/audits/2026-05-18-delta-lambda-gating-context.md`](docs/audits/2026-05-18-delta-lambda-gating-context.md);
 Option-E ledger
 [`docs/coordination/option-e.md`](docs/coordination/option-e.md);
@@ -5143,6 +5352,24 @@ author approval per the skill's §3 "Apply mechanical fixes").
 Prior to that, banners lived in prose; the migration is gradual —
 new authoring should use `authorNotes` from the start.
 
+### 4e. Aether, not substrate; brane is a base (owner ruling 2026-11-27)
+
+*Aether* is the preferred term. See `rem:glossary-aether` and
+`rem:glossary-brane` (Ch 8).
+
+| Old usage | New term | Meaning |
+|---|---|---|
+| substrate (the medium, Frobenius–Hopf algebra `A`) | **aether** | the categorical medium, no state of motion |
+| substrate parameter `q ∈ End(𝟙)` | **aether parameter** | the fibre coordinate `q` |
+| substrate-derived / -pure / -only | **aether-derived / -pure / -only** | built from `q` and `(C, A, τ)` alone, no empirical input |
+| substrate layer, substrate→archimedean wall (§7c) | **algebraic layer**, **algebraic→archimedean wall** | statements over a generic ring `R` |
+| adelic / motivic / Hahn substrate | **adelic / motivic / Hahn base ring** | a coefficient ring |
+| brane, brane tower, brane point, brane fluid | unchanged | always a *base* object; never a synonym for aether |
+
+New prose uses the new terms. Existing labels (`def:aether-parameter`, …)
+and Lean identifiers (`SubstrateParameter`, …) are renamed in phased PRs;
+Lean renames keep a `@[deprecated]` alias for the old name.
+
 ### 5. Tactic strategy (try in order)
 
 | Goal pattern | Try first | Then try |
@@ -5172,7 +5399,10 @@ new authoring should use `authorNotes` from the start.
   Calligraphic letters are reserved for sheaves, sites, algebras,
   bundles, and curves (`$\mathcal{S}$` = state bundle,
   `$\mathcal{E}_q$` = elliptic curve, `$\mathcal{O}$`, `$\mathcal{A}$`).
-- **Fibre functor**: Always `$\tau$` (not `$\omega$` or `$U$`).
+- **Fibre functor**: Always `$\tau$` (not `$\omega$` or `$U$`). Its name in prose is the
+  **transcription functor** (owner ruling 2026-11-27): it transcribes each object of
+  `$\mathbf{C}$` into an `$R$`-module. "Fibre functor" remains acceptable as the
+  standard Tannakian synonym.
   Minimise its appearance — write `$(\mathbf{C}, A)$` when the functor
   is not needed; write `$(\mathbf{C}, A, \tau)$` only when `$\tau$` is
   explicitly used.
@@ -6154,9 +6384,10 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 | `simulators/` | Interactive HTML simulators |
 | `computations/` | Computation scripts and witness data (Layer 3 in-repo path; see `docs/ARCHITECTURE.md`) |
 | `qou-mass/` | `qou-mass` package — external-researcher facade (`predict()`, `compute_tr_M()`, `canonical_braid()`). **v1.0.0; NOT on PyPI** (`pypi.org/pypi/qou-mass/json` → 404). 5 in-repo importers. Its `_internal/` is **generated** — see the note below. |
+| `Cargo.toml`, `crates/` | **Top-level Rust Cargo workspace** (owner rulings A1/A2/A3, 2026-11-28; skill [`.claude/skills/local/rust-crates-and-values.md`](.claude/skills/local/rust-crates-and-values.md), process [`processes/tools/rust-crates-and-values.bpmn`](processes/tools/rust-crates-and-values.bpmn)): general domain-neutral math (`crates/gs-basis`, reusable by `folio-assistant-sci`), QOU $\gamma\gamma$ / atomic-chart / Clarabel / 80-dps proton-pinned witnessed-value crates (`crates/qou-gg-core`, `crates/qou-gg-eval`, `crates/qou-clarabel`, `crates/qou-values`), `crates/hecke-engine`, `crates/pyhecke-native`, `crates/borromean-recurrence-crt`, and `crates/hecke-engine-{c,wasm,node,jvm}`. Always build with `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15`. Every crate under `crates/*` is registered in `tool-defs/` via `bun run scripts/gen-crate-tools.ts` (`bun run cat check:tools`). |
 | `tools/qou-substrate/` | `qou-substrate` package — Layer 2a (q₀, mpmath precision, `WitnessBuilder`). **Not on PyPI** (404). 309 in-repo importers. |
 | `tools/pyhecke/` | `pyhecke` — Layer 2b (Hecke / Gram / Markov trace). **Not on PyPI** (404). 70 in-repo importers. |
-| `tools/pyhecke-native/` | `pyhecke-native` — PyO3 bindings into `hecke-engine`. **Not on PyPI** (404); [`pyhecke-native-wheel.yml`](.github/workflows/pyhecke-native-wheel.yml) builds a wheel but is `workflow_dispatch`-only and has no publish step. Build locally with `maturin build --release`. 89 in-repo importers. |
+| `crates/pyhecke-native/` | `pyhecke-native` — PyO3 bindings into `hecke-engine` (moved from `tools/pyhecke-native/` on 2026-11-28, ruling A2). **Not on PyPI** (404); [`pyhecke-native-wheel.yml`](.github/workflows/pyhecke-native-wheel.yml) builds a wheel (`--out target/wheels`) and `scripts/build-pyhecke-native.sh` restores/builds from `wheel-cache`. 89 in-repo importers. |
 | `schemas/witness-schema/` | `witness-schema` PyPI + `@litlfred/witness-schema` npm — cross-language `*.witness.json` interchange schemas. **Under `schemas/`, not `tools/`** — moved back from folio-assistant by `e2ded2c607`. Install the package root (`pip install -e schemas/witness-schema`); `python/` under it holds the module but no `pyproject.toml`. |
 
 > **Importer counts are measured, not maintained.** The five above were
@@ -6179,9 +6410,9 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 > uploads nothing — building an artifact is not publishing it.)
 >
 > **Consequence for agents.** `pyhecke_native` cannot be `pip install`ed, so a
-> container without it is the *default*, not an anomaly. Build it from
-> `tools/pyhecke-native/` with `maturin build --release` (works: produces
-> `pyhecke_native-0.9.0-cp311-...whl`) when a witness's `environment` block
+> container without it is the *default*, not an anomaly. Restore or build it via
+> `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15 bash scripts/build-pyhecke-native.sh`
+> (from `crates/pyhecke-native/` with `maturin build --release --out target/wheels`) when a witness's `environment` block
 > records it. **Do not cite `binding_canonical` as evidence that its absence
 > changes results** — I did, and it was wrong: with the native extension
 > installed the producer reproduces the same `tr_M_atom` byte-identically. That
@@ -6196,8 +6427,8 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 > and was green only because the mirror was stale. Run `--check` after any
 > change to a module in the cone; it is the gate.
 | ~~`tools/block-qa-schema/`~~ | **No longer in this repo.** The QA-sidecar interchange schemas (`<block>.qa.json` block-qa/v1 + `<criterion-id>.script.json` qa-script/v1) left with the platform code in `39fc90f6d6` (miga) and live in `litlfred/folio-assistant`; producing types are `folio-assistant/schemas/block-qa.ts`, reachable here via [`scripts/setup-folio-assistant.sh`](scripts/setup-folio-assistant.sh). Do not look for it under `tools/` — this row described an in-repo path for weeks after the directory was deleted. |
-| `tools/hecke-engine/` | `hecke-engine` Rust crate — Layer 1 canonical compute core (Gröbner-Shirshov reducer, Hoefsmit, Markov trace, Clarabel SDP backend). |
-| `tools/hecke-engine-{wasm,node,r,jvm,c}/` | Multi-language bindings of `hecke-engine` (WASM, Node napi-rs, R/JVM/C — last three Tier-3). |
+| `crates/hecke-engine/` | `hecke-engine` Rust crate — Layer 1 canonical compute core (Gröbner-Shirshov reducer, Hoefsmit, Markov trace, Clarabel LP/SDP MPFR backend; moved from `tools/hecke-engine/` on 2026-11-28, ruling A2). |
+| `crates/hecke-engine-{c,wasm,node,jvm}/`, `tools/hecke-engine-{r,octave,julia,gap}/` | Multi-language bindings of `hecke-engine` (Rust crates under `crates/`; R/Octave/Julia/GAP host wrappers under `tools/`). |
 | `folio.config.json` | Adapter config (content type, adapter module, feedback dir) |
 | `main.tex` | LaTeX preamble and document structure (rendering target) |
 | `chapters/*.tex` | Generated LaTeX chapters (from content pipeline) |

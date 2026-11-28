@@ -749,6 +749,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "habiro2004" },
 
+  { id: "habiro2008" },
+
   { id: "habiro2004cyclotomic" },
 
   // ── Nuclear shell model (Mayer–Jensen) ──────────────────────────
@@ -1147,6 +1149,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── AME2020 (Atomic Mass Evaluation 2020) ─────────────────────
   { id: "ame2020" },
+  { id: "angeli-marinova2013" },
 
   { id: "ame2020tables" },
 
@@ -1176,6 +1179,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Mathas 1999 (Iwahori–Hecke Algebras and Schur Algebras) ──
   { id: "mathas1999" },
+
+  // ── q-Schur generation (G3.4 Dipper–James route, stream 16) ──
+  { id: "doty2006" },
 
   // ── Mathas 2004 (Mackey filtration for cyclotomic Hecke) ────
   { id: "mathas2004mackey" },
@@ -1459,6 +1465,18 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Geck & Pfeiffer 2000 ──────────────────────────────────────
   { id: "geckpfeiffer2000" },
+  { id: "lorenz2011" },
+  { id: "larson-sweedler1969" },
+  { id: "taft1971" },
+  { id: "kazhdan-lusztig1993-tensor-i" },
+  { id: "higman1955" },
+  { id: "doplicher-haag-roberts1971" },
+  { id: "doplicher-roberts1989" },
+  { id: "fredenhagen-rehren-schroer1989" },
+  { id: "frohlich-gabbiani1990" },
+  { id: "coecke-pavlovic-vicary2013" },
+  { id: "lewandowski-nurowski-tafel1990" },
+  { id: "nurowski-trautman2002" },
 
   // ── Ariki 1996 ────────────────────────────────────────────────
   { id: "ariki1996" },
@@ -1653,6 +1671,42 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kashiwara1990-cmp2" },
 
   { id: "alizadeh-haeberly-overton-1997" },
+  { id: "farkas1902" },
+  { id: "kantorovich1939" },
+  { id: "rattazzi-rychkov-tonni-vichi2008" },
+  { id: "elshowk2012" },
+  { id: "simmons-duffin2015" },
+  { id: "goulart-chen2024" },
+  { id: "cohn-elkies2003" },
+  { id: "viazovska2017" },
+  { id: "delsarte1973" },
+  { id: "schrijver2005" },
+  { id: "gijswijt-schrijver-tanaka2006" },
+  { id: "gatermann-parrilo2004" },
+  { id: "verstichel-vanaggelen2009" },
+  { id: "navascues-pironio-acin2007" },
+  { id: "kazakov-zheng2022" },
+  { id: "kazakov-zheng2023" },
+  { id: "hales2017" },
+  { id: "boldo-lelay-melquiond2015" },
+  { id: "roux2016" },
+  { id: "mahboubi-sibut-pinote2021" },
+  { id: "dvorak-kolmogorov2024" },
+  { id: "sturmfels-thomas1997" },
+  { id: "gouveia-parrilo-thomas2010" },
+  { id: "vinzant2014" },
+  { id: "laurent2009" },
+  { id: "bachoc-vallentin2008" },
+  { id: "perdew-parr-levy-balduz1982" },
+  { id: "haxel-jensen-suess1949" },
+  { id: "zauner-verstraete2016" },
+  { id: "viro2001" },
+  { id: "lee-yang1952" },
+  { id: "donoho-tanner2009" },
+  { id: "amelunxen-lotz-mccoy-tropp2014" },
+  { id: "graver1975" },
+  { id: "conti-traverso1991" },
+  { id: "billera-gelfand-sturmfels1990" },
 
   { id: "todd2001" },
 
@@ -1746,6 +1800,10 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Lickorish 1997 (knot theory textbook) ─────────────────────
   { id: "lickorish1997" },
+
+  // ── Moise 1952 / Bing 1954 — TOP vs PL comparison for tame links (#8902) ──
+  { id: "moise1952" },
+  { id: "bing1954" },
 
   // ── Washington (1997) — Introduction to Cyclotomic Fields ─────
   { id: "washington1997" },
@@ -1918,6 +1976,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Billingsley 1995 (Probability and Measure — Fréchet–Shohat / method of moments textbook source) ──
   { id: "billingsley1995" },
+  { id: "billeyswanson2023" },
 
   // ── Simon 1998 (the classical moment problem survey — Carleman determinacy) ──
   { id: "simon1998" },
@@ -2078,6 +2137,15 @@ const ORDER: Array<FileSlot | Reference> = [
   // library/arxiv-0910.0096v1/0910.0096v1.pdf. Cited for the scope of [bokut2001].
   { id: "chenliu2009" },
 
+  // ── Kang & Lee — GS bases for representation theory ──────────
+  // Added 2026-11-23. Framework (GS pairs) used by [kangleeleeoh2002].
+  { id: "kanglee2000" },
+
+  // ── Kang, Lee, Lee & Oh — Hecke algebras and GS bases ─────────
+  // Added 2026-11-23 from the owner's upload (GS-Hecke.pdf). Prop. 4.3 is the
+  // q-deformed Hecke GS basis the folio credits to [bokut2001] at q = 1.
+  { id: "kangleeleeoh2002" },
+
   // ── Bokut & Chen — GS bases and PBW theorems (survey) ─────────
   // Added 2026-08-09 from relevance triage (verdict: supporting);
   // library/arxiv-1502.06472v1/1502.06472v1.pdf. Distinct from bokut2005 and bokutchen2014
@@ -2101,6 +2169,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garoufalidis-goerner-zickert2012" },
 
   { id: "dusenbury2025" },
+
+  { id: "andersen-kashaev2014" },
 
   { id: "mcmullen2009" },
 
@@ -2248,6 +2318,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "solleveld2022" },
 
+  { id: "solleveld2013" },
+
   { id: "terashima-yamazaki2013" },
 
   { id: "birman-menasco-II2006" },
@@ -2272,6 +2344,28 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Borodin–Okounkov–Olshanski 2000 (descent DPP / discrete Bessel kernel) ──
   { id: "borodin-okounkov-olshanski2000" },
+  { id: "brundan2017" },
+  { id: "tonini2014" },
+  { id: "tonini2020" },
+  { id: "chattopadhyay-dutta-mukherjee-neetu2019" },
+  { id: "dutta-mukherjee-neetu-parihar2021" },
+  { id: "aishwarya-rotem2023" },
+  { id: "vanderveen2008cabling" },
+  { id: "black2010" },
+  { id: "parkinson2011" },
+  { id: "garoufalidis-thurston-zickert2011" },
+  { id: "lasy2012" },
+  { id: "marin-wagner2014" },
+  { id: "giambrone2014" },
+  { id: "bettin-drappeau2019" },
+  { id: "gresnigt-marciano-zappala2021" },
+  { id: "lentner-mombelli2023" },
+  { id: "zhao2024markov" },
+  { id: "jing-liu2025" },
+  { id: "tolmachov-zhylinskyi2025" },
+  { id: "hikami-kirillov2003" },
+  { id: "murakami2000yokota" },
+  { id: "etingof-nikshych-ostrik2002" },
 
   // ── Johansson 2001 (discrete OPE ensembles / Plancherel edge + Bessel bounds) ──
   { id: "johansson2001" },
@@ -2798,6 +2892,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "fukuda2012" },
   { id: "melnikov2025" },
   { id: "tarabunga2025" },
+  // 2026-11-15: Proctor 1988, from the GDZ scan of Invent. Math. 92, ingested as library/proctor1988/.
+  { id: "proctor1988" },
   // 2026-11-15: held library document registered (bean qou-mzv5).
   { id: "murakami2008-acta-vietnam" },
   // 2026-11-15: owner uploads (commit 947381c) ingested into library/ (epic qou-s4ws).
@@ -2855,6 +2951,168 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "geer-patureau-mirand-turaev-2009" },
   { id: "lickorish1993skeins" },
   { id: "jones2015vonneumann" },
+  { id: "arnold1969" },
+  { id: "deligne1970" },
+  { id: "deligne1971" },
+  { id: "zagier1991" },
+  { id: "mcphail-snyder-2025" },
+  { id: "helmholtz1858" },
+  { id: "thomson1867vortexatoms" },
+  { id: "tait1877knots" },
+  { id: "maxwell1873treatise2" },
+  { id: "kragh2002vortexatom" },
+  { id: "silver2006knotorigins" },
+  { id: "przytycki2007knothistory" },
+  { id: "faddeevniemi1997" },
+  // ── Braid-preon and quantum-symmetric-pair prior art (owner chat upload, 2026-11-22) ──
+  // Metadata read off page 1 of each PDF; journal references are added only
+  // where page 1 prints one (none of the five does).
+  { id: "gresnigt2017" },
+  { id: "gresnigt2018" },
+  { id: "chester-arsiwalla-kauffman-2025" },
+  { id: "letzter2001" },
+  { id: "balagovic-kolb-2015" },
+  // 2026-11-22: knotted-particles-history bibliographic review (ported from PR #9095).
+  { id: "kauffman-lomonaco-2016" },
+  { id: "murasugi1987" },
+  { id: "thistlethwaite1987" },
+  { id: "menasco-thistlethwaite1991" },
+  { id: "menasco-thistlethwaite1993" },
+  // 2026-11-23: relational space, trace-radical quotient, and Rieffel–Kantorovich prior art (bean qou-u58f).
+  { id: "leibniz-clarke1717" },
+  { id: "temperley-lieb1971" },
+  { id: "bhmv1995" },
+  { id: "gelfand-naimark1943" },
+  { id: "segal1947" },
+  { id: "haag-kastler1964" },
+  { id: "henneaux-teitelboim1992" },
+  { id: "kantorovich1942" },
+  { id: "rubinstein1957" },
+  { id: "connes1989" },
+  { id: "rieffel1999" },
+  { id: "rieffel2004" },
+  { id: "latremoliere2016" },
+  { id: "iochum-krajewski-martinetti2001" },
+  { id: "dandrea-martinetti2010" },
+  // 2026-11-23: iterated confinement tower & toric chemical Gröbner stoichiometry (bean qou-5lct).
+  { id: "dantzig-wolfe1960" },
+  { id: "benders1962" },
+  { id: "deloera-hemmecke-koeppe2013" },
+  { id: "hemmecke-koeppe-weismantel2014" },
+  { id: "bloch-horowitz1958" },
+  { id: "schrieffer-wolff1966" },
+  { id: "wilson1971" },
+  { id: "weinberg1990" },
+  { id: "aubert-emc1983" },
+  { id: "vidal2007" },
+  { id: "squier1987" },
+  { id: "lafont2003" },
+  { id: "guiraud-malbos2012" },
+  { id: "guiraud-malbos2018" },
+  { id: "mulliken1934" },
+  { id: "parr-pearson1983" },
+  { id: "birch1963" },
+  { id: "horn-jackson1972" },
+  { id: "feinberg1972" },
+  { id: "gatermann-huber2002" },
+  { id: "craciun-dickenstein-shiu-sturmfels2009" },
+  { id: "bilson-thompson-hackett-kauffman2009" },
+  // 2026-11-24: three-stop Leibniz relational spine and Fefferman–Lee CR Lorentzian lift (bean qou-wywz).
+  { id: "barbour-bertotti1982" },
+  { id: "rovelli1996" },
+  { id: "earman1989" },
+  { id: "fefferman1976" },
+  { id: "lee1986" },
+  { id: "buchberger2006" },
+  { id: "pdg2024" },
+  // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
+  { id: "abramsky-coecke2004" },
+  { id: "selinger2007" },
+  { id: "kadison1999" },
+  { id: "jones1983" },
+  { id: "lin1977" },
+  { id: "vandaele1994" },
+  { id: "abramsky-heunen2012" },
+  { id: "podles1987" },
+  { id: "stachura1992" },
+  { id: "schmudgen-schuler1995" },
+  { id: "brzezinski-majid1993" },
+  { id: "majid2005" },
+  { id: "obuachalla2016" },
+  { id: "landi-zampini2011" },
+  { id: "chakraborty-pal2003" },
+  { id: "dabrowski-landi-sitarz-vansuijlekom-varilly2005" },
+  { id: "saavedra-rivano1972" },
+  { id: "greenberg1964" },
+  { id: "han-nambu1965" },
+  { id: "tanaka1974" },
+  { id: "tanaka1975" },
+  { id: "webster1978" },
+  { id: "belavin-polyakov-schwartz-tyupkin1975" },
+  { id: "hermann1926" },
+  { id: "dietrich-buchecker-sauvage1989" },
+  { id: "flapan2000" },
+  { id: "witherspoon2019" },
+  { id: "madelung1927" },
+  { id: "takabayasi1952" },
+  { id: "takabayasi1983" },
+  { id: "finkelstein2007" },
+  { id: "dixon1994" },
+  { id: "boyle2020" },
+  { id: "turaev-virelizier2010" },
+  { id: "pastawski2015" },
+  { id: "levin2005" },
+  { id: "bhattacharyya2008" },
+  { id: "bredberg2011" },
+  { id: "mohamed2016" },
+  { id: "fortierbourque2023" },
+  { id: "mardby2024" },
+  { id: "chmutov2007" },
+  { id: "ciubotaru2014" },
+  { id: "granssamuelsson2020" },
+  { id: "furusho2010" },
+  { id: "hicksmullenyucaszavislak2008" },
+  { id: "porti1997" },
+  { id: "dubois2005" },
+  { id: "dubois2006" },
+  { id: "kitano1996" },
+  { id: "muller1993" },
+  { id: "gueritaud2006" },
+  { id: "agol2011" },
+  { id: "weber2005" },
+  { id: "birman-williams1983" },
+  { id: "garside1969" },
+  { id: "birman-ko-lee1998" },
+  { id: "dehornoy2015" },
+  { id: "gaiotto-moore-neitzke2013" },
+  { id: "etnyre-ghrist2000" },
+  { id: "bralic1980" },
+  { id: "connes-lott1990" },
+  { id: "chamseddine-connes-2012-resilience" },
+  { id: "dubois-violette-kerner-madore1990a" },
+  { id: "dubois-violette-kerner-madore1990b" },
+  { id: "hajac-majid1999" },
+  { id: "dabrowski-sitarz2003" },
+  { id: "klimyk-schmudgen1997" },
+  { id: "sirlin1980" },
+  { id: "kontsevich-zagier2001" },
+  { id: "dupont-sah1982" },
+  { id: "nahm2007" },
+  { id: "apery1979" },
+  { id: "beukers1979" },
+  { id: "rivoal2000" },
+  { id: "nesterenko1996" },
+  { id: "dipper-james1987" },
+  { id: "murphy1995" },
+  { id: "faddeev-reshetikhin-takhtajan1988" },
+  { id: "gould-zhang-bracken1991" },
+  { id: "nazarov-tarasov1994" },
+  { id: "kirillov-reshetikhin1989" },
+  { id: "aistleitner-borda2025" },
+  { id: "yao-knuth1975" },
+  { id: "lawvere1973" },
+  { id: "mahler1932" },
+  { id: "bugeaud2004" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

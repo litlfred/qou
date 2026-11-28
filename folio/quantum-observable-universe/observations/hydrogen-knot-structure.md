@@ -1,4 +1,3 @@
-**Example.**
 Hydrogen $\mathcal{A}(1, 0)$ is the simplest atom: one proton, zero neutrons, one electron.
 
 $$
@@ -32,7 +31,7 @@ $$
   =  13.6 \text{ eV}
 $$
 
-Here $\alpha$ is the fine structure constant. The framework relates $\alpha$ to the substrate parameter via:
+Here $\alpha$ is the fine structure constant. The framework relates $\alpha$ to the aether parameter via:
 
 $$
   \alpha =  \frac{\tanh(\ln q)}{C_{\mathrm{geom}}}

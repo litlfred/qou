@@ -1,5 +1,3 @@
-*Proof.*
-
 **Step 1 — Frobenius pairing is σ-symmetric.**
 The Frobenius pairing $\langle a, b \rangle_\tau := \tau(ab)$
 satisfies, for all $a, b \in A$:
@@ -89,7 +87,7 @@ $$
 
 *Status.* The argument that stood here fails at its first step.
 It asserted that $\tau$ is $S$-invariant for the antipode
-$S(\sigma_i) = \sigma_i^{-1}$. Under convention D,
+$S(\sigma_i) = \sigma_i^{-1}$. At the Markov parameter $z = q^3/(q^2+1)$,
 $\tau(\sigma_i) = z = q^3/(q^2+1)$, while
 $\tau(\sigma_i^{-1}) = \tau(\sigma_i) - (q - q^{-1}) = 1/\bigl(q(q^2+1)\bigr)$;
 at $q_0$ these are $0.6127$ and $0.4036$. Moreover $\sigma_i \mapsto
@@ -172,5 +170,5 @@ EXACTLY at magic-shell atoms ($Z=2$ activates $\sigma_{pp}$, $N=2$
 activates $\sigma_{nn}$, doubly magic ${}^{4}$He activates both) — see
 [brane-tower-z-habiro §"Pair-knot magic-shell canonical evaluation"](#conj:brane-tower-z-habiro).
 This is the operator-level signature of $Z=2$/$N=2$ closed-shell
-structure in the substrate algebra; the spin-involution corollary
+structure in the aether algebra; the spin-involution corollary
 gives the structural symmetry that pins it down.

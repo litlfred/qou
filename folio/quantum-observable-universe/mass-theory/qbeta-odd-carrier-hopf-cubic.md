@@ -1,4 +1,3 @@
-**Remark (why the $\mathfrak{Q}_\beta$ odd channel resists a real-$q$ closure).**
 The precision-ladder coefficient $c_3$ splits under the bar involution
 $q \mapsto q^{-1}$ into a bar-even part (exactly measured) and a bar-odd part,
 the latter being the open channel. Its carrier is the bar-odd part of the net
@@ -24,7 +23,7 @@ $$
 
 $C$ is irreducible over $\mathbb{Q}$ (its only possible rational roots $\pm 1, \pm 2$
 are all nonzero), so its root generates a genuine **degree-3 field**
-(discriminant $-152 = -2^3 \cdot 19$, Galois group $S_3$). Every substrate
+(discriminant $-152 = -2^3 \cdot 19$, Galois group $S_3$). Every aether
 *quadratic* anchor sits at a rational trace value — golden $\varphi \mapsto y = 3$,
 silver $1 + \sqrt{2} \mapsto y = 6$, classical $q = 1 \mapsto y = 2$ — and $C$ is
 nonzero at each. A degree-$\le 2$ number can never be a root of an irreducible

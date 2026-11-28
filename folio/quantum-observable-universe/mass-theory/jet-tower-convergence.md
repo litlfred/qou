@@ -1,5 +1,5 @@
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with
-substrate parameter $q$ and Planck-$q$ constant
+aether parameter $q$ and Planck-$q$ constant
 $\hbar_q = (q-1)/q$.  For a vortex $\varrho$ with braid
 representative $\beta \in B_n$, the brane-tower refinement of the
 mass endomorphism
@@ -22,7 +22,6 @@ $A_{n+1} = A_n \otimes \Omega^1(A_n)$: each jet-up step pairs a
 Kähler form with its Frobenius dual, contributing $\hbar_q^2$ to
 the weight.
 
-**Proposition.**
 *Assume $q > 1/2$ and $q \neq 1$, so that $0 < \hbar_q^2 < 1$, and assume there exists $\Delta_{\max}(\varrho) < \infty$ with
 $|\Delta^{(n)}(\varrho)| \leq \Delta_{\max}(\varrho)$ for all
 $n \geq 1$.  Then the brane-tower sum

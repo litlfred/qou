@@ -1,4 +1,4 @@
-*Let $H_{n+m}(q)$ act on its irreducible Hoefsmit seminormal module $V_\lambda$ ($\lambda \vdash n+m$) \cite{hoefsmit1974}, \cite[(2.3), Thm.~2.4]{halverson_ram_1998}. Let $I \in H_{n+m}(q)$ be an interface element (any product of generators bridging the index range $\{n, n+1\}$). For braid words $\beta_1 \in H_n(q)$ and $\beta_2 \in H_m(q)$ acting on the left and right $H_n \otimes H_m$ factors respectively, the trace of $\beta_1 \cdot I \cdot \beta_2$ on $V_\lambda$ admits the block decomposition:*
+*Let $H_{n+m}(q)$ act on its irreducible Hoefsmit seminormal module $V_\lambda$ ($\lambda \vdash n+m$) \cite{hoefsmit1974}, \cite[(2.3), Thm. 2.4]{halverson_ram_1998}. Let $I \in H_{n+m}(q)$ be an interface element (any product of generators bridging the index range $\{n, n+1\}$). For braid words $\beta_1 \in H_n(q)$ and $\beta_2 \in H_m(q)$ acting on the left and right $H_n \otimes H_m$ factors respectively, the trace of $\beta_1 \cdot I \cdot \beta_2$ on $V_\lambda$ admits the block decomposition:*
 
 $$
 \mathrm{tr}_{V_\lambda}\!\bigl(\rho_\lambda(\beta_1 \cdot I \cdot \beta_2)\bigr)
@@ -27,4 +27,4 @@ $$
 $$
 provides the standard scalar-vs-traceless decomposition of an operator under the Hilbert–Schmidt inner product. No further hypothesis remains needed.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

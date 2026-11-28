@@ -6,7 +6,7 @@ export default proposition({
     "First-order contiguity recurrence for the Jackson first- and second-kind $q$-Bessel coefficients (fibre-level)",
   lean: {
     ref: "qou:QOU.QBeta.qbessel_first_kind_coeff_closed_form",
-    validation: "not_checked",
+    validation: "validated",
   },
   uses: ["rem:brings-curve"],
   tags: ["q-bessel", "su-q-1-1", "contiguity-recurrence", "fibre-level"],

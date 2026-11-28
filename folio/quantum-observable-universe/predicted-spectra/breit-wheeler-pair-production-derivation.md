@@ -6,7 +6,7 @@ This derives the Breit--Wheeler categorical pair production with the [photon](#d
 
 The bare photon is $\gamma(0) = \mathbf{1}$, so two bare photons give $\gamma(0)\gamma(0) = \mathbf{1}$. A bare pair carries no crossing.
 
-An earlier version of this derivation took a bare photon to be the single crossing $\sigma_0$, and so took the bare pair to be $\sigma_0^2 = (q - q^{-1})\sigma_0 + \mathbf{1}$, with net valuation $1 + (q - q^{-1}) \approx 1.209$ and pair energy $\approx 1.006$ MeV. Under [the photon definition](#def:photon) $\sigma_0$ is one term of a photon, not a photon, so that computation is about the $\sigma_0$ term squared, not about a photon pair.
+By contrast, the single crossing $\sigma_0$ gives $\sigma_0^2 = (q - q^{-1})\sigma_0 + \mathbf{1}$, with net valuation $1 + (q - q^{-1}) \approx 1.209$ and energy $\approx 1.006$ MeV; under [the photon definition](#def:photon), $\sigma_0$ is a single colour-plane generator rather than the bare photon $\gamma(0) = \mathbf{1}$, so $\sigma_0^2$ evaluates the squared crossing term rather than a bare photon pair.
 
 #### Colored photon
 
@@ -86,10 +86,10 @@ Both fits close the $1.6\%$ energy gap by construction, so closing it is not evi
 
 #### Four-term extension
 
-Activating $\varphi_{01} \neq 0$ recovers the full photon. The product of two photons spans all six normal-form words. Its $e^-$ (trefoil) coefficient is
+Activating $\varphi_{01} \neq 0$ recovers the full photon. The product of two photons spans all six normal-form words. Its $e^-$ (electron-word) coefficient is
 
 $$
   \varphi_{01}\psi_0 + \varphi_1\psi_{01},
 $$
 
-so the trefoil channel needs the vertex term of one photon and a single-crossing term of the other. For the eigenvalue-pair weights $\gamma(0, 0, qh)\,\gamma(0, 0, -q^{-1}h) = (\sigma_0\sigma_1^{-1})^3$ ([Borromean two-photon factorisation](#prop:borromean-two-photon-factorisation)) that coefficient is zero. The 6-term normal form is in [the $\gamma\gamma$ generation proposition](#prop:gamma-gamma-generates-particles). The coefficients are recomputed exactly over $\mathbb{Q}(q)$.
+so the $e^-$ channel needs the vertex term of one photon and a single-crossing term of the other. For the eigenvalue-pair weights $\gamma(0, 0, qh)\,\gamma(0, 0, -q^{-1}h) = (\sigma_0\sigma_1^{-1})^3$ ([Borromean two-photon factorisation](#prop:borromean-two-photon-factorisation)) that coefficient is zero. The 6-term normal form is in [the $\gamma\gamma$ generation proposition](#prop:gamma-gamma-generates-particles). The coefficients are recomputed exactly over $\mathbb{Q}(q)$.

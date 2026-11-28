@@ -1,8 +1,6 @@
-**Remark (comparison with CODATA).**
+This remark is where the formula of [the flavor-split identity](#prop:flavor-split-aether) is compared with measurement. The identity itself makes no empirical claim; the claim compared here is [the conjectured mass split](#conj:flavor-split-aether-mass).
 
-This remark is where the formula of [the flavor-split identity](#prop:flavor-split-substrate) is compared with measurement. The identity itself makes no empirical claim; the claim compared here is [the conjectured mass split](#conj:flavor-split-substrate-mass).
-
-At the proton pin $q = q_0 \approx 1.1099785827513808$, evaluated at 40 digits:
+At the proton-anchored $q = q_0 \approx 1.1099785827513808$, evaluated to $40$ digits:
 
 $$
   (q_0 - 1)^2 \cdot (1 - q_0^{-4}) / 3
@@ -16,7 +14,7 @@ against the CODATA value $(m_n - m_p)/M_N \approx 1.2933 / 938.919 \approx 1.377
 
 **Evaluation at $q_0$.**
 
-| Quantity                       | Substrate formula                 | Substrate value          | CODATA target            | Residual   |
+| Quantity                       | Aether formula                 | Aether value          | CODATA target            | Residual   |
 | ------------------------------ | --------------------------------- | ------------------------ | ------------------------ | ---------- |
 | $(m_n - m_p)/M_N$              | $(q-1)^2 (1 - q^{-4}) / 3$        | $1.3757 \times 10^{-3}$  | $1.3775 \times 10^{-3}$  | $-0.128\%$ |
 | $(m_n - m_p)/\mu_{\text{avg}}$ | $\hbar_q^2 \cdot h_q \cdot [2]_q$ | $4.1271 \times 10^{-3}$  | $4.1324 \times 10^{-3}$  | $-0.128\%$ |

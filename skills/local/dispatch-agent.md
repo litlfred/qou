@@ -8,6 +8,8 @@ allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, Schedule
 
 # /dispatch-agent — parallel dispatch with a live 2-minute status heartbeat
 
+> **Platform rules win (owner, 2026-11-27).** Where this local skill differs from the cat-harness KG rules (`req:agent-workflow`, `req:content-lifecycle`) or from [`dispatch-agent`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/dispatch-agent.md), [`swarm-management`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/swarm-management.md) and [`research-manager`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/research-manager.md), those win. In short: questions only on cards; beans are the tracker; threads never self-merge and send the PR number and full head SHA to the merge manager; the KG JSON-LD check is the only red pre-merge gate and all other QA runs after the merge; merges run under time-boxed grants, with the owner's card outside one; no repository secrets; one shared non-constructive axiom; no unverified external report as a source. Stalled children are prodded; children paused on a usage limit are reported, not prodded.
+
 The expensive failure mode of multi-agent dispatch is **going dark**: you
 launch N background agents, then can't say what any of them is doing until
 it completes 20 minutes later. This skill fixes that with two halves that
@@ -27,16 +29,69 @@ user blind. Do not dispatch without both.
 
 ---
 
+## 0a. Interactive child session vs background agent — choose FIRST (owner directive 2026-11-25, STRICT)
+
+Owner, verbatim: *"If you are swarming a process around research that might require interaction with the author or owner then that should be a proper child sibling that is interactive not a spawning process that you can't engage in. ... This should be a general practice unless it's known that the swarm activities very mechanical and does not need any human attraction."*
+
+A background `Agent` (this skill's default) cannot be steered: the owner cannot see it, talk to it, or answer its questions. So before dispatching, classify each front:
+
+| front | how to launch |
+|---|---|
+| **Research / derivation / open question** — a route choice, a modelling or convention choice, a definition the corpus leaves open, anything whose next step may need the owner | **Interactive child session**: `mcp__claude-code-remote__create_session` (with `source_url` of the repo and a self-contained prompt). It appears in the owner's session list; the owner can read and steer it, and it asks the owner directly (`AskUserQuestion`, chat-mirrored). Tell it to send progress to the parent with `send_message`. |
+| **Mechanical** — a known procedure with one right answer: re-run a producer, attribute a measured change, refresh witnesses, apply a ruled fix, a lint/audit drain | Background `Agent` is fine. Any owner decision it surfaces is framed in its report and relayed by the parent. |
+| **Unsure** | Treat as research → interactive child session. |
+
+Rules for an interactive research child:
+- Its prompt must say it is interactive, must ask the owner at forks rather than guess, and must post its pre-registered plan to the owner before computing.
+- It inherits every repository discipline (anti-fit, NO-FLOAT64, Strict Lean, no `lake build`, fences); put the essentials in the prompt, because it starts with no context.
+- The parent records the child's session id on the bean and in its progress report, so the owner can find it.
+- If a background agent turns out to need owner input, stop it, check its worktree for unpushed work, and relaunch the front as an interactive child session with that context.
+
+## 0b. Handoff envelope — open every prompt and message with it (owner directive 2026-11-25, STRICT)
+
+Owner, verbatim: *"(improve swarm managem,etc. process, when passing to child sibling, then give them the porcess/task they are enging in , their role, your role. this should be a part of general agent to agenet communication use by swarm/merge managers, etc. .)"*
+
+Every dispatched agent prompt, child-session prompt and `send_message` opens
+with **PROCESS / TASK** (process or skill by name, task, done-criteria),
+**YOUR ROLE** (what it decides, where it escalates: owner or sender) and
+**MY ROLE** (sender's role, session id, reply route), in four to six lines,
+before the §1 contract and the body. The canonical rule and template are in
+the platform skill `folio-assistant/cat-harness/sdlc/skills/sdlc-core/agent-handoff.md` §0 (litlfred/cat-harness#1405). This copy points to it and does not restate it.
+
+## 0c. Foreground discussion responsiveness — never block foreground chat (owner directive 2026-11-28, STRICT)
+
+Owner, verbatim (`2026-11-28`): *"modify foreground discussion rules: if you need to think more than a brief period of time, you still dispatch agent so foreground stays open. let user know you are waiting for a report back (how long expected to take, potential outcomes). if needed ask for clarifications. once done update user"*
+
+Even during **foreground discussion mode**, the foreground session MUST stay open and responsive to user input:
+
+1. **Never block foreground chat on multi-step research or deep thinking** (>1 quick lookup or ~15–20 s of wall time). Dispatch a background research/analysis subagent immediately so the foreground turn ends quickly and remains open for the owner.
+2. **Tell the user immediately upon dispatch** that you are waiting on the subagent's report, stating:
+   - **(a) Expected duration (ETA)** (e.g. "~2–3 minutes"), and
+   - **(b) Potential outcomes** and what each outcome implies for the decision or next step.
+3. **Ask for clarifications up front** (via a structured `AskUserQuestion` card prefixed with `🟡` and mirrored in full in chat prose, per `AGENTS.md` §User accessibility) whenever an ambiguity can be resolved in parallel while waiting.
+4. **Update the user promptly** as soon as the subagent reports back, presenting concrete evidence and any resulting decision card.
+
+## 0d. Niche continuity & cross-fertilization across persistent research agents (owner directive 2026-11-28, STRICT)
+
+Owner, verbatim (`2026-11-28`): *"updates skills: if you have queue of research agents, generally keep them researching deep into niche topic areas. so related questions go to same agent. occasionally, if hints of cross-fertilization, ask questions of multiple agents to see if connections can be made"*
+
+When managing a pool or queue of research agents:
+
+1. **Keep persistent niche-specialist agents:** Assign each research agent a deep, coherent mathematical/computational niche (e.g. Gröbner–Shirshov / normal forms, $\gamma\gamma$ & atomic-chart algebra, Clarabel MPFR dual certificates, knot topology / volume bounds, $q$-NS modal transfer) rather than spinning up disposable one-off agents that lose accumulated context.
+2. **Route related questions to the same specialist:** Send follow-up questions, adjacent lemmas, or refinements in that domain to the existing agent via `send_message` (`SendMessage`) so its accumulated theorem/codebase mental model compounds.
+3. **Selective cross-fertilization:** Whenever a result or obstruction hints at a cross-domain bridge (e.g. a GS normal-form filtration constraint touching an LP active-set degeneracy or a knot-volume bound), pose the targeted question to **multiple** relevant niche specialists in parallel to test whether a structural connection holds.
+4. **Evidence-gathering & KG ingestion on every research front (owner directive 2026-11-28, STRICT):** Every dispatched research/authoring agent MUST follow [`evidence-gathering-and-provenance.md`](evidence-gathering-and-provenance.md) and [`processes/content/evidence-gathering-and-provenance.bpmn`](../../../processes/content/evidence-gathering-and-provenance.bpmn): write up topic areas, shortlist needed papers/datasets, query DOI/Crossref, arXiv, INSPIRE-HEP, PubMed, Semantic Scholar/OpenAlex/Google Scholar, and CODATA/PDG/AME, ingest into QOU's KG (`folio/references/` + `library/` + `test/attestations/bib-verification/`), assess relevancy, and record provenance in block `authorNotes` and `cites[]` during authoring.
+
 ## 0. When to use
 
+- **Any foreground discussion turn requiring more than a brief (~15–20 s) lookup or analysis** (§0c above — dispatch a background subagent so foreground chat stays open!).
 - Launching **≥ 2 background `Agent` calls** on independent fronts
   (research routes, per-file proofs, per-isotope compute).
 - The user asks for **periodic status** ("update me every 2 minutes",
   "keep me posted", "monitor these").
 - A single long agent whose progress the user wants to watch live.
 
-For a single quick synchronous agent whose result you need before the next
-step, skip this — just call `Agent(run_in_background: false)`.
+For a single trivial (<15 s) lookup, do it inline; anything longer dispatches in the background per §0c so the foreground never blocks.
 
 ---
 
@@ -102,11 +157,9 @@ guessing. Deviating from the marker or the four keys breaks the monitor.
 1. **Scope each front** to one independent agent (no shared files between
    agents — worktree isolation makes parallel file writes safe; use
    `isolation: "worktree"` whenever agents mutate the tree).
-2. **Assign each a `<LABEL>`** and paste the §1 contract block into its
-   prompt, plus the task-specific brief (verification recipe, discipline,
-   git/branch/PR rules — do not re-derive these; reuse the project's
-   standing lean-direct recipe and "push branch, parent PRs+merges"
-   convention).
+2. **Assign each a `<LABEL>`** and paste **both**:
+   - the §1 progress contract block above, **AND**
+   - the **Mandatory Sibling Launch Briefing** from [`swarm-sibling-launch.md`](swarm-sibling-launch.md) (Template A for the single `merge-steward`, Template B for every `Coding / Proof / Prose / Compute Sibling` — injecting `.claude/skills/local/*.md`, `continual-progress.md`, `idle-backlog.md`, `merge-queue.md` sibling-side submission with zero self-merging, `one-voice` external-reader hygiene, two-step witness SHA stamping, reverting the 9 `qou-v0t8` contended audit witnesses, CPU throttling, and branch/public-release fences).
 3. **Launch all agents in a single message** (multiple `Agent` tool calls)
    so they run concurrently. Record each returned `agentId` ↔ `<LABEL>`
    mapping in a scratch note (`/tmp/<session>-dispatch-map.txt`) so the

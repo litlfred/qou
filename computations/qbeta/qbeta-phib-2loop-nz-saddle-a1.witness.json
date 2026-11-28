@@ -1,0 +1,88 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T14:31:53.405631+00:00",
+  "commitSha": "4a828cc1b8c26095b5da8a54d97e866c76e7b7b6",
+  "assertions": [
+    {
+      "name": "phib_2loop_nz_saddle_a1_gated",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "G1 Vol(4_1) reproduced (True), G2 torsion sqrt3 (True), G3 quartic toy (True); A1 2-loop = (0.333333333333 + 0.272637627117j)."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "qbeta-phib-2loop-nz-saddle-a1",
+  "scriptFile": "qbeta_phib_2loop_nz_saddle_a1_probe.py",
+  "scriptHash": "1d721fb0f5bd",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "a9f23cb94545f585"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py"
+  },
+  "description": "Odd-channel Φ_b 2-loop Neumann–Zagier saddle coefficient A₁ at m=q₀ (proton pin). Semiclassical saddle expansion of the 4₁ figure-eight state integral with V(z)=Li₂(z)−Li₂(1/z): 1-loop is −½log(−V''), 2-loop is A₁ = V''''/(8 V''²) − 5 V'''²/(24 V''³), gated on G1 Vol(4₁), G2 torsion √3, and G3 quartic toy identity.",
+  "data": {
+    "saddle_z_star": [
+      "0.500000000000000000000000000000000000000000000000000000000000",
+      "0.866025403784438646763723170752936183471402626905190314027903"
+    ],
+    "V_star": [
+      "-4.52783953941335618375455964544389589034126559906956909479131e-72",
+      "2.02988321281930725004240510854904057188337861506059958403498"
+    ],
+    "vol_pred": "2.02988321281930725004240510854904057188337861506059958403498",
+    "torsion_abs_V2": "1.73205080756887729352744634150587236694280525381038062805581",
+    "V3": [
+      "2.00000000000000000000000000000000000000000000000000000000000",
+      "5.19615242270663188058233902451761710082841576143114188416742"
+    ],
+    "V4": [
+      "-19.5000000000000000000000000000000000000000000000000000000000",
+      "2.59807621135331594029116951225880855041420788071557094208371"
+    ],
+    "A1_2loop": [
+      "0.333333333333333333333333333333333333333333333333333333333333",
+      "0.272637627117323277684875813014813242944700826988671024786562"
+    ],
+    "A1_abs": "0.430630220527166114685013212758094268843177172990767992695711",
+    "gate_G1_volume": true,
+    "gate_G2_torsion": true,
+    "gate_G3_formula_toy": true,
+    "substrate_z_star": [
+      "0.405294000931824086822401867778241489439218754772460057685077",
+      "0.914186399378526401101721351297388104280104822351943251100182"
+    ],
+    "A1_substrate": [
+      "0.274327770420799780894799539918162849124665613950822484565295",
+      "0.400211468465462419662456024006493420951698340034601461577101"
+    ],
+    "A1_deformation": [
+      "-0.0590055629125335524385337934151704842086677193825108487680384",
+      "0.127573841348139141977580210991680178006997513045930436790539"
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,4 +1,3 @@
-**Definition.**
 *The particle spectrum is generated from a finite set of torus knot generators $T_{m,n}$ (with $\gcd(m,n) = 1$) embedded in the standard torus $\mathbb{T}^2 \subset S^3$, together with two :refterm[linking operations]{#linking-operations} that act on the exceptional divisor and the color-tube fibration. The :defterm[torus knot generators]{#torus-knot-generators} are the family*
 
 $$
@@ -11,4 +10,4 @@ $$
 
 See [Table](#tbl:knot-particle-generation-table-data).
 
-One reserves $q$ for the substrate parameter and $p$ for base points. The winding indices are always $(m,n)$.
+One reserves $q$ for the aether parameter and $p$ for base points. The winding indices are always $(m,n)$.

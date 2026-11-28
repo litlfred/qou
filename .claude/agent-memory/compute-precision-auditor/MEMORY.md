@@ -117,6 +117,18 @@ a 9-sig-fig measurement to 60 digits — emit the source's decimal **text verbat
 is not automatically a drain (`mp.dps` defaults to **15**); raising dps *manufactures*
 digits against a ±1e-12 divisor; a 2⁻⁵⁴/2⁻⁵⁵ residue is the arithmetic floor.
 
+## TRAP — a `nohup … &` long compute dies at TURN END (see `measurement-hygiene-traps.md`)
+
+Launching a long sweep as `nohup … &` inside a `run_in_background: true` Bash call
+orphans it from the harness: it dies at the turn boundary, and the completion
+notification's `exit code 0` describes the **wrapper**, not the compute. Measured twice
+in one session (bean `qou-oiz3`) — both deaths coincided with the turn ending, on two
+different producers, which is why both looked like probe failures. Pass the compute to
+`run_in_background` **directly**, no `nohup`, no `&`. Before reporting progress on any
+background sweep, check `pgrep -f <driver>` and the log's age — a tail alone cannot tell
+"running slowly" from "dead six hours ago". Full write-up, and the stateless-driver
+corollary that saved the run, in **`measurement-hygiene-traps.md`**.
+
 ## TRAP — producers write SIBLING witnesses
 
 The isotope producer rewrote 21 `canonical-isotope-witness-Z*.json` files
@@ -809,3 +821,14 @@ TRAPs.
   k<=12 exact-maximiser witness; committed copy saw k<=10). Run the upstream with its
   committed env (`REV_EXACT_KMAX=12`) first. (4) parallel agents share
   `<scratch>/maturin.log`/`cargo.log`; name logs per agent.
+
+## TRAP — `y_lambda_at` returns sympy `Float` on exact `Rational` input (bean `qou-g1gz`)
+`wedderburn_jones_markov.y_lambda_at(4, Rational(3,2))[(2,1,1)]` is `Float` `0.0`:
+`sympy.simplify(v) == 0` is **False** and `sympy.nsimplify(v) == 0` is **True**.
+Re-measured 2026-11-21 on main `2ae54ab4010` (sympy installed fresh): same result.
+A zero test on this producer's output therefore depends on which normalisation
+you pick; it flipped a structural verdict twice in one session (2026-08-22).
+Never `== 0` it bare: rationalise first or state a tolerance, and say which. While
+the producer returns floats on exact input, no probe over `y_lambda` can claim an
+exact identity, only agreement to the arithmetic used. The exact path (hook-content
+formula is rational in q) is the producer owner's fix, not done here.

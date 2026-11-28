@@ -1,4 +1,5 @@
-import QOU.Basic
+import QOU.Core.Basic
+import HeckeTemperleyLieb.YoungDiagramCells
 
 /-!
 # Jucys–Murphy central elements at the QOU substrate
@@ -78,6 +79,10 @@ attribute [instance] HeckeJMSpectrum.ring
 
 /-- Cell content c(□) = j − i for cell (i, j). -/
 def cellContent (i j : ℤ) : ℤ := j - i
+
+/-- Canonical `cdup` bridge onto `QOU.MathlibExt.YoungDiagramCells.content` at `(i, j : ℕ)`. -/
+theorem cellContent_nat_eq_youngDiagramCells (i j : ℕ) :
+    cellContent (i : ℤ) (j : ℤ) = QOU.MathlibExt.YoungDiagramCells.content (i, j) := rfl
 
 /-- Step 1: The Jucys-Murphy elements pairwise commute. -/
 theorem jm_elements_commute

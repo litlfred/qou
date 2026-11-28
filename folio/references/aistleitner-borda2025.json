@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aistleitner-borda2025",
+  "type": "article-journal",
+  "title": "A conjecture of Zagier and the value distribution of quantum modular forms",
+  "author": [
+    {
+      "family": "Aistleitner",
+      "given": "Christoph"
+    },
+    {
+      "family": "Borda",
+      "given": "Bence"
+    }
+  ],
+  "container-title": "Journal of the European Mathematical Society",
+  "volume": "27",
+  "issue": "12",
+  "page": "5043-5092",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "DOI": "10.4171/jems/1468",
+  "URL": "https://doi.org/10.4171/jems/1468",
+  "note": "J. Eur. Math. Soc. 27 (2025), no. 12, 5043-5092 (published online 2024-05-23); arXiv:2110.07407 [math.NT]. Establishes the 1-stable Levy limit law (Conj. 2 of Bettin-Drappeau 2022) and fixed-order root-of-unity value distribution for log J_{4_1,0}(q) and general quantum modular forms, separating typical conjugates ~ (12/pi^2)(Vol(4_1)/(2*pi)) ln N ln ln N from the heavy-tailed Galois mean (Weil height) ~ (3*Vol(4_1)/pi^3) (ln N)^2. Verified via Crossref + arXiv API (2026-11-28)."
+}

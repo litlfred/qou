@@ -3,7 +3,7 @@ import Mathlib.Tactic
 
 
 /-!
-# QOU.substrate_radial_coordinate — q governs radial/phase coordinates
+# QOU.aether_radial_coordinate — q governs radial/phase coordinates
 
 Within the contact affine chart U_ξ, the substrate parameter q
 governs radial and phase coordinates:
@@ -12,7 +12,7 @@ governs radial and phase coordinates:
 
 The q-Reeb flow: ℒ_ξ Z = J · ℏ_q · Z where ℏ_q = 1 - q⁻¹.
 
-LaTeX label: `prop:substrate-radial-coordinate`
+LaTeX label: `prop:aether-radial-coordinate`
 
 ## References
 

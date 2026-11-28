@@ -1,11 +1,12 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
-  label: "prop:flavor-dressed-mass-from-substrate-split",
-  lean: { ref: "qou:QOU.FlavorDressing.dressed_mass_from_substrate_split",
+  label: "prop:flavor-dressed-mass-from-aether-split",
+  renamedFrom: ["prop:flavor-dressed-mass-from-substrate-split"],
+  lean: { ref: "qou:QOU.Confinement.FlavorDressing.dressed_mass_from_substrate_split",
     validation: "not_checked",
   },
-  title: "Substrate-pure derivation of the dressed-quark mass splitting",
+  title: "Aether-pure derivation of the dressed-quark mass splitting",
   authorNotes: [
     {
       kind: "caveat",
@@ -22,7 +23,7 @@ export default proposition({
         "Re-verified rather than taken on trust: appending a `False` derivation " +
         "to the sibling unchanged compiles, exit 0. `F`, `M_N` and `q` are " +
         "mutually unconstrained, so the constant dressing `μ ≡ 1` forces " +
-        "`substrate_split_factor 2 = 0` while that expression is concretely " +
+        "`aether_split_factor 2 = 0` while that expression is concretely " +
         "positive.\n\n" +
         "Sibling deleted; all three of its declarations exist in the library, " +
         "which carries the honest §3b-cond form — a `DressedMassSubstrateSplit` " +
@@ -50,9 +51,21 @@ export default proposition({
         "carried this proposition's own conclusion as its `split` field, so the Lean " +
         "theorem projected its hypothesis (§3b-cond item 5). It is replaced by " +
         "`FlavorSplitSubstrateMass m_p m_n q`, the Lean class of " +
-        "`conj:flavor-split-substrate-mass` (no instance), which carries only the " +
+        "`conj:flavor-split-aether-mass` (no instance), which carries only the " +
         "nucleon split. The theorem now derives `μ_d − μ_u = M_N · s(q)` from that " +
         "class and the nucleon form of the pair Skein formula, an explicit hypothesis.",
+    },
+    {
+      kind: "status",
+      date: "2026-11-28",
+      body:
+        "Migrated to convention D (owner ruling 2026-11-27). The Skein factor " +
+        "$(q^{1/2}+q^{-1/2})/(q+q^{-1})$ is replaced by the derived " +
+        "$q(q^2+1)/(q^4+1) = 1/\\kappa$, and the nucleon form of the pair Skein " +
+        "formula is now a theorem of the pair masses " +
+        "(`pairSkeinNucleonSplit_of_nucleonMassD`). The probe gives " +
+        "$\\mu_d - \\mu_u \\approx 1.2709$ MeV at the proton-pinned $q_0$; the " +
+        "retired convention-C value was $1.286$ MeV.",
     },
   ],
   tags: [
@@ -64,8 +77,9 @@ export default proposition({
   ],
   uses: [
     "def:flavor-dressing-functor",
-    "conj:flavor-split-substrate-mass",
+    "conj:flavor-split-aether-mass",
     "lem:pair-skein-mass-formula",
+    "prop:terminal-resolution",
   ],
   computation: {
     engine: "mpmath",

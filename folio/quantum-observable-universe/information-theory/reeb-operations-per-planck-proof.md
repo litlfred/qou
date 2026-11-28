@@ -1,4 +1,3 @@
-*Proof.*
 The Reeb time coordinate is defined as $t = \hbar_q \cdot \mathcal{T}$ ([information-theoretic time](#def:information-theoretic-time)). Consequently, each discrete $f_q$-iteration (an increment of $\mathcal{T}$ by $1$) corresponds to a continuous time duration of $\hbar_q$. The number of iterations composing one full Reeb circuit (continuous duration $1$) is therefore exactly $1/\hbar_q = t_P(q)$. $\square$
 
 **Regime values.**
@@ -6,7 +5,7 @@ The Reeb time coordinate is defined as $t = \hbar_q \cdot \mathcal{T}$ ([informa
 | $q$ | $n_R$ | Interpretation |
 |---|---|---|
 | $\to \infty$ | $\to 1$ | Deep-quantum: one iteration per circuit, fully discrete |
-| $q_0$ | $\approx 10.1$ | The observed universe ([local substrate $q$](#prop:local-substrate-q)): $\sim 10$ iterations per circuit |
+| $q_0$ | $\approx 10.1$ | The observed universe ([local aether $q$](#prop:local-aether-q)): $\sim 10$ iterations per circuit |
 | $2$ | $2$ | Two iterations per circuit |
 | $1.01$ | $101$ | Near-classical: $\sim 100$ iterations per circuit |
 | $\to 1$ | $\to \infty$ | Classical limit: infinitely many, continuous Reeb flow |

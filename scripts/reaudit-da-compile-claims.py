@@ -145,7 +145,7 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true",
                     help="write the corrections (default: dry run)")
     ap.add_argument("--glob",
-                    default="folio/quantum-observable-universe/*/*.qa.json")
+                    default="folio/**/*.qa.json")
     args = ap.parse_args()
 
     results = load_results(args.results)
@@ -162,7 +162,7 @@ def main() -> int:
     genuine_blocks: list[str] = []
     skipped_inconclusive: list[str] = []
 
-    for qa_path in sorted(glob.glob(os.path.join(REPO, args.glob))):
+    for qa_path in sorted(glob.glob(os.path.join(REPO, args.glob), recursive=True)):
         rel = os.path.relpath(qa_path, REPO)
         with open(qa_path) as fh:
             sidecar = json.load(fh)

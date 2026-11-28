@@ -1,5 +1,4 @@
-**Corollary** (of [Frobenius S-classification](#prop:frobenius-s-classification)
-applied in the [commutative QOU](#def:commutative-qou) limit).
+*(From [Frobenius S-classification](#prop:frobenius-s-classification) applied in the [commutative QOU](#def:commutative-qou) limit.)*
 *In the commutative specialisation $q \to 1$, the chirality term
 $h_{\mathrm{A}}^2 \Phi_3$ in the Wedderburn mass formula
 ([Wedderburn mass formula](#thm:wedderburn-mass-formula)) vanishes
@@ -18,4 +17,4 @@ $$
 
 *where $\alpha = m_e \cdot 8G$ and $\lim_{q \to 1} [3]_q = 3$.*
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the substrate wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

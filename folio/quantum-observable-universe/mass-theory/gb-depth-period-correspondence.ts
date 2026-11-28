@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   lean: {
-    ref: "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence",
+    ref: "qou:QOU.Core.AlgebraicSubstrate.GBDepthPeriodCorrespondence",
     validation: "not_checked",
   },
   uses: [
@@ -54,7 +54,7 @@ export default conjecture({
         "multiplicative counit outright " +
         "(`MultiplicativeCounitCollapse.eq_counit_smul_one`, bean `qou-aj49`). " +
         "The conjecture needs a Hopf algebra with a **different** comultiplication; " +
-        "which one is not fixed here. The link to `def:frobenius-hopf-substrate` " +
+        "which one is not fixed here. The link to `def:frobenius-hopf-aether` " +
         "is kept as provenance only.",
     },
   ],

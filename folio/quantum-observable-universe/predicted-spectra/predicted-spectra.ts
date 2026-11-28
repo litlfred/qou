@@ -180,7 +180,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Bloch group and the Faddeev pentagon",
+      title: "Bloch group and the Faddeev–Kashaev pentagon",
       label: "sec:archimedean-hartree-crystal-mass-tower-deeper",
       blocks: [
         "archimedean-hartree-crystal-mass-tower-deeper-intro",
@@ -250,7 +250,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Hadron half-life and Gröbner NF",
+      title: "Hadron half-life and Gröbner–Shirshov normal form",
       label: "sec:nuclear-stability-decay-hadron-half-life",
       blocks: [
         "nuclear-stability-decay-hadron-half-life-intro",
@@ -299,6 +299,7 @@ export default chapter({
         "shell-closure-normal-form-table4-data",
         "shell-closure-normal-form-proof",
         "gs-quotient-ideals-i8-i9",
+        "gs-quotient-ideals-i8-i9-remark",
         "optimal-normal-form-valley",
         "shell-closure-normal-form-table5-data",
         "shell-closure-normal-form-interpretation",
@@ -307,7 +308,9 @@ export default chapter({
         "shell-closure-normal-form-table1-data",
         "torus-knot-shell-binding-table1-data",
         "chebyshev-torus-coefficients",
+        "chebyshev-torus-coefficients-values",
         "inter-shell-operator",
+        "inter-shell-operator-remark",
         "torus-knot-shell-binding",
         "torus-knot-shell-binding-table2-data",
         "torus-knot-shell-binding-table3-data",
@@ -427,6 +430,7 @@ export default chapter({
         "spectrahedral-phase-collapse",
         "spectrahedral-phase-collapse-melt",
         "spectrahedral-phase-collapse-interpretation",
+        "spectrahedral-phase-collapse-prior-art",
         "tilting-module-rigidity",
         "tilting-module-rigidity-context",
         "eigenspace-invariance-intro",

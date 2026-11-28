@@ -18,7 +18,7 @@ import { chapter, section } from "../../schema/builders";
  *   1.4  Mathematics and measurement — where the empirical claims live;
  *                                    CAL-1/2/3 only, no fitting.
  *   2.   Chapter overview          — chapter-by-chapter walkthrough.
- *   3.   Author's note             — Lean/LLM authorship + Pascal.
+ *   (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
 export default chapter({
   tabLabel: "I",
@@ -33,10 +33,18 @@ export default chapter({
       ],
       subsections: [
         section({
-          title: "The substrate parameter",
-          label: "sec:introduction-substrate-parameter",
+          title: "The aether parameter",
+          label: "sec:introduction-aether-parameter",
+          renamedFrom: ["sec:introduction-substrate-parameter"],
           blocks: [
             "intro-substrate-parameter",
+          ],
+        }),
+        section({
+          title: "Why not the real numbers",
+          label: "sec:introduction-why-not-the-reals",
+          blocks: [
+            "intro-why-not-the-reals",
           ],
         }),
         section({
@@ -44,6 +52,8 @@ export default chapter({
           label: "sec:introduction-state-space-knots",
           blocks: [
             "intro-particles-as-knots",
+            "intro-gg-hadron-highlights",
+            "intro-eightfold-status",
           ],
         }),
         section({
@@ -58,6 +68,7 @@ export default chapter({
           label: "sec:introduction-mathematics-measurement",
           blocks: [
             "intro-model-and-measurement",
+            "intro-sm-26-parameters",
           ],
         }),
       ],
@@ -67,13 +78,6 @@ export default chapter({
       label: "sec:chapter-overview",
       blocks: [
         "chapter-overview",
-      ],
-    }),
-    section({
-      title: "Author's note",
-      label: "sec:authors-note",
-      blocks: [
-        "authors-note",
       ],
     }),
   ],

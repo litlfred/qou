@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T19:32:44.645511+00:00",
-  "commitSha": "2aeebd4da5b56ee610402634a6434a1a171fec4d",
+  "computedAt": "2026-11-27T21:16:58.599686+00:00",
+  "commitSha": "5e2fe0517e3ddc64b5ddd99026355dc7c253c765",
   "assertions": [
     {
       "name": "borromean_v3_connected_diff_matches_closed_form",
@@ -14,7 +14,7 @@
     },
     {
       "name": "canonical_mass_helper_mp_qed_matches_80dps",
-      "computed": "0.000220077293803982939852293900000000000000000000000000097146988429921167",
+      "computed": "0.0002200772938039829398522939",
       "expected": "0.000220077293803982939852293904393675701782981027520011150439728835763493",
       "passed": true,
       "tolerance": "1.0e-45",
@@ -22,7 +22,7 @@
     },
     {
       "name": "canonical_mass_helper_np_qed_matches_80dps",
-      "computed": "-0.0003316960446051788476748025000000000000000000000000001136155081168757764",
+      "computed": "-0.0003316960446051788476748025",
       "expected": "-0.0003316960446051788476748025469556392599104915533011133160055824561171628",
       "passed": true,
       "tolerance": "1.0e-45",
@@ -30,7 +30,7 @@
     },
     {
       "name": "canonical_mass_helper_np_qed_derived_matches_library",
-      "computed": "-0.0001272243009639021347035417000000000000000000000000000527565139949364678",
+      "computed": "-0.0001272243009639021347035417",
       "expected": "-0.0001272243009639021347035416845376732613848582895942070521514170031023482",
       "passed": true,
       "tolerance": "1.0e-28",
@@ -38,9 +38,9 @@
     },
     {
       "name": "two_term_neutron_mass_reduces_codata_residual",
-      "computed": true,
+      "computed": false,
       "expected": true,
-      "passed": true,
+      "passed": false,
       "source": "QOU.QuantumObservableUniverses.CategoricalLagrangianTwoTermBridge.neutron_twoTerm_mass_lt_oneTerm_mass"
     },
     {
@@ -83,12 +83,12 @@
       "source": "QOU.MassTheory.GPMTThreeRowCumulantBridge.BextGPMT_values_and_pos + H4GPMTModifiedDimensionCumulants.mu4GPMT_H4_lt_zero"
     }
   ],
-  "allPassed": true,
-  "durationMs": 15,
+  "allPassed": false,
+  "durationMs": 6,
   "computation": "two-term-qed-isotope-and-nucleon-compute",
   "scriptFile": "two_term_qed_isotope_and_nucleon_compute.py",
   "scriptHash": "940e75034bcc",
-  "scriptCommitSha": "056a00fc678a0c1d03d33d77c14f59479044eb86",
+  "scriptCommitSha": "4d9bd0b59a7e9b4eae7adf2284ed559fad952b30",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -100,11 +100,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "pyhecke_native_build": "a22b08f9db48ed97"
   },
   "invocation": {
     "argv": [
@@ -212,17 +212,17 @@
       "Delta_m_QED_conn_Kp3_MeV": "-0.0003558998334735001321029749",
       "Delta_m_QED_conn_q_MeV": "-0.0003681755054950952090688729",
       "substrate_identity_neutron_mass": {
-        "m_n_1term_MeV": "939.565893091597",
+        "m_n_1term_MeV": "939.108522306749",
         "m_n_exp_CODATA_MeV": "939.565421940000",
-        "m_n_1term_err_ppb": "501.45694",
-        "m_n_2term_derived_MeV": "939.565765867296",
-        "m_n_2term_derived_err_ppb": "366.04933",
-        "m_n_2term_plain_MeV": "939.565561395552",
-        "m_n_2term_plain_err_ppb": "148.42559",
-        "m_n_2term_plain_residual_reduction_pct": "70.4011",
-        "m_n_2term_KnKp_err_ppb": "134.43571",
-        "m_n_2term_Kp3_err_ppb": "122.66497",
-        "m_n_2term_q_err_ppb": "109.59970"
+        "m_n_1term_err_ppb": "-486288.26",
+        "m_n_2term_derived_MeV": "939.108395082448",
+        "m_n_2term_derived_err_ppb": "-486423.67",
+        "m_n_2term_plain_MeV": "939.108190610704",
+        "m_n_2term_plain_err_ppb": "-486641.29",
+        "m_n_2term_plain_residual_reduction_pct": "-0.0725971",
+        "m_n_2term_KnKp_err_ppb": "-486655.28",
+        "m_n_2term_Kp3_err_ppb": "-486667.05",
+        "m_n_2term_q_err_ppb": "-486680.12"
       },
       "ruled_zD_qbeta_and_path_c_impact": {
         "qbeta_ruled_cell": "V^3 = (sigma_0 sigma_1^-1)^3, T^3 weight split of the z_D trace: Q_beta = |eps_flavour(V^3)|*E0_tower (owner D1 = A, PR #8586; switched here 2026-11-20). CONDITIONAL on conjectures C1-C3 (QOU.QBeta.DecayConjectures), NOT a derived prediction.",
@@ -295,8 +295,8 @@
         "B_AME_3He_MeV": "7.71804132000",
         "mirror_split_AME_MeV": "0.763754880000",
         "one_term_B_sym_mirror_split_MeV": "0.765320193425",
-        "two_term_CAL3_coulomb_displacement_MeV": "0.847421839292",
-        "two_term_CAL3_err_vs_AME_pct": "10.9547",
+        "two_term_CAL3_coulomb_displacement_MeV": "0.948167231719",
+        "two_term_CAL3_err_vs_AME_pct": "24.1455",
         "two_term_hecke_E0_alpha_qfact3_MeV": "0.188816510111",
         "two_term_hecke_E0_alpha_qfact3_err_vs_AME_pct": "-75.2779",
         "two_term_markov_E0_alpha_over_zD_MeV": "0.0498566876916",
@@ -365,12 +365,12 @@
           "E0_times_BextGPMT_H4_MeV": "0.683919147718",
           "E0_qfact3_times_BextGPMT_uniform_MeV": "4.18598136329",
           "E0_qfact3_times_BextGPMT_H4_MeV": "4.18598136329",
-          "E_C_CAL3_pion_compton_MeV": "0.847421839292",
+          "E_C_CAL3_pion_compton_MeV": "0.948167231719",
           "E_EM_hecke_E0_alpha_qfact3_MeV": "0.188816510111",
           "E_EM_markov_E0_alpha_over_zD_MeV": "0.0498566876916",
           "E_QED_intra_nucleon_V3_sum_MeV": "0.000551773338409",
-          "B_can_minus_EC_CAL3_MeV": "3.13439194974",
-          "B_can_minus_EC_CAL3_err_MeV": "-4.58364937026"
+          "B_can_minus_EC_CAL3_MeV": "3.03364655731",
+          "B_can_minus_EC_CAL3_err_MeV": "-4.68439476269"
         },
         {
           "isotope": "4He",
@@ -388,23 +388,23 @@
           "E0_times_BextGPMT_H4_MeV": "5.11846353177",
           "E0_qfact3_times_BextGPMT_uniform_MeV": "25.1158881798",
           "E0_qfact3_times_BextGPMT_H4_MeV": "31.3279618273",
-          "E_C_CAL3_pion_compton_MeV": "0.769933837496",
+          "E_C_CAL3_pion_compton_MeV": "0.861467101103",
           "E_EM_hecke_E0_alpha_qfact3_MeV": "0.188816510111",
           "E_EM_markov_E0_alpha_over_zD_MeV": "0.0498566876916",
           "E_QED_intra_nucleon_V3_sum_MeV": "0.000663392089210",
-          "B_can_minus_EC_CAL3_MeV": "5.76972678292",
-          "B_can_minus_EC_CAL3_err_MeV": "-22.5259356171"
+          "B_can_minus_EC_CAL3_MeV": "5.67819351931",
+          "B_can_minus_EC_CAL3_err_MeV": "-22.6174688807"
         }
       ]
     },
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "5f4ef497a9efed547416fdfb12567ff02e35b10b1eb0c0e02a63a2c697a39f81",
-        "size_bytes": 12083,
-        "commitSha": "764f905a1cafb87fc71a00bd896a2adf4ae306fb",
-        "scriptCommitSha": "764f905a1cafb87fc71a00bd896a2adf4ae306fb",
-        "computedAt": "2026-11-20T16:01:41.475202+00:00"
+        "sha256": "393ca8d255c5ce0970d64871aaad4be84164cc9f06494cdf522b26222cc92732",
+        "size_bytes": 12672,
+        "commitSha": "5ff5816dee7d6c44e6fe19f391401f072171f70f",
+        "scriptCommitSha": "55ca73e75d5a1a020cd996effddd5a5f5c2762b2",
+        "computedAt": "2026-11-22T15:05:16.039918+00:00"
       },
       {
         "path": "codata-2022-validation-masses.witness.json",
@@ -416,11 +416,11 @@
       },
       {
         "path": "qbeta-option-e-required-level.witness.json",
-        "sha256": "94c9a9eed3217b1e82844a6d6df2a9917c3acc2d15d84fb103366022b47fb2d7",
-        "size_bytes": 11671,
-        "commitSha": "b4dbaacd9e13d76f0c6d3adead7db0b1d3625fcd",
-        "scriptCommitSha": "unknown",
-        "computedAt": "2026-09-08T08:56:34.850151+00:00"
+        "sha256": "83c8ecef7cf625622c96426101a471fca8bd353ee95816e4bcb28836b702070e",
+        "size_bytes": 11726,
+        "commitSha": "58be958ddf1173362eba805e98f50ee0e8c629e0",
+        "scriptCommitSha": "58be958ddf1173362eba805e98f50ee0e8c629e0",
+        "computedAt": "2026-11-27T15:33:00.774448+00:00"
       }
     ]
   },

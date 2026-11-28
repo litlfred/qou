@@ -87,7 +87,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
     _ame_binding_mev,
     M_E_MEV,
@@ -107,7 +107,7 @@ except ImportError:
     _HAVE_WB = False
 
 set_compute_dps()
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 
 # CODATA masses for the scale-selection table (MeV) — printing/selection only
 M_MU_MEV = mp.mpf("105.6583755")
@@ -174,7 +174,10 @@ def main() -> int:
     for nm, Z1, Z2, A in PAIRS:
         s = split_ame(Z1, Z2, A)
         p = pred_continuum(A, Z1, Z2, a_der, m_pi)
-        c = mp.mpf(str(mirror_displacement_mev(Z2, Z1, A)))  # canonical r₀=1.2 path
+        # shape="uniform_ball": this probe's pred is the (3/5) uniform-sphere form,
+        # so the algebraic-rescale cross-check must compare like with like. The
+        # canonical default is the derived q-Hankel f at A <= 4 (bean qou-usft).
+        c = mp.mpf(str(mirror_displacement_mev(Z2, Z1, A, shape="uniform_ball")))
         r = s / p
         rows.append((nm, A, float(s), float(p), float(r), float(s / c)))
         ratios.append(r)
