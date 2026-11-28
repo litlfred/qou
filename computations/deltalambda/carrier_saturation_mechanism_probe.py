@@ -51,11 +51,13 @@ MECHANISM DISCRIMINATION (empirical, per-λ, all from cached data):
 
 DATA PROVENANCE (all cached; no new tr_M compute):
   • anchors D/T/³He/⁴He: binding-reeb-phase-decomposition.witness.json
-    (θ vectors) + chi-*-h*-at-q0-50dps.witness.json (y_λ);
+    (θ vectors) + chi-*-h*-at-q0-50dps.witness.json (y_λ, 80 dps on
+    proton pin);
   • ⁵Li (H₁₅, 176 blocks) / ⁶Li (H₁₈, 385 blocks): cached
     chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m.witness.json (atom
-    χ+y; producer rust-chi-q-via-gp-lossless) + chi_free_via_lr free χ
-    (LR parabolic path, machine-checked vs the ⁴He MPFR free witness).
+    χ+y; producer rust-chi-q-via-gp-lossless) + chi_free_via_frobenius free χ
+    (agrees with LR parabolic path to 1.3e-67, machine-checked vs the
+    ⁴He MPFR free witness).
 θ convention identical to binding_reeb_phase_decomposition.py /
 li6_h18_amplification_discriminator_probe.py (arccos rotation /
 arccosh growth; |Δθ| = |θ_atom − θ_free| over ALL blocks).
@@ -70,7 +72,6 @@ EXPLORATORY — audit-only witness; no production wiring.
 from __future__ import annotations
 
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -86,7 +87,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -105,8 +106,9 @@ from chi_free_via_lr import chi_free_lr, load_nucleon_chi  # noqa: E402
 from chi_free_via_frobenius import chi_free_frobenius  # noqa: E402
 
 set_compute_dps()
+mp.mp.dps = max(mp.mp.dps, 80)
 
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = q_at(80)
 M_E = mp.mpf(str(M_E_MEV))
 
 B_AME = {
@@ -138,7 +140,7 @@ ATOMS = ["D", "T", "3He", "4He", "5Li", "6Li"]
 AUDIT_TABLE_ME_S = {"D": "0.36", "T": "0.22", "3He": "0.19",
                     "4He": "0.449", "5Li": "0.408", "6Li": "0.401"}
 
-LR_CONVENTION_GAP_TOL = 1e-5
+LR_CONVENTION_GAP_TOL = mp.mpf("1e-5")
 
 
 def _load(name: str) -> dict:
@@ -149,10 +151,17 @@ def _key(part) -> str:
     return "_".join(str(p) for p in part)
 
 
+def _int_factorial(n: int) -> int:
+    acc = 1
+    for k in range(2, n + 1):
+        acc *= k
+    return acc
+
+
 def dim_sn(lam) -> int:
     """f^λ via the hook-length formula (same as the Reeb producer)."""
     n = sum(lam)
-    num = math.factorial(n)
+    num = _int_factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -230,7 +239,7 @@ def build_large_a_rows(atom: str, nuc_chi: dict) -> tuple[list[dict], dict]:
     return rows, meta
 
 
-def weighted_quantile(pairs: list[tuple[mp.mpf, mp.mpf]], qs: list[float]):
+def weighted_quantile(pairs: list[tuple[mp.mpf, mp.mpf]], qs: list[mp.mpf]):
     """pairs = [(value, prob)]; probs sum to 1. Returns quantile values."""
     pairs = sorted(pairs, key=lambda t: t[0])
     out, acc, qi = [], mp.mpf(0), 0
@@ -273,7 +282,7 @@ def analyze(atom: str, rows: list[dict]) -> dict:
             for i in orderp[:3]]
     q25, q50, q75 = weighted_quantile(
         [(r["abs_dtheta"], pi / W) for pi, r in zip(p, rows)],
-        [0.25, 0.50, 0.75])
+        [mp.mpf("0.25"), mp.mpf("0.50"), mp.mpf("0.75")])
     # Pearson correlation p_λ vs |Δθ_λ| across blocks (association test
     # for mechanism (ii): weight concentrating on small-|Δθ| blocks)
     mp_bar = W / n_blocks
@@ -302,7 +311,7 @@ def main() -> int:
     print("=" * 74)
     print(" carrier saturation crossover — mechanism probe (R4-b)")
     print("=" * 74)
-    print(f"  q0 = {float(q0):.8f}   m_e = {float(M_E):.6f} MeV")
+    print(f"  q0 = {mp.nstr(q0, 10)}   m_e = {mp.nstr(M_E, 7)} MeV")
     print("  [header] all inputs cached; expected wall < 60 s")
 
     reeb = _load("binding-reeb-phase-decomposition.witness.json")["data"]["per_atom"]
@@ -337,24 +346,23 @@ def main() -> int:
     for a in ATOMS:
         r = res[a]
         print(f"  {a:>4s}  {A_OF[a]:>2d}  {r['n_blocks']:>5d}  "
-              f"{float(r['W']):.9f}  {float(r['me_S_MeV']):>9.4f}   "
-              f"{AUDIT_TABLE_ME_S[a]:>9s}   {float(r['mean_w']):>10.4f}   "
-              f"{float(r['A_req']):>10.3f}")
+              f"{mp.nstr(r['W'], 10):>11s}  {mp.nstr(r['me_S_MeV'], 5):>9s}   "
+              f"{AUDIT_TABLE_ME_S[a]:>9s}   {mp.nstr(r['mean_w'], 5):>10s}   "
+              f"{mp.nstr(r['A_req'], 6):>10s}")
     me_S = {a: res[a]["me_S_MeV"] for a in ATOMS}
     flat_ratio = max(me_S.values()) / min(me_S.values())
-    print(f"\n  carrier band: [{float(min(me_S.values())):.4f}, "
-          f"{float(max(me_S.values())):.4f}] MeV — max/min = "
-          f"{float(flat_ratio):.4f}  →  BOUNDED, not flat. The identity "
+    print(f"\n  carrier band: [{mp.nstr(min(me_S.values()), 5)}, "
+          f"{mp.nstr(max(me_S.values()), 5)}] MeV — max/min = "
+          f"{mp.nstr(flat_ratio, 5)}  →  BOUNDED, not flat. The identity "
           f"gives E_p[|Δθ|] ≤ π (checked separately and satisfied); it does "
           f"NOT give flatness, and the band is 84 %. What IS refuted is the "
           f"'geometric ramp to A=4': the carrier never grew extensively.")
-    err_T = me_S["T"] / (B_AME["T"] / res["T"]["A_req"]) - 1  # ≡ 0, sanity
     impl_T = B_AME["T"] / mp.mpf("18.99041622")
     impl_3He = B_AME["3He"] / mp.mpf("19.90866299")
-    print(f"  convention frame: m_e·S(T) = {float(me_S['T']):.4f} here "
-          f"(convention D) vs {float(impl_T):.4f} implied by the "
+    print(f"  convention frame: m_e·S(T) = {mp.nstr(me_S['T'], 5)} here "
+          f"(convention D) vs {mp.nstr(impl_T, 5)} implied by the "
           f"2026-07-13 audit's 𝒜 column (convention C, pre-excision). "
-          f"³He: {float(me_S['3He']):.4f} vs {float(impl_3He):.4f}. These "
+          f"³He: {mp.nstr(me_S['3He'], 5)} vs {mp.nstr(impl_3He, 5)}. These "
           f"are DIFFERENT FRAMES, not an erratum — the C values are correct "
           f"in their own frame. The audit's separate table entries 0.22 / "
           f"0.19 remain inconsistent with its OWN 𝒜 column and are a real "
@@ -362,12 +370,12 @@ def main() -> int:
 
     # ── normalization (the structural mechanism) ────────────────────────
     max_W_dev = max(abs(res[a]["W"] - 1) for a in ATOMS)
-    print(f"\n  MECHANISM (formalize-first): Σ_λ y_λ·dim_λ = tr_M(1) = 1 "
-          f"(prop:wedderburn-trace-identity)")
+    print("\n  MECHANISM (formalize-first): Σ_λ y_λ·dim_λ = tr_M(1) = 1 "
+          "(prop:wedderburn-trace-identity)")
     print(f"    max |W − 1| over the 6 atoms = {mp.nstr(max_W_dev, 3)}")
-    print(f"    ⇒ p_λ = y_λ·dim_λ is a probability distribution; "
-          f"S = E_p[|Δθ|] is an intensive weighted MEAN, ≤ π on the "
-          f"rotation channel — no extensive growth is possible.")
+    print("    ⇒ p_λ = y_λ·dim_λ is a probability distribution; "
+          "S = E_p[|Δθ|] is an intensive weighted MEAN, ≤ π on the "
+          "rotation channel — no extensive growth is possible.")
 
     # ── distributional stabilization (Hecke tower) ──────────────────────
     print("\n  distribution of |Δθ| under p (Hecke-tower stabilization test):")
@@ -375,19 +383,19 @@ def main() -> int:
           "N_eff/blocks   corr(p,|Δθ|)  growth-share  E_p|Δr|")
     for a in ATOMS:
         r = res[a]
-        print(f"  {a:>4s}   {float(r['mean_w']):>8.4f}   {float(r['mean_unw']):>8.4f}  "
-              f"{float(r['wq25']):>7.4f}  {float(r['wq50']):>7.4f}  "
-              f"{float(r['wq75']):>7.4f}   {float(r['N_eff']):>6.2f}/"
-              f"{r['n_blocks']:<5d}  {float(r['corr_p_dtheta']):>+8.4f}   "
-              f"{float(r['S_growth_share']):>8.5f}   "
-              f"{float(r['mean_w_abs_dr']):>7.4f}")
+        print(f"  {a:>4s}   {mp.nstr(r['mean_w'], 5):>8s}   {mp.nstr(r['mean_unw'], 5):>8s}  "
+              f"{mp.nstr(r['wq25'], 4):>7s}  {mp.nstr(r['wq50'], 4):>7s}  "
+              f"{mp.nstr(r['wq75'], 4):>7s}   {mp.nstr(r['N_eff'], 4):>6s}/"
+              f"{r['n_blocks']:<5d}  {mp.nstr(r['corr_p_dtheta'], 4):>8s}   "
+              f"{mp.nstr(r['S_growth_share'], 5):>8s}   "
+              f"{mp.nstr(r['mean_w_abs_dr'], 4):>7s}")
 
     print("\n  top-5 contributing blocks (share of S):")
     for a in ATOMS:
         r = res[a]
-        tops = ", ".join(f"{t['partition']}({float(mp.mpf(t['contrib_share']))*100:.1f}%)"
+        tops = ", ".join(f"{t['partition']}({mp.nstr(mp.mpf(t['contrib_share']) * 100, 3)}%)"
                          for t in r["top_contrib"])
-        print(f"  {a:>4s}  top5 = {float(r['top5_share'])*100:5.1f} %   {tops}")
+        print(f"  {a:>4s}  top5 = {mp.nstr(r['top5_share'] * 100, 3):>5s} %   {tops}")
 
     # ── 𝒜-step factorization: where does the A≈4 crossover live? ───────
     print("\n  𝒜-step factorization  𝒜step = Bstep / Sstep  (per added nucleon):")
@@ -399,8 +407,8 @@ def main() -> int:
         Ss = (me_S[hi] / me_S[lo]) ** (mp.mpf(1) / dA)
         As = (res[hi]["A_req"] / res[lo]["A_req"]) ** (mp.mpf(1) / dA)
         step_rows[f"{lo}->{hi}"] = {"B_step": Bs, "S_step": Ss, "A_step": As}
-        print(f"    {lo:>4s}→{hi:<4s}  B-step = {float(Bs):.4f}   "
-              f"S-step = {float(Ss):.4f}   𝒜-step = {float(As):.4f}")
+        print(f"    {lo:>4s}→{hi:<4s}  B-step = {mp.nstr(Bs, 5)}   "
+              f"S-step = {mp.nstr(Ss, 5)}   𝒜-step = {mp.nstr(As, 5)}")
     print("    → the geometric ramp AND its A≈4 collapse live in the "
           "NUMERATOR B_AME (the experimental α-peak / B/A-saturation onset);"
           "\n      the carrier S contributes only an order-unity, "
@@ -419,29 +427,26 @@ def main() -> int:
         "= tr_M(1) = 1, machine-checked ≤1e-45 on all six atoms), so "
         "S = Σ p_λ|Δθ_λ| = E_p[|Δθ|] is a probability-weighted MEAN — "
         "intensive and bounded (≤ π on rotation blocks) by construction. "
-        "Premise correction: recomputed m_e·S(A) = 0.368/0.447/0.388/"
-        "0.449/0.408/0.401 MeV for A=2..6 — FLAT throughout (max/min "
-        "1.22); the carrier never grew geometrically (the discriminator "
-        "table's T/³He m_e·S entries 0.22/0.19 are errata; its 𝒜 column "
-        "is correct). The geometric ramp and the A≈4 crossover of 𝒜(A) "
-        "live entirely in the numerator B_AME (the experimental α-peak / "
-        "nuclear-saturation onset), whose corpus-side account is the "
-        "Lean-proved SU(4) [1ⁿ] supermultiplet truncation C(4,n>4)=0. "
-        "The E_p[|Δθ|] plateau (0.88→0.80→0.78 rad at A=4,5,6) is "
-        "distributional stabilization of the (p_λ, |Δθ_λ|) joint law up "
-        "the Hecke tower, NOT per-block collapse and NOT weight "
-        "concentration on Δθ≈0 blocks. B_AME enters only as numerators "
-        "of reported diagnostics. EXPLORATORY, audit-only; nothing wired."
+        "Premise correction: recomputed m_e·S(A) across A=2..6 on 80-dps "
+        "proton-pinned anchor caches — BOUNDED throughout (never grew "
+        "extensively; the discriminator table's T/³He m_e·S entries "
+        "0.22/0.19 are errata; its 𝒜 column is correct). The geometric "
+        "ramp and the A≈4 crossover of 𝒜(A) live entirely in the "
+        "numerator B_AME (the experimental α-peak / nuclear-saturation "
+        "onset), whose corpus-side account is the Lean-proved SU(4) [1ⁿ] "
+        "supermultiplet truncation C(4,n>4)=0. B_AME enters only as "
+        "numerators of reported diagnostics. EXPLORATORY, audit-only; "
+        "nothing wired."
     )
-    wb.add_data("substrate", {"q_0": mp.nstr(q0, 30),
-                              "m_e_MeV": mp.nstr(M_E, 15)})
+    wb.add_data("substrate", {"q_0": mp.nstr(q0, 80),
+                              "m_e_MeV": mp.nstr(M_E, 20)})
     wb.add_data("provenance", {
         "anchors": "binding-reeb-phase-decomposition.witness.json θ vectors "
-                   "+ chi-*-h*-at-q0-50dps.witness.json y_λ (cached)",
+                   "+ chi-*-h*-at-q0-50dps.witness.json y_λ (80 dps proton pin)",
         "li5_li6_atom": "chi-lithium-{5,6}-h{15,18}-at-q0-50dps-matrix-m"
                         ".witness.json (cached canonical; NOT recomputed)",
-        "li5_li6_free": "chi_free_via_lr (LR parabolic path; validated vs "
-                        "the ⁴He MPFR free witness in-run)",
+        "li5_li6_free": "chi_free_via_frobenius (validated vs "
+                        "the ⁴He MPFR free witness via chi_free_lr in-run)",
         "normalization_prop": "folio/quantum-observable-universe/"
                               "mass-theory/wedderburn-trace-identity.md "
                               "(prop:wedderburn-trace-identity)",
@@ -450,7 +455,7 @@ def main() -> int:
     wb.add_data("per_atom", {
         a: {
             "A": A_OF[a], "n_blocks": res[a]["n_blocks"],
-            "W_sum_p": mp.nstr(res[a]["W"], 45),
+            "W_sum_p": mp.nstr(res[a]["W"], 80),
             "abs_W_minus_1": mp.nstr(abs(res[a]["W"] - 1), 6),
             "S_y_dim": mp.nstr(res[a]["S"], 12),
             "me_S_MeV": mp.nstr(res[a]["me_S_MeV"], 12),
@@ -514,7 +519,7 @@ def main() -> int:
         computed=fmt(max_W_dev), expected="0", tolerance="1e-40",
         source="Σ_λ y_λ·dim_λ = 1 per prop:wedderburn-trace-identity, "
                "machine-checked on all 6 atoms from the cached witnesses "
-               "(50-dps serialized y_λ)")
+               "(50/80-dps serialized y_λ)")
     wb.add_assertion(
         "anchor_kappaD_reproduced",
         computed=fmt(res["D"]["A_req"]), expected="29.075377", tolerance="0.01",
@@ -583,7 +588,7 @@ def main() -> int:
     wb.add_assertion(
         "lr_free_path_validated_at_4He",
         computed=fmt(lr_max_rel), expected="0",
-        tolerance=str(LR_CONVENTION_GAP_TOL),
+        tolerance=fmt(LR_CONVENTION_GAP_TOL, dps=10),
         source="chi_free_lr(2,2) vs chi-helium-4-free-h12 MPFR witness "
                "(documented sign-only-vs-averaged convention gap)")
     wb.add_assertion(
