@@ -323,11 +323,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "kno",
+          "term": "deligne",
           "heading": false
         },
         {
-          "term": "deligne",
+          "term": "kno",
           "heading": false
         },
         {
@@ -619,7 +619,7 @@
           "heading": false
         },
         {
-          "term": "coev",
+          "term": "equation label",
           "heading": false
         }
       ],
@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "deligne category",
+          "term": "ribbon category",
           "heading": false
         },
         {
-          "term": "ribbon category",
+          "term": "deligne category",
           "heading": false
         },
         {

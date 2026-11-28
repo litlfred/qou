@@ -697,11 +697,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne weyl",
+          "term": "quantized tilting",
           "heading": false
         },
         {
-          "term": "quantized tilting",
+          "term": "aﬃne weyl",
           "heading": false
         },
         {
@@ -747,12 +747,12 @@
       "heading": false
     },
     {
-      "term": "negligible ideals",
-      "heading": false
-    },
-    {
       "term": "tilting modules",
       "heading": true
+    },
+    {
+      "term": "negligible ideals",
+      "heading": false
     },
     {
       "term": "bbbk mathfrak",
@@ -775,11 +775,11 @@
       "heading": true
     },
     {
-      "term": "maximal mathfrak",
+      "term": "define tilting",
       "heading": false
     },
     {
-      "term": "define tilting",
+      "term": "maximal mathfrak",
       "heading": false
     }
   ],

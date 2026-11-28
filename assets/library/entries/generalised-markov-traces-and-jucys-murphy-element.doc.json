@@ -180,11 +180,11 @@
           "heading": false
         },
         {
-          "term": "jucys",
+          "term": "generalises",
           "heading": false
         },
         {
-          "term": "generalises",
+          "term": "jucys",
           "heading": false
         }
       ],
@@ -204,11 +204,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "jucys murphy",
+          "term": "iwahori hecke",
           "heading": false
         },
         {
-          "term": "iwahori hecke",
+          "term": "jucys murphy",
           "heading": false
         },
         {
@@ -527,11 +527,11 @@
           "heading": false
         },
         {
-          "term": "degree monomial",
+          "term": "spana",
           "heading": false
         },
         {
-          "term": "spana",
+          "term": "degree monomial",
           "heading": false
         },
         {
@@ -633,20 +633,20 @@
       "heading": false
     },
     {
-      "term": "murphy elements",
-      "heading": false
-    },
-    {
       "term": "heorhii zhylinskyi",
-      "heading": false
-    },
-    {
-      "term": "trace trd",
       "heading": false
     },
     {
       "term": "geometric markov",
       "heading": true
+    },
+    {
+      "term": "murphy elements",
+      "heading": false
+    },
+    {
+      "term": "trace trd",
+      "heading": false
     },
     {
       "term": "called markov",

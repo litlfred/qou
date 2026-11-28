@@ -191,15 +191,15 @@
           "heading": false
         },
         {
-          "term": "cdot vecphi",
-          "heading": false
-        },
-        {
           "term": "delta vecphi",
           "heading": false
         },
         {
-          "term": "vecf cdot",
+          "term": "cdot vecphi",
+          "heading": false
+        },
+        {
+          "term": "delta vecf",
           "heading": false
         },
         {
@@ -396,11 +396,11 @@
       "heading": false
     },
     {
-      "term": "vecpsi prime",
+      "term": "frac vecf",
       "heading": false
     },
     {
-      "term": "frac vecf",
+      "term": "vecpsi prime",
       "heading": false
     },
     {

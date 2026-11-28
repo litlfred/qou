@@ -367,11 +367,11 @@
           "heading": true
         },
         {
-          "term": "nonroot",
+          "term": "max",
           "heading": false
         },
         {
-          "term": "max",
+          "term": "nonroot",
           "heading": false
         },
         {
@@ -692,12 +692,12 @@
       "heading": false
     },
     {
-      "term": "hence abelian",
-      "heading": false
-    },
-    {
       "term": "arakelov zhang",
       "heading": true
+    },
+    {
+      "term": "hence abelian",
+      "heading": false
     }
   ],
   "pageLabels": [

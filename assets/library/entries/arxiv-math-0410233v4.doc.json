@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "twist reduced",
+          "term": "main-knot-cusp",
           "heading": false
         },
         {
-          "term": "main-knot-cusp",
+          "term": "twist reduced",
           "heading": false
         },
         {
@@ -1213,11 +1213,11 @@
           "heading": false
         },
         {
-          "term": "normalized height",
+          "term": "tube radius",
           "heading": false
         },
         {
-          "term": "tube radius",
+          "term": "normalized height",
           "heading": false
         },
         {
@@ -1395,7 +1395,7 @@
       "heading": false
     },
     {
-      "term": "normalized height",
+      "term": "omega eta",
       "heading": false
     }
   ],

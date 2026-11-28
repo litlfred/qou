@@ -561,8 +561,8 @@
           "heading": false
         },
         {
-          "term": "map",
-          "heading": true
+          "term": "dependence",
+          "heading": false
         }
       ],
       "extract": "In order to make our derivation as general as possible, we assume to have n heavy particle position-dependent functions, X fI I n 1 { ( )} = , such that each ai map can be written as a sum of these functions weighted with different parameters i I,  h Î which, in turn, represent the interaction strength. Thus, we have: a X X f , 31 i I n i I I 1 , ( ) ≔ ( ) ( ) å h = Essentially, the main trick is to separate, in",

@@ -530,7 +530,7 @@
           "heading": false
         },
         {
-          "term": "quasi-hopf algebras",
+          "term": "drinfeld category",
           "heading": false
         }
       ],
@@ -646,11 +646,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tensor functors",
+          "term": "tensor categories",
           "heading": true
         },
         {
-          "term": "tensor categories",
+          "term": "tensor functors",
           "heading": true
         },
         {
@@ -750,11 +750,11 @@
           "heading": true
         },
         {
-          "term": "weak bialgebra",
+          "term": "weak quasi-bialgebra",
           "heading": false
         },
         {
-          "term": "weak quasi-bialgebra",
+          "term": "weak bialgebra",
           "heading": false
         },
         {
@@ -866,7 +866,7 @@
           "heading": false
         },
         {
-          "term": "weak quasi-hopf",
+          "term": "semisimple pre-tensor",
           "heading": false
         }
       ],
@@ -906,7 +906,7 @@
           "heading": false
         },
         {
-          "term": "coboundary associator",
+          "term": "coboundary weak",
           "heading": false
         },
         {
@@ -1046,19 +1046,19 @@
           "heading": false
         },
         {
-          "term": "weak quasi-hopf",
-          "heading": false
-        },
-        {
           "term": "unitary weak",
           "heading": false
         },
         {
-          "term": "quasi bialgebra",
+          "term": "weak quasi-hopf",
           "heading": false
         },
         {
           "term": "weak quasi-bialgebra",
+          "heading": false
+        },
+        {
+          "term": "quasi bialgebra",
           "heading": false
         }
       ],
@@ -1486,11 +1486,11 @@
           "heading": false
         },
         {
-          "term": "affine lie",
+          "term": "unitary coboundary",
           "heading": false
         },
         {
-          "term": "unitary coboundary",
+          "term": "affine lie",
           "heading": false
         }
       ],
@@ -1538,7 +1538,7 @@
           "heading": false
         },
         {
-          "term": "irreducible admissible",
+          "term": "virasoro algebra",
           "heading": false
         }
       ],
@@ -1862,12 +1862,12 @@
           "heading": false
         },
         {
-          "term": "weak quasi-hopf",
-          "heading": false
-        },
-        {
           "term": "categorical characterization",
           "heading": true
+        },
+        {
+          "term": "weak quasi-hopf",
+          "heading": false
         },
         {
           "term": "ribbon weak",
@@ -1918,11 +1918,11 @@
           "heading": false
         },
         {
-          "term": "compatible involution",
+          "term": "coboundary structure",
           "heading": false
         },
         {
-          "term": "coboundary structure",
+          "term": "compatible involution",
           "heading": false
         }
       ],
@@ -2394,11 +2394,11 @@
           "heading": false
         },
         {
-          "term": "operator algebras",
+          "term": "superselection sectors",
           "heading": false
         },
         {
-          "term": "superselection sectors",
+          "term": "operator algebras",
           "heading": false
         },
         {
@@ -2438,16 +2438,16 @@
       "heading": true
     },
     {
-      "term": "quasi-hopf structure",
-      "heading": false
-    },
-    {
       "term": "weak quasi-tensor",
       "heading": false
     },
     {
       "term": "category tensor",
       "heading": true
+    },
+    {
+      "term": "quasi-hopf structure",
+      "heading": false
     },
     {
       "term": "weak hopf",

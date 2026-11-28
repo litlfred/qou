@@ -83,7 +83,7 @@
           "heading": false
         },
         {
-          "term": "graded algebra",
+          "term": "dist",
           "heading": false
         }
       ],
@@ -214,11 +214,11 @@
           "heading": false
         },
         {
-          "term": "lie groups",
+          "term": "math ematical",
           "heading": false
         },
         {
-          "term": "math ematical",
+          "term": "lie groups",
           "heading": false
         }
       ],
@@ -240,11 +240,11 @@
       "heading": false
     },
     {
-      "term": "commutative formal",
+      "term": "yps δxpr",
       "heading": false
     },
     {
-      "term": "yps δxpr",
+      "term": "commutative formal",
       "heading": false
     },
     {
@@ -256,15 +256,15 @@
       "heading": false
     },
     {
+      "term": "poisson structure",
+      "heading": false
+    },
+    {
       "term": "formal groups",
       "heading": true
     },
     {
       "term": "non-commutative formal",
-      "heading": false
-    },
-    {
-      "term": "poisson structure",
       "heading": false
     },
     {
@@ -280,7 +280,7 @@
       "heading": false
     },
     {
-      "term": "lie algebras",
+      "term": "formal varieties",
       "heading": false
     }
   ],

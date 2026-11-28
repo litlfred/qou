@@ -261,11 +261,11 @@
           "heading": false
         },
         {
-          "term": "graded hecke",
+          "term": "begin thmintro",
           "heading": false
         },
         {
-          "term": "begin thmintro",
+          "term": "graded hecke",
           "heading": false
         },
         {
@@ -336,7 +336,7 @@
           "heading": false
         },
         {
-          "term": "homz",
+          "term": "bernstein presentation",
           "heading": false
         }
       ],
@@ -734,11 +734,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne hecke",
+          "term": "hev odd",
           "heading": false
         },
         {
-          "term": "hev odd",
+          "term": "aﬃne hecke",
           "heading": false
         },
         {
@@ -962,7 +962,7 @@
       "heading": true
     },
     {
-      "term": "aﬃne hecke",
+      "term": "gamma sigma",
       "heading": false
     }
   ],

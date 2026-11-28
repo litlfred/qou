@@ -364,12 +364,12 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
-          "heading": true
-        },
-        {
           "term": "group opn",
           "heading": false
+        },
+        {
+          "term": "lie algebras",
+          "heading": true
         },
         {
           "term": "deformation mcal",
@@ -608,12 +608,12 @@
           "heading": false
         },
         {
-          "term": "lie descent",
-          "heading": true
-        },
-        {
           "term": "xar opn",
           "heading": false
+        },
+        {
+          "term": "lie descent",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:Lie-desc} We begin this section by recalling what are $\\mrm{L}_{\\infty}$ morphisms between DG Lie algebras, following \\cite[Sections 7-8]{Ye7}; see also \\cite{Ko1, Hi2, CKTB}. We denote by $\\cat{DGLie} (\\K)$ the category of differential graded Lie algebras over $\\K$, and by $\\cat{DGCog}(\\K)$ the category of DG unital cocommutative coalgebras over $\\K$. There are functors \\[ \\cat{DGLie}(\\K) \\xar{\\opn{C}}",

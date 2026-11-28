@@ -1,0 +1,215 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0903.0246v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 4,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:0903.0246v1  [math.AC]  2 Mar 2009\nHasse–Schmidt derivations, divided powers and\ndiﬀerential smoothness\nL. Narv´aez Macarro∗\nAbstract\nLet k be a commutative ring, A a commutative k-algebra and D the\nﬁltered ring of k-linear diﬀerential operators of A. We prove that: (1) The\ngraded ring gr D admits a canonical embedding θ into the graded dual of\nthe symmetric algebra of the module ΩA/k of diﬀerentials of A over k,\nwhich has a canonical divided power structure. (2) There is a canonical\nmorphism ϑ from the divided power algebra of the module of k-linear\nHasse-Schmidt integrable derivations",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Notations and preliminaries",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-notations-and-preliminaries.md",
+      "narrative": null,
+      "content": "Notations and preliminaries\nAll rings and algebras considered in this paper are assumed to be commutative\nwith unit element. For any family x = {xi}i∈I of elements in a ring and for any\nﬁnite subset L ⊂I, we denote xL = Q\ni∈L xi. For any integer n ≥1 we will\ndenote [n] = {1, . . . , n} and [0] = ∅.\nLet k be ring, A a k-algebra and M an A-module. We denote by Derk(A, M)\nthe A-module of k-linear derivations from A to M. If M = A, we will write as\nusual Derk(A) = Derk(A, A).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hasse–Schmidt derivations",
+      "pageStart": 4,
+      "pageEnd": 6,
+      "target": "../sections/sec-001-hasseschmidt-derivations.md",
+      "narrative": null,
+      "content": "Hasse–Schmidt derivations\nIn this section, k\nf−→A\ng−→B will be ring homomorphisms. For each integer\nm ≥0 we set Bm = B[t]/(tm+1) and for m = ∞, B∞= B[[t]]. We can view\nBm as a k–algebra in a natural way (for m ≤∞).\nA Hasse–Schmidt derivation (over k) ([7]; see also [10], §27, and [13], [14]\nfor more recent references) of length m ≥1 (resp. of length ∞) from A to B,\nis a sequence D = (D0, D1, . . . , Dm) (resp. D = (D0, D1, . . . )) of k–linear maps\nDi : A −→B, satisfying the conditions:\nD0 = g,\nDi(xy) =\nX\nr+s=i\nDr(x)Ds(y)\nfor all x, y ∈A and all i. In particular, the component D1 is a k-deriva",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Rings of differential operators",
+      "pageStart": 6,
+      "pageEnd": 9,
+      "target": "../sections/sec-002-rings-of-differential-operators.md",
+      "narrative": null,
+      "content": "Rings of diﬀerential operators\nA general reference for the notions and results in this section is [4], §16, 16.8.\n6\nLet k\nf−→A\ng−→B be ring homomorphisms and let E, F be two A-modules.\nThe k-module Homk(E, F) has a natural structure of (A; A)-bimodule:\n(a, h) ∈A × Homk(E, F) 7→ah := [e ∈E 7→(ah)(e) = ah(e) ∈F],\n(h, a) ∈Homk(E, F) × A 7→ha := [e ∈E 7→(ha)(e) = h(ae) ∈F].\nFor h ∈Homk(E, F) and a ∈A let us write [h, a] := ha −ah. For any c ∈k one\nhas [h, c] = 0.\nFor all i ≥0, we inductively deﬁne the subsets Diﬀ(i)\nA/k(E, F) ⊆Homk(E, F)\nin the following way:\nDiﬀ(0)\nA/k(E, F) := HomA(E, F),\nDiﬀ(i+",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Exponential type series and divided powers",
+      "pageStart": 9,
+      "pageEnd": 15,
+      "target": "../sections/sec-003-exponential-type-series-and-divided-powers.md",
+      "narrative": null,
+      "content": "Exponential type series and divided powers\nGeneral references for the notions and results in this section are [11, 12] and [2].\nLet B be an A-algebra and let m ≥1 be an integer or m = ∞.\nThe\nsubstitution t 7→t + t′ gives rise to an homomorphism of A-algebras\nR(t) ∈Bm = B[[t]]/(tm+1) 7→R(t + t′) ∈B[[t, t′]]/(t, t′)m+1.\n(1.3.1) Definition. An element R = R(t) = Pm\ni=0 Riti in Bm = B[[t]]/(tm+1)\nis said to be of exponential type if R0 = 1 and R(t + t′) = R(t)R(t′), or\nequivalently, if\n\u0012i + j\ni\n\u0013\nRi+j = RiRj,\nwhenever i + j < m + 1.\nThe set of elements in Bm of exponential type will be denoted by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Main Results",
+      "pageStart": 15,
+      "pageEnd": 19,
+      "target": "../sections/sec-004-main-results.md",
+      "narrative": null,
+      "content": "Main Results\n2.1\nThe embedding θA/k : gr DiﬀA/k֒ →\n\u0000Sym ΩA/k\n\u0001∗\ngr\nLet A be a ﬁxed k-algebra. For the sake of simplicity, we will omit the subscript\n“A/k” everywhere: P∗= P∗\nA/k, I = IA/k, Ω= ΩA/k(= I/I2), d : A →Ωthe\nuniversal diﬀerential, Diﬀ∗= Diﬀ∗\nA/k, etc. Let us denote by\nυ : Sym Ω= Sym I/I2 −→grI P =\n∞\nM\ni=0\nIi/Ii+1\n(11)\nthe canonical epimorphism of graded A-algebras.\nLet n ≥0 be an integer.\nWe know that the map h ∈HomA(Pn, A) 7→\nh ◦dn ∈Diﬀ(n) is an isomorphism of A-bimodules. For each P ∈Diﬀ(n) denote\nby eP : Pn →A the unique (left) A-linear map such that P = eP ◦dn. The map\nλ0\nn : P ∈",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The total symbol of a Hasse–Schmidt derivation",
+      "pageStart": 19,
+      "pageEnd": 23,
+      "target": "../sections/sec-005-the-total-symbol-of-a-hasseschmidt-derivation.md",
+      "narrative": null,
+      "content": "The total symbol of a Hasse–Schmidt derivation\nLet A be a ﬁxed k-algebra. In this section, we will see how the diagram\ngr DiﬀA/k\nθA/k/ \u0000Sym ΩA/k\n\u0001∗\ngr\nΓ IDerk(A)\nnat.\n/ Γ Derk(A)\nφ\nO\ncan be completed up to a commutative diagram.\n(2.2.1) Definition.\nFor any Hasse–Schmidt derivation D ∈HSk(A; m) we\ndeﬁne its total symbol by\nΣm(D) =\nm\nX\ni=0\nσi(Di)ti ∈\n\u0000gr DiﬀA/k\n\u0001\nm =\n\u0000gr DiﬀA/k\n\u0001\n[[t]]/(tm+1).\nIt is clear that Σm(D) is a unit and that the total symbol map Σm is a\ngroup homomorphism from HSk(A; m) to the multiplicative group of units of\n\u0000gr DiﬀA/k\n\u0001\nm. In fact we have a more precise result.\n19\n(2",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relationship with differential smoothness",
+      "pageStart": 23,
+      "pageEnd": 26,
+      "target": "../sections/sec-006-relationship-with-differential-smoothness.md",
+      "narrative": null,
+      "content": "Relationship with diﬀerential smoothness\n(2.3.1) Proposition. If the homomorphism of graded A-algebras\nθA/k : gr DiﬀA/k֒ →\n\u0000Sym ΩA/k\n\u0001∗\ngr ≡SDer•\nk(A)\nis surjective (and so an isomorphism), then IDerk(A) = Derk(A).\nProof. For simplicity, we will omit the subscript “A/k”.\nLet δ ∈Derk(A) be a derivation. We will show by induction on n ≥0 that\nthere are Dn ∈Diﬀ(n) such that D0 = IdA, D1 = δ and\n[Dm, a] =\nm−1\nX\ni=0\nDm−i(a)Di,\n∀a ∈A\n(18)\nfor all m ≥1. The case n = 1 is obvious.\nAssume that there are Dm ∈Diﬀ(m), m = 1, . . . , n −1, with n ≥2, satis-\nfying the equality (18). In other words, (D0, D1,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Examples and questions",
+      "pageStart": 26,
+      "pageEnd": 27,
+      "target": "../sections/sec-007-examples-and-questions.md",
+      "narrative": null,
+      "content": "Examples and questions\nIn this section we will assume that our k-algebra A is a quotient of the ambient\nk-algebra R = k[x1, . . . , xn] or R = k[[x1, . . . , xn]] by an ideal J. Let us denote\nby π : R →A = R/J the natural projection and by ∆(α) : R →R, α ∈Nn,\nTaylor’s k-linear diﬀerential operators. The following properties hold:\n26\n∆(α)(xβ) =\n\u001a \u0000β\nα\n\u0001\nxβ−α\nif\nβ ≥α\n0\nif\nβ̸ ≥α.\n∆(α) ◦∆(β) = ∆(β) ◦∆(α) =\n\u0000α+β\nα\n\u0001\n∆(α+β).\n{∆(α)}|α|≤d is a basis of Diﬀ(d)\nR/k as left (or right) R-module, for any d ≥0.\nFor any i = 1, . . . , n and any integer e ≥0 let us write ∆(i)\ne\n= ∆(0,...,\n(i)\ne ,...,0). In\npa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Logarithmic objects",
+      "pageStart": 27,
+      "pageEnd": 29,
+      "target": "../sections/sec-008-logarithmic-objects.md",
+      "narrative": null,
+      "content": "Logarithmic objects\n(3.1.1) Definition.\nA k-linear derivation δ : R →R will be called J-\nlogarithmic if δ(J) ⊂J.\nThe set of k-linear derivations of R which are J-\nlogarithmic will be denoted by Derk(log J).\nIt is clear that Derk(log J) is a R-submodule of Derk(R), and that any\nδ ∈Derk(log J) gives rise to a unique δ ∈Derk(A) satisfying δ ◦π = π ◦δ.\nMoreover, the sequence of R-modules\n0 →J Derk(R)\nincl.\n−−−→Derk(log J)\nδ7→δ\n−−−→Derk(A) →0\nis exact.\n(3.1.2) Definition.\nA Hasse–Schmidt derivation D ∈HSk(R; m) is called\nJ-logarithmic if Di(J) ⊂J for any i = 0, . . . , m. The set of Hasse–Schmidt\nd",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0903.0246v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Questions",
+      "pageStart": 29,
+      "pageEnd": 30,
+      "target": "../sections/sec-009-questions.md",
+      "narrative": null,
+      "content": "Questions\nLet D = (Id, D1, . . . , Dm) be a J-logarithmic Hasse–Schmidt derivation (over k)\nof length m of R and let Φ : R →Rm = R[[t]]/(tm+1) be the homomorphism of\nk-algebras determined by D. Since R = k[x] or R = k[[x]], Φ can be canonically\nlifted to an homomorphism of k-algebras eΦ : R →Rm = R[[t]]/(tm+2) and so we\nobtain a canonical6 (m+1)-integral eD = (Id, D1, . . . , Dm, Dm+1) ∈HSk(R; m+\n1) of D. If eD′ = (Id, D1, . . . , Dm, D′\nm+1) is another (m + 1)-integral of D, then\nD′\nm+1 −Dm+1 ∈Derk(R). In particular, the existence of a such eD′ which is\nJ-logarithmic is equivalent to the exis",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

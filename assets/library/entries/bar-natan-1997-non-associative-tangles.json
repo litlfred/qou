@@ -1,0 +1,747 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "bar-natan-1997-non-associative-tangles",
+  "blocks": [
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\nDROR BAR-NATAN\nTo appear in the Georgia International Topology Conference proceedings\nThis edition: June 7, 1995;\nFirst edition: Dec. 20, 1993.\nAbstract. Following Drinfel’d, Kontsevich and Piunikhin, we study the iterated\nintegral expression for the holonomy of the formal Knizhnik-Zamolodchikov con-\nnection, ﬁnding that by introducing non-associative tangles, tangles whose strands\nare grouped in some particular way, the computation of these integrals can be re-\nduced to the computation of just two holonomies R and Φ. A category NAT of\nnon-associative tangles is thus in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "2\nDROR BAR-NATAN\n3.\nA universal Vassiliev invariant\n12\n3.1. An ansatz for ZPB\n3.2. The norm of Φ\n3.3. An ansatz for ZPFT\n3.4. Invariants of unframed tangles\n3.5. Invariants of knots and links\n4.\nCohomological preliminaries\n20\n4.1. Deﬁning the complexes\n4.2. Computing some of their cohomologies\n5.\nSolving the pentagon and the hexagons\n25\n5.1. Finding relations between µi and ψ±,i\n5.2. First step (i = 1), renormalizing Φ\n5.3. Second step (i = 2), ﬁxing R to eliminate ψdiﬀ\n5.4. Third step (i = 3), symmetrizing R\n5.5. Fourth step (i = 4), solving the hexagons\n5.6. Fifth step (i = 5), solving the p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n3\nintegral”) for a type m Vassiliev invariant in terms of a general weight system, thus\nresolving the above mentioned diﬃculty.\nSomewhat more speciﬁcally, using the notation and deﬁnitions of section 4 of [2],\nthe Kontsevich integral formula1 for a universal Ar-valued Vassiliev invariant ˜Z(K)\nhas the following form2:\nZ(K) =\n∞\nX\nm=0\n1\n(2πi)m\nZ\ntmin<t1<...<tm<tmax\nX\napplicable\npairings\nP={(zi,z′\ni)}\n(−1)#P↓DP\nm\n^\ni=1\ndzi −dz′\ni\nzi −z′\ni\n∈Ar,\n(1)\n˜Z(K) = Z(K)\n.\n(Z(∞))\nc\n2 .\nThe standard mnemonic for (1) is the ﬁgure\nt\nt1\nt2\nt3\nt4\nz\nz2\nz′\n2\n• Sum over all possible choices",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "4\nDROR BAR-NATAN\nT7\nT1\nT2\nT3\nT4\nT5\nT6\nT8\nT9\nT10\nT11\nT12\n∼1\n∼ϵ2\n∼ϵ\nt12\nt11\nt0\nt1\nt2\n...\na\nb\nd\nc\n()\n(ad)\n((a(bc))d)\n(((ab)c)d)\n((ab)(cd))\n((ba)(dc))\n((ba)(cd))\n(b(a(dc)))\n(b((ad)c))\n(b((da)c))\n(b(d(ac)))\n(bd)\n()\n↑\n↑\n↑\n↑\n↑\n• In all marked time slices, t0, . . . , t12, all dis-\ntances between various strands of the knot are\napproximately equal to some power of ϵ. (At\ntime t1, say, the distance between the two\nstrands a and d is ∼1 + ϵ + ϵ2 ∼1).\n• Furthermore,\npretending\nthat\nstrands\nare\nelements\nin\nsome\nnon-commutative\nnon-\nassociative algebra, in each of the marked\ntime slices the order and dista",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n5\n(ii) Braiding morphism: Here we may ignore all strands other than the two being\nbraided, as they are all parallel and too far to interfere with the important two.\nAnd the contribution R from diagrams in which all chords connect the two strands\nbeing braided is easily computable — it is simply the holonomy of the 2 variable\nKZ connection, which is an Abelian connection.\n(iii) Associativity morphism: Here something slightly more complicated happens.\nThe basic holonomy to compute here is that of\n.\n(2)\nCompute this holonomy once and for all and call the result Φ. (the com",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "6\nDROR BAR-NATAN\nand section 5 describing the actual solution method. Section 6 contains some re-\nmarks, and in section 7 we show how to use mathematica to compute R and Φ and\nhow to compute the corresponding knot invariant using the methods of the previous\nsections.\nThe idea for writing this paper came from reading Piunikhin’s [24], in which a\nuniversal Vassiliev link invariant is constructed in terms of an appropriate pair (R, Φ),\nconstructed using the Knizhnik-Zamolodchikov equation. Our additions are that we\nmake the construction somewhat clearer and more general (as it applies to tangles",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n7\nThe word balanced means that the number of ‘open parenthesis’ symbols “(” is always\nbigger than or equal to the number of ‘close parenthesis’ symbols “)” in any initial\nsegment of the string, with equality if and only if the initial segment is the whole\nstring. The word complete means that every pair of parentheses encloses either a pair\nof letters, or a letter and a substring enclosed in parentheses, or a pair of substrings\nenclosed in parentheses, and that the full string is enclosed in a pair of parentheses.\nAs an exception, we will also consider the empty and sing",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "8\nDROR BAR-NATAN\n(G2) Braiding morphisms:\nA morphism SA,B and a morphism SA,B for each paren-\nthesized ↕⋆-string S, and each pair A, B of parenthesized ↕-strings. The do-\nmain of these morphisms is S/{⋆→(AB)}, and the target is S/{⋆→(BA)}.\nGraphically, we represent these morphisms as follows:\n((↑⋆) ↓)(↓),(↑↑)\n←→\n((↓⋆) ↑)(↓),(↑↑)\n←→\n(G3) Pair creations (annihilations):\nA morphism S\nfor each parenthesized ↕⋆-\nstring S, whose domain is S/{⋆→()} and whose target is S/{⋆→(↓↑)}.\nGraphically we will represent such a morphism by a diagram as follows:\n((↑↓)⋆)\n←→\nSimilarly, we deﬁne morphisms S\n, S\n, an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n9\nthe kth (counting at the bottom) strand by 1 ⊗· · · ⊗∆⊗· · · ⊗1, where the\n∆is in the kth slot:\n(1 ⊗∆)\n\n\n\n\n\n=\n.\nThere are also some more general cabling operations in which more than one\nof the strands is aﬀected, and the aﬀected strands are replaced by an arbitrary\nnumber of (“parenthesized”) strands rather than just doubled. For example, if\nM has two strands and A and B are parenthesized ↕-strings, (∆A ⊗∆B)(M)\nis obtained from M by replacing its ﬁrst strand by a “bundle” of strands\nspeciﬁed by A and replacing its second strand by the bundle speciﬁed by B:\n(∆((",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "10\nDROR BAR-NATAN\nt a r g e t\nd o m a i n\nFigure 1. A tangle whose domain is (↑↑↓) and whose target is (↑↓↑).\nWe will shortly prove that the “kernel” of For is generated by the relations (R1)–\n(R10) below, and that the kernel of g\nFor is generated by the same relations, with the\naddition of a single relation (R11).\n• Associativity relations:\n(R1) SA,B,C is equal to an identity morphism if any of A, B, or C is the empty\nstring. Similarly for SA,B,C.\n(R2) SA,B,C is a two sided inverse of SA,B,C:\n=\nB\nB\nA\nC\nC\nA\n;\nC\nB\nA\nC\nB\nA\n=\nNotice that we’ve drawn only the “active” part of each relation; strand",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n11\n(R5) Locality in scale: for any morphisms SA, SB, and SC,\n=\nA1\nA2\nB1\nB2\nC1\nC2\nA1\nB1\nC1\nA2\nB2\nC2\nSA\nSB\nSC\nSA\nSB\nSC\n,\n=\nA1\nA2\nC1\nC2\nA1\nC1\nA2\nC2\nB2\nB1\nB1\nB2\nSA\nSB\nSC\nSA\nSB\nSC\n,\nA2\nB2\nA2\nB2\nA1\nB1\nA1\nB1\nSA\nSB\nSB\nSA\n=\nand\nA1\nB1\nA2\nB2\nA1\nB1\nA2\nB2\nSA\nSB\nSB\nSA\n=\n.\nA locality relation (of either kind) will be called elementary if one of SA and SB\n(and SC, when relevant) is one of the generators of NAB, while the other one (or\ntwo) are the identity morphisms.\n• Braiding relations:\n(R6) SA,B is equal to an identity morphism if A or B is the empty string. Similarly\nfor SA,B.\n(R7)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "12\nDROR BAR-NATAN\nwhere a ∈{↑, ↓} is an arrow and ¯a is its opposite.\n(R11)\na\n¯a\n=\na\n¯a\na\n¯a\n=\nand\n=\na\n¯a\na\n¯a\na\n¯a\n=\n.\nTheorem 1. (See also [1, 7, 18, 12]) The kernel of For is indeed generated by rela-\ntions (R1)–(R10), while the kernel of g\nFor is generated by (R1)–(R11).\nProof. The proof is basically an amalgamation of the Mac Lane coherence theo-\nrem [21] and the standard facts about “Reidemeister” moves for tangles as in [23].\nRoughly speaking, the Mac Lane coherence theorem allows us to ignore ‘associativity\ninformation’ in non-associative tangles and in the relations (R1)–(R11), and wh",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n13\ndashed lines end, and univalent vertices in which a line (dashed or solid) begins or\nends. After picking some characteristic 0 ground ﬁeld F we’ve then set\nAa = span (Da) / {anti-symmetric vertices, STU and IHX relations} ,\nwhere the anti-symmetry, STU, and IHX relations were also discussed in [2]. Notice\nthat these three relations do not involve univalent vertices at all, and so Aa is the di-\nrect sum of its “end-homogeneous” components Aa\nij = span\n³\nDa\nij\n´\n/{same relations},\nwhere Da\nij is the subset of Da containing all diagrams with i univalent vertices in\nwhic",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "14\nDROR BAR-NATAN\n◦\n=\nFigure 2.\nThe composition of a degree 4 morphism in mor(↑↑↓, ↑↑↓) with a degree 2\nmorphism in mor(↑↑↓, ↑↓↑) is a degree 6 morphism in mor(↑↑↓, ↑↓↑). The general compo-\nsition law of AT is obtained from the one indicated here by bilinear extension. Notice that\nwe compose from the bottom to the top, and that in these diagrams apparent quadrivalent\nvertices are to be ignored, and trivalent vertices are always oriented counterclockwise.\nto (∆A ⊗∆B · · · )(D0), multiplying each lifting by −1 raised to the number of\nvertices that change their orientation when lifted:\n(∆↑↓⊗∆↓↑)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n15\n3.1. An ansatz for ZPB. Let us now construct a functor ZPB : NAB →AB.\nPick an invertible non-degenerate automorphism R of the object (↑↑) of AP and an\ninvertible non-degenerate automorphism Φ of the object (↑↑↑), and assume that both\nR and Φ are perturbations of the identity:\nR =↑↑+\nX\n(coeﬀ)\n...\n,\nΦ =↑↑↑+\nX\n(coeﬀ)\n...\n.\nOn objects ZPB acts by forgetting all pairs of parenthesis. On morphisms deﬁne\nZPB(\n) = R ·\ndef\n= ˜R,\nZPB(\n) =\n· R−1 = ˜R−1,\nZPB(\n) = Φ,\nZPB(\n) = Φ−1,\nand extend this deﬁnition in the only way compatible with the cabling and extension\noperations of NA",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "16\nDROR BAR-NATAN\nand consider the (properly signed) sum of all the possible ways of connecting f to\nthese hooks.\nGrouping this sum by vertices we get zero by the IHX and STU\nrelations, and regrouping by arcs we get the diﬀerence between the left-hand-side\nand right-hand-side of (4).\nWe see that the only conditions imposed on ˜R and Φ by the relations (R1)–(R8)\nare the pentagon (R3) and the hexagons (R8). In our notation, these relations read:\n(Φ ↑) · (1 ⊗∆⊗1)(Φ) · (↑Φ) = (∆⊗1 ⊗1)(Φ) · (1 ⊗1 ⊗∆)(Φ),\n(∆⊗1)( ˜R) = Φ · (↑˜R) · Φ−1 · ( ˜R ↑) · Φ,\n(∆⊗1)( ˜R−1) = Φ · (↑˜R−1) · Φ−1 · ( ˜R−1 ↑) · Φ.\nL",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n17\n3.2. The norm of Φ. The following proposition, also due to Drinfel’d [8, 9], shows\nthat under certain circumstances it is enough to consider just one of the two hexagon\nequations\n±:\nDeﬁnition 3.6. For Φ ∈APn deﬁne the transpose of Φ to be ΦT = Φn...21. For\nΦ ∈AP3 deﬁne the norm squared of Φ to be ||Φ||2 = Φ · ΦT = Φ · Φ321 ∈AP3. We\nsay that Φ is normalized if it is of unit norm; i.e., if ||Φ||2 = 1.\nProposition 3.7. If R ∈AP2 and Φ ∈AP3 are perturbations of the identity and\nR is symmetric (namely, R = R21), then any two of the equations\n+,\n−, and\n||Φ||2 = 1 implies t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "18\nDROR BAR-NATAN\n3.3. An ansatz for ZPFT. Assume that a solution (R, Φ) to the pentagon and\nhexagons is given, that R = R21 is a non-degenerate perturbation of the identity, and\nthat Φ is a normalized non-degenerate perturbation of the identity. Deﬁne an element\nZ(∞) ∈AP1 by reversing the middle strand of Φ, regarding the result (1⊗∆↓⊗1)Φ\nas a morphism in AT, pre-composing it with the degree 0 morphism\n↑, composing\nthe result with the degree 0 morphism ↑\n, and ﬁnally regarding the result as an\nelement of AP1, as in ﬁgure 3.\nZ(∞) =\n...\n...\nFigure 3. The deﬁnition of Z(∞).\nExercise 3.8. Z(∞) is",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n19\nProof. (R1), (R2) and (R4)–(R7) hold because they held for ZPB (there is no problem\nwith generalizing lemma 3.4 to the current situation). (R3) and (R8) hold by our\nchoice of R and Φ, and the deﬁnition of ZPFT on creation/annihilation morphisms\nwas clearly cooked up so that (R9) would hold (I wish to thank D. P. Thurston\nfor encouraging me to include exercise 3.8). The remaining relation, (R10), follows\nby sliding the two factors ˜R and ˜R−1 on the left hand side of (R10) until they are\nadjacent to each other (this is possible using the commutativity of A proven in [",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "20\nDROR BAR-NATAN\nIn other words, if D is a chord diagram and the singular knot KD is an embedding\n(as deﬁned in [2, section 2.2]) of D in R3, then\nZK(KD) = D + higher degree terms.\n(This of course means that if W is a degree m weight system, then the numerical\nknot invariant W ◦ZK is Vassiliev of type m and its underlying weight system is W,\nmeaning that we can reconstruct any Vassiliev invariant out of ZK.)\nProof. The proof is essentially identical to the proofs that all standard knot polyno-\nmials are series of Vassiliev invariants, as in [2]. The main point is that R −R−1 =\n+higher degree",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n21\nSimilarly, the twisted formal Hochschild cohomology of AP, Hn(AP⋆⊗AP1), will\nbe deﬁned by “leaving the rightmost strand alone”:\nDeﬁnition 4.2. Let Cn\n⋆⊗1 = Cn(AP⋆⊗AP1) = APn+1, deﬁne dn\ni ⊗1 = dn+1\ni\nfor\ni ≤n, and set\n(dn\nn+1 ⊗1)(ξ) = ξ12...n(n+2).\nLet the diﬀerential dn ⊗1 be the alternating sum of the dn\ni ⊗1’s, and set Zn\n⋆⊗1 =\nker dn ⊗1, Bn\n⋆⊗1 = im dn−1 ⊗1, and Hn\n⋆⊗1 = Zn\n⋆⊗1/Bn\n⋆⊗1. In the context of C⋆⊗1, we\nwill denote the transpose operation (parallel to the transpose of deﬁnition 3.6) by\nT ⊗1. In other words, for ξ ∈Cn\n⋆⊗1 deﬁne ξT⊗1 = ξn...21(n+1). Simila",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 22",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/page-022.md",
+      "narrative": null,
+      "content": "22\nDROR BAR-NATAN\nRemark 4.9. The cofaces dn\ni together with the strand removal operations si of page 14\nmake all of the complexes discussed here into cosimplicial sets. Thus by the normal-\nization theorem for simplicial cohomology the non-degenerate subcomplex of each of\nthese complexes, deﬁned by\n˜Cn\n• =\n\\\ni\nker si|Cn\n• ,\nhas the same cohomology as the original complex.\nFinally, we will brieﬂy need the following deﬁnition and proposition:\nDeﬁnition 4.10. Similarly to deﬁnition 4.2, deﬁne dn ⊗1 ⊗1 by “leaving the two\nrightmost strands alone”, and 1⊗1⊗dn by “leaving the two leftmost strands al",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 23",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/page-023.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n23\nProof. First notice that C⋆is a cosimplicial vector space — one may deﬁne codegen-\neracies sn\ni : Cn →Cn−1 (1 ≤i ≤n) by\nsn\ni (ej) =\n\n\n\n\n\n\n\nej−1\ni < j\n0\ni = j\nej\ni > j\n.\nTherefore by the normalization theorem for simplicial cohomology the complex C⋆\nhas the same cohomology as the complex ˜C⋆deﬁned by ˜Cn = T\ni ker sn\ni . But it is\nclear that ˜Cn = 0 unless n = 1, and that ˜C1 = F.\nDeﬁnition 4.15. For any natural number k, set Cn(F, k) = (Fn)⊗k. The elements\nof Cn(F, k) can be pictured as linear combinations of diagrams made of n vertical\nstrands marked by k bea",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 24",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/page-024.md",
+      "narrative": null,
+      "content": "24\nDROR BAR-NATAN\nNotice that the assignment R 7→Hn(k, R) is additive: Hn(k, R1⊕R2) = Hn(k, R1)⊕\nHn(k, R2) for any two representations R1,2 of Sk.\nLemma 4.17. Hn(k, R) vanishes unless n = k, and the dimension of Hk(k, R) is\nequal to the number of times the alternating representation Alt appears as a summand\nin the decomposition of R into irreducible representations.\nProof. Let us ﬁrst check the case of R = FSk, the regular representation of Sk. In\nthis case (R ⊗(Fn)⊗k)Sk is isomorphic to (Fn)⊗k, and the lemma follows from the\ndiscussion following deﬁnition 4.15. Furthermore, it is easy to veri",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 25",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/page-025.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n25\nΥ = {1, . . . , n}) which is isomorphic to the space Asl of the same paper. Asl with\nΥ = {1, . . . , n} is just a diﬀerent name for our APn. Summarizing, we have that\nCn(AP) =\nM\nk\nCn(k, Rk).\n(8)\nRereading remark 4.13, we see that the above isomorphisms respect the coface maps,\nthe diﬀerentials, and the Sn actions on the two sides of (8).\nProof of proposition 4.5. Simply repeat the constructions and considerations lead-\ning to the proof of proposition 4.4, only always ignoring the (n + 1)st strand/basis\nvector/color.\nProof of proposition 4.11. Use the same techniques",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 26",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../sections/page-026.md",
+      "narrative": null,
+      "content": "26\nDROR BAR-NATAN\nStart the induction with R1 = 1 +\n/2 and Φ1 = 1. Then for an arbitrary m > 1\nassume that a non-degenerate Φm−1 ∈FmAP3 and a symmetric non-degenerate\nRm−1 ∈FmAP2 solve\nand\n± up to and including degree m −1, that Rm−1 =\n1 +\n/2 mod RmAP2, and that\n||Φm−1||2 = 1\nmod RmAP3.\n(9)\nSet Rm,0 = Rm−1 and Φm,0 = Φm−1.\nWe will attempt to ‘improve’ (Rm,0, Φm,0)\nvia a ﬁve-step procedure, each time replacing (Rm,i−1, Φm,i−1) (i = 1, . . . , 5) by\n(Rm,i, Φm,i), with each step bringing us closer to a solution of\nand\n± in all degrees\nup to and including degree m. The result of the last step, (Rm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 27",
+      "pageStart": 27,
+      "pageEnd": 27,
+      "target": "../sections/page-027.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n27\n5.1. Finding relations between µi and ψ±,i. Rearranging (10) and then cabling\nand extending it in some arbitrary way, (and similarly for (11)), we see that it can\nbe regarded as a way of writing the identity of APn (for some n) as a product of ﬁve\n‘variants’ of Φ, at the cost of some error proportional to µ. Each variant of Φ, say\n,\nappears in many diﬀerent pentagons (and hexagons), and thus the product we just\nobtained can be expanded further at the cost of some more error terms. Continuing\nin this manner, if at some point our product becomes a product of pentagons",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 28",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/page-028.md",
+      "narrative": null,
+      "content": "28\nDROR BAR-NATAN\na((bc)d)\n((ab)c)d\n((ab)d)c\nd(a(bc))\n(a(bd))c\n((da)b)c\nΦ234\n(∆11)Φ\n(ab)(cd)\na(b(cd))\nΦ123\n(∆↑↑↑1)R\nΦ123\na(b(dc))\n(ab)(dc)\n((∆1)R)234\n((ad)b)c\n(a(db))c\n((∆11)Φ)1243\n−µ1243\n((11∆)Φ)1243\nR34\nR34\nR24\n((1∆1)Φ)1243\nΦ243\na((bd)c)\nR24\nΦ124\n(11∆)Φ\n(d(ab))c\n((1∆1)Φ)4123\nd((ab)c)\n−µ4123\nΦ412\n((∆11)Φ)4123\n((11∆)Φ)4123\n(a(bc))d\nR14\n(1∆1)Φ\nΦ423\na(d(bc))\n((11∆)Φ)1423\n((∆11)Φ)1423\nµ1423\nΦ142\nR14\na((db)c)\n((1∆1)Φ)1423\n(ad)(bc)\n(∆↑↑↑1)R\n(da)(bc)\n((∆1)R)124\nµ1234\n−ψ234\n+\n−(1∆1)ψ+\n(∆11)ψ+\nψ124\n+\nFigure 4. Proof of equation (16). To save space, we’ve suppressed all the ⊗symbols, and\nthe subscripts",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 29",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/page-029.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n29\n(ac)(bd)\n(ab)(cd)\n(cd)(ab)\n(ca)(db)\na(c(bd))\n((ac)b)d\na((cb)d)\n(a(cb))d\na((bc)d)\n(a(bc))d\n((ca)b)d\na(b(cd))\n((ab)c)d\na((cd)b)\n(c(ab))d\n(ca)(bd)\n(a(cd))b\nc((ab)d)\n((cd)a)b\nc(d(ab))\n((ac)d)b\n(c(da))b\nc((da)b)\nc(a(bd))\n(c(ad))b\nc((ad)b)\n((ca)d)b\nc(a(db))\nµ1234\nµ3412\n−µ1324\nµ3124\n(ac)(db)\n−µ3142\nµ1342\na(c(db))\n−ψ342\n−\n−ψ341\n−\n(11∆)ψ+\n−ψ123\n+\n−ψ124\n+\n(∆11)ψ231\n−\nFigure 5. The proof of equation (17)\nc(ab)\n(cb)a\nb(ac)\nb(ca)\nc(ba)\n(ca)b\n(ac)b\na(cb)\n(bc)a\na(bc)\n(ab)c\n(ba)c\nfront:\nback:\nfront:\nback:\nψ213\n+\nψ231\n−\n−ψ123\n+\n−ψ321\n−\nFigure 6.\nThe proof of equation (18).\nThe\npolyhe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 30",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/page-030.md",
+      "narrative": null,
+      "content": "30\nDROR BAR-NATAN\na((bc)(de))\na(b(c(de))\na(b((cd)e))\n(a(bc))(de)\n(a((bc)d))e\n(ab)((cd)e)\n(ab)(c(de))\na((b(cd))e)\n((ab)c)(de)\na(((bc)d)e)\n(1∆11)µ\n−µ1234\n(111∆)µ\n−(∆111)µ\n((ab)(cd))e\n(a(b(cd)))e\n((a(bc))d)e\n(((ab)c)d)e\nµ2345\n−(11∆1)µ\nFigure 7. The proof of equation (19)\nBut the right hand side here is again the pentagon, and so by (10)\n1 −µT\ni = 1 + µi,\nas required.\n5.2. First step (i = 1), renormalizing Φ. The ﬁrst step is to guarantee (9) for\nΦm,1. This is easy: simply set\nΦm,1 = Φm,0 −||Φm,0||2 −1\n2\n,\n(20)\nand leave R unchanged, namely, set Rm,1 = Rm,0. Notice that Φm,1 is still non-\ndegenera",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 31",
+      "pageStart": 31,
+      "pageEnd": 31,
+      "target": "../sections/page-031.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n31\nNow use proposition 4.5 to ﬁnd a non-degenerate r2 for which ψdiﬀ,1+(d⊗1)r2 = 0.\n(It is easy to check that ψdiﬀ,1 is non-degenerate and thus by remark 4.9 r2 can be\nchosen to be non-degenerate). Setting Rm,2 = Rm,1 + r2 and Φm,2 = Φm,1, we get\nfrom (14) that ψdiﬀ,2 = 0.\n5.4. Third step (i = 3), symmetrizing R. Unfortunately, our choice of r2 may\nhave ruined the symmetry of Rm; we need to have some control of the antisymmetric\npart of r2:\nLemma 5.4. (d ⊗d)(r21\n2 −r2) = 0.\nProof.\n(d ⊗d)(r21\n2 −r2) = (d ⊗1 ⊗1)(1 ⊗d)r21\n2 −(1 ⊗1 ⊗d)(d ⊗1)r2\n= (d ⊗1 ⊗1)ψ321\ndiﬀ,1 −(1 ⊗1 ⊗",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 32",
+      "pageStart": 32,
+      "pageEnd": 32,
+      "target": "../sections/page-032.md",
+      "narrative": null,
+      "content": "32\nDROR BAR-NATAN\n5.6. Fifth step (i = 5), solving the pentagon.\nLemma 5.6. µ4 ∈Z4\nHarr.\nProof. Now that ψ±,4 vanish, equations (16) and (17) say that ∪∪31(µ4) = ∪∪22(µ4) = 0.\n∪∪31(µ4) = 0 and µ4 +µT\n4 = 0 together imply that ∪∪13(µ4) is also 0, and so µ4 ∈C4\nHarr.\nIt only remains to recall equation (19): dµ4 = 0.\nNow use theorem 5 and remark 4.9 to ﬁnd a non-degenerate ϕ5 ∈C3\nHarr with\ndϕ5 = −µ4, and set Rm,5 = Rm,4 and Φm,5 = Φm,4 + ϕ5. Equation (12) implies that\nthe pentagon\nnow holds, and equation (14) together with ∪∪21ϕ5 = 0 imply that the\nhexagons still hold. Finally, as both hexagons n",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 33",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/page-033.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n33\nAnother variation is to deﬁne APlie\nn in the same way as APhor\nn , only replacing the\nwords “associative algebra” by “lie algebra”, and to deﬁne APLie\nn\nto be the group\ngenerated by the exponentials of elements of APlie\nn . It is easy to check that everything\ncarries through in section 5, and so if we only knew that GmH4\nHarr(APlie) = 0 for all\nm, we could combinatorially construct a solution (R, Φ) in APLie.\nThe KZ pair\n(R, Φ) has that property.\nI was able to check conjecture 1 for m ≤5 on a computer, and (as section 7 shows)\ncompute a pair (R7, Φ7) in APLie up to d",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 34",
+      "pageStart": 34,
+      "pageEnd": 34,
+      "target": "../sections/page-034.md",
+      "narrative": null,
+      "content": "34\nDROR BAR-NATAN\n3(12)\n(32)1\n2(13)\n2(31)\n3(21)\n(31)2\n(13)2\n1(32)\n(23)1\n1(23)\n(12)3\n(21)3\nFigure 8. The third commuto-associahedron CA3. It is\nmade by gluing three sets of a square and two hexagons\neach into a 12-gon. Only one of these sets is shaded in\nthe ﬁgure; the other two are obtained from it by rotations\nby 60◦and 120◦respectively. Topologically, the result is\na circle with three disks glued in, and has the homotopy\ntype of a wedge of two spheres.\nclasses can also be used to obtain relations between µ and ψ, but the relations thus\nobtained turn out to be not interesting — they all turn",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 35",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/page-035.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n35\nOut[3]=\n{1 + t12\n2 , 1}\nIn[4]:= R[m_,0] := R[m-1]; Phi[m_,0] := Phi[m-1]\nIn[5]:= R[m_,1] := R[m,0]; Phi[m_,1] := Phi[m,1] =\nModDegree[m+1,Phi[m,0]-Expand[(-1+NormSquared[Phi[m,0]])/2]]\nNext, deﬁne R−1, Φ−1, ψ±, ψ, ψdiﬀas in section 5. Notice that Act[{1,2},3][R]\nmeans (∆⊗1)(R) (“the ﬁrst strand becomes the pair {1,2} and the second becomes\nnumber 3”), and that Act[3,1,2][Phi] means Φ312 (“ﬁrst becomes number 3, second\nbecomes number 1, third becomes number 2”):\nIn[6]:= RInverse[m_,i___] := RInverse[m,i]=ModDegree[m+1,Invert[R[m,i]]]\nIn[7]:= PhiInverse[m_,i___] := Phi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 36",
+      "pageStart": 36,
+      "pageEnd": 36,
+      "target": "../sections/page-036.md",
+      "narrative": null,
+      "content": "36\nDROR BAR-NATAN\nAct[1,{2,3},4][Phi[m,i]]**Act[2,3,4][Phi[m,i]]**\nAct[1,2,{3,4}][PhiInverse[m,i]]**Act[{1,2},3,4][PhiInverse[m,i]]]\nIn[19]:= R[m_,5] := R[m,4]; Phi[m_,5] := Phi[m,5]=Phi[m,4] + Expand[\nHarrisonBasis[3,m].((-mu[m,4])~InTermsOf~(d[3] /@ HarrisonBasis[3,m]))]\nIn[20]:= R[m_] := R[m,5]; Phi[m_] := Phi[m,5]\nIn[21]:= {R[3],Phi[3]}\nOut[21]=\n{1 + t12t12\n8\n+ t12t12t12\n48\n+ t12\n2 , 1 + t13t23\n24\n−t23t13\n24 }\nJust for fun, checking that µ4̸ = 0 but d4µ4 = 0 in degree 4:\nIn[22]:= {mu[4,4]===0, d[4][mu[4,4]]===0}\nOut[22]=\n{False, True}\nNote that R = exp\n/2 = exp t12/2, at least up to degree",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 37",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/page-037.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n37\nAP_n in the order specified by ord, going up at first and then down, up,\ndown, ...\nIn[27]:= ZInfinity[m_] := ZInfinity[m] = AP2CD[{3,2,1},Phi[m]]\nIn[28]:= ZInfinityInverse[m_] :=\nZInfinityInverse[m]=ModDegree[m+1,Invert[ZInfinity[m]]]\nIn[29]:= ZInfinityInverse[4]\nOut[29]=\n1 −[1212]\n24\n+ [12123434]\n5760\n+ [12132434]\n960\n−[12314234]\n5760\nThe notation [12132434] means: write the sequence 1, 2, 1, 3, 2, 4, 3, 4\ncounterclockwise around a circle and connect by chords any pair of\nequal numbers, as shown on the right.\n1\n3\n1\n2\n4\n3\n4\n2\nJust for fun, let’s evaluate the result f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 38",
+      "pageStart": 38,
+      "pageEnd": 38,
+      "target": "../sections/page-038.md",
+      "narrative": null,
+      "content": "38\nDROR BAR-NATAN\nOut[33]=\n1+23 [1212]\n24\n−[121323]−1199 [12123434]\n5760\n+241 [12132434]\n960\n+1199 [12314234]\n5760\nLet us now observe that this paper does not prove the inconsistency of mathematics.\nRecomputing the invariant of the trefoil, this time using the presentation in page 4,\nwe get the same answer as before:\nIn[34]:= ModDegree[5,AP2CD[{1,3,2,4}, PhiInverse[4]**Act[{1,2},3,4][Phi[4]]**\nRInverse[4]**Act[3,4][RInverse[4]]**Act[2,1,{3,4}][Phi[4]]**\nAct[1,4,3][PhiInverse[4]]**Act[1,4][R[4]]**Act[4,1,3][Phi[4]]]**\nZInfinityInverse[4]**ZInfinityInverse[4]]\nOut[34]=\n1+23 [1212]\n24\n−[121323]−1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/bar-natan-1997-non-associative-tangles/blocks/prose-page-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 39",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/page-039.md",
+      "narrative": null,
+      "content": "NON-ASSOCIATIVE TANGLES\n39\n10. D. K. Harrison, Commutative algebras and cohomology, Trans. Amer. Math. Soc. 104 (1962)\n191–204.\n11. M. M. Kapranov, The permutoassociahedron, Mac Lane’s coherence theorem and asymptotic\nzones for the KZ equation, J. Pure and Appl. Alg., 85 (1993) 119–142.\n12. C Kassel, Quantum groups, Springer-Verlag GTM 155, New York 1994.\n13. L. H. Kauﬀman, On knots, Princeton Univ. Press, Princeton, 1987.\n14. M. Kontsevich, Vassiliev’s knot invariants, Adv. in Sov. Math., 16(2) (1993), 137–150.\n15. T. Q. T. Le and J. Murakami, On Kontsevich’s integral for the HOMFLY polynomia",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

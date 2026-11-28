@@ -326,12 +326,12 @@
           "heading": false
         },
         {
-          "term": "graphical",
-          "heading": true
-        },
-        {
           "term": "jones-wenzl",
           "heading": false
+        },
+        {
+          "term": "graphical",
+          "heading": true
         },
         {
           "term": "fusion equation",

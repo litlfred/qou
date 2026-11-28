@@ -306,15 +306,15 @@
           "heading": false
         },
         {
-          "term": "automodel diagrams",
-          "heading": false
-        },
-        {
           "term": "automodel equation",
           "heading": false
         },
         {
           "term": "deformed plancherel",
+          "heading": false
+        },
+        {
+          "term": "plancherel measure",
           "heading": false
         }
       ],
@@ -342,12 +342,12 @@
           "heading": false
         },
         {
-          "term": "young diagrams",
-          "heading": false
-        },
-        {
           "term": "growth",
           "heading": true
+        },
+        {
+          "term": "young diagrams",
+          "heading": false
         },
         {
           "term": "lambda mathcal",
@@ -478,7 +478,7 @@
           "heading": false
         },
         {
-          "term": "een",
+          "term": "frac lambda",
           "heading": false
         }
       ],
@@ -502,11 +502,11 @@
           "heading": false
         },
         {
-          "term": "h-b",
+          "term": "coth frac",
           "heading": false
         },
         {
-          "term": "coth frac",
+          "term": "h-b",
           "heading": false
         },
         {

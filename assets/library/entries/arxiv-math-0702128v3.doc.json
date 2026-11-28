@@ -113,11 +113,11 @@
           "heading": false
         },
         {
-          "term": "satisﬁes drinfel",
+          "term": "pentagon equation",
           "heading": false
         },
         {
-          "term": "pentagon equation",
+          "term": "satisﬁes drinfel",
           "heading": false
         },
         {
@@ -209,15 +209,15 @@
           "heading": false
         },
         {
+          "term": "group-like element",
+          "heading": false
+        },
+        {
           "term": "algebra grt",
           "heading": false
         },
         {
           "term": "lim grt",
-          "heading": false
-        },
-        {
-          "term": "group-like element",
           "heading": false
         },
         {
@@ -305,11 +305,11 @@
           "heading": false
         },
         {
-          "term": "galois actions",
+          "term": "furusho",
           "heading": false
         },
         {
-          "term": "furusho",
+          "term": "galois actions",
           "heading": false
         },
         {
@@ -321,11 +321,11 @@
           "heading": false
         },
         {
-          "term": "schneps",
+          "term": "quasi-hopf algebras",
           "heading": false
         },
         {
-          "term": "quasi-hopf algebras",
+          "term": "hidekazu",
           "heading": false
         }
       ],
@@ -387,7 +387,7 @@
       "heading": false
     },
     {
-      "term": "algebra grt",
+      "term": "commutator lie-like",
       "heading": false
     }
   ],

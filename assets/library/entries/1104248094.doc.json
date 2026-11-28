@@ -412,16 +412,16 @@
           "heading": false
         },
         {
-          "term": "poisson lie",
-          "heading": false
-        },
-        {
           "term": "cyclic homology",
           "heading": false
         },
         {
           "term": "spectral sequence",
           "heading": true
+        },
+        {
+          "term": "poisson lie",
+          "heading": false
         },
         {
           "term": "algebra homology",
@@ -668,7 +668,7 @@
           "heading": false
         },
         {
-          "term": "right a-module",
+          "term": "g-weyl group",
           "heading": false
         }
       ],
@@ -712,11 +712,11 @@
           "heading": false
         },
         {
-          "term": "lie groups",
+          "term": "tsygan",
           "heading": false
         },
         {
-          "term": "tsygan",
+          "term": "lie groups",
           "heading": false
         }
       ],

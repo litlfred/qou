@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-formula-validation-table1-data",
   "kind": "table",
-  "title": "Data table 1 from rem:mass-formula-validation",
+  "title": "Relative atomic-mass residuals $\\Delta / M$ by evaluation method for light isotopes",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-formula-validation"
   ],

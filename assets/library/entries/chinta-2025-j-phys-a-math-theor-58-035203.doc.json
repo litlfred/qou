@@ -314,7 +314,7 @@
           "heading": false
         },
         {
-          "term": "tix",
+          "term": "laplacian",
           "heading": false
         }
       ],
@@ -494,12 +494,12 @@
           "heading": false
         },
         {
-          "term": "azd",
-          "heading": false
-        },
-        {
           "term": "asymptotics",
           "heading": true
+        },
+        {
+          "term": "azd",
+          "heading": false
         },
         {
           "term": "heat kernel",

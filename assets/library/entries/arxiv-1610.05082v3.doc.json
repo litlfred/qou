@@ -468,11 +468,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "spin conﬁguration",
+          "term": "ising model",
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "spin conﬁguration",
           "heading": false
         },
         {
@@ -568,11 +568,11 @@
           "heading": true
         },
         {
-          "term": "graph",
+          "term": "minimum",
           "heading": false
         },
         {
-          "term": "minimum",
+          "term": "graph",
           "heading": false
         },
         {

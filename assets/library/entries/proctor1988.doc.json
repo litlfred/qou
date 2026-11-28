@@ -381,11 +381,11 @@
           "heading": false
         },
         {
-          "term": "tableau",
+          "term": "mysterious",
           "heading": false
         },
         {
-          "term": "mysterious",
+          "term": "tableau",
           "heading": false
         },
         {
@@ -718,11 +718,11 @@
           "heading": false
         },
         {
-          "term": "trace free",
+          "term": "schensted",
           "heading": false
         },
         {
-          "term": "schensted",
+          "term": "trace free",
           "heading": false
         },
         {
@@ -730,11 +730,11 @@
           "heading": false
         },
         {
-          "term": "tableaux",
+          "term": "charac",
           "heading": false
         },
         {
-          "term": "charac",
+          "term": "tableaux",
           "heading": false
         }
       ],
@@ -1234,10 +1234,6 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
-          "heading": false
-        },
-        {
           "term": "king",
           "heading": false
         },
@@ -1247,6 +1243,10 @@
         },
         {
           "term": "terada",
+          "heading": false
+        },
+        {
+          "term": "lie algebras",
           "heading": false
         },
         {
@@ -1344,11 +1344,11 @@
       "heading": false
     },
     {
-      "term": "lie groups",
+      "term": "symplectic schur",
       "heading": false
     },
     {
-      "term": "symplectic schur",
+      "term": "lie groups",
       "heading": false
     },
     {

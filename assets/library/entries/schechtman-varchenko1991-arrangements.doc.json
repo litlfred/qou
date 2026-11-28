@@ -45,11 +45,11 @@
           "heading": false
         },
         {
-          "term": "knizhnik-zamolodchikov",
+          "term": "sects",
           "heading": false
         },
         {
-          "term": "sects",
+          "term": "knizhnik-zamolodchikov",
           "heading": false
         }
       ],
@@ -1323,11 +1323,11 @@
           "heading": false
         },
         {
-          "term": "fir",
+          "term": "letn",
           "heading": false
         },
         {
-          "term": "letn",
+          "term": "fir",
           "heading": false
         },
         {
@@ -1412,7 +1412,7 @@
           "heading": false
         },
         {
-          "term": "ker",
+          "term": "yem",
           "heading": false
         }
       ],
@@ -1440,11 +1440,11 @@
           "heading": false
         },
         {
-          "term": "iif",
+          "term": "fow",
           "heading": false
         },
         {
-          "term": "fow",
+          "term": "iif",
           "heading": false
         },
         {
@@ -1754,11 +1754,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "b-comodule",
           "heading": false
         },
         {
-          "term": "b-comodule",
+          "term": "lie algebra",
           "heading": false
         },
         {
@@ -2230,11 +2230,11 @@
           "heading": false
         },
         {
-          "term": "knizhnik-zamolodchikov equation",
+          "term": "notes math",
           "heading": false
         },
         {
-          "term": "notes math",
+          "term": "knizhnik-zamolodchikov equation",
           "heading": false
         },
         {

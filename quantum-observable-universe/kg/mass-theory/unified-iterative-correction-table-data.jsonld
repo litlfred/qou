@@ -13,7 +13,7 @@
   ],
   "label": "tbl:unified-iterative-correction-table-data",
   "kind": "table",
-  "title": "Data table from prop:unified-iterative-correction",
+  "title": "Archived comparison of dedicated knot-factor and iterative Wedderburn accumulator binding routes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-unified-iterative-correction"
   ],

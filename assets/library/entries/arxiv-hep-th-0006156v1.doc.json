@@ -959,11 +959,11 @@
           "heading": false
         },
         {
-          "term": "line",
+          "term": "end picture",
           "heading": false
         },
         {
-          "term": "end picture",
+          "term": "line",
           "heading": false
         }
       ],
@@ -999,11 +999,11 @@
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "frac",
           "heading": false
         },
         {
-          "term": "frac",
+          "term": "lattice",
           "heading": false
         },
         {

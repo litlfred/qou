@@ -2406,11 +2406,11 @@
           "heading": false
         },
         {
-          "term": "formal series",
+          "term": "formal solution",
           "heading": false
         },
         {
-          "term": "formal solution",
+          "term": "formal series",
           "heading": false
         }
       ],
@@ -2529,16 +2529,16 @@
       "heading": true
     },
     {
-      "term": "alien derivations",
-      "heading": true
-    },
-    {
       "term": "resurgent minors",
       "heading": false
     },
     {
-      "term": "inverse formal",
-      "heading": false
+      "term": "alien derivations",
+      "heading": true
+    },
+    {
+      "term": "ecalle analytic",
+      "heading": true
     }
   ],
   "pageLabels": [

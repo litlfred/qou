@@ -1620,12 +1620,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "essential",
-          "heading": true
-        },
-        {
           "term": "rho geo",
           "heading": false
+        },
+        {
+          "term": "essential",
+          "heading": true
         },
         {
           "term": "cup infty",
@@ -1768,11 +1768,11 @@
           "heading": false
         },
         {
-          "term": "college park",
+          "term": "cheeger-chern-simons class",
           "heading": false
         },
         {
-          "term": "cheeger-chern-simons class",
+          "term": "college park",
           "heading": false
         },
         {
@@ -1858,11 +1858,11 @@
       "heading": false
     },
     {
-      "term": "corollary lbl",
+      "term": "lbl beta",
       "heading": false
     },
     {
-      "term": "lbl beta",
+      "term": "corollary lbl",
       "heading": false
     },
     {

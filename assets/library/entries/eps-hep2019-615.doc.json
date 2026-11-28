@@ -143,15 +143,15 @@
           "heading": false
         },
         {
+          "term": "left adjoint",
+          "heading": false
+        },
+        {
           "term": "adjoint algebra",
           "heading": false
         },
         {
           "term": "generations",
-          "heading": false
-        },
-        {
-          "term": "complex coefﬁcients",
           "heading": false
         }
       ],
@@ -236,11 +236,11 @@
           "heading": false
         },
         {
-          "term": "jordan algebra",
+          "term": "single generation",
           "heading": false
         },
         {
-          "term": "single generation",
+          "term": "jordan algebra",
           "heading": false
         },
         {
@@ -356,15 +356,15 @@
       "heading": false
     },
     {
+      "term": "single generation",
+      "heading": false
+    },
+    {
       "term": "cayley-dickson algebra",
       "heading": false
     },
     {
       "term": "adjoint algebra",
-      "heading": false
-    },
-    {
-      "term": "single generation",
       "heading": false
     },
     {

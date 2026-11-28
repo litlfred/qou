@@ -968,11 +968,11 @@
           "heading": false
         },
         {
-          "term": "knot diagram",
+          "term": "begin eqn",
           "heading": false
         },
         {
-          "term": "begin eqn",
+          "term": "knot diagram",
           "heading": false
         },
         {
@@ -1768,10 +1768,6 @@
           "heading": false
         },
         {
-          "term": "young tableaux",
-          "heading": false
-        },
-        {
           "term": "array hline",
           "heading": false
         },
@@ -1780,7 +1776,7 @@
           "heading": false
         },
         {
-          "term": "young diagrams",
+          "term": "young tableaux",
           "heading": false
         },
         {
@@ -1788,7 +1784,11 @@
           "heading": false
         },
         {
-          "term": "box young",
+          "term": "young diagrams",
+          "heading": false
+        },
+        {
+          "term": "array hss",
           "heading": false
         }
       ],
@@ -2423,20 +2423,20 @@
       "heading": false
     },
     {
-      "term": "braid diagram",
-      "heading": false
-    },
-    {
       "term": "cable mwf",
       "heading": false
     },
     {
-      "term": "alternating braid",
+      "term": "braid diagram",
+      "heading": false
+    },
+    {
+      "term": "mwf inequality",
       "heading": true
     },
     {
-      "term": "adequate braid",
-      "heading": false
+      "term": "alternating braid",
+      "heading": true
     }
   ],
   "pageLabels": [

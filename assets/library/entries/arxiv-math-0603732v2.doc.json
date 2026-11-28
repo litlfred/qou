@@ -925,11 +925,11 @@
           "heading": false
         },
         {
-          "term": "augmentation epsilon",
+          "term": "mathrm ext",
           "heading": false
         },
         {
-          "term": "mathrm ext",
+          "term": "augmentation epsilon",
           "heading": false
         },
         {
@@ -2275,12 +2275,12 @@
       "heading": false
     },
     {
-      "term": "hopf algebra",
-      "heading": true
-    },
-    {
       "term": "hcdim mathop",
       "heading": false
+    },
+    {
+      "term": "hopf algebra",
+      "heading": true
     },
     {
       "term": "quad mathop",

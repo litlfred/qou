@@ -871,7 +871,7 @@
           "heading": false
         },
         {
-          "term": "self",
+          "term": "geometric branch",
           "heading": false
         }
       ],
@@ -1249,12 +1249,12 @@
       "heading": false
     },
     {
-      "term": "knot cal",
-      "heading": false
-    },
-    {
       "term": "wave function",
       "heading": true
+    },
+    {
+      "term": "knot cal",
+      "heading": false
     }
   ],
   "pageLabels": [

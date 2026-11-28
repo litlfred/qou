@@ -242,12 +242,12 @@
           "heading": false
         },
         {
-          "term": "platter",
-          "heading": false
-        },
-        {
           "term": "effective",
           "heading": true
+        },
+        {
+          "term": "platter",
+          "heading": false
         },
         {
           "term": "regularization scheme",

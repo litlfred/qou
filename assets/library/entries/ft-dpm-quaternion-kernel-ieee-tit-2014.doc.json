@@ -489,7 +489,7 @@
           "heading": false
         },
         {
-          "term": "kernel least",
+          "term": "kernel hilbert",
           "heading": false
         }
       ],
@@ -1276,7 +1276,7 @@
           "heading": false
         },
         {
-          "term": "support vectors",
+          "term": "real kernel",
           "heading": false
         }
       ],
@@ -1364,11 +1364,11 @@
           "heading": false
         },
         {
-          "term": "basis",
+          "term": "demonstrated",
           "heading": false
         },
         {
-          "term": "demonstrated",
+          "term": "basis",
           "heading": false
         },
         {

@@ -408,11 +408,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rect til",
+          "term": "til mrm",
           "heading": false
         },
         {
-          "term": "til mrm",
+          "term": "rect til",
           "heading": false
         },
         {
@@ -436,7 +436,7 @@
           "heading": false
         },
         {
-          "term": "homomorphisms til",
+          "term": "mrm circ",
           "heading": false
         }
       ],
@@ -568,11 +568,11 @@
           "heading": false
         },
         {
-          "term": "commutative algebras",
+          "term": "yekutieli",
           "heading": false
         },
         {
-          "term": "yekutieli",
+          "term": "commutative algebras",
           "heading": false
         },
         {
@@ -630,15 +630,15 @@
       "heading": false
     },
     {
-      "term": "homomorphism til",
-      "heading": false
-    },
-    {
       "term": "resolution til",
       "heading": false
     },
     {
       "term": "dgr mrm",
+      "heading": false
+    },
+    {
+      "term": "homomorphism til",
       "heading": false
     },
     {

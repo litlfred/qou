@@ -540,6 +540,14 @@
       "summary": null,
       "keywords": [
         {
+          "term": "λ3v",
+          "heading": false
+        },
+        {
+          "term": "λ6v",
+          "heading": false
+        },
+        {
           "term": "decomposable",
           "heading": false
         },
@@ -562,14 +570,6 @@
         {
           "term": "forms",
           "heading": false
-        },
-        {
-          "term": "vector space",
-          "heading": false
-        },
-        {
-          "term": "complex",
-          "heading": true
         }
       ],
       "extract": "The complex case Let V be a 6-dimensional complex vector space and Λ3V ∗the 20-dimensional vector space of alternating multilinear 3-forms on V . Take Ω∈Λ3V ∗and v ∈V and the interior product ι(v)Ω∈Λ2V ∗. Then ι(v)Ω∧Ω∈Λ5V ∗. On the other hand, the natural exterior product pairing V ∗⊗Λ5V ∗→Λ6V ∗provides an isomorphism A : Λ5V ∗∼= V ⊗Λ6V ∗ and using this we deﬁne a linear transformation KΩ: V →V ⊗Λ6V ∗by KΩ(v) =",
@@ -803,11 +803,11 @@
           "heading": false
         },
         {
-          "term": "torsion-free connection",
+          "term": "ddj",
           "heading": false
         },
         {
-          "term": "ddj",
+          "term": "dxφ",
           "heading": false
         }
       ],
@@ -846,11 +846,11 @@
           "heading": false
         },
         {
-          "term": "hodge star",
+          "term": "λ3w",
           "heading": false
         },
         {
-          "term": "λ3w",
+          "term": "hodge star",
           "heading": false
         },
         {
@@ -1160,16 +1160,16 @@
           "heading": false
         },
         {
-          "term": "surjectivity",
-          "heading": false
-        },
-        {
           "term": "d2f",
           "heading": false
         },
         {
           "term": "derivative",
           "heading": true
+        },
+        {
+          "term": "surjectivity",
+          "heading": false
         },
         {
           "term": "invertibility",
@@ -1499,11 +1499,11 @@
           "heading": false
         },
         {
-          "term": "complex structures",
+          "term": "tian",
           "heading": false
         },
         {
-          "term": "tian",
+          "term": "complex structures",
           "heading": false
         },
         {
@@ -1573,7 +1573,7 @@
       "heading": false
     },
     {
-      "term": "ahler metric",
+      "term": "closed forms",
       "heading": false
     }
   ],

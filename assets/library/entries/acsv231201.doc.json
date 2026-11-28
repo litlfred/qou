@@ -1935,11 +1935,11 @@
           "heading": false
         },
         {
-          "term": "oriented circle",
+          "term": "nonempty collection",
           "heading": false
         },
         {
-          "term": "nonempty collection",
+          "term": "oriented circle",
           "heading": false
         },
         {
@@ -2035,11 +2035,11 @@
           "heading": false
         },
         {
-          "term": "flajolet",
+          "term": "generating function",
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "flajolet",
           "heading": false
         },
         {
@@ -2223,11 +2223,11 @@
           "heading": false
         },
         {
-          "term": "kth root",
+          "term": "fourier laplace",
           "heading": false
         },
         {
-          "term": "fourier laplace",
+          "term": "kth root",
           "heading": false
         },
         {
@@ -2338,11 +2338,11 @@
           "heading": false
         },
         {
-          "term": "multivariate fourier",
+          "term": "phase function",
           "heading": false
         },
         {
-          "term": "phase function",
+          "term": "multivariate fourier",
           "heading": false
         },
         {
@@ -2394,7 +2394,7 @@
           "heading": false
         },
         {
-          "term": "one-dimensional",
+          "term": "amplitude",
           "heading": false
         }
       ],
@@ -3046,11 +3046,11 @@
           "heading": false
         },
         {
-          "term": "arrangement points",
+          "term": "cone points",
           "heading": false
         },
         {
-          "term": "cone points",
+          "term": "arrangement points",
           "heading": false
         },
         {
@@ -3350,7 +3350,7 @@
           "heading": false
         },
         {
-          "term": "singular points",
+          "term": "hessian matrix",
           "heading": false
         }
       ],
@@ -3578,11 +3578,11 @@
           "heading": false
         },
         {
-          "term": "smooth critical",
+          "term": "quantum walk",
           "heading": false
         },
         {
-          "term": "quantum walk",
+          "term": "smooth critical",
           "heading": false
         },
         {
@@ -3910,11 +3910,11 @@
           "heading": false
         },
         {
-          "term": "smooth points",
+          "term": "growth rate",
           "heading": false
         },
         {
-          "term": "growth rate",
+          "term": "smooth points",
           "heading": false
         },
         {
@@ -4178,11 +4178,11 @@
           "heading": false
         },
         {
-          "term": "arrangement points",
+          "term": "smooth multiple",
           "heading": false
         },
         {
-          "term": "smooth multiple",
+          "term": "arrangement points",
           "heading": false
         },
         {
@@ -4294,11 +4294,11 @@
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "trees",
           "heading": false
         },
         {
-          "term": "trees",
+          "term": "power series",
           "heading": false
         }
       ],
@@ -4646,11 +4646,11 @@
           "heading": true
         },
         {
-          "term": "main diagonal",
+          "term": "airy",
           "heading": false
         },
         {
-          "term": "airy",
+          "term": "main diagonal",
           "heading": false
         },
         {
@@ -5054,7 +5054,7 @@
           "heading": false
         },
         {
-          "term": "zero map",
+          "term": "boundary operator",
           "heading": false
         }
       ],
@@ -5462,12 +5462,12 @@
           "heading": false
         },
         {
-          "term": "homology",
-          "heading": true
-        },
-        {
           "term": "morse function",
           "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": true
         },
         {
           "term": "attachment map",
@@ -5718,11 +5718,11 @@
           "heading": false
         },
         {
-          "term": "princeton university",
+          "term": "algo rithms",
           "heading": false
         },
         {
-          "term": "algo rithms",
+          "term": "princeton university",
           "heading": false
         },
         {

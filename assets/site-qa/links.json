@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 69402,
+ "pages": 69896,
  "unresolved": [
   {
    "page": "ar/leitner2005-formal-groups/index.html",
@@ -9,10 +9,6 @@
   {
    "page": "ar/quantum-observable-universe/index.html",
    "href": "../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../../computations/binding_n3_forcing_probe.py"
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
@@ -56,10 +52,6 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../../computations/probes/knot_operator_transition_convention_robustness_probe.py"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
    "href": "../../../computations/q-pochhammer-seed.witness.json"
   },
   {
@@ -85,14 +77,6 @@
   {
    "page": "ar/quantum-observable-universe/index.html",
    "href": "../../../computations/term7-alpha5-crystal-derivation.witness.json"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-26-n3-body-order-forcing.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-29-jet-filtration-three-inputs-corpus-grep.md"
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
@@ -597,6 +581,10 @@
   {
    "page": "ar/quantum-observable-universe/index.html",
    "href": "../../en/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.html",
+   "href": "../../en/notation/notation-collisions.md"
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
@@ -1325,6 +1313,10 @@
   {
    "page": "ar/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
@@ -1508,10 +1500,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.html",
-   "href": "../../../computations/binding_n3_forcing_probe.py"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
    "href": "../../../computations/chi-deuteron-h6.witness.json"
   },
   {
@@ -1552,10 +1540,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.html",
-   "href": "../../../computations/probes/knot_operator_transition_convention_robustness_probe.py"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
    "href": "../../../computations/q-pochhammer-seed.witness.json"
   },
   {
@@ -1581,14 +1565,6 @@
   {
    "page": "es/quantum-observable-universe/index.html",
    "href": "../../../computations/term7-alpha5-crystal-derivation.witness.json"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-26-n3-body-order-forcing.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-29-jet-filtration-three-inputs-corpus-grep.md"
   },
   {
    "page": "es/quantum-observable-universe/index.html",
@@ -2093,6 +2069,10 @@
   {
    "page": "es/quantum-observable-universe/index.html",
    "href": "../../en/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.html",
+   "href": "../../en/notation/notation-collisions.md"
   },
   {
    "page": "es/quantum-observable-universe/index.html",
@@ -2821,6 +2801,10 @@
   {
    "page": "es/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
    "page": "es/quantum-observable-universe/index.html",
@@ -2928,10 +2912,6 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../../computations/binding_n3_forcing_probe.py"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
    "href": "../../../computations/chi-deuteron-h6.witness.json"
   },
   {
@@ -2972,10 +2952,6 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../../computations/probes/knot_operator_transition_convention_robustness_probe.py"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
    "href": "../../../computations/q-pochhammer-seed.witness.json"
   },
   {
@@ -3001,14 +2977,6 @@
   {
    "page": "fr/quantum-observable-universe/index.html",
    "href": "../../../computations/term7-alpha5-crystal-derivation.witness.json"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-26-n3-body-order-forcing.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-29-jet-filtration-three-inputs-corpus-grep.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
@@ -3513,6 +3481,10 @@
   {
    "page": "fr/quantum-observable-universe/index.html",
    "href": "../../en/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.html",
+   "href": "../../en/notation/notation-collisions.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
@@ -4241,6 +4213,10 @@
   {
    "page": "fr/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
@@ -4368,10 +4344,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../../computations/binding_n3_forcing_probe.py"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
    "href": "../../../computations/chi-deuteron-h6.witness.json"
   },
   {
@@ -4412,10 +4384,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../../computations/probes/knot_operator_transition_convention_robustness_probe.py"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
    "href": "../../../computations/q-pochhammer-seed.witness.json"
   },
   {
@@ -4441,14 +4409,6 @@
   {
    "page": "ru/quantum-observable-universe/index.html",
    "href": "../../../computations/term7-alpha5-crystal-derivation.witness.json"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-26-n3-body-order-forcing.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-29-jet-filtration-three-inputs-corpus-grep.md"
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
@@ -4953,6 +4913,10 @@
   {
    "page": "ru/quantum-observable-universe/index.html",
    "href": "../../en/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.html",
+   "href": "../../en/notation/notation-collisions.md"
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
@@ -5681,6 +5645,10 @@
   {
    "page": "ru/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
@@ -5788,10 +5756,6 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../../computations/binding_n3_forcing_probe.py"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
    "href": "../../../computations/chi-deuteron-h6.witness.json"
   },
   {
@@ -5832,10 +5796,6 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../../computations/probes/knot_operator_transition_convention_robustness_probe.py"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
    "href": "../../../computations/q-pochhammer-seed.witness.json"
   },
   {
@@ -5861,14 +5821,6 @@
   {
    "page": "zh/quantum-observable-universe/index.html",
    "href": "../../../computations/term7-alpha5-crystal-derivation.witness.json"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-26-n3-body-order-forcing.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../../docs/audits/2026-08-29-jet-filtration-three-inputs-corpus-grep.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
@@ -6373,6 +6325,10 @@
   {
    "page": "zh/quantum-observable-universe/index.html",
    "href": "../../en/models-of-qous/symmetric-point-resolution-loss.md"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.html",
+   "href": "../../en/notation/notation-collisions.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
@@ -7101,6 +7057,10 @@
   {
    "page": "zh/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.html",

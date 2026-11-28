@@ -1125,11 +1125,11 @@
           "heading": false
         },
         {
-          "term": "inc fun",
+          "term": "bbs beta",
           "heading": false
         },
         {
-          "term": "bbs beta",
+          "term": "inc fun",
           "heading": false
         }
       ],
@@ -1400,11 +1400,11 @@
           "heading": false
         },
         {
-          "term": "mathbb graded",
+          "term": "mfs",
           "heading": false
         },
         {
-          "term": "mfs",
+          "term": "yhom",
           "heading": false
         }
       ],
@@ -1484,8 +1484,8 @@
           "heading": false
         },
         {
-          "term": "chevalley-eilenberg",
-          "heading": true
+          "term": "homu",
+          "heading": false
         }
       ],
       "extract": "Suppose that h is a Lie algebra. Chevalley-Eilenberg complex CEh is the complex (V•(h), d) with Vp(h) = U(h) ⊗C Λph and diﬀerential dce = d1 + d2 where: d1(u ⊗x1 ∧· · · ∧xp) = p X i=1 (−1)i+1uxi ⊗x1 ∧· · · ∧ˆxi ∧· · · ∧xp, d2(u ⊗x1 ∧· · · ∧xp) = X i<j (−1)i+ju ⊗[xi, xj] ∧x1 ∧· · · ∧ˆxi ∧· · · ∧ˆxj ∧· · · ∧xp, For h module V we deﬁne CEh(V ) := HomU(h)(CEh, V ). The homology of this complex is called Chevalley-",
@@ -2419,11 +2419,11 @@
           "heading": false
         },
         {
-          "term": "mfsc",
+          "term": "equivariant matrix",
           "heading": false
         },
         {
-          "term": "equivariant matrix",
+          "term": "mfsc",
           "heading": false
         }
       ],
@@ -3224,7 +3224,7 @@
           "heading": false
         },
         {
-          "term": "cubic",
+          "term": "factorization",
           "heading": false
         }
       ],
@@ -3692,11 +3692,11 @@
           "heading": false
         },
         {
-          "term": "sheaf cals",
+          "term": "calx crit",
           "heading": false
         },
         {
-          "term": "calx crit",
+          "term": "sheaf cals",
           "heading": false
         },
         {
@@ -3756,11 +3756,11 @@
           "heading": true
         },
         {
-          "term": "hilb free",
+          "term": "kbn",
           "heading": false
         },
         {
-          "term": "kbn",
+          "term": "hilb free",
           "heading": false
         },
         {
@@ -4063,15 +4063,15 @@
           "heading": false
         },
         {
-          "term": "rational cherednik",
-          "heading": false
-        },
-        {
           "term": "chapel hill",
           "heading": false
         },
         {
           "term": "hilbert schemes",
+          "heading": false
+        },
+        {
+          "term": "rational cherednik",
           "heading": false
         },
         {

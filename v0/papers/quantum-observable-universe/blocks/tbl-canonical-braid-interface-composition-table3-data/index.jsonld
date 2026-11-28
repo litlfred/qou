@@ -13,7 +13,7 @@
   ],
   "label": "tbl:canonical-braid-interface-composition-table3-data",
   "kind": "table",
-  "title": "Table 3 from def:canonical-braid-interface-composition",
+  "title": "Comparison of interface pair counts across canonical, alternating, and paired nucleon orderings",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition"
   ],

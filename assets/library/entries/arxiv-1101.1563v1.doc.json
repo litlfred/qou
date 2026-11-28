@@ -128,11 +128,11 @@
           "heading": false
         },
         {
-          "term": "path algebras",
+          "term": "rewriting system",
           "heading": false
         },
         {
-          "term": "rewriting system",
+          "term": "path algebras",
           "heading": false
         },
         {
@@ -228,11 +228,11 @@
           "heading": false
         },
         {
-          "term": "graph morphism",
+          "term": "arr",
           "heading": false
         },
         {
-          "term": "arr",
+          "term": "graph morphism",
           "heading": false
         },
         {
@@ -324,11 +324,11 @@
           "heading": true
         },
         {
-          "term": "yongshan chen",
+          "term": "obner bases",
           "heading": false
         },
         {
-          "term": "obner bases",
+          "term": "yongshan chen",
           "heading": false
         },
         {
@@ -366,12 +366,12 @@
       "heading": false
     },
     {
-      "term": "associative algebras",
-      "heading": false
-    },
-    {
       "term": "free category",
       "heading": true
+    },
+    {
+      "term": "associative algebras",
+      "heading": false
     },
     {
       "term": "associative word",

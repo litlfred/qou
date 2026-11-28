@@ -340,11 +340,11 @@
           "heading": false
         },
         {
-          "term": "operatorname span",
+          "term": "bicategory operatorname",
           "heading": false
         },
         {
-          "term": "bicategory operatorname",
+          "term": "operatorname span",
           "heading": false
         },
         {
@@ -588,7 +588,7 @@
           "heading": false
         },
         {
-          "term": "vector",
+          "term": "groupoids",
           "heading": true
         }
       ],

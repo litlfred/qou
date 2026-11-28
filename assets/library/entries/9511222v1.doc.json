@@ -377,7 +377,7 @@
           "heading": false
         },
         {
-          "term": "fel",
+          "term": "pee",
           "heading": false
         }
       ],
@@ -526,15 +526,15 @@
           "heading": false
         },
         {
+          "term": "seite",
+          "heading": false
+        },
+        {
           "term": "sige",
           "heading": false
         },
         {
           "term": "trt",
-          "heading": false
-        },
-        {
-          "term": "tty",
           "heading": false
         }
       ],
@@ -969,11 +969,11 @@
           "heading": false
         },
         {
-          "term": "boxes",
+          "term": "gre",
           "heading": false
         },
         {
-          "term": "gre",
+          "term": "boxes",
           "heading": false
         }
       ],
@@ -1100,11 +1100,11 @@
       "heading": false
     },
     {
-      "term": "standard tableau",
+      "term": "poset theorem",
       "heading": false
     },
     {
-      "term": "poset theorem",
+      "term": "standard tableau",
       "heading": false
     },
     {
@@ -1112,11 +1112,11 @@
       "heading": false
     },
     {
-      "term": "standard tableaux",
+      "term": "skew shape",
       "heading": false
     },
     {
-      "term": "skew shape",
+      "term": "standard tableaux",
       "heading": false
     },
     {

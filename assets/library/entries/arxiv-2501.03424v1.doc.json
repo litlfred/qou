@@ -1596,15 +1596,15 @@
           "heading": false
         },
         {
-          "term": "graded",
-          "heading": false
-        },
-        {
           "term": "c-modules",
           "heading": false
         },
         {
           "term": "clariﬁes",
+          "heading": false
+        },
+        {
+          "term": "coinvariant",
           "heading": false
         }
       ],
@@ -1965,11 +1965,11 @@
           "heading": false
         },
         {
-          "term": "coxeter groups",
+          "term": "cambridge university",
           "heading": false
         },
         {
-          "term": "cambridge university",
+          "term": "coxeter groups",
           "heading": false
         },
         {
@@ -2240,12 +2240,12 @@
       "heading": true
     },
     {
-      "term": "textit coxeter",
-      "heading": false
-    },
-    {
       "term": "soergel conjecture",
       "heading": true
+    },
+    {
+      "term": "textit coxeter",
+      "heading": false
     },
     {
       "term": "soergel hom",

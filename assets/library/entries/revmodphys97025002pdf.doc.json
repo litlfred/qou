@@ -1867,12 +1867,12 @@
           "heading": false
         },
         {
-          "term": "κð2l",
-          "heading": false
-        },
-        {
           "term": "dirac",
           "heading": true
+        },
+        {
+          "term": "κð2l",
+          "heading": false
         },
         {
           "term": "patkóš",
@@ -1883,12 +1883,12 @@
           "heading": false
         },
         {
-          "term": "ðzαþ",
-          "heading": false
-        },
-        {
           "term": "mass",
           "heading": true
+        },
+        {
+          "term": "ðzαþ",
+          "heading": false
         }
       ],
       "extract": "The largest contribution to the electron energy, including its rest mass, is the Dirac eigenvalue for an electron bound to an infinitely heavy point nucleus, which is given by ED ¼ fðn; κÞmec2; ð28Þ with fðn; κÞ ¼ \u0005 1 þ ðZαÞ2 ðn −δÞ2 \u0006−1=2 ; ð29Þ where n is the principal quantum number, κ ¼ ð−1Þj−lþ1=2ðj þ 1=2Þ is the Dirac angular-momentum-parity quantum number, j ¼ jκj −1=2, l ¼ jκ þ 1=2j −1=2, and lj ¼ S1=2,",
@@ -3226,7 +3226,7 @@
           "heading": false
         },
         {
-          "term": "electron removal",
+          "term": "electron ionization",
           "heading": false
         }
       ],
@@ -3652,11 +3652,11 @@
           "heading": false
         },
         {
-          "term": "absolute value",
+          "term": "codata",
           "heading": false
         },
         {
-          "term": "codata",
+          "term": "absolute value",
           "heading": false
         }
       ],

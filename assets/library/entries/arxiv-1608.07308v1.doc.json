@@ -1035,11 +1035,11 @@
           "heading": false
         },
         {
-          "term": "strands",
+          "term": "braid",
           "heading": false
         },
         {
-          "term": "braid",
+          "term": "strands",
           "heading": false
         }
       ],
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "hhh",
+          "term": "soergel bimodules",
           "heading": false
         },
         {
-          "term": "soergel bimodules",
+          "term": "hhh",
           "heading": false
         },
         {
@@ -1163,11 +1163,11 @@
           "heading": false
         },
         {
-          "term": "hilbert scheme",
+          "term": "fhilbdg",
           "heading": false
         },
         {
-          "term": "fhilbdg",
+          "term": "hilbert scheme",
           "heading": false
         },
         {
@@ -2684,7 +2684,7 @@
           "heading": false
         },
         {
-          "term": "koszul complex",
+          "term": "mathcal right",
           "heading": false
         }
       ],
@@ -2724,11 +2724,11 @@
           "heading": false
         },
         {
-          "term": "functor iota",
+          "term": "mathcal vee",
           "heading": false
         },
         {
-          "term": "mathcal vee",
+          "term": "functor iota",
           "heading": false
         },
         {
@@ -3572,12 +3572,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "blacksquare square",
-          "heading": false
-        },
-        {
           "term": "charts",
           "heading": true
+        },
+        {
+          "term": "blacksquare square",
+          "heading": false
         },
         {
           "term": "weight blacksquare",
@@ -3728,11 +3728,11 @@
           "heading": false
         },
         {
-          "term": "localization mathring",
+          "term": "mathrm fhilb",
           "heading": false
         },
         {
-          "term": "mathrm fhilb",
+          "term": "localization mathring",
           "heading": false
         },
         {
@@ -4086,11 +4086,11 @@
           "heading": false
         },
         {
-          "term": "graded leibniz",
+          "term": "label eqn",
           "heading": false
         },
         {
-          "term": "label eqn",
+          "term": "graded leibniz",
           "heading": false
         },
         {
@@ -4102,11 +4102,11 @@
           "heading": false
         },
         {
-          "term": "hom spaces",
+          "term": "text mod",
           "heading": false
         },
         {
-          "term": "text mod",
+          "term": "hom spaces",
           "heading": false
         },
         {
@@ -4324,11 +4324,11 @@
       "heading": false
     },
     {
-      "term": "eqref eqn",
+      "term": "mathcal mathrm",
       "heading": false
     },
     {
-      "term": "mathcal mathrm",
+      "term": "eqref eqn",
       "heading": false
     },
     {

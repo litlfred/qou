@@ -162,11 +162,11 @@
           "heading": false
         },
         {
-          "term": "strands",
+          "term": "quantum gravity",
           "heading": false
         },
         {
-          "term": "quantum gravity",
+          "term": "strands",
           "heading": false
         },
         {
@@ -484,24 +484,24 @@
       "heading": true
     },
     {
-      "term": "framed braid",
-      "heading": true
-    },
-    {
       "term": "braid word",
       "heading": false
+    },
+    {
+      "term": "framed braid",
+      "heading": true
     },
     {
       "term": "pure twist-word",
       "heading": true
     },
     {
-      "term": "ribbon strands",
-      "heading": false
-    },
-    {
       "term": "braid generators",
       "heading": true
+    },
+    {
+      "term": "ribbon strands",
+      "heading": false
     },
     {
       "term": "ﬁrst braid",
@@ -524,7 +524,7 @@
       "heading": false
     },
     {
-      "term": "braid structure",
+      "term": "twist-word corresponding",
       "heading": false
     }
   ],

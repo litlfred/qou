@@ -939,11 +939,11 @@
           "heading": false
         },
         {
-          "term": "counterclockwise",
+          "term": "fluxes",
           "heading": false
         },
         {
-          "term": "fluxes",
+          "term": "counterclockwise",
           "heading": false
         },
         {
@@ -1790,8 +1790,8 @@
           "heading": false
         },
         {
-          "term": "groups",
-          "heading": true
+          "term": "precludes",
+          "heading": false
         }
       ],
       "extract": "Finite abelian groups are the simplest case that has been worked out - computer algebra is not required. [@prop] Here we include the results for completeness and so we can analyze the tables for Majorana particles. Consider the effect of spontaneous symmetry breaking of an Abelian $U(1)$ gauge group (or the nonabelian $SO(3)$, $SU(2)$, or $SU(3)$ gauge groups) down to the finite abelian subgroup",
@@ -1901,11 +1901,11 @@
           "heading": false
         },
         {
-          "term": "semidirect product",
+          "term": "odd order",
           "heading": false
         },
         {
-          "term": "odd order",
+          "term": "semidirect product",
           "heading": false
         },
         {

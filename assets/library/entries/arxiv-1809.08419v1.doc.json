@@ -216,12 +216,12 @@
           "heading": false
         },
         {
-          "term": "coxeter",
-          "heading": true
-        },
-        {
           "term": "label std",
           "heading": false
+        },
+        {
+          "term": "coxeter",
+          "heading": true
         },
         {
           "term": "mathbb langle",

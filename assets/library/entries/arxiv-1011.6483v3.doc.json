@@ -800,11 +800,11 @@
           "heading": false
         },
         {
-          "term": "mathop fac",
+          "term": "cong mathcal",
           "heading": false
         },
         {
-          "term": "cong mathcal",
+          "term": "mathop fac",
           "heading": false
         },
         {

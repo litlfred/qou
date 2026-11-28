@@ -519,11 +519,11 @@
           "heading": false
         },
         {
-          "term": "nonumber kappa",
+          "term": "sqrt frac",
           "heading": false
         },
         {
-          "term": "sqrt frac",
+          "term": "nonumber kappa",
           "heading": false
         },
         {
@@ -555,11 +555,11 @@
           "heading": false
         },
         {
-          "term": "sqrt theta",
+          "term": "theta frac",
           "heading": false
         },
         {
-          "term": "theta frac",
+          "term": "sqrt theta",
           "heading": false
         },
         {
@@ -729,11 +729,11 @@
           "heading": false
         },
         {
-          "term": "nonumber left",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "nonumber left",
           "heading": false
         },
         {
@@ -1001,15 +1001,15 @@
           "heading": false
         },
         {
-          "term": "chen",
-          "heading": false
-        },
-        {
           "term": "asymptotic expansion",
           "heading": false
         },
         {
           "term": "twist knots",
+          "heading": false
+        },
+        {
+          "term": "chen",
           "heading": false
         },
         {

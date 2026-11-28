@@ -595,12 +595,12 @@
           "heading": false
         },
         {
-          "term": "dilations",
-          "heading": false
-        },
-        {
           "term": "hyperbolic",
           "heading": true
+        },
+        {
+          "term": "dilations",
+          "heading": false
         },
         {
           "term": "orthonormal frame",

@@ -907,12 +907,12 @@
           "heading": true
         },
         {
-          "term": "diagonalization",
-          "heading": true
-        },
-        {
           "term": "unified invariant",
           "heading": false
+        },
+        {
+          "term": "diagonalization",
+          "heading": true
         },
         {
           "term": "homology sphere",

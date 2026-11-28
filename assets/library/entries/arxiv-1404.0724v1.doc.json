@@ -726,19 +726,19 @@
           "heading": false
         },
         {
-          "term": "tik",
-          "heading": false
-        },
-        {
           "term": "kohno-drinfeld lie",
           "heading": false
         },
         {
-          "term": "tjk",
+          "term": "tik",
           "heading": false
         },
         {
           "term": "arnold relation",
+          "heading": false
+        },
+        {
+          "term": "tjk",
           "heading": false
         }
       ],
@@ -877,12 +877,12 @@
           "heading": false
         },
         {
-          "term": "topological quasi-triangular",
-          "heading": false
-        },
-        {
           "term": "drinfeld-kohno theorem",
           "heading": true
+        },
+        {
+          "term": "topological quasi-triangular",
+          "heading": false
         },
         {
           "term": "kassel book",
@@ -897,7 +897,7 @@
           "heading": false
         },
         {
-          "term": "semisimple lie",
+          "term": "hdihi",
           "heading": false
         }
       ],

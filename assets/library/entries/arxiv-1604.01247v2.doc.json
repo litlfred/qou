@@ -405,11 +405,11 @@
           "heading": false
         },
         {
-          "term": "octonion algebra",
+          "term": "mathbb mbox",
           "heading": false
         },
         {
-          "term": "mathbb mbox",
+          "term": "octonion algebra",
           "heading": false
         }
       ],
@@ -671,11 +671,11 @@
           "heading": true
         },
         {
-          "term": "jordan identity",
+          "term": "oplus mathbb",
           "heading": false
         },
         {
-          "term": "oplus mathbb",
+          "term": "jordan identity",
           "heading": false
         }
       ],
@@ -1217,11 +1217,11 @@
           "heading": false
         },
         {
-          "term": "graded jordan",
+          "term": "circ gamma",
           "heading": false
         },
         {
-          "term": "circ gamma",
+          "term": "graded jordan",
           "heading": false
         },
         {
@@ -1472,19 +1472,15 @@
       "heading": false
     },
     {
-      "term": "graded jordan",
-      "heading": true
-    },
-    {
       "term": "real jordan",
       "heading": false
     },
     {
-      "term": "jordan product",
-      "heading": false
+      "term": "graded jordan",
+      "heading": true
     },
     {
-      "term": "algebra mbox",
+      "term": "jordan product",
       "heading": false
     },
     {
@@ -1493,6 +1489,10 @@
     },
     {
       "term": "mathbb mbox",
+      "heading": false
+    },
+    {
+      "term": "omega mbox",
       "heading": false
     },
     {

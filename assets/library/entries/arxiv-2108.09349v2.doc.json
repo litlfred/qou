@@ -351,11 +351,11 @@
           "heading": false
         },
         {
-          "term": "anglestructures",
+          "term": "definition ref",
           "heading": false
         },
         {
-          "term": "anglestructuresnonempty",
+          "term": "anglestructures",
           "heading": false
         }
       ],
@@ -947,7 +947,7 @@
           "heading": false
         },
         {
-          "term": "diagonals",
+          "term": "remaining edges",
           "heading": false
         }
       ],

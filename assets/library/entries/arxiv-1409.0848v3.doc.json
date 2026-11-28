@@ -570,11 +570,11 @@
           "heading": false
         },
         {
-          "term": "map ran",
+          "term": "subset ran",
           "heading": false
         },
         {
-          "term": "subset ran",
+          "term": "map ran",
           "heading": false
         },
         {
@@ -1066,7 +1066,7 @@
           "heading": false
         },
         {
-          "term": "marked points",
+          "term": "bbbk",
           "heading": false
         }
       ],
@@ -1222,11 +1222,11 @@
       "heading": false
     },
     {
-      "term": "category mfld",
+      "term": "ast underset",
       "heading": false
     },
     {
-      "term": "ast underset",
+      "term": "category mfld",
       "heading": false
     },
     {

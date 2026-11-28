@@ -723,12 +723,12 @@
           "heading": false
         },
         {
-          "term": "theorem",
-          "heading": true
-        },
-        {
           "term": "plancherel",
           "heading": false
+        },
+        {
+          "term": "theorem",
+          "heading": true
         }
       ],
       "extract": "case of Theorem 3.3 of [6]. That theorem concerns a family {M(n) zz′ } of probability measures on partitions of n, where z, z′ are certain parame- ters. When the parameters go to inﬁnity, M(n) zz′ tends to the Plancherel 12 A. BORODIN, A. OKOUNKOV, AND G. OLSHANSKI measure Mn. Theorem 3.3 in [6] gives a determinantal formula for the correlation functions of the measure Mξ zz′ = (1 −ξ)t ∞ X n=1 (t)n n! ξn M(n) zz′",
@@ -1113,15 +1113,15 @@
           "heading": false
         },
         {
+          "term": "aodd",
+          "heading": false
+        },
+        {
           "term": "schmidt class",
           "heading": false
         },
         {
           "term": "opera tors",
-          "heading": false
-        },
-        {
-          "term": "aodd",
           "heading": false
         },
         {
@@ -1245,11 +1245,11 @@
           "heading": false
         },
         {
-          "term": "young tableaux",
+          "term": "springer verlag",
           "heading": false
         },
         {
-          "term": "springer verlag",
+          "term": "young tableaux",
           "heading": false
         }
       ],

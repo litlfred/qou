@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "reversing involution",
+          "term": "lambda setminus",
           "heading": false
         },
         {
-          "term": "lambda setminus",
+          "term": "reversing involution",
           "heading": false
         },
         {
@@ -505,12 +505,12 @@
           "heading": false
         },
         {
-          "term": "distinct regular",
-          "heading": true
-        },
-        {
           "term": "series theta",
           "heading": false
+        },
+        {
+          "term": "distinct regular",
+          "heading": true
         },
         {
           "term": "even lambda",
@@ -671,7 +671,7 @@
       "heading": false
     },
     {
-      "term": "integer partitions",
+      "term": "r-s frac",
       "heading": false
     }
   ],

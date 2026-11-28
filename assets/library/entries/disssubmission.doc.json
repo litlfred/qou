@@ -2144,11 +2144,11 @@
           "heading": true
         },
         {
-          "term": "complex ppav",
+          "term": "perverse intersection",
           "heading": false
         },
         {
-          "term": "perverse intersection",
+          "term": "complex ppav",
           "heading": false
         },
         {
@@ -2616,6 +2616,10 @@
           "heading": false
         },
         {
+          "term": "perverse sheaves",
+          "heading": false
+        },
+        {
           "term": "perverse sheaf",
           "heading": false
         },
@@ -2628,15 +2632,11 @@
           "heading": false
         },
         {
-          "term": "cohomology sheaf",
+          "term": "cohomology sheaves",
           "heading": false
         },
         {
           "term": "jacobian variety",
-          "heading": false
-        },
-        {
-          "term": "simple perverse",
           "heading": false
         }
       ],
@@ -3020,7 +3020,7 @@
           "heading": false
         },
         {
-          "term": "len",
+          "term": "kostka",
           "heading": false
         }
       ],

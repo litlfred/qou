@@ -454,11 +454,11 @@
           "heading": false
         },
         {
-          "term": "longest increasing",
+          "term": "lis upbound",
           "heading": false
         },
         {
-          "term": "lis upbound",
+          "term": "longest increasing",
           "heading": false
         },
         {
@@ -1671,11 +1671,11 @@
       "heading": false
     },
     {
-      "term": "characters varsigma",
+      "term": "cdots varsigma",
       "heading": false
     },
     {
-      "term": "cdots varsigma",
+      "term": "characters varsigma",
       "heading": false
     },
     {

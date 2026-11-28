@@ -850,11 +850,11 @@
           "heading": false
         },
         {
-          "term": "momentum space",
+          "term": "qcd",
           "heading": false
         },
         {
-          "term": "qcd",
+          "term": "momentum space",
           "heading": false
         },
         {
@@ -1206,12 +1206,12 @@
           "heading": false
         },
         {
-          "term": "sum rule",
-          "heading": false
-        },
-        {
           "term": "structure functions",
           "heading": true
+        },
+        {
+          "term": "sum rule",
+          "heading": false
         }
       ],
       "extract": "Forthenumericalevaluationoftheinelasticcontributions,we need a representation for the difference between the structure functions of proton and neutron, and not only for the rela- tively well explored quantity F2, but also for the longitudinal component FL, which is known less well. At low values of Q2, we closely follow the analysis of [11] and distinguish 123 three different regions in the centre of mass energy W =",

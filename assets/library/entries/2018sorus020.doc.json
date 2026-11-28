@@ -1244,7 +1244,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnition",
+          "term": "cover",
           "heading": false
         }
       ],
@@ -2343,12 +2343,12 @@
           "heading": false
         },
         {
-          "term": "alexander",
-          "heading": true
-        },
-        {
           "term": "alexan der",
           "heading": false
+        },
+        {
+          "term": "alexander",
+          "heading": true
         },
         {
           "term": "singularities",
@@ -2655,10 +2655,6 @@
           "heading": false
         },
         {
-          "term": "semi-simple representation",
-          "heading": false
-        },
-        {
           "term": "tautological representation",
           "heading": false
         },
@@ -2671,11 +2667,15 @@
           "heading": false
         },
         {
+          "term": "non trivial",
+          "heading": false
+        },
+        {
           "term": "irreducible representation",
           "heading": false
         },
         {
-          "term": "non trivial",
+          "term": "geometric component",
           "heading": false
         }
       ],
@@ -2833,11 +2833,11 @@
           "heading": false
         },
         {
-          "term": "torsion function",
+          "term": "boundary curve",
           "heading": false
         },
         {
-          "term": "boundary curve",
+          "term": "torsion function",
           "heading": false
         },
         {

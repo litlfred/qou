@@ -560,11 +560,11 @@
           "heading": false
         },
         {
-          "term": "cite kos",
+          "term": "mathbb n-k",
           "heading": false
         },
         {
-          "term": "mathbb n-k",
+          "term": "cite kos",
           "heading": false
         },
         {
@@ -656,11 +656,15 @@
           "heading": false
         },
         {
+          "term": "theta otimes",
+          "heading": false
+        },
+        {
           "term": "matsuzaki moves",
           "heading": false
         },
         {
-          "term": "theta otimes",
+          "term": "reidemeister moves",
           "heading": false
         },
         {
@@ -670,10 +674,6 @@
         {
           "term": "jones-wenzl projector",
           "heading": false
-        },
-        {
-          "term": "isotopy",
-          "heading": true
         }
       ],
       "extract": "The fact that isotopy classes of trivalent braided networks are used in the scheme described above implicitly raises two important issues. The first relates to the possibility of associating conserved quantities to particles embedded in braided networks. Secondly, we ideally want to consider invariants that distinguish different particles in Bilson-Thompson's model, and different configurations of particle networks.",
@@ -720,7 +720,7 @@
           "heading": false
         },
         {
-          "term": "framed reidemeister",
+          "term": "overall factor",
           "heading": false
         }
       ],

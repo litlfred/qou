@@ -377,7 +377,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerence module",
+          "term": "diﬀerence modules",
           "heading": false
         },
         {
@@ -444,11 +444,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential form",
+          "term": "anφn",
           "heading": false
         },
         {
-          "term": "anφn",
+          "term": "diﬀerential form",
           "heading": false
         }
       ],
@@ -716,11 +716,11 @@
           "heading": false
         },
         {
-          "term": "bir",
+          "term": "sau",
           "heading": false
         },
         {
-          "term": "sau",
+          "term": "bir",
           "heading": false
         }
       ],
@@ -987,12 +987,12 @@
           "heading": false
         },
         {
-          "term": "ass",
-          "heading": false
-        },
-        {
           "term": "elliptic curve",
           "heading": true
+        },
+        {
+          "term": "ass",
+          "heading": false
         }
       ],
       "extract": "on the elliptic curve E = C∗/qZ As in section 2 we associate to any diﬀerence module M over K a vector bundle v(M) on the elliptic curve Eq. The aim is to provide v(M) with a suitable connection. The following theorem gives an explicit version of Corollary 5.4. Theorem 6.1 (Regular singular q-difference modules). — Let a, b denote the generators of π1(Eq), corresponding to the shifts u \u0004→u + 1, u \u0004→u + τ on the",

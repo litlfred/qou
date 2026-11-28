@@ -540,15 +540,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "f1l",
+          "heading": false
+        },
+        {
           "term": "tere",
           "heading": false
         },
         {
           "term": "awa",
-          "heading": false
-        },
-        {
-          "term": "ero",
           "heading": false
         }
       ],
@@ -618,11 +618,11 @@
           "heading": false
         },
         {
-          "term": "des fonctions",
+          "term": "difference equation",
           "heading": false
         },
         {
-          "term": "difference equation",
+          "term": "des fonctions",
           "heading": false
         },
         {

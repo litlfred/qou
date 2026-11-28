@@ -309,12 +309,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantization",
-          "heading": true
-        },
-        {
           "term": "cite kashaev",
           "heading": false
+        },
+        {
+          "term": "quantization",
+          "heading": true
         },
         {
           "term": "kinematical kernel",
@@ -463,11 +463,11 @@
       "heading": false
     },
     {
-      "term": "bloch group",
+      "term": "extended bloch",
       "heading": true
     },
     {
-      "term": "extended bloch",
+      "term": "bloch group",
       "heading": true
     },
     {

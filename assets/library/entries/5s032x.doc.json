@@ -704,12 +704,12 @@
           "heading": false
         },
         {
-          "term": "eiej",
-          "heading": false
-        },
-        {
           "term": "qubits",
           "heading": true
+        },
+        {
+          "term": "eiej",
+          "heading": false
         },
         {
           "term": "quaternions",

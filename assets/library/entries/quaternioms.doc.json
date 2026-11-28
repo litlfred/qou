@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "standard",
+          "term": "quantum",
           "heading": true
         },
         {
-          "term": "quantum",
+          "term": "standard",
           "heading": true
         }
       ],
@@ -1408,8 +1408,8 @@
           "heading": false
         },
         {
-          "term": "leading associator",
-          "heading": false
+          "term": "mitigation",
+          "heading": true
         }
       ],
       "extract": "We formalize the scope and guarantees of the four mitigation routes introduced in Methods and quantify their effects using process-ﬁdelity summaries. The organizing idea is to recover, as far as possible, the H-like behavior within controlled regions of O. (M1) Associative conﬁnement restores the wiring rule. By narrowing dynamics to a ﬁxed associative sector, we reinstate the benign parenthe- sization properties of",
@@ -1744,11 +1744,11 @@
           "heading": false
         },
         {
-          "term": "associativity",
+          "term": "tensor structure",
           "heading": false
         },
         {
-          "term": "tensor structure",
+          "term": "associativity",
           "heading": false
         },
         {
@@ -2135,19 +2135,19 @@
           "heading": false
         },
         {
-          "term": "non-associative",
-          "heading": false
-        },
-        {
           "term": "non-associating",
           "heading": false
         },
         {
-          "term": "locality",
+          "term": "quantum mechanics",
           "heading": false
         },
         {
-          "term": "quantum mechanics",
+          "term": "non-associative",
+          "heading": false
+        },
+        {
+          "term": "locality",
           "heading": false
         }
       ],
@@ -2355,11 +2355,11 @@
           "heading": false
         },
         {
-          "term": "das sarma",
+          "term": "topological superconductors",
           "heading": false
         },
         {
-          "term": "topological superconductors",
+          "term": "das sarma",
           "heading": false
         },
         {

@@ -783,11 +783,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne diagrams",
+          "term": "inner boundary",
           "heading": false
         },
         {
-          "term": "inner boundary",
+          "term": "aﬃne diagrams",
           "heading": false
         },
         {
@@ -1134,11 +1134,11 @@
           "heading": false
         },
         {
-          "term": "scalar product",
+          "term": "xxz spin",
           "heading": false
         },
         {
-          "term": "xxz spin",
+          "term": "scalar product",
           "heading": false
         },
         {
@@ -1150,11 +1150,11 @@
           "heading": false
         },
         {
-          "term": "commutation relations",
+          "term": "free-boson",
           "heading": false
         },
         {
-          "term": "free-boson",
+          "term": "commutation relations",
           "heading": false
         }
       ],
@@ -1202,7 +1202,7 @@
           "heading": false
         },
         {
-          "term": "following diagrams",
+          "term": "arrows",
           "heading": false
         }
       ],
@@ -1349,11 +1349,11 @@
           "heading": false
         },
         {
-          "term": "koo-saleur generators",
+          "term": "bethe equations",
           "heading": false
         },
         {
-          "term": "bethe equations",
+          "term": "koo-saleur generators",
           "heading": false
         },
         {
@@ -1481,12 +1481,12 @@
           "heading": false
         },
         {
-          "term": "non-degenerate",
-          "heading": true
-        },
-        {
           "term": "spin-chain",
           "heading": false
+        },
+        {
+          "term": "non-degenerate",
+          "heading": true
         }
       ],
       "extract": "In this section we give a ﬁrst example of the numerical results obtained in the XXZ spin-chain representation by the Bethe ansatz. We consider matrix elements of the Koo-Saleur generator L−1 in the basis of Bethe states, in the non-degenerate case where neither α nor ¯α leads to a degenerate conformal weight hr,s. We begin by some general considerations with regard to lattice momentum, which also carry over to the",
@@ -1753,7 +1753,7 @@
           "heading": false
         },
         {
-          "term": "saleur",
+          "term": "full norms",
           "heading": false
         }
       ],
@@ -1781,11 +1781,11 @@
           "heading": false
         },
         {
-          "term": "koo-saleur generators",
+          "term": "scaling states",
           "heading": false
         },
         {
-          "term": "scaling states",
+          "term": "koo-saleur generators",
           "heading": false
         },
         {
@@ -2372,11 +2372,11 @@
           "heading": false
         },
         {
-          "term": "polynomial extrapolations",
+          "term": "conj",
           "heading": false
         },
         {
-          "term": "conj",
+          "term": "polynomial extrapolations",
           "heading": false
         },
         {

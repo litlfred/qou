@@ -920,11 +920,11 @@
           "heading": false
         },
         {
-          "term": "begin exercise",
+          "term": "binom right",
           "heading": false
         },
         {
-          "term": "binom right",
+          "term": "begin exercise",
           "heading": false
         },
         {
@@ -1220,12 +1220,12 @@
           "heading": false
         },
         {
-          "term": "liggett",
-          "heading": true
-        },
-        {
           "term": "frac lambda",
           "heading": false
+        },
+        {
+          "term": "liggett",
+          "heading": true
         },
         {
           "term": "stab",

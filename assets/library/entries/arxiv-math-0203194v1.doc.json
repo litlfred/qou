@@ -1668,11 +1668,11 @@
           "heading": false
         },
         {
-          "term": "triangle groups",
+          "term": "medskip",
           "heading": false
         },
         {
-          "term": "medskip",
+          "term": "triangle groups",
           "heading": false
         },
         {
@@ -1896,11 +1896,11 @@
           "heading": false
         },
         {
-          "term": "universal covering",
+          "term": "mathrm alg",
           "heading": false
         },
         {
-          "term": "mathrm alg",
+          "term": "universal covering",
           "heading": false
         }
       ],
@@ -2480,11 +2480,11 @@
           "heading": false
         },
         {
-          "term": "ring matheur",
+          "term": "equation matheur",
           "heading": false
         },
         {
-          "term": "equation matheur",
+          "term": "ring matheur",
           "heading": false
         },
         {
@@ -3453,11 +3453,11 @@
           "heading": false
         },
         {
-          "term": "drinfeld space",
+          "term": "berkovich",
           "heading": false
         },
         {
-          "term": "berkovich",
+          "term": "drinfeld space",
           "heading": false
         },
         {
@@ -3501,8 +3501,8 @@
           "heading": false
         },
         {
-          "term": "etaleness",
-          "heading": false
+          "term": "period",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:6} \\begin{abst} Rapoport-Zink's period mapping as classifying map for the Hodge filtration in the Dieudonn\\'e module. Basic properties: equivariance, \\'etaleness. Its relation to the Gauss-Manin connection. Examples and formulas. \\end{abst}",
@@ -4053,11 +4053,11 @@
           "heading": false
         },
         {
-          "term": "mathrm top",
+          "term": "end para",
           "heading": false
         },
         {
-          "term": "end para",
+          "term": "mathrm top",
           "heading": false
         }
       ],
@@ -4485,11 +4485,11 @@
           "heading": false
         },
         {
-          "term": "hat converge",
+          "term": "begin para",
           "heading": false
         },
         {
-          "term": "begin para",
+          "term": "hat converge",
           "heading": false
         },
         {
@@ -4593,16 +4593,16 @@
           "heading": false
         },
         {
-          "term": "local monodromy",
-          "heading": true
+          "term": "end para",
+          "heading": false
         },
         {
           "term": "galois",
           "heading": true
         },
         {
-          "term": "end para",
-          "heading": false
+          "term": "local monodromy",
+          "heading": true
         }
       ],
       "extract": "\\label{sub::3.3} \\begin{para}\\label{para::3.3.1} The differential sub-$K$-algebra \\begin{equation*} \\mathcal{E}^{\\dag} = \\{\\text{bounded $K$-analytic functions on some } \\mathcal{C}(]1,r[)\\} \\end{equation*} of bounded functions in $\\mathcal{R}$ is actually a field. With the $p$-adic sup-norm, it is even a henselian field, with residue field $k((\\frac{1}{z}))$ (where $k$ stands for the residue field of $K$). Hence",
@@ -4865,11 +4865,11 @@
           "heading": false
         },
         {
-          "term": "ovl",
+          "term": "begin para",
           "heading": false
         },
         {
-          "term": "begin para",
+          "term": "ovl",
           "heading": false
         }
       ],
@@ -4945,12 +4945,12 @@
           "heading": false
         },
         {
-          "term": "orbifold fundamental",
-          "heading": true
-        },
-        {
           "term": "ovl mathcal",
           "heading": false
+        },
+        {
+          "term": "orbifold fundamental",
+          "heading": true
         },
         {
           "term": "mathrm temp",
@@ -5585,11 +5585,11 @@
           "heading": false
         },
         {
-          "term": "admissible covering",
+          "term": "rigid analytic",
           "heading": false
         },
         {
-          "term": "rigid analytic",
+          "term": "admissible covering",
           "heading": false
         }
       ],
@@ -5873,11 +5873,11 @@
           "heading": false
         },
         {
-          "term": "torsion-free uniform",
+          "term": "ﬁnite co-volume",
           "heading": false
         },
         {
-          "term": "ﬁnite co-volume",
+          "term": "torsion-free uniform",
           "heading": false
         }
       ],
@@ -6049,11 +6049,11 @@
           "heading": false
         },
         {
-          "term": "shimura varieties",
+          "term": "van der",
           "heading": false
         },
         {
-          "term": "van der",
+          "term": "shimura varieties",
           "heading": false
         }
       ],

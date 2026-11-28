@@ -106,11 +106,11 @@
           "heading": false
         },
         {
-          "term": "kontsevich",
+          "term": "polylog",
           "heading": false
         },
         {
-          "term": "polylog",
+          "term": "kontsevich",
           "heading": false
         }
       ],
@@ -146,15 +146,15 @@
           "heading": false
         },
         {
+          "term": "frac alpha",
+          "heading": false
+        },
+        {
           "term": "function operatorname",
           "heading": false
         },
         {
           "term": "conds",
-          "heading": false
-        },
-        {
-          "term": "frac alpha",
           "heading": false
         },
         {

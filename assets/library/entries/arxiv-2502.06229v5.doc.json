@@ -511,11 +511,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "affine lie",
+          "term": "braided tensor",
           "heading": false
         },
         {
-          "term": "braided tensor",
+          "term": "affine lie",
           "heading": false
         },
         {
@@ -731,7 +731,7 @@
           "heading": false
         },
         {
-          "term": "wenzl functor",
+          "term": "fusion categories",
           "heading": false
         }
       ],
@@ -771,12 +771,12 @@
           "heading": false
         },
         {
-          "term": "zhu algebra",
-          "heading": false
-        },
-        {
           "term": "huang-lepowsky",
           "heading": true
+        },
+        {
+          "term": "zhu algebra",
+          "heading": false
         },
         {
           "term": "fusion category",
@@ -863,11 +863,11 @@
           "heading": false
         },
         {
-          "term": "associativity morphisms",
+          "term": "coboundary matrix",
           "heading": false
         },
         {
-          "term": "coboundary matrix",
+          "term": "associativity morphisms",
           "heading": false
         },
         {
@@ -1007,11 +1007,11 @@
           "heading": false
         },
         {
-          "term": "centralizer algebras",
+          "term": "truncated tensor",
           "heading": false
         },
         {
-          "term": "truncated tensor",
+          "term": "centralizer algebras",
           "heading": false
         },
         {
@@ -1203,11 +1203,11 @@
           "heading": false
         },
         {
-          "term": "quasi-hopf algebras",
+          "term": "nuclear phys",
           "heading": false
         },
         {
-          "term": "nuclear phys",
+          "term": "quasi-hopf algebras",
           "heading": false
         },
         {
@@ -1265,11 +1265,11 @@
       "heading": true
     },
     {
-      "term": "drinfeld quasi-hopf",
+      "term": "vertex tensor",
       "heading": false
     },
     {
-      "term": "vertex tensor",
+      "term": "drinfeld quasi-hopf",
       "heading": false
     },
     {

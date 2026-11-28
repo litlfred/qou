@@ -351,11 +351,11 @@
           "heading": false
         },
         {
-          "term": "equation phi",
+          "term": "sum geq",
           "heading": false
         },
         {
-          "term": "sum geq",
+          "term": "equation phi",
           "heading": false
         }
       ],
@@ -437,11 +437,11 @@
       "heading": false
     },
     {
-      "term": "split pii",
+      "term": "pii end",
       "heading": false
     },
     {
-      "term": "pii end",
+      "term": "split pii",
       "heading": false
     },
     {

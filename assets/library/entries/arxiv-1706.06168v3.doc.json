@@ -1246,11 +1246,11 @@
           "heading": false
         },
         {
-          "term": "stability preserving",
+          "term": "rops sect",
           "heading": false
         },
         {
-          "term": "rops sect",
+          "term": "stability preserving",
           "heading": false
         },
         {
@@ -1716,7 +1716,7 @@
       "heading": false
     },
     {
-      "term": "symb lemma",
+      "term": "mathcal stable",
       "heading": false
     }
   ],

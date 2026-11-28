@@ -414,7 +414,7 @@
           "heading": false
         },
         {
-          "term": "symmetric groups",
+          "term": "estimates",
           "heading": false
         }
       ],
@@ -1080,23 +1080,23 @@
           "heading": false
         },
         {
-          "term": "balanced",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
+        },
+        {
+          "term": "balanced",
+          "heading": true
         },
         {
           "term": "feray",
           "heading": false
         },
         {
-          "term": "equiv-cumulants",
+          "term": "mathrm orbits",
           "heading": false
         },
         {
-          "term": "mathrm orbits",
+          "term": "equiv-cumulants",
           "heading": false
         },
         {
@@ -1244,11 +1244,11 @@
           "heading": false
         },
         {
-          "term": "young diagrams",
+          "term": "labri",
           "heading": false
         },
         {
-          "term": "labri",
+          "term": "young diagrams",
           "heading": false
         },
         {

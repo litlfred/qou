@@ -322,6 +322,10 @@
           "heading": false
         },
         {
+          "term": "simplices sigma",
+          "heading": false
+        },
+        {
           "term": "affine simplices",
           "heading": false
         },
@@ -330,20 +334,16 @@
           "heading": false
         },
         {
-          "term": "singular simplex",
+          "term": "colon thinspace",
           "heading": false
         },
         {
-          "term": "colon thinspace",
+          "term": "singular simplex",
           "heading": false
         },
         {
           "term": "thinspace delta",
           "heading": false
-        },
-        {
-          "term": "symmetrization",
-          "heading": true
         }
       ],
       "extract": "[]{#ss:symm label=\"ss:symm\"} It will be convenient in the arguments of Section [\\[s:main\\]](#s:main){reference-type=\"ref\" reference=\"s:main\"} to assume that all chains considered are *symmetric*. Here we say what this means and justify the assumption. Consider the abstract $n$--simplex $\\Delta^n$. The symmetric group $S_{n+1}$ acts in an obvious way on the vertices, and any permutation $p\\in S_{n+1}$ extends to",
@@ -370,11 +370,11 @@
           "heading": false
         },
         {
-          "term": "mathrm trans",
+          "term": "partial leq",
           "heading": false
         },
         {
-          "term": "partial leq",
+          "term": "mathrm trans",
           "heading": false
         },
         {
@@ -486,7 +486,7 @@
           "heading": false
         },
         {
-          "term": "suﬃces",
+          "term": "vertex",
           "heading": false
         }
       ],

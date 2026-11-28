@@ -566,11 +566,11 @@
           "heading": true
         },
         {
-          "term": "hsk",
+          "term": "adj",
           "heading": false
         },
         {
-          "term": "adj",
+          "term": "asm",
           "heading": false
         }
       ],

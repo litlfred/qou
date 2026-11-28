@@ -1477,12 +1477,12 @@
           "heading": false
         },
         {
-          "term": "spectrum",
-          "heading": true
-        },
-        {
           "term": "ˆhjc",
           "heading": false
+        },
+        {
+          "term": "spectrum",
+          "heading": true
         },
         {
           "term": "energy levels",
@@ -1637,8 +1637,8 @@
           "heading": false
         },
         {
-          "term": "bogoliubov",
-          "heading": true
+          "term": "ωqˆb",
+          "heading": false
         }
       ],
       "extract": "We now present an approach to arrive at Eq. (42) that can be simpler than performing a Schrieﬀer-Wolﬀ transformation and which is often used in the circuit QED literature. To proceed, it is convenient to write Eq. (32) as the sum of a linear and a nonlinear part, ˆH = ˆHL + ˆHNL, where ˆHL = ℏωrˆa†ˆa + ℏωqˆb†ˆb + ℏg(ˆb†ˆa + ˆbˆa†), (45) ˆHNL = −EC 2 ˆb†ˆb†ˆbˆb. (46) The linear part ˆHL can be diagonalized exactly",
@@ -2747,11 +2747,11 @@
           "heading": false
         },
         {
-          "term": "qubit-state dependent",
+          "term": "dispersive interaction",
           "heading": false
         },
         {
-          "term": "dispersive interaction",
+          "term": "qubit-state dependent",
           "heading": false
         },
         {
@@ -2847,11 +2847,11 @@
           "heading": false
         },
         {
-          "term": "pulled cavity",
+          "term": "qubit frequency",
           "heading": false
         },
         {
-          "term": "qubit frequency",
+          "term": "pulled cavity",
           "heading": false
         },
         {
@@ -4269,12 +4269,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ℏδqˆb",
-          "heading": false
-        },
-        {
           "term": "transmon",
           "heading": true
+        },
+        {
+          "term": "ℏδqˆb",
+          "heading": false
         },
         {
           "term": "ℏωq",

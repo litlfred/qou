@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "ﬁgure eight",
+          "term": "gröbner bases",
           "heading": false
         },
         {
-          "term": "gröbner bases",
+          "term": "ﬁgure eight",
           "heading": false
         },
         {
@@ -618,11 +618,11 @@
       "heading": false
     },
     {
-      "term": "zji zij",
+      "term": "boundary holonomy",
       "heading": false
     },
     {
-      "term": "boundary holonomy",
+      "term": "zji zij",
       "heading": false
     },
     {
@@ -638,16 +638,16 @@
       "heading": false
     },
     {
-      "term": "zij zik",
-      "heading": false
+      "term": "hyperbolic solutions",
+      "heading": true
     },
     {
       "term": "holonomy representation",
       "heading": false
     },
     {
-      "term": "hyperbolic solutions",
-      "heading": true
+      "term": "zij zik",
+      "heading": false
     }
   ],
   "pageLabels": [

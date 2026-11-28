@@ -758,11 +758,11 @@
           "heading": false
         },
         {
-          "term": "qcd partition",
+          "term": "chiral random",
           "heading": false
         },
         {
-          "term": "chiral random",
+          "term": "qcd partition",
           "heading": false
         },
         {
@@ -2147,11 +2147,11 @@
           "heading": false
         },
         {
-          "term": "gmass",
+          "term": "cal dagger",
           "heading": false
         },
         {
-          "term": "cal dagger",
+          "term": "gmass",
           "heading": false
         },
         {
@@ -2539,11 +2539,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "random surfaces",
+          "term": "random matrix",
           "heading": false
         },
         {
-          "term": "random matrix",
+          "term": "random surfaces",
           "heading": false
         },
         {
@@ -2615,7 +2615,7 @@
           "heading": false
         },
         {
-          "term": "chrmt",
+          "term": "chiral phase",
           "heading": false
         }
       ],

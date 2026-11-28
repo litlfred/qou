@@ -13,7 +13,7 @@
   ],
   "label": "tbl:molecular-crossing-table-table-data",
   "kind": "table",
-  "title": "Data table from rem:molecular-crossing-table",
+  "title": "Elementary nucleon--electron crossing coefficients $(c, d)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-molecular-crossing-table"
   ],

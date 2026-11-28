@@ -1088,11 +1088,11 @@
           "heading": true
         },
         {
-          "term": "fusion category",
+          "term": "category mathcal",
           "heading": false
         },
         {
-          "term": "category mathcal",
+          "term": "fusion category",
           "heading": false
         }
       ],
@@ -2503,12 +2503,12 @@
           "heading": true
         },
         {
-          "term": "simple objects",
-          "heading": true
-        },
-        {
           "term": "category mathcal",
           "heading": false
+        },
+        {
+          "term": "simple objects",
+          "heading": true
         },
         {
           "term": "dualfrob",
@@ -3061,11 +3061,11 @@
       "heading": false
     },
     {
-      "term": "semisimple hopf",
+      "term": "fpdim mathcal",
       "heading": false
     },
     {
-      "term": "fpdim mathcal",
+      "term": "semisimple hopf",
       "heading": false
     },
     {

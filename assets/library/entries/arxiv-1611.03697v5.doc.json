@@ -1101,11 +1101,11 @@
           "heading": true
         },
         {
-          "term": "doubled",
+          "term": "vee",
           "heading": false
         },
         {
-          "term": "vee",
+          "term": "doubled",
           "heading": false
         }
       ],
@@ -1188,19 +1188,19 @@
           "heading": false
         },
         {
-          "term": "active ray",
-          "heading": false
-        },
-        {
           "term": "riemann-hilbert",
           "heading": true
         },
         {
-          "term": "ray ell",
+          "term": "active ray",
           "heading": false
         },
         {
           "term": "gamma circ",
+          "heading": false
+        },
+        {
+          "term": "ray ell",
           "heading": false
         }
       ],
@@ -1775,11 +1775,11 @@
           "heading": false
         },
         {
-          "term": "ǫij",
+          "term": "piecewise holomorphic",
           "heading": false
         },
         {
-          "term": "piecewise holomorphic",
+          "term": "ǫij",
           "heading": false
         },
         {
@@ -1931,11 +1931,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ihr",
+          "term": "πit",
           "heading": false
         },
         {
-          "term": "πit",
+          "term": "ihr",
           "heading": false
         },
         {
@@ -1991,11 +1991,11 @@
           "heading": false
         },
         {
-          "term": "b2g",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "b2g",
           "heading": false
         },
         {
@@ -2407,11 +2407,11 @@
           "heading": true
         },
         {
-          "term": "poisson bracket",
+          "term": "delta subset",
           "heading": false
         },
         {
-          "term": "delta subset",
+          "term": "poisson bracket",
           "heading": false
         },
         {

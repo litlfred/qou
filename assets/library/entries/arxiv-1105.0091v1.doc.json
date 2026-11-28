@@ -178,7 +178,7 @@
           "heading": false
         },
         {
-          "term": "mathfrak bigsqcup",
+          "term": "lambda sigma",
           "heading": false
         }
       ],
@@ -450,12 +450,12 @@
           "heading": false
         },
         {
-          "term": "hecke algebras",
-          "heading": true
-        },
-        {
           "term": "mathbb mathfrak",
           "heading": false
+        },
+        {
+          "term": "hecke algebras",
+          "heading": true
         },
         {
           "term": "sigma omega",
@@ -512,15 +512,15 @@
       "heading": false
     },
     {
-      "term": "omega shuffles",
-      "heading": false
-    },
-    {
       "term": "chi omega",
       "heading": false
     },
     {
       "term": "omega mathbf",
+      "heading": false
+    },
+    {
+      "term": "omega shuffles",
       "heading": false
     },
     {

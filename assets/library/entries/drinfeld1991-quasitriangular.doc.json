@@ -436,6 +436,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "k-pro-unipotent completion",
+          "heading": false
+        },
+        {
           "term": "quasitensored category",
           "heading": false
         },
@@ -461,10 +465,6 @@
         },
         {
           "term": "commutativity",
-          "heading": false
-        },
-        {
-          "term": "belongs",
           "heading": false
         }
       ],
@@ -591,11 +591,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "group grt",
+          "term": "algebra gtt",
           "heading": false
         },
         {
-          "term": "algebra gtt",
+          "term": "group grt",
           "heading": false
         },
         {
@@ -923,10 +923,6 @@
       "heading": false
     },
     {
-      "term": "group grt",
-      "heading": false
-    },
-    {
       "term": "g-invariant element",
       "heading": false
     },
@@ -936,6 +932,10 @@
     },
     {
       "term": "bea quasitriangular",
+      "heading": false
+    },
+    {
+      "term": "group grt",
       "heading": false
     },
     {

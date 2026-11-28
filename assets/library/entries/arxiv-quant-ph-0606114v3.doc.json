@@ -771,11 +771,11 @@
           "heading": false
         },
         {
-          "term": "bottom strands",
+          "term": "sisj sjsi",
           "heading": false
         },
         {
-          "term": "sisj sjsi",
+          "term": "bottom strands",
           "heading": false
         },
         {
@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "sisi",
+          "term": "bottom row",
           "heading": false
         },
         {
-          "term": "elementary braids",
+          "term": "sisi",
           "heading": false
         }
       ],
@@ -827,12 +827,12 @@
           "heading": false
         },
         {
-          "term": "conjugate transpose",
-          "heading": false
-        },
-        {
           "term": "quantum",
           "heading": true
+        },
+        {
+          "term": "conjugate transpose",
+          "heading": false
         },
         {
           "term": "quantum information",
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "transforma tions",
+          "term": "initial state",
           "heading": false
         },
         {
-          "term": "initial state",
+          "term": "transforma tions",
           "heading": false
         },
         {
@@ -1639,11 +1639,11 @@
           "heading": false
         },
         {
-          "term": "recoupling formula",
+          "term": "recoupling matrix",
           "heading": false
         },
         {
-          "term": "recoupling matrix",
+          "term": "recoupling formula",
           "heading": false
         },
         {

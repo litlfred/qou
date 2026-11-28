@@ -1060,11 +1060,11 @@
           "heading": false
         },
         {
-          "term": "broken generators",
+          "term": "hadron spectrum",
           "heading": false
         },
         {
-          "term": "hadron spectrum",
+          "term": "broken generators",
           "heading": false
         },
         {
@@ -2379,11 +2379,11 @@
           "heading": false
         },
         {
-          "term": "ulich group",
+          "term": "ref fig",
           "heading": false
         },
         {
-          "term": "ref fig",
+          "term": "ulich group",
           "heading": false
         },
         {
@@ -2555,11 +2555,11 @@
           "heading": false
         },
         {
-          "term": "delta less",
+          "term": "delta contributions",
           "heading": false
         },
         {
-          "term": "delta contributions",
+          "term": "delta less",
           "heading": false
         },
         {
@@ -3288,12 +3288,12 @@
           "heading": false
         },
         {
-          "term": "m2π",
-          "heading": false
-        },
-        {
           "term": "contributions",
           "heading": true
+        },
+        {
+          "term": "m2π",
+          "heading": false
         },
         {
           "term": "π2f",

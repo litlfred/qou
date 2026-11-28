@@ -985,11 +985,11 @@
           "heading": true
         },
         {
-          "term": "even edges",
+          "term": "delta mathfrak",
           "heading": false
         },
         {
-          "term": "delta mathfrak",
+          "term": "even edges",
           "heading": false
         },
         {
@@ -1265,7 +1265,7 @@
           "heading": true
         },
         {
-          "term": "weight taut",
+          "term": "normal discs",
           "heading": false
         }
       ],
@@ -1359,12 +1359,12 @@
       "heading": true
     },
     {
-      "term": "boundary edges",
-      "heading": true
-    },
-    {
       "term": "operatorname lst",
       "heading": false
+    },
+    {
+      "term": "boundary edges",
+      "heading": true
     },
     {
       "term": "vertex triangulation",

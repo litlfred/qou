@@ -1,0 +1,158 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "le-murakami-1996-universal-vassiliev-kontsevich",
+  "blocks": [
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 8,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "COMPOSITIO MATHEMATICA\nTU QUOC THANG LE\nJUN MURAKAMI\nThe universal Vassiliev-Kontsevich invariant\nfor framed oriented links\nCompositio Mathematica, tome 102, no 1 (1996), p. 41-64\n<http://www.numdam.org/item?id=CM_1996__102_1_41_0>\n© Foundation Compositio Mathematica, 1996, tous droits réservés.\nL’accès aux archives de la revue « Compositio Mathematica » (http:\n//http://www.compositio.nl/) implique l’accord avec les conditions gé-\nnérales d’utilisation (http://www.numdam.org/conditions). Toute utilisa-\ntion commerciale ou impression systématique est constitutive d’une in-\nfraction pénale. Tout",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Then",
+      "pageStart": 8,
+      "pageEnd": 12,
+      "target": "../sections/sec-000-then.md",
+      "narrative": null,
+      "content": "Here the sum is over all multi-indices p, q, r, s of the same length k, k = 1, 2, 3,....\nThis formula follows from the result of [Le-Mu2].\nDenote by flij the chord diagram in P3 with one chord connecting the ith and\nthe jth strings. The element 03A6KZ = ~(1 203C0-103A912, 1 203C0-103A923) E P3 0 C is called\nthe KZ Drinfeld associator. It is a solution of the following equations (for a proof\nsee [Drin 1 ; Drin2]):\n48\nHere 03A6ijk is the element of P3 0 C obtained from (b by permuting the strings: the\nfirst to the ith, the second to the jth, the third to the kth and R’3* = exp(flij /2).\nEquation",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Kontsevich integral",
+      "pageStart": 12,
+      "pageEnd": 16,
+      "target": "../sections/sec-001-6-the-kontsevich-integral.md",
+      "narrative": null,
+      "content": "Let ,Ao = A/(03C9A), where w is the only chord diagram in A with one chord.\nWith respect to connected sum, A0 is a commutative algebra. There is a natural\nprojection p: A - A0.\nLet 1( be the image of an embedding of the oriented circle into R3 lying between\ntwo horizontal planes {t = tmin}, {t = tmax}. We will consider the 2-dimensional\nplane (x, y) as the complex plane with coordinate z = x + y 1 . The Kontsevich\nintegral of Il is defined as an element of .Ao by\n52\nwhere for fixed tmin  tj \n1  t2  ...  tm  tmax the object P is a choice of\nunordered pairs of distinct points zi, zi lying in 1(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "OTHER REALIZATIONS OF P n",
+      "pageStart": 16,
+      "pageEnd": 19,
+      "target": "../sections/sec-002-91-other-realizations-of-p-n.md",
+      "narrative": null,
+      "content": "A Chinese character ([Barl]) is a graph whose vertices are either trivalent and\noriented or univalent. Here an orientation of a trivalent vertex is just a cyclic\norder of the three edges incident to this vertex. The trivalent vertices are called\ninternal, the univalent vertices are called external. The edges of the graph will\nbe represented by dashed lines on the plane. By convention all the orientations in\nfigures are counterclockwise for Chinese characters.\nAn n-marked Chinese character 03B6 is a Chinese character with at least one exter-\nnal vertex in each connected component, where in addi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "PROOF OF PROPOSITION 3",
+      "pageStart": 19,
+      "pageEnd": 20,
+      "target": "../sections/sec-003-93-proof-of-proposition-3.md",
+      "narrative": null,
+      "content": "9.3. PROOF OF PROPOSITION 3\nDenote the homogeneous part of ae:’111.-grading (1,1,...,1) of îm by 0393m. The\nsymmetric group 6m acts on the right on rm by permuting the m strings.\nPROPOSITION 6. The chain complex (*m) is isomorphic to the chain complex\n0393m 06m Em.\nProof. An element 03B6 of îm of Em-grading ( 1,..., 1 ) is just a Chinese character\nwith m external vertices which are numbered from 1 to m. We map an element\n03B6~ (03B81, ...,03B8k) to the element ~ of yr with the same underlying Chinese character\nas that of 03B6, only 0398i(~) is the set of external vertices whose numbers are in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bar1]):",
+      "pageStart": 20,
+      "pageEnd": 23,
+      "target": "../sections/sec-004-bar1.md",
+      "narrative": null,
+      "content": "Where in (b) we view r as a linear mapping from C’v 0 eN to eN 0 CN, and\nr(ij) is the linear mapping from eN 0 eN 0 CN to eN 0 eN 0 eN which is as r\non the ith and jth components while leaves the rest unchanged. The equation (b)\nis the linearized classical Yang-Baxter equation ([Drin3]).\nSuppose r satisfies (a), (b). Multiplying r by a formal parameter h and applying\nthe above procedure we get for every diagram D ~ A an element Wr(D) in C[h].\nIf li is a framed link then Wr(f(K)) e C[[h]] is an isotopy invariant.\nNow suppose g is a classical simple Lie algebra, p: g ~ End(V) is a representa-\nti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pn C[6n",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "target": "../sections/sec-005-pn-c6n.md",
+      "narrative": null,
+      "content": "1 is the algebra generated by pairs (D, s), D E Bn, s E C[Cn], with\nthe multiplication (D1,s1)(D2,s2) = ( D \ni x s1(D2),s1s2) and bi-linear relation\n(group 6n acts on Pn by permuting the strings). The representation is given by\nfor 2  i  n - 1 (see also [Al-co, Drin2, Koh, Piu1]). We will compute f(~03B2~)\nvia 03C1(03B2).\nDenote by On the space of chord diagrams on n numbered loops. Let O =\n~~n=0 On ~ C. There is a natural linear mapping from Pn  C[On] ~ O, (D, s) ~\n~(D, s )) by closing as in Figure 9b. For n = 1 this is the isomorphism between A\n63\nand P1 described in Section 1. Let v e P1 be",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/le-murakami-1996-universal-vassiliev-kontsevich/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgement",
+      "pageStart": 24,
+      "pageEnd": 25,
+      "target": "../sections/sec-006-acknowledgement.md",
+      "narrative": null,
+      "content": "We are sincerely grateful to M. Kontsevich for many useful discussions. We would\nlike to thank H. Boden for carefully reading the manuscript and correcting many\nmistakes. The authors thank the Max-Planck Institut für mathematik for its hospi-\ntality and support.\nReferences\n[Al-Co] \nAltschuler, D. and Coste, A.: Quasi-quantum groups, knots, three-manifolds, and topo-\nlogical field theory Commun. Math. Phys. 150 (1992) pp. 83-107.\n[Ar] \nArnold, V.: Talk at ECM, Paris 1990.\n[Baez] \nBaez, J. C.: Link invariants of finite type and perturbation theory, Wellesley college\npreprint, 1992.\n[Bar1] \nBar-N",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

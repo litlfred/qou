@@ -13,7 +13,7 @@
   ],
   "label": "tbl:vertex-algebra-relations-table1-data",
   "kind": "table",
-  "title": "Data table 1 from prop:vertex-algebra-relations",
+  "title": "Hodge-cohomology decomposition of $H^*(\\Sigma_4)$ and associated torus-knot and figure-eight generators",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations"
   ],

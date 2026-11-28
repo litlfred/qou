@@ -2716,12 +2716,12 @@
           "heading": false
         },
         {
-          "term": "modules",
-          "heading": true
-        },
-        {
           "term": "van der",
           "heading": false
+        },
+        {
+          "term": "modules",
+          "heading": true
         },
         {
           "term": "difference module",
@@ -2784,7 +2784,7 @@
           "heading": false
         },
         {
-          "term": "filtration",
+          "term": "leq",
           "heading": false
         }
       ],
@@ -3982,11 +3982,11 @@
           "heading": false
         },
         {
-          "term": "thetamin",
+          "term": "left right",
           "heading": false
         },
         {
-          "term": "left right",
+          "term": "thetamin",
           "heading": false
         },
         {
@@ -4182,7 +4182,7 @@
           "heading": false
         },
         {
-          "term": "relativedivisorsandmultisummable",
+          "term": "theta lambda",
           "heading": false
         }
       ],
@@ -4708,11 +4708,11 @@
           "heading": false
         },
         {
-          "term": "tshakaloff",
+          "term": "stokes phenomenon",
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
+          "term": "tshakaloff",
           "heading": false
         },
         {
@@ -5993,12 +5993,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "c-modules",
-          "heading": false
-        },
-        {
           "term": "solutions",
           "heading": true
+        },
+        {
+          "term": "c-modules",
+          "heading": false
         },
         {
           "term": "exact sequence",
@@ -6077,11 +6077,11 @@
           "heading": false
         },
         {
-          "term": "commutative algebra",
+          "term": "exact sequences",
           "heading": false
         },
         {
-          "term": "exact sequences",
+          "term": "commutative algebra",
           "heading": false
         },
         {
@@ -6089,7 +6089,7 @@
           "heading": false
         },
         {
-          "term": "associated graded",
+          "term": "k-modules",
           "heading": false
         }
       ],
@@ -6133,8 +6133,8 @@
           "heading": false
         },
         {
-          "term": "commutative",
-          "heading": false
+          "term": "moduli",
+          "heading": true
         }
       ],
       "extract": "To simplify, herebelow, instead of saying “the functor F is represented by an aﬃne space over C (with dimension d)”, we shall say “the functor F is an aﬃne space over C (with dimension d)”. This is just the usual identiﬁcation of a scheme with the space it represents. Theorem A.6.1. — Assume that, for 1 ≤i < j ≤k, one has Hom(Pj, Pi) = 0 and that the C-module Ext(Pj, Pi) is free of ﬁnite rank δi,j. Then the functor",

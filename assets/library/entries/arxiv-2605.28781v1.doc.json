@@ -403,12 +403,12 @@
           "heading": false
         },
         {
-          "term": "sum-product",
-          "heading": true
-        },
-        {
           "term": "leq mathopen",
           "heading": false
+        },
+        {
+          "term": "sum-product",
+          "heading": true
         },
         {
           "term": "sum-product problem",

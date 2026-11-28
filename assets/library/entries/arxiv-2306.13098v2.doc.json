@@ -234,11 +234,11 @@
           "heading": false
         },
         {
-          "term": "mathbb subalgebras",
+          "term": "mathbb otimes",
           "heading": false
         },
         {
-          "term": "mathbb otimes",
+          "term": "mathbb subalgebras",
           "heading": false
         },
         {
@@ -306,7 +306,7 @@
           "heading": false
         },
         {
-          "term": "mathbb subalgebra",
+          "term": "cong mathbb",
           "heading": false
         }
       ],
@@ -585,11 +585,11 @@
           "heading": false
         },
         {
-          "term": "newladder dagger",
+          "term": "dagger omega",
           "heading": false
         },
         {
-          "term": "dagger omega",
+          "term": "newladder dagger",
           "heading": false
         },
         {
@@ -813,11 +813,11 @@
           "heading": false
         },
         {
-          "term": "spacetime symmetries",
+          "term": "cong mathbb",
           "heading": false
         },
         {
-          "term": "cong mathbb",
+          "term": "spacetime symmetries",
           "heading": false
         },
         {
@@ -833,11 +833,11 @@
           "heading": false
         },
         {
-          "term": "nilpotents omega",
+          "term": "dimensional spacetime",
           "heading": false
         },
         {
-          "term": "dimensional spacetime",
+          "term": "nilpotents omega",
           "heading": false
         }
       ],

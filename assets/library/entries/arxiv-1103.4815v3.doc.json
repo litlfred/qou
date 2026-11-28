@@ -269,6 +269,10 @@
           "heading": false
         },
         {
+          "term": "ˇcech",
+          "heading": false
+        },
+        {
           "term": "regensburg",
           "heading": false
         },
@@ -278,10 +282,6 @@
         },
         {
           "term": "classifying maps",
-          "heading": false
-        },
-        {
-          "term": "mathematik",
           "heading": false
         }
       ],
@@ -624,11 +624,11 @@
           "heading": false
         },
         {
-          "term": "smooth gamma",
+          "term": "charted gamma",
           "heading": false
         },
         {
-          "term": "charted gamma",
+          "term": "smooth gamma",
           "heading": false
         },
         {
@@ -796,11 +796,11 @@
           "heading": false
         },
         {
-          "term": "bundle gerbe",
+          "term": "mathcal mathscr",
           "heading": false
         },
         {
-          "term": "mathcal mathscr",
+          "term": "bundle gerbe",
           "heading": false
         },
         {
@@ -1236,7 +1236,7 @@
           "heading": false
         },
         {
-          "term": "classifying spaces",
+          "term": "schreiber",
           "heading": false
         }
       ],
@@ -1281,11 +1281,11 @@
       "heading": false
     },
     {
-      "term": "smooth gamma",
+      "term": "gamma bundle",
       "heading": false
     },
     {
-      "term": "gamma bundle",
+      "term": "smooth gamma",
       "heading": false
     },
     {

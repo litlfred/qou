@@ -287,12 +287,12 @@
           "heading": true
         },
         {
-          "term": "knot complement",
-          "heading": true
-        },
-        {
           "term": "volume omega",
           "heading": false
+        },
+        {
+          "term": "knot complement",
+          "heading": true
         },
         {
           "term": "bar omega",
@@ -435,11 +435,11 @@
           "heading": false
         },
         {
-          "term": "crossing circle",
+          "term": "geodesic boundary",
           "heading": false
         },
         {
-          "term": "geodesic boundary",
+          "term": "crossing circle",
           "heading": false
         }
       ],
@@ -527,11 +527,11 @@
           "heading": false
         },
         {
-          "term": "polyhedral decomp",
+          "term": "packing invariant",
           "heading": false
         },
         {
-          "term": "packing invariant",
+          "term": "polyhedral decomp",
           "heading": false
         },
         {
@@ -673,12 +673,12 @@
       "heading": false
     },
     {
-      "term": "orientable hyperbolic",
-      "heading": false
-    },
-    {
       "term": "cusp torus",
       "heading": true
+    },
+    {
+      "term": "orientable hyperbolic",
+      "heading": false
     },
     {
       "term": "cusp shape",

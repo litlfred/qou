@@ -232,11 +232,11 @@
           "heading": false
         },
         {
-          "term": "reviewing",
+          "term": "blueprint",
           "heading": false
         },
         {
-          "term": "blueprint",
+          "term": "reviewing",
           "heading": false
         }
       ],
@@ -327,11 +327,11 @@
           "heading": true
         },
         {
-          "term": "fejes oth",
+          "term": "cite hales",
           "heading": false
         },
         {
-          "term": "cite hales",
+          "term": "fejes oth",
           "heading": false
         },
         {
@@ -814,16 +814,16 @@
       "heading": false
     },
     {
-      "term": "computer code",
-      "heading": false
-    },
-    {
       "term": "cite mclaughlin",
       "heading": false
     },
     {
-      "term": "formal proof",
-      "heading": true
+      "term": "computer code",
+      "heading": false
+    },
+    {
+      "term": "cite gonthier",
+      "heading": false
     }
   ],
   "pageLabels": [

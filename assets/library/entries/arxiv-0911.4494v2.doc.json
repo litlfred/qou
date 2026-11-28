@@ -245,11 +245,11 @@
           "heading": false
         },
         {
-          "term": "algebras hec",
+          "term": "inner sep",
           "heading": false
         },
         {
-          "term": "inner sep",
+          "term": "algebras hec",
           "heading": false
         },
         {
@@ -401,7 +401,7 @@
           "heading": false
         },
         {
-          "term": "unipotent character",
+          "term": "sum chi",
           "heading": false
         }
       ],
@@ -485,11 +485,11 @@
           "heading": false
         },
         {
-          "term": "eom etrie",
+          "term": "soergel bimodules",
           "heading": false
         },
         {
-          "term": "soergel bimodules",
+          "term": "eom etrie",
           "heading": false
         },
         {
@@ -497,7 +497,7 @@
           "heading": false
         },
         {
-          "term": "alg ebrique",
+          "term": "pure math",
           "heading": false
         }
       ],
@@ -523,10 +523,6 @@
       "heading": false
     },
     {
-      "term": "hec gamma",
-      "heading": false
-    },
-    {
       "term": "v-q nicefrac",
       "heading": false
     },
@@ -535,16 +531,20 @@
       "heading": false
     },
     {
-      "term": "frac nicefrac",
+      "term": "hec gamma",
       "heading": false
     },
     {
-      "term": "algebra hec",
+      "term": "frac nicefrac",
       "heading": false
     },
     {
       "term": "character sheaves",
       "heading": true
+    },
+    {
+      "term": "algebra hec",
+      "heading": false
     },
     {
       "term": "perverse sheaves",
@@ -559,7 +559,7 @@
       "heading": false
     },
     {
-      "term": "hecke algebra",
+      "term": "delta equivariant",
       "heading": false
     }
   ],

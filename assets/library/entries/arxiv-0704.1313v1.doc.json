@@ -164,11 +164,11 @@
           "heading": false
         },
         {
-          "term": "vassiliev invariants",
+          "term": "intersection graph",
           "heading": false
         },
         {
-          "term": "intersection graph",
+          "term": "vassiliev invariants",
           "heading": false
         },
         {
@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "chord",
+          "term": "matroid",
           "heading": false
         },
         {
-          "term": "matroid",
+          "term": "chord",
           "heading": false
         }
       ],
@@ -427,11 +427,11 @@
           "heading": false
         },
         {
-          "term": "chord",
+          "term": "cocommutative",
           "heading": false
         },
         {
-          "term": "cocommutative",
+          "term": "adjacency",
           "heading": false
         }
       ],
@@ -451,12 +451,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "chord diagram",
-          "heading": false
-        },
-        {
           "term": "weight system",
           "heading": true
+        },
+        {
+          "term": "chord diagram",
+          "heading": false
         },
         {
           "term": "whitney twist",
@@ -511,11 +511,11 @@
           "heading": false
         },
         {
-          "term": "chord diagrams",
+          "term": "graph invariant",
           "heading": false
         },
         {
-          "term": "graph invariant",
+          "term": "chord diagrams",
           "heading": false
         },
         {

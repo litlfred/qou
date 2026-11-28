@@ -390,12 +390,12 @@
           "heading": false
         },
         {
-          "term": "tensor",
-          "heading": true
-        },
-        {
           "term": "monoidal category",
           "heading": false
+        },
+        {
+          "term": "tensor",
+          "heading": true
         },
         {
           "term": "tensor ideal",
@@ -526,7 +526,7 @@
           "heading": false
         },
         {
-          "term": "symmetric tensor",
+          "term": "symmetric monoidal",
           "heading": false
         },
         {
@@ -574,11 +574,11 @@
           "heading": false
         },
         {
-          "term": "reductive proalgebraic",
+          "term": "bold circ",
           "heading": false
         },
         {
-          "term": "bold circ",
+          "term": "reductive proalgebraic",
           "heading": false
         },
         {
@@ -1129,12 +1129,12 @@
           "heading": false
         },
         {
-          "term": "finite type",
-          "heading": true
-        },
-        {
           "term": "mathcal overline",
           "heading": false
+        },
+        {
+          "term": "finite type",
+          "heading": true
         },
         {
           "term": "overline mathop",
@@ -1276,11 +1276,11 @@
           "heading": false
         },
         {
-          "term": "grothendieck ring",
+          "term": "categoriﬁcations",
           "heading": false
         },
         {
-          "term": "categoriﬁcations",
+          "term": "grothendieck ring",
           "heading": false
         },
         {
@@ -1358,11 +1358,11 @@
       "heading": false
     },
     {
-      "term": "rep nolimits",
+      "term": "nolimits overline",
       "heading": false
     },
     {
-      "term": "nolimits overline",
+      "term": "rep nolimits",
       "heading": false
     },
     {
@@ -1398,7 +1398,7 @@
       "heading": false
     },
     {
-      "term": "category rep",
+      "term": "category overline",
       "heading": false
     }
   ],

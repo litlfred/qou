@@ -1242,12 +1242,12 @@
           "heading": false
         },
         {
-          "term": "chern character",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
+        },
+        {
+          "term": "chern character",
+          "heading": true
         },
         {
           "term": "mathsf bullet",

@@ -601,11 +601,11 @@
           "heading": false
         },
         {
-          "term": "pdf",
+          "term": "rightarrow otimes",
           "heading": false
         },
         {
-          "term": "rightarrow otimes",
+          "term": "pdf",
           "heading": false
         },
         {
@@ -953,11 +953,11 @@
           "heading": false
         },
         {
-          "term": "fair basis",
+          "term": "ijk",
           "heading": false
         },
         {
-          "term": "ijk",
+          "term": "fair basis",
           "heading": false
         },
         {
@@ -1077,11 +1077,11 @@
           "heading": false
         },
         {
-          "term": "ring homomorphism",
+          "term": "rightarrow mathbb",
           "heading": false
         },
         {
-          "term": "rightarrow mathbb",
+          "term": "ring homomorphism",
           "heading": false
         },
         {
@@ -1315,12 +1315,12 @@
       "heading": false
     },
     {
-      "term": "fusion categories",
-      "heading": true
+      "term": "pdf end",
+      "heading": false
     },
     {
-      "term": "pivotal structure",
-      "heading": false
+      "term": "fusion categories",
+      "heading": true
     }
   ],
   "pageLabels": [

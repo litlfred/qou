@@ -173,7 +173,7 @@
           "heading": false
         },
         {
-          "term": "commutative ring",
+          "term": "ref thm",
           "heading": false
         }
       ],
@@ -457,11 +457,11 @@
           "heading": false
         },
         {
-          "term": "exact sequence",
+          "term": "ref eqn",
           "heading": false
         },
         {
-          "term": "ref eqn",
+          "term": "exact sequence",
           "heading": false
         }
       ],

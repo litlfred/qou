@@ -629,7 +629,7 @@
           "heading": false
         },
         {
-          "term": "dilatations",
+          "term": "ref lem",
           "heading": false
         }
       ],
@@ -673,11 +673,11 @@
           "heading": false
         },
         {
-          "term": "frac phi",
+          "term": "alpha frac",
           "heading": false
         },
         {
-          "term": "galois group",
+          "term": "frac phi",
           "heading": false
         }
       ],

@@ -288,12 +288,12 @@
           "heading": false
         },
         {
-          "term": "axioms",
-          "heading": true
-        },
-        {
           "term": "smallskip item",
           "heading": false
+        },
+        {
+          "term": "axioms",
+          "heading": true
         },
         {
           "term": "weak bialgebra",
@@ -388,11 +388,11 @@
           "heading": false
         },
         {
-          "term": "ccc",
+          "term": "eqr label",
           "heading": false
         },
         {
-          "term": "eqr label",
+          "term": "ccc",
           "heading": false
         }
       ],

@@ -217,7 +217,7 @@
           "heading": false
         },
         {
-          "term": "admissible path",
+          "term": "mutated admissible",
           "heading": false
         }
       ],
@@ -293,12 +293,12 @@
           "heading": false
         },
         {
-          "term": "reeb chords",
-          "heading": false
-        },
-        {
           "term": "moduli space",
           "heading": true
+        },
+        {
+          "term": "reeb chords",
+          "heading": false
         },
         {
           "term": "broken discs",
@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "reeb chord",
+          "term": "punctured discs",
           "heading": false
         },
         {
-          "term": "punctured discs",
+          "term": "reeb chord",
           "heading": false
         },
         {
@@ -385,12 +385,12 @@
           "heading": true
         },
         {
-          "term": "reeb chord",
-          "heading": false
-        },
-        {
           "term": "broken maps",
           "heading": true
+        },
+        {
+          "term": "reeb chord",
+          "heading": false
         },
         {
           "term": "reeb asymptote",
@@ -405,11 +405,11 @@
           "heading": false
         },
         {
-          "term": "divisor cpn",
+          "term": "reeb orbits",
           "heading": false
         },
         {
-          "term": "reeb orbits",
+          "term": "divisor cpn",
           "heading": false
         }
       ],
@@ -531,11 +531,11 @@
       "heading": false
     },
     {
-      "term": "reeb chord",
+      "term": "broken discs",
       "heading": false
     },
     {
-      "term": "broken discs",
+      "term": "reeb chord",
       "heading": false
     },
     {

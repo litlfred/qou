@@ -13,7 +13,7 @@
   ],
   "label": "tbl:analytic-obstructions-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:analytic-obstructions",
+  "title": "Summary of analytic obstructions under the surreal lift",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-analytic-obstructions"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:markov-trace-axiomatic-closed-form-table2-data",
   "kind": "table",
-  "title": "Data table 2 from prop:markov-trace-axiomatic-closed-form",
+  "title": "Axiomatic Markov-trace evaluations on reduced Coxeter words in $H_3(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form"
   ],

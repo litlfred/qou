@@ -188,11 +188,11 @@
           "heading": false
         },
         {
-          "term": "rightarrow aut",
+          "term": "cite bokut",
           "heading": false
         },
         {
-          "term": "cite bokut",
+          "term": "rightarrow aut",
           "heading": false
         },
         {
@@ -263,7 +263,7 @@
           "heading": false
         },
         {
-          "term": "logical equivalence",
+          "term": "mathcal rigid",
           "heading": false
         }
       ],
@@ -568,19 +568,19 @@
       "heading": false
     },
     {
-      "term": "polynomial automorphisms",
-      "heading": true
-    },
-    {
       "term": "algebraic varieties",
       "heading": true
     },
     {
-      "term": "free algebras",
-      "heading": false
+      "term": "polynomial automorphisms",
+      "heading": true
     },
     {
       "term": "algebraic logic",
+      "heading": false
+    },
+    {
+      "term": "aut leq",
       "heading": false
     }
   ],

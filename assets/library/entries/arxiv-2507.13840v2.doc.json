@@ -258,15 +258,15 @@
           "heading": false
         },
         {
-          "term": "mixed states",
-          "heading": false
-        },
-        {
           "term": "enyi entropy",
           "heading": false
         },
         {
           "term": "entangled states",
+          "heading": false
+        },
+        {
+          "term": "mixed states",
           "heading": false
         },
         {
@@ -518,16 +518,16 @@
           "heading": false
         },
         {
+          "term": "entropy",
+          "heading": true
+        },
+        {
           "term": "schmidt coefficients",
           "heading": false
         },
         {
           "term": "schmidt decomposition",
           "heading": false
-        },
-        {
-          "term": "entropy",
-          "heading": true
         }
       ],
       "extract": "ment entropy Next, we discuss the connection between the rα- negativity and the operator space entanglement entropy (OSEE) [86]. For a mixed state ρ, the operator Schmidt decomposition with respect to the bipartition A and B is given by [120] ρ q tr(ρ2 A) = X i q λO i OA,i ⊗OB,i , (44) where λO i are the operator Schmidt coefficients and {OA,i} and {OB,i} are a set of orthonormal operators in the subsystem A and B,",
@@ -1565,12 +1565,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "nab sites",
-          "heading": false
-        },
-        {
           "term": "haar random",
           "heading": true
+        },
+        {
+          "term": "nab sites",
+          "heading": false
         },
         {
           "term": "ppt phase",

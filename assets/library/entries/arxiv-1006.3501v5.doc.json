@@ -359,11 +359,11 @@
           "heading": true
         },
         {
-          "term": "signed objects",
+          "term": "cone bijections",
           "heading": false
         },
         {
-          "term": "cone bijections",
+          "term": "signed objects",
           "heading": false
         },
         {
@@ -463,11 +463,11 @@
           "heading": false
         },
         {
-          "term": "rank homc",
+          "term": "monoidal k-category",
           "heading": false
         },
         {
-          "term": "monoidal k-category",
+          "term": "rank homc",
           "heading": false
         },
         {
@@ -615,7 +615,7 @@
           "heading": false
         },
         {
-          "term": "trivalent edge",
+          "term": "regions created",
           "heading": false
         }
       ],
@@ -991,11 +991,11 @@
           "heading": false
         },
         {
-          "term": "dim",
+          "term": "dimensional tqfts",
           "heading": false
         },
         {
-          "term": "dimensional tqfts",
+          "term": "dim",
           "heading": false
         },
         {

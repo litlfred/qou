@@ -700,12 +700,12 @@
           "heading": false
         },
         {
-          "term": "h1-norm",
-          "heading": false
-        },
-        {
           "term": "majorants",
           "heading": true
+        },
+        {
+          "term": "h1-norm",
+          "heading": false
         }
       ],
       "extract": "In order to prove the main result, Theorem 1.2, we deduce a recursive estimate for ∥∂lγ ∥H1 by putting together the results of the previous sections. We then apply Cauchy’s method of majorants to the recursive formula to achieve the analyticity of γ . Let m := 1 > 1 2 and γ : R/Z →Rn, γ = (γ1, . . . , γn), be a simple, closed, and by arc-length parametrized curve with γ ∈C∞(R/Z, Rn) and γ a critical point of the",

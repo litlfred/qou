@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "graded additive",
+          "term": "split grothendieck",
           "heading": false
         },
         {
-          "term": "split grothendieck",
+          "term": "graded additive",
           "heading": false
         }
       ],
@@ -997,10 +997,6 @@
           "heading": false
         },
         {
-          "term": "cite dror",
-          "heading": false
-        },
-        {
           "term": "kom",
           "heading": false
         },
@@ -1010,6 +1006,10 @@
         },
         {
           "term": "bullet",
+          "heading": false
+        },
+        {
+          "term": "cite dror",
           "heading": false
         },
         {
@@ -1093,12 +1093,12 @@
           "heading": true
         },
         {
-          "term": "graded linear",
-          "heading": true
-        },
-        {
           "term": "translation modc",
           "heading": false
+        },
+        {
+          "term": "graded linear",
+          "heading": true
         },
         {
           "term": "subset modc",
@@ -1612,11 +1612,11 @@
           "heading": false
         },
         {
-          "term": "duke math",
+          "term": "khovanov homology",
           "heading": false
         },
         {
-          "term": "khovanov homology",
+          "term": "duke math",
           "heading": false
         },
         {

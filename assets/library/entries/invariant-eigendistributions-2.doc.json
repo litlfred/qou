@@ -376,11 +376,11 @@
           "heading": false
         },
         {
-          "term": "proper homotopy",
+          "term": "h2m",
           "heading": false
         },
         {
-          "term": "h2m",
+          "term": "proper homotopy",
           "heading": false
         },
         {
@@ -400,7 +400,7 @@
           "heading": false
         },
         {
-          "term": "construction",
+          "term": "weyl",
           "heading": true
         }
       ],
@@ -564,12 +564,12 @@
           "heading": false
         },
         {
-          "term": "h2n",
-          "heading": false
-        },
-        {
           "term": "coherent",
           "heading": true
+        },
+        {
+          "term": "h2n",
+          "heading": false
         }
       ],
       "extract": "To bring in the Integral Formula we need to pass from the conormal variety Z of the K-action to the conormal variety S of the Go-action by means of the involution ι : (x, y) →(x, ¯y) of g = go × go which interchanges go = {(x, ¯x)} and k = {(x, x)}. Use this automorphism ι to transfer the represention of W on H∗(Z) constructed above from Z to S. It is still induced by the transformations aλ(w) = pwλ(w)−1 ◦pλ with pλ",
@@ -615,11 +615,11 @@
           "heading": false
         },
         {
-          "term": "global character",
+          "term": "conormal variety",
           "heading": false
         },
         {
-          "term": "conormal variety",
+          "term": "global character",
           "heading": false
         },
         {
@@ -847,11 +847,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnitesimal character",
+          "term": "fourier transform",
           "heading": false
         },
         {
-          "term": "fourier transform",
+          "term": "inﬁnitesimal character",
           "heading": false
         },
         {

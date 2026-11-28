@@ -1188,12 +1188,12 @@
           "heading": false
         },
         {
-          "term": "group action",
-          "heading": true
-        },
-        {
           "term": "utzenberger involutions",
           "heading": false
+        },
+        {
+          "term": "group action",
+          "heading": true
         },
         {
           "term": "braid group",
@@ -1244,11 +1244,11 @@
           "heading": false
         },
         {
-          "term": "bijection varphi",
+          "term": "rho vee",
           "heading": false
         },
         {
-          "term": "rho vee",
+          "term": "bijection varphi",
           "heading": false
         },
         {

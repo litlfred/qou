@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "shapes",
+          "term": "hyperbolic",
           "heading": false
         },
         {
-          "term": "hyperbolic",
+          "term": "shapes",
           "heading": false
         }
       ],
@@ -1827,11 +1827,11 @@
           "heading": false
         },
         {
-          "term": "dev",
+          "term": "longrightarrow mathrm",
           "heading": false
         },
         {
-          "term": "longrightarrow mathrm",
+          "term": "dev",
           "heading": false
         }
       ],
@@ -2059,11 +2059,11 @@
           "heading": false
         },
         {
-          "term": "diags",
+          "term": "psi hbar",
           "heading": false
         },
         {
-          "term": "psi hbar",
+          "term": "diags",
           "heading": false
         },
         {
@@ -2515,11 +2515,11 @@
           "heading": false
         },
         {
-          "term": "ˆxj",
+          "term": "product hilbert",
           "heading": false
         },
         {
-          "term": "product hilbert",
+          "term": "ˆxj",
           "heading": false
         },
         {

@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "thmpalmbessel",
+          "term": "polynomial ensemble",
           "heading": false
         }
       ],
@@ -963,11 +963,11 @@
           "heading": false
         },
         {
-          "term": "nre theta",
+          "term": "aligned sqrt",
           "heading": false
         },
         {
-          "term": "aligned sqrt",
+          "term": "nre theta",
           "heading": false
         },
         {
@@ -1090,11 +1090,11 @@
           "heading": false
         },
         {
-          "term": "frac z'-z",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "frac z'-z",
           "heading": false
         }
       ],
@@ -1218,11 +1218,11 @@
           "heading": true
         },
         {
-          "term": "lemma",
+          "term": "asymptotics",
           "heading": false
         },
         {
-          "term": "asymptotics",
+          "term": "lemma",
           "heading": false
         },
         {
@@ -1308,12 +1308,12 @@
       "heading": false
     },
     {
-      "term": "determinantal point",
-      "heading": true
-    },
-    {
       "term": "begin aligned",
       "heading": false
+    },
+    {
+      "term": "determinantal point",
+      "heading": true
     },
     {
       "term": "aligned omega",

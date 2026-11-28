@@ -608,15 +608,15 @@
           "heading": false
         },
         {
-          "term": "tsetlin pattern",
-          "heading": false
-        },
-        {
           "term": "strictb",
           "heading": false
         },
         {
           "term": "complementary inversion",
+          "heading": false
+        },
+        {
+          "term": "tsetlin pattern",
           "heading": false
         }
       ],
@@ -1266,15 +1266,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "monotone triangles",
+          "heading": false
+        },
+        {
           "term": "gelfand tsetlin",
           "heading": false
         },
         {
           "term": "tsetlin patterns",
-          "heading": false
-        },
-        {
-          "term": "monotone triangles",
           "heading": false
         }
       ],
@@ -1458,11 +1458,11 @@
           "heading": false
         },
         {
-          "term": "richard stanley",
+          "term": "reﬁned enumerations",
           "heading": false
         },
         {
-          "term": "reﬁned enumerations",
+          "term": "richard stanley",
           "heading": false
         },
         {
@@ -1528,8 +1528,8 @@
       "heading": false
     },
     {
-      "term": "xixj",
-      "heading": false
+      "term": "constant term",
+      "heading": true
     }
   ],
   "pageLabels": [

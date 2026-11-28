@@ -762,11 +762,11 @@
           "heading": false
         },
         {
-          "term": "partb",
+          "term": "prod substack",
           "heading": false
         },
         {
-          "term": "prod substack",
+          "term": "partb",
           "heading": false
         },
         {
@@ -921,11 +921,11 @@
           "heading": false
         },
         {
-          "term": "galois group",
+          "term": "widetilde",
           "heading": false
         },
         {
-          "term": "widetilde",
+          "term": "galois group",
           "heading": false
         },
         {
@@ -1181,12 +1181,12 @@
           "heading": false
         },
         {
-          "term": "bloch group",
-          "heading": true
-        },
-        {
           "term": "field mathbf",
           "heading": false
+        },
+        {
+          "term": "bloch group",
+          "heading": true
         },
         {
           "term": "unity zeta",
@@ -1509,11 +1509,11 @@
           "heading": false
         },
         {
-          "term": "phi zeta",
+          "term": "theta bigl",
           "heading": false
         },
         {
-          "term": "theta bigl",
+          "term": "phi zeta",
           "heading": false
         }
       ],
@@ -1561,7 +1561,7 @@
           "heading": false
         },
         {
-          "term": "subgroup gamma",
+          "term": "modular function",
           "heading": false
         }
       ],
@@ -1589,11 +1589,11 @@
           "heading": false
         },
         {
-          "term": "reexamination",
+          "term": "eta",
           "heading": false
         },
         {
-          "term": "eta",
+          "term": "reexamination",
           "heading": false
         },
         {
@@ -1633,11 +1633,11 @@
           "heading": false
         },
         {
-          "term": "algebraic k-theory",
+          "term": "christophe soul",
           "heading": false
         },
         {
-          "term": "christophe soul",
+          "term": "algebraic k-theory",
           "heading": false
         },
         {
@@ -1689,11 +1689,11 @@
       "heading": false
     },
     {
-      "term": "map zeta",
+      "term": "zeta chi",
       "heading": false
     },
     {
-      "term": "zeta chi",
+      "term": "map zeta",
       "heading": false
     },
     {

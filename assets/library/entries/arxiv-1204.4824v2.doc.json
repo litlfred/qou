@@ -1754,11 +1754,11 @@
           "heading": false
         },
         {
-          "term": "variables tilde",
+          "term": "prod gamma",
           "heading": false
         },
         {
-          "term": "prod gamma",
+          "term": "variables tilde",
           "heading": false
         }
       ],
@@ -2537,7 +2537,7 @@
           "heading": true
         },
         {
-          "term": "coordinate system",
+          "term": "twisted flat",
           "heading": false
         }
       ],
@@ -3289,11 +3289,11 @@
           "heading": false
         },
         {
-          "term": "immersions",
+          "term": "get homomorphism",
           "heading": false
         },
         {
-          "term": "get homomorphism",
+          "term": "immersions",
           "heading": false
         }
       ],

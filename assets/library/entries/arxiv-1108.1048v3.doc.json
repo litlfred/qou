@@ -212,11 +212,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite classical",
+          "term": "classical types",
           "heading": false
         },
         {
-          "term": "classical types",
+          "term": "ﬁnite classical",
           "heading": false
         },
         {
@@ -460,7 +460,7 @@
           "heading": false
         },
         {
-          "term": "succ succeq",
+          "term": "boxtimes cdots",
           "heading": false
         }
       ],
@@ -508,7 +508,7 @@
           "heading": false
         },
         {
-          "term": "crystal isomorphism",
+          "term": "crystal embedding",
           "heading": false
         }
       ],

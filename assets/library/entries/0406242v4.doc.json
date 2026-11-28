@@ -1351,12 +1351,12 @@
           "heading": false
         },
         {
-          "term": "fan",
-          "heading": false
-        },
-        {
           "term": "volume",
           "heading": true
+        },
+        {
+          "term": "fan",
+          "heading": false
         }
       ],
       "extract": "Flat tetrahedra never maximize volume The proof that the maximum of V occurs in the interior of P closely tracks Section 7– Section 9 of Gu´eritaud’s paper. We begin by ruling out many types of degeneracies on ∂¯P. Lemma A.4 Let (w1, . . . , wc−1) be the point of ¯P at which the volume functional V attains its maximum. Then (wi) has the following properties: (1) For each i, if one of xi, yi, zi is 0, then two are 0,",
@@ -1471,7 +1471,7 @@
           "heading": false
         },
         {
-          "term": "strands",
+          "term": "vol",
           "heading": false
         }
       ],
@@ -1572,10 +1572,6 @@
       "heading": false
     },
     {
-      "term": "ideal triangulations",
-      "heading": false
-    },
-    {
       "term": "canonical triangulations",
       "heading": false
     },
@@ -1589,6 +1585,10 @@
     },
     {
       "term": "farey triangles",
+      "heading": false
+    },
+    {
+      "term": "pleated punctured",
       "heading": false
     }
   ],

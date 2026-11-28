@@ -238,11 +238,11 @@
           "heading": false
         },
         {
-          "term": "simplex cannot",
+          "term": "daryl cooper",
           "heading": false
         },
         {
-          "term": "daryl cooper",
+          "term": "simplex cannot",
           "heading": false
         },
         {
@@ -414,11 +414,11 @@
           "heading": true
         },
         {
-          "term": "lij",
+          "term": "growth rate",
           "heading": false
         },
         {
-          "term": "growth rate",
+          "term": "lij",
           "heading": false
         }
       ],
@@ -553,11 +553,11 @@
           "heading": false
         },
         {
-          "term": "santa",
+          "term": "rivin",
           "heading": false
         },
         {
-          "term": "rivin",
+          "term": "santa",
           "heading": false
         }
       ],
@@ -579,12 +579,12 @@
       "heading": true
     },
     {
-      "term": "conformal simplex",
-      "heading": false
-    },
-    {
       "term": "euclidean conformal",
       "heading": true
+    },
+    {
+      "term": "conformal simplex",
+      "heading": false
     },
     {
       "term": "hyperbolic conformal",

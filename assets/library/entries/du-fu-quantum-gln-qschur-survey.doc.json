@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "q-schur algebras",
+          "term": "forms k-basis",
           "heading": false
         },
         {
-          "term": "forms k-basis",
+          "term": "q-schur algebras",
           "heading": false
         },
         {
@@ -841,7 +841,7 @@
           "heading": false
         },
         {
-          "term": "weight module",
+          "term": "weight modules",
           "heading": false
         },
         {
@@ -1011,11 +1011,11 @@
           "heading": false
         },
         {
-          "term": "schur algebras",
+          "term": "weyl reciprocity",
           "heading": false
         },
         {
-          "term": "weyl reciprocity",
+          "term": "schur algebras",
           "heading": false
         },
         {
@@ -1103,15 +1103,15 @@
       "heading": false
     },
     {
+      "term": "quantum glη",
+      "heading": false
+    },
+    {
       "term": "algebra homomorphism",
       "heading": false
     },
     {
       "term": "algebra isomorphism",
-      "heading": false
-    },
-    {
-      "term": "quantum glη",
       "heading": false
     },
     {

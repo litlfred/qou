@@ -468,19 +468,19 @@
           "heading": false
         },
         {
-          "term": "birth-death singularities",
-          "heading": false
-        },
-        {
           "term": "centering incfig",
           "heading": false
         },
         {
-          "term": "pants decomposition",
+          "term": "birth-death singularities",
           "heading": false
         },
         {
           "term": "circ vee",
+          "heading": false
+        },
+        {
+          "term": "pants decomposition",
           "heading": false
         }
       ],
@@ -735,7 +735,7 @@
           "heading": false
         },
         {
-          "term": "legs relations",
+          "term": "otimes times",
           "heading": false
         }
       ],
@@ -831,7 +831,7 @@
           "heading": false
         },
         {
-          "term": "associativity circ",
+          "term": "circ lambda",
           "heading": false
         }
       ],
@@ -986,11 +986,11 @@
           "heading": false
         },
         {
-          "term": "sub-operad operatorname",
+          "term": "omega bord",
           "heading": false
         },
         {
-          "term": "omega bord",
+          "term": "sub-operad operatorname",
           "heading": false
         }
       ],

@@ -493,8 +493,8 @@
           "heading": false
         },
         {
-          "term": "monomials",
-          "heading": false
+          "term": "annulus",
+          "heading": true
         }
       ],
       "extract": "Some basic elements in the annulus In Hn there is a known set of idempotent elements, Eλ, one for each partition λ of n. These elements were originally given a purely algebraic description by Gyoja [3], and were subsequently given a skein picture based on the Young diagram for λ by the second author and Aiston [16]. The closure of Eλ gives the element Qλ ∈C+, making up the basis elements used in [16], and indirectly",

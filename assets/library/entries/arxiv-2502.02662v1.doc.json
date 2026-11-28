@@ -771,19 +771,19 @@
           "heading": true
         },
         {
-          "term": "hurwitz theory",
-          "heading": true
-        },
-        {
           "term": "chiral yang-mills",
           "heading": true
         },
         {
-          "term": "exactcorrelators",
-          "heading": false
+          "term": "hurwitz theory",
+          "heading": true
         },
         {
           "term": "hat alpha",
+          "heading": false
+        },
+        {
+          "term": "exactcorrelators",
           "heading": false
         },
         {
@@ -955,12 +955,12 @@
           "heading": false
         },
         {
-          "term": "string coupling",
-          "heading": false
-        },
-        {
           "term": "stringy",
           "heading": true
+        },
+        {
+          "term": "string coupling",
+          "heading": false
         },
         {
           "term": "hat alpha",

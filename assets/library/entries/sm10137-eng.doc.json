@@ -176,11 +176,11 @@
           "heading": false
         },
         {
-          "term": "okounkov formula",
+          "term": "functionals approaches",
           "heading": false
         },
         {
-          "term": "functionals approaches",
+          "term": "okounkov formula",
           "heading": false
         },
         {
@@ -416,7 +416,7 @@
           "heading": false
         },
         {
-          "term": "algebra homomorphism",
+          "term": "trace class",
           "heading": false
         }
       ],
@@ -610,10 +610,6 @@
       "heading": false
     },
     {
-      "term": "hilbert schmidt",
-      "heading": true
-    },
-    {
       "term": "continuous kernel",
       "heading": false
     },
@@ -624,6 +620,10 @@
     {
       "term": "web exp",
       "heading": false
+    },
+    {
+      "term": "hilbert schmidt",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -806,12 +806,12 @@
           "heading": false
         },
         {
-          "term": "degree",
-          "heading": true
-        },
-        {
           "term": "delta",
           "heading": false
+        },
+        {
+          "term": "degree",
+          "heading": true
         }
       ],
       "extract": "[]{#sub.degI label=\"sub.degI\"} The (minimum) degree $\\delta(m,e)$ with respect to $q$ of $I_{\\Delta}(m,e)$ is given by $$\\label{eq.degID} \\delta(m,e) = \\frac{1}{2}\\left( m_+(m+e)_+ + (-m)_+ e_+ + (-e)_+(-e-m)_+ +\\max\\{0,m,-e\\} \\right)$$ It follows that $\\delta(m,e)$ is a piecewise quadratic polynomial shown in Figure [1](#degI){reference-type=\"ref\" reference=\"degI\"}. <figure id=\"degI\"> <p><span class=\"math",
@@ -934,12 +934,12 @@
           "heading": false
         },
         {
-          "term": "pick edges",
-          "heading": false
-        },
-        {
           "term": "index",
           "heading": true
+        },
+        {
+          "term": "pick edges",
+          "heading": false
         },
         {
           "term": "index isotopy",
@@ -994,7 +994,7 @@
           "heading": false
         },
         {
-          "term": "sequence ends",
+          "term": "cusp relations",
           "heading": false
         }
       ],
@@ -1341,12 +1341,12 @@
           "heading": false
         },
         {
-          "term": "skeleton",
-          "heading": true
-        },
-        {
           "term": "polygonal pillows",
           "heading": false
+        },
+        {
+          "term": "skeleton",
+          "heading": true
         }
       ],
       "extract": "[]{#sub.moving.paths label=\"sub.moving.paths\"} In order to carry out step ([\\[retriangulate step 2\\]](#retriangulate step 2){reference-type=\"ref\" reference=\"retriangulate step 2\"}) of our plan in Remark [\\[retriangulate strategy\\]](#retriangulate strategy){reference-type=\"ref\" reference=\"retriangulate strategy\"}, we need to modify the layered triangulations in the polygonal pillows. We will do this using the 2--3,",
@@ -1712,11 +1712,11 @@
           "heading": false
         },
         {
-          "term": "equatorial vertices",
+          "term": "henry segerman",
           "heading": false
         },
         {
-          "term": "henry segerman",
+          "term": "equatorial vertices",
           "heading": false
         }
       ],

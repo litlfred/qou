@@ -118,11 +118,11 @@
           "heading": false
         },
         {
-          "term": "feynman diagrams",
+          "term": "categorifying",
           "heading": false
         },
         {
-          "term": "categorifying",
+          "term": "feynman diagrams",
           "heading": false
         },
         {
@@ -353,12 +353,12 @@
           "heading": false
         },
         {
-          "term": "feynman diagrams",
-          "heading": true
-        },
-        {
           "term": "extra stuff",
           "heading": false
+        },
+        {
+          "term": "feynman diagrams",
+          "heading": true
         },
         {
           "term": "finset times",
@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "higher-dimensional algebra",
+          "term": "lecture notes",
           "heading": false
         },
         {
-          "term": "lecture notes",
+          "term": "higher-dimensional algebra",
           "heading": false
         },
         {
@@ -455,11 +455,11 @@
       "heading": false
     },
     {
-      "term": "homotopy types",
+      "term": "morphisms colon",
       "heading": false
     },
     {
-      "term": "morphisms colon",
+      "term": "homotopy types",
       "heading": false
     },
     {

@@ -747,15 +747,15 @@
           "heading": false
         },
         {
-          "term": "standard tableau",
-          "heading": false
-        },
-        {
           "term": "tet",
           "heading": false
         },
         {
           "term": "tetn",
+          "heading": false
+        },
+        {
+          "term": "standard tableau",
           "heading": false
         },
         {
@@ -1472,15 +1472,15 @@
       "heading": false
     },
     {
-      "term": "dimensional algebras",
-      "heading": false
-    },
-    {
       "term": "index sin",
       "heading": false
     },
     {
       "term": "minimal projection",
+      "heading": false
+    },
+    {
+      "term": "dimensional algebras",
       "heading": false
     },
     {

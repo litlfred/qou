@@ -822,7 +822,7 @@
           "heading": false
         },
         {
-          "term": "graded algebras",
+          "term": "functor phi",
           "heading": false
         }
       ],
@@ -1401,11 +1401,11 @@
           "heading": false
         },
         {
-          "term": "centralizer",
+          "term": "kostant-whittaker",
           "heading": false
         },
         {
-          "term": "kostant-whittaker",
+          "term": "centralizer",
           "heading": false
         },
         {

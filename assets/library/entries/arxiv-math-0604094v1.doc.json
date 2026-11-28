@@ -217,11 +217,11 @@
           "heading": true
         },
         {
-          "term": "pentagon phi",
+          "term": "mathrm boldsymbol",
           "heading": false
         },
         {
-          "term": "mathrm boldsymbol",
+          "term": "pentagon phi",
           "heading": false
         },
         {
@@ -229,11 +229,11 @@
           "heading": false
         },
         {
-          "term": "eqref pentagon",
+          "term": "frac gamma",
           "heading": false
         },
         {
-          "term": "frac gamma",
+          "term": "eqref pentagon",
           "heading": false
         }
       ],
@@ -296,7 +296,7 @@
           "heading": false
         },
         {
-          "term": "gamma left",
+          "term": "mathcal right",
           "heading": false
         }
       ],

@@ -335,15 +335,15 @@
           "heading": false
         },
         {
-          "term": "knot complements",
-          "heading": false
-        },
-        {
           "term": "electric charge",
           "heading": false
         },
         {
           "term": "gresnigt",
+          "heading": false
+        },
+        {
+          "term": "knot complements",
           "heading": false
         }
       ],
@@ -671,11 +671,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "root system",
           "heading": false
         },
         {
-          "term": "root system",
+          "term": "lie algebra",
           "heading": false
         }
       ],

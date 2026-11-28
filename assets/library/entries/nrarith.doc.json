@@ -421,11 +421,11 @@
           "heading": false
         },
         {
-          "term": "orientation preserving",
+          "term": "cable link",
           "heading": false
         },
         {
-          "term": "cable link",
+          "term": "orientation preserving",
           "heading": false
         }
       ],
@@ -773,11 +773,11 @@
       "heading": false
     },
     {
-      "term": "cusped arithmetic",
+      "term": "volume hyperbolic",
       "heading": false
     },
     {
-      "term": "volume hyperbolic",
+      "term": "cusped arithmetic",
       "heading": false
     }
   ],

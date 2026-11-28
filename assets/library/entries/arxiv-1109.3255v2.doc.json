@@ -550,19 +550,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dms",
-          "heading": false
-        },
-        {
-          "term": "thank",
-          "heading": false
-        },
-        {
           "term": "generosity",
           "heading": false
         },
         {
           "term": "mohammed",
+          "heading": false
+        },
+        {
+          "term": "dms",
+          "heading": false
+        },
+        {
+          "term": "thank",
           "heading": false
         }
       ],
@@ -1097,11 +1097,11 @@
           "heading": true
         },
         {
-          "term": "supp beta",
+          "term": "beta partial",
           "heading": false
         },
         {
-          "term": "beta partial",
+          "term": "supp beta",
           "heading": false
         },
         {
@@ -1113,7 +1113,7 @@
           "heading": false
         },
         {
-          "term": "int supp",
+          "term": "int partial",
           "heading": false
         },
         {
@@ -1169,7 +1169,7 @@
           "heading": false
         },
         {
-          "term": "loop gamma",
+          "term": "alpha beta",
           "heading": false
         }
       ],
@@ -1205,15 +1205,15 @@
           "heading": false
         },
         {
-          "term": "linearized operator",
-          "heading": false
-        },
-        {
           "term": "vertical subspaces",
           "heading": false
         },
         {
           "term": "orientation operator",
+          "heading": false
+        },
+        {
+          "term": "linearized operator",
           "heading": false
         },
         {
@@ -1457,12 +1457,12 @@
           "heading": false
         },
         {
-          "term": "toric blowups",
-          "heading": false
-        },
-        {
           "term": "lagrangian",
           "heading": true
+        },
+        {
+          "term": "toric blowups",
+          "heading": false
         },
         {
           "term": "times ell",
@@ -1717,11 +1717,11 @@
           "heading": false
         },
         {
-          "term": "naive inclusion",
+          "term": "pseudo-holomorphic triangles",
           "heading": false
         },
         {
-          "term": "pseudo-holomorphic triangles",
+          "term": "naive inclusion",
           "heading": false
         }
       ],
@@ -1831,11 +1831,11 @@
       "heading": false
     },
     {
-      "term": "fibration whose",
+      "term": "lagrangian fibers",
       "heading": false
     },
     {
-      "term": "lagrangian fibers",
+      "term": "fibration whose",
       "heading": false
     },
     {

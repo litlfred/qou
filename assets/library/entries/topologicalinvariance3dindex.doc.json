@@ -475,11 +475,11 @@
           "heading": false
         },
         {
-          "term": "ned",
+          "term": "garb",
           "heading": false
         },
         {
-          "term": "garb",
+          "term": "gauge theories",
           "heading": false
         }
       ],
@@ -994,11 +994,11 @@
           "heading": false
         },
         {
-          "term": "ned",
+          "term": "r2n",
           "heading": false
         },
         {
-          "term": "r2n",
+          "term": "ned",
           "heading": false
         }
       ],
@@ -1133,11 +1133,11 @@
           "heading": false
         },
         {
-          "term": "epstein penner",
+          "term": "hyperbolic polyhedra",
           "heading": false
         },
         {
-          "term": "hyperbolic polyhedra",
+          "term": "epstein penner",
           "heading": false
         },
         {
@@ -1277,12 +1277,12 @@
           "heading": true
         },
         {
-          "term": "skeleton",
-          "heading": true
-        },
-        {
           "term": "polygonal pillows",
           "heading": false
+        },
+        {
+          "term": "skeleton",
+          "heading": true
         },
         {
           "term": "layered triangulations",
@@ -1476,7 +1476,7 @@
           "heading": false
         },
         {
-          "term": "rst",
+          "term": "fan",
           "heading": false
         }
       ],
@@ -1648,11 +1648,11 @@
           "heading": false
         },
         {
-          "term": "equatorial vertices",
+          "term": "henry segerman",
           "heading": false
         },
         {
-          "term": "henry segerman",
+          "term": "equatorial vertices",
           "heading": false
         }
       ],

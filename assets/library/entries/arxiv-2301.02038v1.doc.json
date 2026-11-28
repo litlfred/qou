@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "horizontal cohomology",
+          "term": "vinogradov",
           "heading": false
         },
         {
-          "term": "vinogradov",
+          "term": "horizontal cohomology",
           "heading": false
         }
       ],
@@ -371,7 +371,7 @@
           "heading": false
         },
         {
-          "term": "emph cartan",
+          "term": "psi alpha",
           "heading": false
         }
       ],
@@ -713,6 +713,10 @@
           "heading": true
         },
         {
+          "term": "secondary dos",
+          "heading": false
+        },
+        {
           "term": "graded dos",
           "heading": false
         },
@@ -734,10 +738,6 @@
         },
         {
           "term": "manifold mathscr",
-          "heading": false
-        },
-        {
-          "term": "omega bullet",
           "heading": false
         }
       ],

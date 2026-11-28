@@ -279,11 +279,11 @@
           "heading": false
         },
         {
-          "term": "morse theory",
+          "term": "analytic continuation",
           "heading": false
         },
         {
-          "term": "analytic continuation",
+          "term": "morse theory",
           "heading": false
         },
         {
@@ -670,12 +670,12 @@
           "heading": false
         },
         {
-          "term": "complex lie",
-          "heading": true
-        },
-        {
           "term": "continued g-valued",
           "heading": false
+        },
+        {
+          "term": "complex lie",
+          "heading": true
         },
         {
           "term": "g-valued theory",
@@ -1209,11 +1209,11 @@
           "heading": false
         },
         {
-          "term": "integration cycle",
+          "term": "flat connections",
           "heading": false
         },
         {
-          "term": "flat connections",
+          "term": "integration cycle",
           "heading": false
         },
         {

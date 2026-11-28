@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "holonomy",
+          "term": "chern-simons",
           "heading": false
         },
         {
-          "term": "chern-simons",
+          "term": "holonomy",
           "heading": false
         }
       ],
@@ -378,11 +378,11 @@
           "heading": false
         },
         {
-          "term": "pmb zeta",
+          "term": "frac pmb",
           "heading": false
         },
         {
-          "term": "frac pmb",
+          "term": "pmb zeta",
           "heading": false
         },
         {
@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "varphi knot",
+          "term": "zeta theta",
           "heading": false
         },
         {
-          "term": "zeta theta",
+          "term": "varphi knot",
           "heading": false
         },
         {
@@ -692,11 +692,11 @@
           "heading": false
         },
         {
-          "term": "varphi knot",
+          "term": "zeta theta",
           "heading": false
         },
         {
-          "term": "zeta theta",
+          "term": "varphi knot",
           "heading": false
         },
         {

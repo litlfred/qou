@@ -457,7 +457,7 @@
           "heading": false
         },
         {
-          "term": "two-dimensional holonomy",
+          "term": "lie crossed",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "horizontal",
+          "term": "curvature form",
           "heading": false
         },
         {
-          "term": "curvature form",
+          "term": "horizontal",
           "heading": false
         }
       ],
@@ -1216,11 +1216,11 @@
           "heading": false
         },
         {
-          "term": "lie crossed",
+          "term": "differential crossed",
           "heading": false
         },
         {
-          "term": "differential crossed",
+          "term": "lie crossed",
           "heading": false
         },
         {
@@ -1267,12 +1267,12 @@
           "heading": false
         },
         {
-          "term": "holonomy",
-          "heading": true
-        },
-        {
           "term": "mathcal big",
           "heading": false
+        },
+        {
+          "term": "holonomy",
+          "heading": true
         },
         {
           "term": "eee",

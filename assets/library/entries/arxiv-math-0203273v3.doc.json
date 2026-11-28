@@ -1612,11 +1612,11 @@
           "heading": false
         },
         {
-          "term": "structures mono",
+          "term": "appendice",
           "heading": false
         },
         {
-          "term": "appendice",
+          "term": "structures mono",
           "heading": false
         },
         {
@@ -1755,15 +1755,15 @@
           "heading": false
         },
         {
-          "term": "radical est",
-          "heading": false
-        },
-        {
           "term": "est strictement",
           "heading": false
         },
         {
           "term": "est conservatif",
+          "heading": false
+        },
+        {
+          "term": "radical est",
           "heading": false
         },
         {
@@ -2135,11 +2135,11 @@
           "heading": false
         },
         {
-          "term": "egorie mono",
+          "term": "ıdale stricte",
           "heading": false
         },
         {
-          "term": "ıdale stricte",
+          "term": "egorie mono",
           "heading": false
         },
         {
@@ -2451,11 +2451,11 @@
           "heading": false
         },
         {
-          "term": "dale vérifiant",
+          "term": "overset bullet",
           "heading": false
         },
         {
-          "term": "overset bullet",
+          "term": "dale vérifiant",
           "heading": false
         }
       ],
@@ -2819,11 +2819,11 @@
           "heading": false
         },
         {
-          "term": "non-zero weights",
+          "term": "tive k-group",
           "heading": false
         },
         {
-          "term": "tive k-group",
+          "term": "non-zero weights",
           "heading": false
         },
         {
@@ -2871,11 +2871,11 @@
           "heading": false
         },
         {
-          "term": "repr esentations",
+          "term": "des repr",
           "heading": false
         },
         {
-          "term": "des repr",
+          "term": "repr esentations",
           "heading": false
         },
         {

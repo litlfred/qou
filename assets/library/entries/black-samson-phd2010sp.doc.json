@@ -333,7 +333,7 @@
           "heading": false
         },
         {
-          "term": "link invariants",
+          "term": "skein relation",
           "heading": false
         }
       ],
@@ -561,11 +561,11 @@
           "heading": false
         },
         {
-          "term": "trd",
+          "term": "duality theorem",
           "heading": false
         },
         {
-          "term": "duality theorem",
+          "term": "trd",
           "heading": false
         }
       ],
@@ -745,11 +745,11 @@
           "heading": false
         },
         {
-          "term": "standard tableaux",
+          "term": "entries equal",
           "heading": false
         },
         {
-          "term": "entries equal",
+          "term": "standard tableaux",
           "heading": false
         },
         {
@@ -829,11 +829,11 @@
           "heading": false
         },
         {
-          "term": "ffi",
+          "term": "l2t",
           "heading": false
         },
         {
-          "term": "ill",
+          "term": "ffi",
           "heading": false
         }
       ],
@@ -944,7 +944,7 @@
           "heading": false
         },
         {
-          "term": "princeton university",
+          "term": "starkey rule",
           "heading": false
         }
       ],
@@ -992,19 +992,19 @@
       "heading": false
     },
     {
-      "term": "link diagram",
-      "heading": false
-    },
-    {
       "term": "v-i",
       "heading": false
     },
     {
-      "term": "young diagram",
+      "term": "link diagram",
       "heading": false
     },
     {
       "term": "temperley-lieb diagrams",
+      "heading": false
+    },
+    {
+      "term": "young diagram",
       "heading": false
     },
     {

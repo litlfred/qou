@@ -285,7 +285,7 @@
           "heading": false
         },
         {
-          "term": "contractions",
+          "term": "sep",
           "heading": false
         }
       ],
@@ -524,11 +524,11 @@
           "heading": false
         },
         {
-          "term": "planar algebra",
+          "term": "spherical planar",
           "heading": false
         },
         {
-          "term": "spherical planar",
+          "term": "planar algebra",
           "heading": false
         }
       ],
@@ -631,11 +631,11 @@
           "heading": false
         },
         {
-          "term": "ﬁltered algebras",
+          "term": "straight vertical",
           "heading": false
         },
         {
-          "term": "straight vertical",
+          "term": "ﬁltered algebras",
           "heading": false
         },
         {
@@ -679,12 +679,12 @@
           "heading": false
         },
         {
-          "term": "cabling",
-          "heading": true
-        },
-        {
           "term": "reduction process",
           "heading": false
+        },
+        {
+          "term": "cabling",
+          "heading": true
         },
         {
           "term": "tangle",
@@ -911,11 +911,11 @@
           "heading": false
         },
         {
-          "term": "bratteli diagram",
+          "term": "fuss catalan",
           "heading": false
         },
         {
-          "term": "fuss catalan",
+          "term": "bratteli diagram",
           "heading": false
         },
         {
@@ -987,11 +987,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "kauﬀman polynomial",
+          "term": "subfactors",
           "heading": false
         },
         {
-          "term": "subfactors",
+          "term": "kauﬀman polynomial",
           "heading": false
         },
         {

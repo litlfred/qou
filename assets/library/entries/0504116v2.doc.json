@@ -766,11 +766,11 @@
           "heading": false
         },
         {
-          "term": "universal covering",
+          "term": "non-compact manifold",
           "heading": false
         },
         {
-          "term": "non-compact manifold",
+          "term": "universal covering",
           "heading": false
         },
         {
@@ -858,12 +858,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lifting",
-          "heading": true
-        },
-        {
           "term": "ˆsi",
           "heading": false
+        },
+        {
+          "term": "lifting",
+          "heading": true
         },
         {
           "term": "geometric",

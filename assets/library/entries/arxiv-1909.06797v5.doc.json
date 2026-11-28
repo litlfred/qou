@@ -637,12 +637,12 @@
           "heading": false
         },
         {
-          "term": "young",
-          "heading": true
-        },
-        {
           "term": "dagger",
           "heading": false
+        },
+        {
+          "term": "young",
+          "heading": true
         },
         {
           "term": "coupling phase",
@@ -685,11 +685,11 @@
           "heading": false
         },
         {
-          "term": "een",
+          "term": "seff",
           "heading": false
         },
         {
-          "term": "seff",
+          "term": "een",
           "heading": false
         },
         {
@@ -737,11 +737,11 @@
           "heading": false
         },
         {
-          "term": "saddeq",
+          "term": "ben label",
           "heading": false
         },
         {
-          "term": "ben label",
+          "term": "saddeq",
           "heading": false
         },
         {
@@ -877,7 +877,7 @@
           "heading": false
         },
         {
-          "term": "split een",
+          "term": "dagger hbar",
           "heading": false
         }
       ],
@@ -1209,6 +1209,10 @@
       "heading": true
     },
     {
+      "term": "duttagopakumar ben",
+      "heading": false
+    },
+    {
       "term": "random young",
       "heading": false
     },
@@ -1217,15 +1221,11 @@
       "heading": false
     },
     {
-      "term": "duttagopakumar ben",
+      "term": "emph automodel",
       "heading": false
     },
     {
-      "term": "rectangular young",
-      "heading": false
-    },
-    {
-      "term": "asymptotic young",
+      "term": "gww model",
       "heading": false
     }
   ],

@@ -1058,7 +1058,7 @@
           "heading": true
         },
         {
-          "term": "down",
+          "term": "quark",
           "heading": false
         }
       ],
@@ -1174,15 +1174,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tmin values",
-          "heading": false
-        },
-        {
           "term": "hadron",
           "heading": true
         },
         {
           "term": "hadron propagators",
+          "heading": false
+        },
+        {
+          "term": "tmin values",
           "heading": false
         },
         {

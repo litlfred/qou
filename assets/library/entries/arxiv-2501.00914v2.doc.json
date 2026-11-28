@@ -613,11 +613,11 @@
           "heading": true
         },
         {
-          "term": "foliations hat",
+          "term": "setminus hat",
           "heading": false
         },
         {
-          "term": "setminus hat",
+          "term": "foliations hat",
           "heading": false
         },
         {
@@ -1209,11 +1209,11 @@
           "heading": false
         },
         {
-          "term": "satellite knots",
+          "term": "begin multline",
           "heading": false
         },
         {
-          "term": "begin multline",
+          "term": "satellite knots",
           "heading": false
         }
       ],

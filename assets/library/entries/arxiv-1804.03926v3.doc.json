@@ -268,11 +268,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "weighted functional",
+          "term": "functional inequalities",
           "heading": true
         },
         {
-          "term": "functional inequalities",
+          "term": "weighted functional",
           "heading": true
         },
         {
@@ -284,7 +284,7 @@
           "heading": false
         },
         {
-          "term": "weighted poincar",
+          "term": "poincar inequalities",
           "heading": false
         },
         {
@@ -568,7 +568,7 @@
           "heading": false
         },
         {
-          "term": "malliavin calculus",
+          "term": "min ν-almost",
           "heading": false
         }
       ],
@@ -626,11 +626,11 @@
       "heading": false
     },
     {
-      "term": "poincar inequalities",
+      "term": "stein operator",
       "heading": false
     },
     {
-      "term": "stein operator",
+      "term": "poincar inequalities",
       "heading": false
     }
   ],

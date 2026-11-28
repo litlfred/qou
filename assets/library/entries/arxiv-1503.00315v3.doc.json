@@ -499,7 +499,7 @@
           "heading": false
         },
         {
-          "term": "simple representation",
+          "term": "transﬁnite",
           "heading": false
         }
       ],
@@ -531,12 +531,12 @@
           "heading": false
         },
         {
-          "term": "operations",
-          "heading": true
-        },
-        {
           "term": "subﬁeld",
           "heading": false
+        },
+        {
+          "term": "operations",
+          "heading": true
         },
         {
           "term": "gon",

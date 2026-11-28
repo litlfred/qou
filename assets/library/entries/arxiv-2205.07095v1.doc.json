@@ -309,8 +309,8 @@
           "heading": false
         },
         {
-          "term": "generating",
-          "heading": true
+          "term": "aligned label",
+          "heading": false
         }
       ],
       "extract": "For any function $\\psi\\in C_0(\\Gamma_0)$ define *generating functional* : $$\\begin{aligned} \\label{GFf} \\widetilde{F}_\\psi(j)&\\;=\\;\\sum_{N=0}^{\\infty}\\frac{1}{N!}\\int_{\\Bbb R^{dN}}(dx)^{N}j(x_1)\\cdots j(x_N)\\psi(x_1,\\ldots, x_N)=\\notag \\\\ &\\;=\\;\\int_{\\Gamma_0}e(j;\\gamma)\\psi(\\gamma)\\lambda_\\sigma(d\\gamma), \\end{aligned}$$ where functional $e(j;\\gamma)$ is defined by the formula $$\\begin{aligned} \\label{I-lam4}",
@@ -468,11 +468,11 @@
           "heading": false
         },
         {
-          "term": "limeq",
+          "term": "subseteq gamma",
           "heading": false
         },
         {
-          "term": "subseteq gamma",
+          "term": "limeq",
           "heading": false
         },
         {
@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "configuration eta",
+          "term": "eta gamma",
           "heading": false
         },
         {
-          "term": "eta gamma",
+          "term": "configuration eta",
           "heading": false
         },
         {

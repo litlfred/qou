@@ -805,15 +805,15 @@
           "heading": true
         },
         {
-          "term": "cw-complex",
-          "heading": false
-        },
-        {
           "term": "subcomplexes",
           "heading": false
         },
         {
-          "term": "prop",
+          "term": "cw-complex",
+          "heading": false
+        },
+        {
+          "term": "cap",
           "heading": false
         }
       ],
@@ -1432,7 +1432,7 @@
           "heading": false
         },
         {
-          "term": "fox",
+          "term": "frac right",
           "heading": false
         }
       ],

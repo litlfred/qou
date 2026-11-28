@@ -341,11 +341,11 @@
           "heading": false
         },
         {
-          "term": "linearizations",
+          "term": "ﬁxed point",
           "heading": false
         },
         {
-          "term": "ﬁxed point",
+          "term": "linearizations",
           "heading": false
         },
         {
@@ -580,11 +580,11 @@
           "heading": false
         },
         {
-          "term": "morita category",
+          "term": "map xymatrix",
           "heading": false
         },
         {
-          "term": "map xymatrix",
+          "term": "morita category",
           "heading": false
         }
       ],

@@ -316,15 +316,15 @@
           "heading": false
         },
         {
+          "term": "reda chhaibi",
+          "heading": false
+        },
+        {
           "term": "asymptotiques des",
           "heading": false
         },
         {
           "term": "des approximations",
-          "heading": false
-        },
-        {
-          "term": "reda chhaibi",
           "heading": false
         },
         {
@@ -911,8 +911,8 @@
           "heading": false
         },
         {
-          "term": "hypothe sis",
-          "heading": false
+          "term": "total variation",
+          "heading": true
         }
       ],
       "extract": "Before we estimate the total variation distance between the laws µn and νn, let us make some observations with Proposition 3.2. Assume again that one has a general scheme of approximation which satisﬁes the hypothe- sis (H1). For any ﬁxed interval I = [a, b], one can write dTV(µn, νn) = X k∈Z |µn({k}) −νn({k})| ⩾ ⌊λnm+b σ√λn⌋ X k=⌊λnm+a σ√λn⌋ |µn({k}) −νn({k})| ⩾ |βn| √ 2π (σ2λn) r 2 +1   ⌊λnm+b σ √λn⌋ X k= ⌊λnm+a",

@@ -820,6 +820,10 @@
           "heading": true
         },
         {
+          "term": "wixi",
+          "heading": false
+        },
+        {
           "term": "policy",
           "heading": false
         },
@@ -841,10 +845,6 @@
         },
         {
           "term": "nubase",
-          "heading": false
-        },
-        {
-          "term": "standard deviation",
           "heading": false
         }
       ],
@@ -1080,11 +1080,11 @@
           "heading": false
         },
         {
-          "term": "cli",
+          "term": "ens reference",
           "heading": false
         },
         {
-          "term": "ens reference",
+          "term": "cli",
           "heading": false
         }
       ],
@@ -1352,7 +1352,7 @@
           "heading": false
         },
         {
-          "term": "nim",
+          "term": "average",
           "heading": false
         }
       ],
@@ -2548,12 +2548,12 @@
           "heading": false
         },
         {
-          "term": "aup",
-          "heading": false
-        },
-        {
           "term": "fgk",
           "heading": true
+        },
+        {
+          "term": "aup",
+          "heading": false
         }
       ],
       "extract": "Chinese Physics C Vol. 45, No. 3 (2021) 030001 Table I. The NUBASE2020 table (Explanation of Table on page 030001-16) Nuclide Mass excess Excitation Energy Half-life Jπ Ens Reference Year of Decay modes and intensities (keV) (keV) discovery (%) 179Er −36080# 500# 3# s >550ns 3/2−# 18Fu08 I 2018 β −?;β −n ? 179Tm −41900# 400# 18# s >300ns 1/2+# 13 12Ku26 I 2012 β −?;β −n ? 179Yb −46640# 200# 8.0 m 0.4 (1/2−) 09 1982",
@@ -2860,7 +2860,7 @@
           "heading": false
         },
         {
-          "term": "pbn",
+          "term": "irn",
           "heading": false
         }
       ],

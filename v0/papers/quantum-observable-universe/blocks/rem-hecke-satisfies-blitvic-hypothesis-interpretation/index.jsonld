@@ -13,7 +13,7 @@
   ],
   "label": "rem:hecke-satisfies-blitvic-hypothesis-interpretation",
   "kind": "remark",
-  "title": "Why the odd moments do not vanish",
+  "title": "Non-vanishing of odd Markov-trace moments under the Hecke quadratic relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-satisfies-blitvic-hypothesis"
   ],

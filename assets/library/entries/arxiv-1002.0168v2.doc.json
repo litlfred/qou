@@ -473,12 +473,12 @@
           "heading": false
         },
         {
-          "term": "planar",
-          "heading": true
-        },
-        {
           "term": "sqrt ell",
           "heading": false
+        },
+        {
+          "term": "planar",
+          "heading": true
         },
         {
           "term": "idempotents label",

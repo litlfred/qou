@@ -240,7 +240,7 @@
           "heading": false
         },
         {
-          "term": "trefoil knot",
+          "term": "alpha beta",
           "heading": false
         }
       ],
@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "torus knots",
+          "term": "initial conditions",
           "heading": false
         },
         {
-          "term": "initial conditions",
+          "term": "torus knots",
           "heading": false
         },
         {
@@ -394,11 +394,11 @@
       "heading": false
     },
     {
-      "term": "type cal",
+      "term": "minimal energy",
       "heading": false
     },
     {
-      "term": "minimal energy",
+      "term": "type cal",
       "heading": false
     }
   ],

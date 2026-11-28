@@ -501,7 +501,7 @@
           "heading": true
         },
         {
-          "term": "cotype",
+          "term": "gxd",
           "heading": false
         }
       ],
@@ -755,8 +755,8 @@
       "heading": false
     },
     {
-      "term": "schrödinger maximal",
-      "heading": true
+      "term": "multiplier operator",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -628,11 +628,11 @@
           "heading": false
         },
         {
-          "term": "habiro ring",
+          "term": "divergent power",
           "heading": false
         },
         {
-          "term": "divergent power",
+          "term": "habiro ring",
           "heading": false
         },
         {
@@ -640,7 +640,7 @@
           "heading": false
         },
         {
-          "term": "smoothed optimal",
+          "term": "refined quantum",
           "heading": false
         }
       ],
@@ -1426,11 +1426,11 @@
           "heading": false
         },
         {
-          "term": "alpha hbar",
+          "term": "alpha varepsilon",
           "heading": false
         },
         {
-          "term": "alpha varepsilon",
+          "term": "alpha hbar",
           "heading": false
         },
         {
@@ -1542,11 +1542,11 @@
           "heading": false
         },
         {
-          "term": "nearq",
+          "term": "phi biggl",
           "heading": false
         },
         {
-          "term": "phi biggl",
+          "term": "nearq",
           "heading": false
         }
       ],
@@ -1586,15 +1586,15 @@
           "heading": false
         },
         {
-          "term": "complements",
-          "heading": false
-        },
-        {
           "term": "mathbf",
           "heading": false
         },
         {
-          "term": "treated",
+          "term": "complements",
+          "heading": false
+        },
+        {
+          "term": "sigma",
           "heading": false
         }
       ],
@@ -1733,11 +1733,11 @@
           "heading": false
         },
         {
-          "term": "neumann--zagier matrices",
+          "term": "mathbb big",
           "heading": false
         },
         {
-          "term": "mathbb big",
+          "term": "neumann--zagier matrices",
           "heading": false
         },
         {
@@ -2645,11 +2645,11 @@
           "heading": false
         },
         {
-          "term": "duke math",
+          "term": "cheeger chern",
           "heading": false
         },
         {
-          "term": "cheeger chern",
+          "term": "duke math",
           "heading": false
         },
         {
@@ -2699,11 +2699,11 @@
       "heading": false
     },
     {
-      "term": "zeta mathbf",
+      "term": "mathbf widehat",
       "heading": false
     },
     {
-      "term": "mathbf widehat",
+      "term": "zeta mathbf",
       "heading": false
     },
     {

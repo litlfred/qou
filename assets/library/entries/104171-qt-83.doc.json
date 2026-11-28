@@ -271,10 +271,6 @@
           "heading": false
         },
         {
-          "term": "exp uta",
-          "heading": false
-        },
-        {
           "term": "uim exp",
           "heading": false
         },
@@ -296,6 +292,10 @@
         },
         {
           "term": "rmj max",
+          "heading": false
+        },
+        {
+          "term": "qrm",
           "heading": false
         }
       ],

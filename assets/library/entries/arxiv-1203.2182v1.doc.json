@@ -770,8 +770,8 @@
           "heading": false
         },
         {
-          "term": "bergman kernel",
-          "heading": false
+          "term": "curves",
+          "heading": true
         }
       ],
       "extract": "The above structure -- and its \"refinement\" that we are going to construct -- is not limited to applications in knot theory. Similar mathematical structure appears in matrix models [@BIPZ; @Dijkgraaf:1990rs; @Fukuma:1990jw], in four-dimensional ${\\mathcal{N}}=2$ supersymmetric gauge theories [@SW-I; @Nekrasov; @NS; @Braverman:2004cr], and in topological string theory [@ADKMV; @DHSV; @DHS; @ACDKV]. In all of these",
@@ -866,11 +866,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "frac hbar",
+          "heading": false
+        },
+        {
           "term": "s0ref",
           "heading": false
         },
         {
-          "term": "frac hbar",
+          "term": "qquad text",
           "heading": false
         },
         {
@@ -879,10 +883,6 @@
         },
         {
           "term": "xuyv",
-          "heading": false
-        },
-        {
-          "term": "qquad text",
           "heading": false
         },
         {
@@ -1342,11 +1342,11 @@
           "heading": false
         },
         {
-          "term": "inhomogeneous relation",
+          "term": "delta epsilon",
           "heading": false
         },
         {
-          "term": "delta epsilon",
+          "term": "inhomogeneous relation",
           "heading": false
         },
         {

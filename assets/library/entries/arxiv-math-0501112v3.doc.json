@@ -597,11 +597,11 @@
           "heading": false
         },
         {
-          "term": "symmetric groups",
+          "term": "ﬂuctuations",
           "heading": false
         },
         {
-          "term": "ﬂuctuations",
+          "term": "symmetric groups",
           "heading": false
         }
       ],
@@ -1650,11 +1650,11 @@
           "heading": false
         },
         {
-          "term": "kumulantykombinatoryczne",
+          "term": "text times",
           "heading": false
         },
         {
-          "term": "text times",
+          "term": "kumulantykombinatoryczne",
           "heading": false
         },
         {
@@ -2056,11 +2056,11 @@
       "heading": false
     },
     {
-      "term": "bullet rho",
+      "term": "dots frac",
       "heading": false
     },
     {
-      "term": "dots frac",
+      "term": "bullet rho",
       "heading": false
     },
     {
@@ -2072,8 +2072,8 @@
       "heading": true
     },
     {
-      "term": "young diagrams",
-      "heading": true
+      "term": "sigma chi",
+      "heading": false
     }
   ],
   "pageLabels": [

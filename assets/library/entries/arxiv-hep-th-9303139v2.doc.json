@@ -841,11 +841,11 @@
           "heading": true
         },
         {
-          "term": "infinitesimal norm",
+          "term": "haar measure",
           "heading": false
         },
         {
-          "term": "haar measure",
+          "term": "infinitesimal norm",
           "heading": false
         },
         {
@@ -877,11 +877,11 @@
           "heading": false
         },
         {
-          "term": "hat varphi",
+          "term": "delta hat",
           "heading": false
         },
         {
-          "term": "delta hat",
+          "term": "hat varphi",
           "heading": false
         },
         {
@@ -1137,11 +1137,11 @@
           "heading": true
         },
         {
-          "term": "analytical continuation",
+          "term": "varphi",
           "heading": false
         },
         {
-          "term": "varphi",
+          "term": "analytical continuation",
           "heading": false
         }
       ],
@@ -1428,7 +1428,7 @@
           "heading": false
         },
         {
-          "term": "gamma tilde",
+          "term": "gamma lambda",
           "heading": false
         },
         {
@@ -1444,7 +1444,7 @@
           "heading": false
         },
         {
-          "term": "delta tilde",
+          "term": "delta lambda",
           "heading": false
         }
       ],
@@ -1679,11 +1679,11 @@
           "heading": false
         },
         {
-          "term": "kontsevich models",
+          "term": "continuum theory",
           "heading": false
         },
         {
-          "term": "continuum theory",
+          "term": "kontsevich models",
           "heading": false
         },
         {
@@ -1823,12 +1823,12 @@
           "heading": false
         },
         {
-          "term": "kontsevich model",
-          "heading": true
-        },
-        {
           "term": "cal log",
           "heading": false
+        },
+        {
+          "term": "kontsevich model",
+          "heading": true
         },
         {
           "term": "cal hat",
@@ -1997,11 +1997,11 @@
       "heading": false
     },
     {
-      "term": "matrix cal",
+      "term": "frac int",
       "heading": false
     },
     {
-      "term": "frac int",
+      "term": "matrix cal",
       "heading": false
     }
   ],

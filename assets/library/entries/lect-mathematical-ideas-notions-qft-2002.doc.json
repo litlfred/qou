@@ -254,11 +254,11 @@
           "heading": false
         },
         {
-          "term": "smooth",
+          "term": "taylor",
           "heading": false
         },
         {
-          "term": "taylor",
+          "term": "smooth",
           "heading": false
         }
       ],
@@ -551,11 +551,11 @@
           "heading": false
         },
         {
-          "term": "graphs",
+          "term": "quantum field",
           "heading": false
         },
         {
-          "term": "quantum field",
+          "term": "graphs",
           "heading": false
         }
       ],
@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "i-valent",
           "heading": false
         },
         {
-          "term": "i-valent",
+          "term": "graph",
           "heading": false
         }
       ],
@@ -1249,11 +1249,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "adjacent sides",
+          "term": "m-gon",
           "heading": false
         },
         {
-          "term": "m-gon",
+          "term": "adjacent sides",
           "heading": false
         },
         {
@@ -1535,11 +1535,11 @@
           "heading": false
         },
         {
-          "term": "marked point",
+          "term": "simplicial complex",
           "heading": false
         },
         {
-          "term": "simplicial complex",
+          "term": "marked point",
           "heading": false
         },
         {
@@ -1745,11 +1745,11 @@
           "heading": false
         },
         {
-          "term": "glued",
+          "term": "satisfies condition",
           "heading": false
         },
         {
-          "term": "satisfies condition",
+          "term": "glued",
           "heading": false
         },
         {
@@ -3859,7 +3859,7 @@
           "heading": false
         },
         {
-          "term": "massless",
+          "term": "fermions",
           "heading": false
         }
       ],
@@ -3953,7 +3953,7 @@
       "heading": false
     },
     {
-      "term": "notions",
+      "term": "corresponding quantum",
       "heading": false
     },
     {

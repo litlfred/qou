@@ -482,11 +482,11 @@
           "heading": false
         },
         {
-          "term": "e2π",
+          "term": "hyperbolic volume",
           "heading": false
         },
         {
-          "term": "hyperbolic volume",
+          "term": "e2π",
           "heading": false
         },
         {
@@ -878,11 +878,11 @@
           "heading": false
         },
         {
-          "term": "ˆgi",
+          "term": "log sin",
           "heading": false
         },
         {
-          "term": "log sin",
+          "term": "ˆgi",
           "heading": false
         },
         {
@@ -974,11 +974,11 @@
           "heading": false
         },
         {
-          "term": "tmax",
+          "term": "above estimate",
           "heading": false
         },
         {
-          "term": "above estimate",
+          "term": "tmax",
           "heading": false
         },
         {
@@ -1558,7 +1558,7 @@
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "jones polynomial",
           "heading": false
         }
       ],

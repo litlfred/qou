@@ -561,6 +561,38 @@
     "note": "The octonions $\\mathbb{O}$ = ℝ_F[(ℤ/2)³] realised as the group algebra of (ℤ/2)³ twisted by a sign 2-cochain F that is not a 2-cocycle (dF ≠ 0) — octonion non-associativity as a pentagon-cochain deformation, the associativity-side analogue of the braiding/hexagon (quantum-group) deformation. The multiplication associator dF is a coboundary (cohomologically trivial); Albuquerque–Majid's nontrivial H³ class is the category associator of Vect_(ℤ/2)³^ω. Cited in the genus-4 octonion-recovery audit (docs/audits/2026-07-12-octonion-recovery-from-genus4-analysis.md). Full text held since 2026-11-15 as library/arxiv-math-9802116v1/ (owner upload, commit 890d9e21)."
   },
   {
+    "id": "alekseev1995",
+    "type": "article-journal",
+    "title": "Combinatorial quantization of the Hamiltonian Chern-Simons theory I",
+    "author": [
+      {
+        "family": "Alekseev",
+        "given": "Anton Yu."
+      },
+      {
+        "family": "Grosse",
+        "given": "Harald"
+      },
+      {
+        "family": "Schomerus",
+        "given": "Volker"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "172",
+    "issue": "2",
+    "page": "317-358",
+    "DOI": "10.1007/BF02099431",
+    "URL": "https://doi.org/10.1007/BF02099431"
+  },
+  {
     "id": "aleksejevs-barkanova-2013",
     "type": "paper-conference",
     "title": "Hadron Structure in Chiral Perturbation Theory",
@@ -2419,8 +2451,65 @@
     "issue": "2",
     "page": "423-472",
     "DOI": "10.1016/0040-9383(95)93237-2",
-    "URL": "https://doi.org/10.1016/0040-9383(95)93237-2",
-    "note": "Foundational finite-type (Vassiliev) invariant paper: chord diagrams, the one-term (framing) and four-term (4T) relations, the algebra of weight systems, and Kontsevich's universality (the symbol of a finite-type invariant is a weight system, and every weight system is realized). Literature input for the QOU/KnotTheory/Vassiliev finite-type scaffold (ChordDiagram/FourTermRelation/WeightSystem/FiniteTypeInvariant) and the SymbolIsWeightSystem conjecture class in MilnorVassilievBridge.lean. Added 2026-08-01 (Vassiliev-infra scaffold for the #4471 exact-order Milnor bridge)."
+    "URL": "https://www.math.toronto.edu/~drorbn/papers/OnVassiliev/OnVassiliev.pdf",
+    "note": "PDF library/bar-natan-1995-vassiliev/ — Author open-access PDF (math.toronto.edu/~drorbn/papers/OnVassiliev/OnVassiliev.pdf). Foundational finite-type (Vassiliev) invariant paper: chord diagrams, the one-term (framing) and four-term (4T) relations, the algebra of weight systems, and Kontsevich's universality via iterated-integral monodromy of the KZ connection (Pillar 2, bean qou-oaex; literature input for QOU/KnotTheory/Vassiliev and MilnorVassilievBridge.lean)."
+  },
+  {
+    "id": "barnatan1997-nat",
+    "type": "chapter",
+    "title": "Non-associative tangles",
+    "author": [
+      {
+        "family": "Bar-Natan",
+        "given": "Dror"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Kazez",
+        "given": "William H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Geometric Topology (Proceedings of the 1993 Georgia International Topology Conference)",
+    "publisher": "American Mathematical Society",
+    "volume": "2.1",
+    "page": "139-183",
+    "URL": "https://www.math.toronto.edu/~drorbn/papers/nat/nat.pdf",
+    "collection-title": "AMS/IP Studies in Advanced Mathematics",
+    "publisher-place": "Providence, RI",
+    "note": "PDF library/bar-natan-1997-non-associative-tangles/ — Author open-access PDF (math.toronto.edu/~drorbn/papers/nat/nat.pdf). Combinatorial construction of the universal Vassiliev–Kontsevich invariant via parenthesized (non-associative) tangles, braiding R = s · exp(h t_{12}/2), and Drinfeld associators (Pillar 2, bean qou-oaex)."
+  },
+  {
+    "id": "barnatan1998-associators",
+    "type": "article-journal",
+    "title": "On associators and the Grothendieck–Teichmuller group, I",
+    "author": [
+      {
+        "family": "Bar-Natan",
+        "given": "Dror"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica, New Series",
+    "volume": "4",
+    "issue": "2",
+    "page": "183-212",
+    "DOI": "10.1007/s000290050029",
+    "URL": "https://arxiv.org/abs/q-alg/9606021",
+    "note": "PDF library/arxiv-q-alg-9606021v4/ — arXiv:q-alg/9606021v4. Algebraic/categorical formulation of Drinfeld associators, pentagon and hexagon equations conjugating the infinitesimal braiding exp(h t_{12}/2), and the Grothendieck–Teichmüller group (Pillar 2, bean qou-oaex)."
   },
   {
     "id": "barnatan2024",
@@ -3219,6 +3308,77 @@
     "DOI": "10.1007/BF03321025",
     "URL": "https://doi.org/10.1007/BF03321025",
     "note": "Registered 2026-08-01 (awzero, bean qou-k16h) at METADATA-VERIFICATION level only: title/authors/journal/volume/pages/DOI corroborated by two independent search-index hits on the Springer landing page; the full text was NOT retrievable in this environment (proxy 403 on Springer), so no theorem statement is imported from it. Springer renders the online year as 2004 for CMFT volume 3 (nominally the 2003 volume). Classical home of the geometric-progression zero asymptotics for entire solutions of q-functional equations with a Newton–Puiseux hypothesis — the literature context (not the source) of the A_w zero localization proved independently in docs/audits/2026-08-01-awzero-asymptotics.md."
+  },
+  {
+    "id": "berry1984",
+    "type": "article-journal",
+    "title": "Quantal phase factors accompanying adiabatic changes",
+    "author": [
+      {
+        "family": "Berry",
+        "given": "Michael Victor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences",
+    "volume": "392",
+    "issue": "1802",
+    "page": "45-57",
+    "DOI": "10.1098/rspa.1984.0023",
+    "URL": "https://doi.org/10.1098/rspa.1984.0023"
+  },
+  {
+    "id": "berry1990",
+    "type": "article-journal",
+    "title": "Histories of adiabatic quantum transitions",
+    "author": [
+      {
+        "family": "Berry",
+        "given": "Michael Victor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences",
+    "volume": "429",
+    "issue": "1876",
+    "page": "61-72",
+    "DOI": "10.1098/rspa.1990.0051",
+    "URL": "https://doi.org/10.1098/rspa.1990.0051"
+  },
+  {
+    "id": "berthelot1974",
+    "type": "book",
+    "title": "Cohomologie Cristalline des Schémas de Caractéristique $p > 0$",
+    "author": [
+      {
+        "family": "Berthelot",
+        "given": "Pierre"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1974
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "DOI": "10.1007/BFb0068636",
+    "URL": "https://doi.org/10.1007/BFb0068636",
+    "collection-title": "Lecture Notes in Mathematics",
+    "collection-number": "407"
   },
   {
     "id": "bertsimas1997",
@@ -4045,6 +4205,34 @@
     "note": "Topology 22(1) (1983), 47-82. Verified via Crossref REST API (DOI 10.1016/0040-9383(83)90045-9) (2026-11-28). Introduces branched 2-manifold templates (knot-holders) by quotienting stable foliations of 3-dimensional hyperbolic/semiflow sets, proving periodic orbits project isotopically to positive-braid template knots (Sections 2-4)."
   },
   {
+    "id": "birman1990",
+    "type": "article-journal",
+    "title": "Studying links via closed braids IV: composite links and split links",
+    "author": [
+      {
+        "family": "Birman",
+        "given": "Joan S."
+      },
+      {
+        "family": "Menasco",
+        "given": "William W."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "102",
+    "issue": "1",
+    "page": "115-139",
+    "DOI": "10.1007/BF01233423",
+    "URL": "https://doi.org/10.1007/BF01233423"
+  },
+  {
     "id": "birmanlin1993",
     "type": "article-journal",
     "title": "Knot polynomials and Vassiliev's invariants",
@@ -4348,8 +4536,11 @@
     },
     "container-title": "Physics Reports",
     "volume": "470",
+    "issue": "5-6",
     "page": "151-238",
-    "note": "PDF library/phys-rep09/ — The Magnus expansion — the classical counterpart of the non-Abelian Stokes material."
+    "DOI": "10.1016/j.physrep.2008.11.001",
+    "URL": "https://arxiv.org/abs/0810.5488",
+    "note": "PDF library/phys-rep09/ — arXiv:0810.5488. Comprehensive review of the Magnus expansion (transfer operator = exp(Ω)), convergence radii, Chen–Strichartz iterated-integral formulas, and non-Abelian Stokes / time-ordered exponential counterparts (Pillar 1, bean qou-oaex)."
   },
   {
     "id": "bleecker1981",
@@ -5742,6 +5933,34 @@
     "note": "PDF library/9710022v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "buffenoir1995",
+    "type": "article-journal",
+    "title": "Two dimensional lattice gauge theory based on a quantum group",
+    "author": [
+      {
+        "family": "Buffenoir",
+        "given": "Eric"
+      },
+      {
+        "family": "Roche",
+        "given": "Philippe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "170",
+    "issue": "3",
+    "page": "669-698",
+    "DOI": "10.1007/BF02099153",
+    "URL": "https://doi.org/10.1007/BF02099153"
+  },
+  {
     "id": "bugeaud2011",
     "type": "article-journal",
     "title": "Classification analytique et théorie de Galois locales des modules aux q-différences à pentes non entières",
@@ -5898,6 +6117,29 @@
     "issue": 1,
     "page": "163-193",
     "DOI": "10.1090/jams/908"
+  },
+  {
+    "id": "buser1992",
+    "type": "book",
+    "title": "Geometry and Spectra of Compact Riemann Surfaces",
+    "author": [
+      {
+        "family": "Buser",
+        "given": "Peter"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "publisher": "Birkhäuser Boston",
+    "DOI": "10.1007/978-0-8176-4992-0",
+    "URL": "https://doi.org/10.1007/978-0-8176-4992-0",
+    "collection-title": "Progress in Mathematics",
+    "collection-number": "106"
   },
   {
     "id": "butruille2005",
@@ -6669,6 +6911,56 @@
     "note": "arXiv:1909.06797 [hep-th]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-1909.06797v5/. Cited by library path in QOU/BraidKnot/M1EdgeCalculus.lean. Year is the v1 year; the held copy is v5 (14 Apr 2021). Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
   },
   {
+    "id": "chen1957",
+    "type": "article-journal",
+    "title": "Integration of paths, geometric invariants and a generalized Baker–Hausdorff formula",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Kuo-Tsai"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1957
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "65",
+    "issue": "1",
+    "page": "163-178",
+    "DOI": "10.2307/1969671",
+    "URL": "https://doi.org/10.2307/1969671",
+    "note": "Iterated path integrals Taking values in a completed tensor algebra whose logarithm yields Lie series via a generalized Baker–Campbell–Hausdorff theorem (Pillar 1, bean qou-oaex). Closed-access JSTOR/Annals archive (OpenAlex is_oa=false)."
+  },
+  {
+    "id": "chen1977",
+    "type": "article-journal",
+    "title": "Iterated path integrals",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Kuo-Tsai"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1977
+        ]
+      ]
+    },
+    "container-title": "Bulletin of the American Mathematical Society",
+    "volume": "83",
+    "issue": "5",
+    "page": "831-879",
+    "DOI": "10.1090/S0002-9904-1977-14320-6",
+    "URL": "https://www.ams.org/journals/bull/1977-83-05/S0002-9904-1977-14320-6/S0002-9904-1977-14320-6.pdf",
+    "note": "PDF library/chen-1977-iterated-path-integrals/ — AMS open-access survey of iterated path integrals, shuffle Hopf algebras, formal power series connections (transport = iterated-integral exponential of a Lie-valued 1-form), and loop-space cohomology (Pillar 1, bean qou-oaex)."
+  },
+  {
     "id": "arxiv-2410.14661v1",
     "type": "article",
     "title": "On the asymptotic expansion of various quantum invariants III: the Reshetikhin-Turaev invariants of closed hyperbolic 3-manifolds obtained by integral surgery along the figure-eight knot",
@@ -6814,6 +7106,34 @@
     },
     "URL": "https://arxiv.org/abs/2501.03260",
     "note": "arXiv:2501.03260v1 [physics.gen-ph], 3 Jan 2025. No journal reference on page 1. Ingested 2026-11-22 as library/arxiv-2501.03260v1/ from an owner chat upload. Maps helon states to the SU(3)_c x U(1)_em weight lattice, recovers Lambek's 4-vector model, introduces a 5-vector representation, reads chirality through B_3 -> PSL(2,Z), and proposes colour-matched braid multiplication for composites. HUMAN-REVIEW: unreviewed."
+  },
+  {
+    "id": "chevalley-weil1934",
+    "type": "article-journal",
+    "title": "Über das Verhalten der Integrale 1. Gattung bei Automorphismen des Funktionenkörpers",
+    "author": [
+      {
+        "family": "Chevalley",
+        "given": "Claude"
+      },
+      {
+        "family": "Weil",
+        "given": "André"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1934
+        ]
+      ]
+    },
+    "container-title": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
+    "volume": "10",
+    "issue": "1",
+    "page": "358-365",
+    "DOI": "10.1007/BF02940687",
+    "URL": "https://doi.org/10.1007/BF02940687"
   },
   {
     "id": "chlouveraki2016",
@@ -7595,6 +7915,30 @@
     "container-title": "arXiv preprint",
     "URL": "https://arxiv.org/abs/1505.02478",
     "note": "Two-sided result on integration over $\\mathbf{No}$. Positive: defines a robust algebraic integral for semi-algebraic, analytic, and Écalle–Borel transserial functions by routing through Hardy-field germs and the surreal–transseries correspondence. Negative: proves set-theoretic obstructions ruling out a translation-invariant integration operator on the full ring $C(\\mathbf{No})$ of continuous surreal functions. Motivates the audit-style 'what survives' framing of \\ref{rem:analytic-obstructions}: QOU never needs a measure on $C(\\mathbf{No})$ — only the algebraic transfer of a small set of field-polymorphic constructions, all of which lift unchanged (\\ref{rem:algebraic-core-survives})."
+  },
+  {
+    "id": "cottingham1963",
+    "type": "article-journal",
+    "title": "The neutron proton mass difference and electron scattering experiments",
+    "author": [
+      {
+        "family": "Cottingham",
+        "given": "W. N."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "container-title": "Annals of Physics",
+    "volume": "25",
+    "issue": "3",
+    "page": "424-432",
+    "DOI": "10.1016/0003-4916(63)90023-X",
+    "URL": "https://doi.org/10.1016/0003-4916(63)90023-X"
   },
   {
     "id": "craciun-dickenstein-shiu-sturmfels2009",
@@ -11594,6 +11938,27 @@
     "DOI": "10.1023/A:1022412010826"
   },
   {
+    "id": "foot1994",
+    "type": "article",
+    "title": "A note on Koide's lepton mass relation",
+    "author": [
+      {
+        "family": "Foot",
+        "given": "Robert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.hep-ph/9402242",
+    "URL": "https://arxiv.org/abs/hep-ph/9402242",
+    "note": "arXiv:hep-ph/9402242; geometric interpretation of Koide's charged-lepton mass relation."
+  },
+  {
     "id": "forster1981",
     "type": "book",
     "title": "Lectures on Riemann Surfaces",
@@ -11738,6 +12103,34 @@
     "container-title": "arXiv preprint",
     "URL": "https://arxiv.org/abs/math/9909088",
     "note": "arXiv:math/9909088. Added 2026-05-19 from library/ gap audit. Possible fit with QOU's categorical / constructible-sheaves content but no obvious citation target found in current QOU prose; mark pending-placement."
+  },
+  {
+    "id": "franks1987",
+    "type": "article-journal",
+    "title": "Braids and the Jones Polynomial",
+    "author": [
+      {
+        "family": "Franks",
+        "given": "John"
+      },
+      {
+        "family": "Williams",
+        "given": "Robert F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Transactions of the American Mathematical Society",
+    "volume": "303",
+    "issue": "1",
+    "page": "97-108",
+    "DOI": "10.1090/S0002-9947-1987-0896009-2",
+    "URL": "https://doi.org/10.1090/S0002-9947-1987-0896009-2"
   },
   {
     "id": "frechet-shohat1931",
@@ -13631,6 +14024,33 @@
     "note": "Journal publication: Crelle's J. 482 (1997), 191–213 (DOI 10.1515/crll.1997.482.191); arXiv:math/0405508 (2004 post-publication upload). The id 'geck-lambropoulou-2004' is retained for cross-ref stability, matching orellana1998."
   },
   {
+    "id": "geck2000",
+    "type": "book",
+    "title": "Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras",
+    "author": [
+      {
+        "family": "Geck",
+        "given": "Meinolf"
+      },
+      {
+        "family": "Pfeiffer",
+        "given": "Götz"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "publisher": "Oxford University Press",
+    "DOI": "10.1093/oso/9780198502500.001.0001",
+    "URL": "https://doi.org/10.1093/oso/9780198502500.001.0001",
+    "collection-title": "London Mathematical Society Monographs",
+    "collection-number": "21"
+  },
+  {
     "id": "geckpfeiffer2000",
     "type": "book",
     "title": "Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras",
@@ -15402,6 +15822,31 @@
     "note": "arXiv:math/0408078v2 [math.GT] (3 Apr 2009). Journal reference not on page 1 and not added. Ingested 2026-11-18 as library/arxiv-math-0408078v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "hain1997-malcev",
+    "type": "article-journal",
+    "title": "Infinitesimal presentations of the Torelli groups",
+    "author": [
+      {
+        "family": "Hain",
+        "given": "Richard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Journal of the American Mathematical Society",
+    "volume": "10",
+    "issue": "3",
+    "page": "597-651",
+    "DOI": "10.1090/S0894-0347-97-00235-X",
+    "URL": "https://arxiv.org/abs/alg-geom/9512001",
+    "note": "PDF library/arxiv-alg-geom-9512001v2/ — arXiv:alg-geom/9512001v2. Explicit Mal'cev completion, Quillen completed group ring / group-like log isomorphism, and Chen's 1-minimal model presentation of fundamental and Torelli/mapping-class Lie algebras (Pillar 5, bean qou-oaex)."
+  },
+  {
     "id": "hajac-majid1999",
     "type": "article-journal",
     "title": "Projective module description of the $q$-monopole",
@@ -15795,6 +16240,38 @@
     "URL": "https://doi.org/10.1007/s00220-021-04040-y"
   },
   {
+    "id": "harrison2002",
+    "type": "article-journal",
+    "title": "Tri-bimaximal mixing and the neutrino oscillation data",
+    "author": [
+      {
+        "family": "Harrison",
+        "given": "P. F."
+      },
+      {
+        "family": "Perkins",
+        "given": "D. H."
+      },
+      {
+        "family": "Scott",
+        "given": "W. G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "volume": "530",
+    "issue": "1-4",
+    "page": "167-173",
+    "DOI": "10.1016/S0370-2693(02)01336-9",
+    "URL": "https://doi.org/10.1016/S0370-2693(02)01336-9"
+  },
+  {
     "id": "hartshorne1966",
     "type": "book",
     "title": "Residues and Duality",
@@ -15839,6 +16316,34 @@
     "DOI": "10.1007/978-1-4757-3849-0",
     "URL": "https://doi.org/10.1007/978-1-4757-3849-0",
     "note": "Graduate Texts in Mathematics 52. Cited for Riemann–Roch on a curve (IV.1), Serre duality (III.7), the canonical embedding of a non-hyperelliptic genus-4 curve as a (2,3) complete intersection in P^3 (IV.5, Example 5.2.2), and the normal-bundle sequence of a complete intersection (II.8). Not ingested."
+  },
+  {
+    "id": "hasse-schmidt1937",
+    "type": "article-journal",
+    "title": "Noch eine Begründung der Theorie der höheren Differentialquotienten in einem algebraischen Funktionenkörper einer Unbestimmten",
+    "author": [
+      {
+        "family": "Hasse",
+        "given": "H."
+      },
+      {
+        "family": "Schmidt",
+        "given": "F. K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1937
+        ]
+      ]
+    },
+    "container-title": "Journal für die reine und angewandte Mathematik",
+    "volume": "177",
+    "page": "215-237",
+    "DOI": "10.1515/crll.1937.177.215",
+    "URL": "https://resolver.sub.uni-goettingen.de/purl?PPN243919689_0177",
+    "note": "PDF library/hasse-schmidt-1937-differentialquotienten/ — GDZ Göttingen open-access scan (LOG_0022 + LOG_0023, pp. 215–237, extracted with deu+eng OCR). Introduces iterative higher derivations (D^{(n)})_{n>=0} satisfying Leibniz and Vandermonde-binomial composition D^{(i)} ∘ D^{(j)} = C(i+j,i) D^{(i+j)} as the characteristic-free / char-p replacement for the formal exponential exp(tD) = ∑ t^n D^n / n! (Pillar 4, bean qou-oaex)."
   },
   {
     "id": "hatcher2002",
@@ -16872,6 +17377,88 @@
     "note": "PDF library/arxiv-1108.5365v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "isaev-ogievetsky2005",
+    "type": "article-journal",
+    "title": "On representations of Hecke algebras",
+    "author": [
+      {
+        "family": "Isaev",
+        "given": "A. P."
+      },
+      {
+        "family": "Ogievetsky",
+        "given": "O. V."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "Czechoslovak Journal of Physics",
+    "volume": "55",
+    "issue": "11",
+    "page": "1433-1441",
+    "DOI": "10.1007/s10582-006-0022-9",
+    "URL": "https://doi.org/10.1007/s10582-006-0022-9",
+    "note": "Constructs representations of type-A Hecke algebras from the commutative subalgebra of multiplicative Jucys–Murphy elements J_k = T_{k-1} ... T_1^2 ... T_{k-1} and Baxterized Yang–Baxter R-matrices (Pillar 6, bean qou-oaex). Closed-access Springer issue; expanded open-access exposition ingested as isaev-ogievetsky2009 (library/arxiv-0912.3701v1/)."
+  },
+  {
+    "id": "isaev-ogievetsky2008",
+    "type": "article-journal",
+    "title": "On the idempotents of Hecke algebras",
+    "author": [
+      {
+        "family": "Isaev",
+        "given": "A. P."
+      },
+      {
+        "family": "Ogievetsky",
+        "given": "O. V."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "container-title": "Letters in Mathematical Physics",
+    "volume": "85",
+    "issue": "1",
+    "page": "79-90",
+    "DOI": "10.1007/s11005-008-0254-7",
+    "URL": "https://arxiv.org/abs/0804.4214",
+    "note": "PDF library/arxiv-0804.4214v1/ — arXiv:0804.4214v1. Explicit primitive idempotents and spectral projectors of type-A Iwahori–Hecke algebras expressed as rational functions of multiplicative Jucys–Murphy elements J_k = T_{k-1} ... T_1^2 ... T_{k-1} (Pillar 6, bean qou-oaex)."
+  },
+  {
+    "id": "isaev-ogievetsky2009",
+    "type": "article",
+    "title": "Representations of A-type Hecke algebras",
+    "author": [
+      {
+        "family": "Isaev",
+        "given": "A. P."
+      },
+      {
+        "family": "Ogievetsky",
+        "given": "O."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/0912.3701",
+    "note": "PDF library/arxiv-0912.3701v1/ — arXiv:0912.3701v1. Open-access derivation of seminormal representations of A-type Hecke algebras from the commutative subalgebra of multiplicative Jucys–Murphy elements J_k = T_{k-1} ... T_1^2 ... T_{k-1} and Baxterized Yang–Baxter elements (Pillar 6, bean qou-oaex)."
+  },
+  {
     "id": "ismail-masson1994",
     "type": "article-journal",
     "title": "q-Hermite polynomials, biorthogonal rational functions, and q-beta integrals",
@@ -17551,6 +18138,34 @@
     "note": "Zeitschrift für Physik 161 (1961), no. 4, 454-474. First experimental demonstration of free-electron Fraunhofer diffraction through micro-fabricated copper double and multiple slits (50 keV electron beam). Verified via Crossref & OpenAlex APIs (2026-11-28)."
   },
   {
+    "id": "joyal1993",
+    "type": "article-journal",
+    "title": "Braided Tensor Categories",
+    "author": [
+      {
+        "family": "Joyal",
+        "given": "André"
+      },
+      {
+        "family": "Street",
+        "given": "Ross"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "102",
+    "issue": "1",
+    "page": "20-78",
+    "DOI": "10.1006/aima.1993.1055",
+    "URL": "https://doi.org/10.1006/aima.1993.1055"
+  },
+  {
     "id": "joyce1982",
     "type": "article-journal",
     "title": "A classifying invariant of knots, the knot quandle",
@@ -18120,6 +18735,30 @@
     "collection-number": "247"
   },
   {
+    "id": "kato1950",
+    "type": "article-journal",
+    "title": "On the Adiabatic Theorem of Quantum Mechanics",
+    "author": [
+      {
+        "family": "Kato",
+        "given": "Tosio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1950
+        ]
+      ]
+    },
+    "container-title": "Journal of the Physical Society of Japan",
+    "volume": "5",
+    "issue": "6",
+    "page": "435-439",
+    "DOI": "10.1143/JPSJ.5.435",
+    "URL": "https://doi.org/10.1143/JPSJ.5.435"
+  },
+  {
     "id": "kattan2024",
     "type": "article",
     "title": "Hecke–Farey coordinates for Bring’s surface",
@@ -18476,6 +19115,30 @@
     "note": "PDF library/arxiv-2402.04839v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "keigher1997",
+    "type": "article-journal",
+    "title": "On the ring of Hurwitz series",
+    "author": [
+      {
+        "family": "Keigher",
+        "given": "William F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Communications in Algebra",
+    "volume": "25",
+    "issue": "6",
+    "page": "1845-1859",
+    "DOI": "10.1080/00927879708825957",
+    "URL": "https://doi.org/10.1080/00927879708825957"
+  },
+  {
     "id": "kelly1982",
     "type": "book",
     "title": "Basic Concepts of Enriched Category Theory",
@@ -18743,6 +19406,63 @@
       }
     ],
     "note": "PDF library/kirbycal/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "kirbymelvin1991",
+    "type": "article-journal",
+    "title": "The 3-manifold invariants of Witten and Reshetikhin-Turaev for $\\mathfrak{sl}(2,\\mathbb{C})$",
+    "author": [
+      {
+        "family": "Kirby",
+        "given": "Robion"
+      },
+      {
+        "family": "Melvin",
+        "given": "Paul"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "105",
+    "issue": "1",
+    "page": "473-545",
+    "DOI": "10.1007/BF01232277",
+    "URL": "https://doi.org/10.1007/BF01232277"
+  },
+  {
+    "id": "kirillov-reshetikhin1990",
+    "type": "article-journal",
+    "title": "q-Weyl group and a multiplicative formula for universal R-matrices",
+    "author": [
+      {
+        "family": "Kirillov",
+        "given": "A. N."
+      },
+      {
+        "family": "Reshetikhin",
+        "given": "N."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "134",
+    "issue": "2",
+    "page": "421-431",
+    "DOI": "10.1007/BF02097710",
+    "URL": "https://doi.org/10.1007/BF02097710",
+    "note": "Quantum Weyl group braid action and multiplicative q-exponential factorization R = q^{H⊗H/2} ∏_β exp_q((q - q^{-1}) E_β ⊗ F_β) of the universal R-matrix over positive roots (Pillar 3, bean qou-oaex). Closed-access Springer / anti-bot HTML-gated on Project Euclid; CSL-only per anti-bot policy."
   },
   {
     "id": "kirillov-reshetikhin1989",
@@ -19116,6 +19836,36 @@
     "collection-number": 59
   },
   {
+    "id": "koekoek-lesky-swarttouw2010",
+    "type": "book",
+    "title": "Hypergeometric Orthogonal Polynomials and Their $q$-Analogues",
+    "author": [
+      {
+        "family": "Koekoek",
+        "given": "Roelof"
+      },
+      {
+        "family": "Lesky",
+        "given": "Peter A."
+      },
+      {
+        "family": "Swarttouw",
+        "given": "René F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "DOI": "10.1007/978-3-642-05014-5",
+    "URL": "https://doi.org/10.1007/978-3-642-05014-5",
+    "collection-title": "Springer Monographs in Mathematics"
+  },
+  {
     "id": "koelink-stokman-2003",
     "type": "article",
     "title": "Askey-Wilson functions and quantum groups",
@@ -19194,6 +19944,34 @@
     "note": "Theorem: matrix coefficients of $E_q(2)$ are Hahn–Exton q-Bessel functions $J_\\nu^{(3)}(x;q)$; the q-Bessel satisfies a second-order q-difference equation and the q-analogue of Bessel's three-term contiguity. Canonical reference for the QOU $c_k$ q-difference kernel = q-Bessel operator identification (\\#1839/\\#1880)."
   },
   {
+    "id": "kogut-susskind1975",
+    "type": "article-journal",
+    "title": "Hamiltonian formulation of Wilson's lattice gauge theories",
+    "author": [
+      {
+        "family": "Kogut",
+        "given": "John"
+      },
+      {
+        "family": "Susskind",
+        "given": "Leonard"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "11",
+    "issue": "2",
+    "page": "395-408",
+    "DOI": "10.1103/PhysRevD.11.395",
+    "URL": "https://doi.org/10.1103/PhysRevD.11.395"
+  },
+  {
     "id": "kohno1987",
     "type": "article-journal",
     "title": "Monodromy representations of braid groups and Yang-Baxter equations",
@@ -19217,6 +19995,78 @@
     "DOI": "10.5802/aif.1114",
     "URL": "https://www.numdam.org/item/AIF_1987__37_4_139_0/",
     "note": "Open-access NUMDAM copy ingested at library/kohno1987-aif/ (23 pp., 6 sections). Proves that the monodromy of the Knizhnik-Zamolodchikov connection over X_n is equivalent to the Jimbo quantum R-matrix representation factoring through Iwahori's Hecke algebra H_n(q) for sl(m,C) (Theorem 1.2.8, eq. 1.2.9, and Remark 1.3.14 for arbitrary complex coupling when completely reducible) and for higher spin-j representations of sl(2,C) (Theorem 2.2.4)."
+  },
+  {
+    "id": "koide1983plb",
+    "type": "article-journal",
+    "title": "A fermion-boson composite model of quarks and leptons",
+    "author": [
+      {
+        "family": "Koide",
+        "given": "Yoshio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "volume": "120",
+    "issue": "1-3",
+    "page": "161-165",
+    "DOI": "10.1016/0370-2693(83)90644-5",
+    "URL": "https://doi.org/10.1016/0370-2693(83)90644-5"
+  },
+  {
+    "id": "koide1983prd",
+    "type": "article-journal",
+    "title": "New view of quark and lepton mass hierarchy",
+    "author": [
+      {
+        "family": "Koide",
+        "given": "Yoshio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "28",
+    "issue": "1",
+    "page": "252-254",
+    "DOI": "10.1103/PhysRevD.28.252",
+    "URL": "https://doi.org/10.1103/PhysRevD.28.252"
+  },
+  {
+    "id": "koide1990mpla",
+    "type": "article-journal",
+    "title": "Charged lepton mass sum rule from $U(3)$-family Higgs potential model",
+    "author": [
+      {
+        "family": "Koide",
+        "given": "Yoshio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Modern Physics Letters A",
+    "volume": "5",
+    "issue": "28",
+    "page": "2319-2323",
+    "DOI": "10.1142/S0217732390002663",
+    "URL": "https://doi.org/10.1142/S0217732390002663"
   },
   {
     "id": "komendarczyk2008",
@@ -19438,6 +20288,30 @@
     "DOI": "10.1090/S0002-9947-1992-1069750-0",
     "URL": "https://arxiv.org/abs/1208.2521",
     "note": "The self-reciprocal q-Hankel transform on E_q(2); third (Hahn–Exton) q-Bessel eq. (1.2) with Hansen–Lommel orthogonality at the roots of C_α(q;μ)=0. Source for the keystone value-map q-Bessel node screens (KeystoneSelfDualSpectralNarrowing.lean; docs/audits/2026-07-04-keystone-qhankel-eq2-vacuum-row-sourced-refutation.md)."
+  },
+  {
+    "id": "koornwinder1989",
+    "type": "article-journal",
+    "title": "Representations of the twisted $SU(2)$ quantum group and some $q$-hypergeometric orthogonal polynomials",
+    "author": [
+      {
+        "family": "Koornwinder",
+        "given": "Tom H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "container-title": "Indagationes Mathematicae (Proceedings)",
+    "volume": "92",
+    "issue": "1",
+    "page": "97-117",
+    "DOI": "10.1016/S1385-7258(89)80020-4",
+    "URL": "https://doi.org/10.1016/S1385-7258(89)80020-4"
   },
   {
     "id": "koroteev-zeitlin2022",
@@ -20107,6 +20981,34 @@
     "note": "Rend. Sem. Mat. Fis. Milano 43 (1973), no. 1, 135-166 (reprinted in Repr. Theory Appl. Categ. 1 (2002), 1-37). Introduces enriched profunctors / bimodules and Cauchy completion over a closed category, providing the categorical `ev` (soundness) vs `coev` (locatedness) foundation formalized in `QOU/Core/LawvereCut.lean` and `QOU/Core/StagedSurrealLawvereCut.lean`. Verified via Crossref API (2026-11-28)."
   },
   {
+    "id": "le-murakami1996",
+    "type": "article-journal",
+    "title": "The universal Vassiliev–Kontsevich invariant for framed oriented links",
+    "author": [
+      {
+        "family": "Le",
+        "given": "Thang T. Q."
+      },
+      {
+        "family": "Murakami",
+        "given": "Jun"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Compositio Mathematica",
+    "volume": "102",
+    "issue": "1",
+    "page": "41-64",
+    "URL": "https://www.numdam.org/item/CM_1996__102_1_41_0.pdf",
+    "note": "PDF library/le-murakami-1996-universal-vassiliev-kontsevich/ — NUMDAM open-access PDF (also preprint arXiv:hep-th/9401016). Extension of the Kontsevich iterated-integral invariant to framed oriented tangles and links via KZ associators and elementary braiding exponentials (Pillar 2, bean qou-oaex)."
+  },
+  {
     "id": "le2000",
     "type": "article-journal",
     "title": "Integrality and symmetry of quantum link invariants",
@@ -20568,6 +21470,64 @@
     },
     "URL": "https://arxiv.org/abs/math/0103228",
     "note": "arXiv:math/0103228v2 [math.QA], 9 Apr 2002 (v1 2001, per the identifier). No journal reference is printed on the arXiv copy, so none is added. Ingested 2026-11-22 as library/arxiv-math-0103228v2/ from an owner chat upload. Survey of coideal subalgebras of U_q(g): generators, Harish-Chandra modules, the locally finite part, and the coideals that give quantum analogues U_q(g^theta) of symmetric pairs. HUMAN-REVIEW: unreviewed."
+  },
+  {
+    "id": "levendorskii-soibelman1990",
+    "type": "article-journal",
+    "title": "Some applications of the quantum Weyl groups",
+    "author": [
+      {
+        "family": "Levendorskii",
+        "given": "S. Z."
+      },
+      {
+        "family": "Soibelman",
+        "given": "Ya. S."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Journal of Geometry and Physics",
+    "volume": "7",
+    "issue": "2",
+    "page": "241-254",
+    "DOI": "10.1016/0393-0440(90)90013-S",
+    "URL": "https://doi.org/10.1016/0393-0440(90)90013-S",
+    "note": "Quantum Weyl group operators and root-vector multiplicative factorization for quantized universal enveloping algebras (Pillar 3, bean qou-oaex). Closed-access Elsevier journal issue (OpenAlex is_oa=false)."
+  },
+  {
+    "id": "levendorskii-soibelman1991",
+    "type": "article-journal",
+    "title": "Algebras of functions on compact quantum groups, Schubert cells and quantum tori",
+    "author": [
+      {
+        "family": "Levendorskii",
+        "given": "Serge"
+      },
+      {
+        "family": "Soibelman",
+        "given": "Yan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "139",
+    "issue": "1",
+    "page": "141-170",
+    "DOI": "10.1007/BF02102732",
+    "URL": "https://doi.org/10.1007/BF02102732",
+    "note": "Independent proof of the quantum Weyl group PBW root-vector ordering, Levendorskii–Soibelman convexity/commutation formula, and multiplicative q-divided-power exponential formula for the universal R-matrix (Pillar 3, bean qou-oaex). Closed-access Springer / anti-bot HTML-gated on Project Euclid; CSL-only per anti-bot policy."
   },
   {
     "id": "levin2005",
@@ -21576,6 +22536,31 @@
     "URL": "https://arxiv.org/abs/cond-mat/9912015"
   },
   {
+    "id": "magnus1954",
+    "type": "article-journal",
+    "title": "On the exponential solution of differential equations for a linear operator",
+    "author": [
+      {
+        "family": "Magnus",
+        "given": "Wilhelm"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1954
+        ]
+      ]
+    },
+    "container-title": "Communications on Pure and Applied Mathematics",
+    "volume": "7",
+    "issue": "4",
+    "page": "649-673",
+    "DOI": "10.1002/cpa.3160070404",
+    "URL": "https://doi.org/10.1002/cpa.3160070404",
+    "note": "Original Magnus expansion expressing the fundamental operator solution Y(t) = exp(Ω(t)) of dY/dt = A(t)Y as an iterated-commutator Lie series in the tangent operator A(t) (Pillar 1, bean qou-oaex). Closed-access Wiley journal issue (OpenAlex is_oa=false; no legitimate open-access preprint/report copy located)."
+  },
+  {
     "id": "mahboubi-sibut-pinote2021",
     "type": "article-journal",
     "title": "A formal proof of irrationality of zeta(3)",
@@ -21694,6 +22679,29 @@
     "page": "255-285",
     "DOI": "10.1007/s00220-005-1295-8",
     "URL": "https://arxiv.org/abs/math/0307351"
+  },
+  {
+    "id": "malcev1949",
+    "type": "article-journal",
+    "title": "Nilpotent torsion-free groups",
+    "author": [
+      {
+        "family": "Mal'cev",
+        "given": "A. I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1949
+        ]
+      ]
+    },
+    "container-title": "Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya",
+    "volume": "13",
+    "issue": "3",
+    "page": "201-212",
+    "note": "Original Mal'cev completion correspondence between torsion-free divisible nilpotent groups and finite-dimensional rational nilpotent Lie algebras via the Baker–Campbell–Hausdorff group law (Pillar 5, bean qou-oaex; Russian original Нильпотентные группы без кручения, MR0028843)."
   },
   {
     "id": "malkin2021",
@@ -23457,6 +24465,29 @@
     "DOI": "10.1137/S009753970038715X"
   },
   {
+    "id": "mumford1974",
+    "type": "chapter",
+    "title": "Prym Varieties I",
+    "author": [
+      {
+        "family": "Mumford",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1974
+        ]
+      ]
+    },
+    "container-title": "Contributions to Analysis",
+    "publisher": "Academic Press",
+    "page": "325-350",
+    "DOI": "10.1016/B978-0-12-044850-0.50032-0",
+    "URL": "https://doi.org/10.1016/B978-0-12-044850-0.50032-0"
+  },
+  {
     "id": "murakami2006",
     "type": "article",
     "title": "A version of the volume conjecture",
@@ -23729,6 +24760,30 @@
     "note": "PDF library/arxiv-2205.01282v2/ — Proves a Gukov-Pei-Putrov-Vafa conjecture for a wide class of plumbed 3-manifolds. NOT the same paper as habiro2004 despite a 0.66 title similarity — that near-match was rejected during re-linking."
   },
   {
+    "id": "murasugi1958",
+    "type": "article-journal",
+    "title": "On the Alexander polynomial of the alternating knot",
+    "author": [
+      {
+        "family": "Murasugi",
+        "given": "Kunio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1958
+        ]
+      ]
+    },
+    "container-title": "Osaka Mathematical Journal",
+    "volume": "10",
+    "issue": "2",
+    "page": "181-189",
+    "DOI": "10.18910/3567",
+    "URL": "https://doi.org/10.18910/3567"
+  },
+  {
     "id": "murasugi1958a",
     "type": "article-journal",
     "title": "On the genus of the alternating knot, I",
@@ -23961,6 +25016,31 @@
     "volume": "42",
     "page": "1-21",
     "note": "Cited in QOU as 'On Frobenius algebras II, Ann. of Math. 42' — the SECOND installment of Nakayama's two-part Frobenius-algebra series. Previously entry was Part I (vol 40); replaced 2026-05-19 per bib audit triage. Part I is in J. Math. Soc. Japan / Ann. Math. depending on source."
+  },
+  {
+    "id": "narvaez-macarro2009",
+    "type": "article-journal",
+    "title": "Hasse–Schmidt derivations, divided powers and differential smoothness",
+    "author": [
+      {
+        "family": "Narváez Macarro",
+        "given": "Luis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "Annales de l'Institut Fourier",
+    "volume": "59",
+    "issue": "7",
+    "page": "2979-3014",
+    "DOI": "10.5802/aif.2513",
+    "URL": "https://arxiv.org/abs/0903.0246",
+    "note": "PDF library/arxiv-0903.0246v1/ — arXiv:0903.0246v1 (also OA at Centre Mersenne DOI 10.5802/aif.2513). Connects Hasse–Schmidt derivations (ring endomorphisms A -> A[[t]] replacing exp(tD)), divided-power structures on rings of differential operators, and differential smoothness over arbitrary base rings (Pillar 4, bean qou-oaex)."
   },
   {
     "id": "nath2006",
@@ -24236,6 +25316,30 @@
     "note": "PDF library/arxiv-hep-th-0206161v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "nenciu1993",
+    "type": "article-journal",
+    "title": "Linear adiabatic theory. Exponential estimates",
+    "author": [
+      {
+        "family": "Nenciu",
+        "given": "Gheorghe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "152",
+    "issue": "3",
+    "page": "479-496",
+    "DOI": "10.1007/BF02096616",
+    "URL": "https://doi.org/10.1007/BF02096616"
+  },
+  {
     "id": "nest-tsygan-1995",
     "type": "article-journal",
     "title": "Algebraic index theorem",
@@ -24419,6 +25523,35 @@
     "URL": "https://arxiv.org/abs/math/0101155"
   },
   {
+    "id": "nikolaus-waldorf2013",
+    "type": "article-journal",
+    "title": "Four equivalent versions of nonabelian gerbes",
+    "author": [
+      {
+        "family": "Nikolaus",
+        "given": "Thomas"
+      },
+      {
+        "family": "Waldorf",
+        "given": "Konrad"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Pacific Journal of Mathematics",
+    "volume": "264",
+    "issue": "2",
+    "page": "355-420",
+    "DOI": "10.2140/pjm.2013.264.355",
+    "URL": "https://arxiv.org/abs/1103.4815",
+    "note": "PDF library/arxiv-1103.4815v3/ — arXiv:1103.4815v3 [math.DG]; journal metadata verified via CrossRef/OpenAlex (DOI 10.2140/pjm.2013.264.355)."
+  },
+  {
     "id": "nikshych-vainerman2002-quantum-groupoids",
     "type": "chapter",
     "title": "Finite Quantum Groupoids and Their Applications",
@@ -24579,6 +25712,31 @@
     "note": "PDF library/ki6c/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "ohtsuki1996",
+    "type": "article-journal",
+    "title": "Finite type invariants of integral homology 3-spheres",
+    "author": [
+      {
+        "family": "Ohtsuki",
+        "given": "Tomotada"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Journal of Knot Theory and Its Ramifications",
+    "volume": "5",
+    "issue": "1",
+    "page": "101-115",
+    "DOI": "10.1142/S0218216596000084",
+    "URL": "https://doi.org/10.1142/S0218216596000084",
+    "note": "Introduces the Ohtsuki finite-type filtration on Z-homology 3-spheres (building on Ohtsuki, Math. Proc. Cambridge Philos. Soc. 117(1), 83-112, 1995, DOI 10.1017/S0305004100072935)."
+  },
+  {
     "id": "ohtsuki2002",
     "type": "book",
     "title": "Quantum Invariants: A Study of Knots, 3-Manifolds, and Their Sets",
@@ -24660,6 +25818,35 @@
       }
     ],
     "note": "PDF library/1172-1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "okounkov-vershik1996",
+    "type": "article-journal",
+    "title": "A new approach to representation theory of symmetric groups",
+    "author": [
+      {
+        "family": "Okounkov",
+        "given": "Andrei"
+      },
+      {
+        "family": "Vershik",
+        "given": "Anatoly"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica, New Series",
+    "volume": "2",
+    "issue": "4",
+    "page": "581-605",
+    "DOI": "10.1007/BF02433451",
+    "URL": "https://doi.org/10.1007/BF02433451",
+    "note": "Derives Young's seminormal form and Gelfand–Zetlin spectrum directly from the commutative subalgebra generated by the additive Jucys–Murphy elements X_k = (1,k) + ... + (k-1,k) (Pillar 6, bean qou-oaex; resolves existing Lean citations in IntegralSeminormalJucysMurphy.lean and SeminormalBaseExists.lean). Closed-access Springer issue; see vershik-okounkov2005 (arXiv:math/0503040v3) for the authors' revised open-access exposition."
   },
   {
     "id": "arxiv-q-alg-9608020v2",
@@ -25015,6 +26202,35 @@
     ],
     "URL": "https://arxiv.org/abs/2002.07369",
     "note": "PDF library/arxiv-2002.07369v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "papadima-suciu2004",
+    "type": "article-journal",
+    "title": "Chen Lie algebras",
+    "author": [
+      {
+        "family": "Papadima",
+        "given": "Stefan"
+      },
+      {
+        "family": "Suciu",
+        "given": "Alexander I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "container-title": "International Mathematics Research Notices",
+    "volume": "2004",
+    "issue": "21",
+    "page": "1057-1086",
+    "DOI": "10.1155/S1073792804132017",
+    "URL": "https://arxiv.org/abs/math/0307087",
+    "note": "PDF library/arxiv-math-0307087v1/ — arXiv:math/0307087v1. Connects Chen iterated integrals, Mal'cev completion, and Quillen's associated graded Lie algebra of completed group rings (with applications to pure braid groups and hyperplane arrangements; Pillar 5, bean qou-oaex)."
   },
   {
     "id": "parkinson2011",
@@ -26209,6 +27425,56 @@
     "note": "Internal QOU pull request #1769. The simplified substrate ratio S(q) = (2q + 1 − q²)(q² − 1)/(2q²) inherits a (q − 1) factor, so S(1) = 0 — the 'c_k from u-ladder Taylor of Q_β/E_0' recipe is degenerate at the classical point. Cited by q-beta-over-e0-classical-vanishing.lean."
   },
   {
+    "id": "quillen1969",
+    "type": "article-journal",
+    "title": "Rational homotopy theory",
+    "author": [
+      {
+        "family": "Quillen",
+        "given": "Daniel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1969
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "90",
+    "issue": "2",
+    "page": "205-295",
+    "DOI": "10.2307/1970725",
+    "URL": "https://doi.org/10.2307/1970725",
+    "note": "Appendix A establishes the equivalence between complete Hopf algebras, Mal'cev completions of groups via group-like elements, and complete Lie algebras via formal exp/log between group-likes and primitives (Pillar 5, bean qou-oaex). Closed-access JSTOR/Annals archive (OpenAlex is_oa=false)."
+  },
+  {
+    "id": "quillen1968",
+    "type": "article-journal",
+    "title": "On the associated graded ring of a group ring",
+    "author": [
+      {
+        "family": "Quillen",
+        "given": "Daniel G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "container-title": "Journal of Algebra",
+    "volume": "10",
+    "issue": "4",
+    "page": "411-418",
+    "DOI": "10.1016/0021-8693(68)90069-0",
+    "URL": "https://doi.org/10.1016/0021-8693(68)90069-0",
+    "note": "Isomorphism between the associated graded algebra of a group ring k[G] with respect to augmentation powers and the restricted/ordinary universal enveloping algebra of the lower-central-series Lie ring (Pillar 5, bean qou-oaex). Automated PDF fetch from ScienceDirect encountered HTTP 403 gating on 2026-11-28 and was halted per anti-bot policy; CSL-only."
+  },
+  {
     "id": "ram1991",
     "type": "article-journal",
     "title": "A Frobenius formula for the characters of the Hecke algebras",
@@ -26255,7 +27521,8 @@
     "issue": "1",
     "page": "99-133",
     "DOI": "10.1112/S0024611597000282",
-    "URL": "https://doi.org/10.1112/S0024611597000282"
+    "URL": "https://arxiv.org/abs/math/9511223",
+    "note": "PDF library/arxiv-math-9511223v1/ — arXiv:math/9511223v1. Constructs seminormal representations of Weyl groups and Iwahori–Hecke algebras using multiplicative Jucys–Murphy / Cherednik–Bernstein–Zelevinsky elements (Pillar 6, bean qou-oaex)."
   },
   {
     "id": "ramis-sauloy2006",
@@ -26709,6 +27976,32 @@
     "note": "Original explicit period matrix Z = τ₀·C (C the 4×4 matrix with diagonal 4, off-diagonals ±1) of the genus-4 Bring curve (Aut = S₅); the natural isogeny diagonalises Z to (5τ,5τ,5τ,τ), recovering Serre's Jac ~ E⁴. Resolves the Sage tool-block noted in docs/audits/2026-06-24-keystone-bring-jacobian-E4-elliptic-W-plane.md. CAVEAT: this paper SWAPS the two j-invariant equations (a typographical error flagged by Braden–Northover 2012, braden-northover-2012). Registered 2026-07-18 from library/ intake; metadata from the uploaded PDF."
   },
   {
+    "id": "riley1972",
+    "type": "article-journal",
+    "title": "Parabolic Representations of Knot Groups, I",
+    "author": [
+      {
+        "family": "Riley",
+        "given": "Robert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the London Mathematical Society",
+    "volume": "24",
+    "issue": "2",
+    "page": "217-242",
+    "DOI": "10.1112/plms/s3-24.2.217",
+    "URL": "https://doi.org/10.1112/plms/s3-24.2.217",
+    "series": "3",
+    "note": "Parabolic SL_2 representations of two-bridge and low-crossing knot groups; metadata verified via OpenAlex/CrossRef (DOI 10.1112/plms/s3-24.2.217)."
+  },
+  {
     "id": "rivin2005",
     "type": "article",
     "title": "CONTINUITY OF VOLUMES – ON A GENERALIZATION OF A CONJECTURE OF J.W.MILNOR",
@@ -26868,6 +28161,34 @@
     "collection-title": "Princeton Mathematical Series",
     "collection-number": 28,
     "note": "Cited for the conic Carathéodory theorem, Cor. 17.1.2, in QOU/Mathlib/FinitelyGeneratedConeClosed.lean."
+  },
+  {
+    "id": "rodejohann2011",
+    "type": "article-journal",
+    "title": "Extension of an empirical charged lepton mass relation to the neutrino sector",
+    "author": [
+      {
+        "family": "Rodejohann",
+        "given": "Werner"
+      },
+      {
+        "family": "Zhang",
+        "given": "He"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "volume": "698",
+    "issue": "2",
+    "page": "152-156",
+    "DOI": "10.1016/j.physletb.2011.03.007",
+    "URL": "https://doi.org/10.1016/j.physletb.2011.03.007"
   },
   {
     "id": "rogers1907",
@@ -27751,6 +29072,30 @@
       ]
     },
     "publisher": "Cambridge University Press"
+  },
+  {
+    "id": "schwinger1948",
+    "type": "article-journal",
+    "title": "On Quantum-Electrodynamics and the Magnetic Moment of the Electron",
+    "author": [
+      {
+        "family": "Schwinger",
+        "given": "Julian"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1948
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "73",
+    "issue": "4",
+    "page": "416-417",
+    "DOI": "10.1103/PhysRev.73.416",
+    "URL": "https://doi.org/10.1103/PhysRev.73.416"
   },
   {
     "id": "segal1947",
@@ -29956,6 +31301,29 @@
     "note": "arXiv:1006.3501. Held in full at library/arxiv-1006.3501v5/ (ingested 2026-11-25). Title, authors read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. Preprint; the arXiv record carries no journal reference or DOI, and none is added here (not verified)."
   },
   {
+    "id": "turaev1994",
+    "type": "book",
+    "title": "Quantum Invariants of Knots and 3-Manifolds",
+    "author": [
+      {
+        "family": "Turaev",
+        "given": "Vladimir G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "publisher": "Walter de Gruyter",
+    "DOI": "10.1515/9783110883275",
+    "URL": "https://doi.org/10.1515/9783110883275",
+    "collection-title": "De Gruyter Studies in Mathematics",
+    "collection-number": "18"
+  },
+  {
     "id": "turaev2010",
     "type": "book",
     "title": "Quantum Invariants of Knots and 3-Manifolds",
@@ -30335,6 +31703,35 @@
     "URL": "https://doi.org/10.1007/JHEP04(2011)029"
   },
   {
+    "id": "vershik-okounkov2005",
+    "type": "article-journal",
+    "title": "A new approach to the representation theory of the symmetric groups. II",
+    "author": [
+      {
+        "family": "Vershik",
+        "given": "A. M."
+      },
+      {
+        "family": "Okounkov",
+        "given": "A. Yu."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Sciences",
+    "volume": "131",
+    "issue": "2",
+    "page": "5471-5494",
+    "DOI": "10.1007/s10958-005-0421-7",
+    "URL": "https://arxiv.org/abs/math/0503040",
+    "note": "PDF library/arxiv-math-0503040v3/ — arXiv:math/0503040v3 (English translation of Zap. Nauchn. Sem. POMI 307 (2004), 57–98). Expanded open-access development of the Okounkov–Vershik approach via the Gelfand–Zetlin algebra and additive Jucys–Murphy elements (Pillar 6, bean qou-oaex)."
+  },
+  {
     "id": "vershik-kerov1977",
     "type": "article-journal",
     "title": "Asymptotic theory of characters of the symmetric group",
@@ -30516,6 +31913,38 @@
     "DOI": "10.1017/CBO9780511615344",
     "URL": "https://doi.org/10.1017/CBO9780511615344",
     "note": "DOI written by the author at both citing sites (HodgeGramLift, LoopWeightRealSymmReduction), identically; the 10.1017/CBO prefix is a Cambridge University Press book DOI, which is the publisher corroboration. Cited for the H^{1,0} + H^{0,1} decomposition backing the complexification in the loop-weight Gram lift. Year 2002 from the key. UNVERIFIED: series (Cambridge Studies in Advanced Mathematics), volume number, ISBN, translator — all omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+  },
+  {
+    "id": "vojta2007",
+    "type": "chapter",
+    "title": "Jets via Hasse–Schmidt derivations",
+    "author": [
+      {
+        "family": "Vojta",
+        "given": "Paul"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Zannier",
+        "given": "Umberto"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "container-title": "Diophantine Geometry",
+    "publisher": "Edizioni della Normale",
+    "volume": "4",
+    "page": "335-361",
+    "URL": "https://arxiv.org/abs/math/0407113",
+    "collection-title": "CRM Series",
+    "publisher-place": "Pisa",
+    "note": "PDF library/arxiv-math-0407113v3/ — arXiv:math/0407113v3. Systematic scheme-theoretic construction of jet schemes and universal Hasse–Schmidt algebras HS^m_{B/A} over arbitrary commutative rings without 1/n! denominators (Pillar 4, bean qou-oaex)."
   },
   {
     "id": "volkov2005",
@@ -32126,6 +33555,30 @@
     "note": "Metadata checked against the Springer landing page 2026-11-22."
   },
   {
+    "id": "zagier2001strange",
+    "type": "article-journal",
+    "title": "Vassiliev invariants and a strange identity related to the Dedekind eta-function",
+    "author": [
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "container-title": "Topology",
+    "volume": "40",
+    "issue": "5",
+    "page": "945-960",
+    "DOI": "10.1016/S0040-9383(00)00005-7",
+    "URL": "https://doi.org/10.1016/S0040-9383(00)00005-7"
+  },
+  {
     "id": "zagier-dilogarithm",
     "type": "chapter",
     "title": "The dilogarithm function",
@@ -32426,6 +33879,30 @@
     "volume": "89",
     "page": "1146-1157",
     "DOI": "10.1007/BF01015906"
+  },
+  {
+    "id": "zickert2009",
+    "type": "article-journal",
+    "title": "The volume and Chern-Simons invariant of a representation",
+    "author": [
+      {
+        "family": "Zickert",
+        "given": "Christian K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "Duke Mathematical Journal",
+    "volume": "150",
+    "issue": "3",
+    "page": "489-532",
+    "DOI": "10.1215/00127094-2009-058",
+    "URL": "https://doi.org/10.1215/00127094-2009-058"
   },
   {
     "id": "zink2002",

@@ -572,19 +572,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "les groupes",
-          "heading": false
-        },
-        {
           "term": "représentants canoniques",
           "heading": false
         },
         {
-          "term": "groupes apparentés",
+          "term": "les groupes",
           "heading": false
         },
         {
           "term": "les fonctions",
+          "heading": false
+        },
+        {
+          "term": "groupes apparentés",
           "heading": false
         },
         {
@@ -751,12 +751,12 @@
           "heading": false
         },
         {
-          "term": "que des",
-          "heading": false
-        },
-        {
           "term": "triade",
           "heading": true
+        },
+        {
+          "term": "que des",
+          "heading": false
         },
         {
           "term": "tout groupe",
@@ -847,11 +847,11 @@
           "heading": false
         },
         {
-          "term": "des groupes",
+          "term": "une suite",
           "heading": false
         },
         {
-          "term": "une suite",
+          "term": "des groupes",
           "heading": false
         },
         {
@@ -1585,11 +1585,11 @@
           "heading": false
         },
         {
-          "term": "fonction des",
+          "term": "par les",
           "heading": false
         },
         {
-          "term": "par les",
+          "term": "fonction des",
           "heading": false
         },
         {
@@ -1741,11 +1741,11 @@
           "heading": false
         },
         {
-          "term": "les formules",
+          "term": "pour couple",
           "heading": false
         },
         {
-          "term": "pour couple",
+          "term": "les formules",
           "heading": false
         },
         {

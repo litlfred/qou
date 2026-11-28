@@ -296,7 +296,7 @@
           "heading": false
         },
         {
-          "term": "spt phase",
+          "term": "physical spin",
           "heading": false
         }
       ],
@@ -416,11 +416,11 @@
           "heading": true
         },
         {
-          "term": "dagger rangle",
+          "term": "dagger otimes",
           "heading": false
         },
         {
-          "term": "dagger otimes",
+          "term": "dagger rangle",
           "heading": false
         },
         {

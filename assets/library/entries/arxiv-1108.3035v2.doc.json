@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "chgue",
+          "term": "skew-orthogonal polynomials",
           "heading": false
         },
         {
-          "term": "skew-orthogonal polynomials",
+          "term": "chgue",
           "heading": false
         },
         {
@@ -643,11 +643,11 @@
           "heading": true
         },
         {
-          "term": "bea cal",
+          "term": "infty prod",
           "heading": false
         },
         {
-          "term": "infty prod",
+          "term": "bea cal",
           "heading": false
         },
         {
@@ -853,12 +853,12 @@
       "heading": true
     },
     {
-      "term": "quenched partition",
-      "heading": false
-    },
-    {
       "term": "density correlation",
       "heading": true
+    },
+    {
+      "term": "quenched partition",
+      "heading": false
     },
     {
       "term": "eigenvalue density",

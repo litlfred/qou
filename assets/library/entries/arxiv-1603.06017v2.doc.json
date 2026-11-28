@@ -1586,11 +1586,11 @@
           "heading": false
         },
         {
-          "term": "style cmd",
+          "term": "end lstlisting",
           "heading": false
         },
         {
-          "term": "end lstlisting",
+          "term": "style cmd",
           "heading": false
         },
         {

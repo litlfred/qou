@@ -468,11 +468,11 @@
           "heading": false
         },
         {
-          "term": "cardinality map",
+          "term": "stuff types",
           "heading": false
         },
         {
-          "term": "stuff types",
+          "term": "cardinality map",
           "heading": false
         }
       ],
@@ -744,11 +744,11 @@
           "heading": false
         },
         {
-          "term": "groupoid cardinality",
+          "term": "underline boldsymbol",
           "heading": false
         },
         {
-          "term": "underline boldsymbol",
+          "term": "groupoid cardinality",
           "heading": false
         }
       ],
@@ -1116,11 +1116,11 @@
           "heading": false
         },
         {
-          "term": "weak pullback",
+          "term": "jeffrey morton",
           "heading": false
         },
         {
-          "term": "jeffrey morton",
+          "term": "weak pullback",
           "heading": false
         }
       ],
@@ -1219,11 +1219,11 @@
           "heading": true
         },
         {
-          "term": "perturbfeynman",
+          "term": "categorified interpretation",
           "heading": false
         },
         {
-          "term": "categorified interpretation",
+          "term": "perturbfeynman",
           "heading": false
         },
         {
@@ -1299,15 +1299,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "seminar",
-          "heading": false
-        },
-        {
           "term": "alissa",
           "heading": false
         },
         {
           "term": "catquan",
+          "heading": false
+        },
+        {
+          "term": "seminar",
           "heading": false
         }
       ],
@@ -1527,11 +1527,11 @@
           "heading": false
         },
         {
-          "term": "free symmetric",
+          "term": "gambino",
           "heading": false
         },
         {
-          "term": "gambino",
+          "term": "hyland",
           "heading": false
         }
       ],

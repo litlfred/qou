@@ -538,7 +538,7 @@
           "heading": false
         },
         {
-          "term": "tangent2a",
+          "term": "steepest descent",
           "heading": false
         }
       ],
@@ -630,23 +630,23 @@
           "heading": false
         },
         {
-          "term": "lie",
-          "heading": true
-        },
-        {
           "term": "riemannian metric",
           "heading": false
+        },
+        {
+          "term": "lie",
+          "heading": true
         },
         {
           "term": "lie group",
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "smooth manifold",
           "heading": false
         },
         {
-          "term": "smooth manifold",
+          "term": "lie algebra",
           "heading": false
         },
         {
@@ -1154,11 +1154,11 @@
           "heading": true
         },
         {
-          "term": "tmp llbracket",
+          "term": "mathsf scriptscriptstyle",
           "heading": false
         },
         {
-          "term": "mathsf scriptscriptstyle",
+          "term": "tmp llbracket",
           "heading": false
         },
         {
@@ -1370,11 +1370,11 @@
           "heading": false
         },
         {
-          "term": "num",
+          "term": "flag",
           "heading": false
         },
         {
-          "term": "flag",
+          "term": "num",
           "heading": false
         }
       ],
@@ -1490,11 +1490,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "complex flag",
+          "term": "flag manifolds",
           "heading": false
         },
         {
-          "term": "flag manifolds",
+          "term": "complex flag",
           "heading": false
         },
         {

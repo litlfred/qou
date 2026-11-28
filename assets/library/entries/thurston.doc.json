@@ -999,11 +999,11 @@
           "heading": false
         },
         {
-          "term": "live",
+          "term": "euclidean",
           "heading": false
         },
         {
-          "term": "euclidean",
+          "term": "live",
           "heading": false
         }
       ],
@@ -1299,12 +1299,12 @@
           "heading": false
         },
         {
-          "term": "geodesics",
-          "heading": false
-        },
-        {
           "term": "geometry",
           "heading": true
+        },
+        {
+          "term": "geodesics",
+          "heading": false
         },
         {
           "term": "quadratic form",
@@ -1659,11 +1659,11 @@
           "heading": false
         },
         {
-          "term": "bieberbach proved",
+          "term": "euclidean manifold",
           "heading": false
         },
         {
-          "term": "euclidean manifold",
+          "term": "bieberbach proved",
           "heading": false
         },
         {
@@ -3981,11 +3981,11 @@
           "heading": false
         },
         {
-          "term": "boundary geodesics",
+          "term": "hyperbolic distance",
           "heading": false
         },
         {
-          "term": "hyperbolic distance",
+          "term": "boundary geodesics",
           "heading": false
         },
         {
@@ -4373,8 +4373,8 @@
           "heading": false
         },
         {
-          "term": "hecke formula",
-          "heading": false
+          "term": "computation",
+          "heading": true
         }
       ],
       "extract": "for |θ| ≤π/2. However our function π(θ) is clearly a close relative, and is more convenient to work with in practice. Compare Clausen [3]). references are at end of chapter Another close relative of l(θ) is the dilogarithm function ψ(z) = ∞ X n=1 zn/n2 for |z| ≤1, which has been studied by many authors. (See for example [1], [2], [8], [9], [12], [13].) Writing ψ(z) = − Z z 0 log(1 −w) dw/w (where |w| ≤1, the",
@@ -4449,7 +4449,7 @@
           "heading": false
         },
         {
-          "term": "complete",
+          "term": "centered",
           "heading": false
         }
       ],
@@ -5088,7 +5088,7 @@
           "heading": false
         },
         {
-          "term": "group psl",
+          "term": "geometric limit",
           "heading": false
         }
       ],
@@ -5372,11 +5372,11 @@
           "heading": false
         },
         {
-          "term": "recurrent",
+          "term": "visual sphere",
           "heading": false
         },
         {
-          "term": "visual sphere",
+          "term": "recurrent",
           "heading": false
         }
       ],
@@ -5655,11 +5655,11 @@
       "heading": false
     },
     {
-      "term": "ﬁnite hyperbolic",
+      "term": "hyperbolic three-manifolds",
       "heading": false
     },
     {
-      "term": "hyperbolic three-manifolds",
+      "term": "ﬁnite hyperbolic",
       "heading": false
     },
     {

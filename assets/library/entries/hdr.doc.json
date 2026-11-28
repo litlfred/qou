@@ -372,11 +372,11 @@
           "heading": false
         },
         {
-          "term": "eor ebres",
+          "term": "lieb ebre",
           "heading": false
         },
         {
-          "term": "lieb ebre",
+          "term": "eor ebres",
           "heading": false
         },
         {
@@ -1130,8 +1130,8 @@
           "heading": false
         },
         {
-          "term": "malle",
-          "heading": false
+          "term": "a-function",
+          "heading": true
         }
       ],
       "extract": "Schur elements and the a-function Let τ : Hq n →R be the linear map deﬁned by τ(Xa1 1 Xa2 2 . . . Xan n tw) = \u001a 1 if a1 = a2 = · · · = an = 0 and w = 1, 0 otherwise, where w ∈Sn and 0 ⩽am ⩽l −1 for all m = 1, 2, . . . , n. The function τ was introduced by Bremke and Malle [BreMa] who showed that τ is a trace form and that τ is essentially independent of the choice of basis of Hq n. It is not obvious from the",
@@ -1238,16 +1238,16 @@
           "heading": false
         },
         {
-          "term": "cherednik",
-          "heading": true
-        },
-        {
           "term": "αij",
           "heading": false
         },
         {
           "term": "grf",
           "heading": false
+        },
+        {
+          "term": "cherednik",
+          "heading": true
         },
         {
           "term": "idv",
@@ -1702,11 +1702,11 @@
           "heading": false
         },
         {
-          "term": "ariki koike",
+          "term": "vign eras",
           "heading": false
         },
         {
-          "term": "vign eras",
+          "term": "ariki koike",
           "heading": false
         },
         {
@@ -1718,11 +1718,11 @@
           "heading": false
         },
         {
-          "term": "alg ebres",
+          "term": "bonnaf",
           "heading": false
         },
         {
-          "term": "bonnaf",
+          "term": "alg ebres",
           "heading": false
         }
       ],
@@ -1765,12 +1765,12 @@
       "heading": true
     },
     {
-      "term": "hecke algebra",
-      "heading": false
-    },
-    {
       "term": "iwahori hecke",
       "heading": true
+    },
+    {
+      "term": "hecke algebra",
+      "heading": false
     },
     {
       "term": "cyclotomic hecke",

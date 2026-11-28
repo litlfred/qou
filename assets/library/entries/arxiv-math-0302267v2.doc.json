@@ -291,12 +291,12 @@
           "heading": true
         },
         {
-          "term": "mixte",
-          "heading": true
-        },
-        {
           "term": "dans",
           "heading": false
+        },
+        {
+          "term": "mixte",
+          "heading": true
         },
         {
           "term": "sur",
@@ -323,19 +323,15 @@
           "heading": false
         },
         {
-          "term": "par grw",
-          "heading": false
-        },
-        {
           "term": "foncteur ﬁbre",
           "heading": false
         },
         {
-          "term": "cat egorie",
+          "term": "par grw",
           "heading": false
         },
         {
-          "term": "une ﬁltration",
+          "term": "cat egorie",
           "heading": false
         },
         {
@@ -344,6 +340,10 @@
         },
         {
           "term": "egorie des",
+          "heading": false
+        },
+        {
+          "term": "une ﬁltration",
           "heading": false
         },
         {
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "objet cosimplicial",
+          "term": "les mˆemes",
           "heading": false
         },
         {
-          "term": "les mˆemes",
+          "term": "objet cosimplicial",
           "heading": false
         },
         {
@@ -487,11 +487,11 @@
           "heading": false
         },
         {
-          "term": "alg ebre",
+          "term": "sur par",
           "heading": false
         },
         {
-          "term": "sur par",
+          "term": "alg ebre",
           "heading": false
         }
       ],

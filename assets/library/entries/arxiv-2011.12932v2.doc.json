@@ -326,6 +326,10 @@
           "heading": false
         },
         {
+          "term": "ribbon hopf",
+          "heading": false
+        },
+        {
           "term": "hopf algebras",
           "heading": false
         },
@@ -339,10 +343,6 @@
         },
         {
           "term": "manifold invariants",
-          "heading": false
-        },
-        {
-          "term": "closed oriented",
           "heading": false
         }
       ],

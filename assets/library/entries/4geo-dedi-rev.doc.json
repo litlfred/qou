@@ -249,7 +249,7 @@
           "heading": false
         },
         {
-          "term": "whose holonomy",
+          "term": "j2m",
           "heading": false
         }
       ],
@@ -377,11 +377,11 @@
           "heading": true
         },
         {
-          "term": "branching",
+          "term": "orientation",
           "heading": false
         },
         {
-          "term": "orientation",
+          "term": "branching",
           "heading": false
         },
         {
@@ -1319,7 +1319,7 @@
       "heading": false
     },
     {
-      "term": "local representations",
+      "term": "intertwins local",
       "heading": false
     }
   ],

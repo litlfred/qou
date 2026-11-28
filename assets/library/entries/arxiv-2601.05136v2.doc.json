@@ -880,12 +880,12 @@
           "heading": false
         },
         {
-          "term": "gamma passes",
-          "heading": false
-        },
-        {
           "term": "asymptotics",
           "heading": true
+        },
+        {
+          "term": "gamma passes",
+          "heading": false
         },
         {
           "term": "point gamma",

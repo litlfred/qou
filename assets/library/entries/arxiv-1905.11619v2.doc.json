@@ -304,11 +304,11 @@
           "heading": true
         },
         {
-          "term": "derivations",
+          "term": "grant",
           "heading": false
         },
         {
-          "term": "grant",
+          "term": "derivations",
           "heading": false
         },
         {
@@ -388,7 +388,7 @@
           "heading": false
         },
         {
-          "term": "neumann algebra",
+          "term": "sub-bimodule",
           "heading": false
         }
       ],

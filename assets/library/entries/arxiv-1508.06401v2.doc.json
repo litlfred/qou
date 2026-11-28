@@ -242,7 +242,7 @@
           "heading": false
         },
         {
-          "term": "δµa δµb",
+          "term": "quark masses",
           "heading": false
         }
       ],
@@ -312,12 +312,12 @@
       "heading": false
     },
     {
-      "term": "δµu δµd",
-      "heading": false
-    },
-    {
       "term": "quark masses",
       "heading": true
+    },
+    {
+      "term": "δµu δµd",
+      "heading": false
     },
     {
       "term": "meson masses",

@@ -297,12 +297,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "braids",
-          "heading": true
-        },
-        {
           "term": "sisj sjsi",
           "heading": false
+        },
+        {
+          "term": "braids",
+          "heading": true
         },
         {
           "term": "artin braid",

@@ -107,11 +107,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "pentagon",
+          "term": "classical limit",
           "heading": false
         },
         {
-          "term": "classical limit",
+          "term": "pentagon",
           "heading": false
         },
         {
@@ -391,11 +391,11 @@
       "heading": false
     },
     {
-      "term": "rogers identity",
+      "term": "quantum dilogarithm",
       "heading": false
     },
     {
-      "term": "quantum dilogarithm",
+      "term": "dilogarithm identity",
       "heading": false
     },
     {

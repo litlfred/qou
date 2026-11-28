@@ -633,8 +633,8 @@
           "heading": false
         },
         {
-          "term": "tensor product",
-          "heading": true
+          "term": "rightarrow int",
+          "heading": false
         }
       ],
       "extract": "## Decomposition Theorem of the Tensor Product of Principal Representations Let us now prove that, chosing $N^{{}_{(X_0X_1)\\;(Y_0Y_1)}}_{\\;\\;\\;{}_{(Z_0Z_1)}}\\!\\!=({\\cal M}_{\\;\\;{}_{(Z_0Z_1)}}^{{}_{(X_0X_1)}{}_{(Y_0Y_1)}})^{1/2}\\!>0$, ${\\hat \\Phi}[X_0X_1,Y_0Y_1]$ is an isometry. ::: theorem []{#isometrytheorem label=\"isometrytheorem\"} ${\\hat \\Phi}[X_0X_1,Y_0Y_1]: V(X_0X_1)\\otimes V(Y_0Y_1) \\rightarrow",
@@ -765,11 +765,11 @@
           "heading": false
         },
         {
-          "term": "lorentz group",
+          "term": "explicit expressions",
           "heading": false
         },
         {
-          "term": "explicit expressions",
+          "term": "lorentz group",
           "heading": false
         }
       ],

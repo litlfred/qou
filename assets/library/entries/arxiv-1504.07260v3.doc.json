@@ -1904,6 +1904,10 @@
       "heading": false
     },
     {
+      "term": "iia frac",
+      "heading": false
+    },
+    {
       "term": "non-geometric chl",
       "heading": true
     },
@@ -1912,11 +1916,7 @@
       "heading": true
     },
     {
-      "term": "iia frac",
-      "heading": false
-    },
-    {
-      "term": "iia string",
+      "term": "iia tilde",
       "heading": false
     }
   ],

@@ -441,8 +441,8 @@
           "heading": false
         },
         {
-          "term": "site",
-          "heading": false
+          "term": "growth",
+          "heading": true
         }
       ],
       "extract": "TASEP, corner growth model, and exponential DLPP This section discusses one of the most well-studied examples of one-dimensional interacting particle systems, 1+1 random growth, and two-dimensional directed polymers. 2.1 TASEP The totally asymmetric simple exclusion process (TASEP), introduced by Spitzer [82] in 1970, is a continuous- time Markov process on Z. At any given time, each integer site of Z is occupied by",
@@ -484,11 +484,11 @@
           "heading": false
         },
         {
-          "term": "directed",
+          "term": "initial condition",
           "heading": false
         },
         {
-          "term": "initial condition",
+          "term": "directed",
           "heading": false
         },
         {

@@ -802,7 +802,7 @@
           "heading": false
         },
         {
-          "term": "moment generating",
+          "term": "ref sec",
           "heading": false
         }
       ],
@@ -902,15 +902,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "wahl",
-          "heading": false
-        },
-        {
           "term": "reda",
           "heading": false
         },
         {
           "term": "bigskip",
+          "heading": false
+        },
+        {
+          "term": "wahl",
           "heading": false
         }
       ],
@@ -1104,11 +1104,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mathrm supp",
+          "term": "distribution phi",
           "heading": false
         },
         {
-          "term": "distribution phi",
+          "term": "mathrm supp",
           "heading": false
         },
         {
@@ -1128,12 +1128,12 @@
           "heading": false
         },
         {
-          "term": "non-lattice",
-          "heading": true
-        },
-        {
           "term": "subset gamma",
           "heading": false
+        },
+        {
+          "term": "non-lattice",
+          "heading": true
         }
       ],
       "extract": "If $\\phi$ is an infinitely divisible distribution, recall that its characteristic function writes uniquely as \\begin{equation} \\int_{\\R} \\E^{\\I u x }\\,\\phi(dx)=\\exp\\left(\\I m u - \\frac{\\sigma^2 u^2}{2}+\\int_{\\R \\setminus \\{0\\}} \\left(\\E^{\\I u x}-1-\\frac{\\I u x}{1+x^2}\\right)\\Pi(dx)\\right),\\label{eq:levykhintchine} \\end{equation} where $\\Pi$ is the L\\'evy measure of $\\phi$, and is required to integrate $1 \\wedge x^2$",
@@ -1248,11 +1248,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ref prop",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "ref prop",
           "heading": false
         },
         {
@@ -2460,7 +2460,7 @@
           "heading": false
         },
         {
-          "term": "dependencygraphsrefined",
+          "term": "end align",
           "heading": false
         }
       ],
@@ -3028,11 +3028,11 @@
           "heading": false
         },
         {
-          "term": "für mathematik",
+          "term": "ruci nski",
           "heading": false
         },
         {
-          "term": "ruci nski",
+          "term": "für mathematik",
           "heading": false
         },
         {

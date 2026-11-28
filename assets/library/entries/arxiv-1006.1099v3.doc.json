@@ -602,11 +602,11 @@
           "heading": false
         },
         {
-          "term": "mapping class",
+          "term": "symplectic manifold",
           "heading": false
         },
         {
-          "term": "symplectic manifold",
+          "term": "mapping class",
           "heading": false
         },
         {
@@ -658,11 +658,11 @@
           "heading": false
         },
         {
-          "term": "torelli group",
+          "term": "symplectic group",
           "heading": false
         },
         {
-          "term": "symplectic group",
+          "term": "sigma",
           "heading": false
         }
       ],
@@ -706,11 +706,11 @@
           "heading": false
         },
         {
-          "term": "projective bundle",
+          "term": "mathbb oplus",
           "heading": false
         },
         {
-          "term": "mathbb oplus",
+          "term": "projective bundle",
           "heading": false
         }
       ],
@@ -786,11 +786,11 @@
           "heading": false
         },
         {
-          "term": "embed",
+          "term": "subset mathbb",
           "heading": false
         },
         {
-          "term": "subset mathbb",
+          "term": "embed",
           "heading": false
         },
         {
@@ -1053,11 +1053,11 @@
           "heading": false
         },
         {
-          "term": "separating simple",
+          "term": "dehn twists",
           "heading": false
         },
         {
-          "term": "dehn twists",
+          "term": "separating simple",
           "heading": false
         },
         {
@@ -1169,19 +1169,19 @@
           "heading": false
         },
         {
-          "term": "interior marked",
-          "heading": false
-        },
-        {
           "term": "minimal maslov",
           "heading": false
         },
         {
-          "term": "boundary marked",
+          "term": "interior marked",
           "heading": false
         },
         {
           "term": "maslov number",
+          "heading": false
+        },
+        {
+          "term": "boundary marked",
           "heading": false
         },
         {
@@ -1584,7 +1584,7 @@
           "heading": false
         },
         {
-          "term": "h2g",
+          "term": "singular ﬁbres",
           "heading": false
         }
       ],
@@ -1608,15 +1608,15 @@
           "heading": false
         },
         {
+          "term": "homh",
+          "heading": false
+        },
+        {
           "term": "idempotents",
           "heading": true
         },
         {
           "term": "maps homb",
-          "heading": false
-        },
-        {
-          "term": "homh",
           "heading": false
         },
         {

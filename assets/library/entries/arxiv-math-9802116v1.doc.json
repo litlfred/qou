@@ -372,11 +372,11 @@
           "heading": false
         },
         {
-          "term": "diagonal involution",
+          "term": "cochain approach",
           "heading": false
         },
         {
-          "term": "cochain approach",
+          "term": "diagonal involution",
           "heading": false
         },
         {
@@ -645,11 +645,11 @@
       "heading": false
     },
     {
-      "term": "quasi-hopf algebra",
+      "term": "comodule quasialgebra",
       "heading": false
     },
     {
-      "term": "comodule quasialgebra",
+      "term": "quasi-hopf algebra",
       "heading": false
     },
     {
@@ -685,7 +685,7 @@
       "heading": false
     },
     {
-      "term": "commutative algebra",
+      "term": "g-graded spaces",
       "heading": false
     }
   ],

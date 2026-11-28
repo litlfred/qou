@@ -482,11 +482,11 @@
           "heading": true
         },
         {
-          "term": "anti-stokes lines",
+          "term": "steepest descent",
           "heading": false
         },
         {
-          "term": "steepest descent",
+          "term": "anti-stokes lines",
           "heading": false
         },
         {
@@ -818,11 +818,11 @@
           "heading": false
         },
         {
-          "term": "borel singularities",
+          "term": "steepest-descent contour",
           "heading": false
         },
         {
-          "term": "steepest-descent contour",
+          "term": "borel singularities",
           "heading": false
         },
         {
@@ -1098,11 +1098,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "two-parameter transseries",
+          "term": "instanton sectors",
           "heading": false
         },
         {
-          "term": "instanton sectors",
+          "term": "two-parameter transseries",
           "heading": false
         },
         {
@@ -1174,7 +1174,7 @@
           "heading": false
         },
         {
-          "term": "free-energy nonperturbative",
+          "term": "transseries parameters",
           "heading": false
         }
       ],
@@ -1598,11 +1598,11 @@
           "heading": false
         },
         {
-          "term": "numerical borel",
+          "term": "perturbative expansions",
           "heading": false
         },
         {
-          "term": "perturbative expansions",
+          "term": "numerical borel",
           "heading": false
         },
         {

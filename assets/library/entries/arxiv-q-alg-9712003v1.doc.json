@@ -409,11 +409,11 @@
           "heading": false
         },
         {
-          "term": "strand",
+          "term": "inv",
           "heading": false
         },
         {
-          "term": "inv",
+          "term": "strand",
           "heading": false
         },
         {
@@ -789,7 +789,7 @@
           "heading": false
         },
         {
-          "term": "partial ordering",
+          "term": "clasp",
           "heading": false
         }
       ],
@@ -1297,11 +1297,11 @@
           "heading": false
         },
         {
-          "term": "computer",
+          "term": "rank",
           "heading": false
         },
         {
-          "term": "rank",
+          "term": "computer",
           "heading": false
         },
         {
@@ -1381,7 +1381,7 @@
           "heading": false
         },
         {
-          "term": "graphs",
+          "term": "star",
           "heading": false
         }
       ],

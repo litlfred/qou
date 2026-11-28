@@ -159,11 +159,11 @@
           "heading": false
         },
         {
-          "term": "normal form",
+          "term": "volumes",
           "heading": false
         },
         {
-          "term": "volumes",
+          "term": "normal form",
           "heading": false
         }
       ],
@@ -210,7 +210,7 @@
           "heading": false
         },
         {
-          "term": "braid diagram",
+          "term": "volume bounds",
           "heading": false
         },
         {
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "horizontal a-segments",
+          "term": "medium inner",
           "heading": false
         },
         {
-          "term": "medium inner",
+          "term": "horizontal a-segments",
           "heading": false
         }
       ],
@@ -670,12 +670,12 @@
       "heading": false
     },
     {
-      "term": "schreier normal",
-      "heading": true
-    },
-    {
       "term": "syllables involve",
       "heading": false
+    },
+    {
+      "term": "schreier normal",
+      "heading": true
     },
     {
       "term": "all-a circles",

@@ -960,12 +960,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "axial-vector currents",
-          "heading": false
-        },
-        {
           "term": "quark masses",
           "heading": true
+        },
+        {
+          "term": "axial-vector currents",
+          "heading": false
         },
         {
           "term": "bar cal",
@@ -1020,11 +1020,11 @@
           "heading": true
         },
         {
-          "term": "ext cal",
+          "term": "bar gamma",
           "heading": false
         },
         {
-          "term": "bar gamma",
+          "term": "ext cal",
           "heading": false
         },
         {
@@ -1195,7 +1195,7 @@
           "heading": false
         },
         {
-          "term": "parity doubling",
+          "term": "goldstone bosons",
           "heading": false
         }
       ],
@@ -1555,11 +1555,11 @@
           "heading": false
         },
         {
-          "term": "subsubsection gfcwigf",
+          "term": "aligned mbox",
           "heading": false
         },
         {
-          "term": "aligned mbox",
+          "term": "subsubsection gfcwigf",
           "heading": false
         },
         {
@@ -1595,6 +1595,10 @@
           "heading": false
         },
         {
+          "term": "scattering",
+          "heading": true
+        },
+        {
           "term": "pipi scattering",
           "heading": false
         },
@@ -1612,10 +1616,6 @@
         },
         {
           "term": "mbox mev",
-          "heading": false
-        },
-        {
-          "term": "phi partial",
           "heading": false
         }
       ],
@@ -1703,11 +1703,11 @@
           "heading": false
         },
         {
-          "term": "power-counting formula",
+          "term": "cal",
           "heading": false
         },
         {
-          "term": "cal",
+          "term": "power-counting formula",
           "heading": false
         },
         {
@@ -2641,7 +2641,7 @@
           "heading": false
         },
         {
-          "term": "dashed line",
+          "term": "texttt",
           "heading": false
         }
       ],
@@ -2880,7 +2880,7 @@
           "heading": false
         },
         {
-          "term": "notes phys",
+          "term": "anomalous chiral",
           "heading": false
         }
       ],
@@ -2943,11 +2943,11 @@
       "heading": false
     },
     {
-      "term": "cal right",
+      "term": "chiral mbox",
       "heading": false
     },
     {
-      "term": "chiral mbox",
+      "term": "cal right",
       "heading": false
     },
     {

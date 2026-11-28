@@ -267,12 +267,12 @@
           "heading": false
         },
         {
-          "term": "main",
-          "heading": true
-        },
-        {
           "term": "ray",
           "heading": false
+        },
+        {
+          "term": "main",
+          "heading": true
         },
         {
           "term": "convolution",

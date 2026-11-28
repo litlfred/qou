@@ -263,16 +263,16 @@
       "summary": null,
       "keywords": [
         {
-          "term": "standard tableaux",
-          "heading": true
-        },
-        {
           "term": "alpha beta",
           "heading": false
         },
         {
           "term": "alpha boxes",
           "heading": false
+        },
+        {
+          "term": "standard tableaux",
+          "heading": true
         },
         {
           "term": "alpha leq",
@@ -466,15 +466,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "tilde",
+          "heading": false
+        },
+        {
           "term": "standard tableau",
           "heading": false
         },
         {
           "term": "tableau obtained",
-          "heading": false
-        },
-        {
-          "term": "tilde",
           "heading": false
         },
         {
@@ -682,11 +682,11 @@
           "heading": false
         },
         {
-          "term": "gigi",
+          "term": "wenzl",
           "heading": false
         },
         {
-          "term": "wenzl",
+          "term": "gigi",
           "heading": false
         }
       ],

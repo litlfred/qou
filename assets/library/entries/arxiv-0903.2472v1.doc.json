@@ -466,11 +466,11 @@
           "heading": false
         },
         {
-          "term": "weight lambda",
+          "term": "chern-simons theory",
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "weight lambda",
           "heading": false
         }
       ],
@@ -1150,19 +1150,19 @@
           "heading": false
         },
         {
-          "term": "hik gen",
-          "heading": false
-        },
-        {
           "term": "hbar int",
           "heading": false
         },
         {
-          "term": "base hik",
+          "term": "hik gen",
           "heading": false
         },
         {
           "term": "hbar right",
+          "heading": false
+        },
+        {
+          "term": "base hik",
           "heading": false
         }
       ],

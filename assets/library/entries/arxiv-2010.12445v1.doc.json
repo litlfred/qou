@@ -239,7 +239,7 @@
           "heading": false
         },
         {
-          "term": "colon shc",
+          "term": "colon stx",
           "heading": false
         }
       ],
@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "arr odi",
+          "term": "mathrm textup",
           "heading": false
         },
         {
-          "term": "mathrm textup",
+          "term": "arr odi",
           "heading": false
         },
         {
@@ -836,11 +836,11 @@
       "heading": false
     },
     {
-      "term": "textup spec",
+      "term": "textup vect",
       "heading": false
     },
     {
-      "term": "textup vect",
+      "term": "textup spec",
       "heading": false
     },
     {

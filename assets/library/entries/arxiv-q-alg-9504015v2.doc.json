@@ -116,11 +116,11 @@
           "heading": false
         },
         {
-          "term": "rakami",
+          "term": "periodicity",
           "heading": false
         },
         {
-          "term": "periodicity",
+          "term": "rakami",
           "heading": false
         },
         {
@@ -196,11 +196,11 @@
           "heading": false
         },
         {
-          "term": "dim",
+          "term": "loop",
           "heading": false
         },
         {
-          "term": "loop",
+          "term": "dim",
           "heading": false
         },
         {
@@ -1008,7 +1008,7 @@
           "heading": false
         },
         {
-          "term": "rhs",
+          "term": "n-loop",
           "heading": false
         }
       ],
@@ -1076,11 +1076,11 @@
           "heading": false
         },
         {
-          "term": "math",
+          "term": "walker",
           "heading": false
         },
         {
-          "term": "walker",
+          "term": "math",
           "heading": false
         },
         {

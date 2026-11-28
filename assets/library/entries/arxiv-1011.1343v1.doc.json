@@ -620,12 +620,12 @@
       "heading": false
     },
     {
-      "term": "nuclear matter",
-      "heading": true
-    },
-    {
       "term": "nuclear physics",
       "heading": false
+    },
+    {
+      "term": "nuclear matter",
+      "heading": true
     },
     {
       "term": "nuclear lattice",

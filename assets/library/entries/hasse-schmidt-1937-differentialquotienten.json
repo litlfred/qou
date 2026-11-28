@@ -1,0 +1,443 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "hasse-schmidt-1937-differentialquotienten",
+  "blocks": [
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "215\n\nNoch eine Begründung der Theorie\nder höheren Differentialquotienten in einem\nalgebraischen Funktionenkörper einer Unbestimmten.\n\nNach einer brieflichen Mitteilung von F. K. Schmidt in Jena,\nbearbeitet von H. Hasse in Göttingen.\n\nF. K. Schmidt an H. Hasse (25. Mai 1936):\n\n„Vielleicht interessiert es Sie, daß ich mir die von Ihnen unlängst entwickelte Theorie der höheren Differential-\nquotienten in einem algebraischen Funktionenkörper kurz vor Erscheinen Ihrer Arbeit) in etwas anderer Form für\nmeine gegenwärtige Vorlesung ebenfalls überlegt hatte. Mein Ziel war, diese Differentialquotienten",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "216 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\nDer Typus von &/k ist durch den Typus von K/k eindeutig bestimmt, unabhängig von der\nzur Konstruktion benutzten Erzeugung. Er kann beschrieben werden als das Komposi-\ntum über k zweier über k als algebraisch-unabhängig zu betrachtender Körper vom\nTypus K/k. Wir werden jedoch hier & nicht als algebraischen Funktionenkörper zweier\nUnbestimmten über k, sondern nur entsprechend der obigen Konstruktion als algebraischen\nFunktionenkörper einer Unbestimmten über K als Konstantenkörper zu betrachten\nhaben.\n\nWi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 217\n\nWir brauchen noch eine zusätzliche Tatsache, nämlich:\n\nII. Ist x irgendein separierendes Element für K/k, so ist &— x genau durch die erste\nPotenz von ® teilbar (also ein Primelement zu ®).\n\nBeweis. Ist x separierend für K/k, existiert also eine Erzeugung K = k(x, y) mit\nin y irreduzibler separabler Grundgleichung /(x, y) = 0, so ist die Differente /,(&, n) für\n&/K(é) des Elements n, das nach I für ® ganz ist, durch ® nicht teilbar; denn nach I\nist /,(&, 1) = f,(z, y) mod. ®, und nach Voraussetzung ist",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "218 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialguotienten.\n\nGrade über X ansieht. Denn ein Isomorphismus $* bzgl. k von K* auf K* enthält\nja speziell einen Isomorphismus % bzgl. k von K auf K, so daß dann die ®*-adischen\nEntwicklungen speziell für die Elemente aus K mit den ®-adischen Entwicklungen dieser\nElemente übereinstimmen.\n\nAus den Regeln für das Rechnen mit (gewöhnlichen) Potenzreihen entnimmt man\nohne weiteres das Bestehen der folgenden elementaren Differentiationsregeln:\n\n. ay, + Yo) _Myı , Ey\n(1) Summenregel: ori + de\n(2) Regel für Konstantenmultipli",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 219\n\nA\nwo die g@) Polynome in ee. 2. = über dem Primkörper von & sind, speziell\naz\n()\n&i (a\n\nDer Beweis ergibt sich wieder aus den Regeln für das Rechnen mit Potenzreihen,\nindem man nämlich die P-adische Entwicklung\n\n1-¥=, Namen\nvermöge der ®-adischen Entwicklung\n© oy\ng-ı= t—t)*\nZar\n\nauf das neue Primelement + — i zu ® umrechnet; dabei muß sich ja die B-adische Ent-\nwicklung\n\n2 dy\n-y= t—t)*\nn—y a a | )\n\nergeben.\n\n3. Theorie der Differentialquotienten im Kleinen.\nSei p ein Primdivisor von K/k, von dem wir vo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "220 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\nWir brauchen aber wohl hier auf diese Seite der Sache nicht näher einzugehen,\nsondern können uns auf das zum Beweis unseres Satzes Nötige beschränken.\n\nBeweis des Satzes. 1. Wegen der oben festgestellten Invarianz von Fr bei sepa-\n\nd’y\n\nrabler Erweiterung endlichen Grades von K kann dp“ auch in der separablen Konstanten-\n\nerweiterung Kky/k, von K/k berechnet werden, in der die p-adischen Entwicklungen der\nElemente aus X ihre p*-adischen Entwicklungen nach einem Primdivisor ersten Grades\np* von p sind.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 991\n\nwieder ein solches, und ist y = rn mit Polynomen u,v in p über k, von denen v prim\n\nzu p ist, so liefert die Anwendung der Produktregel (3) auf yv = u rekursiv, daß at\nvom gleichen Typus ist.\n\nHiermit ist die Behauptung des Satzes fiir Elemente y aus k(p) bewiesen.\n\nAuf Grund der p-Stetigkeit kann für jedes Element 7 aus k(p) eindeutig definiert\nwerden:\n\na“y . d’y, = ;\n(B) ape — Po-lim ap wenn y = Polim Yı\nirgendeine Darstellung von % als p,-Grenzwert einer p-konvergenten Folge y, aus k(p)\nist. Dabei ü",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "229 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\n- «1s\nist ferner schon z =0,..., at = 0 bewiesen, so folgt weiter analog\ndé za\" „de d’e\nFre ah ae\nSomit gilt allgemein\nd’e\nde” (x21).\n\n‘Differenziert man die obige Darstellung des gewohnlichen Produktes yé als skalares\nProdukt f(p)é in Ky, nach den für die Differentiation in Ky, als gültig erwiesenen formalen\nRegeln, so ergibt sich demnach\n\nwo die Differentiation rechts als solche in k(p) gliedweise ausgeführt werden darf. Das\nist, nach Fortlassen des idempotenten Faktors &, die Behauptung des Satzes f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 223\n\nkann nach dem oben bewiesenen Satz leicht bestimmt oder wenigstens abgeschätzt\nwerden.\n\nIst wieder ohne Einschränkung p vom ersten Grade, so existiert bekanntlich eine\nfür p normierte Basis y, von 9 derart, daß p-adische Entwicklungen als\ny,= Pp +.\nbeginnen, mit einem durch M eindeutig bestimmten Exponentensystem\n<<<:\n\nDann ist\ney (0:\\ 0\nund somit\nd’y,\n\n2— Ex + wae\n\n2)»\n(%)\n\nsystem 9, von M für p nicht durch Char. k teilbar, so ist d(M) genau durch\n\n—1\n\n53 wa\npio teilbar, sonst durch eine höhere Potenz",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "2234 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\nzurückgewinnen, wodurch die Durchsichtigkeit vielleicht noch etwas erhöht wird. So\nwird z. B. der Übergang von der Differentiation im Großen zur Differentiation im Kleinen,\nder im obigen Text noch einen besonderen Kunstgriff erforderte, ganz trivial. Vor allem\nführen aber die neuen Gesichtspunkte zu einer Bestimmung aller in einem algebraischen\nFunktionenkörper überhaupt möglichen Differentiationsprozesse. Es stellt sich heraus,\ndaß im Falle der Primzahlcharakteristik die bisher konstruierten Differen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 295\n\nCharakteristik p + 0 zieht dagegen die Iterationsregel die Gleichung (1) nur für » <p\nnach sich, während aus ihr für y= p neue Beziehungen fließen, z. B.\n\n(2) (y¥)o) = 0,\nwenn » durch eine höhere Potenz von p teilbar ist als u.\n\nFür die Differentiationskonstanten besagt die Iterationsregel: Im Fall der Cha-\nrakteristik 0 ist eine Funktion schon dann absolute Differentiationskonstante, wenn\nihre erste Ableitung verschwindet (Beweis durch (1)). Es gibt daher nur Differentiations-\nkonstanten von der Ordnu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "296 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\nsei, bei der die Ableitungen in I* liegen, ordne ich jeder Funktion y von | eine eindeutig\nbestimmte Potenzreihe aus T* zu,\n\ny-Y=y+yu+y'®+.. + Pw+:--\nY heiße die allgemeine Taylorentwicklung von y bei der gegebenen Differentiation (ge-\nnauer: u-Taylorenentwicklung Y = Y,). Ihr Anfangsglied ist die Funktion y selbst,\nso daß also die Funktion umgekehrt durch ihre Taylorentwicklung eindeutig festgelegt\nist.\n\nSatz 1. Ordnet man jeder Funktion y von | mit Hilfe der gegebenen Differentiation\nihre allgemeine",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 927\n\nZuordnung\n\n(4) Y + DiY\neine Differentiation in T dar, wie man leicht durch Nachrechnen der Summen- und\nProduktregel bestätigt. Nach Satz 3 ist also die Iterationsregel gleichwertig damit,\ndaß in T die Differentiationen (3) und (4) übereinstimmen.\n\nAus den vorstehenden Sätzen folgt insbesondere:\n\nIst in dem Integritätsbereich | von der Charakteristik p + 0 eine iterative Differen-\ntiation gegeben, bei der nicht alle Funktionen aus | absolute Differentiationskonstanten sind,\naber doch keine Funktion eine",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "228 Hasse und Schmidt, Noch eine Begrümdung der Theorie der höheren Differentialquotienten.\n\nund ersetze in ihr überall v durch die Reihe\n(7) v=rut ae tn\" +...\nIn der Tat bestehen dann fiir die Ableitungen Gleichungen von der Form\n\ny= e+ Hert + 8,\nwo g, = (2’)” und allgemein g, ein ganzzahliges Polynom in 2’,..., 2’ ist. Diese\nGleichungen werden aber üblicherweise gerade als die Kettenregel bezeichnet.\n\nNunmehr lasse ich die Voraussetzung, daß in I noch eine zweite Differentiation\ngegeben sei, wieder fallen. Ich will vielmehr zu der ursprünglichen gestrichenen Diffe-\nrentiation eine zweite pun",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 229\n\nSatz 5. Eine im Integrüätsbereich | gegebene Differentiation läßt sich nur auf eine\nWeise auf den Quotientenkérper Q(1) fortsetzen. Die Ableitungen der Funktionen von Q(1)\nliegen wieder in I*(2Q(1)).\n\nIst die Differentiation in | iterativ, so pflanzt sich auch die Iterationsregel fort.\n\nIn der Tat, der Isomorphismus von | auf den Bereich T der Taylorentwicklungen,\nder entsteht, wenn man jeder Funktion mit Hilfe der gegebenen Differentiation ihre all-\ngemeine Taylorentwicklung zuordnet, läßt sich auf ei",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "230 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\naber auch die einzige, bei der x die vorgeschriebene Taylorentwicklung besitzt. Damit\nist der erste Teil des Satzes 6 schon bewiesen.\n\nDer zweite ergibt sich wieder leicht mit Hilfe von Satz 3 aus der soeben bestätigten\nEindeutigkeitsaussage. Ich nehme also jetzt an, die in K gegebene Differention sei ite-\nrativ und die Ableitungen von x genügen ebenfalls der Iterationsregel. Da man nun\nI* = K(#) wählen kann, liegen die Ableitungen bei der Fortsetzung der gegebenen\nDifferentiation zunächst sicher in K(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 931\n\nund da g(t) nach Voraussetzung in I*(= I) die einfache Nullstelle w besitzt, wird G(t)\ntatsächlich nach dem Henselschen Lemma durch genau eine Potenzreihe aus |*{u} mit\ndem Anfangsglied w annulliert.\n\nDer zweite Teil des Satzes 7 kann nun wieder mit Hilfe von Satz 3 aus der soeben\nbestatigten Eindeutigkeitsaussage gewonnen werden. Da der Gedankengang ganz ent-\nsprechend verläuft wie bei den Sätzen 5 und 6, führe ich ihn nicht wieder durch.\n\nZusatz. Ist w bereits über dem Unterkörper K, der Differentiat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "232 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\noder\nSA y#\nD> Mca, tye”\nIst also y ebenfalls separierend, so daß in (10) mindestens eine Potenz von x mit einem\ndurch die Charakteristik unteilbaren Exponenten A auftritt, so ist ersichtlich Diy + 0.\nIch denke mir nun den Körper K so in einen Potenzreihenkörper k{x} von Potenz-\n\nreihen nach x mit Koeffizienten aus einem Oberkörper k von k eingebettet, daß das\nPolynom\n\nDiy =\n\nn\nim cya (c, aus k)\ndes Körpers K jeweils mit der abbrechenden Potenzreihe\nn\nim Cc, ae\ndes Potenzreihenkérpers k{x} identifiziert",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 233\n\nSatz 8. Jede Funktion x, deren erste Ableitung x’ + 0 ist, ist separierend.\n\nDiese Behauptung bedarf natürlich nur im Falle p + 0 eines Beweises.\n\nNach Voraussetzung enthält X eine separierende Funktion ¢. x ist selbst separierend,\nfalls t über k(x) separabel algebraisch ist. Angenommen, ¢ sei über k(x) nicht separabel\nalgebraisch, d.h. in der irreduziblen Gleichung\n\n2 yt x\" = 0\nmit Koeffizienten aus k, sei jeder wirklich vorkommende Exponent A durch die Charak-\nteristik p teilbar, während notwendig ei",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "934 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\nOffenbar ist nämlich K,=kK?’. Andererseits umfaßt ein echter Oberkörper\nvon kK?” notwendig den Körper kK, weil kK? NK? vom Grade p ist. Da aber\nK, die zu kK?” gehörige Funktion a” sicher nicht enthält, ist tatsächlich K, = kK’.\n\nInsbesondere ist also K,= kK’. Beachtet man, daß K/kK? vom Grade p und\nzwar K = kK?(x) ist, mithin für jedes z aus X eine Darstellung\n\n(12) Z=60+G4C+ +92\" mit cg aus kK’=K,\nbesteht, so erhält man zunächst für die Differentiation nach & eine einfache, aber grund-\nlegende Folgeru",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 235\n\ntheorie ermitteln. Da nämlich die Iterationsregel für » < p die »-te Ableitung auf die\nv-mal iterierte erste zurückführt, läßt sich für » < p der bei Goursat (Cours d’analyse I)\nwiedergegebene Laplacesche Beweis der Bürmann-Lagrangeschen Entwicklung über-\ntragen und liefert:\n\nD?*w = Koeffizient von u?! in WDA(X) ( x - -),\n\nwo Di(X) die schon früher eingeführte Ableitung von\nX=at+a@ut+ ew...\nnach u bedeutet. Bedenkt man, daß\nZ__2+43u+:\nxX aA (eat:\nder Quotienten der gestrichenen u-Taylorentwicklungen vo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 22",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/page-022.md",
+      "narrative": null,
+      "content": "236 Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten.\n\nbilden kann. Die ursprünglich gegebene gestrichene Differentiation geht ferner nach\nSatz 9 aus der Differentiation Dj mit Hilfe der Funktion ¢ nach der Kettenregel hervor.\nMan erhält also die gestrichene u-Taylorentwicklung einer beliebigen Funktion y\ngry yap yw + yD +\nmit Hilfe der gestrichenen u-Taylorentwicklung von t\ntottuteru\"™+---,\nindem man in die v-Taylorentwicklung von y bei der Differentiation D;\n\nyoy + (Diy) v + (Dey) +\nüberall für v die Reihe\nv=u+Mu\"+.-:\neinsetzt. Bei dieser Einsetzung ergi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/hasse-schmidt-1937-differentialquotienten/blocks/prose-page-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 23",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/page-023.md",
+      "narrative": null,
+      "content": "Hasse und Schmidt, Noch eine Begründung der Theorie der höheren Differentialquotienten. 237\n\noffenbar für die Funktion a die beiden Bedingungen\n\n(14) a = Funktion aus kK”, a?2 =r.\nFür jede nichtnegative ganze Zahl 9 <o ist\n9 = — (PY) — — (4 M ) Pt?) — 0,\n\nweil p’ + p® + 0 mod. p” und daher 7”’*?” = 0 ist. Nach Satz 10 liegt also r in kK”,\nund zwar kann ich r auf die Gestalt\n\nrag thats tre\nbringen, wo die c; über K”” linear unabhängige Elemente aus k seien. Die unbekannte\nFunktion a aus kK?” setze ich dann in der Form\n\nart + hc\nan und habe hierin die Funktionen x; so zu wählen, daß\n\na =r, also",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

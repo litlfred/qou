@@ -887,6 +887,10 @@
           "heading": false
         },
         {
+          "term": "chiral lagrangian",
+          "heading": false
+        },
+        {
           "term": "eﬀective lagrangian",
           "heading": false
         },
@@ -900,10 +904,6 @@
         },
         {
           "term": "rafael",
-          "heading": false
-        },
-        {
-          "term": "ecker",
           "heading": false
         }
       ],
@@ -1087,11 +1087,11 @@
           "heading": false
         },
         {
-          "term": "renormalize",
+          "term": "lowest-order",
           "heading": false
         },
         {
-          "term": "lowest-order",
+          "term": "renormalize",
           "heading": false
         },
         {
@@ -1239,7 +1239,7 @@
           "heading": false
         },
         {
-          "term": "reabsorbed",
+          "term": "chiral symmetry",
           "heading": false
         }
       ],

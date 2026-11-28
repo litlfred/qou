@@ -931,11 +931,11 @@
           "heading": false
         },
         {
-          "term": "arnold principle",
+          "term": "fourier coeﬃcients",
           "heading": false
         },
         {
-          "term": "fourier coeﬃcients",
+          "term": "arnold principle",
           "heading": false
         },
         {
@@ -1729,12 +1729,12 @@
           "heading": true
         },
         {
-          "term": "singular continuous",
-          "heading": true
-        },
-        {
           "term": "elliptic periodic",
           "heading": false
+        },
+        {
+          "term": "singular continuous",
+          "heading": true
         },
         {
           "term": "periodic operators",
@@ -2496,12 +2496,12 @@
       "heading": false
     },
     {
-      "term": "periodic waveguides",
-      "heading": false
-    },
-    {
       "term": "periodic function",
       "heading": true
+    },
+    {
+      "term": "periodic waveguides",
+      "heading": false
     },
     {
       "term": "discrete periodic",

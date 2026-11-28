@@ -438,11 +438,11 @@
           "heading": false
         },
         {
-          "term": "rangle sum",
+          "term": "alpha langle",
           "heading": false
         },
         {
-          "term": "alpha langle",
+          "term": "rangle sum",
           "heading": false
         },
         {
@@ -496,11 +496,11 @@
       "heading": false
     },
     {
-      "term": "algebra langle",
+      "term": "rangle free",
       "heading": false
     },
     {
-      "term": "rangle free",
+      "term": "algebra langle",
       "heading": false
     },
     {

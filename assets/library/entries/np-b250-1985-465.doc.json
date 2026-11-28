@@ -1166,15 +1166,15 @@
           "heading": false
         },
         {
-          "term": "abab",
-          "heading": false
-        },
-        {
           "term": "flav",
           "heading": false
         },
         {
           "term": "u'v",
+          "heading": false
+        },
+        {
+          "term": "abab",
           "heading": false
         }
       ],
@@ -1985,11 +1985,11 @@
           "heading": false
         },
         {
-          "term": "fik",
+          "term": "zweig",
           "heading": false
         },
         {
-          "term": "zweig",
+          "term": "p-k",
           "heading": false
         }
       ],

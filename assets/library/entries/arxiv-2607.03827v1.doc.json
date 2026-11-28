@@ -291,7 +291,7 @@
           "heading": false
         },
         {
-          "term": "cell ideal",
+          "term": "cong delta",
           "heading": false
         }
       ],
@@ -422,15 +422,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cts eta",
-          "heading": false
-        },
-        {
           "term": "eta tsts",
           "heading": false
         },
         {
           "term": "tsts hline",
+          "heading": false
+        },
+        {
+          "term": "cts eta",
           "heading": false
         },
         {
@@ -542,11 +542,11 @@
           "heading": false
         },
         {
-          "term": "title seminormal",
+          "term": "author kleshchev",
           "heading": false
         },
         {
-          "term": "author kleshchev",
+          "term": "title seminormal",
           "heading": false
         }
       ],
@@ -664,15 +664,15 @@
       "heading": false
     },
     {
-      "term": "cell ideals",
-      "heading": true
-    },
-    {
       "term": "widetilde psi",
       "heading": false
     },
     {
-      "term": "cell chain",
+      "term": "cell ideals",
+      "heading": true
+    },
+    {
+      "term": "cell modules",
       "heading": false
     }
   ],

@@ -996,11 +996,11 @@
           "heading": false
         },
         {
-          "term": "groups appear",
+          "term": "symmetry groups",
           "heading": false
         },
         {
-          "term": "symmetry groups",
+          "term": "groups appear",
           "heading": false
         },
         {
@@ -1040,7 +1040,7 @@
           "heading": false
         },
         {
-          "term": "coxeter systems",
+          "term": "imp",
           "heading": false
         }
       ],
@@ -1087,11 +1087,11 @@
           "heading": false
         },
         {
-          "term": "hecke algebra",
+          "term": "v-v",
           "heading": false
         },
         {
-          "term": "v-v",
+          "term": "hecke algebra",
           "heading": false
         },
         {
@@ -1693,11 +1693,11 @@
           "heading": false
         },
         {
-          "term": "graded bimodule",
+          "term": "bsbsrs",
           "heading": false
         },
         {
-          "term": "bsbsrs",
+          "term": "graded bimodule",
           "heading": false
         },
         {
@@ -2377,7 +2377,7 @@
       "heading": false
     },
     {
-      "term": "graded bimodules",
+      "term": "underbrace srs",
       "heading": false
     }
   ],

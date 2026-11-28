@@ -135,11 +135,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "picard-vessiot ring",
+          "term": "cdot phi",
           "heading": false
         },
         {
-          "term": "cdot phi",
+          "term": "picard-vessiot ring",
           "heading": false
         },
         {
@@ -327,7 +327,7 @@
           "heading": true
         },
         {
-          "term": "difference module",
+          "term": "difference modules",
           "heading": false
         },
         {
@@ -391,7 +391,7 @@
           "heading": false
         },
         {
-          "term": "singer galois",
+          "term": "subcategory delta",
           "heading": false
         }
       ],
@@ -421,11 +421,11 @@
       "heading": false
     },
     {
-      "term": "picard-vessiot ring",
+      "term": "mathbb rightarrow",
       "heading": false
     },
     {
-      "term": "mathbb rightarrow",
+      "term": "picard-vessiot ring",
       "heading": false
     },
     {

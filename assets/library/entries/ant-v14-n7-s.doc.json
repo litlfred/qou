@@ -2578,11 +2578,11 @@
           "heading": false
         },
         {
-          "term": "cohomology classes",
+          "term": "eisenstein series",
           "heading": false
         },
         {
-          "term": "eisenstein series",
+          "term": "cohomology classes",
           "heading": false
         },
         {
@@ -2622,11 +2622,11 @@
           "heading": false
         },
         {
-          "term": "primes",
+          "term": "p-adic",
           "heading": false
         },
         {
-          "term": "p-adic",
+          "term": "primes",
           "heading": false
         },
         {
@@ -2869,7 +2869,7 @@
           "heading": false
         },
         {
-          "term": "compact",
+          "term": "level",
           "heading": false
         }
       ],
@@ -3320,11 +3320,11 @@
           "heading": false
         },
         {
-          "term": "divisible",
+          "term": "duration",
           "heading": false
         },
         {
-          "term": "duration",
+          "term": "divisible",
           "heading": false
         }
       ],
@@ -3967,11 +3967,11 @@
           "heading": false
         },
         {
-          "term": "contraction mapping",
+          "term": "motivic galois",
           "heading": false
         },
         {
-          "term": "motivic galois",
+          "term": "contraction mapping",
           "heading": false
         },
         {
@@ -4051,11 +4051,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnitions",
+          "term": "pro-unipotent",
           "heading": false
         },
         {
-          "term": "pro-unipotent",
+          "term": "deﬁnitions",
           "heading": false
         }
       ],
@@ -4190,8 +4190,8 @@
           "heading": false
         },
         {
-          "term": "crystalline",
-          "heading": true
+          "term": "noncommutative generating",
+          "heading": false
         }
       ],
       "extract": "the pull back of X by σ iterated α times. Let φ be the Frobenius of the crystalline pro-unipotent fundamental groupoid of P1 \\ {0, µN, ∞} [Deligne 1989, Sections 11 and 13.6]. It is a σ-linear isomorphism of groupoids πun,dR 1 (X(p)) ∼ −→ πun,dR 1 (X). For any α ∈N∗, the Frobenius iterated α times is φα = (σ α−1)∗φ ◦· · · ◦σ ∗(φ) ◦φ. It is a σ α- linear isomorphism of groupoids πun,dR 1 (X(pα)) ∼ −→πun,dR 1 (X).",
@@ -4675,12 +4675,12 @@
           "heading": false
         },
         {
-          "term": "integrals",
-          "heading": true
-        },
-        {
           "term": "david jarossay",
           "heading": false
+        },
+        {
+          "term": "integrals",
+          "heading": true
         }
       ],
       "extract": "discussing the Frobenius at (1, 0) to discussing the harmonic Frobenius of integrals, in the framework R 1,0 in the sense of Section 1C1. In view of this result, we introduce new objects. Deﬁnition 2A.2. Let K⟨⟨e0∪µN ⟩⟩g o(1) ⊂K⟨⟨e0∪µN ⟩⟩be the set of elements h such that all series of the type P∞ l=0 h[el 0eξd+1end−1 0 eξd · · · en1−1 0 eξ1], where d and the ni are positive integers and the ξi are N-th roots of",
@@ -5746,11 +5746,11 @@
           "heading": false
         },
         {
-          "term": "les morphismes",
+          "term": "niveau par",
           "heading": false
         },
         {
-          "term": "niveau par",
+          "term": "les morphismes",
           "heading": false
         },
         {
@@ -6178,7 +6178,7 @@
           "heading": false
         },
         {
-          "term": "mordell weil",
+          "term": "samir siksek",
           "heading": false
         }
       ],
@@ -6466,11 +6466,11 @@
           "heading": false
         },
         {
-          "term": "thom isomorphism",
+          "term": "class thv",
           "heading": false
         },
         {
-          "term": "class thv",
+          "term": "thom isomorphism",
           "heading": false
         },
         {
@@ -6662,11 +6662,11 @@
           "heading": false
         },
         {
-          "term": "closed immersion",
+          "term": "general base-scheme",
           "heading": false
         },
         {
-          "term": "general base-scheme",
+          "term": "closed immersion",
           "heading": false
         },
         {
@@ -7018,11 +7018,11 @@
           "heading": false
         },
         {
-          "term": "witt groups",
+          "term": "milnor k-theory",
           "heading": false
         },
         {
-          "term": "milnor k-theory",
+          "term": "witt groups",
           "heading": false
         }
       ],
@@ -7186,11 +7186,11 @@
           "heading": false
         },
         {
-          "term": "h2g",
+          "term": "χc1v",
           "heading": false
         },
         {
-          "term": "χc1v",
+          "term": "h2g",
           "heading": false
         },
         {
@@ -7812,7 +7812,7 @@
           "heading": false
         },
         {
-          "term": "dirichlet character",
+          "term": "upper bound",
           "heading": false
         }
       ],
@@ -8119,7 +8119,7 @@
           "heading": false
         },
         {
-          "term": "char",
+          "term": "prime numbers",
           "heading": false
         }
       ],
@@ -8423,11 +8423,11 @@
           "heading": false
         },
         {
-          "term": "box deﬁned",
+          "term": "aiq",
           "heading": false
         },
         {
-          "term": "aiq",
+          "term": "box deﬁned",
           "heading": false
         },
         {
@@ -8893,11 +8893,11 @@
           "heading": false
         },
         {
-          "term": "weil",
+          "term": "mod",
           "heading": false
         },
         {
-          "term": "mod",
+          "term": "weil",
           "heading": false
         },
         {
@@ -9612,11 +9612,11 @@
           "heading": true
         },
         {
-          "term": "nonroot",
+          "term": "max",
           "heading": false
         },
         {
-          "term": "max",
+          "term": "nonroot",
           "heading": false
         },
         {
@@ -9929,11 +9929,11 @@
       "heading": true
     },
     {
-      "term": "p-adic iterated",
+      "term": "p-adic integer",
       "heading": false
     },
     {
-      "term": "p-adic integer",
+      "term": "p-adic iterated",
       "heading": false
     },
     {

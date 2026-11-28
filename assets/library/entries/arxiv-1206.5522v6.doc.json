@@ -236,11 +236,11 @@
           "heading": false
         },
         {
-          "term": "koszul duality",
+          "term": "topological manifolds",
           "heading": false
         },
         {
-          "term": "topological manifolds",
+          "term": "koszul duality",
           "heading": false
         },
         {
@@ -248,7 +248,7 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "nonabelian poincar",
           "heading": false
         }
       ],
@@ -622,12 +622,12 @@
           "heading": false
         },
         {
-          "term": "factorization homology",
-          "heading": true
-        },
-        {
           "term": "subset mathop",
           "heading": false
+        },
+        {
+          "term": "factorization homology",
+          "heading": true
         },
         {
           "term": "mathcal bigr",
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "collar-gluing underset",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "collar-gluing underset",
           "heading": false
         },
         {
@@ -1038,11 +1038,11 @@
           "heading": false
         },
         {
-          "term": "koszul duality",
+          "term": "lecture notes",
           "heading": false
         },
         {
-          "term": "lecture notes",
+          "term": "koszul duality",
           "heading": false
         },
         {

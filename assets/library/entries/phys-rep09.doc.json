@@ -1063,15 +1063,15 @@
           "heading": false
         },
         {
+          "term": "real matrices",
+          "heading": false
+        },
+        {
           "term": "matrix lie",
           "heading": false
         },
         {
           "term": "lie algebra",
-          "heading": false
-        },
-        {
-          "term": "real matrices",
           "heading": false
         },
         {
@@ -1267,11 +1267,11 @@
           "heading": false
         },
         {
-          "term": "diy",
+          "term": "physics reports",
           "heading": false
         },
         {
-          "term": "physics reports",
+          "term": "diy",
           "heading": false
         },
         {
@@ -1983,12 +1983,12 @@
           "heading": false
         },
         {
-          "term": "iterative",
-          "heading": true
-        },
-        {
           "term": "exact solution",
           "heading": false
+        },
+        {
+          "term": "iterative",
+          "heading": true
         },
         {
           "term": "approximations",
@@ -2139,11 +2139,11 @@
           "heading": false
         },
         {
-          "term": "lie operator",
+          "term": "differential equation",
           "heading": false
         },
         {
-          "term": "lie bracket",
+          "term": "lie operator",
           "heading": false
         }
       ],
@@ -2868,11 +2868,11 @@
           "heading": false
         },
         {
-          "term": "commutators",
+          "term": "integration method",
           "heading": false
         },
         {
-          "term": "integration method",
+          "term": "order six",
           "heading": false
         }
       ],
@@ -3495,7 +3495,7 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "associated differential",
           "heading": false
         }
       ],
@@ -3643,12 +3643,12 @@
           "heading": false
         },
         {
-          "term": "magnus expansion",
-          "heading": false
-        },
-        {
           "term": "time-dependent",
           "heading": true
+        },
+        {
+          "term": "magnus expansion",
+          "heading": false
         },
         {
           "term": "magnus series",

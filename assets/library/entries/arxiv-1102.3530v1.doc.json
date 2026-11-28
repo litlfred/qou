@@ -425,11 +425,11 @@
           "heading": false
         },
         {
-          "term": "bigl kappa",
+          "term": "varepsilon end",
           "heading": false
         },
         {
-          "term": "varepsilon end",
+          "term": "bigl kappa",
           "heading": false
         }
       ],
@@ -517,11 +517,11 @@
       "heading": false
     },
     {
-      "term": "exp bigl",
+      "term": "int sqrt",
       "heading": false
     },
     {
-      "term": "int sqrt",
+      "term": "exp bigl",
       "heading": false
     },
     {

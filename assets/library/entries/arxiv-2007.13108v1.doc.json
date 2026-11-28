@@ -353,11 +353,11 @@
           "heading": true
         },
         {
-          "term": "spectral gap",
+          "term": "condition eqref",
           "heading": false
         },
         {
-          "term": "condition eqref",
+          "term": "spectral gap",
           "heading": false
         }
       ],
@@ -440,11 +440,11 @@
           "heading": false
         },
         {
-          "term": "nonumber left",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "nonumber left",
           "heading": false
         },
         {

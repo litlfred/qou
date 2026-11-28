@@ -527,12 +527,12 @@
           "heading": false
         },
         {
-          "term": "gaussian integration",
-          "heading": true
-        },
-        {
           "term": "hbar psi",
           "heading": false
+        },
+        {
+          "term": "gaussian integration",
+          "heading": true
         },
         {
           "term": "ell hbar",
@@ -1006,11 +1006,11 @@
       "heading": false
     },
     {
-      "term": "hbar rrbracket",
+      "term": "frac hbar",
       "heading": false
     },
     {
-      "term": "frac hbar",
+      "term": "hbar rrbracket",
       "heading": false
     },
     {

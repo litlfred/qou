@@ -1465,11 +1465,11 @@
           "heading": false
         },
         {
-          "term": "morphism composition",
+          "term": "tensor categories",
           "heading": false
         },
         {
-          "term": "tensor categories",
+          "term": "morphism composition",
           "heading": false
         },
         {
@@ -1685,11 +1685,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons invariant",
+          "term": "e2πiζ",
           "heading": false
         },
         {
-          "term": "e2πiζ",
+          "term": "chern-simons invariant",
           "heading": false
         }
       ],
@@ -1809,11 +1809,11 @@
           "heading": false
         },
         {
-          "term": "weyl algebra",
+          "term": "log-meridian",
           "heading": false
         },
         {
-          "term": "log-meridian",
+          "term": "weyl algebra",
           "heading": false
         }
       ],
@@ -2149,11 +2149,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "highest-weight basis",
+          "term": "state-sum description",
           "heading": false
         },
         {
-          "term": "state-sum description",
+          "term": "highest-weight basis",
           "heading": false
         },
         {
@@ -2679,15 +2679,15 @@
       "heading": true
     },
     {
+      "term": "e-nilpotent shadow",
+      "heading": false
+    },
+    {
       "term": "choose tangle",
       "heading": false
     },
     {
       "term": "same shadow",
-      "heading": false
-    },
-    {
-      "term": "e-nilpotent shadow",
       "heading": false
     }
   ],

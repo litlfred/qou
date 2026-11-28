@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "punctured",
+          "term": "efstratia",
           "heading": false
         },
         {
-          "term": "efstratia",
+          "term": "punctured",
           "heading": false
         }
       ],
@@ -628,11 +628,11 @@
           "heading": false
         },
         {
-          "term": "volume3braids",
+          "term": "cusp area",
           "heading": false
         },
         {
-          "term": "cusp area",
+          "term": "volume3braids",
           "heading": false
         },
         {
@@ -888,7 +888,7 @@
           "heading": false
         },
         {
-          "term": "sphere bundle",
+          "term": "region times",
           "heading": false
         }
       ],
@@ -1384,11 +1384,11 @@
           "heading": false
         },
         {
-          "term": "left vert",
+          "term": "right vert",
           "heading": false
         },
         {
-          "term": "right vert",
+          "term": "left vert",
           "heading": false
         },
         {
@@ -1604,11 +1604,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "acta math",
+          "term": "david futer",
           "heading": false
         },
         {
-          "term": "david futer",
+          "term": "acta math",
           "heading": false
         },
         {
@@ -1686,12 +1686,12 @@
       "heading": true
     },
     {
-      "term": "ford domain",
-      "heading": true
-    },
-    {
       "term": "cusp metrics",
       "heading": false
+    },
+    {
+      "term": "ford domain",
+      "heading": true
     },
     {
       "term": "hyperbolic bridge",

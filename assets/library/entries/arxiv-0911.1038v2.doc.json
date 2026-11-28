@@ -359,8 +359,8 @@
           "heading": false
         },
         {
-          "term": "boxes",
-          "heading": false
+          "term": "asymptotic",
+          "heading": true
         }
       ],
       "extract": "*What can we say about the representations of the symmetric groups $\\mathfrak{S}(n)$ in the limit $n\\to\\infty$?* This very general question is the subject of investigations of *the asymptotic representation theory of the symmetric groups*. Even though for almost any question of the representation theory of the symmetric groups the answer is known, usually this answer is given by a combinatorial algorithm (for",
@@ -929,11 +929,11 @@
           "heading": false
         },
         {
-          "term": "showing divisibility",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "showing divisibility",
           "heading": false
         },
         {
@@ -1261,8 +1261,8 @@
       "heading": true
     },
     {
-      "term": "young diagram",
-      "heading": true
+      "term": "rho lambda",
+      "heading": false
     }
   ],
   "pageLabels": [

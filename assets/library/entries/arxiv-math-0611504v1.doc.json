@@ -668,7 +668,7 @@
           "heading": false
         },
         {
-          "term": "branching",
+          "term": "sign function",
           "heading": false
         }
       ],
@@ -1393,12 +1393,12 @@
       "heading": false
     },
     {
-      "term": "qhg triangulated",
-      "heading": true
-    },
-    {
       "term": "riccardo benedetti",
       "heading": false
+    },
+    {
+      "term": "qhg triangulated",
+      "heading": true
     },
     {
       "term": "ﬂat charged",

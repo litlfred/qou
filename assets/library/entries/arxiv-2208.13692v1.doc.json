@@ -920,12 +920,12 @@
           "heading": false
         },
         {
-          "term": "transposition",
-          "heading": true
-        },
-        {
           "term": "curve mathcal",
           "heading": false
+        },
+        {
+          "term": "transposition",
+          "heading": true
         },
         {
           "term": "elliptic curve",
@@ -1318,11 +1318,11 @@
       "heading": false
     },
     {
-      "term": "plane curve",
+      "term": "mathcal left",
       "heading": false
     },
     {
-      "term": "mathcal left",
+      "term": "plane curve",
       "heading": false
     },
     {

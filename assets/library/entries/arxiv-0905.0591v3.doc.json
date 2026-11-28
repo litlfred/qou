@@ -931,11 +931,11 @@
           "heading": false
         },
         {
-          "term": "circ psi",
+          "term": "otimes psi",
           "heading": false
         },
         {
-          "term": "otimes psi",
+          "term": "circ psi",
           "heading": false
         },
         {
@@ -1179,7 +1179,7 @@
           "heading": false
         },
         {
-          "term": "oriented component",
+          "term": "slice",
           "heading": false
         }
       ],
@@ -1255,11 +1255,11 @@
           "heading": true
         },
         {
-          "term": "sliceness obstruction",
+          "term": "cite kl99a",
           "heading": false
         },
         {
-          "term": "cite kl99a",
+          "term": "sliceness obstruction",
           "heading": false
         },
         {
@@ -1422,11 +1422,11 @@
           "heading": false
         },
         {
-          "term": "phi deg",
+          "term": "morifuji cite",
           "heading": false
         },
         {
-          "term": "morifuji cite",
+          "term": "phi deg",
           "heading": false
         },
         {
@@ -1841,12 +1841,12 @@
           "heading": false
         },
         {
-          "term": "alexander",
-          "heading": true
-        },
-        {
           "term": "begin array",
           "heading": false
+        },
+        {
+          "term": "alexander",
+          "heading": true
         },
         {
           "term": "end array",
@@ -2478,10 +2478,6 @@
       "heading": true
     },
     {
-      "term": "alexander module",
-      "heading": false
-    },
-    {
       "term": "gamma phi",
       "heading": false
     },
@@ -2490,16 +2486,20 @@
       "heading": false
     },
     {
-      "term": "order alexander",
-      "heading": true
-    },
-    {
-      "term": "non--commutative alexander",
+      "term": "alexander module",
       "heading": false
     },
     {
-      "term": "alexander invariants",
+      "term": "cite let",
+      "heading": false
+    },
+    {
+      "term": "twisted reidemeister",
       "heading": true
+    },
+    {
+      "term": "otimes mathbb",
+      "heading": false
     }
   ],
   "pageLabels": [

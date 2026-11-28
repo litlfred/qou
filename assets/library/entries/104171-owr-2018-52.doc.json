@@ -484,7 +484,7 @@
           "heading": false
         },
         {
-          "term": "mixed ℓ-adic",
+          "term": "classical nearby",
           "heading": false
         }
       ],
@@ -1156,7 +1156,7 @@
           "heading": false
         },
         {
-          "term": "h2n",
+          "term": "schubert variety",
           "heading": false
         }
       ],
@@ -1196,15 +1196,15 @@
           "heading": false
         },
         {
-          "term": "yangians",
-          "heading": false
-        },
-        {
           "term": "konno",
           "heading": false
         },
         {
           "term": "gautam",
+          "heading": false
+        },
+        {
+          "term": "yangians",
           "heading": false
         }
       ],
@@ -1361,11 +1361,11 @@
       "heading": true
     },
     {
-      "term": "aﬃne ﬂag",
+      "term": "joint work",
       "heading": false
     },
     {
-      "term": "joint work",
+      "term": "aﬃne ﬂag",
       "heading": false
     },
     {

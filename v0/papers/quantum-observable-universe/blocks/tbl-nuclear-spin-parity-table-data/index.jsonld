@@ -13,7 +13,7 @@
   ],
   "label": "tbl:nuclear-spin-parity-table-data",
   "kind": "table",
-  "title": "Data table from prop:nuclear-spin-parity",
+  "title": "Mass-number parity $A \\bmod 2$ and observed ground-state nuclear spins $J$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-spin-parity"
   ],

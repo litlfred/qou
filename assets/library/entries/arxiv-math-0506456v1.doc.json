@@ -287,11 +287,11 @@
           "heading": true
         },
         {
-          "term": "sin left",
+          "term": "lambda prod",
           "heading": false
         },
         {
-          "term": "lambda prod",
+          "term": "sin left",
           "heading": false
         },
         {
@@ -459,12 +459,12 @@
           "heading": false
         },
         {
-          "term": "πvol",
-          "heading": false
-        },
-        {
           "term": "asymptotics",
           "heading": true
+        },
+        {
+          "term": "πvol",
+          "heading": false
         },
         {
           "term": "real axes",
@@ -753,11 +753,11 @@
       "heading": false
     },
     {
-      "term": "ima left",
+      "term": "rho frac",
       "heading": false
     },
     {
-      "term": "rho frac",
+      "term": "ima left",
       "heading": false
     },
     {

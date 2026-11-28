@@ -378,11 +378,11 @@
           "heading": false
         },
         {
-          "term": "image",
+          "term": "lattice",
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "image",
           "heading": false
         }
       ],
@@ -645,11 +645,11 @@
           "heading": false
         },
         {
-          "term": "assertion",
+          "term": "maximal",
           "heading": false
         },
         {
-          "term": "maximal",
+          "term": "assertion",
           "heading": false
         },
         {
@@ -831,7 +831,7 @@
           "heading": false
         },
         {
-          "term": "vertical",
+          "term": "regular",
           "heading": false
         }
       ],
@@ -1539,11 +1539,11 @@
           "heading": false
         },
         {
-          "term": "nilpotent",
+          "term": "whence",
           "heading": false
         },
         {
-          "term": "whence",
+          "term": "nilpotent",
           "heading": false
         },
         {
@@ -1653,7 +1653,7 @@
           "heading": false
         },
         {
-          "term": "algebraic groups",
+          "term": "steinberg",
           "heading": false
         }
       ],

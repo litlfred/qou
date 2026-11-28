@@ -362,11 +362,11 @@
           "heading": false
         },
         {
-          "term": "algebra homomorphism",
+          "term": "plancherel trace",
           "heading": false
         },
         {
-          "term": "plancherel trace",
+          "term": "algebra homomorphism",
           "heading": false
         },
         {
@@ -430,7 +430,7 @@
           "heading": false
         },
         {
-          "term": "yang-baxter equation",
+          "term": "von neumann",
           "heading": false
         }
       ],
@@ -473,11 +473,11 @@
           "heading": true
         },
         {
-          "term": "tensor ﬂip",
+          "term": "factor ˆrn",
           "heading": false
         },
         {
-          "term": "factor ˆrn",
+          "term": "tensor ﬂip",
           "heading": false
         },
         {
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "isomorphism induced",
+          "term": "unique trace",
           "heading": false
         },
         {
-          "term": "unique trace",
+          "term": "isomorphism induced",
           "heading": false
         },
         {
@@ -652,7 +652,7 @@
           "heading": false
         },
         {
-          "term": "free λ-ring",
+          "term": "λnb",
           "heading": false
         }
       ],
@@ -795,11 +795,11 @@
           "heading": false
         },
         {
-          "term": "yang-baxter representations",
+          "term": "thoma parameters",
           "heading": false
         },
         {
-          "term": "thoma parameters",
+          "term": "yang-baxter representations",
           "heading": false
         },
         {
@@ -845,12 +845,12 @@
       "heading": false
     },
     {
-      "term": "yang-baxter characters",
-      "heading": false
-    },
-    {
       "term": "involutive r-matrices",
       "heading": true
+    },
+    {
+      "term": "yang-baxter characters",
+      "heading": false
     },
     {
       "term": "yang-baxter representations",
@@ -873,7 +873,7 @@
       "heading": false
     },
     {
-      "term": "yang-baxter setting",
+      "term": "trace ptr",
       "heading": false
     }
   ],

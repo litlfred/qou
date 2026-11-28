@@ -828,8 +828,8 @@
           "heading": false
         },
         {
-          "term": "hecke algebra",
-          "heading": false
+          "term": "bimodules",
+          "heading": true
         }
       ],
       "extract": "Just as Iwahori gave an intrinsic construction of the Hecke algebra so too would Soergel give one of the Hecke category. Let $\\hg$ denote the Lie algebra of $T$ and $R$ the regular functions on $\\hg$, graded so that $\\hg^*$ is in degree two. We have a canonical identification of equivariant cohomology groups (the ``Borel isomorphism'') \\[ R = H^{\\bullet}_T(\\pt) = H^{\\bullet}_B(\\pt). \\] In particular, the",
@@ -1012,11 +1012,11 @@
           "heading": false
         },
         {
-          "term": "reduced expression",
+          "term": "soergel bimodules",
           "heading": false
         },
         {
-          "term": "soergel bimodules",
+          "term": "reduced expression",
           "heading": false
         },
         {
@@ -1976,11 +1976,11 @@
           "heading": false
         },
         {
-          "term": "trivalent vertex",
+          "term": "vertex times",
           "heading": false
         },
         {
-          "term": "vertex times",
+          "term": "trivalent vertex",
           "heading": false
         },
         {
@@ -2100,11 +2100,11 @@
           "heading": false
         },
         {
-          "term": "igc",
+          "term": "circ phi",
           "heading": false
         },
         {
-          "term": "circ phi",
+          "term": "igc",
           "heading": false
         },
         {
@@ -2288,15 +2288,15 @@
           "heading": false
         },
         {
-          "term": "grk hom",
-          "heading": false
-        },
-        {
           "term": "kar",
           "heading": false
         },
         {
           "term": "subset bbbk",
+          "heading": false
+        },
+        {
+          "term": "grk hom",
           "heading": false
         },
         {
@@ -2348,11 +2348,11 @@
           "heading": false
         },
         {
-          "term": "vertices generate",
+          "term": "monoidal functor",
           "heading": false
         },
         {
-          "term": "monoidal functor",
+          "term": "vertices generate",
           "heading": false
         }
       ],
@@ -2452,7 +2452,7 @@
           "heading": true
         },
         {
-          "term": "rex move",
+          "term": "rex moves",
           "heading": false
         },
         {
@@ -2504,11 +2504,11 @@
           "heading": false
         },
         {
-          "term": "morphism phi",
+          "term": "subsequences",
           "heading": false
         },
         {
-          "term": "subsequences",
+          "term": "morphism phi",
           "heading": false
         },
         {
@@ -2564,11 +2564,11 @@
           "heading": false
         },
         {
-          "term": "eqref needle",
+          "term": "dot",
           "heading": false
         },
         {
-          "term": "dot",
+          "term": "eqref needle",
           "heading": false
         },
         {

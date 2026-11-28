@@ -624,11 +624,11 @@
           "heading": false
         },
         {
-          "term": "vassiliev invariants",
+          "term": "sphere obtained",
           "heading": false
         },
         {
-          "term": "sphere obtained",
+          "term": "vassiliev invariants",
           "heading": false
         }
       ],
@@ -958,10 +958,6 @@
       "heading": false
     },
     {
-      "term": "asl link",
-      "heading": true
-    },
-    {
       "term": "homology sphere",
       "heading": true
     },
@@ -970,11 +966,11 @@
       "heading": false
     },
     {
-      "term": "knot invariants",
-      "heading": false
+      "term": "asl link",
+      "heading": true
     },
     {
-      "term": "vassiliev invariants",
+      "term": "knot invariants",
       "heading": false
     },
     {
@@ -982,7 +978,11 @@
       "heading": false
     },
     {
-      "term": "framed asl",
+      "term": "vassiliev invariants",
+      "heading": false
+    },
+    {
+      "term": "rational homology",
       "heading": false
     }
   ],

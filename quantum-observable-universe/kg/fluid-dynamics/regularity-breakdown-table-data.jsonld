@@ -13,7 +13,7 @@
   ],
   "label": "tbl:regularity-breakdown-table-data",
   "kind": "table",
-  "title": "Data table from conj:regularity-breakdown",
+  "title": "Critical-phenomena and $q$-Navier--Stokes correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-regularity-breakdown"
   ],

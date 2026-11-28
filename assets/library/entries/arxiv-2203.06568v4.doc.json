@@ -444,11 +444,11 @@
           "heading": false
         },
         {
-          "term": "star right",
+          "term": "aligned text",
           "heading": false
         },
         {
-          "term": "aligned text",
+          "term": "star right",
           "heading": false
         },
         {
@@ -456,11 +456,11 @@
           "heading": false
         },
         {
-          "term": "primal problem",
+          "term": "quad text",
           "heading": false
         },
         {
-          "term": "quad text",
+          "term": "primal problem",
           "heading": false
         },
         {
@@ -762,11 +762,11 @@
       "heading": false
     },
     {
-      "term": "quadruple sdp",
+      "term": "distances sdp",
       "heading": false
     },
     {
-      "term": "distances sdp",
+      "term": "quadruple sdp",
       "heading": false
     },
     {

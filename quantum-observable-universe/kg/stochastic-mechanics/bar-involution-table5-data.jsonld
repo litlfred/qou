@@ -13,7 +13,7 @@
   ],
   "label": "tbl:bar-involution-table5-data",
   "kind": "table",
-  "title": "Data table 5 from def:bar-involution",
+  "title": "Parity multiplication rules for bar-symmetric and bar-skew sectors",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],

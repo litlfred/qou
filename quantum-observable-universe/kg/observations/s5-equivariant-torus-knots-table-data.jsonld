@@ -13,7 +13,7 @@
   ],
   "label": "tbl:s5-equivariant-torus-knots-table-data",
   "kind": "table",
-  "title": "Data table from prop:s5-equivariant-torus-knots",
+  "title": "Cycle types and element orders in the symmetric group $S_5$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-s5-equivariant-torus-knots"
   ],

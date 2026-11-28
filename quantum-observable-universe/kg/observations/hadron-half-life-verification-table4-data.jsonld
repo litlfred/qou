@@ -13,7 +13,7 @@
   ],
   "label": "tbl:hadron-half-life-verification-table4-data",
   "kind": "table",
-  "title": "Data table 4 from ex:hadron-half-life-verification",
+  "title": "Predicted $\\beta$-decay half-lives using experimental $Q$-values versus measured half-lives",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification"
   ],

@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "pending goals",
+          "term": "basic agent",
           "heading": false
         },
         {
-          "term": "basic agent",
+          "term": "pending goals",
           "heading": false
         },
         {
@@ -818,12 +818,12 @@
           "heading": false
         },
         {
-          "term": "blob main",
-          "heading": false
-        },
-        {
           "term": "erdős",
           "heading": true
+        },
+        {
+          "term": "blob main",
+          "heading": false
         },
         {
           "term": "lean",
@@ -1253,11 +1253,11 @@
           "heading": false
         },
         {
-          "term": "degree multisets",
+          "term": "bipartite isomorphism",
           "heading": false
         },
         {
-          "term": "bipartite isomorphism",
+          "term": "degree multisets",
           "heading": false
         },
         {
@@ -1373,11 +1373,11 @@
           "heading": false
         },
         {
-          "term": "light vertices",
+          "term": "heavy vertex",
           "heading": false
         },
         {
-          "term": "heavy vertex",
+          "term": "light vertices",
           "heading": false
         },
         {
@@ -1431,12 +1431,12 @@
       "heading": false
     },
     {
-      "term": "search erdos",
-      "heading": false
-    },
-    {
       "term": "basic agent",
       "heading": true
+    },
+    {
+      "term": "search erdos",
+      "heading": false
     },
     {
       "term": "sketch lean",

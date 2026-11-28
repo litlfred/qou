@@ -154,11 +154,11 @@
           "heading": false
         },
         {
-          "term": "affine algebra",
+          "term": "tava",
           "heading": false
         },
         {
-          "term": "tava",
+          "term": "affine algebra",
           "heading": false
         },
         {
@@ -438,11 +438,11 @@
           "heading": false
         },
         {
-          "term": "aﬃne algebras",
+          "term": "dynamical yang-baxter",
           "heading": false
         },
         {
-          "term": "dynamical yang-baxter",
+          "term": "aﬃne algebras",
           "heading": false
         },
         {
@@ -480,15 +480,15 @@
       "heading": false
     },
     {
+      "term": "mathcal text",
+      "heading": false
+    },
+    {
       "term": "functor text",
       "heading": false
     },
     {
       "term": "rep text",
-      "heading": false
-    },
-    {
-      "term": "mathcal text",
       "heading": false
     },
     {

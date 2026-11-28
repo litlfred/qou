@@ -247,15 +247,15 @@
           "heading": false
         },
         {
-          "term": "λ-tableau",
-          "heading": false
-        },
-        {
           "term": "row column",
           "heading": false
         },
         {
           "term": "gessel normal",
+          "heading": false
+        },
+        {
+          "term": "λ-tableau",
           "heading": false
         }
       ],
@@ -323,11 +323,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "eqref dib",
+          "term": "raisebox height",
           "heading": false
         },
         {
-          "term": "raisebox height",
+          "term": "eqref dib",
           "heading": false
         },
         {
@@ -387,10 +387,6 @@
           "heading": false
         },
         {
-          "term": "dem medskip",
-          "heading": false
-        },
-        {
           "term": "lambda sph",
           "heading": false
         },
@@ -400,6 +396,10 @@
         },
         {
           "term": "lambda psi",
+          "heading": false
+        },
+        {
+          "term": "dem medskip",
           "heading": false
         }
       ],
@@ -543,7 +543,7 @@
           "heading": false
         },
         {
-          "term": "hecke algebras",
+          "term": "canadian mathematical",
           "heading": false
         }
       ],

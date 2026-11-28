@@ -809,12 +809,12 @@
           "heading": false
         },
         {
-          "term": "unipotent characters",
-          "heading": true
-        },
-        {
           "term": "n-d times",
           "heading": false
+        },
+        {
+          "term": "unipotent characters",
+          "heading": true
         },
         {
           "term": "array underline",
@@ -1037,11 +1037,11 @@
           "heading": false
         },
         {
-          "term": "murnaghan nakayama",
+          "term": "sylow p-subgroups",
           "heading": false
         },
         {
-          "term": "sylow p-subgroups",
+          "term": "murnaghan nakayama",
           "heading": false
         },
         {

@@ -173,11 +173,11 @@
           "heading": false
         },
         {
-          "term": "kpqq",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "kpqq",
           "heading": false
         },
         {
@@ -365,12 +365,12 @@
           "heading": false
         },
         {
-          "term": "cyclic permutation",
-          "heading": true
-        },
-        {
           "term": "swβ",
           "heading": false
+        },
+        {
+          "term": "cyclic permutation",
+          "heading": true
         },
         {
           "term": "simple walk",
@@ -473,7 +473,7 @@
           "heading": false
         },
         {
-          "term": "t2u",
+          "term": "t3u",
           "heading": false
         }
       ],
@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "braid word",
+          "term": "simple walks",
           "heading": false
         },
         {
-          "term": "simple walks",
+          "term": "braid word",
           "heading": false
         },
         {

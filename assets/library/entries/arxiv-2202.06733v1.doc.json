@@ -659,11 +659,11 @@
           "heading": false
         },
         {
-          "term": "psi half",
+          "term": "phi psi",
           "heading": false
         },
         {
-          "term": "phi psi",
+          "term": "psi half",
           "heading": false
         },
         {
@@ -1001,11 +1001,11 @@
       "heading": false
     },
     {
-      "term": "sig star",
+      "term": "sta assignments",
       "heading": false
     },
     {
-      "term": "sta assignments",
+      "term": "sig star",
       "heading": false
     },
     {

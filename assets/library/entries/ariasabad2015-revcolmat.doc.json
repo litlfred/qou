@@ -871,10 +871,6 @@
           "heading": false
         },
         {
-          "term": "tij",
-          "heading": false
-        },
-        {
           "term": "revista colombiana",
           "heading": false
         },
@@ -887,11 +883,15 @@
           "heading": false
         },
         {
-          "term": "forms wij",
+          "term": "tij",
           "heading": false
         },
         {
           "term": "matem aticas",
+          "heading": false
+        },
+        {
+          "term": "forms wij",
           "heading": false
         }
       ],
@@ -986,11 +986,11 @@
           "heading": false
         },
         {
-          "term": "braid groups",
+          "term": "coproduct",
           "heading": false
         },
         {
-          "term": "coproduct",
+          "term": "braid groups",
           "heading": false
         },
         {
@@ -1078,11 +1078,11 @@
           "heading": false
         },
         {
-          "term": "topological quasi-triangular",
+          "term": "exp hdihi",
           "heading": false
         },
         {
-          "term": "exp hdihi",
+          "term": "topological quasi-triangular",
           "heading": false
         },
         {

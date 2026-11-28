@@ -320,7 +320,7 @@
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "particle physics",
           "heading": false
         }
       ],
@@ -344,12 +344,12 @@
           "heading": false
         },
         {
-          "term": "lie groups",
-          "heading": false
-        },
-        {
           "term": "reading",
           "heading": true
+        },
+        {
+          "term": "lie groups",
+          "heading": false
         },
         {
           "term": "guide",
@@ -1098,12 +1098,12 @@
           "heading": false
         },
         {
-          "term": "spin",
-          "heading": true
-        },
-        {
           "term": "oplus lambda",
           "heading": false
+        },
+        {
+          "term": "spin",
+          "heading": true
         },
         {
           "term": "pati--salam label",
@@ -1186,6 +1186,10 @@
           "heading": false
         },
         {
+          "term": "mathbb grading",
+          "heading": false
+        },
+        {
           "term": "mbox grading",
           "heading": false
         },
@@ -1203,10 +1207,6 @@
         },
         {
           "term": "cong mathbb",
-          "heading": false
-        },
-        {
-          "term": "mbox splitting",
           "heading": false
         }
       ],

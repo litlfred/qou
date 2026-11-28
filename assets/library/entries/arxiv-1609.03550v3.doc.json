@@ -682,7 +682,7 @@
           "heading": false
         },
         {
-          "term": "supp",
+          "term": "outgoing",
           "heading": false
         }
       ],
@@ -946,11 +946,11 @@
           "heading": true
         },
         {
-          "term": "odd numbered",
+          "term": "resonance counting",
           "heading": false
         },
         {
-          "term": "resonance counting",
+          "term": "odd numbered",
           "heading": false
         },
         {

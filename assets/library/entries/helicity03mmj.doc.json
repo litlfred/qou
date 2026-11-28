@@ -353,15 +353,15 @@
           "heading": false
         },
         {
-          "term": "massey numbers",
-          "heading": false
-        },
-        {
           "term": "solid tori",
           "heading": false
         },
         {
           "term": "borromean link",
+          "heading": false
+        },
+        {
+          "term": "massey numbers",
           "heading": false
         }
       ],
@@ -437,11 +437,11 @@
           "heading": false
         },
         {
-          "term": "poincare map",
+          "term": "solid torus",
           "heading": false
         },
         {
-          "term": "solid torus",
+          "term": "poincare map",
           "heading": false
         },
         {

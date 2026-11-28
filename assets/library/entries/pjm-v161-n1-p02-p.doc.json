@@ -134,11 +134,11 @@
           "heading": false
         },
         {
-          "term": "braid representatives",
+          "term": "half-twisted bands",
           "heading": false
         },
         {
-          "term": "half-twisted bands",
+          "term": "braid representatives",
           "heading": false
         },
         {
@@ -694,11 +694,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "fuω",
+          "term": "joins",
           "heading": false
         },
         {
-          "term": "joins",
+          "term": "fuω",
           "heading": false
         },
         {
@@ -1286,11 +1286,11 @@
           "heading": false
         },
         {
-          "term": "undercrossing",
+          "term": "digons",
           "heading": false
         },
         {
-          "term": "digons",
+          "term": "undercrossing",
           "heading": false
         }
       ],
@@ -2013,11 +2013,11 @@
           "heading": false
         },
         {
-          "term": "arcs",
+          "term": "bridge",
           "heading": false
         },
         {
-          "term": "bridge",
+          "term": "arcs",
           "heading": false
         },
         {
@@ -2281,11 +2281,11 @@
           "heading": false
         },
         {
-          "term": "clemens",
+          "term": "ucla",
           "heading": false
         },
         {
-          "term": "ucla",
+          "term": "clemens",
           "heading": false
         }
       ],
@@ -2418,7 +2418,7 @@
       "heading": false
     },
     {
-      "term": "joan birman",
+      "term": "non-standard foliation",
       "heading": false
     },
     {
@@ -2426,7 +2426,7 @@
       "heading": false
     },
     {
-      "term": "non-standard foliation",
+      "term": "joan birman",
       "heading": false
     },
     {
@@ -2438,12 +2438,12 @@
       "heading": true
     },
     {
-      "term": "bridge arcs",
-      "heading": false
-    },
-    {
       "term": "closed braids",
       "heading": true
+    },
+    {
+      "term": "bridge arcs",
+      "heading": false
     },
     {
       "term": "braids iii",

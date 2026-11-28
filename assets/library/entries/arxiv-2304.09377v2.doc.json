@@ -474,11 +474,11 @@
           "heading": true
         },
         {
-          "term": "kashaev invariant",
+          "term": "volume conjecture",
           "heading": false
         },
         {
-          "term": "volume conjecture",
+          "term": "kashaev invariant",
           "heading": false
         },
         {
@@ -706,11 +706,11 @@
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "imaginary axis",
           "heading": false
         },
         {
-          "term": "imaginary axis",
+          "term": "power series",
           "heading": false
         }
       ],
@@ -846,11 +846,11 @@
           "heading": false
         },
         {
-          "term": "optimal truncation",
+          "term": "refined optimal",
           "heading": false
         },
         {
-          "term": "refined optimal",
+          "term": "optimal truncation",
           "heading": false
         },
         {
@@ -1421,11 +1421,11 @@
           "heading": true
         },
         {
-          "term": "den",
+          "term": "num",
           "heading": false
         },
         {
-          "term": "num",
+          "term": "den",
           "heading": false
         },
         {
@@ -1647,11 +1647,11 @@
       "heading": false
     },
     {
-      "term": "quantum knot",
+      "term": "q-series times",
       "heading": false
     },
     {
-      "term": "q-series times",
+      "term": "quantum knot",
       "heading": false
     },
     {

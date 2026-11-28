@@ -485,11 +485,11 @@
           "heading": false
         },
         {
-          "term": "resp",
+          "term": "disc",
           "heading": false
         },
         {
-          "term": "disc",
+          "term": "resp",
           "heading": false
         }
       ],
@@ -682,11 +682,11 @@
           "heading": false
         },
         {
-          "term": "non degenerate",
+          "term": "signature",
           "heading": false
         },
         {
-          "term": "signature",
+          "term": "non degenerate",
           "heading": false
         },
         {
@@ -1926,11 +1926,11 @@
       "heading": false
     },
     {
-      "term": "compute meyer",
+      "term": "meyer function",
       "heading": false
     },
     {
-      "term": "meyer function",
+      "term": "compute meyer",
       "heading": false
     },
     {
@@ -1954,11 +1954,11 @@
       "heading": false
     },
     {
-      "term": "closed braids",
+      "term": "signatures",
       "heading": false
     },
     {
-      "term": "signatures",
+      "term": "closed braids",
       "heading": false
     },
     {

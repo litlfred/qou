@@ -333,11 +333,11 @@
           "heading": true
         },
         {
-          "term": "pentagon euler",
+          "term": "frac log",
           "heading": false
         },
         {
-          "term": "frac log",
+          "term": "pentagon euler",
           "heading": false
         },
         {
@@ -405,7 +405,7 @@
           "heading": false
         },
         {
-          "term": "eqref pentagon",
+          "term": "int mathrm",
           "heading": false
         }
       ],
@@ -549,7 +549,7 @@
           "heading": false
         },
         {
-          "term": "eqref pentagon",
+          "term": "mathrm w-p",
           "heading": false
         }
       ],
@@ -784,11 +784,11 @@
           "heading": false
         },
         {
-          "term": "scissors congruence",
+          "term": "mathrm vol",
           "heading": false
         },
         {
-          "term": "mathrm vol",
+          "term": "scissors congruence",
           "heading": false
         },
         {

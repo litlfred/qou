@@ -205,11 +205,11 @@
           "heading": true
         },
         {
-          "term": "ell-i right",
+          "term": "label equ",
           "heading": false
         },
         {
-          "term": "label equ",
+          "term": "ell-i right",
           "heading": false
         },
         {
@@ -297,6 +297,10 @@
           "heading": false
         },
         {
+          "term": "alpha beta",
+          "heading": false
+        },
+        {
           "term": "beta cdots",
           "heading": false
         },
@@ -310,10 +314,6 @@
         },
         {
           "term": "nys",
-          "heading": false
-        },
-        {
-          "term": "j-s",
           "heading": false
         }
       ],
@@ -349,11 +349,11 @@
           "heading": false
         },
         {
-          "term": "lemm",
+          "term": "markov-bk",
           "heading": false
         },
         {
-          "term": "markov-bk",
+          "term": "lemm",
           "heading": false
         },
         {

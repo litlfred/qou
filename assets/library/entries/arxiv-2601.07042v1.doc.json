@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "tensor functor",
+          "term": "phi acts",
           "heading": false
         },
         {
-          "term": "phi acts",
+          "term": "tensor functor",
           "heading": false
         }
       ],
@@ -788,11 +788,11 @@
           "heading": false
         },
         {
-          "term": "keyfiberfunctor",
+          "term": "hom overline",
           "heading": false
         },
         {
-          "term": "hom overline",
+          "term": "keyfiberfunctor",
           "heading": false
         }
       ],
@@ -1054,11 +1054,11 @@
       "heading": false
     },
     {
-      "term": "mathrm kal",
+      "term": "gamma semilinear",
       "heading": false
     },
     {
-      "term": "gamma semilinear",
+      "term": "mathrm kal",
       "heading": false
     },
     {

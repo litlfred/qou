@@ -422,11 +422,11 @@
           "heading": false
         },
         {
-          "term": "higgs ﬁeld",
+          "term": "neutrino mixing",
           "heading": false
         },
         {
-          "term": "neutrino mixing",
+          "term": "higgs ﬁeld",
           "heading": false
         },
         {
@@ -1442,6 +1442,10 @@
           "heading": false
         },
         {
+          "term": "gauge",
+          "heading": true
+        },
+        {
           "term": "gauge ﬁxing",
           "heading": false
         },
@@ -1451,10 +1455,6 @@
         },
         {
           "term": "feynman gauge",
-          "heading": false
-        },
-        {
-          "term": "yang-mills action",
           "heading": false
         }
       ],
@@ -1624,12 +1624,12 @@
       "heading": false
     },
     {
-      "term": "oﬀdiagonal dirac",
-      "heading": false
-    },
-    {
       "term": "dirac operator",
       "heading": true
+    },
+    {
+      "term": "oﬀdiagonal dirac",
+      "heading": false
     },
     {
       "term": "chamseddine",

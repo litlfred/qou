@@ -677,11 +677,11 @@
           "heading": false
         },
         {
-          "term": "sub-inverse",
+          "term": "dot kappa",
           "heading": false
         },
         {
-          "term": "dot kappa",
+          "term": "sub-inverse",
           "heading": false
         },
         {
@@ -848,11 +848,11 @@
           "heading": false
         },
         {
-          "term": "hirsch conjecture",
+          "term": "n-m",
           "heading": false
         },
         {
-          "term": "n-m",
+          "term": "hirsch conjecture",
           "heading": false
         },
         {
@@ -896,11 +896,11 @@
           "heading": false
         },
         {
-          "term": "imbalances",
+          "term": "circuit",
           "heading": true
         },
         {
-          "term": "circuit",
+          "term": "imbalances",
           "heading": true
         },
         {
@@ -1232,12 +1232,12 @@
           "heading": false
         },
         {
-          "term": "augmentation",
-          "heading": true
-        },
-        {
           "term": "hirsch conjecture",
           "heading": false
+        },
+        {
+          "term": "augmentation",
+          "heading": true
         },
         {
           "term": "algorithms",
@@ -1424,11 +1424,11 @@
           "heading": false
         },
         {
-          "term": "optimal solution",
+          "term": "dlhl ref",
           "heading": false
         },
         {
-          "term": "dlhl ref",
+          "term": "optimal solution",
           "heading": false
         },
         {
@@ -1710,16 +1710,16 @@
       "heading": false
     },
     {
-      "term": "circuit augmentation",
-      "heading": true
-    },
-    {
       "term": "kappa log",
       "heading": false
     },
     {
       "term": "kappa max",
       "heading": false
+    },
+    {
+      "term": "circuit augmentation",
+      "heading": true
     },
     {
       "term": "kappa chi",

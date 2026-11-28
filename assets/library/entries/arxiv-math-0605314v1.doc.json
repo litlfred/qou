@@ -1720,8 +1720,8 @@
           "heading": false
         },
         {
-          "term": "hopf algebra",
-          "heading": true
+          "term": "epsilon zzzcolon",
+          "heading": false
         }
       ],
       "extract": "[]{#sec3 label=\"sec3\"} In this section, we recall a ribbon Hopf algebra structure for $U_h$ and show that the associated braided Hopf algebra structure for $U_h$ induces that for $\\tUqv$. ## Ribbon structure for $U_h$ {#sec:ribbon-structure-uh} The Hopf algebra $U_h$ has a ribbon Hopf algebra structure as follows. The universal $R$-matrix and its inverse are given by $$\\begin{gathered} R = D\\Bigl(\\sum_{n\\ge 0}",
@@ -1764,12 +1764,12 @@
           "heading": false
         },
         {
-          "term": "hopf algebra",
-          "heading": true
-        },
-        {
           "term": "epsilon zzzcolon",
           "heading": false
+        },
+        {
+          "term": "hopf algebra",
+          "heading": true
         }
       ],
       "extract": "[]{#sec3 label=\"sec3\"} In this section, we recall a ribbon Hopf algebra structure for $U_h$ and show that the associated braided Hopf algebra structure for $U_h$ induces that for $\\tUqv$. ## Ribbon structure for $U_h$ {#sec:ribbon-structure-uh} The Hopf algebra $U_h$ has a ribbon Hopf algebra structure as follows. The universal $R$-matrix and its inverse are given by $$\\begin{gathered} R = D\\Bigl(\\sum_{n\\ge 0}",
@@ -2046,8 +2046,8 @@
           "heading": false
         },
         {
-          "term": "a-algebra",
-          "heading": false
+          "term": "representation",
+          "heading": true
         }
       ],
       "extract": "the A-algebra RA = SpanA{Vn | n ≥0}. with the multiplication induced by tensor product. Since each ﬁnite-dimensional representation of Uh is a direct sum of copies of Vn, n ≥0, we may regard RA as the representation ring of Uh over A. VmVn = V|m−n| + V|m−n|+2 + · · · + Vm+n. antrVn q (x). q (−): RZ[v,v−1] × Uh →Q[[h]], q (−): RQ(v) × Uh →Q((h)), JL : RQ(v) × · · · × RQ(v) →Q(v1/2). If the framing of every component",
@@ -2332,7 +2332,7 @@
           "heading": false
         },
         {
-          "term": "rozansky proved",
+          "term": "zzzcolon lambda",
           "heading": false
         }
       ],

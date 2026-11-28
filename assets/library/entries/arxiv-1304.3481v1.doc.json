@@ -175,11 +175,11 @@
           "heading": false
         },
         {
-          "term": "colored homology",
+          "term": "lambda colored",
           "heading": false
         },
         {
-          "term": "lambda colored",
+          "term": "colored homology",
           "heading": false
         },
         {
@@ -673,11 +673,11 @@
       "heading": false
     },
     {
-      "term": "tableau colored",
+      "term": "lambda colored",
       "heading": false
     },
     {
-      "term": "lambda colored",
+      "term": "tableau colored",
       "heading": false
     },
     {
@@ -697,15 +697,15 @@
       "heading": false
     },
     {
-      "term": "node tableau",
-      "heading": false
-    },
-    {
       "term": "unreduced colored",
       "heading": true
     },
     {
       "term": "quadruply-graded colored",
+      "heading": false
+    },
+    {
+      "term": "node tableau",
       "heading": false
     },
     {

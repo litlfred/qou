@@ -444,15 +444,11 @@
       "heading": false
     },
     {
-      "term": "irreducible module",
-      "heading": false
-    },
-    {
       "term": "dimensional representation",
       "heading": true
     },
     {
-      "term": "simple lie",
+      "term": "irreducible module",
       "heading": false
     },
     {
@@ -460,15 +456,19 @@
       "heading": false
     },
     {
+      "term": "simple lie",
+      "heading": false
+    },
+    {
       "term": "utn",
       "heading": false
     },
     {
-      "term": "lie algebra",
+      "term": "finite number",
       "heading": false
     },
     {
-      "term": "finite number",
+      "term": "lie algebra",
       "heading": false
     }
   ],

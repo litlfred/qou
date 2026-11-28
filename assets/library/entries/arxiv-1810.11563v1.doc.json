@@ -1190,11 +1190,11 @@
           "heading": false
         },
         {
-          "term": "horizon",
+          "term": "bigskip",
           "heading": false
         },
         {
-          "term": "bigskip",
+          "term": "horizon",
           "heading": false
         }
       ],
@@ -1377,11 +1377,11 @@
           "heading": false
         },
         {
-          "term": "system",
+          "term": "infinite",
           "heading": false
         },
         {
-          "term": "infinite",
+          "term": "system",
           "heading": false
         }
       ],

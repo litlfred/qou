@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "rational invariant",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "rational invariant",
           "heading": false
         },
         {
@@ -745,12 +745,12 @@
           "heading": false
         },
         {
-          "term": "join",
-          "heading": true
-        },
-        {
           "term": "census volumes",
           "heading": false
+        },
+        {
+          "term": "join",
+          "heading": true
         },
         {
           "term": "zeta values",
@@ -837,7 +837,7 @@
           "heading": false
         },
         {
-          "term": "links",
+          "term": "entries",
           "heading": false
         }
       ],
@@ -1464,11 +1464,11 @@
           "heading": false
         },
         {
-          "term": "rational dedekind-zeta",
+          "term": "dedekind-zeta invariant",
           "heading": false
         },
         {
-          "term": "dedekind-zeta invariant",
+          "term": "rational dedekind-zeta",
           "heading": false
         },
         {
@@ -1664,11 +1664,11 @@
       "heading": true
     },
     {
-      "term": "link clausen",
+      "term": "zeta values",
       "heading": true
     },
     {
-      "term": "zeta values",
+      "term": "link clausen",
       "heading": true
     },
     {

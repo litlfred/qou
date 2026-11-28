@@ -1204,11 +1204,11 @@
           "heading": false
         },
         {
-          "term": "lln",
+          "term": "delta infty",
           "heading": false
         },
         {
-          "term": "delta infty",
+          "term": "lln",
           "heading": false
         },
         {
@@ -1256,19 +1256,15 @@
           "heading": false
         },
         {
-          "term": "random young",
-          "heading": false
-        },
-        {
           "term": "sqrt omega",
           "heading": false
         },
         {
-          "term": "sqrt alpha",
+          "term": "random young",
           "heading": false
         },
         {
-          "term": "omega lambda",
+          "term": "sqrt alpha",
           "heading": false
         },
         {
@@ -1277,6 +1273,10 @@
         },
         {
           "term": "rectangular young",
+          "heading": false
+        },
+        {
+          "term": "clt",
           "heading": false
         }
       ],
@@ -1420,10 +1420,6 @@
           "heading": false
         },
         {
-          "term": "character mathop",
-          "heading": false
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
         },
@@ -1437,6 +1433,10 @@
         },
         {
           "term": "alpha",
+          "heading": false
+        },
+        {
+          "term": "dual approach",
           "heading": false
         }
       ],
@@ -1616,11 +1616,11 @@
           "heading": false
         },
         {
-          "term": "deg ell",
+          "term": "afp",
           "heading": false
         },
         {
-          "term": "afp",
+          "term": "deg ell",
           "heading": false
         },
         {
@@ -1628,11 +1628,11 @@
           "heading": false
         },
         {
-          "term": "nice-limit",
+          "term": "ell geq",
           "heading": false
         },
         {
-          "term": "ell geq",
+          "term": "nice-limit",
           "heading": false
         }
       ],
@@ -1680,7 +1680,7 @@
           "heading": false
         },
         {
-          "term": "algebra mathscr",
+          "term": "gamma mathop",
           "heading": false
         }
       ],
@@ -2467,11 +2467,11 @@
           "heading": false
         },
         {
-          "term": "random young",
+          "term": "piotr sniady",
           "heading": false
         },
         {
-          "term": "piotr sniady",
+          "term": "random young",
           "heading": false
         }
       ],
@@ -2513,11 +2513,11 @@
       "heading": false
     },
     {
-      "term": "left lambda",
+      "term": "mathbb dots",
       "heading": false
     },
     {
-      "term": "mathbb dots",
+      "term": "left lambda",
       "heading": false
     },
     {

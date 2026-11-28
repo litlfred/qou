@@ -300,7 +300,7 @@
           "heading": false
         },
         {
-          "term": "knot group",
+          "term": "knot complement",
           "heading": false
         }
       ],
@@ -348,7 +348,7 @@
           "heading": false
         },
         {
-          "term": "kauﬀman bracket",
+          "term": "die topologie",
           "heading": false
         }
       ],
@@ -389,11 +389,11 @@
       "heading": true
     },
     {
-      "term": "trefoil knot",
+      "term": "heegaard dissertation",
       "heading": false
     },
     {
-      "term": "heegaard dissertation",
+      "term": "trefoil knot",
       "heading": false
     },
     {

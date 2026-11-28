@@ -1272,11 +1272,11 @@
           "heading": false
         },
         {
-          "term": "l'algèbre des",
+          "term": "modèle convolutif",
           "heading": false
         },
         {
-          "term": "modèle convolutif",
+          "term": "l'algèbre des",
           "heading": false
         }
       ],
@@ -1368,11 +1368,11 @@
           "heading": false
         },
         {
-          "term": "sont des",
+          "term": "les symboles",
           "heading": false
         },
         {
-          "term": "les symboles",
+          "term": "sont des",
           "heading": false
         }
       ],
@@ -1763,15 +1763,15 @@
           "heading": false
         },
         {
-          "term": "tableau des",
-          "heading": false
-        },
-        {
           "term": "linéaire homogène",
           "heading": false
         },
         {
-          "term": "soient distincts",
+          "term": "tableau des",
+          "heading": false
+        },
+        {
+          "term": "qu'un système",
           "heading": false
         }
       ],
@@ -1867,7 +1867,7 @@
           "heading": false
         },
         {
-          "term": "résonance virtuelle",
+          "term": "pour les",
           "heading": false
         }
       ],
@@ -2605,11 +2605,11 @@
           "heading": false
         },
         {
-          "term": "famille des",
+          "term": "pas d'invariants",
           "heading": false
         },
         {
-          "term": "pas d'invariants",
+          "term": "famille des",
           "heading": false
         }
       ],
@@ -2892,11 +2892,11 @@
           "heading": true
         },
         {
-          "term": "des",
+          "term": "réponse",
           "heading": false
         },
         {
-          "term": "réponse",
+          "term": "des",
           "heading": false
         },
         {
@@ -2947,12 +2947,12 @@
           "heading": false
         },
         {
-          "term": "des",
-          "heading": true
-        },
-        {
           "term": "résonance",
           "heading": false
+        },
+        {
+          "term": "des",
+          "heading": true
         },
         {
           "term": "cas",
@@ -3011,7 +3011,7 @@
           "heading": false
         },
         {
-          "term": "fonction des",
+          "term": "qui est",
           "heading": false
         }
       ],
@@ -3343,11 +3343,11 @@
           "heading": false
         },
         {
-          "term": "des séries",
+          "term": "les unes",
           "heading": false
         },
         {
-          "term": "les unes",
+          "term": "des séries",
           "heading": false
         }
       ],
@@ -3491,7 +3491,7 @@
           "heading": false
         },
         {
-          "term": "sont des",
+          "term": "les opérateurs",
           "heading": false
         }
       ],
@@ -3881,11 +3881,11 @@
           "heading": false
         },
         {
-          "term": "des difféos",
+          "term": "linéarisabilité analytique",
           "heading": false
         },
         {
-          "term": "linéarisabilité analytique",
+          "term": "des difféos",
           "heading": false
         },
         {
@@ -4591,11 +4591,11 @@
           "heading": false
         },
         {
-          "term": "analytique des",
+          "term": "les systèmes",
           "heading": false
         },
         {
-          "term": "les systèmes",
+          "term": "analytique des",
           "heading": false
         },
         {
@@ -4819,11 +4819,11 @@
           "heading": false
         },
         {
-          "term": "analytique des",
+          "term": "difféos locaux",
           "heading": false
         },
         {
-          "term": "difféos locaux",
+          "term": "analytique des",
           "heading": false
         },
         {

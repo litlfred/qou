@@ -2280,11 +2280,11 @@
           "heading": false
         },
         {
-          "term": "poincare-collinear",
+          "term": "simp qed",
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "poincare-collinear",
           "heading": false
         },
         {
@@ -2807,11 +2807,11 @@
           "heading": false
         },
         {
-          "term": "den",
+          "term": "cmod",
           "heading": false
         },
         {
-          "term": "cmod",
+          "term": "den",
           "heading": false
         }
       ],
@@ -2847,11 +2847,11 @@
           "heading": false
         },
         {
-          "term": "is-poincare-line perpendicular",
+          "term": "simp qed",
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "is-poincare-line perpendicular",
           "heading": false
         },
         {
@@ -3227,11 +3227,11 @@
           "heading": false
         },
         {
-          "term": "moebius-pt",
+          "term": "unit-disc",
           "heading": false
         },
         {
-          "term": "unit-disc",
+          "term": "moebius-pt",
           "heading": false
         },
         {
@@ -3407,11 +3407,11 @@
           "heading": false
         },
         {
-          "term": "poincare-ray-meets-line-def poincare-on-line-def",
+          "term": "simp qed",
           "heading": false
         },
         {
-          "term": "auto qed",
+          "term": "poincare-ray-meets-line-def poincare-on-line-def",
           "heading": false
         },
         {

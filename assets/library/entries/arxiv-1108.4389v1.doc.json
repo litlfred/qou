@@ -1026,11 +1026,11 @@
           "heading": false
         },
         {
-          "term": "multiplet phi",
+          "term": "circ mathcal",
           "heading": false
         },
         {
-          "term": "circ mathcal",
+          "term": "multiplet phi",
           "heading": false
         }
       ],
@@ -1158,7 +1158,7 @@
           "heading": false
         },
         {
-          "term": "pach",
+          "term": "dagger frac",
           "heading": false
         }
       ],
@@ -1470,11 +1470,11 @@
           "heading": false
         },
         {
-          "term": "agt correspondence",
+          "term": "tilde mathcal",
           "heading": false
         },
         {
-          "term": "tilde mathcal",
+          "term": "agt correspondence",
           "heading": false
         },
         {

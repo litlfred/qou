@@ -565,7 +565,7 @@
           "heading": false
         },
         {
-          "term": "epr signal",
+          "term": "optical excitation",
           "heading": false
         }
       ],
@@ -881,11 +881,11 @@
           "heading": false
         },
         {
-          "term": "dft",
+          "term": "centre electronic",
           "heading": false
         },
         {
-          "term": "centre electronic",
+          "term": "dft",
           "heading": false
         },
         {

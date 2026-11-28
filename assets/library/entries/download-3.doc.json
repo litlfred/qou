@@ -630,15 +630,15 @@
           "heading": false
         },
         {
-          "term": "graded lie",
-          "heading": false
-        },
-        {
           "term": "reduced cyclic",
           "heading": false
         },
         {
           "term": "hcn",
+          "heading": false
+        },
+        {
+          "term": "graded lie",
           "heading": false
         }
       ],
@@ -917,11 +917,11 @@
           "heading": false
         },
         {
-          "term": "cobar",
+          "term": "graded algebra",
           "heading": false
         },
         {
-          "term": "graded algebra",
+          "term": "cobar",
           "heading": false
         },
         {
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "flato",
           "heading": false
         },
         {
-          "term": "flato",
+          "term": "lie algebra",
           "heading": false
         },
         {

@@ -532,11 +532,11 @@
           "heading": false
         },
         {
-          "term": "parallel transport",
+          "term": "mathrm tor",
           "heading": false
         },
         {
-          "term": "mathrm tor",
+          "term": "parallel transport",
           "heading": false
         },
         {
@@ -867,11 +867,11 @@
           "heading": false
         },
         {
-          "term": "alpha holo",
+          "term": "mathrm triv",
           "heading": false
         },
         {
-          "term": "mathrm triv",
+          "term": "alpha holo",
           "heading": false
         },
         {
@@ -1115,7 +1115,7 @@
           "heading": false
         },
         {
-          "term": "erf rhol",
+          "term": "red circ",
           "heading": false
         }
       ],
@@ -1283,11 +1283,11 @@
       "heading": false
     },
     {
-      "term": "triv alpha",
+      "term": "alxydim mathrm",
       "heading": false
     },
     {
-      "term": "alxydim mathrm",
+      "term": "triv alpha",
       "heading": false
     }
   ],

@@ -1280,11 +1280,11 @@
           "heading": false
         },
         {
-          "term": "emph lie",
+          "term": "left-invariant forms",
           "heading": false
         },
         {
-          "term": "left-invariant forms",
+          "term": "emph lie",
           "heading": false
         },
         {
@@ -1344,11 +1344,11 @@
           "heading": false
         },
         {
-          "term": "isometry group",
+          "term": "riemannian structure",
           "heading": false
         },
         {
-          "term": "riemannian structure",
+          "term": "isometry group",
           "heading": false
         },
         {
@@ -1868,12 +1868,12 @@
           "heading": false
         },
         {
-          "term": "fundamental domains",
-          "heading": true
-        },
-        {
           "term": "matr matz",
           "heading": false
+        },
+        {
+          "term": "fundamental domains",
+          "heading": true
         },
         {
           "term": "matr langle",
@@ -2392,7 +2392,7 @@
           "heading": false
         },
         {
-          "term": "connected orientable",
+          "term": "ref diffeo",
           "heading": false
         }
       ],
@@ -2416,11 +2416,11 @@
           "heading": false
         },
         {
-          "term": "right-angled hexagons",
+          "term": "hyperbolic pair-of-pants",
           "heading": false
         },
         {
-          "term": "hyperbolic pair-of-pants",
+          "term": "right-angled hexagons",
           "heading": false
         },
         {
@@ -2480,11 +2480,11 @@
           "heading": false
         },
         {
-          "term": "bigon criterion",
+          "term": "curves gamma",
           "heading": false
         },
         {
-          "term": "curves gamma",
+          "term": "bigon criterion",
           "heading": false
         },
         {
@@ -2520,12 +2520,12 @@
           "heading": false
         },
         {
-          "term": "isotopy",
-          "heading": true
-        },
-        {
           "term": "begin teo",
           "heading": false
+        },
+        {
+          "term": "isotopy",
+          "heading": true
         },
         {
           "term": "end teo",
@@ -2692,11 +2692,11 @@
           "heading": false
         },
         {
-          "term": "emph earthquake",
+          "term": "theta gamma",
           "heading": false
         },
         {
-          "term": "theta gamma",
+          "term": "emph earthquake",
           "heading": false
         },
         {
@@ -3087,12 +3087,12 @@
           "heading": false
         },
         {
-          "term": "orientable",
-          "heading": false
-        },
-        {
           "term": "chapter",
           "heading": true
+        },
+        {
+          "term": "orientable",
+          "heading": false
         },
         {
           "term": "eight",
@@ -3167,11 +3167,11 @@
           "heading": true
         },
         {
-          "term": "matrp irreducible",
+          "term": "essential discs",
           "heading": false
         },
         {
-          "term": "essential discs",
+          "term": "matrp irreducible",
           "heading": false
         },
         {
@@ -3191,7 +3191,7 @@
           "heading": false
         },
         {
-          "term": "neighbourhood matrp",
+          "term": "begin teo",
           "heading": false
         }
       ],
@@ -3363,7 +3363,7 @@
           "heading": false
         },
         {
-          "term": "singular circles",
+          "term": "singular leaves",
           "heading": false
         }
       ],
@@ -4587,11 +4587,11 @@
           "heading": false
         },
         {
-          "term": "every dehn",
+          "term": "ﬁnite-volume hyperbolic",
           "heading": false
         },
         {
-          "term": "ﬁlling theorem",
+          "term": "every dehn",
           "heading": false
         }
       ],
@@ -4775,11 +4775,11 @@
           "heading": false
         },
         {
-          "term": "orientable hyperbolic",
+          "term": "hyperbolic geometry",
           "heading": false
         },
         {
-          "term": "hyperbolic geometry",
+          "term": "orientable hyperbolic",
           "heading": false
         },
         {

@@ -247,11 +247,11 @@
           "heading": true
         },
         {
-          "term": "core strands",
+          "term": "affine coxeter",
           "heading": false
         },
         {
-          "term": "affine coxeter",
+          "term": "core strands",
           "heading": false
         },
         {
@@ -299,11 +299,11 @@
           "heading": false
         },
         {
-          "term": "blob diagrams",
+          "term": "simple bld",
           "heading": false
         },
         {
-          "term": "simple bld",
+          "term": "blob diagrams",
           "heading": false
         },
         {
@@ -351,11 +351,11 @@
           "heading": false
         },
         {
-          "term": "brauer specialization",
+          "term": "cyclotomic handlebody",
           "heading": false
         },
         {
-          "term": "cyclotomic handlebody",
+          "term": "brauer specialization",
           "heading": false
         }
       ],
@@ -387,11 +387,11 @@
           "heading": true
         },
         {
-          "term": "jucys murphy",
+          "term": "cyclotomic handlebody",
           "heading": false
         },
         {
-          "term": "cyclotomic handlebody",
+          "term": "jucys murphy",
           "heading": false
         },
         {

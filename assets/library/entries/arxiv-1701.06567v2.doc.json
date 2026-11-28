@@ -1369,19 +1369,19 @@
           "heading": false
         },
         {
-          "term": "dim mathcal",
-          "heading": false
-        },
-        {
           "term": "frac partial",
           "heading": false
         },
         {
-          "term": "chiral multiplet",
+          "term": "dim mathcal",
           "heading": false
         },
         {
           "term": "partial overline",
+          "heading": false
+        },
+        {
+          "term": "chiral multiplet",
           "heading": false
         }
       ],
@@ -1473,11 +1473,11 @@
           "heading": false
         },
         {
-          "term": "dzi",
+          "term": "sab",
           "heading": false
         },
         {
-          "term": "sab",
+          "term": "dzi",
           "heading": false
         }
       ],
@@ -1661,12 +1661,12 @@
           "heading": false
         },
         {
-          "term": "refined",
-          "heading": true
-        },
-        {
           "term": "beta times",
           "heading": false
+        },
+        {
+          "term": "refined",
+          "heading": true
         },
         {
           "term": "frac mathcal",
@@ -2001,11 +2001,11 @@
           "heading": false
         },
         {
-          "term": "mathfrak degree",
+          "term": "otimes mathcal",
           "heading": false
         },
         {
-          "term": "otimes mathcal",
+          "term": "mathfrak degree",
           "heading": false
         }
       ],
@@ -2261,11 +2261,11 @@
           "heading": false
         },
         {
-          "term": "knot homology",
+          "term": "ﬂat connections",
           "heading": false
         },
         {
-          "term": "ﬂat connections",
+          "term": "knot homology",
           "heading": false
         }
       ],
@@ -2322,11 +2322,11 @@
       "heading": false
     },
     {
-      "term": "homology mathcal",
+      "term": "frac mathcal",
       "heading": false
     },
     {
-      "term": "frac mathcal",
+      "term": "homology mathcal",
       "heading": false
     },
     {

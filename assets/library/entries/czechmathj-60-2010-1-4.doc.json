@@ -163,7 +163,7 @@
           "heading": false
         },
         {
-          "term": "k-linear",
+          "term": "irr",
           "heading": false
         }
       ],
@@ -364,11 +364,11 @@
           "heading": false
         },
         {
-          "term": "s1a",
+          "term": "bgy",
           "heading": false
         },
         {
-          "term": "bgy",
+          "term": "s1a",
           "heading": false
         },
         {
@@ -817,11 +817,11 @@
       "heading": false
     },
     {
-      "term": "weight module",
+      "term": "composition-diamond lemma",
       "heading": false
     },
     {
-      "term": "composition-diamond lemma",
+      "term": "weight module",
       "heading": false
     },
     {

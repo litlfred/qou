@@ -374,11 +374,11 @@
           "heading": false
         },
         {
-          "term": "b-v",
+          "term": "effective temperature",
           "heading": false
         },
         {
-          "term": "effective temperature",
+          "term": "b-v",
           "heading": false
         },
         {
@@ -634,12 +634,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "johnson bolte",
-          "heading": false
-        },
-        {
           "term": "second-peak",
           "heading": true
+        },
+        {
+          "term": "johnson bolte",
+          "heading": false
         },
         {
           "term": "abundance determinations",
@@ -917,12 +917,12 @@
       "heading": true
     },
     {
-      "term": "r-process elements",
-      "heading": false
-    },
-    {
       "term": "derived abundances",
       "heading": true
+    },
+    {
+      "term": "r-process elements",
+      "heading": false
     },
     {
       "term": "abundance determinations",
