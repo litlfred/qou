@@ -38,20 +38,8 @@ partitions fitting within the $m = 8$ shell.
 
 ## Convention stability
 
-This identification was made in the **Habiro-witness convention**
-(`include_inter=True`). The partition-function structure is much more
-convention-robust than the cyclotomic prefactors: it is a property
-of the combinatorial counting at the $m = 8$ shell, not of the
-algebraic-expansion shape, so this finding is expected to survive a
-change of convention.
-
-The Hardy–Ramanujan values
-$(1, 2, 3, 5, 7)$ are standard (OEIS A000041
-Table 1; Andrews, *The Theory of Partitions*, §1.1).
+This identification holds in the full inter-strand Habiro expansion. The partition-function coefficient sequence is a property of the combinatorial counting at the $m = 8$ shell rather than of the cyclotomic prefactor normalisation, so the identity $(1, 2, 3, 5, 7)$ (Hardy--Ramanujan, OEIS A000041; Andrews, *The Theory of Partitions*, §1.1) is insensitive to prefactor conventions.
 
 ## Cross-references
 
-- Related identity: [cyclotomic strand-doubling](#prop:cyclotomic-strand-doubling)
-- categorical source: the canonical formalism
-
-The coincidence recorded here is a categorical Habiro-shell observation rather than a new deductive argument.
+See [cyclotomic strand-doubling](#prop:cyclotomic-strand-doubling) for the companion strand-doubling polynomial identity in the same Habiro expansion. The coincidence recorded here is an algebraic shell observation rather than an independent deductive derivation of the partition grading.

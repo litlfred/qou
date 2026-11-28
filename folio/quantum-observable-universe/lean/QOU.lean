@@ -826,6 +826,7 @@ import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.BraidsAndKnots.ElectronPositronWrithe
 import QOU.BraidsAndKnots.ElectronLevelWord
+import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
 import QOU.BraidsAndKnots.LongestWordNotTwoPhoton
 import QOU.BraidsAndKnots.LongestWordNotTwoPhotonHecke
 import HeckeTemperleyLieb.SpechtBaseChange
@@ -2278,6 +2279,14 @@ import QOU.Confinement.ConfinementLPHomogeneity
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.DressedParticle
+import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
+import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
+import QOU.Confinement.demand_stability
+import BraidKnotOctonion.Vassiliev.BraidSingularSetup
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge
+import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep
+import QOU.FluidDynamics.CrowInstabilityDispersion
+import QOU.Core.QCltQBesselAndLittleQJacobiBridge
 import MathlibExt.GerbeCentralExtensionAndCocycleComparison
 import QOU.Nuclear.ThetaKHeatKernelDefinitionAndC3Bridge
 import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal
