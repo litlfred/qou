@@ -1,0 +1,85 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-math-0312084v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "c075407b261434de86367d49ef2fec2fb62d8b052c0ac492ef0072136115c60b",
+  "file": "0312084.pdf"
+ },
+ "provenance": {
+  "title": "Noncommutative Hypergeometry",
+  "authors": "A. Yu. Volkov",
+  "arxiv": {
+   "id": "math/0312084",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "3 Dec 2003"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 4,
+  "by_kind": {
+   "theorem": 3,
+   "lemma": 1
+  },
+  "formalization_candidates": 4
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1",
+   "name": null,
+   "statement": "Let q and p be (the self-adjoint closures in L2(R) of) Schr\u00a8odinger\u2019s",
+   "section_file": "sections/sec-007-7-breakdown.md",
+   "section_title": "Breakdown",
+   "pages": "7-12",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "2",
+   "name": null,
+   "statement": "Let u(t) and v(t) be Weyl\u2013Stone\u2013von\u2013Neumann\u2019s operators",
+   "section_file": "sections/sec-007-7-breakdown.md",
+   "section_title": "Breakdown",
+   "pages": "7-12",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3",
+   "name": null,
+   "statement": "If function X is such that X(e \u2212i\u03c0z/\u03c9) = \u03b3(z) for all z \u2208R, that is",
+   "section_file": "sections/sec-007-7-breakdown.md",
+   "section_title": "Breakdown",
+   "pages": "7-12",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "5",
+   "name": null,
+   "statement": "For all \u03bb, \u00b5 \u2208R there hold quasi-Yang-Baxter equations",
+   "section_file": "sections/sec-008-9-yang-baxterization.md",
+   "section_title": "Yang-Baxterization",
+   "pages": "12-13",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}
