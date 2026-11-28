@@ -26,6 +26,7 @@
     "multiplicative-basis",
     "dilation"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.coeff_mul_factorial_pow",
   "text": "multiplicative-basis-setup.md",
   "provenance": "authored"
 }
