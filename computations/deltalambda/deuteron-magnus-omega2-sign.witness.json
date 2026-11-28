@@ -1,8 +1,8 @@
 {
- "diagnostic_frame": "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, options ii+iii): the convention-D values in this witness (P_total_wenzl, z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, where every three-row weight vanishes, so they see only the two-row quotient. They are kept unchanged as a two-row diagnostic. THE result is the faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. Annotation added by hand, label only, no number changed; the producer does not emit this key yet.",
+ "diagnostic_frame": "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, options ii+iii): the convention-D values in this witness (P_total_wenzl, z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, where every three-row weight vanishes, so they see only the two-row quotient. They are kept unchanged as a two-row diagnostic. THE result is the faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. Emitted directly by the producer per qou-uir6; no number changed.",
  "computation": "deuteron-magnus-omega2-sign",
  "scriptFile": "deuteron_magnus_omega2_sign_probe.py",
- "computedAt": "2026-09-13T08:27:18.810525+00:00",
+ "computedAt": "2026-11-28T23:01:33.886115+00:00",
  "engine": "mpmath mpf at 140 dps (H\u2086 Hoefsmit seminormal; finite-diff germ; 0 free params)",
  "free_parameters": 0,
  "inputs": {
@@ -208,9 +208,9 @@
  "lean": "QOU.QBeta.YekutieliTrefoilDiscretization",
  "wired": false,
  "notes": "Magnus continuation (qou-dp32) of deuteron_interface_handle_curvature_probe.py (qou-jqof). The prior probe established F_q traceless \u21d2 quadrature \u2016F_q\u2016\u00b2\u22650, excluded from the negative-at-A=2 term. This tests whether the LINEAR Magnus pairing escapes that non-negativity.",
- "scriptHash": "0fcf59fd103e",
- "scriptCommitSha": "9cb117e96189ac8c9a37b1bec94d8d827465b294",
- "commitSha": "6c7f0b046752c4037cd545a5262d74066c7cb028",
+ "scriptHash": "22a0f6cf1461",
+ "scriptCommitSha": "7ce040db4262798199db094de901e98a418f362c",
+ "commitSha": "7ce040db4262798199db094de901e98a418f362c",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
