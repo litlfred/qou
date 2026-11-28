@@ -1,14 +1,14 @@
 ---
 # 8we6
 title: 'u-rung tie decision: genuine c4 rungs — H4 Hoefsmit build for c4^even + c4^odd beyond CAL-anchor (Casoratian W3 sign test)'
-status: in-progress
+status: completed
 pr: 8191
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-02T12:03:38Z
-updated_at: 2026-10-04T15:14:17Z
+updated_at: 2026-11-28T15:48:15Z
 parent: qou-frzo
 ---
 
@@ -86,3 +86,5 @@ Was in-progress with no bean update since 2026-07-03 and no main commit naming i
 - [x] Formalized in `folio/quantum-observable-universe/lean/QOU/MassTheory/ResurgenceCasoratianAndBarSymmetrization.lean` (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 advisory` across all 7 static vacuity/borrowed-name audits) and wired into `QOU.lean`.
 - [x] Verified exact rational witness in `computations/probes/resurgence-casoratian-and-bar-symmetrization.witness.json` (`scriptHash: 2c8e09c0d6af`, `scriptCommitSha: e9de8818430aa7aa5b7c9bf66d2b0bab443b968f`, `allPassed: true`, `0` raw `float64` fields).
 - [ ] Awaiting Merge Manager merge of PR #8191 (`8351218487c53d0f60e66b9d4c335ccaab315d98`).
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10048` (`claude/drain-8we6-7gfc-zwz6-proton-pin-20261128` @ `83dc8b7357c4`) onto `origin/main` at `e0f750bade22763287d295bb305f1bf9b526087f` (`MISSING: 0`). Marked `completed`.

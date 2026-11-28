@@ -1,14 +1,14 @@
 ---
 # qou-hu1f
 title: The full-tower ruling has not been applied to the mass/binding surface, where H_3 is the whole object
-status: in-progress
+status: completed
 pr: 8295
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T20:54:56Z
-updated_at: 2026-11-15T17:10:00Z
+updated_at: 2026-11-28T15:48:15Z
 parent: qou-v2om
 ---
 
@@ -1123,3 +1123,5 @@ Was in-progress with no bean update since 2026-09-06 and no main commit naming i
 ## 2026-11-15 — re-scoped by the γγ rule
 
 The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of `atom_braid_word_3A` (`d_k`, `μ_e`, the chain law `∏(z_D + d_k)`, the `b₃` magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: `docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`. The bean stays open.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10047` (`claude/drain-znz5-gs-confluence-and-hu1f-20261128` @ `5f4f5f17a33e`) onto `origin/main` at `a44730a33719537b2c5049da4919b2875b9ac7c2` (`MISSING: 0`). Marked `completed`.

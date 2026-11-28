@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T15:38:39Z
+updated_at: 2026-11-28T15:48:15Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -246,3 +246,4 @@ Verbatim (`2026-11-28`): *"make sure you are working proton pin... no longer muo
 - **2026-11-28 (`#10041` & `#10042` landed)**: Merged PR `#10041` (`a82f7113fe8e` -> `c62fa6218d668f8cfe923830e90be84130c8f9b3`, `5lcg`, `qou-zovy`, `qou-hnri`, `qou-zkzs` completed) and PR `#10042` (`67a9b0351def` -> `1b28564df68ccd3cbbc42cdb138673d272f81356`, `qou-zuva`, `qou-zuk4` completed); `56` QOU PRs + `2` platform KG PRs = `58` PRs landed in session.
 - **2026-11-28 (`#10043` landed — 9/9 GATES GREEN)**: Merged PR `#10043` (`3da1373c284e` -> `740a99bd6058f78f9afa99c782c3057755a3d148`, `MISSING: 0`, `qou-zufe`, `qou-zzwm`, `qou-zkia` completed, refreshed `mass-table-comprehensive` + `gap1b-4he` witnesses & `ACCURACY.md` -> `generate-accuracy-scorecard.py --check` `rc=0`!); `57` QOU PRs + `2` platform KG PRs = `59` PRs landed in session.
 - **2026-11-28 (`#10044` landed + 6 `ACCURACY.md` gap-closure beans registered)**: Merged PR `#10044` (`ef0cfcc0c87e` -> `69803b0724c3d0c22ac15fbe7ed00f55d4192a32`, `MISSING: 0`, `8gzz`, `9tyj`, `qou-zko1` completed; `58` QOU PRs + `2` platform KG PRs = `60` PRs landed in session) and registered 6 `in-progress` `ACCURACY.md` `Selected`/`Conditional` child beans under `qou-s028`: `qou-mkdv`, `qou-vewd`, `qou-kptp`, `qou-bvol`, `qou-npdq`, `qou-aemd`.
+- **2026-11-28 (`#10045`–`#10048` landed + `qou-lpsc` registered)**: Merged PR `#10045` (`0eea452c1d25` -> `9cca7914fecba49fce4858d1eedb9623da1f2ce4`), PR `#10046` (`5b122333e7ed` -> `0406d12ada2870c4d6c6d4d4a693c0aa85171c37`), PR `#10047` (`5f4f5f17a33e` -> `a44730a33719537b2c5049da4919b2875b9ac7c2`, `qou-znz5` & `qou-hu1f` completed), and PR `#10048` (`83dc8b7357c4` -> `e0f750bade22763287d295bb305f1bf9b526087f`, `8we6`, `7gfc`, & `qou-zwz6` completed), and registered `qou-lpsc` (`in-progress`, `Sibling 10`); `62` QOU PRs + `2` platform KG PRs = `64` PRs landed in session.
