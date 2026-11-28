@@ -1,0 +1,101 @@
+# One additive energy scale cannot carry both the electron and the n–p split (2026-11-28)
+
+Thread "Diagnose beta and alpha decay errors". Owner asked: *"derive"*, then chose *"Lean + audit PR,
+then scale"*. Beans `qou-myts`, `qou-npdq`, `qou-91w7`, `qou-az9l`. Nothing is wired.
+
+- Probe: [`computations/probes/charge_sector_log_energy/charge_sector_log_energy_probe.py`](../../computations/probes/charge_sector_log_energy/charge_sector_log_energy_probe.py)
+  (sympy, exact in ℚ(q); mpmath 80 dps at the proton q₀ only at the end; 6/6 assertions). Not
+  pre-registered: the three normalisations were listed before the first run, but that run already
+  printed the comparison. None is selected by it.
+- Lean: [`QOU/Nuclear/ChargeSectorWeights.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/ChargeSectorWeights.lean)
+  (generic field) and [`QOU/Nuclear/ChargeSectorLogEnergy.lean`](../../folio/quantum-observable-universe/lean/QOU/Nuclear/ChargeSectorLogEnergy.lean)
+  (archimedean half).
+Measured values appear only in the last column of §4, as comparisons.
+
+## 1. What the derivation is allowed to use
+
+- `def:mass-identity`: m(β) = (1+q²)ⁿ q^(−n−2w) tr(K·ρ(β))/tr(K), K = diag(q, q⁻¹)^⊗n.
+- Rulings: β-decay is an interaction (2026-11-20); Q_β is not a linear map of the trace (2026-11-21);
+  lepton factor not one-sided (2026-11-21); log law is the canonical binding functional (2026-11-25);
+  electron = σ₀σ₁σ₀ (2026-11-21); proton pin (2026-11-28).
+- Proved on main: exponent 2 in the n–p cell (`NucleonSplitFullTower.markov_forces_K`);
+  log-energy additivity (`QOU.Nuclear.LogTraceAdditiveEnergy`, route L).
+
+## 2. Step 1: the Q-value must be a difference of additive energies, so the functional is a log
+
+A Q-value compares free initial and final states: Q_β = E(n) − E(p) − E(e⁻) − E(ν̄). For this to make
+sense the energy of a split union must be the sum of the energies of its parts.
+
+- m is multiplicative on split unions: n and w add, and the Markov trace factorises
+  (route L, `DisjointBlockTrace`).
+- So an energy φ(m) that is additive on split unions and monotone in m must be φ = Λ·log m. This is
+  the Cauchy functional equation. Λ is a scale, and its sign is the only remaining choice.
+- Consequence: the scored linear cell E₀·|ε_n − ε_p| is not additive. That is one more reason, alongside
+  the owner's working conjecture, that it cannot be the Q-value of a decay into free particles.
+- Consequence: the interaction word (Gröbner–Shirshov reduction, pair-creation word, 𝒲(q)) does not
+  enter the Q-value at all. It enters the rate, i.e. the half-life. This matches the 2026-11-23 audit:
+  the reduction leaves no energy.
+- So a nucleon-only difference E(n) − E(p) is m_n − m_p, and Q_β = (m_n − m_p) − m_e − E(ν̄).
+
+## 3. Step 2: read every particle on its own charge sector
+
+Route L stopped on a sign: with unrestricted traces, no Λ makes the neutron heavier and the electron
+positive (`no_kappa_for_index_character`). Restricting to weight spaces removes this obstruction.
+
+- Proton on K = q¹, neutron on K = q⁻¹ (as in the scored cell). The affine charge map fixed by these
+  two, Q = (k+1)/2, puts the electron (Q = −1) on K = q⁻³. No other choice is made, and §4 shows
+  the result does not depend on this one.
+- Exact traces (probe): on β_Bor = (σ₁σ₂⁻¹)³ the K = q^{±1} sectors both have tr_W = −P(q)/q⁶;
+  on σ₀σ₁σ₀ every sector has tr_W = q³.
+- Weight Z_W = q^k·tr_W, three normalisations:
+  - **B**: Z_W with framing q^(−2w) (`def:mass-identity` restricted).
+  - **A**: Z_W/[2]³ without framing (the corpus's ε).
+  - **A′**: Z_W/[2]³ with framing.
+- In every one, Z_n/Z_p = q⁻² exactly, so with E = −Λ log Z (KMS sign) the neutron is heavier:
+  E(n) − E(p) = 2Λ log q.
+- Under A and A′, Z_e < 1 and Z_p < 1, so the electron and proton energies are positive too.
+  All signs are now consistent. Under B the proton energy is negative (E_p/E_e = −1.92), so B is
+  excluded by positivity.
+
+## 4. Step 3: one scale, fixed by the electron through CAL-1
+
+Set Λ = m_e/(−log Z_e). This is CAL-1 applied to the same functional, not a fit. Then:
+
+| normalisation | (m_n − m_p)/m_e exactly | at q₀ | q → 1 | q → ∞ | measured (comparison) |
+|---|---|---|---|---|---|
+| B (excluded: E_p < 0) | 1/3 | 0.3333 | 1/3 | 1/3 | 2.531 |
+| A | 2 log q / (3 log[2]_q) | 0.09957 | 0 | 2/3 | 2.531 |
+| A′ | (2/3) log q / log(q³ + q) | 0.07667 | 0 | 2/9 | 2.531 |
+
+- Putting the electron on any other sector under A gives 0.110 to 0.142 at q₀. The miss does not
+  come from the charge map.
+- Under A, m_n − m_p = 0.0509 MeV, so Q_β = −0.46 MeV: the neutron is stable.
+- A and A′ vanish at q = 1, as bean `qou-az9l` (PR #10059) requires.
+- Under A, hitting the measured split would need Z_e = 0.9209, and nothing in the corpus produces
+  that number. Choosing it would be a fit.
+
+**Result (scope (a): these objects, this functional).** No additive energy built from these traces,
+with one scale, reproduces both the electron and the n–p split. It misses by a factor of 18 to 33, and
+the factor is at least 3.8 for every q, since the ratio is bounded by 2/3.
+
+## 5. Where this puts the error
+
+- The functional is forced (log). The n–p exponent is forced (2 log q). Q_β = (m_n − m_p) − m_e is
+  forced by additivity.
+- What is not derived is the **scale the nucleon split carries, relative to the electron's**:
+  Λ_N/m_e. To match, Λ_N would have to be 12.13 m_e (6.20 MeV). The corpus has E₀ = 4.19 MeV
+  (×1.48 short) and α_bind = 8G·m_e = 3.74 MeV (×1.66 short), and neither is derived as a
+  nucleon-sector scale. So the β problem becomes one number, the two-scale question already open in
+  `qou-91w7`, `qou-npdq` and the energy-scale thread.
+- The production identity m_p/m_e = 2(Vol/ℏ_q²)F_Bor − 12 is linear in a trace, so it is not additive
+  either. A one-scale log functional gives m_p/m_e ≈ 0.43 under A. The nucleon's absolute mass needs
+  the same second scale.
+
+## 6. What needs the owner
+
+1. **Ruling on the identification.** Additivity says a nucleon-only energy difference is m_n − m_p,
+   not Q_β. That conflicts with the 2026-11-20 ruling, which reads the 0.3254 MeV cell as Q_β.
+2. **ν̄ energy.** It is taken as 0 here. The 6-strand pair word (ruling 2026-11-21) fixes no rest
+   energy for it.
+
+No measured value enters any statement in §2 to §4.
