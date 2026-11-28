@@ -1,4 +1,4 @@
-The **motivic base ring** of the QOU framework is the triple
+The **:defterm[motivic base ring]{#motivic-base-ring}** of the QOU framework is the triple
 $$
   \mathcal{S}_{\mathrm{mot}}
   \;:=\;

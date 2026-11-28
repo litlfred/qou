@@ -1,4 +1,4 @@
-*A **confined particle** is a tuple*
+*A **:defterm[confined particle]{#confined-particle}** is a tuple*
 
 $$
   P \;=\; (\mathrm{name},\ \ell,\ [K]_M,\ n_0)

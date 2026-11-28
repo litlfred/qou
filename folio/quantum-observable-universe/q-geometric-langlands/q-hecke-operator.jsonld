@@ -23,6 +23,9 @@
     "hecke-algebra",
     "q-deformation"
   ],
+  "defines": [
+    "q-hecke-operator"
+  ],
   "leanRef": "qou:QOU.QHeckeOperator",
   "text": "q-hecke-operator.md",
   "leanSource": "q-hecke-operator.lean",

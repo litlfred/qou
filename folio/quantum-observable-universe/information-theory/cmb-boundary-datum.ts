@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:cmb-boundary-datum",
+  defines: ["cmb-boundary-datum"],
   title: "CMB as boundary datum of a big bang state",
   tags: [
     "cmb", "boundary-datum", "jet-horizon",

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:z-habiro-ring",
+  defines: ["z-habiro-ring"],
   title: "$z$-Habiro ring $\\widehat{\\mathbb{Z}[q^{\\pm 1}][z]}_z$",
   lean: { ref: "qou:QOU.HabiroRing.ZHabiroElement",
     validation: "not_checked",

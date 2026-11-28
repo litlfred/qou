@@ -1,4 +1,4 @@
-Let $\mathcal{A}_1, \ldots, \mathcal{A}_N$ be atoms arranged in a cycle. A **molecular Hopf ring** of length $N$ is the composite
+Let $\mathcal{A}_1, \ldots, \mathcal{A}_N$ be atoms arranged in a cycle. A **:defterm[molecular Hopf ring]{#molecular-hopf-ring}** of length $N$ is the composite
 
 $$
   \mathcal{R}_N

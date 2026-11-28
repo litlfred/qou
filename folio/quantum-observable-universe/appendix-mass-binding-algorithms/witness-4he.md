@@ -1,4 +1,4 @@
-The **Pauli witness** records the antisymmetric channel dominance of a nucleus's Hecke normal form. For ${}^4\mathrm{He}$ ($Z=2$, $N=2$, $A=4$), it is the exact Gröbner normal form in $H_4(q)$ after quotient ideals $I_8 + I_9$.
+The **:defterm[Pauli witness]{#witness-4he}** records the antisymmetric channel dominance of a nucleus's Hecke normal form. For ${}^4\mathrm{He}$ ($Z=2$, $N=2$, $A=4$), it is the exact Gröbner normal form in $H_4(q)$ after quotient ideals $I_8 + I_9$.
 
 $$
   F_{\mathrm{Pauli}}^{(4)} \approx 0.812

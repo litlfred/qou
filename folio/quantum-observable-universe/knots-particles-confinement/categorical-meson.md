@@ -1,4 +1,4 @@
-A **meson** is a valence-2 [hadron](#def:hadron): a quark--antiquark pair bound by a binding pair $\mathcal{B}$. One forms the meson from two independent [quark--antiquark productions](#def:quark-antiquark-production), pairing a quark from one with an antiquark from the other:
+A **:defterm[meson]{#categorical-meson}** is a valence-2 [hadron](#def:hadron): a quark--antiquark pair bound by a binding pair $\mathcal{B}$. One forms the meson from two independent [quark--antiquark productions](#def:quark-antiquark-production), pairing a quark from one with an antiquark from the other:
 
 $$
   \mathfrak{M}

@@ -1,4 +1,4 @@
-Let $\mathcal{A}_1$ and $\mathcal{A}_2$ be atoms with residual sub-links $R_1$ and $R_2$. In agreement with [covalent bond via shared electron braids](#def:covalent-bond-shared-trefoil), each valence electron is the three-strand word $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ whose closure is the positive Hopf link $T(2,2)$ (with the single-component trefoil $T_{2,3}$ retained as the alternative model). A **covalent bond** of order $k$ is a shared sub-Hopf link
+Let $\mathcal{A}_1$ and $\mathcal{A}_2$ be atoms with residual sub-links $R_1$ and $R_2$. In agreement with [covalent bond via shared electron braids](#def:covalent-bond-shared-trefoil), each valence electron is the three-strand word $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ whose closure is the positive Hopf link $T(2,2)$ (with the single-component trefoil $T_{2,3}$ retained as the alternative model). A **:defterm[covalent bond]{#covalent-bond-types}** of order $k$ is a shared sub-Hopf link
 
 $$
   B_k(R_1, R_2)

@@ -6,7 +6,7 @@
 | CAL-2 | $P_{\mathrm{skew}}^{\beta}$ (neutron $\beta$-sector bar-skew channel) | $q_0$ via $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; modulus pinned most precisely by $m_\mu/m_e$ (CODATA muon mass) |
 | CAL-3 | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | the meson scale, independent of $m_e$ and $q_0$ ([meson scale independence](#prop:meson-scale-independence)) | $m_\pi$, PDG (charged-pion mass) |
 
-**Definition (calibrated aether parameter).** Let $r = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, where $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation
+**:defterm[Definition (calibrated aether parameter).]{#three-calibration-discipline}** Let $r = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, where $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation
 
 $$
   \bigl(1 - q^{-1}\bigr)^{2} = r

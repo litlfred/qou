@@ -1,4 +1,4 @@
-*The **flavor dressing functor** assigns a dressed-mass scale to each quark flavor:*
+*The **:defterm[flavor dressing functor]{#flavor-dressing-functor}** assigns a dressed-mass scale to each quark flavor:*
 
 $$
   \mu \colon \mathbf{Flavor} \longrightarrow \mathbb{R}_{>0},

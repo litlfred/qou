@@ -1,4 +1,4 @@
-Every mathematical symbol used in this paper belongs to exactly one register. The tables below group symbols by the chapter where one first introduces each. Within a chapter, one sorts entries alphabetically by concept name.
+Every mathematical symbol used in this paper belongs to exactly one register. The tables below group symbols by the part of the paper that first introduces them. Notation that a single chapter fixes for its own use is listed in [Where each notation is introduced](#prose:notation-sources), and by volume in [the volume indices](#sec:volume-indices). Within a chapter, one sorts entries alphabetically by concept name.
 
 ### Quantum universes
 

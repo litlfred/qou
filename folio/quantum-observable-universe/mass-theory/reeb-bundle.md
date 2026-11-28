@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a QOU. Let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the exceptional divisor at a brane point $p$. The **Reeb bundle** at $p$ is the principal $U(1)$-bundle
+Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a QOU. Let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the exceptional divisor at a brane point $p$. The **:defterm[Reeb bundle]{#reeb-bundle}** at $p$ is the principal $U(1)$-bundle
 
 $$
   \mathcal{R}_p = \bigl(S^3 \xrightarrow{\pi_H} \mathcal{S}_p \cong S^2, \xi_q\bigr),

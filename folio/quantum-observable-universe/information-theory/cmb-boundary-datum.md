@@ -1,6 +1,6 @@
 The cosmic microwave background records the initial state of an aeon. One models this as the boundary jet data surviving at a big bang state.
 
-Let $\mathcal{S}_0$ be a big bang state  in an affine chart $U$. Let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the associated brane tower . The **cosmic microwave background** (CMB) of $\mathcal{S}_0$ is the boundary datum
+Let $\mathcal{S}_0$ be a big bang state  in an affine chart $U$. Let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the associated brane tower . The **:defterm[cosmic microwave background]{#cmb-boundary-datum}** (CMB) of $\mathcal{S}_0$ is the boundary datum
 
 $$
   \mathrm{CMB}(\mathcal{S}_0)

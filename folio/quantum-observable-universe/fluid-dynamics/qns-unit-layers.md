@@ -8,7 +8,7 @@ $$
 
 which vanishes as $q \to 1^+$. In this layer the classical limit is a *vanishing-viscosity* (Euler-type) limit.
 
-**Physical layer.** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes
+**:defterm[Physical layer.]{#qns-unit-layers}** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes
 
 $$
   \nu_{\mathrm{phys}} \;=\; c_q\,\nu_q \;=\; \frac{1}{2q},

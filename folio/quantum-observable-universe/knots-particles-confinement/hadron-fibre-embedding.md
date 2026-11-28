@@ -1,4 +1,4 @@
-Let $\mathfrak{H} \in \mathrm{Sym}^n(K) \otimes \mathcal{L}_{\mathrm{Hopf}}$ be a hadron. Let $\mathcal{S}_p$ denote the fibre over a point $p \in \mathbb{P}(V)$. A **fibre-compatible hadron embedding** is a morphism
+Let $\mathfrak{H} \in \mathrm{Sym}^n(K) \otimes \mathcal{L}_{\mathrm{Hopf}}$ be a hadron. Let $\mathcal{S}_p$ denote the fibre over a point $p \in \mathbb{P}(V)$. A **:defterm[fibre-compatible hadron embedding]{#hadron-fibre-embedding}** is a morphism
 
 $$
   \iota_p \colon \mathrm{Sym}^n(K) \otimes \mathcal{L}_{\mathrm{Hopf}} \longrightarrow \mathcal{S}_p

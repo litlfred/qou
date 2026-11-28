@@ -1,6 +1,6 @@
 Let $(\mathbf{C}, A, \tau)$ be a [QOU](#def:quantum-observable-universe) equipped with [weight decomposition](#def:weight-decomposition) $(\pi_H, \pi_V)$ and [Reeb derivation](#def:categorical-reeb) $\xi$.
 
-The **aether line bundle** is the trivial $\mathbb{G}_m$-torsor
+The **:defterm[aether line bundle]{#aether-line-bundle}** is the trivial $\mathbb{G}_m$-torsor
 
 $$
   \mathcal{Q}

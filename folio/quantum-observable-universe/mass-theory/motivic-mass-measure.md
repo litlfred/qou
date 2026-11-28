@@ -5,7 +5,7 @@ $[X] = [Z] + [X \setminus Z]$ for closed $Z \subseteq X$, with
 product $[X] \cdot [Y] = [X \times Y]$. Let $\mathbb{L} = [\mathbb{A}^1_k]
 \in K_0(\mathrm{Var}_k)$ denote the **Lefschetz motive**, and write
 $\mathcal{M} := K_0(\mathrm{Var}_k)[\mathbb{L}^{-1}]$ for its
-localization. The **motivic mass measure** of the QOU brane is the
+localization. The **:defterm[motivic mass measure]{#motivic-mass-measure}** of the QOU brane is the
 Kontsevich--Denef--Loeser motivic measure*
 
 $$

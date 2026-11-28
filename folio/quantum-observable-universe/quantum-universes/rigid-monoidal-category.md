@@ -26,7 +26,7 @@ A **:refterm[monoidal category]{#monoidal-category}** $(\mathbf{C}, \otimes, \ma
 \end{equation}
 ```
 
-The category is *rigid* if every object $V$ has a dual $V^{\vee}$ together with morphisms $\mathrm{ev}_V \colon V \otimes V^{\vee} \to \mathbf{1}$ and $\mathrm{coev}_V \colon \mathbf{1} \to V^{\vee} \otimes V$ satisfying the [snake identities](#def:snake-identity).
+The category is *:defterm[rigid]{#rigid-monoidal-category}* if every object $V$ has a dual $V^{\vee}$ together with morphisms $\mathrm{ev}_V \colon V \otimes V^{\vee} \to \mathbf{1}$ and $\mathrm{coev}_V \colon \mathbf{1} \to V^{\vee} \otimes V$ satisfying the [snake identities](#def:snake-identity).
 
 The category $\mathbf{C}$ is *$R$-linear* for a commutative ring $R$ [without quasi-zeros](#rem:glossary-no-quasi-zeros) if every hom-set is an $R$-module and composition is $R$-bilinear.
 

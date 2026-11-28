@@ -1,6 +1,6 @@
 The classical Bloch group $\mathcal{B}(\mathbb{C})$ is
 defined by the five-term relation of the dilogarithm
-$\mathrm{Li}_2$.  The **quantum Bloch group**
+$\mathrm{Li}_2$.  The **:defterm[quantum Bloch group]{#quantum-bloch-group}**
 $\mathfrak{B}(q)(R)$ replaces this with the **pentagon
 identity** of the quantum dilogarithm $\Phi_q$:
 

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:rigid-dualizing-complex",
+  defines: ["rigid-dualizing-complex"],
   title: "Rigid dualizing complex",
   lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.RigidDualizingComplex",
     validation: "not_checked",

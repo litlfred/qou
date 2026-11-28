@@ -22,6 +22,9 @@
     "atom",
     "noble-gas"
   ],
+  "defines": [
+    "dressed-particle"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.DressedParticle",
   "text": "dressed-particle.md",
   "leanSource": "dressed-particle.lean",

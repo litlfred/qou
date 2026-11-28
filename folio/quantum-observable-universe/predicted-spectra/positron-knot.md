@@ -1,4 +1,4 @@
-The **positron** is the conjugate of the electron word, with every crossing reversed:
+The **:defterm[positron]{#positron-knot}** is the conjugate of the electron word, with every crossing reversed:
 
 $$
   e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} \in B_3 .

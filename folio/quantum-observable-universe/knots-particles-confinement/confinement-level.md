@@ -4,7 +4,7 @@ $$
   0 \;<\; E_1(q) \;\leq\; E_2(q) \;\leq\; \cdots \;\leq\; E_m(q),
 $$
 
-*where $E_\ell(q)$ is the $\ell$-th distinct nonzero value of $\{E(\lambda, q) : \lambda \vdash k,\; k \leq k_{\max}\}$. One defines the **confinement filtration** $J^\bullet(q)$ of $H_n(R, q)$ by:*
+*where $E_\ell(q)$ is the $\ell$-th distinct nonzero value of $\{E(\lambda, q) : \lambda \vdash k,\; k \leq k_{\max}\}$. One defines the **:defterm[confinement filtration]{#confinement-level}** $J^\bullet(q)$ of $H_n(R, q)$ by:*
 
 $$
   J^\ell(q)

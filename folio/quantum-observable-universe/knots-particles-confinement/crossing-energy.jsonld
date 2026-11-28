@@ -26,6 +26,9 @@
     "r-matrix",
     "stability"
   ],
+  "defines": [
+    "crossing-energy"
+  ],
   "leanRef": "qou:QOU.Braiding.CrossingEnergy",
   "text": "crossing-energy.md",
   "leanSource": "crossing-energy.lean",

@@ -24,6 +24,9 @@
     "aether",
     "family"
   ],
+  "defines": [
+    "aether-line-bundle"
+  ],
   "leanRef": "qou:QOU.FluidDynamics.SubstrateLineBundle",
   "text": "substrate-line-bundle.md",
   "leanSource": "substrate-line-bundle.lean",

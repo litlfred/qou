@@ -1,4 +1,4 @@
-Let $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ be the observable subcategory, and let $\pi_0(\mathrm{Bun}^{\circ})$ be its set of connected components (the [aeons](#def:aeon)). The **horizon functor** is the map
+Let $\mathrm{Bun}^{\circ}(\mathbb{P}(V))$ be the observable subcategory, and let $\pi_0(\mathrm{Bun}^{\circ})$ be its set of connected components (the [aeons](#def:aeon)). The **:defterm[horizon functor]{#horizon-functor}** is the map
 
 $$
   \partial \colon 

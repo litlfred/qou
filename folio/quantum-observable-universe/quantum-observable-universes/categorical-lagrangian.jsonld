@@ -23,6 +23,9 @@
     "dirac",
     "endomorphism"
   ],
+  "defines": [
+    "categorical-lagrangian"
+  ],
   "leanRef": "qou:QOU.CategoricalLagrangian",
   "text": "categorical-lagrangian.md",
   "leanSource": "categorical-lagrangian.lean",

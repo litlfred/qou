@@ -1,4 +1,4 @@
-*Let $L = Z\mathfrak{p} \oplus N\mathfrak{n}$ be a multi-nucleon Hopf link with $Z$ protons, $N$ neutrons, and $A = Z + N$. Despite its historical name, the **canonical binding Lagrangian** is the positive binding-energy release $\mathcal{L}_{\mathrm{bind}}[L] = -\Delta H_{\mathrm{can}} > 0$ — minus the difference in the [categorical Hamiltonian](#def:categorical-hamiltonian) between the bound link $L$ and $Z$ separated protons plus $N$ separated neutrons — evaluated in the per-tick hadronic MeV chart:*
+*Let $L = Z\mathfrak{p} \oplus N\mathfrak{n}$ be a multi-nucleon Hopf link with $Z$ protons, $N$ neutrons, and $A = Z + N$. Despite its historical name, the **:defterm[canonical binding Lagrangian]{#skein-binding-lagrangian}** is the positive binding-energy release $\mathcal{L}_{\mathrm{bind}}[L] = -\Delta H_{\mathrm{can}} > 0$ — minus the difference in the [categorical Hamiltonian](#def:categorical-hamiltonian) between the bound link $L$ and $Z$ separated protons plus $N$ separated neutrons — evaluated in the per-tick hadronic MeV chart:*
 $$
   \mathcal{L}_{\mathrm{bind}}[L]
   = 

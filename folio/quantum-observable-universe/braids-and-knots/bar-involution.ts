@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:bar-involution",
+  defines: ["bar-involution"],
   lean: {
     ref: "qou:QOU.BraidsAndKnots.BraidKnot.BarInvolution",
     validation: "not_checked",

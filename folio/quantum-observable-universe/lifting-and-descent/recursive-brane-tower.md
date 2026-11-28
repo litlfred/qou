@@ -1,6 +1,6 @@
 Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe over a ring $R$ with $A$ commutative; then every $T(A_n)$ is commutative as well. Set $A_0 = A$ and inductively $A_{n+1} = T(A_n) = \mathrm{Sym}_{A_n}(\Omega^1_{A_n/R})$, the tangent algebra of $A_n$ ([jet prolongation](#prop:jet-prolongation)), whose degree-$\le 1$ part is the [jet object](#def:categorical-jet) $J^1(A_n)$.
 
-The **recursive brane tower** is the sequence
+The **:defterm[recursive brane tower]{#recursive-brane-tower}** is the sequence
 $$
   A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots
 $$

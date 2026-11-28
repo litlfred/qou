@@ -12,7 +12,7 @@ ideal of infinitesimals (those $x$ with $|x| < 1/n$ for every $n \in
 
 ## Definition
 
-The **standard-part map**
+The **:defterm[standard-part map]{#standard-part-functor}**
 
 $$
   \mathrm{st} : \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}

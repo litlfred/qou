@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-from-epsilon",
+  defines: ["q-from-epsilon"],
   title: "The aether parameter $q$ as $1 + \\varepsilon$",
   lean: {
     ref: "qou:QOU.BringsSurface.QFromEpsilon",

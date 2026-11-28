@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:hadron",
+  defines: ["hadron"],
   title: "Hadron (stable knot composite)",
   tags: ["hadron", "knot", "composite", "stable", "crossing-energy"],
   lean: { ref: "qou:QOU.Hadron",

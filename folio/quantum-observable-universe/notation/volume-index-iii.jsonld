@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-volume-index-iii",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:volume-index-iii",
+  "kind": "prose",
+  "title": "Volume III: Bring's Surface and q-Geometric Langlands",
+  "tags": [
+    "notation",
+    "index",
+    "generated",
+    "meqow-volume"
+  ],
+  "text": "volume-index-iii.md",
+  "meta": {
+    "indexType": "volume",
+    "volume": "III"
+  },
+  "provenance": "authored"
+}

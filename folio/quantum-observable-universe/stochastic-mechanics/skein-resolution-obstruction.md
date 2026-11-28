@@ -1,6 +1,6 @@
 The Skein resolution obstruction provides a fourth evaluation of the universal obstruction class. Its existence as a single class rests on the [Wigner axiom](#conj:wigner-axiom): the classical-limit obstruction space is one-dimensional, $HH^2 \cong k$, spanned by a class $w(A)$ whose archimedean image is the Euler class of the base, so that its integral over the base curve is $\chi_{\mathrm{eu}}(M_0)$. Everything in this block is conditional on that axiom. It measures whether the degree-$0$ link polynomial $P_L(q)$ can be extracted from the resolution tree in polynomial depth.
 
-Let $L = \hat{\beta}$ be a link with $c$ crossings, and let $\mathcal{R}(L)$ be its Skein resolution tree. The **Skein resolution obstruction** is the restriction of the universal class to the resolution tree:
+Let $L = \hat{\beta}$ be a link with $c$ crossings, and let $\mathcal{R}(L)$ be its Skein resolution tree. The **:defterm[Skein resolution obstruction]{#skein-resolution-obstruction}** is the restriction of the universal class to the resolution tree:
 $$
   \kappa_c^{\mathrm{comp}}(L, q)
   \;=\; 
