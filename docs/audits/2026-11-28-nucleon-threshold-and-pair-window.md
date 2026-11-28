@@ -164,7 +164,7 @@ The probe also generates `χ_m` from the recurrence on a 200-point grid of `(x_D
 
 Scope:
 - `m ≤ 8` is exact.
-- The recurrence is an exact identity at five steps per block. The matrix identity behind it, `(B − 1)(B² + (2+x)B + 1) = 0` on each block, is not proved.
+- The recurrence is an exact identity at five steps per block. The matrix identity behind it, `(B − 1)(B² + (2+x)B + 1) = 0`, holds on every irreducible representation of `H₅` to 300 digits at `q = 1.25, 1.5, 2, 3.75`. That is a numerical check, not a symbolic proof in the Hecke algebra.
 - "`q_D` is the edge for all `m`" holds on the grid for `m ≤ 400`, with the large-`m` sign derived. A proof for every `m` would bound the `α + γν^m` terms. That is not done.
 
 **The closed-form ladder.** In the ruled direction, q falls, and the edges in `x = h²` are reached in this order: `1` (`φ`, odd powers become possible), `√3 − 1` (nucleons), `(√19 − 3)/2` (bonded pairs, `m = 2`), `√2 − 1` (`4₁` leaves), `√5 − 2` (single-bond pairs, `q = √φ`). The order is proved in `edges_ordered`.

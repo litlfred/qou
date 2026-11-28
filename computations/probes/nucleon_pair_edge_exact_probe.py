@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -86,7 +87,31 @@ def main() -> int:
         exprs[m] = {b: sp.expand(sp.sympify(v["chi_of_x"]).subs(sp.Symbol("x"), X))
                     for b, v in chis.items()}
     print(json.dumps(all_m(exprs, X)), flush=True)
+    print(json.dumps(bond_identity()), flush=True)
     return 0
+
+
+def bond_identity():
+    """(B - 1)(B^2 + (2+x) B + 1) on every irrep of H_5 at four q (B = the bond word)."""
+    from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp
+
+    mp.mp.dps = 300
+    out = {}
+    for qs in ("1.25", "1.5", "2", "3.75"):
+        q = mp.mpf(qs)
+        h = q - 1 / q
+        cache = BlockCacheMP(q, h)
+        worst = mp.mpf(0)
+        for lam in ((5,), (4, 1), (3, 2), (3, 1, 1), (2, 2, 1), (2, 1, 1, 1), (1, 1, 1, 1, 1)):
+            sig, dim, _ = seminormal_matrices_mp(lam, cache=cache)
+            eye = mp.eye(dim)
+            b = mp.eye(dim)
+            for c, d, g in P.bond(0, h):
+                b = b * (c * sig[g] + d * eye)
+            z = (b - eye) * (b * b + (2 + h * h) * b + eye)
+            worst = max([worst] + [abs(z[i, j]) for i in range(dim) for j in range(dim)])
+        out[qs] = mp.nstr(worst, 3)
+    return {"bond_cubic_identity_max_entry_dps300": out}
 
 
 def all_m(exprs, X):
