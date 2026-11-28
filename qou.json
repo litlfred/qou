@@ -50,7 +50,7 @@
       "coverage": {
         "visualiser": [
           {
-            "ref": "accuracy/index.html",
+            "ref": "en/accuracy/index.html",
             "title": "Accuracy",
             "writer": [
               "scripts/generate-accuracy-scorecard.py"
@@ -313,6 +313,14 @@
         ],
         "_visualiser_comment": "Built at publish by `scripts/site-step.sh` (never committed): folio-assistant-sci lean-kg-publish --from-kg cuts this package's sub-KG out of the mounted Lean store (lean-docs, cat/folio-assistant-sci/lean-docs) with --modules the roots of its lakefile and --sibling the other packages' roots, at route lean/leitner2005/, so no Lean is built for the site. It is staged before the document pages (site:document passes it as --lean-docs-index, so each block's ∀ links into its own paper's sub-KG) and moved into the site by site:lean. Ruling \"2 verso\" later adds the Verso render at verso/leitner2005/."
       }
+    },
+    {
+      "id": "translation-sources",
+      "path": "translations/",
+      "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
+      "graphTypologies": [
+        "translation-sources"
+      ]
     }
   ],
   "moves": [

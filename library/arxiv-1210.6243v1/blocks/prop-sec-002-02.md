@@ -1,0 +1,1 @@
+With the mask centred on the double slit both slits are completely open and full double-slit diffraction P12 is observed; the mask edges are 2500 nm from the centre and would affect only diffraction orders above the 60th.
