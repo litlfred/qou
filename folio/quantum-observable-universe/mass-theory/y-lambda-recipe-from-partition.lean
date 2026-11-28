@@ -96,6 +96,7 @@ import Mathlib.Data.List.Sort
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import BraidKnotOctonion.IdentityIContentDecomposition
+import HeckeTemperleyLieb.YoungDiagramCells
 
 namespace QOU.BraidsAndKnots
 
@@ -105,6 +106,10 @@ universe u
 
 /-- Content c(i, j) := j - i for the cell at row i, column j (1-indexed). -/
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
+
+/-- Canonical `cdup` bridge onto `QOU.MathlibExt.YoungDiagramCells.content`. -/
+theorem cellContent_eq_youngDiagramCells (i j : ℕ) :
+    cellContent i j = QOU.MathlibExt.YoungDiagramCells.content (i, j) := rfl
 
 /-- Hook length h(i, j) for the cell at row i, column j of partition λ
     (rows and columns 0-indexed):
