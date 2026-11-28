@@ -18,7 +18,7 @@ platform for browsing, reviewing, and exploring the work.
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
 | **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) |
-| **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/lean/) |
+| **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
 | **Status and accuracy** | [Authors' Note: a work in progress](folio/quantum-observable-universe/authors-note/authors-note-status.md) |
@@ -103,14 +103,6 @@ and shows `—` for a chapter that has not been published.
 | — | Index of Definitions | [`index-of-definitions/`](folio/quantum-observable-universe/index-of-definitions/) | [index-of-definitions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/index-of-definitions.pdf) |
 | 24 | Notation | [`notation/`](folio/quantum-observable-universe/notation/) | — |
 
-### Controlled Double-Slit Electron Diffraction
-
-[`folio/bach2013-double-slit/`](folio/bach2013-double-slit/)
-
-| # | Chapter | Source | PDF |
-|---|---------|--------|-----|
-| 0 | Controlled Double-Slit Electron Diffraction | [`double-slit-experiment/`](folio/bach2013-double-slit/double-slit-experiment/) | — |
-
 ### Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings
 
 [`folio/unital-groebner-bases/`](folio/unital-groebner-bases/)
@@ -123,11 +115,11 @@ and shows `—` for a chapter that has not been published.
 
 ### Integration of Skewed-Poisson Structures on Non-commutative Formal Groups
 
-[`folio/fred2005-formal-groups/`](folio/fred2005-formal-groups/)
+[`folio/leitner2005-formal-groups/`](folio/leitner2005-formal-groups/)
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Formal Groups and the Lifting Theorem | [`formal-groups-chapter/`](folio/fred2005-formal-groups/formal-groups-chapter/) | — |
+| 0 | Formal Groups and the Lifting Theorem | [`formal-groups-chapter/`](folio/leitner2005-formal-groups/formal-groups-chapter/) | — |
 
 ### QOU Visualizer
 
@@ -370,7 +362,7 @@ by Lean modulo a single, named, axiomatised input.
 
 | Module | Source |
 |--------|--------|
-| `Fred2005.FormalGroups` | `FormalGroups.lean` |
+| `Leitner2005.FormalGroups` | `FormalGroups.lean` |
 
 <!-- folio:lean-modules:end -->
 
@@ -468,7 +460,7 @@ SVGs and JSON inline.
 > removed: neither `blueprint/` nor `docs/` exists on `gh-pages`, so both
 > links were dead in either column.  The Lean docs are published at
 > `lean/` (index `lean/index.html`), which is what the row above points at. They
-> were rebuilt 2026-10-11 with doc-gen4, pruned to the QOU, UGB and Fred2005
+> were rebuilt 2026-10-11 with doc-gen4, pruned to the QOU, UGB and Leitner2005
 > modules and wrapped in the harness navbar; until then they sat at `lean/docs/`
 > and covered only 27 of those modules.
 >

@@ -1,0 +1,88 @@
+# The qou site's navbar (rail) labels: the rail's own words and qou's folder rows.
+# Read by cat-harness-tools scripts/lib/navbar-strings.ts writeNavbarStrings into
+# assets/navbar/strings-zh.js. Owner, 2026-11-28: "turn on qou chrome translation too".
+# Translated by an agent (Claude), NOT reviewed by a person: an unofficial translation.
+# Paper titles and harness names are left in English on purpose (content and proper names).
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#. Navbar section heading: the site's pages.
+msgid "Pages"
+msgstr "页面"
+
+#. Navbar section heading: the headings of the page being read.
+msgid "On this page"
+msgstr "本页内容"
+
+#. Navbar section heading: the site's folders (its graphs).
+msgid "Folders"
+msgstr "文件夹"
+
+#. Navbar section heading: the harnesses (layers) the site is built on.
+msgid "Harnesses"
+msgstr "框架"
+
+#. Tooltip and accessible name of the navbar's open/close control.
+msgid "Open or close navigation"
+msgstr "打开或关闭导航"
+
+#. Tooltip and accessible name of the navbar's drag-to-resize edge.
+msgid "Drag to widen or narrow the navigation"
+msgstr "拖动以加宽或缩窄导航栏"
+
+#. Navbar row: the site's documents (landing page).
+msgid "Documents"
+msgstr "文档"
+
+#. Navbar folder row.
+msgid "Attestations"
+msgstr "证明"
+
+#. Navbar folder row.
+msgid "Code"
+msgstr "代码"
+
+#. Navbar folder row.
+msgid "Graph typologies"
+msgstr "图类型"
+
+#. Navbar folder row; Lean is a proof assistant's name.
+msgid "Lean packages"
+msgstr "Lean 包"
+
+#. Navbar folder row: ingested source documents.
+msgid "Library"
+msgstr "文献库"
+
+#. Navbar folder row: the work plan.
+msgid "Plans and work"
+msgstr "计划与工作"
+
+#. Navbar folder row: BPMN processes.
+msgid "Processes"
+msgstr "流程"
+
+#. Navbar folder row: quality assurance results.
+msgid "QA"
+msgstr "质量保证"
+
+#. Navbar row: tool definitions.
+msgid "Tools"
+msgstr "工具"
+
+#. Navbar page row.
+msgid "Bibliography"
+msgstr "参考文献"
+
+#. Navbar/landing row: the accuracy scorecard against measurement.
+msgid "Accuracy"
+msgstr "精度"
+
+#. Navbar/landing row: the beans work plan.
+msgid "Work plan"
+msgstr "工作计划"
+

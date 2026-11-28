@@ -188,7 +188,8 @@ def _precision_raised_at(tree: ast.Module) -> int | None:
     return None
 
 
-def find_early_constants(source: str, filename: str = "<src>") -> list[dict]:
+def find_early_constants(source: str, filename: str = "<src>",
+                         path: Path | None = None) -> list[dict]:
     # A file that does not parse is "no information", not "no findings".
     # Returning [] for it converts breakage into silence -- bean qou-brkp
     # records this gate family reporting clean on two files a remediation had
@@ -207,6 +208,20 @@ def find_early_constants(source: str, filename: str = "<src>") -> list[dict]:
                  "source": f"{type(e).__name__}: {e}"}]
 
     raised = _precision_raised_at(tree)
+    # An import whose module raises dps at its own module scope raises it here
+    # too (mp.dps is global state). Measured 2026-11-28: strand_end_merge_
+    # ceiling_probe goes 15 -> 40 on `import binding_ceiling_q0_probe as bc`,
+    # five lines above the constant this audit called LOSSY. Unresolvable
+    # imports count as not raising, so this can only remove false positives.
+    if path is not None:
+        try:
+            from _dps_import_raise import import_raise_lines
+            imp = import_raise_lines(path, tree)
+        except Exception:  # noqa: BLE001
+            imp = {}
+        if imp:
+            first = min(imp)
+            raised = first if raised is None else min(raised, first)
     out: list[dict] = []
     for n in _import_time_stmts(tree.body):  # import-time only, not def/class
         if not isinstance(n, ast.Assign):
@@ -270,7 +285,7 @@ def scan(root: Path, scan_roots: list[str] | None = None) -> list[dict]:
                             "name": None, "literal": None,
                             "source": f"unreadable: {type(e).__name__}: {e}"})
                 continue
-            out.extend(find_early_constants(src, rel))
+            out.extend(find_early_constants(src, rel, path=p))
     return out
 
 
