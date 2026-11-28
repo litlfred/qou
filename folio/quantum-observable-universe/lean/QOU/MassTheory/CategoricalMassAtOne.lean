@@ -171,4 +171,50 @@ theorem cell_energy_ratio_ge (q : ℝ) (hq : 1 < q) :
   have hq2 : 0 < 2 * q ^ 2 := by positivity
   nlinarith [mul_le_mul_of_nonneg_left hlog hq2.le]
 
+/-! ## Part C: the weight grading at q = 1
+
+The two nucleon weight spaces of `V^{⊗3}` are the colourings with one strand of colour `1`
+(proton, `K = q`) and with two (neutron, `K = q⁻¹`). The swap of the two basis vectors of
+`V = R²` exchanges them. Fixed colourings are graded the same way, and the swap preserves
+fixedness, so at q = 1 a closure has as many fixed colourings in each graded piece as in its
+mirror piece. Within the closure trace the only `n`–`p` asymmetry is therefore the `K`-eigenvalue
+`q^{±1}` of the piece, which is `1` at q = 1. -/
+
+/-- Number of strands coloured `1`. -/
+def onesCount (f : Fin n → Fin 2) : ℕ := (Finset.univ.filter (fun i => f i = 1)).card
+
+/-- Number of strands coloured `0`. -/
+def zerosCount (f : Fin n → Fin 2) : ℕ := (Finset.univ.filter (fun i => f i = 0)).card
+
+lemma onesCount_rev (f : Fin n → Fin 2) : onesCount (fun i => Fin.rev (f i)) = zerosCount f := by
+  unfold onesCount zerosCount
+  congr 1
+  apply Finset.filter_congr
+  intro i _
+  have h : ∀ a : Fin 2, Fin.rev a = 1 ↔ a = 0 := by decide
+  exact h (f i)
+
+/-- **Weight symmetry of fixed colourings.** Swapping the two colours is a bijection between
+fixed colourings with `k` strands of colour `1` and fixed colourings with `k` strands of
+colour `0`. -/
+def fixedColouringSwap (π : Equiv.Perm (Fin n)) (k : ℕ) :
+    {f : FixedColouring π // onesCount f.1 = k} ≃ {f : FixedColouring π // zerosCount f.1 = k} where
+  toFun f := ⟨⟨fun i => Fin.rev (f.1.1 i), fun i => by show Fin.rev (f.1.1 (π i)) = Fin.rev (f.1.1 i); rw [f.1.2 i]⟩, by
+    have h := onesCount_rev f.1.1
+    have h2 : zerosCount (fun i => Fin.rev (f.1.1 i)) = onesCount f.1.1 := by
+      have := onesCount_rev (fun i => Fin.rev (f.1.1 i))
+      simpa [Fin.rev_rev] using this.symm
+    simpa [h2] using f.2⟩
+  invFun f := ⟨⟨fun i => Fin.rev (f.1.1 i), fun i => by show Fin.rev (f.1.1 (π i)) = Fin.rev (f.1.1 i); rw [f.1.2 i]⟩, by
+    simpa [onesCount_rev] using f.2⟩
+  left_inv f := by
+    apply Subtype.ext; apply Subtype.ext; funext i; simp [Fin.rev_rev]
+  right_inv f := by
+    apply Subtype.ext; apply Subtype.ext; funext i; simp [Fin.rev_rev]
+
+theorem card_fixed_ones_eq_zeros (π : Equiv.Perm (Fin n)) (k : ℕ) :
+    Nat.card {f : FixedColouring π // onesCount f.1 = k}
+      = Nat.card {f : FixedColouring π // zerosCount f.1 = k} :=
+  Nat.card_congr (fixedColouringSwap π k)
+
 end QOU.MassTheory.CategoricalMassAtOne

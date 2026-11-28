@@ -200,3 +200,33 @@ number. This makes the reading (i) conflict sharper. It also records a second is
 reading: the corpus attaches MeV to energies in two ways. E₀ = m_e·c_q²·ℏ_q is used for Q_β, the log
 binding and the n–p cell. The cheat-sheet's step-9 binding B = m_e·ρ·[…] carries no c_q². The two
 differ by c_q²ℏ_q; no ruling yet says which is canonical.
+
+## 6. Which braid decoration carries the n–p split (owner pick "2", 2026-11-28)
+
+§1 left the split to a decoration of the braid. This section sorts the decorations on record by whether
+they can split the two nucleons, using results now on `main` and one new lemma.
+
+| decoration | effect on n vs p | evidence |
+|---|---|---|
+| mirror (β_Bor vs its mirror) | none at any q: the Borromean rings are amphichiral | §1, probe Part A |
+| framing / writhe | none: `def:mass-identity` divides out q^(−2w), so the mass is a link invariant | probe Part A (stabilisation) |
+| choice of word, photon weights, powers of V, inverse letters | none: one element on both nucleons gives the same plain trace | `NucleonSplitSingleElement.trace_rhoB_eq_trace_rhoA` (via the σ₁ ↔ σ₂ intertwiner) |
+| **restriction to one weight space** (strand colouring by isospin weight) | **the only live split:** K = q on W_p, q⁻¹ on W_n, so τ_p/τ_n = q² (c = 0) | `tauP_eq`, `tauN_eq`; exponent forced by `markov_forces_K` |
+| q-NS / combinatorial factors on the scale | change the size, never the sign | `2026-11-27-nucleon-split-two-scale-em.md` §8 |
+
+So the split lives in exactly one place: the trace is restricted to a single weight space, and that
+space carries the eigenvalue of K. The closure mass of §1 does not restrict; it sums all weight spaces.
+
+**New lemma (Part C of `CategoricalMassAtOne.lean`, sorry-free; axioms propext, Classical.choice,
+Quot.sound).** `card_fixed_ones_eq_zeros`: for every strand permutation π and every k, swapping the
+two colours is a bijection between the fixed colourings with k strands of colour 1 and those with
+k strands of colour 0. On three strands these pieces are the proton and neutron weight spaces. So at
+q = 1 the closure has the same number of fixed colourings in W_p as in W_n, and the K-eigenvalues
+q^(±1) are both 1. Both factors of the split are symmetric at q = 1. This is the structural reason
+the cell vanishes there (§5), now in the weight-space language of the corpus's own split.
+
+**What this does not settle (scope a).** It does not say which weight-space reading is the physical
+one, and it does not give the scale E (open, `2026-11-27-nucleon-split-two-scale-em.md` §7–9). The
+weight-space restriction gives the right sign under the Gibbs map and the wrong one under a linear
+map (`gibbs_mass_split_pos`, `linear_mass_neutron_lighter`), as already on record. The remaining
+open items are the ones that audit names: the nuclear interface word (#7876) and a derivation of E.
