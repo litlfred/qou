@@ -1,13 +1,13 @@
 ---
 # qou-odkf
 title: 'ctype coverage guard is RED on main: 3 new family-blind sites, 3 stale baselines, and InterfaceKind cannot express the weighted family at all'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T21:03:40Z
-updated_at: 2026-11-28T18:46:26Z
+updated_at: 2026-11-28T18:50:14Z
 parent: qou-5vkl
 ---
 
@@ -306,3 +306,8 @@ entry: not a better reason, but one fewer entry.
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — re-measured at main 8841f8959 (session_01Qmmkt91SEt3Ws59KCeuxmR); claim released
+Part E GREEN: 2 baselined (closed_form_tau_M.py::interface_factor, ::interface_census), no stale entries; InterfaceKind now includes averaged_weighted (closed_form_tau_M.py:141) and _habiro_coefficient_extract handles it (:206). Both baselines re-verified: interface_factor raises on an unknown kind; interface_census uses default weighted_labels=False.
+Guard still exits 1 with 25 failures, all outside Part E: 17 Part B (new private vocabularies), 6 Part C (probe importers whose else-branch catches both averaged kinds), 2 Part F (strict_averaged in meson/delta_freedom_buys_no_magnitude_probe::main and probes/frobenius_admissibility_diagnostic::main). New sites, not moved lines; baseline-vs-repoint per site is the owner's call. No change made.
