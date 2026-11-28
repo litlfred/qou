@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T14:22:05Z
+updated_at: 2026-11-28T14:35:24Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -237,3 +237,4 @@ Verbatim (`2026-11-28`): *"make sure you are working proton pin... no longer muo
 - **2026-11-28 (6-PR batch + Card 4A + Platform KG landed)**: Merged `#10021` -> `90884432225e`, `#10028` -> `c603005b2db5`, `#10020` -> `cef0ae925b57`, `#10022` -> `020645ca38ac`, `#10024` -> `4d2a1bdac972`, `#10026` -> `c55bbe317f335627f861a89662343ed905d57d78` (`qou-u9o1` completed; all `MISSING: 0`); closed `#9579`/`#9984`/`#9979` per Card `4A` (branches intact); merged `cat-harness#1410` (`f5e80125752a`) & `folio-assistant-sci#223` (`dd1ce67a4aa1`); `42` QOU PRs + `2` platform KG PRs landed in session.
 - **2026-11-28 (`#9764` Ruling 1A & `#9174` Ruling 3A landed)**: Merged PR `#9764` (`6ab74b99d07a` -> `67413b233f3287d18fa29a5f4363d29c99df25d1`, `qou-qexu` completed) and PR `#9174` (`000a2147469e` -> `4a828cc1b8c26095b5da8a54d97e866c76e7b7b6`, `scripts/convention-c-value-audit.py` `exit 0`, `BLOCKING: 0`!); `44` QOU PRs + `2` platform KG PRs landed in session.
 - **2026-11-28 (`#10029` Owner Ruling 2A landed)**: Merged PR `#10029` (`1e03e1ffeeb2` -> `fe2859ce1c333a99609b66312d59f8dade9953e4`, `MISSING: 0`), closed superseded `PR #9178` (branch intact) + issue `#9177`; `45` QOU PRs + `2` platform KG PRs = `47` PRs landed in session.
+- **2026-11-28 (`#10030` & `#10031` landed)**: Merged PR `#10030` (`edf4d8dfb262` -> `f1d8e26cbfdd` -> `b3a65cbaa42e34f70bdb5a679fd395f9279437b6`, Tranche 2A `gap1b_4he` + `mass_table_comprehensive` `39.6 min -> 35.2 s` + `tool-defs` refresh; note `mass-table-comprehensive.witness.json` & `gap1b-4he-tetrahedral-k4-flux-ring.witness.json` now need 35s re-stamp for `accuracy-scorecard`) and PR `#10031` (`32c827f98fa6` -> `728497a6c4f13f75a44eb7c406a9b96d8212b06b`, `bday` completed, `0 sorry`); `47` QOU PRs + `2` platform KG PRs = `49` PRs landed in session.

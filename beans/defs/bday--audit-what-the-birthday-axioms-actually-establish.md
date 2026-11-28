@@ -1,7 +1,7 @@
 ---
 # bday
 title: Audit what the birthday axioms actually establish — they admit a two-valued model
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - stale-claim-corrected
     - reorg-2026-10-04
 created_at: 2026-08-10T01:35:00Z
-updated_at: 2026-11-22T22:20:00Z
+updated_at: 2026-11-28T14:35:24Z
 parent: qou-6qbv
 ---
 
@@ -972,3 +972,5 @@ Draft PR litlfred/qou#9135 (issue #9134) carries this work. Not merged; the owne
 ## 2026-11-22T22:05:00Z: PR #9135 merged
 
 Merged by rebase on the owner instruction "Merge those that are ready" (main 5167911a6).
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10031` (`claude/bday-genuine-dyadic-birthday-and-audit-20261128` @ `32c827f98fa6`) onto `origin/main` at `728497a6c4f13f75a44eb7c406a9b96d8212b06b` (`MISSING: 0`, `GenuineDyadicBirthday.lean` + `BirthdayAxiomAudit.lean`, `0 sorry`). Marked `completed`.
