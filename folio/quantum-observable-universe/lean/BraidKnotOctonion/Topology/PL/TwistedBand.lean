@@ -350,6 +350,123 @@ lemma col_in_box {c : ℕ} (hc : c < passLen w) (q : Fin 2) :
 
 end boxes
 
+section far
+
+variable (w : BraidWord 2) (hw : endPerm w = 1)
+
+lemma bandMap_row0 (k : Fin (passLen w)) : bandMap w (0, k) = pt w 0 k.val 0 := rfl
+lemma bandMap_row2 (k : Fin (passLen w)) : bandMap w (2, k) = pt w 1 k.val 0 := rfl
+
+/-- Two steps whose boxes are separated by a linear functional, with integer bounds on twice
+its values, meet properly. -/
+lemma sep_steps (hN0 : 0 < passLen w) (ℓ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (k k' : Fin (passLen w))
+    (A B A' B' : ℤ) (hA : ∀ q, 2 * ℓ (pt w q k.val 0) ≤ A)
+    (hB : ∀ q, 2 * ℓ (pt w q (nx hN0 k).val 0) ≤ B)
+    (hA' : ∀ q, (A' : ℝ) ≤ 2 * ℓ (pt w q k'.val 0))
+    (hB' : ∀ q, (B' : ℝ) ≤ 2 * ℓ (pt w q (nx hN0 k').val 0))
+    (h : A < A' ∧ B < A' ∧ A < B' ∧ B < B') (p p' : Fin 4) :
+    MeetsProperly (bandMap w) (annTri hN0 k p) (annTri hN0 k' p') := by
+  have hf := bandMap_mid w
+  have e1 : A ≤ max A B := le_max_left _ _
+  have e2 : B ≤ max A B := le_max_right _ _
+  have e3 : max A B + 1 ≤ A' := Int.add_one_le_iff.2 (max_lt h.1 h.2.1)
+  have e4 : max A B + 1 ≤ B' := Int.add_one_le_iff.2 (max_lt h.2.2.1 h.2.2.2)
+  have r1 : (A : ℝ) ≤ max A B := by exact_mod_cast e1
+  have r2 : (B : ℝ) ≤ max A B := by exact_mod_cast e2
+  have r3 : ((max A B : ℤ) : ℝ) + 1 ≤ A' := by exact_mod_cast e3
+  have r4 : ((max A B : ℤ) : ℝ) + 1 ≤ B' := by exact_mod_cast e4
+  refine meets_strict ℓ (((max A B : ℤ) : ℝ) / 2 + 1 / 4) k k' ?_ ?_ ?_ ?_ p p'
+  · refine rows_lt hf ℓ ?_ ?_
+    · rw [bandMap_row0]; linarith [hA 0]
+    · rw [bandMap_row2]; linarith [hA 1]
+  · refine rows_lt hf ℓ ?_ ?_
+    · rw [bandMap_row0]; linarith [hB 0]
+    · rw [bandMap_row2]; linarith [hB 1]
+  · refine rows_gt hf ℓ ?_ ?_
+    · rw [bandMap_row0]; linarith [hA' 0]
+    · rw [bandMap_row2]; linarith [hA' 1]
+  · refine rows_gt hf ℓ ?_ ?_
+    · rw [bandMap_row0]; linarith [hB' 0]
+    · rw [bandMap_row2]; linarith [hB' 1]
+
+lemma nx_cases (hN0 : 0 < passLen w) (k : Fin (passLen w)) :
+    ((nx hN0 k).val = k.val + 1 ∧ k.val + 1 < passLen w) ∨
+      ((nx hN0 k).val = 0 ∧ k.val + 1 = passLen w) := by
+  have := k.isLt
+  rcases Nat.lt_or_ge (k.val + 1) (passLen w) with h | h
+  · exact Or.inl ⟨nx_val_of_lt hN0 k h, h⟩
+  · exact Or.inr ⟨nx_val_last hN0 k (by omega), by omega⟩
+
+section boxlemmas
+variable {m c : ℕ}
+lemma cx_strip (h : c ≤ 2 * m) : cxlo m c = c ∧ cxhi m c = c := by simp [cxlo, cxhi, h]
+lemma cx_mid (h : 2 * m < c) (h' : c ≤ 2 * m + 2) :
+    cxlo m c = 2 * m + 2 ∧ cxhi m c = 2 * m + 4 := by
+  simp [cxlo, cxhi, h', show ¬ c ≤ 2 * m by omega]
+lemma cx_far (h : 2 * m + 2 < c) : cxlo m c = -4 ∧ cxhi m c = -2 := by
+  simp [cxlo, cxhi, show ¬ c ≤ 2 * m by omega, show ¬ c ≤ 2 * m + 2 by omega]
+lemma cy_low (h : c ≤ 2 * m + 1) : cylo m c = -4 ∧ cyhi m c = -2 := by simp [cylo, cyhi, h]
+lemma cy_mid (h : 2 * m + 1 < c) (h' : c ≤ 2 * m + 3) : cylo m c = 2 ∧ cyhi m c = 4 := by
+  simp [cylo, cyhi, h', show ¬ c ≤ 2 * m + 1 by omega]
+lemma cy_far (h : 2 * m + 3 < c) : cylo m c = -4 ∧ cyhi m c = -2 := by
+  simp [cylo, cyhi, show ¬ c ≤ 2 * m + 1 by omega, show ¬ c ≤ 2 * m + 3 by omega]
+end boxlemmas
+
+set_option maxHeartbeats 2000000 in
+/-- The combinatorial core: two steps sharing no column have boxes separated in `x` or
+in `y`. -/
+lemma far_sep (m k k' n n' : ℕ) (hm : 0 < m) (hK : k < 2 * m + 5) (hK' : k' < 2 * m + 5)
+    (n1 : (n = k + 1 ∧ k + 1 < 2 * m + 5) ∨ (n = 0 ∧ k + 1 = 2 * m + 5))
+    (n2 : (n' = k' + 1 ∧ k' + 1 < 2 * m + 5) ∨ (n' = 0 ∧ k' + 1 = 2 * m + 5))
+    (i1 : k ≠ k') (i2 : k' ≠ n) (i3 : k ≠ n') :
+    (cxhi m k < cxlo m k' ∧ cxhi m n < cxlo m k' ∧ cxhi m k < cxlo m n' ∧ cxhi m n < cxlo m n') ∨
+    (cxhi m k' < cxlo m k ∧ cxhi m n' < cxlo m k ∧ cxhi m k' < cxlo m n ∧ cxhi m n' < cxlo m n) ∨
+    (cyhi m k < cylo m k' ∧ cyhi m n < cylo m k' ∧ cyhi m k < cylo m n' ∧ cyhi m n < cylo m n') ∨
+    (cyhi m k' < cylo m k ∧ cyhi m n' < cylo m k ∧ cyhi m k' < cylo m n ∧ cyhi m n' < cylo m n) := by
+  have R : ∀ c, c < 2 * m + 5 → c < 2 * m ∨ c = 2 * m ∨ c = 2 * m + 1 ∨ c = 2 * m + 2 ∨
+      c = 2 * m + 3 ∨ c = 2 * m + 4 := fun c hc => by omega
+  rcases R k hK with h | rfl | rfl | rfl | rfl | rfl <;>
+  rcases R k' hK' with h' | rfl | rfl | rfl | rfl | rfl <;>
+  rcases n1 with ⟨rfl, e1⟩ | ⟨rfl, e1⟩ <;> rcases n2 with ⟨rfl, e2⟩ | ⟨rfl, e2⟩ <;>
+  first
+  | (exfalso; omega)
+  | (simp (disch := omega) only [cx_strip, cx_mid, cx_far, cy_low, cy_mid, cy_far]; omega)
+
+include hw in
+/-- **Steps that share no column meet properly.** -/
+theorem meets_far (hm : 0 < w.length) (hN0 : 0 < passLen w) (k k' : Fin (passLen w))
+    (h1 : k ≠ k') (h2 : k' ≠ nx hN0 k) (h3 : k ≠ nx hN0 k') (p p' : Fin 4) :
+    MeetsProperly (bandMap w) (annTri hN0 k p) (annTri hN0 k' p') := by
+  have hK := k.isLt
+  have hK' := k'.isLt
+  have n1 := nx_cases w hN0 k
+  have n2 := nx_cases w hN0 k'
+  have i1 : k.val ≠ k'.val := fun h => h1 (Fin.ext h)
+  have i2 : k'.val ≠ (nx hN0 k).val := fun h => h2 (Fin.ext h)
+  have i3 : k.val ≠ (nx hN0 k').val := fun h => h3 (Fin.ext h)
+  have hc1 := fun q => col_in_box w hw hK q
+  have hc2 := fun q => col_in_box w hw (nx hN0 k).isLt q
+  have hc3 := fun q => col_in_box w hw hK' q
+  have hc4 := fun q => col_in_box w hw (nx hN0 k').isLt q
+  unfold passLen at hK hK' n1 n2
+  have H := far_sep w.length k.val k'.val (nx hN0 k).val (nx hN0 k').val hm (by omega) (by omega)
+    n1 n2 i1 i2 i3
+  rcases H with H | H | H | H
+  · exact sep_steps w hN0 (lin3 1 0 0) k k' _ _ _ _ (fun q => by simp; linarith [hc1 q])
+      (fun q => by simp; linarith [hc2 q]) (fun q => by simp; linarith [hc3 q])
+      (fun q => by simp; linarith [hc4 q]) H p p'
+  · exact (sep_steps w hN0 (lin3 1 0 0) k' k _ _ _ _ (fun q => by simp; linarith [hc3 q])
+      (fun q => by simp; linarith [hc4 q]) (fun q => by simp; linarith [hc1 q])
+      (fun q => by simp; linarith [hc2 q]) H p' p).symm
+  · exact sep_steps w hN0 (lin3 0 1 0) k k' _ _ _ _ (fun q => by simp; linarith [hc1 q])
+      (fun q => by simp; linarith [hc2 q]) (fun q => by simp; linarith [hc3 q])
+      (fun q => by simp; linarith [hc4 q]) H p p'
+  · exact (sep_steps w hN0 (lin3 0 1 0) k' k _ _ _ _ (fun q => by simp; linarith [hc3 q])
+      (fun q => by simp; linarith [hc4 q]) (fun q => by simp; linarith [hc1 q])
+      (fun q => by simp; linarith [hc2 q]) H p' p).symm
+
+end far
+
 end GeomBraid
 
 end QOU.MathlibExt.PL
