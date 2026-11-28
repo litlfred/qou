@@ -13,7 +13,7 @@
   ],
   "label": "prf:mass-endomorphism-tower",
   "kind": "proof",
-  "title": "Proof of mass endomorphism tower",
+  "title": "Proof of Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\\mathrm{Li}_2^q$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower"
   ],

@@ -104,7 +104,7 @@ therefore not an $S$-eigenvector. It splits as
 $\Phi_1 = \Phi_1^{+} + \Phi_1^{-}$ with
 $\Phi_1^{\pm} = \tfrac12\bigl(\Phi_1(\beta) \pm \Phi_1(S(\beta))\bigr)$;
 the eigenvalue $+1$ in Table 1 is that of the projection $\Phi_1^{+}$, which is
-$S$-even by construction, and $\Phi_1^{-}$ is $S$-odd. $\square$
+$S$-even by construction, and $\Phi_1^{-}$ is $S$-odd.
 
 **Corollary.** Since $\Phi_2$ is $S$-even and $\Phi_3$ is $S$-odd,
 
@@ -121,4 +121,4 @@ $h_{\mathrm{A}}^2 \Phi_3 \approx 0.00912$, a ratio $\approx 5.77$.
 Since $S$ maps the proton braid (uud) to a braid with quark content (ddu),
 the $S$-odd part of the mass is the structural carrier of the
 proton-neutron splitting at the Wedderburn formula level, and it has two
-sources, $\Phi_1^{-}$ and $h_{\mathrm{A}}^2\Phi_3$, not one.
+sources, $\Phi_1^{-}$ and $h_{\mathrm{A}}^2\Phi_3$, not one. $\square$

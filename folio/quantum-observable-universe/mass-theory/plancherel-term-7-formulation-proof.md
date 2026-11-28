@@ -21,7 +21,7 @@ from finiteness of the $w_\lambda(q)$ together with finiteness
 of the per-block log-Frobenius pairings; the absolute-convergence
 constant is $\sup_\lambda w_\lambda(q) \cdot \#\Lambda_k \cdot
 \sup_\lambda |\log|\!\int||$, not $1$ as for the classical
-Plancherel measure. $\square$
+Plancherel measure.
 
 **Logarithmic control of scale.** *The bare Wedderburn-weighted
 character sum $\sum_\lambda w_\lambda(q) \cdot
@@ -82,3 +82,5 @@ the Coulomb-subtracted binding computation.
 > **Not claimed:** that this block's conclusion is false — only that the step
 > it rests on is unestablished, and that the obvious ways to establish it do
 > not work.
+
+$\square$

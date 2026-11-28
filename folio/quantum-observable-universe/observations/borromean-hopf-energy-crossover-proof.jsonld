@@ -13,7 +13,7 @@
   ],
   "label": "prf:borromean-hopf-energy-crossover",
   "kind": "proof",
-  "title": "Proof of borromean hopf energy crossover",
+  "title": "Proof of Energy crossover between Borromean and Hopf-diquark phases",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borromean-hopf-energy-crossover"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:gauge-coupling-uniqueness",
   "kind": "proof",
-  "title": "Proof of gauge coupling uniqueness",
+  "title": "Proof of Uniqueness of the scalar gauge coupling on $A \\otimes A$",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-gauge-coupling-uniqueness"
   ],

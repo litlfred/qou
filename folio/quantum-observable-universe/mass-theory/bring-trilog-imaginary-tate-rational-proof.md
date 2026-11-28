@@ -41,7 +41,7 @@ $$
 $$
 
 *Combine.* $2 i\,S_3(2\pi/5) = 8 i \pi^3 / 125$, so
-$S_3(2\pi/5) = 4 \pi^3 / 125$. $\square$
+$S_3(2\pi/5) = 4 \pi^3 / 125$.
 
 ### canonical structural verification at 50 dps
 
@@ -56,4 +56,4 @@ Verified by the canonical formalism
 | Kummer formula LHS vs RHS residual | $5.35 \times 10^{-51}$ |
 
 Both residuals are well below the working-precision $10^{-40}$
-threshold — the closed form is verified to 50 digits.
+threshold — the closed form is verified to 50 digits. $\square$

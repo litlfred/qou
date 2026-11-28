@@ -4,7 +4,7 @@
 
 - ***Transitivity:*** *If $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$ and $w_{q^Z}^{(2)} = w_{q^Z}^{(3)}$, then $w_{q^Z}^{(1)} = w_{q^Z}^{(3)}$ by transitivity of equality in $S_{n(K)}$.*
 
-*The equivalence classes at fixed $Z$ are parameterized by the neutron-quark block $w_{\bar q^N}$ and the inter-nucleon connector $w_{\mathrm{inter}}$. This gives the standard isotope chart for element $Z$ (for example, $Z = 6$: ${}^{12}\mathrm{C}, {}^{13}\mathrm{C}, {}^{14}\mathrm{C}, \ldots$). $\square$*
+*The equivalence classes at fixed $Z$ are parameterized by the neutron-quark block $w_{\bar q^N}$ and the inter-nucleon connector $w_{\mathrm{inter}}$. This gives the standard isotope chart for element $Z$ (for example, $Z = 6$: ${}^{12}\mathrm{C}, {}^{13}\mathrm{C}, {}^{14}\mathrm{C}, \ldots$).*
 
 **Quotient structure.**
-*The quotient $\{\text{atom-knots}\}/{\sim}$ at fixed $Z$ is the **element class** for $Z$. This recovers the chemical element concept categorically: an element is an isotope class.*
+*The quotient $\{\text{atom-knots}\}/{\sim}$ at fixed $Z$ is the **element class** for $Z$. This recovers the chemical element concept categorically: an element is an isotope class.* $\square$

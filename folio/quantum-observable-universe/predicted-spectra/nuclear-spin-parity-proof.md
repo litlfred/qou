@@ -10,7 +10,7 @@ $$
 
 Here, $J_{\min} = 0$ for even $A$ and $J_{\min} = \tfrac{1}{2}$ for odd $A$. Every summand $V_J$ shares the parity ($J \bmod 1$) of $A/2 \bmod 1$. This standard result holds for all $q > 0$. The $q$-deformation preserves the spin parity of tensor products.
 
-Explicitly, the $q$-Clebsch--Gordan decomposition $V_{1/2} \otimes V_J = V_{J+1/2} \oplus V_{J-1/2}$ (for $J \geq 1/2$) adds $\tfrac{1}{2}$ at each step. After $A$ tensor factors, the spin parity equals $A/2 \bmod 1$. $\square$
+Explicitly, the $q$-Clebsch--Gordan decomposition $V_{1/2} \otimes V_J = V_{J+1/2} \oplus V_{J-1/2}$ (for $J \geq 1/2$) adds $\tfrac{1}{2}$ at each step. After $A$ tensor factors, the spin parity equals $A/2 \bmod 1$.
 
 **The braid group perspective.**
 In the braid group $B_A$, the writhe $w(\beta)$ of the standard nuclear braid representative has parity:
@@ -35,4 +35,4 @@ See [Table](#tbl:nuclear-spin-parity-table-data).
 
 The integer spin ($J = 1$) of ${}^{14}\mathrm{N}$ ruled out the pre-1932 proton-electron nuclear model, which predicted 21 fermions (14 protons, 7 electrons) and half-integer spin. Neutrons as spin-$\tfrac{1}{2}$ particles resolved this, giving 14 nucleons and integer spin.
 
-In this framework, this is automatic. Both the proton and neutron are spin-$\tfrac{1}{2}$ knots. They share the Borromean topology but differ in quark colouring. Thus, 14 half-integer spins couple to an integer total spin.
+In this framework, this is automatic. Both the proton and neutron are spin-$\tfrac{1}{2}$ knots. They share the Borromean topology but differ in quark colouring. Thus, 14 half-integer spins couple to an integer total spin. $\square$

@@ -13,7 +13,7 @@
   ],
   "label": "prf:u1-equivariant-reduction",
   "kind": "proof",
-  "title": "Proof of u1 equivariant reduction",
+  "title": "Proof of $\\mathrm{U}(1)$-equivariant reduction of the exceptional divisor",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-u1-equivariant-reduction"
   ],

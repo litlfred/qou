@@ -23,6 +23,6 @@ $$
   \mathrm{tr}(\tilde\sigma^{3}) = \tfrac{13}{4}\cdot\tfrac{8}{5} + \tfrac{3}{2} - 3\cdot\tfrac{3}{2}\cdot\tfrac{64}{25} - \tfrac{24}{5} + 2\cdot\tfrac{512}{125} = -\tfrac{357}{250}.
 $$
 
-Blitvić's hypothesis requires every odd centred moment to vanish, so it fails. $\square$
+Blitvić's hypothesis requires every odd centred moment to vanish, so it fails.
 
-**Where the earlier argument went wrong.** It applied the Markov property to a factor $\tilde\sigma_i$ inside a word in which the same index $i$ occurs again. The Markov property $\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, that is, when $\sigma_n$ does not occur in $x$. It does not apply when the index is repeated.
+**Where the earlier argument went wrong.** It applied the Markov property to a factor $\tilde\sigma_i$ inside a word in which the same index $i$ occurs again. The Markov property $\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, that is, when $\sigma_n$ does not occur in $x$. It does not apply when the index is repeated. $\square$

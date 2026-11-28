@@ -96,7 +96,7 @@ $$
 The diagonal arrow $G^{(2)}\big|_F \big/ \mathcal{P}_1 \to K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
 is **bijective after tensoring with $\mathbb{R}$** by the
 combination of Suslin's isomorphism and Borel's regulator
-injectivity. $\square$
+injectivity.
 
 ### Scope of the result
 
@@ -134,4 +134,4 @@ The same proof chain at depth 3 requires:
 
 Steps 3, 4 generalize. **Step 2 (Goncharov's motivic
 conjecture) is the open piece**. Conditional on Step 2, the
-depth-3 identification follows by the same argument.
+depth-3 identification follows by the same argument. $\square$

@@ -10,7 +10,7 @@ $$
   d(n) = \mathrm{eval}(p)(n) + 1 \neq \mathrm{eval}(p)(n).
 $$
 
-Consequently, $d \neq \mathrm{eval}(p)$. Because $p$ was arbitrary, $d \notin \mathrm{im}(\mathrm{eval})$. $\square$
+Consequently, $d \neq \mathrm{eval}(p)$. Because $p$ was arbitrary, $d \notin \mathrm{im}(\mathrm{eval})$.
 
 **Necessity of $\mathbb{N}$-embedding.**
 
@@ -32,4 +32,4 @@ $$
   \mathcal{H}_c \neq \varnothing.
 $$
 
-The proposition ensures that such $E_d$ exist whenever the system meets arithmetic non-triviality. The computational horizon is therefore a necessary feature of any Turing-complete resolution system equipped with $\mathbb{N}$-embedding: it follows from the system's expressive power alone, independent of any specific NP-complete link.
+The proposition ensures that such $E_d$ exist whenever the system meets arithmetic non-triviality. The computational horizon is therefore a necessary feature of any Turing-complete resolution system equipped with $\mathbb{N}$-embedding: it follows from the system's expressive power alone, independent of any specific NP-complete link. $\square$

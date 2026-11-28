@@ -3,7 +3,7 @@ $\rho_k$ has $k$ cells, so $k - 1$ cells lie strictly to the right
 of the corner) and leg length $k - 1$ (the column $0$ has $k$
 cells, so $k - 1$ cells lie strictly below the corner).
 Adding the corner cell itself gives
-$h_{\mathrm{corner}}(\rho_k) = (k-1) + (k-1) + 1 = 2k - 1$. $\square$*
+$h_{\mathrm{corner}}(\rho_k) = (k-1) + (k-1) + 1 = 2k - 1$.*
 
 This combinatorial identity makes the exponent of the
 [staircase EW-residual conjecture](#conj:staircase-ew-residual)
@@ -28,4 +28,4 @@ there being degenerate; and $\rho_k$ has $k$ rows, so by the
 Schur–Weyl row cap every $k \geq 3$ names a block with no states
 at the framework's fibre dimension $N = 2$. The identity
 $h_{\mathrm{corner}}(\rho_k) = 2k-1$ is a theorem about the
-diagram and stands on its own.
+diagram and stands on its own. $\square$

@@ -5,7 +5,6 @@ for every $\lambda$.  Substituting in
 $a_\mathcal{K} = \sum_\lambda w_\lambda \cdot
 \chi_\lambda(\beta_\mathcal{K})\,\chi_\lambda(\beta_\mathcal{K}^*) / \chi_\lambda(\mathbf{1})^2$
 yields the displayed expression.
-$\square$
 
 **Worked example ($\mathcal{K} = 4_1$ in $B_3$).** Take the
 figure-eight braid
@@ -32,5 +31,5 @@ $$
 
 This is the alternating-block projection used in the
 ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$ formulas — not a fitted
-ansatz.
+ansatz. $\square$
 

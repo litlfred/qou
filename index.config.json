@@ -69,7 +69,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "bb3d5d552a1e5d93e7bc0eebf96c8edc0151c1b5",
+          "ref": "1418645f096b1f9f240897a7b81fb458c7155d75",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -94,8 +94,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "bb3d5d552a1e5d93e7bc0eebf96c8edc0151c1b5",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pins qou to folio-assistant-sci bb3d5d55 (#235, libraryOrigin on the math block kinds, which check:l1-complete needs) and the current cat-harness-tools a52cfc30 and folio-assistant-core 146a67a2 mains."
+              "ref": "1418645f096b1f9f240897a7b81fb458c7155d75",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pins qou to folio-assistant-sci 1418645f (the #231 merge: Lean render linked to the paper, carrying #222, on top of bb3d5d55 #235, libraryOrigin on the math block kinds, which check:l1-complete needs) and the current cat-harness-tools a52cfc30 and folio-assistant-core 146a67a2 mains."
             }
           }
         }
@@ -106,7 +106,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "146a67a22c1af0762fe8286ca1b0ca936d89159e",
+          "ref": "775536f789ebc521a287df94204b89c0e9d801b3",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -128,8 +128,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "146a67a22c1af0762fe8286ca1b0ca936d89159e",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z; owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgLPj18ZqxNNR6nomqmiuyf9 at 17:47:57Z also approved merging the finished platform drafts). Re-pins qou to the platform mains after that pass: cat-harness-tools cdbc3db8 (#2537, #2517, #2529, #2533, #2535, #2524), folio-assistant-core 146a67a2 (#884, #877, #882), folio-assistant-sci 724caafe (#225)."
+              "ref": "775536f789ebc521a287df94204b89c0e9d801b3",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z); owner card 17:47:57Z \"Also finished platform drafts\" covers folio-assistant-core#885. Re-pins folio-assistant-core to main 775536f7 (#885: Download line on translated pages)."
             }
           }
         }
@@ -188,7 +188,7 @@
               "by": "litlfred",
               "on": "2026-11-28",
               "ref": "a52cfc304dcd5659facbf9fc47403a5e9676d5d4",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pins qou to folio-assistant-sci bb3d5d55 (#235, libraryOrigin on the math block kinds, which check:l1-complete needs) and the current cat-harness-tools a52cfc30 and folio-assistant-core 146a67a2 mains."
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pins qou to folio-assistant-sci 1418645f (the #231 merge: Lean render linked to the paper, carrying #222, on top of bb3d5d55 #235, libraryOrigin on the math block kinds, which check:l1-complete needs) and the current cat-harness-tools a52cfc30 and folio-assistant-core 146a67a2 mains."
             }
           }
         }

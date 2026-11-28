@@ -24,7 +24,7 @@ $$
     \Phi_q\!\bigl(\bigl|\hat V_i^{(n)} \hat V_j^{(n)}\bigr|\bigr),
 $$
 
-as an exact equality. $\square$
+as an exact equality.
 
 ## Nature of the empirical residual
 
@@ -57,4 +57,4 @@ Each term is exact at its level; the truncation error at level $N$
 is bounded by
 [Geometric-series tail bound for the $\hbar_q^2$ brane-tower sum](#prop:jet-tower-convergence) at
 $\le \Delta_{\max}\,\hbar_q^{2(N+1)} / (1 - \hbar_q^2)$ once the
-uniform $\Delta_{\max}$ bound is established (still open).
+uniform $\Delta_{\max}$ bound is established (still open). $\square$
