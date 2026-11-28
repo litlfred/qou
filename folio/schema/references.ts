@@ -3128,6 +3128,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
+  // The bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (the
+  // unital-groebner-bases paper), restored 2026-11-28.
+  { id: "adamsloustaunau1994" },
+  { id: "degraaf2000" },
+  { id: "li2002" },
+  { id: "madlenerreinert1993" },
+  { id: "mora1994" },
+  { id: "serre1965" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
