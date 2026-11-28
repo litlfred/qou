@@ -1,0 +1,118 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T15:35:30.269199+00:00",
+  "commitSha": "abf2cacb4a70ec85c3762383fbe93cefd009eeb5",
+  "assertions": [
+    {
+      "name": "convention_d_exact_q_sqrt3_rungs_reproduce_1jrh",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "c2_D = -887/144 - 3/4*sqrt(3), c3_D = 733/72 + 15997/405*sqrt(3) match 1jrh exact s-series."
+    },
+    {
+      "name": "lean_cleared_6480_identities_verified_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "6480-cleared c2, c3, W2 residuals <= 8.434e-81 (< 1e-75)."
+    },
+    {
+      "name": "convention_c_to_d_explains_legacy_minus_8_006_gate",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Legacy -8.00641 belonged to excised Convention C; canonical Convention D gives -7.4587603."
+    },
+    {
+      "name": "casoratian_w2_positive_and_h3_scale_w3_negative",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "W_2^D = +93.511945 > 0 while H_3-scale W_3 = -3391.3847 < 0 (W_3/W_2 < 0)."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "u-rung-casoratian-tie-d-probe",
+  "scriptFile": "u_rung_casoratian_tie_d_probe.py",
+  "scriptHash": "ab7e4712e794",
+  "scriptCommitSha": "abf2cacb4a70ec85c3762383fbe93cefd009eeb5",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/u_rung_casoratian_tie_d_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/u_rung_casoratian_tie_d_probe.py"
+  },
+  "description": "85-dps proton-pinned Convention-D verification of bean 8we6 (Lean companion QOU/Nuclear/URungCasoratianAndH4Leakage.lean): exact Q[sqrt(3)] Convention-D net-route rungs c_2^{even,D} = -887/144 - 3*sqrt(3)/4, c_3^{even,D} = 733/72 + 15997*sqrt(3)/405, shadow Casoratian W_2^D = +93.51194... > 0, C -> D shift explanation (-8.00641 -> -7.45876), parameter-free W_3 < 0 sign inversion on the H_3 scale estimate, and H_4 Route-A / Route-B / connected-sigma_2 baryon leakage wall.",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "lean_module": "QOU/Nuclear/URungCasoratianAndH4Leakage.lean"
+  },
+  "data": {
+    "convention_D_exact_q_sqrt3": {
+      "c2_even_D_exact": "-887/144 - 3/4*sqrt(3)",
+      "c3_even_D_exact": "733/72 + 15997/405*sqrt(3)",
+      "c4_even_D_h3_scale_exact": "-425625605/290304 - 2864831/25920*sqrt(3)",
+      "odd_logR_D": {
+        "3": "-37/8 + 1/8*sqrt(3)",
+        "5": "-1007/96 + 37/32*sqrt(3)",
+        "7": "-3503/192 + 1037/320*sqrt(3)"
+      },
+      "c2_even_D": "-7.45876032789888019236780697835162649742932616258000769326408",
+      "c3_even_D": "78.5944241201958767026137262347393586518124830745794047086636",
+      "c4_even_D_h3_scale_not_a_rung": "-1657.57403579524074151154482699447899510597368841794491741279",
+      "casoratian_W2_D_shadow": "93.5119447759936370873493401914426116466711353997394200951917",
+      "casoratian_W3_D_h3_scale_indicative": "-3391.38466298707148342462496843665516810420548541823185739298",
+      "casoratian_W3_over_W2_h3_scale": "-36.2668605717812736583498735951987262287258340004147638725214"
+    },
+    "convention_C_historical_comparison": {
+      "c2_even_C_historical_exact": "-1049/144 - 5/12*sqrt(3)",
+      "c3_even_C_historical_exact": "841/144 + 604739/12960*sqrt(3)",
+      "c2_even_C_historical": "-8.00641005870925442785865819784966904178172441130988081724548",
+      "c3_even_C_historical": "86.6611630646909942600690102712901041136284804308669576103272",
+      "casoratian_W2_C_historical_shadow": "102.673983182109503115786326666989442197191929253486719244818"
+    },
+    "h4_baryon_wall_summary": {
+      "route_B": "Structurally pruned by S_4 -> S_3 branching (H4RouteBBranchingPrune.lean).",
+      "route_A_c2_shifts_exact": [
+        "+12",
+        "+13/6",
+        "-40"
+      ],
+      "connected_sigma2_phi4_exact": [
+        "9",
+        "31/4",
+        "-27",
+        "1897/64"
+      ],
+      "disposition": "All H_4 baryon sub-routes (Route B, Route A 9 framings, constant-coupling and connected-sigma_2 projections) leak at u^2; W_3 < 0 on the H_3 scale estimate leans against a shared compact AW u-recurrence, while a genuine derived c_4^even requires non-baryon / q-dependent owner-level framework input."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
