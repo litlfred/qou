@@ -2,6 +2,9 @@ import Leitner2005.DistPresentation
 import Leitner2005.FormalGroups
 import Leitner2005.StrongMultiplicativity
 import Leitner2005.Thesis
+import Leitner2005.ThesisConcluding
+import Leitner2005.ThesisGS
+import Leitner2005.ThesisSkewed
 
 /-!
 # `Leitner2005` — Deformation theory of non-commutative formal groups in positive characteristic
