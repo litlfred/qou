@@ -14,5 +14,7 @@ export default definition({
     "def:quark-antiquark-production",
     // Establishes L_+ / L_-, which the crossing-pair table uses unexplained.
     "sec:knot-notation-convention",
+    // The confinement paragraph applies the endpoint rule.
+    "def:confined-particle",
   ],
 });

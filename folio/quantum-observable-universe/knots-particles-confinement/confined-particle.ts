@@ -7,7 +7,10 @@ export default definition({
   lean: { ref: "qou:QOU.BraidsAndKnots.ConfinedParticle",
     validation: "not_checked",
   },
-  uses: [],
+  uses: [
+    // Confinement is per-block Frobenius positivity, constraint (1) of this SDP.
+    "prop:confinement-sdp",
+  ],
   tags: [
     "confinement",
     "particle",

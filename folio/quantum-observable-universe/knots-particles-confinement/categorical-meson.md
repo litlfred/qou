@@ -14,6 +14,18 @@ where:
 
 The full braid word is $(\sigma_0\sigma_1)^2 \cdot \sigma_1\sigma_0$, containing 6 crossings on 3 strands. Its closure is the cinquefoil $T(2,5)$ (Alexander polynomial $t^4 - t^3 + t^2 - t + 1$, from the reduced Burau representation).
 
+**The meson is a twisted photon vertex, and it is not confined.**
+Let $\Delta^2 = (\sigma_0\sigma_1)^3$ be the full twist of $B_3$, which is central. By the braid relation,
+
+$$
+  \Delta^2 \cdot \sigma_0\sigma_1^{-1}
+  = (\sigma_0\sigma_1)^2 \cdot \sigma_0\sigma_1\sigma_0 \cdot \sigma_1^{-1}
+  = (\sigma_0\sigma_1)^2 \cdot \sigma_1\sigma_0\sigma_1 \cdot \sigma_1^{-1}
+  = (\sigma_0\sigma_1)^2 \cdot \sigma_1\sigma_0,
+$$
+
+so the meson word is $\Delta^2$ times one neutral pair-production vertex $V = \sigma_0\sigma_1^{-1}$. On the blocks $(3)$, $(2,1)$ and $(1^3)$ of $H_3(q)$ the full twist acts by $q^6$, $1$ and $q^{-6}$. All three are positive, so the full twist does not change [confinement](#def:confined-particle). The meson is therefore confined exactly when $V$ is. It is not, since $\chi_{(2,1)}(V) = -(1 + h^2) < 0$. In $\gamma\gamma$ production the meson is the first interior point of the path $\mathbf{1} \to V \to V^2 \to V^3$ from the vacuum to the Borromean core, dressed by the full twist. By the endpoint rule of [confined particle](#def:confined-particle), no confined computation ends at it.
+
 **Normal form (step-by-step Hecke reduction).**
 One writes $h = h_{\mathrm{A}} = q - q^{-1}$ and applies the Hecke relation $\sigma_i^2 = h\sigma_i + \mathbf{1}$ and the braid relation $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$.
 
