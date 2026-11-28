@@ -39,6 +39,10 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
 sys.path[:0] = [str(COMP / "substrate"), str(COMP)]
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+)
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 try:
@@ -50,7 +54,7 @@ mp.mp.dps = 50
 q = mp.mpf(Q_50_DIGIT_STR)
 E0 = mp.mpf("4.2274833556")
 LT1 = mp.mpf("-0.0014388708415464")  # ln tr(x) per nucleon, from uniform_bond_limit_saturation witness
-AME = {2: mp.mpf("2.224566"), 3: mp.mpf("8.481798")}  # comparison only
+AME = {2: AME_B_DEUTERON_MEV_VALIDATION, 3: AME_B_TRITIUM_MEV_VALIDATION}  # comparison only
 # junction-only uniform limit at q0, power average to L = 1024, produced by junction_uniform_limit_q0.py
 # (same directory; A = 2 about 1 min, A = 3 about 10 min) on the bond_rules_length_bound representation
 JUNC_Q0 = {2: mp.mpf("4.822697666"), 3: mp.mpf("11.39945146")}

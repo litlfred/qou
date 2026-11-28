@@ -10,9 +10,12 @@ Words: e = s0 s1 s0, mu = s0^4 s1^-1, tau = s0^2 s1^-1 s0 s1^-1.
 Exact arithmetic only; q0 is used only for the displayed values (mpmath, 40 dps).
 """
 import sys, os
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
 import sympy as sp
 import mpmath as mp
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from two_colour_trace import s, q, qi, word_rep, qtrace
 
 P = lambda i: (i, 1)
@@ -53,7 +56,7 @@ def theta(n):
 
 def main():
     mp.mp.dps = 40
-    q0 = mp.mpf("1.1099785827513808")  # proton pin; display only
+    q0 = mp.mpf(Q_50_DIGIT_STR)  # proton pin; display only
     h = sp.symbols("h")
     Cas = lambda n: n * (n + 2)
     for name, wd in WORDS.items():

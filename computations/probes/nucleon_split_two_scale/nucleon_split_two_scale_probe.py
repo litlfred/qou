@@ -15,7 +15,7 @@ Units (per nat): E0 = m_e/(q(q-1)) (mass-formula), E0/R (trace), and the DERIVED
   The derived unit is the settled one; E0 and E0/R are kept for comparison only.
   Gaps: Casimir C ([3]_q) and h^2 C read per nat (as #9708; that reading is not derived),
   and the beta-dictionary isospin block gap ln(q^2 + q^-2), a trace-derived energy.
-alpha_em^-1 = 137.0359350940, conditional on the unproved CS Gram-ratio identification (bean qou-wkgp; the old Witten-kappa Gram sorry was refuted and removed 2026-11-20).
+alpha_em^-1 is solved from the Form-B cubic at q0, conditional on the unproved CS Gram-ratio identification (bean qou-wkgp; the old Witten-kappa Gram sorry was refuted and removed 2026-11-20).
 Measured values are printed last, under the comparison boundary only. mpmath 50 dps.
 """
 import sys
@@ -33,7 +33,12 @@ h = q - 1 / q
 L = log(q)
 f = mpf("0.520011")
 Q_np = -mpf(1) / 3
-alpha = 1 / mpf("137.0359350940")
+t0_em = q * ((q**9 - q**-9) / h) * ((q**10 - q**-10) / h) + mpf(2) / (mpf(3) * pi)
+hab_norm = ((q**2 - q**-2) / h) / (mpf(8) * pi) ** 2
+alpha = 1 / mp.findroot(
+    lambda a: a**3 - t0_em * a**2 - hab_norm * a + h**2 * hab_norm,
+    t0_em,
+)
 M = mpf("1836.152673426")            # model m_p / m_e under the proton pin
 E0 = 1 / (q * (q - 1))               # m_e units
 hbar = 1 - 1 / q

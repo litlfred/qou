@@ -2,6 +2,15 @@
 # polynomial_q_not_applicable: static provenance audit, emits no numeric physics.
 """Does a witness's `scriptFile` actually WRITE that witness?
 
+NOTE (beans qou-2r42, qou-zuln): NOT a fork of
+`computations/audits/witness_provenance_audit.py`. Both are wired separately in
+`scripts/precision-gates.sh` and answer orthogonal questions:
+  - THIS script (`computations/witness_provenance_audit.py`, BLOCKING) checks
+    statically via AST dataflow whether a witness's `scriptFile` can actually
+    write that witness (`WRITES` / `UNCONFIRMED` / `NOT_A_PRODUCER`).
+  - `computations/audits/witness_provenance_audit.py` (I14) checks whether each
+    witness declares the provenance triple `(engine, scriptFile, commitSha)`.
+
 Owner directive: NO FLOAT64 — this is the provenance half of the same
 discipline: a number is only as trustworthy as the claim about where it came
 from.

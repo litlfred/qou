@@ -6,7 +6,11 @@ The 4_1 operator acts on the colour-N block by J'_N(4_1; Q) (Habiro). At Q = zet
 Kashaev invariant, whose growth (2 pi/N) log tends to Vol(4_1) (Andersen-Hansen, cited).
 """
 import sys
+from pathlib import Path
 import mpmath as mp
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 mp.mp.dps = 30
 checks = []
@@ -42,7 +46,7 @@ VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 for N in (3, 5, 8):
     z = mp.expjpi(mp.mpf(2) / N)
     check(f"N={N}: Habiro sum at zeta_N = Kashaev sum", abs(habiro_j41(z, N) - kashaev41(N)) < 1e-20)
-q = mp.mpf("1.1099785827513808076")
+q = mp.mpf(Q_50_DIGIT_STR)
 ring41 = (q**2 + 1) * (q**8 - q**6 + q**4 - q**2 + 1) / q**5
 check("ring mass of (s1 s2^-1)^2 = [2] * J'_2(4_1; Q=q^2)", abs(ring41 - (q + 1 / q) * habiro_j41(q**2, 2)) < 1e-20)
 

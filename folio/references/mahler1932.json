@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mahler1932",
+  "type": "article-journal",
+  "title": "Zur Approximation der Exponentialfunktion und des Logarithmus. Teil I.",
+  "author": [
+    {
+      "family": "Mahler",
+      "given": "Kurt"
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "166",
+  "page": "118-136",
+  "issued": {
+    "date-parts": [
+      [
+        1932
+      ]
+    ]
+  },
+  "DOI": "10.1515/crll.1932.166.118",
+  "URL": "https://doi.org/10.1515/crll.1932.166.118",
+  "note": "J. Reine Angew. Math. (Crelle) 166 (1932), 118-136. Classic transcendence-classification and quantitative approximation bounds for exponential and logarithmic values at algebraic points, framing why polynomial O(ln N / N) approximation by cyclotomic roots J_N(4_1)^{1/N} of degree ~ N*phi(N)/2 lies exponentially short of algebraic-independence / transcendence thresholds. Verified via Crossref API (2026-11-28)."
+}
