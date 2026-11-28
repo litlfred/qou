@@ -29,7 +29,10 @@ Notation: `V = σ₀σ₁⁻¹`, `h = q − q⁻¹`, `x = h²`, `χ_k = χ_(2,1)
    - `exists_singular_photon_iff`, `disc_ge_four_iff`: `ℝ[V]` has a singular real photon `1 + φV` iff `t² ≥ 4`, that is `h² ≥ 1`.
    - `geometric_ne_rydberg`: no ladder `r^(n−1)` equals `1/n²` for all `n ≥ 1` (route R1 of the hydrogen survey).
 
-   Not proved: the pair edge `q_D` (measured, no closed form) and the numerical onset values in §4b, which solve `δ(q) = π/(6k)` in mpmath.
+   - `onset_closed_form`, `onset_two_eq`, `fourOne_feasible_iff`: the onset of `V^k`, `k = 3m+2`, is exactly `h² = −1 − 2cos(2π/3 + π/(6k))`. For `4₁` (`k = 2`) this is `h² = √2 − 1`, and `V²` is confined iff `h² ≥ √2 − 1`.
+   - `pair_two_edge`, `pair_one_edge`, `edges_ordered`: the polynomial edges of §4c, and the order `√5 − 2 < √2 − 1 < (√19 − 3)/2 < √3 − 1 < 1`.
+
+   Not in Lean: the `H₆` characters of §4c themselves. They are derived by exact computation (probe below), not formalised.
 
 This corrects one statement relayed into this thread earlier today: "no q-dependent confinement threshold on the canonical form". That was true on `(1, 23/20]`, the only interval checked. On `q > 1` there is an exact threshold at `h² = √3 − 1`.
 
@@ -46,7 +49,7 @@ This corrects one statement relayed into this thread earlier today: "no q-depend
 | 1.516 – 1.6 | | 0, 2, 5, 7, 9, 10, 12 / 0, 2, 4, 6, 9, 11 | none |
 | ≥ φ | ≥ 1 | even k only (proved) | none |
 
-Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contains the exact value. The pair edge is `q_D ∈ [1.4937453857085074, 1.4937453857085529]` for m ≤ 40. No closed form for `q_D` was found.
+Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contains the exact value. The pair edge is `q_D ∈ [1.4937453857085074, 1.4937453857085529]` for m ≤ 40. The closed form `h² = (√19 − 3)/2` is derived in §4c.
 
 - **Clean period-3 band.** The confined set is exactly `{0, 3, 6, 9, 12}` up to `k = 12` for `1 < q ≤ 1.15`. It breaks between 1.15 and 1.16, where `k = 11` becomes confined. The edge depends on the word length: `χ_k = 2cos kθ` with `θ = 2π/3 + δ(q)` and `δ > 0` for every `q > 1`, so some `k ≢ 0 (mod 3)` is confined for every `q > 1`. The corpus already records the first break at `k = 23` at the proton pin (`GammaGammaSelectionAllK` docstring). The clean band therefore shrinks to `q → 1⁺` as the word length grows. "No q > 1 excludes every non-nucleon power" is now proved (`exists_confined_knot` with `vertexPow_feasible_iff_even`).
 - **Two-nucleon window.** On `q_D < q ≤ q_N` (about 1.4937 to 1.5155), single nucleons `V³` are confined and no bonded nucleon pair `(3,3,m)`, m ≤ 40, is. This is the only q-band found where a single nucleon passes and a nucleon pair fails.
@@ -127,6 +130,30 @@ Write `θ(q) = arccos(−(1+h²)/2) = 2π/3 + δ(q)`, with `δ` increasing from 
 Read in the ruled time direction (q falling from `∞` toward `1`), the table runs bottom to top. Only even powers are confined above `φ`. Nucleons appear at `q_N` and bonded pairs at `q_D`. Below that, the single-component knots leave **from the shortest to the longest**: `4₁` at 1.3723, length 5 at 1.2312, and so on. As `q → 1⁺`, only nucleon multiples remain confined up to any fixed length, and at `q = 1` everything is the massless vacuum.
 
 **What is not derived.** No stage in this ladder is identified with a quark–gluon condensate. The confinement test acts on finished words, and quarks (unknot strands) carry no q-dependent criterion of their own here. Under convention D, `y_(1³) = 0` identically, so no third Wedderburn channel switches on. One could read the near-`q = 1` regime, where arbitrarily long knotted words are confined and the nucleon defect `h²` is small, as a candidate "condensate" stage. That is an interpretation, not a result, and nothing here tests it.
+
+## 4c. The pair edge in closed form (owner: *"keep working. derive"*)
+
+[`computations/probes/nucleon_pair_edge_exact_probe.py`](../../computations/probes/nucleon_pair_edge_exact_probe.py) recovers each `H₆` block character of the bonded pair `(3,3,m)`, `m ≤ 8`, exactly. Each one is a Laurent polynomial in `q` with integer coefficients. It is evaluated at 89 exact decimal points at 500 digits, solved for its coefficients in degrees `[−44, 44]`, and rounded to integers (largest deviation `8e-398`). It is then checked at 7 points not used in the solve (largest residual `2e-470`) and rewritten in `x = h²`. The run takes 1 min 28 s; the log is in the project files at `lrd-aeon-2026-11-28/pair-edge-exact.log`.
+
+| pair | deciding block | character | confined for | edge |
+|---|---|---|---|---|
+| `(3,3,1)` | `(4,2)` | `−(1+x)²(x² + 4x − 1)` | `x ≤ √5 − 2` | `q = √φ = 1.27202` |
+| `(3,3,2)` | `(5,1)` | `−(1+x)²(2x² + 6x − 5)` | `x ≤ (√19 − 3)/2` | `q_D = 1.4937453857085` |
+| `(3,3,4)` | `(5,1)` | degree 6 | `x ≤ 0.640667` | |
+| `(3,3,6)` | `(5,1)` | degree 8 | `x ≤ 0.630263` | |
+| `(3,3,8)` | `(5,1)` | degree 9 | `x ≤ 0.627856` | |
+| `(3,3,3/5/7)` | `(4,2)` | degree 8–10 | `x ≤ 0.052 / 0.019 / 0.0098` | |
+
+For each `m ≤ 8` the confined set is an interval `[0, x_m]`, computed exactly with sympy. The largest is `m = 2`, so **`q_D` is the root of `2x² + 6x − 5`, that is `h² = (√19 − 3)/2`**. The bisected value of §3 lies inside it. The nucleon edge has the same shape: `χ₃ = (1+x)(2 − 2x − x²)` gives `h² = √3 − 1`.
+
+Two further findings:
+
+- **Odd and even bonds behave differently.** Odd bond counts lose confinement early and their edges fall toward `0` as `m` grows. Even counts keep it until about `x = 0.63`, and their edges decrease toward a limit near `0.6278`.
+- **The single-bond pair breaks at `q = √φ`.** There `q² = φ` and `x = √5 − 2 = φ⁻³`.
+
+Scope. `m ≤ 8` is exact. The window scan of §3 measured `m ≤ 40` and found no pair confined above `q_D`. "`q_D` is the edge for all `m`" is therefore proved for `m ≤ 8` and measured for `m ≤ 40`. For all `m` it is not shown.
+
+**The closed-form ladder.** In the ruled direction, q falls, and the edges in `x = h²` are reached in this order: `1` (`φ`, odd powers become possible), `√3 − 1` (nucleons), `(√19 − 3)/2` (bonded pairs, `m = 2`), `√2 − 1` (`4₁` leaves), `√5 − 2` (single-bond pairs, `q = √φ`). The order is proved in `edges_ordered`.
 
 ## 5. Comparison boundary (not used above)
 
