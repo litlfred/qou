@@ -32,7 +32,7 @@
             {
               "locator": "Fig. 3e",
               "statement": "The accumulated single-electron double-slit diffraction pattern for the controlled (movable-mask) geometry, from which an intensity profile can be digitised.",
-              "useForFolio": "It is the actual data source behind bach-intensity-profile; the folio's q-corrected sinc^2 envelope is compared against it.",
+              "useForFolio": "It is the data source of the digitised profile library/arxiv-1210.6243v1/tables/table-4-fig3e-profile-digitised.csv (formerly the folio block bach-intensity-profile); the folio's q-corrected sinc^2 envelope is compared against it.",
               "targets": [
                 "prop:double-slit-massive-pattern"
               ]
