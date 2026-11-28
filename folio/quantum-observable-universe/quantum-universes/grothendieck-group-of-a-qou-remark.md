@@ -1,15 +1,19 @@
-The group $K_0(\mathbf{C})$ is the *split* :refterm[Grothendieck group]{#grothendieck-group}, the one appropriate to an additive category with no exact structure imposed; when $\mathbf{C}$ is semisimple every short exact sequence splits and the two notions agree.
+The group $K_0(\mathbf{C})$ is the *split* :refterm[Grothendieck group]{#grothendieck-group}, the invariant attached to an additive category without imposing an exact structure; on any semisimple sector every short exact sequence splits and the split and exact Grothendieck groups coincide.
 
-**The block presentation.** Axiom 4 of a :refterm[quantum universe]{#quantum-universe}, Wedderburn semisimplicity, provides a finite set $\widehat{A}$ of blocks and a simple object $V_\lambda$ for each block $\lambda$, such that every object is a finite direct sum of the $V_\lambda$ ([simple objects](#rem:simple-objects-V)). Hence
-
-$$
-  K_0(\mathbf{C}) \;=\; \bigoplus_{\lambda \in \widehat{A}} \mathbb{Z}\,[V_\lambda] \;\cong\; \mathbb{Z}^{\widehat{A}},
-$$
-
-a free abelian group on the blocks. Two homomorphisms out of it are used in the paper. The *rank* $K_0(\mathbf{C}) \to \mathbb{Z}$ sends $[V_\lambda]$ to $1$, so it counts simple constituents. The *quantum dimension* of a [rigid monoidal category](#def:rigid-monoidal-category), $\dim_q(X) = \mathrm{tr}(\mathrm{id}_X) \in \operatorname{End}(\mathbf{1}) = R$, is additive under direct sums, so it extends to a homomorphism
+**Trace and quantum dimension.** Whenever $\mathbf{C}$ is a [rigid monoidal category](#def:rigid-monoidal-category) whose unit endomorphisms identify with $R$, every object $X$ is dualizable and carries its categorical trace $\dim_q(X) = \mathrm{tr}(\mathrm{id}_X) \in \mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$. Because the categorical trace of a direct sum is the sum of the traces on its summands, $\dim_q(X \oplus Y) = \dim_q(X) + \dim_q(Y)$, the assignment $X \mapsto \dim_q(X)$ descends unconditionally to a group homomorphism
 
 $$
-  \dim_q \colon K_0(\mathbf{C}) \longrightarrow R, \qquad \sum_\lambda n_\lambda [V_\lambda] \longmapsto \sum_\lambda n_\lambda \dim_q(V_\lambda).
+  \dim_q \colon K_0(\mathbf{C}) \longrightarrow R, \qquad [X] \longmapsto \mathrm{tr}(\mathrm{id}_X),
 $$
 
-**The ring structure.** The tensor product of $\mathbf{C}$ descends to $K_0(\mathbf{C})$, $[X]\cdot[Y] = [X \otimes Y]$, because $\otimes$ distributes over $\oplus$; with it $K_0(\mathbf{C})$ is a commutative ring when $\mathbf{C}$ is braided, the *fusion ring* of $\mathbf{C}$, with unit $[\mathbf{1}]$. The quantum dimension is a ring homomorphism, since $\dim_q(X \otimes Y) = \dim_q(X)\dim_q(Y)$ in a rigid braided category \cite{kassel1995}.
+with no semisimplicity assumption required.
+
+**The semisimple block presentation.** On any finite split-semisimple sector indexed by a finite set $\Lambda$ of [simple objects](#rem:simple-objects-V) $\{V_\lambda\}_{\lambda \in \Lambda}$, every object in the sector decomposes uniquely up to isomorphism as a finite direct sum of the $V_\lambda$, giving a free abelian presentation
+
+$$
+  K_0 \;=\; \bigoplus_{\lambda \in \Lambda} \mathbb{Z}\,[V_\lambda] \;\cong\; \mathbb{Z}^{\Lambda}.
+$$
+
+In this basis the *rank* homomorphism $K_0 \to \mathbb{Z}$ sends each $[V_\lambda]$ to $1$, counting simple constituents with multiplicity, and the quantum dimension acts by $\sum_{\lambda \in \Lambda} n_\lambda [V_\lambda] \mapsto \sum_{\lambda \in \Lambda} n_\lambda \dim_q(V_\lambda)$.
+
+**The ring structure.** Because $\otimes$ distributes over $\oplus$ in an $R$-linear :refterm[monoidal category]{#monoidal-category}, the tensor product descends to $K_0(\mathbf{C})$ via $[X]\cdot[Y] = [X \otimes Y]$; when $\mathbf{C}$ is braided this multiplication is commutative with unit $[\mathbf{1}]$, forming the *fusion ring* of $\mathbf{C}$. In a rigid braided category, $\dim_q(X \otimes Y) = \dim_q(X)\dim_q(Y)$ \cite{kassel1995}, so $\dim_q \colon K_0(\mathbf{C}) \to R$ is a ring homomorphism.
