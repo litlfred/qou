@@ -11,7 +11,7 @@ $$
   \qquad
   P_{6,7} = \frac{(q-1)(q+1)(2q^6+q^4+q^2+1)}{2q(q^2+1)^2}.
 $$
-The two diagonal amplitudes are strictly positive on $q > 0$; each off-diagonal amplitude has exactly one zero there, at $q = 1$, since its sextic factor is positive for every real $q$. Thus the Toffoli amplitude family has **one** operator zero on $(0,\infty)$, at $q = 1$, and $P_{7,6} < 0$ for every $q > 1$ — including the aether value.
+The two diagonal amplitudes are strictly positive on $q > 0$; each off-diagonal amplitude has exactly one zero there, at $q = 1$, since its sextic factor is positive for every real $q$. Thus the Toffoli amplitude family has **one** operator zero on $(0,\infty)$, at $q = 1$, and $P_{7,6} < 0$ for every $q > 1$ — including the :refterm[aether]{#aether} value.
 
 2. **(The operator threshold.)** The derived family has a single threshold on $(0,\infty)$:
 See [Table 1](#tbl:toffoli-lp-stability-table1-data).
@@ -21,7 +21,7 @@ At $q = 1$ both off-diagonal amplitudes vanish through their common factor $(q-1
 $$
   |y_i^*(q)| \leq \kappa(\mathrm{G}(q)) \cdot \|t(q)\|,
 $$
-where $\kappa(\mathrm{G}(q)) = \lambda_{\max}(G)/|\lambda_{\min}(G)|$. **Open boundary (Gram radical).** Because $y_{(1^3)} = 0$ at $z = q^3/(q^2+1)$, the Markov–Gram form on $H_3(q)$ is **singular**, so $\lambda_{\max}/|\lambda_{\min}|$ in the ordinary sense is infinite on the full six-dimensional normal-form span; formulating a finite shadow-price bound requires passing to the quotient by the radical, as in Term 4 of the six-term mass identity.
+where $\kappa(\mathrm{G}(q)) = \lambda_{\max}(G)/|\lambda_{\min}(G)|$. **Open boundary (Gram radical).** Because $y_{(1^3)} = 0$ at $z = q^3/(q^2+1)$, the Markov–Gram form on $H_3(q)$ is **singular**, so $\lambda_{\max}/|\lambda_{\min}|$ in the ordinary sense is infinite on the full six-dimensional normal-form span; formulating a finite shadow-price bound requires passing to the quotient by the radical, as in Term 4 of the six-term :refterm[mass identity]{#mass-identity}.
 
 4. **(Physical-aether stability — the positivity reduction does not hold as stated.)** At $q_0 \approx 1.110$ (with $z = q^3/(q^2+1)$):
 $$
@@ -33,7 +33,7 @@ The diagonal is strictly positive; the target-flip amplitude is **negative**, an
 
 The stability argument recorded in the proof block runs through the positivity of *both* amplitudes, so it does not close on the derived family. What that costs is bounded by which step it enters: the proof reduces feasibility of $G\vec t(q) \geq 0$ to the positivity of $P_{7,7}(q)\,W_{\mathrm{std}}(q)$ *"with the appropriate sign from $P_{7,6}(q)$"*, and that qualifying clause is asserted without derivation — nothing in the corpus says what the sign is or why. The first factor survives: $P_{7,7}(q_0)\,W_{\mathrm{std}}(q_0) \approx 0.4624 > 0$.
 
-**The stated condition has now been measured directly, and it holds.** Rather than settle the reduction, one can construct $T_q$ and evaluate $G\vec t(q_0) \geq 0$ itself. The element is implicit in the crossing coefficients — $C_{ij} = c_j\sigma_i + d_j$ is an algebra element, and the chain recursion is $(a\sigma+b)(c\sigma+d)$ reduced by $\sigma^2 = \hbar_\times\sigma + 1$ — so for the all-proton ordering
+**The stated condition has now been measured directly, and it holds.** Rather than settle the reduction, one can construct $T_q$ and evaluate $G\vec t(q_0) \geq 0$ itself. The element is implicit in the :refterm[crossing coefficients]{#chebyshev-torus-coefficients} — $C_{ij} = c_j\sigma_i + d_j$ is an algebra element, and the chain recursion is $(a\sigma+b)(c\sigma+d)$ reduced by $\sigma^2 = \hbar_\times\sigma + 1$ — so for the all-proton ordering
 $$
   T_q \;=\; \sigma_1 \;+\; \hbar_\times\,\sigma_0\sigma_1,
   \qquad \hbar_\times = q - q^{-1}.
@@ -67,7 +67,7 @@ No claim of LP-instability is made, and none is available: the condition as stat
 | $W_{\mathrm{std}} > 0$ and $P_{7,7}W_{\mathrm{std}} > 0$ |
 | $\mathrm{sign}\,P_{7,6} = -\mathrm{sign}\,\hbar_\times$ |
 
-The antisymmetry defect is exact and vanishes only at $q = 1$, so "reversing the crossing negates it" fails everywhere except the classical limit.
+The antisymmetry defect is exact and vanishes only at $q = 1$, so "reversing the crossing negates it" fails everywhere except the :refterm[classical limit]{#classical-limit-functor}.
 
 **The reduction is refuted by a zero-set argument.** The proof reduces the cone condition to $P_{7,7}W_{\mathrm{std}}$ *"with the appropriate sign from"* $P_{7,6}$. A product vanishes exactly where a factor does, so such a reduction forces the cone condition's zero set into the union of the factors'. With the symbolic Gram — validated against the numerical Gram matrix at five values of $q$ — the cone condition is a **single** constraint, the one indexed by the longest word $\sigma_0\sigma_1\sigma_0$:
 
