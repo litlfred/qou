@@ -402,15 +402,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "prose",
+          "heading": false
+        },
+        {
           "term": "quarante",
           "heading": false
         },
         {
           "term": "oblig",
-          "heading": false
-        },
-        {
-          "term": "que",
           "heading": false
         }
       ],
@@ -602,7 +602,7 @@
           "heading": false
         },
         {
-          "term": "contour integral",
+          "term": "q-exact",
           "heading": false
         }
       ],
@@ -681,12 +681,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hyperk ahler",
-          "heading": false
-        },
-        {
           "term": "adhm",
           "heading": true
+        },
+        {
+          "term": "hyperk ahler",
+          "heading": false
         },
         {
           "term": "instantons",
@@ -909,16 +909,16 @@
           "heading": false
         },
         {
-          "term": "ﬁxed",
-          "heading": true
+          "term": "mirror",
+          "heading": false
         },
         {
           "term": "type expression",
           "heading": false
         },
         {
-          "term": "mirror",
-          "heading": false
+          "term": "ﬁxed",
+          "heading": true
         },
         {
           "term": "sit",
@@ -1125,11 +1125,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld strength",
+          "term": "gauge group",
           "heading": false
         },
         {
-          "term": "gauge group",
+          "term": "ﬁeld strength",
           "heading": false
         },
         {
@@ -1253,11 +1253,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "dorey",
           "heading": false
         },
         {
-          "term": "dorey",
+          "term": "phys",
           "heading": false
         },
         {

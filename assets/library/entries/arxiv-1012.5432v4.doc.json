@@ -708,15 +708,15 @@
           "heading": false
         },
         {
-          "term": "ﬁnite residual",
-          "heading": false
-        },
-        {
           "term": "quantum computation",
           "heading": false
         },
         {
           "term": "anyons",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite residual",
           "heading": false
         },
         {
@@ -759,10 +759,6 @@
           "heading": false
         },
         {
-          "term": "quantum error",
-          "heading": false
-        },
-        {
           "term": "quantum mechanical",
           "heading": false
         },
@@ -775,15 +771,19 @@
           "heading": false
         },
         {
-          "term": "threshold",
-          "heading": false
-        },
-        {
           "term": "quantum computation",
           "heading": false
         },
         {
+          "term": "threshold",
+          "heading": false
+        },
+        {
           "term": "protected",
+          "heading": false
+        },
+        {
+          "term": "global topology",
           "heading": false
         }
       ],
@@ -975,12 +975,12 @@
           "heading": false
         },
         {
-          "term": "hamiltonian",
-          "heading": true
-        },
-        {
           "term": "symmetry groups",
           "heading": false
+        },
+        {
+          "term": "hamiltonian",
+          "heading": true
         },
         {
           "term": "gauge group",
@@ -1038,11 +1038,11 @@
           "heading": false
         },
         {
-          "term": "supercon",
+          "term": "superconductor",
           "heading": false
         },
         {
-          "term": "superconductor",
+          "term": "ssb",
           "heading": false
         }
       ],
@@ -1228,12 +1228,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dimensions",
-          "heading": true
-        },
-        {
           "term": "physical system",
           "heading": false
+        },
+        {
+          "term": "dimensions",
+          "heading": true
         },
         {
           "term": "haag",
@@ -1292,11 +1292,11 @@
           "heading": false
         },
         {
-          "term": "configuration space",
+          "term": "sigma",
           "heading": false
         },
         {
-          "term": "sigma",
+          "term": "configuration space",
           "heading": false
         }
       ],
@@ -1411,15 +1411,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "total derivative",
-          "heading": false
-        },
-        {
           "term": "chern-simons theories",
           "heading": false
         },
         {
-          "term": "axions",
+          "term": "total derivative",
           "heading": false
         },
         {
@@ -1428,6 +1424,10 @@
         },
         {
           "term": "phi",
+          "heading": false
+        },
+        {
+          "term": "axions",
           "heading": false
         }
       ],
@@ -1447,15 +1447,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "phi",
+          "heading": false
+        },
+        {
           "term": "ymh",
           "heading": false
         },
         {
           "term": "abc",
-          "heading": false
-        },
-        {
-          "term": "phi",
           "heading": false
         }
       ],
@@ -1790,8 +1790,8 @@
           "heading": false
         },
         {
-          "term": "precludes",
-          "heading": false
+          "term": "groups",
+          "heading": true
         }
       ],
       "extract": "Finite abelian groups are the simplest case that has been worked out - computer algebra is not required. [@prop] Here we include the results for completeness and so we can analyze the tables for Majorana particles. Consider the effect of spontaneous symmetry breaking of an Abelian $U(1)$ gauge group (or the nonabelian $SO(3)$, $SU(2)$, or $SU(3)$ gauge groups) down to the finite abelian subgroup",
@@ -1818,7 +1818,7 @@
           "heading": false
         },
         {
-          "term": "dyons",
+          "term": "rangle",
           "heading": false
         }
       ],
@@ -1953,15 +1953,15 @@
           "heading": false
         },
         {
-          "term": "ﬂux",
-          "heading": false
-        },
-        {
           "term": "e4πi",
           "heading": false
         },
         {
           "term": "flux",
+          "heading": false
+        },
+        {
+          "term": "ﬂux",
           "heading": false
         }
       ],
@@ -1997,10 +1997,6 @@
           "heading": false
         },
         {
-          "term": "ﬂux corresponding",
-          "heading": false
-        },
-        {
           "term": "internal hilbert",
           "heading": false
         },
@@ -2009,7 +2005,11 @@
           "heading": false
         },
         {
-          "term": "ﬂuxes",
+          "term": "ﬂux corresponding",
+          "heading": false
+        },
+        {
+          "term": "irreducible representations",
           "heading": false
         }
       ],
@@ -2175,11 +2175,11 @@
           "heading": false
         },
         {
-          "term": "kept far",
+          "term": "anyons",
           "heading": false
         },
         {
-          "term": "anyons",
+          "term": "kept far",
           "heading": false
         },
         {
@@ -2187,11 +2187,11 @@
           "heading": false
         },
         {
-          "term": "decoherence",
+          "term": "fusing",
           "heading": false
         },
         {
-          "term": "fusing",
+          "term": "far enough",
           "heading": false
         }
       ],
@@ -2410,11 +2410,11 @@
           "heading": false
         },
         {
-          "term": "quant-ph",
+          "term": "bais",
           "heading": false
         },
         {
-          "term": "bais",
+          "term": "quant-ph",
           "heading": false
         }
       ],
@@ -2610,11 +2610,11 @@
       "heading": false
     },
     {
-      "term": "excitations particles",
+      "term": "identical particles",
       "heading": false
     },
     {
-      "term": "identical particles",
+      "term": "excitations particles",
       "heading": false
     },
     {

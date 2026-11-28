@@ -601,12 +601,12 @@
           "heading": false
         },
         {
-          "term": "braid",
-          "heading": true
-        },
-        {
           "term": "alpha end",
           "heading": false
+        },
+        {
+          "term": "braid",
+          "heading": true
         }
       ],
       "extract": "\\label{secttwobmwagebras} We still denote $R = \\Q[a,b,c,(abc)^{-1}]$ and let $S = R[(b+c)^{-1}]$, $S_{\\pm} = S/(a \\mp y)$. There are two variants of the Birman-Wenzl-Murakami algebras, one which can be defined over $S_+$, the other one over $S_-$. Usually, they are defined as a algebras over $\\Q[\\alpha,\\alpha^{-1}, q,q^{-1}, (q \\pm q^{-1})^{-1}]$, by generators $\\sigma_1,\\dots,\\sigma_{n-1}$, braid relations between",
@@ -697,11 +697,11 @@
           "heading": false
         },
         {
-          "term": "markov trace",
+          "term": "label prop",
           "heading": false
         },
         {
-          "term": "label prop",
+          "term": "markov trace",
           "heading": false
         }
       ],
@@ -1120,15 +1120,15 @@
           "heading": false
         },
         {
-          "term": "expanding check",
-          "heading": false
-        },
-        {
           "term": "check frac",
           "heading": false
         },
         {
           "term": "iff varphi",
+          "heading": false
+        },
+        {
+          "term": "expanding check",
           "heading": false
         },
         {
@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "licko table",
+          "term": "cite licko",
           "heading": false
         },
         {
-          "term": "cite licko",
+          "term": "licko table",
           "heading": false
         },
         {
@@ -1243,11 +1243,11 @@
           "heading": false
         },
         {
-          "term": "markov property",
+          "term": "ref proprelrecutracefn",
           "heading": false
         },
         {
-          "term": "ref proprelrecutracefn",
+          "term": "markov property",
           "heading": false
         }
       ],

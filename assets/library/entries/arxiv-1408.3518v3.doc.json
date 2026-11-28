@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "vex min",
+          "term": "leq vex",
           "heading": false
         },
         {
-          "term": "leq vex",
+          "term": "vex min",
           "heading": false
         },
         {
@@ -428,11 +428,11 @@
           "heading": false
         },
         {
-          "term": "following steepest-descent",
+          "term": "feasible solution",
           "heading": false
         },
         {
-          "term": "feasible solution",
+          "term": "following steepest-descent",
           "heading": false
         },
         {
@@ -627,11 +627,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "integer programming",
+          "term": "mathematical programming",
           "heading": false
         },
         {
-          "term": "mathematical programming",
+          "term": "integer programming",
           "heading": false
         },
         {
@@ -647,7 +647,7 @@
           "heading": false
         },
         {
-          "term": "network ﬂow",
+          "term": "combinatorial optimization",
           "heading": false
         },
         {
@@ -655,7 +655,7 @@
           "heading": false
         },
         {
-          "term": "combinatorial optimization",
+          "term": "primal algorithms",
           "heading": false
         }
       ],
@@ -673,11 +673,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "steepest-descent augmentation",
+      "term": "vecc vex",
       "heading": false
     },
     {
-      "term": "vecc vex",
+      "term": "steepest-descent augmentation",
       "heading": false
     },
     {
@@ -717,7 +717,7 @@
       "heading": false
     },
     {
-      "term": "circuit augmentations",
+      "term": "emph augmentation",
       "heading": false
     }
   ],

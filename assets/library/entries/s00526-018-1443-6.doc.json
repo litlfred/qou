@@ -317,11 +317,11 @@
           "heading": false
         },
         {
-          "term": "analytic nonlinear",
+          "term": "arc-length parametrized",
           "heading": false
         },
         {
-          "term": "arc-length parametrized",
+          "term": "analytic nonlinear",
           "heading": false
         },
         {
@@ -700,12 +700,12 @@
           "heading": false
         },
         {
-          "term": "majorants",
-          "heading": true
-        },
-        {
           "term": "h1-norm",
           "heading": false
+        },
+        {
+          "term": "majorants",
+          "heading": true
         }
       ],
       "extract": "In order to prove the main result, Theorem 1.2, we deduce a recursive estimate for ∥∂lγ ∥H1 by putting together the results of the previous sections. We then apply Cauchy’s method of majorants to the recursive formula to achieve the analyticity of γ . Let m := 1 > 1 2 and γ : R/Z →Rn, γ = (γ1, . . . , γn), be a simple, closed, and by arc-length parametrized curve with γ ∈C∞(R/Z, Rn) and γ a critical point of the",
@@ -764,15 +764,7 @@
           "heading": false
         },
         {
-          "term": "dérivées partielles",
-          "heading": false
-        },
-        {
           "term": "des solutions",
-          "heading": false
-        },
-        {
-          "term": "analytique des",
           "heading": false
         },
         {
@@ -780,7 +772,15 @@
           "heading": false
         },
         {
-          "term": "équations aux",
+          "term": "analytique des",
+          "heading": false
+        },
+        {
+          "term": "birkhäuser advanced",
+          "heading": false
+        },
+        {
+          "term": "dérivées partielles",
           "heading": false
         }
       ],
@@ -846,24 +846,24 @@
       "heading": false
     },
     {
-      "term": "sobolev norm",
-      "heading": false
-    },
-    {
       "term": "critical points",
       "heading": true
     },
     {
-      "term": "fractional sobolev",
-      "heading": true
+      "term": "sobolev norm",
+      "heading": false
     },
     {
       "term": "energy functionals",
       "heading": false
     },
     {
-      "term": "analytic functions",
+      "term": "fractional sobolev",
       "heading": true
+    },
+    {
+      "term": "arc-length parametrized",
+      "heading": false
     }
   ],
   "pageLabels": [

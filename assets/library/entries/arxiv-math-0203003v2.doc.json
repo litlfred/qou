@@ -154,11 +154,11 @@
           "heading": false
         },
         {
-          "term": "tava",
+          "term": "affine algebra",
           "heading": false
         },
         {
-          "term": "affine algebra",
+          "term": "tava",
           "heading": false
         },
         {
@@ -214,7 +214,7 @@
           "heading": false
         },
         {
-          "term": "dynamical r-matrix",
+          "term": "rep text",
           "heading": false
         }
       ],
@@ -310,7 +310,7 @@
           "heading": false
         },
         {
-          "term": "dynamical r-matrix",
+          "term": "step gamma",
           "heading": false
         }
       ],
@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "elliptic quantum",
+          "term": "rep text",
           "heading": false
         },
         {
-          "term": "rep text",
+          "term": "elliptic quantum",
           "heading": false
         },
         {
@@ -430,15 +430,11 @@
           "heading": true
         },
         {
-          "term": "elliptic quantum",
-          "heading": false
-        },
-        {
           "term": "quantum aﬃne",
           "heading": false
         },
         {
-          "term": "dynamical yang-baxter",
+          "term": "elliptic quantum",
           "heading": false
         },
         {
@@ -446,15 +442,19 @@
           "heading": false
         },
         {
+          "term": "dynamical yang-baxter",
+          "heading": false
+        },
+        {
           "term": "aﬃne lie",
           "heading": false
         },
         {
-          "term": "diﬀerence equations",
+          "term": "varchenko",
           "heading": false
         },
         {
-          "term": "varchenko",
+          "term": "yang-baxter equations",
           "heading": false
         }
       ],
@@ -480,11 +480,11 @@
       "heading": false
     },
     {
-      "term": "rep text",
+      "term": "functor text",
       "heading": false
     },
     {
-      "term": "functor text",
+      "term": "rep text",
       "heading": false
     },
     {
@@ -496,15 +496,11 @@
       "heading": false
     },
     {
-      "term": "felder elliptic",
-      "heading": false
-    },
-    {
       "term": "let mathfrak",
       "heading": false
     },
     {
-      "term": "dynamical r-matrix",
+      "term": "felder elliptic",
       "heading": false
     },
     {
@@ -512,12 +508,16 @@
       "heading": false
     },
     {
-      "term": "dynamical quantum",
-      "heading": true
-    },
-    {
       "term": "end mathfrak",
       "heading": false
+    },
+    {
+      "term": "dynamical r-matrix",
+      "heading": false
+    },
+    {
+      "term": "dynamical quantum",
+      "heading": true
     }
   ],
   "pageLabels": [

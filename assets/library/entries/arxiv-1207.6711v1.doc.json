@@ -654,7 +654,7 @@
           "heading": false
         },
         {
-          "term": "shortmainthm",
+          "term": "ref def",
           "heading": false
         }
       ],
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "captionsetup width",
+          "term": "emph ordered",
           "heading": false
         },
         {
-          "term": "emph ordered",
+          "term": "captionsetup width",
           "heading": false
         },
         {
@@ -1313,11 +1313,11 @@
           "heading": true
         },
         {
-          "term": "colon dot",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "colon dot",
           "heading": false
         },
         {
@@ -1649,7 +1649,7 @@
           "heading": false
         },
         {
-          "term": "loop invariants",
+          "term": "begin align",
           "heading": false
         }
       ],
@@ -2089,11 +2089,11 @@
           "heading": false
         },
         {
-          "term": "diamond coordinates",
+          "term": "natural cocycle",
           "heading": false
         },
         {
-          "term": "natural cocycle",
+          "term": "diamond coordinates",
           "heading": false
         }
       ],
@@ -2424,11 +2424,11 @@
       "heading": false
     },
     {
-      "term": "minipage definecolor",
+      "term": "end minipage",
       "heading": false
     },
     {
-      "term": "end minipage",
+      "term": "minipage definecolor",
       "heading": false
     },
     {
@@ -2460,11 +2460,11 @@
       "heading": true
     },
     {
-      "term": "emph ptolemy",
+      "term": "strut begin",
       "heading": false
     },
     {
-      "term": "strut begin",
+      "term": "emph ptolemy",
       "heading": false
     }
   ],

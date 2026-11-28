@@ -232,7 +232,7 @@
           "heading": false
         },
         {
-          "term": "observatory",
+          "term": "dex",
           "heading": false
         }
       ],
@@ -279,11 +279,11 @@
           "heading": false
         },
         {
-          "term": "abundance",
+          "term": "sneden",
           "heading": false
         },
         {
-          "term": "sneden",
+          "term": "abundance",
           "heading": false
         }
       ],
@@ -374,11 +374,11 @@
           "heading": false
         },
         {
-          "term": "effective temperature",
+          "term": "b-v",
           "heading": false
         },
         {
-          "term": "b-v",
+          "term": "effective temperature",
           "heading": false
         },
         {
@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "molecular species",
+          "term": "relative abundances",
           "heading": false
         },
         {
-          "term": "relative abundances",
+          "term": "molecular species",
           "heading": false
         },
         {
@@ -413,6 +413,10 @@
       "words": 1434,
       "summary": null,
       "keywords": [
+        {
+          "term": "abundances",
+          "heading": true
+        },
         {
           "term": "nitrogen abundance",
           "heading": false
@@ -439,10 +443,6 @@
         },
         {
           "term": "lithium",
-          "heading": false
-        },
-        {
-          "term": "line positions",
           "heading": false
         }
       ],
@@ -494,15 +494,15 @@
           "heading": false
         },
         {
-          "term": "oscillator strengths",
-          "heading": false
-        },
-        {
           "term": "f-u",
           "heading": false
         },
         {
           "term": "f-nb-ru-rh",
+          "heading": false
+        },
+        {
+          "term": "oscillator strengths",
           "heading": false
         },
         {
@@ -518,7 +518,7 @@
           "heading": false
         },
         {
-          "term": "equivalent widths",
+          "term": "t-heavy",
           "heading": false
         }
       ],
@@ -562,11 +562,11 @@
           "heading": false
         },
         {
-          "term": "oscillator strengths",
+          "term": "t-heavy",
           "heading": false
         },
         {
-          "term": "t-heavy",
+          "term": "oscillator strengths",
           "heading": false
         }
       ],
@@ -634,12 +634,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "second-peak",
-          "heading": true
-        },
-        {
           "term": "johnson bolte",
           "heading": false
+        },
+        {
+          "term": "second-peak",
+          "heading": true
         },
         {
           "term": "abundance determinations",
@@ -698,10 +698,6 @@
           "heading": false
         },
         {
-          "term": "oscillator strengths",
-          "heading": false
-        },
-        {
           "term": "log epsilon",
           "heading": false
         },
@@ -711,6 +707,10 @@
         },
         {
           "term": "r-process fraction",
+          "heading": false
+        },
+        {
+          "term": "oscillator strengths",
           "heading": false
         }
       ],
@@ -885,11 +885,11 @@
       "heading": true
     },
     {
-      "term": "abundance log",
+      "term": "solar r-process",
       "heading": true
     },
     {
-      "term": "solar r-process",
+      "term": "abundance log",
       "heading": true
     },
     {
@@ -917,16 +917,16 @@
       "heading": true
     },
     {
-      "term": "abundance determinations",
-      "heading": false
-    },
-    {
       "term": "r-process elements",
       "heading": false
     },
     {
       "term": "derived abundances",
       "heading": true
+    },
+    {
+      "term": "abundance determinations",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -269,7 +269,7 @@
           "heading": true
         },
         {
-          "term": "spanning vector",
+          "term": "satisfying leq",
           "heading": false
         }
       ],
@@ -357,15 +357,15 @@
           "heading": false
         },
         {
-          "term": "lrl",
-          "heading": false
-        },
-        {
           "term": "widetilde cdot",
           "heading": false
         },
         {
           "term": "chamber diagram",
+          "heading": false
+        },
+        {
+          "term": "lrl",
           "heading": false
         }
       ],
@@ -463,11 +463,11 @@
       "heading": false
     },
     {
-      "term": "subset mathbf",
+      "term": "phi mathbf",
       "heading": false
     },
     {
-      "term": "phi mathbf",
+      "term": "subset mathbf",
       "heading": false
     },
     {

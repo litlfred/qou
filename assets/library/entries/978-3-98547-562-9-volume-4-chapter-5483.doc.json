@@ -137,7 +137,7 @@
           "heading": false
         },
         {
-          "term": "mckay",
+          "term": "calabi",
           "heading": false
         }
       ],
@@ -180,11 +180,11 @@
           "heading": false
         },
         {
-          "term": "cell",
+          "term": "infinite-dimensional version",
           "heading": false
         },
         {
-          "term": "infinite-dimensional version",
+          "term": "cell",
           "heading": false
         },
         {
@@ -268,19 +268,19 @@
           "heading": false
         },
         {
-          "term": "hamiltonian floer",
-          "heading": false
-        },
-        {
           "term": "floer cohomology",
           "heading": false
         },
         {
-          "term": "floer trajectories",
+          "term": "hamiltonian floer",
           "heading": false
         },
         {
           "term": "divide jgj",
+          "heading": false
+        },
+        {
+          "term": "floer trajectories",
           "heading": false
         },
         {

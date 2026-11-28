@@ -169,10 +169,6 @@
           "heading": false
         },
         {
-          "term": "julie",
-          "heading": false
-        },
-        {
           "term": "discernible",
           "heading": false
         },
@@ -182,6 +178,10 @@
         },
         {
           "term": "hearing",
+          "heading": false
+        },
+        {
+          "term": "physicists",
           "heading": false
         }
       ],
@@ -212,11 +212,11 @@
           "heading": false
         },
         {
-          "term": "bounded domain",
+          "term": "then-dimensional volume",
           "heading": false
         },
         {
-          "term": "then-dimensional volume",
+          "term": "bounded domain",
           "heading": false
         },
         {
@@ -283,7 +283,7 @@
           "heading": false
         },
         {
-          "term": "theoreti",
+          "term": "supervision",
           "heading": false
         }
       ],
@@ -367,7 +367,7 @@
           "heading": false
         },
         {
-          "term": "isospectral",
+          "term": "full-rank lattice",
           "heading": false
         },
         {
@@ -375,7 +375,7 @@
           "heading": false
         },
         {
-          "term": "full-rank lattice",
+          "term": "isospectral",
           "heading": false
         },
         {
@@ -451,15 +451,15 @@
           "heading": false
         },
         {
-          "term": "sup inf",
-          "heading": false
-        },
-        {
           "term": "inω",
           "heading": false
         },
         {
           "term": "euler characteristic",
+          "heading": false
+        },
+        {
+          "term": "sup inf",
           "heading": false
         },
         {
@@ -507,12 +507,12 @@
           "heading": false
         },
         {
-          "term": "heat kernel",
-          "heading": false
-        },
-        {
           "term": "kac",
           "heading": true
+        },
+        {
+          "term": "heat kernel",
+          "heading": false
         },
         {
           "term": "heat trace",
@@ -765,19 +765,19 @@
       "heading": false
     },
     {
+      "term": "non-isometric flat",
+      "heading": false
+    },
+    {
       "term": "isospectral quantum",
       "heading": false
     },
     {
+      "term": "julie rowlett",
+      "heading": false
+    },
+    {
       "term": "isospectral deformations",
-      "heading": false
-    },
-    {
-      "term": "constructed isospectral",
-      "heading": false
-    },
-    {
-      "term": "constructing isospectral",
       "heading": false
     }
   ],

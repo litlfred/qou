@@ -172,10 +172,6 @@
           "heading": false
         },
         {
-          "term": "resonance fields",
-          "heading": false
-        },
-        {
           "term": "cite peris",
           "heading": false
         },
@@ -185,6 +181,10 @@
         },
         {
           "term": "chiral symmetry",
+          "heading": false
+        },
+        {
+          "term": "resonance fields",
           "heading": false
         },
         {
@@ -271,11 +271,11 @@
           "heading": false
         },
         {
-          "term": "resonance contributions",
+          "term": "chiral lecs",
           "heading": false
         },
         {
-          "term": "chiral lecs",
+          "term": "nucl",
           "heading": false
         },
         {
@@ -313,10 +313,6 @@
       "heading": false
     },
     {
-      "term": "resonance contributions",
-      "heading": false
-    },
-    {
       "term": "chiral low-energy",
       "heading": false
     },
@@ -325,11 +321,15 @@
       "heading": false
     },
     {
-      "term": "resonance fields",
+      "term": "partonic qcd",
       "heading": false
     },
     {
-      "term": "partonic qcd",
+      "term": "resonance contributions",
+      "heading": false
+    },
+    {
+      "term": "resonance fields",
       "heading": false
     },
     {

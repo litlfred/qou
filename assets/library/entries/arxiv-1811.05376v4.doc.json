@@ -191,11 +191,11 @@
           "heading": false
         },
         {
-          "term": "borel transform",
+          "term": "seifert ﬁbered",
           "heading": false
         },
         {
-          "term": "seifert ﬁbered",
+          "term": "borel transform",
           "heading": false
         },
         {
@@ -271,7 +271,7 @@
           "heading": false
         },
         {
-          "term": "odd",
+          "term": "loss",
           "heading": false
         }
       ],
@@ -415,8 +415,8 @@
           "heading": false
         },
         {
-          "term": "resummation",
-          "heading": true
+          "term": "mathrm mod",
+          "heading": false
         }
       ],
       "extract": "We now turn to the resummation of the normalized WRT invariant $\\tilde{\\mathop{\\mathrm{Z}}}_k(X)$. Recall that for $\\mu \\in \\mathbb{Q}/ \\mathbb{Z}$ we introduced the set $$\\begin{aligned} \\label{R} \\mathcal{T}(\\mu) = & \\{m=1,...,2P -1 :-m^2/4P=\\mu \\ \\mathop{\\mathrm{mod}}\\ \\mathbb{Z} \\}. \\end{aligned}$$ We also introdude the residue operator $\\mathcal{I}_\\mu$ which for a meromorphic function $\\hat{\\varphi}$ is given",
@@ -439,16 +439,12 @@
           "heading": true
         },
         {
-          "term": "resurgence",
-          "heading": true
-        },
-        {
           "term": "e4πiθ",
           "heading": false
         },
         {
-          "term": "analytic continuation",
-          "heading": false
+          "term": "resurgence",
+          "heading": true
         },
         {
           "term": "polylogarithm",
@@ -463,7 +459,11 @@
           "heading": false
         },
         {
-          "term": "germ",
+          "term": "analytic continuation",
+          "heading": false
+        },
+        {
+          "term": "csc",
           "heading": false
         }
       ],
@@ -559,7 +559,7 @@
           "heading": false
         },
         {
-          "term": "linear combination",
+          "term": "hikami",
           "heading": false
         }
       ],
@@ -703,11 +703,11 @@
           "heading": true
         },
         {
-          "term": "πim",
+          "term": "ekg",
           "heading": false
         },
         {
-          "term": "ekg",
+          "term": "πim",
           "heading": false
         },
         {
@@ -862,16 +862,16 @@
           "heading": false
         },
         {
-          "term": "borel-laplace resummation",
-          "heading": true
-        },
-        {
           "term": "elbæk mistegård",
           "heading": false
         },
         {
           "term": "kazuhiro hikami",
           "heading": false
+        },
+        {
+          "term": "borel-laplace resummation",
+          "heading": true
         },
         {
           "term": "antun milas",
@@ -886,7 +886,7 @@
           "heading": false
         },
         {
-          "term": "mathématiques orsay",
+          "term": "william elbæk",
           "heading": false
         }
       ],
@@ -928,11 +928,11 @@
       "heading": false
     },
     {
-      "term": "mathrm res",
+      "term": "infty mathop",
       "heading": false
     },
     {
-      "term": "infty mathop",
+      "term": "mathrm res",
       "heading": false
     },
     {

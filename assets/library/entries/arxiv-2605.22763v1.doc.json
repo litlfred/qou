@@ -240,11 +240,11 @@
           "heading": false
         },
         {
-          "term": "mathematics research",
+          "term": "lean",
           "heading": false
         },
         {
-          "term": "lean",
+          "term": "mathematics research",
           "heading": false
         },
         {
@@ -388,11 +388,11 @@
           "heading": false
         },
         {
-          "term": "open problems",
+          "term": "reconstruction conjecture",
           "heading": false
         },
         {
-          "term": "reconstruction conjecture",
+          "term": "open problems",
           "heading": false
         },
         {
@@ -638,11 +638,11 @@
           "heading": false
         },
         {
-          "term": "execution feedback",
+          "term": "lean proof",
           "heading": false
         },
         {
-          "term": "lean proof",
+          "term": "execution feedback",
           "heading": false
         },
         {
@@ -778,7 +778,7 @@
           "heading": false
         },
         {
-          "term": "thoughts",
+          "term": "aps",
           "heading": false
         }
       ],
@@ -1014,11 +1014,11 @@
           "heading": false
         },
         {
-          "term": "half",
+          "term": "partition",
           "heading": false
         },
         {
-          "term": "partition",
+          "term": "half",
           "heading": false
         }
       ],
@@ -1373,11 +1373,11 @@
           "heading": false
         },
         {
-          "term": "heavy vertex",
+          "term": "light vertices",
           "heading": false
         },
         {
-          "term": "light vertices",
+          "term": "heavy vertex",
           "heading": false
         },
         {
@@ -1447,11 +1447,11 @@
       "heading": false
     },
     {
-      "term": "ai-driven formal",
+      "term": "lean file",
       "heading": false
     },
     {
-      "term": "lean file",
+      "term": "ai-driven formal",
       "heading": false
     },
     {

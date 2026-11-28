@@ -89,11 +89,11 @@
           "heading": false
         },
         {
-          "term": "energy threshold",
+          "term": "newtonian potential",
           "heading": false
         },
         {
-          "term": "newtonian potential",
+          "term": "energy threshold",
           "heading": false
         },
         {
@@ -101,7 +101,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite energy",
+          "term": "essential knot",
           "heading": false
         }
       ],
@@ -256,11 +256,11 @@
       "heading": false
     },
     {
-      "term": "knot energy",
+      "term": "obius transformation",
       "heading": false
     },
     {
-      "term": "obius transformation",
+      "term": "knot energy",
       "heading": false
     },
     {

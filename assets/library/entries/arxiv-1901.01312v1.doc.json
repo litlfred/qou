@@ -333,11 +333,11 @@
           "heading": false
         },
         {
-          "term": "conﬁnement",
+          "term": "gauge group",
           "heading": false
         },
         {
-          "term": "gauge group",
+          "term": "conﬁnement",
           "heading": false
         },
         {
@@ -663,12 +663,12 @@
           "heading": false
         },
         {
-          "term": "division algebras",
-          "heading": false
-        },
-        {
           "term": "braid",
           "heading": true
+        },
+        {
+          "term": "division algebras",
+          "heading": false
         },
         {
           "term": "seven distinct",
@@ -743,12 +743,12 @@
           "heading": false
         },
         {
-          "term": "helon",
-          "heading": true
-        },
-        {
           "term": "qquad sigma",
           "heading": false
+        },
+        {
+          "term": "helon",
+          "heading": true
         },
         {
           "term": "braid generators",
@@ -827,11 +827,11 @@
           "heading": false
         },
         {
-          "term": "helon model",
+          "term": "braid generators",
           "heading": false
         },
         {
-          "term": "braid generators",
+          "term": "helon model",
           "heading": false
         }
       ],
@@ -943,11 +943,11 @@
           "heading": false
         },
         {
-          "term": "unifying",
+          "term": "fermions",
           "heading": false
         },
         {
-          "term": "fermions",
+          "term": "unifying",
           "heading": false
         },
         {
@@ -999,15 +999,15 @@
           "heading": false
         },
         {
-          "term": "ovidiu cristinel",
-          "heading": false
-        },
-        {
           "term": "preprint arxiv",
           "heading": false
         },
         {
           "term": "cristinel stoica",
+          "heading": false
+        },
+        {
+          "term": "ovidiu cristinel",
           "heading": false
         },
         {
@@ -1053,12 +1053,12 @@
       "heading": false
     },
     {
-      "term": "clifford algebras",
-      "heading": true
-    },
-    {
       "term": "inverse braid",
       "heading": false
+    },
+    {
+      "term": "clifford algebras",
+      "heading": true
     },
     {
       "term": "division algebras",
@@ -1069,12 +1069,12 @@
       "heading": false
     },
     {
-      "term": "generation model",
-      "heading": true
-    },
-    {
       "term": "recent braid",
       "heading": false
+    },
+    {
+      "term": "generation model",
+      "heading": true
     }
   ],
   "pageLabels": [

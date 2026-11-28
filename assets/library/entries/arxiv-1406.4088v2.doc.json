@@ -332,7 +332,7 @@
           "heading": false
         },
         {
-          "term": "universit",
+          "term": "germany",
           "heading": false
         }
       ],
@@ -358,11 +358,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "qcd qed",
+          "term": "mass splittings",
           "heading": false
         },
         {
-          "term": "mass splittings",
+          "term": "qcd qed",
           "heading": false
         },
         {
@@ -374,11 +374,11 @@
           "heading": false
         },
         {
-          "term": "qed simulations",
+          "term": "neutron-proton mass",
           "heading": false
         },
         {
-          "term": "neutron-proton mass",
+          "term": "qed simulations",
           "heading": false
         },
         {
@@ -434,8 +434,8 @@
           "heading": false
         },
         {
-          "term": "outline",
-          "heading": true
+          "term": "sec",
+          "heading": false
         }
       ],
       "extract": "Outline In the following sections we provide details of the work presented in the main paper. In Sec. 2 we deﬁne the theory that we use, namely QCD and QED with four quark ﬂavors on a four dimensional lattice. After ﬁxing our notations we discuss the action for the photon ﬁeld in Sec. 2.1. There are many subtleties here, such as gauge ﬁxing and zero-mode subtraction. In Sec. 2.2 we deﬁne our Dirac operator, which",
@@ -506,15 +506,15 @@
           "heading": false
         },
         {
+          "term": "zero mode",
+          "heading": false
+        },
+        {
           "term": "particle propagators",
           "heading": false
         },
         {
           "term": "spatial directions",
-          "heading": false
-        },
-        {
-          "term": "zero mode",
           "heading": false
         }
       ],
@@ -562,7 +562,7 @@
           "heading": false
         },
         {
-          "term": "strength tensor",
+          "term": "clover",
           "heading": false
         }
       ],
@@ -650,7 +650,7 @@
           "heading": false
         },
         {
-          "term": "self energies",
+          "term": "charged particle",
           "heading": false
         }
       ],
@@ -774,12 +774,12 @@
           "heading": false
         },
         {
-          "term": "qed",
-          "heading": true
-        },
-        {
           "term": "fermion mass",
           "heading": false
+        },
+        {
+          "term": "qed",
+          "heading": true
         },
         {
           "term": "wilson mass",
@@ -826,11 +826,11 @@
           "heading": false
         },
         {
-          "term": "massless photon",
+          "term": "fall off",
           "heading": false
         },
         {
-          "term": "fall off",
+          "term": "massless photon",
           "heading": false
         },
         {
@@ -890,8 +890,8 @@
           "heading": false
         },
         {
-          "term": "qed",
-          "heading": true
+          "term": "splittings",
+          "heading": false
         }
       ],
       "extract": "Comparison to numerical QCD+QED results Here we compare the ﬁnite-volume behavior of hadron masses to the analytical ﬁndings of the previous sub- sections. Let us begin with the kaon mass, whose volume dependence is shown in Fig. 1 of the main text. Panel A shows the neutral kaon mass as a function of the box size. For the plot we used four ensembles which differ only in box size, all other lattice parameters being",
@@ -962,11 +962,11 @@
           "heading": false
         },
         {
-          "term": "affected ensemble",
+          "term": "hmc",
           "heading": false
         },
         {
-          "term": "hmc",
+          "term": "affected ensemble",
           "heading": false
         }
       ],
@@ -1006,12 +1006,12 @@
           "heading": false
         },
         {
-          "term": "autocorrelation",
-          "heading": false
-        },
-        {
           "term": "updating",
           "heading": true
+        },
+        {
+          "term": "autocorrelation",
+          "heading": false
         },
         {
           "term": "plaquette",
@@ -1130,11 +1130,11 @@
           "heading": false
         },
         {
-          "term": "photon ﬁelds",
+          "term": "tree-level value",
           "heading": false
         },
         {
-          "term": "tree-level value",
+          "term": "photon ﬁelds",
           "heading": false
         },
         {
@@ -1310,19 +1310,19 @@
           "heading": false
         },
         {
-          "term": "g2a",
-          "heading": false
-        },
-        {
           "term": "lattice spacing",
           "heading": false
         },
         {
-          "term": "ﬁnite-size",
+          "term": "g2a",
           "heading": false
         },
         {
           "term": "charged particle",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite-size",
           "heading": false
         },
         {
@@ -1370,12 +1370,12 @@
           "heading": false
         },
         {
-          "term": "effects",
-          "heading": true
-        },
-        {
           "term": "isospin",
           "heading": false
+        },
+        {
+          "term": "effects",
+          "heading": true
         }
       ],
       "extract": "Separating QED and QCD effects Here we show how to separate the electromagnetic and strong contributions in an isospin splitting, i.e. ∆MX = ∆QEDMX + ∆QCDMX, where the ﬁrst and second terms are proportional to α and δm, respectively. It is clear, that it is sufﬁcient to decompose the kaon mass squared difference, ∆M 2 K = ∆QEDM 2 K + ∆QCDM 2 K, since the separation for the other splittings can be obtained from this",
@@ -1450,11 +1450,11 @@
           "heading": false
         },
         {
-          "term": "independent measurements",
+          "term": "euclidean propagator",
           "heading": false
         },
         {
-          "term": "euclidean propagator",
+          "term": "independent measurements",
           "heading": false
         }
       ],
@@ -1494,11 +1494,11 @@
           "heading": false
         },
         {
-          "term": "mπl trajectories",
+          "term": "qedtl",
           "heading": false
         },
         {
-          "term": "qedtl",
+          "term": "mπl trajectories",
           "heading": false
         },
         {
@@ -1560,12 +1560,12 @@
       "heading": false
     },
     {
-      "term": "photon ﬁelds",
+      "term": "wilson mass",
       "heading": false
     },
     {
-      "term": "qed simulations",
-      "heading": false
+      "term": "fermion mass",
+      "heading": true
     }
   ],
   "pageLabels": [

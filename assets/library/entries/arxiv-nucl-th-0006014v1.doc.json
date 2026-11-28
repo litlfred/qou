@@ -312,11 +312,11 @@
           "heading": false
         },
         {
-          "term": "potential",
+          "term": "wave decomposition",
           "heading": false
         },
         {
-          "term": "wave decomposition",
+          "term": "potential",
           "heading": false
         }
       ],
@@ -355,11 +355,11 @@
           "heading": false
         },
         {
-          "term": "bonn full",
+          "term": "medium effects",
           "heading": false
         },
         {
-          "term": "medium effects",
+          "term": "bonn full",
           "heading": false
         },
         {
@@ -487,7 +487,7 @@
           "heading": false
         },
         {
-          "term": "csb effects",
+          "term": "csb effect",
           "heading": false
         },
         {
@@ -555,11 +555,11 @@
           "heading": false
         },
         {
-          "term": "phase shifts",
+          "term": "mass splitting",
           "heading": false
         },
         {
-          "term": "mass splitting",
+          "term": "empirical delta",
           "heading": false
         }
       ],
@@ -790,19 +790,19 @@
           "heading": false
         },
         {
-          "term": "coupled triplet",
-          "heading": false
-        },
-        {
           "term": "spin triplet",
           "heading": false
         },
         {
-          "term": "uncoupled spin",
+          "term": "coupled triplet",
           "heading": false
         },
         {
           "term": "helicity state",
+          "heading": false
+        },
+        {
+          "term": "uncoupled spin",
           "heading": false
         },
         {
@@ -862,7 +862,7 @@
           "heading": false
         },
         {
-          "term": "tan",
+          "term": "riccati-bessel functions",
           "heading": false
         }
       ],
@@ -1073,11 +1073,11 @@
           "heading": true
         },
         {
-          "term": "partial waves",
+          "term": "table xvi",
           "heading": false
         },
         {
-          "term": "table xvi",
+          "term": "partial waves",
           "heading": false
         },
         {
@@ -1089,11 +1089,11 @@
           "heading": false
         },
         {
-          "term": "coupling constants",
+          "term": "diﬀerences listed",
           "heading": false
         },
         {
-          "term": "diﬀerences listed",
+          "term": "coupling constants",
           "heading": false
         }
       ],
@@ -1305,11 +1305,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective ranges",
+          "term": "swart",
           "heading": false
         },
         {
-          "term": "swart",
+          "term": "eﬀective ranges",
           "heading": false
         },
         {
@@ -1321,7 +1321,7 @@
           "heading": false
         },
         {
-          "term": "both eﬀects",
+          "term": "klarsfeld",
           "heading": false
         },
         {
@@ -1329,7 +1329,7 @@
           "heading": false
         },
         {
-          "term": "klarsfeld",
+          "term": "pearce",
           "heading": false
         }
       ],
@@ -1405,11 +1405,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "machleidt",
           "heading": false
         },
         {
-          "term": "machleidt",
+          "term": "rev",
           "heading": false
         },
         {
@@ -1556,11 +1556,11 @@
           "heading": false
         },
         {
-          "term": "eﬀects caused",
+          "term": "column total",
           "heading": false
         },
         {
-          "term": "column total",
+          "term": "eﬀects caused",
           "heading": false
         },
         {
@@ -1767,11 +1767,11 @@
           "heading": true
         },
         {
-          "term": "asymptotic state",
+          "term": "d-state",
           "heading": false
         },
         {
-          "term": "d-state",
+          "term": "asymptotic state",
           "heading": false
         }
       ],
@@ -2266,11 +2266,11 @@
       "heading": false
     },
     {
-      "term": "fig obe",
+      "term": "empirical csb",
       "heading": false
     },
     {
-      "term": "empirical csb",
+      "term": "fig obe",
       "heading": false
     }
   ],

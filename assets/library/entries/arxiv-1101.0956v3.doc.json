@@ -211,11 +211,11 @@
           "heading": false
         },
         {
-          "term": "idn",
+          "term": "exterior diﬀerential",
           "heading": false
         },
         {
-          "term": "exterior diﬀerential",
+          "term": "idn",
           "heading": false
         }
       ],
@@ -401,7 +401,7 @@
           "heading": false
         },
         {
-          "term": "cartan type",
+          "term": "diﬀerential geometry",
           "heading": false
         }
       ],
@@ -573,12 +573,12 @@
           "heading": false
         },
         {
-          "term": "differential exterior",
-          "heading": true
-        },
-        {
           "term": "array underset",
           "heading": false
+        },
+        {
+          "term": "differential exterior",
+          "heading": true
         },
         {
           "term": "overset underset",
@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "prime wedge",
+          "term": "theta wedge",
           "heading": false
         },
         {
-          "term": "theta wedge",
+          "term": "prime wedge",
           "heading": false
         }
       ],
@@ -677,11 +677,11 @@
           "heading": false
         },
         {
-          "term": "curvature",
+          "term": "torsion",
           "heading": true
         },
         {
-          "term": "torsion",
+          "term": "curvature",
           "heading": true
         },
         {

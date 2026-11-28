@@ -255,11 +255,11 @@
           "heading": false
         },
         {
-          "term": "obius energy",
+          "term": "bi-lipschitz embedding",
           "heading": false
         },
         {
-          "term": "bi-lipschitz embedding",
+          "term": "obius energy",
           "heading": false
         },
         {
@@ -383,12 +383,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "helix",
-          "heading": true
-        },
-        {
           "term": "textbf gamma",
           "heading": false
+        },
+        {
+          "term": "helix",
+          "heading": true
         },
         {
           "term": "omega frac",
@@ -407,11 +407,11 @@
           "heading": false
         },
         {
-          "term": "omega right",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "omega right",
           "heading": false
         }
       ],
@@ -435,11 +435,11 @@
           "heading": false
         },
         {
-          "term": "dms",
+          "term": "titled",
           "heading": false
         },
         {
-          "term": "titled",
+          "term": "dms",
           "heading": false
         }
       ],
@@ -507,6 +507,10 @@
           "heading": false
         },
         {
+          "term": "film",
+          "heading": false
+        },
+        {
           "term": "email address",
           "heading": false
         },
@@ -516,10 +520,6 @@
         },
         {
           "term": "rutgers",
-          "heading": false
-        },
-        {
-          "term": "luca",
           "heading": false
         }
       ],

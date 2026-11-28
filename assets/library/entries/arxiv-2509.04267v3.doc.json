@@ -251,11 +251,11 @@
           "heading": false
         },
         {
-          "term": "maxima minima",
+          "term": "cocycle knot",
           "heading": false
         },
         {
-          "term": "cocycle knot",
+          "term": "maxima minima",
           "heading": false
         },
         {
@@ -354,11 +354,11 @@
           "heading": false
         },
         {
-          "term": "braid form",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "braid form",
           "heading": false
         }
       ],
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "partial differentials",
+          "term": "mathbb otimes",
           "heading": false
         },
         {
-          "term": "mathbb otimes",
+          "term": "partial differentials",
           "heading": false
         },
         {
@@ -570,7 +570,7 @@
           "heading": false
         },
         {
-          "term": "inf partial",
+          "term": "aligned mathop",
           "heading": false
         }
       ],
@@ -625,11 +625,11 @@
           "heading": false
         },
         {
-          "term": "inf partial",
+          "term": "tau hbar",
           "heading": false
         },
         {
-          "term": "tau hbar",
+          "term": "inf partial",
           "heading": false
         },
         {

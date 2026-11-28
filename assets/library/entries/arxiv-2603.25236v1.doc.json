@@ -64,7 +64,7 @@
           "heading": false
         },
         {
-          "term": "asymptotic replacement",
+          "term": "lattice yang-mills",
           "heading": false
         }
       ],
@@ -146,11 +146,11 @@
       "heading": true
     },
     {
-      "term": "asymptotic replacement",
+      "term": "lattice yang-mills",
       "heading": false
     },
     {
-      "term": "lattice yang-mills",
+      "term": "asymptotic replacement",
       "heading": false
     },
     {
@@ -158,12 +158,12 @@
       "heading": false
     },
     {
-      "term": "coupled together",
-      "heading": true
-    },
-    {
       "term": "tlas",
       "heading": false
+    },
+    {
+      "term": "coupled together",
+      "heading": true
     }
   ],
   "pageLabels": [

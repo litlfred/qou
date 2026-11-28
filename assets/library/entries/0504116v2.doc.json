@@ -279,11 +279,11 @@
           "heading": false
         },
         {
-          "term": "non-empty geodesic",
+          "term": "ﬁnite-volume hyperbolic",
           "heading": false
         },
         {
-          "term": "ﬁnite-volume hyperbolic",
+          "term": "non-empty geodesic",
           "heading": false
         },
         {
@@ -295,15 +295,15 @@
           "heading": false
         },
         {
-          "term": "truncated tetrahedra",
-          "heading": false
-        },
-        {
           "term": "consistency equations",
           "heading": false
         },
         {
-          "term": "dehn ﬁlling",
+          "term": "truncated tetrahedra",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic manifold",
           "heading": false
         }
       ],
@@ -418,11 +418,11 @@
           "heading": false
         },
         {
-          "term": "subdivided",
+          "term": "canonical decomposition",
           "heading": false
         },
         {
-          "term": "canonical decomposition",
+          "term": "frigerio",
           "heading": false
         }
       ],
@@ -494,12 +494,12 @@
           "heading": false
         },
         {
-          "term": "sufﬁcient",
-          "heading": false
-        },
-        {
           "term": "geometric",
           "heading": true
+        },
+        {
+          "term": "sufﬁcient",
+          "heading": false
         },
         {
           "term": "hyperbolic structure",
@@ -986,11 +986,11 @@
           "heading": false
         },
         {
-          "term": "limn",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "limn",
           "heading": false
         }
       ],
@@ -1058,12 +1058,12 @@
           "heading": true
         },
         {
-          "term": "compact lateral",
-          "heading": false
-        },
-        {
           "term": "deformations",
           "heading": true
+        },
+        {
+          "term": "compact lateral",
+          "heading": false
         },
         {
           "term": "lateral hexagon",
@@ -1205,11 +1205,11 @@
           "heading": false
         },
         {
-          "term": "geodesic boundary",
+          "term": "hyperbolic three-manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic three-manifolds",
+          "term": "geodesic boundary",
           "heading": false
         },
         {
@@ -1271,11 +1271,11 @@
       "heading": false
     },
     {
-      "term": "geometric realization",
+      "term": "algebraic geometric",
       "heading": false
     },
     {
-      "term": "algebraic geometric",
+      "term": "geometric realization",
       "heading": false
     }
   ],

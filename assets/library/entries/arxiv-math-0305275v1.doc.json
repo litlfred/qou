@@ -342,11 +342,11 @@
           "heading": false
         },
         {
-          "term": "oplus ensuremath",
+          "term": "ensuremath mathbb",
           "heading": false
         },
         {
-          "term": "ensuremath mathbb",
+          "term": "oplus ensuremath",
           "heading": false
         },
         {
@@ -402,11 +402,11 @@
           "heading": false
         },
         {
-          "term": "cal ensuremath",
+          "term": "nnp label",
           "heading": false
         },
         {
-          "term": "nnp label",
+          "term": "cal ensuremath",
           "heading": false
         }
       ],
@@ -442,7 +442,7 @@
           "heading": false
         },
         {
-          "term": "hyperbolic manifold",
+          "term": "gamma cong",
           "heading": false
         },
         {
@@ -450,7 +450,7 @@
           "heading": false
         },
         {
-          "term": "gamma cong",
+          "term": "hyperbolic manifold",
           "heading": false
         },
         {
@@ -488,11 +488,11 @@
       "heading": false
     },
     {
-      "term": "map ensuremath",
+      "term": "ensuremath widehat",
       "heading": false
     },
     {
-      "term": "ensuremath widehat",
+      "term": "map ensuremath",
       "heading": false
     },
     {

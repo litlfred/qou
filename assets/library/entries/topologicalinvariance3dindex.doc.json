@@ -385,11 +385,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "coe cients",
+          "term": "tetrahedron index",
           "heading": false
         },
         {
-          "term": "tetrahedron index",
+          "term": "coe cients",
           "heading": false
         },
         {
@@ -575,7 +575,7 @@
           "heading": false
         },
         {
-          "term": "itot",
+          "term": "ideal tetrahedra",
           "heading": false
         }
       ],
@@ -770,12 +770,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rays",
-          "heading": false
-        },
-        {
           "term": "tetrahedron",
           "heading": true
+        },
+        {
+          "term": "rays",
+          "heading": false
         },
         {
           "term": "polynomiality",
@@ -830,11 +830,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "anticlockwise around",
+          "term": "oriented multi-curve",
           "heading": false
         },
         {
-          "term": "oriented multi-curve",
+          "term": "anticlockwise around",
           "heading": false
         },
         {
@@ -846,11 +846,11 @@
           "heading": false
         },
         {
-          "term": "turning number",
+          "term": "signed number",
           "heading": false
         },
         {
-          "term": "signed number",
+          "term": "turning number",
           "heading": false
         },
         {
@@ -994,11 +994,11 @@
           "heading": false
         },
         {
-          "term": "r2n",
+          "term": "ned",
           "heading": false
         },
         {
-          "term": "ned",
+          "term": "r2n",
           "heading": false
         }
       ],
@@ -1344,12 +1344,12 @@
           "heading": false
         },
         {
-          "term": "cient ideal",
-          "heading": false
-        },
-        {
           "term": "q-series",
           "heading": true
+        },
+        {
+          "term": "cient ideal",
+          "heading": false
         },
         {
           "term": "cusped hyperbolic",
@@ -1360,11 +1360,11 @@
           "heading": false
         },
         {
-          "term": "iterated summation",
+          "term": "coloured jones",
           "heading": false
         },
         {
-          "term": "coloured jones",
+          "term": "iterated summation",
           "heading": false
         }
       ],
@@ -1644,15 +1644,15 @@
           "heading": false
         },
         {
-          "term": "henry segerman",
-          "heading": false
-        },
-        {
           "term": "equatorial vertices",
           "heading": false
         },
         {
-          "term": "normal arcs",
+          "term": "efficient triangulations",
+          "heading": false
+        },
+        {
+          "term": "henry segerman",
           "heading": false
         }
       ],
@@ -1688,11 +1688,11 @@
           "heading": false
         },
         {
-          "term": "standard spines",
+          "term": "tudor dimofte",
           "heading": false
         },
         {
-          "term": "tudor dimofte",
+          "term": "standard spines",
           "heading": false
         },
         {

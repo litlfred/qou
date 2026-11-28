@@ -354,11 +354,11 @@
           "heading": false
         },
         {
-          "term": "dijkgraaf-witten invariant",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "constructing tqfts",
+          "term": "dijkgraaf-witten invariant",
           "heading": false
         }
       ],
@@ -662,11 +662,11 @@
           "heading": true
         },
         {
-          "term": "pictorial",
+          "term": "j-symbol",
           "heading": false
         },
         {
-          "term": "j-symbol",
+          "term": "pictorial",
           "heading": false
         },
         {
@@ -869,12 +869,12 @@
           "heading": false
         },
         {
-          "term": "ordering",
-          "heading": true
-        },
-        {
           "term": "sub simplex",
           "heading": false
+        },
+        {
+          "term": "ordering",
+          "heading": true
         },
         {
           "term": "invariance",
@@ -1069,15 +1069,15 @@
           "heading": false
         },
         {
-          "term": "quantum invariants",
-          "heading": false
-        },
-        {
           "term": "spherical categories",
           "heading": false
         },
         {
           "term": "mathematical society",
+          "heading": false
+        },
+        {
+          "term": "quantum invariants",
           "heading": false
         }
       ],

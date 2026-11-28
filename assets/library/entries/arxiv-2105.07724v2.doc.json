@@ -205,11 +205,11 @@
           "heading": false
         },
         {
-          "term": "pℓ-adic expansions",
+          "term": "leading digit",
           "heading": false
         },
         {
-          "term": "leading digit",
+          "term": "pℓ-adic expansions",
           "heading": false
         },
         {
@@ -357,11 +357,11 @@
           "heading": false
         },
         {
-          "term": "pℓ-adic expansions",
+          "term": "relevant pℓ-adic",
           "heading": false
         },
         {
-          "term": "relevant pℓ-adic",
+          "term": "pℓ-adic expansions",
           "heading": false
         },
         {
@@ -489,11 +489,11 @@
           "heading": false
         },
         {
-          "term": "valenced temperley",
+          "term": "tilting modules",
           "heading": false
         },
         {
-          "term": "tilting modules",
+          "term": "valenced temperley",
           "heading": false
         },
         {
@@ -571,7 +571,7 @@
       "heading": false
     },
     {
-      "term": "mixed characteristic",
+      "term": "projectors agree",
       "heading": false
     }
   ],

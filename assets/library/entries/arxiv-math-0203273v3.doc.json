@@ -1612,11 +1612,11 @@
           "heading": false
         },
         {
-          "term": "appendice",
+          "term": "structures mono",
           "heading": false
         },
         {
-          "term": "structures mono",
+          "term": "appendice",
           "heading": false
         },
         {
@@ -1655,19 +1655,11 @@
           "heading": false
         },
         {
-          "term": "est monoı",
-          "heading": false
-        },
-        {
           "term": "monoı dale",
           "heading": false
         },
         {
-          "term": "catégorie linéaire",
-          "heading": false
-        },
-        {
-          "term": "d'une catégorie",
+          "term": "est monoı",
           "heading": false
         },
         {
@@ -1675,11 +1667,19 @@
           "heading": false
         },
         {
+          "term": "les catégories",
+          "heading": false
+        },
+        {
           "term": "une catégorie",
           "heading": false
         },
         {
-          "term": "les catégories",
+          "term": "d'une catégorie",
+          "heading": false
+        },
+        {
+          "term": "catégorie linéaire",
           "heading": false
         }
       ],
@@ -1699,23 +1699,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "foncteur est",
-          "heading": false
-        },
-        {
-          "term": "que est",
-          "heading": false
-        },
-        {
           "term": "hbox mathcal",
           "heading": false
         },
         {
-          "term": "est une",
-          "heading": false
-        },
-        {
-          "term": "idéaux gauche",
+          "term": "foncteur est",
           "heading": false
         },
         {
@@ -1723,11 +1711,23 @@
           "heading": false
         },
         {
-          "term": "pour tout",
+          "term": "idéaux gauche",
           "heading": false
         },
         {
-          "term": "les idéaux",
+          "term": "que est",
+          "heading": false
+        },
+        {
+          "term": "hbox mod",
+          "heading": false
+        },
+        {
+          "term": "varinjlim mathcal",
+          "heading": false
+        },
+        {
+          "term": "catégorie mathcal",
           "heading": false
         }
       ],
@@ -1747,19 +1747,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "est strictement",
-          "heading": false
-        },
-        {
           "term": "operatorname rad",
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "est strictement",
           "heading": false
         },
         {
-          "term": "est plein",
+          "term": "mathcal est",
           "heading": false
         },
         {
@@ -1771,11 +1767,15 @@
           "heading": false
         },
         {
-          "term": "mathcal est",
+          "term": "est semi-simple",
           "heading": false
         },
         {
-          "term": "est semi-simple",
+          "term": "catégorie strictement",
+          "heading": false
+        },
+        {
+          "term": "est une",
           "heading": false
         }
       ],
@@ -1799,6 +1799,10 @@
           "heading": true
         },
         {
+          "term": "bullet vee",
+          "heading": false
+        },
+        {
           "term": "bullet est",
           "heading": false
         },
@@ -1807,15 +1811,7 @@
           "heading": true
         },
         {
-          "term": "bullet vee",
-          "heading": false
-        },
-        {
-          "term": "que est",
-          "heading": false
-        },
-        {
-          "term": "est une",
+          "term": "foncteur bullet",
           "heading": false
         },
         {
@@ -1824,6 +1820,10 @@
         },
         {
           "term": "idéal monoı",
+          "heading": false
+        },
+        {
+          "term": "bullet iota",
           "heading": false
         }
       ],
@@ -1847,23 +1847,19 @@
           "heading": false
         },
         {
-          "term": "bullet est",
-          "heading": false
-        },
-        {
-          "term": "que est",
-          "heading": false
-        },
-        {
           "term": "monoı dal",
           "heading": false
         },
         {
-          "term": "idéal monoı",
+          "term": "bullet est",
           "heading": false
         },
         {
           "term": "monoı dale",
+          "heading": false
+        },
+        {
+          "term": "idéal monoı",
           "heading": false
         },
         {
@@ -1872,6 +1868,10 @@
         },
         {
           "term": "dal symétrique",
+          "heading": false
+        },
+        {
+          "term": "bullet vee",
           "heading": false
         }
       ],
@@ -1899,14 +1899,6 @@
           "heading": false
         },
         {
-          "term": "dimension finie",
-          "heading": false
-        },
-        {
-          "term": "est une",
-          "heading": false
-        },
-        {
           "term": "kim operatorname",
           "heading": false
         },
@@ -1915,11 +1907,19 @@
           "heading": false
         },
         {
+          "term": "dimension finie",
+          "heading": false
+        },
+        {
           "term": "que operatorname",
           "heading": false
         },
         {
           "term": "kimura s'il",
+          "heading": false
+        },
+        {
+          "term": "est une",
           "heading": false
         }
       ],
@@ -1947,11 +1947,11 @@
           "heading": false
         },
         {
-          "term": "vert est",
+          "term": "catégorie monoı",
           "heading": false
         },
         {
-          "term": "catégorie monoı",
+          "term": "vert est",
           "heading": false
         },
         {
@@ -1959,15 +1959,15 @@
           "heading": false
         },
         {
-          "term": "est linéaire",
-          "heading": false
-        },
-        {
           "term": "cadre monoı",
           "heading": false
         },
         {
-          "term": "est maintenant",
+          "term": "est linéaire",
+          "heading": false
+        },
+        {
+          "term": "que mathcal",
           "heading": false
         }
       ],
@@ -1991,15 +1991,11 @@
           "heading": false
         },
         {
-          "term": "mathcal est",
-          "heading": false
-        },
-        {
           "term": "boxtimes mathcal",
           "heading": false
         },
         {
-          "term": "est semi-primaire",
+          "term": "mathcal est",
           "heading": false
         },
         {
@@ -2007,15 +2003,19 @@
           "heading": false
         },
         {
+          "term": "est semi-primaire",
+          "heading": false
+        },
+        {
           "term": "est semi-simple",
           "heading": false
         },
         {
-          "term": "est séparable",
+          "term": "catégorie mathcal",
           "heading": false
         },
         {
-          "term": "catégorie mathcal",
+          "term": "est séparable",
           "heading": false
         }
       ],
@@ -2035,11 +2035,27 @@
       "summary": null,
       "keywords": [
         {
+          "term": "mathcal est",
+          "heading": false
+        },
+        {
           "term": "est une",
           "heading": false
         },
         {
-          "term": "mathcal est",
+          "term": "que mathcal",
+          "heading": false
+        },
+        {
+          "term": "bar mathcal",
+          "heading": false
+        },
+        {
+          "term": "pleine mathcal",
+          "heading": false
+        },
+        {
+          "term": "tout mathcal",
           "heading": false
         },
         {
@@ -2047,23 +2063,7 @@
           "heading": false
         },
         {
-          "term": "pour tout",
-          "heading": false
-        },
-        {
-          "term": "telle que",
-          "heading": false
-        },
-        {
-          "term": "que bar",
-          "heading": false
-        },
-        {
           "term": "une sous-catégorie",
-          "heading": false
-        },
-        {
-          "term": "que les",
           "heading": false
         }
       ],
@@ -2103,15 +2103,15 @@
           "heading": false
         },
         {
+          "term": "sections monoı",
+          "heading": false
+        },
+        {
           "term": "mathcal est",
           "heading": false
         },
         {
-          "term": "tel que",
-          "heading": false
-        },
-        {
-          "term": "une catégorie",
+          "term": "que mathcal",
           "heading": false
         }
       ],
@@ -2135,15 +2135,15 @@
           "heading": false
         },
         {
-          "term": "est mono",
-          "heading": false
-        },
-        {
           "term": "ıdale stricte",
           "heading": false
         },
         {
           "term": "egorie mono",
+          "heading": false
+        },
+        {
+          "term": "est mono",
           "heading": false
         },
         {
@@ -2159,7 +2159,7 @@
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "cat egorie",
           "heading": false
         }
       ],
@@ -2199,15 +2199,15 @@
           "heading": false
         },
         {
-          "term": "pour tout",
-          "heading": false
-        },
-        {
           "term": "est donn",
           "heading": false
         },
         {
           "term": "donn par",
+          "heading": false
+        },
+        {
+          "term": "pour tout",
           "heading": false
         }
       ],
@@ -2227,19 +2227,23 @@
       "summary": null,
       "keywords": [
         {
-          "term": "d'une famille",
-          "heading": false
-        },
-        {
           "term": "bullet",
           "heading": false
         },
         {
-          "term": "une famille",
+          "term": "pmod mathcal",
           "heading": false
         },
         {
-          "term": "pmod mathcal",
+          "term": "d'une famille",
+          "heading": false
+        },
+        {
+          "term": "equiv pmod",
+          "heading": false
+        },
+        {
+          "term": "une famille",
           "heading": false
         },
         {
@@ -2248,10 +2252,6 @@
         },
         {
           "term": "l'existence d'une",
-          "heading": false
-        },
-        {
-          "term": "equiv pmod",
           "heading": false
         },
         {
@@ -2279,11 +2279,11 @@
           "heading": false
         },
         {
-          "term": "notons",
+          "term": "les",
           "heading": false
         },
         {
-          "term": "les",
+          "term": "notons",
           "heading": false
         }
       ],
@@ -2327,11 +2327,11 @@
           "heading": false
         },
         {
-          "term": "lemme",
+          "term": "identit",
           "heading": false
         },
         {
-          "term": "est",
+          "term": "lemme",
           "heading": false
         }
       ],
@@ -2359,7 +2359,7 @@
           "heading": false
         },
         {
-          "term": "comme",
+          "term": "donn",
           "heading": false
         }
       ],
@@ -2379,10 +2379,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "pour tout",
-          "heading": false
-        },
-        {
           "term": "bar bullet",
           "heading": false
         },
@@ -2391,15 +2387,19 @@
           "heading": false
         },
         {
+          "term": "pour tout",
+          "heading": false
+        },
+        {
           "term": "bar mathcal",
           "heading": false
         },
         {
-          "term": "une famille",
+          "term": "monoı dales",
           "heading": false
         },
         {
-          "term": "pour tous",
+          "term": "une famille",
           "heading": false
         },
         {
@@ -2431,11 +2431,11 @@
           "heading": false
         },
         {
-          "term": "est monoı",
+          "term": "monoı dal",
           "heading": false
         },
         {
-          "term": "monoı dal",
+          "term": "est monoı",
           "heading": false
         },
         {
@@ -2447,15 +2447,15 @@
           "heading": false
         },
         {
-          "term": "que est",
-          "heading": false
-        },
-        {
           "term": "dal identique",
           "heading": false
         },
         {
           "term": "dale vérifiant",
+          "heading": false
+        },
+        {
+          "term": "overset bullet",
           "heading": false
         }
       ],
@@ -2479,7 +2479,7 @@
           "heading": false
         },
         {
-          "term": "que est",
+          "term": "egorie modf",
           "heading": false
         },
         {
@@ -2487,15 +2487,11 @@
           "heading": false
         },
         {
-          "term": "egorie modf",
-          "heading": false
-        },
-        {
-          "term": "est une",
-          "heading": false
-        },
-        {
           "term": "groupo ıde",
+          "heading": false
+        },
+        {
+          "term": "que modf",
           "heading": false
         },
         {
@@ -2503,7 +2499,11 @@
           "heading": false
         },
         {
-          "term": "est alg",
+          "term": "groupo ıdes",
+          "heading": false
+        },
+        {
+          "term": "est une",
           "heading": false
         }
       ],
@@ -2547,12 +2547,12 @@
           "heading": false
         },
         {
-          "term": "des",
-          "heading": true
-        },
-        {
           "term": "mono idales",
           "heading": false
+        },
+        {
+          "term": "des",
+          "heading": true
         }
       ],
       "extract": "pos´e de caract´eristique nulle), pour un K-groupe afﬁne G et une extension L/K, il y a lieu de distinguer entre les L-groupes afﬁnes pRed(G×K L) et pRed(G)×K L. Par la propri´et´e universelle de pRed, on a toujours un morphisme naturel (19.4) pRed(G ×K L) →pRed(G) ×K L. Nous verrons ci-dessous que ce morphisme n’est pas un isomorphisme en g´en´eral. Par contre : 19.6.1. Th´eor`eme. Si L/K est ﬁnie, (19.4) est un",
@@ -2571,10 +2571,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dans est",
-          "heading": false
-        },
-        {
           "term": "enveloppe eductive",
           "heading": false
         },
@@ -2587,11 +2583,15 @@
           "heading": false
         },
         {
-          "term": "est alors",
+          "term": "dans est",
           "heading": false
         },
         {
           "term": "que enveloppe",
+          "heading": false
+        },
+        {
+          "term": "est alors",
           "heading": false
         },
         {
@@ -2623,23 +2623,15 @@
           "heading": false
         },
         {
-          "term": "que est",
-          "heading": false
-        },
-        {
           "term": "est projectif",
           "heading": false
         },
         {
+          "term": "que est",
+          "heading": false
+        },
+        {
           "term": "tout objet",
-          "heading": false
-        },
-        {
-          "term": "pour tout",
-          "heading": false
-        },
-        {
-          "term": "est facteur",
           "heading": false
         },
         {
@@ -2648,6 +2640,14 @@
         },
         {
           "term": "est semi-simple",
+          "heading": false
+        },
+        {
+          "term": "esulte alors",
+          "heading": false
+        },
+        {
+          "term": "est facteur",
           "heading": false
         }
       ],
@@ -2667,15 +2667,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "gabber",
+          "heading": false
+        },
+        {
           "term": "est",
           "heading": false
         },
         {
           "term": "que",
-          "heading": false
-        },
-        {
-          "term": "gabber",
           "heading": false
         }
       ],
@@ -2715,15 +2715,15 @@
           "heading": false
         },
         {
-          "term": "objets",
-          "heading": false
-        },
-        {
           "term": "epend",
           "heading": false
         },
         {
           "term": "esulte",
+          "heading": false
+        },
+        {
+          "term": "objets",
           "heading": false
         }
       ],
@@ -2751,7 +2751,7 @@
           "heading": false
         },
         {
-          "term": "remplacer",
+          "term": "moth",
           "heading": false
         }
       ],
@@ -2819,11 +2819,11 @@
           "heading": false
         },
         {
-          "term": "tive k-group",
+          "term": "non-zero weights",
           "heading": false
         },
         {
-          "term": "non-zero weights",
+          "term": "tive k-group",
           "heading": false
         },
         {
@@ -2871,11 +2871,11 @@
           "heading": false
         },
         {
-          "term": "des repr",
+          "term": "repr esentations",
           "heading": false
         },
         {
-          "term": "repr esentations",
+          "term": "des repr",
           "heading": false
         },
         {
@@ -2935,11 +2935,11 @@
       "heading": false
     },
     {
-      "term": "dans est",
+      "term": "est par",
       "heading": false
     },
     {
-      "term": "est par",
+      "term": "dans est",
       "heading": false
     },
     {
@@ -2947,15 +2947,7 @@
       "heading": false
     },
     {
-      "term": "pour que",
-      "heading": false
-    },
-    {
       "term": "objet est",
-      "heading": false
-    },
-    {
-      "term": "comme est",
       "heading": false
     },
     {
@@ -2963,7 +2955,7 @@
       "heading": false
     },
     {
-      "term": "que tout",
+      "term": "mathcal est",
       "heading": false
     },
     {
@@ -2971,7 +2963,15 @@
       "heading": false
     },
     {
-      "term": "mathcal est",
+      "term": "pour que",
+      "heading": false
+    },
+    {
+      "term": "catégorie est",
+      "heading": false
+    },
+    {
+      "term": "comme est",
       "heading": false
     }
   ],

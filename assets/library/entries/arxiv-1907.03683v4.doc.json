@@ -321,11 +321,11 @@
           "heading": false
         },
         {
-          "term": "point processes",
+          "term": "trieste",
           "heading": false
         },
         {
-          "term": "trieste",
+          "term": "point processes",
           "heading": false
         }
       ],
@@ -379,11 +379,11 @@
           "heading": false
         },
         {
-          "term": "defdpp",
+          "term": "partition lambda",
           "heading": false
         },
         {
-          "term": "partition lambda",
+          "term": "defdpp",
           "heading": false
         },
         {
@@ -515,15 +515,15 @@
           "heading": false
         },
         {
-          "term": "discrete wronskians",
-          "heading": false
-        },
-        {
           "term": "thmgamma",
           "heading": false
         },
         {
-          "term": "polynomial ensemble",
+          "term": "discrete wronskians",
+          "heading": false
+        },
+        {
+          "term": "thmpalmbessel",
           "heading": false
         }
       ],
@@ -776,7 +776,7 @@
           "heading": false
         },
         {
-          "term": "christoffel deformation",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -879,11 +879,11 @@
           "heading": false
         },
         {
-          "term": "discrete bessel",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "discrete bessel",
           "heading": false
         },
         {
@@ -955,15 +955,19 @@
       "summary": null,
       "keywords": [
         {
+          "term": "alpha nre",
+          "heading": false
+        },
+        {
           "term": "alpha sqrt",
           "heading": false
         },
         {
-          "term": "aligned sqrt",
+          "term": "nre theta",
           "heading": false
         },
         {
-          "term": "theta sqrt",
+          "term": "aligned sqrt",
           "heading": false
         },
         {
@@ -975,15 +979,11 @@
           "heading": false
         },
         {
-          "term": "x-l right",
-          "heading": false
-        },
-        {
           "term": "left sqrt",
           "heading": false
         },
         {
-          "term": "n-l frac",
+          "term": "x-l right",
           "heading": false
         }
       ],
@@ -1031,7 +1031,7 @@
           "heading": false
         },
         {
-          "term": "proppalm",
+          "term": "n-k alpha",
           "heading": false
         }
       ],
@@ -1086,11 +1086,11 @@
           "heading": false
         },
         {
-          "term": "frac z'-z",
+          "term": "aligned tilde",
           "heading": false
         },
         {
-          "term": "aligned tilde",
+          "term": "frac z'-z",
           "heading": false
         },
         {
@@ -1218,11 +1218,11 @@
           "heading": true
         },
         {
-          "term": "asymptotics",
+          "term": "lemma",
           "heading": false
         },
         {
-          "term": "lemma",
+          "term": "asymptotics",
           "heading": false
         },
         {
@@ -1316,10 +1316,6 @@
       "heading": false
     },
     {
-      "term": "ensemble mathbb",
-      "heading": false
-    },
-    {
       "term": "aligned omega",
       "heading": false
     },
@@ -1329,6 +1325,10 @@
     },
     {
       "term": "end aligned",
+      "heading": false
+    },
+    {
+      "term": "ensemble mathbb",
       "heading": false
     },
     {

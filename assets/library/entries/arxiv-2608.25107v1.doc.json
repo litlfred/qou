@@ -317,11 +317,11 @@
           "heading": false
         },
         {
-          "term": "oscillation experiments",
+          "term": "parameter inference",
           "heading": false
         },
         {
-          "term": "parameter inference",
+          "term": "oscillation experiments",
           "heading": false
         },
         {
@@ -369,11 +369,11 @@
           "heading": false
         },
         {
-          "term": "emerging",
+          "term": "inputs",
           "heading": false
         },
         {
-          "term": "inputs",
+          "term": "emerging",
           "heading": false
         },
         {
@@ -413,12 +413,12 @@
           "heading": false
         },
         {
-          "term": "fit performance",
-          "heading": false
-        },
-        {
           "term": "event",
           "heading": true
+        },
+        {
+          "term": "fit performance",
+          "heading": false
         },
         {
           "term": "cpu core",
@@ -521,8 +521,8 @@
           "heading": false
         },
         {
-          "term": "stored",
-          "heading": false
+          "term": "ground-state",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:adonis_nucleus label=\"sec:adonis_nucleus\"} The target nucleus is described by a spectral function, the probability density for finding the struck nucleon with momentum $|\\mathbf{p}|$ and removal energy $E$ [@Isaacson:2020wlx]. At generation, the struck nucleon is sampled from the tabulated spectral function by importance sampling, with density proportional to $|\\mathbf{p}|^2 S(|\\mathbf{p}|,E)$, and its",
@@ -645,7 +645,7 @@
           "heading": false
         },
         {
-          "term": "resonant",
+          "term": "kinematic",
           "heading": false
         }
       ],
@@ -853,11 +853,11 @@
           "heading": true
         },
         {
-          "term": "adonis fisher",
+          "term": "adonis reweighting",
           "heading": false
         },
         {
-          "term": "adonis reweighting",
+          "term": "adonis fisher",
           "heading": false
         },
         {
@@ -969,11 +969,11 @@
           "heading": false
         },
         {
-          "term": "signal templates",
+          "term": "reconstructed kinematics",
           "heading": false
         },
         {
-          "term": "reconstructed kinematics",
+          "term": "signal templates",
           "heading": false
         }
       ],

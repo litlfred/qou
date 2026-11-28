@@ -235,11 +235,11 @@
           "heading": false
         },
         {
-          "term": "indicator functions",
+          "term": "barvinok",
           "heading": false
         },
         {
-          "term": "barvinok",
+          "term": "indicator functions",
           "heading": false
         },
         {
@@ -295,7 +295,7 @@
           "heading": false
         },
         {
-          "term": "exercises",
+          "term": "integer programming",
           "heading": false
         }
       ],
@@ -428,7 +428,7 @@
           "heading": false
         },
         {
-          "term": "exact decomposition",
+          "term": "lattice point",
           "heading": false
         }
       ],
@@ -510,7 +510,7 @@
           "heading": false
         },
         {
-          "term": "siam",
+          "term": "redistribution",
           "heading": false
         }
       ],

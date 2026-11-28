@@ -213,11 +213,11 @@
           "heading": false
         },
         {
-          "term": "massive black",
+          "term": "observer experiences",
           "heading": false
         },
         {
-          "term": "observer experiences",
+          "term": "massive black",
           "heading": false
         }
       ],
@@ -309,11 +309,11 @@
           "heading": false
         },
         {
-          "term": "outgoing ﬂux",
+          "term": "matter γcr",
           "heading": false
         },
         {
-          "term": "matter γcr",
+          "term": "curve γcr",
           "heading": false
         }
       ],
@@ -337,15 +337,11 @@
           "heading": true
         },
         {
-          "term": "black hole",
-          "heading": false
-        },
-        {
           "term": "horizon",
           "heading": true
         },
         {
-          "term": "speciﬁc heat",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -353,11 +349,15 @@
           "heading": false
         },
         {
-          "term": "static black",
+          "term": "speciﬁc heat",
           "heading": false
         },
         {
           "term": "stretched horizon",
+          "heading": false
+        },
+        {
+          "term": "static black",
           "heading": false
         },
         {
@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "horizon ﬂuctuations",
+          "term": "hole evaporation",
           "heading": false
         },
         {
-          "term": "hole evaporation",
+          "term": "horizon ﬂuctuations",
           "heading": false
         },
         {
@@ -519,7 +519,7 @@
       "heading": false
     },
     {
-      "term": "four-dimensional black",
+      "term": "horizon begins",
       "heading": false
     }
   ],

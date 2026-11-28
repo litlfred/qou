@@ -438,11 +438,11 @@
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "gauge theory",
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "ideal triangulation",
           "heading": false
         }
       ],
@@ -490,7 +490,7 @@
           "heading": false
         },
         {
-          "term": "supports strict",
+          "term": "strict index",
           "heading": false
         }
       ],
@@ -578,11 +578,11 @@
           "heading": false
         },
         {
-          "term": "angle structure",
+          "term": "alpha beta",
           "heading": false
         },
         {
-          "term": "alpha beta",
+          "term": "angle structure",
           "heading": false
         },
         {
@@ -670,7 +670,7 @@
           "heading": true
         },
         {
-          "term": "axiomatic",
+          "term": "pentagon",
           "heading": false
         }
       ],
@@ -761,11 +761,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rec",
+          "term": "array right",
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "rec",
           "heading": false
         },
         {
@@ -1156,7 +1156,7 @@
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "begin array",
           "heading": false
         }
       ],

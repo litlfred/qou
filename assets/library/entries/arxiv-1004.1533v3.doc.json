@@ -331,7 +331,7 @@
           "heading": false
         },
         {
-          "term": "ccc psi",
+          "term": "dots otimes",
           "heading": false
         }
       ],
@@ -738,7 +738,7 @@
           "heading": false
         },
         {
-          "term": "cell decomposition",
+          "term": "polytope decompositions",
           "heading": false
         }
       ],
@@ -887,11 +887,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "eps xxto",
+      "term": "del end",
       "heading": false
     },
     {
-      "term": "del end",
+      "term": "eps xxto",
       "heading": false
     },
     {
@@ -899,7 +899,7 @@
       "heading": false
     },
     {
-      "term": "ocite barrett",
+      "term": "otimes psi",
       "heading": false
     },
     {
@@ -907,7 +907,7 @@
       "heading": false
     },
     {
-      "term": "otimes psi",
+      "term": "ocite barrett",
       "heading": false
     },
     {

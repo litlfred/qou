@@ -292,7 +292,7 @@
           "heading": false
         },
         {
-          "term": "complex chern--simons",
+          "term": "faddeev quantum",
           "heading": false
         }
       ],
@@ -420,11 +420,11 @@
           "heading": false
         },
         {
-          "term": "node",
+          "term": "edge gluing",
           "heading": false
         },
         {
-          "term": "edge gluing",
+          "term": "node",
           "heading": false
         }
       ],
@@ -452,10 +452,6 @@
           "heading": false
         },
         {
-          "term": "convex ideal",
-          "heading": false
-        },
-        {
           "term": "rho geom",
           "heading": false
         },
@@ -464,7 +460,7 @@
           "heading": false
         },
         {
-          "term": "ideal polygon",
+          "term": "convex ideal",
           "heading": false
         },
         {
@@ -472,7 +468,11 @@
           "heading": false
         },
         {
-          "term": "ideal cell",
+          "term": "ideal polygon",
+          "heading": false
+        },
+        {
+          "term": "regular triangulations",
           "heading": false
         }
       ],
@@ -507,28 +507,28 @@
       "summary": null,
       "keywords": [
         {
-          "term": "llbracket hroot",
-          "heading": false
-        },
-        {
           "term": "llbracket hbar",
           "heading": false
         },
         {
-          "term": "hroot rrbracket",
+          "term": "llbracket hroot",
           "heading": false
         },
         {
-          "term": "gaussian integration",
-          "heading": true
-        },
-        {
-          "term": "hroot big",
+          "term": "hbar rrbracket",
           "heading": false
         },
         {
           "term": "hbar widehat",
           "heading": false
+        },
+        {
+          "term": "hbar big",
+          "heading": false
+        },
+        {
+          "term": "gaussian integration",
+          "heading": true
         },
         {
           "term": "hbar psi",
@@ -619,11 +619,11 @@
           "heading": false
         },
         {
-          "term": "hbar big",
+          "term": "end pmatrix",
           "heading": false
         },
         {
-          "term": "end pmatrix",
+          "term": "hbar big",
           "heading": false
         },
         {
@@ -878,11 +878,11 @@
           "heading": false
         },
         {
-          "term": "step",
+          "term": "equation",
           "heading": false
         },
         {
-          "term": "equation",
+          "term": "step",
           "heading": false
         }
       ],
@@ -1010,11 +1010,11 @@
       "heading": false
     },
     {
-      "term": "hbar log",
+      "term": "frac hbar",
       "heading": false
     },
     {
-      "term": "frac hbar",
+      "term": "hbar log",
       "heading": false
     },
     {

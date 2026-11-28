@@ -331,7 +331,7 @@
           "heading": false
         },
         {
-          "term": "electric charge",
+          "term": "knot complements",
           "heading": false
         },
         {
@@ -339,11 +339,11 @@
           "heading": false
         },
         {
-          "term": "knot complements",
+          "term": "gresnigt",
           "heading": false
         },
         {
-          "term": "gresnigt",
+          "term": "electric charge",
           "heading": false
         }
       ],
@@ -815,11 +815,11 @@
           "heading": false
         },
         {
-          "term": "isotopy class",
+          "term": "curvature tilde",
           "heading": false
         },
         {
-          "term": "curvature tilde",
+          "term": "isotopy class",
           "heading": false
         }
       ],
@@ -915,11 +915,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "electric charge",
+          "term": "dehn twist",
           "heading": true
         },
         {
-          "term": "dehn twist",
+          "term": "electric charge",
           "heading": true
         },
         {
@@ -943,7 +943,7 @@
           "heading": false
         },
         {
-          "term": "diff",
+          "term": "lattice mathbb",
           "heading": false
         }
       ],
@@ -1305,16 +1305,16 @@
       "heading": false
     },
     {
-      "term": "electric charge",
-      "heading": true
-    },
-    {
       "term": "branched cov",
       "heading": false
     },
     {
       "term": "manifold sigma",
       "heading": false
+    },
+    {
+      "term": "electric charge",
+      "heading": true
     },
     {
       "term": "knot link",

@@ -189,15 +189,15 @@
           "heading": false
         },
         {
+          "term": "homology sphere",
+          "heading": false
+        },
+        {
           "term": "state sum",
           "heading": false
         },
         {
           "term": "ohtsuki series",
-          "heading": false
-        },
-        {
-          "term": "homology sphere",
           "heading": false
         },
         {
@@ -225,11 +225,11 @@
           "heading": false
         },
         {
-          "term": "ohtsuki series",
+          "term": "clebsch-gordan constraint",
           "heading": false
         },
         {
-          "term": "clebsch-gordan constraint",
+          "term": "ohtsuki series",
           "heading": false
         },
         {
@@ -249,7 +249,7 @@
           "heading": true
         },
         {
-          "term": "crossings",
+          "term": "wrt invariant",
           "heading": false
         }
       ],
@@ -277,11 +277,11 @@
           "heading": false
         },
         {
-          "term": "signiﬁcant ﬁgures",
+          "term": "higher precision",
           "heading": false
         },
         {
-          "term": "higher precision",
+          "term": "signiﬁcant ﬁgures",
           "heading": false
         },
         {
@@ -341,12 +341,12 @@
           "heading": false
         },
         {
-          "term": "both even",
-          "heading": false
-        },
-        {
           "term": "conjectures",
           "heading": true
+        },
+        {
+          "term": "both even",
+          "heading": false
         }
       ],
       "extract": "Results and conjectures 4.1. Individual Ohtsuki series For small K (up to 100), it turns out that the number of states is ≈K2.9 (rather than K3) while the running time is ≈K4.2 (rather than K4) due to the increase in computational time of each summand and initialization procedures, for the larger values of K. For M+ (( 3 2 )) discussed above ((S, T, U) = (−2, −3, 6)), K < 137 was suﬃcient to 63 N. Jacoby & R.",
@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "invariants dominate",
+          "term": "homology spheres",
           "heading": false
         },
         {
-          "term": "homology spheres",
+          "term": "invariants dominate",
           "heading": false
         },
         {
@@ -509,11 +509,11 @@
       "heading": false
     },
     {
-      "term": "rational coeﬃcients",
+      "term": "homology spheres",
       "heading": false
     },
     {
-      "term": "homology spheres",
+      "term": "rational coeﬃcients",
       "heading": false
     },
     {
@@ -529,11 +529,11 @@
       "heading": false
     },
     {
-      "term": "numerical precision",
+      "term": "manifold invariants",
       "heading": false
     },
     {
-      "term": "manifold invariants",
+      "term": "numerical precision",
       "heading": false
     }
   ],

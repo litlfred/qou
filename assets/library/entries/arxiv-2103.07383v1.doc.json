@@ -367,12 +367,12 @@
           "heading": false
         },
         {
-          "term": "remainder",
-          "heading": true
-        },
-        {
           "term": "tfrac",
           "heading": false
+        },
+        {
+          "term": "remainder",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:RemainderTermNonCritical} Now we aim to estimate the remainder term $R^{(p)}$, which appears in the first variation of the generalized integral Menger curvature for $q=2$ and $p\\in (\\tfrac 73, \\tfrac 83)$, and its derivatives. We observe that it is indeed of lower order in comparison to the main term $Q^{(p)}$, which has been studied in the previous section.",
@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "partial rpt",
+          "term": "bigotimes gamma",
           "heading": false
         },
         {
-          "term": "bigotimes gamma",
+          "term": "partial rpt",
           "heading": false
         },
         {
@@ -671,11 +671,11 @@
           "heading": false
         },
         {
-          "term": "thref lemma",
+          "term": "knot gamma",
           "heading": false
         },
         {
-          "term": "knot gamma",
+          "term": "thref lemma",
           "heading": false
         },
         {
@@ -803,11 +803,11 @@
           "heading": false
         },
         {
-          "term": "der mosel",
+          "term": "rwth aachen",
           "heading": false
         },
         {
-          "term": "rwth aachen",
+          "term": "der mosel",
           "heading": false
         }
       ],
@@ -833,11 +833,11 @@
       "heading": false
     },
     {
-      "term": "karl menger",
+      "term": "frac gamma",
       "heading": false
     },
     {
-      "term": "frac gamma",
+      "term": "karl menger",
       "heading": false
     },
     {
@@ -845,11 +845,11 @@
       "heading": false
     },
     {
-      "term": "abs v-w",
+      "term": "tilde gamma",
       "heading": false
     },
     {
-      "term": "tilde gamma",
+      "term": "abs v-w",
       "heading": false
     },
     {
@@ -869,7 +869,7 @@
       "heading": false
     },
     {
-      "term": "cite blattreiter",
+      "term": "int gamma",
       "heading": false
     }
   ],

@@ -164,11 +164,11 @@
           "heading": false
         },
         {
-          "term": "nce",
+          "term": "ift",
           "heading": false
         },
         {
-          "term": "ift",
+          "term": "nce",
           "heading": false
         }
       ],
@@ -288,19 +288,15 @@
           "heading": false
         },
         {
-          "term": "ihj ihk",
-          "heading": false
-        },
-        {
           "term": "ih0j ihjk",
           "heading": false
         },
         {
-          "term": "πij hij",
+          "term": "ihj ihk",
           "heading": false
         },
         {
-          "term": "ihi jhj",
+          "term": "πij hij",
           "heading": false
         },
         {
@@ -309,6 +305,10 @@
         },
         {
           "term": "ihi khkj",
+          "heading": false
+        },
+        {
+          "term": "ihi jhj",
           "heading": false
         },
         {
@@ -429,19 +429,15 @@
       "heading": false
     },
     {
-      "term": "ihj jhij",
-      "heading": false
-    },
-    {
       "term": "ih0j ihjk",
       "heading": false
     },
     {
-      "term": "ihk ihi",
+      "term": "ihj jhij",
       "heading": false
     },
     {
-      "term": "ihi jhj",
+      "term": "ihk ihi",
       "heading": false
     },
     {
@@ -453,15 +449,19 @@
       "heading": false
     },
     {
+      "term": "ihi jhj",
+      "heading": false
+    },
+    {
       "term": "kkkl ηij",
       "heading": false
     },
     {
-      "term": "gravitational ﬁelds",
+      "term": "ﬁrst-class constraints",
       "heading": false
     },
     {
-      "term": "ﬁrst-class constraints",
+      "term": "gravitational ﬁelds",
       "heading": false
     }
   ],

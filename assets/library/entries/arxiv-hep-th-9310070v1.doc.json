@@ -119,7 +119,7 @@
           "heading": false
         },
         {
-          "term": "operators",
+          "term": "exp",
           "heading": false
         },
         {
@@ -127,7 +127,7 @@
           "heading": false
         },
         {
-          "term": "exp",
+          "term": "operators",
           "heading": false
         },
         {
@@ -366,7 +366,7 @@
           "heading": false
         },
         {
-          "term": "berezin",
+          "term": "nauka",
           "heading": false
         }
       ],
@@ -391,7 +391,7 @@
       "heading": false
     },
     {
-      "term": "rogers identity",
+      "term": "dilogarithm identity",
       "heading": false
     },
     {

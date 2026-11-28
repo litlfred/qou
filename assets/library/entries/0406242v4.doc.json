@@ -671,7 +671,7 @@
           "heading": false
         },
         {
-          "term": "pioneered",
+          "term": "tetrahedra",
           "heading": false
         }
       ],
@@ -719,12 +719,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "critical",
-          "heading": true
-        },
-        {
           "term": "valent vertex",
           "heading": false
+        },
+        {
+          "term": "critical",
+          "heading": true
         },
         {
           "term": "sublemma",
@@ -743,11 +743,11 @@
           "heading": false
         },
         {
-          "term": "exp sin",
+          "term": "franc ois",
           "heading": false
         },
         {
-          "term": "franc ois",
+          "term": "exp sin",
           "heading": false
         }
       ],
@@ -843,7 +843,7 @@
           "heading": false
         },
         {
-          "term": "range condition",
+          "term": "ﬂatness",
           "heading": false
         }
       ],
@@ -1195,7 +1195,7 @@
           "heading": false
         },
         {
-          "term": "punctured sphere",
+          "term": "punctured spheres",
           "heading": false
         },
         {
@@ -1355,8 +1355,8 @@
           "heading": true
         },
         {
-          "term": "tetrahedra",
-          "heading": true
+          "term": "fan",
+          "heading": false
         }
       ],
       "extract": "Flat tetrahedra never maximize volume The proof that the maximum of V occurs in the interior of P closely tracks Section 7– Section 9 of Gu´eritaud’s paper. We begin by ruling out many types of degeneracies on ∂¯P. Lemma A.4 Let (w1, . . . , wc−1) be the point of ¯P at which the volume functional V attains its maximum. Then (wi) has the following properties: (1) For each i, if one of xi, yi, zi is 0, then two are 0,",
@@ -1507,11 +1507,11 @@
           "heading": true
         },
         {
-          "term": "ford domains",
+          "term": "two-bridge link",
           "heading": false
         },
         {
-          "term": "two-bridge link",
+          "term": "ford domains",
           "heading": false
         },
         {
@@ -1572,6 +1572,10 @@
       "heading": false
     },
     {
+      "term": "ideal triangulations",
+      "heading": false
+    },
+    {
       "term": "canonical triangulations",
       "heading": false
     },
@@ -1581,10 +1585,6 @@
     },
     {
       "term": "dihedral angles",
-      "heading": false
-    },
-    {
-      "term": "pleating angles",
       "heading": false
     },
     {

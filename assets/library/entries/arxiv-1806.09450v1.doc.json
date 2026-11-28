@@ -150,11 +150,11 @@
           "heading": false
         },
         {
-          "term": "exceptional lie",
+          "term": "vert",
           "heading": false
         },
         {
-          "term": "vert",
+          "term": "exceptional lie",
           "heading": false
         },
         {
@@ -202,11 +202,11 @@
           "heading": false
         },
         {
-          "term": "jordan condition",
+          "term": "mathbb otimes",
           "heading": false
         },
         {
-          "term": "mathbb otimes",
+          "term": "jordan condition",
           "heading": false
         },
         {
@@ -282,12 +282,12 @@
           "heading": false
         },
         {
-          "term": "jordan",
-          "heading": true
-        },
-        {
           "term": "mathfrak cong",
           "heading": false
+        },
+        {
+          "term": "jordan",
+          "heading": true
         },
         {
           "term": "moufang",
@@ -370,19 +370,19 @@
           "heading": false
         },
         {
-          "term": "lie",
-          "heading": true
-        },
-        {
           "term": "mathfrak",
           "heading": false
         },
         {
-          "term": "non-compact form",
-          "heading": false
+          "term": "lie",
+          "heading": true
         },
         {
           "term": "mkern-4mu",
+          "heading": false
+        },
+        {
+          "term": "non-compact form",
           "heading": false
         },
         {
@@ -410,12 +410,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "siebenthal",
-          "heading": true
-        },
-        {
           "term": "mathbb nonumber",
           "heading": false
+        },
+        {
+          "term": "siebenthal",
+          "heading": true
         },
         {
           "term": "mathbb cap",
@@ -468,8 +468,8 @@
       "heading": true
     },
     {
-      "term": "jordan algebra",
-      "heading": true
+      "term": "algebras mathbb",
+      "heading": false
     },
     {
       "term": "exceptional lie",

@@ -130,15 +130,15 @@
           "heading": false
         },
         {
-          "term": "individual electron",
-          "heading": false
-        },
-        {
           "term": "individual slits",
           "heading": false
         },
         {
           "term": "single electron",
+          "heading": false
+        },
+        {
+          "term": "electron probability",
           "heading": false
         }
       ],
@@ -162,19 +162,15 @@
           "heading": false
         },
         {
-          "term": "detection scheme",
-          "heading": false
-        },
-        {
           "term": "slit",
           "heading": false
         },
         {
-          "term": "mask",
+          "term": "detection scheme",
           "heading": false
         },
         {
-          "term": "inset",
+          "term": "mask",
           "heading": false
         },
         {
@@ -183,6 +179,10 @@
         },
         {
           "term": "tall",
+          "heading": false
+        },
+        {
+          "term": "fig",
           "heading": false
         },
         {
@@ -324,11 +324,11 @@
       "heading": true
     },
     {
-      "term": "electron diﬀraction",
+      "term": "movable mask",
       "heading": true
     },
     {
-      "term": "movable mask",
+      "term": "electron diﬀraction",
       "heading": true
     },
     {
@@ -340,12 +340,12 @@
       "heading": false
     },
     {
-      "term": "electron beam",
-      "heading": true
-    },
-    {
       "term": "individual electron",
       "heading": false
+    },
+    {
+      "term": "electron beam",
+      "heading": true
     }
   ],
   "pageLabels": [

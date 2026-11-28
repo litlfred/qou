@@ -204,11 +204,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "line containing",
+          "term": "ﬂags",
           "heading": false
         },
         {
-          "term": "ﬂags",
+          "term": "line containing",
           "heading": false
         },
         {
@@ -280,7 +280,7 @@
           "heading": false
         },
         {
-          "term": "projective line",
+          "term": "hyperbolic tetrahedron",
           "heading": false
         }
       ],
@@ -448,11 +448,11 @@
           "heading": false
         },
         {
-          "term": "boundary holonomy",
+          "term": "ﬁgure eight",
           "heading": false
         },
         {
-          "term": "ﬁgure eight",
+          "term": "boundary holonomy",
           "heading": false
         },
         {
@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "gröbner bases",
+          "term": "ﬁgure eight",
           "heading": false
         },
         {
-          "term": "ﬁgure eight",
+          "term": "gröbner bases",
           "heading": false
         },
         {
@@ -610,11 +610,11 @@
       "heading": false
     },
     {
-      "term": "boundary holonomy",
+      "term": "unipotent holonomy",
       "heading": false
     },
     {
-      "term": "unipotent holonomy",
+      "term": "boundary holonomy",
       "heading": false
     },
     {
@@ -642,12 +642,12 @@
       "heading": false
     },
     {
-      "term": "hyperbolic solutions",
-      "heading": true
-    },
-    {
       "term": "zij zik",
       "heading": false
+    },
+    {
+      "term": "hyperbolic solutions",
+      "heading": true
     }
   ],
   "pageLabels": [

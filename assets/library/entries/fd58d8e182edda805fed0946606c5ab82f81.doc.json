@@ -115,11 +115,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "packet",
+          "term": "nth catalan",
           "heading": false
         },
         {
-          "term": "nth catalan",
+          "term": "packet",
           "heading": false
         },
         {
@@ -135,15 +135,15 @@
           "heading": false
         },
         {
+          "term": "fan",
+          "heading": false
+        },
+        {
           "term": "feinberg",
           "heading": false
         },
         {
           "term": "reduced words",
-          "heading": false
-        },
-        {
-          "term": "fan",
           "heading": false
         }
       ],
@@ -235,11 +235,11 @@
           "heading": false
         },
         {
-          "term": "standard monomials",
+          "term": "jei",
           "heading": false
         },
         {
-          "term": "jei",
+          "term": "standard monomials",
           "heading": false
         },
         {
@@ -292,11 +292,11 @@
           "heading": false
         },
         {
-          "term": "lee",
+          "term": "commutative elements",
           "heading": false
         },
         {
-          "term": "commutative elements",
+          "term": "lee",
           "heading": false
         },
         {
@@ -329,11 +329,11 @@
       "heading": false
     },
     {
-      "term": "standard monomials",
+      "term": "gröbner-shirshov basis",
       "heading": false
     },
     {
-      "term": "gröbner-shirshov basis",
+      "term": "standard monomials",
       "heading": false
     },
     {
@@ -365,11 +365,11 @@
       "heading": false
     },
     {
-      "term": "sungsoon kim",
+      "term": "e0e",
       "heading": false
     },
     {
-      "term": "e0e",
+      "term": "sungsoon kim",
       "heading": false
     }
   ],

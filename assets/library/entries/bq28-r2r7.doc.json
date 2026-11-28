@@ -213,11 +213,11 @@
           "heading": false
         },
         {
-          "term": "quan tum",
+          "term": "sampling problems",
           "heading": false
         },
         {
-          "term": "sampling problems",
+          "term": "quan tum",
           "heading": false
         },
         {
@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "quantum circuit",
+          "term": "spin chains",
           "heading": false
         }
       ],
@@ -313,11 +313,11 @@
           "heading": false
         },
         {
-          "term": "qubit",
+          "term": "encoding",
           "heading": false
         },
         {
-          "term": "encoding",
+          "term": "qubit",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "reversible circuit",
+          "term": "row sampling",
           "heading": false
         },
         {
-          "term": "row sampling",
+          "term": "reversible circuit",
           "heading": false
         },
         {
@@ -401,11 +401,11 @@
           "heading": false
         },
         {
-          "term": "quantum circuit",
+          "term": "column sampling",
           "heading": false
         },
         {
-          "term": "column sampling",
+          "term": "quantum circuit",
           "heading": false
         },
         {

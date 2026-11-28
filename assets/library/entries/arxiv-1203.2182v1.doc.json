@@ -583,11 +583,11 @@
           "heading": false
         },
         {
-          "term": "bps invariants",
+          "term": "homological knot",
           "heading": false
         },
         {
-          "term": "homological knot",
+          "term": "bps invariants",
           "heading": false
         },
         {
@@ -762,16 +762,16 @@
           "heading": false
         },
         {
-          "term": "abmodel",
-          "heading": false
-        },
-        {
           "term": "frac partial",
           "heading": false
         },
         {
-          "term": "bergman kernel",
+          "term": "abmodel",
           "heading": false
+        },
+        {
+          "term": "curves",
+          "heading": true
         }
       ],
       "extract": "The above structure -- and its \"refinement\" that we are going to construct -- is not limited to applications in knot theory. Similar mathematical structure appears in matrix models [@BIPZ; @Dijkgraaf:1990rs; @Fukuma:1990jw], in four-dimensional ${\\mathcal{N}}=2$ supersymmetric gauge theories [@SW-I; @Nekrasov; @NS; @Braverman:2004cr], and in topological string theory [@ADKMV; @DHSV; @DHS; @ACDKV]. In all of these",
@@ -1062,11 +1062,11 @@
           "heading": true
         },
         {
-          "term": "gamma anti-sym",
+          "term": "ell frac",
           "heading": false
         },
         {
-          "term": "ell frac",
+          "term": "gamma anti-sym",
           "heading": false
         },
         {
@@ -1250,11 +1250,11 @@
           "heading": false
         },
         {
-          "term": "width",
+          "term": "aunknot1x1y",
           "heading": false
         },
         {
-          "term": "aunknot1x1y",
+          "term": "width",
           "heading": false
         }
       ],
@@ -1302,7 +1302,7 @@
           "heading": false
         },
         {
-          "term": "xyactionp",
+          "term": "gamma frac",
           "heading": false
         }
       ],
@@ -1338,19 +1338,19 @@
           "heading": true
         },
         {
-          "term": "inhomogeneous relation",
-          "heading": false
-        },
-        {
           "term": "sym refined",
           "heading": false
         },
         {
-          "term": "inhomogeneous term",
+          "term": "inhomogeneous relation",
           "heading": false
         },
         {
           "term": "delta epsilon",
+          "heading": false
+        },
+        {
+          "term": "inhomogeneous term",
           "heading": false
         }
       ],
@@ -1474,11 +1474,11 @@
           "heading": true
         },
         {
-          "term": "trefoil-aqt",
+          "term": "frac big",
           "heading": false
         },
         {
-          "term": "frac big",
+          "term": "trefoil-aqt",
           "heading": false
         },
         {
@@ -1538,11 +1538,11 @@
           "heading": false
         },
         {
-          "term": "determine refined",
+          "term": "nonumber frac",
           "heading": false
         },
         {
-          "term": "nonumber frac",
+          "term": "determine refined",
           "heading": false
         }
       ],
@@ -1566,12 +1566,12 @@
           "heading": false
         },
         {
-          "term": "grading conventions",
-          "heading": true
-        },
-        {
           "term": "dgr refined",
           "heading": false
+        },
+        {
+          "term": "grading conventions",
+          "heading": true
         },
         {
           "term": "text dgr",
@@ -1614,12 +1614,12 @@
           "heading": false
         },
         {
-          "term": "quantizability",
-          "heading": false
-        },
-        {
           "term": "algebraic k-theory",
           "heading": true
+        },
+        {
+          "term": "quantizability",
+          "heading": false
         },
         {
           "term": "curve cal",
@@ -1682,11 +1682,11 @@
           "heading": false
         },
         {
-          "term": "yellow crosses",
+          "term": "both newton",
           "heading": false
         },
         {
-          "term": "both newton",
+          "term": "yellow crosses",
           "heading": false
         }
       ],
@@ -1710,15 +1710,11 @@
           "heading": true
         },
         {
-          "term": "toric calabi-yau",
-          "heading": false
-        },
-        {
           "term": "bps text",
           "heading": false
         },
         {
-          "term": "reproduces nekrasov",
+          "term": "toric calabi-yau",
           "heading": false
         },
         {
@@ -1726,11 +1722,15 @@
           "heading": false
         },
         {
-          "term": "string amplitudes",
+          "term": "reproduces nekrasov",
           "heading": false
         },
         {
           "term": "bps degeneracies",
+          "heading": false
+        },
+        {
+          "term": "string amplitudes",
           "heading": false
         },
         {
@@ -1762,16 +1762,16 @@
           "heading": true
         },
         {
-          "term": "quantum curves",
-          "heading": true
-        },
-        {
           "term": "bps text",
           "heading": false
         },
         {
           "term": "frac widehat",
           "heading": false
+        },
+        {
+          "term": "quantum curves",
+          "heading": true
         },
         {
           "term": "sqrt widehat",
@@ -1830,7 +1830,7 @@
           "heading": false
         },
         {
-          "term": "text open",
+          "term": "c00r",
           "heading": false
         }
       ],
@@ -2335,12 +2335,12 @@
       "heading": false
     },
     {
-      "term": "refined mirror",
-      "heading": true
+      "term": "frac text",
+      "heading": false
     },
     {
-      "term": "open refined",
-      "heading": false
+      "term": "refined mirror",
+      "heading": true
     }
   ],
   "pageLabels": [

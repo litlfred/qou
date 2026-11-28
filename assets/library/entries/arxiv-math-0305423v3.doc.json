@@ -166,11 +166,11 @@
           "heading": false
         },
         {
-          "term": "framebox",
+          "term": "frac tau",
           "heading": false
         },
         {
-          "term": "frac tau",
+          "term": "framebox",
           "heading": false
         }
       ],
@@ -314,7 +314,7 @@
           "heading": false
         },
         {
-          "term": "events lambda",
+          "term": "sum lambda",
           "heading": false
         }
       ],
@@ -346,11 +346,11 @@
           "heading": false
         },
         {
-          "term": "markov chain",
+          "term": "beta psi",
           "heading": false
         },
         {
-          "term": "beta psi",
+          "term": "markov chain",
           "heading": false
         },
         {

@@ -394,11 +394,11 @@
           "heading": false
         },
         {
-          "term": "dependent random",
+          "term": "random variables",
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "dependent random",
           "heading": false
         }
       ],
@@ -526,12 +526,12 @@
           "heading": false
         },
         {
-          "term": "curie-weiss",
-          "heading": true
-        },
-        {
           "term": "int frac",
           "heading": false
+        },
+        {
+          "term": "curie-weiss",
+          "heading": true
         },
         {
           "term": "function psi",
@@ -626,16 +626,16 @@
           "heading": false
         },
         {
-          "term": "eps int",
-          "heading": false
-        },
-        {
           "term": "frac int",
           "heading": false
         },
         {
-          "term": "law",
-          "heading": true
+          "term": "eps int",
+          "heading": false
+        },
+        {
+          "term": "function psi",
+          "heading": false
         }
       ],
       "extract": "We can now state and prove the main result of this Section. We assume the hypotheses \\eqref{hyp:laplacemod} and \\eqref{hyp:l1mod}, and keep the same notation as before. \\begin{theorem}\\label{thm:mainl1} The following assertions are equivalent:\\vspace{2mm} \\begin{enumerate}[(i)] \\item The sequence $(\\frac{Y_n}{t_n})_{n \\in \\N}$ is tight.\\label{l1i}\\vspace{1mm} \\item The sequence $(\\frac{Y_n}{t_n})_{n \\in \\N}$",
@@ -730,7 +730,7 @@
           "heading": false
         },
         {
-          "term": "mathrm mod-convergence",
+          "term": "mapsto frac",
           "heading": false
         }
       ],
@@ -822,11 +822,11 @@
           "heading": false
         },
         {
-          "term": "residues psi",
+          "term": "int theta",
           "heading": false
         },
         {
-          "term": "int theta",
+          "term": "residues psi",
           "heading": false
         }
       ],
@@ -950,12 +950,12 @@
           "heading": false
         },
         {
-          "term": "limit theorem",
-          "heading": true
-        },
-        {
           "term": "leq frac",
           "heading": false
+        },
+        {
+          "term": "limit theorem",
+          "heading": true
         },
         {
           "term": "esper left",
@@ -1010,11 +1010,11 @@
           "heading": true
         },
         {
-          "term": "labelled dyck",
+          "term": "planar rooted",
           "heading": false
         },
         {
-          "term": "planar rooted",
+          "term": "labelled dyck",
           "heading": false
         },
         {
@@ -1022,11 +1022,11 @@
           "heading": false
         },
         {
-          "term": "dyck path",
+          "term": "pym rho",
           "heading": false
         },
         {
-          "term": "pym rho",
+          "term": "dyck path",
           "heading": false
         },
         {
@@ -1168,12 +1168,12 @@
       "heading": false
     },
     {
-      "term": "mod-gaussian convergence",
-      "heading": true
-    },
-    {
       "term": "esper alpha",
       "heading": false
+    },
+    {
+      "term": "mod-gaussian convergence",
+      "heading": true
     },
     {
       "term": "proba frac",
@@ -1192,7 +1192,7 @@
       "heading": false
     },
     {
-      "term": "log esper",
+      "term": "frac infty",
       "heading": false
     }
   ],

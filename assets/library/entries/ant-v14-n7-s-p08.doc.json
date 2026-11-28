@@ -284,7 +284,7 @@
           "heading": false
         },
         {
-          "term": "difﬁculties",
+          "term": "trivial bound",
           "heading": false
         }
       ],
@@ -332,7 +332,7 @@
           "heading": false
         },
         {
-          "term": "learn",
+          "term": "char",
           "heading": false
         }
       ],
@@ -464,12 +464,12 @@
           "heading": false
         },
         {
-          "term": "character sums",
-          "heading": false
-        },
-        {
           "term": "stratiﬁcation",
           "heading": true
+        },
+        {
+          "term": "character sums",
+          "heading": false
         },
         {
           "term": "itσ",
@@ -556,19 +556,19 @@
           "heading": false
         },
         {
-          "term": "threshold",
-          "heading": false
-        },
-        {
           "term": "nearest integer",
           "heading": false
         },
         {
-          "term": "larger values",
+          "term": "threshold",
           "heading": false
         },
         {
           "term": "character sums",
+          "heading": false
+        },
+        {
+          "term": "larger values",
           "heading": false
         },
         {

@@ -147,11 +147,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mathrm arc",
+          "term": "nolimits mathrm",
           "heading": false
         },
         {
-          "term": "nolimits mathrm",
+          "term": "mathrm arc",
           "heading": false
         },
         {
@@ -159,11 +159,11 @@
           "heading": false
         },
         {
-          "term": "lsdr",
+          "term": "leq rho",
           "heading": false
         },
         {
-          "term": "leq rho",
+          "term": "lsdr",
           "heading": false
         },
         {

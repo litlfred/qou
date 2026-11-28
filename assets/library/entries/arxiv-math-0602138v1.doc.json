@@ -67,11 +67,11 @@
           "heading": false
         },
         {
-          "term": "formal groups",
+          "term": "charac teristic",
           "heading": false
         },
         {
-          "term": "charac teristic",
+          "term": "formal groups",
           "heading": false
         },
         {
@@ -83,7 +83,7 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "graded algebra",
           "heading": false
         }
       ],
@@ -154,12 +154,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dist",
-          "heading": false
-        },
-        {
           "term": "formal",
           "heading": true
+        },
+        {
+          "term": "dist",
+          "heading": false
         },
         {
           "term": "formal group",
@@ -240,11 +240,11 @@
       "heading": false
     },
     {
-      "term": "commutative formal",
+      "term": "yps δxpr",
       "heading": false
     },
     {
-      "term": "yps δxpr",
+      "term": "commutative formal",
       "heading": false
     },
     {
@@ -256,10 +256,6 @@
       "heading": false
     },
     {
-      "term": "non-commutative formal",
-      "heading": false
-    },
-    {
       "term": "formal groups",
       "heading": true
     },
@@ -268,19 +264,23 @@
       "heading": false
     },
     {
-      "term": "geometric formal",
-      "heading": true
+      "term": "non-commutative formal",
+      "heading": false
     },
     {
-      "term": "dist",
-      "heading": false
+      "term": "geometric formal",
+      "heading": true
     },
     {
       "term": "poisson bracket",
       "heading": false
     },
     {
-      "term": "formal varieties",
+      "term": "dist",
+      "heading": false
+    },
+    {
+      "term": "lie algebras",
       "heading": false
     }
   ],

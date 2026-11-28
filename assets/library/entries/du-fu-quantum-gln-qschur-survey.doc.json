@@ -170,11 +170,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnitesimal quantum",
+          "term": "glη",
           "heading": false
         },
         {
-          "term": "glη",
+          "term": "inﬁnitesimal quantum",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "jth",
+          "term": "q-schur",
           "heading": false
         },
         {
-          "term": "q-schur",
+          "term": "jth",
           "heading": false
         },
         {
@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "forms k-basis",
+          "term": "q-schur algebras",
           "heading": false
         },
         {
-          "term": "q-schur algebras",
+          "term": "forms k-basis",
           "heading": false
         },
         {
@@ -804,11 +804,11 @@
           "heading": false
         },
         {
-          "term": "diag",
+          "term": "category",
           "heading": false
         },
         {
-          "term": "category",
+          "term": "diag",
           "heading": false
         }
       ],
@@ -910,11 +910,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnes bijection",
+          "term": "polynomial representations",
           "heading": false
         },
         {
-          "term": "polynomial representations",
+          "term": "deﬁnes bijection",
           "heading": false
         }
       ],
@@ -1011,11 +1011,11 @@
           "heading": false
         },
         {
-          "term": "weyl reciprocity",
+          "term": "schur algebras",
           "heading": false
         },
         {
-          "term": "schur algebras",
+          "term": "weyl reciprocity",
           "heading": false
         },
         {
@@ -1103,15 +1103,15 @@
       "heading": false
     },
     {
-      "term": "quantum glη",
-      "heading": false
-    },
-    {
       "term": "algebra homomorphism",
       "heading": false
     },
     {
       "term": "algebra isomorphism",
+      "heading": false
+    },
+    {
+      "term": "quantum glη",
       "heading": false
     },
     {

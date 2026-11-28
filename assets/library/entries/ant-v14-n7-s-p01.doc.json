@@ -224,11 +224,11 @@
           "heading": false
         },
         {
-          "term": "weight eisenstein",
+          "term": "p-adic measure",
           "heading": false
         },
         {
-          "term": "p-adic measure",
+          "term": "weight eisenstein",
           "heading": false
         },
         {
@@ -236,7 +236,7 @@
           "heading": false
         },
         {
-          "term": "eisenstein series",
+          "term": "betti cohomology",
           "heading": false
         }
       ],
@@ -324,11 +324,11 @@
           "heading": false
         },
         {
-          "term": "rham realisation",
+          "term": "asai l-functions",
           "heading": false
         },
         {
-          "term": "asai l-functions",
+          "term": "rham realisation",
           "heading": false
         },
         {
@@ -456,11 +456,11 @@
           "heading": false
         },
         {
-          "term": "c4k",
+          "term": "eord",
           "heading": false
         },
         {
-          "term": "eord",
+          "term": "c4k",
           "heading": false
         },
         {
@@ -476,7 +476,7 @@
           "heading": false
         },
         {
-          "term": "las",
+          "term": "modular eigenform",
           "heading": false
         }
       ],
@@ -560,11 +560,11 @@
           "heading": false
         },
         {
-          "term": "dirichlet l-series",
+          "term": "bianchi modular",
           "heading": false
         },
         {
-          "term": "bianchi modular",
+          "term": "dirichlet l-series",
           "heading": false
         },
         {
@@ -693,11 +693,11 @@
       "heading": false
     },
     {
-      "term": "david loeﬄer",
+      "term": "primitive asai",
       "heading": false
     },
     {
-      "term": "primitive asai",
+      "term": "david loeﬄer",
       "heading": false
     }
   ],

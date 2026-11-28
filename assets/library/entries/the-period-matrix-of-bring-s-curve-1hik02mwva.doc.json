@@ -303,12 +303,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "projects",
-          "heading": false
-        },
-        {
           "term": "automorphisms",
           "heading": true
+        },
+        {
+          "term": "projects",
+          "heading": false
         },
         {
           "term": "automor",
@@ -358,12 +358,12 @@
           "heading": false
         },
         {
-          "term": "basis",
-          "heading": true
-        },
-        {
           "term": "branched",
           "heading": false
+        },
+        {
+          "term": "basis",
+          "heading": true
         },
         {
           "term": "curve",
@@ -398,11 +398,11 @@
           "heading": false
         },
         {
-          "term": "exact sequence",
+          "term": "discrete groups",
           "heading": false
         },
         {
-          "term": "discrete groups",
+          "term": "exact sequence",
           "heading": false
         }
       ],

@@ -496,7 +496,7 @@
           "heading": false
         },
         {
-          "term": "temperature",
+          "term": "partition function",
           "heading": false
         }
       ],
@@ -524,11 +524,11 @@
           "heading": true
         },
         {
-          "term": "random variables",
+          "term": "dots",
           "heading": false
         },
         {
-          "term": "dots",
+          "term": "random variables",
           "heading": false
         },
         {
@@ -568,11 +568,11 @@
           "heading": true
         },
         {
-          "term": "minimum",
+          "term": "graph",
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "minimum",
           "heading": false
         },
         {
@@ -756,11 +756,11 @@
           "heading": false
         },
         {
-          "term": "contours gamma",
+          "term": "rangle beta",
           "heading": false
         },
         {
-          "term": "rangle beta",
+          "term": "contours gamma",
           "heading": false
         },
         {
@@ -903,7 +903,7 @@
           "heading": false
         },
         {
-          "term": "cov une",
+          "term": "lambda mathcal",
           "heading": false
         },
         {
@@ -911,11 +911,11 @@
           "heading": false
         },
         {
-          "term": "lambda mathcal",
+          "term": "lambda varepsilon",
           "heading": false
         },
         {
-          "term": "lambda varepsilon",
+          "term": "cov une",
           "heading": false
         },
         {
@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "dependency graphs",
           "heading": false
         },
         {
-          "term": "dependency graphs",
+          "term": "phys",
           "heading": false
         },
         {
@@ -1044,11 +1044,11 @@
       "heading": false
     },
     {
-      "term": "ising ferromagnets",
+      "term": "lambda sigma",
       "heading": false
     },
     {
-      "term": "lambda sigma",
+      "term": "ising ferromagnets",
       "heading": false
     }
   ],

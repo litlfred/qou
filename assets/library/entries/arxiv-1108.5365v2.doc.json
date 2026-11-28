@@ -780,15 +780,15 @@
           "heading": false
         },
         {
-          "term": "fourier transform",
-          "heading": false
-        },
-        {
           "term": "commutation relations",
           "heading": false
         },
         {
-          "term": "sch",
+          "term": "fourier transform",
+          "heading": false
+        },
+        {
+          "term": "unbounded",
           "heading": false
         }
       ],
@@ -915,11 +915,11 @@
           "heading": true
         },
         {
-          "term": "antipode",
+          "term": "theorem ref",
           "heading": false
         },
         {
-          "term": "theorem ref",
+          "term": "antipode",
           "heading": false
         }
       ],
@@ -1091,11 +1091,11 @@
           "heading": false
         },
         {
-          "term": "inv cdot",
+          "term": "dsdt right",
           "heading": false
         },
         {
-          "term": "dsdt right",
+          "term": "inv cdot",
           "heading": false
         },
         {
@@ -1299,11 +1299,11 @@
           "heading": false
         },
         {
-          "term": "hat inv",
+          "term": "dsdt iint",
           "heading": false
         },
         {
-          "term": "dsdt iint",
+          "term": "hat inv",
           "heading": false
         },
         {
@@ -1319,7 +1319,7 @@
           "heading": true
         },
         {
-          "term": "log inv",
+          "term": "log hat",
           "heading": false
         },
         {
@@ -1503,11 +1503,11 @@
           "heading": false
         },
         {
-          "term": "inv circ",
+          "term": "int hat",
           "heading": false
         },
         {
-          "term": "int hat",
+          "term": "inv circ",
           "heading": false
         },
         {
@@ -1654,11 +1654,11 @@
           "heading": true
         },
         {
-          "term": "bib",
+          "term": "eπq",
           "heading": false
         },
         {
-          "term": "eπq",
+          "term": "bib",
           "heading": false
         },
         {
@@ -1969,11 +1969,11 @@
           "heading": false
         },
         {
-          "term": "q-q inv",
+          "term": "end eqnarray",
           "heading": false
         },
         {
-          "term": "end eqnarray",
+          "term": "q-q inv",
           "heading": false
         },
         {
@@ -2005,7 +2005,7 @@
           "heading": false
         },
         {
-          "term": "inv frac",
+          "term": "frac q-q",
           "heading": false
         },
         {
@@ -2173,7 +2173,7 @@
           "heading": false
         },
         {
-          "term": "inv",
+          "term": "begin prop",
           "heading": false
         }
       ],
@@ -2205,11 +2205,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "quantum group",
           "heading": false
         },
         {
-          "term": "quantum group",
+          "term": "phys",
           "heading": false
         },
         {

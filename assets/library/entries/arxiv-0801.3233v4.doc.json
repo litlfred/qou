@@ -357,7 +357,7 @@
           "heading": false
         },
         {
-          "term": "dfn",
+          "term": "sheaf",
           "heading": false
         }
       ],
@@ -385,11 +385,11 @@
           "heading": false
         },
         {
-          "term": "opn mix",
+          "term": "mrm infty",
           "heading": false
         },
         {
-          "term": "mrm infty",
+          "term": "opn mix",
           "heading": false
         },
         {
@@ -485,10 +485,6 @@
           "heading": true
         },
         {
-          "term": "opn quant",
-          "heading": false
-        },
-        {
           "term": "twisted poisson",
           "heading": false
         },
@@ -497,11 +493,15 @@
           "heading": false
         },
         {
+          "term": "opn quant",
+          "heading": false
+        },
+        {
           "term": "tup gauge",
           "heading": false
         },
         {
-          "term": "poisson bracket",
+          "term": "twisted associative",
           "heading": false
         }
       ],
@@ -541,11 +541,11 @@
           "heading": false
         },
         {
-          "term": "lie bracket",
+          "term": "diﬀerential gauge",
           "heading": false
         },
         {
-          "term": "diﬀerential gauge",
+          "term": "lie bracket",
           "heading": false
         },
         {
@@ -645,7 +645,7 @@
           "heading": true
         },
         {
-          "term": "coordinate systems",
+          "term": "group gln",
           "heading": false
         }
       ],

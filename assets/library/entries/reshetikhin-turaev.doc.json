@@ -469,12 +469,12 @@
           "heading": false
         },
         {
-          "term": "bands",
-          "heading": false
-        },
-        {
           "term": "ribbon",
           "heading": true
+        },
+        {
+          "term": "bands",
+          "heading": false
         },
         {
           "term": "annuli",
@@ -525,7 +525,7 @@
           "heading": false
         },
         {
-          "term": "graph surface",
+          "term": "final base",
           "heading": false
         }
       ],
@@ -569,11 +569,11 @@
           "heading": false
         },
         {
-          "term": "standard position",
+          "term": "associates",
           "heading": false
         },
         {
-          "term": "associates",
+          "term": "standard position",
           "heading": false
         }
       ],
@@ -846,7 +846,7 @@
           "heading": false
         },
         {
-          "term": "cores",
+          "term": "jones polynomial",
           "heading": false
         }
       ],

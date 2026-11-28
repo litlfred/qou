@@ -794,12 +794,12 @@
           "heading": false
         },
         {
-          "term": "minimal",
-          "heading": true
-        },
-        {
           "term": "quantum bruhat",
           "heading": false
+        },
+        {
+          "term": "minimal",
+          "heading": true
         },
         {
           "term": "bruhat order",
@@ -826,11 +826,11 @@
           "heading": false
         },
         {
-          "term": "classical hook",
+          "term": "alpha mathfrak",
           "heading": false
         },
         {
-          "term": "alpha mathfrak",
+          "term": "classical hook",
           "heading": false
         },
         {
@@ -850,7 +850,7 @@
           "heading": false
         },
         {
-          "term": "mathrm supp",
+          "term": "begin smallmatrix",
           "heading": false
         }
       ],
@@ -878,15 +878,7 @@
           "heading": false
         },
         {
-          "term": "color red",
-          "heading": false
-        },
-        {
           "term": "red raisebox",
-          "heading": false
-        },
-        {
-          "term": "color royalblue",
           "heading": false
         },
         {
@@ -894,11 +886,19 @@
           "heading": false
         },
         {
-          "term": "underline color",
+          "term": "color royalblue",
+          "heading": false
+        },
+        {
+          "term": "underline raisebox",
           "heading": false
         },
         {
           "term": "alpha overline",
+          "heading": false
+        },
+        {
+          "term": "vcentcolon alpha",
           "heading": false
         }
       ],
@@ -994,7 +994,7 @@
           "heading": false
         },
         {
-          "term": "mathrm supp",
+          "term": "equiv mathbf",
           "heading": false
         }
       ],
@@ -1022,11 +1022,11 @@
           "heading": false
         },
         {
-          "term": "padding",
+          "term": "mathbf end",
           "heading": false
         },
         {
-          "term": "mathbf end",
+          "term": "padding",
           "heading": false
         },
         {
@@ -1042,7 +1042,7 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "monoid-relations",
           "heading": false
         }
       ],
@@ -1082,11 +1082,11 @@
           "heading": false
         },
         {
-          "term": "color royalblue",
+          "term": "bullet mathfrak",
           "heading": false
         },
         {
-          "term": "bullet mathfrak",
+          "term": "color royalblue",
           "heading": false
         },
         {
@@ -1174,11 +1174,11 @@
           "heading": false
         },
         {
-          "term": "operator mathbf",
+          "term": "neq mathbf",
           "heading": false
         },
         {
-          "term": "neq mathbf",
+          "term": "operator mathbf",
           "heading": false
         },
         {
@@ -1186,7 +1186,7 @@
           "heading": false
         },
         {
-          "term": "mathrm supp",
+          "term": "mathop mathrm",
           "heading": false
         }
       ],
@@ -1266,15 +1266,15 @@
           "heading": true
         },
         {
-          "term": "mathrm supp",
-          "heading": false
-        },
-        {
           "term": "permutation zeta",
           "heading": false
         },
         {
           "term": "mathop mathrm",
+          "heading": false
+        },
+        {
+          "term": "mathrm supp",
           "heading": false
         },
         {
@@ -1326,7 +1326,7 @@
           "heading": false
         },
         {
-          "term": "mathrm supp",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
@@ -1426,11 +1426,11 @@
           "heading": false
         },
         {
-          "term": "des espaces",
+          "term": "saliola",
           "heading": false
         },
         {
-          "term": "saliola",
+          "term": "des espaces",
           "heading": false
         },
         {
@@ -1500,11 +1500,11 @@
       "heading": false
     },
     {
-      "term": "operators mathbf",
+      "term": "equiv mathbf",
       "heading": false
     },
     {
-      "term": "equiv mathbf",
+      "term": "operators mathbf",
       "heading": false
     }
   ],

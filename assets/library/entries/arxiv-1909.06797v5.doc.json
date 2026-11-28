@@ -321,7 +321,7 @@
           "heading": false
         },
         {
-          "term": "cite verker",
+          "term": "cite kerov",
           "heading": false
         }
       ],
@@ -461,12 +461,12 @@
           "heading": false
         },
         {
-          "term": "growth",
-          "heading": true
-        },
-        {
           "term": "sum lambda",
           "heading": false
+        },
+        {
+          "term": "growth",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:plancherel} The Markovian growth process of large Young diagrams can be given a statistical interpretation described through a partition function. In order to achieve that we define a Young lattice \\cite{Eynard:2008mt} \\be\\label{eq:Ylattice} \\cY = \\bigcup\\limits_{k=0}^{\\infty} \\cY_k. \\ee All the members of $\\cY_k$ have same number of boxes but different shapes. $\\cY_k$ can be thought of as an ensemble of",
@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "footnotesize typical",
+          "term": "frac sigma",
           "heading": false
         },
         {
-          "term": "frac sigma",
+          "term": "footnotesize typical",
           "heading": false
         }
       ],
@@ -545,11 +545,11 @@
           "heading": false
         },
         {
-          "term": "limit shape",
+          "term": "cite math",
           "heading": false
         },
         {
-          "term": "cite math",
+          "term": "limit shape",
           "heading": false
         },
         {
@@ -601,15 +601,15 @@
           "heading": false
         },
         {
-          "term": "growth process",
-          "heading": false
-        },
-        {
           "term": "ben label",
           "heading": false
         },
         {
-          "term": "een",
+          "term": "growth process",
+          "heading": false
+        },
+        {
+          "term": "cite math",
           "heading": false
         }
       ],
@@ -637,15 +637,15 @@
           "heading": false
         },
         {
-          "term": "coupling phase",
-          "heading": false
-        },
-        {
           "term": "young",
           "heading": true
         },
         {
           "term": "dagger",
+          "heading": false
+        },
+        {
+          "term": "coupling phase",
           "heading": false
         },
         {
@@ -753,7 +753,7 @@
           "heading": false
         },
         {
-          "term": "een",
+          "term": "cite kerov",
           "heading": false
         }
       ],
@@ -793,11 +793,11 @@
           "heading": false
         },
         {
-          "term": "box number",
+          "term": "kerov",
           "heading": false
         },
         {
-          "term": "kerov",
+          "term": "box number",
           "heading": false
         },
         {
@@ -869,11 +869,11 @@
           "heading": false
         },
         {
-          "term": "state ket",
+          "term": "quad ket",
           "heading": false
         },
         {
-          "term": "quad ket",
+          "term": "state ket",
           "heading": false
         },
         {
@@ -1096,7 +1096,7 @@
           "heading": false
         },
         {
-          "term": "two-sheeted",
+          "term": "complexifying",
           "heading": false
         }
       ],
@@ -1144,7 +1144,7 @@
           "heading": false
         },
         {
-          "term": "collective string",
+          "term": "dutta",
           "heading": false
         }
       ],
@@ -1205,15 +1205,11 @@
       "heading": false
     },
     {
-      "term": "random young",
-      "heading": false
-    },
-    {
       "term": "young lattice",
       "heading": true
     },
     {
-      "term": "duttagopakumar ben",
+      "term": "random young",
       "heading": false
     },
     {
@@ -1221,11 +1217,15 @@
       "heading": false
     },
     {
+      "term": "duttagopakumar ben",
+      "heading": false
+    },
+    {
       "term": "rectangular young",
       "heading": false
     },
     {
-      "term": "gww model",
+      "term": "diagrams cite",
       "heading": false
     }
   ],

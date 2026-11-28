@@ -192,11 +192,11 @@
           "heading": false
         },
         {
-          "term": "medical collections",
+          "term": "cord",
           "heading": false
         },
         {
-          "term": "cord",
+          "term": "medical collections",
           "heading": false
         },
         {
@@ -348,7 +348,7 @@
           "heading": false
         },
         {
-          "term": "die topologie",
+          "term": "kauﬀman bracket",
           "heading": false
         }
       ],
@@ -389,19 +389,19 @@
       "heading": true
     },
     {
-      "term": "heegaard dissertation",
-      "heading": false
-    },
-    {
       "term": "trefoil knot",
       "heading": false
     },
     {
-      "term": "guthrie tait",
+      "term": "heegaard dissertation",
       "heading": false
     },
     {
       "term": "knot polynomial",
+      "heading": false
+    },
+    {
+      "term": "guthrie tait",
       "heading": false
     },
     {
@@ -417,7 +417,7 @@
       "heading": false
     },
     {
-      "term": "poul heegaard",
+      "term": "eight knot",
       "heading": false
     }
   ],

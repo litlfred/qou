@@ -143,7 +143,7 @@
           "heading": false
         },
         {
-          "term": "tous droits",
+          "term": "elsevier masson",
           "heading": false
         }
       ],
@@ -167,11 +167,11 @@
           "heading": false
         },
         {
-          "term": "des séries",
+          "term": "corps des",
           "heading": false
         },
         {
-          "term": "corps des",
+          "term": "des séries",
           "heading": false
         }
       ],
@@ -199,15 +199,15 @@
           "heading": false
         },
         {
+          "term": "pur isocline",
+          "heading": false
+        },
+        {
           "term": "les pentes",
           "heading": false
         },
         {
           "term": "sous-modules aux",
-          "heading": false
-        },
-        {
-          "term": "pur isocline",
           "heading": false
         },
         {
@@ -219,7 +219,7 @@
           "heading": false
         },
         {
-          "term": "somme directe",
+          "term": "forme normale",
           "heading": false
         }
       ],
@@ -243,19 +243,7 @@
           "heading": true
         },
         {
-          "term": "une forme",
-          "heading": false
-        },
-        {
           "term": "pentes non",
-          "heading": false
-        },
-        {
-          "term": "une classe",
-          "heading": false
-        },
-        {
-          "term": "non entières",
           "heading": false
         },
         {
@@ -263,11 +251,23 @@
           "heading": false
         },
         {
-          "term": "des représentants",
+          "term": "une forme",
+          "heading": false
+        },
+        {
+          "term": "une classe",
           "heading": false
         },
         {
           "term": "cas deux",
+          "heading": false
+        },
+        {
+          "term": "des représentants",
+          "heading": false
+        },
+        {
+          "term": "non entières",
           "heading": false
         }
       ],
@@ -287,10 +287,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "opérateurs",
-          "heading": true
-        },
-        {
           "term": "aux q-différences",
           "heading": false
         },
@@ -299,7 +295,15 @@
           "heading": false
         },
         {
-          "term": "pour tout",
+          "term": "opérateurs",
+          "heading": true
+        },
+        {
+          "term": "entière négative",
+          "heading": false
+        },
+        {
+          "term": "cocycles privilégiés",
           "heading": false
         },
         {
@@ -307,16 +311,12 @@
           "heading": false
         },
         {
+          "term": "pour tout",
+          "heading": false
+        },
+        {
           "term": "est",
           "heading": false
-        },
-        {
-          "term": "module aux",
-          "heading": false
-        },
-        {
-          "term": "stokes",
-          "heading": true
         }
       ],
       "extract": "3. Opérateurs de Stokes A un module aux q-différences M = (K n,ΦA) où, sans perte de généralité, la matrice A est peut-être prise dans GLn(C[z, z−1]), on associe un ﬁbré vectoriel holomorphe FM sur la courbe elliptique Eq = C∗/qZ, déﬁni par FM = C∗×Cn (z,X)∼(qz,A(z)X) (cf. [8]). Dans [6] ou [8], si M est pur isocline de pente entière négative, on a un isomorphisme du type F(M, 1) ∼= H1(Eq,FM), obtenu grâce à la",
@@ -343,10 +343,6 @@
           "heading": true
         },
         {
-          "term": "est une",
-          "heading": false
-        },
-        {
           "term": "aux q-différences",
           "heading": false
         },
@@ -355,15 +351,19 @@
           "heading": false
         },
         {
+          "term": "est une",
+          "heading": false
+        },
+        {
           "term": "une racine",
           "heading": false
         },
         {
-          "term": "des équations",
+          "term": "est alors",
           "heading": false
         },
         {
-          "term": "est alors",
+          "term": "des équations",
           "heading": false
         }
       ],
@@ -429,11 +429,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "aux q-différences",
+      "term": "q-différences pentes",
       "heading": true
     },
     {
-      "term": "q-différences pentes",
+      "term": "aux q-différences",
       "heading": true
     },
     {
@@ -449,19 +449,19 @@
       "heading": false
     },
     {
-      "term": "est une",
-      "heading": false
-    },
-    {
       "term": "les pentes",
       "heading": false
     },
     {
-      "term": "pentes entières",
-      "heading": true
+      "term": "est une",
+      "heading": false
     },
     {
       "term": "galois des",
+      "heading": true
+    },
+    {
+      "term": "pentes entières",
       "heading": true
     },
     {
@@ -469,8 +469,8 @@
       "heading": false
     },
     {
-      "term": "équations aux",
-      "heading": false
+      "term": "pentes non",
+      "heading": true
     },
     {
       "term": "module aux",

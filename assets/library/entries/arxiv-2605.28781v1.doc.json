@@ -615,16 +615,16 @@
           "heading": false
         },
         {
+          "term": "lattice",
+          "heading": true
+        },
+        {
           "term": "mathopen left",
           "heading": false
         },
         {
           "term": "infty leq",
           "heading": false
-        },
-        {
-          "term": "lattice",
-          "heading": true
         }
       ],
       "extract": "The ring of algebraic integers $\\mathcal{O}_K$ can be viewed as a lattice of rank $d$ in $\\mathbb{R}^d$ via the Minkowski embedding $$\\alpha \\mapsto (\\sigma_1(\\alpha),\\ldots,\\sigma_d(\\alpha)),$$ where $\\sigma_1,\\ldots,\\sigma_d$ are the embeddings $\\sigma_i\\colon K\\hookrightarrow \\mathbb{R}$. The covolume of this lattice is $\\Delta_K^{1/2}$ (see [@La70 V, Lemma 2]). We write $$B^+(X) = \\{ \\alpha \\in \\mathcal{O}_K :",
@@ -667,11 +667,11 @@
           "heading": false
         },
         {
-          "term": "lem-unitsep",
+          "term": "infty leq",
           "heading": false
         },
         {
-          "term": "infty leq",
+          "term": "lem-unitsep",
           "heading": false
         }
       ],
@@ -763,11 +763,11 @@
           "heading": false
         },
         {
-          "term": "presented",
+          "term": "argument",
           "heading": false
         },
         {
-          "term": "argument",
+          "term": "presented",
           "heading": false
         }
       ],
@@ -799,11 +799,11 @@
           "heading": false
         },
         {
-          "term": "improved",
+          "term": "rank",
           "heading": false
         },
         {
-          "term": "rank",
+          "term": "improved",
           "heading": false
         },
         {
@@ -967,11 +967,11 @@
           "heading": false
         },
         {
-          "term": "leq mathopen",
+          "term": "frac mathopen",
           "heading": false
         },
         {
-          "term": "frac mathopen",
+          "term": "leq mathopen",
           "heading": false
         },
         {
@@ -1027,11 +1027,11 @@
           "heading": false
         },
         {
-          "term": "urgen neukirch",
+          "term": "dmitrii zhelezov",
           "heading": false
         },
         {
-          "term": "dmitrii zhelezov",
+          "term": "urgen neukirch",
           "heading": false
         },
         {

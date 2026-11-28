@@ -561,11 +561,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantum modularity",
+          "term": "modularity conjecture",
           "heading": false
         },
         {
-          "term": "modularity conjecture",
+          "term": "quantum modularity",
           "heading": false
         },
         {
@@ -636,11 +636,11 @@
           "heading": false
         },
         {
-          "term": "smoothed optimal",
+          "term": "perturbative series",
           "heading": false
         },
         {
-          "term": "perturbative series",
+          "term": "smoothed optimal",
           "heading": false
         }
       ],
@@ -687,11 +687,11 @@
           "heading": false
         },
         {
-          "term": "qmca",
+          "term": "endsmallmatrix bigr",
           "heading": false
         },
         {
-          "term": "endsmallmatrix bigr",
+          "term": "qmca",
           "heading": false
         },
         {
@@ -930,12 +930,12 @@
           "heading": false
         },
         {
-          "term": "power series",
-          "heading": true
-        },
-        {
           "term": "phi gamma",
           "heading": false
+        },
+        {
+          "term": "power series",
+          "heading": true
         },
         {
           "term": "phi bigl",
@@ -1254,11 +1254,11 @@
           "heading": false
         },
         {
-          "term": "refined qmc",
+          "term": "sigma",
           "heading": false
         },
         {
-          "term": "sigma",
+          "term": "refined qmc",
           "heading": false
         }
       ],
@@ -1386,11 +1386,11 @@
           "heading": false
         },
         {
-          "term": "text red",
+          "term": "mathbf sigma",
           "heading": false
         },
         {
-          "term": "mathbf sigma",
+          "term": "text red",
           "heading": false
         },
         {
@@ -1494,11 +1494,11 @@
           "heading": false
         },
         {
-          "term": "series alpha",
+          "term": "phi alpha",
           "heading": false
         },
         {
-          "term": "phi alpha",
+          "term": "series alpha",
           "heading": false
         }
       ],
@@ -1893,7 +1893,7 @@
           "heading": false
         },
         {
-          "term": "prod bigl",
+          "term": "aligned mathcal",
           "heading": false
         }
       ],
@@ -2021,12 +2021,12 @@
           "heading": false
         },
         {
-          "term": "power series",
-          "heading": true
-        },
-        {
           "term": "same holonomic",
           "heading": false
+        },
+        {
+          "term": "power series",
+          "heading": true
         },
         {
           "term": "qholo",
@@ -2679,12 +2679,12 @@
       "heading": false
     },
     {
-      "term": "phi series",
-      "heading": true
-    },
-    {
       "term": "mathbb big",
       "heading": false
+    },
+    {
+      "term": "phi series",
+      "heading": true
     },
     {
       "term": "power series",
@@ -2699,19 +2699,19 @@
       "heading": false
     },
     {
-      "term": "zeta mathbf",
-      "heading": false
-    },
-    {
       "term": "mathbf widehat",
       "heading": false
     },
     {
-      "term": "series alpha",
+      "term": "zeta mathbf",
       "heading": false
     },
     {
       "term": "mathbb bigl",
+      "heading": false
+    },
+    {
+      "term": "series alpha",
       "heading": false
     },
     {

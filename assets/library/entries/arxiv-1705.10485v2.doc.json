@@ -460,15 +460,15 @@
           "heading": false
         },
         {
-          "term": "converges mod",
-          "heading": false
-        },
-        {
           "term": "mathbb converges",
           "heading": false
         },
         {
           "term": "poisson law",
+          "heading": false
+        },
+        {
+          "term": "fmn",
           "heading": false
         }
       ],
@@ -516,7 +516,7 @@
           "heading": false
         },
         {
-          "term": "mod-gaussian convergence",
+          "term": "dependency graphs",
           "heading": false
         }
       ],
@@ -648,10 +648,6 @@
           "heading": false
         },
         {
-          "term": "control",
-          "heading": true
-        },
-        {
           "term": "alpha leq",
           "heading": false
         },
@@ -661,6 +657,10 @@
         },
         {
           "term": "residues theta",
+          "heading": false
+        },
+        {
+          "term": "hyp",
           "heading": false
         }
       ],
@@ -688,11 +688,11 @@
           "heading": false
         },
         {
-          "term": "langle vphantom",
+          "term": "vphantom mathrm",
           "heading": false
         },
         {
-          "term": "vphantom mathrm",
+          "term": "langle vphantom",
           "heading": false
         },
         {
@@ -1051,11 +1051,11 @@
           "heading": false
         },
         {
-          "term": "lévy--khintchine triplet",
+          "term": "frac alpha",
           "heading": false
         },
         {
-          "term": "frac alpha",
+          "term": "lévy--khintchine triplet",
           "heading": false
         },
         {
@@ -1091,19 +1091,19 @@
           "heading": false
         },
         {
-          "term": "mathrm usp",
-          "heading": false
-        },
-        {
           "term": "frac zeta",
           "heading": false
         },
         {
-          "term": "frac log",
+          "term": "mathrm usp",
           "heading": false
         },
         {
           "term": "frac gamma",
+          "heading": false
+        },
+        {
+          "term": "frac log",
           "heading": false
         },
         {
@@ -1246,11 +1246,11 @@
           "heading": true
         },
         {
-          "term": "mathrm var",
+          "term": "cumulants kol",
           "heading": false
         },
         {
-          "term": "cumulants kol",
+          "term": "mathrm var",
           "heading": false
         },
         {
@@ -1258,12 +1258,12 @@
           "heading": false
         },
         {
-          "term": "random variables",
-          "heading": true
-        },
-        {
           "term": "mathrm cov",
           "heading": false
+        },
+        {
+          "term": "random variables",
+          "heading": true
         },
         {
           "term": "frac mathrm",
@@ -1502,11 +1502,11 @@
           "heading": false
         },
         {
-          "term": "mod-gaussian convergence",
+          "term": "berry esseen",
           "heading": false
         },
         {
-          "term": "berry esseen",
+          "term": "mod-gaussian convergence",
           "heading": false
         },
         {

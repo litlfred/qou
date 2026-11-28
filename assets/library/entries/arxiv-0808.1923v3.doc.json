@@ -504,7 +504,7 @@
           "heading": false
         },
         {
-          "term": "thin homotopy",
+          "term": "groupoid mathcal",
           "heading": false
         }
       ],
@@ -595,11 +595,11 @@
           "heading": true
         },
         {
-          "term": "holo mathrm",
+          "term": "mathrm triv",
           "heading": false
         },
         {
-          "term": "mathrm triv",
+          "term": "holo mathrm",
           "heading": false
         },
         {
@@ -615,7 +615,7 @@
           "heading": false
         },
         {
-          "term": "rightarrow holo",
+          "term": "transport mathrm",
           "heading": false
         }
       ],
@@ -755,11 +755,11 @@
           "heading": false
         },
         {
-          "term": "curvature mathrm",
+          "term": "functor mathrm",
           "heading": false
         },
         {
-          "term": "functor mathrm",
+          "term": "curvature mathrm",
           "heading": false
         }
       ],
@@ -867,11 +867,11 @@
           "heading": false
         },
         {
-          "term": "alpha holo",
+          "term": "mathrm triv",
           "heading": false
         },
         {
-          "term": "mathrm triv",
+          "term": "alpha holo",
           "heading": false
         },
         {
@@ -975,11 +975,11 @@
           "heading": false
         },
         {
-          "term": "transport mathcal",
+          "term": "mathcal mathrm",
           "heading": false
         },
         {
-          "term": "tra infty",
+          "term": "transport mathcal",
           "heading": false
         }
       ],
@@ -1115,7 +1115,7 @@
           "heading": false
         },
         {
-          "term": "red circ",
+          "term": "erf rhol",
           "heading": false
         }
       ],
@@ -1139,12 +1139,12 @@
           "heading": false
         },
         {
-          "term": "surface holonomy",
-          "heading": true
-        },
-        {
           "term": "euscript gamma",
           "heading": false
+        },
+        {
+          "term": "surface holonomy",
+          "heading": true
         },
         {
           "term": "tau euscript",
@@ -1283,11 +1283,11 @@
       "heading": false
     },
     {
-      "term": "tra end",
+      "term": "triv alpha",
       "heading": false
     },
     {
-      "term": "triv alpha",
+      "term": "tra end",
       "heading": false
     }
   ],

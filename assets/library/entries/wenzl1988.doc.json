@@ -88,11 +88,11 @@
           "heading": false
         },
         {
-          "term": "modifications",
+          "term": "periodic",
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "modifications",
           "heading": false
         },
         {
@@ -308,11 +308,11 @@
           "heading": false
         },
         {
-          "term": "contains direct",
+          "term": "subfactors",
           "heading": false
         },
         {
-          "term": "subfactors",
+          "term": "contains direct",
           "heading": false
         },
         {
@@ -394,7 +394,7 @@
           "heading": false
         },
         {
-          "term": "additional condition",
+          "term": "subfactors",
           "heading": false
         }
       ],
@@ -794,11 +794,11 @@
           "heading": false
         },
         {
-          "term": "tableaux",
+          "term": "well-defined",
           "heading": false
         },
         {
-          "term": "well-defined",
+          "term": "tableaux",
           "heading": false
         },
         {
@@ -849,7 +849,7 @@
           "heading": false
         },
         {
-          "term": "limites",
+          "term": "aea",
           "heading": false
         }
       ],
@@ -915,15 +915,15 @@
           "heading": false
         },
         {
+          "term": "icn",
+          "heading": false
+        },
+        {
           "term": "wenz",
           "heading": false
         },
         {
           "term": "hilbert space",
-          "heading": false
-        },
-        {
-          "term": "subal",
           "heading": false
         }
       ],
@@ -954,11 +954,11 @@
           "heading": false
         },
         {
-          "term": "ible",
+          "term": "len",
           "heading": false
         },
         {
-          "term": "len",
+          "term": "ible",
           "heading": false
         }
       ],
@@ -1145,11 +1145,11 @@
           "heading": false
         },
         {
-          "term": "qtn",
+          "term": "gantt",
           "heading": false
         },
         {
-          "term": "gantt",
+          "term": "qtn",
           "heading": false
         },
         {
@@ -1421,11 +1421,11 @@
           "heading": false
         },
         {
-          "term": "wenzl",
+          "term": "math",
           "heading": false
         },
         {
-          "term": "math",
+          "term": "wenzl",
           "heading": false
         }
       ],
@@ -1472,15 +1472,15 @@
       "heading": false
     },
     {
+      "term": "dimensional algebras",
+      "heading": false
+    },
+    {
       "term": "index sin",
       "heading": false
     },
     {
       "term": "minimal projection",
-      "heading": false
-    },
-    {
-      "term": "dimensional algebras",
       "heading": false
     },
     {

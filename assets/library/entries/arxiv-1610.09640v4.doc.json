@@ -1494,11 +1494,11 @@
           "heading": false
         },
         {
-          "term": "balanced dualizing",
+          "term": "triangulated categories",
           "heading": false
         },
         {
-          "term": "triangulated categories",
+          "term": "balanced dualizing",
           "heading": false
         },
         {
@@ -1612,11 +1612,11 @@
           "heading": false
         },
         {
-          "term": "complex concentrated",
+          "term": "amnon yekutieli",
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "complex concentrated",
           "heading": false
         }
       ],
@@ -1712,7 +1712,7 @@
           "heading": false
         },
         {
-          "term": "derived bifunctors",
+          "term": "graded a-modules",
           "heading": false
         }
       ],
@@ -2219,11 +2219,11 @@
           "heading": false
         },
         {
-          "term": "inverse system",
+          "term": "category ind",
           "heading": false
         },
         {
-          "term": "category ind",
+          "term": "inverse system",
           "heading": false
         },
         {
@@ -2378,11 +2378,11 @@
           "heading": false
         },
         {
-          "term": "additive subcategory",
+          "term": "abelian category",
           "heading": false
         },
         {
-          "term": "abelian category",
+          "term": "additive subcategory",
           "heading": false
         },
         {
@@ -2534,11 +2534,11 @@
           "heading": false
         },
         {
-          "term": "splitting",
+          "term": "epimorphism",
           "heading": false
         },
         {
-          "term": "epimorphism",
+          "term": "splitting",
           "heading": false
         }
       ],
@@ -2914,11 +2914,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnd covering",
+          "term": "amnon yekutieli",
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "ﬁnd covering",
           "heading": false
         },
         {
@@ -2958,11 +2958,11 @@
           "heading": false
         },
         {
-          "term": "cstr",
+          "term": "graded module",
           "heading": false
         },
         {
-          "term": "graded module",
+          "term": "cstr",
           "heading": false
         },
         {
@@ -3113,12 +3113,12 @@
           "heading": false
         },
         {
-          "term": "cstr",
-          "heading": false
-        },
-        {
           "term": "morphism",
           "heading": true
+        },
+        {
+          "term": "cstr",
+          "heading": false
         },
         {
           "term": "abelian category",
@@ -3393,7 +3393,7 @@
           "heading": false
         },
         {
-          "term": "contravariant statement",
+          "term": "every distinguished",
           "heading": false
         }
       ],
@@ -3485,11 +3485,11 @@
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "distinguished triangles",
           "heading": false
         },
         {
-          "term": "distinguished triangles",
+          "term": "amnon yekutieli",
           "heading": false
         }
       ],
@@ -3821,11 +3821,11 @@
           "heading": false
         },
         {
-          "term": "triangulated subcategory",
+          "term": "distinguished triangles",
           "heading": false
         },
         {
-          "term": "distinguished triangles",
+          "term": "triangulated subcategory",
           "heading": false
         },
         {
@@ -4025,7 +4025,7 @@
           "heading": false
         },
         {
-          "term": "concentrated",
+          "term": "faithful",
           "heading": false
         }
       ],
@@ -4129,11 +4129,11 @@
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "triangulated categories",
           "heading": false
         },
         {
-          "term": "triangulated categories",
+          "term": "amnon yekutieli",
           "heading": false
         },
         {
@@ -4293,11 +4293,11 @@
           "heading": false
         },
         {
-          "term": "trfun",
+          "term": "triangulated category",
           "heading": false
         },
         {
-          "term": "triangulated category",
+          "term": "trfun",
           "heading": false
         }
       ],
@@ -4465,11 +4465,11 @@
           "heading": false
         },
         {
-          "term": "amnon yekutieli",
+          "term": "indica tors",
           "heading": false
         },
         {
-          "term": "yekutieli apr",
+          "term": "amnon yekutieli",
           "heading": false
         }
       ],
@@ -5016,7 +5016,7 @@
           "heading": false
         },
         {
-          "term": "uations",
+          "term": "rings",
           "heading": false
         },
         {
@@ -5056,11 +5056,11 @@
           "heading": false
         },
         {
-          "term": "interval con",
+          "term": "integer interval",
           "heading": false
         },
         {
-          "term": "integer interval",
+          "term": "interval con",
           "heading": false
         },
         {
@@ -5156,11 +5156,11 @@
           "heading": false
         },
         {
-          "term": "injective dimension",
+          "term": "projective concentration",
           "heading": false
         },
         {
-          "term": "projective concentration",
+          "term": "injective dimension",
           "heading": false
         },
         {
@@ -5184,11 +5184,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cohomological displacement",
+          "term": "stupid truncation",
           "heading": false
         },
         {
-          "term": "stupid truncation",
+          "term": "cohomological displacement",
           "heading": false
         },
         {
@@ -5212,7 +5212,7 @@
           "heading": false
         },
         {
-          "term": "smart trunca",
+          "term": "triangulated category",
           "heading": false
         }
       ],
@@ -5236,11 +5236,11 @@
           "heading": false
         },
         {
-          "term": "functor rcindu",
+          "term": "functor restu",
           "heading": false
         },
         {
-          "term": "functor restu",
+          "term": "functor rcindu",
           "heading": false
         },
         {
@@ -5252,11 +5252,11 @@
           "heading": false
         },
         {
-          "term": "backward adjunction",
+          "term": "functor indu",
           "heading": false
         },
         {
-          "term": "functor indu",
+          "term": "backward adjunction",
           "heading": false
         },
         {
@@ -5404,7 +5404,7 @@
           "heading": false
         },
         {
-          "term": "tensor displace",
+          "term": "homa",
           "heading": false
         }
       ],
@@ -5596,7 +5596,7 @@
           "heading": false
         },
         {
-          "term": "minimal injective",
+          "term": "amnon yekutieli",
           "heading": false
         }
       ],
@@ -5808,11 +5808,11 @@
           "heading": true
         },
         {
-          "term": "bop",
+          "term": "functor rhoma",
           "heading": false
         },
         {
-          "term": "functor rhoma",
+          "term": "bop",
           "heading": false
         },
         {
@@ -5968,7 +5968,7 @@
           "heading": false
         },
         {
-          "term": "chmd",
+          "term": "yekutieli apr",
           "heading": false
         }
       ],
@@ -6368,11 +6368,11 @@
           "heading": false
         },
         {
-          "term": "m-torsion submodule",
+          "term": "functor rγm",
           "heading": false
         },
         {
-          "term": "functor rγm",
+          "term": "m-torsion submodule",
           "heading": false
         },
         {
@@ -6756,11 +6756,11 @@
           "heading": false
         },
         {
-          "term": "nondegenerate backward",
+          "term": "morphism trf",
           "heading": false
         },
         {
-          "term": "morphism trf",
+          "term": "nondegenerate backward",
           "heading": false
         }
       ],
@@ -7080,19 +7080,19 @@
           "heading": false
         },
         {
-          "term": "den bergh",
-          "heading": false
-        },
-        {
           "term": "derived categories",
           "heading": false
         },
         {
-          "term": "géometrie algébrique",
+          "term": "den bergh",
           "heading": false
         },
         {
           "term": "triangulated categories",
+          "heading": false
+        },
+        {
+          "term": "géometrie algébrique",
           "heading": false
         },
         {
@@ -7128,11 +7128,11 @@
           "heading": false
         },
         {
-          "term": "contravariant triangulated",
+          "term": "graded module",
           "heading": false
         },
         {
-          "term": "graded module",
+          "term": "contravariant triangulated",
           "heading": false
         },
         {

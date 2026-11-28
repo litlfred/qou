@@ -595,6 +595,10 @@
           "heading": true
         },
         {
+          "term": "b1t",
+          "heading": false
+        },
+        {
           "term": "modular q-holonomic",
           "heading": false
         },
@@ -612,10 +616,6 @@
         },
         {
           "term": "qai",
-          "heading": false
-        },
-        {
-          "term": "a2t",
           "heading": false
         }
       ],
@@ -814,7 +814,7 @@
           "heading": true
         },
         {
-          "term": "poles",
+          "term": "kqk",
           "heading": false
         }
       ],
@@ -862,7 +862,7 @@
           "heading": false
         },
         {
-          "term": "satisﬁes equation",
+          "term": "absolute weights",
           "heading": false
         }
       ],
@@ -1085,11 +1085,11 @@
           "heading": false
         },
         {
-          "term": "contour",
+          "term": "upwards",
           "heading": false
         },
         {
-          "term": "upwards",
+          "term": "contour",
           "heading": false
         },
         {
@@ -1121,11 +1121,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "q2b",
+          "term": "modular q-holonomic",
           "heading": false
         },
         {
-          "term": "modular q-holonomic",
+          "term": "q2b",
           "heading": false
         },
         {
@@ -1188,11 +1188,11 @@
           "heading": false
         },
         {
-          "term": "indicial polynomial",
+          "term": "modular q-holonomic",
           "heading": false
         },
         {
-          "term": "modular q-holonomic",
+          "term": "indicial polynomial",
           "heading": false
         },
         {
@@ -1436,11 +1436,11 @@
           "heading": false
         },
         {
-          "term": "simple poles",
+          "term": "elliptic functions",
           "heading": false
         },
         {
-          "term": "elliptic functions",
+          "term": "simple poles",
           "heading": false
         },
         {
@@ -1524,11 +1524,11 @@
           "heading": false
         },
         {
-          "term": "simple poles",
+          "term": "stavros garoufalidis",
           "heading": false
         },
         {
-          "term": "stavros garoufalidis",
+          "term": "simple poles",
           "heading": false
         },
         {
@@ -1572,15 +1572,15 @@
           "heading": false
         },
         {
+          "term": "modular q-holonomic",
+          "heading": false
+        },
+        {
           "term": "lim det",
           "heading": false
         },
         {
           "term": "πiξ",
-          "heading": false
-        },
-        {
-          "term": "modular q-holonomic",
           "heading": false
         },
         {
@@ -1703,11 +1703,11 @@
           "heading": false
         },
         {
-          "term": "marcos mari",
+          "term": "rinat kashaev",
           "heading": false
         },
         {
-          "term": "rinat kashaev",
+          "term": "marcos mari",
           "heading": false
         },
         {

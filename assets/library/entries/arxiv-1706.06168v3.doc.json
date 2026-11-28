@@ -494,11 +494,11 @@
           "heading": false
         },
         {
-          "term": "top-degree monic",
+          "term": "mathbb lambda",
           "heading": false
         },
         {
-          "term": "mathbb lambda",
+          "term": "top-degree monic",
           "heading": false
         },
         {
@@ -882,7 +882,7 @@
           "heading": false
         },
         {
-          "term": "real stability",
+          "term": "stable polynomial",
           "heading": false
         }
       ],
@@ -1006,11 +1006,11 @@
           "heading": false
         },
         {
-          "term": "cstab subsect",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "cstab subsect",
           "heading": false
         },
         {
@@ -1062,11 +1062,11 @@
           "heading": true
         },
         {
-          "term": "stability preserving",
+          "term": "weak omega",
           "heading": false
         },
         {
-          "term": "weak omega",
+          "term": "stability preserving",
           "heading": false
         },
         {
@@ -1090,12 +1090,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "stability",
-          "heading": true
-        },
-        {
           "term": "cops thm",
           "heading": false
+        },
+        {
+          "term": "stability",
+          "heading": true
         },
         {
           "term": "mathcal stability",
@@ -1446,7 +1446,7 @@
           "heading": false
         },
         {
-          "term": "maps rooted",
+          "term": "mathrm symb",
           "heading": false
         }
       ],
@@ -1688,11 +1688,11 @@
       "heading": false
     },
     {
-      "term": "symb subsect",
+      "term": "mathbb lambda",
       "heading": false
     },
     {
-      "term": "mathbb lambda",
+      "term": "symb subsect",
       "heading": false
     },
     {
@@ -1704,7 +1704,7 @@
       "heading": false
     },
     {
-      "term": "stability characterization",
+      "term": "cdot mathop",
       "heading": false
     },
     {
@@ -1712,11 +1712,11 @@
       "heading": true
     },
     {
-      "term": "cdot mathop",
+      "term": "stability characterization",
       "heading": false
     },
     {
-      "term": "mathcal stable",
+      "term": "symb lemma",
       "heading": false
     }
   ],

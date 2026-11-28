@@ -234,7 +234,7 @@
           "heading": false
         },
         {
-          "term": "daryl cooper",
+          "term": "simplex cannot",
           "heading": false
         },
         {
@@ -242,7 +242,7 @@
           "heading": false
         },
         {
-          "term": "simplex cannot",
+          "term": "daryl cooper",
           "heading": false
         },
         {
@@ -250,7 +250,7 @@
           "heading": false
         },
         {
-          "term": "lij",
+          "term": "aﬂi diﬀerential",
           "heading": false
         }
       ],
@@ -286,7 +286,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerentiating",
+          "term": "lemma",
           "heading": false
         }
       ],
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "dimensions",
+          "term": "though",
           "heading": false
         },
         {
-          "term": "though",
+          "term": "dimensions",
           "heading": false
         },
         {
@@ -579,12 +579,12 @@
       "heading": true
     },
     {
-      "term": "euclidean conformal",
-      "heading": true
-    },
-    {
       "term": "conformal simplex",
       "heading": false
+    },
+    {
+      "term": "euclidean conformal",
+      "heading": true
     },
     {
       "term": "hyperbolic conformal",

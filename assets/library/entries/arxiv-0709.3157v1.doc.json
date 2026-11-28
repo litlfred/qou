@@ -370,19 +370,15 @@
           "heading": true
         },
         {
-          "term": "rangle green",
-          "heading": false
-        },
-        {
           "term": "right rangle",
           "heading": false
         },
         {
-          "term": "langle left",
+          "term": "rangle green",
           "heading": false
         },
         {
-          "term": "resonances",
+          "term": "langle left",
           "heading": false
         },
         {
@@ -395,6 +391,10 @@
         },
         {
           "term": "mateu",
+          "heading": false
+        },
+        {
+          "term": "resonances",
           "heading": false
         }
       ],
@@ -452,11 +452,11 @@
       "heading": true
     },
     {
-      "term": "tensor currents",
+      "term": "cal chi",
       "heading": false
     },
     {
-      "term": "cal chi",
+      "term": "tensor currents",
       "heading": false
     },
     {

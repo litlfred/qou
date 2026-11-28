@@ -829,11 +829,11 @@
           "heading": false
         },
         {
-          "term": "geometric limit",
+          "term": "group mathrm",
           "heading": false
         },
         {
-          "term": "group mathrm",
+          "term": "geometric limit",
           "heading": false
         },
         {
@@ -1657,7 +1657,7 @@
           "heading": false
         },
         {
-          "term": "srs",
+          "term": "subindex",
           "heading": false
         }
       ],
@@ -1829,7 +1829,7 @@
           "heading": false
         },
         {
-          "term": "cong oplus",
+          "term": "cdots cong",
           "heading": false
         }
       ],
@@ -1865,11 +1865,11 @@
           "heading": false
         },
         {
-          "term": "black line",
+          "term": "mathbb times",
           "heading": false
         },
         {
-          "term": "mathbb times",
+          "term": "black line",
           "heading": false
         },
         {
@@ -1949,11 +1949,11 @@
           "heading": false
         },
         {
-          "term": "say zone",
+          "term": "two-color light",
           "heading": false
         },
         {
-          "term": "two-color light",
+          "term": "say zone",
           "heading": false
         },
         {
@@ -1965,8 +1965,8 @@
           "heading": false
         },
         {
-          "term": "leaves",
-          "heading": true
+          "term": "birds",
+          "heading": false
         }
       ],
       "extract": "In this section we will consider only two simple reflections, say $s$ and $r$, represented by two colors, say red and blue. We will explain a version of the Double Leaves Theorem in two colors but only for reduced expressions (we will see that the general version of this theorem (Theorem [\\[DL\\]](#DL){reference-type=\"ref\" reference=\"DL\"}) does not restrict to reduced expressions neither in the source nor in the",
@@ -2132,11 +2132,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "child nodes",
+          "term": "mathbb underline",
           "heading": false
         },
         {
-          "term": "mathbb underline",
+          "term": "child nodes",
           "heading": false
         },
         {
@@ -2304,7 +2304,7 @@
           "heading": false
         },
         {
-          "term": "dyer formula",
+          "term": "kazhdan-lusztig polynomials",
           "heading": false
         }
       ],
@@ -2357,11 +2357,11 @@
       "heading": false
     },
     {
-      "term": "srs rsr",
+      "term": "otimes rangle",
       "heading": false
     },
     {
-      "term": "otimes rangle",
+      "term": "srs rsr",
       "heading": false
     },
     {
@@ -2377,7 +2377,7 @@
       "heading": false
     },
     {
-      "term": "underbrace srs",
+      "term": "graded bimodules",
       "heading": false
     }
   ],

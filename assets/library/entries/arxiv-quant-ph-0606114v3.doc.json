@@ -614,11 +614,11 @@
           "heading": false
         },
         {
-          "term": "temperley lieb",
+          "term": "air force",
           "heading": false
         },
         {
-          "term": "air force",
+          "term": "temperley lieb",
           "heading": false
         }
       ],
@@ -650,12 +650,12 @@
           "heading": false
         },
         {
-          "term": "molecules",
-          "heading": false
-        },
-        {
           "term": "braids",
           "heading": true
+        },
+        {
+          "term": "molecules",
+          "heading": false
         },
         {
           "term": "dna",
@@ -702,7 +702,7 @@
           "heading": false
         },
         {
-          "term": "illus",
+          "term": "identical",
           "heading": false
         }
       ],
@@ -823,16 +823,16 @@
           "heading": false
         },
         {
-          "term": "quantum",
-          "heading": true
+          "term": "ket",
+          "heading": false
         },
         {
           "term": "conjugate transpose",
           "heading": false
         },
         {
-          "term": "ket",
-          "heading": false
+          "term": "quantum",
+          "heading": true
         },
         {
           "term": "quantum information",
@@ -879,11 +879,11 @@
           "heading": false
         },
         {
-          "term": "transforma tions",
+          "term": "quantum mechanical",
           "heading": false
         },
         {
-          "term": "quantum mechanical",
+          "term": "transforma tions",
           "heading": false
         },
         {
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "smoothing",
+          "term": "switching formula",
           "heading": false
         },
         {
-          "term": "switching formula",
+          "term": "smoothing",
           "heading": false
         },
         {
@@ -1163,7 +1163,7 @@
           "heading": false
         },
         {
-          "term": "contemplate",
+          "term": "matrix elements",
           "heading": false
         },
         {
@@ -1299,11 +1299,11 @@
           "heading": false
         },
         {
-          "term": "bra",
+          "term": "mappings",
           "heading": false
         },
         {
-          "term": "mappings",
+          "term": "bra",
           "heading": false
         },
         {
@@ -1699,15 +1699,15 @@
           "heading": false
         },
         {
-          "term": "nesting",
-          "heading": false
-        },
-        {
           "term": "asterisk",
           "heading": false
         },
         {
           "term": "recoupling theory",
+          "heading": false
+        },
+        {
+          "term": "nesting",
           "heading": false
         }
       ],
@@ -1861,15 +1861,11 @@
           "heading": false
         },
         {
-          "term": "figure calculate",
+          "term": "calculate tetrahedron",
           "heading": false
         },
         {
           "term": "figure illustrates",
-          "heading": false
-        },
-        {
-          "term": "calculate tetrahedron",
           "heading": false
         },
         {
@@ -1878,6 +1874,10 @@
         },
         {
           "term": "braiding operator",
+          "heading": false
+        },
+        {
+          "term": "projector",
           "heading": false
         }
       ],
@@ -1957,11 +1957,11 @@
           "heading": false
         },
         {
-          "term": "world scientiﬁc",
+          "term": "quantum mechanics",
           "heading": false
         },
         {
-          "term": "quantum mechanics",
+          "term": "world scientiﬁc",
           "heading": false
         },
         {
@@ -1973,7 +1973,7 @@
           "heading": false
         },
         {
-          "term": "quantum computing",
+          "term": "quantum computation",
           "heading": false
         }
       ],
@@ -2011,11 +2011,11 @@
       "heading": true
     },
     {
-      "term": "recoupling transformations",
+      "term": "unitary braid",
       "heading": false
     },
     {
-      "term": "unitary braid",
+      "term": "recoupling transformations",
       "heading": false
     },
     {

@@ -705,11 +705,11 @@
           "heading": false
         },
         {
-          "term": "coxeter systems",
+          "term": "hecke algebras",
           "heading": false
         },
         {
-          "term": "hecke algebras",
+          "term": "coxeter systems",
           "heading": false
         },
         {
@@ -1596,15 +1596,15 @@
           "heading": false
         },
         {
-          "term": "coinvariant",
-          "heading": false
-        },
-        {
           "term": "graded",
           "heading": false
         },
         {
           "term": "c-modules",
+          "heading": false
+        },
+        {
+          "term": "clariﬁes",
           "heading": false
         }
       ],
@@ -1692,11 +1692,11 @@
           "heading": false
         },
         {
-          "term": "dominant integral",
+          "term": "projective modules",
           "heading": false
         },
         {
-          "term": "projective modules",
+          "term": "dominant integral",
           "heading": false
         },
         {
@@ -1965,11 +1965,11 @@
           "heading": false
         },
         {
-          "term": "cambridge university",
+          "term": "coxeter groups",
           "heading": false
         },
         {
-          "term": "coxeter groups",
+          "term": "cambridge university",
           "heading": false
         },
         {
@@ -2092,7 +2092,7 @@
           "heading": false
         },
         {
-          "term": "entailed",
+          "term": "tensor product",
           "heading": false
         }
       ],

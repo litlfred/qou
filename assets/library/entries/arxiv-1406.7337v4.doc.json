@@ -210,7 +210,7 @@
           "heading": false
         },
         {
-          "term": "volume bounds",
+          "term": "braid diagram",
           "heading": false
         },
         {
@@ -409,11 +409,11 @@
           "heading": false
         },
         {
-          "term": "text ocs",
+          "term": "medium inner",
           "heading": false
         },
         {
-          "term": "medium inner",
+          "term": "text ocs",
           "heading": false
         }
       ],
@@ -500,12 +500,12 @@
           "heading": true
         },
         {
-          "term": "normal form",
-          "heading": true
-        },
-        {
           "term": "braid beta",
           "heading": false
+        },
+        {
+          "term": "normal form",
+          "heading": true
         },
         {
           "term": "emph schreier",
@@ -516,11 +516,11 @@
           "heading": false
         },
         {
-          "term": "word beta",
+          "term": "beta eta",
           "heading": false
         },
         {
-          "term": "beta eta",
+          "term": "word beta",
           "heading": false
         },
         {
@@ -678,11 +678,11 @@
       "heading": true
     },
     {
-      "term": "all-a circles",
+      "term": "syllables involve",
       "heading": false
     },
     {
-      "term": "syllables involve",
+      "term": "all-a circles",
       "heading": false
     }
   ],

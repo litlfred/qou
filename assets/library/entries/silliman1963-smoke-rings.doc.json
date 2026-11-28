@@ -99,7 +99,7 @@
           "heading": false
         },
         {
-          "term": "hydrodynamics",
+          "term": "aether",
           "heading": false
         }
       ],
@@ -138,11 +138,11 @@
           "heading": false
         },
         {
-          "term": "helmholtz",
+          "term": "thomson",
           "heading": false
         },
         {
-          "term": "thomson",
+          "term": "helmholtz",
           "heading": false
         },
         {
@@ -240,11 +240,11 @@
           "heading": false
         },
         {
-          "term": "textbook",
+          "term": "ibid",
           "heading": false
         },
         {
-          "term": "ibid",
+          "term": "textbook",
           "heading": false
         },
         {
@@ -355,7 +355,7 @@
           "heading": false
         },
         {
-          "term": "writings",
+          "term": "thomson",
           "heading": false
         }
       ],
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "atom",
+          "term": "boscovich",
           "heading": false
         },
         {
-          "term": "boscovich",
+          "term": "atom",
           "heading": false
         },
         {
@@ -457,11 +457,11 @@
           "heading": false
         },
         {
-          "term": "rotary",
+          "term": "fascination",
           "heading": false
         },
         {
-          "term": "edinburgh",
+          "term": "refraction",
           "heading": false
         }
       ],
@@ -492,11 +492,11 @@
           "heading": false
         },
         {
-          "term": "atom",
+          "term": "thomson",
           "heading": false
         },
         {
-          "term": "thomson",
+          "term": "atom",
           "heading": false
         },
         {
@@ -512,7 +512,7 @@
           "heading": false
         },
         {
-          "term": "kinetic theory",
+          "term": "same mass",
           "heading": false
         }
       ],
@@ -561,11 +561,11 @@
           "heading": false
         },
         {
-          "term": "atoms",
+          "term": "gases",
           "heading": false
         },
         {
-          "term": "gases",
+          "term": "atoms",
           "heading": false
         }
       ],
@@ -589,6 +589,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "sodium vapour",
+          "heading": false
+        },
+        {
           "term": "sodium atom",
           "heading": false
         },
@@ -597,11 +601,11 @@
           "heading": false
         },
         {
-          "term": "sodium light",
+          "term": "vortex motion",
           "heading": false
         },
         {
-          "term": "vortex motion",
+          "term": "sodium light",
           "heading": false
         },
         {
@@ -614,10 +618,6 @@
         },
         {
           "term": "translational velocity",
-          "heading": false
-        },
-        {
-          "term": "vibration",
           "heading": false
         }
       ],
@@ -718,11 +718,11 @@
           "heading": false
         },
         {
-          "term": "elasticity",
+          "term": "aether",
           "heading": false
         },
         {
-          "term": "aether",
+          "term": "elasticity",
           "heading": false
         }
       ],

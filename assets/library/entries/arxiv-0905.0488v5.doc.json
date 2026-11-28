@@ -392,12 +392,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gerbe opn",
-          "heading": false
-        },
-        {
           "term": "crossed groupoids",
           "heading": true
+        },
+        {
+          "term": "gerbe opn",
+          "heading": false
         },
         {
           "term": "bsym opn",
@@ -420,7 +420,7 @@
           "heading": false
         },
         {
-          "term": "twocat assoc",
+          "term": "aut gerbe",
           "heading": false
         }
       ],
@@ -640,11 +640,11 @@
           "heading": false
         },
         {
-          "term": "coverings bsym",
+          "term": "mcal mrm",
           "heading": false
         },
         {
-          "term": "mcal mrm",
+          "term": "coverings bsym",
           "heading": false
         },
         {
@@ -696,11 +696,11 @@
           "heading": false
         },
         {
-          "term": "boprod mcal",
+          "term": "psi bsym",
           "heading": false
         },
         {
-          "term": "psi bsym",
+          "term": "boprod mcal",
           "heading": false
         },
         {
@@ -800,11 +800,11 @@
           "heading": false
         },
         {
-          "term": "van den",
+          "term": "gorokhovsky",
           "heading": false
         },
         {
-          "term": "gorokhovsky",
+          "term": "van den",
           "heading": false
         }
       ],
@@ -881,11 +881,11 @@
       "heading": false
     },
     {
-      "term": "hot mcal",
+      "term": "circ opn",
       "heading": false
     },
     {
-      "term": "circ opn",
+      "term": "sheaf mcal",
       "heading": false
     }
   ],

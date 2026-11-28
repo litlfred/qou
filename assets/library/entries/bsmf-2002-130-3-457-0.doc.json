@@ -293,11 +293,11 @@
           "heading": false
         },
         {
-          "term": "projective line",
+          "term": "hyperbolic planes",
           "heading": false
         },
         {
-          "term": "hyperbolic planes",
+          "term": "projective line",
           "heading": false
         },
         {
@@ -329,12 +329,12 @@
           "heading": true
         },
         {
-          "term": "line segment",
-          "heading": true
-        },
-        {
           "term": "polyhedron trun",
           "heading": false
+        },
+        {
+          "term": "line segment",
+          "heading": true
         },
         {
           "term": "hyperbolic half-spaces",
@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "open neighborhood",
+          "term": "corresponding faces",
           "heading": false
         },
         {
-          "term": "corresponding faces",
+          "term": "open neighborhood",
           "heading": false
         }
       ],
@@ -541,7 +541,7 @@
           "heading": false
         },
         {
-          "term": "model polyhedron",
+          "term": "dihedral angle",
           "heading": false
         }
       ],
@@ -577,11 +577,11 @@
           "heading": false
         },
         {
-          "term": "dual graph",
+          "term": "dihedral angle",
           "heading": false
         },
         {
-          "term": "dihedral angle",
+          "term": "dual graph",
           "heading": false
         },
         {

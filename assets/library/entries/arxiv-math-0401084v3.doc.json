@@ -179,11 +179,11 @@
           "heading": false
         },
         {
-          "term": "log bigl",
+          "term": "frac sqrt",
           "heading": false
         },
         {
-          "term": "frac sqrt",
+          "term": "log bigl",
           "heading": false
         },
         {
@@ -267,10 +267,6 @@
           "heading": false
         },
         {
-          "term": "partial eta",
-          "heading": false
-        },
-        {
           "term": "eta frac",
           "heading": false
         },
@@ -279,15 +275,19 @@
           "heading": false
         },
         {
+          "term": "partial eta",
+          "heading": false
+        },
+        {
           "term": "eta right",
           "heading": false
         },
         {
-          "term": "text tencyr",
+          "term": "eta left",
           "heading": false
         },
         {
-          "term": "eta left",
+          "term": "text tencyr",
           "heading": false
         },
         {
@@ -413,11 +413,11 @@
       "heading": false
     },
     {
-      "term": "sqrt log",
+      "term": "frac sqrt",
       "heading": false
     },
     {
-      "term": "frac sqrt",
+      "term": "sqrt log",
       "heading": false
     },
     {
@@ -445,7 +445,7 @@
       "heading": false
     },
     {
-      "term": "log eta",
+      "term": "eta frac",
       "heading": false
     },
     {

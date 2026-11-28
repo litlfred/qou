@@ -244,7 +244,7 @@
           "heading": false
         },
         {
-          "term": "bounds",
+          "term": "error-correcting",
           "heading": false
         }
       ],
@@ -307,7 +307,7 @@
           "heading": false
         },
         {
-          "term": "noam elkies",
+          "term": "unimodular lattice",
           "heading": false
         }
       ],
@@ -335,11 +335,11 @@
           "heading": true
         },
         {
-          "term": "summation formula",
+          "term": "admissibility",
           "heading": false
         },
         {
-          "term": "admissibility",
+          "term": "summation formula",
           "heading": false
         },
         {
@@ -663,11 +663,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dense packing",
+          "term": "periodic packing",
           "heading": false
         },
         {
-          "term": "periodic packing",
+          "term": "dense packing",
           "heading": false
         },
         {
@@ -763,11 +763,11 @@
           "heading": false
         },
         {
-          "term": "optimal density",
+          "term": "levenshtein",
           "heading": false
         },
         {
-          "term": "levenshtein",
+          "term": "optimal density",
           "heading": false
         },
         {
@@ -793,11 +793,11 @@
       "heading": false
     },
     {
-      "term": "packing density",
+      "term": "lattice packing",
       "heading": false
     },
     {
-      "term": "lattice packing",
+      "term": "packing density",
       "heading": false
     },
     {

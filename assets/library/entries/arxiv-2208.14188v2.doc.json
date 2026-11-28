@@ -319,19 +319,19 @@
           "heading": false
         },
         {
-          "term": "stokes automorphisms",
-          "heading": false
-        },
-        {
           "term": "cite gukov",
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "stokes automorphisms",
           "heading": false
         },
         {
           "term": "cite witten",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
           "heading": false
         }
       ],
@@ -418,12 +418,12 @@
           "heading": true
         },
         {
-          "term": "resurgent structure",
-          "heading": true
-        },
-        {
           "term": "stokes ray",
           "heading": false
+        },
+        {
+          "term": "resurgent structure",
+          "heading": true
         },
         {
           "term": "stokes discontinuity",
@@ -529,7 +529,7 @@
           "heading": false
         },
         {
-          "term": "zeta theta",
+          "term": "begin align",
           "heading": false
         },
         {
@@ -537,7 +537,7 @@
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "zeta theta",
           "heading": false
         },
         {
@@ -633,11 +633,11 @@
           "heading": false
         },
         {
-          "term": "stokes automorphisms",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "stokes automorphisms",
           "heading": false
         },
         {
@@ -688,7 +688,7 @@
           "heading": false
         },
         {
-          "term": "zeta theta",
+          "term": "begin align",
           "heading": false
         },
         {
@@ -696,7 +696,7 @@
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "zeta theta",
           "heading": false
         },
         {
@@ -784,11 +784,11 @@
           "heading": false
         },
         {
-          "term": "stokes automorphisms",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "stokes automorphisms",
           "heading": false
         },
         {
@@ -832,11 +832,11 @@
           "heading": false
         },
         {
-          "term": "resurgent structures",
+          "term": "cite ito",
           "heading": false
         },
         {
-          "term": "cite ito",
+          "term": "resurgent structures",
           "heading": false
         },
         {
@@ -844,11 +844,11 @@
           "heading": false
         },
         {
-          "term": "stokes constants",
+          "term": "xec",
           "heading": false
         },
         {
-          "term": "xec",
+          "term": "stokes constants",
           "heading": false
         }
       ],
@@ -1010,11 +1010,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "gauge theories",
           "heading": false
         },
         {
-          "term": "gauge theories",
+          "term": "phys",
           "heading": false
         }
       ],
@@ -1076,11 +1076,11 @@
       "heading": false
     },
     {
-      "term": "align pmb",
+      "term": "phi knot",
       "heading": false
     },
     {
-      "term": "phi knot",
+      "term": "align pmb",
       "heading": false
     },
     {

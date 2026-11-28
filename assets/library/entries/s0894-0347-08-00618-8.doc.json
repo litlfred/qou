@@ -319,19 +319,19 @@
           "heading": false
         },
         {
-          "term": "exclusion processes",
-          "heading": false
-        },
-        {
           "term": "exclusion evolutions",
           "heading": false
         },
         {
-          "term": "stochastic domination",
+          "term": "exclusion processes",
           "heading": false
         },
         {
           "term": "symmetric exclusion",
+          "heading": false
+        },
+        {
+          "term": "stochastic domination",
           "heading": false
         },
         {
@@ -614,11 +614,11 @@
           "heading": false
         },
         {
-          "term": "non-negative coeﬃcients",
+          "term": "multi-aﬃne",
           "heading": false
         },
         {
-          "term": "multi-aﬃne",
+          "term": "non-negative coeﬃcients",
           "heading": false
         },
         {
@@ -986,11 +986,11 @@
           "heading": false
         },
         {
-          "term": "semi-deﬁnite matrices",
+          "term": "real-rooted polynomials",
           "heading": false
         },
         {
-          "term": "real-rooted polynomials",
+          "term": "semi-deﬁnite matrices",
           "heading": false
         },
         {
@@ -1254,11 +1254,11 @@
           "heading": false
         },
         {
-          "term": "annual acm",
+          "term": "london math",
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "annual acm",
           "heading": false
         },
         {
@@ -1266,7 +1266,7 @@
           "heading": false
         },
         {
-          "term": "united kingdom",
+          "term": "matroids",
           "heading": false
         }
       ],
@@ -1321,11 +1321,11 @@
       "heading": false
     },
     {
-      "term": "rayleigh inequalities",
+      "term": "rayleigh property",
       "heading": false
     },
     {
-      "term": "rayleigh property",
+      "term": "rayleigh inequalities",
       "heading": false
     },
     {

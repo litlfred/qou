@@ -506,11 +506,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "itt",
+          "term": "tty",
           "heading": false
         },
         {
-          "term": "tty",
+          "term": "itt",
           "heading": false
         },
         {
@@ -739,11 +739,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gem",
+          "term": "reidemeister moves",
           "heading": false
         },
         {
-          "term": "reidemeister moves",
+          "term": "gem",
           "heading": false
         },
         {
@@ -934,7 +934,7 @@
           "heading": false
         },
         {
-          "term": "segment",
+          "term": "overcrossing",
           "heading": false
         }
       ],
@@ -1116,11 +1116,11 @@
           "heading": false
         },
         {
-          "term": "leningr",
+          "term": "otd",
           "heading": false
         },
         {
-          "term": "otd",
+          "term": "leningr",
           "heading": false
         },
         {

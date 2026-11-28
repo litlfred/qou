@@ -220,12 +220,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hidden",
-          "heading": true
-        },
-        {
           "term": "mathcal otimes",
           "heading": false
+        },
+        {
+          "term": "hidden",
+          "heading": true
         },
         {
           "term": "observable evolution",
@@ -296,7 +296,7 @@
           "heading": false
         },
         {
-          "term": "spt phase",
+          "term": "physical spin",
           "heading": false
         }
       ],
@@ -480,11 +480,11 @@
           "heading": false
         },
         {
-          "term": "aklt state",
+          "term": "spt phases",
           "heading": false
         },
         {
-          "term": "spt phases",
+          "term": "aklt state",
           "heading": false
         },
         {

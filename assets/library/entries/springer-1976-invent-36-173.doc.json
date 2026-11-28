@@ -262,11 +262,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "normalizes",
+          "term": "het",
           "heading": false
         },
         {
-          "term": "het",
+          "term": "normalizes",
           "heading": false
         },
         {
@@ -324,11 +324,11 @@
           "heading": false
         },
         {
-          "term": "type",
+          "term": "nontrivial",
           "heading": false
         },
         {
-          "term": "nontrivial",
+          "term": "type",
           "heading": false
         }
       ],
@@ -382,7 +382,7 @@
           "heading": false
         },
         {
-          "term": "exist",
+          "term": "lattice",
           "heading": false
         }
       ],
@@ -831,7 +831,7 @@
           "heading": false
         },
         {
-          "term": "regular",
+          "term": "vertical",
           "heading": false
         }
       ],
@@ -1193,11 +1193,11 @@
           "heading": false
         },
         {
-          "term": "cec",
+          "term": "f-stable",
           "heading": false
         },
         {
-          "term": "f-stable",
+          "term": "cec",
           "heading": false
         },
         {
@@ -1391,11 +1391,11 @@
           "heading": false
         },
         {
-          "term": "green functions",
+          "term": "regular elements",
           "heading": false
         },
         {
-          "term": "regular elements",
+          "term": "green functions",
           "heading": false
         },
         {
@@ -1480,11 +1480,11 @@
           "heading": false
         },
         {
-          "term": "ded",
+          "term": "f-stable",
           "heading": false
         },
         {
-          "term": "f-stable",
+          "term": "ded",
           "heading": false
         },
         {
@@ -1496,11 +1496,11 @@
           "heading": false
         },
         {
-          "term": "denoting",
+          "term": "represented",
           "heading": false
         },
         {
-          "term": "represented",
+          "term": "denoting",
           "heading": false
         }
       ],
@@ -1547,11 +1547,11 @@
           "heading": false
         },
         {
-          "term": "standard representation",
+          "term": "degree",
           "heading": false
         },
         {
-          "term": "degree",
+          "term": "standard representation",
           "heading": false
         }
       ],
@@ -1637,10 +1637,6 @@
           "heading": false
         },
         {
-          "term": "wet",
-          "heading": false
-        },
-        {
           "term": "unipotent variety",
           "heading": false
         },
@@ -1649,11 +1645,15 @@
           "heading": false
         },
         {
+          "term": "wet",
+          "heading": false
+        },
+        {
           "term": "kon",
           "heading": false
         },
         {
-          "term": "steinberg",
+          "term": "algebraic groups",
           "heading": false
         }
       ],
@@ -1672,11 +1672,11 @@
       "heading": false
     },
     {
-      "term": "trigonometric sums",
+      "term": "f-stable torus",
       "heading": false
     },
     {
-      "term": "f-stable torus",
+      "term": "trigonometric sums",
       "heading": false
     },
     {

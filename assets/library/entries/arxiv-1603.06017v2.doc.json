@@ -536,11 +536,11 @@
           "heading": false
         },
         {
-          "term": "decision procedures",
+          "term": "emph automatic",
           "heading": false
         },
         {
-          "term": "emph automatic",
+          "term": "decision procedures",
           "heading": false
         },
         {
@@ -1188,11 +1188,11 @@
           "heading": false
         },
         {
-          "term": "non-deterministic automaton",
+          "term": "automaton accepting",
           "heading": false
         },
         {
-          "term": "automaton accepting",
+          "term": "non-deterministic automaton",
           "heading": false
         },
         {
@@ -1818,11 +1818,11 @@
           "heading": true
         },
         {
-          "term": "reg command",
+          "term": "captionof lstlisting",
           "heading": false
         },
         {
-          "term": "captionof lstlisting",
+          "term": "reg command",
           "heading": false
         },
         {
@@ -1842,7 +1842,7 @@
           "heading": false
         },
         {
-          "term": "reg invalid",
+          "term": "walnut automata",
           "heading": false
         }
       ],
@@ -1933,7 +1933,7 @@
           "heading": false
         },
         {
-          "term": "paperfolding words",
+          "term": "sigma mathbf",
           "heading": false
         }
       ],

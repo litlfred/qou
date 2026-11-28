@@ -243,15 +243,15 @@
           "heading": false
         },
         {
-          "term": "spectral density",
-          "heading": false
-        },
-        {
           "term": "thermodynamic limit",
           "heading": false
         },
         {
           "term": "partition function",
+          "heading": false
+        },
+        {
+          "term": "spectral density",
           "heading": false
         },
         {
@@ -291,15 +291,15 @@
           "heading": false
         },
         {
-          "term": "overlap matrix",
-          "heading": false
-        },
-        {
           "term": "ﬁeld conﬁgurations",
           "heading": false
         },
         {
           "term": "instanton liquid",
+          "heading": false
+        },
+        {
+          "term": "overlap matrix",
           "heading": false
         },
         {
@@ -347,11 +347,11 @@
           "heading": false
         },
         {
-          "term": "factor exp",
+          "term": "nonzero modes",
           "heading": false
         },
         {
-          "term": "nonzero modes",
+          "term": "factor exp",
           "heading": false
         },
         {
@@ -491,11 +491,11 @@
           "heading": false
         },
         {
-          "term": "spectral density",
+          "term": "matrix ensemble",
           "heading": false
         },
         {
-          "term": "matrix ensemble",
+          "term": "spectral density",
           "heading": false
         },
         {
@@ -603,11 +603,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "sth",
           "heading": false
         },
         {
-          "term": "sth",
+          "term": "rev",
           "heading": false
         },
         {
@@ -641,6 +641,10 @@
       "heading": true
     },
     {
+      "term": "spectral sum",
+      "heading": true
+    },
+    {
       "term": "spectral density",
       "heading": false
     },
@@ -649,12 +653,12 @@
       "heading": false
     },
     {
-      "term": "microscopic spectral",
-      "heading": false
-    },
-    {
       "term": "instanton liquid",
       "heading": true
+    },
+    {
+      "term": "microscopic spectral",
+      "heading": false
     },
     {
       "term": "rules hold",
@@ -665,15 +669,11 @@
       "heading": false
     },
     {
-      "term": "overlap matrix",
-      "heading": false
-    },
-    {
-      "term": "chiral condensate",
-      "heading": false
-    },
-    {
       "term": "zero modes",
+      "heading": false
+    },
+    {
+      "term": "overlap matrix",
       "heading": false
     }
   ],

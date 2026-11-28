@@ -292,7 +292,7 @@
           "heading": false
         },
         {
-          "term": "symplectic leaves",
+          "term": "algebra homology",
           "heading": false
         }
       ],
@@ -336,11 +336,11 @@
           "heading": false
         },
         {
-          "term": "following complex",
+          "term": "n-l",
           "heading": false
         },
         {
-          "term": "n-l",
+          "term": "following complex",
           "heading": false
         }
       ],
@@ -412,16 +412,16 @@
           "heading": false
         },
         {
-          "term": "spectral sequence",
-          "heading": true
+          "term": "cyclic homology",
+          "heading": false
         },
         {
           "term": "poisson lie",
           "heading": false
         },
         {
-          "term": "cyclic homology",
-          "heading": false
+          "term": "spectral sequence",
+          "heading": true
         },
         {
           "term": "algebra homology",
@@ -484,7 +484,7 @@
           "heading": false
         },
         {
-          "term": "algebraic functions",
+          "term": "infinitesimal",
           "heading": false
         }
       ],
@@ -656,11 +656,11 @@
           "heading": false
         },
         {
-          "term": "spectral sequence",
+          "term": "cyclic homology",
           "heading": false
         },
         {
-          "term": "cyclic homology",
+          "term": "spectral sequence",
           "heading": false
         },
         {
@@ -712,11 +712,11 @@
           "heading": false
         },
         {
-          "term": "tsygan",
+          "term": "lie groups",
           "heading": false
         },
         {
-          "term": "lie groups",
+          "term": "tsygan",
           "heading": false
         }
       ],
@@ -781,12 +781,12 @@
       "heading": false
     },
     {
-      "term": "lie algebra",
-      "heading": true
-    },
-    {
       "term": "total homology",
       "heading": false
+    },
+    {
+      "term": "lie algebra",
+      "heading": true
     },
     {
       "term": "poisson lie",

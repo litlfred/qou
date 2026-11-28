@@ -478,11 +478,11 @@
           "heading": true
         },
         {
-          "term": "sedenion basis",
+          "term": "mathbb ell",
           "heading": false
         },
         {
-          "term": "mathbb ell",
+          "term": "sedenion basis",
           "heading": false
         },
         {
@@ -522,11 +522,11 @@
           "heading": false
         },
         {
-          "term": "epsilon psi",
+          "term": "aligned psi",
           "heading": false
         },
         {
-          "term": "aligned psi",
+          "term": "epsilon psi",
           "heading": false
         },
         {
@@ -605,11 +605,11 @@
           "heading": false
         },
         {
-          "term": "notag hspace",
+          "term": "mathbb otimes",
           "heading": false
         },
         {
-          "term": "mathbb otimes",
+          "term": "notag hspace",
           "heading": false
         }
       ],
@@ -677,12 +677,12 @@
           "heading": false
         },
         {
-          "term": "additional generations",
-          "heading": true
-        },
-        {
           "term": "dagger frac",
           "heading": false
+        },
+        {
+          "term": "additional generations",
+          "heading": true
         },
         {
           "term": "dagger end",
@@ -817,11 +817,11 @@
           "heading": false
         },
         {
-          "term": "sedenion model",
+          "term": "cong mathbb",
           "heading": false
         },
         {
-          "term": "cong mathbb",
+          "term": "sedenion model",
           "heading": false
         },
         {
@@ -833,11 +833,11 @@
           "heading": false
         },
         {
-          "term": "nilpotents omega",
+          "term": "dimensional spacetime",
           "heading": false
         },
         {
-          "term": "dimensional spacetime",
+          "term": "nilpotents omega",
           "heading": false
         }
       ],
@@ -881,11 +881,11 @@
           "heading": false
         },
         {
-          "term": "european physical",
+          "term": "mondragon",
           "heading": false
         },
         {
-          "term": "mondragon",
+          "term": "european physical",
           "heading": false
         }
       ],

@@ -675,15 +675,15 @@
           "heading": false
         },
         {
+          "term": "ﬁgure knot",
+          "heading": false
+        },
+        {
           "term": "cij",
           "heading": false
         },
         {
           "term": "identiﬁcation relations",
-          "heading": false
-        },
-        {
-          "term": "ﬁgure knot",
           "heading": false
         },
         {
@@ -715,11 +715,11 @@
           "heading": true
         },
         {
-          "term": "obstruction class",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "obstruction class",
           "heading": false
         },
         {
@@ -1173,11 +1173,11 @@
           "heading": false
         },
         {
-          "term": "coor",
+          "term": "decorated",
           "heading": false
         },
         {
-          "term": "decorated",
+          "term": "dinate",
           "heading": false
         }
       ],

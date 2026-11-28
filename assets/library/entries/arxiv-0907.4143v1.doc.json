@@ -176,11 +176,11 @@
           "heading": false
         },
         {
-          "term": "galactic population",
+          "term": "dwarf accretors",
           "heading": false
         },
         {
-          "term": "dwarf accretors",
+          "term": "galactic population",
           "heading": false
         },
         {
@@ -371,11 +371,11 @@
           "heading": false
         },
         {
-          "term": "binaries",
+          "term": "ref tab",
           "heading": false
         },
         {
-          "term": "ref tab",
+          "term": "binaries",
           "heading": false
         },
         {
@@ -507,10 +507,6 @@
           "heading": false
         },
         {
-          "term": "x-ray spectra",
-          "heading": false
-        },
-        {
           "term": "mnras",
           "heading": false
         },
@@ -519,11 +515,15 @@
           "heading": false
         },
         {
-          "term": "x-ray sources",
+          "term": "x-ray spectra",
           "heading": false
         },
         {
-          "term": "medium absorptions",
+          "term": "tutukov",
+          "heading": false
+        },
+        {
+          "term": "x-ray sources",
           "heading": false
         }
       ],
@@ -577,16 +577,16 @@
       "heading": false
     },
     {
-      "term": "x-ray emissions",
-      "heading": false
+      "term": "ssss",
+      "heading": true
     },
     {
       "term": "soft x-ray",
       "heading": false
     },
     {
-      "term": "ssss",
-      "heading": true
+      "term": "x-ray emissions",
+      "heading": false
     }
   ],
   "pageLabels": [

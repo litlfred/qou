@@ -319,11 +319,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "une équation",
+          "term": "vizio changgui",
           "heading": false
         },
         {
-          "term": "vizio changgui",
+          "term": "une équation",
           "heading": false
         },
         {
@@ -343,11 +343,11 @@
           "heading": false
         },
         {
-          "term": "nous",
+          "term": "utilisation",
           "heading": false
         },
         {
-          "term": "partie",
+          "term": "nous",
           "heading": false
         }
       ],
@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "summation procedures",
+          "term": "q-diﬀerence equations",
           "heading": false
         },
         {
-          "term": "q-diﬀerence equations",
+          "term": "summation procedures",
           "heading": false
         },
         {
@@ -494,7 +494,7 @@
           "heading": true
         },
         {
-          "term": "germ",
+          "term": "veriﬁes",
           "heading": false
         }
       ],
@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "arg",
+          "term": "exponents",
           "heading": false
         },
         {
-          "term": "exponents",
+          "term": "arg",
           "heading": false
         }
       ],
@@ -1003,11 +1003,11 @@
           "heading": false
         },
         {
-          "term": "institut fourier",
+          "term": "pull back",
           "heading": false
         },
         {
-          "term": "pull back",
+          "term": "institut fourier",
           "heading": false
         },
         {
@@ -1131,6 +1131,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "q-borel",
+          "heading": true
+        },
+        {
           "term": "q-borel summable",
           "heading": false
         },
@@ -1153,10 +1157,6 @@
         {
           "term": "transforms",
           "heading": true
-        },
-        {
-          "term": "borel",
-          "heading": false
         }
       ],
       "extract": "The classical Borel transform associates to each power series X n⩾0 anxn+1 the more convergent (or less divergent) power series P n⩾0 an n! ξn. For the solutions of a q-diﬀerence equations, the Gevrey “scaling factor” (n!)s is replaced by the q-Gevrey one: (qsn2/2) (cf. [4],[13],[20],[21]). Indeed, in the literature there are (at least) two q-analogs of the factorial n!, namely [n]! q and qn(n−1)/2. The reason for",
@@ -1347,15 +1347,15 @@
           "heading": false
         },
         {
-          "term": "des séries",
-          "heading": false
-        },
-        {
           "term": "expositiones mathematicae",
           "heading": false
         },
         {
           "term": "changgui zhang",
+          "heading": false
+        },
+        {
+          "term": "des séries",
           "heading": false
         },
         {
@@ -1425,16 +1425,16 @@
       "heading": true
     },
     {
-      "term": "gevrey series",
-      "heading": false
-    },
-    {
       "term": "series ˆeq",
       "heading": false
     },
     {
       "term": "confluence",
       "heading": true
+    },
+    {
+      "term": "gevrey series",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -266,11 +266,11 @@
           "heading": false
         },
         {
-          "term": "monoids",
+          "term": "l-monoids",
           "heading": false
         },
         {
-          "term": "l-monoids",
+          "term": "p-monoids",
           "heading": false
         }
       ],
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "outgoing time",
+          "term": "oriented prime",
           "heading": false
         },
         {
-          "term": "oriented prime",
+          "term": "outgoing time",
           "heading": false
         },
         {
@@ -528,7 +528,7 @@
           "heading": false
         },
         {
-          "term": "coprod inc",
+          "term": "cong operatorname",
           "heading": false
         }
       ],
@@ -827,11 +827,11 @@
           "heading": false
         },
         {
-          "term": "associativity circ",
+          "term": "circ rho",
           "heading": false
         },
         {
-          "term": "circ rho",
+          "term": "associativity circ",
           "heading": false
         }
       ],
@@ -870,11 +870,11 @@
           "heading": true
         },
         {
-          "term": "frobenius monoid",
+          "term": "operatorname cob",
           "heading": false
         },
         {
-          "term": "operatorname cob",
+          "term": "frobenius monoid",
           "heading": false
         },
         {
@@ -978,19 +978,19 @@
           "heading": false
         },
         {
-          "term": "infty operad",
-          "heading": false
-        },
-        {
           "term": "operad mathbb",
           "heading": false
         },
         {
-          "term": "omega bord",
+          "term": "infty operad",
           "heading": false
         },
         {
           "term": "sub-operad operatorname",
+          "heading": false
+        },
+        {
+          "term": "omega bord",
           "heading": false
         }
       ],
@@ -1025,12 +1025,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "binary relations",
-          "heading": false
-        },
-        {
           "term": "presentations",
           "heading": true
+        },
+        {
+          "term": "binary relations",
+          "heading": false
         },
         {
           "term": "least congruence",
@@ -1101,7 +1101,7 @@
           "heading": false
         },
         {
-          "term": "simplicial maps",
+          "term": "url",
           "heading": false
         }
       ],
@@ -1168,20 +1168,20 @@
       "heading": false
     },
     {
-      "term": "prime relations",
-      "heading": true
-    },
-    {
       "term": "operatorname int",
       "heading": false
     },
     {
-      "term": "frobenius relations",
+      "term": "prime relations",
       "heading": true
     },
     {
       "term": "commutative frobenius",
       "heading": true
+    },
+    {
+      "term": "operatorname end",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -118,11 +118,11 @@
           "heading": false
         },
         {
-          "term": "issn",
+          "term": "edn",
           "heading": false
         },
         {
-          "term": "edn",
+          "term": "issn",
           "heading": false
         },
         {
@@ -365,12 +365,12 @@
           "heading": false
         },
         {
-          "term": "swβ",
-          "heading": false
-        },
-        {
           "term": "cyclic permutation",
           "heading": true
+        },
+        {
+          "term": "swβ",
+          "heading": false
         },
         {
           "term": "simple walk",
@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "simple walks",
+          "term": "braid word",
           "heading": false
         },
         {
-          "term": "braid word",
+          "term": "simple walks",
           "heading": false
         },
         {

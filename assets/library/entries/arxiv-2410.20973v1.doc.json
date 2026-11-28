@@ -261,11 +261,11 @@
           "heading": false
         },
         {
-          "term": "borel laplace",
+          "term": "state integrals",
           "heading": false
         },
         {
-          "term": "state integrals",
+          "term": "borel laplace",
           "heading": false
         },
         {
@@ -580,8 +580,8 @@
           "heading": false
         },
         {
-          "term": "thimbles",
-          "heading": true
+          "term": "sigma epsilon",
+          "heading": false
         }
       ],
       "extract": "To effectively understand the structure of thimbles associated to $V$, we will use two descriptions of $\\Sigma$ and $V$. In particular, we choose branch cuts in the upper half plane to define a function $\\Lambda$ (see Figure~\\ref{fig:branchcut}). \\begin{figure}[ht] \\begin{tikzpicture} \\draw[<->,thick] (-3,-1.5) -- (-3,1.5); \\draw[<->,thick] (-4.5,0) -- (-1.5,0); \\draw[red,snake it] (-3,0) -- (-3,-1.5);",
@@ -600,11 +600,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "font tiny",
+          "term": "fill pink",
           "heading": false
         },
         {
-          "term": "fill pink",
+          "term": "font tiny",
           "heading": false
         },
         {
@@ -628,8 +628,8 @@
           "heading": false
         },
         {
-          "term": "relative homology",
-          "heading": true
+          "term": "calw epsilon",
+          "heading": false
         }
       ],
       "extract": "In this section, we define the homology $H_\\bullet(\\Sigma,D_{\\infty,\\theta})$ relative to a region $D_{\\infty,\\theta}$. The first relative homology group $H_1(\\Sigma,D_{\\infty,\\theta})$ contains lifts of the state integral contours $\\calJ_{\\ell,\\tau}$ to $\\Sigma$ and the thimbles $\\calC_{p_0,\\vartheta}$. First, we construct a finite dimensional homology $H_\\bullet(X_{\\epsilon,M},D_{\\infty,\\theta})$ defined for a",
@@ -656,11 +656,11 @@
           "heading": false
         },
         {
-          "term": "textcolor orange",
+          "term": "textcolor violet",
           "heading": false
         },
         {
-          "term": "textcolor violet",
+          "term": "textcolor orange",
           "heading": false
         },
         {
@@ -776,15 +776,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "summability",
-          "heading": false
-        },
-        {
           "term": "theorem",
           "heading": true
         },
         {
           "term": "arg",
+          "heading": false
+        },
+        {
+          "term": "summability",
           "heading": false
         },
         {
@@ -880,11 +880,11 @@
           "heading": false
         },
         {
-          "term": "magenta curve",
+          "term": "ﬁgure depicts",
           "heading": false
         },
         {
-          "term": "ﬁgure depicts",
+          "term": "magenta curve",
           "heading": false
         },
         {
@@ -967,11 +967,11 @@
           "heading": false
         },
         {
-          "term": "eiθr",
+          "term": "principle branch",
           "heading": false
         },
         {
-          "term": "principle branch",
+          "term": "eiθr",
           "heading": false
         },
         {
@@ -1019,7 +1019,7 @@
           "heading": false
         },
         {
-          "term": "eiθr",
+          "term": "eqe",
           "heading": false
         }
       ],
@@ -1043,16 +1043,16 @@
           "heading": true
         },
         {
+          "term": "faddeev",
+          "heading": true
+        },
+        {
           "term": "laplace resummation",
           "heading": false
         },
         {
           "term": "arg",
           "heading": false
-        },
-        {
-          "term": "faddeev",
-          "heading": true
         },
         {
           "term": "borel laplace",
@@ -1160,11 +1160,11 @@
       "heading": false
     },
     {
-      "term": "arg big",
+      "term": "mathfrak vartheta",
       "heading": false
     },
     {
-      "term": "mathfrak vartheta",
+      "term": "arg big",
       "heading": false
     },
     {
@@ -1176,11 +1176,11 @@
       "heading": false
     },
     {
-      "term": "let vartheta",
+      "term": "direction vartheta",
       "heading": false
     },
     {
-      "term": "direction vartheta",
+      "term": "let vartheta",
       "heading": false
     },
     {

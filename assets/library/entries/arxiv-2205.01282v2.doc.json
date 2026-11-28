@@ -206,15 +206,15 @@
           "heading": false
         },
         {
-          "term": "asymptotic expansions",
-          "heading": false
-        },
-        {
           "term": "witten reshetikhin",
           "heading": false
         },
         {
           "term": "reshetikhin turaev",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansions",
           "heading": false
         }
       ],
@@ -900,11 +900,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "abs veps",
+      "term": "abs overline",
       "heading": false
     },
     {
-      "term": "abs overline",
+      "term": "abs veps",
       "heading": false
     },
     {

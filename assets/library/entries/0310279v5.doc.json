@@ -555,7 +555,7 @@
           "heading": false
         },
         {
-          "term": "exchange moves",
+          "term": "braid index",
           "heading": false
         }
       ],
@@ -1251,7 +1251,7 @@
           "heading": false
         },
         {
-          "term": "essential arc",
+          "term": "right sketches",
           "heading": false
         }
       ],
@@ -1391,7 +1391,7 @@
           "heading": false
         },
         {
-          "term": "saddle singularity",
+          "term": "immersed annulus",
           "heading": false
         }
       ],
@@ -1467,15 +1467,15 @@
           "heading": false
         },
         {
+          "term": "induced foliation",
+          "heading": false
+        },
+        {
           "term": "singular leaf",
           "heading": false
         },
         {
           "term": "singular leaves",
-          "heading": false
-        },
-        {
-          "term": "induced foliation",
           "heading": false
         },
         {
@@ -1531,11 +1531,11 @@
           "heading": false
         },
         {
-          "term": "little signs",
+          "term": "ﬁbers",
           "heading": false
         },
         {
-          "term": "sign choices",
+          "term": "little signs",
           "heading": false
         }
       ],
@@ -1575,11 +1575,11 @@
           "heading": false
         },
         {
-          "term": "singular leaf",
+          "term": "singular leaves",
           "heading": false
         },
         {
-          "term": "singular leaves",
+          "term": "singular leaf",
           "heading": false
         },
         {
@@ -1607,10 +1607,6 @@
           "heading": false
         },
         {
-          "term": "across",
-          "heading": true
-        },
-        {
           "term": "push across",
           "heading": false
         },
@@ -1632,6 +1628,10 @@
         },
         {
           "term": "gave earlier",
+          "heading": false
+        },
+        {
+          "term": "tower corresponds",
           "heading": false
         }
       ],
@@ -1679,7 +1679,7 @@
           "heading": false
         },
         {
-          "term": "exchange moves",
+          "term": "inessential arcs",
           "heading": false
         }
       ],
@@ -1835,15 +1835,15 @@
           "heading": false
         },
         {
+          "term": "arcs hθi",
+          "heading": false
+        },
+        {
           "term": "clasp arcs",
           "heading": false
         },
         {
           "term": "black microblock",
-          "heading": false
-        },
-        {
-          "term": "arcs hθi",
           "heading": false
         },
         {
@@ -1879,11 +1879,11 @@
           "heading": true
         },
         {
-          "term": "clasp arcs",
+          "term": "grey microstrands",
           "heading": false
         },
         {
-          "term": "grey microstrands",
+          "term": "clasp arcs",
           "heading": false
         },
         {
@@ -1899,11 +1899,11 @@
           "heading": false
         },
         {
-          "term": "moving blocks",
+          "term": "microblocks",
           "heading": false
         },
         {
-          "term": "microblocks",
+          "term": "moving blocks",
           "heading": false
         }
       ],
@@ -2206,7 +2206,7 @@
           "heading": false
         },
         {
-          "term": "moving blocks",
+          "term": "ndl",
           "heading": false
         }
       ],
@@ -2276,12 +2276,12 @@
       "heading": true
     },
     {
-      "term": "mtws clasp",
-      "heading": false
-    },
-    {
       "term": "braid foliation",
       "heading": true
+    },
+    {
+      "term": "mtws clasp",
+      "heading": false
     },
     {
       "term": "arc clasp",
@@ -2296,10 +2296,6 @@
       "heading": false
     },
     {
-      "term": "clasp annuli",
-      "heading": false
-    },
-    {
       "term": "exchange foliation",
       "heading": true
     },
@@ -2310,6 +2306,10 @@
     {
       "term": "braid ﬂype",
       "heading": true
+    },
+    {
+      "term": "clasp annuli",
+      "heading": false
     },
     {
       "term": "move braid",

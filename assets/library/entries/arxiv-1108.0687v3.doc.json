@@ -335,7 +335,7 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "leq prod",
           "heading": false
         }
       ],
@@ -570,11 +570,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst inequality",
+          "term": "martingale",
           "heading": false
         },
         {
-          "term": "martingale",
+          "term": "ﬁrst inequality",
           "heading": false
         },
         {
@@ -746,12 +746,12 @@
           "heading": false
         },
         {
-          "term": "positions",
-          "heading": false
-        },
-        {
           "term": "finite",
           "heading": true
+        },
+        {
+          "term": "positions",
+          "heading": false
         }
       ],
       "extract": "[]{#ss:finite label=\"ss:finite\"} We say that a probability measure ${\\mathbb P}$ on ${\\mathcal B}_n$ is **determinantal** (in the general sense) if there is an $n \\times n$ real or complex matrix $K$ such that that for every $S \\subseteq \\{ 1 , \\ldots , n \\}$, $$\\label{eq:det} {\\mathbb E}\\prod_{j \\in S} X_j = \\det K_S$$ where $K_S$ is the submatrix of $K$ obtained by choosing only those rows and columns whose index",
@@ -856,11 +856,11 @@
       "heading": false
     },
     {
-      "term": "random tree",
+      "term": "let mathbb",
       "heading": false
     },
     {
-      "term": "let mathbb",
+      "term": "random tree",
       "heading": false
     }
   ],

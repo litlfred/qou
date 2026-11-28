@@ -380,11 +380,11 @@
           "heading": true
         },
         {
-          "term": "eiπ",
+          "term": "isoplets",
           "heading": false
         },
         {
-          "term": "isoplets",
+          "term": "eiπ",
           "heading": false
         },
         {
@@ -424,7 +424,7 @@
           "heading": false
         },
         {
-          "term": "excellent",
+          "term": "gavrilik",
           "heading": false
         }
       ],
@@ -576,12 +576,12 @@
           "heading": false
         },
         {
-          "term": "charge speciﬁc",
-          "heading": false
-        },
-        {
           "term": "baryon",
           "heading": true
+        },
+        {
+          "term": "charge speciﬁc",
+          "heading": false
         },
         {
           "term": "eiπ",

@@ -88,11 +88,11 @@
           "heading": false
         },
         {
-          "term": "vibrational",
+          "term": "sin",
           "heading": false
         },
         {
-          "term": "sin",
+          "term": "vibrational",
           "heading": false
         },
         {
@@ -139,19 +139,19 @@
           "heading": false
         },
         {
-          "term": "collective rotations",
-          "heading": false
-        },
-        {
           "term": "eexp",
           "heading": false
         },
         {
-          "term": "vibrational",
+          "term": "collective rotations",
           "heading": false
         },
         {
           "term": "γ1-band",
+          "heading": false
+        },
+        {
+          "term": "vibrational",
           "heading": false
         }
       ],
@@ -303,11 +303,11 @@
           "heading": false
         },
         {
-          "term": "transitions",
+          "term": "rotator",
           "heading": false
         },
         {
-          "term": "rotator",
+          "term": "transitions",
           "heading": false
         }
       ],
@@ -377,15 +377,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "excited bands",
-          "heading": false
-        },
-        {
           "term": "rigid rotator",
           "heading": false
         },
         {
           "term": "algebra suq",
+          "heading": false
+        },
+        {
+          "term": "excited bands",
           "heading": false
         },
         {
@@ -525,15 +525,15 @@
       "heading": true
     },
     {
-      "term": "excited vibrational",
-      "heading": false
-    },
-    {
       "term": "nuclear rotational",
       "heading": false
     },
     {
       "term": "rotator symmetry",
+      "heading": false
+    },
+    {
+      "term": "excited vibrational",
       "heading": false
     },
     {

@@ -162,11 +162,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "microscopic spectral",
+          "term": "microscopic spectrum",
           "heading": false
         },
         {
-          "term": "microscopic spectrum",
+          "term": "microscopic spectral",
           "heading": false
         },
         {
@@ -517,11 +517,11 @@
           "heading": false
         },
         {
-          "term": "microscopic scale",
+          "term": "end eqnarray",
           "heading": false
         },
         {
-          "term": "end eqnarray",
+          "term": "microscopic scale",
           "heading": false
         }
       ],
@@ -557,11 +557,11 @@
           "heading": false
         },
         {
-          "term": "smallest eigenvalue",
+          "term": "lattice algorithms",
           "heading": false
         },
         {
-          "term": "lattice algorithms",
+          "term": "smallest eigenvalue",
           "heading": false
         },
         {
@@ -651,11 +651,11 @@
       "heading": false
     },
     {
-      "term": "microscopic quantities",
+      "term": "frac lambda",
       "heading": false
     },
     {
-      "term": "frac lambda",
+      "term": "microscopic quantities",
       "heading": false
     },
     {

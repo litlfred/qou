@@ -214,7 +214,7 @@
           "heading": false
         },
         {
-          "term": "sim mathop",
+          "term": "operatorname geq",
           "heading": false
         }
       ],
@@ -476,19 +476,19 @@
       "heading": false
     },
     {
-      "term": "operatorname fppf",
-      "heading": false
-    },
-    {
       "term": "operatorname gerbe",
       "heading": false
     },
     {
-      "term": "colon operatorname",
+      "term": "operatorname fppf",
       "heading": false
     },
     {
       "term": "mathcal operatorname",
+      "heading": false
+    },
+    {
+      "term": "colon operatorname",
       "heading": false
     },
     {
@@ -508,11 +508,11 @@
       "heading": false
     },
     {
-      "term": "rho operatorname",
+      "term": "category operatorname",
       "heading": false
     },
     {
-      "term": "category operatorname",
+      "term": "rho operatorname",
       "heading": false
     },
     {

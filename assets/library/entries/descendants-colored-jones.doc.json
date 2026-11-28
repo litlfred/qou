@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "continuous spectral",
+          "term": "knot invariants",
           "heading": false
         },
         {
-          "term": "knot invariants",
+          "term": "continuous spectral",
           "heading": false
         },
         {
@@ -565,23 +565,23 @@
           "heading": false
         },
         {
-          "term": "spectral",
-          "heading": true
-        },
-        {
           "term": "yang baxter",
           "heading": false
+        },
+        {
+          "term": "spectral",
+          "heading": true
         },
         {
           "term": "spectral parameters",
           "heading": false
         },
         {
-          "term": "discrete spectral",
+          "term": "remaining copy",
           "heading": false
         },
         {
-          "term": "remaining copy",
+          "term": "discrete spectral",
           "heading": false
         },
         {
@@ -809,11 +809,11 @@
           "heading": false
         },
         {
-          "term": "patrick shanahan",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "patrick shanahan",
           "heading": false
         },
         {
@@ -867,11 +867,11 @@
       "heading": false
     },
     {
-      "term": "jones functions",
+      "term": "n-colored jones",
       "heading": false
     },
     {
-      "term": "n-colored jones",
+      "term": "jones functions",
       "heading": false
     },
     {

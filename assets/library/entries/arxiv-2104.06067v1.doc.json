@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "aligned btr",
+          "term": "tau models",
           "heading": false
         },
         {
-          "term": "tau models",
+          "term": "aligned btr",
           "heading": false
         },
         {
@@ -421,7 +421,7 @@
       "heading": false
     },
     {
-      "term": "limits tau",
+      "term": "lambda tau",
       "heading": false
     },
     {
@@ -429,11 +429,11 @@
       "heading": false
     },
     {
-      "term": "limits chi",
+      "term": "chi lambda",
       "heading": false
     },
     {
-      "term": "limits sum",
+      "term": "lambda sum",
       "heading": false
     },
     {
@@ -449,11 +449,11 @@
       "heading": false
     },
     {
-      "term": "partitions lambda",
+      "term": "lambda end",
       "heading": false
     },
     {
-      "term": "lambda end",
+      "term": "partitions lambda",
       "heading": false
     }
   ],

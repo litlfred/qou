@@ -385,11 +385,11 @@
           "heading": true
         },
         {
-          "term": "volume-preserving diﬀeomorphism",
+          "term": "trajec tories",
           "heading": false
         },
         {
-          "term": "trajec tories",
+          "term": "volume-preserving diﬀeomorphism",
           "heading": false
         },
         {
@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "energy bound",
+          "term": "solitori",
           "heading": false
         },
         {
-          "term": "solitori",
+          "term": "energy bound",
           "heading": false
         },
         {
@@ -409,7 +409,7 @@
           "heading": false
         },
         {
-          "term": "direct energy",
+          "term": "closed orbits",
           "heading": false
         }
       ],
@@ -505,7 +505,7 @@
           "heading": false
         },
         {
-          "term": "trajectories",
+          "term": "gauss",
           "heading": false
         }
       ],

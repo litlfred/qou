@@ -494,7 +494,7 @@
           "heading": false
         },
         {
-          "term": "right bullet",
+          "term": "ω1b",
           "heading": false
         }
       ],
@@ -818,11 +818,11 @@
           "heading": false
         },
         {
-          "term": "leibniz rule",
+          "term": "bimodule connection",
           "heading": false
         },
         {
-          "term": "bimodule connection",
+          "term": "leibniz rule",
           "heading": false
         },
         {
@@ -1114,8 +1114,8 @@
           "heading": false
         },
         {
-          "term": "calculus",
-          "heading": true
+          "term": "braided symmetric",
+          "heading": false
         }
       ],
       "extract": "Another example of interest [3, 4] is the 1+1 bicrossproduct model quantum spacetime [r,t]=λr with its 2D calculus [r,t]=λr, [r,dt]=λdr, [t, dt]=λdt, [r,dr]= [t, dr]= 0, (dr)2 = 0, dr∧v+v∧dr = 0, v 2 =λv∧dr, QUANTUM JET BUNDLES 35 where dr and v = rdt−tdr form a central basis. Here d t, dr obey the usual exterior algebra relations, resulting in the relations stated in terms of the central basis. The calculus is",

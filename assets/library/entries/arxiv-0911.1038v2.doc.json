@@ -309,7 +309,7 @@
           "heading": false
         },
         {
-          "term": "maciej",
+          "term": "doł",
           "heading": false
         }
       ],
@@ -359,8 +359,8 @@
           "heading": false
         },
         {
-          "term": "asymptotic",
-          "heading": true
+          "term": "boxes",
+          "heading": false
         }
       ],
       "extract": "*What can we say about the representations of the symmetric groups $\\mathfrak{S}(n)$ in the limit $n\\to\\infty$?* This very general question is the subject of investigations of *the asymptotic representation theory of the symmetric groups*. Even though for almost any question of the representation theory of the symmetric groups the answer is known, usually this answer is given by a combinatorial algorithm (for",
@@ -691,11 +691,11 @@
           "heading": false
         },
         {
-          "term": "divisibility",
+          "term": "lassalle",
           "heading": false
         },
         {
-          "term": "lassalle",
+          "term": "divisibility",
           "heading": false
         },
         {
@@ -762,11 +762,11 @@
           "heading": false
         },
         {
-          "term": "leibniz rule",
+          "term": "frac left",
           "heading": false
         },
         {
-          "term": "frac left",
+          "term": "leibniz rule",
           "heading": false
         },
         {
@@ -810,6 +810,10 @@
           "heading": false
         },
         {
+          "term": "frac lambda",
+          "heading": false
+        },
+        {
           "term": "genus frac",
           "heading": false
         },
@@ -819,10 +823,6 @@
         },
         {
           "term": "function lambda",
-          "heading": false
-        },
-        {
-          "term": "monomial symmetric",
           "heading": false
         }
       ],
@@ -973,11 +973,11 @@
           "heading": false
         },
         {
-          "term": "maciej",
+          "term": "right hand",
           "heading": false
         },
         {
-          "term": "right hand",
+          "term": "zero polynomial",
           "heading": false
         }
       ],
@@ -1005,11 +1005,11 @@
           "heading": false
         },
         {
-          "term": "kerov polynomials",
+          "term": "lem",
           "heading": false
         },
         {
-          "term": "lem",
+          "term": "kerov polynomials",
           "heading": false
         },
         {
@@ -1060,7 +1060,7 @@
           "heading": false
         },
         {
-          "term": "maciej",
+          "term": "left hand",
           "heading": false
         }
       ],
@@ -1241,11 +1241,11 @@
       "heading": false
     },
     {
-      "term": "monomial symmetric",
+      "term": "diagram lambda",
       "heading": false
     },
     {
-      "term": "diagram lambda",
+      "term": "monomial symmetric",
       "heading": false
     },
     {

@@ -514,11 +514,11 @@
           "heading": false
         },
         {
-          "term": "magnetic ﬂux",
+          "term": "ﬂavor symmetries",
           "heading": false
         },
         {
-          "term": "ﬂavor symmetries",
+          "term": "magnetic ﬂux",
           "heading": false
         },
         {
@@ -534,12 +534,12 @@
           "heading": false
         },
         {
-          "term": "project onto",
-          "heading": false
-        },
-        {
           "term": "action",
           "heading": true
+        },
+        {
+          "term": "project onto",
+          "heading": false
         }
       ],
       "extract": "The Sp(2N, Z) action In [22], an Sp(2N, Z) action on 3d SCFT’s with N U(1) ﬂavor symmetries was introduced.5 The index (2.5) in the charge basis transforms very transparently under this action. Namely, 4This is a possibly more reﬁned version of the requirement of positive monopole operator dimensions used to discuss the IR behavior of N = 4 gauge theories [47]. 5We refer the reader to [22], as well as [19], for",
@@ -574,10 +574,6 @@
           "heading": false
         },
         {
-          "term": "shifts",
-          "heading": true
-        },
-        {
           "term": "tfrac alpha",
           "heading": false
         },
@@ -586,7 +582,11 @@
           "heading": false
         },
         {
-          "term": "quadratic refinement",
+          "term": "shifts",
+          "heading": true
+        },
+        {
+          "term": "circ mathcal",
           "heading": false
         }
       ],
@@ -614,11 +614,11 @@
           "heading": false
         },
         {
-          "term": "broken flavor",
+          "term": "mathcal longrightarrow",
           "heading": false
         },
         {
-          "term": "mathcal longrightarrow",
+          "term": "broken flavor",
           "heading": false
         },
         {
@@ -674,11 +674,11 @@
           "heading": false
         },
         {
-          "term": "reorganization",
+          "term": "magnetic flux",
           "heading": false
         },
         {
-          "term": "magnetic flux",
+          "term": "reorganization",
           "heading": false
         },
         {
@@ -766,19 +766,19 @@
           "heading": false
         },
         {
-          "term": "vac",
-          "heading": false
-        },
-        {
           "term": "spin tfrac",
           "heading": false
         },
         {
-          "term": "flavor charge",
+          "term": "vac",
           "heading": false
         },
         {
           "term": "mathcal delta",
+          "heading": false
+        },
+        {
+          "term": "flavor charge",
           "heading": false
         }
       ],
@@ -850,11 +850,11 @@
           "heading": false
         },
         {
-          "term": "est circ",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "est circ",
           "heading": false
         },
         {
@@ -942,10 +942,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "index",
-          "heading": true
-        },
-        {
           "term": "index mathcal",
           "heading": false
         },
@@ -971,6 +967,10 @@
         },
         {
           "term": "partition function",
+          "heading": false
+        },
+        {
+          "term": "colored jones",
           "heading": false
         }
       ],
@@ -998,11 +998,11 @@
           "heading": false
         },
         {
-          "term": "mathcal partial",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "mathcal partial",
           "heading": false
         },
         {
@@ -1062,11 +1062,11 @@
           "heading": false
         },
         {
-          "term": "bipyramid theory",
+          "term": "aligned mathcal",
           "heading": false
         },
         {
-          "term": "aligned mathcal",
+          "term": "bipyramid theory",
           "heading": false
         }
       ],
@@ -1106,11 +1106,11 @@
           "heading": false
         },
         {
-          "term": "indz",
+          "term": "index mathcal",
           "heading": false
         },
         {
-          "term": "index mathcal",
+          "term": "indz",
           "heading": false
         },
         {
@@ -1258,7 +1258,7 @@
           "heading": false
         },
         {
-          "term": "mathrm lead",
+          "term": "lagrangian mathcal",
           "heading": false
         }
       ],
@@ -1346,12 +1346,12 @@
           "heading": false
         },
         {
-          "term": "four-dimensional gauge",
-          "heading": false
-        },
-        {
           "term": "index",
           "heading": true
+        },
+        {
+          "term": "four-dimensional gauge",
+          "heading": false
         },
         {
           "term": "orthogonal line",
@@ -1442,11 +1442,11 @@
           "heading": false
         },
         {
-          "term": "boundary theory",
+          "term": "operator mathcal",
           "heading": false
         },
         {
-          "term": "operator mathcal",
+          "term": "boundary theory",
           "heading": false
         },
         {
@@ -1530,11 +1530,11 @@
           "heading": false
         },
         {
-          "term": "flat connections",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "flat connections",
           "heading": false
         },
         {
@@ -1566,15 +1566,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "chern-simons wavefunctions",
-          "heading": false
-        },
-        {
           "term": "tfrac hbar",
           "heading": false
         },
         {
           "term": "hat overline",
+          "heading": false
+        },
+        {
+          "term": "chern-simons wavefunctions",
           "heading": false
         },
         {
@@ -1594,7 +1594,7 @@
           "heading": false
         },
         {
-          "term": "mathcal big",
+          "term": "mathcal mathbb",
           "heading": false
         }
       ],
@@ -1810,11 +1810,11 @@
           "heading": false
         },
         {
-          "term": "annihilates",
+          "term": "knot theory",
           "heading": false
         },
         {
-          "term": "knot theory",
+          "term": "annihilates",
           "heading": false
         },
         {

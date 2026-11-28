@@ -688,11 +688,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "frobenius-perron dimension",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "fusion category",
+          "term": "frobenius-perron dimension",
           "heading": false
         },
         {
@@ -788,11 +788,11 @@
           "heading": false
         },
         {
-          "term": "posi",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "fusion category",
+          "term": "posi",
           "heading": false
         },
         {
@@ -992,19 +992,19 @@
           "heading": false
         },
         {
-          "term": "traceofs",
-          "heading": false
-        },
-        {
           "term": "category mathcal",
           "heading": false
         },
         {
-          "term": "dual weak",
+          "term": "traceofs",
           "heading": false
         },
         {
           "term": "text bimod",
+          "heading": false
+        },
+        {
+          "term": "dual weak",
           "heading": false
         }
       ],
@@ -1064,11 +1064,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ocnrigfun",
+          "term": "multi-fusion categories",
           "heading": false
         },
         {
-          "term": "multi-fusion categories",
+          "term": "ocnrigfun",
           "heading": false
         },
         {
@@ -1152,11 +1152,11 @@
           "heading": false
         },
         {
-          "term": "posi",
+          "term": "fourstars",
           "heading": false
         },
         {
-          "term": "fourstars",
+          "term": "posi",
           "heading": false
         },
         {
@@ -1431,11 +1431,11 @@
           "heading": false
         },
         {
-          "term": "weak hopf",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "weak hopf",
           "heading": false
         }
       ],
@@ -1638,7 +1638,7 @@
           "heading": false
         },
         {
-          "term": "q0a",
+          "term": "prg",
           "heading": false
         }
       ],
@@ -2068,15 +2068,15 @@
           "heading": false
         },
         {
-          "term": "classiﬁes ﬁrst",
-          "heading": false
-        },
-        {
           "term": "tensor",
           "heading": true
         },
         {
           "term": "tensor functor",
+          "heading": false
+        },
+        {
+          "term": "classiﬁes ﬁrst",
           "heading": false
         },
         {
@@ -2327,15 +2327,15 @@
           "heading": false
         },
         {
+          "term": "let mathcal",
+          "heading": false
+        },
+        {
           "term": "global dimension",
           "heading": false
         },
         {
           "term": "squar",
-          "heading": false
-        },
-        {
-          "term": "sphpiv",
           "heading": false
         }
       ],
@@ -2455,11 +2455,11 @@
           "heading": false
         },
         {
-          "term": "dimgradi",
+          "term": "supset mathcal",
           "heading": false
         },
         {
-          "term": "supset mathcal",
+          "term": "dimgradi",
           "heading": false
         },
         {
@@ -2879,7 +2879,7 @@
           "heading": false
         },
         {
-          "term": "fin",
+          "term": "equivalent liftings",
           "heading": false
         }
       ],

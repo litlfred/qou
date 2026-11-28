@@ -72,7 +72,7 @@
           "heading": false
         },
         {
-          "term": "control lable",
+          "term": "fermion auxiliary-ﬁeld",
           "heading": false
         }
       ],
@@ -173,10 +173,6 @@
       "heading": false
     },
     {
-      "term": "control lable",
-      "heading": false
-    },
-    {
       "term": "fermion auxiliary-ﬁeld",
       "heading": false
     },
@@ -186,6 +182,10 @@
     },
     {
       "term": "fermion species",
+      "heading": false
+    },
+    {
+      "term": "control lable",
       "heading": false
     }
   ],

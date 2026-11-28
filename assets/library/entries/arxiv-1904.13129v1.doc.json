@@ -466,11 +466,11 @@
           "heading": false
         },
         {
-          "term": "bilinearht",
+          "term": "beta mathrm",
           "heading": false
         },
         {
-          "term": "beta mathrm",
+          "term": "bilinearht",
           "heading": false
         },
         {
@@ -510,15 +510,15 @@
           "heading": false
         },
         {
-          "term": "perp dot",
-          "heading": false
-        },
-        {
           "term": "mathrm alpha",
           "heading": false
         },
         {
           "term": "varepsilon gamma",
+          "heading": false
+        },
+        {
+          "term": "perp dot",
           "heading": false
         },
         {
@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "alpha dot",
+          "term": "partial l-k",
           "heading": false
         },
         {
-          "term": "partial l-k",
+          "term": "alpha dot",
           "heading": false
         },
         {
@@ -606,11 +606,11 @@
           "heading": false
         },
         {
-          "term": "pseudodiﬀerential calculus",
+          "term": "energy functionals",
           "heading": false
         },
         {
-          "term": "energy functionals",
+          "term": "pseudodiﬀerential calculus",
           "heading": false
         },
         {
@@ -668,11 +668,11 @@
       "heading": false
     },
     {
-      "term": "ddot gamma",
+      "term": "alpha leq",
       "heading": false
     },
     {
-      "term": "alpha leq",
+      "term": "ddot gamma",
       "heading": false
     },
     {

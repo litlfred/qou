@@ -41,15 +41,15 @@
           "heading": false
         },
         {
-          "term": "thompson",
-          "heading": false
-        },
-        {
           "term": "magnesium",
           "heading": false
         },
         {
-          "term": "weak interactions",
+          "term": "thompson",
+          "heading": false
+        },
+        {
+          "term": "polarized",
           "heading": false
         }
       ],
@@ -82,6 +82,10 @@
           "heading": false
         },
         {
+          "term": "polarizing field",
+          "heading": false
+        },
+        {
           "term": "asym metry",
           "heading": false
         },
@@ -95,10 +99,6 @@
         },
         {
           "term": "pointing down",
-          "heading": false
-        },
-        {
-          "term": "field pointing",
           "heading": false
         },
         {
@@ -135,11 +135,11 @@
           "heading": false
         },
         {
-          "term": "experimental arrangement",
+          "term": "muons",
           "heading": false
         },
         {
-          "term": "muons",
+          "term": "experimental arrangement",
           "heading": false
         },
         {
@@ -151,11 +151,11 @@
           "heading": false
         },
         {
-          "term": "beam",
+          "term": "charge conjugation",
           "heading": false
         },
         {
-          "term": "charge conjugation",
+          "term": "beam",
           "heading": false
         },
         {
@@ -184,11 +184,11 @@
       "heading": false
     },
     {
-      "term": "asymmetry effect",
+      "term": "parity conservation",
       "heading": false
     },
     {
-      "term": "parity conservation",
+      "term": "asymmetry effect",
       "heading": false
     },
     {

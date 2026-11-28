@@ -552,11 +552,11 @@
           "heading": false
         },
         {
-          "term": "lambda right",
+          "term": "lambda sqrt",
           "heading": false
         },
         {
-          "term": "lambda sqrt",
+          "term": "lambda right",
           "heading": false
         },
         {
@@ -775,7 +775,7 @@
           "heading": false
         },
         {
-          "term": "diﬀerence",
+          "term": "proposition",
           "heading": false
         }
       ],
@@ -937,11 +937,11 @@
           "heading": false
         },
         {
-          "term": "lambda converge",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "lambda converge",
           "heading": false
         },
         {
@@ -969,11 +969,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "operatorname const",
+          "term": "infty mathsf",
           "heading": false
         },
         {
-          "term": "infty mathsf",
+          "term": "operatorname const",
           "heading": false
         },
         {
@@ -1081,7 +1081,7 @@
           "heading": false
         },
         {
-          "term": "fredholm",
+          "term": "nantal",
           "heading": false
         }
       ],
@@ -1311,7 +1311,7 @@
       "heading": false
     },
     {
-      "term": "det big",
+      "term": "frac right",
       "heading": false
     }
   ],

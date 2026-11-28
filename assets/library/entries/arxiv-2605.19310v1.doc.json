@@ -253,11 +253,11 @@
           "heading": false
         },
         {
-          "term": "pos",
+          "term": "progression",
           "heading": false
         },
         {
-          "term": "progression",
+          "term": "pos",
           "heading": false
         },
         {
@@ -293,12 +293,12 @@
           "heading": false
         },
         {
-          "term": "progressions",
-          "heading": true
-        },
-        {
           "term": "gtrsim alpha",
           "heading": false
+        },
+        {
+          "term": "progressions",
+          "heading": true
         },
         {
           "term": "three-term progressions",

@@ -1816,7 +1816,7 @@
           "heading": false
         },
         {
-          "term": "framed link",
+          "term": "ordered framed",
           "heading": false
         }
       ],
@@ -2544,7 +2544,7 @@
           "heading": false
         },
         {
-          "term": "inv",
+          "term": "tuqv",
           "heading": false
         }
       ],
@@ -2851,7 +2851,7 @@
           "heading": false
         },
         {
-          "term": "framing",
+          "term": "e0m",
           "heading": false
         }
       ],
@@ -2879,11 +2879,11 @@
           "heading": false
         },
         {
-          "term": "rati-homol-spher",
+          "term": "tau zeta",
           "heading": false
         },
         {
-          "term": "tau zeta",
+          "term": "rati-homol-spher",
           "heading": false
         },
         {
@@ -3014,8 +3014,8 @@
           "heading": false
         },
         {
-          "term": "series",
-          "heading": true
+          "term": "iota",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:power-seri-expans label=\"sec:power-seri-expans\"} In this subsection, we study the power series expansions $\\iota _\\zeta (J_M)\\in \\modZ [\\zeta ][[q-\\zeta ]]$, in particular the Ohtsuki series $\\tau ^O(M)=\\iota _1(J_M)$ (see Theorem [\\[r52\\]](#r52){reference-type=\"ref\" reference=\"r52\"} below).",
@@ -3094,11 +3094,11 @@
           "heading": false
         },
         {
-          "term": "odd prime",
+          "term": "cong varprojlim",
           "heading": false
         },
         {
-          "term": "cong varprojlim",
+          "term": "odd prime",
           "heading": false
         }
       ],
@@ -3676,11 +3676,11 @@
           "heading": false
         },
         {
-          "term": "hoste move",
+          "term": "let cup",
           "heading": false
         },
         {
-          "term": "let cup",
+          "term": "hoste move",
           "heading": false
         },
         {
@@ -3927,11 +3927,11 @@
           "heading": true
         },
         {
-          "term": "ohtsuki invariants",
+          "term": "homology spheres",
           "heading": false
         },
         {
-          "term": "homology spheres",
+          "term": "ohtsuki invariants",
           "heading": false
         },
         {

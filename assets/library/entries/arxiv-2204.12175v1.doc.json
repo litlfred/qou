@@ -45,11 +45,11 @@
           "heading": false
         },
         {
-          "term": "cern",
+          "term": "semi-leptonic",
           "heading": false
         },
         {
-          "term": "semi-leptonic",
+          "term": "particle physics",
           "heading": false
         }
       ],
@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "red",
+          "term": "boxes",
           "heading": false
         },
         {
-          "term": "boxes",
+          "term": "red",
           "heading": false
         }
       ],
@@ -395,7 +395,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "epjc",
           "heading": false
         }
       ],
@@ -671,11 +671,11 @@
       "heading": false
     },
     {
-      "term": "physrevd",
+      "term": "jhep",
       "heading": false
     },
     {
-      "term": "jhep",
+      "term": "physrevd",
       "heading": false
     },
     {
@@ -699,11 +699,11 @@
       "heading": false
     },
     {
-      "term": "lett",
+      "term": "hep-ex",
       "heading": false
     },
     {
-      "term": "hep-ex",
+      "term": "lett",
       "heading": false
     },
     {

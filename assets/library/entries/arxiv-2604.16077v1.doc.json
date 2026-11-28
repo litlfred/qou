@@ -586,7 +586,7 @@
           "heading": false
         },
         {
-          "term": "semi-classical limit",
+          "term": "smallskip noindent",
           "heading": false
         }
       ],
@@ -766,11 +766,11 @@
           "heading": false
         },
         {
-          "term": "coldef",
+          "term": "equation label",
           "heading": false
         },
         {
-          "term": "equation label",
+          "term": "coldef",
           "heading": false
         }
       ],
@@ -1045,11 +1045,11 @@
           "heading": false
         },
         {
-          "term": "weight kappa",
+          "term": "mathfrak psi",
           "heading": false
         },
         {
-          "term": "mathfrak psi",
+          "term": "weight kappa",
           "heading": false
         },
         {
@@ -1093,15 +1093,15 @@
           "heading": false
         },
         {
-          "term": "simple poles",
-          "heading": false
-        },
-        {
           "term": "begin equation",
           "heading": false
         },
         {
           "term": "end equation",
+          "heading": false
+        },
+        {
+          "term": "simple poles",
           "heading": false
         },
         {
@@ -1277,11 +1277,11 @@
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "frac sqrt",
           "heading": false
         },
         {
-          "term": "log left",
+          "term": "frac right",
           "heading": false
         },
         {
@@ -1313,11 +1313,11 @@
           "heading": false
         },
         {
-          "term": "color blue",
+          "term": "vert dfrac",
           "heading": false
         },
         {
-          "term": "vert dfrac",
+          "term": "color blue",
           "heading": false
         },
         {

@@ -44,11 +44,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "penrose trees",
+          "term": "improved dobrushin",
           "heading": false
         },
         {
-          "term": "improved dobrushin",
+          "term": "penrose trees",
           "heading": false
         },
         {
@@ -64,15 +64,15 @@
           "heading": false
         },
         {
-          "term": "tree expansions",
-          "heading": false
-        },
-        {
           "term": "polymer models",
           "heading": false
         },
         {
-          "term": "convergence criteria",
+          "term": "tree expansions",
+          "heading": false
+        },
+        {
+          "term": "compatible polymers",
           "heading": false
         }
       ],
@@ -118,7 +118,7 @@
           "heading": false
         },
         {
-          "term": "visitor",
+          "term": "scoppola",
           "heading": false
         }
       ],
@@ -196,11 +196,11 @@
       "heading": true
     },
     {
-      "term": "penrose trees",
+      "term": "polymer systems",
       "heading": false
     },
     {
-      "term": "polymer systems",
+      "term": "penrose trees",
       "heading": false
     },
     {

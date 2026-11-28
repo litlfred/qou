@@ -480,11 +480,11 @@
           "heading": false
         },
         {
-          "term": "classical nearby",
+          "term": "aﬃne ﬂag",
           "heading": false
         },
         {
-          "term": "aﬃne ﬂag",
+          "term": "classical nearby",
           "heading": false
         }
       ],
@@ -652,11 +652,11 @@
           "heading": true
         },
         {
-          "term": "ﬁnite unitary",
+          "term": "unitary groups",
           "heading": true
         },
         {
-          "term": "unitary groups",
+          "term": "ﬁnite unitary",
           "heading": true
         },
         {
@@ -708,11 +708,11 @@
           "heading": false
         },
         {
-          "term": "injective hull",
+          "term": "reduced grothendieck",
           "heading": false
         },
         {
-          "term": "reduced grothendieck",
+          "term": "injective hull",
           "heading": false
         },
         {
@@ -756,11 +756,11 @@
           "heading": false
         },
         {
-          "term": "diamond generating",
+          "term": "stratiﬁed categories",
           "heading": false
         },
         {
-          "term": "stratiﬁed categories",
+          "term": "diamond generating",
           "heading": false
         },
         {
@@ -868,7 +868,7 @@
           "heading": false
         },
         {
-          "term": "panels",
+          "term": "weyl chamber",
           "heading": false
         }
       ],
@@ -904,11 +904,11 @@
           "heading": false
         },
         {
-          "term": "non-vanishing superdimension",
+          "term": "category oint",
           "heading": false
         },
         {
-          "term": "category oint",
+          "term": "non-vanishing superdimension",
           "heading": false
         },
         {
@@ -916,7 +916,7 @@
           "heading": false
         },
         {
-          "term": "iterated tensor",
+          "term": "tensor categories",
           "heading": false
         }
       ],
@@ -1096,12 +1096,12 @@
           "heading": true
         },
         {
-          "term": "symmetrizable types",
-          "heading": false
-        },
-        {
           "term": "crystals",
           "heading": true
+        },
+        {
+          "term": "symmetrizable types",
+          "heading": false
         },
         {
           "term": "inﬁnity crystal",
@@ -1280,11 +1280,11 @@
           "heading": false
         },
         {
-          "term": "prof",
+          "term": "mathematisches institut",
           "heading": false
         },
         {
-          "term": "mathematisches institut",
+          "term": "prof",
           "heading": false
         },
         {
@@ -1292,11 +1292,11 @@
           "heading": false
         },
         {
-          "term": "universit paris",
+          "term": "paris cedex",
           "heading": false
         },
         {
-          "term": "paris cedex",
+          "term": "universit paris",
           "heading": false
         },
         {
@@ -1361,11 +1361,11 @@
       "heading": true
     },
     {
-      "term": "joint work",
+      "term": "aﬃne ﬂag",
       "heading": false
     },
     {
-      "term": "aﬃne ﬂag",
+      "term": "joint work",
       "heading": false
     },
     {
@@ -1373,16 +1373,16 @@
       "heading": false
     },
     {
-      "term": "aﬃne weyl",
-      "heading": false
-    },
-    {
       "term": "kac-moody algebras",
       "heading": false
     },
     {
-      "term": "quantum aﬃne",
+      "term": "aﬃne weyl",
       "heading": false
+    },
+    {
+      "term": "representation theory",
+      "heading": true
     }
   ],
   "pageLabels": [

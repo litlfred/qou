@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "minimal ideals",
+          "term": "chained octonions",
           "heading": false
         },
         {
-          "term": "chained octonions",
+          "term": "minimal ideals",
           "heading": false
         },
         {
@@ -354,7 +354,7 @@
           "heading": false
         },
         {
-          "term": "tetravalent",
+          "term": "braids",
           "heading": false
         }
       ],
@@ -430,11 +430,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst followed",
+          "term": "framed braids",
           "heading": false
         },
         {
-          "term": "framed braids",
+          "term": "ﬁrst followed",
           "heading": false
         }
       ],
@@ -478,11 +478,11 @@
           "heading": false
         },
         {
-          "term": "complex numbers",
+          "term": "ndas",
           "heading": false
         },
         {
-          "term": "ndas",
+          "term": "complex numbers",
           "heading": false
         }
       ],
@@ -1018,12 +1018,12 @@
       "heading": false
     },
     {
-      "term": "ﬁrst braid",
-      "heading": false
-    },
-    {
       "term": "braid groups",
       "heading": true
+    },
+    {
+      "term": "ﬁrst braid",
+      "heading": false
     },
     {
       "term": "cliﬀord braiding",

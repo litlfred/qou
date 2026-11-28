@@ -585,7 +585,7 @@
           "heading": false
         },
         {
-          "term": "rotation",
+          "term": "edge",
           "heading": false
         }
       ],
@@ -697,11 +697,11 @@
           "heading": true
         },
         {
-          "term": "transform extpath",
+          "term": "hulek craig",
           "heading": false
         },
         {
-          "term": "hulek craig",
+          "term": "transform extpath",
           "heading": false
         },
         {
@@ -713,11 +713,11 @@
           "heading": false
         },
         {
-          "term": "real oval",
+          "term": "homology cycles",
           "heading": false
         },
         {
-          "term": "homology cycles",
+          "term": "real oval",
           "heading": false
         }
       ],
@@ -808,16 +808,16 @@
           "heading": false
         },
         {
+          "term": "symmetries",
+          "heading": true
+        },
+        {
           "term": "smith normal",
           "heading": false
         },
         {
           "term": "kqa",
           "heading": false
-        },
-        {
-          "term": "symmetries",
-          "heading": true
         },
         {
           "term": "aut",
@@ -896,11 +896,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "riemann surfaces",
+          "term": "london math",
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "riemann surfaces",
           "heading": false
         },
         {
@@ -908,11 +908,11 @@
           "heading": false
         },
         {
-          "term": "gaz",
+          "term": "lecture notes",
           "heading": false
         },
         {
-          "term": "lecture notes",
+          "term": "gaz",
           "heading": false
         },
         {

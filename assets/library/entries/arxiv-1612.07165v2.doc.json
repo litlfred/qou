@@ -127,11 +127,11 @@
           "heading": false
         },
         {
-          "term": "beyond triniﬁcation",
+          "term": "gauge bosons",
           "heading": false
         },
         {
-          "term": "gauge bosons",
+          "term": "beyond triniﬁcation",
           "heading": false
         },
         {
@@ -202,7 +202,7 @@
           "heading": false
         },
         {
-          "term": "scenario",
+          "term": "quarks",
           "heading": false
         }
       ],
@@ -404,11 +404,15 @@
       "heading": false
     },
     {
+      "term": "beyond triniﬁcation",
+      "heading": false
+    },
+    {
       "term": "extra ﬁelds",
       "heading": false
     },
     {
-      "term": "beyond triniﬁcation",
+      "term": "gauge interactions",
       "heading": false
     },
     {
@@ -417,10 +421,6 @@
     },
     {
       "term": "exotic ﬁelds",
-      "heading": false
-    },
-    {
-      "term": "gauge interactions",
       "heading": false
     }
   ],

@@ -610,15 +610,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "logd",
+          "heading": false
+        },
+        {
           "term": "mδ2x",
           "heading": false
         },
         {
-          "term": "letx",
-          "heading": false
-        },
-        {
-          "term": "ofm",
+          "term": "δ2x",
           "heading": false
         }
       ],
@@ -792,7 +792,7 @@
           "heading": false
         },
         {
-          "term": "bounded analytic",
+          "term": "pages",
           "heading": false
         }
       ],
@@ -832,11 +832,11 @@
       "heading": false
     },
     {
-      "term": "constant eps",
+      "term": "delta sqrt",
       "heading": false
     },
     {
-      "term": "delta sqrt",
+      "term": "constant eps",
       "heading": false
     },
     {

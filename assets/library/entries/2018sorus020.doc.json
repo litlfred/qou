@@ -861,19 +861,19 @@
           "heading": false
         },
         {
-          "term": "université pierre",
-          "heading": false
-        },
-        {
           "term": "character varieties",
           "heading": false
         },
         {
-          "term": "sciences mathématiques",
+          "term": "université pierre",
           "heading": false
         },
         {
           "term": "marie curie",
+          "heading": false
+        },
+        {
+          "term": "sciences mathématiques",
           "heading": false
         },
         {
@@ -920,11 +920,11 @@
           "heading": false
         },
         {
-          "term": "incompressible non",
+          "term": "adjoint torsion",
           "heading": false
         },
         {
-          "term": "adjoint torsion",
+          "term": "incompressible non",
           "heading": false
         },
         {
@@ -1240,11 +1240,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnition",
+          "term": "sends",
           "heading": false
         },
         {
-          "term": "sends",
+          "term": "deﬁnition",
           "heading": false
         }
       ],
@@ -2079,16 +2079,16 @@
           "heading": true
         },
         {
-          "term": "chapitre",
-          "heading": false
-        },
-        {
           "term": "por",
           "heading": false
         },
         {
           "term": "cohomology",
           "heading": true
+        },
+        {
+          "term": "chapitre",
+          "heading": false
         }
       ],
       "extract": "Computation of the twisted cohomology In this section we assume that ¯X is a one dimensional component of ¯X(M), of irreducible type. We denote by H the matrix ( 1 0 0 −1 ), and by r∗: Hi(M, Ad ◦ρ) → Hi(∂M, Ad ◦ρ) the morphism induced by the inclusion ∂M ⊂M. Proposition 2.1.5. Let ρ : π1(M) →SL2(k( ¯X)) be the tautological representation, then H0(M, Ad ◦ρ) = Hi(M, Ad ◦ρ) = 0 for i ≥3 ; H1(M, Ad ◦ρ) is one",
@@ -2219,11 +2219,11 @@
           "heading": false
         },
         {
-          "term": "double point",
+          "term": "dub",
           "heading": false
         },
         {
-          "term": "dub",
+          "term": "double point",
           "heading": false
         }
       ],
@@ -2291,11 +2291,11 @@
           "heading": false
         },
         {
-          "term": "universal coeﬃcient",
+          "term": "fdt",
           "heading": false
         },
         {
-          "term": "fdt",
+          "term": "universal coeﬃcient",
           "heading": false
         },
         {
@@ -2331,20 +2331,20 @@
           "heading": false
         },
         {
+          "term": "reducible component",
+          "heading": false
+        },
+        {
           "term": "exact sequence",
           "heading": false
         },
         {
-          "term": "reducible component",
+          "term": "tautological representation",
           "heading": false
         },
         {
           "term": "alexander",
           "heading": true
-        },
-        {
-          "term": "tautological representation",
-          "heading": false
         },
         {
           "term": "alexan der",
@@ -2391,11 +2391,11 @@
           "heading": true
         },
         {
-          "term": "shalen",
+          "term": "abelian",
           "heading": false
         },
         {
-          "term": "abelian",
+          "term": "shalen",
           "heading": false
         },
         {
@@ -2671,11 +2671,11 @@
           "heading": false
         },
         {
-          "term": "non trivial",
+          "term": "irreducible representation",
           "heading": false
         },
         {
-          "term": "irreducible representation",
+          "term": "non trivial",
           "heading": false
         }
       ],
@@ -2833,11 +2833,11 @@
           "heading": false
         },
         {
-          "term": "boundary curve",
+          "term": "torsion function",
           "heading": false
         },
         {
-          "term": "torsion function",
+          "term": "boundary curve",
           "heading": false
         },
         {
@@ -2941,7 +2941,7 @@
           "heading": false
         },
         {
-          "term": "peter shalen",
+          "term": "makoto ozawa",
           "heading": false
         }
       ],
@@ -2989,15 +2989,15 @@
       "heading": true
     },
     {
-      "term": "deﬁne tor",
-      "heading": false
-    },
-    {
       "term": "reidemeister torsion",
       "heading": true
     },
     {
       "term": "torsion ov-module",
+      "heading": false
+    },
+    {
+      "term": "deﬁne tor",
       "heading": false
     },
     {

@@ -167,11 +167,11 @@
           "heading": false
         },
         {
-          "term": "multiple bitrace",
+          "term": "cyclotomic hecke",
           "heading": false
         },
         {
-          "term": "cyclotomic hecke",
+          "term": "multiple bitrace",
           "heading": false
         }
       ],
@@ -318,7 +318,7 @@
           "heading": false
         },
         {
-          "term": "color black",
+          "term": "inner sep",
           "heading": false
         }
       ],
@@ -458,11 +458,11 @@
           "heading": false
         },
         {
-          "term": "align summed",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "align summed",
           "heading": false
         }
       ],
@@ -578,12 +578,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "alternative proof",
-          "heading": true
-        },
-        {
           "term": "cyclotomic hecke",
           "heading": false
+        },
+        {
+          "term": "alternative proof",
+          "heading": true
         },
         {
           "term": "hecke algebra",

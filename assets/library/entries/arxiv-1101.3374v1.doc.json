@@ -211,11 +211,11 @@
           "heading": false
         },
         {
-          "term": "pontryagin invariants",
+          "term": "dte dtw",
           "heading": false
         },
         {
-          "term": "three-component link",
+          "term": "dtw nabla",
           "heading": false
         }
       ],
@@ -247,11 +247,11 @@
           "heading": false
         },
         {
-          "term": "seifert surfaces",
+          "term": "delta move",
           "heading": false
         },
         {
-          "term": "delta move",
+          "term": "seifert surfaces",
           "heading": false
         },
         {
@@ -407,7 +407,7 @@
           "heading": false
         },
         {
-          "term": "long bicycle",
+          "term": "same bicycle",
           "heading": false
         }
       ],
@@ -503,7 +503,7 @@
           "heading": false
         },
         {
-          "term": "linewidth begin",
+          "term": "dto text",
           "heading": false
         }
       ],
@@ -741,11 +741,11 @@
       "heading": true
     },
     {
-      "term": "huge hskip",
+      "term": "alpha textup",
       "heading": false
     },
     {
-      "term": "alpha textup",
+      "term": "huge hskip",
       "heading": false
     },
     {
@@ -753,7 +753,7 @@
       "heading": false
     },
     {
-      "term": "textup sign",
+      "term": "cdot hskip",
       "heading": false
     }
   ],

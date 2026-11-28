@@ -642,7 +642,7 @@
           "heading": false
         },
         {
-          "term": "circuit model",
+          "term": "mitigation",
           "heading": false
         }
       ],
@@ -714,11 +714,11 @@
           "heading": false
         },
         {
-          "term": "pulses",
+          "term": "challenging",
           "heading": false
         },
         {
-          "term": "challenging",
+          "term": "octonionic",
           "heading": false
         }
       ],
@@ -841,11 +841,11 @@
           "heading": false
         },
         {
-          "term": "complex qubit",
+          "term": "canonical multipartite",
           "heading": false
         },
         {
-          "term": "canonical multipartite",
+          "term": "complex qubit",
           "heading": false
         },
         {
@@ -917,11 +917,11 @@
           "heading": false
         },
         {
-          "term": "syndromes",
+          "term": "associativity",
           "heading": false
         },
         {
-          "term": "associativity",
+          "term": "parallelizable",
           "heading": false
         }
       ],
@@ -945,12 +945,12 @@
           "heading": false
         },
         {
-          "term": "k-quaternionic qubit",
-          "heading": false
-        },
-        {
           "term": "quaternionic",
           "heading": true
+        },
+        {
+          "term": "k-quaternionic qubit",
+          "heading": false
         },
         {
           "term": "right h-modules",
@@ -965,11 +965,11 @@
           "heading": false
         },
         {
-          "term": "gate",
+          "term": "inner products",
           "heading": false
         },
         {
-          "term": "inner products",
+          "term": "gate",
           "heading": false
         }
       ],
@@ -1165,11 +1165,11 @@
           "heading": false
         },
         {
-          "term": "dickson",
+          "term": "costs",
           "heading": false
         },
         {
-          "term": "costs",
+          "term": "dickson",
           "heading": false
         }
       ],
@@ -1204,12 +1204,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "process ﬁdelity",
-          "heading": false
-        },
-        {
           "term": "associative",
           "heading": true
+        },
+        {
+          "term": "process ﬁdelity",
+          "heading": false
         },
         {
           "term": "sector switches",
@@ -1232,7 +1232,7 @@
           "heading": false
         },
         {
-          "term": "pulses",
+          "term": "quaternionic",
           "heading": false
         }
       ],
@@ -1252,11 +1252,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "deploy",
+          "term": "posit",
           "heading": false
         },
         {
-          "term": "posit",
+          "term": "deploy",
           "heading": false
         },
         {
@@ -1292,11 +1292,11 @@
           "heading": true
         },
         {
-          "term": "qubit gates",
+          "term": "single-quaternionic qubit",
           "heading": false
         },
         {
-          "term": "single-quaternionic qubit",
+          "term": "qubit gates",
           "heading": false
         },
         {
@@ -1384,11 +1384,11 @@
           "heading": false
         },
         {
-          "term": "associative conﬁnement",
+          "term": "associative-agnostic baselines",
           "heading": false
         },
         {
-          "term": "associative-agnostic baselines",
+          "term": "associative conﬁnement",
           "heading": false
         },
         {
@@ -1396,11 +1396,11 @@
           "heading": false
         },
         {
-          "term": "depth ampliﬁcation",
+          "term": "associative sector",
           "heading": false
         },
         {
-          "term": "associative sector",
+          "term": "depth ampliﬁcation",
           "heading": false
         },
         {
@@ -1444,19 +1444,19 @@
           "heading": false
         },
         {
-          "term": "large-scale",
-          "heading": false
-        },
-        {
           "term": "native",
           "heading": false
         },
         {
-          "term": "dynamics",
+          "term": "large-scale",
           "heading": false
         },
         {
           "term": "associative",
+          "heading": false
+        },
+        {
+          "term": "dynamics",
           "heading": false
         }
       ],
@@ -1524,11 +1524,11 @@
           "heading": false
         },
         {
-          "term": "qubit gate",
+          "term": "mapping quaternionic",
           "heading": false
         },
         {
-          "term": "mapping quaternionic",
+          "term": "qubit gate",
           "heading": false
         },
         {
@@ -1560,12 +1560,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "circuit",
-          "heading": true
-        },
-        {
           "term": "single-qubit rotations",
           "heading": false
+        },
+        {
+          "term": "circuit",
+          "heading": true
         },
         {
           "term": "circuit design",
@@ -1867,12 +1867,12 @@
           "heading": false
         },
         {
-          "term": "gate",
-          "heading": false
-        },
-        {
           "term": "complexity",
           "heading": true
+        },
+        {
+          "term": "gate",
+          "heading": false
         },
         {
           "term": "octonionic",
@@ -1903,7 +1903,7 @@
           "heading": false
         },
         {
-          "term": "gate overhead",
+          "term": "quaternionic quantum",
           "heading": false
         },
         {
@@ -1911,7 +1911,7 @@
           "heading": false
         },
         {
-          "term": "quaternionic quantum",
+          "term": "gate overhead",
           "heading": false
         },
         {
@@ -2143,11 +2143,11 @@
           "heading": false
         },
         {
-          "term": "grouping",
+          "term": "locality",
           "heading": false
         },
         {
-          "term": "locality",
+          "term": "quantum mechanics",
           "heading": false
         }
       ],
@@ -2183,11 +2183,11 @@
           "heading": false
         },
         {
-          "term": "time-independent",
+          "term": "associative algebra",
           "heading": false
         },
         {
-          "term": "associative algebra",
+          "term": "time-independent",
           "heading": false
         },
         {
@@ -2291,7 +2291,7 @@
           "heading": false
         },
         {
-          "term": "general rotation",
+          "term": "full octonionic",
           "heading": false
         }
       ],
@@ -2347,11 +2347,11 @@
           "heading": false
         },
         {
-          "term": "graphene",
+          "term": "jetp lett",
           "heading": false
         },
         {
-          "term": "jetp lett",
+          "term": "graphene",
           "heading": false
         },
         {
@@ -2363,7 +2363,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "hall effect",
           "heading": false
         },
         {
@@ -2389,12 +2389,12 @@
       "heading": false
     },
     {
-      "term": "quaternionic qubit",
-      "heading": false
-    },
-    {
       "term": "quaternionic quantum",
       "heading": true
+    },
+    {
+      "term": "quaternionic qubit",
+      "heading": false
     },
     {
       "term": "quaternionic circuit",
@@ -2409,11 +2409,11 @@
       "heading": true
     },
     {
-      "term": "octonionic gates",
+      "term": "quaternionic rotations",
       "heading": false
     },
     {
-      "term": "quaternionic rotations",
+      "term": "octonionic gates",
       "heading": false
     },
     {

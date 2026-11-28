@@ -364,11 +364,11 @@
           "heading": false
         },
         {
-          "term": "labelled planar",
+          "term": "spherical planar",
           "heading": false
         },
         {
-          "term": "spherical planar",
+          "term": "labelled planar",
           "heading": false
         },
         {
@@ -516,19 +516,19 @@
           "heading": false
         },
         {
-          "term": "planar subalgebra",
-          "heading": false
-        },
-        {
           "term": "annular tangle",
           "heading": false
         },
         {
-          "term": "spherical planar",
+          "term": "planar subalgebra",
           "heading": false
         },
         {
           "term": "planar algebra",
+          "heading": false
+        },
+        {
+          "term": "spherical planar",
           "heading": false
         }
       ],
@@ -571,11 +571,11 @@
           "heading": false
         },
         {
-          "term": "minimal projections",
+          "term": "through-strings",
           "heading": false
         },
         {
-          "term": "through-strings",
+          "term": "minimal projections",
           "heading": false
         },
         {
@@ -683,11 +683,11 @@
           "heading": true
         },
         {
-          "term": "reduction process",
+          "term": "tangle",
           "heading": false
         },
         {
-          "term": "tangle",
+          "term": "reduction process",
           "heading": false
         }
       ],
@@ -911,11 +911,11 @@
           "heading": false
         },
         {
-          "term": "fuss catalan",
+          "term": "bratteli diagram",
           "heading": false
         },
         {
-          "term": "bratteli diagram",
+          "term": "fuss catalan",
           "heading": false
         },
         {
@@ -967,7 +967,7 @@
           "heading": false
         },
         {
-          "term": "vii",
+          "term": "dim",
           "heading": false
         }
       ],
@@ -1057,11 +1057,11 @@
       "heading": false
     },
     {
-      "term": "planar networks",
+      "term": "planar isotopy",
       "heading": false
     },
     {
-      "term": "planar isotopy",
+      "term": "planar networks",
       "heading": false
     },
     {

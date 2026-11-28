@@ -367,11 +367,11 @@
           "heading": false
         },
         {
-          "term": "spinor operators",
+          "term": "quantize gravity",
           "heading": false
         },
         {
-          "term": "quantize gravity",
+          "term": "spinor operators",
           "heading": false
         }
       ],
@@ -802,11 +802,11 @@
           "heading": false
         },
         {
-          "term": "spinor operators",
+          "term": "vector operators",
           "heading": false
         },
         {
-          "term": "vector operators",
+          "term": "spinor operators",
           "heading": false
         },
         {
@@ -913,15 +913,11 @@
           "heading": false
         },
         {
-          "term": "operators eij",
-          "heading": false
-        },
-        {
           "term": "generators eij",
           "heading": false
         },
         {
-          "term": "q-harmonic oscillators",
+          "term": "operators eij",
           "heading": false
         },
         {
@@ -929,11 +925,15 @@
           "heading": false
         },
         {
+          "term": "q-harmonic oscillators",
+          "heading": false
+        },
+        {
           "term": "spinor operators",
           "heading": false
         },
         {
-          "term": "harmonic oscillators",
+          "term": "intertwiner carries",
           "heading": false
         }
       ],
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonian constraint",
+          "term": "geometric operators",
           "heading": false
         },
         {
-          "term": "geometric operators",
+          "term": "hamiltonian constraint",
           "heading": false
         },
         {
@@ -1179,12 +1179,12 @@
       "heading": false
     },
     {
-      "term": "operators eij",
-      "heading": false
-    },
-    {
       "term": "lqg formalism",
       "heading": true
+    },
+    {
+      "term": "operators eij",
+      "heading": false
     },
     {
       "term": "lqg case",

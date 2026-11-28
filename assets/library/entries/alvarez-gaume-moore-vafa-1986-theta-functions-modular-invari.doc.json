@@ -319,11 +319,11 @@
           "heading": false
         },
         {
-          "term": "riemann surface",
+          "term": "spin structures",
           "heading": false
         },
         {
-          "term": "spin structures",
+          "term": "riemann surface",
           "heading": false
         },
         {
@@ -363,11 +363,11 @@
           "heading": false
         },
         {
-          "term": "structures mix",
+          "term": "spin structures",
           "heading": false
         },
         {
-          "term": "spin structures",
+          "term": "structures mix",
           "heading": false
         },
         {
@@ -411,11 +411,11 @@
           "heading": true
         },
         {
-          "term": "holomorphic line",
+          "term": "inequivalent spin",
           "heading": false
         },
         {
-          "term": "inequivalent spin",
+          "term": "holomorphic line",
           "heading": false
         },
         {
@@ -661,7 +661,7 @@
           "heading": false
         },
         {
-          "term": "bismut",
+          "term": "wig",
           "heading": false
         }
       ],

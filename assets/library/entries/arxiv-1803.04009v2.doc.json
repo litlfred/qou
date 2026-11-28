@@ -291,7 +291,7 @@
           "heading": false
         },
         {
-          "term": "irred",
+          "term": "flavor symmetry",
           "heading": false
         }
       ],
@@ -419,11 +419,11 @@
           "heading": false
         },
         {
-          "term": "hard internal",
+          "term": "backslash mathbf",
           "heading": false
         },
         {
-          "term": "backslash mathbf",
+          "term": "hard internal",
           "heading": false
         },
         {
@@ -431,7 +431,7 @@
           "heading": false
         },
         {
-          "term": "internal edges",
+          "term": "end align",
           "heading": false
         }
       ],
@@ -479,7 +479,7 @@
           "heading": false
         },
         {
-          "term": "twisted superpotential",
+          "term": "widetilde mathcal",
           "heading": false
         }
       ],
@@ -563,8 +563,8 @@
           "heading": false
         },
         {
-          "term": "enhancement",
-          "heading": true
+          "term": "boundary cycle",
+          "heading": false
         }
       ],
       "extract": "SO(3)/SU(2) enhancement From the relation between T 6d irred and T DGG in (2.84), we understand the symmetry breaking mechanism of su(2)A to U(1)XA. For the symmetry breaking to happen, we need the su(2) moment map operator µ in T 6d irred theory. Otherwise, the su(2)A is not broken by the mechanism and the resulting T DGG is expected to have an su(2) symmetry. Therefore, we need to know when µ is absent. This",
@@ -587,11 +587,11 @@
           "heading": true
         },
         {
-          "term": "monopole charge",
+          "term": "dgg theory",
           "heading": false
         },
         {
-          "term": "dgg theory",
+          "term": "monopole charge",
           "heading": false
         },
         {
@@ -831,7 +831,7 @@
           "heading": false
         },
         {
-          "term": "boundary cycle",
+          "term": "knot complement",
           "heading": false
         }
       ],
@@ -903,8 +903,8 @@
           "heading": false
         },
         {
-          "term": "review",
-          "heading": true
+          "term": "supersymmetry",
+          "heading": false
         }
       ],
       "extract": "Brief review of T[SU(2)] Let us ﬁrst review the T[SU(2)] theory. It is a 3d N = 4 supersymmetric ﬁeld theory obtained by a U(1) gauge multiplet with two hypermultiplets of charge ±1. In terms of 3d N = 2 supersymmetry, there are one U(1) vector multiplet V , one neutral chiral multiplet φ, and two pairs of chiral multiplets (Ei, ˜Ei) (i = 1, 2) where Ei has U(1) charge +1 and ˜Ei has charge −1. The superpotential is",
@@ -951,7 +951,7 @@
           "heading": true
         },
         {
-          "term": "consider monopole",
+          "term": "gauge group",
           "heading": false
         }
       ],
@@ -1015,6 +1015,10 @@
           "heading": false
         },
         {
+          "term": "yonekura",
+          "heading": false
+        },
+        {
           "term": "arxiv",
           "heading": false
         },
@@ -1024,10 +1028,6 @@
         },
         {
           "term": "supersymmetric gauge",
-          "heading": false
-        },
-        {
-          "term": "tachikawa",
           "heading": false
         }
       ],
@@ -1098,12 +1098,12 @@
       "heading": false
     },
     {
-      "term": "symmetry enhancement",
-      "heading": true
-    },
-    {
       "term": "topological symmetry",
       "heading": false
+    },
+    {
+      "term": "symmetry enhancement",
+      "heading": true
     },
     {
       "term": "dgg label",

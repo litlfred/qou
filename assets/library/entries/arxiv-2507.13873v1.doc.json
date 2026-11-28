@@ -484,19 +484,19 @@
           "heading": true
         },
         {
-          "term": "probe approximation",
-          "heading": false
-        },
-        {
           "term": "text probe",
           "heading": false
         },
         {
-          "term": "probe answer",
+          "term": "probe approximation",
           "heading": false
         },
         {
           "term": "omega beta",
+          "heading": false
+        },
+        {
+          "term": "probe answer",
           "heading": false
         },
         {
@@ -842,11 +842,11 @@
       "heading": false
     },
     {
-      "term": "dilaton potential",
+      "term": "general dilaton",
       "heading": false
     },
     {
-      "term": "general dilaton",
+      "term": "dilaton potential",
       "heading": false
     },
     {
@@ -854,7 +854,7 @@
       "heading": true
     },
     {
-      "term": "liouville cft",
+      "term": "gravity model",
       "heading": false
     }
   ],

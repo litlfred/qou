@@ -344,12 +344,12 @@
           "heading": true
         },
         {
-          "term": "toward",
-          "heading": true
-        },
-        {
           "term": "enςn",
           "heading": false
+        },
+        {
+          "term": "toward",
+          "heading": true
         },
         {
           "term": "poisson summation",
@@ -496,11 +496,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "e2π",
           "heading": false
         },
         {
-          "term": "e2π",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "metropolitan university",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "metropolitan university",
           "heading": false
         }
       ],
@@ -786,12 +786,12 @@
       "heading": false
     },
     {
-      "term": "critical point",
-      "heading": false
-    },
-    {
       "term": "point method",
       "heading": true
+    },
+    {
+      "term": "critical point",
+      "heading": false
     }
   ],
   "pageLabels": [

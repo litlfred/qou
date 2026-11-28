@@ -406,12 +406,12 @@
           "heading": false
         },
         {
-          "term": "feynman diagrams",
-          "heading": true
-        },
-        {
           "term": "rangle vert",
           "heading": false
+        },
+        {
+          "term": "feynman diagrams",
+          "heading": true
         },
         {
           "term": "connection cal",
@@ -510,12 +510,12 @@
           "heading": false
         },
         {
-          "term": "hierarchy",
-          "heading": true
-        },
-        {
           "term": "almonz",
           "heading": false
+        },
+        {
+          "term": "hierarchy",
+          "heading": true
         },
         {
           "term": "sum biggl",
@@ -602,15 +602,15 @@
           "heading": true
         },
         {
-          "term": "space cal",
-          "heading": false
-        },
-        {
           "term": "omega frac",
           "heading": false
         },
         {
           "term": "involution tau",
+          "heading": false
+        },
+        {
+          "term": "space cal",
           "heading": false
         },
         {
@@ -698,19 +698,19 @@
           "heading": false
         },
         {
-          "term": "tetr momenta",
-          "heading": false
-        },
-        {
           "term": "tetrahedron delta",
           "heading": false
         },
         {
-          "term": "hyperbolic metric",
+          "term": "tetr momenta",
           "heading": false
         },
         {
-          "term": "shape parameters",
+          "term": "hyperbolic knot",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic metric",
           "heading": false
         }
       ],
@@ -1098,11 +1098,11 @@
           "heading": false
         },
         {
-          "term": "szero",
+          "term": "displaystyle frac",
           "heading": false
         },
         {
-          "term": "displaystyle frac",
+          "term": "szero",
           "heading": false
         },
         {
@@ -1150,11 +1150,11 @@
           "heading": false
         },
         {
-          "term": "hbar int",
+          "term": "phi hbar",
           "heading": false
         },
         {
-          "term": "phi hbar",
+          "term": "hbar int",
           "heading": false
         },
         {
@@ -1242,8 +1242,8 @@
       "heading": false
     },
     {
-      "term": "hbar right",
-      "heading": false
+      "term": "perturbative mathbb",
+      "heading": true
     }
   ],
   "pageLabels": [

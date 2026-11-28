@@ -279,11 +279,11 @@
           "heading": false
         },
         {
-          "term": "right-hand-side",
+          "term": "generalizations",
           "heading": false
         },
         {
-          "term": "generalizations",
+          "term": "right-hand-side",
           "heading": false
         },
         {
@@ -451,11 +451,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "fullvc",
+          "term": "hbar",
           "heading": false
         },
         {
-          "term": "hbar",
+          "term": "fullvc",
           "heading": false
         },
         {
@@ -897,11 +897,11 @@
       "heading": false
     },
     {
-      "term": "cal widehat",
+      "term": "hbar right",
       "heading": false
     },
     {
-      "term": "hbar right",
+      "term": "cal widehat",
       "heading": false
     },
     {
@@ -909,19 +909,19 @@
       "heading": false
     },
     {
-      "term": "space cal",
-      "heading": false
-    },
-    {
       "term": "hbar omega",
       "heading": false
     },
     {
-      "term": "cal wedge",
+      "term": "space cal",
       "heading": false
     },
     {
-      "term": "delta cal",
+      "term": "overset hbar",
+      "heading": false
+    },
+    {
+      "term": "cal wedge",
       "heading": false
     }
   ],

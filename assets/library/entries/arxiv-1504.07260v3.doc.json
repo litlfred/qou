@@ -433,6 +433,10 @@
           "heading": false
         },
         {
+          "term": "strong-weak duality",
+          "heading": false
+        },
+        {
           "term": "chl models",
           "heading": false
         },
@@ -450,10 +454,6 @@
         },
         {
           "term": "black hole",
-          "heading": false
-        },
-        {
-          "term": "string theory",
           "heading": false
         }
       ],
@@ -577,11 +577,11 @@
           "heading": false
         },
         {
-          "term": "mckay-thompson series",
+          "term": "gaberdiel",
           "heading": false
         },
         {
-          "term": "gaberdiel",
+          "term": "mckay-thompson series",
           "heading": false
         },
         {
@@ -745,11 +745,11 @@
           "heading": true
         },
         {
-          "term": "text het",
+          "term": "mathbb hat",
           "heading": false
         },
         {
-          "term": "mathbb hat",
+          "term": "text het",
           "heading": false
         },
         {
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "heterotic frame",
+          "term": "delta equiv",
           "heading": false
         },
         {
-          "term": "delta equiv",
+          "term": "heterotic frame",
           "heading": false
         },
         {
@@ -921,11 +921,11 @@
           "heading": false
         },
         {
-          "term": "iia string",
+          "term": "iia frac",
           "heading": false
         },
         {
-          "term": "iia frac",
+          "term": "iia string",
           "heading": false
         },
         {
@@ -981,11 +981,11 @@
           "heading": false
         },
         {
-          "term": "chl model",
+          "term": "symmetry mathcal",
           "heading": false
         },
         {
-          "term": "symmetry mathcal",
+          "term": "chl model",
           "heading": false
         },
         {
@@ -1053,11 +1053,11 @@
           "heading": false
         },
         {
-          "term": "iia frame",
+          "term": "atkin-lehner involutions",
           "heading": false
         },
         {
-          "term": "atkin-lehner involutions",
+          "term": "iia frame",
           "heading": false
         },
         {
@@ -1093,11 +1093,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sublattices lambda",
+          "term": "lambda oplus",
           "heading": false
         },
         {
-          "term": "lambda oplus",
+          "term": "sublattices lambda",
           "heading": false
         },
         {
@@ -1161,11 +1161,11 @@
           "heading": false
         },
         {
-          "term": "iia picture",
+          "term": "hat invariant",
           "heading": false
         },
         {
-          "term": "hat invariant",
+          "term": "iia picture",
           "heading": false
         },
         {
@@ -1576,12 +1576,12 @@
           "heading": true
         },
         {
-          "term": "type iia",
-          "heading": false
-        },
-        {
           "term": "lattice",
           "heading": true
+        },
+        {
+          "term": "type iia",
+          "heading": false
         },
         {
           "term": "magnetic charges",
@@ -1904,20 +1904,20 @@
       "heading": false
     },
     {
-      "term": "iia string",
-      "heading": false
+      "term": "same chl",
+      "heading": true
+    },
+    {
+      "term": "non-geometric chl",
+      "heading": true
     },
     {
       "term": "iia frac",
       "heading": false
     },
     {
-      "term": "iia tilde",
+      "term": "iia string",
       "heading": false
-    },
-    {
-      "term": "non-geometric chl",
-      "heading": true
     }
   ],
   "pageLabels": [

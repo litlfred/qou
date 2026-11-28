@@ -380,7 +380,7 @@
           "heading": false
         },
         {
-          "term": "alg des",
+          "term": "iwahori hecke",
           "heading": false
         }
       ],
@@ -466,11 +466,11 @@
           "heading": true
         },
         {
-          "term": "symmetrising form",
+          "term": "canonical symmetrising",
           "heading": false
         },
         {
-          "term": "canonical symmetrising",
+          "term": "symmetrising form",
           "heading": false
         },
         {
@@ -618,11 +618,11 @@
           "heading": false
         },
         {
-          "term": "non-zero coeﬃcient",
+          "term": "sts",
           "heading": false
         },
         {
-          "term": "sts",
+          "term": "non-zero coeﬃcient",
           "heading": false
         },
         {
@@ -854,11 +854,11 @@
           "heading": false
         },
         {
-          "term": "ariki koike",
+          "term": "reﬂection groups",
           "heading": false
         },
         {
-          "term": "reﬂection groups",
+          "term": "ariki koike",
           "heading": false
         },
         {
@@ -910,7 +910,7 @@
           "heading": false
         },
         {
-          "term": "mal",
+          "term": "hϕm",
           "heading": false
         }
       ],
@@ -954,11 +954,11 @@
           "heading": false
         },
         {
-          "term": "families associated",
+          "term": "cyclotomic hecke",
           "heading": false
         },
         {
-          "term": "cyclotomic hecke",
+          "term": "families associated",
           "heading": false
         }
       ],
@@ -1130,8 +1130,8 @@
           "heading": false
         },
         {
-          "term": "a-function",
-          "heading": true
+          "term": "malle",
+          "heading": false
         }
       ],
       "extract": "Schur elements and the a-function Let τ : Hq n →R be the linear map deﬁned by τ(Xa1 1 Xa2 2 . . . Xan n tw) = \u001a 1 if a1 = a2 = · · · = an = 0 and w = 1, 0 otherwise, where w ∈Sn and 0 ⩽am ⩽l −1 for all m = 1, 2, . . . , n. The function τ was introduced by Bremke and Malle [BreMa] who showed that τ is a trace form and that τ is essentially independent of the choice of basis of Hq n. It is not obvious from the",

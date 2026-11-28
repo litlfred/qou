@@ -233,11 +233,11 @@
           "heading": false
         },
         {
-          "term": "dipartimento",
+          "term": "rome",
           "heading": false
         },
         {
-          "term": "rome",
+          "term": "dipartimento",
           "heading": false
         }
       ],
@@ -281,11 +281,11 @@
           "heading": false
         },
         {
-          "term": "qed approximation",
+          "term": "qcd simulations",
           "heading": false
         },
         {
-          "term": "qcd simulations",
+          "term": "qed approximation",
           "heading": false
         },
         {
@@ -329,11 +329,11 @@
           "heading": false
         },
         {
-          "term": "bare masses",
+          "term": "bootstrap samplings",
           "heading": false
         },
         {
-          "term": "bootstrap samplings",
+          "term": "bare masses",
           "heading": false
         },
         {
@@ -649,7 +649,7 @@
           "heading": false
         },
         {
-          "term": "ﬁtting procedure",
+          "term": "kaon mass",
           "heading": false
         }
       ],
@@ -705,11 +705,11 @@
           "heading": false
         },
         {
-          "term": "stat fit",
+          "term": "d-meson mass",
           "heading": false
         },
         {
-          "term": "d-meson mass",
+          "term": "stat fit",
           "heading": false
         },
         {
@@ -873,6 +873,10 @@
           "heading": false
         },
         {
+          "term": "etm coll",
+          "heading": false
+        },
+        {
           "term": "photon propagator",
           "heading": false
         },
@@ -894,10 +898,6 @@
         },
         {
           "term": "numerical cost",
-          "heading": false
-        },
-        {
-          "term": "phys",
           "heading": false
         }
       ],
@@ -943,11 +943,11 @@
       "heading": false
     },
     {
-      "term": "qcd qed",
+      "term": "syst gev",
       "heading": false
     },
     {
-      "term": "syst gev",
+      "term": "qcd qed",
       "heading": false
     },
     {
@@ -955,12 +955,12 @@
       "heading": true
     },
     {
-      "term": "qed eﬀects",
+      "term": "mass mud",
       "heading": false
     },
     {
-      "term": "mass mud",
-      "heading": false
+      "term": "d-meson mass",
+      "heading": true
     }
   ],
   "pageLabels": [

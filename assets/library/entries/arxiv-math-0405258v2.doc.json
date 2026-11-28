@@ -132,15 +132,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "global ﬂuctuations",
-          "heading": false
-        },
-        {
           "term": "unitary random",
           "heading": false
         },
         {
           "term": "order freeness",
+          "heading": false
+        },
+        {
+          "term": "global ﬂuctuations",
           "heading": false
         },
         {
@@ -454,7 +454,7 @@
           "heading": false
         },
         {
-          "term": "non-commutative probability",
+          "term": "multline label",
           "heading": false
         }
       ],
@@ -546,11 +546,11 @@
           "heading": false
         },
         {
-          "term": "limiting eigenvalue",
+          "term": "order freeness",
           "heading": false
         },
         {
-          "term": "order freeness",
+          "term": "limiting eigenvalue",
           "heading": false
         }
       ],
@@ -570,19 +570,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "free random",
-          "heading": false
-        },
-        {
           "term": "random matrices",
           "heading": false
         },
         {
-          "term": "queen university",
+          "term": "free random",
           "heading": false
         },
         {
           "term": "random variables",
+          "heading": false
+        },
+        {
+          "term": "queen university",
           "heading": false
         },
         {
@@ -636,11 +636,11 @@
       "heading": false
     },
     {
-      "term": "free random",
+      "term": "leq vert",
       "heading": false
     },
     {
-      "term": "leq vert",
+      "term": "free random",
       "heading": false
     },
     {

@@ -504,11 +504,11 @@
           "heading": false
         },
         {
-          "term": "split octonions",
+          "term": "otimes tilde",
           "heading": false
         },
         {
-          "term": "otimes tilde",
+          "term": "split octonions",
           "heading": false
         }
       ],
@@ -1064,11 +1064,11 @@
           "heading": false
         },
         {
-          "term": "avoid confusion",
+          "term": "complex conjugate",
           "heading": false
         },
         {
-          "term": "complex conjugate",
+          "term": "avoid confusion",
           "heading": false
         },
         {
@@ -1232,7 +1232,7 @@
           "heading": false
         },
         {
-          "term": "aijei",
+          "term": "ωijeiej",
           "heading": false
         }
       ],
@@ -1388,11 +1388,11 @@
           "heading": false
         },
         {
-          "term": "begin array",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "begin array",
           "heading": false
         }
       ],
@@ -1700,11 +1700,11 @@
           "heading": false
         },
         {
-          "term": "γ-matrices",
+          "term": "λ3r",
           "heading": false
         },
         {
-          "term": "eijk",
+          "term": "γ-matrices",
           "heading": false
         }
       ],
@@ -1784,11 +1784,11 @@
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "phi bar",
           "heading": false
         },
         {
-          "term": "phi bar",
+          "term": "array right",
           "heading": false
         },
         {
@@ -1866,11 +1866,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "lorentz spin",
+      "term": "mathbb tilde",
       "heading": false
     },
     {
-      "term": "mathbb tilde",
+      "term": "lorentz spin",
       "heading": false
     },
     {
@@ -1882,11 +1882,11 @@
       "heading": false
     },
     {
-      "term": "tilde right",
+      "term": "otimes tilde",
       "heading": false
     },
     {
-      "term": "otimes tilde",
+      "term": "tilde right",
       "heading": false
     },
     {

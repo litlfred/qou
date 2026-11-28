@@ -217,15 +217,15 @@
           "heading": false
         },
         {
+          "term": "subseteq mathbb",
+          "heading": false
+        },
+        {
           "term": "even log-concave",
           "heading": false
         },
         {
-          "term": "dbm",
-          "heading": false
-        },
-        {
-          "term": "subseteq mathbb",
+          "term": "borel measure",
           "heading": false
         }
       ],
@@ -305,15 +305,15 @@
           "heading": false
         },
         {
-          "term": "displacement interpolation",
-          "heading": false
-        },
-        {
           "term": "vert gamma",
           "heading": false
         },
         {
           "term": "main-bm intro",
+          "heading": false
+        },
+        {
+          "term": "displacement interpolation",
           "heading": false
         },
         {
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "original hwi",
+          "term": "log-concave measures",
           "heading": false
         },
         {
-          "term": "log-concave measures",
+          "term": "original hwi",
           "heading": false
         },
         {
@@ -405,7 +405,7 @@
           "heading": false
         },
         {
-          "term": "measurable",
+          "term": "mathcal",
           "heading": false
         },
         {
@@ -449,15 +449,15 @@
           "heading": false
         },
         {
-          "term": "displacement concave",
-          "heading": false
-        },
-        {
           "term": "frac textnormal",
           "heading": false
         },
         {
-          "term": "displacement convexity",
+          "term": "displacement concave",
+          "heading": false
+        },
+        {
+          "term": "textnormal support",
           "heading": false
         }
       ],
@@ -497,11 +497,11 @@
           "heading": false
         },
         {
-          "term": "displacement concavity",
+          "term": "nabla theta",
           "heading": false
         },
         {
-          "term": "nabla theta",
+          "term": "displacement concavity",
           "heading": false
         },
         {
@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "hwi inequality",
+          "term": "frac textnormal",
           "heading": false
         },
         {
-          "term": "frac textnormal",
+          "term": "hwi inequality",
           "heading": false
         },
         {
@@ -645,11 +645,11 @@
           "heading": false
         },
         {
-          "term": "sobolev inequality",
+          "term": "alexandros eskenazis",
           "heading": false
         },
         {
-          "term": "alexandros eskenazis",
+          "term": "ivan gentil",
           "heading": false
         }
       ],

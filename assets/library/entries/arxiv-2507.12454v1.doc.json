@@ -168,11 +168,11 @@
           "heading": false
         },
         {
-          "term": "monodromy computation",
+          "term": "vec varphi",
           "heading": false
         },
         {
-          "term": "vec varphi",
+          "term": "monodromy computation",
           "heading": false
         },
         {
@@ -204,11 +204,11 @@
           "heading": false
         },
         {
-          "term": "mixed hodge",
+          "term": "mathbb setminus",
           "heading": false
         },
         {
-          "term": "mathbb setminus",
+          "term": "mixed hodge",
           "heading": false
         },
         {
@@ -264,12 +264,12 @@
           "heading": false
         },
         {
-          "term": "setup",
-          "heading": true
-        },
-        {
           "term": "ldots",
           "heading": false
+        },
+        {
+          "term": "setup",
+          "heading": true
         },
         {
           "term": "genus",
@@ -348,12 +348,12 @@
           "heading": false
         },
         {
-          "term": "geometric engineering",
-          "heading": false
-        },
-        {
           "term": "coulomb",
           "heading": true
+        },
+        {
+          "term": "geometric engineering",
+          "heading": false
         },
         {
           "term": "otimes mathrm",
@@ -408,11 +408,11 @@
           "heading": false
         },
         {
-          "term": "hilbert scheme",
+          "term": "omega",
           "heading": false
         },
         {
-          "term": "omega",
+          "term": "hilbert scheme",
           "heading": false
         },
         {

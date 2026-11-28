@@ -275,11 +275,11 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "ref connections",
           "heading": false
         },
         {
-          "term": "ref connections",
+          "term": "lie algebras",
           "heading": false
         }
       ],
@@ -311,11 +311,11 @@
           "heading": false
         },
         {
-          "term": "path groupoid",
+          "term": "functor hol",
           "heading": false
         },
         {
-          "term": "functor hol",
+          "term": "path groupoid",
           "heading": false
         },
         {
@@ -423,11 +423,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lazy paths",
+          "term": "lazy homotopies",
           "heading": false
         },
         {
-          "term": "lazy homotopies",
+          "term": "lazy paths",
           "heading": false
         },
         {
@@ -499,7 +499,7 @@
           "heading": false
         },
         {
-          "term": "lll",
+          "term": "end itemize",
           "heading": false
         }
       ],
@@ -922,11 +922,11 @@
           "heading": false
         },
         {
-          "term": "alpha maps",
+          "term": "begin array",
           "heading": false
         },
         {
-          "term": "begin array",
+          "term": "alpha maps",
           "heading": false
         }
       ],

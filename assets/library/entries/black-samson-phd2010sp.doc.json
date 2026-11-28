@@ -429,7 +429,7 @@
           "heading": false
         },
         {
-          "term": "v-i",
+          "term": "jones polynomial",
           "heading": false
         }
       ],
@@ -557,11 +557,11 @@
           "heading": false
         },
         {
-          "term": "trd",
+          "term": "young diagram",
           "heading": false
         },
         {
-          "term": "young diagram",
+          "term": "trd",
           "heading": false
         },
         {
@@ -653,11 +653,11 @@
           "heading": false
         },
         {
-          "term": "ill",
+          "term": "d-i",
           "heading": false
         },
         {
-          "term": "d-i",
+          "term": "ill",
           "heading": false
         },
         {
@@ -753,11 +753,11 @@
           "heading": false
         },
         {
-          "term": "box labeled",
+          "term": "std",
           "heading": false
         },
         {
-          "term": "std",
+          "term": "box labeled",
           "heading": false
         }
       ],
@@ -868,6 +868,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "afj",
+          "heading": false
+        },
+        {
           "term": "permutation diagram",
           "heading": false
         },
@@ -893,10 +897,6 @@
         },
         {
           "term": "resolutions",
-          "heading": false
-        },
-        {
-          "term": "form states",
           "heading": false
         }
       ],
@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "princeton university",
+          "term": "braid groups",
           "heading": false
         },
         {
-          "term": "starkey rule",
+          "term": "princeton university",
           "heading": false
         }
       ],
@@ -992,19 +992,19 @@
       "heading": false
     },
     {
-      "term": "v-i",
-      "heading": false
-    },
-    {
       "term": "link diagram",
       "heading": false
     },
     {
-      "term": "temperley-lieb diagrams",
+      "term": "young diagram",
       "heading": false
     },
     {
-      "term": "young diagram",
+      "term": "v-i",
+      "heading": false
+    },
+    {
+      "term": "temperley-lieb diagrams",
       "heading": false
     },
     {
@@ -1020,12 +1020,12 @@
       "heading": true
     },
     {
-      "term": "alexander polynomial",
-      "heading": true
-    },
-    {
       "term": "braid generators",
       "heading": false
+    },
+    {
+      "term": "alexander polynomial",
+      "heading": true
     },
     {
       "term": "chapter iii",

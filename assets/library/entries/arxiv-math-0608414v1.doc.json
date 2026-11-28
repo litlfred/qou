@@ -184,15 +184,11 @@
           "heading": false
         },
         {
-          "term": "laplace transform",
-          "heading": false
-        },
-        {
           "term": "stokes rays",
           "heading": false
         },
         {
-          "term": "borel summable",
+          "term": "laplace transform",
           "heading": false
         },
         {
@@ -200,7 +196,11 @@
           "heading": false
         },
         {
-          "term": "stokes line",
+          "term": "borel transform",
+          "heading": false
+        },
+        {
+          "term": "borel summable",
           "heading": false
         },
         {
@@ -610,7 +610,7 @@
           "heading": false
         },
         {
-          "term": "general solution",
+          "term": "withstand",
           "heading": false
         }
       ],
@@ -634,11 +634,11 @@
           "heading": false
         },
         {
-          "term": "cide",
+          "term": "commuted",
           "heading": false
         },
         {
-          "term": "commuted",
+          "term": "cide",
           "heading": false
         },
         {
@@ -666,15 +666,11 @@
           "heading": false
         },
         {
-          "term": "ecalle",
-          "heading": false
-        },
-        {
           "term": "segur",
           "heading": false
         },
         {
-          "term": "braaksma",
+          "term": "ordinary diﬀerential",
           "heading": false
         },
         {
@@ -682,7 +678,11 @@
           "heading": false
         },
         {
-          "term": "ordinary diﬀerential",
+          "term": "braaksma",
+          "heading": false
+        },
+        {
+          "term": "ecalle",
           "heading": false
         },
         {
@@ -716,15 +716,11 @@
       "heading": false
     },
     {
-      "term": "unique solution",
-      "heading": false
-    },
-    {
       "term": "yba",
       "heading": false
     },
     {
-      "term": "analytic continuations",
+      "term": "unique solution",
       "heading": false
     },
     {
@@ -732,23 +728,27 @@
       "heading": false
     },
     {
-      "term": "convolution equation",
-      "heading": true
+      "term": "analytic continuations",
+      "heading": false
     },
     {
       "term": "transformable along",
       "heading": false
     },
     {
+      "term": "convolution equation",
+      "heading": true
+    },
+    {
       "term": "laplace transform",
       "heading": false
     },
     {
-      "term": "analytic functions",
+      "term": "analytic properties",
       "heading": false
     },
     {
-      "term": "analytic properties",
+      "term": "analytic functions",
       "heading": false
     }
   ],

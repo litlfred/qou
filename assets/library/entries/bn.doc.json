@@ -293,7 +293,7 @@
           "heading": false
         },
         {
-          "term": "lawrence krammer",
+          "term": "braid group",
           "heading": false
         }
       ],
@@ -341,7 +341,7 @@
           "heading": false
         },
         {
-          "term": "n-tuples",
+          "term": "moduli space",
           "heading": false
         }
       ],
@@ -413,12 +413,12 @@
           "heading": true
         },
         {
-          "term": "near inﬁnity",
-          "heading": false
-        },
-        {
           "term": "action",
           "heading": true
+        },
+        {
+          "term": "near inﬁnity",
+          "heading": false
         },
         {
           "term": "inner product",
@@ -557,11 +557,11 @@
           "heading": true
         },
         {
-          "term": "sp2g",
+          "term": "arithmetic lattice",
           "heading": false
         },
         {
-          "term": "arithmetic lattice",
+          "term": "sp2g",
           "heading": false
         },
         {
@@ -929,11 +929,11 @@
       "heading": true
     },
     {
-      "term": "uller space",
+      "term": "reﬂection group",
       "heading": false
     },
     {
-      "term": "reﬂection group",
+      "term": "uller space",
       "heading": false
     },
     {
@@ -945,11 +945,11 @@
       "heading": true
     },
     {
-      "term": "covering map",
+      "term": "arithmetic lattice",
       "heading": false
     },
     {
-      "term": "arithmetic lattice",
+      "term": "covering map",
       "heading": false
     },
     {

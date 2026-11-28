@@ -347,11 +347,11 @@
           "heading": false
         },
         {
-          "term": "nonstandard residue",
+          "term": "equation smallskip",
           "heading": false
         },
         {
-          "term": "equation smallskip",
+          "term": "nonstandard residue",
           "heading": false
         },
         {
@@ -466,11 +466,11 @@
           "heading": false
         },
         {
-          "term": "integer solutions",
+          "term": "consider matiyasevich",
           "heading": false
         },
         {
-          "term": "consider matiyasevich",
+          "term": "integer solutions",
           "heading": false
         }
       ],
@@ -494,15 +494,15 @@
           "heading": false
         },
         {
-          "term": "ramat gan",
-          "heading": false
-        },
-        {
           "term": "algorithmic unsolvability",
           "heading": false
         },
         {
           "term": "nauk sssr",
+          "heading": false
+        },
+        {
+          "term": "ramat gan",
           "heading": false
         },
         {
@@ -564,12 +564,16 @@
       "heading": false
     },
     {
+      "term": "theta algebras",
+      "heading": false
+    },
+    {
       "term": "polynomial automorphisms",
       "heading": true
     },
     {
-      "term": "theta algebras",
-      "heading": false
+      "term": "algebraic varieties",
+      "heading": true
     },
     {
       "term": "free algebras",
@@ -578,10 +582,6 @@
     {
       "term": "algebraic logic",
       "heading": false
-    },
-    {
-      "term": "algebraic varieties",
-      "heading": true
     }
   ],
   "pageLabels": [

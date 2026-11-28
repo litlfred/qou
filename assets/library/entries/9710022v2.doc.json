@@ -21,11 +21,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "montpellier",
+          "term": "quantum lorentz",
           "heading": false
         },
         {
-          "term": "quantum lorentz",
+          "term": "montpellier",
           "heading": false
         },
         {
@@ -33,11 +33,11 @@
           "heading": false
         },
         {
-          "term": "cern",
+          "term": "lorentz group",
           "heading": false
         },
         {
-          "term": "lorentz group",
+          "term": "cern",
           "heading": false
         }
       ],
@@ -221,11 +221,11 @@
           "heading": false
         },
         {
-          "term": "sox",
+          "term": "star structure",
           "heading": false
         },
         {
-          "term": "star structure",
+          "term": "sox",
           "heading": false
         },
         {
@@ -343,7 +343,7 @@
           "heading": false
         },
         {
-          "term": "invertible",
+          "term": "resp",
           "heading": false
         }
       ],
@@ -566,11 +566,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "indices labelling",
+          "term": "star hopf",
           "heading": false
         },
         {
-          "term": "star hopf",
+          "term": "indices labelling",
           "heading": false
         },
         {
@@ -837,7 +837,7 @@
           "heading": false
         },
         {
-          "term": "dense",
+          "term": "algebra",
           "heading": false
         },
         {
@@ -1271,11 +1271,11 @@
           "heading": false
         },
         {
-          "term": "itt",
+          "term": "unitary representations",
           "heading": false
         },
         {
-          "term": "unitary representations",
+          "term": "itt",
           "heading": false
         },
         {
@@ -1338,7 +1338,7 @@
           "heading": false
         },
         {
-          "term": "continuation",
+          "term": "symbols",
           "heading": false
         }
       ],
@@ -1486,11 +1486,11 @@
           "heading": false
         },
         {
-          "term": "uns",
+          "term": "ween",
           "heading": false
         },
         {
-          "term": "ween",
+          "term": "rods",
           "heading": false
         }
       ],
@@ -2204,11 +2204,11 @@
           "heading": false
         },
         {
-          "term": "quantization",
+          "term": "tensor product",
           "heading": false
         },
         {
-          "term": "tensor product",
+          "term": "quantization",
           "heading": false
         },
         {
@@ -2473,11 +2473,11 @@
           "heading": false
         },
         {
-          "term": "complex spins",
+          "term": "t-a",
           "heading": false
         },
         {
-          "term": "t-a",
+          "term": "complex spins",
           "heading": false
         },
         {
@@ -2703,11 +2703,11 @@
       "heading": false
     },
     {
-      "term": "complex hopf",
+      "term": "algebra defined",
       "heading": false
     },
     {
-      "term": "algebra defined",
+      "term": "complex hopf",
       "heading": false
     },
     {
@@ -2727,7 +2727,7 @@
       "heading": false
     },
     {
-      "term": "star lie",
+      "term": "let pol",
       "heading": false
     }
   ],

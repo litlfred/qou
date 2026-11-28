@@ -807,15 +807,15 @@
           "heading": false
         },
         {
+          "term": "quiet",
+          "heading": false
+        },
+        {
           "term": "teitler",
           "heading": false
         },
         {
           "term": "zachariah",
-          "heading": false
-        },
-        {
-          "term": "generosity",
           "heading": false
         }
       ],
@@ -1160,7 +1160,7 @@
           "heading": true
         },
         {
-          "term": "well-posed",
+          "term": "lca",
           "heading": false
         }
       ],
@@ -1353,11 +1353,11 @@
           "heading": true
         },
         {
-          "term": "polarisation",
+          "term": "bicharacter",
           "heading": false
         },
         {
-          "term": "bicharacter",
+          "term": "polarisation",
           "heading": false
         }
       ],
@@ -1671,12 +1671,12 @@
           "heading": false
         },
         {
-          "term": "schwartz space",
-          "heading": false
-        },
-        {
           "term": "temperedness",
           "heading": true
+        },
+        {
+          "term": "schwartz space",
+          "heading": false
         },
         {
           "term": "behavior near",
@@ -1806,12 +1806,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "state variables",
-          "heading": true
-        },
-        {
           "term": "triangular faces",
           "heading": false
+        },
+        {
+          "term": "state variables",
+          "heading": true
         },
         {
           "term": "ideal triangulation",
@@ -1957,7 +1957,7 @@
           "heading": false
         },
         {
-          "term": "archimedean",
+          "term": "tempered",
           "heading": false
         }
       ],
@@ -2056,7 +2056,7 @@
           "heading": false
         },
         {
-          "term": "archimedean",
+          "term": "tempered",
           "heading": false
         }
       ],
@@ -2080,12 +2080,12 @@
           "heading": false
         },
         {
-          "term": "boundary",
-          "heading": true
-        },
-        {
           "term": "holonomy data",
           "heading": false
+        },
+        {
+          "term": "boundary",
+          "heading": true
         },
         {
           "term": "meridional",
@@ -2227,11 +2227,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "elucidates",
+          "term": "state-integral",
           "heading": false
         },
         {
-          "term": "state-integral",
+          "term": "elucidates",
           "heading": false
         },
         {
@@ -2310,8 +2310,8 @@
           "heading": false
         },
         {
-          "term": "alters",
-          "heading": false
+          "term": "combinatorics",
+          "heading": true
         }
       ],
       "extract": "Combinatorics of the Pachner Move The 2 ↔3 Pachner move alters an ideal triangulation by replacing two tetrahedra sharing a face with three tetrahedra sharing an edge. At the analytic level, this local modification is governed by the angled pentagon identity satisfied by the function Ψa,c, as developed in Theorem 5.",
@@ -2512,7 +2512,7 @@
           "heading": true
         },
         {
-          "term": "internal",
+          "term": "propagate",
           "heading": false
         }
       ],
@@ -2624,11 +2624,11 @@
           "heading": false
         },
         {
-          "term": "modern physics",
+          "term": "stavros garoufalidis",
           "heading": false
         },
         {
-          "term": "stavros garoufalidis",
+          "term": "modern physics",
           "heading": false
         },
         {
@@ -2721,11 +2721,11 @@
       "heading": true
     },
     {
-      "term": "internal angle",
+      "term": "state-integral definition",
       "heading": true
     },
     {
-      "term": "state-integral definition",
+      "term": "internal angle",
       "heading": true
     },
     {
@@ -2737,20 +2737,20 @@
       "heading": false
     },
     {
-      "term": "angle data",
-      "heading": false
-    },
-    {
       "term": "state-integral invariant",
       "heading": true
+    },
+    {
+      "term": "angle data",
+      "heading": false
     },
     {
       "term": "angle gauge",
       "heading": true
     },
     {
-      "term": "quantum dilogarithm",
-      "heading": true
+      "term": "angle deformation",
+      "heading": false
     }
   ],
   "pageLabels": [

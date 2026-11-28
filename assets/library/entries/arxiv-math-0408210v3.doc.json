@@ -488,6 +488,10 @@
           "heading": false
         },
         {
+          "term": "fls",
+          "heading": false
+        },
+        {
           "term": "diff",
           "heading": false
         },
@@ -501,10 +505,6 @@
         },
         {
           "term": "ackp",
-          "heading": false
-        },
-        {
-          "term": "lie algebra",
           "heading": false
         }
       ],
@@ -538,11 +538,11 @@
       "heading": false
     },
     {
-      "term": "bundle cal",
+      "term": "fedosov star-product",
       "heading": false
     },
     {
-      "term": "fedosov star-product",
+      "term": "bundle cal",
       "heading": false
     },
     {

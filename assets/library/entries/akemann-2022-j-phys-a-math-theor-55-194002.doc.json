@@ -243,7 +243,7 @@
           "heading": false
         },
         {
-          "term": "cue",
+          "term": "kieburg",
           "heading": false
         }
       ],
@@ -389,12 +389,12 @@
           "heading": false
         },
         {
-          "term": "bulk statistics",
-          "heading": false
-        },
-        {
           "term": "airy",
           "heading": true
+        },
+        {
+          "term": "bulk statistics",
+          "heading": false
         }
       ],
       "extract": "The spacing between consecutive eigenvalues of random matrices with unitary symmetry in the bulk of the spectrum is well-approximated by Wigner’s surmise [1, 11] for 2 × 2 GUE matrices, pWigner(s) = 32s2 π2 e−4s2/π. (1) We will also give a much more precise expression in appendix A, cf [14], which is universal. In the present case of the χGUE also called complex Wishart–Laguerre ensemble, deviations should show up",
@@ -417,19 +417,19 @@
           "heading": true
         },
         {
-          "term": "spacing distribution",
-          "heading": false
-        },
-        {
           "term": "gap",
           "heading": true
         },
         {
-          "term": "joint density",
+          "term": "spacing distribution",
           "heading": false
         },
         {
-          "term": "joint probability",
+          "term": "gap probability",
+          "heading": false
+        },
+        {
+          "term": "joint density",
           "heading": false
         },
         {
@@ -492,7 +492,7 @@
           "heading": false
         },
         {
-          "term": "ˆhj",
+          "term": "δnf",
           "heading": false
         },
         {
@@ -500,11 +500,11 @@
           "heading": false
         },
         {
-          "term": "δnf",
+          "term": "x2ν",
           "heading": false
         },
         {
-          "term": "x2ν",
+          "term": "ˆhj",
           "heading": false
         }
       ],
@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "equiv alent",
+          "term": "characteristic polynomials",
           "heading": false
         },
         {
-          "term": "characteristic polynomials",
+          "term": "equiv alent",
           "heading": false
         },
         {
@@ -639,11 +639,11 @@
           "heading": false
         },
         {
-          "term": "large-n limit",
+          "term": "laguerre polynomials",
           "heading": false
         },
         {
-          "term": "laguerre polynomials",
+          "term": "large-n limit",
           "heading": false
         },
         {
@@ -759,7 +759,7 @@
           "heading": false
         },
         {
-          "term": "dashed blue",
+          "term": "unfolded level",
           "heading": false
         }
       ],
@@ -787,11 +787,11 @@
           "heading": false
         },
         {
-          "term": "mobility edge",
+          "term": "level spacing",
           "heading": false
         },
         {
-          "term": "level spacing",
+          "term": "mobility edge",
           "heading": false
         },
         {
@@ -799,15 +799,15 @@
           "heading": false
         },
         {
-          "term": "poisson statistics",
-          "heading": false
-        },
-        {
           "term": "qcd",
           "heading": true
         },
         {
-          "term": "overlap dirac",
+          "term": "poisson statistics",
+          "heading": false
+        },
+        {
+          "term": "qcd dirac",
           "heading": false
         }
       ],
@@ -855,7 +855,7 @@
           "heading": false
         },
         {
-          "term": "substantial",
+          "term": "learned",
           "heading": false
         }
       ],
@@ -875,15 +875,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "domness",
+          "heading": false
+        },
+        {
+          "term": "stochastics",
+          "heading": false
+        },
+        {
           "term": "jlqcd",
-          "heading": false
-        },
-        {
-          "term": "behalf",
-          "heading": false
-        },
-        {
-          "term": "taming",
           "heading": false
         }
       ],

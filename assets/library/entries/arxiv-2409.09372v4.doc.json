@@ -197,12 +197,12 @@
           "heading": false
         },
         {
-          "term": "inductive basis",
-          "heading": true
-        },
-        {
           "term": "cdots leq",
           "heading": false
+        },
+        {
+          "term": "inductive basis",
+          "heading": true
         },
         {
           "term": "ell-i right",
@@ -341,15 +341,19 @@
           "heading": false
         },
         {
+          "term": "cdots w'j",
+          "heading": false
+        },
+        {
           "term": "j-s",
           "heading": false
         },
         {
-          "term": "markov-bk",
+          "term": "lemm",
           "heading": false
         },
         {
-          "term": "lemm",
+          "term": "markov-bk",
           "heading": false
         },
         {
@@ -358,10 +362,6 @@
         },
         {
           "term": "sum mathrm",
-          "heading": false
-        },
-        {
-          "term": "brundan--kleshchev trace",
           "heading": false
         }
       ],
@@ -469,11 +469,11 @@
       "heading": false
     },
     {
-      "term": "boldsymbol lambda",
+      "term": "cdots leq",
       "heading": false
     },
     {
-      "term": "cdots leq",
+      "term": "boldsymbol lambda",
       "heading": false
     },
     {
@@ -485,11 +485,11 @@
       "heading": false
     },
     {
-      "term": "ref lemm",
+      "term": "ell cdots",
       "heading": false
     },
     {
-      "term": "ell cdots",
+      "term": "ref lemm",
       "heading": false
     },
     {

@@ -271,16 +271,16 @@
           "heading": true
         },
         {
-          "term": "differentials col",
-          "heading": false
+          "term": "mirror symmetry",
+          "heading": true
         },
         {
           "term": "column-removing differentials",
           "heading": false
         },
         {
-          "term": "mirror symmetry",
-          "heading": true
+          "term": "differentials col",
+          "heading": false
         },
         {
           "term": "row-removing differentials",
@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "quadruply-graded homologies",
+          "term": "scriptstyle quad",
           "heading": false
         },
         {
-          "term": "scriptstyle quad",
+          "term": "quadruply-graded homologies",
           "heading": false
         },
         {
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "node bullet",
+          "term": "unreduced colored",
           "heading": false
         },
         {
-          "term": "unreduced colored",
+          "term": "node bullet",
           "heading": false
         }
       ],
@@ -431,11 +431,11 @@
           "heading": false
         },
         {
-          "term": "partial super",
+          "term": "topological b-model",
           "heading": false
         },
         {
-          "term": "topological b-model",
+          "term": "partial super",
           "heading": false
         },
         {

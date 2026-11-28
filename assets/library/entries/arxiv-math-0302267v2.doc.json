@@ -227,15 +227,15 @@
           "heading": false
         },
         {
+          "term": "egorie tannakienne",
+          "heading": false
+        },
+        {
           "term": "mixte sur",
           "heading": false
         },
         {
           "term": "sur une",
-          "heading": false
-        },
-        {
-          "term": "egorie tannakienne",
           "heading": false
         },
         {
@@ -295,11 +295,11 @@
           "heading": false
         },
         {
-          "term": "sur",
+          "term": "mixte",
           "heading": true
         },
         {
-          "term": "des",
+          "term": "sur",
           "heading": true
         }
       ],
@@ -323,15 +323,7 @@
           "heading": false
         },
         {
-          "term": "pour une",
-          "heading": false
-        },
-        {
           "term": "par grw",
-          "heading": false
-        },
-        {
-          "term": "une ﬁltration",
           "heading": false
         },
         {
@@ -339,7 +331,15 @@
           "heading": false
         },
         {
-          "term": "elle est",
+          "term": "une ﬁltration",
+          "heading": false
+        },
+        {
+          "term": "cat egorie",
+          "heading": false
+        },
+        {
+          "term": "pour une",
           "heading": false
         },
         {
@@ -347,7 +347,7 @@
           "heading": false
         },
         {
-          "term": "est donc",
+          "term": "foncteur realh",
           "heading": false
         }
       ],
@@ -371,19 +371,11 @@
           "heading": false
         },
         {
-          "term": "par les",
-          "heading": false
-        },
-        {
-          "term": "des chemins",
-          "heading": false
-        },
-        {
-          "term": "est universel",
-          "heading": false
-        },
-        {
           "term": "syst eme",
+          "heading": false
+        },
+        {
+          "term": "par les",
           "heading": false
         },
         {
@@ -391,11 +383,19 @@
           "heading": false
         },
         {
+          "term": "des chemins",
+          "heading": false
+        },
+        {
           "term": "les mˆemes",
           "heading": false
         },
         {
-          "term": "parmi les",
+          "term": "est universel",
+          "heading": false
+        },
+        {
+          "term": "objet cosimplicial",
           "heading": false
         }
       ],
@@ -419,7 +419,7 @@
           "heading": false
         },
         {
-          "term": "est dans",
+          "term": "ema ferm",
           "heading": false
         },
         {
@@ -427,11 +427,7 @@
           "heading": false
         },
         {
-          "term": "est une",
-          "heading": false
-        },
-        {
-          "term": "ema ferm",
+          "term": "est dans",
           "heading": false
         },
         {
@@ -439,7 +435,11 @@
           "heading": false
         },
         {
-          "term": "est donc",
+          "term": "sous-sch ema",
+          "heading": false
+        },
+        {
+          "term": "est une",
           "heading": false
         },
         {
@@ -463,6 +463,14 @@
       "summary": null,
       "keywords": [
         {
+          "term": "par dch",
+          "heading": false
+        },
+        {
+          "term": "groupe",
+          "heading": true
+        },
+        {
           "term": "est une",
           "heading": false
         },
@@ -475,23 +483,15 @@
           "heading": false
         },
         {
-          "term": "par dch",
-          "heading": false
-        },
-        {
-          "term": "groupe",
-          "heading": true
-        },
-        {
-          "term": "que les",
-          "heading": false
-        },
-        {
-          "term": "elle est",
+          "term": "groupe des",
           "heading": false
         },
         {
           "term": "sur par",
+          "heading": false
+        },
+        {
+          "term": "alg ebre",
           "heading": false
         }
       ],
@@ -515,7 +515,7 @@
           "heading": false
         },
         {
-          "term": "est dans",
+          "term": "cog ebre",
           "heading": false
         },
         {
@@ -523,15 +523,15 @@
           "heading": false
         },
         {
-          "term": "cog ebre",
+          "term": "est alg",
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "ebre aﬃne",
           "heading": false
         },
         {
-          "term": "est caract",
+          "term": "est dans",
           "heading": false
         },
         {
@@ -539,7 +539,7 @@
           "heading": false
         },
         {
-          "term": "par les",
+          "term": "ebre enveloppante",
           "heading": false
         }
       ],
@@ -600,8 +600,8 @@
       "heading": false
     },
     {
-      "term": "pour les",
-      "heading": false
+      "term": "sur les",
+      "heading": true
     },
     {
       "term": "groupe est",
@@ -609,6 +609,10 @@
     },
     {
       "term": "par sur",
+      "heading": false
+    },
+    {
+      "term": "ebre des",
       "heading": false
     },
     {
@@ -621,10 +625,6 @@
     },
     {
       "term": "est motivique",
-      "heading": false
-    },
-    {
-      "term": "ebre des",
       "heading": false
     }
   ],

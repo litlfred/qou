@@ -256,7 +256,7 @@
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "q-diﬀ erences",
           "heading": false
         },
         {
@@ -264,15 +264,15 @@
           "heading": false
         },
         {
-          "term": "q-diﬀ erences",
-          "heading": false
-        },
-        {
-          "term": "cas diﬀ",
-          "heading": false
-        },
-        {
           "term": "eorie diﬀ",
+          "heading": false
+        },
+        {
+          "term": "etique des",
+          "heading": false
+        },
+        {
+          "term": "est une",
           "heading": false
         },
         {
@@ -280,7 +280,7 @@
           "heading": false
         },
         {
-          "term": "etique des",
+          "term": "cas diﬀ",
           "heading": false
         }
       ],
@@ -300,15 +300,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "eorie est",
-          "heading": false
-        },
-        {
           "term": "corps des",
           "heading": false
         },
         {
+          "term": "eorie est",
+          "heading": false
+        },
+        {
           "term": "syst eme",
+          "heading": false
+        },
+        {
+          "term": "diﬀ erentielles",
           "heading": false
         },
         {
@@ -320,11 +324,7 @@
           "heading": false
         },
         {
-          "term": "diﬀ erentielles",
-          "heading": false
-        },
-        {
-          "term": "comme dans",
+          "term": "q-diﬀ erences",
           "heading": false
         },
         {
@@ -363,23 +363,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "est une",
-          "heading": false
-        },
-        {
           "term": "est fuchsienne",
           "heading": false
         },
         {
-          "term": "qui est",
-          "heading": false
-        },
-        {
-          "term": "est pas",
-          "heading": false
-        },
-        {
-          "term": "une matrice",
+          "term": "est une",
           "heading": false
         },
         {
@@ -387,7 +375,19 @@
           "heading": false
         },
         {
-          "term": "est donc",
+          "term": "qui est",
+          "heading": false
+        },
+        {
+          "term": "une matrice",
+          "heading": false
+        },
+        {
+          "term": "est pas",
+          "heading": false
+        },
+        {
+          "term": "syst emes",
           "heading": false
         },
         {
@@ -427,11 +427,11 @@
           "heading": false
         },
         {
-          "term": "uniform ement",
+          "term": "eom etrie",
           "heading": false
         },
         {
-          "term": "eom etrie",
+          "term": "uniform ement",
           "heading": false
         },
         {
@@ -471,11 +471,11 @@
           "heading": false
         },
         {
-          "term": "fait que",
+          "term": "syst partir",
           "heading": false
         },
         {
-          "term": "syst partir",
+          "term": "fait que",
           "heading": false
         },
         {
@@ -511,11 +511,11 @@
           "heading": true
         },
         {
-          "term": "que nous",
+          "term": "eme diﬀ",
           "heading": false
         },
         {
-          "term": "eme diﬀ",
+          "term": "que nous",
           "heading": false
         },
         {
@@ -567,7 +567,7 @@
           "heading": false
         },
         {
-          "term": "une",
+          "term": "gradu",
           "heading": false
         },
         {
@@ -575,15 +575,15 @@
           "heading": false
         },
         {
-          "term": "gradu",
-          "heading": false
-        },
-        {
-          "term": "formelle",
-          "heading": false
-        },
-        {
           "term": "mˆeme",
+          "heading": false
+        },
+        {
+          "term": "une",
+          "heading": false
+        },
+        {
+          "term": "matrice",
           "heading": false
         }
       ],
@@ -603,11 +603,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "locale",
+          "term": "q-diﬀ",
           "heading": true
         },
         {
-          "term": "q-diﬀ",
+          "term": "locale",
           "heading": true
         },
         {
@@ -635,19 +635,19 @@
           "heading": false
         },
         {
-          "term": "des eries",
-          "heading": false
-        },
-        {
           "term": "eries enti",
           "heading": false
         },
         {
-          "term": "des constantes",
+          "term": "des eries",
           "heading": false
         },
         {
           "term": "enti ere",
+          "heading": false
+        },
+        {
+          "term": "des constantes",
           "heading": false
         },
         {
@@ -679,11 +679,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dans les",
+          "term": "est sommable",
+          "heading": false
+        },
+        {
+          "term": "sommable par",
           "heading": false
         },
         {
           "term": "doit ˆetre",
+          "heading": false
+        },
+        {
+          "term": "dans les",
           "heading": false
         },
         {
@@ -695,19 +703,11 @@
           "heading": false
         },
         {
-          "term": "est",
-          "heading": false
-        },
-        {
           "term": "sommation",
           "heading": false
         },
         {
           "term": "anxn",
-          "heading": false
-        },
-        {
-          "term": "une",
           "heading": false
         }
       ],
@@ -751,11 +751,11 @@
           "heading": false
         },
         {
-          "term": "une norme",
+          "term": "arithm etique",
           "heading": false
         },
         {
-          "term": "telle que",
+          "term": "eorie des",
           "heading": false
         }
       ],
@@ -833,11 +833,11 @@
       "heading": false
     },
     {
-      "term": "que les",
+      "term": "une des",
       "heading": false
     },
     {
-      "term": "une des",
+      "term": "que les",
       "heading": false
     },
     {
@@ -845,27 +845,27 @@
       "heading": false
     },
     {
+      "term": "eorie est",
+      "heading": false
+    },
+    {
       "term": "qui est",
       "heading": false
     },
     {
-      "term": "eorie est",
-      "heading": false
+      "term": "q-diﬀ erences",
+      "heading": true
     },
     {
       "term": "par une",
       "heading": false
     },
     {
-      "term": "que nous",
+      "term": "eme diﬀ",
       "heading": false
     },
     {
-      "term": "que pour",
-      "heading": false
-    },
-    {
-      "term": "une matrice",
+      "term": "syst une",
       "heading": false
     }
   ],

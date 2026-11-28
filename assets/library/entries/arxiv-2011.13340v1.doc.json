@@ -211,7 +211,7 @@
           "heading": false
         },
         {
-          "term": "generator hat",
+          "term": "mathcal hat",
           "heading": false
         }
       ],
@@ -247,19 +247,19 @@
           "heading": false
         },
         {
-          "term": "valued poincare",
-          "heading": true
-        },
-        {
           "term": "align mathsf",
           "heading": false
         },
         {
-          "term": "intop mathbf",
-          "heading": false
+          "term": "valued poincare",
+          "heading": true
         },
         {
           "term": "theta mathbf",
+          "heading": false
+        },
+        {
+          "term": "intop mathbf",
           "heading": false
         }
       ],
@@ -291,11 +291,11 @@
           "heading": false
         },
         {
-          "term": "psd matrices",
+          "term": "log varepsilon",
           "heading": false
         },
         {
-          "term": "log varepsilon",
+          "term": "psd matrices",
           "heading": false
         },
         {
@@ -379,11 +379,11 @@
           "heading": false
         },
         {
-          "term": "lester mackey",
+          "term": "shayan oveis",
           "heading": false
         },
         {
-          "term": "shayan oveis",
+          "term": "lester mackey",
           "heading": false
         },
         {

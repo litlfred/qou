@@ -600,12 +600,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ouville",
-          "heading": false
-        },
-        {
           "term": "quantized",
           "heading": true
+        },
+        {
+          "term": "ouville",
+          "heading": false
         },
         {
           "term": "chern-simons",
@@ -680,11 +680,11 @@
           "heading": false
         },
         {
-          "term": "segment vars",
+          "term": "exp actq",
           "heading": false
         },
         {
-          "term": "exp actq",
+          "term": "segment vars",
           "heading": false
         },
         {
@@ -876,16 +876,16 @@
           "heading": false
         },
         {
-          "term": "asymptotics",
-          "heading": true
-        },
-        {
           "term": "zbmath",
           "heading": false
         },
         {
           "term": "gamma passes",
           "heading": false
+        },
+        {
+          "term": "asymptotics",
+          "heading": true
         },
         {
           "term": "point gamma",
@@ -966,15 +966,15 @@
       "heading": false
     },
     {
-      "term": "sum qinv",
-      "heading": false
-    },
-    {
       "term": "arxiv doi",
       "heading": false
     },
     {
       "term": "decorated slg",
+      "heading": false
+    },
+    {
+      "term": "sum qinv",
       "heading": false
     },
     {
@@ -994,11 +994,11 @@
       "heading": false
     },
     {
-      "term": "state integrals",
-      "heading": true
+      "term": "chern-simons invariants",
+      "heading": false
     },
     {
-      "term": "chern-simons invariants",
+      "term": "operatorname left",
       "heading": false
     }
   ],

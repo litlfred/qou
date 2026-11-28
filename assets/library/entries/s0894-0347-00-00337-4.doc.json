@@ -369,7 +369,7 @@
           "heading": false
         },
         {
-          "term": "plan",
+          "term": "johansson",
           "heading": false
         }
       ],
@@ -409,11 +409,11 @@
           "heading": false
         },
         {
-          "term": "ith",
+          "term": "following formula",
           "heading": false
         },
         {
-          "term": "following formula",
+          "term": "ith",
           "heading": false
         },
         {
@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "contour",
+          "term": "still expect",
           "heading": false
         },
         {
-          "term": "still expect",
+          "term": "contour",
           "heading": false
         },
         {
@@ -569,7 +569,7 @@
           "heading": false
         },
         {
-          "term": "fredholm",
+          "term": "collected",
           "heading": false
         }
       ],
@@ -657,11 +657,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerence",
+          "term": "restriction",
           "heading": false
         },
         {
-          "term": "restriction",
+          "term": "diﬀerence",
           "heading": false
         },
         {
@@ -697,8 +697,8 @@
           "heading": false
         },
         {
-          "term": "diﬀerence operator",
-          "heading": false
+          "term": "operator",
+          "heading": true
         },
         {
           "term": "asymptotic formulas",
@@ -792,11 +792,11 @@
           "heading": false
         },
         {
-          "term": "airy ensemble",
+          "term": "airy kernel",
           "heading": false
         },
         {
-          "term": "airy kernel",
+          "term": "airy ensemble",
           "heading": false
         },
         {
@@ -1170,15 +1170,15 @@
       "heading": true
     },
     {
+      "term": "determinantal random",
+      "heading": false
+    },
+    {
       "term": "kernel becomes",
       "heading": false
     },
     {
       "term": "darboux kernel",
-      "heading": false
-    },
-    {
-      "term": "determinantal random",
       "heading": false
     },
     {

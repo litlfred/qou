@@ -362,7 +362,7 @@
           "heading": false
         },
         {
-          "term": "random variable",
+          "term": "πnσ",
           "heading": false
         }
       ],
@@ -494,12 +494,12 @@
           "heading": false
         },
         {
-          "term": "asymptotics",
-          "heading": true
-        },
-        {
           "term": "azd",
           "heading": false
+        },
+        {
+          "term": "asymptotics",
+          "heading": true
         },
         {
           "term": "heat kernel",
@@ -661,11 +661,11 @@
           "heading": false
         },
         {
-          "term": "probability density",
+          "term": "cjk",
           "heading": false
         },
         {
-          "term": "cjk",
+          "term": "probability density",
           "heading": false
         }
       ],
@@ -767,12 +767,12 @@
       "heading": false
     },
     {
-      "term": "resolvent kernel",
-      "heading": false
-    },
-    {
       "term": "discrete analogue",
       "heading": true
+    },
+    {
+      "term": "resolvent kernel",
+      "heading": false
     },
     {
       "term": "discrete tori",

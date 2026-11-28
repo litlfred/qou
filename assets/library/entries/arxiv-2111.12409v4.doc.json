@@ -184,15 +184,15 @@
           "heading": false
         },
         {
-          "term": "big polarisation",
-          "heading": false
-        },
-        {
           "term": "overline mathcal",
           "heading": false
         },
         {
           "term": "ldots overline",
+          "heading": false
+        },
+        {
+          "term": "big polarisation",
           "heading": false
         },
         {
@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "log vert",
+          "term": "mathbb omega",
           "heading": false
         },
         {
-          "term": "mathbb omega",
+          "term": "log vert",
           "heading": false
         },
         {
@@ -340,11 +340,11 @@
           "heading": false
         },
         {
-          "term": "componentwise different",
+          "term": "polynomial delta",
           "heading": false
         },
         {
-          "term": "polynomial delta",
+          "term": "componentwise different",
           "heading": false
         },
         {
@@ -591,11 +591,11 @@
           "heading": false
         },
         {
-          "term": "van der",
+          "term": "lecture notes",
           "heading": false
         },
         {
-          "term": "lecture notes",
+          "term": "van der",
           "heading": false
         },
         {

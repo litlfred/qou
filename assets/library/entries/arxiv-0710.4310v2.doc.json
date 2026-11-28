@@ -457,7 +457,7 @@
           "heading": false
         },
         {
-          "term": "lie crossed",
+          "term": "two-dimensional holonomy",
           "heading": false
         }
       ],
@@ -785,11 +785,11 @@
           "heading": false
         },
         {
-          "term": "vertical concatenation",
+          "term": "epsilon leq",
           "heading": false
         },
         {
-          "term": "epsilon leq",
+          "term": "vertical concatenation",
           "heading": false
         },
         {
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "paths",
+          "term": "rank homotopic",
           "heading": false
         },
         {
-          "term": "rank homotopic",
+          "term": "rank homotopy",
           "heading": false
         }
       ],
@@ -1228,7 +1228,7 @@
           "heading": false
         },
         {
-          "term": "bundle times",
+          "term": "frac wedge",
           "heading": false
         }
       ],
@@ -1315,7 +1315,7 @@
           "heading": false
         },
         {
-          "term": "ccg",
+          "term": "quad begin",
           "heading": false
         },
         {
@@ -1323,7 +1323,7 @@
           "heading": false
         },
         {
-          "term": "quad begin",
+          "term": "ccg",
           "heading": false
         },
         {
@@ -1415,7 +1415,7 @@
           "heading": false
         },
         {
-          "term": "bbb",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -1699,11 +1699,11 @@
           "heading": false
         },
         {
-          "term": "ending",
+          "term": "big",
           "heading": false
         },
         {
-          "term": "big",
+          "term": "ending",
           "heading": false
         },
         {
@@ -1906,11 +1906,11 @@
       "heading": false
     },
     {
-      "term": "smooth principal",
+      "term": "differential crossed",
       "heading": false
     },
     {
-      "term": "differential crossed",
+      "term": "smooth principal",
       "heading": false
     },
     {

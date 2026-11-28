@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "omega left",
+          "term": "lambda alpha",
           "heading": false
         },
         {
-          "term": "lambda alpha",
+          "term": "omega left",
           "heading": false
         },
         {
@@ -418,7 +418,7 @@
           "heading": false
         },
         {
-          "term": "mathrm bes",
+          "term": "vphantom right",
           "heading": false
         }
       ],
@@ -458,7 +458,7 @@
           "heading": false
         },
         {
-          "term": "prod oblong",
+          "term": "sigma omega",
           "heading": false
         },
         {
@@ -466,7 +466,7 @@
           "heading": false
         },
         {
-          "term": "sigma omega",
+          "term": "prod oblong",
           "heading": false
         }
       ],

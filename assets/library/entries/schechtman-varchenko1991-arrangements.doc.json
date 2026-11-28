@@ -100,7 +100,7 @@
           "heading": false
         },
         {
-          "term": "collection",
+          "term": "map",
           "heading": false
         }
       ],
@@ -573,7 +573,7 @@
           "heading": false
         },
         {
-          "term": "hes",
+          "term": "efl",
           "heading": false
         }
       ],
@@ -689,15 +689,15 @@
           "heading": false
         },
         {
-          "term": "lien",
-          "heading": false
-        },
-        {
           "term": "non-central",
           "heading": false
         },
         {
           "term": "det",
+          "heading": false
+        },
+        {
+          "term": "lien",
           "heading": false
         }
       ],
@@ -850,7 +850,7 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "homotopy",
           "heading": false
         }
       ],
@@ -1088,11 +1088,11 @@
           "heading": false
         },
         {
-          "term": "cfj",
+          "term": "sjsn",
           "heading": false
         },
         {
-          "term": "sjsn",
+          "term": "ctn",
           "heading": false
         }
       ],
@@ -1235,7 +1235,11 @@
           "heading": false
         },
         {
-          "term": "nin",
+          "term": "exy",
+          "heading": false
+        },
+        {
+          "term": "f'l",
           "heading": false
         },
         {
@@ -1244,10 +1248,6 @@
         },
         {
           "term": "bpr",
-          "heading": false
-        },
-        {
-          "term": "islands",
           "heading": false
         }
       ],
@@ -1315,6 +1315,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "haw",
+          "heading": false
+        },
+        {
           "term": "fix finite",
           "heading": false
         },
@@ -1328,10 +1332,6 @@
         },
         {
           "term": "covectors",
-          "heading": false
-        },
-        {
-          "term": "fof",
           "heading": false
         }
       ],
@@ -1396,11 +1396,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "kerscg",
+          "term": "kers",
           "heading": false
         },
         {
-          "term": "yem",
+          "term": "kerscg",
           "heading": false
         },
         {
@@ -1408,7 +1408,7 @@
           "heading": false
         },
         {
-          "term": "ker",
+          "term": "yem",
           "heading": false
         },
         {
@@ -1525,7 +1525,7 @@
           "heading": false
         },
         {
-          "term": "mes",
+          "term": "orlik-solomon",
           "heading": false
         }
       ],
@@ -1551,15 +1551,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "s-orthogonal decomposition",
+          "heading": false
+        },
+        {
           "term": "proven",
           "heading": false
         },
         {
           "term": "put",
-          "heading": false
-        },
-        {
-          "term": "decompositions",
           "heading": false
         },
         {
@@ -1598,11 +1598,11 @@
           "heading": false
         },
         {
-          "term": "mym",
+          "term": "smi",
           "heading": false
         },
         {
-          "term": "myr",
+          "term": "mym",
           "heading": false
         }
       ],
@@ -1816,7 +1816,7 @@
           "heading": false
         },
         {
-          "term": "rule",
+          "term": "fix",
           "heading": false
         }
       ],
@@ -1935,11 +1935,11 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "lal",
           "heading": false
         },
         {
-          "term": "lal",
+          "term": "put",
           "heading": false
         }
       ],
@@ -2118,7 +2118,7 @@
           "heading": false
         },
         {
-          "term": "fin",
+          "term": "lows",
           "heading": false
         }
       ],
@@ -2342,11 +2342,11 @@
       "heading": false
     },
     {
-      "term": "discriminantal arrangements",
+      "term": "we'll prove",
       "heading": false
     },
     {
-      "term": "we'll prove",
+      "term": "discriminantal arrangements",
       "heading": false
     },
     {

@@ -362,11 +362,11 @@
           "heading": false
         },
         {
-          "term": "plancherel trace",
+          "term": "algebra homomorphism",
           "heading": false
         },
         {
-          "term": "algebra homomorphism",
+          "term": "plancherel trace",
           "heading": false
         },
         {
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "unique trace",
+          "term": "isomorphism induced",
           "heading": false
         },
         {
-          "term": "isomorphism induced",
+          "term": "unique trace",
           "heading": false
         },
         {
@@ -688,6 +688,10 @@
           "heading": true
         },
         {
+          "term": "fjn",
+          "heading": false
+        },
+        {
           "term": "gns",
           "heading": false
         },
@@ -697,10 +701,6 @@
         },
         {
           "term": "trv",
-          "heading": false
-        },
-        {
-          "term": "diﬀerent product",
           "heading": false
         }
       ],
@@ -751,6 +751,10 @@
           "heading": false
         },
         {
+          "term": "λji",
+          "heading": false
+        },
+        {
           "term": "ptr",
           "heading": false
         },
@@ -760,10 +764,6 @@
         },
         {
           "term": "rank",
-          "heading": false
-        },
-        {
-          "term": "yang-baxter",
           "heading": false
         }
       ],
@@ -795,11 +795,11 @@
           "heading": false
         },
         {
-          "term": "thoma parameters",
+          "term": "yang-baxter representations",
           "heading": false
         },
         {
-          "term": "yang-baxter representations",
+          "term": "thoma parameters",
           "heading": false
         },
         {

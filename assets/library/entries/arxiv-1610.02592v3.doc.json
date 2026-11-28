@@ -1065,11 +1065,11 @@
           "heading": false
         },
         {
-          "term": "mani folds",
+          "term": "hyperbolic plane",
           "heading": false
         },
         {
-          "term": "hyperbolic plane",
+          "term": "mani folds",
           "heading": false
         }
       ],
@@ -1108,12 +1108,12 @@
           "heading": false
         },
         {
-          "term": "taught",
-          "heading": false
-        },
-        {
           "term": "chapter",
           "heading": true
+        },
+        {
+          "term": "taught",
+          "heading": false
         }
       ],
       "extract": "We expect the reader to be familiar with the mathematics usually taught to undergraduates, like multivariable diﬀerential calculus, group theory, topo- logical spaces, and fundamental groups. Some knowledge on diﬀerentiable and Riemannian manifolds would also help, at least on an intuitive way: in any case, this chapter introduces from",
@@ -1344,15 +1344,15 @@
           "heading": false
         },
         {
-          "term": "riemannian manifold",
-          "heading": false
-        },
-        {
           "term": "isometry group",
           "heading": false
         },
         {
           "term": "begin prop",
+          "heading": false
+        },
+        {
+          "term": "riemannian manifold",
           "heading": false
         }
       ],
@@ -1384,15 +1384,15 @@
           "heading": false
         },
         {
-          "term": "lefschetz duality",
-          "heading": false
-        },
-        {
           "term": "homology",
           "heading": true
         },
         {
           "term": "emph algebraic",
+          "heading": false
+        },
+        {
+          "term": "lefschetz duality",
           "heading": false
         },
         {
@@ -1556,15 +1556,15 @@
           "heading": false
         },
         {
+          "term": "cap overline",
+          "heading": false
+        },
+        {
           "term": "unica geodetica",
           "heading": false
         },
         {
           "term": "ultraparallel subspaces",
-          "heading": false
-        },
-        {
-          "term": "cap overline",
           "heading": false
         },
         {
@@ -1788,12 +1788,12 @@
           "heading": false
         },
         {
-          "term": "convex hull",
-          "heading": false
-        },
-        {
           "term": "polyhedra",
           "heading": true
+        },
+        {
+          "term": "convex hull",
+          "heading": false
         },
         {
           "term": "every polyhedron",
@@ -1836,11 +1836,11 @@
           "heading": false
         },
         {
-          "term": "honeycomb dodecahedron",
+          "term": "index tessellation",
           "heading": false
         },
         {
-          "term": "index tessellation",
+          "term": "honeycomb dodecahedron",
           "heading": false
         },
         {
@@ -1864,12 +1864,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "fundamental domains",
-          "heading": true
-        },
-        {
           "term": "gamma matr",
           "heading": false
+        },
+        {
+          "term": "fundamental domains",
+          "heading": true
         },
         {
           "term": "matr matz",
@@ -1892,7 +1892,7 @@
           "heading": false
         },
         {
-          "term": "dirichlet domain",
+          "term": "math gamma",
           "heading": false
         }
       ],
@@ -1972,11 +1972,11 @@
           "heading": false
         },
         {
-          "term": "orbifold farey",
+          "term": "orbifold triangle",
           "heading": false
         },
         {
-          "term": "orbifold triangle",
+          "term": "orbifold farey",
           "heading": false
         },
         {
@@ -2124,7 +2124,7 @@
           "heading": false
         },
         {
-          "term": "geodesic boundary",
+          "term": "finite-volume hyperbolic",
           "heading": false
         }
       ],
@@ -2324,11 +2324,11 @@
           "heading": false
         },
         {
-          "term": "maximum dilatation",
+          "term": "tilde colon",
           "heading": false
         },
         {
-          "term": "tilde colon",
+          "term": "maximum dilatation",
           "heading": false
         },
         {
@@ -2388,11 +2388,11 @@
           "heading": false
         },
         {
-          "term": "open discs",
+          "term": "connected orientable",
           "heading": false
         },
         {
-          "term": "connected orientable",
+          "term": "matz",
           "heading": false
         }
       ],
@@ -2516,20 +2516,20 @@
           "heading": false
         },
         {
-          "term": "smale theorem",
-          "heading": false
-        },
-        {
           "term": "varphi colon",
-          "heading": false
-        },
-        {
-          "term": "label smale",
           "heading": false
         },
         {
           "term": "isotopy",
           "heading": true
+        },
+        {
+          "term": "smale theorem",
+          "heading": false
+        },
+        {
+          "term": "label smale",
+          "heading": false
         },
         {
           "term": "begin teo",
@@ -2696,11 +2696,11 @@
           "heading": false
         },
         {
-          "term": "eta theta",
+          "term": "theta gamma",
           "heading": false
         },
         {
-          "term": "theta gamma",
+          "term": "eta theta",
           "heading": false
         },
         {
@@ -2712,8 +2712,8 @@
           "heading": false
         },
         {
-          "term": "length functions",
-          "heading": true
+          "term": "longrightarrow matr",
+          "heading": false
         }
       ],
       "extract": "Simple closed geodesics are a formidable tool to study $\\Teich(S_g)$: we can use a simple closed geodesic to \\emph{twist} a metric (the operation is called an \\emph{earthquake}), and by simply looking at the lengths of the other closed geodesics we can measure how the metric varies along this transformation. We introduce these operations here; later on, we will use them to parametrize $\\Teich(S_g)$.",
@@ -2844,12 +2844,12 @@
           "heading": false
         },
         {
-          "term": "ﬁxed points",
-          "heading": false
-        },
-        {
           "term": "chapter",
           "heading": true
+        },
+        {
+          "term": "ﬁxed points",
+          "heading": false
         }
       ],
       "extract": "We describe in this chapter an analogy between the hyperbolic space Hn and the Teichmüller space Teich(Sg) of a closed orientable surface Sg of genus g ⩾1. The theory, originated from Thurston in the late 1970s, provides a beautiful and powerful framework for the analysis of the geometric and dynam- ical properties of the surfaces Sg and of their mapping class group MCG(Sg). Here is a quick sketch of this analogy.",
@@ -3167,11 +3167,11 @@
           "heading": true
         },
         {
-          "term": "essential discs",
+          "term": "matrp irreducible",
           "heading": false
         },
         {
-          "term": "matrp irreducible",
+          "term": "essential discs",
           "heading": false
         },
         {
@@ -3235,11 +3235,11 @@
           "heading": false
         },
         {
-          "term": "either incompressible",
+          "term": "label incompressible",
           "heading": false
         },
         {
-          "term": "label incompressible",
+          "term": "either incompressible",
           "heading": false
         }
       ],
@@ -3347,11 +3347,11 @@
           "heading": false
         },
         {
-          "term": "solid tori",
+          "term": "manifold mﬁll",
           "heading": false
         },
         {
-          "term": "manifold mﬁll",
+          "term": "solid tori",
           "heading": false
         },
         {
@@ -3407,11 +3407,11 @@
           "heading": false
         },
         {
-          "term": "tangent bundle",
+          "term": "emph euler",
           "heading": false
         },
         {
-          "term": "emph euler",
+          "term": "tangent bundle",
           "heading": false
         }
       ],
@@ -3503,11 +3503,11 @@
           "heading": false
         },
         {
-          "term": "singular fibres",
+          "term": "ref seifert",
           "heading": false
         },
         {
-          "term": "ref seifert",
+          "term": "singular fibres",
           "heading": false
         }
       ],
@@ -3539,8 +3539,8 @@
           "heading": false
         },
         {
-          "term": "environments",
-          "heading": false
+          "term": "chapter",
+          "heading": true
         }
       ],
       "extract": "In the previous chapter we have introduced and fully classiﬁed an important family of three-manifolds called Seifert manifolds, and we now address the following question: how can we construct more three-manifolds? The most popular techniques employed for the construction and manipu- lation of three-manifolds are of cut-and-paste type: we build three-manifolds by gluing some blocks altogether, and we try to describe",
@@ -3567,11 +3567,11 @@
           "heading": false
         },
         {
-          "term": "handle decomposition",
+          "term": "genus zero",
           "heading": false
         },
         {
-          "term": "genus zero",
+          "term": "handle decomposition",
           "heading": false
         },
         {
@@ -3675,11 +3675,11 @@
           "heading": false
         },
         {
-          "term": "seifert surface",
+          "term": "emph kirby",
           "heading": false
         },
         {
-          "term": "emph kirby",
+          "term": "seifert surface",
           "heading": false
         },
         {
@@ -3731,7 +3731,7 @@
           "heading": false
         },
         {
-          "term": "local semi-bundle",
+          "term": "diffeomorphism psi",
           "heading": false
         }
       ],
@@ -3779,7 +3779,7 @@
           "heading": false
         },
         {
-          "term": "ref jsj",
+          "term": "torus decomposition",
           "heading": false
         }
       ],
@@ -3903,11 +3903,11 @@
           "heading": true
         },
         {
-          "term": "binary dihedral",
+          "term": "gamma underset",
           "heading": false
         },
         {
-          "term": "gamma underset",
+          "term": "binary dihedral",
           "heading": false
         }
       ],
@@ -3995,7 +3995,7 @@
           "heading": false
         },
         {
-          "term": "sectional curvatures",
+          "term": "gamma big",
           "heading": false
         },
         {
@@ -4003,7 +4003,7 @@
           "heading": false
         },
         {
-          "term": "gamma big",
+          "term": "sectional curvatures",
           "heading": false
         }
       ],
@@ -4079,15 +4079,15 @@
           "heading": false
         },
         {
+          "term": "matr gamma",
+          "heading": false
+        },
+        {
           "term": "index sol",
           "heading": false
         },
         {
           "term": "group sol",
-          "heading": false
-        },
-        {
-          "term": "matr gamma",
           "heading": false
         },
         {
@@ -4267,15 +4267,15 @@
           "heading": false
         },
         {
-          "term": "cos sin",
-          "heading": false
-        },
-        {
           "term": "log sin",
           "heading": false
         },
         {
           "term": "tan alpha",
+          "heading": false
+        },
+        {
+          "term": "cos sin",
           "heading": false
         },
         {
@@ -4359,11 +4359,11 @@
           "heading": false
         },
         {
-          "term": "colon math",
+          "term": "psi colon",
           "heading": false
         },
         {
-          "term": "psi colon",
+          "term": "colon math",
           "heading": false
         },
         {
@@ -4635,11 +4635,11 @@
           "heading": false
         },
         {
-          "term": "dark grey",
+          "term": "matc big",
           "heading": false
         },
         {
-          "term": "matc big",
+          "term": "dark grey",
           "heading": false
         }
       ],
@@ -4687,7 +4687,7 @@
           "heading": false
         },
         {
-          "term": "matr setminus",
+          "term": "flat delta",
           "heading": false
         }
       ],
@@ -4815,11 +4815,11 @@
           "heading": false
         },
         {
-          "term": "riemannian manifold",
+          "term": "irreducible three-manifold",
           "heading": false
         },
         {
-          "term": "irreducible three-manifold",
+          "term": "riemannian manifold",
           "heading": false
         },
         {
@@ -4831,7 +4831,7 @@
           "heading": false
         },
         {
-          "term": "incompressible surface",
+          "term": "dehn ﬁlling",
           "heading": false
         }
       ],

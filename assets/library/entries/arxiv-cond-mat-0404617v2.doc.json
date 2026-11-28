@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "fault tolerant",
+          "term": "doubled chern-simons",
           "heading": false
         },
         {
-          "term": "con densation",
+          "term": "fault tolerant",
           "heading": false
         }
       ],
@@ -363,23 +363,23 @@
           "heading": false
         },
         {
-          "term": "electric ﬂux",
-          "heading": false
-        },
-        {
           "term": "string-nets",
           "heading": true
+        },
+        {
+          "term": "electric ﬂux",
+          "heading": false
         },
         {
           "term": "string-net picture",
           "heading": false
         },
         {
-          "term": "ﬂux lines",
+          "term": "deconﬁned phase",
           "heading": false
         },
         {
-          "term": "deconﬁned phase",
+          "term": "ﬂux lines",
           "heading": false
         },
         {
@@ -427,11 +427,11 @@
           "heading": false
         },
         {
-          "term": "string types",
+          "term": "string tension",
           "heading": false
         },
         {
-          "term": "string tension",
+          "term": "string types",
           "heading": false
         }
       ],
@@ -522,11 +522,11 @@
           "heading": false
         },
         {
-          "term": "magnetic ﬂux",
+          "term": "honeycomb lattice",
           "heading": false
         },
         {
-          "term": "honeycomb lattice",
+          "term": "magnetic ﬂux",
           "heading": false
         },
         {
@@ -534,11 +534,11 @@
           "heading": false
         },
         {
-          "term": "ﬂux operator",
+          "term": "lattice spin",
           "heading": false
         },
         {
-          "term": "spins adjacent",
+          "term": "ﬂux operator",
           "heading": false
         },
         {
@@ -566,19 +566,15 @@
           "heading": true
         },
         {
-          "term": "type quasiparticles",
-          "heading": false
-        },
-        {
           "term": "string operators",
           "heading": false
         },
         {
-          "term": "vik vsk",
+          "term": "type quasiparticles",
           "heading": false
         },
         {
-          "term": "associated quasiparticles",
+          "term": "vik vsk",
           "heading": false
         },
         {
@@ -591,6 +587,10 @@
         },
         {
           "term": "closed string",
+          "heading": false
+        },
+        {
+          "term": "associated quasiparticles",
           "heading": false
         }
       ],
@@ -745,11 +745,11 @@
           "heading": false
         },
         {
-          "term": "quasiparticles",
+          "term": "yang-lee",
           "heading": false
         },
         {
-          "term": "yang-lee",
+          "term": "quasiparticles",
           "heading": false
         }
       ],
@@ -793,11 +793,11 @@
           "heading": false
         },
         {
-          "term": "electric charges",
+          "term": "self-consistent local",
           "heading": false
         },
         {
-          "term": "self-consistent local",
+          "term": "electric charges",
           "heading": false
         }
       ],
@@ -845,7 +845,7 @@
           "heading": false
         },
         {
-          "term": "dmr",
+          "term": "tensor categories",
           "heading": false
         }
       ],
@@ -977,11 +977,11 @@
           "heading": false
         },
         {
-          "term": "s1s s2k",
+          "term": "ekf",
           "heading": false
         },
         {
-          "term": "ekf",
+          "term": "s1s s2k",
           "heading": false
         },
         {
@@ -1055,19 +1055,19 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "string-net hamiltonian",
-      "heading": true
-    },
-    {
       "term": "string-net condensation",
       "heading": true
     },
     {
-      "term": "string-net condensed",
+      "term": "string-net hamiltonian",
       "heading": true
     },
     {
       "term": "string-net wave",
+      "heading": true
+    },
+    {
+      "term": "string-net condensed",
       "heading": true
     },
     {

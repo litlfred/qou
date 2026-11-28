@@ -666,11 +666,11 @@
           "heading": false
         },
         {
-          "term": "gvc",
+          "term": "hyperbolic dehn",
           "heading": false
         },
         {
-          "term": "hyperbolic dehn",
+          "term": "gvc",
           "heading": false
         }
       ],
@@ -774,11 +774,11 @@
           "heading": true
         },
         {
-          "term": "weave",
+          "term": "leq frac",
           "heading": false
         },
         {
-          "term": "leq frac",
+          "term": "weave",
           "heading": false
         }
       ],
@@ -826,7 +826,7 @@
           "heading": false
         },
         {
-          "term": "uniform bounds",
+          "term": "text prop",
           "heading": false
         }
       ],
@@ -900,11 +900,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic functions",
+          "term": "every geq",
           "heading": false
         },
         {
-          "term": "every geq",
+          "term": "holomorphic functions",
           "heading": false
         }
       ],
@@ -1309,11 +1309,11 @@
           "heading": false
         },
         {
-          "term": "boundary crossings",
+          "term": "lbl sub",
           "heading": false
         },
         {
-          "term": "lbl sub",
+          "term": "boundary crossings",
           "heading": false
         },
         {
@@ -1361,7 +1361,7 @@
           "heading": false
         },
         {
-          "term": "allow",
+          "term": "crossings",
           "heading": false
         }
       ],
@@ -1408,7 +1408,7 @@
           "heading": false
         },
         {
-          "term": "max",
+          "term": "boundc",
           "heading": false
         }
       ],
@@ -1448,11 +1448,11 @@
           "heading": false
         },
         {
-          "term": "exponential upper",
+          "term": "end equation",
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "exponential upper",
           "heading": false
         },
         {
@@ -1616,11 +1616,11 @@
           "heading": false
         },
         {
-          "term": "growth rate",
+          "term": "ref prop",
           "heading": false
         },
         {
-          "term": "ref prop",
+          "term": "growth rate",
           "heading": false
         }
       ],
@@ -1846,7 +1846,7 @@
           "heading": false
         },
         {
-          "term": "valid near",
+          "term": "jones function",
           "heading": false
         }
       ],

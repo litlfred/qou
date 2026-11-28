@@ -175,11 +175,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "eee",
+          "term": "fee",
           "heading": false
         },
         {
-          "term": "fee",
+          "term": "eee",
           "heading": false
         },
         {
@@ -526,11 +526,11 @@
           "heading": false
         },
         {
-          "term": "trace free",
+          "term": "indecomposable trace",
           "heading": false
         },
         {
-          "term": "indecomposable trace",
+          "term": "trace free",
           "heading": false
         },
         {
@@ -542,11 +542,11 @@
           "heading": false
         },
         {
-          "term": "free tensor",
+          "term": "kot",
           "heading": false
         },
         {
-          "term": "kot",
+          "term": "free tensor",
           "heading": false
         }
       ],
@@ -675,15 +675,15 @@
           "heading": false
         },
         {
+          "term": "izr",
+          "heading": false
+        },
+        {
           "term": "sisr",
           "heading": false
         },
         {
           "term": "jot",
-          "heading": false
-        },
-        {
-          "term": "ima",
           "heading": false
         }
       ],
@@ -770,11 +770,11 @@
           "heading": false
         },
         {
-          "term": "spon",
+          "term": "polynomial representation",
           "heading": false
         },
         {
-          "term": "polynomial representation",
+          "term": "spon",
           "heading": false
         },
         {
@@ -929,19 +929,19 @@
           "heading": false
         },
         {
-          "term": "monomials",
-          "heading": false
-        },
-        {
           "term": "characters",
           "heading": false
         },
         {
-          "term": "propositions",
+          "term": "monomials",
           "heading": false
         },
         {
           "term": "confirmed",
+          "heading": false
+        },
+        {
+          "term": "propositions",
           "heading": false
         }
       ],
@@ -1079,11 +1079,11 @@
           "heading": false
         },
         {
-          "term": "moved",
+          "term": "denominator",
           "heading": false
         },
         {
-          "term": "denominator",
+          "term": "moved",
           "heading": false
         },
         {
@@ -1194,11 +1194,11 @@
           "heading": false
         },
         {
-          "term": "odd",
+          "term": "maximal",
           "heading": false
         },
         {
-          "term": "maximal",
+          "term": "odd",
           "heading": false
         }
       ],

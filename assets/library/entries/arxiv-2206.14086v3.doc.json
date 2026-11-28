@@ -349,7 +349,7 @@
           "heading": false
         },
         {
-          "term": "particle systems",
+          "term": "baik",
           "heading": false
         }
       ],
@@ -429,20 +429,20 @@
           "heading": false
         },
         {
-          "term": "step initial",
-          "heading": false
-        },
-        {
           "term": "dlpp",
           "heading": true
+        },
+        {
+          "term": "step initial",
+          "heading": false
         },
         {
           "term": "particle systems",
           "heading": false
         },
         {
-          "term": "growth",
-          "heading": true
+          "term": "site",
+          "heading": false
         }
       ],
       "extract": "TASEP, corner growth model, and exponential DLPP This section discusses one of the most well-studied examples of one-dimensional interacting particle systems, 1+1 random growth, and two-dimensional directed polymers. 2.1 TASEP The totally asymmetric simple exclusion process (TASEP), introduced by Spitzer [82] in 1970, is a continuous- time Markov process on Z. At any given time, each integer site of Z is occupied by",
@@ -484,11 +484,11 @@
           "heading": false
         },
         {
-          "term": "initial condition",
+          "term": "quad text",
           "heading": false
         },
         {
-          "term": "quad text",
+          "term": "initial condition",
           "heading": false
         },
         {
@@ -496,15 +496,15 @@
           "heading": false
         },
         {
-          "term": "normalized free",
-          "heading": false
-        },
-        {
           "term": "corner",
           "heading": false
         },
         {
-          "term": "free energy",
+          "term": "normalized free",
+          "heading": false
+        },
+        {
+          "term": "beta",
           "heading": false
         }
       ],
@@ -647,11 +647,11 @@
           "heading": false
         },
         {
-          "term": "poisson",
+          "term": "mathsf",
           "heading": false
         },
         {
-          "term": "mathsf",
+          "term": "poisson",
           "heading": false
         },
         {
@@ -723,11 +723,11 @@
           "heading": false
         },
         {
-          "term": "fredholm determinant",
+          "term": "integrablemethod",
           "heading": false
         },
         {
-          "term": "integrablemethod",
+          "term": "fredholm determinant",
           "heading": false
         },
         {
@@ -855,11 +855,11 @@
           "heading": false
         },
         {
-          "term": "mathrm pkpz",
+          "term": "periodic kpz",
           "heading": false
         },
         {
-          "term": "periodic kpz",
+          "term": "mathrm pkpz",
           "heading": false
         },
         {
@@ -1206,10 +1206,6 @@
           "heading": false
         },
         {
-          "term": "random matrix",
-          "heading": false
-        },
-        {
           "term": "wishart matrix",
           "heading": false
         },
@@ -1219,6 +1215,10 @@
         },
         {
           "term": "complex wishart",
+          "heading": false
+        },
+        {
+          "term": "largest eigenvalue",
           "heading": false
         }
       ],
@@ -1288,12 +1288,12 @@
       "heading": false
     },
     {
-      "term": "kpz limit",
-      "heading": true
-    },
-    {
       "term": "one-point kpz",
       "heading": false
+    },
+    {
+      "term": "kpz limit",
+      "heading": true
     },
     {
       "term": "periodic kpz",

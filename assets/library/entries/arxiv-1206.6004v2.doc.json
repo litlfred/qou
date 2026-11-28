@@ -486,11 +486,11 @@
           "heading": false
         },
         {
-          "term": "branch points",
+          "term": "craig",
           "heading": false
         },
         {
-          "term": "craig",
+          "term": "branch points",
           "heading": false
         },
         {
@@ -888,12 +888,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bring curve",
-          "heading": true
-        },
-        {
           "term": "pmatrix zeta",
           "heading": false
+        },
+        {
+          "term": "bring curve",
+          "heading": true
         },
         {
           "term": "zeta bar",
@@ -936,11 +936,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "riemann surfaces",
+          "term": "london math",
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "riemann surfaces",
           "heading": false
         },
         {
@@ -948,11 +948,11 @@
           "heading": false
         },
         {
-          "term": "gaz",
+          "term": "lecture notes",
           "heading": false
         },
         {
-          "term": "lecture notes",
+          "term": "gaz",
           "heading": false
         },
         {
@@ -1022,11 +1022,11 @@
       "heading": false
     },
     {
-      "term": "rodrı guez",
+      "term": "pmatrix mathrm",
       "heading": false
     },
     {
-      "term": "pmatrix mathrm",
+      "term": "rodrı guez",
       "heading": false
     }
   ],

@@ -280,11 +280,11 @@
           "heading": false
         },
         {
-          "term": "reshetikhin-turaev invariants",
+          "term": "cdot frac",
           "heading": false
         },
         {
-          "term": "cdot frac",
+          "term": "reshetikhin-turaev invariants",
           "heading": false
         },
         {
@@ -531,7 +531,7 @@
           "heading": false
         },
         {
-          "term": "frac sin",
+          "term": "frac right",
           "heading": false
         }
       ],
@@ -733,11 +733,11 @@
           "heading": false
         },
         {
-          "term": "equantion-geom",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "equantion-geom",
           "heading": false
         },
         {
@@ -961,11 +961,11 @@
           "heading": false
         },
         {
-          "term": "nonumber log",
+          "term": "theta right",
           "heading": false
         },
         {
-          "term": "theta right",
+          "term": "nonumber log",
           "heading": false
         }
       ],
@@ -1033,11 +1033,11 @@
       "heading": false
     },
     {
-      "term": "nonumber theta",
+      "term": "frac theta",
       "heading": false
     },
     {
-      "term": "frac theta",
+      "term": "nonumber theta",
       "heading": false
     },
     {

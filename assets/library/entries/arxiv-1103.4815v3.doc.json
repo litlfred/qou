@@ -324,11 +324,11 @@
           "heading": false
         },
         {
-          "term": "emph principal",
+          "term": "cech cohomology",
           "heading": false
         },
         {
-          "term": "cech cohomology",
+          "term": "emph principal",
           "heading": false
         },
         {
@@ -488,11 +488,11 @@
           "heading": false
         },
         {
-          "term": "lli alpha",
+          "term": "anafunctor bar",
           "heading": false
         },
         {
-          "term": "anafunctor bar",
+          "term": "lli alpha",
           "heading": false
         },
         {
@@ -1092,7 +1092,7 @@
           "heading": false
         },
         {
-          "term": "lli alpha",
+          "term": "eqnarray beta",
           "heading": false
         }
       ],
@@ -1120,19 +1120,19 @@
           "heading": false
         },
         {
-          "term": "lli alpha",
-          "heading": false
-        },
-        {
           "term": "circ gamma",
           "heading": false
         },
         {
-          "term": "lli times",
+          "term": "lli alpha",
           "heading": false
         },
         {
           "term": "circ eta",
+          "heading": false
+        },
+        {
+          "term": "lli times",
           "heading": false
         },
         {
@@ -1309,11 +1309,11 @@
       "heading": false
     },
     {
-      "term": "gamma lli",
+      "term": "gamma text",
       "heading": false
     },
     {
-      "term": "gamma text",
+      "term": "gamma lli",
       "heading": false
     },
     {

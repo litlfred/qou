@@ -813,7 +813,7 @@
           "heading": false
         },
         {
-          "term": "cap",
+          "term": "prop",
           "heading": false
         }
       ],
@@ -1806,6 +1806,10 @@
           "heading": false
         },
         {
+          "term": "sfh",
+          "heading": false
+        },
+        {
           "term": "ratiocurves",
           "heading": false
         },
@@ -1815,10 +1819,6 @@
         },
         {
           "term": "neq frac",
-          "heading": false
-        },
-        {
-          "term": "denseh",
           "heading": false
         },
         {
@@ -1918,7 +1918,7 @@
           "heading": false
         },
         {
-          "term": "kitayamaterashima",
+          "term": "character chi",
           "heading": false
         }
       ],
@@ -1950,11 +1950,11 @@
           "heading": false
         },
         {
-          "term": "log rho",
+          "term": "chi rho",
           "heading": false
         },
         {
-          "term": "chi rho",
+          "term": "log rho",
           "heading": false
         },
         {
@@ -1986,11 +1986,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "xirr",
+          "term": "ﬁgure eight",
           "heading": false
         },
         {
-          "term": "ﬁgure eight",
+          "term": "xirr",
           "heading": false
         },
         {
@@ -2034,7 +2034,7 @@
           "heading": true
         },
         {
-          "term": "tid",
+          "term": "α2α",
           "heading": false
         }
       ],
@@ -2094,11 +2094,11 @@
           "heading": false
         },
         {
-          "term": "pmatrix lambda",
+          "term": "mathbb oplus",
           "heading": false
         },
         {
-          "term": "mathbb oplus",
+          "term": "pmatrix lambda",
           "heading": false
         },
         {
@@ -2174,19 +2174,19 @@
           "heading": false
         },
         {
-          "term": "mathrm hol",
-          "heading": false
-        },
-        {
           "term": "omega rangle",
           "heading": false
         },
         {
-          "term": "widetilde mathrm",
+          "term": "mathrm hol",
           "heading": false
         },
         {
           "term": "label eqn",
+          "heading": false
+        },
+        {
+          "term": "widetilde mathrm",
           "heading": false
         },
         {
@@ -2274,19 +2274,19 @@
           "heading": false
         },
         {
-          "term": "operatorname sym",
-          "heading": false
-        },
-        {
           "term": "cap product",
           "heading": false
         },
         {
-          "term": "inv",
+          "term": "operatorname sym",
           "heading": false
         },
         {
           "term": "begin pmatrix",
+          "heading": false
+        },
+        {
+          "term": "inv",
           "heading": false
         }
       ],
@@ -2330,11 +2330,11 @@
           "heading": false
         },
         {
-          "term": "arxiv e-prints",
+          "term": "werner uller",
           "heading": false
         },
         {
-          "term": "werner uller",
+          "term": "arxiv e-prints",
           "heading": false
         }
       ],

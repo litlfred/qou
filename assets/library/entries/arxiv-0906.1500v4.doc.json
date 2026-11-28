@@ -1382,7 +1382,7 @@
           "heading": false
         },
         {
-          "term": "c2i",
+          "term": "polynomial torsion",
           "heading": false
         }
       ],
@@ -1474,11 +1474,11 @@
           "heading": false
         },
         {
-          "term": "varphi corresponding",
+          "term": "circ rho",
           "heading": false
         },
         {
-          "term": "circ rho",
+          "term": "varphi corresponding",
           "heading": false
         }
       ],
@@ -1602,7 +1602,7 @@
           "heading": false
         },
         {
-          "term": "coprime",
+          "term": "ref theorem",
           "heading": false
         }
       ],
@@ -1701,11 +1701,11 @@
           "heading": false
         },
         {
-          "term": "sign term",
+          "term": "dimr",
           "heading": false
         },
         {
-          "term": "dimr",
+          "term": "sign term",
           "heading": false
         },
         {
@@ -1853,11 +1853,11 @@
           "heading": false
         },
         {
-          "term": "exact sequences",
+          "term": "alexander polynomials",
           "heading": false
         },
         {
-          "term": "alexander polynomials",
+          "term": "exact sequences",
           "heading": false
         }
       ],

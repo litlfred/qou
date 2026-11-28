@@ -245,15 +245,15 @@
           "heading": true
         },
         {
+          "term": "semisimple category",
+          "heading": false
+        },
+        {
           "term": "split semisimple",
           "heading": false
         },
         {
           "term": "incomplete rational",
-          "heading": false
-        },
-        {
-          "term": "semisimple category",
           "heading": false
         },
         {
@@ -469,12 +469,12 @@
           "heading": false
         },
         {
-          "term": "planar",
-          "heading": true
-        },
-        {
           "term": "ell right",
           "heading": false
+        },
+        {
+          "term": "planar",
+          "heading": true
         },
         {
           "term": "sqrt ell",
@@ -521,15 +521,15 @@
           "heading": false
         },
         {
-          "term": "fill black",
-          "heading": false
-        },
-        {
           "term": "otimes mathrm",
           "heading": false
         },
         {
-          "term": "style rectangle",
+          "term": "fill black",
+          "heading": false
+        },
+        {
+          "term": "hom otimes",
           "heading": false
         }
       ],
@@ -577,7 +577,7 @@
           "heading": false
         },
         {
-          "term": "circlearrowleft",
+          "term": "bigoplus otimes",
           "heading": false
         }
       ],
@@ -601,12 +601,12 @@
           "heading": false
         },
         {
-          "term": "dietmar bisch",
-          "heading": false
-        },
-        {
           "term": "galois",
           "heading": true
+        },
+        {
+          "term": "dietmar bisch",
+          "heading": false
         },
         {
           "term": "planar algebras",

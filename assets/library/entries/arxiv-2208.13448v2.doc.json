@@ -381,11 +381,11 @@
           "heading": false
         },
         {
-          "term": "combot2022hyperexponential hline",
+          "term": "phi ell",
           "heading": false
         },
         {
-          "term": "phi ell",
+          "term": "combot2022hyperexponential hline",
           "heading": false
         },
         {
@@ -513,19 +513,19 @@
           "heading": false
         },
         {
-          "term": "bloc diagonal",
-          "heading": false
-        },
-        {
-          "term": "bloc triangular",
-          "heading": false
-        },
-        {
           "term": "begin pmatrix",
           "heading": false
         },
         {
+          "term": "bloc diagonal",
+          "heading": false
+        },
+        {
           "term": "end pmatrix",
+          "heading": false
+        },
+        {
+          "term": "bloc triangular",
           "heading": false
         },
         {
@@ -573,11 +573,11 @@
           "heading": false
         },
         {
-          "term": "imprimitive irreducible",
+          "term": "phi ell",
           "heading": false
         },
         {
-          "term": "phi ell",
+          "term": "imprimitive irreducible",
           "heading": false
         },
         {
@@ -829,11 +829,11 @@
           "heading": false
         },
         {
-          "term": "gdiag subset",
+          "term": "gdiag sim",
           "heading": false
         },
         {
-          "term": "gdiag sim",
+          "term": "gdiag subset",
           "heading": false
         },
         {
@@ -989,12 +989,12 @@
           "heading": false
         },
         {
-          "term": "transcendence",
-          "heading": true
-        },
-        {
           "term": "galois group",
           "heading": false
+        },
+        {
+          "term": "transcendence",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:appliDiffalTranscendence} Let $\\k$ be a field of characteristic zero and $(\\k,\\phi,\\partial)$ be a $\\mathcal{C}^1$-field with no proper finite difference field extension, equipped with an automorphism $\\phi$, and a derivation $\\partial$, that is an additive morphism satisfying the Leibnitz rule $\\partial(fg)=\\partial(f)g+f\\partial(g)$. Let us assume that $\\phi$ and $\\partial$ commute. In our examples, we",
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "michael singer",
+          "term": "petkovˇ sek",
           "heading": false
         },
         {
-          "term": "petkovˇ sek",
+          "term": "michael singer",
           "heading": false
         },
         {

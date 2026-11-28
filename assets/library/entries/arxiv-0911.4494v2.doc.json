@@ -293,11 +293,11 @@
           "heading": false
         },
         {
-          "term": "nicefrac",
+          "term": "langle rangle",
           "heading": false
         },
         {
-          "term": "langle rangle",
+          "term": "nicefrac",
           "heading": false
         },
         {
@@ -429,11 +429,11 @@
           "heading": false
         },
         {
-          "term": "qlb",
+          "term": "cong bullet",
           "heading": false
         },
         {
-          "term": "cong bullet",
+          "term": "qlb",
           "heading": false
         },
         {
@@ -441,15 +441,15 @@
           "heading": true
         },
         {
-          "term": "indgt",
-          "heading": false
-        },
-        {
           "term": "otimes bullet",
           "heading": false
         },
         {
           "term": "bullet delta",
+          "heading": false
+        },
+        {
+          "term": "indgt",
           "heading": false
         }
       ],
@@ -481,11 +481,11 @@
           "heading": false
         },
         {
-          "term": "eom etrie",
+          "term": "reine angew",
           "heading": false
         },
         {
-          "term": "reine angew",
+          "term": "eom etrie",
           "heading": false
         },
         {
@@ -547,11 +547,11 @@
       "heading": true
     },
     {
-      "term": "jones-ocneanu trace",
+      "term": "perverse sheaves",
       "heading": false
     },
     {
-      "term": "perverse sheaves",
+      "term": "jones-ocneanu trace",
       "heading": false
     },
     {
@@ -559,7 +559,7 @@
       "heading": false
     },
     {
-      "term": "equivariant mixed",
+      "term": "hecke algebra",
       "heading": false
     }
   ],

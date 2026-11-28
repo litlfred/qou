@@ -103,15 +103,15 @@
           "heading": false
         },
         {
+          "term": "integer programming",
+          "heading": false
+        },
+        {
           "term": "n-fold integer",
           "heading": false
         },
         {
           "term": "multiway",
-          "heading": false
-        },
-        {
-          "term": "transportation",
           "heading": false
         }
       ],
@@ -142,11 +142,11 @@
           "heading": false
         },
         {
-          "term": "generalized n-fold",
+          "term": "integer programming",
           "heading": false
         },
         {
-          "term": "integer programming",
+          "term": "generalized n-fold",
           "heading": false
         },
         {
@@ -242,11 +242,11 @@
           "heading": false
         },
         {
-          "term": "n-fold integer",
+          "term": "fixed margins",
           "heading": false
         },
         {
-          "term": "fixed margins",
+          "term": "n-fold integer",
           "heading": false
         },
         {
@@ -504,8 +504,8 @@
       "heading": false
     },
     {
-      "term": "n-fold matrices",
-      "heading": true
+      "term": "discuss graver",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -588,7 +588,7 @@
           "heading": false
         },
         {
-          "term": "groupoids",
+          "term": "vector",
           "heading": true
         }
       ],
@@ -920,12 +920,12 @@
           "heading": false
         },
         {
-          "term": "spans",
-          "heading": true
-        },
-        {
           "term": "circ epsilon",
           "heading": false
+        },
+        {
+          "term": "spans",
+          "heading": true
         },
         {
           "term": "circ lambda",

@@ -289,11 +289,11 @@
           "heading": false
         },
         {
-          "term": "dihsec",
+          "term": "ideal polyhedra",
           "heading": false
         },
         {
-          "term": "ideal polyhedra",
+          "term": "dihsec",
           "heading": false
         }
       ],
@@ -340,11 +340,11 @@
           "heading": false
         },
         {
-          "term": "prescribed dihedral",
+          "term": "angle delta",
           "heading": false
         },
         {
-          "term": "angle delta",
+          "term": "prescribed dihedral",
           "heading": false
         },
         {
@@ -428,19 +428,19 @@
           "heading": false
         },
         {
-          "term": "objective function",
-          "heading": false
-        },
-        {
           "term": "mathbf perp",
           "heading": false
         },
         {
-          "term": "feasible region",
+          "term": "objective function",
           "heading": false
         },
         {
           "term": "sumdih",
+          "heading": false
+        },
+        {
+          "term": "feasible region",
           "heading": false
         },
         {
@@ -476,11 +476,11 @@
           "heading": true
         },
         {
-          "term": "sumdih",
+          "term": "subcomplex mathcal",
           "heading": false
         },
         {
-          "term": "subcomplex mathcal",
+          "term": "sumdih",
           "heading": false
         },
         {
@@ -636,11 +636,11 @@
           "heading": false
         },
         {
-          "term": "dual program",
+          "term": "finite subcomplex",
           "heading": false
         },
         {
-          "term": "finite subcomplex",
+          "term": "dual program",
           "heading": false
         },
         {
@@ -676,19 +676,19 @@
           "heading": false
         },
         {
-          "term": "simply-connected domain",
-          "heading": false
-        },
-        {
           "term": "cona",
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "simply-connected domain",
           "heading": false
         },
         {
           "term": "euclidean plane",
+          "heading": false
+        },
+        {
+          "term": "random walk",
           "heading": false
         },
         {
@@ -832,11 +832,11 @@
           "heading": false
         },
         {
-          "term": "euclidean metric",
+          "term": "average cone",
           "heading": false
         },
         {
-          "term": "average cone",
+          "term": "euclidean metric",
           "heading": false
         }
       ],
@@ -914,11 +914,11 @@
       "heading": false
     },
     {
-      "term": "face angles",
+      "term": "triangulation mathcal",
       "heading": false
     },
     {
-      "term": "triangulation mathcal",
+      "term": "face angles",
       "heading": false
     },
     {
@@ -934,11 +934,11 @@
       "heading": false
     },
     {
-      "term": "delaunay triangulation",
+      "term": "cutset mathcal",
       "heading": false
     },
     {
-      "term": "cutset mathcal",
+      "term": "delaunay triangulation",
       "heading": false
     },
     {

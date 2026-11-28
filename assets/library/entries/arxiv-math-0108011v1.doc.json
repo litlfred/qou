@@ -396,11 +396,11 @@
           "heading": false
         },
         {
-          "term": "decorating",
+          "term": "ring homomorphism",
           "heading": false
         },
         {
-          "term": "ring homomorphism",
+          "term": "decorating",
           "heading": false
         },
         {
@@ -785,11 +785,11 @@
       "heading": false
     },
     {
-      "term": "skein relations",
+      "term": "skein theory",
       "heading": false
     },
     {
-      "term": "skein theory",
+      "term": "skein relations",
       "heading": false
     },
     {
@@ -809,8 +809,8 @@
       "heading": false
     },
     {
-      "term": "schur symmetric",
-      "heading": false
+      "term": "hopf link",
+      "heading": true
     }
   ],
   "pageLabels": [

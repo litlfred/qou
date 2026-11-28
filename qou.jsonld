@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/adfcb15e36256050b493776690a4d9031f5c76d5",
-  "sourceCommitSha": "adfcb15e36256050b493776690a4d9031f5c76d5",
-  "sourceTree": "666e47d6b07027a8e4d5066529cfbb9951f590f9",
-  "sourceCommitAt": "2026-11-28T22:24:50+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/a685b0fadc2d24b82530388d213d97b995a4e37a",
+  "sourceCommitSha": "a685b0fadc2d24b82530388d213d97b995a4e37a",
+  "sourceTree": "31059ea8dd0fe65663fd89fa65c8897c3dbd3f95",
+  "sourceCommitAt": "2026-11-28T22:51:32+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -12757,7 +12757,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 22785,
+      "fileCount": 22817,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -12773,7 +12773,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
       ],
       "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
-      "fileCount": 95629,
+      "fileCount": 97597,
       "inSubgraph": "https://litlfred.github.io/qou/directory/library"
     },
     {
@@ -12789,7 +12789,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 1235,
+      "fileCount": 1267,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {

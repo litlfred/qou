@@ -1344,12 +1344,12 @@
           "heading": false
         },
         {
-          "term": "atom",
-          "heading": true
-        },
-        {
           "term": "adjustment",
           "heading": false
+        },
+        {
+          "term": "atom",
+          "heading": true
         }
       ],
       "extract": "The two input data h=mð87RbÞ and h=mð133CsÞ in the 2022 adjustment obtained using atom interferometry are also of great importance because they provide the two other accurate values of α through the comparatively simple observational equation h=mðXÞ¼½ArðeÞ=ArðXÞ\u0002½cα2=2R∞\u0002. The h=mð133CsÞ result with ur ¼ 4.0 × 10−10 was reported in 2018 and also used in that adjustment and the h=mð87RbÞ result with ur ¼ 1.4 × 10−10",
@@ -1380,11 +1380,11 @@
           "heading": false
         },
         {
-          "term": "precession",
+          "term": "bnl",
           "heading": false
         },
         {
-          "term": "bnl",
+          "term": "precession",
           "heading": false
         },
         {
@@ -1519,12 +1519,12 @@
           "heading": true
         },
         {
-          "term": "recommended values",
-          "heading": false
-        },
-        {
           "term": "least-squares",
           "heading": true
+        },
+        {
+          "term": "recommended values",
+          "heading": false
         },
         {
           "term": "input data",
@@ -1583,11 +1583,11 @@
           "heading": false
         },
         {
-          "term": "relative atomic",
+          "term": "ionization energies",
           "heading": false
         },
         {
-          "term": "ionization energies",
+          "term": "relative atomic",
           "heading": false
         },
         {
@@ -1699,7 +1699,7 @@
           "heading": false
         },
         {
-          "term": "relative atomic",
+          "term": "atomic mass",
           "heading": false
         }
       ],
@@ -1739,11 +1739,11 @@
           "heading": false
         },
         {
-          "term": "transition frequencies",
+          "term": "values λpd",
           "heading": false
         },
         {
-          "term": "values λpd",
+          "term": "transition frequencies",
           "heading": false
         },
         {
@@ -1783,11 +1783,11 @@
           "heading": true
         },
         {
-          "term": "khz",
+          "term": "rydberg constant",
           "heading": false
         },
         {
-          "term": "rydberg constant",
+          "term": "khz",
           "heading": false
         },
         {
@@ -2023,11 +2023,11 @@
           "heading": false
         },
         {
-          "term": "jentschura",
+          "term": "yerokhin",
           "heading": false
         },
         {
-          "term": "yerokhin",
+          "term": "jentschura",
           "heading": false
         },
         {
@@ -2446,7 +2446,7 @@
           "heading": false
         },
         {
-          "term": "electronic atom",
+          "term": "isotope-shift measurement",
           "heading": false
         }
       ],
@@ -2530,11 +2530,11 @@
           "heading": false
         },
         {
-          "term": "recoil measurements",
+          "term": "electron magnetic-moment",
           "heading": false
         },
         {
-          "term": "electron magnetic-moment",
+          "term": "recoil measurements",
           "heading": false
         },
         {
@@ -2822,11 +2822,11 @@
           "heading": true
         },
         {
-          "term": "δgð2þ rec",
+          "term": "vacuum-polarization loops",
           "heading": false
         },
         {
-          "term": "vacuum-polarization loops",
+          "term": "δgð2þ rec",
           "heading": false
         },
         {
@@ -3090,11 +3090,11 @@
           "heading": false
         },
         {
-          "term": "standard uncertainty",
+          "term": "δthðmuþ",
           "heading": false
         },
         {
-          "term": "δthðmuþ",
+          "term": "standard uncertainty",
           "heading": false
         }
       ],
@@ -3114,12 +3114,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "molecules",
-          "heading": true
-        },
-        {
           "term": "magnetic moments",
           "heading": false
+        },
+        {
+          "term": "molecules",
+          "heading": true
         },
         {
           "term": "ratios",
@@ -3210,7 +3210,7 @@
           "heading": false
         },
         {
-          "term": "relative atomic",
+          "term": "αðzαþ",
           "heading": false
         },
         {
@@ -3218,7 +3218,7 @@
           "heading": false
         },
         {
-          "term": "αðzαþ",
+          "term": "relative atomic",
           "heading": false
         },
         {
@@ -3302,19 +3302,19 @@
           "heading": false
         },
         {
-          "term": "measurements",
-          "heading": true
-        },
-        {
           "term": "magnetic moments",
           "heading": false
         },
         {
-          "term": "shielding factor",
-          "heading": false
+          "term": "measurements",
+          "heading": true
         },
         {
           "term": "μ0p",
+          "heading": false
+        },
+        {
+          "term": "shielding factor",
           "heading": false
         }
       ],
@@ -3405,11 +3405,11 @@
           "heading": false
         },
         {
-          "term": "shielding correction",
+          "term": "cyclotron frequency",
           "heading": false
         },
         {
-          "term": "cyclotron frequency",
+          "term": "shielding correction",
           "heading": false
         },
         {
@@ -3457,15 +3457,15 @@
           "heading": false
         },
         {
-          "term": "khz",
-          "heading": false
-        },
-        {
           "term": "mpik",
           "heading": false
         },
         {
           "term": "koelemeij",
+          "heading": false
+        },
+        {
+          "term": "khz",
           "heading": false
         },
         {
@@ -3680,11 +3680,11 @@
           "heading": false
         },
         {
-          "term": "notable",
+          "term": "recommended",
           "heading": false
         },
         {
-          "term": "recommended",
+          "term": "notable",
           "heading": false
         }
       ],
@@ -3811,15 +3811,15 @@
           "heading": false
         },
         {
+          "term": "xxxi",
+          "heading": false
+        },
+        {
           "term": "rms charge",
           "heading": false
         },
         {
           "term": "transition frequencies",
-          "heading": false
-        },
-        {
-          "term": "xxxi",
           "heading": false
         },
         {
@@ -3946,11 +3946,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "advance",
+          "term": "innovative",
           "heading": false
         },
         {
-          "term": "innovative",
+          "term": "advance",
           "heading": false
         },
         {
@@ -3998,7 +3998,7 @@
           "heading": false
         },
         {
-          "term": "experiment",
+          "term": "recoil",
           "heading": false
         }
       ],
@@ -4162,7 +4162,7 @@
           "heading": false
         },
         {
-          "term": "colleagues",
+          "term": "codata",
           "heading": false
         }
       ],
@@ -4308,11 +4308,11 @@
       "heading": false
     },
     {
-      "term": "uncertainty ratio",
+      "term": "codata value",
       "heading": false
     },
     {
-      "term": "codata value",
+      "term": "uncertainty ratio",
       "heading": false
     },
     {

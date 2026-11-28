@@ -410,6 +410,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "feynman",
+          "heading": true
+        },
+        {
           "term": "vibrational mode",
           "heading": false
         },
@@ -418,19 +422,15 @@
           "heading": false
         },
         {
-          "term": "feynman",
-          "heading": true
-        },
-        {
           "term": "univalent vertices",
           "heading": false
         },
         {
-          "term": "electromagnetic radiation",
+          "term": "feynman diagram",
           "heading": false
         },
         {
-          "term": "feynman diagram",
+          "term": "electromagnetic radiation",
           "heading": false
         },
         {
@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "groupoid cardinality",
+          "term": "rightarrow mathbb",
           "heading": false
         },
         {
-          "term": "rightarrow mathbb",
+          "term": "groupoid cardinality",
           "heading": false
         }
       ],
@@ -809,11 +809,11 @@
           "heading": false
         },
         {
-          "term": "linops equivspans",
+          "term": "langle dagger",
           "heading": false
         },
         {
-          "term": "langle dagger",
+          "term": "linops equivspans",
           "heading": false
         },
         {

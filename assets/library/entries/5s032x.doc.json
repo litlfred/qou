@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "three-qubit state",
+          "term": "octonionic hopf",
           "heading": false
         },
         {
-          "term": "octonionic hopf",
+          "term": "three-qubit state",
           "heading": false
         },
         {
@@ -604,15 +604,15 @@
           "heading": true
         },
         {
+          "term": "q0q",
+          "heading": false
+        },
+        {
           "term": "qubits",
           "heading": true
         },
         {
           "term": "qubit spaces",
-          "heading": false
-        },
-        {
-          "term": "q0q",
           "heading": false
         },
         {
@@ -640,15 +640,15 @@
           "heading": true
         },
         {
-          "term": "eiϕ",
-          "heading": false
-        },
-        {
           "term": "hopf fibration",
           "heading": false
         },
         {
           "term": "diagonal matrices",
+          "heading": false
+        },
+        {
+          "term": "eiϕ",
           "heading": false
         },
         {
@@ -704,12 +704,12 @@
           "heading": false
         },
         {
-          "term": "qubits",
-          "heading": true
-        },
-        {
           "term": "eiej",
           "heading": false
+        },
+        {
+          "term": "qubits",
+          "heading": true
         },
         {
           "term": "quaternions",
@@ -736,12 +736,12 @@
           "heading": false
         },
         {
-          "term": "celestial",
+          "term": "octonions",
           "heading": false
         },
         {
-          "term": "octonions",
-          "heading": false
+          "term": "dimensional",
+          "heading": true
         }
       ],
       "extract": "Despite the nonassociativity of the octonions, the general picture described above is still valid. As before, we can take matrices of the form X = 1 2 \u0012 x0 + x9 x1 −P7 i=1 xi+1ei x1 + P7 i=1 xi+1ei x0 −x9 \u0013 (35) to parametrize the light-cone in 9 + 1-dimensional Minkowski space (recall that such matrices always have a well- defined determinant, Eq. (8)), on which the Lorentz transformations are realized via",
@@ -808,7 +808,7 @@
           "heading": false
         },
         {
-          "term": "qubit",
+          "term": "split",
           "heading": false
         },
         {
@@ -816,7 +816,7 @@
           "heading": false
         },
         {
-          "term": "split",
+          "term": "qubit",
           "heading": false
         },
         {
@@ -864,12 +864,12 @@
           "heading": false
         },
         {
-          "term": "two-qubit state",
-          "heading": false
-        },
-        {
           "term": "entanglement",
           "heading": true
+        },
+        {
+          "term": "two-qubit state",
+          "heading": false
         }
       ],
       "extract": "ENTANGLEMENT AND MASSIVE PARTICLES The above has given us a way to interpret the degrees of freedom contained within a single octonionic qubit as the left-handed part of one generation of the fermion content of the Standard Model, transforming under the gauge symmetry SU(3) × SU(2) × U(1)/Z6 in the appropriate way, after singling out a complex direction and splitting O into C ⊕C3. However, some ambiguity still",
@@ -946,10 +946,6 @@
       "heading": true
     },
     {
-      "term": "qubit state",
-      "heading": false
-    },
-    {
       "term": "quaternionic quantum",
       "heading": false
     },
@@ -962,24 +958,28 @@
       "heading": false
     },
     {
-      "term": "entanglement entropy",
-      "heading": true
+      "term": "qubit state",
+      "heading": false
     },
     {
-      "term": "qubit hilbert",
-      "heading": false
+      "term": "entanglement entropy",
+      "heading": true
     },
     {
       "term": "complex hopf",
       "heading": true
     },
     {
-      "term": "single qubit",
+      "term": "quaternionic case",
+      "heading": true
+    },
+    {
+      "term": "additional quaternionic",
       "heading": false
     },
     {
-      "term": "quaternionic case",
-      "heading": true
+      "term": "qubit hilbert",
+      "heading": false
     }
   ],
   "pageLabels": [

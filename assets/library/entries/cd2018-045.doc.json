@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "dispersive representation",
+          "term": "compton amplitude",
           "heading": false
         },
         {
-          "term": "compton amplitude",
+          "term": "dispersive representation",
           "heading": false
         },
         {
@@ -305,11 +305,11 @@
           "heading": false
         },
         {
-          "term": "shortcoming",
+          "term": "qcd",
           "heading": false
         },
         {
-          "term": "correc",
+          "term": "shortcoming",
           "heading": false
         }
       ],
@@ -511,11 +511,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "lattice qcd",
           "heading": false
         },
         {
-          "term": "lattice qcd",
+          "term": "rev",
           "heading": false
         },
         {
@@ -585,15 +585,15 @@
       "heading": false
     },
     {
+      "term": "lattice qcd",
+      "heading": false
+    },
+    {
       "term": "isovector magnetic",
       "heading": false
     },
     {
       "term": "qed self-energy",
-      "heading": false
-    },
-    {
-      "term": "lattice qcd",
       "heading": false
     }
   ],

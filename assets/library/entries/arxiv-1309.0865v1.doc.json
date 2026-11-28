@@ -674,7 +674,7 @@
           "heading": false
         },
         {
-          "term": "taught",
+          "term": "geordie",
           "heading": false
         }
       ],
@@ -956,11 +956,11 @@
           "heading": false
         },
         {
-          "term": "width",
+          "term": "cartan matrix",
           "heading": false
         },
         {
-          "term": "cartan matrix",
+          "term": "width",
           "heading": false
         },
         {
@@ -1068,7 +1068,7 @@
           "heading": false
         },
         {
-          "term": "leaf morphism",
+          "term": "light leaf",
           "heading": false
         }
       ],
@@ -1327,7 +1327,7 @@
           "heading": false
         },
         {
-          "term": "dominance order",
+          "term": "self-biadjoint",
           "heading": false
         }
       ],
@@ -1366,15 +1366,19 @@
           "heading": false
         },
         {
-          "term": "graded bbbk",
-          "heading": false
-        },
-        {
           "term": "alpha vee",
           "heading": false
         },
         {
+          "term": "graded bbbk",
+          "heading": false
+        },
+        {
           "term": "coxeter systems",
+          "heading": true
+        },
+        {
+          "term": "realizations",
           "heading": true
         },
         {
@@ -1387,10 +1391,6 @@
         },
         {
           "term": "let bbbk",
-          "heading": false
-        },
-        {
-          "term": "vee subset",
           "heading": false
         }
       ],
@@ -1717,11 +1717,11 @@
           "heading": true
         },
         {
-          "term": "rex graph",
+          "term": "emph rex",
           "heading": false
         },
         {
-          "term": "emph rex",
+          "term": "rex graph",
           "heading": false
         },
         {
@@ -1788,11 +1788,11 @@
           "heading": false
         },
         {
-          "term": "soergel graph",
+          "term": "eqref dotforcegeneral",
           "heading": false
         },
         {
-          "term": "eqref dotforcegeneral",
+          "term": "soergel graph",
           "heading": false
         },
         {
@@ -1800,11 +1800,11 @@
           "heading": false
         },
         {
-          "term": "extraneous colors",
+          "term": "assoc end",
           "heading": false
         },
         {
-          "term": "assoc end",
+          "term": "extraneous colors",
           "heading": false
         }
       ],
@@ -1884,11 +1884,11 @@
           "heading": false
         },
         {
-          "term": "colors",
+          "term": "sent",
           "heading": false
         },
         {
-          "term": "sent",
+          "term": "colors",
           "heading": false
         },
         {
@@ -2200,11 +2200,11 @@
           "heading": false
         },
         {
-          "term": "leaves map",
+          "term": "final chapter",
           "heading": false
         },
         {
-          "term": "final chapter",
+          "term": "leaves map",
           "heading": false
         },
         {
@@ -2248,11 +2248,11 @@
           "heading": false
         },
         {
-          "term": "sided ideal",
+          "term": "end claim",
           "heading": false
         },
         {
-          "term": "end claim",
+          "term": "sided ideal",
           "heading": false
         },
         {
@@ -2452,7 +2452,7 @@
           "heading": true
         },
         {
-          "term": "rex move",
+          "term": "rex moves",
           "heading": false
         },
         {
@@ -2564,11 +2564,11 @@
           "heading": false
         },
         {
-          "term": "dot",
+          "term": "eqref needle",
           "heading": false
         },
         {
-          "term": "eqref needle",
+          "term": "dot",
           "heading": false
         },
         {

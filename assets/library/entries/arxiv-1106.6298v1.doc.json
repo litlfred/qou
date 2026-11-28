@@ -330,11 +330,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "uniﬁed invariants",
+          "term": "wrt invariants",
           "heading": false
         },
         {
-          "term": "wrt invariants",
+          "term": "uniﬁed invariants",
           "heading": false
         },
         {
@@ -504,7 +504,7 @@
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "ohtsuki series",
           "heading": false
         }
       ],
@@ -587,11 +587,11 @@
           "heading": false
         },
         {
-          "term": "skein relation",
+          "term": "dots",
           "heading": false
         },
         {
-          "term": "dots",
+          "term": "skein relation",
           "heading": false
         },
         {
@@ -787,8 +787,8 @@
           "heading": false
         },
         {
-          "term": "main",
-          "heading": true
+          "term": "evaluation",
+          "heading": false
         }
       ],
       "extract": "Let us state our main results announced in the introduction. For any positive integer b, we deﬁne the cyclotomic completion ring Rb to be (9) Rb := lim ←−− k Z[1/b][q] ((q; q2)k), where (q; q2)k = (1 −q)(1 −q3) . . . (1 −q2k−1). For any f(q) ∈Rb and a root of unity ξ of odd order, the evaluation evξ(f(q)) := f(ξ) is well–deﬁned. Similarly, we put Sb := lim ←−− k Z[1/b][q] ((q; q)k) . Here the evaluation at any root",
@@ -907,12 +907,12 @@
           "heading": true
         },
         {
-          "term": "diagonalization",
-          "heading": true
-        },
-        {
           "term": "unified invariant",
           "heading": false
+        },
+        {
+          "term": "diagonalization",
+          "heading": true
         },
         {
           "term": "homology sphere",
@@ -1119,12 +1119,12 @@
           "heading": false
         },
         {
-          "term": "andrews",
-          "heading": true
-        },
-        {
           "term": "begin cases",
           "heading": false
+        },
+        {
+          "term": "andrews",
+          "heading": true
         },
         {
           "term": "end cases",
@@ -1283,11 +1283,11 @@
           "heading": false
         },
         {
-          "term": "beliakova",
+          "term": "rational homology",
           "heading": false
         },
         {
-          "term": "rational homology",
+          "term": "beliakova",
           "heading": false
         },
         {

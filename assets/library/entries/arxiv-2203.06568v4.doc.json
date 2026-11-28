@@ -300,11 +300,11 @@
           "heading": false
         },
         {
-          "term": "j-2t i-t",
+          "term": "binom j'-2t",
           "heading": false
         },
         {
-          "term": "binom j'-2t",
+          "term": "j-2t i-t",
           "heading": false
         },
         {
@@ -448,11 +448,11 @@
           "heading": false
         },
         {
-          "term": "split cons",
+          "term": "aligned text",
           "heading": false
         },
         {
-          "term": "aligned text",
+          "term": "split cons",
           "heading": false
         },
         {
@@ -492,11 +492,11 @@
           "heading": false
         },
         {
-          "term": "error term",
+          "term": "leq",
           "heading": false
         },
         {
-          "term": "leq",
+          "term": "error term",
           "heading": false
         }
       ],
@@ -700,11 +700,11 @@
           "heading": false
         },
         {
-          "term": "improved semideﬁnite",
+          "term": "binary codes",
           "heading": false
         },
         {
-          "term": "binary codes",
+          "term": "improved semideﬁnite",
           "heading": false
         },
         {
@@ -770,11 +770,11 @@
       "heading": false
     },
     {
-      "term": "sdp begin",
+      "term": "label sdp",
       "heading": false
     },
     {
-      "term": "label sdp",
+      "term": "sdp begin",
       "heading": false
     },
     {

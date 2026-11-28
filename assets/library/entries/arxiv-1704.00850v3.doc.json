@@ -297,11 +297,11 @@
           "heading": false
         },
         {
-          "term": "log lambda",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "log lambda",
           "heading": false
         },
         {
@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "momentconddual",
+          "term": "left int",
           "heading": false
         },
         {
-          "term": "left int",
+          "term": "momentconddual",
           "heading": false
         },
         {
@@ -525,11 +525,11 @@
           "heading": false
         },
         {
-          "term": "different lambda",
+          "term": "spectral gap",
           "heading": false
         },
         {
-          "term": "spectral gap",
+          "term": "different lambda",
           "heading": false
         },
         {
@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "interval estimates",
+          "term": "mathbb times",
           "heading": false
         },
         {
-          "term": "mathbb times",
+          "term": "interval estimates",
           "heading": false
         },
         {
@@ -649,11 +649,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "jensen inequality",
+          "term": "pgi",
           "heading": false
         },
         {
-          "term": "pgi",
+          "term": "jensen inequality",
           "heading": false
         },
         {
@@ -747,7 +747,7 @@
       "heading": false
     },
     {
-      "term": "markov chain",
+      "term": "carlo markov",
       "heading": false
     },
     {
@@ -755,8 +755,12 @@
       "heading": false
     },
     {
-      "term": "chain monte",
+      "term": "markov chain",
       "heading": false
+    },
+    {
+      "term": "monte carlo",
+      "heading": true
     },
     {
       "term": "sandwich mtd",
@@ -779,15 +783,11 @@
       "heading": false
     },
     {
-      "term": "trace-class",
-      "heading": false
-    },
-    {
       "term": "infty int",
       "heading": false
     },
     {
-      "term": "int bigg",
+      "term": "trace-class",
       "heading": false
     }
   ],

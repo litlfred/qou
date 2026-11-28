@@ -348,12 +348,12 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
-          "heading": true
-        },
-        {
           "term": "log pπi",
           "heading": false
+        },
+        {
+          "term": "extended bloch",
+          "heading": true
         },
         {
           "term": "ﬁve term",
@@ -408,19 +408,19 @@
           "heading": false
         },
         {
-          "term": "ﬂattening condition",
-          "heading": false
-        },
-        {
           "term": "edges z0z",
           "heading": false
         },
         {
-          "term": "lifted ﬁve",
+          "term": "ﬂattening condition",
           "heading": false
         },
         {
-          "term": "simplices meeting",
+          "term": "ideal simplex",
+          "heading": false
+        },
+        {
+          "term": "lifted ﬁve",
           "heading": false
         }
       ],
@@ -456,11 +456,11 @@
           "heading": false
         },
         {
-          "term": "star",
+          "term": "simplex",
           "heading": false
         },
         {
-          "term": "simplex",
+          "term": "star",
           "heading": false
         }
       ],
@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
+          "term": "cheeger chern",
           "heading": false
         },
         {
-          "term": "cheeger chern",
+          "term": "extended bloch",
           "heading": false
         },
         {
@@ -776,11 +776,11 @@
           "heading": false
         },
         {
-          "term": "log",
+          "term": "geometry topology",
           "heading": false
         },
         {
-          "term": "geometry topology",
+          "term": "log",
           "heading": false
         }
       ],
@@ -900,11 +900,11 @@
           "heading": false
         },
         {
-          "term": "simplices radiating",
+          "term": "old simplices",
           "heading": false
         },
         {
-          "term": "old simplices",
+          "term": "simplices radiating",
           "heading": false
         },
         {

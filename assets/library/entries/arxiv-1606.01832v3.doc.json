@@ -257,11 +257,11 @@
           "heading": false
         },
         {
-          "term": "mrm fin",
+          "term": "opn mrm",
           "heading": false
         },
         {
-          "term": "opn mrm",
+          "term": "mrm fin",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
           "heading": false
         },
         {
-          "term": "mrm dec",
+          "term": "xar opn",
           "heading": false
         },
         {
-          "term": "xar opn",
+          "term": "mrm dec",
           "heading": false
         },
         {
@@ -543,11 +543,11 @@
       "heading": false
     },
     {
-      "term": "opn tor",
+      "term": "flat adic",
       "heading": false
     },
     {
-      "term": "flat adic",
+      "term": "opn tor",
       "heading": false
     },
     {

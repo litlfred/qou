@@ -523,11 +523,11 @@
           "heading": false
         },
         {
-          "term": "fermi coordinates",
+          "term": "collar",
           "heading": false
         },
         {
-          "term": "collar",
+          "term": "fermi coordinates",
           "heading": false
         },
         {
@@ -571,11 +571,11 @@
           "heading": false
         },
         {
-          "term": "laplacian",
+          "term": "eigenspaces",
           "heading": false
         },
         {
-          "term": "eigenspaces",
+          "term": "laplacian",
           "heading": false
         },
         {
@@ -623,15 +623,15 @@
           "heading": false
         },
         {
-          "term": "non-elliptic sum",
-          "heading": false
-        },
-        {
           "term": "fundamental domain",
           "heading": false
         },
         {
           "term": "reversing isometries",
+          "heading": false
+        },
+        {
+          "term": "non-elliptic sum",
           "heading": false
         }
       ],
@@ -711,11 +711,11 @@
           "heading": false
         },
         {
-          "term": "bold",
+          "term": "arccosh",
           "heading": false
         },
         {
-          "term": "arccosh",
+          "term": "bold",
           "heading": false
         }
       ],
@@ -847,7 +847,7 @@
           "heading": false
         },
         {
-          "term": "ﬁrst dirichlet",
+          "term": "nodal line",
           "heading": false
         }
       ],
@@ -942,11 +942,11 @@
           "heading": false
         },
         {
-          "term": "csc sin",
+          "term": "arcsinh csc",
           "heading": false
         },
         {
-          "term": "arcsinh csc",
+          "term": "csc sin",
           "heading": false
         },
         {
@@ -1122,8 +1122,8 @@
       "summary": null,
       "keywords": [
         {
-          "term": "irreduciblea ffordingrepresentation",
-          "heading": false
+          "term": "gap",
+          "heading": true
         },
         {
           "term": "gap irreduciblea",
@@ -1131,6 +1131,10 @@
         },
         {
           "term": "gap irreducibleaffordingrepresentation",
+          "heading": false
+        },
+        {
+          "term": "irreduciblea ffordingrepresentation",
           "heading": false
         },
         {
@@ -1147,10 +1151,6 @@
         },
         {
           "term": "conjugacyclasses",
-          "heading": false
-        },
-        {
-          "term": "structuredescription",
           "heading": false
         }
       ],
@@ -1226,7 +1226,7 @@
           "heading": false
         },
         {
-          "term": "saving real",
+          "term": "string fnm",
           "heading": false
         }
       ],
@@ -1270,11 +1270,11 @@
           "heading": false
         },
         {
-          "term": "real cos",
+          "term": "gap irreducibleaffordingrepresentation",
           "heading": false
         },
         {
-          "term": "gap irreducibleaffordingrepresentation",
+          "term": "real cos",
           "heading": false
         }
       ],
@@ -1370,8 +1370,8 @@
           "heading": false
         },
         {
-          "term": "plot",
-          "heading": false
+          "term": "bolza",
+          "heading": true
         }
       ],
       "extract": "The following block of code helps us to choose the optimal value of L to deﬁne the spectral function h(t) in Section 3.4. We ﬁrst deﬁne “lemult” as the ordered list of lengths of geodesics in the length spectrum, using the formula in Section 3.2, along with their multiplicities. Note that only the multiplicity of the ﬁrst length in the spectrum is precise; all others have been calculated numerically. Also note that",

@@ -447,11 +447,11 @@
           "heading": false
         },
         {
-          "term": "viscosity",
+          "term": "vidxidτ",
           "heading": false
         },
         {
-          "term": "vidxidτ",
+          "term": "viscosity",
           "heading": false
         },
         {
@@ -707,11 +707,11 @@
           "heading": true
         },
         {
-          "term": "nonlinear einstein",
+          "term": "linearized modes",
           "heading": false
         },
         {
-          "term": "linearized modes",
+          "term": "nonlinear einstein",
           "heading": false
         },
         {
@@ -775,11 +775,11 @@
           "heading": false
         },
         {
-          "term": "membrane paradigm",
+          "term": "cft hydrodynamics",
           "heading": false
         },
         {
-          "term": "cft hydrodynamics",
+          "term": "membrane paradigm",
           "heading": false
         },
         {
@@ -791,11 +791,11 @@
           "heading": false
         },
         {
-          "term": "black holes",
+          "term": "incompressible navier-stokes",
           "heading": false
         },
         {
-          "term": "incompressible navier-stokes",
+          "term": "black holes",
           "heading": false
         },
         {
@@ -855,7 +855,7 @@
       "heading": false
     },
     {
-      "term": "hydrodynamic expansion",
+      "term": "einstein geometry",
       "heading": true
     },
     {
@@ -863,7 +863,7 @@
       "heading": true
     },
     {
-      "term": "einstein geometry",
+      "term": "hydrodynamic expansion",
       "heading": true
     },
     {

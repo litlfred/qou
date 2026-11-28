@@ -136,11 +136,11 @@
           "heading": false
         },
         {
-          "term": "minimal energy",
+          "term": "global minimum",
           "heading": false
         },
         {
-          "term": "global minimum",
+          "term": "minimal energy",
           "heading": false
         },
         {
@@ -184,12 +184,12 @@
           "heading": false
         },
         {
-          "term": "skyrme-faddeev model",
-          "heading": true
-        },
-        {
           "term": "two-dimensional soliton",
           "heading": false
+        },
+        {
+          "term": "skyrme-faddeev model",
+          "heading": true
         },
         {
           "term": "solitons stacked",
@@ -288,7 +288,7 @@
           "heading": false
         },
         {
-          "term": "energy minimization",
+          "term": "trefoil knot",
           "heading": false
         }
       ],
@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "initial conditions",
+          "term": "torus knots",
           "heading": false
         },
         {
-          "term": "torus knots",
+          "term": "initial conditions",
           "heading": false
         },
         {
@@ -366,12 +366,12 @@
       "heading": false
     },
     {
-      "term": "hopf charge",
-      "heading": true
-    },
-    {
       "term": "knot solitons",
       "heading": false
+    },
+    {
+      "term": "hopf charge",
+      "heading": true
     },
     {
       "term": "energy minima",
@@ -390,15 +390,15 @@
       "heading": false
     },
     {
-      "term": "energy relaxation",
+      "term": "trefoil knot",
+      "heading": false
+    },
+    {
+      "term": "type cal",
       "heading": false
     },
     {
       "term": "minimal energy",
-      "heading": false
-    },
-    {
-      "term": "trefoil knot",
       "heading": false
     }
   ],

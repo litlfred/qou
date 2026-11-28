@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "wilson lines",
+          "term": "gauge connection",
           "heading": false
         },
         {
-          "term": "gauge connection",
+          "term": "wilson lines",
           "heading": false
         },
         {
@@ -578,7 +578,7 @@
           "heading": false
         },
         {
-          "term": "reversal",
+          "term": "corresponding representations",
           "heading": false
         }
       ],
@@ -794,11 +794,11 @@
           "heading": false
         },
         {
-          "term": "exterior",
+          "term": "conjugation",
           "heading": false
         },
         {
-          "term": "conjugation",
+          "term": "exterior",
           "heading": false
         }
       ],
@@ -826,11 +826,11 @@
           "heading": true
         },
         {
-          "term": "btz black",
+          "term": "ﬁgure-eight knot",
           "heading": false
         },
         {
-          "term": "ﬁgure-eight knot",
+          "term": "btz black",
           "heading": false
         },
         {
@@ -838,11 +838,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic metric",
+          "term": "knot complement",
           "heading": false
         },
         {
-          "term": "knot complement",
+          "term": "hyperbolic metric",
           "heading": false
         },
         {
@@ -1077,11 +1077,11 @@
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "joined along",
           "heading": false
         },
         {
-          "term": "joined along",
+          "term": "partition function",
           "heading": false
         },
         {
@@ -1297,11 +1297,11 @@
           "heading": false
         },
         {
-          "term": "cos",
+          "term": "y-dependent terms",
           "heading": false
         },
         {
-          "term": "y-dependent terms",
+          "term": "cos",
           "heading": false
         },
         {
@@ -1453,6 +1453,10 @@
           "heading": false
         },
         {
+          "term": "nph",
+          "heading": false
+        },
+        {
           "term": "ﬂat connection",
           "heading": false
         },
@@ -1470,10 +1474,6 @@
         },
         {
           "term": "wilson loop",
-          "heading": false
-        },
-        {
-          "term": "expectation value",
           "heading": false
         }
       ],
@@ -1673,11 +1673,11 @@
           "heading": false
         },
         {
-          "term": "phase space",
+          "term": "zsu",
           "heading": false
         },
         {
-          "term": "zsu",
+          "term": "phase space",
           "heading": false
         },
         {
@@ -1713,7 +1713,7 @@
           "heading": false
         },
         {
-          "term": "anti-de sitter",
+          "term": "chern-simons gauge",
           "heading": false
         },
         {
@@ -1721,11 +1721,11 @@
           "heading": false
         },
         {
-          "term": "chern-simons gauge",
+          "term": "quantum gravity",
           "heading": false
         },
         {
-          "term": "quantum gravity",
+          "term": "anti-de sitter",
           "heading": false
         },
         {
@@ -1755,11 +1755,11 @@
       "heading": true
     },
     {
-      "term": "chern-simons path",
+      "term": "three-dimensional chern-simons",
       "heading": false
     },
     {
-      "term": "three-dimensional chern-simons",
+      "term": "chern-simons path",
       "heading": false
     },
     {

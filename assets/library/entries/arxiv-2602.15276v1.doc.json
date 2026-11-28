@@ -343,11 +343,11 @@
           "heading": false
         },
         {
-          "term": "derrick theorem",
+          "term": "model incorporating",
           "heading": false
         },
         {
-          "term": "model incorporating",
+          "term": "ferreira",
           "heading": false
         }
       ],
@@ -494,11 +494,11 @@
           "heading": false
         },
         {
-          "term": "cal big",
+          "term": "delta widetilde",
           "heading": false
         },
         {
-          "term": "delta widetilde",
+          "term": "cal big",
           "heading": false
         },
         {
@@ -506,7 +506,7 @@
           "heading": false
         },
         {
-          "term": "hamiltonian density",
+          "term": "nonumber frac",
           "heading": false
         }
       ],
@@ -862,11 +862,11 @@
           "heading": false
         },
         {
-          "term": "bottom-left panel",
+          "term": "minimum permissible",
           "heading": false
         },
         {
-          "term": "minimum permissible",
+          "term": "bottom-left panel",
           "heading": false
         },
         {
@@ -874,15 +874,15 @@
           "heading": false
         },
         {
-          "term": "bottom panel",
-          "heading": false
-        },
-        {
           "term": "compact q-balls",
           "heading": false
         },
         {
-          "term": "vertical asymptote",
+          "term": "bottom panel",
+          "heading": false
+        },
+        {
+          "term": "permissible value",
           "heading": false
         }
       ],
@@ -978,7 +978,7 @@
           "heading": false
         },
         {
-          "term": "quartic terms",
+          "term": "q-balls",
           "heading": false
         }
       ],
@@ -1014,11 +1014,11 @@
           "heading": false
         },
         {
-          "term": "threshold omega",
+          "term": "leq omega",
           "heading": false
         },
         {
-          "term": "leq omega",
+          "term": "threshold omega",
           "heading": false
         },
         {
@@ -1062,15 +1062,15 @@
           "heading": false
         },
         {
-          "term": "energy density",
-          "heading": false
-        },
-        {
           "term": "q-balls",
           "heading": false
         },
         {
           "term": "q-shells",
+          "heading": false
+        },
+        {
+          "term": "energy density",
           "heading": false
         },
         {
@@ -1110,7 +1110,7 @@
           "heading": false
         },
         {
-          "term": "compact q-balls",
+          "term": "hep-th",
           "heading": false
         },
         {
@@ -1118,7 +1118,7 @@
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "compact q-balls",
           "heading": false
         },
         {
@@ -1140,11 +1140,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "compacton solutions",
+      "term": "compact q-balls",
       "heading": true
     },
     {
-      "term": "compact q-balls",
+      "term": "compacton solutions",
       "heading": true
     },
     {
@@ -1160,11 +1160,11 @@
       "heading": false
     },
     {
-      "term": "quartic interactions",
+      "term": "smaller q-balls",
       "heading": false
     },
     {
-      "term": "smaller q-balls",
+      "term": "quartic interactions",
       "heading": false
     },
     {

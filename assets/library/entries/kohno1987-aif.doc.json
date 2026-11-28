@@ -107,7 +107,7 @@
           "heading": false
         },
         {
-          "term": "toute",
+          "term": "conte",
           "heading": false
         }
       ],
@@ -332,11 +332,11 @@
       "heading": false
     },
     {
-      "term": "classical yang-baxter",
+      "term": "dimensional conformal",
       "heading": true
     },
     {
-      "term": "dimensional conformal",
+      "term": "classical yang-baxter",
       "heading": true
     },
     {
@@ -344,12 +344,12 @@
       "heading": false
     },
     {
-      "term": "simple lie",
-      "heading": false
-    },
-    {
       "term": "conformal field",
       "heading": true
+    },
+    {
+      "term": "simple lie",
+      "heading": false
     }
   ],
   "pageLabels": [

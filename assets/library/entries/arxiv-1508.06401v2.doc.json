@@ -82,11 +82,11 @@
           "heading": false
         },
         {
-          "term": "ulich",
+          "term": "lattice qcd",
           "heading": false
         },
         {
-          "term": "lattice qcd",
+          "term": "ulich",
           "heading": false
         },
         {
@@ -182,11 +182,11 @@
           "heading": false
         },
         {
-          "term": "ensemble averaged",
+          "term": "amπ",
           "heading": false
         },
         {
-          "term": "amπ",
+          "term": "ensemble averaged",
           "heading": false
         },
         {
@@ -238,11 +238,11 @@
           "heading": false
         },
         {
-          "term": "qed contribution",
+          "term": "octet pseudoscalar",
           "heading": false
         },
         {
-          "term": "octet pseudoscalar",
+          "term": "δµa δµb",
           "heading": false
         }
       ],
@@ -290,7 +290,7 @@
           "heading": false
         },
         {
-          "term": "valence quark",
+          "term": "quark masses",
           "heading": false
         }
       ],
@@ -336,12 +336,12 @@
       "heading": false
     },
     {
-      "term": "baryon masses",
-      "heading": true
-    },
-    {
       "term": "lattice qcd",
       "heading": false
+    },
+    {
+      "term": "baryon masses",
+      "heading": true
     },
     {
       "term": "pseudoscalar meson",

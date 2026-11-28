@@ -330,10 +330,6 @@
           "heading": false
         },
         {
-          "term": "pour les",
-          "heading": false
-        },
-        {
           "term": "marius van",
           "heading": false
         },
@@ -342,11 +338,15 @@
           "heading": false
         },
         {
-          "term": "aux q-diﬀ",
+          "term": "pour les",
           "heading": false
         },
         {
           "term": "paul sabatier",
+          "heading": false
+        },
+        {
+          "term": "aux q-diﬀ",
           "heading": false
         },
         {
@@ -381,15 +381,15 @@
           "heading": false
         },
         {
-          "term": "sau",
-          "heading": false
-        },
-        {
           "term": "integer slopes",
           "heading": false
         },
         {
           "term": "galois group",
+          "heading": false
+        },
+        {
+          "term": "sau",
           "heading": false
         },
         {
@@ -444,11 +444,11 @@
           "heading": false
         },
         {
-          "term": "anφn",
+          "term": "diﬀerential form",
           "heading": false
         },
         {
-          "term": "diﬀerential form",
+          "term": "anφn",
           "heading": false
         }
       ],
@@ -572,11 +572,11 @@
           "heading": false
         },
         {
-          "term": "global diﬀerence",
+          "term": "dimensional c-linear",
           "heading": false
         },
         {
-          "term": "dimensional c-linear",
+          "term": "global diﬀerence",
           "heading": false
         },
         {
@@ -712,15 +712,15 @@
           "heading": false
         },
         {
-          "term": "sau",
-          "heading": false
-        },
-        {
           "term": "guenther",
           "heading": false
         },
         {
           "term": "bir",
+          "heading": false
+        },
+        {
+          "term": "sau",
           "heading": false
         }
       ],
@@ -815,11 +815,11 @@
           "heading": false
         },
         {
-          "term": "singular diﬀerence",
+          "term": "picard-vessiot extension",
           "heading": false
         },
         {
-          "term": "picard-vessiot extension",
+          "term": "singular diﬀerence",
           "heading": false
         },
         {
@@ -971,15 +971,15 @@
           "heading": false
         },
         {
+          "term": "circle connection",
+          "heading": false
+        },
+        {
           "term": "split diﬀerence",
           "heading": false
         },
         {
           "term": "singular diﬀerence",
-          "heading": false
-        },
-        {
-          "term": "circle connection",
           "heading": false
         },
         {
@@ -1031,15 +1031,15 @@
           "heading": false
         },
         {
-          "term": "q1s",
-          "heading": false
-        },
-        {
           "term": "characteristic",
           "heading": true
         },
         {
-          "term": "remain valid",
+          "term": "q1s",
+          "heading": false
+        },
+        {
+          "term": "rigid analysis",
           "heading": false
         }
       ],
@@ -1075,15 +1075,15 @@
           "heading": false
         },
         {
-          "term": "diﬀerence equation",
-          "heading": false
-        },
-        {
           "term": "galois group",
           "heading": false
         },
         {
           "term": "φ-invariant ideals",
+          "heading": false
+        },
+        {
+          "term": "diﬀerence equation",
           "heading": false
         },
         {
@@ -1107,10 +1107,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "diﬀerence",
-          "heading": true
-        },
-        {
           "term": "diﬀerence galois",
           "heading": false
         },
@@ -1127,15 +1123,19 @@
           "heading": false
         },
         {
-          "term": "diﬀerence modules",
-          "heading": false
-        },
-        {
           "term": "picard-vessiot ring",
           "heading": false
         },
         {
           "term": "galois group",
+          "heading": false
+        },
+        {
+          "term": "diﬀerence modules",
+          "heading": false
+        },
+        {
+          "term": "group scheme",
           "heading": false
         }
       ],
@@ -1167,19 +1167,19 @@
           "heading": false
         },
         {
-          "term": "diﬀerence equations",
-          "heading": false
-        },
-        {
           "term": "springer verlag",
           "heading": false
         },
         {
-          "term": "sau",
+          "term": "diﬀerence equations",
           "heading": false
         },
         {
           "term": "sauloy",
+          "heading": false
+        },
+        {
+          "term": "sau",
           "heading": false
         },
         {
@@ -1233,6 +1233,10 @@
       "heading": false
     },
     {
+      "term": "q-diﬀerence modules",
+      "heading": true
+    },
+    {
       "term": "some diﬀerence",
       "heading": false
     },
@@ -1243,10 +1247,6 @@
     {
       "term": "global diﬀerence",
       "heading": true
-    },
-    {
-      "term": "diﬀerence mod",
-      "heading": false
     }
   ],
   "pageLabels": [

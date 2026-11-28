@@ -185,11 +185,11 @@
           "heading": false
         },
         {
-          "term": "general covariance",
+          "term": "knot polynomials",
           "heading": false
         },
         {
-          "term": "knot polynomials",
+          "term": "general covariance",
           "heading": false
         }
       ],
@@ -228,11 +228,11 @@
           "heading": false
         },
         {
-          "term": "stationary phase",
+          "term": "canonical framing",
           "heading": false
         },
         {
-          "term": "canonical framing",
+          "term": "stationary phase",
           "heading": false
         },
         {
@@ -332,11 +332,11 @@
           "heading": false
         },
         {
-          "term": "wilson lines",
+          "term": "conformal blocks",
           "heading": false
         },
         {
-          "term": "conformal blocks",
+          "term": "wilson lines",
           "heading": false
         }
       ],
@@ -368,10 +368,6 @@
           "heading": false
         },
         {
-          "term": "ffl",
-          "heading": false
-        },
-        {
           "term": "hubert space",
           "heading": false
         },
@@ -385,6 +381,10 @@
         },
         {
           "term": "complicated piece",
+          "heading": false
+        },
+        {
+          "term": "ffl",
           "heading": false
         }
       ],
@@ -436,11 +436,11 @@
           "heading": false
         },
         {
-          "term": "wilson line",
+          "term": "hubert space",
           "heading": false
         },
         {
-          "term": "hubert space",
+          "term": "wilson line",
           "heading": false
         },
         {
@@ -460,7 +460,7 @@
           "heading": false
         },
         {
-          "term": "conformal weight",
+          "term": "conformal field",
           "heading": false
         }
       ],
@@ -480,11 +480,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "wilson line",
+          "term": "physical hubert",
           "heading": false
         },
         {
-          "term": "physical hubert",
+          "term": "wilson line",
           "heading": false
         },
         {
@@ -652,7 +652,7 @@
           "heading": false
         },
         {
-          "term": "templeton",
+          "term": "massive gauge",
           "heading": false
         }
       ],
@@ -699,11 +699,11 @@
       "heading": false
     },
     {
-      "term": "dimensional theory",
+      "term": "conformal field",
       "heading": false
     },
     {
-      "term": "conformal field",
+      "term": "dimensional theory",
       "heading": false
     },
     {

@@ -328,11 +328,11 @@
           "heading": false
         },
         {
-          "term": "non-degenerate quotient",
+          "term": "semisimple quotient",
           "heading": false
         },
         {
-          "term": "semisimple quotient",
+          "term": "non-degenerate quotient",
           "heading": false
         }
       ],
@@ -434,8 +434,8 @@
       "heading": false
     },
     {
-      "term": "introduce spherical",
-      "heading": false
+      "term": "hopf algebras",
+      "heading": true
     },
     {
       "term": "called category",

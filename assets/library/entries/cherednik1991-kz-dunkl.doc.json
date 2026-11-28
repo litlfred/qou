@@ -92,11 +92,11 @@
           "heading": false
         },
         {
-          "term": "localization",
+          "term": "drinfeld",
           "heading": false
         },
         {
-          "term": "drinfeld",
+          "term": "localization",
           "heading": false
         },
         {
@@ -194,7 +194,7 @@
           "heading": false
         },
         {
-          "term": "relations",
+          "term": "roots",
           "heading": false
         }
       ],
@@ -547,11 +547,11 @@
           "heading": false
         },
         {
-          "term": "lemma",
+          "term": "module",
           "heading": false
         },
         {
-          "term": "module",
+          "term": "lemma",
           "heading": false
         }
       ],
@@ -599,11 +599,11 @@
           "heading": false
         },
         {
-          "term": "expansions",
+          "term": "chain",
           "heading": false
         },
         {
-          "term": "chain",
+          "term": "expansions",
           "heading": false
         }
       ],
@@ -643,11 +643,11 @@
           "heading": false
         },
         {
-          "term": "multiplicity",
+          "term": "irreducible",
           "heading": false
         },
         {
-          "term": "irreducible",
+          "term": "multiplicity",
           "heading": false
         },
         {
@@ -853,15 +853,15 @@
           "heading": false
         },
         {
+          "term": "representations",
+          "heading": false
+        },
+        {
           "term": "conditions",
           "heading": false
         },
         {
           "term": "written",
-          "heading": false
-        },
-        {
-          "term": "representations",
           "heading": false
         }
       ],

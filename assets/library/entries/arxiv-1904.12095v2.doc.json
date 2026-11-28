@@ -431,11 +431,11 @@
           "heading": false
         },
         {
-          "term": "cone singularities",
+          "term": "cone angle",
           "heading": false
         },
         {
-          "term": "cone angle",
+          "term": "cone singularities",
           "heading": false
         },
         {
@@ -539,7 +539,7 @@
           "heading": false
         },
         {
-          "term": "algo",
+          "term": "census",
           "heading": false
         }
       ],
@@ -635,8 +635,8 @@
           "heading": false
         },
         {
-          "term": "ver sion",
-          "heading": false
+          "term": "hikmot",
+          "heading": true
         }
       ],
       "extract": "As pointed out in the introduction, the full system of equations for ﬁnding a hyperbolic structure on a triangulation fails to have rank equal to the number of variables in both the ﬁnite and ideal case. Thus, veriﬁcation by interval methods in the ideal case also relies on a theorem showing that if a suitable subsystem is fulﬁlled, all equations are fulﬁlled. Unfortunately, the paper [HIK+16] did not cite this",

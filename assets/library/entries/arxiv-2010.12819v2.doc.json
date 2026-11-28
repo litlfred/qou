@@ -783,11 +783,11 @@
           "heading": false
         },
         {
-          "term": "inner boundary",
+          "term": "aﬃne diagrams",
           "heading": false
         },
         {
-          "term": "aﬃne diagrams",
+          "term": "inner boundary",
           "heading": false
         },
         {
@@ -887,11 +887,11 @@
           "heading": false
         },
         {
-          "term": "eiφ",
+          "term": "ground-state energy",
           "heading": false
         },
         {
-          "term": "ground-state energy",
+          "term": "eiφ",
           "heading": false
         },
         {
@@ -927,11 +927,11 @@
           "heading": false
         },
         {
-          "term": "condition eiφ",
+          "term": "co-standard",
           "heading": false
         },
         {
-          "term": "co-standard",
+          "term": "condition eiφ",
           "heading": false
         },
         {
@@ -1050,11 +1050,11 @@
           "heading": false
         },
         {
-          "term": "highest-weight",
+          "term": "singular vector",
           "heading": false
         },
         {
-          "term": "singular vector",
+          "term": "highest-weight",
           "heading": false
         },
         {
@@ -1086,6 +1086,10 @@
           "heading": false
         },
         {
+          "term": "tff",
+          "heading": false
+        },
+        {
           "term": "conformal weights",
           "heading": false
         },
@@ -1103,10 +1107,6 @@
         },
         {
           "term": "scaling states",
-          "heading": false
-        },
-        {
-          "term": "scaling limit",
           "heading": false
         }
       ],
@@ -1202,7 +1202,7 @@
           "heading": false
         },
         {
-          "term": "arrows",
+          "term": "following diagrams",
           "heading": false
         }
       ],
@@ -1253,7 +1253,7 @@
           "heading": false
         },
         {
-          "term": "electromagnetic excitation",
+          "term": "electromagnetic excitations",
           "heading": false
         },
         {
@@ -1297,11 +1297,11 @@
           "heading": false
         },
         {
-          "term": "scaling state",
+          "term": "momentum sectors",
           "heading": false
         },
         {
-          "term": "momentum sectors",
+          "term": "scaling state",
           "heading": false
         },
         {
@@ -1349,11 +1349,11 @@
           "heading": false
         },
         {
-          "term": "bethe equations",
+          "term": "koo-saleur generators",
           "heading": false
         },
         {
-          "term": "koo-saleur generators",
+          "term": "bethe equations",
           "heading": false
         },
         {
@@ -1405,11 +1405,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonian",
+          "term": "matrix elements",
           "heading": false
         },
         {
-          "term": "matrix elements",
+          "term": "hamiltonian",
           "heading": false
         }
       ],
@@ -1453,12 +1453,12 @@
           "heading": false
         },
         {
-          "term": "phase",
-          "heading": false
-        },
-        {
           "term": "conjugation",
           "heading": true
+        },
+        {
+          "term": "phase",
+          "heading": false
         }
       ],
       "extract": "The site dependence of the form factors does not depend on the choice of operators and can be factorized in the expressions. Following the notation in Appendix B we let FO1···Oj denote the site-independent part of the form factor for j neighboring operators O1··· Oj. We wish to ﬁnd relations between the site-independent part of the form factors of interest. The ﬁrst type of relations between the site-independent",
@@ -1581,7 +1581,7 @@
           "heading": false
         },
         {
-          "term": "norm squared",
+          "term": "conjectured value",
           "heading": false
         }
       ],
@@ -1645,6 +1645,10 @@
           "heading": false
         },
         {
+          "term": "qhe",
+          "heading": false
+        },
+        {
           "term": "conformal weights",
           "heading": false
         },
@@ -1654,10 +1658,6 @@
         },
         {
           "term": "xxz",
-          "heading": false
-        },
-        {
-          "term": "degenerate",
           "heading": false
         }
       ],
@@ -1693,12 +1693,12 @@
           "heading": false
         },
         {
-          "term": "bethe integers",
-          "heading": false
-        },
-        {
           "term": "modules",
           "heading": true
+        },
+        {
+          "term": "bethe integers",
+          "heading": false
         },
         {
           "term": "central charge",
@@ -1745,11 +1745,11 @@
           "heading": false
         },
         {
-          "term": "unwanted terms",
+          "term": "ising model",
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "unwanted terms",
           "heading": false
         },
         {
@@ -1781,11 +1781,11 @@
           "heading": false
         },
         {
-          "term": "scaling states",
+          "term": "koo-saleur generators",
           "heading": false
         },
         {
-          "term": "koo-saleur generators",
+          "term": "scaling states",
           "heading": false
         },
         {
@@ -1797,11 +1797,11 @@
           "heading": false
         },
         {
-          "term": "parasitic matrix",
+          "term": "lattice virasoro",
           "heading": false
         },
         {
-          "term": "lattice virasoro",
+          "term": "parasitic matrix",
           "heading": false
         }
       ],
@@ -1825,11 +1825,11 @@
           "heading": true
         },
         {
-          "term": "e2iπn",
+          "term": "matrix elements",
           "heading": false
         },
         {
-          "term": "matrix elements",
+          "term": "e2iπn",
           "heading": false
         },
         {
@@ -1889,11 +1889,11 @@
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "absolute value",
           "heading": false
         },
         {
-          "term": "absolute value",
+          "term": "ground state",
           "heading": false
         },
         {
@@ -2104,7 +2104,7 @@
           "heading": false
         },
         {
-          "term": "eiφ",
+          "term": "boundary conditions",
           "heading": false
         }
       ],
@@ -2300,7 +2300,7 @@
           "heading": false
         },
         {
-          "term": "anti-chiral",
+          "term": "strong duality",
           "heading": false
         }
       ],
@@ -2376,11 +2376,11 @@
           "heading": false
         },
         {
-          "term": "lowering operator",
+          "term": "conj",
           "heading": false
         },
         {
-          "term": "conj",
+          "term": "lowering operator",
           "heading": false
         },
         {
@@ -2552,15 +2552,15 @@
           "heading": false
         },
         {
+          "term": "lattice parameters",
+          "heading": false
+        },
+        {
           "term": "energy state",
           "heading": false
         },
         {
           "term": "ﬁrst excited",
-          "heading": false
-        },
-        {
-          "term": "lattice parameters",
           "heading": false
         },
         {
@@ -2572,7 +2572,7 @@
           "heading": false
         },
         {
-          "term": "ﬁgures",
+          "term": "state corresponds",
           "heading": false
         }
       ],
@@ -2596,12 +2596,12 @@
           "heading": false
         },
         {
-          "term": "size eﬀects",
-          "heading": false
-        },
-        {
           "term": "chiral-antichiral",
           "heading": true
+        },
+        {
+          "term": "size eﬀects",
+          "heading": false
         },
         {
           "term": "commutator",

@@ -35,11 +35,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "entiers impairs",
+          "term": "irrationality measure",
           "heading": false
         },
         {
-          "term": "irrationality measure",
+          "term": "entiers impairs",
           "heading": false
         },
         {
@@ -59,11 +59,11 @@
           "heading": false
         },
         {
-          "term": "aux entiers",
+          "term": "e-print math",
           "heading": false
         },
         {
-          "term": "e-print math",
+          "term": "aux entiers",
           "heading": false
         }
       ],
@@ -122,7 +122,7 @@
           "heading": false
         },
         {
-          "term": "une inﬁnit",
+          "term": "lim log",
           "heading": false
         }
       ],
@@ -164,15 +164,15 @@
       "heading": false
     },
     {
+      "term": "lim log",
+      "heading": false
+    },
+    {
       "term": "valeurs irrationnelles",
       "heading": false
     },
     {
       "term": "une inﬁnit",
-      "heading": false
-    },
-    {
-      "term": "lim log",
       "heading": false
     },
     {

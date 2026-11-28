@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "nuclear forces",
+          "term": "light p-shell",
           "heading": false
         },
         {
-          "term": "light p-shell",
+          "term": "nuclear forces",
           "heading": false
         },
         {
@@ -287,11 +287,11 @@
           "heading": false
         },
         {
-          "term": "ijk sum",
+          "term": "light nuclei",
           "heading": false
         },
         {
-          "term": "light nuclei",
+          "term": "ijk sum",
           "heading": false
         },
         {
@@ -351,7 +351,7 @@
           "heading": false
         },
         {
-          "term": "tilde tni",
+          "term": "eqnarray psi",
           "heading": false
         }
       ],
@@ -435,11 +435,11 @@
           "heading": false
         },
         {
-          "term": "binding energies",
+          "term": "p-shell nuclei",
           "heading": false
         },
         {
-          "term": "p-shell nuclei",
+          "term": "binding energies",
           "heading": false
         },
         {
@@ -479,11 +479,11 @@
           "heading": true
         },
         {
-          "term": "quadrupole moments",
+          "term": "p-shell nuclei",
           "heading": false
         },
         {
-          "term": "p-shell nuclei",
+          "term": "quadrupole moments",
           "heading": false
         },
         {
@@ -579,11 +579,11 @@
           "heading": false
         },
         {
-          "term": "cluster-cluster scattering",
+          "term": "phi alpha",
           "heading": false
         },
         {
-          "term": "phi alpha",
+          "term": "cluster-cluster scattering",
           "heading": false
         },
         {
@@ -591,7 +591,7 @@
           "heading": false
         },
         {
-          "term": "optical potentials",
+          "term": "tau rangle",
           "heading": false
         }
       ],
@@ -615,11 +615,11 @@
           "heading": true
         },
         {
-          "term": "spin-orbit splitting",
+          "term": "eight neutrons",
           "heading": false
         },
         {
-          "term": "eight neutrons",
+          "term": "spin-orbit splitting",
           "heading": false
         },
         {
@@ -679,15 +679,15 @@
           "heading": false
         },
         {
+          "term": "carlo methods",
+          "heading": false
+        },
+        {
           "term": "capture reactions",
           "heading": false
         },
         {
           "term": "scattering states",
-          "heading": false
-        },
-        {
-          "term": "carlo methods",
           "heading": false
         }
       ],
@@ -707,15 +707,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "stoks vgj",
+          "heading": false
+        },
+        {
           "term": "rev",
           "heading": false
         },
         {
           "term": "data nucl",
-          "heading": false
-        },
-        {
-          "term": "phys",
           "heading": false
         },
         {
@@ -727,15 +727,15 @@
           "heading": false
         },
         {
+          "term": "phys",
+          "heading": false
+        },
+        {
           "term": "pandharipande",
           "heading": false
         },
         {
           "term": "few-body syst",
-          "heading": false
-        },
-        {
-          "term": "carlson",
           "heading": false
         }
       ],
@@ -765,11 +765,11 @@
       "heading": true
     },
     {
-      "term": "gfmc energy",
+      "term": "s-shell nuclei",
       "heading": true
     },
     {
-      "term": "s-shell nuclei",
+      "term": "gfmc energy",
       "heading": true
     },
     {
@@ -781,11 +781,11 @@
       "heading": true
     },
     {
-      "term": "gfmc methods",
+      "term": "light nuclei",
       "heading": true
     },
     {
-      "term": "light nuclei",
+      "term": "gfmc methods",
       "heading": true
     },
     {

@@ -349,11 +349,11 @@
           "heading": false
         },
         {
-          "term": "tilting characters",
+          "term": "oplus bigoplus",
           "heading": false
         },
         {
-          "term": "oplus bigoplus",
+          "term": "tilting characters",
           "heading": false
         },
         {
@@ -465,23 +465,23 @@
           "heading": true
         },
         {
-          "term": "multiplicities",
-          "heading": true
-        },
-        {
           "term": "node leq",
           "heading": false
+        },
+        {
+          "term": "multiplicities",
+          "heading": true
         },
         {
           "term": "lattice walk",
           "heading": false
         },
         {
-          "term": "elementary steps",
+          "term": "n-l rfloor",
           "heading": false
         },
         {
-          "term": "n-l rfloor",
+          "term": "elementary steps",
           "heading": false
         },
         {
@@ -521,11 +521,11 @@
           "heading": false
         },
         {
-          "term": "weyl modules",
+          "term": "frac x-x",
           "heading": false
         },
         {
-          "term": "frac x-x",
+          "term": "weyl modules",
           "heading": false
         },
         {
@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "frac sqrt",
+          "term": "frac gamma",
           "heading": false
         },
         {
-          "term": "frac gamma",
+          "term": "frac sqrt",
           "heading": false
         },
         {
@@ -633,7 +633,7 @@
           "heading": false
         },
         {
-          "term": "plancherel measure",
+          "term": "alpha frac",
           "heading": false
         }
       ],
@@ -661,11 +661,11 @@
           "heading": false
         },
         {
-          "term": "markov processes",
+          "term": "probabilities mathrm",
           "heading": false
         },
         {
-          "term": "probabilities mathrm",
+          "term": "markov processes",
           "heading": false
         },
         {
@@ -705,12 +705,12 @@
           "heading": true
         },
         {
-          "term": "q2l",
+          "term": "r1l",
           "heading": false
         },
         {
-          "term": "gaussian",
-          "heading": true
+          "term": "q2l",
+          "heading": false
         }
       ],
       "extract": "Let v be a formal parameter. The Gaussian binomial coefficient for m ∈Z, r ∈Z≥0, is defined as follows \u0014 m r \u0015 = r Y s=1 vm−s+1 −v−m+s−1 vs −v−s ∈Z[v, v−1]. We also define for n ≥0 the quantum numbers [n] = vn −v−n v −v−1 , [n]! = n Y s=1 vs −v−s v −v−1 . If 0 ≤r ≤m, then \u0014 m r \u0015 = [m]! [r]![m −r]!. Now let q = e πi l , where l is an odd integer ≥3, so that q2l = 1 and qk̸ = 1 for any 1 ≤k < 2l. Proposition A.1. Let",
@@ -963,11 +963,11 @@
       "heading": false
     },
     {
-      "term": "quantum mathfrak",
+      "term": "mathbb geq",
       "heading": false
     },
     {
-      "term": "mathbb geq",
+      "term": "quantum mathfrak",
       "heading": false
     },
     {
@@ -975,11 +975,11 @@
       "heading": false
     },
     {
-      "term": "tilting components",
+      "term": "sum leq",
       "heading": false
     },
     {
-      "term": "sum leq",
+      "term": "tilting components",
       "heading": false
     },
     {

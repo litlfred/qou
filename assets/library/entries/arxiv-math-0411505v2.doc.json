@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "red transition",
+          "term": "special arc",
           "heading": false
         },
         {
-          "term": "special arc",
+          "term": "red transition",
           "heading": false
         },
         {
@@ -418,11 +418,11 @@
           "heading": false
         },
         {
-          "term": "staudacher",
+          "term": "klazar",
           "heading": false
         },
         {
-          "term": "kricker",
+          "term": "staudacher",
           "heading": false
         }
       ],
@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "arc-graph",
+          "term": "jones polynomial",
           "heading": true
         },
         {
-          "term": "jones polynomial",
+          "term": "arc-graph",
           "heading": true
         },
         {
@@ -641,6 +641,10 @@
           "heading": false
         },
         {
+          "term": "xmr",
+          "heading": false
+        },
+        {
           "term": "ebv",
           "heading": false
         },
@@ -658,10 +662,6 @@
         },
         {
           "term": "appear ordered",
-          "heading": false
-        },
-        {
-          "term": "acquire",
           "heading": false
         }
       ],
@@ -689,11 +689,11 @@
           "heading": false
         },
         {
-          "term": "directed path",
+          "term": "psdraw cab",
           "heading": false
         },
         {
-          "term": "psdraw cab",
+          "term": "directed path",
           "heading": false
         },
         {
@@ -709,7 +709,7 @@
           "heading": false
         },
         {
-          "term": "red edges",
+          "term": "lemma lbl",
           "heading": false
         }
       ],
@@ -1080,11 +1080,11 @@
           "heading": false
         },
         {
-          "term": "ordering",
+          "term": "claim",
           "heading": false
         },
         {
-          "term": "claim",
+          "term": "ordering",
           "heading": false
         },
         {
@@ -1092,12 +1092,12 @@
           "heading": true
         },
         {
-          "term": "deﬁnition",
-          "heading": false
-        },
-        {
           "term": "structures",
           "heading": true
+        },
+        {
+          "term": "deﬁnition",
+          "heading": false
         }
       ],
       "extract": "In this section we consider structures on a set [k] = {1, . . ., k}, and their combinatorial countings. Deﬁnition C.1. Let k be a positive integer. A k-structure is a pair S = (A, B) such that • A = (A1, . . . , Al), B = (B1, . . . , Bl) for some l, Ai, Bi ⊂[k], Ai̸ = ∅for all i, • A is a partition of {1, . . . , k} such that for every i < j, x ∈Ai, y ∈Aj we have x < y. • Bi ⊂∪j<iAj. In particular B1 = ∅. • B is",
@@ -1132,11 +1132,11 @@
           "heading": false
         },
         {
-          "term": "advances math",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "advances math",
           "heading": false
         },
         {
@@ -1183,12 +1183,12 @@
       "heading": false
     },
     {
-      "term": "red edges",
-      "heading": true
-    },
-    {
       "term": "definition lbl",
       "heading": false
+    },
+    {
+      "term": "red edges",
+      "heading": true
     },
     {
       "term": "lemma lbl",
@@ -1199,12 +1199,12 @@
       "heading": false
     },
     {
-      "term": "blue edges",
-      "heading": true
-    },
-    {
       "term": "lbl thm",
       "heading": false
+    },
+    {
+      "term": "blue edges",
+      "heading": true
     },
     {
       "term": "lbl lem",

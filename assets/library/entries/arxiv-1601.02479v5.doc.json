@@ -390,11 +390,11 @@
           "heading": false
         },
         {
-          "term": "associated cohomological",
+          "term": "hall algebras",
           "heading": false
         },
         {
-          "term": "hall algebras",
+          "term": "associated cohomological",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "upzeta graded",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "upzeta graded",
           "heading": false
         }
       ],
@@ -560,11 +560,11 @@
           "heading": false
         },
         {
-          "term": "uplambda upmu",
+          "term": "mathrm mmhm",
           "heading": false
         },
         {
-          "term": "mathrm mmhm",
+          "term": "uplambda upmu",
           "heading": false
         }
       ],
@@ -648,11 +648,11 @@
           "heading": false
         },
         {
-          "term": "upzeta semistable",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "upzeta semistable",
           "heading": false
         },
         {
@@ -931,19 +931,19 @@
           "heading": false
         },
         {
-          "term": "mathrm mon",
-          "heading": false
-        },
-        {
           "term": "upsilon upphi",
           "heading": false
         },
         {
-          "term": "mathbf upphi",
+          "term": "mathrm mon",
           "heading": false
         },
         {
           "term": "colonequals mathop",
+          "heading": false
+        },
+        {
+          "term": "mathbf upphi",
           "heading": false
         },
         {
@@ -1158,7 +1158,7 @@
           "heading": false
         },
         {
-          "term": "upzeta rightarrow",
+          "term": "mathop mathrm",
           "heading": false
         }
       ],
@@ -1294,11 +1294,11 @@
           "heading": false
         },
         {
-          "term": "upzeta upphi",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "upzeta upphi",
           "heading": false
         },
         {
@@ -1512,11 +1512,11 @@
           "heading": false
         },
         {
-          "term": "uplambda upmu",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "uplambda upmu",
           "heading": false
         },
         {

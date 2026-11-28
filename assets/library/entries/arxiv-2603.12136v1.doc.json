@@ -613,11 +613,11 @@
           "heading": false
         },
         {
-          "term": "equitable partition",
+          "term": "permutation symmetries",
           "heading": false
         },
         {
-          "term": "milp solvers",
+          "term": "equitable partition",
           "heading": false
         }
       ],
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "thm bipolar",
+          "term": "ell coloneqq",
           "heading": false
         },
         {
-          "term": "ell coloneqq",
+          "term": "thm bipolar",
           "heading": false
         },
         {
@@ -849,11 +849,11 @@
           "heading": false
         },
         {
-          "term": "symmetric equitable",
+          "term": "reordered delta",
           "heading": false
         },
         {
-          "term": "reordered delta",
+          "term": "symmetric equitable",
           "heading": false
         },
         {
@@ -941,15 +941,15 @@
           "heading": true
         },
         {
+          "term": "thm refinement",
+          "heading": false
+        },
+        {
           "term": "symmetric equitable",
           "heading": false
         },
         {
           "term": "equitable partition",
-          "heading": false
-        },
-        {
-          "term": "thm refinement",
           "heading": false
         },
         {
@@ -1221,11 +1221,11 @@
           "heading": false
         },
         {
-          "term": "time iterations",
+          "term": "simplex iterations",
           "heading": false
         },
         {
-          "term": "simplex iterations",
+          "term": "time iterations",
           "heading": false
         },
         {
@@ -1237,8 +1237,8 @@
           "heading": false
         },
         {
-          "term": "instances",
-          "heading": false
+          "term": "folding",
+          "heading": true
         }
       ],
       "extract": "[]{#sec_lp_folding_results label=\"sec_lp_folding_results\"} As a baseline, we compare our dimension reduction algorithm against DRCR as described in [@Grohe2014]. The improved DRCR algorithm as presented [\\[sec_reflection_symmetry\\]](#sec_reflection_symmetry){reference-type=\"ref\" reference=\"sec_reflection_symmetry\"} is denoted by R-DRCR. We use the linear programming relaxations of problems in the MIPLIB 2017",

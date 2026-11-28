@@ -379,11 +379,11 @@
           "heading": false
         },
         {
-          "term": "campbell wheeler",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "campbell wheeler",
           "heading": false
         },
         {
@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
+          "term": "mathbbm setminus",
           "heading": false
         },
         {
-          "term": "mathbbm setminus",
+          "term": "stokes phenomenon",
           "heading": false
         },
         {
@@ -749,11 +749,11 @@
           "heading": false
         },
         {
-          "term": "mathrm red",
+          "term": "phi mathsf",
           "heading": false
         },
         {
-          "term": "phi mathsf",
+          "term": "mathrm red",
           "heading": false
         },
         {
@@ -1249,19 +1249,19 @@
           "heading": false
         },
         {
-          "term": "ejones",
-          "heading": false
-        },
-        {
           "term": "tau frac",
           "heading": false
         },
         {
-          "term": "text med",
+          "term": "ejones",
           "heading": false
         },
         {
           "term": "tilde big",
+          "heading": false
+        },
+        {
+          "term": "text med",
           "heading": false
         },
         {
@@ -1476,19 +1476,15 @@
       "heading": false
     },
     {
-      "term": "habiro series",
-      "heading": false
-    },
-    {
       "term": "mathbf mathrm",
       "heading": false
     },
     {
-      "term": "asymptotic series",
-      "heading": true
+      "term": "matrix mathbf",
+      "heading": false
     },
     {
-      "term": "matrix mathbf",
+      "term": "habiro series",
       "heading": false
     },
     {
@@ -1498,6 +1494,10 @@
     {
       "term": "tau mathcal",
       "heading": false
+    },
+    {
+      "term": "asymptotic series",
+      "heading": true
     }
   ],
   "pageLabels": [

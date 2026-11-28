@@ -585,11 +585,11 @@
           "heading": false
         },
         {
-          "term": "complement fig",
+          "term": "operatorname vol",
           "heading": false
         },
         {
-          "term": "operatorname vol",
+          "term": "complement fig",
           "heading": false
         },
         {
@@ -717,7 +717,7 @@
           "heading": false
         },
         {
-          "term": "superior",
+          "term": "veen",
           "heading": false
         }
       ],
@@ -912,11 +912,11 @@
           "heading": false
         },
         {
-          "term": "split operatorname",
+          "term": "frac operatorname",
           "heading": false
         },
         {
-          "term": "frac operatorname",
+          "term": "split operatorname",
           "heading": false
         }
       ],

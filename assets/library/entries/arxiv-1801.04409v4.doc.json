@@ -474,11 +474,11 @@
           "heading": true
         },
         {
-          "term": "rep nolimits",
+          "term": "nolimits mathbf",
           "heading": false
         },
         {
-          "term": "nolimits mathbf",
+          "term": "rep nolimits",
           "heading": false
         },
         {
@@ -494,7 +494,7 @@
           "heading": true
         },
         {
-          "term": "mathcal boxtimes",
+          "term": "overline mathcal",
           "heading": false
         }
       ],
@@ -630,7 +630,7 @@
           "heading": false
         },
         {
-          "term": "commu label",
+          "term": "mathop mathrm",
           "heading": false
         }
       ],
@@ -674,11 +674,11 @@
           "heading": false
         },
         {
-          "term": "negligible morphism",
+          "term": "mathrm hom",
           "heading": false
         },
         {
-          "term": "mathrm hom",
+          "term": "negligible morphism",
           "heading": false
         }
       ],
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "bbb boxtimes",
+          "term": "overline mathcal",
           "heading": false
         },
         {
-          "term": "overline mathcal",
+          "term": "bbb boxtimes",
           "heading": false
         },
         {
@@ -1125,12 +1125,12 @@
           "heading": false
         },
         {
-          "term": "finite type",
-          "heading": true
-        },
-        {
           "term": "overline psi",
           "heading": false
+        },
+        {
+          "term": "finite type",
+          "heading": true
         },
         {
           "term": "mathcal overline",
@@ -1157,12 +1157,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "odd-dimensional indecomposable",
-          "heading": false
-        },
-        {
           "term": "tilt",
           "heading": true
+        },
+        {
+          "term": "odd-dimensional indecomposable",
+          "heading": false
         },
         {
           "term": "njv",
@@ -1382,11 +1382,11 @@
       "heading": false
     },
     {
-      "term": "functor bold",
+      "term": "overline bbb",
       "heading": false
     },
     {
-      "term": "overline bbb",
+      "term": "functor bold",
       "heading": false
     },
     {

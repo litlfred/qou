@@ -291,7 +291,7 @@
           "heading": false
         },
         {
-          "term": "toute",
+          "term": "ihes",
           "heading": false
         }
       ],
@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "radius around",
+          "term": "satisfies int",
           "heading": false
         },
         {
-          "term": "satisfies int",
+          "term": "radius around",
           "heading": false
         },
         {
@@ -609,11 +609,11 @@
           "heading": false
         },
         {
-          "term": "neigh borhood",
+          "term": "flat fiber",
           "heading": false
         },
         {
-          "term": "flat fiber",
+          "term": "neigh borhood",
           "heading": false
         },
         {
@@ -736,7 +736,7 @@
           "heading": false
         },
         {
-          "term": "clt",
+          "term": "order dividing",
           "heading": false
         }
       ],
@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "assume card",
+          "term": "fiber bundle",
           "heading": false
         },
         {
-          "term": "fiber bundle",
+          "term": "assume card",
           "heading": false
         },
         {
@@ -996,11 +996,11 @@
           "heading": false
         },
         {
-          "term": "compactness",
+          "term": "lists",
           "heading": false
         },
         {
-          "term": "lists",
+          "term": "compactness",
           "heading": false
         },
         {
@@ -1055,6 +1055,10 @@
           "heading": false
         },
         {
+          "term": "zur theorie",
+          "heading": false
+        },
+        {
           "term": "multivalued map",
           "heading": false
         },
@@ -1063,11 +1067,7 @@
           "heading": false
         },
         {
-          "term": "zur theorie",
-          "heading": false
-        },
-        {
-          "term": "provenant des",
+          "term": "theorie der",
           "heading": false
         }
       ],

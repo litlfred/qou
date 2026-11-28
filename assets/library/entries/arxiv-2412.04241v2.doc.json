@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "paper concern",
+          "term": "frobenius twist",
           "heading": false
         },
         {
-          "term": "frobenius twist",
+          "term": "paper concern",
           "heading": false
         },
         {
@@ -599,11 +599,11 @@
           "heading": false
         },
         {
-          "term": "calh",
+          "term": "map iota",
           "heading": false
         },
         {
-          "term": "map iota",
+          "term": "calh",
           "heading": false
         },
         {
@@ -703,12 +703,12 @@
           "heading": false
         },
         {
-          "term": "order prime",
-          "heading": false
-        },
-        {
           "term": "modules",
           "heading": true
+        },
+        {
+          "term": "order prime",
+          "heading": false
         },
         {
           "term": "series coming",
@@ -903,7 +903,7 @@
           "heading": false
         },
         {
-          "term": "line bundles",
+          "term": "calh",
           "heading": false
         }
       ],
@@ -943,8 +943,8 @@
           "heading": false
         },
         {
-          "term": "proofs",
-          "heading": false
+          "term": "power",
+          "heading": true
         }
       ],
       "extract": "\\label{sec.adm} In this section we will describe two beautiful consequences of a formal power series satisfying a simple system of linear $q$-difference equations. On one hand these series will have a subtle integrality property called \\emph{admissibility}\\thinspace---\\thinspace introduced by Kontsevich-Soibelman~\\cite{KS:cohomological}\\thinspace---\\thinspace and on the other hand they will satisfy",
@@ -1119,7 +1119,7 @@
           "heading": false
         },
         {
-          "term": "laurent series",
+          "term": "q-difference equation",
           "heading": false
         }
       ],
@@ -1311,11 +1311,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bloch group",
+          "term": "p-adic",
           "heading": true
         },
         {
-          "term": "p-adic",
+          "term": "bloch group",
           "heading": true
         },
         {
@@ -1411,10 +1411,6 @@
           "heading": false
         },
         {
-          "term": "phitof",
-          "heading": false
-        },
-        {
           "term": "eqref fgicong",
           "heading": false
         },
@@ -1423,11 +1419,15 @@
           "heading": false
         },
         {
-          "term": "habmod",
+          "term": "phitof",
           "heading": false
         },
         {
           "term": "ref sub",
+          "heading": false
+        },
+        {
+          "term": "habmod",
           "heading": false
         },
         {
@@ -1590,11 +1590,11 @@
           "heading": true
         },
         {
-          "term": "improves",
+          "term": "q-holonomic",
           "heading": false
         },
         {
-          "term": "q-holonomic",
+          "term": "improves",
           "heading": false
         }
       ],
@@ -2038,11 +2038,11 @@
           "heading": false
         },
         {
-          "term": "theory phys",
+          "term": "compositio math",
           "heading": false
         },
         {
-          "term": "compositio math",
+          "term": "theory phys",
           "heading": false
         },
         {
@@ -2117,7 +2117,7 @@
       "heading": true
     },
     {
-      "term": "admissible series",
+      "term": "naive habiro",
       "heading": true
     },
     {
@@ -2125,11 +2125,11 @@
       "heading": false
     },
     {
-      "term": "naive habiro",
+      "term": "p-completed habiro",
       "heading": true
     },
     {
-      "term": "p-completed habiro",
+      "term": "admissible series",
       "heading": true
     }
   ],

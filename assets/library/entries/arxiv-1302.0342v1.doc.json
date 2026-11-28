@@ -33,11 +33,11 @@
           "heading": false
         },
         {
-          "term": "time evolution",
+          "term": "nested tori",
           "heading": false
         },
         {
-          "term": "nested tori",
+          "term": "time evolution",
           "heading": false
         },
         {
@@ -147,11 +147,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld lines",
+          "term": "nested tori",
           "heading": false
         },
         {
-          "term": "nested tori",
+          "term": "ﬁeld lines",
           "heading": false
         },
         {
@@ -163,7 +163,7 @@
           "heading": false
         },
         {
-          "term": "lines lie",
+          "term": "torus knots",
           "heading": false
         }
       ],
@@ -342,7 +342,7 @@
       "heading": false
     },
     {
-      "term": "poynting ﬁeld",
+      "term": "knotted tori",
       "heading": false
     },
     {
@@ -350,7 +350,7 @@
       "heading": false
     },
     {
-      "term": "knotted tori",
+      "term": "poynting ﬁeld",
       "heading": false
     },
     {

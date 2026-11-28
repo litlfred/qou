@@ -321,11 +321,11 @@
           "heading": false
         },
         {
-          "term": "concerns",
+          "term": "reflection",
           "heading": false
         },
         {
-          "term": "reflection",
+          "term": "concerns",
           "heading": false
         }
       ],
@@ -580,7 +580,7 @@
           "heading": false
         },
         {
-          "term": "strict monoidal",
+          "term": "monoidal category",
           "heading": false
         }
       ],
@@ -745,11 +745,11 @@
           "heading": false
         },
         {
-          "term": "invertible",
+          "term": "c-vector",
           "heading": false
         },
         {
-          "term": "c-vector",
+          "term": "invertible",
           "heading": false
         }
       ],
@@ -773,12 +773,12 @@
           "heading": false
         },
         {
-          "term": "ftn",
+          "term": "γxy",
           "heading": false
         },
         {
-          "term": "action",
-          "heading": true
+          "term": "ftn",
+          "heading": false
         }
       ],
       "extract": "FxFyFz γx,yFz / Fxγy,z \u000f FxyFz γxy,z \u000f FxFyz γx,yz / Fxyz for x, y, z ∈W such that l(x) + l(y) + l(z) = l(xyz), by Theorem 6.2. Let b ∈BW and b = t1 · · · tm = u1 · · · un with ui ∈W ∪W−1. Applying braid relations and the corresponding isomorphisms γ, we get various isomorphisms Ft1 · · · Ftm ∼→Fu1 · · · Fun. By Deligne [De3], they are all equal. Let us denote by γt·,u· their common value. We now deﬁne ˜Fb = lim",

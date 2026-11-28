@@ -589,19 +589,19 @@
           "heading": false
         },
         {
-          "term": "asymptoti",
-          "heading": false
-        },
-        {
           "term": "left-regular",
           "heading": false
         },
         {
-          "term": "ﬂuctuations",
+          "term": "asymptoti",
           "heading": false
         },
         {
           "term": "symmetric groups",
+          "heading": false
+        },
+        {
+          "term": "ﬂuctuations",
           "heading": false
         }
       ],
@@ -1209,7 +1209,7 @@
           "heading": false
         },
         {
-          "term": "speicher",
+          "term": "some neighborhood",
           "heading": false
         }
       ],
@@ -1383,7 +1383,7 @@
           "heading": false
         },
         {
-          "term": "overcoming",
+          "term": "every summand",
           "heading": false
         }
       ],
@@ -1587,20 +1587,20 @@
           "heading": false
         },
         {
-          "term": "implication",
-          "heading": false
-        },
-        {
           "term": "holds true",
           "heading": false
         },
         {
-          "term": "ﬁnishes",
+          "term": "implication",
           "heading": false
         },
         {
           "term": "proof",
           "heading": true
+        },
+        {
+          "term": "ﬁnishes",
+          "heading": false
         }
       ],
       "extract": "\u0010 X deg kid(xi : i ∈πj) ≤ Thus (4.11) \u0010 X \u0011 1≤j≤m deg kid(xi : i ∈πj) Assumption (3.2) and Corollary 4.7 show that kid(xi : i ∈πj) : j = 1, 2, . . . k•\u0002 \u0003 GAUSSIAN FLUCTUATIONS OF CHARACTERS OF SYMMETRIC GROUPS 23 Proof. Partition π can be obtained from the trivial partition (every block consists of exactly one element) by performing P times the following operation: we select two blocks and merge them into a single",
@@ -1784,11 +1784,11 @@
           "heading": false
         },
         {
-          "term": "mnozenie label",
+          "term": "setminus sigma",
           "heading": false
         },
         {
-          "term": "setminus sigma",
+          "term": "mnozenie label",
           "heading": false
         },
         {
@@ -1852,11 +1852,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hole rho",
+          "term": "kumulantyklas",
           "heading": false
         },
         {
-          "term": "kumulantyklas",
+          "term": "hole rho",
           "heading": false
         },
         {
@@ -1984,11 +1984,11 @@
           "heading": false
         },
         {
-          "term": "roland speicher",
+          "term": "serguei kerov",
           "heading": false
         },
         {
-          "term": "serguei kerov",
+          "term": "roland speicher",
           "heading": false
         },
         {
@@ -2064,7 +2064,7 @@
       "heading": false
     },
     {
-      "term": "free cumulants",
+      "term": "young diagrams",
       "heading": true
     },
     {
@@ -2072,7 +2072,7 @@
       "heading": false
     },
     {
-      "term": "young diagrams",
+      "term": "free cumulants",
       "heading": true
     }
   ],

@@ -142,11 +142,11 @@
           "heading": false
         },
         {
-          "term": "text gue",
+          "term": "ref sec-result",
           "heading": false
         },
         {
-          "term": "ref sec-result",
+          "term": "text gue",
           "heading": false
         },
         {
@@ -162,11 +162,11 @@
           "heading": false
         },
         {
-          "term": "tsymmu",
+          "term": "alpha sqrt",
           "heading": false
         },
         {
-          "term": "alpha sqrt",
+          "term": "tsymmu",
           "heading": false
         }
       ],
@@ -357,11 +357,11 @@
           "heading": true
         },
         {
-          "term": "time steps",
+          "term": "left site",
           "heading": false
         },
         {
-          "term": "left site",
+          "term": "time steps",
           "heading": false
         },
         {
@@ -369,11 +369,11 @@
           "heading": false
         },
         {
-          "term": "longest increasing",
+          "term": "cite forrester",
           "heading": false
         },
         {
-          "term": "cite forrester",
+          "term": "longest increasing",
           "heading": false
         }
       ],
@@ -455,10 +455,6 @@
       "heading": false
     },
     {
-      "term": "gue fluctuation",
-      "heading": false
-    },
-    {
       "term": "goe fluctuation",
       "heading": false
     },
@@ -467,12 +463,12 @@
       "heading": false
     },
     {
-      "term": "random young",
-      "heading": true
-    },
-    {
       "term": "infty symmo",
       "heading": false
+    },
+    {
+      "term": "random young",
+      "heading": true
     },
     {
       "term": "tilde symmu",
@@ -483,7 +479,11 @@
       "heading": true
     },
     {
-      "term": "text gue",
+      "term": "text goe",
+      "heading": false
+    },
+    {
+      "term": "random permutations",
       "heading": false
     }
   ],

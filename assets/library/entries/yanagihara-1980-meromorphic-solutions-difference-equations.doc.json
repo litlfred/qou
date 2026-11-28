@@ -29,7 +29,7 @@
           "heading": false
         },
         {
-          "term": "roo",
+          "term": "ekvacioj",
           "heading": false
         }
       ],
@@ -215,11 +215,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dio",
+          "term": "leh",
           "heading": false
         },
         {
-          "term": "leh",
+          "term": "dio",
           "heading": false
         },
         {
@@ -447,15 +447,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "flr",
+          "heading": false
+        },
+        {
           "term": "gii",
           "heading": false
         },
         {
           "term": "lyle",
-          "heading": false
-        },
-        {
-          "term": "aal",
           "heading": false
         }
       ],
@@ -509,15 +509,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "meromorphy",
-          "heading": false
-        },
-        {
           "term": "singularity",
           "heading": false
         },
         {
           "term": "one-valued",
+          "heading": false
+        },
+        {
+          "term": "meromorphy",
           "heading": false
         }
       ],
@@ -614,11 +614,11 @@
           "heading": false
         },
         {
-          "term": "des fonctions",
+          "term": "chiba",
           "heading": false
         },
         {
-          "term": "chiba",
+          "term": "des fonctions",
           "heading": false
         },
         {

@@ -856,7 +856,7 @@
           "heading": false
         },
         {
-          "term": "homﬂy polynomials",
+          "term": "pretzel knots",
           "heading": false
         }
       ],
@@ -1003,12 +1003,12 @@
           "heading": false
         },
         {
-          "term": "signature changes",
-          "heading": false
-        },
-        {
           "term": "links",
           "heading": true
+        },
+        {
+          "term": "signature changes",
+          "heading": false
         },
         {
           "term": "alternating knot",
@@ -1319,7 +1319,7 @@
           "heading": false
         },
         {
-          "term": "closed contact",
+          "term": "contact homology",
           "heading": false
         }
       ],
@@ -1355,19 +1355,19 @@
           "heading": false
         },
         {
-          "term": "chords involved",
-          "heading": false
-        },
-        {
           "term": "chord move",
           "heading": false
         },
         {
-          "term": "singular crossing",
+          "term": "chords involved",
           "heading": false
         },
         {
           "term": "gauss diagram",
+          "heading": false
+        },
+        {
+          "term": "singular crossing",
           "heading": false
         }
       ],
@@ -1399,8 +1399,8 @@
           "heading": true
         },
         {
-          "term": "sections",
-          "heading": true
+          "term": "mapping class",
+          "heading": false
         }
       ],
       "extract": "Refik Inanc Baykur Surface bundles and Lefschetz ﬁbrations over surfaces constitute a rich source of examples of smooth, symplectic, and complex manifolds. Their sections and multisections carry interesting information on the smooth structure of the un- derlying four-manifold. In this talk we will discuss several problems and recent results on surface bundles, Lefschetz ﬁbrations, and their (multi)sections, which we",
@@ -1431,11 +1431,11 @@
           "heading": false
         },
         {
-          "term": "dotted foams",
+          "term": "khovanov homology",
           "heading": false
         },
         {
-          "term": "khovanov homology",
+          "term": "dotted foams",
           "heading": false
         },
         {
@@ -1599,11 +1599,11 @@
           "heading": false
         },
         {
-          "term": "charles livingston",
+          "term": "topological concordance",
           "heading": false
         },
         {
-          "term": "topological concordance",
+          "term": "charles livingston",
           "heading": false
         },
         {
@@ -1663,11 +1663,11 @@
           "heading": false
         },
         {
-          "term": "grid moves",
+          "term": "peter ozsv",
           "heading": false
         },
         {
-          "term": "peter ozsv",
+          "term": "grid moves",
           "heading": false
         }
       ],
@@ -1687,6 +1687,14 @@
       "summary": null,
       "keywords": [
         {
+          "term": "ﬁnite-type invariants",
+          "heading": false
+        },
+        {
+          "term": "gpv ﬁnite-type",
+          "heading": false
+        },
+        {
           "term": "virtual knots",
           "heading": false
         },
@@ -1699,23 +1707,15 @@
           "heading": false
         },
         {
+          "term": "universal ﬁnite-type",
+          "heading": false
+        },
+        {
           "term": "ﬂat virtual",
           "heading": false
         },
         {
           "term": "gpn",
-          "heading": false
-        },
-        {
-          "term": "vassiliev invariants",
-          "heading": false
-        },
-        {
-          "term": "manturov",
-          "heading": false
-        },
-        {
-          "term": "reidemeister moves",
           "heading": false
         }
       ],
@@ -1788,12 +1788,12 @@
       "heading": true
     },
     {
-      "term": "oriented knot",
-      "heading": false
-    },
-    {
       "term": "homology theory",
       "heading": true
+    },
+    {
+      "term": "oriented knot",
+      "heading": false
     },
     {
       "term": "virtual biquandles",

@@ -650,11 +650,11 @@
           "heading": false
         },
         {
-          "term": "scope node",
+          "term": "anchor east",
           "heading": false
         },
         {
-          "term": "anchor east",
+          "term": "scope node",
           "heading": false
         },
         {
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "begin scope",
+          "term": "begin tikzpicture",
           "heading": false
         },
         {
-          "term": "begin tikzpicture",
+          "term": "end tikzpicture",
           "heading": false
         }
       ],
@@ -814,6 +814,10 @@
           "heading": false
         },
         {
+          "term": "anchor north",
+          "heading": false
+        },
+        {
           "term": "color white",
           "heading": false
         },
@@ -823,10 +827,6 @@
         },
         {
           "term": "scope node",
-          "heading": false
-        },
-        {
-          "term": "anchor north",
           "heading": false
         },
         {
@@ -933,11 +933,11 @@
           "heading": false
         },
         {
-          "term": "boundary segments",
+          "term": "category diagram",
           "heading": false
         },
         {
-          "term": "category diagram",
+          "term": "boundary segments",
           "heading": false
         },
         {
@@ -945,11 +945,11 @@
           "heading": false
         },
         {
-          "term": "endpoints",
+          "term": "morphism",
           "heading": false
         },
         {
-          "term": "morphism",
+          "term": "endpoints",
           "heading": false
         }
       ],
@@ -1069,11 +1069,11 @@
           "heading": false
         },
         {
-          "term": "color blue",
+          "term": "arrowin node",
           "heading": false
         },
         {
-          "term": "arrowin node",
+          "term": "color blue",
           "heading": false
         }
       ],
@@ -1228,11 +1228,11 @@
           "heading": false
         },
         {
-          "term": "allow upside",
+          "term": "mac node",
           "heading": false
         },
         {
-          "term": "mac node",
+          "term": "allow upside",
           "heading": false
         }
       ],
@@ -1272,15 +1272,15 @@
           "heading": false
         },
         {
-          "term": "fill violet",
-          "heading": false
-        },
-        {
           "term": "arrowout node",
           "heading": false
         },
         {
-          "term": "color white",
+          "term": "fill violet",
+          "heading": false
+        },
+        {
+          "term": "arrowin node",
           "heading": false
         }
       ],
@@ -1479,11 +1479,11 @@
           "heading": false
         },
         {
-          "term": "defect vertices",
+          "term": "dim mac",
           "heading": false
         },
         {
-          "term": "dim mac",
+          "term": "defect vertices",
           "heading": false
         },
         {
@@ -1709,11 +1709,11 @@
       "heading": false
     },
     {
-      "term": "line width",
+      "term": "scope node",
       "heading": false
     },
     {
-      "term": "scope node",
+      "term": "line width",
       "heading": false
     },
     {

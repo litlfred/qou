@@ -433,11 +433,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "coupling uniﬁcation",
+          "term": "higher uniﬁcation",
           "heading": false
         },
         {
-          "term": "higher uniﬁcation",
+          "term": "coupling uniﬁcation",
           "heading": false
         },
         {
@@ -564,11 +564,11 @@
           "heading": false
         },
         {
-          "term": "long distances",
+          "term": "gfm",
           "heading": false
         },
         {
-          "term": "gfm",
+          "term": "long distances",
           "heading": false
         },
         {
@@ -704,11 +704,11 @@
           "heading": true
         },
         {
-          "term": "coupling uniﬁcation",
+          "term": "uniﬁcation through",
           "heading": false
         },
         {
-          "term": "uniﬁcation through",
+          "term": "coupling uniﬁcation",
           "heading": false
         },
         {
@@ -716,8 +716,8 @@
           "heading": false
         },
         {
-          "term": "electric charge",
-          "heading": false
+          "term": "symmetry",
+          "heading": true
         }
       ],
       "extract": "Left-Right Symmetry in the Fundamental Laws: Because of the parallelism between the actions of SU(2)L and SU(2)R on the left and the right chiral fermions respectively, and because SU(4)-color is vectorial, the gauge symmetry G(2, 2, 4), with the choice g(0) L = g(0) R , naturally opened the door for the novel and attractive concept that the laws of nature possess left ↔right discrete symmetry — i.e. parity invari-",
@@ -748,11 +748,11 @@
           "heading": true
         },
         {
-          "term": "proton decaying",
+          "term": "uniﬁcation models",
           "heading": false
         },
         {
-          "term": "uniﬁcation models",
+          "term": "proton decaying",
           "heading": false
         },
         {
@@ -804,11 +804,11 @@
           "heading": false
         },
         {
-          "term": "l-r discrete",
+          "term": "discrete symmetry",
           "heading": false
         },
         {
-          "term": "discrete symmetry",
+          "term": "l-r discrete",
           "heading": false
         },
         {
@@ -860,7 +860,7 @@
           "heading": false
         },
         {
-          "term": "neutrino oscillation",
+          "term": "minimal supersymmetric",
           "heading": false
         }
       ],
@@ -896,11 +896,11 @@
           "heading": false
         },
         {
-          "term": "gut-scale threshold",
+          "term": "susy gut",
           "heading": false
         },
         {
-          "term": "susy gut",
+          "term": "gut-scale threshold",
           "heading": false
         },
         {
@@ -1100,7 +1100,7 @@
           "heading": false
         },
         {
-          "term": "baryon asymmetry",
+          "term": "tiny neutrino",
           "heading": false
         }
       ],
@@ -1135,19 +1135,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "susy grand",
-          "heading": false
-        },
-        {
           "term": "minimal susy",
           "heading": false
         },
         {
-          "term": "proton decay",
+          "term": "susy grand",
           "heading": false
         },
         {
           "term": "susy spectrum",
+          "heading": false
+        },
+        {
+          "term": "proton decay",
           "heading": false
         },
         {
@@ -1163,7 +1163,7 @@
           "heading": false
         },
         {
-          "term": "gut-scale threshold",
+          "term": "dominant mode",
           "heading": false
         }
       ],
@@ -1195,6 +1195,10 @@
           "heading": false
         },
         {
+          "term": "proton",
+          "heading": true
+        },
+        {
           "term": "proton lifetimes",
           "heading": false
         },
@@ -1203,15 +1207,11 @@
           "heading": false
         },
         {
-          "term": "decay lifetimes",
-          "heading": false
-        },
-        {
           "term": "gut-scale masses",
           "heading": false
         },
         {
-          "term": "d-t splitting",
+          "term": "proton decay",
           "heading": false
         }
       ],
@@ -1295,19 +1295,19 @@
           "heading": false
         },
         {
-          "term": "neutrino oscillation",
-          "heading": false
-        },
-        {
           "term": "atmospheric neutrino",
           "heading": false
         },
         {
-          "term": "neutrino masses",
+          "term": "neutrino oscillation",
           "heading": false
         },
         {
           "term": "uniﬁcation symmetry",
+          "heading": false
+        },
+        {
+          "term": "neutrino masses",
           "heading": false
         }
       ],
@@ -1363,11 +1363,11 @@
       "heading": false
     },
     {
-      "term": "higher uniﬁcation",
+      "term": "uniﬁcation symmetries",
       "heading": false
     },
     {
-      "term": "uniﬁcation symmetries",
+      "term": "higher uniﬁcation",
       "heading": false
     },
     {

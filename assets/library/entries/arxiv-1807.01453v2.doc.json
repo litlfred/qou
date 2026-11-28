@@ -151,11 +151,11 @@
           "heading": false
         },
         {
-          "term": "dark matter",
+          "term": "gauge sector",
           "heading": false
         },
         {
-          "term": "gauge sector",
+          "term": "dark matter",
           "heading": false
         },
         {
@@ -367,15 +367,15 @@
           "heading": false
         },
         {
-          "term": "doi",
-          "heading": false
-        },
-        {
           "term": "left-right symmetric",
           "heading": false
         },
         {
           "term": "minimal left-right",
+          "heading": false
+        },
+        {
+          "term": "doi",
           "heading": false
         },
         {
@@ -433,11 +433,11 @@
       "heading": false
     },
     {
-      "term": "additional generations",
+      "term": "gauge sector",
       "heading": false
     },
     {
-      "term": "gauge sector",
+      "term": "additional generations",
       "heading": false
     },
     {

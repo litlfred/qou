@@ -271,11 +271,11 @@
           "heading": false
         },
         {
-          "term": "sgn",
+          "term": "cycles",
           "heading": false
         },
         {
-          "term": "cycles",
+          "term": "sgn",
           "heading": false
         },
         {
@@ -367,11 +367,11 @@
           "heading": true
         },
         {
-          "term": "max",
+          "term": "nonroot",
           "heading": false
         },
         {
-          "term": "nonroot",
+          "term": "max",
           "heading": false
         },
         {
@@ -403,11 +403,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite extension",
+          "term": "ab-conjugate",
           "heading": false
         },
         {
-          "term": "ab-conjugate",
+          "term": "ﬁnite extension",
           "heading": false
         },
         {
@@ -467,11 +467,11 @@
           "heading": false
         },
         {
-          "term": "odd residue",
+          "term": "canonical height",
           "heading": false
         },
         {
-          "term": "canonical height",
+          "term": "odd residue",
           "heading": false
         },
         {
@@ -519,11 +519,11 @@
           "heading": true
         },
         {
-          "term": "chain rule",
+          "term": "local height",
           "heading": false
         },
         {
-          "term": "local height",
+          "term": "chain rule",
           "heading": false
         }
       ],
@@ -578,11 +578,11 @@
           "heading": false
         },
         {
-          "term": "p-adic mandelbrot",
+          "term": "galois representations",
           "heading": false
         },
         {
-          "term": "galois representations",
+          "term": "p-adic mandelbrot",
           "heading": false
         },
         {
@@ -656,11 +656,11 @@
       "heading": false
     },
     {
-      "term": "dynamical galois",
+      "term": "galois extensions",
       "heading": false
     },
     {
-      "term": "galois extensions",
+      "term": "dynamical galois",
       "heading": false
     },
     {
@@ -692,12 +692,12 @@
       "heading": false
     },
     {
-      "term": "arakelov zhang",
-      "heading": true
+      "term": "hence abelian",
+      "heading": false
     },
     {
-      "term": "ﬁnite extension",
-      "heading": false
+      "term": "arakelov zhang",
+      "heading": true
     }
   ],
   "pageLabels": [

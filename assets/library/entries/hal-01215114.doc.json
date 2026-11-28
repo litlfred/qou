@@ -242,11 +242,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "des polynômes",
+          "term": "les caractères",
           "heading": false
         },
         {
-          "term": "les caractères",
+          "term": "des polynômes",
           "heading": false
         },
         {
@@ -254,11 +254,11 @@
           "heading": false
         },
         {
-          "term": "instytut matematyczny",
+          "term": "zonal characters",
           "heading": false
         },
         {
-          "term": "zonal characters",
+          "term": "instytut matematyczny",
           "heading": false
         },
         {
@@ -373,12 +373,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "notations",
-          "heading": true
-        },
-        {
           "term": "zonal polynomials",
           "heading": false
+        },
+        {
+          "term": "notations",
+          "heading": true
         },
         {
           "term": "symmetric functions",
@@ -465,11 +465,11 @@
           "heading": false
         },
         {
-          "term": "pair-partition",
+          "term": "set-partition",
           "heading": false
         },
         {
-          "term": "set-partition",
+          "term": "pair-partition",
           "heading": false
         },
         {
@@ -676,12 +676,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "combinatorial lemmas",
-          "heading": true
-        },
-        {
           "term": "j-th column",
           "heading": false
+        },
+        {
+          "term": "combinatorial lemmas",
+          "heading": true
         },
         {
           "term": "same column",
@@ -900,7 +900,7 @@
           "heading": false
         },
         {
-          "term": "pair-partitions",
+          "term": "natorial",
           "heading": false
         }
       ],

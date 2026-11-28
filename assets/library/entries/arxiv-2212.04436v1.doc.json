@@ -192,6 +192,10 @@
           "heading": false
         },
         {
+          "term": "virgo collaboration",
+          "heading": false
+        },
+        {
           "term": "nuclear matter",
           "heading": false
         },
@@ -201,10 +205,6 @@
         },
         {
           "term": "nucl-th",
-          "heading": false
-        },
-        {
-          "term": "dense matter",
           "heading": false
         }
       ],
@@ -243,15 +243,15 @@
           "heading": false
         },
         {
-          "term": "artiﬁcial neural",
-          "heading": false
-        },
-        {
           "term": "monte carlo",
           "heading": false
         },
         {
           "term": "neural-network quantum",
+          "heading": false
+        },
+        {
+          "term": "artiﬁcial neural",
           "heading": false
         },
         {

@@ -263,15 +263,15 @@
           "heading": false
         },
         {
+          "term": "int omega",
+          "heading": false
+        },
+        {
           "term": "berger",
           "heading": false
         },
         {
           "term": "aligned text",
-          "heading": false
-        },
-        {
-          "term": "int omega",
           "heading": false
         }
       ],
@@ -391,15 +391,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "orange spiral",
-          "heading": false
-        },
-        {
           "term": "orange annulus",
           "heading": false
         },
         {
-          "term": "purple spirals",
+          "term": "orange spiral",
           "heading": false
         },
         {
@@ -407,15 +403,19 @@
           "heading": false
         },
         {
+          "term": "purple spirals",
+          "heading": false
+        },
+        {
           "term": "mathbb times",
           "heading": false
         },
         {
-          "term": "delta move",
+          "term": "cup mathbb",
           "heading": false
         },
         {
-          "term": "cup mathbb",
+          "term": "delta move",
           "heading": false
         },
         {
@@ -459,11 +459,11 @@
           "heading": false
         },
         {
-          "term": "component string",
+          "term": "text maps",
           "heading": false
         },
         {
-          "term": "text maps",
+          "term": "component string",
           "heading": false
         },
         {
@@ -511,11 +511,11 @@
           "heading": false
         },
         {
-          "term": "text hel",
+          "term": "text hopf",
           "heading": false
         },
         {
-          "term": "text hopf",
+          "term": "text hel",
           "heading": false
         }
       ],
@@ -676,11 +676,11 @@
       "heading": false
     },
     {
-      "term": "tiny textbullet",
+      "term": "gauss linking",
       "heading": false
     },
     {
-      "term": "gauss linking",
+      "term": "tiny textbullet",
       "heading": false
     },
     {

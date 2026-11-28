@@ -641,11 +641,11 @@
           "heading": false
         },
         {
-          "term": "arakelov green",
+          "term": "퐺ar",
           "heading": false
         },
         {
-          "term": "퐺ar",
+          "term": "arakelov green",
           "heading": false
         },
         {
@@ -693,11 +693,11 @@
           "heading": false
         },
         {
-          "term": "mixed hodge",
+          "term": "motivic correlator",
           "heading": false
         },
         {
-          "term": "motivic correlator",
+          "term": "mixed hodge",
           "heading": false
         },
         {
@@ -1149,11 +1149,11 @@
           "heading": false
         },
         {
-          "term": "lie coalgebra",
+          "term": "cyclic symmetry",
           "heading": false
         },
         {
-          "term": "cyclic symmetry",
+          "term": "lie coalgebra",
           "heading": false
         }
       ],
@@ -1181,11 +1181,11 @@
           "heading": false
         },
         {
-          "term": "segment collides",
+          "term": "modulo shuﬄe",
           "heading": false
         },
         {
-          "term": "modulo shuﬄe",
+          "term": "segment collides",
           "heading": false
         },
         {
@@ -1860,11 +1860,11 @@
           "heading": false
         },
         {
-          "term": "constant multiple",
+          "term": "cor푠",
           "heading": false
         },
         {
-          "term": "cor푠",
+          "term": "constant multiple",
           "heading": false
         },
         {
@@ -1916,11 +1916,11 @@
           "heading": false
         },
         {
-          "term": "mixed hodge",
+          "term": "corhod",
           "heading": false
         },
         {
-          "term": "corhod",
+          "term": "mixed hodge",
           "heading": false
         },
         {
@@ -1968,11 +1968,11 @@
           "heading": false
         },
         {
-          "term": "multiple polylogarithms",
+          "term": "motivic fundamental",
           "heading": false
         },
         {
-          "term": "motivic fundamental",
+          "term": "multiple polylogarithms",
           "heading": false
         }
       ],
@@ -2035,12 +2035,12 @@
       "heading": false
     },
     {
-      "term": "ﬁrst shuﬄe",
-      "heading": false
-    },
-    {
       "term": "correlator coalgebra",
       "heading": true
+    },
+    {
+      "term": "ﬁrst shuﬄe",
+      "heading": false
     },
     {
       "term": "point hodge",

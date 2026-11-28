@@ -241,19 +241,19 @@
           "heading": false
         },
         {
-          "term": "series varphi",
-          "heading": false
-        },
-        {
           "term": "lambda prod",
           "heading": false
         },
         {
-          "term": "conne formu",
+          "term": "series varphi",
           "heading": false
         },
         {
           "term": "varphi left",
+          "heading": false
+        },
+        {
+          "term": "conne formu",
           "heading": false
         },
         {
@@ -469,7 +469,7 @@
           "heading": false
         },
         {
-          "term": "logq",
+          "term": "conﬂuence process",
           "heading": false
         }
       ],
@@ -541,11 +541,11 @@
           "heading": false
         },
         {
-          "term": "backslash cup",
+          "term": "cup leq",
           "heading": false
         },
         {
-          "term": "cup leq",
+          "term": "backslash cup",
           "heading": false
         },
         {
@@ -889,11 +889,15 @@
           "heading": true
         },
         {
+          "term": "die reihe",
+          "heading": false
+        },
+        {
           "term": "les eries",
           "heading": false
         },
         {
-          "term": "die reihe",
+          "term": "peking university",
           "heading": false
         },
         {
@@ -902,10 +906,6 @@
         },
         {
           "term": "δij",
-          "heading": false
-        },
-        {
-          "term": "peking university",
           "heading": false
         }
       ],

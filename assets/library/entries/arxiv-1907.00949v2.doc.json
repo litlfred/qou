@@ -518,11 +518,11 @@
           "heading": false
         },
         {
-          "term": "reduced coord",
+          "term": "geodesic3a",
           "heading": false
         },
         {
-          "term": "geodesic3a",
+          "term": "reduced coord",
           "heading": false
         },
         {
@@ -642,11 +642,11 @@
           "heading": false
         },
         {
-          "term": "smooth manifold",
+          "term": "lie algebra",
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "smooth manifold",
           "heading": false
         },
         {
@@ -822,11 +822,11 @@
           "heading": false
         },
         {
-          "term": "dots subsetneq",
+          "term": "mathbb subsetneq",
           "heading": false
         },
         {
-          "term": "mathbb subsetneq",
+          "term": "dots subsetneq",
           "heading": false
         },
         {
@@ -958,12 +958,12 @@
           "heading": true
         },
         {
-          "term": "llbracket rrbracket",
-          "heading": false
-        },
-        {
           "term": "flag manifold",
           "heading": true
+        },
+        {
+          "term": "llbracket rrbracket",
+          "heading": false
         },
         {
           "term": "rrbracket mathop",
@@ -1146,12 +1146,12 @@
           "heading": true
         },
         {
-          "term": "riemannian gradient",
-          "heading": true
-        },
-        {
           "term": "llbracket rrbracket",
           "heading": false
+        },
+        {
+          "term": "riemannian gradient",
+          "heading": true
         },
         {
           "term": "tmp llbracket",
@@ -1170,7 +1170,7 @@
           "heading": false
         },
         {
-          "term": "hessian nabla",
+          "term": "mathop mathrm",
           "heading": false
         }
       ],
@@ -1238,11 +1238,11 @@
           "heading": false
         },
         {
-          "term": "perp",
+          "term": "operatorname opt",
           "heading": false
         },
         {
-          "term": "operatorname opt",
+          "term": "perp",
           "heading": false
         },
         {
@@ -1414,11 +1414,11 @@
           "heading": false
         },
         {
-          "term": "dis",
+          "term": "flag manifold",
           "heading": false
         },
         {
-          "term": "flag manifold",
+          "term": "dis",
           "heading": false
         },
         {
@@ -1462,11 +1462,11 @@
           "heading": false
         },
         {
-          "term": "convergence trajectories",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "convergence trajectories",
           "heading": false
         },
         {
@@ -1546,19 +1546,19 @@
           "heading": false
         },
         {
-          "term": "riemannian geometry",
-          "heading": false
-        },
-        {
           "term": "ﬂag manifolds",
           "heading": false
         },
         {
-          "term": "pattern recognition",
+          "term": "riemannian geometry",
           "heading": false
         },
         {
           "term": "homog enes",
+          "heading": false
+        },
+        {
+          "term": "pattern recognition",
           "heading": false
         }
       ],

@@ -306,11 +306,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst braid",
+          "term": "braided belts",
           "heading": false
         },
         {
-          "term": "braided belts",
+          "term": "ﬁrst braid",
           "heading": false
         },
         {
@@ -484,12 +484,12 @@
       "heading": true
     },
     {
-      "term": "braid word",
-      "heading": false
-    },
-    {
       "term": "framed braid",
       "heading": true
+    },
+    {
+      "term": "braid word",
+      "heading": false
     },
     {
       "term": "pure twist-word",
@@ -500,12 +500,12 @@
       "heading": false
     },
     {
-      "term": "ﬁrst braid",
-      "heading": false
-    },
-    {
       "term": "braid generators",
       "heading": true
+    },
+    {
+      "term": "ﬁrst braid",
+      "heading": false
     },
     {
       "term": "artin braid",
@@ -524,7 +524,7 @@
       "heading": false
     },
     {
-      "term": "twist-word corresponding",
+      "term": "braid structure",
       "heading": false
     }
   ],

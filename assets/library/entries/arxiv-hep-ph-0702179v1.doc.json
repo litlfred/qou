@@ -136,7 +136,7 @@
           "heading": false
         },
         {
-          "term": "gasser",
+          "term": "guided",
           "heading": false
         }
       ],
@@ -160,19 +160,15 @@
           "heading": false
         },
         {
-          "term": "resonance",
-          "heading": true
-        },
-        {
           "term": "cal chi",
           "heading": false
         },
         {
-          "term": "cite ecker",
-          "heading": false
+          "term": "resonance",
+          "heading": true
         },
         {
-          "term": "resonance fields",
+          "term": "cite ecker",
           "heading": false
         },
         {
@@ -181,6 +177,10 @@
         },
         {
           "term": "pseudoscalar mesons",
+          "heading": false
+        },
+        {
+          "term": "resonance fields",
           "heading": false
         },
         {
@@ -330,19 +330,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "lightest resonances",
-      "heading": false
-    },
-    {
       "term": "cal chi",
       "heading": false
     },
     {
-      "term": "resonance contributions",
-      "heading": true
-    },
-    {
-      "term": "spin resonances",
+      "term": "lightest resonances",
       "heading": false
     },
     {
@@ -362,8 +354,12 @@
       "heading": false
     },
     {
-      "term": "resonance fields",
+      "term": "spin resonances",
       "heading": false
+    },
+    {
+      "term": "resonance contributions",
+      "heading": true
     },
     {
       "term": "lagrangian theory",
@@ -376,6 +372,10 @@
     {
       "term": "lecs",
       "heading": true
+    },
+    {
+      "term": "resonance fields",
+      "heading": false
     }
   ],
   "pageLabels": [

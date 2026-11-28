@@ -133,11 +133,11 @@
           "heading": false
         },
         {
-          "term": "shape parameters",
+          "term": "eqref edge",
           "heading": false
         },
         {
-          "term": "eqref edge",
+          "term": "shape parameters",
           "heading": false
         },
         {
@@ -289,7 +289,7 @@
           "heading": false
         },
         {
-          "term": "free abelian",
+          "term": "rangle",
           "heading": false
         }
       ],
@@ -325,11 +325,11 @@
           "heading": false
         },
         {
-          "term": "ptolemy variables",
+          "term": "ideal triangulation",
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "ptolemy variables",
           "heading": false
         },
         {
@@ -463,11 +463,11 @@
       "heading": false
     },
     {
-      "term": "extended bloch",
+      "term": "bloch group",
       "heading": true
     },
     {
-      "term": "bloch group",
+      "term": "extended bloch",
       "heading": true
     },
     {
@@ -495,7 +495,7 @@
       "heading": false
     },
     {
-      "term": "hyperbolic structure",
+      "term": "cite cgz",
       "heading": false
     }
   ],

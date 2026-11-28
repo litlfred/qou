@@ -236,11 +236,11 @@
           "heading": false
         },
         {
-          "term": "distant observer",
+          "term": "hole complementarity",
           "heading": false
         },
         {
-          "term": "hole complementarity",
+          "term": "distant observer",
           "heading": false
         },
         {
@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "minkowski observer",
+          "term": "rindler coordinates",
           "heading": false
         },
         {
-          "term": "rindler coordinates",
+          "term": "minkowski observer",
           "heading": false
         },
         {
@@ -320,12 +320,12 @@
           "heading": false
         },
         {
-          "term": "black holes",
-          "heading": true
-        },
-        {
           "term": "event horizon",
           "heading": false
+        },
+        {
+          "term": "black holes",
+          "heading": true
         },
         {
           "term": "global event",
@@ -340,11 +340,11 @@
           "heading": false
         },
         {
-          "term": "gedanken experiments",
+          "term": "planck unit",
           "heading": false
         },
         {
-          "term": "planck unit",
+          "term": "gedanken experiments",
           "heading": false
         }
       ],
@@ -424,11 +424,11 @@
           "heading": false
         },
         {
-          "term": "black hole",
+          "term": "grained entropy",
           "heading": false
         },
         {
-          "term": "grained entropy",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -440,7 +440,7 @@
           "heading": false
         },
         {
-          "term": "radiated",
+          "term": "smax",
           "heading": false
         }
       ],
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "thermal radiation",
+          "term": "diﬀuse cloud",
           "heading": false
         },
         {
-          "term": "diﬀuse cloud",
+          "term": "thermal radiation",
           "heading": false
         },
         {
@@ -630,12 +630,12 @@
       "heading": false
     },
     {
-      "term": "thermal radiation",
-      "heading": false
-    },
-    {
       "term": "falling observer",
       "heading": true
+    },
+    {
+      "term": "thermal radiation",
+      "heading": false
     }
   ],
   "pageLabels": [

@@ -401,7 +401,7 @@
           "heading": false
         },
         {
-          "term": "bols",
+          "term": "hyperbolic geometry",
           "heading": false
         }
       ],
@@ -495,19 +495,19 @@
           "heading": false
         },
         {
-          "term": "fsl",
-          "heading": false
-        },
-        {
           "term": "representations",
           "heading": true
         },
         {
-          "term": "noncompact quantum",
+          "term": "fsl",
           "heading": false
         },
         {
           "term": "tilde",
+          "heading": false
+        },
+        {
+          "term": "noncompact quantum",
           "heading": false
         },
         {
@@ -559,11 +559,11 @@
           "heading": false
         },
         {
-          "term": "intertwining property",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "intertwining property",
           "heading": false
         }
       ],
@@ -699,15 +699,15 @@
           "heading": false
         },
         {
+          "term": "q-u",
+          "heading": false
+        },
+        {
           "term": "symbols",
           "heading": true
         },
         {
           "term": "label big",
-          "heading": false
-        },
-        {
-          "term": "bigg",
           "heading": false
         }
       ],
@@ -883,11 +883,11 @@
           "heading": false
         },
         {
-          "term": "t-channel",
+          "term": "align label",
           "heading": false
         },
         {
-          "term": "align label",
+          "term": "t-channel",
           "heading": false
         },
         {
@@ -1059,7 +1059,7 @@
           "heading": false
         },
         {
-          "term": "darboux-coordinates",
+          "term": "begin align",
           "heading": false
         }
       ],
@@ -1143,11 +1143,11 @@
           "heading": false
         },
         {
-          "term": "pants",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "pants",
           "heading": false
         },
         {
@@ -1239,7 +1239,7 @@
           "heading": false
         },
         {
-          "term": "semiclassical",
+          "term": "bigg",
           "heading": false
         }
       ],
@@ -1481,12 +1481,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "analyticity",
-          "heading": false
-        },
-        {
           "term": "function",
           "heading": true
+        },
+        {
+          "term": "analyticity",
+          "heading": false
         },
         {
           "term": "meromorphic",
@@ -1545,12 +1545,12 @@
           "heading": false
         },
         {
-          "term": "elliptic",
-          "heading": true
-        },
-        {
           "term": "theta-function",
           "heading": false
+        },
+        {
+          "term": "elliptic",
+          "heading": true
         }
       ],
       "extract": "The second class of special functions we need here is the elliptic gamma function which ap- peared implicitly in [Bx] and was introduced in [Ru] Γ(z; p, q) = ∞ Y i,j=0 1 −z−1pi+1qj+1 1 −zpiqj , (A.18) 24 satisfying the following properties symmetry Γ(z; p, q) = Γ(z; q, p) , (A.19) functional equations Γ(qz; p, q) = θ(z; p)Γ(z; p, q), (A.20) Γ(pz; p, q) = θ(z; q)Γ(z; p, q) , (A.21) reﬂection property Γ(z; p, q) Γ(pq",
@@ -1680,10 +1680,6 @@
           "heading": false
         },
         {
-          "term": "liouville theory",
-          "heading": false
-        },
-        {
           "term": "quantum teichm",
           "heading": false
         },
@@ -1692,15 +1688,19 @@
           "heading": false
         },
         {
+          "term": "liouville theory",
+          "heading": false
+        },
+        {
           "term": "quantized teichm",
           "heading": false
         },
         {
-          "term": "teschner",
+          "term": "gauge theories",
           "heading": false
         },
         {
-          "term": "gauge theories",
+          "term": "teschner",
           "heading": false
         }
       ],
@@ -1746,15 +1746,11 @@
       "heading": false
     },
     {
-      "term": "underline alpha",
-      "heading": false
-    },
-    {
       "term": "label big",
       "heading": false
     },
     {
-      "term": "begin equation",
+      "term": "underline alpha",
       "heading": false
     },
     {
@@ -1762,7 +1758,11 @@
       "heading": false
     },
     {
-      "term": "end equation",
+      "term": "begin equation",
+      "heading": false
+    },
+    {
+      "term": "begin align",
       "heading": false
     }
   ],

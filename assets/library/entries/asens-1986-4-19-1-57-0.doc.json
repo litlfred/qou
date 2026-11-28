@@ -576,7 +576,7 @@
           "heading": false
         },
         {
-          "term": "conjugations",
+          "term": "finite dimensional",
           "heading": false
         }
       ],
@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "orthogonal projection",
+          "term": "amplification",
           "heading": false
         },
         {
-          "term": "amplification",
+          "term": "orthogonal projection",
           "heading": false
         },
         {
@@ -768,15 +768,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "inferior",
-          "heading": false
-        },
-        {
           "term": "semifinite",
           "heading": false
         },
         {
           "term": "vith",
+          "heading": false
+        },
+        {
+          "term": "inferior",
           "heading": false
         },
         {
@@ -1078,7 +1078,7 @@
           "heading": false
         },
         {
-          "term": "qvf",
+          "term": "gjk",
           "heading": false
         }
       ],
@@ -1106,7 +1106,7 @@
           "heading": false
         },
         {
-          "term": "ltt",
+          "term": "ente",
           "heading": false
         }
       ],
@@ -1161,11 +1161,11 @@
           "heading": false
         },
         {
-          "term": "projections",
+          "term": "finite index",
           "heading": false
         },
         {
-          "term": "finite index",
+          "term": "projections",
           "heading": false
         },
         {
@@ -1289,11 +1289,11 @@
           "heading": false
         },
         {
-          "term": "projections",
+          "term": "finite dimensional",
           "heading": false
         },
         {
-          "term": "finite dimensional",
+          "term": "projections",
           "heading": false
         },
         {
@@ -1413,11 +1413,11 @@
           "heading": false
         },
         {
-          "term": "scalar multiple",
+          "term": "alg",
           "heading": false
         },
         {
-          "term": "alg",
+          "term": "scalar multiple",
           "heading": false
         }
       ],
@@ -1756,7 +1756,7 @@
           "heading": false
         },
         {
-          "term": "connes",
+          "term": "vol",
           "heading": false
         }
       ],

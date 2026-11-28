@@ -456,11 +456,11 @@
           "heading": false
         },
         {
-          "term": "bulk boundary",
+          "term": "cft correspondence",
           "heading": false
         },
         {
-          "term": "cft correspondence",
+          "term": "bulk boundary",
           "heading": false
         },
         {
@@ -695,11 +695,11 @@
           "heading": true
         },
         {
-          "term": "multipartite residual",
+          "term": "greedy geodesic",
           "heading": false
         },
         {
-          "term": "greedy geodesic",
+          "term": "multipartite residual",
           "heading": false
         },
         {
@@ -763,11 +763,11 @@
           "heading": false
         },
         {
-          "term": "residual region",
+          "term": "greedy algorithm",
           "heading": false
         },
         {
-          "term": "greedy algorithm",
+          "term": "residual region",
           "heading": false
         }
       ],
@@ -1023,11 +1023,11 @@
           "heading": false
         },
         {
-          "term": "bulk operators",
+          "term": "bulk geodesic",
           "heading": false
         },
         {
-          "term": "bulk geodesic",
+          "term": "bulk operators",
           "heading": false
         },
         {
@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "greedy entanglement",
+          "term": "triangle code",
           "heading": false
         },
         {
-          "term": "triangle code",
+          "term": "greedy entanglement",
           "heading": false
         }
       ],
@@ -1119,7 +1119,7 @@
           "heading": false
         },
         {
-          "term": "ﬁve hexagons",
+          "term": "encoding isometry",
           "heading": false
         },
         {
@@ -1127,7 +1127,7 @@
           "heading": false
         },
         {
-          "term": "encoding isometry",
+          "term": "ﬁve hexagons",
           "heading": false
         }
       ],
@@ -1251,11 +1251,11 @@
           "heading": false
         },
         {
-          "term": "entanglement wedge",
+          "term": "ads cft",
           "heading": false
         },
         {
-          "term": "ads cft",
+          "term": "entanglement wedge",
           "heading": false
         },
         {
@@ -1451,11 +1451,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "circuit interpretation",
+          "term": "tensor network",
           "heading": false
         },
         {
-          "term": "tensor network",
+          "term": "circuit interpretation",
           "heading": false
         },
         {
@@ -1566,11 +1566,11 @@
           "heading": false
         },
         {
-          "term": "wouldn",
+          "term": "boundary region",
           "heading": false
         },
         {
-          "term": "boundary region",
+          "term": "wouldn",
           "heading": false
         },
         {
@@ -1578,7 +1578,7 @@
           "heading": false
         },
         {
-          "term": "worst case",
+          "term": "ﬁgure",
           "heading": false
         }
       ],
@@ -1642,19 +1642,19 @@
           "heading": false
         },
         {
-          "term": "recovery model",
-          "heading": false
-        },
-        {
           "term": "holographic hexagon",
           "heading": false
         },
         {
-          "term": "qubit hexagon",
+          "term": "recovery model",
           "heading": false
         },
         {
           "term": "erasure threshold",
+          "heading": false
+        },
+        {
+          "term": "qubit hexagon",
           "heading": false
         },
         {
@@ -1690,19 +1690,19 @@
           "heading": false
         },
         {
-          "term": "recovery",
-          "heading": false
-        },
-        {
           "term": "greedy",
           "heading": false
         },
         {
-          "term": "protected",
+          "term": "recovery",
           "heading": false
         },
         {
           "term": "pen",
+          "heading": false
+        },
+        {
+          "term": "protected",
           "heading": false
         },
         {
@@ -1830,7 +1830,7 @@
           "heading": false
         },
         {
-          "term": "anti-de sitter",
+          "term": "stabilizer codes",
           "heading": false
         }
       ],
@@ -1882,16 +1882,16 @@
       "heading": true
     },
     {
-      "term": "bulk boundary",
-      "heading": true
+      "term": "code stabilizer",
+      "heading": false
     },
     {
       "term": "greedy entanglement",
       "heading": false
     },
     {
-      "term": "code stabilizer",
-      "heading": false
+      "term": "bulk boundary",
+      "heading": true
     },
     {
       "term": "pentagon code",

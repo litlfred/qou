@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "tangle quad",
+          "term": "alpha sum",
           "heading": false
         },
         {
-          "term": "alpha sum",
+          "term": "tangle quad",
           "heading": false
         }
       ],
@@ -681,11 +681,11 @@
           "heading": false
         },
         {
-          "term": "hcd step",
+          "term": "hstep hcu",
           "heading": false
         },
         {
-          "term": "hstep hcu",
+          "term": "hcd step",
           "heading": false
         },
         {
@@ -1020,11 +1020,11 @@
           "heading": false
         },
         {
-          "term": "boxtimes step",
+          "term": "mcirc otimes",
           "heading": false
         },
         {
-          "term": "mcirc otimes",
+          "term": "boxtimes step",
           "heading": false
         },
         {
@@ -1040,7 +1040,7 @@
           "heading": false
         },
         {
-          "term": "step hcoev",
+          "term": "obj hat",
           "heading": false
         }
       ],
@@ -1076,11 +1076,11 @@
           "heading": true
         },
         {
-          "term": "hxx step",
+          "term": "cap tilde",
           "heading": false
         },
         {
-          "term": "cap tilde",
+          "term": "hxx step",
           "heading": false
         },
         {
@@ -1088,7 +1088,7 @@
           "heading": false
         },
         {
-          "term": "elemma prf",
+          "term": "vee tilde",
           "heading": false
         }
       ],
@@ -1337,11 +1337,11 @@
       "heading": false
     },
     {
-      "term": "object step",
+      "term": "mobj hstep",
       "heading": false
     },
     {
-      "term": "mobj hstep",
+      "term": "object boxtimes",
       "heading": false
     },
     {

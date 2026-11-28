@@ -118,11 +118,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "braids iii",
+          "term": "studying links",
           "heading": true
         },
         {
-          "term": "studying links",
+          "term": "braids iii",
           "heading": true
         },
         {
@@ -134,19 +134,19 @@
           "heading": false
         },
         {
-          "term": "half-twisted bands",
-          "heading": false
-        },
-        {
           "term": "braid representatives",
           "heading": false
         },
         {
-          "term": "shortest word",
+          "term": "half-twisted bands",
           "heading": false
         },
         {
           "term": "braid index",
+          "heading": false
+        },
+        {
+          "term": "shortest word",
           "heading": false
         }
       ],
@@ -230,11 +230,11 @@
           "heading": false
         },
         {
-          "term": "instant",
+          "term": "foliation",
           "heading": false
         },
         {
-          "term": "foliation",
+          "term": "instant",
           "heading": false
         },
         {
@@ -334,11 +334,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "leaf",
+          "term": "braiding occurs",
           "heading": false
         },
         {
-          "term": "braiding occurs",
+          "term": "leaf",
           "heading": false
         },
         {
@@ -358,11 +358,11 @@
           "heading": false
         },
         {
-          "term": "type",
+          "term": "begins",
           "heading": false
         },
         {
-          "term": "begins",
+          "term": "type",
           "heading": false
         }
       ],
@@ -434,11 +434,11 @@
           "heading": false
         },
         {
-          "term": "foliation",
+          "term": "fibration",
           "heading": false
         },
         {
-          "term": "fibration",
+          "term": "foliation",
           "heading": false
         }
       ],
@@ -506,15 +506,15 @@
           "heading": false
         },
         {
-          "term": "disc",
-          "heading": false
-        },
-        {
           "term": "closed curve",
           "heading": false
         },
         {
-          "term": "name",
+          "term": "disc",
+          "heading": false
+        },
+        {
+          "term": "surgery",
           "heading": false
         }
       ],
@@ -634,7 +634,7 @@
           "heading": false
         },
         {
-          "term": "bands",
+          "term": "band",
           "heading": false
         },
         {
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "ures",
+          "term": "punctures",
           "heading": false
         },
         {
-          "term": "punctures",
+          "term": "ures",
           "heading": false
         },
         {
@@ -694,11 +694,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "joins",
+          "term": "fuω",
           "heading": false
         },
         {
-          "term": "fuω",
+          "term": "joins",
           "heading": false
         },
         {
@@ -758,7 +758,7 @@
           "heading": false
         },
         {
-          "term": "across",
+          "term": "leaf",
           "heading": false
         }
       ],
@@ -1374,7 +1374,7 @@
           "heading": false
         },
         {
-          "term": "regions",
+          "term": "fiber",
           "heading": false
         }
       ],
@@ -1590,11 +1590,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rules out",
+          "term": "pierce-points",
           "heading": false
         },
         {
-          "term": "pierce-points",
+          "term": "rules out",
           "heading": false
         },
         {
@@ -1817,11 +1817,11 @@
           "heading": false
         },
         {
-          "term": "singularity",
+          "term": "block",
           "heading": false
         },
         {
-          "term": "block",
+          "term": "singularity",
           "heading": false
         },
         {
@@ -1829,11 +1829,11 @@
           "heading": false
         },
         {
-          "term": "picture",
+          "term": "braid",
           "heading": false
         },
         {
-          "term": "braid",
+          "term": "picture",
           "heading": false
         }
       ],
@@ -2013,11 +2013,11 @@
           "heading": false
         },
         {
-          "term": "bridge",
+          "term": "arcs",
           "heading": false
         },
         {
-          "term": "arcs",
+          "term": "bridge",
           "heading": false
         },
         {
@@ -2285,7 +2285,7 @@
           "heading": false
         },
         {
-          "term": "utah",
+          "term": "ucla",
           "heading": false
         }
       ],
@@ -2422,15 +2422,15 @@
       "heading": false
     },
     {
-      "term": "joan birman",
-      "heading": false
-    },
-    {
       "term": "parallel digon",
       "heading": false
     },
     {
       "term": "joining arcs",
+      "heading": false
+    },
+    {
+      "term": "joan birman",
       "heading": false
     },
     {

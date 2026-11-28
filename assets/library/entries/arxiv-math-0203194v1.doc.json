@@ -1664,11 +1664,11 @@
           "heading": true
         },
         {
-          "term": "almost self-contained",
+          "term": "triangle groups",
           "heading": false
         },
         {
-          "term": "triangle groups",
+          "term": "almost self-contained",
           "heading": false
         },
         {
@@ -1744,11 +1744,11 @@
           "heading": false
         },
         {
-          "term": "open neighborhoods",
+          "term": "stalk mathcal",
           "heading": false
         },
         {
-          "term": "stalk mathcal",
+          "term": "open neighborhoods",
           "heading": false
         },
         {
@@ -1756,7 +1756,7 @@
           "heading": false
         },
         {
-          "term": "unique continuation",
+          "term": "mathcal satisfies",
           "heading": false
         }
       ],
@@ -2024,7 +2024,7 @@
           "heading": false
         },
         {
-          "term": "analytic functions",
+          "term": "itshape",
           "heading": false
         }
       ],
@@ -2112,11 +2112,11 @@
           "heading": false
         },
         {
-          "term": "widehat mathrm",
+          "term": "mathcal widehat",
           "heading": false
         },
         {
-          "term": "mathcal widehat",
+          "term": "widehat mathrm",
           "heading": false
         },
         {
@@ -2168,7 +2168,7 @@
           "heading": false
         },
         {
-          "term": "ovl",
+          "term": "mathcal dagger",
           "heading": false
         }
       ],
@@ -2384,11 +2384,11 @@
           "heading": false
         },
         {
-          "term": "matheur put",
+          "term": "matheur nabla",
           "heading": false
         },
         {
-          "term": "matheur nabla",
+          "term": "matheur put",
           "heading": false
         },
         {
@@ -2480,11 +2480,11 @@
           "heading": false
         },
         {
-          "term": "equation matheur",
+          "term": "ring matheur",
           "heading": false
         },
         {
-          "term": "ring matheur",
+          "term": "equation matheur",
           "heading": false
         },
         {
@@ -2548,11 +2548,11 @@
           "heading": false
         },
         {
-          "term": "period pairing",
+          "term": "pairing begin",
           "heading": false
         },
         {
-          "term": "pairing begin",
+          "term": "period pairing",
           "heading": false
         }
       ],
@@ -2764,11 +2764,11 @@
           "heading": false
         },
         {
-          "term": "par",
+          "term": "aspects",
           "heading": false
         },
         {
-          "term": "aspects",
+          "term": "par",
           "heading": false
         }
       ],
@@ -2923,11 +2923,11 @@
           "heading": false
         },
         {
-          "term": "underset liminj",
+          "term": "lambda mathrm",
           "heading": false
         },
         {
-          "term": "barsot tate",
+          "term": "underset liminj",
           "heading": false
         }
       ],
@@ -3062,6 +3062,10 @@
           "heading": false
         },
         {
+          "term": "crystal",
+          "heading": true
+        },
+        {
           "term": "dieudonn crystal",
           "heading": false
         },
@@ -3083,10 +3087,6 @@
         },
         {
           "term": "begin para",
-          "heading": false
-        },
-        {
-          "term": "end para",
           "heading": false
         }
       ],
@@ -3214,10 +3214,6 @@
           "heading": false
         },
         {
-          "term": "mathrm red",
-          "heading": false
-        },
-        {
           "term": "begin para",
           "heading": false
         },
@@ -3227,6 +3223,10 @@
         },
         {
           "term": "end para",
+          "heading": false
+        },
+        {
+          "term": "mathrm red",
           "heading": false
         },
         {
@@ -3254,11 +3254,11 @@
           "heading": true
         },
         {
-          "term": "udl mathfrak",
+          "term": "mathfrak mathrm",
           "heading": false
         },
         {
-          "term": "mathfrak mathrm",
+          "term": "udl mathfrak",
           "heading": false
         },
         {
@@ -3461,11 +3461,11 @@
           "heading": false
         },
         {
-          "term": "ωis",
+          "term": "pgl",
           "heading": false
         },
         {
-          "term": "pgl",
+          "term": "ωis",
           "heading": false
         },
         {
@@ -3645,7 +3645,7 @@
           "heading": false
         },
         {
-          "term": "supersingular disc",
+          "term": "hat omega",
           "heading": false
         }
       ],
@@ -3673,11 +3673,11 @@
           "heading": false
         },
         {
-          "term": "ref para",
+          "term": "mathcal otimes",
           "heading": false
         },
         {
-          "term": "mathcal otimes",
+          "term": "ref para",
           "heading": false
         },
         {
@@ -4453,11 +4453,11 @@
           "heading": false
         },
         {
-          "term": "local",
+          "term": "differential",
           "heading": true
         },
         {
-          "term": "differential",
+          "term": "local",
           "heading": true
         }
       ],
@@ -4481,11 +4481,11 @@
           "heading": false
         },
         {
-          "term": "hat converge",
+          "term": "medskip noindent",
           "heading": false
         },
         {
-          "term": "medskip noindent",
+          "term": "hat converge",
           "heading": false
         },
         {
@@ -4545,11 +4545,11 @@
           "heading": false
         },
         {
-          "term": "adic exponents",
+          "term": "begin para",
           "heading": false
         },
         {
-          "term": "begin para",
+          "term": "adic exponents",
           "heading": false
         },
         {
@@ -4585,16 +4585,16 @@
           "heading": false
         },
         {
-          "term": "local monodromy",
-          "heading": true
-        },
-        {
           "term": "begin para",
           "heading": false
         },
         {
           "term": "extension mathcal",
           "heading": false
+        },
+        {
+          "term": "local monodromy",
+          "heading": true
         },
         {
           "term": "galois",
@@ -5061,7 +5061,7 @@
           "heading": false
         },
         {
-          "term": "schwarz orbifold",
+          "term": "finite orbifold-covering",
           "heading": false
         }
       ],
@@ -5629,11 +5629,11 @@
           "heading": false
         },
         {
-          "term": "connected analytic",
+          "term": "rational subdomain",
           "heading": false
         },
         {
-          "term": "rational subdomain",
+          "term": "connected analytic",
           "heading": false
         },
         {
@@ -5869,15 +5869,15 @@
           "heading": false
         },
         {
+          "term": "tate curve",
+          "heading": false
+        },
+        {
           "term": "analytic curve",
           "heading": false
         },
         {
           "term": "ﬁnite co-volume",
-          "heading": false
-        },
-        {
-          "term": "tate curve",
           "heading": false
         }
       ],
@@ -5957,11 +5957,11 @@
           "heading": false
         },
         {
-          "term": "fon",
+          "term": "ordp",
           "heading": false
         },
         {
-          "term": "ordp",
+          "term": "fon",
           "heading": false
         },
         {
@@ -6041,19 +6041,19 @@
           "heading": false
         },
         {
-          "term": "one-parameter subgroups",
-          "heading": false
-        },
-        {
           "term": "compositio math",
           "heading": false
         },
         {
-          "term": "van der",
+          "term": "one-parameter subgroups",
           "heading": false
         },
         {
           "term": "shimura varieties",
+          "heading": false
+        },
+        {
+          "term": "van der",
           "heading": false
         }
       ],
@@ -6117,7 +6117,7 @@
       "heading": false
     },
     {
-      "term": "ovl times",
+      "term": "label para",
       "heading": false
     }
   ],

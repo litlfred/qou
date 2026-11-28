@@ -247,11 +247,11 @@
           "heading": false
         },
         {
-          "term": "multi-component bec",
+          "term": "dfrac rho",
           "heading": false
         },
         {
-          "term": "dfrac rho",
+          "term": "multi-component bec",
           "heading": false
         }
       ],
@@ -275,11 +275,11 @@
           "heading": false
         },
         {
-          "term": "helical supercurrent",
+          "term": "bea dfrac",
           "heading": false
         },
         {
-          "term": "bea dfrac",
+          "term": "helical supercurrent",
           "heading": false
         },
         {
@@ -319,11 +319,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "superconducting helical",
+          "term": "helical vortex",
           "heading": false
         },
         {
-          "term": "helical vortex",
+          "term": "superconducting helical",
           "heading": false
         },
         {
@@ -397,12 +397,12 @@
       "heading": true
     },
     {
-      "term": "non-abelian vortex",
-      "heading": true
-    },
-    {
       "term": "dfrac rho",
       "heading": false
+    },
+    {
+      "term": "non-abelian vortex",
+      "heading": true
     },
     {
       "term": "dfrac big",

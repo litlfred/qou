@@ -477,11 +477,11 @@
           "heading": false
         },
         {
-          "term": "dynamical quantum",
+          "term": "ﬁnite depth",
           "heading": false
         },
         {
-          "term": "ﬁnite depth",
+          "term": "dynamical quantum",
           "heading": false
         },
         {
@@ -489,11 +489,11 @@
           "heading": false
         },
         {
-          "term": "dynamical twists",
+          "term": "hopf algebras",
           "heading": false
         },
         {
-          "term": "hopf algebras",
+          "term": "dynamical twists",
           "heading": false
         },
         {
@@ -540,11 +540,11 @@
           "heading": false
         },
         {
-          "term": "unit-preserving",
+          "term": "hopf algebras",
           "heading": false
         },
         {
-          "term": "hopf algebras",
+          "term": "unit-preserving",
           "heading": false
         },
         {
@@ -1019,11 +1019,11 @@
           "heading": false
         },
         {
-          "term": "iii",
+          "term": "right",
           "heading": false
         },
         {
-          "term": "right",
+          "term": "iii",
           "heading": false
         }
       ],
@@ -1191,11 +1191,11 @@
           "heading": true
         },
         {
-          "term": "ribbon wha",
+          "term": "otimes mbox",
           "heading": false
         },
         {
-          "term": "otimes mbox",
+          "term": "ribbon wha",
           "heading": false
         },
         {
@@ -1255,11 +1255,11 @@
           "heading": false
         },
         {
-          "term": "invertible central",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "invertible central",
           "heading": false
         },
         {
@@ -1395,11 +1395,11 @@
           "heading": false
         },
         {
-          "term": "non-degenerate",
+          "term": "otimes",
           "heading": false
         },
         {
-          "term": "otimes",
+          "term": "non-degenerate",
           "heading": false
         }
       ],
@@ -1615,12 +1615,12 @@
           "heading": false
         },
         {
-          "term": "subfactor",
-          "heading": true
-        },
-        {
           "term": "end eqnarray",
           "heading": false
+        },
+        {
+          "term": "subfactor",
+          "heading": true
         },
         {
           "term": "prime cap",
@@ -1775,11 +1775,11 @@
           "heading": false
         },
         {
-          "term": "preprint math",
+          "term": "hopf algebras",
           "heading": false
         },
         {
-          "term": "hopf algebras",
+          "term": "preprint math",
           "heading": false
         },
         {
@@ -1829,12 +1829,12 @@
       "heading": false
     },
     {
-      "term": "quantum groupoid",
-      "heading": true
-    },
-    {
       "term": "delta otimes",
       "heading": false
+    },
+    {
+      "term": "quantum groupoid",
+      "heading": true
     },
     {
       "term": "otimes phi",

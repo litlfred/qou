@@ -25,19 +25,15 @@
           "heading": false
         },
         {
-          "term": "eigenvalue density",
-          "heading": false
-        },
-        {
           "term": "k-th smallest",
           "heading": false
         },
         {
-          "term": "microscopic spectral",
+          "term": "eigenvalue density",
           "heading": false
         },
         {
-          "term": "micro scopic",
+          "term": "microscopic spectral",
           "heading": false
         },
         {
@@ -50,6 +46,10 @@
         },
         {
           "term": "smallest dirac",
+          "heading": false
+        },
+        {
+          "term": "micro scopic",
           "heading": false
         }
       ],
@@ -147,11 +147,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective ﬁeld",
+          "term": "operator eigenvalue",
           "heading": false
         },
         {
-          "term": "operator eigenvalue",
+          "term": "eﬀective ﬁeld",
           "heading": false
         }
       ],
@@ -241,7 +241,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "phd",
           "heading": false
         }
       ],
@@ -288,11 +288,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "toublan",
           "heading": false
         },
         {
-          "term": "toublan",
+          "term": "rev",
           "heading": false
         }
       ],
@@ -349,11 +349,11 @@
       "heading": true
     },
     {
-      "term": "operator eigenvalue",
+      "term": "ﬁnite-volume partition",
       "heading": false
     },
     {
-      "term": "ﬁnite-volume partition",
+      "term": "operator eigenvalue",
       "heading": false
     },
     {

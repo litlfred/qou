@@ -392,7 +392,7 @@
           "heading": false
         },
         {
-          "term": "perturbation theory",
+          "term": "burjassot",
           "heading": false
         }
       ],
@@ -511,11 +511,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "eﬀective chiral",
+          "term": "chiral lagrangian",
           "heading": true
         },
         {
-          "term": "chiral lagrangian",
+          "term": "eﬀective chiral",
           "heading": true
         },
         {
@@ -539,8 +539,8 @@
           "heading": false
         },
         {
-          "term": "lowest order",
-          "heading": true
+          "term": "quark masses",
+          "heading": false
         }
       ],
       "extract": "The Goldstone nature of the pseudoscalar mesons implies strong constraints on their interactions, which can be most easily analyzed on the basis of an eﬀective Lagrangian. Since there is a mass gap separating the pseudoscalar octet from the rest of the hadronic spectrum, we can build an eﬀective ﬁeld theory containing only the Goldstone modes. Our basic assumption is the pattern of SCSB: G ≡SU(3)L ⊗SU(3)R SCSB −→H",
@@ -687,16 +687,16 @@
           "heading": true
         },
         {
-          "term": "k0π",
-          "heading": false
+          "term": "electromagnetic",
+          "heading": true
         },
         {
           "term": "π2f log",
           "heading": false
         },
         {
-          "term": "electromagnetic",
-          "heading": true
+          "term": "k0π",
+          "heading": false
         },
         {
           "term": "perfect agreement",
@@ -807,7 +807,7 @@
           "heading": false
         },
         {
-          "term": "coupling constants",
+          "term": "sizeable",
           "heading": false
         }
       ],
@@ -1524,12 +1524,12 @@
       "heading": false
     },
     {
-      "term": "chiral constants",
-      "heading": false
-    },
-    {
       "term": "chiral symmetry",
       "heading": true
+    },
+    {
+      "term": "chiral constants",
+      "heading": false
     },
     {
       "term": "chiral predictions",

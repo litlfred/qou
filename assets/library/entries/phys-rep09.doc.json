@@ -968,11 +968,11 @@
           "heading": false
         },
         {
-          "term": "harmonic oscillator",
+          "term": "valencia",
           "heading": false
         },
         {
-          "term": "valencia",
+          "term": "forced harmonic",
           "heading": false
         }
       ],
@@ -1063,10 +1063,6 @@
           "heading": false
         },
         {
-          "term": "real matrices",
-          "heading": false
-        },
-        {
           "term": "matrix lie",
           "heading": false
         },
@@ -1075,11 +1071,15 @@
           "heading": false
         },
         {
-          "term": "lie bracket",
+          "term": "real matrices",
           "heading": false
         },
         {
           "term": "lie group",
+          "heading": false
+        },
+        {
+          "term": "lie bracket",
           "heading": false
         },
         {
@@ -1111,11 +1111,11 @@
           "heading": false
         },
         {
-          "term": "dty",
+          "term": "cava",
           "heading": false
         },
         {
-          "term": "ace",
+          "term": "dty",
           "heading": false
         }
       ],
@@ -1143,11 +1143,11 @@
           "heading": false
         },
         {
-          "term": "adg",
+          "term": "matrix exponential",
           "heading": false
         },
         {
-          "term": "matrix exponential",
+          "term": "adg",
           "heading": false
         },
         {
@@ -1427,15 +1427,15 @@
           "heading": false
         },
         {
-          "term": "banach",
-          "heading": false
-        },
-        {
           "term": "existence",
           "heading": true
         },
         {
           "term": "differentiable",
+          "heading": false
+        },
+        {
+          "term": "banach",
           "heading": false
         }
       ],
@@ -1511,12 +1511,12 @@
           "heading": false
         },
         {
-          "term": "convergence",
-          "heading": true
-        },
-        {
           "term": "linear operator",
           "heading": false
+        },
+        {
+          "term": "convergence",
+          "heading": true
         },
         {
           "term": "hilbert space",
@@ -1763,11 +1763,11 @@
           "heading": false
         },
         {
-          "term": "convergence domain",
+          "term": "exact solution",
           "heading": false
         },
         {
-          "term": "exact solution",
+          "term": "convergence domain",
           "heading": false
         },
         {
@@ -1803,11 +1803,11 @@
           "heading": false
         },
         {
-          "term": "explicit expressions",
+          "term": "magnus",
           "heading": false
         },
         {
-          "term": "magnus",
+          "term": "explicit expressions",
           "heading": false
         },
         {
@@ -1847,12 +1847,12 @@
           "heading": false
         },
         {
-          "term": "exponentials",
-          "heading": false
-        },
-        {
           "term": "factorization",
           "heading": true
+        },
+        {
+          "term": "exponentials",
+          "heading": false
         },
         {
           "term": "exp",
@@ -2035,11 +2035,11 @@
           "heading": false
         },
         {
-          "term": "exact solution",
+          "term": "periodic",
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "exact solution",
           "heading": false
         },
         {
@@ -2095,7 +2095,7 @@
           "heading": false
         },
         {
-          "term": "yoe",
+          "term": "dexp",
           "heading": false
         }
       ],
@@ -2621,11 +2621,11 @@
           "heading": false
         },
         {
-          "term": "transition probabilities",
+          "term": "rectangular step",
           "heading": false
         },
         {
-          "term": "rectangular step",
+          "term": "transition probabilities",
           "heading": false
         },
         {
@@ -2665,7 +2665,7 @@
           "heading": false
         },
         {
-          "term": "eigenenergies",
+          "term": "oyk",
           "heading": false
         }
       ],
@@ -2800,12 +2800,12 @@
           "heading": false
         },
         {
-          "term": "qualitative",
-          "heading": true
-        },
-        {
           "term": "runge-kutta methods",
           "heading": false
+        },
+        {
+          "term": "qualitative",
+          "heading": true
         },
         {
           "term": "numerical integration",
@@ -2868,11 +2868,11 @@
           "heading": false
         },
         {
-          "term": "integration method",
+          "term": "commutators",
           "heading": false
         },
         {
-          "term": "order six",
+          "term": "integration method",
           "heading": false
         }
       ],
@@ -2944,7 +2944,7 @@
           "heading": false
         },
         {
-          "term": "based",
+          "term": "methods",
           "heading": true
         }
       ],
@@ -3016,19 +3016,19 @@
           "heading": false
         },
         {
-          "term": "numerical",
-          "heading": true
+          "term": "numerical schemes",
+          "heading": false
         },
         {
           "term": "transition probabilities",
           "heading": false
         },
         {
-          "term": "solid lines",
+          "term": "computational cost",
           "heading": false
         },
         {
-          "term": "computational cost",
+          "term": "solid lines",
           "heading": false
         }
       ],
@@ -3308,11 +3308,11 @@
           "heading": false
         },
         {
-          "term": "matrix exponentials",
+          "term": "schemes based",
           "heading": false
         },
         {
-          "term": "time step",
+          "term": "matrix exponentials",
           "heading": false
         }
       ],
@@ -3367,11 +3367,11 @@
           "heading": false
         },
         {
-          "term": "time steps",
+          "term": "series expansion",
           "heading": false
         },
         {
-          "term": "series expansion",
+          "term": "time steps",
           "heading": false
         },
         {
@@ -3411,15 +3411,15 @@
           "heading": true
         },
         {
-          "term": "quadrature rule",
-          "heading": false
-        },
-        {
           "term": "splitting methods",
           "heading": false
         },
         {
           "term": "efficient methods",
+          "heading": false
+        },
+        {
+          "term": "quadrature rule",
           "heading": false
         },
         {
@@ -3643,12 +3643,12 @@
           "heading": false
         },
         {
-          "term": "time-dependent",
-          "heading": true
-        },
-        {
           "term": "magnus expansion",
           "heading": false
+        },
+        {
+          "term": "time-dependent",
+          "heading": true
         },
         {
           "term": "magnus series",
@@ -3927,11 +3927,11 @@
           "heading": false
         },
         {
-          "term": "vibrational",
+          "term": "heavy-ion",
           "heading": false
         },
         {
-          "term": "heavy-ion",
+          "term": "vibrational",
           "heading": false
         },
         {
@@ -4071,11 +4071,11 @@
           "heading": false
         },
         {
-          "term": "waves",
+          "term": "frequency",
           "heading": false
         },
         {
-          "term": "frequency",
+          "term": "waves",
           "heading": false
         },
         {
@@ -4107,6 +4107,10 @@
           "heading": true
         },
         {
+          "term": "pmd",
+          "heading": false
+        },
+        {
           "term": "refractive index",
           "heading": false
         },
@@ -4124,10 +4128,6 @@
         },
         {
           "term": "polarization state",
-          "heading": false
-        },
-        {
-          "term": "differential equation",
           "heading": false
         }
       ],
@@ -4231,8 +4231,8 @@
           "heading": false
         },
         {
-          "term": "vector fields",
-          "heading": false
+          "term": "mechanical",
+          "heading": true
         }
       ],
       "extract": "Many mechanical systems studied in control theory can be modeled by an ordinary differential equation of the form [90,239] X() = folx() + D> uit) £iK(0), (361) i=1 234 S. Blanes et al. / Physics Reports 470 (2009) 151-238 initialized at x(0) = p. Here x € R¢ represents all the possible states of the system, fj are (real) analytic vector fields and the function u = (uy, ..., Um) (the controls) is assumed to be",

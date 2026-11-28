@@ -257,11 +257,11 @@
           "heading": false
         },
         {
-          "term": "environment",
+          "term": "zwanzig",
           "heading": false
         },
         {
-          "term": "zwanzig",
+          "term": "environment",
           "heading": false
         },
         {
@@ -309,11 +309,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonian",
+          "term": "matrix",
           "heading": false
         },
         {
-          "term": "matrix",
+          "term": "hamiltonian",
           "heading": false
         },
         {
@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "oscillation frequencies",
+          "term": "fdr",
           "heading": false
         },
         {
-          "term": "fdr",
+          "term": "oscillation frequencies",
           "heading": false
         },
         {
@@ -365,7 +365,7 @@
           "heading": false
         },
         {
-          "term": "bath particles",
+          "term": "heavy particle",
           "heading": false
         }
       ],
@@ -405,11 +405,11 @@
           "heading": false
         },
         {
-          "term": "gle",
+          "term": "external force",
           "heading": false
         },
         {
-          "term": "external force",
+          "term": "gle",
           "heading": false
         },
         {
@@ -441,7 +441,7 @@
           "heading": true
         },
         {
-          "term": "noise",
+          "term": "kernel matrix",
           "heading": false
         }
       ],
@@ -469,11 +469,11 @@
           "heading": false
         },
         {
-          "term": "bath particle",
+          "term": "interaction potential",
           "heading": false
         },
         {
-          "term": "interaction potential",
+          "term": "bath particle",
           "heading": false
         },
         {
@@ -561,8 +561,8 @@
           "heading": false
         },
         {
-          "term": "dependence",
-          "heading": false
+          "term": "map",
+          "heading": true
         }
       ],
       "extract": "In order to make our derivation as general as possible, we assume to have n heavy particle position-dependent functions, X fI I n 1 { ( )} = , such that each ai map can be written as a sum of these functions weighted with different parameters i I,  h Î which, in turn, represent the interaction strength. Thus, we have: a X X f , 31 i I n i I I 1 , ( ) ≔ ( ) ( ) å h = Essentially, the main trick is to separate, in",
@@ -593,11 +593,11 @@
           "heading": false
         },
         {
-          "term": "exploiting equation",
+          "term": "stochastic differential",
           "heading": false
         },
         {
-          "term": "stochastic differential",
+          "term": "exploiting equation",
           "heading": false
         },
         {
@@ -720,11 +720,11 @@
           "heading": false
         },
         {
-          "term": "jeon",
+          "term": "phys",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "jeon",
           "heading": false
         },
         {
@@ -801,15 +801,15 @@
       "heading": false
     },
     {
+      "term": "heavy particle",
+      "heading": false
+    },
+    {
       "term": "bath degrees",
       "heading": false
     },
     {
       "term": "bath solution",
-      "heading": false
-    },
-    {
-      "term": "heavy particle",
       "heading": false
     },
     {

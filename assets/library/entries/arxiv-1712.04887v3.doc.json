@@ -415,11 +415,11 @@
           "heading": false
         },
         {
-          "term": "bloch group",
+          "term": "frank calegari",
           "heading": false
         },
         {
-          "term": "frank calegari",
+          "term": "bloch group",
           "heading": false
         },
         {
@@ -650,12 +650,12 @@
           "heading": false
         },
         {
-          "term": "plan",
-          "heading": true
-        },
-        {
           "term": "nahm",
           "heading": false
+        },
+        {
+          "term": "plan",
+          "heading": true
         },
         {
           "term": "crcompare",
@@ -1017,11 +1017,11 @@
           "heading": false
         },
         {
-          "term": "avoids",
+          "term": "keune",
           "heading": false
         },
         {
-          "term": "keune",
+          "term": "avoids",
           "heading": false
         },
         {
@@ -1065,11 +1065,11 @@
           "heading": false
         },
         {
-          "term": "partb",
+          "term": "mathcal times",
           "heading": false
         },
         {
-          "term": "mathcal times",
+          "term": "partb",
           "heading": false
         },
         {
@@ -1317,11 +1317,11 @@
           "heading": true
         },
         {
-          "term": "power",
+          "term": "rightarrow",
           "heading": false
         },
         {
-          "term": "rightarrow",
+          "term": "power",
           "heading": false
         }
       ],
@@ -1349,12 +1349,12 @@
           "heading": false
         },
         {
-          "term": "class map",
-          "heading": true
-        },
-        {
           "term": "otimes mathbf",
           "heading": false
+        },
+        {
+          "term": "class map",
+          "heading": true
         },
         {
           "term": "mathrm bgl",
@@ -1561,7 +1561,7 @@
           "heading": false
         },
         {
-          "term": "modular function",
+          "term": "subgroup gamma",
           "heading": false
         }
       ],
@@ -1585,11 +1585,11 @@
           "heading": false
         },
         {
-          "term": "reexamination",
+          "term": "thm",
           "heading": false
         },
         {
-          "term": "thm",
+          "term": "reexamination",
           "heading": false
         },
         {
@@ -1597,7 +1597,7 @@
           "heading": false
         },
         {
-          "term": "dms",
+          "term": "hutchinson",
           "heading": false
         }
       ],
@@ -1633,11 +1633,11 @@
           "heading": false
         },
         {
-          "term": "christophe soul",
+          "term": "algebraic k-theory",
           "heading": false
         },
         {
-          "term": "algebraic k-theory",
+          "term": "christophe soul",
           "heading": false
         },
         {

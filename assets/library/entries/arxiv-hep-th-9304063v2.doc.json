@@ -33,11 +33,11 @@
           "heading": false
         },
         {
-          "term": "scaling models",
+          "term": "hermitian matrices",
           "heading": false
         },
         {
-          "term": "hermitian matrices",
+          "term": "scaling models",
           "heading": false
         },
         {
@@ -205,19 +205,19 @@
           "heading": false
         },
         {
-          "term": "expansions",
-          "heading": false
-        },
-        {
           "term": "ﬁnd",
           "heading": false
         },
         {
-          "term": "quantities",
+          "term": "expansions",
           "heading": false
         },
         {
           "term": "diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "quantities",
           "heading": false
         },
         {
@@ -264,7 +264,7 @@
           "heading": false
         },
         {
-          "term": "resolvent",
+          "term": "derivation",
           "heading": false
         }
       ],
@@ -299,7 +299,7 @@
           "heading": false
         },
         {
-          "term": "smooth functions",
+          "term": "ψχj",
           "heading": false
         }
       ],
@@ -439,10 +439,6 @@
           "heading": false
         },
         {
-          "term": "resolvent",
-          "heading": false
-        },
-        {
           "term": "branch point",
           "heading": false
         },
@@ -452,6 +448,10 @@
         },
         {
           "term": "solutions",
+          "heading": false
+        },
+        {
+          "term": "cos",
           "heading": false
         }
       ],
@@ -486,11 +486,11 @@
           "heading": false
         },
         {
-          "term": "c2s",
+          "term": "syt",
           "heading": false
         },
         {
-          "term": "syt",
+          "term": "c2s",
           "heading": false
         }
       ],
@@ -525,7 +525,7 @@
           "heading": false
         },
         {
-          "term": "satisﬁed",
+          "term": "xjx",
           "heading": false
         }
       ],
@@ -757,23 +757,11 @@
       "heading": false
     },
     {
-      "term": "painlev equations",
-      "heading": false
-    },
-    {
       "term": "logarithmic diﬀerential",
       "heading": false
     },
     {
-      "term": "painlev transcendent",
-      "heading": false
-    },
-    {
-      "term": "airy kernel",
-      "heading": false
-    },
-    {
-      "term": "sine kernel",
+      "term": "painlev equations",
       "heading": false
     },
     {
@@ -781,7 +769,19 @@
       "heading": false
     },
     {
+      "term": "airy kernel",
+      "heading": false
+    },
+    {
       "term": "non-linear diﬀerential",
+      "heading": false
+    },
+    {
+      "term": "sine kernel",
+      "heading": false
+    },
+    {
+      "term": "painlev transcendent",
       "heading": false
     },
     {

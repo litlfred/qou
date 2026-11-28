@@ -182,15 +182,15 @@
           "heading": false
         },
         {
+          "term": "spectral gap",
+          "heading": false
+        },
+        {
           "term": "support size",
           "heading": false
         },
         {
           "term": "largest eigenvalue",
-          "heading": false
-        },
-        {
-          "term": "spectral gap",
           "heading": false
         }
       ],
@@ -269,12 +269,12 @@
           "heading": true
         },
         {
-          "term": "mathrm cay",
-          "heading": false
-        },
-        {
           "term": "gap conjecture",
           "heading": true
+        },
+        {
+          "term": "mathrm cay",
+          "heading": false
         },
         {
           "term": "aldous property",
@@ -533,19 +533,19 @@
           "heading": false
         },
         {
-          "term": "line graphs",
-          "heading": true
-        },
-        {
           "term": "tau sigma",
           "heading": false
         },
         {
-          "term": "mathrm supp",
-          "heading": false
+          "term": "line graphs",
+          "heading": true
         },
         {
           "term": "qquad tau",
+          "heading": false
+        },
+        {
+          "term": "mathrm supp",
           "heading": false
         },
         {
@@ -653,7 +653,7 @@
           "heading": false
         },
         {
-          "term": "cay",
+          "term": "some cayley",
           "heading": false
         }
       ],
@@ -715,7 +715,7 @@
       "heading": false
     },
     {
-      "term": "smallest eigenvalue",
+      "term": "nonnormal cayley",
       "heading": false
     }
   ],

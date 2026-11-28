@@ -646,11 +646,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tensor functors",
+          "term": "tensor categories",
           "heading": true
         },
         {
-          "term": "tensor categories",
+          "term": "tensor functors",
           "heading": true
         },
         {
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "unitary weak",
+          "term": "quasi-tensor structure",
           "heading": false
         },
         {
-          "term": "quasi-tensor structure",
+          "term": "unitary weak",
           "heading": false
         },
         {
@@ -722,7 +722,7 @@
           "heading": false
         },
         {
-          "term": "weak quasitensor",
+          "term": "braided symmetries",
           "heading": false
         }
       ],
@@ -1102,11 +1102,11 @@
           "heading": false
         },
         {
-          "term": "quasi tensor",
+          "term": "weak quasi-tensor",
           "heading": false
         },
         {
-          "term": "weak quasi-tensor",
+          "term": "weak quasi-hopf",
           "heading": false
         }
       ],
@@ -1250,7 +1250,7 @@
           "heading": false
         },
         {
-          "term": "intrinsic dimension",
+          "term": "weak quasi-hopf",
           "heading": false
         }
       ],
@@ -1574,11 +1574,11 @@
           "heading": true
         },
         {
-          "term": "equivalence rep",
+          "term": "functor rep",
           "heading": false
         },
         {
-          "term": "functor rep",
+          "term": "equivalence rep",
           "heading": false
         },
         {
@@ -1586,7 +1586,7 @@
           "heading": false
         },
         {
-          "term": "unitary voa",
+          "term": "unitary braided",
           "heading": false
         }
       ],
@@ -1722,11 +1722,11 @@
           "heading": false
         },
         {
-          "term": "n-th tensor",
+          "term": "unitary morphisms",
           "heading": false
         },
         {
-          "term": "unitary morphisms",
+          "term": "n-th tensor",
           "heading": false
         },
         {
@@ -2150,11 +2150,11 @@
           "heading": true
         },
         {
-          "term": "primary fields",
+          "term": "fusion tensor",
           "heading": false
         },
         {
-          "term": "fusion tensor",
+          "term": "primary fields",
           "heading": false
         },
         {
@@ -2350,11 +2350,11 @@
           "heading": false
         },
         {
-          "term": "encouragement",
+          "term": "she",
           "heading": false
         },
         {
-          "term": "she",
+          "term": "encouragement",
           "heading": false
         }
       ],
@@ -2378,14 +2378,6 @@
           "heading": false
         },
         {
-          "term": "groupe quantique",
-          "heading": false
-        },
-        {
-          "term": "quantique compact",
-          "heading": false
-        },
-        {
           "term": "quasi-hopf algebras",
           "heading": false
         },
@@ -2394,11 +2386,19 @@
           "heading": false
         },
         {
-          "term": "superselection sectors",
+          "term": "groupe quantique",
+          "heading": false
+        },
+        {
+          "term": "quantique compact",
           "heading": false
         },
         {
           "term": "operator algebras",
+          "heading": false
+        },
+        {
+          "term": "superselection sectors",
           "heading": false
         },
         {
@@ -2446,11 +2446,11 @@
       "heading": false
     },
     {
-      "term": "weak hopf",
+      "term": "category tensor",
       "heading": true
     },
     {
-      "term": "category tensor",
+      "term": "weak hopf",
       "heading": true
     },
     {

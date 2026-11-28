@@ -597,11 +597,11 @@
           "heading": false
         },
         {
-          "term": "writer",
+          "term": "surfacem",
           "heading": false
         },
         {
-          "term": "surfacem",
+          "term": "writer",
           "heading": false
         }
       ],
@@ -693,7 +693,7 @@
           "heading": true
         },
         {
-          "term": "taylor",
+          "term": "approximate",
           "heading": false
         }
       ],
@@ -880,12 +880,12 @@
           "heading": false
         },
         {
-          "term": "sys",
-          "heading": false
-        },
-        {
           "term": "criterion",
           "heading": true
+        },
+        {
+          "term": "sys",
+          "heading": false
         }
       ],
       "extract": "any of its shortest closed geodesics (also called systoles). Our criterion for bounding the systole goes as follows. Theorem 6.1.Letg≥2. Suppose thatfis a non-constant admissible function for which there exists anR>0such that •f(x)≤0ifx≥R; • bf(ξ)≥0for everyξ∈R∪i \u0002 − 1 2, 1 2 \u0003 ; • bf(i/2)≥2(g−1) R∞ 0 bf(x)xtanh(πx)dx. Thensys(M)≤Rfor every closed hyperbolic surfaceMof genusg. Proof.Suppose that there is a",
@@ -928,11 +928,11 @@
           "heading": false
         },
         {
-          "term": "sch",
+          "term": "fbr",
           "heading": false
         },
         {
-          "term": "fbr",
+          "term": "sch",
           "heading": false
         }
       ],
@@ -1031,12 +1031,12 @@
           "heading": false
         },
         {
-          "term": "sys",
-          "heading": false
-        },
-        {
           "term": "criterion",
           "heading": true
+        },
+        {
+          "term": "sys",
+          "heading": false
         }
       ],
       "extract": "of oriented closed geodesics of minimal length. In the literature it is common to consider the quantity 1 2 kiss(M), which counts the number of unoriented systoles inM. Our criterion for bounding kissing numbers is the same as the one we used in [FBP22] for hyperbolic manifolds in any dimension. We repeat the proof in the surface case for convenience. Theorem 7.1.Lets>0and suppose thatfis an admissible function such",
@@ -1528,7 +1528,7 @@
           "heading": false
         },
         {
-          "term": "xdx",
+          "term": "rect",
           "heading": false
         },
         {
@@ -1536,7 +1536,7 @@
           "heading": false
         },
         {
-          "term": "rect",
+          "term": "xdx",
           "heading": false
         },
         {
@@ -1568,11 +1568,11 @@
           "heading": false
         },
         {
-          "term": "sys",
+          "term": "nsmall",
           "heading": false
         },
         {
-          "term": "nsmall",
+          "term": "sys",
           "heading": false
         },
         {
@@ -1672,7 +1672,7 @@
           "heading": false
         },
         {
-          "term": "verdi ere",
+          "term": "laplace-operators auf",
           "heading": false
         }
       ],
@@ -1698,12 +1698,12 @@
       "heading": false
     },
     {
-      "term": "upper bounds",
-      "heading": true
-    },
-    {
       "term": "bram petri",
       "heading": false
+    },
+    {
+      "term": "upper bounds",
+      "heading": true
     },
     {
       "term": "maxime fortier",
@@ -1722,16 +1722,16 @@
       "heading": false
     },
     {
+      "term": "hyperbolic surfaces",
+      "heading": true
+    },
+    {
       "term": "optimal bounds",
       "heading": false
     },
     {
       "term": "asymptotic bounds",
       "heading": false
-    },
-    {
-      "term": "hyperbolic surfaces",
-      "heading": true
     },
     {
       "term": "systole sufficient",

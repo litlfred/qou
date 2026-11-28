@@ -309,11 +309,11 @@
           "heading": false
         },
         {
-          "term": "braid composition",
+          "term": "artin braid",
           "heading": false
         },
         {
-          "term": "artin braid",
+          "term": "braid composition",
           "heading": false
         },
         {
@@ -524,7 +524,7 @@
           "heading": false
         },
         {
-          "term": "braided networks",
+          "term": "braided network",
           "heading": false
         },
         {
@@ -564,11 +564,11 @@
           "heading": false
         },
         {
-          "term": "elementary cobordisms",
+          "term": "mathbb n-k",
           "heading": false
         },
         {
-          "term": "mathbb n-k",
+          "term": "elementary cobordisms",
           "heading": false
         },
         {
@@ -712,11 +712,11 @@
           "heading": false
         },
         {
-          "term": "isotopy invariant",
+          "term": "label eqn",
           "heading": false
         },
         {
-          "term": "label eqn",
+          "term": "isotopy invariant",
           "heading": false
         },
         {
@@ -862,12 +862,12 @@
       "heading": false
     },
     {
-      "term": "bilson-thompson model",
-      "heading": false
-    },
-    {
       "term": "ribbon graphs",
       "heading": true
+    },
+    {
+      "term": "bilson-thompson model",
+      "heading": false
     },
     {
       "term": "spin networks",

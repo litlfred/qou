@@ -414,7 +414,7 @@
           "heading": false
         },
         {
-          "term": "estimates",
+          "term": "symmetric groups",
           "heading": false
         }
       ],
@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "character-sniady",
+          "term": "rho lambda",
           "heading": false
         },
         {
-          "term": "rho lambda",
+          "term": "character-sniady",
           "heading": false
         },
         {
@@ -578,7 +578,7 @@
           "heading": false
         },
         {
-          "term": "supp sigma",
+          "term": "mathrm cinv",
           "heading": false
         },
         {
@@ -587,6 +587,10 @@
         },
         {
           "term": "mathop mathrm",
+          "heading": false
+        },
+        {
+          "term": "supp sigma",
           "heading": false
         },
         {
@@ -599,10 +603,6 @@
         },
         {
           "term": "substack sigma",
-          "heading": false
-        },
-        {
-          "term": "sum tilde",
           "heading": false
         }
       ],
@@ -1092,11 +1092,11 @@
           "heading": false
         },
         {
-          "term": "equiv-cumulants",
+          "term": "mathrm orbits",
           "heading": false
         },
         {
-          "term": "mathrm orbits",
+          "term": "equiv-cumulants",
           "heading": false
         },
         {
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "chi lambda",
           "heading": false
         },
         {
-          "term": "chi lambda",
+          "term": "theo",
           "heading": false
         },
         {
@@ -1196,11 +1196,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "contract",
+          "term": "qp-applications",
           "heading": false
         },
         {
-          "term": "qp-applications",
+          "term": "contract",
           "heading": false
         },
         {
@@ -1298,11 +1298,11 @@
       "heading": false
     },
     {
-      "term": "supp sigma",
+      "term": "substack sigma",
       "heading": false
     },
     {
-      "term": "substack sigma",
+      "term": "supp sigma",
       "heading": false
     },
     {

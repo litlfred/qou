@@ -167,11 +167,11 @@
           "heading": false
         },
         {
-          "term": "functional calculus",
+          "term": "hal",
           "heading": false
         },
         {
-          "term": "hal",
+          "term": "functional calculus",
           "heading": false
         }
       ],
@@ -209,11 +209,11 @@
           "heading": false
         },
         {
-          "term": "hörmander calculus",
+          "term": "carleson problem",
           "heading": false
         },
         {
-          "term": "carleson problem",
+          "term": "hörmander calculus",
           "heading": false
         },
         {
@@ -357,7 +357,7 @@
           "heading": false
         },
         {
-          "term": "bounded operator",
+          "term": "idz",
           "heading": false
         }
       ],
@@ -385,11 +385,11 @@
           "heading": true
         },
         {
-          "term": "sectorial operator",
+          "term": "dyadic partition",
           "heading": false
         },
         {
-          "term": "dyadic partition",
+          "term": "sectorial operator",
           "heading": false
         },
         {
@@ -437,11 +437,11 @@
           "heading": false
         },
         {
-          "term": "lmx",
+          "term": "umd lattice",
           "heading": false
         },
         {
-          "term": "umd lattice",
+          "term": "lmx",
           "heading": false
         },
         {
@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "ita",
+          "term": "umd lattice",
           "heading": false
         },
         {
-          "term": "umd lattice",
+          "term": "ita",
           "heading": false
         },
         {
@@ -589,15 +589,15 @@
           "heading": true
         },
         {
-          "term": "convergence exp",
-          "heading": false
-        },
-        {
           "term": "carleson problem",
           "heading": false
         },
         {
-          "term": "contraction semigroup",
+          "term": "convergence exp",
+          "heading": false
+        },
+        {
+          "term": "function exp",
           "heading": false
         }
       ],
@@ -693,7 +693,7 @@
           "heading": false
         },
         {
-          "term": "strichartz estimates",
+          "term": "sharp estimates",
           "heading": false
         }
       ],
@@ -715,11 +715,11 @@
       "heading": true
     },
     {
-      "term": "umd banach",
+      "term": "hörmander spectral",
       "heading": false
     },
     {
-      "term": "hörmander spectral",
+      "term": "umd banach",
       "heading": false
     },
     {
@@ -739,12 +739,12 @@
       "heading": false
     },
     {
-      "term": "spectral multiplier",
-      "heading": false
-    },
-    {
       "term": "abstract hörmander",
       "heading": true
+    },
+    {
+      "term": "spectral multiplier",
+      "heading": false
     },
     {
       "term": "hörmander class",

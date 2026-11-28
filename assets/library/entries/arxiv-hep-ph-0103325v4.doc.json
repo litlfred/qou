@@ -174,11 +174,11 @@
           "heading": false
         },
         {
-          "term": "intercept",
+          "term": "ukraine",
           "heading": false
         },
         {
-          "term": "ukraine",
+          "term": "intercept",
           "heading": false
         }
       ],
@@ -261,12 +261,12 @@
           "heading": false
         },
         {
-          "term": "mixing",
-          "heading": true
-        },
-        {
           "term": "frac delta",
           "heading": false
+        },
+        {
+          "term": "mixing",
+          "heading": true
         },
         {
           "term": "omega phi",
@@ -349,10 +349,6 @@
           "heading": false
         },
         {
-          "term": "esr",
-          "heading": false
-        },
-        {
           "term": "mev leftrightarrow",
           "heading": false
         },
@@ -366,6 +362,10 @@
         },
         {
           "term": "delta omega",
+          "heading": false
+        },
+        {
+          "term": "esr",
           "heading": false
         },
         {
@@ -397,12 +397,12 @@
           "heading": true
         },
         {
-          "term": "nonlinear",
-          "heading": true
-        },
-        {
           "term": "octet baryon",
           "heading": false
+        },
+        {
+          "term": "nonlinear",
+          "heading": true
         },
         {
           "term": "hypercharge",
@@ -537,15 +537,11 @@
           "heading": false
         },
         {
-          "term": "cos theta",
-          "heading": false
-        },
-        {
           "term": "theta circ",
           "heading": false
         },
         {
-          "term": "b-e distribution",
+          "term": "cos theta",
           "heading": false
         },
         {
@@ -558,6 +554,10 @@
         },
         {
           "term": "angle theta",
+          "heading": false
+        },
+        {
+          "term": "b-e distribution",
           "heading": false
         }
       ],
@@ -639,16 +639,12 @@
       "heading": false
     },
     {
-      "term": "cabibbo angle",
-      "heading": true
-    },
-    {
       "term": "theta gamma",
       "heading": false
     },
     {
-      "term": "deformed mass",
-      "heading": false
+      "term": "cabibbo angle",
+      "heading": true
     },
     {
       "term": "frac beta",
@@ -656,6 +652,10 @@
     },
     {
       "term": "cite ga-bre",
+      "heading": false
+    },
+    {
+      "term": "deformed mass",
       "heading": false
     }
   ],

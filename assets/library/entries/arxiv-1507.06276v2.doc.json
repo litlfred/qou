@@ -518,11 +518,11 @@
           "heading": false
         },
         {
-          "term": "niﬁcant",
+          "term": "kac-moody",
           "heading": false
         },
         {
-          "term": "kac-moody",
+          "term": "cyl",
           "heading": false
         }
       ],
@@ -588,7 +588,7 @@
           "heading": false
         },
         {
-          "term": "tum symmetric",
+          "term": "quantum symmetric",
           "heading": false
         }
       ],
@@ -624,11 +624,11 @@
           "heading": false
         },
         {
-          "term": "universal cylinder",
+          "term": "universal r-matrix",
           "heading": false
         },
         {
-          "term": "universal r-matrix",
+          "term": "universal cylinder",
           "heading": false
         },
         {
@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "ection",
+          "term": "ents",
           "heading": false
         },
         {
-          "term": "ents",
+          "term": "ection",
           "heading": false
         },
         {
@@ -775,6 +775,10 @@
           "heading": false
         },
         {
+          "term": "qext",
+          "heading": false
+        },
+        {
           "term": "kac",
           "heading": false
         },
@@ -792,10 +796,6 @@
         },
         {
           "term": "realization",
-          "heading": false
-        },
-        {
-          "term": "pairing",
           "heading": false
         }
       ],
@@ -1011,11 +1011,11 @@
           "heading": false
         },
         {
-          "term": "restriction",
+          "term": "algebra",
           "heading": false
         },
         {
-          "term": "algebra",
+          "term": "restriction",
           "heading": false
         }
       ],
@@ -1083,12 +1083,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "graphical calculus",
-          "heading": false
-        },
-        {
           "term": "braided",
           "heading": true
+        },
+        {
+          "term": "graphical calculus",
+          "heading": false
         },
         {
           "term": "coideal subalgebra",
@@ -1155,7 +1155,7 @@
           "heading": false
         },
         {
-          "term": "cylinder twist",
+          "term": "braided tensor",
           "heading": false
         }
       ],
@@ -1499,11 +1499,11 @@
           "heading": false
         },
         {
-          "term": "parameters satisfy",
+          "term": "cartan matrix",
           "heading": false
         },
         {
-          "term": "cartan matrix",
+          "term": "parameters satisfy",
           "heading": false
         },
         {
@@ -1763,11 +1763,11 @@
           "heading": false
         },
         {
-          "term": "satisﬁes",
+          "term": "uniqueness",
           "heading": false
         },
         {
-          "term": "uniqueness",
+          "term": "satisﬁes",
           "heading": false
         }
       ],
@@ -1931,7 +1931,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite type",
+          "term": "ﬁnite dimensional",
           "heading": false
         }
       ],
@@ -2190,19 +2190,19 @@
           "heading": false
         },
         {
-          "term": "nou",
-          "heading": false
-        },
-        {
           "term": "symmetric pairs",
           "heading": false
         },
         {
-          "term": "nds",
+          "term": "nou",
           "heading": false
         },
         {
           "term": "aii",
+          "heading": false
+        },
+        {
+          "term": "nds",
           "heading": false
         }
       ],
@@ -2296,16 +2296,16 @@
       "heading": true
     },
     {
-      "term": "quantum symmetric",
-      "heading": true
-    },
-    {
       "term": "cylinder-braided coideal",
       "heading": true
     },
     {
       "term": "right coideal",
       "heading": false
+    },
+    {
+      "term": "quantum symmetric",
+      "heading": true
     },
     {
       "term": "category oint",

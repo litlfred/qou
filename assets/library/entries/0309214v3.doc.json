@@ -705,11 +705,11 @@
           "heading": false
         },
         {
-          "term": "local building",
+          "term": "proper hypergeometric",
           "heading": false
         },
         {
-          "term": "proper hypergeometric",
+          "term": "local building",
           "heading": false
         },
         {
@@ -901,11 +901,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "annihilation ideal",
+          "term": "eif",
           "heading": false
         },
         {
-          "term": "eif",
+          "term": "annihilation ideal",
           "heading": false
         },
         {
@@ -996,12 +996,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "incoming part-arc",
-          "heading": false
-        },
-        {
           "term": "colored jones",
           "heading": true
+        },
+        {
+          "term": "incoming part-arc",
+          "heading": false
         },
         {
           "term": "multisum",
@@ -1307,11 +1307,11 @@
           "heading": false
         },
         {
-          "term": "qfac",
+          "term": "ﬁgure knot",
           "heading": false
         },
         {
-          "term": "ﬁgure knot",
+          "term": "qfac",
           "heading": false
         },
         {
@@ -1387,11 +1387,11 @@
           "heading": false
         },
         {
-          "term": "word",
+          "term": "lattice",
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "word",
           "heading": false
         }
       ],
@@ -1929,11 +1929,11 @@
           "heading": false
         },
         {
-          "term": "ent",
+          "term": "kβem",
           "heading": false
         },
         {
-          "term": "kβem",
+          "term": "nvn",
           "heading": false
         }
       ],
@@ -2049,11 +2049,11 @@
           "heading": false
         },
         {
-          "term": "english translation",
+          "term": "holonomic",
           "heading": false
         },
         {
-          "term": "holonomic",
+          "term": "english translation",
           "heading": false
         },
         {

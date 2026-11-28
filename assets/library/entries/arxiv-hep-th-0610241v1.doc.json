@@ -422,11 +422,11 @@
           "heading": false
         },
         {
-          "term": "neutrino mixing",
+          "term": "higgs ﬁeld",
           "heading": false
         },
         {
-          "term": "higgs ﬁeld",
+          "term": "neutrino mixing",
           "heading": false
         },
         {
@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "modiﬁcation",
+          "term": "physicists",
           "heading": false
         },
         {
-          "term": "physicists",
+          "term": "modiﬁcation",
           "heading": false
         },
         {
@@ -1042,15 +1042,15 @@
           "heading": false
         },
         {
-          "term": "ﬁnite abelian",
-          "heading": false
-        },
-        {
           "term": "commutant",
           "heading": false
         },
         {
-          "term": "diﬀeomorphism",
+          "term": "ﬁnite abelian",
+          "heading": false
+        },
+        {
+          "term": "complex conjugation",
           "heading": false
         }
       ],
@@ -1098,7 +1098,7 @@
           "heading": false
         },
         {
-          "term": "gauge potentials",
+          "term": "gauge ﬁeld",
           "heading": false
         }
       ],
@@ -1386,12 +1386,12 @@
           "heading": false
         },
         {
-          "term": "dirac yukawa",
-          "heading": false
-        },
-        {
           "term": "fermions",
           "heading": true
+        },
+        {
+          "term": "dirac yukawa",
+          "heading": false
         },
         {
           "term": "left handed",
@@ -1608,12 +1608,12 @@
       "heading": false
     },
     {
-      "term": "standard model",
-      "heading": true
-    },
-    {
       "term": "neutrino masses",
       "heading": false
+    },
+    {
+      "term": "standard model",
+      "heading": true
     },
     {
       "term": "dirac yukawa",
@@ -1624,12 +1624,12 @@
       "heading": false
     },
     {
-      "term": "dirac operator",
-      "heading": true
-    },
-    {
       "term": "oﬀdiagonal dirac",
       "heading": false
+    },
+    {
+      "term": "dirac operator",
+      "heading": true
     },
     {
       "term": "chamseddine",

@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "non-unip",
+          "term": "n-r",
           "heading": false
         },
         {
-          "term": "n-r",
+          "term": "non-unip",
           "heading": false
         },
         {
@@ -817,11 +817,11 @@
           "heading": false
         },
         {
-          "term": "sys underline",
+          "term": "array underline",
           "heading": false
         },
         {
-          "term": "array underline",
+          "term": "sys underline",
           "heading": false
         },
         {
@@ -1069,11 +1069,11 @@
           "heading": false
         },
         {
-          "term": "e-mail address",
+          "term": "ubeck",
           "heading": false
         },
         {
-          "term": "ubeck",
+          "term": "e-mail address",
           "heading": false
         },
         {
@@ -1131,11 +1131,11 @@
       "heading": false
     },
     {
-      "term": "ell singular",
+      "term": "sylow ell",
       "heading": false
     },
     {
-      "term": "sylow ell",
+      "term": "ell singular",
       "heading": false
     },
     {

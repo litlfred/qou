@@ -257,12 +257,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "echl gamma",
-          "heading": false
-        },
-        {
           "term": "chiral electroweak",
           "heading": true
+        },
+        {
+          "term": "echl gamma",
+          "heading": false
         },
         {
           "term": "chiral lagrangian",
@@ -675,11 +675,11 @@
       "heading": false
     },
     {
-      "term": "counterterms contributions",
+      "term": "frac right",
       "heading": false
     },
     {
-      "term": "frac right",
+      "term": "frac left",
       "heading": false
     }
   ],

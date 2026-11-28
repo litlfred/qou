@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "shifted laplacian",
+          "term": "gauss formula",
           "heading": false
         },
         {
-          "term": "gauss formula",
+          "term": "shifted laplacian",
           "heading": false
         },
         {
@@ -1446,11 +1446,11 @@
           "heading": false
         },
         {
-          "term": "laplacian",
+          "term": "unspecified",
           "heading": false
         },
         {
-          "term": "unspecified",
+          "term": "laplacian",
           "heading": false
         },
         {
@@ -1478,11 +1478,11 @@
           "heading": false
         },
         {
-          "term": "convolutions",
+          "term": "vector",
           "heading": true
         },
         {
-          "term": "vector",
+          "term": "convolutions",
           "heading": true
         },
         {
@@ -1613,11 +1613,11 @@
           "heading": false
         },
         {
-          "term": "pyx",
+          "term": "get vector",
           "heading": false
         },
         {
-          "term": "get vector",
+          "term": "pyx",
           "heading": false
         },
         {
@@ -1841,7 +1841,7 @@
           "heading": false
         },
         {
-          "term": "cos",
+          "term": "fundamental solution",
           "heading": false
         }
       ],
@@ -2201,7 +2201,7 @@
           "heading": false
         },
         {
-          "term": "piece",
+          "term": "cot",
           "heading": false
         }
       ],
@@ -2695,11 +2695,11 @@
           "heading": false
         },
         {
-          "term": "steady",
+          "term": "pyxv",
           "heading": false
         },
         {
-          "term": "pyxv",
+          "term": "steady",
           "heading": false
         }
       ],
@@ -2863,11 +2863,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "e2α",
+          "term": "sinh",
           "heading": false
         },
         {
-          "term": "sinh",
+          "term": "e2α",
           "heading": false
         },
         {
@@ -3090,11 +3090,11 @@
           "heading": false
         },
         {
-          "term": "parallel transport",
+          "term": "pyx",
           "heading": false
         },
         {
-          "term": "pyx",
+          "term": "parallel transport",
           "heading": false
         },
         {
@@ -3188,11 +3188,15 @@
       "heading": false
     },
     {
-      "term": "vector laplacian",
+      "term": "biot-savart formula",
       "heading": false
     },
     {
-      "term": "biot-savart formula",
+      "term": "vector field",
+      "heading": false
+    },
+    {
+      "term": "vector laplacian",
       "heading": false
     },
     {
@@ -3200,16 +3204,12 @@
       "heading": false
     },
     {
-      "term": "cos sin2α",
-      "heading": false
-    },
-    {
       "term": "left-translation format",
       "heading": true
     },
     {
-      "term": "parallel transport",
-      "heading": true
+      "term": "cos sin2α",
+      "heading": false
     }
   ],
   "pageLabels": [

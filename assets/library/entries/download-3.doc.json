@@ -463,15 +463,15 @@
           "heading": false
         },
         {
-          "term": "put",
-          "heading": false
-        },
-        {
           "term": "cover",
           "heading": false
         },
         {
           "term": "bundle",
+          "heading": false
+        },
+        {
+          "term": "put",
           "heading": false
         },
         {
@@ -507,7 +507,7 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "direct computation",
           "heading": false
         }
       ],
@@ -626,15 +626,15 @@
           "heading": false
         },
         {
-          "term": "reduced cyclic",
-          "heading": false
-        },
-        {
           "term": "cyclic homology",
           "heading": false
         },
         {
           "term": "graded lie",
+          "heading": false
+        },
+        {
+          "term": "reduced cyclic",
           "heading": false
         },
         {
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "open",
+          "term": "symplectic",
           "heading": false
         },
         {
-          "term": "symplectic",
+          "term": "open",
           "heading": false
         },
         {
@@ -761,7 +761,7 @@
           "heading": false
         },
         {
-          "term": "chain",
+          "term": "hochschild",
           "heading": false
         }
       ],
@@ -801,11 +801,11 @@
           "heading": false
         },
         {
-          "term": "principal bundle",
+          "term": "cochain",
           "heading": false
         },
         {
-          "term": "cochain",
+          "term": "principal bundle",
           "heading": false
         },
         {
@@ -1075,23 +1075,23 @@
       "heading": false
     },
     {
-      "term": "index theorem",
-      "heading": true
-    },
-    {
       "term": "periodic cyclic",
       "heading": false
+    },
+    {
+      "term": "index theorem",
+      "heading": true
     },
     {
       "term": "algebraic index",
       "heading": true
     },
     {
-      "term": "pseudo differential",
+      "term": "cyclic cohomology",
       "heading": false
     },
     {
-      "term": "cyclic cohomology",
+      "term": "pseudo differential",
       "heading": false
     }
   ],

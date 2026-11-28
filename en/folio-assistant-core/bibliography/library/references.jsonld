@@ -587,6 +587,19 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2406.02111v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/van-der-hoeven2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Transseries and Real Diﬀerential Algebra",
+      "dcterms:creator": [
+        "Algebra, Real Differential"
+      ],
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/van-der-hoeven2006/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/van-der-hoeven2006"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/19781611972443fm",
       "@type": [
         "fabio:Work",
@@ -1394,6 +1407,47 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1004.1533v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1211.7094v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Solid-state electronic spin coherence time approaching one second",
+      "dcterms:creator": [
+        "Bar-Gill, N.",
+        "1",
+        "Pham, 2 L. M.",
+        "Jarmola, 3 A.",
+        "Budker, 4 D.",
+        "4",
+        "5",
+        "Walsworth1, R. L.",
+        "2"
+      ],
+      "dcterms:issued": "D:20241127",
+      "dcterms:identifier": "https://arxiv.org/abs/1211.7094",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1211.7094v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1211.7094v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1802.10441v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A Primer on Resurgent Transseries and Their Asymptotics",
+      "dcterms:creator": [
+        "Barbara, Santa",
+        "93106, CA",
+        "America, United States of"
+      ],
+      "dcterms:issued": "D:20190201",
+      "dcterms:identifier": "https://arxiv.org/abs/1802.10441",
+      "dcterms:abstract": "The computation of observables in general interacting theories, be them quantum mechanical, ﬁeld, gauge or string theories, is a non-trivial problem which in many cases can only be addressed by resorting to perturbative methods. In most physically interesting problems these perturbative expansions result in asymptotic series with zero radius of convergence. These asymptotic series then require the use of resurgence and transseries in order for the associated observables to become nonperturbatively well-deﬁned. Resurgence encodes the complete large- order asymptotic behaviour of the coeﬃcients from a perturbative expansion, generically in terms of (multi) instanton sectors and for each problem in terms of its Stokes constants. Some observ- ables arise from linear problems, and have a ﬁnite number of instanton sectors and associated Stokes constants; some other observables arise from nonlinear problems, and have an inﬁnite number of instanton sectors and Stokes constants. By means of two very explicit examples, and with emphasis on a pedagogical style of presentation, this work aims at serving as a primer on the aforementioned resurgent, large-order asymptotics of general perturbative expansions. This includes discussions of transseries, Stokes phenomena, generalized steepest-descent meth- ods, Borel transforms, nonlinear resonance, and alien calculus. Furthermore, resurgent proper- ties of transseries—usually described mathematically via alien calculus—are recast in equivalent physical languages: either a “statistical mechanical” language, as motions in chains and lattices; or a “conformal ﬁeld theoretical” language, with underlying Virasoro-like algebraic structures.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1802.10441v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1802.10441v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/s0002-9947-96-01660-1",
       "@type": [
         "fabio:Work",
@@ -1645,6 +1699,40 @@
       "dcterms:abstract": "We propose that chiral two-dimensional Yang-Mills theory on a Riemann surface X is dual to a deformed stationary subsector of the Gromov-Witten theory of X. Firstly, we argue that the algebraic structure that underlies the large N limit of the chiral gauge theory is a partial permutation Frobenius algebra of observables which codes covering maps of all degrees simultaneously. Secondly, we exploit the Gromov-Witten/Hurwitz correspondence to interpret chiral Yang-Mills theory as a finite deformation of a Gromov- Witten theory by an area-dependent transposition interaction and an operator that codes a compactification of Hurwitz space. The proposed string dual manifestly includes an integral over the moduli space of Riemann surfaces as well as the identification of closed string states as completed cycles. arXiv:2502.02662v1 [hep-th] 4 Feb 2025",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2502.02662v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2502.02662v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1503.00315v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "SURREAL NUMBERS, DERIVATIONS AND TRANSSERIES",
+      "dcterms:creator": [
+        "BERARDUCCI, ALESSANDRO",
+        "MANTOVA, VINCENZO"
+      ],
+      "dcterms:issued": "D:20150730",
+      "dcterms:identifier": "https://arxiv.org/abs/1503.00315",
+      "dcterms:abstract": "Several authors have conjectured that Conway’s ﬁeld of surreal numbers, equipped with the exponential function of Kruskal and Gonshor, can be described as a ﬁeld of transseries and admits a compatible diﬀerential structure of Hardy-type. In this paper we give a complete positive solution to both problems. We also show that with this new diﬀerential structure, the surreal numbers are Liouville closed, namely the derivation is surjective.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1503.00315v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1503.00315v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1703.01995v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "TRANSSERIES AS GERMS OF SURREAL FUNCTIONS",
+      "dcterms:creator": [
+        "BERARDUCCI, ALESSANDRO",
+        "MANTOVA, VINCENZO"
+      ],
+      "dcterms:issued": "D:20180719",
+      "dcterms:identifier": "https://arxiv.org/abs/1703.01995",
+      "dcterms:abstract": "We show that Écalle’s transseries and their variants (LE and EL- series) can be interpreted as functions from positive inﬁnite surreal numbers to surreal numbers. The same holds for a much larger class of formal series, here called omega-series. Omega-series are the smallest subﬁeld of the surreal numbers containing the reals, the ordinal omega, and closed under the exp and log functions and all possible inﬁnite sums. They form a proper class, can be composed and diﬀerentiated, and are surreal analytic. The surreal numbers themselves can be interpreted as a large ﬁeld of transseries containing the omega-series, but, unlike omega-series, they lack a composition operator compatible with the derivation introduced by the authors in an earlier paper.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1703.01995v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1703.01995v3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1508.01458v1",
@@ -1927,6 +2015,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1002.4860v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2005.12667v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Circuit Quantum Electrodynamics",
+      "dcterms:creator": [
+        "Blais∗, Alexandre"
+      ],
+      "dcterms:issued": "D:20200527",
+      "dcterms:identifier": "https://arxiv.org/abs/2005.12667",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2005.12667v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2005.12667v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2011.12932v2",
       "@type": [
         "fabio:Work",
@@ -2022,6 +2125,38 @@
       "dcterms:abstract": "We generalize the notion of integral Menger curvature introduced by Gonzalez and Maddocks [14] by decoupling the powers in the integrand. This leads to a new two-parameter family of knot energies intM(p,q). We classify ﬁnite-energy curves in terms of Sobolev-Slobodecki˘ı spaces. More- over, restricting to the range of parameters leading to a sub-critical Euler-Lagrange equation, we prove existence of minimizers within any knot class via a uniform bi- Lipschitz bound. Consequemtly, intM(p,q) is a knot energy in the sense of O’Hara. Restricting to the non-degenerate sub-critical case, a suitable decomposition of the ﬁrst variation allows to establish a bootstrapping argument that leads to C∞- smoothness of critical points.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1308.2499v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1308.2499v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1111.6565v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "THE (q, t)-GAUSSIAN PROCESS",
+      "dcterms:creator": [
+        "BLITVIĆ, NATASHA"
+      ],
+      "dcterms:issued": "D:20181105",
+      "dcterms:identifier": "https://arxiv.org/abs/1111.6565",
+      "dcterms:abstract": "The (q, t)-Fock space Fq,t(H ), introduced in this paper, is a deformation of the q-Fock space of Bo˙zejko and Speicher. The corresponding creation and annihilation operators now satisfy the commutation relation aq,t(f)aq,t(g)∗−q aq,t(g)∗aq,t(f) = ⟨f, g⟩H tN, with N denoting the usual number operator, and generate a Hilbert space representation of the Chakrabarti-Jagannathan deformed quantum oscillator algebra. The moments of the deformed ﬁeld operator sq,t(h) := aq,t(h) + aq,t(h)∗, the present analogue of the Gaussian random variable, are encoded by the joint statistics of crossings and nestings in pair partitions. The restriction of the vacuum expectation state to the (q, t)-Gaussian algebra is not tracial for t̸ = 1. The q = 0 < t specialization yields a new single-parameter deformation of the full Boltzmann Fock space of free probability. This reﬁnement is particularly natural as the probability measure as- sociated with the deformed semicircular element turns out to be encoded via the Rogers-Ramanujan continued fraction, the t-Airy function, the t-Catalan numbers of Carlitz-Riordan, and the ﬁrst- order statistics of the reduced Wigner process.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1111.6565v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1111.6565v4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1205.4003v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM",
+      "dcterms:creator": [
+        "BLITVIĆ, NATASHA"
+      ],
+      "dcterms:issued": "D:20211108",
+      "dcterms:identifier": "https://arxiv.org/abs/1205.4003",
+      "dcterms:abstract": "The non-commutative Central Limit Theorem (CLT) introduced by Speicher in 1992 states that given a sequence (bi)i≥1 of non-commutative random variables satisfying the commuta- tion relation bϵ ibϵ′ j = s(j, i) bϵ′ j bϵ i, s(j, i) ∈{−1, 1}, the ∗-moments of the normalized partial sum SN = (b1 + . . . + bN)/ √ N are given by a Wick-type formula reﬁned to count the number of crossings in the underlying pair-partitions. When coupled with explicit matrix models, the theorem yields random matrix models for creation and annihilation operators on the q-Fock space of Bo˙zejko and Speicher. In this paper, we derive a non-commutative CLT when the commutation relation is generalized to bϵ ibϵ′ j = µϵ′,ϵ(j, i) bϵ′ j bϵ i, µϵ′,ϵ(j, i) ∈R. The statistics of the limiting random variable are a second-parameter reﬁnement of those above, jointly indexing the number of crossings and nestings in the underlying pair-partitions. Coupled with analogous matrix constructions, the theorem yields random matrix models for creation and annihilation operators on the recently introduced (q, t)-Fock space.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1205.4003v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1205.4003v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2605.28781v1",
@@ -3055,6 +3190,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1910.12400v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0801.4877v5",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "G.A. Edgar, Department of Mathematics, The Ohio State University",
+      "dcterms:creator": [
+        "Columbus",
+        "43210, Ohio",
+        "edgar@math.ohio-state.edu), USA (e-mail:"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/0801.4877",
+      "dcterms:abstract": "From the simplest point of view, transseries are a new kind of ex- pansion for real-valued functions. But transseries constitute much more than that—they have a very rich (algebraic, combinatorial, analytic) structure. The set of transseries is a large ordered ﬁeld, extending the real number ﬁeld, and endowed with additional operations such as expo- nential, logarithm, derivative, integral, composition. Over the course of the last 20 years or so, transseries have emerged in several areas of math- ematics: asymptotic analysis, model theory, computer algebra, surreal numbers. This paper is an exposition for the non-specialist mathemati- cian. All a mathematician needs to know in order to apply transseries.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0801.4877v5/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0801.4877v5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1103.2082v1",
       "@type": [
         "fabio:Work",
@@ -3425,6 +3578,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1409.0848v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0706.0137v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Resurgent functions and splitting problems",
+      "dcterms:creator": [
+        "David Sauzin (CNRS–IMCCE, Paris)"
+      ],
+      "dcterms:issued": "D:20181024",
+      "dcterms:identifier": "https://arxiv.org/abs/0706.0137",
+      "dcterms:abstract": "The present text is an introduction to ´Ecalle’s theory of resurgent functions and alien calculus, in connection with problems of exponentially small separatrix splitting. An outline of the resurgent treatment of Abel’s equation for resonant dynamics in one complex variable is included. Some proofs and details are omitted. The emphasis is on examples of nonlinear diﬀerence equations, as a simple and natural way of introducing the concepts.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0706.0137v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0706.0137v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1206.3156v2",
       "@type": [
         "fabio:Work",
@@ -3439,6 +3608,27 @@
       "dcterms:abstract": "Using an SU(3) ﬂavour symmetry breaking expansion in the quark mass, we determine the QCD component of the nucleon, Sigma and Xi mass splittings of the baryon octet due to up-down (and strange) quark mass diﬀerences in terms of the kaon mass splitting. Provided the average quark mass is kept constant, the expansion coeﬃcients in our procedure can be determined from computationally cheaper simulations with mass degen- erate sea quarks and partially quenched valence quarks. Both the linear and quadratic terms in the SU(3) ﬂavour symmetry breaking expansion are considered; it is found that the quadratic terms only change the result by a few percent, indicating that the expansion is highly convergent.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1206.3156v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1206.3156v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1407.1950v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An addressable quantum dot qubit with fault-tolerant control ﬁdelity",
+      "dcterms:creator": [
+        "Dehollain",
+        "Muhonen, 1 J.T.",
+        "Hudson, 1 F.E.",
+        "Itoh, 1 K.M.",
+        "Morello, 3 A.",
+        "1",
+        "Dzurak1, A.S."
+      ],
+      "dcterms:issued": "D:20140709",
+      "dcterms:identifier": "https://arxiv.org/abs/1407.1950",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1407.1950v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1407.1950v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1207.4990v3",
@@ -3675,6 +3865,20 @@
       "dcterms:identifier": "https://doi.org/10.1112/S0010437X08003795",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/modified-quantum-dimensions-and-re-normalized-link-invariant/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/modified-quantum-dimensions-and-re-normalized-link-invariant"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jensen-nenciu2006a",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The Fermi Golden Rule and its Form at Thresholds in Odd Dimensions",
+      "dcterms:creator": [
+        "Dimensions, Odd"
+      ],
+      "dcterms:abstract": "Let H be a Schr¨odinger operator on a Hilbert space H, such that zero is a non- degenerate threshold eigenvalue of H with eigenfunction Ψ0. Let W be a bounded selfadjoint operator satisfying ⟨Ψ0, WΨ0⟩> 0. Assume that the resolvent (H −z)−1 has an asymptotic expansion around z = 0 of the form typical for Schr¨odinger oper- ators on odd-dimensional spaces. Let H(ε) = H + εW for ε > 0 and small. We show under some additional assumptions that the eigenvalue at zero becomes a resonance for H(ε), in the time-dependent sense introduced by A. Orth. No analytic continua- tion is needed. We show that the imaginary part of the resonance has a dependence on ε of the form ε2+(ν/2) with the integer ν ≥−1 and odd. This shows how the Fermi Golden Rule has to be modiﬁed in the case of perturbation of a threshold eigenvalue. We give a number of explicit examples, where we compute the “location” of the resonance to leading order in ε. We also give results, in the case where the eigenvalue is embedded in the continuum, sharpening the existing ones.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/jensen-nenciu2006a/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/jensen-nenciu2006a"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1003.4808v2",
@@ -4364,6 +4568,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-lat/9912004",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-lat-9912004v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-lat-9912004v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1302.3288v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The nitrogen-vacancy colour centre in diamond",
+      "dcterms:creator": [
+        "Fedor Jelezko, d Jörg Wrachtrupe",
+        "Hollenberga∗, Lloyd C.L."
+      ],
+      "dcterms:issued": "D:20241127",
+      "dcterms:identifier": "https://arxiv.org/abs/1302.3288",
+      "dcterms:abstract": "The nitrogen-vacancy (NV) colour centre in diamond is an im- portant physical system for emergent quantum technologies, includ- ing quantum metrology, information processing and communications, as well as for various nanotechnologies, such as biological and sub- diﬀraction limit imaging, and for tests of entanglement in quantum mechanics. Given this array of existing and potential applications and the almost 50 years of NV research, one would expect that the physics of the centre is well understood, however, the study of the NV centre has proved challenging, with many early assertions now be- lieved false and many remaining issues yet to be resolved. This review represents the ﬁrst time that the key empirical and ab initio results have been extracted from the extensive NV literature and assembled into one consistent picture of the current understanding of the centre. As a result, the key unresolved issues concerning the NV centre are ∗Corresponding author. E-mail address: lloydch@unimelb.edu.au. Tel.: +61 3 8344 4210. Fax.: +61 3 9347 4783 1",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1302.3288v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1302.3288v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/1104248094",
@@ -5548,6 +5769,28 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1904.12095v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1202.4556v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+      "dcterms:creator": [
+        "Goryachev, Maxim",
+        "1",
+        "Creedon, 2 Daniel L.",
+        "Ivanov, 1 Eugene N.",
+        "Galliou, 1 Serge",
+        "Bourquin, 2 Roger",
+        "2",
+        "E, Michael"
+      ],
+      "dcterms:issued": "D:20181106",
+      "dcterms:identifier": "https://arxiv.org/abs/1202.4556",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1202.4556v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1202.4556v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0603444v2",
       "@type": [
         "fabio:Work",
@@ -6180,6 +6423,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1203.2182v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0010054v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/0010054v1 [math.DG] 5 Oct 2000",
+      "dcterms:creator": [
+        "Hitchin, Nigel"
+      ],
+      "dcterms:issued": "D:20181022",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0010054",
+      "dcterms:abstract": "We study the special algebraic properties of alternating 3-forms in 6 and 7 dimensions and introduce a diﬀeomorphism-invariant functional on the space of diﬀerential 3-forms on a closed manifold M in these dimensions. Restricting the functional to a de Rham cohomology class in H3(M, R), we ﬁnd that a critical point which is generic in a suitable sense deﬁnes in the 6-dimensional case a complex threefold with trivial canonical bundle and in 7 dimensions a Riemannian manifold with holonomy G2. This approach gives a direct method of showing that an open set in H3(M, R), with a special geometry, is a local moduli space for these structures.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0010054v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0010054v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1203.6551v1",
       "@type": [
         "fabio:Work",
@@ -6744,6 +7003,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/candetgl"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/jensen-nenciu2006b",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "ON THE FERMI GOLDEN RULE: DEGENERATE EIGENVALUES",
+      "dcterms:creator": [
+        "JENSEN, ARNE",
+        "NENCIU, GHEORGHE"
+      ],
+      "dcterms:abstract": "We review and further develop the framework in [10] of the sta- tionary theory of resonances, arising by perturbation of either threshold, or embedded in the continuum, eigenvalues. While in [10] only non-degenerate eigenvalues were considered, here we add some results for the degenerate case.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/jensen-nenciu2006b/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/jensen-nenciu2006b"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0706.2213v3",
       "@type": [
         "fabio:Work",
@@ -6826,6 +7100,17 @@
       "dcterms:abstract": "The authors consider the length, lN, of the length of the longest increasing subsequence of a random permutation of N numbers. The main result in this paper is a proof that the distribution function for lN, suitably centered and scaled, converges to the Tracy-Widom distribution [TW1] of the largest eigenvalue of a random GUE matrix. The authors also prove con- vergence of moments. The proof is based on the steepest decent method for Riemann-Hilbert problems, introduced by Deift and Zhou in 1993 [DZ1] in the context of integrable systems. The applicability of the Riemann-Hilbert technique depends, in turn, on the determinantal formula of Gessel [Ge] for the Poissonization of the distribution function of lN.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-9810105v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9810105v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/joannopoulos2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "joannopoulos2008",
+      "dcterms:issued": "D:20080225",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/joannopoulos2008/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/joannopoulos2008"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9906120v3",
@@ -7480,6 +7765,38 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2104.01786v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1106.3614v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Laser cooling of a nanomechanical oscillator into its quantum ground state",
+      "dcterms:creator": [
+        "Krause, 1 Simon Gröblacher,1, 2 Markus Aspelmeyer,2",
+        "Oskar Painter1, ∗"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/1106.3614",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1106.3614v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1106.3614v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1510.00971v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "AN OVERVIEW OF PERIODIC ELLIPTIC OPERATORS",
+      "dcterms:creator": [
+        "KUCHMENT, PETER"
+      ],
+      "dcterms:issued": "D:20160126",
+      "dcterms:identifier": "https://arxiv.org/abs/1510.00971",
+      "dcterms:abstract": "The article surveys the main topics, techniques, and results of the theory of periodic operators arising in mathemati- cal physics and other areas. Close attention is paid to studying analytic properties of Bloch and Fermi varieties, which inﬂuence signiﬁcantly most spectral features of such operators. The approaches described are applicable not only to the stan- dard model example of Schr¨odinger operator with periodic elec- tric potential −∆+ V (x), but to a wide variety of elliptic periodic equations and systems, equations on graphs, ∂-operator, and other operators on abelian coverings of compact bases. Important applications are mentioned. However, due to the size restrictions, they are not dealt with in details.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1510.00971v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1510.00971v4"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1203.4538v1",
       "@type": [
         "fabio:Work",
@@ -7512,6 +7829,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0309426v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-q-alg-9712003v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:q-alg/9712003v1 29 Nov 1997",
+      "dcterms:creator": [
+        "KUPERBERG, GREG"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/q-alg/9712003",
+      "dcterms:abstract": "A spider is an axiomatization of the representation theory of a group, quantum group, Lie algebra, or other group or group-like object. It is also known as a spherical category, or a strict, monoidal category with a few extra properties, or by several other names. A recently useful point of view, developed by other authors, of the representation theory of sl(2) has been to present it as a spider by generators and relations. That is, one has an algebraic spider, deﬁned by invariants of linear representations, and one identiﬁes it as isomorphic to a combinatorial spider, given by generators and relations. We generalize this approach to the rank 2 simple Lie algebras, namely A2, B2, and G2. Our combinatorial rank 2 spiders yield bases for invariant spaces which are probably related to Lusztig’s canonical bases, and they are useful for computing quantities such as generalized 6j-symbols and quantum link invariants. Their deﬁnition originates in deﬁnitions of the rank 2 quantum link invariants that were discovered independently by the author and Francois Jaeger.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-q-alg-9712003v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-q-alg-9712003v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kuperberg-1996-cmp-180-109-spiders",
       "@type": [
         "fabio:Work",
@@ -7525,6 +7858,20 @@
       "dcterms:abstract": "A spider is an axiomatization of the representation theory of a group, quantum group, Lie algebra, or other group or group-like object. It is also known as a spherical category, or a strict, monoidal category with a few extra properties, or by several other names. A recently useful point of view, developed by other authors, of the representation theory of sl(2) has been to present it as a spider by generators and relations. That is, one has an algebraic spider, defined by invariants of linear representations, and one identifies it as isomorphic to a combinatorial spider, given by generators and relations. We generalize this approach to the rank 2 simple Lie algebras, namely A2, B2, and G2. Our combinatorial rank 2 spiders yield bases for invariant spaces which are probably related to Lusztig's canonical bases, and they are useful for computing quantities such as generalized 67-symbols and quantum link invariants. Their definition originates in definitions of the rank 2 quantum link invariants that were discovered independently by the author and Francois Jaeger.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/kuperberg-1996-cmp-180-109-spiders/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/kuperberg-1996-cmp-180-109-spiders"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ecalle-85-05",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Les fonctions résurgentes, Tome III: L'équation du pont et la classification analytique des objets locaux",
+      "dcterms:creator": [
+        "L'équation, Tome III :"
+      ],
+      "dcterms:issued": "D:20070117",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/ecalle-85-05/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ecalle-85-05"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/1172-2",
@@ -8020,6 +8367,26 @@
       "dcterms:issued": "D:20070206",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/roth-lemma/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/roth-lemma"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-cond-mat-0703002v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Charge insensitive qubit design derived from the Cooper pair box",
+      "dcterms:creator": [
+        "Majer",
+        "Blais, 1 Alexandre",
+        "Devoret, 2 M. H.",
+        "Girvin, 1 S. M.",
+        "1",
+        "Schoelkopf1, R. J."
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/cond-mat/0703002",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-cond-mat-0703002v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-cond-mat-0703002v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2202.03067v4",
@@ -9052,6 +9419,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/0803219"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9905075v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/9905075v2 [math.GT] 10 Jun 1999",
+      "dcterms:creator": [
+        "MURAKAMI, HITOSHI",
+        "MURAKAMI, JUN"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9905075",
+      "dcterms:abstract": "We show that the set of colored Jones polynomials and the set of generalized Alexander polynomials deﬁned by Akutsu, Deguchi and Oh- tsuki intersect non-trivially. Moreover it is shown that the intersection is (at least includes) the set of Kashaev’s quantum dilogarithm invariants for links. Therefore Kashaev’s conjecture can be restated as follows: The colored Jones polynomials determine the hyperbolic volume for a hyperbolic knot. Modi- fying this, we propose a stronger conjecture: The colored Jones polynomials determine the simplicial volume for any knot. If our conjecture is true, then we can prove that a knot is trivial if and only if all of its Vassiliev invariants are trivial. In [13], R.M. Kashaev deﬁned a family of complex valued link invariants indexed by integers N ≥2 using the quantum dilogarithm. Later he calculated the asymp- totic behavior of his invariant and observed that for the three simplest hyperbolic knots it grows as exp(Vol(K)N/2π) when N goes to the inﬁnity, where Vol(K) is the hyperbolic volume of the complement of a knot K [14]. This amazing result and his conjecture that the same also holds for any hyperbolic knot have been almost ignored by mathematicians since his deﬁnition of the invariant is too complicated (though it uses only elementary tools). The aim of this paper is to reveal his mysterious deﬁnition and to show that his invariant is nothing but a specialization of the colored Jones polynomial. The col- ored Jones polynomial is deﬁned for colored links (each component is decorated with an irreducible representation of the Lie algebra sl(2, C)). The original Jones poly- nomial corresponds to the case that all the colors are identical to the 2-dimensional fundamental representation. We show that Kashaev’s invariant with parameter N coincides with the colored Jones polynomial in a certain normalization with every color the N-dimensional representation, evaluated at the primitive N-th root of unity. (We have to normalize the colored",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-9905075v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9905075v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0405126v1",
       "@type": [
         "fabio:Work",
@@ -9099,6 +9483,34 @@
       "dcterms:abstract": "In this paper, we prove a conjecture by Gukov–Pei–Putrov–Vafa for a wide class of plumbed 3-manifolds. Their conjecture states that Witten–Reshetikhin–Turaev (WRT) invariants are radial limits of homological blocks, which are q-series introduced by them for plumbed 3-manifolds with negative definite linking matrices. The most difficult point in our proof is to prove the vanishing of weighted Gauss sums that appear in coefficients of negative degree in asymptotic expansions of homological blocks. To deal with it, we develop a new technique for asymptotic expansions, which enables us to compare asymptotic expansions of rational functions and false theta functions related to WRT invariants and homological blocks, respectively. In our technique, our vanishing results follow from holomorphy of such rational functions.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2205.01282v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2205.01282v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/murasugi-1958-genus-alternating-knot-i",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "On the genus of the alternating knot, I",
+      "dcterms:creator": [
+        "MURASUGI, By Kunio"
+      ],
+      "dcterms:issued": "D:20060609",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/murasugi-1958-genus-alternating-knot-i/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/murasugi-1958-genus-alternating-knot-i"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/murasugi-1958-genus-alternating-knot-ii",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "On the genus of the alternating knot, II",
+      "dcterms:creator": [
+        "MURASUGI, By Kunio"
+      ],
+      "dcterms:issued": "D:20060609",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/murasugi-1958-genus-alternating-knot-ii/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/murasugi-1958-genus-alternating-knot-ii"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/9511222v1",
@@ -9159,6 +9571,16 @@
       "dcterms:abstract": "In this paper we give a re-normalization of the Reshetikhin-Turaev quantum invariants of links, by modiﬁed quantum dimensions. In the case of simple Lie algebras these modiﬁed quantum dimensions are proportional to the usual quantum dimensions. More interestingly we will give two examples where the usual quantum dimensions vanish but the modiﬁed quantum dimensions are non-zero and lead to non-trivial link invariants. The ﬁrst of these examples is a class of invariants arising from Lie superalgebras previously deﬁned by the ﬁrst two authors. These link invariants are multivariable and generalize the multivariable Alexander polynomial. The second example, is a hierarchy of link invariants arising from nilpotent representations of quantized sl(2) at a root of unity. These invariants contain Kashaev’s quantum dilogarithm invariants of knots.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0711.4229v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0711.4229v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/161008425v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/161008425v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/161008425v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/download-3",
@@ -9854,6 +10276,23 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1707.02991v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2003.00024v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds",
+      "dcterms:creator": [
+        "Place1∗, Alex P. M.",
+        "Rodgers1∗, Lila V. H.",
+        "Mundada1, Pranav"
+      ],
+      "dcterms:issued": "D:20200303",
+      "dcterms:identifier": "https://arxiv.org/abs/2003.00024",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2003.00024v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2003.00024v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-nucl-th-0409040v2",
       "@type": [
         "fabio:Work",
@@ -10317,6 +10756,48 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0606435v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dyatlov-zworski2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "MATHEMATICAL THEORY OF SCATTERING RESONANCES Version 1.0 (August 19, 2022) Semyon Dyatlov, UC Berkeley and MIT Maciej Zworski, UC Berkeley",
+      "dcterms:creator": [
+        "RESONANCES, SCATTERING"
+      ],
+      "dcterms:issued": "D:20220819",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/dyatlov-zworski2019/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/dyatlov-zworski2019"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ecalle-81-05",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Les fonctions résurgentes, Tome I: Les algèbres de fonctions résurgentes",
+      "dcterms:creator": [
+        "RESURGENTES, FONCTIONS"
+      ],
+      "dcterms:issued": "D:20070117",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/ecalle-81-05/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ecalle-81-05"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ecalle-81-06",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Les fonctions résurgentes, Tome II: Les fonctions résurgentes appliquées à l'itération",
+      "dcterms:creator": [
+        "RESURGENTES, LES FONCTIONS"
+      ],
+      "dcterms:issued": "D:20070120",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/ecalle-81-06/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ecalle-81-06"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2202.06733v1",
       "@type": [
         "fabio:Work",
@@ -10706,6 +11187,22 @@
       "dcterms:abstract": "We investigate links between the so-called Stein’s density approach in dimension one and some functional and concentration inequalities. We show that measures having a ﬁnite ﬁrst moment and a density with connected support satisfy a weighted Poincar´e inequality with the weight being the Stein kernel, that indeed exists and is unique in this case. Furthermore, we prove weighted log-Sobolev and asymmetric Brascamp-Lieb type inequalities related to Stein kernels. We also show that existence of a uniformly bounded Stein kernel is suﬃcient to ensure a positive Cheeger isoperimetric constant. Then we derive new concentration inequalities. In particular, we prove generalized Mills’ type inequalities when a Stein kernel is uniformly bounded and sub-gamma concentration for Lipschitz functions of a variable with a sub-linear Stein kernel. When some exponential moments are ﬁnite, a general concentration inequality is then expressed in terms of Legendre-Fenchel transform of the Laplace transform of the Stein kernel. Along the way, we prove a general lemma for bounding the Laplace transform of a random variable, that should be useful in many other contexts when deriving concentration inequalities. Finally, we provide density and tail formulas as well as tail bounds, generalizing previous results that where obtained in the context of Malliavin calculus.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1804.03926v3/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1804.03926v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1405.0356v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Introduction to 1 -summability and resurgence",
+      "dcterms:creator": [
+        "Sauzin, David"
+      ],
+      "dcterms:issued": "D:20140505",
+      "dcterms:identifier": "https://arxiv.org/abs/1405.0356",
+      "dcterms:abstract": "This text is about the mathematical use of certain divergent power series. The ﬁrst part is an introduction to 1-summability. The deﬁnitions rely on the formal Borel transform and the Laplace transform along an arbitrary direction of the complex plane. Given an arc of directions, if a power series is 1-summable in that arc, then one can attach to it a Borel-Laplace sum, i.e. a holomorphic function deﬁned in a large enough sector and asymptotic to that power series in Gevrey sense. The second part is an introduction to ´Ecalle’s resurgence theory. A power series is said to be resurgent when its Borel transform is convergent and has good analytic continuation properties: there may be singularities but they must be isolated. The analysis of these singularities, through the so-called alien calculus, allows one to compare the various Borel- Laplace sums attached to the same resurgent 1-summable series. In the context of analytic diﬀerence-or-diﬀerential equations, this sheds light on the Stokes phenomenon. A few elementary or classical examples are given a thorough treatment (the Euler se- ries, the Stirling series, a less known example by Poincar´e). Special attention is devoted to non-linear operations: 1-summable series as well as resurgent series are shown to form algebras which are stable by composition. As an application, the resurgent approach to the classiﬁcation of tangent-to-identity germs of holomorphic diﬀeomorphisms in the simplest case is included. An example of a class of non-linear diﬀerential equations giving rise to resurgent solutions is also presented. The exposition is as self-contained as can be, requiring only some familiarity with holomorphic functions of one complex variable. arXiv:1405.0356v1 [math.DS] 2 May 2014",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1405.0356v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1405.0356v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0712.2456v4",
@@ -11771,6 +12268,21 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/resur-and-mld-calc-d-sauzin-hal"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-quant-ph-9907009v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:quant-ph/9907009v2 10 Nov 1999",
+      "dcterms:creator": [
+        "Tegmark, Max"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/quant-ph/9907009",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-quant-ph-9907009v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-quant-ph-9907009v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9502366v1",
       "@type": [
         "fabio:Work",
@@ -12268,6 +12780,18 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1108.1048v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2302.01469v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",
+      "dcterms:issued": "D:20230206",
+      "dcterms:identifier": "https://arxiv.org/abs/2302.01469",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2302.01469v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2302.01469v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1712.04887v3",
       "@type": [
         "fabio:Work",
@@ -12616,6 +13140,44 @@
       "dcterms:identifier": "https://arxiv.org/abs/1907.05459",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1907.05459v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1907.05459v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-cond-mat-0407325v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:cond-mat/0407325v1 [cond-mat.mes-hall] 13 Jul 2004",
+      "dcterms:creator": [
+        "Wallraff, A.",
+        "Schuster, D.",
+        "Blais, A.",
+        "Frunzio, L.",
+        "Huang, R.-S.",
+        "Majer, ∗J.",
+        "Kumar, S.",
+        "Girvin, S. M.",
+        "Schoelkopf, R. J."
+      ],
+      "dcterms:issued": "D:20241202",
+      "dcterms:identifier": "https://arxiv.org/abs/cond-mat/0407325",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-cond-mat-0407325v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-cond-mat-0407325v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/nist-1086-walls1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The quest to understand and reduce 1/f noise in amplifiers and BAW quartz oscillators",
+      "dcterms:creator": [
+        "Walls, Fred L."
+      ],
+      "dcterms:issued": "D:20020924",
+      "dcterms:abstract": "This paper attempts to trace the highlights in the development of precision oscillators from a historical point of View and speculates on further improvements in their 1Kperformance. Using Lason's model the closed loop phase modulation (PIvl) noise and frequency stability can be estimated from the stabiity of the quartz resonator, the resonator quality factor, and the noise of the sustaining amplifier coupled with the stabiity of the wen and various environmental parameters. The inherent h p e n c y stabiity of the d a t o r is primarily limited by the 1RPM noise of the BAW quartz resonator and the sustaining amplifier. This paper, therefore, focuses on descriiing the quest to characterize, understand, and reduce the l/f PM noise of amplifiers and BAW resonators.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/nist-1086-walls1995/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/nist-1086-walls1995"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1508.05448v1",
@@ -13227,6 +13789,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0104249",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0104249v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0104249v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1609.03550v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "MATHEMATICAL STUDY OF SCATTERING RESONANCES",
+      "dcterms:creator": [
+        "ZWORSKI, MACIEJ"
+      ],
+      "dcterms:issued": "D:20181118",
+      "dcterms:identifier": "https://arxiv.org/abs/1609.03550",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1609.03550v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1609.03550v3"
     }
   ]
 }

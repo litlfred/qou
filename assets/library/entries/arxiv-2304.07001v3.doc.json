@@ -139,11 +139,11 @@
           "heading": false
         },
         {
-          "term": "med left",
+          "term": "dfrac tilde",
           "heading": false
         },
         {
-          "term": "dfrac tilde",
+          "term": "med left",
           "heading": false
         },
         {
@@ -409,15 +409,15 @@
       "heading": false
     },
     {
-      "term": "borel transform",
-      "heading": false
-    },
-    {
       "term": "dfrac ell",
       "heading": false
     },
     {
       "term": "textbf med",
+      "heading": false
+    },
+    {
+      "term": "borel transform",
       "heading": false
     },
     {

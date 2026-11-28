@@ -307,7 +307,7 @@
           "heading": false
         },
         {
-          "term": "lambert w-function",
+          "term": "text vir",
           "heading": false
         }
       ],
@@ -527,11 +527,11 @@
           "heading": false
         },
         {
-          "term": "v-v",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "v-v",
           "heading": false
         }
       ],
@@ -615,12 +615,12 @@
           "heading": true
         },
         {
-          "term": "bound",
-          "heading": true
-        },
-        {
           "term": "beta",
           "heading": false
+        },
+        {
+          "term": "bound",
+          "heading": true
         },
         {
           "term": "compare",
@@ -655,7 +655,7 @@
           "heading": false
         },
         {
-          "term": "supervisor",
+          "term": "sabine",
           "heading": false
         }
       ],
@@ -687,11 +687,11 @@
           "heading": false
         },
         {
-          "term": "mayer",
+          "term": "cluster expansion",
           "heading": false
         },
         {
-          "term": "cluster expansion",
+          "term": "mayer",
           "heading": false
         },
         {
@@ -733,11 +733,11 @@
       "heading": false
     },
     {
-      "term": "temperature beta",
+      "term": "beta right",
       "heading": false
     },
     {
-      "term": "beta right",
+      "term": "temperature beta",
       "heading": false
     },
     {
@@ -749,11 +749,11 @@
       "heading": false
     },
     {
-      "term": "expansion bounds",
+      "term": "frac eab",
       "heading": false
     },
     {
-      "term": "frac eab",
+      "term": "expansion bounds",
       "heading": false
     },
     {

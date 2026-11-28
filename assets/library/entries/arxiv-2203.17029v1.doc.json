@@ -527,7 +527,7 @@
           "heading": false
         },
         {
-          "term": "end center",
+          "term": "theory cite",
           "heading": false
         }
       ],
@@ -619,11 +619,11 @@
           "heading": false
         },
         {
-          "term": "hypergeometric series",
+          "term": "prod frac",
           "heading": false
         },
         {
-          "term": "prod frac",
+          "term": "hypergeometric series",
           "heading": false
         }
       ],
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "solutions",
-          "heading": true
+          "term": "leq dots",
+          "heading": false
         },
         {
-          "term": "leq dots",
+          "term": "equation eqref",
           "heading": false
         }
       ],
@@ -1085,7 +1085,7 @@
           "heading": false
         },
         {
-          "term": "selfdual",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -1388,11 +1388,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lambda cale",
+          "term": "infty theta",
           "heading": false
         },
         {
-          "term": "infty theta",
+          "term": "lambda cale",
           "heading": false
         },
         {
@@ -1412,11 +1412,11 @@
           "heading": false
         },
         {
-          "term": "begin tiny",
+          "term": "infty left",
           "heading": false
         },
         {
-          "term": "infty left",
+          "term": "begin tiny",
           "heading": false
         }
       ],
@@ -1512,7 +1512,7 @@
           "heading": false
         },
         {
-          "term": "holomorphic function",
+          "term": "tau",
           "heading": false
         }
       ],
@@ -1620,11 +1620,11 @@
           "heading": false
         },
         {
-          "term": "bor hat",
+          "term": "frac theta",
           "heading": false
         },
         {
-          "term": "frac theta",
+          "term": "bor hat",
           "heading": false
         },
         {
@@ -1768,11 +1768,11 @@
           "heading": false
         },
         {
-          "term": "marcos mari",
+          "term": "rinat kashaev",
           "heading": false
         },
         {
-          "term": "rinat kashaev",
+          "term": "marcos mari",
           "heading": false
         },
         {
@@ -1843,11 +1843,11 @@
       "heading": false
     },
     {
-      "term": "theta function",
+      "term": "aligned frac",
       "heading": false
     },
     {
-      "term": "aligned frac",
+      "term": "theta function",
       "heading": false
     },
     {

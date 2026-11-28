@@ -67,15 +67,15 @@
           "heading": false
         },
         {
+          "term": "overpartitions",
+          "heading": false
+        },
+        {
           "term": "rogers-ramanujan identities",
           "heading": false
         },
         {
           "term": "durfee squares",
-          "heading": false
-        },
-        {
-          "term": "overpartitions",
           "heading": false
         },
         {
@@ -171,11 +171,11 @@
           "heading": false
         },
         {
-          "term": "paths counted",
+          "term": "q2k",
           "heading": false
         },
         {
-          "term": "q2k",
+          "term": "paths counted",
           "heading": false
         },
         {
@@ -278,11 +278,11 @@
           "heading": false
         },
         {
-          "term": "bottom line",
+          "term": "overlined",
           "heading": false
         },
         {
-          "term": "overlined",
+          "term": "bottom line",
           "heading": false
         },
         {
@@ -378,15 +378,15 @@
           "heading": false
         },
         {
-          "term": "peaks",
-          "heading": false
-        },
-        {
           "term": "anq",
           "heading": false
         },
         {
           "term": "ﬁrst step",
+          "heading": false
+        },
+        {
+          "term": "peaks",
           "heading": false
         }
       ],
@@ -521,11 +521,11 @@
           "heading": false
         },
         {
-          "term": "south steps",
+          "term": "nanqkn",
           "heading": false
         },
         {
-          "term": "nanqkn",
+          "term": "south steps",
           "heading": false
         },
         {
@@ -858,7 +858,7 @@
           "heading": false
         },
         {
-          "term": "peak",
+          "term": "bressoud",
           "heading": false
         }
       ],
@@ -946,7 +946,7 @@
           "heading": false
         },
         {
-          "term": "relative heights",
+          "term": "relative height",
           "heading": false
         },
         {
@@ -1269,16 +1269,16 @@
       "heading": false
     },
     {
+      "term": "overlined otherwise",
+      "heading": false
+    },
+    {
       "term": "nes peaks",
       "heading": true
     },
     {
       "term": "nese peaks",
       "heading": true
-    },
-    {
-      "term": "overlined otherwise",
-      "heading": false
     },
     {
       "term": "lattice paths",

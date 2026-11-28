@@ -92,11 +92,11 @@
           "heading": false
         },
         {
-          "term": "gröbner bases",
+          "term": "coxeter groups",
           "heading": false
         },
         {
-          "term": "coxeter groups",
+          "term": "gröbner bases",
           "heading": false
         },
         {
@@ -251,12 +251,12 @@
       "heading": false
     },
     {
-      "term": "obner-shirshov bases",
-      "heading": false
-    },
-    {
       "term": "coxeter groups",
       "heading": true
+    },
+    {
+      "term": "obner-shirshov bases",
+      "heading": false
     },
     {
       "term": "finite coxeter",

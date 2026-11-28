@@ -141,11 +141,11 @@
           "heading": false
         },
         {
-          "term": "device",
+          "term": "s-normal form",
           "heading": false
         },
         {
-          "term": "s-normal form",
+          "term": "device",
           "heading": false
         },
         {
@@ -384,11 +384,11 @@
           "heading": false
         },
         {
-          "term": "device",
+          "term": "normal form",
           "heading": false
         },
         {
-          "term": "normal form",
+          "term": "crossing points",
           "heading": false
         }
       ],
@@ -412,11 +412,11 @@
           "heading": true
         },
         {
-          "term": "whitney trick",
+          "term": "ﬂat mechanical",
           "heading": false
         },
         {
-          "term": "ﬂat mechanical",
+          "term": "whitney trick",
           "heading": false
         },
         {
@@ -522,11 +522,11 @@
       "heading": false
     },
     {
-      "term": "device jumps",
+      "term": "idealized mechanical",
       "heading": false
     },
     {
-      "term": "idealized mechanical",
+      "term": "device jumps",
       "heading": false
     },
     {
@@ -546,7 +546,7 @@
       "heading": false
     },
     {
-      "term": "whitney trick",
+      "term": "knot diagram",
       "heading": false
     }
   ],

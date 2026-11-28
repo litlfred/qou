@@ -231,11 +231,11 @@
           "heading": false
         },
         {
-          "term": "loc stx",
+          "term": "shc arr",
           "heading": false
         },
         {
-          "term": "shc arr",
+          "term": "loc stx",
           "heading": false
         },
         {
@@ -267,11 +267,11 @@
           "heading": false
         },
         {
-          "term": "textup spec",
+          "term": "fpqc stack",
           "heading": false
         },
         {
-          "term": "fpqc stack",
+          "term": "textup spec",
           "heading": false
         },
         {
@@ -832,11 +832,15 @@
       "heading": false
     },
     {
-      "term": "textup spec",
+      "term": "textup qcoh",
       "heading": false
     },
     {
       "term": "textup vect",
+      "heading": false
+    },
+    {
+      "term": "textup spec",
       "heading": false
     },
     {
@@ -869,10 +873,6 @@
     },
     {
       "term": "fib stx",
-      "heading": false
-    },
-    {
-      "term": "mathrm textup",
       "heading": false
     }
   ],

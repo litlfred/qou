@@ -270,11 +270,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "logn",
+          "term": "exi",
           "heading": false
         },
         {
-          "term": "exi",
+          "term": "logn",
           "heading": false
         },
         {
@@ -358,11 +358,11 @@
           "heading": true
         },
         {
-          "term": "empirical",
+          "term": "log-sobolev",
           "heading": true
         },
         {
-          "term": "log-sobolev",
+          "term": "empirical",
           "heading": true
         },
         {
@@ -426,7 +426,7 @@
           "heading": false
         },
         {
-          "term": "distribution function",
+          "term": "eet",
           "heading": false
         }
       ],
@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "hardy-type",
+          "term": "lip",
           "heading": false
         },
         {
-          "term": "lip",
+          "term": "hardy-type",
           "heading": false
         },
         {
@@ -570,7 +570,7 @@
           "heading": false
         },
         {
-          "term": "optimal value",
+          "term": "some ﬁnite",
           "heading": false
         }
       ],
@@ -605,11 +605,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sobolev inequalities",
+          "term": "studia math",
           "heading": false
         },
         {
-          "term": "studia math",
+          "term": "sobolev inequalities",
           "heading": false
         },
         {
@@ -625,11 +625,11 @@
           "heading": false
         },
         {
-          "term": "deviation inequalities",
+          "term": "multidimensional empirical",
           "heading": false
         },
         {
-          "term": "multidimensional empirical",
+          "term": "deviation inequalities",
           "heading": false
         },
         {
@@ -679,11 +679,11 @@
       "heading": false
     },
     {
-      "term": "logarithmic sobolev",
+      "term": "probability measures",
       "heading": false
     },
     {
-      "term": "probability measures",
+      "term": "logarithmic sobolev",
       "heading": false
     },
     {

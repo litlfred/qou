@@ -153,7 +153,7 @@
           "heading": false
         },
         {
-          "term": "isolated singularities",
+          "term": "omega bullet",
           "heading": false
         },
         {
@@ -161,7 +161,7 @@
           "heading": true
         },
         {
-          "term": "omega bullet",
+          "term": "isolated singularities",
           "heading": false
         },
         {
@@ -295,11 +295,11 @@
       "heading": false
     },
     {
-      "term": "mathrm der",
+      "term": "rangle mathop",
       "heading": false
     },
     {
-      "term": "rangle mathop",
+      "term": "mathrm der",
       "heading": false
     },
     {
@@ -311,11 +311,11 @@
       "heading": false
     },
     {
-      "term": "isolated singularities",
+      "term": "widehat mathop",
       "heading": false
     },
     {
-      "term": "widehat mathop",
+      "term": "isolated singularities",
       "heading": false
     },
     {

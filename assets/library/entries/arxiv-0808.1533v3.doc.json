@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "sdiff",
+          "term": "link homotopy",
           "heading": false
         },
         {
-          "term": "link homotopy",
+          "term": "sdiff",
           "heading": false
         },
         {
@@ -246,11 +246,11 @@
           "heading": false
         },
         {
-          "term": "milnor bar",
+          "term": "omega ast",
           "heading": false
         },
         {
-          "term": "omega ast",
+          "term": "milnor bar",
           "heading": false
         },
         {
@@ -518,15 +518,15 @@
           "heading": true
         },
         {
+          "term": "mutual helicity",
+          "heading": false
+        },
+        {
           "term": "ﬂux tubes",
           "heading": false
         },
         {
           "term": "borromean ﬂux",
-          "heading": false
-        },
-        {
-          "term": "mutual helicity",
           "heading": false
         },
         {
@@ -542,7 +542,7 @@
           "heading": false
         },
         {
-          "term": "ﬂuid dynamics",
+          "term": "order helicity",
           "heading": false
         }
       ],
@@ -696,11 +696,11 @@
       "heading": false
     },
     {
-      "term": "arnold helicity",
+      "term": "mathcal text",
       "heading": false
     },
     {
-      "term": "mathcal text",
+      "term": "arnold helicity",
       "heading": false
     },
     {

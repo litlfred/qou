@@ -313,11 +313,11 @@
           "heading": false
         },
         {
-          "term": "principal representations",
+          "term": "askey-wilson polynomials",
           "heading": false
         },
         {
-          "term": "askey-wilson polynomials",
+          "term": "principal representations",
           "heading": false
         }
       ],
@@ -765,11 +765,11 @@
           "heading": false
         },
         {
-          "term": "explicit expressions",
+          "term": "lorentz group",
           "heading": false
         },
         {
-          "term": "lorentz group",
+          "term": "explicit expressions",
           "heading": false
         }
       ],
@@ -950,11 +950,11 @@
       "heading": false
     },
     {
-      "term": "buildrel onehalf",
+      "term": "nonumber hskip",
       "heading": false
     },
     {
-      "term": "nonumber hskip",
+      "term": "buildrel onehalf",
       "heading": false
     },
     {
@@ -990,7 +990,7 @@
       "heading": false
     },
     {
-      "term": "lambda onehalf",
+      "term": "sixjn label",
       "heading": false
     }
   ],

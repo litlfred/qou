@@ -392,11 +392,11 @@
           "heading": false
         },
         {
-          "term": "ﬁlters",
+          "term": "pawitan",
           "heading": false
         },
         {
-          "term": "pawitan",
+          "term": "sabanés",
           "heading": false
         }
       ],
@@ -604,11 +604,11 @@
           "heading": true
         },
         {
-          "term": "deterministic",
+          "term": "theta",
           "heading": false
         },
         {
-          "term": "theta",
+          "term": "deterministic",
           "heading": false
         },
         {
@@ -851,7 +851,7 @@
           "heading": false
         },
         {
-          "term": "reported cases",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -975,11 +975,11 @@
           "heading": false
         },
         {
-          "term": "forcing function",
+          "term": "examplesir",
           "heading": false
         },
         {
-          "term": "examplesir",
+          "term": "forcing function",
           "heading": false
         },
         {
@@ -995,7 +995,7 @@
           "heading": false
         },
         {
-          "term": "disease",
+          "term": "breto",
           "heading": false
         }
       ],
@@ -1090,19 +1090,19 @@
           "heading": false
         },
         {
-          "term": "noise",
-          "heading": false
-        },
-        {
           "term": "simulation-based",
           "heading": false
         },
         {
-          "term": "mitigate",
+          "term": "noise",
           "heading": false
         },
         {
           "term": "unobserved",
+          "heading": false
+        },
+        {
+          "term": "mitigate",
           "heading": false
         },
         {
@@ -1216,7 +1216,7 @@
       "heading": true
     },
     {
-      "term": "disease data",
+      "term": "likelihood function",
       "heading": false
     }
   ],

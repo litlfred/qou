@@ -844,7 +844,7 @@
           "heading": false
         },
         {
-          "term": "qed",
+          "term": "sym",
           "heading": false
         }
       ],
@@ -936,11 +936,11 @@
           "heading": false
         },
         {
-          "term": "write rnorm",
+          "term": "varpi ell",
           "heading": false
         },
         {
-          "term": "varpi ell",
+          "term": "write rnorm",
           "heading": false
         }
       ],
@@ -1043,11 +1043,11 @@
           "heading": false
         },
         {
-          "term": "col soplus",
+          "term": "finite-dimensional mathbb",
           "heading": false
         },
         {
-          "term": "finite-dimensional mathbb",
+          "term": "col soplus",
           "heading": false
         },
         {
@@ -1175,11 +1175,11 @@
           "heading": false
         },
         {
-          "term": "cdots tens",
+          "term": "ell leq",
           "heading": false
         },
         {
-          "term": "ell leq",
+          "term": "cdots tens",
           "heading": false
         },
         {
@@ -1267,11 +1267,11 @@
           "heading": false
         },
         {
-          "term": "col nconv",
+          "term": "nconv ell",
           "heading": false
         },
         {
-          "term": "nconv ell",
+          "term": "col nconv",
           "heading": false
         },
         {
@@ -1283,15 +1283,15 @@
           "heading": false
         },
         {
-          "term": "col tens",
-          "heading": false
-        },
-        {
           "term": "tens vphi",
           "heading": false
         },
         {
           "term": "cdots tens",
+          "heading": false
+        },
+        {
+          "term": "circ rnorm",
           "heading": false
         }
       ],
@@ -1757,7 +1757,7 @@
           "heading": false
         },
         {
-          "term": "quantum grou",
+          "term": "enveloping algebras",
           "heading": false
         }
       ],

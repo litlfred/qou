@@ -536,19 +536,19 @@
           "heading": false
         },
         {
-          "term": "deta",
-          "heading": false
-        },
-        {
           "term": "knot",
           "heading": true
+        },
+        {
+          "term": "deta",
+          "heading": false
         },
         {
           "term": "arxiv",
           "heading": false
         },
         {
-          "term": "eight knot",
+          "term": "ﬁgure eight",
           "heading": false
         }
       ],
@@ -568,11 +568,11 @@
       "heading": false
     },
     {
-      "term": "recursion match",
+      "term": "frac right",
       "heading": false
     },
     {
-      "term": "delta right",
+      "term": "recursion match",
       "heading": false
     },
     {
@@ -596,11 +596,11 @@
       "heading": false
     },
     {
-      "term": "laborious recursion",
+      "term": "hbar cdots",
       "heading": false
     },
     {
-      "term": "hbar cdots",
+      "term": "laborious recursion",
       "heading": false
     },
     {

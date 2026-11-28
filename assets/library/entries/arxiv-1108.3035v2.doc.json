@@ -475,11 +475,11 @@
           "heading": false
         },
         {
-          "term": "density correlation",
+          "term": "pfaﬃan",
           "heading": false
         },
         {
-          "term": "pfaﬃan",
+          "term": "density correlation",
           "heading": false
         },
         {
@@ -615,11 +615,11 @@
           "heading": true
         },
         {
-          "term": "ddj",
+          "term": "error-function",
           "heading": false
         },
         {
-          "term": "error-function",
+          "term": "ddj",
           "heading": false
         }
       ],
@@ -651,11 +651,7 @@
           "heading": false
         },
         {
-          "term": "frac cal",
-          "heading": false
-        },
-        {
-          "term": "vandermonde determinant",
+          "term": "frac prod",
           "heading": false
         },
         {
@@ -664,6 +660,10 @@
         },
         {
           "term": "frac big",
+          "heading": false
+        },
+        {
+          "term": "vandermonde determinant",
           "heading": false
         },
         {
@@ -739,6 +739,10 @@
           "heading": true
         },
         {
+          "term": "d2u",
+          "heading": false
+        },
+        {
           "term": "single characteristic",
           "heading": true
         },
@@ -756,10 +760,6 @@
         },
         {
           "term": "det",
-          "heading": false
-        },
-        {
-          "term": "sizes",
           "heading": false
         }
       ],
@@ -833,16 +833,12 @@
       "heading": true
     },
     {
-      "term": "r2l r2j",
-      "heading": false
-    },
-    {
       "term": "skew-orthogonal polynomials",
       "heading": true
     },
     {
-      "term": "microscopic density",
-      "heading": true
+      "term": "r2l r2j",
+      "heading": false
     },
     {
       "term": "microscopic large-n",
@@ -857,19 +853,23 @@
       "heading": true
     },
     {
-      "term": "density correlation",
-      "heading": true
-    },
-    {
       "term": "quenched partition",
       "heading": false
+    },
+    {
+      "term": "density correlation",
+      "heading": true
     },
     {
       "term": "eigenvalue density",
       "heading": false
     },
     {
-      "term": "spectral density",
+      "term": "partition function",
+      "heading": true
+    },
+    {
+      "term": "hermitian wilson",
       "heading": false
     }
   ],

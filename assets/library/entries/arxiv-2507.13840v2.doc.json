@@ -222,11 +222,11 @@
           "heading": false
         },
         {
-          "term": "entanglement properties",
+          "term": "enyi entropy",
           "heading": false
         },
         {
-          "term": "enyi entropy",
+          "term": "entanglement properties",
           "heading": false
         }
       ],
@@ -258,15 +258,15 @@
           "heading": false
         },
         {
-          "term": "entangled states",
-          "heading": false
-        },
-        {
           "term": "mixed states",
           "heading": false
         },
         {
           "term": "enyi entropy",
+          "heading": false
+        },
+        {
+          "term": "entangled states",
           "heading": false
         },
         {
@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "entanglement",
+          "term": "ccnr",
           "heading": false
         },
         {
-          "term": "ccnr",
+          "term": "entanglement",
           "heading": false
         },
         {
@@ -386,11 +386,11 @@
           "heading": true
         },
         {
-          "term": "constant-depth",
+          "term": "gled",
           "heading": false
         },
         {
-          "term": "full-state",
+          "term": "constant-depth",
           "heading": false
         }
       ],
@@ -414,11 +414,11 @@
           "heading": true
         },
         {
-          "term": "esr",
+          "term": "entanglement witness",
           "heading": false
         },
         {
-          "term": "entanglement witness",
+          "term": "esr",
           "heading": false
         },
         {
@@ -877,11 +877,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lli",
+          "term": "mpo",
           "heading": false
         },
         {
-          "term": "mpo",
+          "term": "lli",
           "heading": false
         },
         {
@@ -929,10 +929,6 @@
           "heading": false
         },
         {
-          "term": "esr",
-          "heading": false
-        },
-        {
           "term": "ccnr negativity",
           "heading": false
         },
@@ -941,12 +937,16 @@
           "heading": false
         },
         {
-          "term": "depolarization noise",
+          "term": "realignment",
+          "heading": true
+        },
+        {
+          "term": "esr",
           "heading": false
         },
         {
-          "term": "realignment",
-          "heading": true
+          "term": "depolarization noise",
+          "heading": false
         }
       ],
       "extract": "Realignment moments For the realignment moment, we first consider an MPO with the subsystem A = {1, 2, · · · , nA} and B = Ac. The MPO contraction for computing r4 is sketched in Fig. 2(b). Viewing the MPO as an MPS with two physical indices, one can see that the contraction is equivalent to the purity of the MPS. Similarly, higher order rα is equivalent to the higher order α−R´enyi entanglement entropy of the",
@@ -977,11 +977,11 @@
           "heading": false
         },
         {
-          "term": "entan glement",
+          "term": "entanglement monotones",
           "heading": false
         },
         {
-          "term": "entanglement monotones",
+          "term": "entan glement",
           "heading": false
         },
         {
@@ -1713,7 +1713,7 @@
           "heading": false
         },
         {
-          "term": "low-entangled",
+          "term": "noise-free",
           "heading": false
         }
       ],
@@ -1771,12 +1771,12 @@
       "heading": true
     },
     {
-      "term": "state entanglement",
-      "heading": true
-    },
-    {
       "term": "entanglement enyi",
       "heading": false
+    },
+    {
+      "term": "state entanglement",
+      "heading": true
     },
     {
       "term": "quantum entanglement",
@@ -1787,11 +1787,11 @@
       "heading": false
     },
     {
-      "term": "entanglement witness",
+      "term": "tanglement negativity",
       "heading": false
     },
     {
-      "term": "tanglement negativity",
+      "term": "entanglement witness",
       "heading": false
     },
     {
@@ -1799,11 +1799,11 @@
       "heading": false
     },
     {
-      "term": "entanglement testing",
+      "term": "glement negativity",
       "heading": false
     },
     {
-      "term": "glement negativity",
+      "term": "entanglement testing",
       "heading": false
     }
   ],

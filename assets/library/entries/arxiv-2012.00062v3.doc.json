@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "borel resummations",
+          "term": "marcos mariño",
           "heading": false
         },
         {
-          "term": "marcos mariño",
+          "term": "borel resummations",
           "heading": false
         },
         {
@@ -394,11 +394,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic blocks",
+          "term": "numerical veriﬁcation",
           "heading": false
         },
         {
-          "term": "numerical veriﬁcation",
+          "term": "holomorphic blocks",
           "heading": false
         },
         {
@@ -608,11 +608,11 @@
           "heading": false
         },
         {
-          "term": "borel resummation",
+          "term": "cite dgg",
           "heading": false
         },
         {
-          "term": "stokes matrix",
+          "term": "borel resummation",
           "heading": false
         }
       ],
@@ -871,11 +871,11 @@
           "heading": false
         },
         {
-          "term": "borel summed",
+          "term": "descendant state-integrals",
           "heading": false
         },
         {
-          "term": "descendant state-integrals",
+          "term": "borel summed",
           "heading": false
         },
         {
@@ -935,11 +935,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic functions",
+          "term": "ϕσj",
           "heading": false
         },
         {
-          "term": "ϕσj",
+          "term": "holomorphic functions",
           "heading": false
         }
       ],
@@ -971,11 +971,11 @@
           "heading": false
         },
         {
-          "term": "r-s",
+          "term": "begin align",
           "heading": false
         },
         {
-          "term": "begin align",
+          "term": "r-s",
           "heading": false
         },
         {
@@ -1126,19 +1126,15 @@
           "heading": false
         },
         {
-          "term": "taylor series",
-          "heading": true
-        },
-        {
           "term": "begin subequations",
           "heading": false
         },
         {
-          "term": "end subequations",
-          "heading": false
+          "term": "taylor series",
+          "heading": true
         },
         {
-          "term": "descendant holomorphic",
+          "term": "end subequations",
           "heading": false
         },
         {
@@ -1147,6 +1143,10 @@
         },
         {
           "term": "begin align",
+          "heading": false
+        },
+        {
+          "term": "infty frac",
           "heading": false
         }
       ],
@@ -1310,11 +1310,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "resurgent data",
+          "term": "borel-padé",
           "heading": false
         },
         {
-          "term": "borel-padé",
+          "term": "resurgent data",
           "heading": false
         },
         {
@@ -1657,12 +1657,12 @@
           "heading": false
         },
         {
-          "term": "descendants",
-          "heading": true
-        },
-        {
           "term": "end equation",
           "heading": false
+        },
+        {
+          "term": "descendants",
+          "heading": true
         },
         {
           "term": "begin align",
@@ -1713,11 +1713,11 @@
           "heading": false
         },
         {
-          "term": "ricardo schiappa",
+          "term": "sergei gukov",
           "heading": false
         },
         {
-          "term": "sergei gukov",
+          "term": "ricardo schiappa",
           "heading": false
         },
         {
@@ -1771,19 +1771,19 @@
       "heading": false
     },
     {
-      "term": "state-integral knot",
-      "heading": false
-    },
-    {
       "term": "knot begin",
       "heading": false
     },
     {
-      "term": "descendant holomorphic",
+      "term": "state-integral knot",
       "heading": false
     },
     {
       "term": "end equation",
+      "heading": false
+    },
+    {
+      "term": "descendant holomorphic",
       "heading": false
     },
     {

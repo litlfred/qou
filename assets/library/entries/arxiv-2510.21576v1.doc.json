@@ -236,12 +236,12 @@
           "heading": false
         },
         {
-          "term": "washington university",
-          "heading": false
-        },
-        {
           "term": "relativistic",
           "heading": true
+        },
+        {
+          "term": "washington university",
+          "heading": false
         },
         {
           "term": "short-time",
@@ -380,11 +380,11 @@
           "heading": false
         },
         {
-          "term": "projection operator",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "aligned label",
           "heading": false
         }
       ],
@@ -516,12 +516,12 @@
           "heading": false
         },
         {
-          "term": "current operator",
-          "heading": false
-        },
-        {
           "term": "nonrelativistic",
           "heading": true
+        },
+        {
+          "term": "current operator",
+          "heading": false
         },
         {
           "term": "nonrelativistic reduction",
@@ -568,15 +568,15 @@
           "heading": false
         },
         {
+          "term": "alpha rangle",
+          "heading": false
+        },
+        {
           "term": "response density",
           "heading": false
         },
         {
           "term": "two-nucleon correlations",
-          "heading": false
-        },
-        {
-          "term": "alpha rangle",
           "heading": false
         }
       ],
@@ -608,11 +608,11 @@
           "heading": false
         },
         {
-          "term": "response density",
+          "term": "relativistic effects",
           "heading": false
         },
         {
-          "term": "relativistic effects",
+          "term": "relativistic kinematical",
           "heading": false
         },
         {
@@ -620,7 +620,7 @@
           "heading": false
         },
         {
-          "term": "relativistic kinematical",
+          "term": "response density",
           "heading": false
         },
         {
@@ -720,7 +720,7 @@
           "heading": false
         },
         {
-          "term": "dashed line",
+          "term": "left panel",
           "heading": false
         }
       ],
@@ -756,11 +756,11 @@
           "heading": false
         },
         {
-          "term": "response functions",
+          "term": "relativistic effects",
           "heading": false
         },
         {
-          "term": "relativistic effects",
+          "term": "response functions",
           "heading": false
         },
         {
@@ -804,11 +804,11 @@
           "heading": false
         },
         {
-          "term": "linewidth",
+          "term": "two-body currents",
           "heading": false
         },
         {
-          "term": "two-body currents",
+          "term": "linewidth",
           "heading": false
         },
         {
@@ -852,11 +852,11 @@
           "heading": false
         },
         {
-          "term": "national laboratory",
+          "term": "kinematical relativistic",
           "heading": false
         },
         {
-          "term": "kinematical relativistic",
+          "term": "national laboratory",
           "heading": false
         },
         {
@@ -864,7 +864,7 @@
           "heading": false
         },
         {
-          "term": "transverse response",
+          "term": "incorporate relativistic",
           "heading": false
         }
       ],
@@ -904,11 +904,11 @@
           "heading": false
         },
         {
-          "term": "los alamos",
+          "term": "facil ity",
           "heading": false
         },
         {
-          "term": "facil ity",
+          "term": "los alamos",
           "heading": false
         },
         {
@@ -1006,24 +1006,24 @@
       "heading": false
     },
     {
-      "term": "longitudinal response",
-      "heading": true
-    },
-    {
       "term": "nuclear response",
       "heading": false
+    },
+    {
+      "term": "longitudinal response",
+      "heading": true
     },
     {
       "term": "boldsymbol right",
       "heading": false
     },
     {
-      "term": "response function",
+      "term": "relativistic treatment",
       "heading": true
     },
     {
-      "term": "relativistic treatment",
-      "heading": true
+      "term": "original sta",
+      "heading": false
     }
   ],
   "pageLabels": [

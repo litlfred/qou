@@ -456,7 +456,7 @@
           "heading": false
         },
         {
-          "term": "mirror",
+          "term": "three-dimensional",
           "heading": false
         }
       ],
@@ -587,11 +587,11 @@
           "heading": false
         },
         {
-          "term": "pdelta",
+          "term": "partial delta",
           "heading": false
         },
         {
-          "term": "partial delta",
+          "term": "pdelta",
           "heading": false
         },
         {
@@ -639,12 +639,12 @@
           "heading": false
         },
         {
-          "term": "gluing",
-          "heading": true
-        },
-        {
           "term": "delta prod",
           "heading": false
+        },
+        {
+          "term": "gluing",
+          "heading": true
         },
         {
           "term": "tetrahedron delta",
@@ -695,11 +695,11 @@
           "heading": false
         },
         {
-          "term": "longitudinal edges",
+          "term": "partial delta",
           "heading": false
         },
         {
-          "term": "partial delta",
+          "term": "longitudinal edges",
           "heading": false
         }
       ],
@@ -731,11 +731,11 @@
           "heading": false
         },
         {
-          "term": "fig8cusp",
+          "term": "mathcal partial",
           "heading": false
         },
         {
-          "term": "mathcal partial",
+          "term": "fig8cusp",
           "heading": false
         },
         {
@@ -767,11 +767,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bipcoord",
+          "term": "mathcal delta",
           "heading": false
         },
         {
-          "term": "mathcal delta",
+          "term": "bipcoord",
           "heading": false
         },
         {
@@ -958,12 +958,12 @@
           "heading": true
         },
         {
-          "term": "chiral operator",
-          "heading": true
-        },
-        {
           "term": "superpotential mathcal",
           "heading": false
+        },
+        {
+          "term": "chiral operator",
+          "heading": true
         },
         {
           "term": "mathcal phi",
@@ -1110,7 +1110,7 @@
           "heading": false
         },
         {
-          "term": "product polarization",
+          "term": "tetrahedron delta",
           "heading": false
         }
       ],
@@ -1146,11 +1146,11 @@
           "heading": false
         },
         {
-          "term": "equatorial edges",
+          "term": "phi big",
           "heading": false
         },
         {
-          "term": "phi big",
+          "term": "equatorial edges",
           "heading": false
         },
         {
@@ -1242,11 +1242,11 @@
           "heading": false
         },
         {
-          "term": "ops",
+          "term": "symplectic lattice",
           "heading": false
         },
         {
-          "term": "gauge4d",
+          "term": "ops",
           "heading": false
         }
       ],
@@ -1370,11 +1370,11 @@
           "heading": false
         },
         {
-          "term": "aone",
+          "term": "quad widetilde",
           "heading": false
         },
         {
-          "term": "quad widetilde",
+          "term": "aone",
           "heading": false
         },
         {
@@ -1390,8 +1390,8 @@
           "heading": false
         },
         {
-          "term": "tetrahedron",
-          "heading": true
+          "term": "cwt",
+          "heading": false
         }
       ],
       "extract": "Now, let us illustrate this in a few concrete examples, starting with the theory $T_{\\Delta,\\Pi_Z}$ that we associate to a single tetrahedron. The theory $T_{\\Delta,\\Pi_Z}$ is a single chiral multiplet $\\phi_Z$ coupled to a $U(1)$ background gauge field that also has a (supersymmetric) Chern-Simons interaction at level $-\\tfrac{1}{2}$. On a circle of finite radius $\\beta$, this theory has the effective twisted",
@@ -1582,7 +1582,7 @@
           "heading": false
         },
         {
-          "term": "twothree",
+          "term": "widetilde mathcal",
           "heading": false
         }
       ],
@@ -1618,11 +1618,11 @@
           "heading": false
         },
         {
-          "term": "bai",
+          "term": "partition function",
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "bai",
           "heading": false
         },
         {
@@ -1741,12 +1741,12 @@
       "heading": false
     },
     {
-      "term": "boundary mathcal",
-      "heading": false
-    },
-    {
       "term": "mathcal theories",
       "heading": true
+    },
+    {
+      "term": "boundary mathcal",
+      "heading": false
     },
     {
       "term": "mathcal background",

@@ -261,11 +261,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gathered left",
+          "term": "sigma mathcal",
           "heading": false
         },
         {
-          "term": "sigma mathcal",
+          "term": "gathered left",
           "heading": false
         },
         {
@@ -325,11 +325,11 @@
           "heading": false
         },
         {
-          "term": "borel transformation",
+          "term": "frac theta",
           "heading": false
         },
         {
-          "term": "frac theta",
+          "term": "borel transformation",
           "heading": false
         }
       ],
@@ -353,15 +353,15 @@
           "heading": true
         },
         {
-          "term": "hankel function",
-          "heading": false
-        },
-        {
           "term": "frac right",
           "heading": false
         },
         {
           "term": "frac zeta",
+          "heading": false
+        },
+        {
+          "term": "hankel function",
           "heading": false
         },
         {
@@ -421,11 +421,11 @@
           "heading": false
         },
         {
-          "term": "notag hphantom",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "notag hphantom",
           "heading": false
         }
       ],
@@ -457,11 +457,11 @@
           "heading": false
         },
         {
-          "term": "hahn",
+          "term": "differential equations",
           "heading": false
         },
         {
-          "term": "differential equations",
+          "term": "hahn",
           "heading": false
         },
         {
@@ -523,7 +523,7 @@
       "heading": false
     },
     {
-      "term": "hahn exton",
+      "term": "frac lambda",
       "heading": false
     },
     {
@@ -531,7 +531,7 @@
       "heading": false
     },
     {
-      "term": "frac lambda",
+      "term": "begin gathered",
       "heading": false
     }
   ],

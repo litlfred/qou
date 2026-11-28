@@ -229,11 +229,11 @@
           "heading": false
         },
         {
-          "term": "highest weight",
+          "term": "generic subseries",
           "heading": false
         },
         {
-          "term": "generic subseries",
+          "term": "highest weight",
           "heading": false
         },
         {
@@ -381,11 +381,11 @@
           "heading": false
         },
         {
-          "term": "shifted weight",
+          "term": "zwy",
           "heading": false
         },
         {
-          "term": "zwy",
+          "term": "shifted weight",
           "heading": false
         },
         {
@@ -413,6 +413,10 @@
           "heading": true
         },
         {
+          "term": "integrable characters",
+          "heading": false
+        },
+        {
           "term": "integrable alcove",
           "heading": false
         },
@@ -434,10 +438,6 @@
         },
         {
           "term": "aﬃne weyl",
-          "heading": false
-        },
-        {
-          "term": "triality zero",
           "heading": false
         }
       ],
@@ -595,11 +595,11 @@
       "heading": false
     },
     {
-      "term": "admissible weights",
+      "term": "verma modules",
       "heading": false
     },
     {
-      "term": "verma modules",
+      "term": "admissible weights",
       "heading": false
     },
     {

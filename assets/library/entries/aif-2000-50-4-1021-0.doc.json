@@ -653,11 +653,11 @@
           "heading": false
         },
         {
-          "term": "cas d'un",
+          "term": "institut fourier",
           "heading": false
         },
         {
-          "term": "institut fourier",
+          "term": "solutions canoniques",
           "heading": false
         }
       ],
@@ -684,11 +684,11 @@
           "heading": false
         },
         {
-          "term": "déformation",
+          "term": "annexe",
           "heading": false
         },
         {
-          "term": "annexe",
+          "term": "déformation",
           "heading": false
         }
       ],
@@ -724,15 +724,15 @@
           "heading": false
         },
         {
-          "term": "d'équivalence",
-          "heading": false
-        },
-        {
           "term": "abz",
           "heading": false
         },
         {
-          "term": "équations",
+          "term": "d'équivalence",
+          "heading": false
+        },
+        {
+          "term": "classique",
           "heading": false
         }
       ],
@@ -752,10 +752,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sont les",
-          "heading": false
-        },
-        {
           "term": "corps des",
           "heading": false
         },
@@ -768,11 +764,7 @@
           "heading": false
         },
         {
-          "term": "système est",
-          "heading": false
-        },
-        {
-          "term": "est alors",
+          "term": "sont les",
           "heading": false
         },
         {
@@ -780,7 +772,15 @@
           "heading": false
         },
         {
-          "term": "les équations",
+          "term": "des symboles",
+          "heading": false
+        },
+        {
+          "term": "est alors",
+          "heading": false
+        },
+        {
+          "term": "système est",
           "heading": false
         }
       ],
@@ -812,19 +812,19 @@
           "heading": false
         },
         {
-          "term": "que",
-          "heading": false
-        },
-        {
           "term": "matrice",
           "heading": false
         },
         {
-          "term": "les",
+          "term": "équivalence",
           "heading": false
         },
         {
-          "term": "sont",
+          "term": "que",
+          "heading": false
+        },
+        {
+          "term": "les",
           "heading": false
         },
         {
@@ -848,11 +848,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "les spirales",
+          "term": "coupures spirales",
           "heading": false
         },
         {
-          "term": "coupures spirales",
+          "term": "les spirales",
           "heading": false
         },
         {
@@ -876,8 +876,8 @@
           "heading": false
         },
         {
-          "term": "nous",
-          "heading": false
+          "term": "confluence",
+          "heading": true
         }
       ],
       "extract": "Pour donner un sens géométrique à ces constructions, suivant une idée de Jean-Pierre Ramis, nous étudions ici la classique confluence d'équations aux ç-différences vers des équations différentielles lorsque q tend vers 1. La formule heuristique a^-Id d ————————~\\—— ———————^ ''—— ^ ~~T—— q — 1 q—^i dz conduit à étudier une famille de systèmes (1), avec A dépendant de q de telle sorte que A = In + (q - 1)B, où B ——>",
@@ -940,11 +940,11 @@
           "heading": true
         },
         {
-          "term": "nous",
+          "term": "ferons",
           "heading": false
         },
         {
-          "term": "ferons",
+          "term": "dévissage",
           "heading": false
         }
       ],
@@ -968,15 +968,15 @@
           "heading": true
         },
         {
+          "term": "matrice fondamentale",
+          "heading": false
+        },
+        {
           "term": "est triangulaire",
           "heading": false
         },
         {
           "term": "sorte que",
-          "heading": false
-        },
-        {
-          "term": "matrice fondamentale",
           "heading": false
         },
         {
@@ -1036,11 +1036,11 @@
           "heading": false
         },
         {
-          "term": "suivantes sont",
+          "term": "dunford multiplicative",
           "heading": false
         },
         {
-          "term": "dunford multiplicative",
+          "term": "suivantes sont",
           "heading": false
         }
       ],
@@ -1068,11 +1068,11 @@
           "heading": false
         },
         {
-          "term": "que",
+          "term": "spectre",
           "heading": false
         },
         {
-          "term": "spectre",
+          "term": "que",
           "heading": false
         },
         {
@@ -1080,12 +1080,12 @@
           "heading": false
         },
         {
-          "term": "quelconque",
+          "term": "dans",
           "heading": false
         },
         {
-          "term": "dans",
-          "heading": false
+          "term": "cas",
+          "heading": true
         }
       ],
       "extract": "Nous aurons besoin du LEMME. — Soit Mo un élément de Mn{C). L'endomorphisme ^Mo,A '' M i—> XMMo - MoM de Myi(C) a pour spectre le multi-ensemble X Sp(Mo) — Sp(Mo). Autrement dit, si l'on note Sp(Mo)= { A i , . . . , An}, le spectre de ^MO,A ^t {XXi — Aj ; 1 <, î , j < : n} en comptant les multiplicités. L'assertion du lemme revient à dire que le polynôme caractéristique de ^MO,A est rii<î j<n^~^i~^^)' ^<e^a",
@@ -1108,11 +1108,11 @@
           "heading": false
         },
         {
-          "term": "les singularités",
+          "term": "des caractères",
           "heading": false
         },
         {
-          "term": "des caractères",
+          "term": "les singularités",
           "heading": false
         },
         {
@@ -1132,7 +1132,7 @@
           "heading": false
         },
         {
-          "term": "forme",
+          "term": "dans",
           "heading": false
         }
       ],
@@ -1199,12 +1199,12 @@
           "heading": false
         },
         {
-          "term": "tel que",
-          "heading": false
-        },
-        {
           "term": "réduction",
           "heading": true
+        },
+        {
+          "term": "tel que",
+          "heading": false
         },
         {
           "term": "singuliers réguliers",
@@ -1223,7 +1223,7 @@
           "heading": false
         },
         {
-          "term": "qui",
+          "term": "lemme",
           "heading": false
         }
       ],
@@ -1255,11 +1255,11 @@
           "heading": false
         },
         {
-          "term": "croissance",
+          "term": "donc",
           "heading": false
         },
         {
-          "term": "donc",
+          "term": "croissance",
           "heading": false
         }
       ],
@@ -1283,12 +1283,12 @@
           "heading": false
         },
         {
-          "term": "changement",
-          "heading": false
-        },
-        {
           "term": "matrice",
           "heading": true
+        },
+        {
+          "term": "changement",
+          "heading": false
         }
       ],
       "extract": "Le changement de coordonnées w == 1/z permet d'appliquer ces considérations au cas où le système (1) est singulier régulier sur S, c'est-à-dire singulier régulier en 0 et en oo. Soient X^ == M^N^ et X^ == M^N^ des solutions canoniques en forme normale : cette dernière s'obtient par le changement de variable w == 1/z, donc comme solution du système de matrice (A(l/gw))~1. TOME 50 (2000), FASCICULE 4 1040 JACQUES",
@@ -1307,15 +1307,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "théorème",
+          "heading": false
+        },
+        {
           "term": "respectivement",
           "heading": false
         },
         {
-          "term": "système",
-          "heading": false
-        },
-        {
-          "term": "soient",
+          "term": "lemme",
           "heading": false
         }
       ],
@@ -1343,12 +1343,12 @@
           "heading": true
         },
         {
-          "term": "que est",
-          "heading": false
-        },
-        {
           "term": "des",
           "heading": true
+        },
+        {
+          "term": "que est",
+          "heading": false
         },
         {
           "term": "est méromorphe",
@@ -1359,7 +1359,7 @@
           "heading": false
         },
         {
-          "term": "clair que",
+          "term": "parties log-car",
           "heading": false
         },
         {
@@ -1414,11 +1414,11 @@
           "heading": false
         },
         {
-          "term": "soit une",
+          "term": "une courbe",
           "heading": false
         },
         {
-          "term": "une courbe",
+          "term": "soit une",
           "heading": false
         },
         {
@@ -1426,7 +1426,7 @@
           "heading": false
         },
         {
-          "term": "respectivement",
+          "term": "théorème",
           "heading": false
         }
       ],
@@ -1526,15 +1526,15 @@
           "heading": false
         },
         {
+          "term": "demeurent",
+          "heading": false
+        },
+        {
           "term": "que",
           "heading": false
         },
         {
-          "term": "coupure",
-          "heading": false
-        },
-        {
-          "term": "réseau",
+          "term": "disque",
           "heading": false
         }
       ],
@@ -1554,11 +1554,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tend vers",
+          "term": "diagonale sds",
           "heading": false
         },
         {
-          "term": "diagonale sds",
+          "term": "tend vers",
           "heading": false
         },
         {
@@ -1574,11 +1574,11 @@
           "heading": false
         },
         {
-          "term": "sur tout",
+          "term": "non résonnant",
           "heading": false
         },
         {
-          "term": "non résonnant",
+          "term": "sur tout",
           "heading": false
         },
         {
@@ -1614,20 +1614,20 @@
           "heading": false
         },
         {
-          "term": "fixe",
-          "heading": true
-        },
-        {
-          "term": "que soit",
-          "heading": false
-        },
-        {
           "term": "tend vers",
           "heading": false
         },
         {
           "term": "les pôles",
           "heading": false
+        },
+        {
+          "term": "que soit",
+          "heading": false
+        },
+        {
+          "term": "fixe",
+          "heading": true
         },
         {
           "term": "pour assez",
@@ -1690,11 +1690,11 @@
           "heading": false
         },
         {
-          "term": "aux différences",
+          "term": "converge vers",
           "heading": false
         },
         {
-          "term": "converge vers",
+          "term": "aux différences",
           "heading": false
         },
         {
@@ -1702,11 +1702,11 @@
           "heading": false
         },
         {
-          "term": "étude",
+          "term": "globale",
           "heading": true
         },
         {
-          "term": "globale",
+          "term": "étude",
           "heading": true
         }
       ],
@@ -1738,23 +1738,23 @@
           "heading": true
         },
         {
-          "term": "les coupures",
-          "heading": false
-        },
-        {
           "term": "monodromie",
           "heading": true
+        },
+        {
+          "term": "les coupures",
+          "heading": false
         },
         {
           "term": "les pôles",
           "heading": false
         },
         {
-          "term": "les composantes",
+          "term": "une matrice",
           "heading": false
         },
         {
-          "term": "une matrice",
+          "term": "les composantes",
           "heading": false
         }
       ],
@@ -1805,11 +1805,11 @@
           "heading": false
         },
         {
-          "term": "les",
+          "term": "matrice",
           "heading": false
         },
         {
-          "term": "sont",
+          "term": "les",
           "heading": false
         },
         {
@@ -1817,7 +1817,7 @@
           "heading": false
         },
         {
-          "term": "voir",
+          "term": "sont",
           "heading": false
         }
       ],
@@ -1849,11 +1849,11 @@
           "heading": true
         },
         {
-          "term": "les",
+          "term": "posé",
           "heading": false
         },
         {
-          "term": "posé",
+          "term": "les",
           "heading": false
         }
       ],
@@ -1877,15 +1877,15 @@
           "heading": false
         },
         {
-          "term": "qui tendent",
-          "heading": false
-        },
-        {
           "term": "des racines",
           "heading": false
         },
         {
-          "term": "l'équation différentielle",
+          "term": "qui tendent",
+          "heading": false
+        },
+        {
+          "term": "tendent vers",
           "heading": false
         },
         {
@@ -1893,15 +1893,15 @@
           "heading": false
         },
         {
+          "term": "singularité irrégulière",
+          "heading": false
+        },
+        {
+          "term": "l'équation différentielle",
+          "heading": false
+        },
+        {
           "term": "deux racines",
-          "heading": false
-        },
-        {
-          "term": "d'une équation",
-          "heading": false
-        },
-        {
-          "term": "équation aux",
           "heading": false
         }
       ],
@@ -1937,7 +1937,7 @@
           "heading": false
         },
         {
-          "term": "comme",
+          "term": "oqy",
           "heading": false
         }
       ],
@@ -1957,11 +1957,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dans ces",
+          "term": "limité ramifié",
           "heading": false
         },
         {
-          "term": "limité ramifié",
+          "term": "dans ces",
           "heading": false
         },
         {
@@ -1969,19 +1969,19 @@
           "heading": false
         },
         {
-          "term": "une formule",
-          "heading": false
-        },
-        {
           "term": "pense que",
           "heading": false
         },
         {
-          "term": "l'équation fonctionnelle",
+          "term": "une formule",
           "heading": false
         },
         {
           "term": "formule abélienne",
+          "heading": false
+        },
+        {
+          "term": "l'équation fonctionnelle",
           "heading": false
         },
         {
@@ -2045,11 +2045,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "corps des",
-          "heading": false
+          "term": "corps",
+          "heading": true
         },
         {
-          "term": "des séries",
+          "term": "corps des",
           "heading": false
         },
         {
@@ -2057,19 +2057,19 @@
           "heading": false
         },
         {
-          "term": "des constantes",
-          "heading": false
-        },
-        {
           "term": "des fonctions",
           "heading": false
         },
         {
-          "term": "des éléments",
+          "term": "des séries",
           "heading": false
         },
         {
-          "term": "constantes est",
+          "term": "des constantes",
+          "heading": false
+        },
+        {
+          "term": "des éléments",
           "heading": false
         },
         {
@@ -2165,7 +2165,7 @@
           "heading": false
         },
         {
-          "term": "tout système",
+          "term": "aux q-différences",
           "heading": false
         },
         {
@@ -2173,11 +2173,11 @@
           "heading": false
         },
         {
-          "term": "est rationnellement",
+          "term": "tout système",
           "heading": false
         },
         {
-          "term": "aux q-différences",
+          "term": "est rationnellement",
           "heading": false
         }
       ],
@@ -2205,10 +2205,6 @@
           "heading": false
         },
         {
-          "term": "équations aux",
-          "heading": false
-        },
-        {
           "term": "est une",
           "heading": false
         },
@@ -2217,15 +2213,19 @@
           "heading": false
         },
         {
-          "term": "est singulier",
-          "heading": false
-        },
-        {
           "term": "aux ç-différences",
           "heading": false
         },
         {
-          "term": "aux différences",
+          "term": "équations aux",
+          "heading": false
+        },
+        {
+          "term": "est singulier",
+          "heading": false
+        },
+        {
+          "term": "aux g-différences",
           "heading": false
         }
       ],
@@ -2273,11 +2273,11 @@
       "heading": false
     },
     {
-      "term": "est une",
+      "term": "matrice est",
       "heading": false
     },
     {
-      "term": "matrice est",
+      "term": "est une",
       "heading": false
     },
     {
@@ -2289,15 +2289,15 @@
       "heading": false
     },
     {
-      "term": "est donc",
-      "heading": false
+      "term": "sur les",
+      "heading": true
     },
     {
       "term": "pour les",
       "heading": true
     },
     {
-      "term": "qui est",
+      "term": "est donc",
       "heading": false
     },
     {
@@ -2305,8 +2305,8 @@
       "heading": false
     },
     {
-      "term": "sur les",
-      "heading": true
+      "term": "qui est",
+      "heading": false
     }
   ],
   "pageLabels": [

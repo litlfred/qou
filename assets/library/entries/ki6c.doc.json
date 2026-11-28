@@ -439,7 +439,7 @@
           "heading": false
         },
         {
-          "term": "domain",
+          "term": "tomotada",
           "heading": false
         }
       ],
@@ -482,15 +482,15 @@
           "heading": false
         },
         {
+          "term": "ﬁgure-eight knot",
+          "heading": false
+        },
+        {
           "term": "hyperbolic volume",
           "heading": false
         },
         {
           "term": "e2π",
-          "heading": false
-        },
-        {
-          "term": "ﬁgure-eight knot",
           "heading": false
         }
       ],
@@ -634,7 +634,7 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "neighborhood",
           "heading": false
         }
       ],
@@ -670,7 +670,7 @@
           "heading": false
         },
         {
-          "term": "holomorphic functions",
+          "term": "zta",
           "heading": false
         }
       ],
@@ -718,7 +718,7 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "know later",
           "heading": false
         }
       ],
@@ -838,11 +838,11 @@
           "heading": false
         },
         {
-          "term": "arg",
+          "term": "e2π",
           "heading": false
         },
         {
-          "term": "e2π",
+          "term": "arg",
           "heading": false
         }
       ],
@@ -918,12 +918,12 @@
           "heading": false
         },
         {
-          "term": "critical point",
-          "heading": false
-        },
-        {
           "term": "knot",
           "heading": true
+        },
+        {
+          "term": "critical point",
+          "heading": false
         },
         {
           "term": "enς",
@@ -1086,11 +1086,11 @@
           "heading": false
         },
         {
-          "term": "ﬂow goes",
+          "term": "e2πy",
           "heading": false
         },
         {
-          "term": "e2πy",
+          "term": "ﬂow goes",
           "heading": false
         },
         {
@@ -1462,7 +1462,7 @@
           "heading": false
         },
         {
-          "term": "domain",
+          "term": "rewritten",
           "heading": false
         }
       ],
@@ -1596,11 +1596,11 @@
       "heading": true
     },
     {
-      "term": "following domain",
+      "term": "critical point",
       "heading": false
     },
     {
-      "term": "critical point",
+      "term": "following domain",
       "heading": false
     },
     {
@@ -1616,11 +1616,11 @@
       "heading": false
     },
     {
-      "term": "unique critical",
+      "term": "following lemma",
       "heading": false
     },
     {
-      "term": "following lemma",
+      "term": "unique critical",
       "heading": false
     }
   ],

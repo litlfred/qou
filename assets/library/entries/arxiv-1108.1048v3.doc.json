@@ -176,11 +176,11 @@
           "heading": false
         },
         {
-          "term": "symmetrizable cartan",
+          "term": "boxtimes mathcal",
           "heading": false
         },
         {
-          "term": "boxtimes mathcal",
+          "term": "symmetrizable cartan",
           "heading": false
         },
         {
@@ -300,11 +300,11 @@
           "heading": false
         },
         {
-          "term": "mathsf ind",
+          "term": "text mathsf",
           "heading": false
         },
         {
-          "term": "text mathsf",
+          "term": "mathsf ind",
           "heading": false
         },
         {
@@ -400,11 +400,11 @@
           "heading": false
         },
         {
-          "term": "mathsf max",
+          "term": "mathsf min",
           "heading": false
         },
         {
-          "term": "mathsf min",
+          "term": "mathsf max",
           "heading": false
         },
         {

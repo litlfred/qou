@@ -425,11 +425,11 @@
           "heading": false
         },
         {
-          "term": "immersed closed",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "immersed closed",
           "heading": false
         },
         {
@@ -457,11 +457,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lkmatrices",
+          "term": "tilde sigma",
           "heading": false
         },
         {
-          "term": "tilde sigma",
+          "term": "lkmatrices",
           "heading": false
         },
         {
@@ -589,15 +589,15 @@
           "heading": false
         },
         {
+          "term": "rangle",
+          "heading": false
+        },
+        {
           "term": "monomials",
           "heading": false
         },
         {
           "term": "sign",
-          "heading": false
-        },
-        {
-          "term": "rangle",
           "heading": false
         }
       ],

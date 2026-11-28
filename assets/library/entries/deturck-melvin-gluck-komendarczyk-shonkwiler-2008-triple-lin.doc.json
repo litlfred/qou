@@ -222,11 +222,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "triple linking",
+          "term": "rigid motions",
           "heading": false
         },
         {
-          "term": "rigid motions",
+          "term": "triple linking",
           "heading": false
         },
         {
@@ -238,11 +238,11 @@
           "heading": false
         },
         {
-          "term": "linking number",
+          "term": "vector field",
           "heading": false
         },
         {
-          "term": "vector field",
+          "term": "linking number",
           "heading": false
         },
         {
@@ -466,11 +466,11 @@
           "heading": false
         },
         {
-          "term": "linking numbers",
+          "term": "vector field",
           "heading": false
         },
         {
-          "term": "vector field",
+          "term": "linking numbers",
           "heading": false
         },
         {
@@ -588,12 +588,12 @@
       "heading": false
     },
     {
-      "term": "linking numbers",
-      "heading": true
-    },
-    {
       "term": "linking integral",
       "heading": false
+    },
+    {
+      "term": "linking numbers",
+      "heading": true
     },
     {
       "term": "pairwise linking",
@@ -612,11 +612,11 @@
       "heading": false
     },
     {
-      "term": "order linking",
+      "term": "milnor triple",
       "heading": false
     },
     {
-      "term": "milnor triple",
+      "term": "order linking",
       "heading": false
     },
     {

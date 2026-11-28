@@ -784,11 +784,11 @@
           "heading": false
         },
         {
-          "term": "begin quote",
+          "term": "fock--goncharov program",
           "heading": false
         },
         {
-          "term": "fock--goncharov program",
+          "term": "begin quote",
           "heading": false
         },
         {
@@ -836,11 +836,11 @@
           "heading": false
         },
         {
-          "term": "cluster ensemble",
+          "term": "quiver",
           "heading": false
         },
         {
-          "term": "quiver",
+          "term": "cluster ensemble",
           "heading": false
         },
         {
@@ -1128,7 +1128,7 @@
           "heading": false
         },
         {
-          "term": "word",
+          "term": "dotsc",
           "heading": false
         }
       ],
@@ -1224,7 +1224,7 @@
           "heading": false
         },
         {
-          "term": "cluster ensemble",
+          "term": "mathcal coordinates",
           "heading": false
         }
       ],
@@ -1564,11 +1564,11 @@
           "heading": false
         },
         {
-          "term": "demand",
+          "term": "an-case",
           "heading": false
         },
         {
-          "term": "an-case",
+          "term": "demand",
           "heading": false
         },
         {
@@ -1604,15 +1604,15 @@
           "heading": false
         },
         {
-          "term": "color blue",
-          "heading": false
-        },
-        {
           "term": "murot",
           "heading": false
         },
         {
           "term": "text extra",
+          "heading": false
+        },
+        {
+          "term": "color blue",
           "heading": false
         },
         {
@@ -1648,11 +1648,11 @@
           "heading": false
         },
         {
-          "term": "subarray phantom",
+          "term": "quad muint",
           "heading": false
         },
         {
-          "term": "quad muint",
+          "term": "subarray phantom",
           "heading": false
         },
         {
@@ -1824,11 +1824,11 @@
           "heading": false
         },
         {
-          "term": "handled",
+          "term": "recurse",
           "heading": false
         },
         {
-          "term": "recurse",
+          "term": "handled",
           "heading": false
         }
       ],
@@ -2064,11 +2064,11 @@
           "heading": false
         },
         {
-          "term": "vladimir fock",
+          "term": "birkhäuser boston",
           "heading": false
         },
         {
-          "term": "birkhäuser boston",
+          "term": "vladimir fock",
           "heading": false
         }
       ],

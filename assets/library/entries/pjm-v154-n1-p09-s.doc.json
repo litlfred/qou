@@ -98,7 +98,7 @@
           "heading": false
         },
         {
-          "term": "adjacent",
+          "term": "rubi",
           "heading": false
         }
       ],
@@ -687,11 +687,11 @@
           "heading": false
         },
         {
-          "term": "local parameter",
+          "term": "niq",
           "heading": false
         },
         {
-          "term": "niq",
+          "term": "local parameter",
           "heading": false
         }
       ],
@@ -816,7 +816,7 @@
           "heading": false
         },
         {
-          "term": "utah",
+          "term": "jolla",
           "heading": false
         }
       ],
@@ -894,15 +894,15 @@
       "heading": false
     },
     {
-      "term": "rodriguez",
-      "heading": false
-    },
-    {
       "term": "rubi",
       "heading": false
     },
     {
       "term": "klein curve",
+      "heading": false
+    },
+    {
+      "term": "rodriguez",
       "heading": false
     },
     {

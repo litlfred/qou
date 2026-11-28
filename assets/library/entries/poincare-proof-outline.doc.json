@@ -778,11 +778,11 @@
           "heading": false
         },
         {
-          "term": "x-axis intersection",
+          "term": "h-line intersects",
           "heading": false
         },
         {
-          "term": "h-line intersects",
+          "term": "x-axis intersection",
           "heading": false
         },
         {
@@ -952,7 +952,7 @@
           "heading": false
         },
         {
-          "term": "on-line",
+          "term": "in-angle",
           "heading": false
         }
       ],
@@ -991,11 +991,11 @@
           "heading": false
         },
         {
-          "term": "simp add",
+          "term": "hermitean mat-zero",
           "heading": false
         },
         {
-          "term": "hermitean mat-zero",
+          "term": "simp add",
           "heading": false
         },
         {
@@ -1015,7 +1015,7 @@
           "heading": false
         },
         {
-          "term": "poincaré model",
+          "term": "emod",
           "heading": false
         }
       ],
@@ -1190,12 +1190,12 @@
           "heading": false
         },
         {
-          "term": "simp add",
-          "heading": false
-        },
-        {
           "term": "h-line",
           "heading": true
+        },
+        {
+          "term": "simp add",
+          "heading": false
         },
         {
           "term": "subst complex-mult-cnj",
@@ -1306,6 +1306,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "zal cnj",
+          "heading": false
+        },
+        {
           "term": "wal cnj",
           "heading": false
         },
@@ -1318,6 +1322,10 @@
           "heading": false
         },
         {
+          "term": "den zal",
+          "heading": false
+        },
+        {
           "term": "simp qed",
           "heading": false
         },
@@ -1326,16 +1334,8 @@
           "heading": false
         },
         {
-          "term": "simp add",
-          "heading": false
-        },
-        {
           "term": "h-line",
           "heading": true
-        },
-        {
-          "term": "mk-poincare-line-cmat-def mat-zero-def",
-          "heading": false
         }
       ],
       "extract": "Next we show how to construct the (unique) h-line between the two given points in the Poincaré model Geometrically, h-line can be constructed by finding the inverse point of one of the two points and by constructing the circle (or line) trough it and the two given points. Algebraically, for two given points u and v in C, the h-line matrix coefficients can be A = i- (uv — vu) and B=i- (v(\\ul? +1) — u(\\v|? + 1)). We",
@@ -1586,11 +1586,11 @@
           "heading": false
         },
         {
-          "term": "simp add",
+          "term": "unfolding circline-set-def",
           "heading": false
         },
         {
-          "term": "unfolding circline-set-def",
+          "term": "simp add",
           "heading": false
         },
         {
@@ -1785,11 +1785,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "assumes unit-disc",
           "heading": false
         },
         {
-          "term": "assumes unit-disc",
+          "term": "simp qed",
           "heading": false
         },
         {
@@ -2236,11 +2236,11 @@
           "heading": false
         },
         {
-          "term": "simp add",
+          "term": "unfolding poincare-between-def",
           "heading": false
         },
         {
-          "term": "unfolding poincare-between-def",
+          "term": "simp add",
           "heading": false
         },
         {
@@ -2280,11 +2280,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "poincare-collinear",
           "heading": false
         },
         {
-          "term": "poincare-collinear",
+          "term": "simp qed",
           "heading": false
         },
         {
@@ -2723,11 +2723,11 @@
           "heading": false
         },
         {
-          "term": "simp",
+          "term": "intersects-y-axis-positive",
           "heading": false
         },
         {
-          "term": "intersects-y-axis-positive",
+          "term": "simp",
           "heading": false
         },
         {
@@ -2847,6 +2847,10 @@
           "heading": false
         },
         {
+          "term": "is-poincare-line perpendicular",
+          "heading": false
+        },
+        {
           "term": "simp qed",
           "heading": false
         },
@@ -2856,10 +2860,6 @@
         },
         {
           "term": "simp add",
-          "heading": false
-        },
-        {
-          "term": "subst cmod-square",
           "heading": false
         }
       ],
@@ -2946,11 +2946,11 @@
           "heading": false
         },
         {
-          "term": "x-axis",
+          "term": "p-zero",
           "heading": false
         },
         {
-          "term": "p-zero",
+          "term": "x-axis",
           "heading": false
         }
       ],
@@ -3021,11 +3021,11 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "p-congruent",
           "heading": false
         },
         {
-          "term": "p-congruent",
+          "term": "dist",
           "heading": false
         }
       ],
@@ -3083,11 +3083,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "assumes poincare-between",
           "heading": false
         },
         {
-          "term": "assumes poincare-between",
+          "term": "simp qed",
           "heading": false
         },
         {
@@ -3407,11 +3407,11 @@
           "heading": false
         },
         {
-          "term": "simp qed",
+          "term": "poincare-ray-meets-line-def poincare-on-line-def",
           "heading": false
         },
         {
-          "term": "poincare-ray-meets-line-def poincare-on-line-def",
+          "term": "auto qed",
           "heading": false
         },
         {
@@ -3493,11 +3493,11 @@
       "heading": false
     },
     {
-      "term": "assumes unit-disc",
+      "term": "circline-set unit-disc",
       "heading": false
     },
     {
-      "term": "circline-set unit-disc",
+      "term": "assumes unit-disc",
       "heading": false
     },
     {
@@ -3525,7 +3525,7 @@
       "heading": false
     },
     {
-      "term": "simp lemma",
+      "term": "assms unfolding",
       "heading": false
     }
   ],

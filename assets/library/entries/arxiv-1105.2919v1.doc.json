@@ -805,11 +805,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective ﬁeld",
+          "term": "low-energy qcd",
           "heading": false
         },
         {
-          "term": "low-energy qcd",
+          "term": "eﬀective ﬁeld",
           "heading": false
         }
       ],
@@ -852,15 +852,15 @@
           "heading": false
         },
         {
-          "term": "multi-pion exchange",
-          "heading": false
-        },
-        {
           "term": "weinberg cite",
           "heading": false
         },
         {
-          "term": "nuclear interactions",
+          "term": "multi-pion exchange",
+          "heading": false
+        },
+        {
+          "term": "chiral symmetry",
           "heading": false
         }
       ],
@@ -1004,15 +1004,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "array right",
-          "heading": false
-        },
-        {
           "term": "begin array",
           "heading": false
         },
         {
-          "term": "non-vanishing quark",
+          "term": "array right",
           "heading": false
         },
         {
@@ -1021,6 +1017,10 @@
         },
         {
           "term": "end array",
+          "heading": false
+        },
+        {
+          "term": "non-vanishing quark",
           "heading": false
         },
         {
@@ -1060,11 +1060,11 @@
           "heading": false
         },
         {
-          "term": "hadron spectrum",
+          "term": "broken generators",
           "heading": false
         },
         {
-          "term": "broken generators",
+          "term": "hadron spectrum",
           "heading": false
         },
         {
@@ -1351,12 +1351,12 @@
           "heading": false
         },
         {
-          "term": "power formula",
+          "term": "sum delta",
           "heading": false
         },
         {
-          "term": "sum delta",
-          "heading": false
+          "term": "chiral",
+          "heading": true
         }
       ],
       "extract": "Effective Lagrangians have infinitely many terms, and an unlimited number of Feynman graphs can be calculated from them. Therefore, we need a scheme that makes the theory manageable and calculable. This scheme which tells us how to distinguish between large (important) and small (unimportant) contributions is chiral perturbation theory (ChPT). In ChPT, graphs are analyzed in terms of powers of small external momenta",
@@ -1399,11 +1399,11 @@
           "heading": false
         },
         {
-          "term": "spin-orbit term",
+          "term": "contact terms",
           "heading": false
         },
         {
-          "term": "contact terms",
+          "term": "ref fig",
           "heading": false
         }
       ],
@@ -1630,15 +1630,15 @@
           "heading": false
         },
         {
-          "term": "peripheral phase",
-          "heading": false
-        },
-        {
           "term": "app n3lo",
           "heading": false
         },
         {
           "term": "noalign smallskip",
+          "heading": false
+        },
+        {
+          "term": "peripheral phase",
           "heading": false
         }
       ],
@@ -1801,12 +1801,12 @@
           "heading": false
         },
         {
-          "term": "potential",
-          "heading": true
-        },
-        {
           "term": "two-nucleon scattering",
           "heading": false
+        },
+        {
+          "term": "potential",
+          "heading": true
         },
         {
           "term": "bbs equation",
@@ -1884,11 +1884,11 @@
           "heading": false
         },
         {
-          "term": "partial waves",
+          "term": "cutoff parameter",
           "heading": false
         },
         {
-          "term": "cutoff parameter",
+          "term": "cite fms",
           "heading": false
         }
       ],
@@ -1920,15 +1920,15 @@
           "heading": false
         },
         {
-          "term": "partial waves",
-          "heading": false
-        },
-        {
           "term": "many-body problems",
           "heading": false
         },
         {
           "term": "renormalization procedure",
+          "heading": false
+        },
+        {
+          "term": "partial waves",
           "heading": false
         },
         {
@@ -1984,7 +1984,7 @@
           "heading": false
         },
         {
-          "term": "long-range behavior",
+          "term": "lambda rightarrow",
           "heading": false
         }
       ],
@@ -2087,11 +2087,11 @@
           "heading": false
         },
         {
-          "term": "contact terms",
+          "term": "nlo",
           "heading": false
         },
         {
-          "term": "nlo",
+          "term": "contact terms",
           "heading": false
         },
         {
@@ -2179,11 +2179,11 @@
           "heading": false
         },
         {
-          "term": "phase shifts",
+          "term": "juelich",
           "heading": false
         },
         {
-          "term": "juelich",
+          "term": "phase shifts",
           "heading": false
         },
         {
@@ -2431,11 +2431,11 @@
           "heading": false
         },
         {
-          "term": "kaiser",
+          "term": "n3lo",
           "heading": false
         },
         {
-          "term": "n3lo",
+          "term": "kaiser",
           "heading": false
         },
         {
@@ -2467,11 +2467,11 @@
           "heading": false
         },
         {
-          "term": "unresolved",
+          "term": "itemize",
           "heading": false
         },
         {
-          "term": "itemize",
+          "term": "unresolved",
           "heading": false
         }
       ],
@@ -2555,11 +2555,11 @@
           "heading": false
         },
         {
-          "term": "delta contributions",
+          "term": "delta less",
           "heading": false
         },
         {
-          "term": "delta less",
+          "term": "delta contributions",
           "heading": false
         },
         {
@@ -2666,11 +2666,11 @@
           "heading": false
         },
         {
-          "term": "coordinate labels",
+          "term": "gµν",
           "heading": false
         },
         {
-          "term": "gµν",
+          "term": "coordinate labels",
           "heading": false
         },
         {
@@ -2714,7 +2714,7 @@
           "heading": false
         },
         {
-          "term": "perturbation theory",
+          "term": "isospin component",
           "heading": false
         }
       ],
@@ -3288,12 +3288,12 @@
           "heading": false
         },
         {
-          "term": "contributions",
-          "heading": true
-        },
-        {
           "term": "m2π",
           "heading": false
+        },
+        {
+          "term": "contributions",
+          "heading": true
         },
         {
           "term": "π2f",
@@ -3356,8 +3356,8 @@
           "heading": false
         },
         {
-          "term": "individual",
-          "heading": true
+          "term": "attraction",
+          "heading": false
         }
       ],
       "extract": "The fourth order is obviously very diverse. Here, we will show how the individual fourth-order con- tributions impact NN phase shifts in peripheral partial waves. For this purpose, we display in Fig. D.1 phase shifts for four important peripheral partial waves, namely, 1F3, 3F3, 3F4, and 3G5. In each frame, the following curves are shown: 82 (1) NNLO (“N2LO”). (2) The previous curve plus the c2 i graph, ﬁrst row of",
@@ -3412,11 +3412,11 @@
           "heading": true
         },
         {
-          "term": "van kolck",
+          "term": "idaho n3lo",
           "heading": false
         },
         {
-          "term": "idaho n3lo",
+          "term": "van kolck",
           "heading": false
         },
         {
@@ -3432,11 +3432,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "partial-wave parameters",
           "heading": false
         },
         {
-          "term": "partial-wave parameters",
+          "term": "phys",
           "heading": false
         }
       ],
@@ -3483,12 +3483,12 @@
       "heading": true
     },
     {
-      "term": "contact potential",
-      "heading": true
-    },
-    {
       "term": "nnlo cite",
       "heading": false
+    },
+    {
+      "term": "contact potential",
+      "heading": true
     },
     {
       "term": "contact lagrangian",

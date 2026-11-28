@@ -603,12 +603,12 @@
           "heading": false
         },
         {
-          "term": "plan",
-          "heading": true
-        },
-        {
           "term": "xepm",
           "heading": false
+        },
+        {
+          "term": "plan",
+          "heading": true
         },
         {
           "term": "efficiency",
@@ -770,11 +770,11 @@
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "equation label",
           "heading": false
         },
         {
-          "term": "equation label",
+          "term": "begin equation",
           "heading": false
         },
         {
@@ -890,11 +890,11 @@
           "heading": false
         },
         {
-          "term": "anticlockwise around",
+          "term": "oriented multi-curve",
           "heading": false
         },
         {
-          "term": "oriented multi-curve",
+          "term": "anticlockwise around",
           "heading": false
         },
         {
@@ -990,11 +990,11 @@
           "heading": false
         },
         {
-          "term": "sequence ends",
+          "term": "mathbf mid",
           "heading": false
         },
         {
-          "term": "mathbf mid",
+          "term": "sequence ends",
           "heading": false
         }
       ],
@@ -1229,11 +1229,11 @@
           "heading": true
         },
         {
-          "term": "flip external",
+          "term": "corank label",
           "heading": false
         },
         {
-          "term": "corank label",
+          "term": "flip external",
           "heading": false
         },
         {
@@ -1452,11 +1452,11 @@
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "begin array",
           "heading": false
         },
         {
-          "term": "indt",
+          "term": "array right",
           "heading": false
         }
       ],
@@ -1524,12 +1524,12 @@
           "heading": false
         },
         {
-          "term": "index",
-          "heading": true
-        },
-        {
           "term": "fan",
           "heading": false
+        },
+        {
+          "term": "index",
+          "heading": true
         }
       ],
       "extract": "52 knot complement uses 3 ideal tetrahedra. The Epstein-Penner decomposition TEP uses 4 ideal tetrahedra. Both triangulations carry geometric shape structures and thus canonical strict angle structures. One can show that T and TEP are related by geometric 2–3 moves hence they have equal indices. For reasons of eﬃciency, we will work with the triangulation T. Its angle structure matrices are given by: A =   1 1 1 0",
@@ -1572,11 +1572,11 @@
           "heading": false
         },
         {
-          "term": "bar boldsymbol",
+          "term": "cccc end",
           "heading": false
         },
         {
-          "term": "cccc end",
+          "term": "bar boldsymbol",
           "heading": false
         }
       ],
@@ -1708,15 +1708,15 @@
           "heading": false
         },
         {
-          "term": "henry segerman",
-          "heading": false
-        },
-        {
           "term": "equatorial vertices",
           "heading": false
         },
         {
-          "term": "normal arcs",
+          "term": "efficient triangulations",
+          "heading": false
+        },
+        {
+          "term": "henry segerman",
           "heading": false
         }
       ],
@@ -1748,11 +1748,11 @@
           "heading": false
         },
         {
-          "term": "standard spines",
+          "term": "tudor dimofte",
           "heading": false
         },
         {
-          "term": "tudor dimofte",
+          "term": "standard spines",
           "heading": false
         },
         {

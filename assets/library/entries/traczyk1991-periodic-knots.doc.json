@@ -102,7 +102,7 @@
           "heading": false
         },
         {
-          "term": "remaining",
+          "term": "prime",
           "heading": false
         }
       ],
@@ -146,11 +146,11 @@
           "heading": false
         },
         {
-          "term": "axis",
+          "term": "periodic",
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "axis",
           "heading": false
         },
         {
@@ -478,11 +478,11 @@
           "heading": false
         },
         {
-          "term": "divisible",
+          "term": "periodic",
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "divisible",
           "heading": false
         },
         {
@@ -607,11 +607,11 @@
       "heading": false
     },
     {
-      "term": "skein polynomial",
+      "term": "periodic satellite",
       "heading": false
     },
     {
-      "term": "periodic satellite",
+      "term": "skein polynomial",
       "heading": false
     },
     {
@@ -631,11 +631,11 @@
       "heading": false
     },
     {
-      "term": "axis congruent",
+      "term": "congruent modulo",
       "heading": false
     },
     {
-      "term": "congruent modulo",
+      "term": "axis congruent",
       "heading": false
     },
     {

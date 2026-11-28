@@ -104,7 +104,7 @@
           "heading": false
         },
         {
-          "term": "almora",
+          "term": "octonion",
           "heading": false
         }
       ],
@@ -231,11 +231,11 @@
           "heading": false
         },
         {
-          "term": "gell mann",
+          "term": "lambda right",
           "heading": false
         },
         {
-          "term": "lambda right",
+          "term": "gell mann",
           "heading": false
         },
         {
@@ -283,11 +283,11 @@
           "heading": false
         },
         {
-          "term": "spin connects",
+          "term": "end align",
           "heading": false
         },
         {
-          "term": "end align",
+          "term": "spin connects",
           "heading": false
         },
         {
@@ -335,12 +335,12 @@
           "heading": false
         },
         {
-          "term": "commutation relations",
-          "heading": true
-        },
-        {
           "term": "align begin",
           "heading": false
+        },
+        {
+          "term": "commutation relations",
+          "heading": true
         },
         {
           "term": "end align",

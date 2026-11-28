@@ -431,11 +431,11 @@
           "heading": false
         },
         {
-          "term": "clasp",
+          "term": "ideal tetrahedra",
           "heading": false
         },
         {
-          "term": "ideal tetrahedra",
+          "term": "seeing2-bridge",
           "heading": false
         },
         {
@@ -443,7 +443,7 @@
           "heading": false
         },
         {
-          "term": "seeing2-bridge",
+          "term": "clasp",
           "heading": false
         }
       ],
@@ -483,11 +483,11 @@
           "heading": false
         },
         {
-          "term": "front",
+          "term": "pillow",
           "heading": false
         },
         {
-          "term": "pillow",
+          "term": "front",
           "heading": false
         },
         {
@@ -531,15 +531,15 @@
           "heading": false
         },
         {
-          "term": "bar put",
-          "heading": false
-        },
-        {
           "term": "sim prime",
           "heading": false
         },
         {
-          "term": "delta put",
+          "term": "bar put",
+          "heading": false
+        },
+        {
+          "term": "tetrahedra prime",
           "heading": false
         }
       ],
@@ -755,11 +755,11 @@
           "heading": true
         },
         {
-          "term": "lob",
+          "term": "mathcal partial",
           "heading": false
         },
         {
-          "term": "mathcal partial",
+          "term": "lob",
           "heading": false
         },
         {
@@ -1199,11 +1199,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "fran cois",
+          "term": "veering triangulations",
           "heading": false
         },
         {
-          "term": "veering triangulations",
+          "term": "fran cois",
           "heading": false
         },
         {
@@ -1257,11 +1257,11 @@
       "heading": false
     },
     {
-      "term": "prime theta",
+      "term": "triangulation tau",
       "heading": false
     },
     {
-      "term": "triangulation tau",
+      "term": "prime theta",
       "heading": false
     },
     {

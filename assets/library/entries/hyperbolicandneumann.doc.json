@@ -125,11 +125,11 @@
           "heading": true
         },
         {
-          "term": "complete hyperbolic",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "complete hyperbolic",
           "heading": false
         },
         {
@@ -137,7 +137,7 @@
           "heading": false
         },
         {
-          "term": "shape parameters",
+          "term": "hyperbolic structures",
           "heading": false
         },
         {
@@ -145,7 +145,7 @@
           "heading": false
         },
         {
-          "term": "hyperbolic structures",
+          "term": "shape parameters",
           "heading": false
         }
       ],
@@ -166,6 +166,10 @@
       "keywords": [
         {
           "term": "dehn surgeries",
+          "heading": true
+        },
+        {
+          "term": "volumes",
           "heading": true
         },
         {
@@ -190,10 +194,6 @@
         },
         {
           "term": "hyperbolic structure",
-          "heading": false
-        },
-        {
-          "term": "solid torus",
           "heading": false
         }
       ],
@@ -373,11 +373,11 @@
           "heading": false
         },
         {
-          "term": "bloch group",
+          "term": "nahm equation",
           "heading": false
         },
         {
-          "term": "nahm equation",
+          "term": "bloch group",
           "heading": false
         },
         {
@@ -475,19 +475,19 @@
       "heading": false
     },
     {
-      "term": "higher bloch",
-      "heading": false
-    },
-    {
       "term": "don zagier",
       "heading": false
     },
     {
-      "term": "hyperbolic structure",
+      "term": "higher bloch",
       "heading": false
     },
     {
       "term": "hyperbolic geometry",
+      "heading": false
+    },
+    {
+      "term": "hyperbolic structure",
       "heading": false
     },
     {

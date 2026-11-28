@@ -164,11 +164,11 @@
           "heading": true
         },
         {
-          "term": "nth root",
+          "term": "dch",
           "heading": false
         },
         {
-          "term": "dch",
+          "term": "nth root",
           "heading": false
         },
         {
@@ -180,11 +180,11 @@
           "heading": true
         },
         {
-          "term": "paths",
+          "term": "ker",
           "heading": false
         },
         {
-          "term": "ker",
+          "term": "paths",
           "heading": false
         }
       ],
@@ -342,7 +342,7 @@
       "heading": false
     },
     {
-      "term": "shuffle relations",
+      "term": "sum big",
       "heading": false
     }
   ],

@@ -69,15 +69,15 @@
           "heading": false
         },
         {
-          "term": "quantum gravity",
-          "heading": false
-        },
-        {
           "term": "flat lattice",
           "heading": false
         },
         {
-          "term": "gravity theory",
+          "term": "quantum gravity",
+          "heading": false
+        },
+        {
+          "term": "lattice gauge",
           "heading": false
         }
       ],
@@ -123,7 +123,7 @@
           "heading": false
         },
         {
-          "term": "com ptp",
+          "term": "translational invariance",
           "heading": false
         },
         {
@@ -131,7 +131,7 @@
           "heading": false
         },
         {
-          "term": "translational invariance",
+          "term": "com ptp",
           "heading": false
         }
       ],
@@ -195,11 +195,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "ptp article",
+      "term": "lattice gravity",
       "heading": false
     },
     {
-      "term": "lattice gravity",
+      "term": "ptp article",
       "heading": false
     },
     {
@@ -211,15 +211,19 @@
       "heading": false
     },
     {
-      "term": "einstein gravity",
-      "heading": false
-    },
-    {
       "term": "flat lattice",
       "heading": false
     },
     {
       "term": "lattice formulation",
+      "heading": false
+    },
+    {
+      "term": "einstein gravity",
+      "heading": false
+    },
+    {
+      "term": "lattice gauge",
       "heading": false
     },
     {
@@ -231,15 +235,11 @@
       "heading": false
     },
     {
-      "term": "lattice gauge",
-      "heading": false
-    },
-    {
       "term": "gravity theory",
       "heading": false
     },
     {
-      "term": "euclidean formulation",
+      "term": "lattice action",
       "heading": false
     }
   ],

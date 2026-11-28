@@ -187,11 +187,11 @@
           "heading": false
         },
         {
-          "term": "nuclear interactions",
+          "term": "isoscalar rho",
           "heading": false
         },
         {
-          "term": "isoscalar rho",
+          "term": "nuclear interactions",
           "heading": false
         }
       ],
@@ -227,12 +227,12 @@
           "heading": false
         },
         {
-          "term": "perturbation theory",
-          "heading": true
-        },
-        {
           "term": "mandelstam triangle",
           "heading": false
+        },
+        {
+          "term": "perturbation theory",
+          "heading": true
         },
         {
           "term": "center includegraphics",
@@ -334,7 +334,7 @@
           "heading": false
         },
         {
-          "term": "dark shaded",
+          "term": "epelbaum",
           "heading": false
         },
         {
@@ -342,7 +342,7 @@
           "heading": false
         },
         {
-          "term": "epelbaum",
+          "term": "dark shaded",
           "heading": false
         },
         {
@@ -434,19 +434,19 @@
           "heading": false
         },
         {
-          "term": "nucmat",
-          "heading": false
-        },
-        {
           "term": "chiral eft",
           "heading": false
         },
         {
-          "term": "right panel",
+          "term": "nucmat",
           "heading": false
         },
         {
-          "term": "left panel",
+          "term": "cut off",
+          "heading": false
+        },
+        {
+          "term": "right panel",
           "heading": false
         }
       ],
@@ -542,7 +542,7 @@
           "heading": false
         },
         {
-          "term": "nuclear phase",
+          "term": "space-time lattice",
           "heading": false
         }
       ],
@@ -616,15 +616,15 @@
       "heading": false
     },
     {
+      "term": "chiral effective",
+      "heading": false
+    },
+    {
       "term": "nuclear matter",
       "heading": true
     },
     {
       "term": "nuclear physics",
-      "heading": false
-    },
-    {
-      "term": "chiral effective",
       "heading": false
     },
     {
@@ -644,7 +644,7 @@
       "heading": false
     },
     {
-      "term": "gerry brown",
+      "term": "chiral symmetry",
       "heading": false
     }
   ],

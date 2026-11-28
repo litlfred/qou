@@ -154,11 +154,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic dehn",
+          "term": "ideal triangulation",
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "hyperbolic dehn",
           "heading": false
         }
       ],
@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "passes through",
+          "term": "coefﬁcient sum",
           "heading": false
         },
         {
-          "term": "coefﬁcient sum",
+          "term": "passes through",
           "heading": false
         },
         {
@@ -432,11 +432,11 @@
       "heading": false
     },
     {
-      "term": "j-th cusp",
+      "term": "some simplex",
       "heading": false
     },
     {
-      "term": "some simplex",
+      "term": "j-th cusp",
       "heading": false
     },
     {
@@ -452,7 +452,7 @@
       "heading": false
     },
     {
-      "term": "log arg",
+      "term": "edge common",
       "heading": false
     }
   ],

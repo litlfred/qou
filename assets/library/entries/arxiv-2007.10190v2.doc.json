@@ -289,11 +289,11 @@
           "heading": false
         },
         {
-          "term": "vertical lines",
+          "term": "formal power",
           "heading": false
         },
         {
-          "term": "formal power",
+          "term": "vertical lines",
           "heading": false
         },
         {
@@ -301,7 +301,7 @@
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "complex plane",
           "heading": false
         }
       ],
@@ -417,11 +417,11 @@
           "heading": false
         },
         {
-          "term": "equation",
+          "term": "knot",
           "heading": true
         },
         {
-          "term": "knot",
+          "term": "equation",
           "heading": true
         },
         {
@@ -919,11 +919,11 @@
           "heading": false
         },
         {
-          "term": "energy phys",
+          "term": "theory phys",
           "heading": false
         },
         {
-          "term": "theory phys",
+          "term": "energy phys",
           "heading": false
         },
         {
@@ -1008,15 +1008,15 @@
       "heading": false
     },
     {
-      "term": "resurgent structure",
-      "heading": false
-    },
-    {
       "term": "quantum knot",
       "heading": false
     },
     {
-      "term": "resurgent functions",
+      "term": "series ϕσj",
+      "heading": true
+    },
+    {
+      "term": "resurgent structure",
       "heading": false
     }
   ],

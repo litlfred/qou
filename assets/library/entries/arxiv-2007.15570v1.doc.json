@@ -354,11 +354,11 @@
           "heading": false
         },
         {
-          "term": "carbon",
+          "term": "proton-proton",
           "heading": false
         },
         {
-          "term": "proton-proton",
+          "term": "proton-neutron",
           "heading": false
         }
       ],
@@ -430,11 +430,11 @@
           "heading": false
         },
         {
-          "term": "interaction probability",
+          "term": "cyl",
           "heading": false
         },
         {
-          "term": "cyl",
+          "term": "interaction probability",
           "heading": false
         },
         {
@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "interaction probability",
+          "term": "lambda tilde",
           "heading": false
         },
         {
-          "term": "lambda tilde",
+          "term": "interaction probability",
           "heading": false
         },
         {
@@ -602,11 +602,11 @@
           "heading": false
         },
         {
-          "term": "cross section",
+          "term": "medium",
           "heading": false
         },
         {
-          "term": "medium",
+          "term": "cross section",
           "heading": false
         }
       ],
@@ -630,15 +630,15 @@
           "heading": true
         },
         {
-          "term": "carbon cross",
-          "heading": false
-        },
-        {
           "term": "nucleon-nucleon cross",
           "heading": false
         },
         {
           "term": "elastic cross",
+          "heading": false
+        },
+        {
+          "term": "carbon cross",
           "heading": false
         },
         {
@@ -650,11 +650,11 @@
           "heading": false
         },
         {
-          "term": "carbon nucleus",
+          "term": "total cross",
           "heading": false
         },
         {
-          "term": "total cross",
+          "term": "carbon nucleus",
           "heading": false
         }
       ],
@@ -686,11 +686,11 @@
           "heading": false
         },
         {
-          "term": "carbon cross",
+          "term": "proton kinetic",
           "heading": false
         },
         {
-          "term": "proton kinetic",
+          "term": "carbon cross",
           "heading": false
         },
         {
@@ -730,10 +730,6 @@
           "heading": false
         },
         {
-          "term": "carbon scattering",
-          "heading": false
-        },
-        {
           "term": "nuclear correlations",
           "heading": false
         },
@@ -743,6 +739,10 @@
         },
         {
           "term": "propagating nucleon",
+          "heading": false
+        },
+        {
+          "term": "carbon scattering",
           "heading": false
         },
         {
@@ -852,12 +852,12 @@
       "heading": false
     },
     {
-      "term": "nuclear transparency",
-      "heading": true
-    },
-    {
       "term": "nuclear medium",
       "heading": false
+    },
+    {
+      "term": "nuclear transparency",
+      "heading": true
     },
     {
       "term": "interaction cross",
@@ -868,12 +868,12 @@
       "heading": false
     },
     {
-      "term": "scattering cross",
-      "heading": true
-    },
-    {
       "term": "nuclear density",
       "heading": false
+    },
+    {
+      "term": "scattering cross",
+      "heading": true
     },
     {
       "term": "nuclear model",

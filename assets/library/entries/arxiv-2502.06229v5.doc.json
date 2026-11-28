@@ -635,7 +635,7 @@
           "heading": false
         },
         {
-          "term": "rib bon",
+          "term": "lepowsky structure",
           "heading": false
         }
       ],
@@ -815,12 +815,12 @@
           "heading": false
         },
         {
-          "term": "quantum group",
-          "heading": true
-        },
-        {
           "term": "braiding morphisms",
           "heading": false
+        },
+        {
+          "term": "quantum group",
+          "heading": true
         },
         {
           "term": "braided tensor",
@@ -955,12 +955,12 @@
           "heading": true
         },
         {
-          "term": "braiding morphisms",
-          "heading": false
-        },
-        {
           "term": "tensor category",
           "heading": true
+        },
+        {
+          "term": "braiding morphisms",
+          "heading": false
         },
         {
           "term": "braided symmetry",
@@ -1007,11 +1007,11 @@
           "heading": false
         },
         {
-          "term": "truncated tensor",
+          "term": "centralizer algebras",
           "heading": false
         },
         {
-          "term": "centralizer algebras",
+          "term": "truncated tensor",
           "heading": false
         },
         {
@@ -1199,15 +1199,15 @@
           "heading": false
         },
         {
-          "term": "nuclear phys",
-          "heading": false
-        },
-        {
           "term": "selecta math",
           "heading": false
         },
         {
           "term": "quasi-hopf algebras",
+          "heading": false
+        },
+        {
+          "term": "nuclear phys",
           "heading": false
         },
         {
@@ -1257,12 +1257,12 @@
       "heading": false
     },
     {
-      "term": "tensor structure",
-      "heading": true
-    },
-    {
       "term": "tensor categories",
       "heading": false
+    },
+    {
+      "term": "tensor structure",
+      "heading": true
     },
     {
       "term": "drinfeld quasi-hopf",

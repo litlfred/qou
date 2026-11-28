@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "spherical partition",
+          "term": "chile",
           "heading": false
         },
         {
-          "term": "chile",
+          "term": "spherical partition",
           "heading": false
         },
         {
@@ -295,12 +295,12 @@
           "heading": true
         },
         {
-          "term": "spherical partition",
-          "heading": true
-        },
-        {
           "term": "cap prime",
           "heading": false
+        },
+        {
+          "term": "spherical partition",
+          "heading": true
         },
         {
           "term": "label dib",
@@ -391,11 +391,11 @@
           "heading": false
         },
         {
-          "term": "par lambda",
+          "term": "lambda sph",
           "heading": false
         },
         {
-          "term": "lambda sph",
+          "term": "par lambda",
           "heading": false
         },
         {
@@ -431,11 +431,11 @@
           "heading": false
         },
         {
-          "term": "spk",
+          "term": "cell datum",
           "heading": false
         },
         {
-          "term": "cell datum",
+          "term": "spk",
           "heading": false
         },
         {
@@ -543,7 +543,7 @@
           "heading": false
         },
         {
-          "term": "canadian mathematical",
+          "term": "hecke algebras",
           "heading": false
         }
       ],

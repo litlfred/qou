@@ -188,7 +188,7 @@
           "heading": false
         },
         {
-          "term": "hoang",
+          "term": "carolyn",
           "heading": false
         }
       ],
@@ -466,11 +466,11 @@
           "heading": false
         },
         {
-          "term": "cka",
+          "term": "admissible group",
           "heading": false
         },
         {
-          "term": "admissible group",
+          "term": "cka",
           "heading": false
         }
       ],
@@ -646,12 +646,12 @@
           "heading": false
         },
         {
-          "term": "non-elementary",
-          "heading": true
-        },
-        {
           "term": "lines gamma",
           "heading": false
+        },
+        {
+          "term": "non-elementary",
+          "heading": true
         },
         {
           "term": "rhg",
@@ -844,11 +844,11 @@
       "heading": false
     },
     {
-      "term": "non-elementary hyperbolic",
+      "term": "cup curvearrowright",
       "heading": false
     },
     {
-      "term": "cup curvearrowright",
+      "term": "non-elementary hyperbolic",
       "heading": false
     },
     {
@@ -864,12 +864,12 @@
       "heading": false
     },
     {
-      "term": "non-elementary graph",
-      "heading": true
-    },
-    {
       "term": "curvearrowright preceq",
       "heading": false
+    },
+    {
+      "term": "non-elementary graph",
+      "heading": true
     }
   ],
   "pageLabels": [

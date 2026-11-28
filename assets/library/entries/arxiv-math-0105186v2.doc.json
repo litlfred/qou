@@ -284,15 +284,15 @@
           "heading": false
         },
         {
-          "term": "coherent sheaves",
-          "heading": false
-        },
-        {
           "term": "picard-lefschetz theory",
           "heading": false
         },
         {
           "term": "mirror symmetry",
+          "heading": false
+        },
+        {
+          "term": "coherent sheaves",
           "heading": false
         }
       ],
@@ -360,11 +360,11 @@
           "heading": false
         },
         {
-          "term": "symplectic fibration",
+          "term": "theta omega",
           "heading": false
         },
         {
-          "term": "theta omega",
+          "term": "symplectic fibration",
           "heading": false
         },
         {
@@ -724,19 +724,19 @@
           "heading": false
         },
         {
-          "term": "supp",
-          "heading": false
-        },
-        {
           "term": "horizontality",
           "heading": true
         },
         {
-          "term": "exact sequence",
+          "term": "gap",
           "heading": false
         },
         {
-          "term": "vector spaces",
+          "term": "supp",
+          "heading": false
+        },
+        {
+          "term": "exact sequence",
           "heading": false
         }
       ],
@@ -856,11 +856,11 @@
           "heading": false
         },
         {
-          "term": "jreg",
+          "term": "parametrized moduli",
           "heading": false
         },
         {
-          "term": "parametrized moduli",
+          "term": "jreg",
           "heading": false
         },
         {
@@ -978,19 +978,19 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "exact symplectic",
-      "heading": true
-    },
-    {
       "term": "symplectic ﬁbration",
       "heading": false
+    },
+    {
+      "term": "exact symplectic",
+      "heading": true
     },
     {
       "term": "exact lagrangian",
       "heading": false
     },
     {
-      "term": "exact lefschetz",
+      "term": "lefschetz ﬁbration",
       "heading": false
     },
     {
@@ -1014,11 +1014,11 @@
       "heading": false
     },
     {
-      "term": "symplectic monodromy",
+      "term": "some exact",
       "heading": false
     },
     {
-      "term": "some exact",
+      "term": "symplectic monodromy",
       "heading": false
     },
     {

@@ -178,15 +178,15 @@
           "heading": false
         },
         {
+          "term": "random variables",
+          "heading": false
+        },
+        {
           "term": "cylinder dependence",
           "heading": false
         },
         {
           "term": "randomized rounding",
-          "heading": false
-        },
-        {
-          "term": "random variables",
           "heading": false
         },
         {
@@ -218,11 +218,11 @@
           "heading": false
         },
         {
-          "term": "concentration bounds",
+          "term": "regression",
           "heading": false
         },
         {
-          "term": "regression",
+          "term": "concentration bounds",
           "heading": false
         },
         {
@@ -362,11 +362,11 @@
           "heading": false
         },
         {
-          "term": "strong rayleigh",
+          "term": "stochastic covering",
           "heading": false
         },
         {
-          "term": "stochastic covering",
+          "term": "strong rayleigh",
           "heading": false
         },
         {
@@ -456,12 +456,12 @@
       "heading": false
     },
     {
-      "term": "dependent random",
-      "heading": false
-    },
-    {
       "term": "regression",
       "heading": true
+    },
+    {
+      "term": "dependent random",
+      "heading": false
     },
     {
       "term": "variables satisfy",

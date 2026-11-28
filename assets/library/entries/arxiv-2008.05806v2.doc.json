@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "born terms",
+          "term": "q2t",
           "heading": false
         },
         {
-          "term": "q2t",
+          "term": "born terms",
           "heading": false
         },
         {
@@ -604,7 +604,7 @@
           "heading": false
         },
         {
-          "term": "distance singularities",
+          "term": "pomeron",
           "heading": false
         }
       ],
@@ -828,11 +828,11 @@
           "heading": false
         },
         {
-          "term": "current conservation",
+          "term": "gαβ",
           "heading": false
         },
         {
-          "term": "gαβ",
+          "term": "current conservation",
           "heading": false
         }
       ],
@@ -940,12 +940,12 @@
           "heading": true
         },
         {
-          "term": "dispersive representation",
-          "heading": false
-        },
-        {
           "term": "structure functions",
           "heading": true
+        },
+        {
+          "term": "dispersive representation",
+          "heading": false
         },
         {
           "term": "xth",
@@ -1032,19 +1032,19 @@
           "heading": false
         },
         {
-          "term": "asymptotic behaviour",
-          "heading": false
-        },
-        {
           "term": "neglecting",
           "heading": false
         },
         {
-          "term": "drop out",
+          "term": "asymptotic behaviour",
           "heading": false
         },
         {
           "term": "subtraction function",
+          "heading": false
+        },
+        {
+          "term": "drop out",
           "heading": false
         }
       ],
@@ -1176,11 +1176,11 @@
           "heading": false
         },
         {
-          "term": "par ticle",
+          "term": "subtraction function",
           "heading": false
         },
         {
-          "term": "subtraction function",
+          "term": "par ticle",
           "heading": false
         },
         {
@@ -1224,7 +1224,7 @@
           "heading": false
         },
         {
-          "term": "black line",
+          "term": "labeled represents",
           "heading": false
         },
         {
@@ -1232,7 +1232,7 @@
           "heading": false
         },
         {
-          "term": "labeled represents",
+          "term": "black line",
           "heading": false
         },
         {
@@ -1284,7 +1284,7 @@
           "heading": false
         },
         {
-          "term": "visible",
+          "term": "band",
           "heading": false
         }
       ],
@@ -1340,11 +1340,11 @@
           "heading": false
         },
         {
-          "term": "dashed red",
+          "term": "asymptotic behaviour",
           "heading": false
         },
         {
-          "term": "asymptotic behaviour",
+          "term": "dashed red",
           "heading": false
         },
         {
@@ -1360,7 +1360,7 @@
           "heading": false
         },
         {
-          "term": "red dots",
+          "term": "sinel",
           "heading": false
         }
       ],
@@ -1439,7 +1439,7 @@
           "heading": true
         },
         {
-          "term": "region",
+          "term": "band",
           "heading": false
         },
         {
@@ -1551,11 +1551,11 @@
           "heading": false
         },
         {
-          "term": "mass diﬀerence",
+          "term": "tomalak",
           "heading": false
         },
         {
-          "term": "tomalak",
+          "term": "mass diﬀerence",
           "heading": false
         },
         {
@@ -1659,11 +1659,11 @@
           "heading": false
         },
         {
-          "term": "experi mental",
+          "term": "mqed",
           "heading": false
         },
         {
-          "term": "mqed",
+          "term": "experi mental",
           "heading": false
         },
         {
@@ -1715,7 +1715,7 @@
           "heading": false
         },
         {
-          "term": "dispersion theory",
+          "term": "mqed",
           "heading": false
         }
       ],
@@ -1908,12 +1908,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "mass diﬀerence",
-      "heading": false
-    },
-    {
       "term": "subtraction function",
       "heading": true
+    },
+    {
+      "term": "mass diﬀerence",
+      "heading": false
     },
     {
       "term": "neutron mass",
@@ -1936,12 +1936,12 @@
       "heading": false
     },
     {
-      "term": "spin contributions",
-      "heading": false
-    },
-    {
       "term": "elastic contributions",
       "heading": true
+    },
+    {
+      "term": "spin contributions",
+      "heading": false
     },
     {
       "term": "compton amplitude",
@@ -1952,7 +1952,7 @@
       "heading": false
     },
     {
-      "term": "dispersion integral",
+      "term": "elastic term",
       "heading": false
     }
   ],

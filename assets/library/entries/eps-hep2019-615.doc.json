@@ -127,11 +127,11 @@
           "heading": false
         },
         {
-          "term": "imaginary unit",
+          "term": "elementary fermions",
           "heading": false
         },
         {
-          "term": "elementary fermions",
+          "term": "imaginary unit",
           "heading": false
         },
         {
@@ -198,11 +198,11 @@
           "heading": false
         },
         {
-          "term": "adjoint algebra",
+          "term": "left ideals",
           "heading": false
         },
         {
-          "term": "left ideals",
+          "term": "adjoint algebra",
           "heading": false
         }
       ],
@@ -236,11 +236,11 @@
           "heading": false
         },
         {
-          "term": "single generation",
+          "term": "jordan algebra",
           "heading": false
         },
         {
-          "term": "jordan algebra",
+          "term": "single generation",
           "heading": false
         },
         {
@@ -356,15 +356,15 @@
       "heading": false
     },
     {
-      "term": "single generation",
-      "heading": false
-    },
-    {
       "term": "cayley-dickson algebra",
       "heading": false
     },
     {
       "term": "adjoint algebra",
+      "heading": false
+    },
+    {
+      "term": "single generation",
       "heading": false
     },
     {

@@ -708,11 +708,11 @@
           "heading": false
         },
         {
-          "term": "cdot partial",
+          "term": "geq",
           "heading": false
         },
         {
-          "term": "geq",
+          "term": "cdot partial",
           "heading": false
         }
       ],
@@ -924,11 +924,11 @@
           "heading": false
         },
         {
-          "term": "end exercise",
+          "term": "binom right",
           "heading": false
         },
         {
-          "term": "binom right",
+          "term": "end exercise",
           "heading": false
         },
         {
@@ -1136,12 +1136,12 @@
           "heading": false
         },
         {
-          "term": "occupied",
+          "term": "vacant",
           "heading": false
         },
         {
-          "term": "vacant",
-          "heading": false
+          "term": "exclusion",
+          "heading": true
         }
       ],
       "extract": "This section summarizes an application of stable polynomials to probability and statistical mechanics from a 2009 paper of Borcea, Br\\\"and\\'en and Liggett \\cite{BBL}. Let $\\Lambda$ be a set of \\emph{sites}. A symmetric exclusion process (SEP) is a type of Markov chain with state space a subset of $\\{0,1\\}^\\Lambda$. In a state $S:\\Lambda\\goesto\\{0,1\\}$, the sites in $S^{-1}(1)$ are \\emph{occupied} and the sites in",
@@ -1268,11 +1268,11 @@
           "heading": false
         },
         {
-          "term": "cite bbl",
+          "term": "beta lambda",
           "heading": false
         },
         {
-          "term": "beta lambda",
+          "term": "cite bbl",
           "heading": false
         },
         {
@@ -1324,15 +1324,15 @@
           "heading": false
         },
         {
-          "term": "jensen inequality",
-          "heading": false
-        },
-        {
           "term": "gurvits cite",
           "heading": false
         },
         {
           "term": "waerden conjecture",
+          "heading": false
+        },
+        {
+          "term": "jensen inequality",
           "heading": false
         }
       ],
@@ -1371,11 +1371,11 @@
           "heading": true
         },
         {
-          "term": "omega stable",
+          "term": "kappa goesto",
           "heading": false
         },
         {
-          "term": "kappa goesto",
+          "term": "omega stable",
           "heading": false
         },
         {
@@ -1387,11 +1387,11 @@
           "heading": false
         },
         {
-          "term": "stable polynomial",
+          "term": "leq kappa",
           "heading": false
         },
         {
-          "term": "leq kappa",
+          "term": "stable polynomial",
           "heading": false
         }
       ],
@@ -1495,7 +1495,7 @@
           "heading": false
         },
         {
-          "term": "support supp",
+          "term": "sum alpha",
           "heading": false
         },
         {
@@ -1503,7 +1503,7 @@
           "heading": false
         },
         {
-          "term": "sum alpha",
+          "term": "support supp",
           "heading": false
         },
         {
@@ -1585,11 +1585,11 @@
       "heading": true
     },
     {
-      "term": "real stable",
+      "term": "goesto stab",
       "heading": false
     },
     {
-      "term": "goesto stab",
+      "term": "real stable",
       "heading": false
     },
     {
@@ -1601,11 +1601,11 @@
       "heading": false
     },
     {
-      "term": "multivariate stable",
+      "term": "lambda goesto",
       "heading": false
     },
     {
-      "term": "lambda goesto",
+      "term": "multivariate stable",
       "heading": false
     },
     {
@@ -1621,11 +1621,11 @@
       "heading": false
     },
     {
-      "term": "stable whenever",
+      "term": "lambda leq",
       "heading": false
     },
     {
-      "term": "lambda leq",
+      "term": "stable whenever",
       "heading": false
     }
   ],

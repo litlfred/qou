@@ -491,7 +491,7 @@
           "heading": false
         },
         {
-          "term": "brownian motion",
+          "term": "dνt",
           "heading": false
         }
       ],
@@ -598,11 +598,11 @@
           "heading": false
         },
         {
-          "term": "coupling",
-          "heading": true
+          "term": "super-martingale",
+          "heading": false
         },
         {
-          "term": "super-martingale",
+          "term": "βne",
           "heading": false
         }
       ],

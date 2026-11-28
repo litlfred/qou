@@ -352,15 +352,15 @@
           "heading": false
         },
         {
-          "term": "oscillatory integral",
-          "heading": false
-        },
-        {
           "term": "hyperbolic plane",
           "heading": false
         },
         {
           "term": "invariant star",
+          "heading": false
+        },
+        {
+          "term": "oscillatory integral",
           "heading": false
         },
         {
@@ -655,12 +655,12 @@
           "heading": false
         },
         {
-          "term": "lorentzian",
-          "heading": true
-        },
-        {
           "term": "partial ell",
           "heading": false
+        },
+        {
+          "term": "lorentzian",
+          "heading": true
         }
       ],
       "extract": "\\noindent Let us now consider {\\sl any} Poincar\\'e invariant formal star $\\star$ product on the contracted plane $\\MM$. Denote by $\\Der(\\star)$ its algebra of derivations. Note that from formal equivalence with Moyal, every derivation is interior. Consider in $\\Der(\\star)$ any element $D$ with the property that $D,H^\\star$ and $E^\\star$ form an $\\mathfrak{sl}_2(\\R)$-triplet of $\\star$-derivations. The crucial point",
@@ -835,11 +835,11 @@
           "heading": false
         },
         {
-          "term": "limit hbar",
+          "term": "hbar right",
           "heading": false
         },
         {
-          "term": "hbar right",
+          "term": "limit hbar",
           "heading": false
         },
         {
@@ -1040,11 +1040,11 @@
       "heading": false
     },
     {
-      "term": "circ star",
+      "term": "hbar tilde",
       "heading": false
     },
     {
-      "term": "hbar tilde",
+      "term": "circ star",
       "heading": false
     },
     {

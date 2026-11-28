@@ -764,15 +764,15 @@
           "heading": false
         },
         {
-          "term": "stable presentable",
-          "heading": false
-        },
-        {
           "term": "star vee",
           "heading": false
         },
         {
           "term": "mathcal dualizable",
+          "heading": false
+        },
+        {
+          "term": "stable presentable",
           "heading": false
         },
         {
@@ -968,11 +968,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "reversing arrows",
+          "term": "simeq mathop",
           "heading": false
         },
         {
-          "term": "simeq mathop",
+          "term": "reversing arrows",
           "heading": false
         },
         {
@@ -988,11 +988,11 @@
           "heading": false
         },
         {
-          "term": "semi-cosimplicial object",
+          "term": "cosimplicial diagram",
           "heading": false
         },
         {
-          "term": "cosimplicial diagram",
+          "term": "semi-cosimplicial object",
           "heading": false
         },
         {
@@ -1020,11 +1020,11 @@
           "heading": false
         },
         {
-          "term": "morphism eva",
+          "term": "vectc admits",
           "heading": false
         },
         {
-          "term": "vectc admits",
+          "term": "morphism eva",
           "heading": false
         },
         {
@@ -1155,7 +1155,7 @@
           "heading": false
         },
         {
-          "term": "coherent mathcal",
+          "term": "xymatrix boxtimes",
           "heading": false
         }
       ],
@@ -1467,19 +1467,19 @@
           "heading": false
         },
         {
-          "term": "base change",
-          "heading": false
-        },
-        {
           "term": "horocycle",
           "heading": true
         },
         {
-          "term": "cosimplicial",
+          "term": "base change",
           "heading": false
         },
         {
           "term": "commutative diagram",
+          "heading": false
+        },
+        {
+          "term": "cosimplicial",
           "heading": false
         }
       ],
@@ -1805,11 +1805,11 @@
       "heading": false
     },
     {
-      "term": "semi-rigid monoidal",
+      "term": "category mathcal",
       "heading": false
     },
     {
-      "term": "category mathcal",
+      "term": "semi-rigid monoidal",
       "heading": false
     },
     {

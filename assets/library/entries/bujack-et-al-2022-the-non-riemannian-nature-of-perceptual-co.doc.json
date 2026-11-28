@@ -188,7 +188,7 @@
           "heading": false
         },
         {
-          "term": "experiments",
+          "term": "additivity",
           "heading": false
         }
       ],
@@ -224,11 +224,11 @@
           "heading": false
         },
         {
-          "term": "returns exist",
+          "term": "perceptual scale",
           "heading": false
         },
         {
-          "term": "perceptual scale",
+          "term": "returns exist",
           "heading": false
         },
         {
@@ -458,11 +458,11 @@
       "heading": false
     },
     {
-      "term": "color perception",
+      "term": "color differences",
       "heading": false
     },
     {
-      "term": "perceived differences",
+      "term": "color perception",
       "heading": false
     },
     {

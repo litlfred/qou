@@ -196,11 +196,11 @@
           "heading": false
         },
         {
-          "term": "dim",
+          "term": "loop",
           "heading": false
         },
         {
-          "term": "loop",
+          "term": "dim",
           "heading": false
         },
         {
@@ -604,11 +604,11 @@
           "heading": false
         },
         {
-          "term": "substitutions",
+          "term": "multiplicativity",
           "heading": false
         },
         {
-          "term": "multiplicativity",
+          "term": "substitutions",
           "heading": false
         }
       ],
@@ -972,7 +972,7 @@
           "heading": false
         },
         {
-          "term": "chances",
+          "term": "sin",
           "heading": false
         }
       ],
@@ -1080,11 +1080,11 @@
           "heading": false
         },
         {
-          "term": "freed",
+          "term": "math",
           "heading": false
         },
         {
-          "term": "math",
+          "term": "freed",
           "heading": false
         },
         {
@@ -1170,11 +1170,11 @@
       "heading": false
     },
     {
-      "term": "ohtsuki invariants",
+      "term": "polynomial invariant",
       "heading": false
     },
     {
-      "term": "polynomial invariant",
+      "term": "ohtsuki invariants",
       "heading": false
     },
     {
@@ -1190,11 +1190,11 @@
       "heading": false
     },
     {
-      "term": "connection contribution",
+      "term": "ohtsuki order",
       "heading": false
     },
     {
-      "term": "ohtsuki order",
+      "term": "connection contribution",
       "heading": false
     },
     {

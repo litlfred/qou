@@ -258,11 +258,11 @@
           "heading": false
         },
         {
-          "term": "opn sup",
+          "term": "module opn",
           "heading": false
         },
         {
-          "term": "module opn",
+          "term": "opn sup",
           "heading": false
         },
         {
@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "cohomological displacement",
+          "term": "opn rhom",
           "heading": false
         },
         {
-          "term": "opn rhom",
+          "term": "cohomological displacement",
           "heading": false
         },
         {
@@ -748,11 +748,11 @@
       "heading": false
     },
     {
-      "term": "opn dpic",
+      "term": "module opn",
       "heading": false
     },
     {
-      "term": "module opn",
+      "term": "opn dpic",
       "heading": false
     },
     {

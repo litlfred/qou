@@ -669,11 +669,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "riemann-hilbert problems",
+          "term": "bps structures",
           "heading": false
         },
         {
-          "term": "bps structures",
+          "term": "riemann-hilbert problems",
           "heading": false
         },
         {
@@ -729,7 +729,7 @@
           "heading": false
         },
         {
-          "term": "uncoupled",
+          "term": "deferred",
           "heading": false
         }
       ],
@@ -957,11 +957,11 @@
           "heading": false
         },
         {
-          "term": "active rays",
+          "term": "ray ell",
           "heading": false
         },
         {
-          "term": "ray ell",
+          "term": "active rays",
           "heading": false
         },
         {
@@ -1184,11 +1184,11 @@
           "heading": false
         },
         {
-          "term": "active ray",
+          "term": "cdot phi",
           "heading": false
         },
         {
-          "term": "cdot phi",
+          "term": "active ray",
           "heading": false
         },
         {
@@ -1284,11 +1284,11 @@
           "heading": false
         },
         {
-          "term": "variation",
+          "term": "gamma",
           "heading": false
         },
         {
-          "term": "gamma",
+          "term": "variation",
           "heading": false
         },
         {
@@ -1312,12 +1312,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "piecewise holomorphic",
-          "heading": false
-        },
-        {
           "term": "tau",
           "heading": true
+        },
+        {
+          "term": "piecewise holomorphic",
+          "heading": false
         },
         {
           "term": "subset gamma",
@@ -1436,11 +1436,11 @@
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "beta",
           "heading": false
         },
         {
-          "term": "beta",
+          "term": "partition function",
           "heading": false
         },
         {
@@ -1484,12 +1484,12 @@
           "heading": false
         },
         {
-          "term": "neitzke",
-          "heading": false
-        },
-        {
           "term": "theories",
           "heading": true
+        },
+        {
+          "term": "neitzke",
+          "heading": false
         },
         {
           "term": "bps",
@@ -1775,11 +1775,11 @@
           "heading": false
         },
         {
-          "term": "piecewise holomorphic",
+          "term": "homz",
           "heading": false
         },
         {
-          "term": "homz",
+          "term": "piecewise holomorphic",
           "heading": false
         },
         {
@@ -1947,12 +1947,12 @@
           "heading": false
         },
         {
-          "term": "uncoupled",
-          "heading": true
-        },
-        {
           "term": "riemann-hilbert problem",
           "heading": false
+        },
+        {
+          "term": "uncoupled",
+          "heading": true
         }
       ],
       "extract": "can construct a unique solution to the Riemann-Hilbert problem by superposing the solutions from the previous section. Theorem 5.3. Let (Z, Γ, Ω) be a ﬁnite, uncoupled, integral BPS structure. Suppose that ξ ∈T satisﬁes ξ(γ) = 1 for all active classes γ ∈Γ. Then the corresponding Riemann-Hilbert problem has a unique solution, which associates to a non-active ray r the function Yr,β(t) = Y Z(γ)∈iHr Λ \u0012Z(γ) 2πit",
@@ -1991,11 +1991,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic expansion",
+          "term": "b2g",
           "heading": false
         },
         {
-          "term": "b2g",
+          "term": "asymptotic expansion",
           "heading": false
         },
         {
@@ -2019,12 +2019,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gromov-witten",
-          "heading": true
-        },
-        {
           "term": "bps structures",
           "heading": false
+        },
+        {
+          "term": "gromov-witten",
+          "heading": true
         },
         {
           "term": "tocome",
@@ -2163,11 +2163,11 @@
           "heading": false
         },
         {
-          "term": "central charge",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "central charge",
           "heading": false
         }
       ],
@@ -2239,19 +2239,19 @@
           "heading": true
         },
         {
-          "term": "cycle voros",
-          "heading": false
-        },
-        {
           "term": "hbar int",
           "heading": false
         },
         {
-          "term": "bps structures",
+          "term": "cycle voros",
           "heading": false
         },
         {
           "term": "nakanishi cite",
+          "heading": false
+        },
+        {
+          "term": "bps structures",
           "heading": false
         },
         {
@@ -2662,11 +2662,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "partially-defined holomorphic",
+          "term": "cdot gamma",
           "heading": false
         },
         {
-          "term": "cdot gamma",
+          "term": "partially-defined holomorphic",
           "heading": false
         },
         {
@@ -2674,15 +2674,11 @@
           "heading": false
         },
         {
-          "term": "partially-defined automorphism",
-          "heading": false
-        },
-        {
           "term": "beta cdot",
           "heading": false
         },
         {
-          "term": "map germ",
+          "term": "partially-defined automorphism",
           "heading": false
         },
         {
@@ -2691,6 +2687,10 @@
         },
         {
           "term": "ell subset",
+          "heading": false
+        },
+        {
+          "term": "phi colon",
           "heading": false
         }
       ],
@@ -2762,11 +2762,11 @@
           "heading": false
         },
         {
-          "term": "map germ",
+          "term": "ell subset",
           "heading": false
         },
         {
-          "term": "ell subset",
+          "term": "map germ",
           "heading": false
         },
         {
@@ -2822,12 +2822,12 @@
           "heading": false
         },
         {
-          "term": "birational",
-          "heading": true
-        },
-        {
           "term": "frac gamma",
           "heading": false
+        },
+        {
+          "term": "birational",
+          "heading": true
         },
         {
           "term": "cdot exp",
@@ -2936,11 +2936,11 @@
       "heading": true
     },
     {
-      "term": "gamma function",
+      "term": "frac gamma",
       "heading": false
     },
     {
-      "term": "frac gamma",
+      "term": "gamma function",
       "heading": false
     }
   ],

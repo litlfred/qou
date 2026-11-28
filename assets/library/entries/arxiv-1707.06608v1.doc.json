@@ -298,11 +298,11 @@
           "heading": false
         },
         {
-          "term": "position curve",
+          "term": "rational map",
           "heading": false
         },
         {
-          "term": "rational map",
+          "term": "position curve",
           "heading": false
         },
         {
@@ -310,7 +310,7 @@
           "heading": false
         },
         {
-          "term": "secondary linking",
+          "term": "hopf index",
           "heading": false
         }
       ],
@@ -386,15 +386,15 @@
           "heading": false
         },
         {
-          "term": "energy density",
-          "heading": false
-        },
-        {
           "term": "lagr",
           "heading": false
         },
         {
-          "term": "hopfenergy",
+          "term": "energy density",
+          "heading": false
+        },
+        {
+          "term": "phi infty",
           "heading": false
         }
       ],
@@ -426,11 +426,11 @@
           "heading": false
         },
         {
-          "term": "faddeev-skyrme model",
+          "term": "isosurfaces showing",
           "heading": false
         },
         {
-          "term": "isosurfaces showing",
+          "term": "faddeev-skyrme model",
           "heading": false
         },
         {
@@ -438,7 +438,7 @@
           "heading": false
         },
         {
-          "term": "energy density",
+          "term": "mathcal vec",
           "heading": false
         },
         {
@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "decaying tail",
+          "term": "hopfions",
           "heading": false
         },
         {
-          "term": "hopfions",
+          "term": "decaying tail",
           "heading": false
         },
         {

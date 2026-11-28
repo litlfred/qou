@@ -224,11 +224,11 @@
           "heading": false
         },
         {
-          "term": "involutions",
+          "term": "end cases",
           "heading": false
         },
         {
-          "term": "end cases",
+          "term": "involutions",
           "heading": false
         }
       ],
@@ -360,11 +360,11 @@
           "heading": false
         },
         {
-          "term": "lraa gamma",
+          "term": "sym lambda",
           "heading": false
         },
         {
-          "term": "sym lambda",
+          "term": "lraa gamma",
           "heading": false
         },
         {
@@ -574,11 +574,11 @@
       "heading": false
     },
     {
-      "term": "prec lambda",
+      "term": "lambda binom",
       "heading": false
     },
     {
-      "term": "lambda binom",
+      "term": "prec lambda",
       "heading": false
     }
   ],

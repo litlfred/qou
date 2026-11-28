@@ -144,11 +144,11 @@
           "heading": false
         },
         {
-          "term": "sum biggl",
+          "term": "leq prime",
           "heading": false
         },
         {
-          "term": "leq prime",
+          "term": "sum biggl",
           "heading": false
         },
         {
@@ -248,11 +248,11 @@
           "heading": false
         },
         {
-          "term": "kontsevich-zagier functions",
+          "term": "torus knots",
           "heading": false
         },
         {
-          "term": "torus knots",
+          "term": "kontsevich-zagier functions",
           "heading": false
         },
         {
@@ -312,11 +312,11 @@
           "heading": false
         },
         {
-          "term": "lovejoy",
+          "term": "colored jones",
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "lovejoy",
           "heading": false
         },
         {
@@ -384,15 +384,15 @@
       "heading": false
     },
     {
-      "term": "n2mjn2mj n2mj",
-      "heading": false
-    },
-    {
       "term": "twist knots",
       "heading": false
     },
     {
-      "term": "line cancels",
+      "term": "n2mjn2mj n2mj",
+      "heading": false
+    },
+    {
+      "term": "sum telescopes",
       "heading": false
     }
   ],

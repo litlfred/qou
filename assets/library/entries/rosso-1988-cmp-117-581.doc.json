@@ -370,11 +370,11 @@
           "heading": false
         },
         {
-          "term": "finite dimensional",
-          "heading": false
+          "term": "finite",
+          "heading": true
         },
         {
-          "term": "killed",
+          "term": "finite dimensional",
           "heading": false
         }
       ],
@@ -444,12 +444,12 @@
       "heading": false
     },
     {
-      "term": "dimensional representation",
-      "heading": true
-    },
-    {
       "term": "irreducible module",
       "heading": false
+    },
+    {
+      "term": "dimensional representation",
+      "heading": true
     },
     {
       "term": "simple lie",

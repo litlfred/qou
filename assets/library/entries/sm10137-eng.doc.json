@@ -176,11 +176,11 @@
           "heading": false
         },
         {
-          "term": "functionals approaches",
+          "term": "okounkov formula",
           "heading": false
         },
         {
-          "term": "okounkov formula",
+          "term": "functionals approaches",
           "heading": false
         },
         {
@@ -268,11 +268,11 @@
           "heading": false
         },
         {
-          "term": "fredholm determinant",
+          "term": "det",
           "heading": false
         },
         {
-          "term": "det",
+          "term": "fredholm determinant",
           "heading": false
         }
       ],
@@ -352,11 +352,11 @@
           "heading": false
         },
         {
-          "term": "sine process",
+          "term": "multiplicative functionals",
           "heading": false
         },
         {
-          "term": "multiplicative functionals",
+          "term": "sine process",
           "heading": false
         },
         {
@@ -404,11 +404,11 @@
           "heading": false
         },
         {
-          "term": "supp",
+          "term": "hopf operators",
           "heading": false
         },
         {
-          "term": "hopf operators",
+          "term": "supp",
           "heading": false
         },
         {
@@ -416,7 +416,7 @@
           "heading": false
         },
         {
-          "term": "trace class",
+          "term": "algebra homomorphism",
           "heading": false
         }
       ],
@@ -606,10 +606,6 @@
       "heading": false
     },
     {
-      "term": "web exp",
-      "heading": false
-    },
-    {
       "term": "trace-class operator",
       "heading": false
     },
@@ -623,6 +619,10 @@
     },
     {
       "term": "integral operator",
+      "heading": false
+    },
+    {
+      "term": "web exp",
       "heading": false
     }
   ],

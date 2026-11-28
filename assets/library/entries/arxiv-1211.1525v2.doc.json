@@ -349,11 +349,11 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "semicircular distribution",
           "heading": false
         },
         {
-          "term": "semicircular distribution",
+          "term": "dist",
           "heading": false
         },
         {
@@ -425,11 +425,11 @@
           "heading": false
         },
         {
-          "term": "µmnργ",
+          "term": "δλi",
           "heading": false
         },
         {
-          "term": "mnργ",
+          "term": "µmnργ",
           "heading": false
         }
       ],
@@ -700,12 +700,12 @@
           "heading": false
         },
         {
-          "term": "atom",
-          "heading": false
-        },
-        {
           "term": "states",
           "heading": true
+        },
+        {
+          "term": "atom",
+          "heading": false
         }
       ],
       "extract": "the latter shows a connection to the meander polynomials. 4.2. Random pure states. We start with the case l = 1 of trivial environ- ment space Cl; this corresponds to ρ being a random pure state. Theorem 4.1. Let l = 1. Then the empirical eigenvalues distribution (4.1) converges almost surely as n →∞to (4.3) \u0012 1 −1 c \u0013 δ0 + 1 cµB√X1X2 in the weak topology of probability measures. Here, µB√X1X2 is the distri- bution",
@@ -1032,11 +1032,11 @@
       "heading": false
     },
     {
-      "term": "semicircular distribution",
+      "term": "random matrix",
       "heading": false
     },
     {
-      "term": "random matrix",
+      "term": "semicircular distribution",
       "heading": false
     },
     {

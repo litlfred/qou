@@ -320,7 +320,7 @@
           "heading": false
         },
         {
-          "term": "particle physics",
+          "term": "gauge theory",
           "heading": false
         }
       ],
@@ -352,12 +352,12 @@
           "heading": true
         },
         {
-          "term": "familiarity",
-          "heading": false
-        },
-        {
           "term": "guide",
           "heading": true
+        },
+        {
+          "term": "familiarity",
+          "heading": false
         },
         {
           "term": "particle physics",
@@ -539,11 +539,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "left-handed electron",
+          "term": "right-handed neutrino",
           "heading": false
         },
         {
-          "term": "right-handed neutrino",
+          "term": "left-handed electron",
           "heading": false
         },
         {
@@ -722,11 +722,11 @@
           "heading": false
         },
         {
-          "term": "higgs mechanism",
+          "term": "mathbb otimes",
           "heading": false
         },
         {
-          "term": "mathbb otimes",
+          "term": "higgs mechanism",
           "heading": false
         }
       ],
@@ -762,15 +762,15 @@
           "heading": false
         },
         {
-          "term": "electron white",
-          "heading": false
-        },
-        {
           "term": "gauge bosons",
           "heading": false
         },
         {
           "term": "down quarks",
+          "heading": false
+        },
+        {
+          "term": "electron white",
           "heading": false
         },
         {
@@ -918,7 +918,7 @@
           "heading": false
         },
         {
-          "term": "grand",
+          "term": "unified",
           "heading": true
         }
       ],
@@ -1094,12 +1094,12 @@
           "heading": false
         },
         {
-          "term": "spin",
-          "heading": true
-        },
-        {
           "term": "mathbb oplus",
           "heading": false
+        },
+        {
+          "term": "spin",
+          "heading": true
         },
         {
           "term": "oplus lambda",
@@ -1202,11 +1202,11 @@
           "heading": false
         },
         {
-          "term": "mbox splitting",
+          "term": "cong mathbb",
           "heading": false
         },
         {
-          "term": "cong mathbb",
+          "term": "mbox splitting",
           "heading": false
         }
       ],
@@ -1244,19 +1244,19 @@
       "heading": false
     },
     {
-      "term": "right-handed fermions",
-      "heading": false
-    },
-    {
       "term": "mathbb times",
       "heading": false
     },
     {
-      "term": "electron mathbb",
+      "term": "right-handed fermions",
       "heading": false
     },
     {
       "term": "mathbb overline",
+      "heading": false
+    },
+    {
+      "term": "electron mathbb",
       "heading": false
     },
     {

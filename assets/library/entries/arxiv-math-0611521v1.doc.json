@@ -155,7 +155,7 @@
           "heading": false
         },
         {
-          "term": "alien",
+          "term": "q-analogues",
           "heading": false
         }
       ],
@@ -198,15 +198,15 @@
           "heading": false
         },
         {
-          "term": "alien derivations",
-          "heading": false
-        },
-        {
           "term": "mathbf rightarrow",
           "heading": false
         },
         {
           "term": "tannakian galois",
+          "heading": false
+        },
+        {
+          "term": "log mathbf",
           "heading": false
         }
       ],
@@ -409,11 +409,11 @@
           "heading": false
         },
         {
-          "term": "alien derivations",
+          "term": "otimes compatibility",
           "heading": false
         },
         {
-          "term": "otimes compatibility",
+          "term": "alien derivations",
           "heading": false
         }
       ],
@@ -493,11 +493,11 @@
           "heading": false
         },
         {
-          "term": "confluence",
+          "term": "tannakian galois",
           "heading": false
         },
         {
-          "term": "tannakian galois",
+          "term": "confluence",
           "heading": false
         },
         {
@@ -531,11 +531,11 @@
       "heading": false
     },
     {
-      "term": "mathbf dot",
+      "term": "hat mathbf",
       "heading": false
     },
     {
-      "term": "hat mathbf",
+      "term": "mathbf dot",
       "heading": false
     },
     {
@@ -571,7 +571,7 @@
       "heading": false
     },
     {
-      "term": "fractions mathbf",
+      "term": "frac mathbf",
       "heading": false
     }
   ],

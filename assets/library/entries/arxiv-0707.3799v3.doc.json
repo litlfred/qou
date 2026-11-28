@@ -862,7 +862,7 @@
           "heading": false
         },
         {
-          "term": "bullet times",
+          "term": "bullet mathbb",
           "heading": false
         },
         {
@@ -1433,11 +1433,11 @@
           "heading": false
         },
         {
-          "term": "check perf",
+          "term": "functor perf",
           "heading": false
         },
         {
-          "term": "functor perf",
+          "term": "check perf",
           "heading": false
         },
         {

@@ -614,15 +614,15 @@
           "heading": false
         },
         {
-          "term": "primitive idempotent",
-          "heading": false
-        },
-        {
           "term": "zeta cong",
           "heading": false
         },
         {
           "term": "idempotent lambda",
+          "heading": false
+        },
+        {
+          "term": "primitive idempotent",
           "heading": false
         },
         {
@@ -802,11 +802,11 @@
           "heading": false
         },
         {
-          "term": "times grid",
+          "term": "underline operatorname",
           "heading": false
         },
         {
-          "term": "underline operatorname",
+          "term": "times grid",
           "heading": false
         },
         {
@@ -818,11 +818,11 @@
           "heading": false
         },
         {
-          "term": "rotatebox box",
+          "term": "operatorname rep",
           "heading": false
         },
         {
-          "term": "operatorname rep",
+          "term": "rotatebox box",
           "heading": false
         }
       ],
@@ -858,20 +858,20 @@
           "heading": false
         },
         {
-          "term": "right corner",
-          "heading": false
-        },
-        {
           "term": "identity functor",
           "heading": true
+        },
+        {
+          "term": "right corner",
+          "heading": false
         },
         {
           "term": "hook length",
           "heading": false
         },
         {
-          "term": "left corner",
-          "heading": false
+          "term": "endomorphisms",
+          "heading": true
         }
       ],
       "extract": "Deﬁnition 4.1. Let Ωr,d ∈FSd denote the sum of all r-cycles in Sd. Since Ωr,d is in the center of FSd, the action of Ωr,d on V ⊗n d gives an element of EndSd(V ⊗n n(d) denote the unique element of FPn(d) with f(Cr The ﬁrst goal of this section is to deﬁne elements of FPn(t) for arbitrary t ∈F which agree with the deﬁnition of Cr n(t) when t is a suﬃciently large integer. We are able to do this because, as we will",
@@ -1006,12 +1006,12 @@
           "heading": false
         },
         {
-          "term": "additive",
-          "heading": true
-        },
-        {
           "term": "block",
           "heading": false
+        },
+        {
+          "term": "additive",
+          "heading": true
         },
         {
           "term": "equi",
@@ -1393,11 +1393,11 @@
           "heading": false
         },
         {
-          "term": "university press",
+          "term": "partition algebras",
           "heading": false
         },
         {
-          "term": "partition algebras",
+          "term": "university press",
           "heading": false
         },
         {

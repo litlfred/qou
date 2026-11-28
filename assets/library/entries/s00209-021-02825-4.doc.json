@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "apolarity form",
+          "term": "walsh szeg",
           "heading": false
         },
         {
-          "term": "walsh szeg",
+          "term": "apolarity form",
           "heading": false
         },
         {
@@ -877,11 +877,11 @@
           "heading": true
         },
         {
-          "term": "nth transvectant",
+          "term": "transvectant map",
           "heading": false
         },
         {
-          "term": "transvectant map",
+          "term": "nth transvectant",
           "heading": false
         },
         {
@@ -925,12 +925,12 @@
           "heading": false
         },
         {
-          "term": "symbol",
-          "heading": true
-        },
-        {
           "term": "m-invariant isomorphism",
           "heading": false
+        },
+        {
+          "term": "symbol",
+          "heading": true
         },
         {
           "term": "symb",
@@ -1021,11 +1021,11 @@
           "heading": false
         },
         {
-          "term": "pole",
+          "term": "riemann sphere",
           "heading": false
         },
         {
-          "term": "riemann sphere",
+          "term": "pole",
           "heading": false
         },
         {
@@ -1037,11 +1037,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnity",
+          "term": "zeros",
           "heading": false
         },
         {
-          "term": "zeros",
+          "term": "generalizes",
           "heading": false
         }
       ],
@@ -1341,11 +1341,11 @@
           "heading": true
         },
         {
-          "term": "stability preserving",
+          "term": "strong stability",
           "heading": false
         },
         {
-          "term": "strong stability",
+          "term": "stability preserving",
           "heading": false
         },
         {
@@ -1592,11 +1592,11 @@
           "heading": false
         },
         {
-          "term": "real stable",
+          "term": "w0x z0y",
           "heading": false
         },
         {
-          "term": "w0x z0y",
+          "term": "real stable",
           "heading": false
         },
         {
@@ -1830,12 +1830,12 @@
       "heading": true
     },
     {
-      "term": "stability characterization",
-      "heading": false
-    },
-    {
       "term": "borcea brändén",
       "heading": true
+    },
+    {
+      "term": "stability characterization",
+      "heading": false
     },
     {
       "term": "symbol stability",
@@ -1858,12 +1858,12 @@
       "heading": true
     },
     {
-      "term": "real stability",
-      "heading": true
-    },
-    {
       "term": "maps stable",
       "heading": false
+    },
+    {
+      "term": "real stability",
+      "heading": true
     },
     {
       "term": "stability preserving",

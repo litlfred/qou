@@ -280,23 +280,23 @@
           "heading": false
         },
         {
-          "term": "filtration",
-          "heading": true
-        },
-        {
           "term": "rightarrow lambda",
           "heading": false
+        },
+        {
+          "term": "filtration",
+          "heading": true
         },
         {
           "term": "underline hom",
           "heading": false
         },
         {
-          "term": "devissage",
+          "term": "module underline",
           "heading": false
         },
         {
-          "term": "module underline",
+          "term": "devissage",
           "heading": false
         },
         {
@@ -394,11 +394,11 @@
       "heading": false
     },
     {
-      "term": "devissage",
+      "term": "sheaf lambda",
       "heading": false
     },
     {
-      "term": "sheaf lambda",
+      "term": "devissage",
       "heading": false
     },
     {

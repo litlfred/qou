@@ -132,10 +132,6 @@
           "heading": false
         },
         {
-          "term": "surreal numbers",
-          "heading": false
-        },
-        {
           "term": "subsetneq omega",
           "heading": false
         },
@@ -144,11 +140,11 @@
           "heading": false
         },
         {
-          "term": "kappa-equivel",
+          "term": "surreal numbers",
           "heading": false
         },
         {
-          "term": "tel",
+          "term": "kappa-equivel",
           "heading": false
         },
         {
@@ -156,7 +152,11 @@
           "heading": false
         },
         {
-          "term": "exponential-logarithmic series",
+          "term": "omega mathrm",
+          "heading": false
+        },
+        {
+          "term": "tel",
           "heading": false
         }
       ],
@@ -443,7 +443,7 @@
           "heading": false
         },
         {
-          "term": "vdh",
+          "term": "series ﬁelds",
           "heading": false
         },
         {
@@ -469,20 +469,12 @@
       "heading": false
     },
     {
-      "term": "binampersand ominus",
-      "heading": false
-    },
-    {
       "term": "omega textbf",
       "heading": false
     },
     {
-      "term": "surreal exp",
+      "term": "binampersand ominus",
       "heading": false
-    },
-    {
-      "term": "surreal numbers",
-      "heading": true
     },
     {
       "term": "epsilon textbf",
@@ -493,7 +485,7 @@
       "heading": false
     },
     {
-      "term": "surreal theorem",
+      "term": "surreal exp",
       "heading": false
     },
     {
@@ -505,11 +497,19 @@
       "heading": false
     },
     {
+      "term": "surreal numbers",
+      "heading": true
+    },
+    {
       "term": "subsetneq textbf",
       "heading": false
     },
     {
       "term": "binampersand alpha",
+      "heading": false
+    },
+    {
+      "term": "binampersand lambda",
       "heading": false
     }
   ],

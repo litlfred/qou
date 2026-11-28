@@ -96,15 +96,15 @@
           "heading": false
         },
         {
+          "term": "kawakami",
+          "heading": false
+        },
+        {
           "term": "conﬁgured",
           "heading": false
         },
         {
           "term": "nagasawa",
-          "heading": false
-        },
-        {
-          "term": "minimizers",
           "heading": false
         }
       ],
@@ -151,11 +151,11 @@
           "heading": false
         },
         {
-          "term": "scrd",
+          "term": "alpha beta",
           "heading": false
         },
         {
-          "term": "alpha beta",
+          "term": "scrd",
           "heading": false
         }
       ],
@@ -404,11 +404,11 @@
       "heading": false
     },
     {
-      "term": "vecu vectau",
+      "term": "vecf cdot",
       "heading": false
     },
     {
-      "term": "vecf cdot",
+      "term": "vecu vectau",
       "heading": false
     },
     {

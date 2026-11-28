@@ -134,11 +134,11 @@
           "heading": false
         },
         {
-          "term": "rule tau",
+          "term": "group tilde",
           "heading": false
         },
         {
-          "term": "group tilde",
+          "term": "rule tau",
           "heading": false
         }
       ],
@@ -186,7 +186,7 @@
           "heading": false
         },
         {
-          "term": "signed block",
+          "term": "end eqnarray",
           "heading": false
         }
       ],
@@ -318,11 +318,11 @@
           "heading": false
         },
         {
-          "term": "mixed braid",
+          "term": "lambda sqrt",
           "heading": false
         },
         {
-          "term": "lambda sqrt",
+          "term": "mixed braid",
           "heading": false
         },
         {
@@ -330,7 +330,7 @@
           "heading": false
         },
         {
-          "term": "t't cdots",
+          "term": "mixed link",
           "heading": false
         }
       ],

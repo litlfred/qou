@@ -243,7 +243,7 @@
           "heading": false
         },
         {
-          "term": "stability constant",
+          "term": "rold",
           "heading": false
         }
       ],
@@ -589,11 +589,11 @@
       "heading": false
     },
     {
-      "term": "tempered potentials",
+      "term": "mathcal prod",
       "heading": false
     },
     {
-      "term": "mathcal prod",
+      "term": "tempered potentials",
       "heading": false
     },
     {
@@ -605,7 +605,7 @@
       "heading": false
     },
     {
-      "term": "lennard-jones potential",
+      "term": "sum tau",
       "heading": false
     }
   ],

@@ -348,11 +348,11 @@
           "heading": true
         },
         {
-          "term": "closes",
+          "term": "generators",
           "heading": false
         },
         {
-          "term": "generators",
+          "term": "closes",
           "heading": false
         }
       ],
@@ -535,15 +535,15 @@
           "heading": false
         },
         {
-          "term": "cos",
-          "heading": false
-        },
-        {
           "term": "basis vectors",
           "heading": false
         },
         {
-          "term": "ball",
+          "term": "cos",
+          "heading": false
+        },
+        {
+          "term": "dimensional subspace",
           "heading": false
         }
       ],
@@ -817,11 +817,11 @@
       "heading": false
     },
     {
-      "term": "quantum case",
+      "term": "dimensional blocks",
       "heading": false
     },
     {
-      "term": "dimensional blocks",
+      "term": "quantum case",
       "heading": false
     },
     {

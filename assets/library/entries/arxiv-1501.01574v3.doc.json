@@ -346,11 +346,11 @@
           "heading": false
         },
         {
-          "term": "boundary slopes",
+          "term": "slope conjecture",
           "heading": false
         },
         {
-          "term": "slope conjecture",
+          "term": "boundary slopes",
           "heading": false
         },
         {
@@ -414,11 +414,11 @@
           "heading": false
         },
         {
-          "term": "iterated cable",
+          "term": "pretzel knots",
           "heading": false
         },
         {
-          "term": "pretzel knots",
+          "term": "iterated cable",
           "heading": false
         }
       ],
@@ -506,19 +506,19 @@
           "heading": false
         },
         {
-          "term": "embedded essential",
-          "heading": false
-        },
-        {
           "term": "bdy",
           "heading": false
         },
         {
-          "term": "boundary slope",
+          "term": "embedded essential",
           "heading": false
         },
         {
           "term": "partial sigma",
+          "heading": false
+        },
+        {
+          "term": "boundary slope",
           "heading": false
         },
         {
@@ -666,11 +666,11 @@
           "heading": false
         },
         {
-          "term": "cables",
+          "term": "period",
           "heading": true
         },
         {
-          "term": "period",
+          "term": "cables",
           "heading": true
         },
         {
@@ -718,15 +718,15 @@
           "heading": true
         },
         {
+          "term": "abs bdy",
+          "heading": false
+        },
+        {
           "term": "adequate diagram",
           "heading": false
         },
         {
           "term": "emph adequate",
-          "heading": false
-        },
-        {
-          "term": "abs bdy",
           "heading": false
         },
         {
@@ -770,16 +770,16 @@
           "heading": false
         },
         {
-          "term": "nine crossings",
-          "heading": false
-        },
-        {
           "term": "end eqnarray",
           "heading": false
         },
         {
           "term": "knots",
           "heading": true
+        },
+        {
+          "term": "nine crossings",
+          "heading": false
         },
         {
           "term": "ref thm-quasi",
@@ -930,7 +930,7 @@
           "heading": false
         },
         {
-          "term": "boundary slopes",
+          "term": "conjectures ref",
           "heading": false
         }
       ],
@@ -970,11 +970,11 @@
           "heading": false
         },
         {
-          "term": "boundary slope",
+          "term": "ref conj",
           "heading": false
         },
         {
-          "term": "ref conj",
+          "term": "boundary slope",
           "heading": false
         }
       ],
@@ -1184,12 +1184,12 @@
       "heading": false
     },
     {
-      "term": "iterated cables",
-      "heading": true
-    },
-    {
       "term": "slope phi",
       "heading": false
+    },
+    {
+      "term": "iterated cables",
+      "heading": true
     }
   ],
   "pageLabels": [

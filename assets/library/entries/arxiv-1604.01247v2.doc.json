@@ -655,11 +655,11 @@
           "heading": false
         },
         {
-          "term": "jordan algebra",
+          "term": "mathbb mbox",
           "heading": false
         },
         {
-          "term": "mathbb mbox",
+          "term": "jordan algebra",
           "heading": false
         },
         {
@@ -707,12 +707,12 @@
           "heading": false
         },
         {
-          "term": "euclidean jordan",
-          "heading": false
-        },
-        {
           "term": "finite quantum",
           "heading": true
+        },
+        {
+          "term": "euclidean jordan",
+          "heading": false
         },
         {
           "term": "jordan product",
@@ -763,11 +763,11 @@
           "heading": false
         },
         {
-          "term": "idj",
+          "term": "rightarrow mbox",
           "heading": false
         },
         {
-          "term": "rightarrow mbox",
+          "term": "idj",
           "heading": false
         },
         {
@@ -814,6 +814,10 @@
           "heading": false
         },
         {
+          "term": "iiii",
+          "heading": false
+        },
+        {
           "term": "unital",
           "heading": false
         },
@@ -824,10 +828,6 @@
         {
           "term": "modules",
           "heading": true
-        },
-        {
-          "term": "iii",
-          "heading": false
         }
       ],
       "extract": "Modules over Jordan algebras There are general deﬁnitions of bimodules for classes of algebras [38], [27] or for categories of algebras [14]. For Jordan algebras this reduces to the following (see also in [31]). Let J be a Jordan algebra and let M be a vector space equipped with left and right actions of J J ⊗M →M, x ⊗Φ 7→xΦ ∈M M ⊗J →M, Φ ⊗x 7→Φx ∈M for x ∈J, Φ ∈M. Deﬁne a bilinear product on J ⊕M by setting (x +",
@@ -1404,15 +1404,15 @@
           "heading": false
         },
         {
-          "term": "lorentzian",
-          "heading": false
-        },
-        {
           "term": "differential calculus",
           "heading": false
         },
         {
           "term": "jordan",
+          "heading": false
+        },
+        {
+          "term": "lorentzian",
           "heading": false
         },
         {
@@ -1472,12 +1472,12 @@
       "heading": false
     },
     {
-      "term": "real jordan",
-      "heading": false
-    },
-    {
       "term": "graded jordan",
       "heading": true
+    },
+    {
+      "term": "real jordan",
+      "heading": false
     },
     {
       "term": "jordan product",

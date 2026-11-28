@@ -1100,11 +1100,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic distance",
+          "term": "horosize",
           "heading": false
         },
         {
-          "term": "horosize",
+          "term": "hyperbolic distance",
           "heading": false
         },
         {
@@ -1260,11 +1260,11 @@
           "heading": true
         },
         {
-          "term": "pleated surface",
+          "term": "frac sqrt",
           "heading": false
         },
         {
-          "term": "frac sqrt",
+          "term": "pleated surface",
           "heading": false
         },
         {
@@ -1384,11 +1384,11 @@
           "heading": false
         },
         {
-          "term": "right vert",
+          "term": "left vert",
           "heading": false
         },
         {
-          "term": "left vert",
+          "term": "right vert",
           "heading": false
         },
         {
@@ -1604,11 +1604,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "david futer",
+          "term": "acta math",
           "heading": false
         },
         {
-          "term": "acta math",
+          "term": "david futer",
           "heading": false
         },
         {
@@ -1624,11 +1624,11 @@
           "heading": false
         },
         {
-          "term": "fran cois",
+          "term": "once-punctured torus",
           "heading": false
         },
         {
-          "term": "once-punctured torus",
+          "term": "fran cois",
           "heading": false
         },
         {
@@ -1682,15 +1682,15 @@
       "heading": false
     },
     {
-      "term": "ford domain",
-      "heading": true
-    },
-    {
       "term": "cusp metrics",
       "heading": false
     },
     {
       "term": "cusp shapes",
+      "heading": true
+    },
+    {
+      "term": "ford domain",
       "heading": true
     },
     {

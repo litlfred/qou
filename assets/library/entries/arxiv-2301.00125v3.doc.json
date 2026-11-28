@@ -364,11 +364,11 @@
           "heading": false
         },
         {
-          "term": "steele",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "steele",
           "heading": false
         },
         {
@@ -468,11 +468,11 @@
           "heading": false
         },
         {
-          "term": "occupation time",
+          "term": "random walk",
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "occupation time",
           "heading": false
         }
       ],
@@ -624,15 +624,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sqrt r-c",
-          "heading": false
-        },
-        {
           "term": "sqrt mathcal",
           "heading": false
         },
         {
           "term": "cdot sqrt",
+          "heading": false
+        },
+        {
+          "term": "sqrt r-c",
           "heading": false
         },
         {
@@ -896,11 +896,11 @@
           "heading": false
         },
         {
-          "term": "πiζ",
+          "term": "πiξ",
           "heading": false
         },
         {
-          "term": "πiξ",
+          "term": "πiζ",
           "heading": false
         },
         {
@@ -1088,12 +1088,12 @@
           "heading": true
         },
         {
-          "term": "michael aizenman",
-          "heading": false
-        },
-        {
           "term": "fractional transformations",
           "heading": true
+        },
+        {
+          "term": "michael aizenman",
+          "heading": false
         },
         {
           "term": "spin glass",

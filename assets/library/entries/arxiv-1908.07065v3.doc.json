@@ -286,11 +286,11 @@
           "heading": false
         },
         {
-          "term": "modified mathieu",
+          "term": "cite post-zamo",
           "heading": false
         },
         {
-          "term": "cite post-zamo",
+          "term": "modified mathieu",
           "heading": false
         },
         {
@@ -350,7 +350,7 @@
           "heading": false
         },
         {
-          "term": "borel summable",
+          "term": "branch cuts",
           "heading": false
         }
       ],
@@ -389,11 +389,11 @@
           "heading": true
         },
         {
-          "term": "zeta log",
+          "term": "zeta right",
           "heading": false
         },
         {
-          "term": "zeta right",
+          "term": "zeta log",
           "heading": false
         },
         {
@@ -509,7 +509,7 @@
           "heading": false
         },
         {
-          "term": "lateral borel",
+          "term": "tba equations",
           "heading": false
         }
       ],
@@ -530,10 +530,6 @@
       "keywords": [
         {
           "term": "epsilon ell",
-          "heading": false
-        },
-        {
-          "term": "phi ell",
           "heading": false
         },
         {
@@ -558,6 +554,10 @@
         },
         {
           "term": "equation widetilde",
+          "heading": false
+        },
+        {
+          "term": "frac hbar",
           "heading": false
         }
       ],
@@ -717,11 +717,11 @@
           "heading": false
         },
         {
-          "term": "lateral borel",
+          "term": "stabilised digits",
           "heading": false
         },
         {
-          "term": "stabilised digits",
+          "term": "lateral borel",
           "heading": false
         },
         {
@@ -729,7 +729,7 @@
           "heading": false
         },
         {
-          "term": "text red",
+          "term": "all-orders wkb",
           "heading": false
         }
       ],
@@ -773,11 +773,11 @@
           "heading": false
         },
         {
-          "term": "mathieu operator",
+          "term": "spectral traces",
           "heading": false
         },
         {
-          "term": "spectral traces",
+          "term": "mathieu operator",
           "heading": false
         }
       ],
@@ -1017,7 +1017,7 @@
           "heading": false
         },
         {
-          "term": "resummed quantum",
+          "term": "selfdual limit",
           "heading": false
         }
       ],
@@ -1057,11 +1057,11 @@
           "heading": false
         },
         {
-          "term": "fredholm",
+          "term": "sinh",
           "heading": false
         },
         {
-          "term": "sinh",
+          "term": "fredholm",
           "heading": false
         },
         {
@@ -1101,11 +1101,11 @@
           "heading": false
         },
         {
-          "term": "anharmonic oscillators",
+          "term": "annales henri",
           "heading": false
         },
         {
-          "term": "annales henri",
+          "term": "anharmonic oscillators",
           "heading": false
         },
         {
@@ -1165,11 +1165,11 @@
       "heading": false
     },
     {
-      "term": "hbar log",
+      "term": "frac hbar",
       "heading": false
     },
     {
-      "term": "frac hbar",
+      "term": "hbar log",
       "heading": false
     },
     {

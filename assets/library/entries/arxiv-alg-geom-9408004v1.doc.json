@@ -211,7 +211,7 @@
           "heading": false
         },
         {
-          "term": "subsheaf",
+          "term": "cubic",
           "heading": false
         }
       ],
@@ -431,11 +431,11 @@
           "heading": false
         },
         {
-          "term": "symplectic",
+          "term": "sheaf",
           "heading": false
         },
         {
-          "term": "sheaf",
+          "term": "symplectic",
           "heading": false
         },
         {
@@ -443,11 +443,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic",
+          "term": "cubic",
           "heading": false
         },
         {
-          "term": "cubic",
+          "term": "poisson",
           "heading": false
         }
       ],
@@ -607,11 +607,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonians",
+          "term": "pidqi",
           "heading": false
         },
         {
-          "term": "pidqi",
+          "term": "hamiltonians",
           "heading": false
         },
         {
@@ -923,7 +923,7 @@
           "heading": false
         },
         {
-          "term": "isotropic",
+          "term": "topo",
           "heading": false
         }
       ],
@@ -1203,11 +1203,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonian",
+          "term": "recover",
           "heading": false
         },
         {
-          "term": "recover",
+          "term": "hamiltonian",
           "heading": false
         }
       ],
@@ -1231,11 +1231,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnitesimal invariant",
+          "term": "compositio math",
           "heading": false
         },
         {
-          "term": "compositio math",
+          "term": "inﬁnitesimal invariant",
           "heading": false
         },
         {
@@ -1275,15 +1275,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "petersson-weil",
+          "heading": true
+        },
+        {
           "term": "calabi-yau",
           "heading": true
         },
         {
           "term": "math",
-          "heading": true
-        },
-        {
-          "term": "manifolds",
           "heading": true
         }
       ],
@@ -1313,11 +1313,11 @@
       "heading": false
     },
     {
-      "term": "griﬃths inﬁnitesimal",
+      "term": "cubic form",
       "heading": false
     },
     {
-      "term": "cubic form",
+      "term": "griﬃths inﬁnitesimal",
       "heading": false
     },
     {
@@ -1329,15 +1329,15 @@
       "heading": false
     },
     {
-      "term": "cubic condition",
-      "heading": false
-    },
-    {
       "term": "aﬃne structure",
       "heading": false
     },
     {
       "term": "lagrangian basis",
+      "heading": false
+    },
+    {
+      "term": "cubic condition",
       "heading": false
     },
     {

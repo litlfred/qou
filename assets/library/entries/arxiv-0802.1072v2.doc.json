@@ -222,7 +222,7 @@
           "heading": false
         },
         {
-          "term": "search problems",
+          "term": "bm-slvcb-iii",
           "heading": false
         }
       ],
@@ -472,10 +472,6 @@
       "heading": false
     },
     {
-      "term": "bkl presentation",
-      "heading": false
-    },
-    {
       "term": "braids sigma",
       "heading": false
     },
@@ -484,11 +480,11 @@
       "heading": true
     },
     {
-      "term": "non-degenerate flype",
+      "term": "bkl presentation",
       "heading": false
     },
     {
-      "term": "conjugacy class",
+      "term": "non-degenerate flype",
       "heading": false
     },
     {
@@ -496,23 +492,27 @@
       "heading": false
     },
     {
-      "term": "conjugacy problem",
-      "heading": true
+      "term": "conjugacy class",
+      "heading": false
     },
     {
       "term": "closed braid",
       "heading": false
     },
     {
+      "term": "conjugacy problem",
+      "heading": true
+    },
+    {
       "term": "distinct conjugacy",
       "heading": false
     },
     {
-      "term": "classical presentation",
+      "term": "braid crossing",
       "heading": false
     },
     {
-      "term": "braid crossing",
+      "term": "classical presentation",
       "heading": false
     }
   ],

@@ -1207,11 +1207,11 @@
           "heading": false
         },
         {
-          "term": "mathbb mathrm",
+          "term": "frac mathrm",
           "heading": false
         },
         {
-          "term": "frac mathrm",
+          "term": "mathbb mathrm",
           "heading": false
         },
         {
@@ -1470,12 +1470,12 @@
           "heading": false
         },
         {
-          "term": "local blow-up",
-          "heading": false
-        },
-        {
           "term": "polyanalytic",
           "heading": true
+        },
+        {
+          "term": "local blow-up",
+          "heading": false
         },
         {
           "term": "bergman kernel",
@@ -1693,11 +1693,11 @@
           "heading": false
         },
         {
-          "term": "partial pmb",
+          "term": "theta pmb",
           "heading": false
         },
         {
-          "term": "theta pmb",
+          "term": "partial pmb",
           "heading": false
         },
         {
@@ -1761,11 +1761,11 @@
           "heading": false
         },
         {
-          "term": "mathbf z-w",
+          "term": "bigg mathbf",
           "heading": false
         },
         {
-          "term": "label negliampeq",
+          "term": "mathbf z-w",
           "heading": false
         }
       ],
@@ -2541,11 +2541,11 @@
           "heading": false
         },
         {
-          "term": "prop-hormiter",
+          "term": "big mathrm",
           "heading": false
         },
         {
-          "term": "big mathrm",
+          "term": "prop-hormiter",
           "heading": false
         }
       ],
@@ -2750,15 +2750,15 @@
       "heading": false
     },
     {
-      "term": "bar pmb",
-      "heading": false
-    },
-    {
       "term": "mathbb mathrm",
       "heading": false
     },
     {
       "term": "frac mathrm",
+      "heading": false
+    },
+    {
+      "term": "bar pmb",
       "heading": false
     },
     {

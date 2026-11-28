@@ -257,11 +257,11 @@
           "heading": false
         },
         {
-          "term": "linden",
+          "term": "automorphism group",
           "heading": false
         },
         {
-          "term": "automorphism group",
+          "term": "linden",
           "heading": false
         },
         {
@@ -296,11 +296,11 @@
           "heading": false
         },
         {
-          "term": "weierstrass points",
+          "term": "genus curve",
           "heading": false
         },
         {
-          "term": "genus curve",
+          "term": "weierstrass points",
           "heading": false
         },
         {
@@ -412,7 +412,7 @@
           "heading": false
         },
         {
-          "term": "mathrm div",
+          "term": "aligned frac",
           "heading": false
         }
       ],
@@ -772,10 +772,6 @@
           "heading": false
         },
         {
-          "term": "quotients",
-          "heading": true
-        },
-        {
           "term": "summarising quotients",
           "heading": false
         },
@@ -798,6 +794,10 @@
         {
           "term": "subsec",
           "heading": false
+        },
+        {
+          "term": "relations",
+          "heading": true
         }
       ],
       "extract": "[]{#subsec: relations between quotients label=\"subsec: relations between quotients\"} We now consider the various relationships we might expect between the quotient curves of Bring's curve. Recall (again from Riemann-Hurwitz) that if $\\mathcal{C}$ is a curve of genus $g\\ge2$ and $H\\le \\mathop{\\mathrm{Aut}}(\\mathcal{C})$ is such that $|H|>4(g-1)$, a so called 'large automorphism group', then the genus of the quotient",
@@ -840,11 +840,11 @@
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "right rangle",
           "heading": false
         },
         {
-          "term": "bring curve",
+          "term": "elliptic curve",
           "heading": false
         }
       ],
@@ -872,11 +872,11 @@
           "heading": false
         },
         {
-          "term": "rangle cong",
+          "term": "mathcal left",
           "heading": false
         },
         {
-          "term": "mathcal left",
+          "term": "rangle cong",
           "heading": false
         },
         {
@@ -884,11 +884,11 @@
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "prime",
           "heading": false
         },
         {
-          "term": "prime",
+          "term": "elliptic curve",
           "heading": false
         },
         {
@@ -920,15 +920,15 @@
           "heading": false
         },
         {
+          "term": "curve mathcal",
+          "heading": false
+        },
+        {
           "term": "transposition",
           "heading": true
         },
         {
           "term": "elliptic curve",
-          "heading": false
-        },
-        {
-          "term": "curve mathcal",
           "heading": false
         },
         {
@@ -1244,11 +1244,11 @@
           "heading": false
         },
         {
-          "term": "winger pencil",
+          "term": "nils bruin",
           "heading": false
         },
         {
-          "term": "nils bruin",
+          "term": "winger pencil",
           "heading": false
         },
         {
@@ -1256,11 +1256,11 @@
           "heading": false
         },
         {
-          "term": "riemann surfaces",
+          "term": "london math",
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "riemann surfaces",
           "heading": false
         },
         {
@@ -1294,12 +1294,12 @@
       "heading": false
     },
     {
-      "term": "elliptic curve",
-      "heading": false
-    },
-    {
       "term": "quotient curve",
       "heading": true
+    },
+    {
+      "term": "elliptic curve",
+      "heading": false
     },
     {
       "term": "bring jacobian",

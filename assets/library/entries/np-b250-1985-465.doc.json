@@ -683,11 +683,11 @@
           "heading": false
         },
         {
-          "term": "green functions",
+          "term": "quark mass",
           "heading": false
         },
         {
-          "term": "quark mass",
+          "term": "green functions",
           "heading": false
         },
         {
@@ -911,11 +911,11 @@
           "heading": false
         },
         {
-          "term": "external fields",
+          "term": "leutwyler chiral",
           "heading": false
         },
         {
-          "term": "leutwyler chiral",
+          "term": "external fields",
           "heading": false
         },
         {
@@ -1079,19 +1079,19 @@
           "heading": false
         },
         {
-          "term": "perturbation theory",
-          "heading": false
-        },
-        {
           "term": "flavours",
           "heading": false
         },
         {
-          "term": "green functions",
+          "term": "perturbation theory",
           "heading": false
         },
         {
           "term": "gasser",
+          "heading": false
+        },
+        {
+          "term": "green functions",
           "heading": false
         }
       ],
@@ -1369,11 +1369,11 @@
           "heading": false
         },
         {
-          "term": "commit",
+          "term": "motion",
           "heading": false
         },
         {
-          "term": "motion",
+          "term": "commit",
           "heading": false
         }
       ],
@@ -1709,11 +1709,11 @@
           "heading": false
         },
         {
-          "term": "chiral perturbation",
+          "term": "leutwyler chiral",
           "heading": false
         },
         {
-          "term": "leutwyler chiral",
+          "term": "chiral perturbation",
           "heading": false
         },
         {
@@ -1721,11 +1721,11 @@
           "heading": false
         },
         {
-          "term": "dalitz plot",
+          "term": "effective lagrangian",
           "heading": false
         },
         {
-          "term": "effective lagrangian",
+          "term": "dalitz plot",
           "heading": false
         },
         {
@@ -1769,11 +1769,11 @@
           "heading": false
         },
         {
-          "term": "coupling constant",
+          "term": "canonical values",
           "heading": false
         },
         {
-          "term": "canonical values",
+          "term": "coupling constant",
           "heading": false
         },
         {
@@ -1849,11 +1849,11 @@
           "heading": false
         },
         {
-          "term": "counting rules",
+          "term": "low-energy constants",
           "heading": false
         },
         {
-          "term": "low-energy constants",
+          "term": "counting rules",
           "heading": false
         },
         {
@@ -1869,11 +1869,11 @@
           "heading": false
         },
         {
-          "term": "green functions",
+          "term": "suppressed",
           "heading": false
         },
         {
-          "term": "suppressed",
+          "term": "green functions",
           "heading": false
         }
       ],
@@ -1949,11 +1949,11 @@
           "heading": true
         },
         {
-          "term": "coupling constants",
+          "term": "renormalization scale",
           "heading": false
         },
         {
-          "term": "renormalization scale",
+          "term": "coupling constants",
           "heading": false
         },
         {
@@ -2222,7 +2222,7 @@
       "heading": false
     },
     {
-      "term": "low-energy behaviour",
+      "term": "low-energy information",
       "heading": false
     }
   ],

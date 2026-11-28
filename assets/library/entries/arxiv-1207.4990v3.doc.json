@@ -242,11 +242,11 @@
           "heading": false
         },
         {
-          "term": "toeplitz determinants",
+          "term": "varphi text",
           "heading": false
         },
         {
-          "term": "varphi text",
+          "term": "toeplitz determinants",
           "heading": false
         },
         {
@@ -286,11 +286,11 @@
           "heading": false
         },
         {
-          "term": "varphi text",
+          "term": "theta right",
           "heading": false
         },
         {
-          "term": "theta right",
+          "term": "varphi text",
           "heading": false
         },
         {
@@ -370,11 +370,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ons right",
+          "term": "langle sigma",
           "heading": false
         },
         {
-          "term": "langle sigma",
+          "term": "ons right",
           "heading": false
         },
         {
@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "text ons",
+          "term": "left langle",
           "heading": false
         },
         {
-          "term": "left langle",
+          "term": "text ons",
           "heading": false
         },
         {
@@ -570,11 +570,11 @@
           "heading": false
         },
         {
-          "term": "eigenvalues lambda",
+          "term": "frac theta",
           "heading": false
         },
         {
-          "term": "frac theta",
+          "term": "eigenvalues lambda",
           "heading": false
         },
         {
@@ -686,7 +686,7 @@
           "heading": false
         },
         {
-          "term": "barry mccoy",
+          "term": "sinh frac",
           "heading": false
         }
       ],
@@ -750,11 +750,11 @@
       "heading": true
     },
     {
-      "term": "toeplitz matrix",
+      "term": "ell theta",
       "heading": false
     },
     {
-      "term": "ell theta",
+      "term": "toeplitz matrix",
       "heading": false
     },
     {

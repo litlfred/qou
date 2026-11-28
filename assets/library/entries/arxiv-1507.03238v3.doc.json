@@ -707,11 +707,11 @@
           "heading": false
         },
         {
-          "term": "txt boundary-unipotent",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "txt boundary-unipotent",
           "heading": false
         },
         {
@@ -843,11 +843,11 @@
           "heading": false
         },
         {
-          "term": "edge orientation",
+          "term": "simplex delta",
           "heading": false
         },
         {
-          "term": "simplex delta",
+          "term": "edge orientation",
           "heading": false
         },
         {
@@ -935,11 +935,11 @@
           "heading": false
         },
         {
-          "term": "natural cocycle",
+          "term": "overline mathcal",
           "heading": false
         },
         {
-          "term": "overline mathcal",
+          "term": "natural cocycle",
           "heading": false
         },
         {
@@ -1091,11 +1091,11 @@
           "heading": false
         },
         {
-          "term": "pairing edges",
+          "term": "overline mathcal",
           "heading": false
         },
         {
-          "term": "overline mathcal",
+          "term": "pairing edges",
           "heading": false
         },
         {
@@ -1311,7 +1311,7 @@
           "heading": false
         },
         {
-          "term": "identification relations",
+          "term": "mathrm psl",
           "heading": false
         }
       ],

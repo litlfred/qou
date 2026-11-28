@@ -225,11 +225,11 @@
           "heading": false
         },
         {
-          "term": "cimpa",
+          "term": "drinfeld-kohno theorem",
           "heading": false
         },
         {
-          "term": "drinfeld-kohno theorem",
+          "term": "cimpa",
           "heading": false
         },
         {
@@ -427,11 +427,11 @@
           "heading": false
         },
         {
-          "term": "compact open",
+          "term": "half twist",
           "heading": false
         },
         {
-          "term": "half twist",
+          "term": "compact open",
           "heading": false
         }
       ],
@@ -550,11 +550,11 @@
           "heading": true
         },
         {
-          "term": "inﬁnite cyclic",
+          "term": "winding number",
           "heading": false
         },
         {
-          "term": "winding number",
+          "term": "inﬁnite cyclic",
           "heading": false
         },
         {
@@ -654,15 +654,15 @@
           "heading": false
         },
         {
+          "term": "homeomorphism",
+          "heading": false
+        },
+        {
           "term": "conﬁguration spaces",
           "heading": false
         },
         {
           "term": "distinct points",
-          "heading": false
-        },
-        {
-          "term": "homeomorphism",
           "heading": false
         }
       ],
@@ -718,15 +718,15 @@
           "heading": false
         },
         {
-          "term": "tik",
-          "heading": false
-        },
-        {
           "term": "forms wij",
           "heading": false
         },
         {
           "term": "ﬂat connection",
+          "heading": false
+        },
+        {
+          "term": "tik",
           "heading": false
         },
         {
@@ -965,12 +965,12 @@
       "heading": false
     },
     {
-      "term": "knizhnik-zamolodchikov connection",
-      "heading": true
-    },
-    {
       "term": "group homomorphism",
       "heading": false
+    },
+    {
+      "term": "knizhnik-zamolodchikov connection",
+      "heading": true
     },
     {
       "term": "class group",

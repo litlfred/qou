@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "ptolemy variables",
+          "term": "ideal tetrahedra",
           "heading": false
         },
         {
-          "term": "ideal tetrahedra",
+          "term": "ptolemy variables",
           "heading": false
         },
         {
@@ -536,15 +536,15 @@
       "heading": false
     },
     {
-      "term": "bloch wigner",
-      "heading": false
-    },
-    {
       "term": "complete hyperbolic",
       "heading": false
     },
     {
       "term": "dimensional hyperbolic",
+      "heading": false
+    },
+    {
+      "term": "bloch wigner",
       "heading": false
     },
     {

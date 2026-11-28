@@ -199,11 +199,11 @@
           "heading": false
         },
         {
-          "term": "minimum bias",
+          "term": "tween final-state",
           "heading": false
         },
         {
-          "term": "tween final-state",
+          "term": "minimum bias",
           "heading": false
         },
         {
@@ -255,12 +255,12 @@
           "heading": false
         },
         {
-          "term": "bias",
+          "term": "path length",
           "heading": false
         },
         {
-          "term": "path length",
-          "heading": false
+          "term": "modification",
+          "heading": true
         }
       ],
       "extract": "The standard candle of final-state partonic energy loss in high-energy hadronic collisions is the nuclear modification factor, Rh AB(pT ) = 1 Ncoll dN h AB/dpT dN h pp/dpT , (1) where dN h AB/dpT and dN h pp/dpT are the pT -differential numbers of hadrons h produced in A + B and p + p col- lisions, respectively, and Ncoll is the number of binary collisions, typically computed by experiments using the Glauber model",
@@ -303,7 +303,7 @@
           "heading": false
         },
         {
-          "term": "partons",
+          "term": "parton",
           "heading": false
         },
         {
@@ -351,12 +351,12 @@
           "heading": false
         },
         {
-          "term": "predictions",
-          "heading": true
+          "term": "band represents",
+          "heading": false
         },
         {
-          "term": "radiative energy",
-          "heading": false
+          "term": "predictions",
+          "heading": true
         }
       ],
       "extract": "There is a large literature of partonic energy loss calculations in various frameworks that make different assumptions [59–65] as well as many phenomenological implementations of these energy loss calculations that have been applied to small systems [31, 33, 34, 66–70]. We use our pQCD-based en- ergy loss model that is described in detail in our previous work [44], briefly recapping the main features here. Partons",
@@ -597,7 +597,7 @@
       "heading": false
     },
     {
-      "term": "data energy",
+      "term": "theoretical uncertainties",
       "heading": false
     }
   ],

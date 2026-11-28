@@ -121,11 +121,11 @@
           "heading": false
         },
         {
-          "term": "local minimizers",
+          "term": "cite reiter",
           "heading": false
         },
         {
-          "term": "cite reiter",
+          "term": "local minimizers",
           "heading": false
         },
         {
@@ -157,11 +157,11 @@
           "heading": false
         },
         {
-          "term": "int dgt",
+          "term": "abs alpha",
           "heading": false
         },
         {
-          "term": "abs alpha",
+          "term": "int dgt",
           "heading": false
         },
         {
@@ -249,12 +249,12 @@
           "heading": false
         },
         {
-          "term": "sobolev spaces",
-          "heading": true
-        },
-        {
           "term": "hara knot",
           "heading": false
+        },
+        {
+          "term": "sobolev spaces",
+          "heading": true
         },
         {
           "term": "szuma nska",
@@ -295,11 +295,11 @@
       "heading": false
     },
     {
-      "term": "abs int",
+      "term": "abs frac",
       "heading": false
     },
     {
-      "term": "abs frac",
+      "term": "abs int",
       "heading": false
     },
     {

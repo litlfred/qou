@@ -554,11 +554,11 @@
           "heading": false
         },
         {
-          "term": "c-a",
+          "term": "a-m",
           "heading": false
         },
         {
-          "term": "a-m",
+          "term": "c-a",
           "heading": false
         },
         {
@@ -586,11 +586,11 @@
           "heading": true
         },
         {
-          "term": "tri",
+          "term": "tetrahedra",
           "heading": false
         },
         {
-          "term": "tetrahedra",
+          "term": "tri",
           "heading": false
         }
       ],
@@ -762,11 +762,11 @@
           "heading": false
         },
         {
-          "term": "normal disk",
+          "term": "ideal triangulations",
           "heading": false
         },
         {
-          "term": "ideal triangulations",
+          "term": "normal disk",
           "heading": false
         },
         {
@@ -774,7 +774,7 @@
           "heading": false
         },
         {
-          "term": "normal surfaces",
+          "term": "ghrs label",
           "heading": false
         }
       ],
@@ -814,11 +814,11 @@
           "heading": false
         },
         {
-          "term": "matching equations",
+          "term": "cale",
           "heading": false
         },
         {
-          "term": "cale",
+          "term": "matching equations",
           "heading": false
         },
         {
@@ -950,11 +950,11 @@
           "heading": false
         },
         {
-          "term": "spun normal",
+          "term": "overline quads",
           "heading": false
         },
         {
-          "term": "overline quads",
+          "term": "spun normal",
           "heading": false
         },
         {
@@ -990,11 +990,11 @@
           "heading": false
         },
         {
-          "term": "normal arc",
+          "term": "normal classes",
           "heading": false
         },
         {
-          "term": "normal classes",
+          "term": "normal arc",
           "heading": false
         },
         {
@@ -1054,11 +1054,11 @@
           "heading": false
         },
         {
-          "term": "textstyle sum",
+          "term": "begin rmk",
           "heading": false
         },
         {
-          "term": "begin rmk",
+          "term": "textstyle sum",
           "heading": false
         },
         {
@@ -1110,7 +1110,7 @@
           "heading": false
         },
         {
-          "term": "efficient ideal",
+          "term": "obius band",
           "heading": false
         }
       ],
@@ -1202,11 +1202,11 @@
           "heading": false
         },
         {
-          "term": "tetrahedral solutions",
+          "term": "combination omega",
           "heading": false
         },
         {
-          "term": "combination omega",
+          "term": "tetrahedral solutions",
           "heading": false
         }
       ],
@@ -1302,7 +1302,7 @@
           "heading": false
         },
         {
-          "term": "normal arcs",
+          "term": "triangular normal",
           "heading": false
         }
       ],
@@ -1334,11 +1334,11 @@
           "heading": false
         },
         {
-          "term": "ith tetrahedron",
+          "term": "formal euler",
           "heading": false
         },
         {
-          "term": "formal euler",
+          "term": "ith tetrahedron",
           "heading": false
         },
         {
@@ -1749,7 +1749,7 @@
           "heading": false
         },
         {
-          "term": "resp",
+          "term": "tetrahedra",
           "heading": false
         }
       ],
@@ -1793,11 +1793,11 @@
           "heading": false
         },
         {
-          "term": "normal arc",
+          "term": "efficient triangulation",
           "heading": false
         },
         {
-          "term": "efficient triangulation",
+          "term": "normal arc",
           "heading": false
         }
       ],
@@ -1937,11 +1937,11 @@
           "heading": false
         },
         {
-          "term": "bruno martelli",
+          "term": "ideal triangulations",
           "heading": false
         },
         {
-          "term": "ideal triangulations",
+          "term": "bruno martelli",
           "heading": false
         }
       ],
@@ -1996,11 +1996,11 @@
       "heading": false
     },
     {
-      "term": "normal class",
+      "term": "efficient triangulation",
       "heading": false
     },
     {
-      "term": "efficient triangulation",
+      "term": "normal class",
       "heading": false
     },
     {

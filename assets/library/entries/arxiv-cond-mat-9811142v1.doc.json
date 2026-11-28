@@ -499,7 +499,7 @@
           "heading": false
         },
         {
-          "term": "mes-hall",
+          "term": "honner",
           "heading": false
         }
       ],
@@ -910,12 +910,12 @@
           "heading": true
         },
         {
-          "term": "hard",
-          "heading": true
-        },
-        {
           "term": "nonumber quad",
           "heading": false
+        },
+        {
+          "term": "hard",
+          "heading": true
         },
         {
           "term": "quad sim",
@@ -1179,11 +1179,11 @@
       "heading": false
     },
     {
-      "term": "gamma tau",
+      "term": "quad tau",
       "heading": false
     },
     {
-      "term": "quad tau",
+      "term": "gamma tau",
       "heading": false
     },
     {

@@ -190,11 +190,11 @@
           "heading": false
         },
         {
-          "term": "tempered representations",
+          "term": "cite deop",
           "heading": false
         },
         {
-          "term": "cite deop",
+          "term": "tempered representations",
           "heading": false
         },
         {
@@ -242,11 +242,11 @@
           "heading": false
         },
         {
-          "term": "ree",
+          "term": "langlands",
           "heading": false
         },
         {
-          "term": "langlands",
+          "term": "ree",
           "heading": false
         }
       ],
@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "intertwining operators",
+          "term": "lambda alpha",
           "heading": false
         },
         {
-          "term": "lambda alpha",
+          "term": "intertwining operators",
           "heading": false
         },
         {
@@ -362,12 +362,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "schwartz",
-          "heading": true
-        },
-        {
           "term": "end itemize",
           "heading": false
+        },
+        {
+          "term": "schwartz",
+          "heading": true
         },
         {
           "term": "algebra",
@@ -454,12 +454,12 @@
           "heading": false
         },
         {
-          "term": "pairing",
-          "heading": true
-        },
-        {
           "term": "sol-irr",
           "heading": false
+        },
+        {
+          "term": "pairing",
+          "heading": true
         },
         {
           "term": "thm noindent",
@@ -510,11 +510,11 @@
           "heading": false
         },
         {
-          "term": "euler--poincar pairing",
+          "term": "hom big",
           "heading": false
         },
         {
-          "term": "hom big",
+          "term": "euler--poincar pairing",
           "heading": false
         },
         {

@@ -225,11 +225,11 @@
           "heading": false
         },
         {
-          "term": "qquad cal",
+          "term": "hat psi",
           "heading": false
         },
         {
-          "term": "hat psi",
+          "term": "qquad cal",
           "heading": false
         },
         {
@@ -269,16 +269,16 @@
           "heading": false
         },
         {
-          "term": "fourier transform",
-          "heading": true
-        },
-        {
           "term": "lambda cal",
           "heading": false
         },
         {
           "term": "begin predl",
           "heading": false
+        },
+        {
+          "term": "fourier transform",
+          "heading": true
         },
         {
           "term": "end predl",
@@ -323,11 +323,11 @@
       "heading": false
     },
     {
-      "term": "ddag mex",
+      "term": "end predl",
       "heading": false
     },
     {
-      "term": "end predl",
+      "term": "ddag mex",
       "heading": false
     },
     {

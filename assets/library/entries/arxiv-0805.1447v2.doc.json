@@ -340,12 +340,12 @@
           "heading": true
         },
         {
-          "term": "floor",
-          "heading": true
-        },
-        {
           "term": "fgrrw",
           "heading": false
+        },
+        {
+          "term": "floor",
+          "heading": true
         },
         {
           "term": "ordering",
@@ -672,7 +672,7 @@
           "heading": false
         },
         {
-          "term": "iterated torus",
+          "term": "torus knots",
           "heading": false
         }
       ],
@@ -722,11 +722,11 @@
       "heading": false
     },
     {
-      "term": "define dehornoy",
+      "term": "braid delta",
       "heading": false
     },
     {
-      "term": "braid delta",
+      "term": "define dehornoy",
       "heading": false
     },
     {

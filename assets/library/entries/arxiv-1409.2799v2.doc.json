@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "res figs",
+          "term": "textit affine",
           "heading": false
         },
         {
-          "term": "textit affine",
+          "term": "res figs",
           "heading": false
         }
       ],
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "apw",
+          "term": "textit unique",
           "heading": false
         },
         {
-          "term": "textit unique",
+          "term": "apw",
           "heading": false
         },
         {
@@ -510,11 +510,11 @@
           "heading": false
         },
         {
-          "term": "weyl module",
+          "term": "begin itemize",
           "heading": false
         },
         {
-          "term": "begin itemize",
+          "term": "weyl module",
           "heading": false
         }
       ],
@@ -686,11 +686,11 @@
           "heading": true
         },
         {
-          "term": "scriptstyle bbz",
+          "term": "endxy raisebox",
           "heading": false
         },
         {
-          "term": "endxy raisebox",
+          "term": "scriptstyle bbz",
           "heading": false
         },
         {
@@ -893,11 +893,11 @@
           "heading": false
         },
         {
-          "term": "res figs",
+          "term": "diacath forcing",
           "heading": false
         },
         {
-          "term": "diacath forcing",
+          "term": "res figs",
           "heading": false
         },
         {

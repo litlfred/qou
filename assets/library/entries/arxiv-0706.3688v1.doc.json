@@ -126,7 +126,7 @@
           "heading": false
         },
         {
-          "term": "raison",
+          "term": "ˆetre",
           "heading": false
         }
       ],
@@ -265,11 +265,11 @@
           "heading": false
         },
         {
-          "term": "hilbert space",
+          "term": "simple algebra",
           "heading": false
         },
         {
-          "term": "simple algebra",
+          "term": "hilbert space",
           "heading": false
         },
         {
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "gets",
+          "term": "complex vector",
           "heading": false
         },
         {
-          "term": "complex vector",
+          "term": "gets",
           "heading": false
         },
         {
@@ -465,7 +465,7 @@
           "heading": false
         },
         {
-          "term": "classiﬁcation",
+          "term": "generations",
           "heading": false
         }
       ],
@@ -505,11 +505,11 @@
           "heading": false
         },
         {
-          "term": "spectral action",
+          "term": "standard model",
           "heading": false
         },
         {
-          "term": "standard model",
+          "term": "spectral action",
           "heading": false
         }
       ],
@@ -555,11 +555,11 @@
       "heading": false
     },
     {
-      "term": "standard model",
+      "term": "involutive subalgebra",
       "heading": false
     },
     {
-      "term": "involutive subalgebra",
+      "term": "standard model",
       "heading": false
     },
     {

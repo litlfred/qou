@@ -219,11 +219,11 @@
           "heading": false
         },
         {
-          "term": "exponential borel",
+          "term": "bar frac",
           "heading": false
         },
         {
-          "term": "bar frac",
+          "term": "exponential borel",
           "heading": false
         },
         {
@@ -271,11 +271,11 @@
           "heading": false
         },
         {
-          "term": "ref cauchy",
+          "term": "frac cdot",
           "heading": false
         },
         {
-          "term": "frac cdot",
+          "term": "ref cauchy",
           "heading": false
         },
         {
@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "prod infty",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "prod infty",
           "heading": false
         },
         {
@@ -374,10 +374,6 @@
           "heading": false
         },
         {
-          "term": "cauchy identity",
-          "heading": false
-        },
-        {
           "term": "skew",
           "heading": true
         },
@@ -387,6 +383,10 @@
         },
         {
           "term": "skew schur",
+          "heading": false
+        },
+        {
+          "term": "cauchy identity",
           "heading": false
         },
         {
@@ -574,11 +574,11 @@
           "heading": true
         },
         {
-          "term": "mmd",
+          "term": "aligned big",
           "heading": false
         },
         {
-          "term": "aligned big",
+          "term": "mmd",
           "heading": false
         },
         {
@@ -614,11 +614,11 @@
           "heading": false
         },
         {
-          "term": "infty abp",
+          "term": "aligned hat",
           "heading": false
         },
         {
-          "term": "aligned hat",
+          "term": "infty abp",
           "heading": false
         },
         {
@@ -828,7 +828,7 @@
       "heading": false
     },
     {
-      "term": "frac sum",
+      "term": "infty frac",
       "heading": false
     },
     {

@@ -309,7 +309,7 @@
           "heading": false
         },
         {
-          "term": "relaxing",
+          "term": "designed",
           "heading": false
         }
       ],
@@ -333,15 +333,11 @@
           "heading": false
         },
         {
-          "term": "simple ω-resurgent",
-          "heading": false
-        },
-        {
           "term": "borel transform",
           "heading": false
         },
         {
-          "term": "contγ",
+          "term": "simple ω-resurgent",
           "heading": false
         },
         {
@@ -357,7 +353,11 @@
           "heading": false
         },
         {
-          "term": "simple singularities",
+          "term": "contγ",
+          "heading": false
+        },
+        {
+          "term": "brs",
           "heading": false
         }
       ],
@@ -389,7 +389,7 @@
           "heading": false
         },
         {
-          "term": "ωis",
+          "term": "erations",
           "heading": false
         }
       ],
@@ -548,7 +548,7 @@
           "heading": false
         },
         {
-          "term": "summable",
+          "term": "ω1z",
           "heading": false
         }
       ],
@@ -600,11 +600,11 @@
           "heading": false
         },
         {
-          "term": "continuable",
+          "term": "generaliz",
           "heading": false
         },
         {
-          "term": "generaliz",
+          "term": "continuable",
           "heading": false
         }
       ],
@@ -624,7 +624,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "resurgent series",
+          "term": "iπz",
           "heading": false
         },
         {
@@ -632,7 +632,7 @@
           "heading": false
         },
         {
-          "term": "iπz",
+          "term": "resurgent series",
           "heading": false
         },
         {
@@ -680,12 +680,12 @@
           "heading": false
         },
         {
-          "term": "transseries",
-          "heading": false
-        },
-        {
           "term": "singularities",
           "heading": true
+        },
+        {
+          "term": "transseries",
+          "heading": false
         },
         {
           "term": "laplace",
@@ -819,11 +819,11 @@
           "heading": true
         },
         {
-          "term": "eca",
+          "term": "multizeta values",
           "heading": false
         },
         {
-          "term": "multizeta values",
+          "term": "eca",
           "heading": false
         },
         {
@@ -879,7 +879,7 @@
           "heading": false
         },
         {
-          "term": "eca",
+          "term": "resurgent series",
           "heading": false
         }
       ],

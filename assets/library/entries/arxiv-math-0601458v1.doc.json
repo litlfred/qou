@@ -330,11 +330,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "harmonic oscillator",
+          "term": "stuﬀtypes",
           "heading": false
         },
         {
-          "term": "stuﬀtypes",
+          "term": "harmonic oscillator",
           "heading": false
         },
         {
@@ -389,19 +389,19 @@
           "heading": false
         },
         {
-          "term": "harmonic oscillator",
-          "heading": false
-        },
-        {
           "term": "structure types",
           "heading": false
         },
         {
-          "term": "annihilation operators",
+          "term": "harmonic oscillator",
           "heading": false
         },
         {
           "term": "fock space",
+          "heading": false
+        },
+        {
+          "term": "annihilation operators",
           "heading": false
         },
         {
@@ -468,11 +468,11 @@
           "heading": false
         },
         {
-          "term": "stuff types",
+          "term": "cardinality map",
           "heading": false
         },
         {
-          "term": "cardinality map",
+          "term": "stuff types",
           "heading": false
         }
       ],
@@ -604,7 +604,7 @@
           "heading": false
         },
         {
-          "term": "quanta",
+          "term": "jeffrey morton",
           "heading": false
         }
       ],
@@ -796,8 +796,8 @@
           "heading": false
         },
         {
-          "term": "power series",
-          "heading": true
+          "term": "boldsymbol operatorname",
+          "heading": false
         }
       ],
       "extract": "Once we have the mechanics of groupoids, stuff types, and their cardinalities, it becomes possible to extend the analogy with formal power series which began structure types. Although for the purposes of quantum mechanics, we are mainly interested in the *Hilbert space* structure of formal power series, it is worth pointing out that more of the algebraic and arithmetical properties of power series can also be",
@@ -832,11 +832,11 @@
           "heading": false
         },
         {
-          "term": "stuff types",
+          "term": "rightarrow boldsymbol",
           "heading": false
         },
         {
-          "term": "rightarrow boldsymbol",
+          "term": "stuff types",
           "heading": false
         },
         {
@@ -884,11 +884,11 @@
           "heading": false
         },
         {
-          "term": "stuff-quantum-sec",
+          "term": "categorified",
           "heading": false
         },
         {
-          "term": "categorified",
+          "term": "stuff-quantum-sec",
           "heading": false
         },
         {
@@ -936,11 +936,11 @@
           "heading": false
         },
         {
-          "term": "categorified inner",
+          "term": "times boldsymbol",
           "heading": false
         },
         {
-          "term": "times boldsymbol",
+          "term": "categorified inner",
           "heading": false
         }
       ],
@@ -1056,11 +1056,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "types",
+          "term": "quantum mechanics",
           "heading": true
         },
         {
-          "term": "quantum mechanics",
+          "term": "types",
           "heading": true
         },
         {
@@ -1227,7 +1227,7 @@
           "heading": false
         },
         {
-          "term": "harmonic oscillator",
+          "term": "boldsymbol operatorname",
           "heading": false
         },
         {
@@ -1299,15 +1299,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "seminar",
+          "heading": false
+        },
+        {
           "term": "alissa",
           "heading": false
         },
         {
           "term": "catquan",
-          "heading": false
-        },
-        {
-          "term": "seminar",
           "heading": false
         }
       ],
@@ -1523,11 +1523,11 @@
           "heading": false
         },
         {
-          "term": "free symmetric",
+          "term": "monoidal completion",
           "heading": false
         },
         {
-          "term": "monoidal completion",
+          "term": "free symmetric",
           "heading": false
         },
         {
@@ -1559,11 +1559,11 @@
           "heading": false
         },
         {
-          "term": "species",
+          "term": "category seminar",
           "heading": false
         },
         {
-          "term": "category seminar",
+          "term": "species",
           "heading": false
         },
         {

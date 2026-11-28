@@ -736,11 +736,11 @@
           "heading": true
         },
         {
-          "term": "ﬂux",
+          "term": "divergence-free",
           "heading": false
         },
         {
-          "term": "divergence-free",
+          "term": "round",
           "heading": false
         }
       ],
@@ -939,10 +939,6 @@
           "heading": false
         },
         {
-          "term": "ces",
-          "heading": false
-        },
-        {
           "term": "surface charge",
           "heading": false
         },
@@ -956,6 +952,10 @@
         },
         {
           "term": "vector ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "divergence-free",
           "heading": false
         }
       ],
@@ -1102,15 +1102,15 @@
           "heading": false
         },
         {
-          "term": "electrostatic potential",
-          "heading": false
-        },
-        {
           "term": "ux2yu areax",
           "heading": false
         },
         {
           "term": "biot savart",
+          "heading": false
+        },
+        {
+          "term": "electrostatic potential",
           "heading": false
         },
         {
@@ -1337,15 +1337,15 @@
           "heading": false
         },
         {
+          "term": "decays",
+          "heading": false
+        },
+        {
+          "term": "x1v",
+          "heading": false
+        },
+        {
           "term": "faster decay",
-          "heading": false
-        },
-        {
-          "term": "decay rates",
-          "heading": false
-        },
-        {
-          "term": "right-hand side",
           "heading": false
         }
       ],
@@ -1435,16 +1435,16 @@
       "heading": false
     },
     {
+      "term": "uy2xu areax",
+      "heading": false
+    },
+    {
       "term": "gradient ﬁeld",
       "heading": false
     },
     {
       "term": "magnetic ﬁeld",
       "heading": true
-    },
-    {
-      "term": "uy2xu areax",
-      "heading": false
     },
     {
       "term": "ﬁeld orthogonal",
@@ -1455,7 +1455,7 @@
       "heading": false
     },
     {
-      "term": "electrostatic ﬁeld",
+      "term": "curl operator",
       "heading": false
     }
   ],

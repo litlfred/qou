@@ -80,7 +80,7 @@
           "heading": false
         },
         {
-          "term": "kbsm",
+          "term": "a-polynomial",
           "heading": false
         }
       ],
@@ -221,11 +221,11 @@
       "heading": false
     },
     {
-      "term": "knot exterior",
+      "term": "twist knot",
       "heading": true
     },
     {
-      "term": "twist knot",
+      "term": "knot exterior",
       "heading": true
     },
     {

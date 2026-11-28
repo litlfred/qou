@@ -428,7 +428,7 @@
           "heading": false
         },
         {
-          "term": "ahler moduli",
+          "term": "ref phin",
           "heading": false
         }
       ],
@@ -731,7 +731,7 @@
           "heading": false
         },
         {
-          "term": "hbar rightarrow",
+          "term": "begin align",
           "heading": false
         }
       ],
@@ -755,11 +755,11 @@
           "heading": true
         },
         {
-          "term": "anti-holomorphic blocks",
+          "term": "begin subequations",
           "heading": false
         },
         {
-          "term": "begin subequations",
+          "term": "anti-holomorphic blocks",
           "heading": false
         },
         {
@@ -1043,11 +1043,11 @@
           "heading": false
         },
         {
-          "term": "costin",
+          "term": "infty",
           "heading": false
         },
         {
-          "term": "infty",
+          "term": "costin",
           "heading": false
         }
       ],
@@ -1265,11 +1265,11 @@
           "heading": false
         },
         {
-          "term": "resurgent transseries",
+          "term": "topological strings",
           "heading": false
         },
         {
-          "term": "topological strings",
+          "term": "resurgent transseries",
           "heading": false
         },
         {
@@ -1323,12 +1323,12 @@
       "heading": true
     },
     {
-      "term": "singularities stokes",
-      "heading": false
-    },
-    {
       "term": "string series",
       "heading": true
+    },
+    {
+      "term": "singularities stokes",
+      "heading": false
     },
     {
       "term": "asymptotic series",
@@ -1343,20 +1343,20 @@
       "heading": true
     },
     {
-      "term": "resurgent structure",
-      "heading": true
-    },
-    {
       "term": "frac phi",
       "heading": false
     },
     {
-      "term": "borel singularities",
+      "term": "resurgent structure",
       "heading": true
     },
     {
       "term": "cite ggm",
       "heading": false
+    },
+    {
+      "term": "borel singularities",
+      "heading": true
     },
     {
       "term": "integer stokes",

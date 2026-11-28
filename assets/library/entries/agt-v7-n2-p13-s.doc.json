@@ -423,19 +423,19 @@
           "heading": false
         },
         {
-          "term": "ﬂat charged",
-          "heading": false
-        },
-        {
           "term": "charged tetrahedra",
           "heading": false
         },
         {
-          "term": "put exp",
+          "term": "ﬂat charged",
           "heading": false
         },
         {
           "term": "v2i",
+          "heading": false
+        },
+        {
+          "term": "put exp",
           "heading": false
         }
       ],
@@ -627,7 +627,7 @@
           "heading": false
         },
         {
-          "term": "rough",
+          "term": "afﬁne",
           "heading": false
         }
       ],
@@ -814,10 +814,6 @@
           "heading": false
         },
         {
-          "term": "longitudinal line",
-          "heading": false
-        },
-        {
           "term": "bordism category",
           "heading": false
         },
@@ -827,6 +823,10 @@
         },
         {
           "term": "boundary component",
+          "heading": false
+        },
+        {
+          "term": "longitudinal line",
           "heading": false
         },
         {
@@ -930,19 +930,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tunnel component",
-          "heading": false
-        },
-        {
           "term": "distinguished ﬂat",
           "heading": false
         },
         {
-          "term": "ﬂat charged",
+          "term": "tunnel component",
           "heading": false
         },
         {
           "term": "ﬂat charges",
+          "heading": false
+        },
+        {
+          "term": "ﬂat charged",
           "heading": false
         },
         {
@@ -1424,12 +1424,12 @@
       "heading": false
     },
     {
-      "term": "ﬂat psl",
-      "heading": false
-    },
-    {
       "term": "qhft partition",
       "heading": true
+    },
+    {
+      "term": "ﬂat psl",
+      "heading": false
     },
     {
       "term": "boundary triangulation",

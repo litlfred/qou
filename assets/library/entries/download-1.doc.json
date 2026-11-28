@@ -276,7 +276,7 @@
           "heading": false
         },
         {
-          "term": "observable diameter",
+          "term": "mm-spaces",
           "heading": false
         }
       ],
@@ -565,11 +565,11 @@
           "heading": false
         },
         {
-          "term": "median",
+          "term": "r-tree",
           "heading": true
         },
         {
-          "term": "r-tree",
+          "term": "median",
           "heading": true
         },
         {
@@ -783,19 +783,19 @@
       "heading": false
     },
     {
-      "term": "observable central",
-      "heading": true
-    },
-    {
       "term": "lipschitz map",
       "heading": false
     },
     {
-      "term": "borel measure",
+      "term": "kei funano",
       "heading": false
     },
     {
-      "term": "kei funano",
+      "term": "observable central",
+      "heading": true
+    },
+    {
+      "term": "borel measure",
       "heading": false
     }
   ],

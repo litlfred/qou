@@ -100,7 +100,7 @@
           "heading": false
         },
         {
-          "term": "web",
+          "term": "torus link",
           "heading": false
         }
       ],
@@ -207,7 +207,7 @@
           "heading": false
         },
         {
-          "term": "stair-step",
+          "term": "cts",
           "heading": false
         }
       ],
@@ -273,7 +273,7 @@
           "heading": false
         },
         {
-          "term": "webs",
+          "term": "ifd",
           "heading": false
         }
       ],
@@ -302,11 +302,11 @@
           "heading": false
         },
         {
-          "term": "full twists",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "full twists",
           "heading": false
         },
         {
@@ -352,11 +352,11 @@
           "heading": false
         },
         {
-          "term": "tail",
+          "term": "torus link",
           "heading": false
         },
         {
-          "term": "torus link",
+          "term": "tail",
           "heading": false
         },
         {
@@ -520,15 +520,15 @@
       "heading": false
     },
     {
-      "term": "webs",
-      "heading": false
-    },
-    {
       "term": "twist formulas",
       "heading": false
     },
     {
       "term": "jones polynomial",
+      "heading": false
+    },
+    {
+      "term": "tail",
       "heading": false
     }
   ],

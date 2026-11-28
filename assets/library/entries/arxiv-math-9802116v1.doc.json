@@ -419,6 +419,10 @@
           "heading": false
         },
         {
+          "term": "onion",
+          "heading": false
+        },
+        {
           "term": "xiyj",
           "heading": false
         },
@@ -436,10 +440,6 @@
         },
         {
           "term": "bilinear",
-          "heading": false
-        },
-        {
-          "term": "commutative",
           "heading": false
         }
       ],
@@ -527,11 +527,11 @@
           "heading": false
         },
         {
-          "term": "tij",
+          "term": "quasi-associative algebra",
           "heading": false
         },
         {
-          "term": "quasi-associative algebra",
+          "term": "tij",
           "heading": false
         },
         {
@@ -685,7 +685,7 @@
       "heading": false
     },
     {
-      "term": "cochain deﬁned",
+      "term": "commutative algebra",
       "heading": false
     }
   ],

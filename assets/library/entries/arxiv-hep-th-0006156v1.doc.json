@@ -660,11 +660,11 @@
           "heading": false
         },
         {
-          "term": "dot",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "dot",
           "heading": false
         }
       ],
@@ -840,11 +840,11 @@
           "heading": false
         },
         {
-          "term": "picture raisebox",
+          "term": "setlength unitlength",
           "heading": false
         },
         {
-          "term": "setlength unitlength",
+          "term": "picture raisebox",
           "heading": false
         },
         {
@@ -896,11 +896,11 @@
           "heading": true
         },
         {
-          "term": "coup",
+          "term": "volkov97c",
           "heading": false
         },
         {
-          "term": "volkov97c",
+          "term": "weird",
           "heading": false
         }
       ],
@@ -955,11 +955,11 @@
           "heading": false
         },
         {
-          "term": "line",
+          "term": "begin picture",
           "heading": false
         },
         {
-          "term": "begin picture",
+          "term": "line",
           "heading": false
         },
         {
@@ -999,11 +999,11 @@
           "heading": false
         },
         {
-          "term": "frac",
+          "term": "lattice",
           "heading": false
         },
         {
-          "term": "lattice",
+          "term": "frac",
           "heading": false
         },
         {
@@ -1640,11 +1640,11 @@
           "heading": false
         },
         {
-          "term": "coupled gravity",
+          "term": "gervais",
           "heading": false
         },
         {
-          "term": "gervais",
+          "term": "coupled gravity",
           "heading": false
         }
       ],
@@ -1702,11 +1702,11 @@
       "heading": false
     },
     {
-      "term": "quantum liouville",
-      "heading": true
+      "term": "dfrac chi",
+      "heading": false
     },
     {
-      "term": "dfrac chi",
+      "term": "direction chi",
       "heading": false
     }
   ],

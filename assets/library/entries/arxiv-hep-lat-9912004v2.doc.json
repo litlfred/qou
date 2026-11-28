@@ -305,11 +305,11 @@
           "heading": true
         },
         {
-          "term": "unfolded spectrum",
+          "term": "zero modes",
           "heading": false
         },
         {
-          "term": "spectral density",
+          "term": "unfolded spectrum",
           "heading": false
         },
         {
@@ -317,11 +317,11 @@
           "heading": false
         },
         {
-          "term": "spectral correlators",
+          "term": "spectral density",
           "heading": false
         },
         {
-          "term": "zero modes",
+          "term": "spectral correlators",
           "heading": false
         },
         {
@@ -597,7 +597,7 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "wettig",
           "heading": false
         }
       ],
@@ -647,11 +647,11 @@
       "heading": false
     },
     {
-      "term": "chiral phase",
+      "term": "chrmt space",
       "heading": false
     },
     {
-      "term": "chrmt space",
+      "term": "chiral phase",
       "heading": false
     },
     {

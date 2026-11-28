@@ -142,11 +142,11 @@
           "heading": false
         },
         {
-          "term": "rigid backward",
+          "term": "mrm rig",
           "heading": false
         },
         {
-          "term": "mrm rig",
+          "term": "rigid backward",
           "heading": false
         },
         {
@@ -158,11 +158,11 @@
           "heading": false
         },
         {
-          "term": "nondegenerate rigid",
+          "term": "homomorphism opn",
           "heading": false
         },
         {
-          "term": "homomorphism opn",
+          "term": "nondegenerate rigid",
           "heading": false
         }
       ],

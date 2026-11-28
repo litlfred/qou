@@ -440,11 +440,11 @@
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "ﬁrst chern",
           "heading": false
         },
         {
-          "term": "ﬁrst chern",
+          "term": "line bundle",
           "heading": false
         }
       ],
@@ -560,12 +560,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "variety",
-          "heading": true
-        },
-        {
           "term": "hyperbolic",
           "heading": false
+        },
+        {
+          "term": "variety",
+          "heading": true
         },
         {
           "term": "rho",
@@ -604,11 +604,11 @@
           "heading": false
         },
         {
-          "term": "affine coordinate",
+          "term": "mathbb defined",
           "heading": false
         },
         {
-          "term": "mathbb defined",
+          "term": "affine coordinate",
           "heading": false
         },
         {
@@ -810,11 +810,11 @@
       "heading": false
     },
     {
-      "term": "volume conjecture",
+      "term": "let rho",
       "heading": false
     },
     {
-      "term": "let rho",
+      "term": "volume conjecture",
       "heading": false
     },
     {
@@ -822,7 +822,7 @@
       "heading": false
     },
     {
-      "term": "ccgls proposition",
+      "term": "knot complement",
       "heading": false
     }
   ],

@@ -284,12 +284,12 @@
           "heading": false
         },
         {
-          "term": "essential corners",
-          "heading": false
-        },
-        {
           "term": "kashaev invariant",
           "heading": true
+        },
+        {
+          "term": "essential corners",
+          "heading": false
         },
         {
           "term": "essential triangulation",
@@ -392,11 +392,11 @@
           "heading": false
         },
         {
-          "term": "essential open",
+          "term": "corners among",
           "heading": false
         },
         {
-          "term": "corners among",
+          "term": "essential open",
           "heading": false
         }
       ],
@@ -536,7 +536,7 @@
           "heading": false
         },
         {
-          "term": "ones lying",
+          "term": "decomposition mathcal",
           "heading": false
         }
       ],
@@ -704,11 +704,11 @@
           "heading": false
         },
         {
-          "term": "cylinders",
+          "term": "glued",
           "heading": false
         },
         {
-          "term": "glued",
+          "term": "head",
           "heading": false
         }
       ],
@@ -788,11 +788,11 @@
           "heading": false
         },
         {
-          "term": "hitoshi murakami",
+          "term": "nathan dunfield",
           "heading": false
         },
         {
-          "term": "nathan dunfield",
+          "term": "hitoshi murakami",
           "heading": false
         },
         {

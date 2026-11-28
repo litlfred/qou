@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "rayleigh property",
+          "term": "regression",
           "heading": false
         },
         {
-          "term": "regression",
+          "term": "rayleigh property",
           "heading": false
         },
         {
@@ -328,11 +328,11 @@
           "heading": false
         },
         {
-          "term": "non-decreasing",
+          "term": "strengthening",
           "heading": false
         },
         {
-          "term": "strengthening",
+          "term": "non-decreasing",
           "heading": false
         }
       ],
@@ -669,7 +669,7 @@
       "heading": true
     },
     {
-      "term": "correlated random",
+      "term": "chernoff bound",
       "heading": false
     }
   ],

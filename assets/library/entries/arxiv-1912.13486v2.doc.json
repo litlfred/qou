@@ -221,7 +221,7 @@
           "heading": false
         },
         {
-          "term": "aligned s-s",
+          "term": "aligned theta",
           "heading": false
         }
       ],
@@ -337,11 +337,11 @@
           "heading": false
         },
         {
-          "term": "v-s",
+          "term": "mathbb vec",
           "heading": false
         },
         {
-          "term": "mathbb vec",
+          "term": "v-s",
           "heading": false
         },
         {
@@ -369,11 +369,11 @@
           "heading": false
         },
         {
-          "term": "kirby move",
+          "term": "plumbing graph",
           "heading": false
         },
         {
-          "term": "plumbing graph",
+          "term": "kirby move",
           "heading": false
         },
         {

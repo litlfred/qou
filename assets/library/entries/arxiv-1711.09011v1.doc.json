@@ -364,11 +364,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "clifford algebra",
+          "term": "artin braid",
           "heading": true
         },
         {
-          "term": "artin braid",
+          "term": "clifford algebra",
           "heading": true
         },
         {
@@ -436,12 +436,12 @@
           "heading": true
         },
         {
-          "term": "e1e",
-          "heading": false
-        },
-        {
           "term": "quaternions",
           "heading": true
+        },
+        {
+          "term": "e1e",
+          "heading": false
         },
         {
           "term": "e12e",

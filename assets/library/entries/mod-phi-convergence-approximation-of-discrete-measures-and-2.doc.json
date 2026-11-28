@@ -312,15 +312,15 @@
           "heading": false
         },
         {
+          "term": "freddy delbaen",
+          "heading": false
+        },
+        {
           "term": "asymptotiques des",
           "heading": false
         },
         {
           "term": "des approximations",
-          "heading": false
-        },
-        {
-          "term": "freddy delbaen",
           "heading": false
         },
         {
@@ -336,7 +336,7 @@
           "heading": false
         },
         {
-          "term": "mod-φ convergence",
+          "term": "pierre-loïc méliot",
           "heading": false
         }
       ],
@@ -395,11 +395,11 @@
           "heading": false
         },
         {
-          "term": "dtv",
+          "term": "bernoulli random",
           "heading": false
         },
         {
-          "term": "bernoulli random",
+          "term": "dtv",
           "heading": false
         },
         {
@@ -431,12 +431,12 @@
           "heading": false
         },
         {
-          "term": "khintchine exponent",
-          "heading": false
-        },
-        {
           "term": "divisible",
           "heading": true
+        },
+        {
+          "term": "khintchine exponent",
+          "heading": false
         },
         {
           "term": "divisible law",
@@ -531,11 +531,11 @@
           "heading": false
         },
         {
-          "term": "convergent fourier",
+          "term": "proximation scheme",
           "heading": false
         },
         {
-          "term": "proximation scheme",
+          "term": "convergent fourier",
           "heading": false
         },
         {
@@ -543,11 +543,11 @@
           "heading": false
         },
         {
-          "term": "mod-φ convergent",
+          "term": "eλnφ",
           "heading": false
         },
         {
-          "term": "eλnφ",
+          "term": "wiener theorem",
           "heading": false
         }
       ],
@@ -591,11 +591,11 @@
           "heading": false
         },
         {
-          "term": "toy-model",
+          "term": "independent bernoulli",
           "heading": false
         },
         {
-          "term": "independent bernoulli",
+          "term": "toy-model",
           "heading": false
         }
       ],
@@ -947,19 +947,19 @@
           "heading": true
         },
         {
-          "term": "dtv",
-          "heading": false
-        },
-        {
           "term": "σ2λn",
           "heading": false
         },
         {
-          "term": "institut fourier",
+          "term": "dtv",
           "heading": false
         },
         {
           "term": "discrete measures",
+          "heading": false
+        },
+        {
+          "term": "institut fourier",
           "heading": false
         }
       ],
@@ -1119,11 +1119,11 @@
           "heading": false
         },
         {
-          "term": "generalized weighted",
+          "term": "generating series",
           "heading": false
         },
         {
-          "term": "generating series",
+          "term": "generalized weighted",
           "heading": false
         },
         {
@@ -1399,6 +1399,10 @@
           "heading": true
         },
         {
+          "term": "eiξ eiζ",
+          "heading": false
+        },
+        {
           "term": "cycle-type",
           "heading": true
         },
@@ -1416,10 +1420,6 @@
         },
         {
           "term": "institut fourier",
-          "heading": false
-        },
-        {
-          "term": "random independent",
           "heading": false
         }
       ],
@@ -1507,11 +1507,11 @@
           "heading": false
         },
         {
-          "term": "mod-φ convergence",
+          "term": "erdős kac",
           "heading": false
         },
         {
-          "term": "erdős kac",
+          "term": "mod-φ convergence",
           "heading": false
         },
         {
@@ -1549,15 +1549,11 @@
       "heading": false
     },
     {
-      "term": "poisson random",
-      "heading": true
-    },
-    {
-      "term": "eiξ",
+      "term": "eiξ eiζ",
       "heading": false
     },
     {
-      "term": "random variables",
+      "term": "poisson random",
       "heading": true
     },
     {
@@ -1565,12 +1561,16 @@
       "heading": false
     },
     {
-      "term": "general approximation",
+      "term": "random variables",
       "heading": true
     },
     {
       "term": "divisible random",
       "heading": false
+    },
+    {
+      "term": "general approximation",
+      "heading": true
     },
     {
       "term": "gaussian approximation",

@@ -376,11 +376,11 @@
           "heading": false
         },
         {
-          "term": "h2m",
+          "term": "proper homotopy",
           "heading": false
         },
         {
-          "term": "proper homotopy",
+          "term": "h2m",
           "heading": false
         },
         {
@@ -400,7 +400,7 @@
           "heading": false
         },
         {
-          "term": "weyl",
+          "term": "construction",
           "heading": true
         }
       ],
@@ -560,16 +560,16 @@
           "heading": false
         },
         {
-          "term": "coherent",
-          "heading": true
+          "term": "invariant eigendistributions",
+          "heading": false
         },
         {
           "term": "h2n",
           "heading": false
         },
         {
-          "term": "invariant eigendistributions",
-          "heading": false
+          "term": "coherent",
+          "heading": true
         }
       ],
       "extract": "To bring in the Integral Formula we need to pass from the conormal variety Z of the K-action to the conormal variety S of the Go-action by means of the involution ι : (x, y) →(x, ¯y) of g = go × go which interchanges go = {(x, ¯x)} and k = {(x, x)}. Use this automorphism ι to transfer the represention of W on H∗(Z) constructed above from Z to S. It is still induced by the transformations aλ(w) = pwλ(w)−1 ◦pλ with pλ",
@@ -615,11 +615,11 @@
           "heading": false
         },
         {
-          "term": "conormal variety",
+          "term": "global character",
           "heading": false
         },
         {
-          "term": "global character",
+          "term": "conormal variety",
           "heading": false
         },
         {
@@ -707,11 +707,11 @@
           "heading": false
         },
         {
-          "term": "h2n",
+          "term": "h2e",
           "heading": false
         },
         {
-          "term": "h2e",
+          "term": "h2n",
           "heading": false
         },
         {
@@ -931,11 +931,11 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "homotopy equivalence",
           "heading": false
         },
         {
-          "term": "homotopy equivalence",
+          "term": "dist",
           "heading": false
         },
         {
@@ -979,15 +979,11 @@
           "heading": false
         },
         {
-          "term": "des espaces",
-          "heading": false
-        },
-        {
           "term": "weyl groups",
           "heading": false
         },
         {
-          "term": "des groupes",
+          "term": "des espaces",
           "heading": false
         },
         {
@@ -995,11 +991,15 @@
           "heading": false
         },
         {
-          "term": "vogan",
+          "term": "des groupes",
           "heading": false
         },
         {
           "term": "harish-chandra modules",
+          "heading": false
+        },
+        {
+          "term": "vogan",
           "heading": false
         },
         {
@@ -1041,11 +1041,11 @@
       "heading": false
     },
     {
-      "term": "conormal varieties",
+      "term": "h2e",
       "heading": false
     },
     {
-      "term": "h2e",
+      "term": "conormal varieties",
       "heading": false
     },
     {

@@ -677,11 +677,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "alpha ran",
+          "term": "rootl sum",
           "heading": false
         },
         {
-          "term": "rootl sum",
+          "term": "alpha ran",
           "heading": false
         },
         {
@@ -777,12 +777,12 @@
           "heading": false
         },
         {
-          "term": "vee seteq",
-          "heading": false
-        },
-        {
           "term": "crystal",
           "heading": true
+        },
+        {
+          "term": "vee seteq",
+          "heading": false
         },
         {
           "term": "soplus beta",
@@ -797,11 +797,11 @@
           "heading": false
         },
         {
-          "term": "upper crystal",
+          "term": "crystal lattice",
           "heading": false
         },
         {
-          "term": "crystal lattice",
+          "term": "upper crystal",
           "heading": false
         }
       ],
@@ -1503,11 +1503,11 @@
           "heading": false
         },
         {
-          "term": "map iota",
+          "term": "cdot phi",
           "heading": false
         },
         {
-          "term": "cdot phi",
+          "term": "map iota",
           "heading": false
         },
         {
@@ -1591,11 +1591,11 @@
           "heading": false
         },
         {
-          "term": "zeta ran",
+          "term": "zeta lambda",
           "heading": false
         },
         {
-          "term": "zeta lambda",
+          "term": "zeta ran",
           "heading": false
         },
         {
@@ -1607,7 +1607,7 @@
           "heading": true
         },
         {
-          "term": "ran delta",
+          "term": "tensm",
           "heading": false
         }
       ],
@@ -1695,15 +1695,15 @@
           "heading": false
         },
         {
+          "term": "crystal lattice",
+          "heading": false
+        },
+        {
           "term": "lambda vee",
           "heading": false
         },
         {
           "term": "lambda otimes",
-          "heading": false
-        },
-        {
-          "term": "crystal lattice",
           "heading": false
         }
       ],
@@ -1894,11 +1894,11 @@
           "heading": false
         },
         {
-          "term": "end prop",
+          "term": "ref prop",
           "heading": false
         },
         {
-          "term": "ref prop",
+          "term": "end prop",
           "heading": false
         },
         {
@@ -2001,11 +2001,11 @@
           "heading": false
         },
         {
-          "term": "semicanonical bases",
+          "term": "crystal bases",
           "heading": false
         },
         {
-          "term": "crystal bases",
+          "term": "semicanonical bases",
           "heading": false
         },
         {
@@ -2096,7 +2096,7 @@
       "heading": false
     },
     {
-      "term": "conv rmat",
+      "term": "item conv",
       "heading": false
     }
   ],

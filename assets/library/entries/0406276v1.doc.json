@@ -262,7 +262,7 @@
           "heading": false
         },
         {
-          "term": "steady-state",
+          "term": "subdomains",
           "heading": false
         }
       ],
@@ -398,11 +398,11 @@
           "heading": false
         },
         {
-          "term": "subdomains",
+          "term": "jason",
           "heading": false
         },
         {
-          "term": "jason",
+          "term": "subdomains",
           "heading": false
         },
         {
@@ -482,11 +482,11 @@
           "heading": false
         },
         {
-          "term": "scalar laplacian",
+          "term": "biot-savart operator",
           "heading": false
         },
         {
-          "term": "biot-savart operator",
+          "term": "scalar laplacian",
           "heading": false
         }
       ],
@@ -834,11 +834,11 @@
           "heading": false
         },
         {
-          "term": "norm",
+          "term": "vector field",
           "heading": false
         },
         {
-          "term": "vector field",
+          "term": "norm",
           "heading": false
         },
         {
@@ -890,7 +890,7 @@
           "heading": false
         },
         {
-          "term": "self-adjoint",
+          "term": "divergence-free",
           "heading": false
         }
       ],
@@ -980,11 +980,11 @@
       "heading": false
     },
     {
-      "term": "biot-savart operator",
+      "term": "gauss linking",
       "heading": false
     },
     {
-      "term": "gauss linking",
+      "term": "biot-savart operator",
       "heading": false
     },
     {

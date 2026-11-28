@@ -2578,11 +2578,11 @@
           "heading": false
         },
         {
-          "term": "eisenstein series",
+          "term": "cohomology classes",
           "heading": false
         },
         {
-          "term": "cohomology classes",
+          "term": "eisenstein series",
           "heading": false
         },
         {
@@ -2825,7 +2825,7 @@
           "heading": false
         },
         {
-          "term": "operators",
+          "term": "modulo",
           "heading": false
         }
       ],
@@ -3236,11 +3236,11 @@
           "heading": false
         },
         {
-          "term": "c4m",
+          "term": "norm-compatibility relations",
           "heading": false
         },
         {
-          "term": "norm-compatibility relations",
+          "term": "c4m",
           "heading": false
         },
         {
@@ -3320,11 +3320,11 @@
           "heading": false
         },
         {
-          "term": "duration",
+          "term": "divisible",
           "heading": false
         },
         {
-          "term": "divisible",
+          "term": "duration",
           "heading": false
         }
       ],
@@ -3468,11 +3468,11 @@
           "heading": false
         },
         {
-          "term": "c4k",
+          "term": "eord",
           "heading": false
         },
         {
-          "term": "eord",
+          "term": "c4k",
           "heading": false
         },
         {
@@ -3484,11 +3484,11 @@
           "heading": false
         },
         {
-          "term": "clas",
+          "term": "bianchi modular",
           "heading": false
         },
         {
-          "term": "bianchi modular",
+          "term": "clas",
           "heading": false
         },
         {
@@ -3556,11 +3556,11 @@
           "heading": false
         },
         {
-          "term": "automorphic forms",
+          "term": "let skk",
           "heading": false
         },
         {
-          "term": "let skk",
+          "term": "automorphic forms",
           "heading": false
         },
         {
@@ -3704,11 +3704,11 @@
           "heading": false
         },
         {
-          "term": "dirichlet l-series",
+          "term": "bianchi modular",
           "heading": false
         },
         {
-          "term": "bianchi modular",
+          "term": "dirichlet l-series",
           "heading": false
         },
         {
@@ -4023,11 +4023,11 @@
           "heading": false
         },
         {
-          "term": "harmonic sums",
+          "term": "multiple zeta",
           "heading": false
         },
         {
-          "term": "multiple zeta",
+          "term": "harmonic sums",
           "heading": false
         }
       ],
@@ -4047,11 +4047,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "deﬁnitions",
+          "term": "jarossay",
           "heading": false
         },
         {
-          "term": "jarossay",
+          "term": "deﬁnitions",
           "heading": false
         },
         {
@@ -4190,8 +4190,8 @@
           "heading": false
         },
         {
-          "term": "crystalline",
-          "heading": true
+          "term": "noncommutative generating",
+          "heading": false
         }
       ],
       "extract": "the pull back of X by σ iterated α times. Let φ be the Frobenius of the crystalline pro-unipotent fundamental groupoid of P1 \\ {0, µN, ∞} [Deligne 1989, Sections 11 and 13.6]. It is a σ-linear isomorphism of groupoids πun,dR 1 (X(p)) ∼ −→ πun,dR 1 (X). For any α ∈N∗, the Frobenius iterated α times is φα = (σ α−1)∗φ ◦· · · ◦σ ∗(φ) ◦φ. It is a σ α- linear isomorphism of groupoids πun,dR 1 (X(pα)) ∼ −→πun,dR 1 (X).",
@@ -4870,7 +4870,7 @@
           "heading": false
         },
         {
-          "term": "harmonic actions",
+          "term": "p-adic cyclotomic",
           "heading": false
         }
       ],
@@ -4982,11 +4982,11 @@
           "heading": false
         },
         {
-          "term": "nam",
+          "term": "harmonic frobenius",
           "heading": false
         },
         {
-          "term": "harmonic frobenius",
+          "term": "nam",
           "heading": false
         },
         {
@@ -5034,12 +5034,12 @@
           "heading": false
         },
         {
-          "term": "iterations",
-          "heading": true
-        },
-        {
           "term": "frobenius",
           "heading": false
+        },
+        {
+          "term": "iterations",
+          "heading": true
         }
       ],
       "extract": "deﬁned the map of comparison, from integrals to series, comp6 ∫: K⟨⟨e0∪µN ⟩⟩N o(1) →K⟨⟨e0∪µN ⟩⟩har,o(1), by (comp6 ∫((gξ)ξ∈µN(K)))[eξd+1end−1 0 eξd · · · en1−1 0 eξ1] = (−1)d X ξ∈µN(K) ξ −pαgξ \u0014 1 1 −e0 eξd+1end−1 0 eξd · · · en1−1 0 eξ1 \u0015 . In the context of this paper, it is natural to deﬁne a variant of the map of comparison from integral to series, which takes into account the properties of the iterated",
@@ -5250,11 +5250,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "harmonic ihara",
+          "term": "ihara bracket",
           "heading": true
         },
         {
-          "term": "ihara bracket",
+          "term": "harmonic ihara",
           "heading": true
         },
         {
@@ -5338,11 +5338,11 @@
           "heading": false
         },
         {
-          "term": "multiple harmonic",
+          "term": "zbl",
           "heading": false
         },
         {
-          "term": "zbl",
+          "term": "multiple harmonic",
           "heading": false
         },
         {
@@ -5382,15 +5382,15 @@
           "heading": false
         },
         {
-          "term": "nous",
-          "heading": false
-        },
-        {
           "term": "berthelot",
           "heading": false
         },
         {
-          "term": "les",
+          "term": "nous",
+          "heading": false
+        },
+        {
+          "term": "corps",
           "heading": false
         }
       ],
@@ -5418,7 +5418,7 @@
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "foncteur rig",
           "heading": false
         },
         {
@@ -5426,11 +5426,11 @@
           "heading": false
         },
         {
-          "term": "foncteur rig",
+          "term": "une catégorie",
           "heading": false
         },
         {
-          "term": "est monoïdal",
+          "term": "catégorie monoïdale",
           "heading": false
         },
         {
@@ -5438,7 +5438,7 @@
           "heading": false
         },
         {
-          "term": "rnew est",
+          "term": "est monoïdal",
           "heading": false
         }
       ],
@@ -5462,11 +5462,11 @@
           "heading": true
         },
         {
-          "term": "algébriques",
+          "term": "motifs",
           "heading": true
         },
         {
-          "term": "motifs",
+          "term": "algébriques",
           "heading": true
         }
       ],
@@ -5490,6 +5490,10 @@
           "heading": false
         },
         {
+          "term": "est monoïdale",
+          "heading": false
+        },
+        {
           "term": "est une",
           "heading": false
         },
@@ -5498,7 +5502,7 @@
           "heading": false
         },
         {
-          "term": "est monoïdale",
+          "term": "catégorie monoïdale",
           "heading": false
         },
         {
@@ -5506,15 +5510,11 @@
           "heading": false
         },
         {
-          "term": "une catégorie",
+          "term": "cocubique enrichi",
           "heading": false
         },
         {
-          "term": "qui est",
-          "heading": false
-        },
-        {
-          "term": "est construite",
+          "term": "catégorie triangulée",
           "heading": false
         }
       ],
@@ -5550,15 +5550,15 @@
           "heading": false
         },
         {
-          "term": "est monoïdale",
-          "heading": false
-        },
-        {
-          "term": "est une",
-          "heading": false
-        },
-        {
           "term": "catégorie monoïdale",
+          "heading": false
+        },
+        {
+          "term": "weil rigide",
+          "heading": false
+        },
+        {
+          "term": "une catégorie",
           "heading": false
         },
         {
@@ -5594,7 +5594,7 @@
           "heading": false
         },
         {
-          "term": "une adjonction",
+          "term": "catégorie fda",
           "heading": false
         },
         {
@@ -5602,7 +5602,7 @@
           "heading": false
         },
         {
-          "term": "catégorie fda",
+          "term": "une adjonction",
           "heading": false
         },
         {
@@ -5638,7 +5638,19 @@
           "heading": false
         },
         {
+          "term": "inﬁnies rigda",
+          "heading": false
+        },
+        {
           "term": "inﬁnies engendrée",
+          "heading": false
+        },
+        {
+          "term": "sommes inﬁnies",
+          "heading": false
+        },
+        {
+          "term": "triangulée avec",
           "heading": false
         },
         {
@@ -5647,18 +5659,6 @@
         },
         {
           "term": "est dans",
-          "heading": false
-        },
-        {
-          "term": "inﬁnies rigda",
-          "heading": false
-        },
-        {
-          "term": "sommes inﬁnies",
-          "heading": false
-        },
-        {
-          "term": "qui est",
           "heading": false
         }
       ],
@@ -5686,10 +5686,6 @@
           "heading": false
         },
         {
-          "term": "sur rigda",
-          "heading": false
-        },
-        {
           "term": "rel rigda",
           "heading": false
         },
@@ -5698,7 +5694,11 @@
           "heading": false
         },
         {
-          "term": "une cohomologie",
+          "term": "sur rigda",
+          "heading": false
+        },
+        {
+          "term": "weil rigide",
           "heading": false
         },
         {
@@ -5706,7 +5706,7 @@
           "heading": false
         },
         {
-          "term": "weil rigide",
+          "term": "une cohomologie",
           "heading": false
         }
       ],
@@ -5738,15 +5738,11 @@
           "heading": false
         },
         {
-          "term": "niveau par",
-          "heading": false
-        },
-        {
-          "term": "dans les",
-          "heading": false
-        },
-        {
           "term": "avec transferts",
+          "heading": false
+        },
+        {
+          "term": "transferts sur",
           "heading": false
         },
         {
@@ -5754,7 +5750,11 @@
           "heading": false
         },
         {
-          "term": "transferts sur",
+          "term": "niveau par",
+          "heading": false
+        },
+        {
+          "term": "dans les",
           "heading": false
         }
       ],
@@ -5778,19 +5778,15 @@
           "heading": true
         },
         {
-          "term": "complexe",
-          "heading": true
-        },
-        {
           "term": "dln ˆti",
           "heading": false
         },
         {
-          "term": "des dln",
-          "heading": false
+          "term": "complexe",
+          "heading": true
         },
         {
-          "term": "pour oalg",
+          "term": "des dln",
           "heading": false
         },
         {
@@ -5798,11 +5794,15 @@
           "heading": false
         },
         {
-          "term": "est donné",
+          "term": "pour oalg",
           "heading": false
         },
         {
           "term": "morphisme évident",
+          "heading": false
+        },
+        {
+          "term": "est donné",
           "heading": false
         }
       ],
@@ -5878,11 +5878,11 @@
           "heading": false
         },
         {
-          "term": "entraîne que",
+          "term": "géométriquement connexe",
           "heading": false
         },
         {
-          "term": "géométriquement connexe",
+          "term": "entraîne que",
           "heading": false
         },
         {
@@ -5942,12 +5942,12 @@
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "foncteur triangulé",
           "heading": false
         },
         {
-          "term": "une algèbre",
-          "heading": false
+          "term": "galois motivique",
+          "heading": true
         }
       ],
       "extract": "Tout au long de la section, on ﬁxe un corps K muni d’une valuation de hauteur 1 et on note b K son complété. On désigne par K ◦et b K ◦les anneaux de valuation de K et b K, et on note k le corps résiduel de K ◦qu’on identiﬁe à celui de b K ◦. On suppose que la caractéristique de K est nulle et on ne fait pas d’hypothèses sur la caractéristique de k. On ﬁxe une Q-algèbre 3. Ici, nous allons munir la nouvelle",
@@ -5978,11 +5978,11 @@
           "heading": false
         },
         {
-          "term": "comme étant",
+          "term": "dqc",
           "heading": false
         },
         {
-          "term": "dqc",
+          "term": "comme étant",
           "heading": false
         },
         {
@@ -6018,15 +6018,15 @@
           "heading": false
         },
         {
-          "term": "est une",
-          "heading": false
-        },
-        {
           "term": "motifs mixtes",
           "heading": false
         },
         {
           "term": "tannakienne des",
+          "heading": false
+        },
+        {
+          "term": "est une",
           "heading": false
         },
         {
@@ -6062,11 +6062,11 @@
           "heading": false
         },
         {
-          "term": "édité par",
+          "term": "zbl",
           "heading": false
         },
         {
-          "term": "zbl",
+          "term": "édité par",
           "heading": false
         },
         {
@@ -6074,11 +6074,11 @@
           "heading": false
         },
         {
-          "term": "géométrie algébrique",
+          "term": "ayoub",
           "heading": false
         },
         {
-          "term": "ayoub",
+          "term": "géométrie algébrique",
           "heading": false
         },
         {
@@ -6210,11 +6210,11 @@
           "heading": false
         },
         {
-          "term": "hilbert modular",
+          "term": "modular forms",
           "heading": false
         },
         {
-          "term": "modular forms",
+          "term": "hilbert modular",
           "heading": false
         },
         {
@@ -6374,11 +6374,11 @@
           "heading": false
         },
         {
-          "term": "dperf",
+          "term": "localization distinguished",
           "heading": false
         },
         {
-          "term": "localization distinguished",
+          "term": "dperf",
           "heading": false
         },
         {
@@ -6466,11 +6466,11 @@
           "heading": false
         },
         {
-          "term": "class thv",
+          "term": "thom isomorphism",
           "heading": false
         },
         {
-          "term": "thom isomorphism",
+          "term": "class thv",
           "heading": false
         },
         {
@@ -6610,11 +6610,11 @@
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "sm-lb",
           "heading": false
         },
         {
-          "term": "sm-lb",
+          "term": "line bundle",
           "heading": false
         },
         {
@@ -6866,11 +6866,11 @@
           "heading": true
         },
         {
-          "term": "complex kos",
+          "term": "dperf",
           "heading": false
         },
         {
-          "term": "dperf",
+          "term": "complex kos",
           "heading": false
         },
         {
@@ -6926,15 +6926,15 @@
           "heading": false
         },
         {
+          "term": "a0a1a2a",
+          "heading": false
+        },
+        {
           "term": "conic bundle",
           "heading": false
         },
         {
           "term": "num",
-          "heading": false
-        },
-        {
-          "term": "a0a1a2a",
           "heading": false
         },
         {
@@ -7318,7 +7318,7 @@
           "heading": false
         },
         {
-          "term": "united kingdom",
+          "term": "snaith",
           "heading": false
         }
       ],
@@ -7505,11 +7505,11 @@
           "heading": false
         },
         {
-          "term": "quadratic l-functions",
+          "term": "frobenius acts",
           "heading": false
         },
         {
-          "term": "frobenius acts",
+          "term": "quadratic l-functions",
           "heading": false
         }
       ],
@@ -7689,11 +7689,11 @@
           "heading": false
         },
         {
-          "term": "ﬁxed integer",
+          "term": "g1h",
           "heading": false
         },
         {
-          "term": "g1h",
+          "term": "ﬁxed integer",
           "heading": false
         },
         {
@@ -7741,11 +7741,11 @@
           "heading": false
         },
         {
-          "term": "qβn",
+          "term": "obtain nontrivial",
           "heading": false
         },
         {
-          "term": "obtain nontrivial",
+          "term": "qβn",
           "heading": false
         },
         {
@@ -7896,11 +7896,11 @@
           "heading": false
         },
         {
-          "term": "chang",
+          "term": "davenport",
           "heading": false
         },
         {
-          "term": "davenport",
+          "term": "chang",
           "heading": false
         }
       ],
@@ -7932,7 +7932,7 @@
           "heading": false
         },
         {
-          "term": "utility",
+          "term": "rademacher",
           "heading": false
         }
       ],
@@ -8008,7 +8008,7 @@
           "heading": false
         },
         {
-          "term": "difﬁculties",
+          "term": "trivial bound",
           "heading": false
         }
       ],
@@ -8119,7 +8119,7 @@
           "heading": false
         },
         {
-          "term": "prime numbers",
+          "term": "char",
           "heading": false
         }
       ],
@@ -8211,11 +8211,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sums",
+          "term": "character",
           "heading": true
         },
         {
-          "term": "character",
+          "term": "sums",
           "heading": true
         },
         {
@@ -8598,11 +8598,11 @@
           "heading": false
         },
         {
-          "term": "log",
+          "term": "coordinates",
           "heading": false
         },
         {
-          "term": "coordinates",
+          "term": "log",
           "heading": false
         }
       ],
@@ -8885,11 +8885,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hybrid",
+          "term": "pierce",
           "heading": false
         },
         {
-          "term": "pierce",
+          "term": "hybrid",
           "heading": false
         },
         {
@@ -9061,10 +9061,6 @@
           "heading": false
         },
         {
-          "term": "reynolds correspondent",
-          "heading": false
-        },
-        {
           "term": "let irr",
           "heading": false
         },
@@ -9074,6 +9070,10 @@
         },
         {
           "term": "alperin mckay",
+          "heading": false
+        },
+        {
+          "term": "reynolds correspondent",
           "heading": false
         }
       ],
@@ -9404,7 +9404,7 @@
           "heading": false
         },
         {
-          "term": "ﬁnite groups",
+          "term": "reductive groups",
           "heading": false
         }
       ],
@@ -9516,11 +9516,11 @@
           "heading": false
         },
         {
-          "term": "sgn",
+          "term": "cycles",
           "heading": false
         },
         {
-          "term": "cycles",
+          "term": "sgn",
           "heading": false
         },
         {
@@ -9612,11 +9612,11 @@
           "heading": true
         },
         {
-          "term": "max",
+          "term": "nonroot",
           "heading": false
         },
         {
-          "term": "nonroot",
+          "term": "max",
           "heading": false
         },
         {
@@ -9648,11 +9648,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite extension",
+          "term": "ab-conjugate",
           "heading": false
         },
         {
-          "term": "ab-conjugate",
+          "term": "ﬁnite extension",
           "heading": false
         },
         {
@@ -9712,11 +9712,11 @@
           "heading": false
         },
         {
-          "term": "odd residue",
+          "term": "canonical height",
           "heading": false
         },
         {
-          "term": "canonical height",
+          "term": "odd residue",
           "heading": false
         },
         {
@@ -9764,11 +9764,11 @@
           "heading": true
         },
         {
-          "term": "chain rule",
+          "term": "local height",
           "heading": false
         },
         {
-          "term": "local height",
+          "term": "chain rule",
           "heading": false
         }
       ],
@@ -9823,11 +9823,11 @@
           "heading": false
         },
         {
-          "term": "p-adic mandelbrot",
+          "term": "galois representations",
           "heading": false
         },
         {
-          "term": "galois representations",
+          "term": "p-adic mandelbrot",
           "heading": false
         },
         {
@@ -9913,19 +9913,7 @@
       "heading": true
     },
     {
-      "term": "est dans",
-      "heading": false
-    },
-    {
-      "term": "est une",
-      "heading": false
-    },
-    {
       "term": "quadratic l-functions",
-      "heading": false
-    },
-    {
-      "term": "dirichlet l-functions",
       "heading": false
     },
     {
@@ -9933,15 +9921,27 @@
       "heading": true
     },
     {
+      "term": "dirichlet l-functions",
+      "heading": false
+    },
+    {
       "term": "harmonic frobenius",
       "heading": true
     },
     {
-      "term": "foncteur est",
+      "term": "p-adic iterated",
       "heading": false
     },
     {
-      "term": "rig est",
+      "term": "p-adic integer",
+      "heading": false
+    },
+    {
+      "term": "est dans",
+      "heading": false
+    },
+    {
+      "term": "foncteur est",
       "heading": false
     }
   ],

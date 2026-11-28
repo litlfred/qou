@@ -296,7 +296,7 @@
           "heading": false
         },
         {
-          "term": "physical temperature",
+          "term": "dirac modes",
           "heading": false
         }
       ],
@@ -332,20 +332,20 @@
           "heading": false
         },
         {
-          "term": "spectrum",
-          "heading": true
-        },
-        {
           "term": "dirac modes",
           "heading": false
         },
         {
-          "term": "transition",
+          "term": "spectrum",
           "heading": true
         },
         {
           "term": "ulsd",
           "heading": false
+        },
+        {
+          "term": "transition",
+          "heading": true
         }
       ],
       "extract": "[]{#se:AtitDs label=\"se:AtitDs\"} Previously it was seen that in the high temperature deconfining phase of $SU(2)$ Yang-Mills theory there is a transition in the staggered Dirac spectrum from localized low modes to delocalized modes higher up in the spectrum [@Kovacs:2010wx]. The question we ask here is whether such a transition also occurs in real QCD with light dynamical quarks. This is a non-trivial question since",
@@ -380,11 +380,11 @@
           "heading": false
         },
         {
-          "term": "localized states",
+          "term": "band center",
           "heading": false
         },
         {
-          "term": "band center",
+          "term": "localized states",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "participation ratio",
+          "term": "delocalized modes",
           "heading": false
         },
         {
-          "term": "delocalized modes",
+          "term": "participation ratio",
           "heading": false
         },
         {
@@ -484,7 +484,7 @@
           "heading": false
         },
         {
-          "term": "eigenmodes",
+          "term": "eigenmode",
           "heading": false
         },
         {
@@ -572,7 +572,7 @@
           "heading": false
         },
         {
-          "term": "eigenmodes",
+          "term": "finer lattices",
           "heading": false
         }
       ],
@@ -612,11 +612,11 @@
           "heading": false
         },
         {
-          "term": "spacing statistics",
+          "term": "lattice spacing",
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "spacing statistics",
           "heading": false
         },
         {
@@ -738,6 +738,10 @@
       "heading": false
     },
     {
+      "term": "localized modes",
+      "heading": true
+    },
+    {
       "term": "localized eigenmodes",
       "heading": true
     },
@@ -750,11 +754,11 @@
       "heading": true
     },
     {
-      "term": "delocalized states",
+      "term": "quark modes",
       "heading": false
     },
     {
-      "term": "lowest eigenmodes",
+      "term": "delocalized states",
       "heading": false
     },
     {
@@ -762,15 +766,11 @@
       "heading": true
     },
     {
-      "term": "separating localized",
+      "term": "lowest eigenmodes",
       "heading": false
     },
     {
-      "term": "physical temperature",
-      "heading": true
-    },
-    {
-      "term": "become localized",
+      "term": "separating localized",
       "heading": false
     },
     {
@@ -778,7 +778,7 @@
       "heading": false
     },
     {
-      "term": "quark modes",
+      "term": "become localized",
       "heading": false
     }
   ],

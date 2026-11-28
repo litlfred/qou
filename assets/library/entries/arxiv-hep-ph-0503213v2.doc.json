@@ -217,11 +217,11 @@
           "heading": false
         },
         {
-          "term": "electric charge",
+          "term": "twist through",
           "heading": false
         },
         {
-          "term": "twist through",
+          "term": "electric charge",
           "heading": false
         },
         {
@@ -269,11 +269,11 @@
           "heading": false
         },
         {
-          "term": "charged fermions",
+          "term": "beta reproduces",
           "heading": false
         },
         {
-          "term": "beta reproduces",
+          "term": "charged fermions",
           "heading": false
         }
       ],
@@ -321,7 +321,7 @@
           "heading": false
         },
         {
-          "term": "origin",
+          "term": "fermion",
           "heading": false
         }
       ],
@@ -369,8 +369,8 @@
           "heading": false
         },
         {
-          "term": "discussion",
-          "heading": true
+          "term": "bosons",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:discussion label=\"sec:discussion\"} The Helon Model differs from previous preon models in that we have chosen to describe the properties of composite fermions and bosons not in terms of fundamental properties of the preons themselves (e.g. hypercolour), but in the interrelations between the preons (in essence extending the idea behind Harari and Shupe's original explanation of colour charge to other",

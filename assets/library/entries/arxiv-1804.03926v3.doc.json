@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "weighted poincar",
+          "term": "type inequalities",
           "heading": false
         },
         {
-          "term": "type inequalities",
+          "term": "weighted poincar",
           "heading": false
         },
         {
@@ -392,7 +392,7 @@
           "heading": false
         },
         {
-          "term": "remains bounded",
+          "term": "exp",
           "heading": false
         }
       ],
@@ -552,15 +552,11 @@
           "heading": false
         },
         {
-          "term": "sobolev inequalities",
-          "heading": false
-        },
-        {
           "term": "michel ledoux",
           "heading": false
         },
         {
-          "term": "stein kernels",
+          "term": "sobolev inequalities",
           "heading": false
         },
         {
@@ -568,7 +564,11 @@
           "heading": false
         },
         {
-          "term": "poincar e-type",
+          "term": "stein kernels",
+          "heading": false
+        },
+        {
+          "term": "malliavin calculus",
           "heading": false
         }
       ],
@@ -602,15 +602,15 @@
       "heading": true
     },
     {
-      "term": "concentration inequality",
-      "heading": false
-    },
-    {
       "term": "stein method",
       "heading": false
     },
     {
       "term": "having stein",
+      "heading": false
+    },
+    {
+      "term": "concentration inequality",
       "heading": false
     },
     {

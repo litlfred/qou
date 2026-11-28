@@ -241,15 +241,15 @@
           "heading": false
         },
         {
-          "term": "plasma physics",
-          "heading": false
-        },
-        {
           "term": "borromean rings",
           "heading": false
         },
         {
           "term": "linkage",
+          "heading": false
+        },
+        {
+          "term": "plasma physics",
           "heading": false
         }
       ],
@@ -345,8 +345,8 @@
           "heading": false
         },
         {
-          "term": "third-order invariant",
-          "heading": true
+          "term": "frac wedge",
+          "heading": false
         }
       ],
       "extract": "[]{#section-third-order-invariant label=\"section-third-order-invariant\"} In this section we construct a third-order invariant which, under conditions specified below, yields an invariant for three magnetic fields. The derivation is based on some basic knowledge in differential geometry found e.g. in Frankel (1997). We have noted before that ([\\[helicity-density\\]](#helicity-density){reference-type=\"ref\"",
@@ -485,11 +485,11 @@
           "heading": true
         },
         {
-          "term": "reals",
+          "term": "frac right",
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "reals",
           "heading": false
         }
       ],
@@ -787,11 +787,11 @@
       "heading": true
     },
     {
-      "term": "indi wedge",
+      "term": "magnetic flux",
       "heading": false
     },
     {
-      "term": "magnetic flux",
+      "term": "indi wedge",
       "heading": false
     },
     {

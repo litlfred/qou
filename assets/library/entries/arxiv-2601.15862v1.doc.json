@@ -129,7 +129,7 @@
           "heading": false
         },
         {
-          "term": "smallskip",
+          "term": "differential geometry",
           "heading": false
         }
       ],
@@ -173,11 +173,11 @@
           "heading": false
         },
         {
-          "term": "reduced cref",
+          "term": "simeq varprojlim",
           "heading": false
         },
         {
-          "term": "simeq varprojlim",
+          "term": "reduced cref",
           "heading": false
         }
       ],
@@ -299,11 +299,11 @@
       "heading": false
     },
     {
-      "term": "synthetic geometry",
+      "term": "cahiers topos",
       "heading": false
     },
     {
-      "term": "cahiers topos",
+      "term": "synthetic geometry",
       "heading": false
     },
     {

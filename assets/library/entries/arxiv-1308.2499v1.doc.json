@@ -202,11 +202,11 @@
           "heading": false
         },
         {
-          "term": "sign",
+          "term": "ﬁnite-energy",
           "heading": false
         },
         {
-          "term": "ﬁnite-energy",
+          "term": "sign",
           "heading": false
         },
         {
@@ -338,11 +338,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst term",
+          "term": "δintm",
           "heading": false
         },
         {
-          "term": "δintm",
+          "term": "ﬁrst term",
           "heading": false
         },
         {
@@ -382,7 +382,7 @@
           "heading": false
         },
         {
-          "term": "norm",
+          "term": "begin lemma",
           "heading": false
         }
       ],
@@ -430,7 +430,7 @@
           "heading": false
         },
         {
-          "term": "von der",
+          "term": "hara knot",
           "heading": false
         }
       ],
@@ -504,11 +504,11 @@
       "heading": false
     },
     {
-      "term": "sub-critical range",
+      "term": "abs w-v",
       "heading": false
     },
     {
-      "term": "abs w-v",
+      "term": "sub-critical range",
       "heading": false
     }
   ],

@@ -254,11 +254,11 @@
           "heading": false
         },
         {
-          "term": "real stability",
+          "term": "beta leq",
           "heading": false
         },
         {
-          "term": "beta leq",
+          "term": "real stability",
           "heading": false
         }
       ],
@@ -286,11 +286,11 @@
           "heading": true
         },
         {
-          "term": "open circular",
+          "term": "obius transformation",
           "heading": false
         },
         {
-          "term": "obius transformation",
+          "term": "open circular",
           "heading": false
         },
         {
@@ -369,7 +369,7 @@
           "heading": false
         },
         {
-          "term": "preserves hyperbolicity",
+          "term": "dim leq",
           "heading": false
         }
       ],
@@ -603,15 +603,11 @@
       "heading": false
     },
     {
-      "term": "olya cite",
-      "heading": false
-    },
-    {
       "term": "begin itemize",
       "heading": false
     },
     {
-      "term": "overline stable",
+      "term": "olya cite",
       "heading": false
     },
     {
@@ -619,11 +615,15 @@
       "heading": false
     },
     {
-      "term": "open circular",
+      "term": "alpha leq",
       "heading": false
     },
     {
-      "term": "whose zeros",
+      "term": "overline stable",
+      "heading": false
+    },
+    {
+      "term": "olya-schur theorem",
       "heading": false
     }
   ],

@@ -181,11 +181,11 @@
           "heading": false
         },
         {
-          "term": "density rho",
+          "term": "near lambda",
           "heading": false
         },
         {
-          "term": "near lambda",
+          "term": "density rho",
           "heading": false
         },
         {
@@ -413,15 +413,15 @@
           "heading": false
         },
         {
-          "term": "r2n",
-          "heading": false
-        },
-        {
           "term": "recursion relation",
           "heading": false
         },
         {
           "term": "λ2α",
+          "heading": false
+        },
+        {
+          "term": "r2n",
           "heading": false
         }
       ],
@@ -449,15 +449,15 @@
           "heading": true
         },
         {
+          "term": "dtu",
+          "heading": false
+        },
+        {
           "term": "correlations",
           "heading": true
         },
         {
           "term": "x2α",
-          "heading": false
-        },
-        {
-          "term": "christoﬀel-darboux",
           "heading": false
         }
       ],
@@ -531,11 +531,11 @@
       "heading": false
     },
     {
-      "term": "microscopic spectral",
+      "term": "frac lambda",
       "heading": false
     },
     {
-      "term": "frac lambda",
+      "term": "microscopic spectral",
       "heading": false
     },
     {

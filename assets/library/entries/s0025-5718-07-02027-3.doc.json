@@ -224,11 +224,11 @@
           "heading": true
         },
         {
-          "term": "precision",
+          "term": "embarked",
           "heading": false
         },
         {
-          "term": "technique",
+          "term": "precision",
           "heading": false
         }
       ],
@@ -372,11 +372,11 @@
           "heading": false
         },
         {
-          "term": "logn",
+          "term": "rigid analytic",
           "heading": false
         },
         {
-          "term": "rigid analytic",
+          "term": "logn",
           "heading": false
         },
         {
@@ -484,15 +484,15 @@
           "heading": false
         },
         {
-          "term": "calculate logn",
-          "heading": false
-        },
-        {
           "term": "required precision",
           "heading": false
         },
         {
           "term": "gsl",
+          "heading": false
+        },
+        {
+          "term": "calculate logn",
           "heading": false
         }
       ],
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "jeu",
+          "term": "algebraic k-theory",
           "heading": false
         },
         {
-          "term": "algebraic k-theory",
+          "term": "jeu",
           "heading": false
         }
       ],
@@ -648,15 +648,15 @@
       "heading": false
     },
     {
-      "term": "compute logn",
-      "heading": false
-    },
-    {
       "term": "p-adic complex",
       "heading": false
     },
     {
       "term": "p-adic analogue",
+      "heading": false
+    },
+    {
+      "term": "compute logn",
       "heading": false
     },
     {

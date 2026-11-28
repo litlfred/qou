@@ -1156,11 +1156,11 @@
           "heading": false
         },
         {
-          "term": "injective resolution",
+          "term": "mathrm hom",
           "heading": false
         },
         {
-          "term": "mathrm hom",
+          "term": "injective resolution",
           "heading": false
         },
         {
@@ -1236,11 +1236,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "xxsec",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "xxsec",
           "heading": false
         },
         {
@@ -1443,11 +1443,11 @@
           "heading": false
         },
         {
-          "term": "as-regular",
+          "term": "sigma",
           "heading": false
         },
         {
-          "term": "sigma",
+          "term": "as-regular",
           "heading": false
         }
       ],
@@ -2005,11 +2005,11 @@
           "heading": false
         },
         {
-          "term": "global dimension",
+          "term": "mathfrak",
           "heading": false
         },
         {
-          "term": "mathfrak",
+          "term": "global dimension",
           "heading": false
         },
         {
@@ -2287,11 +2287,11 @@
       "heading": false
     },
     {
-      "term": "hence mathop",
+      "term": "mathrm thdim",
       "heading": false
     },
     {
-      "term": "mathrm thdim",
+      "term": "hence mathop",
       "heading": false
     },
     {

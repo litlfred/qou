@@ -90,11 +90,11 @@
           "heading": false
         },
         {
-          "term": "manifolds",
+          "term": "topology",
           "heading": false
         },
         {
-          "term": "topology",
+          "term": "manifolds",
           "heading": false
         },
         {
@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "taming",
+          "term": "andreev",
           "heading": false
         }
       ],
@@ -282,11 +282,11 @@
           "heading": false
         },
         {
-          "term": "promises",
+          "term": "threads",
           "heading": false
         },
         {
-          "term": "threads",
+          "term": "closed simple",
           "heading": false
         },
         {
@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "euler characteristic",
+          "term": "polyhedra",
           "heading": false
         },
         {
-          "term": "polyhedra",
+          "term": "euler characteristic",
           "heading": false
         },
         {
@@ -393,7 +393,7 @@
           "heading": false
         },
         {
-          "term": "grows",
+          "term": "ﬁgure",
           "heading": false
         }
       ],
@@ -666,7 +666,7 @@
           "heading": false
         },
         {
-          "term": "box",
+          "term": "curvature",
           "heading": false
         }
       ],
@@ -814,15 +814,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "visual",
-          "heading": false
-        },
-        {
           "term": "perpendicular",
           "heading": false
         },
         {
-          "term": "meet",
+          "term": "visual",
           "heading": false
         },
         {
@@ -830,11 +826,15 @@
           "heading": false
         },
         {
-          "term": "inﬁnity",
+          "term": "meet",
           "heading": false
         },
         {
           "term": "projective model",
+          "heading": false
+        },
+        {
+          "term": "inﬁnity",
           "heading": false
         }
       ],
@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "projective model",
+          "term": "hyperbolic geometry",
           "heading": false
         },
         {
-          "term": "hyperbolic geometry",
+          "term": "projective model",
           "heading": false
         },
         {
@@ -1107,11 +1107,11 @@
           "heading": false
         },
         {
-          "term": "pur",
+          "term": "triangles",
           "heading": false
         },
         {
-          "term": "angles",
+          "term": "pur",
           "heading": false
         }
       ],

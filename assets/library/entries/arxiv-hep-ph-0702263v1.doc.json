@@ -104,7 +104,7 @@
           "heading": false
         },
         {
-          "term": "boltzmanngasse",
+          "term": "eurodaphne",
           "heading": false
         }
       ],
@@ -179,6 +179,10 @@
           "heading": false
         },
         {
+          "term": "mbox hspace",
+          "heading": false
+        },
+        {
           "term": "resonance exchange",
           "heading": false
         },
@@ -191,19 +195,15 @@
           "heading": false
         },
         {
-          "term": "mbox hspace",
-          "heading": false
-        },
-        {
-          "term": "resonance contributions",
-          "heading": false
-        },
-        {
           "term": "cite ecker",
           "heading": false
         },
         {
           "term": "cite buettiker",
+          "heading": false
+        },
+        {
+          "term": "cite cgl",
           "heading": false
         }
       ],
@@ -239,12 +239,12 @@
           "heading": false
         },
         {
-          "term": "weak",
-          "heading": true
-        },
-        {
           "term": "lecs",
           "heading": false
+        },
+        {
+          "term": "weak",
+          "heading": true
         },
         {
           "term": "plet",
@@ -331,8 +331,8 @@
           "heading": false
         },
         {
-          "term": "dynamical",
-          "heading": true
+          "term": "leftrightarrow",
+          "heading": false
         }
       ],
       "extract": "Radiative corrections for semileptonic weak decays require the incorporation of leptons as dynamical degrees of freedom. The leading-order Lagrangian ${\\cal L}_{e^2p}^{\\rm leptons}(5)$ in Table \\ref{tab:Leff} contains five LECs $X_i$ \\cite{Knecht:1999ag}. With a two-step matching procedure (Standard Model ~$\\leftrightarrow$~ Fermi theory ~$\\leftrightarrow$~ CHPT), Descotes-Genon and Moussallam have recently",
@@ -359,15 +359,15 @@
           "heading": false
         },
         {
+          "term": "endeavour",
+          "heading": false
+        },
+        {
           "term": "giulia",
           "heading": false
         },
         {
           "term": "eurodaphne",
-          "heading": false
-        },
-        {
-          "term": "next-to-next-to-leading-order",
           "heading": false
         }
       ],
@@ -403,11 +403,11 @@
       "heading": false
     },
     {
-      "term": "chiral resonance",
+      "term": "chiral lagrangians",
       "heading": false
     },
     {
-      "term": "chiral lagrangians",
+      "term": "chiral resonance",
       "heading": false
     },
     {
@@ -423,15 +423,15 @@
       "heading": false
     },
     {
-      "term": "resonance exchange",
-      "heading": false
-    },
-    {
       "term": "cite bijnens",
       "heading": false
     },
     {
       "term": "cite moussallam",
+      "heading": false
+    },
+    {
+      "term": "chiral low-energy",
       "heading": false
     }
   ],

@@ -467,11 +467,11 @@
           "heading": false
         },
         {
-          "term": "definicjasigma",
+          "term": "sum lambda",
           "heading": false
         },
         {
-          "term": "sum lambda",
+          "term": "definicjasigma",
           "heading": false
         },
         {
@@ -503,11 +503,11 @@
           "heading": true
         },
         {
-          "term": "free convolution",
+          "term": "kerov polynomials",
           "heading": false
         },
         {
-          "term": "kerov polynomials",
+          "term": "free convolution",
           "heading": false
         },
         {
@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "speicher",
+          "term": "non--commutative",
           "heading": false
         }
       ],
@@ -595,11 +595,11 @@
           "heading": false
         },
         {
-          "term": "proofs",
+          "term": "sec",
           "heading": false
         },
         {
-          "term": "sec",
+          "term": "proofs",
           "heading": false
         }
       ],
@@ -698,11 +698,11 @@
           "heading": false
         },
         {
-          "term": "mathrm comp",
+          "term": "rho mathop",
           "heading": false
         },
         {
-          "term": "rho mathop",
+          "term": "mathrm comp",
           "heading": false
         },
         {
@@ -845,12 +845,12 @@
           "heading": false
         },
         {
-          "term": "non crossing",
-          "heading": false
-        },
-        {
           "term": "cumulants",
           "heading": true
+        },
+        {
+          "term": "non crossing",
+          "heading": false
         },
         {
           "term": "crossing partitions",
@@ -1459,11 +1459,11 @@
       "heading": false
     },
     {
-      "term": "elements mathop",
+      "term": "partitions sigma",
       "heading": false
     },
     {
-      "term": "partitions sigma",
+      "term": "elements mathop",
       "heading": false
     },
     {

@@ -680,11 +680,11 @@
           "heading": false
         },
         {
-          "term": "xrightarrow partial",
+          "term": "cdot psi",
           "heading": false
         },
         {
-          "term": "cdot psi",
+          "term": "xrightarrow partial",
           "heading": false
         },
         {
@@ -1023,10 +1023,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "shapiro",
-          "heading": true
-        },
-        {
           "term": "hat alpha",
           "heading": false
         },
@@ -1037,6 +1033,10 @@
         {
           "term": "hat gamma",
           "heading": false
+        },
+        {
+          "term": "shapiro",
+          "heading": true
         },
         {
           "term": "let hat",
@@ -1426,11 +1426,11 @@
           "heading": false
         },
         {
-          "term": "emph monic",
+          "term": "morifuji cite",
           "heading": false
         },
         {
-          "term": "morifuji cite",
+          "term": "emph monic",
           "heading": false
         },
         {
@@ -2012,11 +2012,11 @@
           "heading": false
         },
         {
-          "term": "twisted alexander",
+          "term": "delta gamma",
           "heading": false
         },
         {
-          "term": "delta gamma",
+          "term": "twisted alexander",
           "heading": false
         },
         {
@@ -2432,11 +2432,11 @@
           "heading": false
         },
         {
-          "term": "reidemeister torsion",
+          "term": "ﬁbered knots",
           "heading": false
         },
         {
-          "term": "ﬁbered knots",
+          "term": "reidemeister torsion",
           "heading": false
         }
       ],
@@ -2462,11 +2462,11 @@
       "heading": true
     },
     {
-      "term": "mbox torsion",
+      "term": "delta gamma",
       "heading": false
     },
     {
-      "term": "delta gamma",
+      "term": "mbox torsion",
       "heading": false
     },
     {
@@ -2482,24 +2482,24 @@
       "heading": false
     },
     {
+      "term": "gamma phi",
+      "heading": false
+    },
+    {
+      "term": "theorem cite",
+      "heading": false
+    },
+    {
+      "term": "twisted reidemeister",
+      "heading": true
+    },
+    {
       "term": "order alexander",
       "heading": true
     },
     {
       "term": "non--commutative alexander",
       "heading": false
-    },
-    {
-      "term": "alexander invariants",
-      "heading": true
-    },
-    {
-      "term": "gamma phi",
-      "heading": false
-    },
-    {
-      "term": "twisted reidemeister",
-      "heading": true
     }
   ],
   "pageLabels": [

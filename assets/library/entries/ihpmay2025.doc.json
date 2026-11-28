@@ -595,15 +595,15 @@
           "heading": false
         },
         {
-          "term": "orthonormal frame",
-          "heading": false
-        },
-        {
           "term": "hyperbolic",
           "heading": true
         },
         {
           "term": "dilations",
+          "heading": false
+        },
+        {
+          "term": "orthonormal frame",
           "heading": false
         },
         {
@@ -654,11 +654,11 @@
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "kleinian group",
           "heading": false
         },
         {
-          "term": "kleinian group",
+          "term": "convex hull",
           "heading": false
         },
         {
@@ -1137,19 +1137,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "compressible boundary",
-          "heading": false
-        },
-        {
           "term": "γ-invariant measurable",
           "heading": false
         },
         {
-          "term": "bers simultaneous",
+          "term": "compressible boundary",
           "heading": false
         },
         {
           "term": "incompressible boundary",
+          "heading": false
+        },
+        {
+          "term": "bers simultaneous",
           "heading": false
         },
         {
@@ -1329,11 +1329,11 @@
           "heading": true
         },
         {
-          "term": "compact manifold",
+          "term": "incompressible boundary",
           "heading": false
         },
         {
-          "term": "incompressible boundary",
+          "term": "compact manifold",
           "heading": false
         },
         {
@@ -1425,7 +1425,7 @@
           "heading": false
         },
         {
-          "term": "hyperbolic surfaces",
+          "term": "grad",
           "heading": false
         }
       ],
@@ -1733,11 +1733,11 @@
           "heading": false
         },
         {
-          "term": "sullivan",
+          "term": "hyperbolic manifold",
           "heading": false
         },
         {
-          "term": "hyperbolic manifold",
+          "term": "sullivan",
           "heading": false
         }
       ],

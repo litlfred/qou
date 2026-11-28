@@ -261,15 +261,15 @@
           "heading": false
         },
         {
-          "term": "gauging clifford",
-          "heading": false
-        },
-        {
           "term": "tambara--yamagami categories",
           "heading": false
         },
         {
           "term": "fiber functors",
+          "heading": false
+        },
+        {
+          "term": "gauging clifford",
           "heading": false
         }
       ],
@@ -353,12 +353,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "h-equivariant c-module",
-          "heading": false
-        },
-        {
           "term": "tensor categories",
           "heading": true
+        },
+        {
+          "term": "h-equivariant c-module",
+          "heading": false
         },
         {
           "term": "module categories",
@@ -732,11 +732,11 @@
           "heading": false
         },
         {
-          "term": "equivariant clifford",
+          "term": "mathcal mathop",
           "heading": false
         },
         {
-          "term": "mathcal mathop",
+          "term": "equivariant clifford",
           "heading": false
         },
         {
@@ -870,11 +870,11 @@
       "heading": true
     },
     {
-      "term": "nikshych fiber",
+      "term": "gauging mathcal",
       "heading": false
     },
     {
-      "term": "gauging mathcal",
+      "term": "nikshych fiber",
       "heading": false
     },
     {
@@ -890,15 +890,15 @@
       "heading": false
     },
     {
-      "term": "clifford fiber",
-      "heading": false
-    },
-    {
       "term": "indecomposable module",
       "heading": false
     },
     {
       "term": "semisimple bbbk",
+      "heading": false
+    },
+    {
+      "term": "clifford fiber",
       "heading": false
     }
   ],

@@ -517,11 +517,11 @@
           "heading": false
         },
         {
-          "term": "termed face",
+          "term": "simplex tau",
           "heading": false
         },
         {
-          "term": "simplex tau",
+          "term": "termed face",
           "heading": false
         },
         {
@@ -745,11 +745,11 @@
           "heading": false
         },
         {
-          "term": "minimal ideal",
+          "term": "ideal triangulations",
           "heading": true
         },
         {
-          "term": "ideal triangulations",
+          "term": "minimal ideal",
           "heading": true
         },
         {
@@ -805,15 +805,15 @@
           "heading": false
         },
         {
+          "term": "layered partial",
+          "heading": false
+        },
+        {
           "term": "layered solid",
           "heading": false
         },
         {
           "term": "edges identified",
-          "heading": false
-        },
-        {
-          "term": "torus operatorname",
           "heading": false
         }
       ],
@@ -1253,10 +1253,6 @@
           "heading": false
         },
         {
-          "term": "normal arc",
-          "heading": false
-        },
-        {
           "term": "normal triangles",
           "heading": false
         },
@@ -1265,7 +1261,11 @@
           "heading": true
         },
         {
-          "term": "normal discs",
+          "term": "normal arc",
+          "heading": false
+        },
+        {
+          "term": "canonical quadrilateral",
           "heading": false
         }
       ],
@@ -1343,12 +1343,12 @@
       "heading": false
     },
     {
-      "term": "ideal tetrahedra",
-      "heading": true
-    },
-    {
       "term": "triangulation mathcal",
       "heading": false
+    },
+    {
+      "term": "ideal tetrahedra",
+      "heading": true
     },
     {
       "term": "ideal edge",

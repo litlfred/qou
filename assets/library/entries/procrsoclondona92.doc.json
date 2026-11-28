@@ -98,11 +98,11 @@
           "heading": false
         },
         {
-          "term": "discontinuous",
+          "term": "regular isotopy",
           "heading": false
         },
         {
-          "term": "regular isotopy",
+          "term": "discontinuous",
           "heading": false
         }
       ],
@@ -294,11 +294,11 @@
           "heading": false
         },
         {
-          "term": "cross section",
+          "term": "closed curve",
           "heading": false
         },
         {
-          "term": "closed curve",
+          "term": "cross section",
           "heading": false
         }
       ],
@@ -423,11 +423,11 @@
           "heading": false
         },
         {
-          "term": "crossings",
+          "term": "directions",
           "heading": false
         },
         {
-          "term": "directions",
+          "term": "crossings",
           "heading": false
         }
       ],
@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "const",
+          "term": "tube",
           "heading": false
         },
         {
-          "term": "tube",
+          "term": "const",
           "heading": false
         },
         {

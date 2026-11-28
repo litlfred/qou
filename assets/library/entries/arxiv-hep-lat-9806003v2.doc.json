@@ -532,7 +532,7 @@
           "heading": false
         },
         {
-          "term": "spectral average",
+          "term": "overline langle",
           "heading": false
         }
       ],
@@ -748,11 +748,11 @@
           "heading": false
         },
         {
-          "term": "thouless energy",
+          "term": "ref consig",
           "heading": false
         },
         {
-          "term": "ref consig",
+          "term": "thouless energy",
           "heading": false
         },
         {
@@ -792,15 +792,15 @@
           "heading": false
         },
         {
+          "term": "ref thou",
+          "heading": false
+        },
+        {
           "term": "disordered systems",
           "heading": false
         },
         {
           "term": "thouless energy",
-          "heading": false
-        },
-        {
-          "term": "ref thou",
           "heading": false
         },
         {
@@ -898,11 +898,11 @@
       "heading": false
     },
     {
-      "term": "ensemble average",
+      "term": "numerical unfolding",
       "heading": false
     },
     {
-      "term": "numerical unfolding",
+      "term": "ensemble average",
       "heading": false
     },
     {

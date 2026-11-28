@@ -52,15 +52,15 @@
           "heading": false
         },
         {
-          "term": "static hamiltonian",
-          "heading": false
-        },
-        {
           "term": "noether charge",
           "heading": false
         },
         {
           "term": "skyrme-faddeev model",
+          "heading": false
+        },
+        {
+          "term": "static hamiltonian",
           "heading": false
         },
         {
@@ -99,11 +99,11 @@
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "skyrme model",
           "heading": false
         },
         {
-          "term": "skyrme model",
+          "term": "phys",
           "heading": false
         },
         {
@@ -115,7 +115,7 @@
           "heading": false
         },
         {
-          "term": "hirayama",
+          "term": "yang-mills theory",
           "heading": false
         }
       ],
@@ -149,15 +149,15 @@
       "heading": false
     },
     {
+      "term": "skyrme-faddeev model",
+      "heading": false
+    },
+    {
       "term": "static hamiltonian",
       "heading": false
     },
     {
       "term": "wave solutions",
-      "heading": false
-    },
-    {
-      "term": "skyrme-faddeev model",
       "heading": false
     },
     {
@@ -177,7 +177,7 @@
       "heading": false
     },
     {
-      "term": "implicit solutions",
+      "term": "skyrme model",
       "heading": false
     }
   ],

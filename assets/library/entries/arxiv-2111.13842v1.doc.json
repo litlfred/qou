@@ -29,11 +29,11 @@
           "heading": false
         },
         {
-          "term": "polarized photons",
+          "term": "lbw pairs",
           "heading": false
         },
         {
-          "term": "lbw pairs",
+          "term": "polarized photons",
           "heading": false
         },
         {
@@ -241,15 +241,15 @@
           "heading": false
         },
         {
-          "term": "thomson scattering",
-          "heading": false
-        },
-        {
           "term": "lbw process",
           "heading": false
         },
         {
-          "term": "black holes",
+          "term": "thomson scattering",
+          "heading": false
+        },
+        {
+          "term": "science foundation",
           "heading": false
         },
         {
@@ -257,7 +257,7 @@
           "heading": false
         },
         {
-          "term": "science foundation",
+          "term": "black holes",
           "heading": false
         }
       ],
@@ -384,11 +384,11 @@
       "heading": true
     },
     {
-      "term": "γ-photon beam",
+      "term": "γ-photon polarization",
       "heading": false
     },
     {
-      "term": "γ-photon polarization",
+      "term": "γ-photon beam",
       "heading": false
     },
     {
@@ -400,15 +400,11 @@
       "heading": false
     },
     {
-      "term": "electron beam",
-      "heading": false
-    },
-    {
-      "term": "photon beam",
-      "heading": false
-    },
-    {
       "term": "positron polarization",
+      "heading": false
+    },
+    {
+      "term": "electron beam",
       "heading": false
     },
     {
@@ -416,16 +412,20 @@
       "heading": true
     },
     {
-      "term": "γ-ray beams",
+      "term": "photon beam",
       "heading": false
     },
     {
-      "term": "γ-photon sources",
+      "term": "γ-ray beams",
       "heading": false
     },
     {
       "term": "positron helicity",
       "heading": true
+    },
+    {
+      "term": "circular polarization",
+      "heading": false
     }
   ],
   "pageLabels": [

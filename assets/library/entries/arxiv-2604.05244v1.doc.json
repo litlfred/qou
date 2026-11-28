@@ -377,11 +377,11 @@
           "heading": false
         },
         {
-          "term": "floquet scattering",
+          "term": "outgoing sideband",
           "heading": false
         },
         {
-          "term": "outgoing sideband",
+          "term": "floquet scattering",
           "heading": false
         },
         {
@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "photo-assisted shot-noise",
+          "term": "airy edge",
           "heading": false
         },
         {
-          "term": "airy edge",
+          "term": "photo-assisted shot-noise",
           "heading": false
         }
       ],
@@ -429,7 +429,7 @@
           "heading": false
         },
         {
-          "term": "measurement",
+          "term": "reporting",
           "heading": false
         }
       ],
@@ -453,10 +453,6 @@
           "heading": false
         },
         {
-          "term": "readout",
-          "heading": true
-        },
-        {
           "term": "rectangular gate",
           "heading": false
         },
@@ -467,6 +463,10 @@
         {
           "term": "kphys",
           "heading": false
+        },
+        {
+          "term": "readout",
+          "heading": true
         },
         {
           "term": "heterodyne",
@@ -513,11 +513,11 @@
           "heading": false
         },
         {
-          "term": "gate",
+          "term": "mode",
           "heading": false
         },
         {
-          "term": "mode",
+          "term": "gate",
           "heading": false
         }
       ],
@@ -545,7 +545,7 @@
           "heading": true
         },
         {
-          "term": "device",
+          "term": "lireichl",
           "heading": false
         }
       ],
@@ -581,12 +581,12 @@
           "heading": false
         },
         {
-          "term": "floquet",
-          "heading": true
-        },
-        {
           "term": "qquad alpha",
           "heading": false
+        },
+        {
+          "term": "floquet",
+          "heading": true
         },
         {
           "term": "sum beta",
@@ -733,11 +733,11 @@
           "heading": false
         },
         {
-          "term": "effective occupation",
+          "term": "correlation kernel",
           "heading": false
         },
         {
-          "term": "correlation kernel",
+          "term": "effective occupation",
           "heading": false
         }
       ],
@@ -761,16 +761,16 @@
           "heading": false
         },
         {
-          "term": "multi-step",
-          "heading": true
-        },
-        {
           "term": "mathcal weighted",
           "heading": false
         },
         {
           "term": "airy kernels",
           "heading": false
+        },
+        {
+          "term": "multi-step",
+          "heading": true
         },
         {
           "term": "two-terminal",
@@ -781,11 +781,11 @@
           "heading": false
         },
         {
-          "term": "tunnel junction",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "bias window",
+          "term": "tunnel junction",
           "heading": false
         }
       ],
@@ -813,15 +813,15 @@
           "heading": false
         },
         {
+          "term": "mathop mathrm",
+          "heading": false
+        },
+        {
           "term": "lfloor kappa",
           "heading": false
         },
         {
           "term": "kappa rfloor",
-          "heading": false
-        },
-        {
-          "term": "mathop mathrm",
           "heading": false
         },
         {
@@ -893,15 +893,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "populated sideband",
-          "heading": false
-        },
-        {
           "term": "cusp",
           "heading": true
         },
         {
+          "term": "populated sideband",
+          "heading": false
+        },
+        {
           "term": "largest populated",
+          "heading": false
+        },
+        {
+          "term": "edge near",
           "heading": false
         },
         {
@@ -909,15 +913,11 @@
           "heading": true
         },
         {
-          "term": "edge near",
-          "heading": false
-        },
-        {
           "term": "phase becomes",
           "heading": false
         },
         {
-          "term": "zeta",
+          "term": "gamma",
           "heading": false
         }
       ],
@@ -1073,11 +1073,15 @@
           "heading": true
         },
         {
+          "term": "mathop mathrm",
+          "heading": false
+        },
+        {
           "term": "spectral leakage",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "u0-block",
           "heading": false
         },
         {
@@ -1089,16 +1093,12 @@
           "heading": false
         },
         {
-          "term": "u0-block",
-          "heading": false
-        },
-        {
           "term": "detection kernel",
           "heading": false
         },
         {
-          "term": "shot noise",
-          "heading": false
+          "term": "edge",
+          "heading": true
         }
       ],
       "extract": "[]{#sec:readout-edge label=\"sec:readout-edge\"} We can now bring the threads of the paper together. The Airy kernel is a property of the outgoing many-body state at fixed central energy $E$ [@TracyWidom1994; @DeanLeDoussal2019], not of the instrument. The role of the detection kernel is to select the coherence order $k$ of the Floquet correlator; it does not by itself isolate the soft edge. Combining the projection",
@@ -1181,7 +1181,7 @@
           "heading": false
         },
         {
-          "term": "shot noise",
+          "term": "airy kernel",
           "heading": false
         }
       ],
@@ -1221,11 +1221,11 @@
           "heading": false
         },
         {
-          "term": "thermal broadening",
+          "term": "omega kappa",
           "heading": false
         },
         {
-          "term": "omega kappa",
+          "term": "thermal broadening",
           "heading": false
         },
         {
@@ -1276,10 +1276,6 @@
           "heading": false
         },
         {
-          "term": "multi-step",
-          "heading": false
-        },
-        {
           "term": "omega kappa",
           "heading": false
         },
@@ -1289,6 +1285,10 @@
         },
         {
           "term": "hbar omega",
+          "heading": false
+        },
+        {
+          "term": "multi-step",
           "heading": false
         },
         {
@@ -1380,7 +1380,7 @@
           "heading": true
         },
         {
-          "term": "pulse",
+          "term": "universality class",
           "heading": false
         },
         {
@@ -1388,7 +1388,7 @@
           "heading": false
         },
         {
-          "term": "universality class",
+          "term": "pulse",
           "heading": false
         }
       ],
@@ -1484,7 +1484,7 @@
           "heading": false
         },
         {
-          "term": "step",
+          "term": "bka",
           "heading": false
         }
       ],
@@ -1516,10 +1516,6 @@
           "heading": false
         },
         {
-          "term": "floquet scattering",
-          "heading": false
-        },
-        {
           "term": "kardar parisi",
           "heading": false
         },
@@ -1528,11 +1524,15 @@
           "heading": true
         },
         {
+          "term": "floquet scattering",
+          "heading": false
+        },
+        {
           "term": "physrevb",
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "phys",
           "heading": false
         }
       ],
@@ -1554,11 +1554,15 @@
       "heading": true
     },
     {
-      "term": "floquet sideband",
+      "term": "airy edge",
       "heading": true
     },
     {
-      "term": "airy edge",
+      "term": "sideband kernel",
+      "heading": true
+    },
+    {
+      "term": "floquet sideband",
       "heading": true
     },
     {
@@ -1578,15 +1582,11 @@
       "heading": true
     },
     {
-      "term": "outgoing sideband",
+      "term": "airy label",
       "heading": false
     },
     {
       "term": "kernel mathop",
-      "heading": false
-    },
-    {
-      "term": "airy label",
       "heading": false
     },
     {

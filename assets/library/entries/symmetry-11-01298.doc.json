@@ -346,7 +346,7 @@
           "heading": false
         },
         {
-          "term": "electric charge",
+          "term": "knot complements",
           "heading": false
         },
         {
@@ -354,7 +354,7 @@
           "heading": false
         },
         {
-          "term": "knot complements",
+          "term": "electric charge",
           "heading": false
         },
         {
@@ -598,11 +598,11 @@
           "heading": true
         },
         {
-          "term": "smoothness structure",
+          "term": "ricci-ﬂat metric",
           "heading": false
         },
         {
-          "term": "ricci-ﬂat metric",
+          "term": "smoothness structure",
           "heading": false
         },
         {
@@ -826,7 +826,7 @@
           "heading": false
         },
         {
-          "term": "ﬂat connection",
+          "term": "gluing diffeomorphism",
           "heading": false
         }
       ],
@@ -902,7 +902,7 @@
           "heading": false
         },
         {
-          "term": "electrical",
+          "term": "cosmology",
           "heading": false
         }
       ],
@@ -922,11 +922,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "electric charge",
+          "term": "dehn twist",
           "heading": true
         },
         {
-          "term": "dehn twist",
+          "term": "electric charge",
           "heading": true
         },
         {

@@ -278,11 +278,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "black hole",
+          "term": "low-energy observers",
           "heading": false
         },
         {
-          "term": "low-energy observers",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -329,7 +329,7 @@
           "heading": false
         },
         {
-          "term": "black hole",
+          "term": "trans-planckian modes",
           "heading": false
         },
         {
@@ -337,7 +337,7 @@
           "heading": false
         },
         {
-          "term": "trans-planckian modes",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -349,11 +349,11 @@
           "heading": false
         },
         {
-          "term": "hawking radiation",
+          "term": "trans-planckian energies",
           "heading": false
         },
         {
-          "term": "trans-planckian energies",
+          "term": "hawking radiation",
           "heading": false
         }
       ],
@@ -513,7 +513,7 @@
           "heading": false
         },
         {
-          "term": "string ﬁeld",
+          "term": "gauge ﬁelds",
           "heading": false
         },
         {
@@ -573,11 +573,11 @@
           "heading": false
         },
         {
-          "term": "string theory",
+          "term": "high-energy theory",
           "heading": false
         },
         {
-          "term": "high-energy theory",
+          "term": "string theory",
           "heading": false
         }
       ],
@@ -1021,7 +1021,7 @@
       "heading": false
     },
     {
-      "term": "black hole",
+      "term": "bosonic string",
       "heading": true
     }
   ],

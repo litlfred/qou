@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "term discretization",
+          "term": "navier-stokes equations",
           "heading": false
         },
         {
-          "term": "navier-stokes equations",
+          "term": "term discretization",
           "heading": false
         }
       ],
@@ -592,7 +592,7 @@
           "heading": false
         },
         {
-          "term": "perot",
+          "term": "cretization",
           "heading": false
         }
       ],
@@ -616,12 +616,12 @@
           "heading": false
         },
         {
-          "term": "cavity",
-          "heading": true
-        },
-        {
           "term": "ghia",
           "heading": false
+        },
+        {
+          "term": "cavity",
+          "heading": true
         },
         {
           "term": "driven",
@@ -796,15 +796,15 @@
           "heading": false
         },
         {
+          "term": "vorticity contour",
+          "heading": false
+        },
+        {
           "term": "time step",
           "heading": false
         },
         {
           "term": "simulation time",
-          "heading": false
-        },
-        {
-          "term": "vorticity contour",
           "heading": false
         },
         {
@@ -856,11 +856,11 @@
           "heading": false
         },
         {
-          "term": "time step",
+          "term": "current discretization",
           "heading": false
         },
         {
-          "term": "current discretization",
+          "term": "time step",
           "heading": false
         }
       ],
@@ -948,11 +948,11 @@
           "heading": false
         },
         {
-          "term": "dis cretization",
+          "term": "navier-stokes equations",
           "heading": false
         },
         {
-          "term": "navier-stokes equations",
+          "term": "dis cretization",
           "heading": false
         },
         {
@@ -1066,7 +1066,7 @@
       "heading": false
     },
     {
-      "term": "mesh size",
+      "term": "discrete primal",
       "heading": false
     }
   ],

@@ -624,7 +624,7 @@
           "heading": false
         },
         {
-          "term": "braid words",
+          "term": "genus band",
           "heading": false
         }
       ],
@@ -904,6 +904,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "braid",
+          "heading": true
+        },
+        {
           "term": "braid word",
           "heading": false
         },
@@ -929,10 +933,6 @@
         },
         {
           "term": "band representation",
-          "heading": false
-        },
-        {
-          "term": "link diagram",
           "heading": false
         }
       ],
@@ -1019,11 +1019,11 @@
           "heading": true
         },
         {
-          "term": "mwf",
+          "term": "band representation",
           "heading": false
         },
         {
-          "term": "band representation",
+          "term": "mwf",
           "heading": false
         },
         {
@@ -1190,11 +1190,11 @@
           "heading": false
         },
         {
-          "term": "syllable reduction",
+          "term": "begin corr",
           "heading": false
         },
         {
-          "term": "begin corr",
+          "term": "syllable reduction",
           "heading": false
         },
         {
@@ -1246,11 +1246,11 @@
           "heading": false
         },
         {
-          "term": "lemg applies",
+          "term": "v-e frac",
           "heading": false
         },
         {
-          "term": "v-e frac",
+          "term": "lemg applies",
           "heading": false
         }
       ],
@@ -1508,11 +1508,11 @@
           "heading": false
         },
         {
-          "term": "valleys",
+          "term": "index sequence",
           "heading": false
         },
         {
-          "term": "index sequence",
+          "term": "valleys",
           "heading": false
         },
         {
@@ -1600,11 +1600,11 @@
           "heading": false
         },
         {
-          "term": "right plateau",
+          "term": "index syllables",
           "heading": false
         },
         {
-          "term": "index syllables",
+          "term": "right plateau",
           "heading": false
         },
         {
@@ -1708,11 +1708,11 @@
           "heading": false
         },
         {
-          "term": "cite murasugi",
+          "term": "end corr",
           "heading": false
         },
         {
-          "term": "end corr",
+          "term": "cite murasugi",
           "heading": false
         }
       ],
@@ -1768,11 +1768,11 @@
           "heading": false
         },
         {
-          "term": "array hline",
+          "term": "young tableaux",
           "heading": false
         },
         {
-          "term": "young tableaux",
+          "term": "array hline",
           "heading": false
         },
         {
@@ -2056,11 +2056,11 @@
           "heading": false
         },
         {
-          "term": "begin exam",
+          "term": "kawamuro",
           "heading": false
         },
         {
-          "term": "kawamuro",
+          "term": "begin exam",
           "heading": false
         },
         {
@@ -2076,7 +2076,7 @@
           "heading": false
         },
         {
-          "term": "prime crossing",
+          "term": "begin rem",
           "heading": false
         }
       ],
@@ -2127,11 +2127,11 @@
           "heading": false
         },
         {
-          "term": "int log",
+          "term": "eqn label",
           "heading": false
         },
         {
-          "term": "eqn label",
+          "term": "int log",
           "heading": false
         },
         {
@@ -2235,7 +2235,7 @@
           "heading": false
         },
         {
-          "term": "big rule",
+          "term": "braid index",
           "heading": false
         }
       ],
@@ -2423,19 +2423,19 @@
       "heading": false
     },
     {
-      "term": "cable mwf",
-      "heading": false
-    },
-    {
       "term": "braid diagram",
       "heading": false
     },
     {
-      "term": "mwf inequality",
-      "heading": true
+      "term": "cable mwf",
+      "heading": false
     },
     {
       "term": "alternating braid",
+      "heading": true
+    },
+    {
+      "term": "mwf inequality",
       "heading": true
     }
   ],

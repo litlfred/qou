@@ -100,11 +100,11 @@
           "heading": false
         },
         {
-          "term": "r-s",
+          "term": "p-s",
           "heading": false
         },
         {
-          "term": "p-s",
+          "term": "r-s",
           "heading": false
         },
         {
@@ -425,11 +425,11 @@
       "heading": false
     },
     {
-      "term": "cdots phi",
+      "term": "mathbb rightarrow",
       "heading": false
     },
     {
-      "term": "mathbb rightarrow",
+      "term": "cdots phi",
       "heading": false
     },
     {

@@ -258,7 +258,7 @@
           "heading": false
         },
         {
-          "term": "n-m",
+          "term": "diagonal entries",
           "heading": false
         }
       ],
@@ -326,11 +326,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gras",
+          "term": "defn spherical",
           "heading": false
         },
         {
-          "term": "defn spherical",
+          "term": "gras",
           "heading": false
         },
         {
@@ -490,15 +490,15 @@
           "heading": false
         },
         {
-          "term": "minimum distance",
-          "heading": false
-        },
-        {
           "term": "equality requires",
           "heading": false
         },
         {
           "term": "cite chs",
+          "heading": false
+        },
+        {
+          "term": "minimum distance",
           "heading": false
         }
       ],
@@ -542,11 +542,11 @@
           "heading": false
         },
         {
-          "term": "invariant subspaces",
+          "term": "let overline",
           "heading": false
         },
         {
-          "term": "let overline",
+          "term": "cite grr",
           "heading": false
         }
       ],
@@ -752,7 +752,7 @@
       "heading": false
     },
     {
-      "term": "zonal orthogonal",
+      "term": "begin align",
       "heading": false
     }
   ],

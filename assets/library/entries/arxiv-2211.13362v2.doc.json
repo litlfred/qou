@@ -110,11 +110,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "detection screen",
+          "term": "dse detections",
           "heading": false
         },
         {
-          "term": "dse detections",
+          "term": "detection screen",
           "heading": false
         },
         {
@@ -189,11 +189,7 @@
           "heading": false
         },
         {
-          "term": "potential barrier",
-          "heading": false
-        },
-        {
-          "term": "interference pattern",
+          "term": "frac sigma",
           "heading": false
         },
         {
@@ -201,7 +197,11 @@
           "heading": false
         },
         {
-          "term": "frac sigma",
+          "term": "interference pattern",
+          "heading": false
+        },
+        {
+          "term": "potential barrier",
           "heading": false
         }
       ],
@@ -333,7 +333,7 @@
           "heading": false
         },
         {
-          "term": "wave function",
+          "term": "ggg",
           "heading": false
         }
       ],
@@ -453,11 +453,11 @@
       "heading": false
     },
     {
-      "term": "detection screen",
+      "term": "bohmian trajectory",
       "heading": false
     },
     {
-      "term": "bohmian trajectory",
+      "term": "detection screen",
       "heading": false
     },
     {
@@ -469,12 +469,12 @@
       "heading": false
     },
     {
-      "term": "dynamic dse",
-      "heading": true
-    },
-    {
       "term": "smash sigma",
       "heading": false
+    },
+    {
+      "term": "dynamic dse",
+      "heading": true
     },
     {
       "term": "kurtsiefer hist",

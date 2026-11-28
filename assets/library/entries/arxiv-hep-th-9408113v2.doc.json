@@ -323,7 +323,7 @@
           "heading": false
         },
         {
-          "term": "borel",
+          "term": "volumes",
           "heading": false
         }
       ],
@@ -342,6 +342,10 @@
       "words": 2784,
       "summary": null,
       "keywords": [
+        {
+          "term": "dilogarithm",
+          "heading": true
+        },
         {
           "term": "wigner-bloch dilogarithm",
           "heading": false
@@ -368,10 +372,6 @@
         },
         {
           "term": "dilogarithm relations",
-          "heading": false
-        },
-        {
-          "term": "dilogarithm identity",
           "heading": false
         }
       ],
@@ -695,11 +695,11 @@
           "heading": false
         },
         {
-          "term": "weight function",
+          "term": "sty",
           "heading": false
         },
         {
-          "term": "sty",
+          "term": "weight function",
           "heading": false
         },
         {
@@ -905,12 +905,12 @@
       "heading": false
     },
     {
-      "term": "quantum dilogarithm",
-      "heading": true
-    },
-    {
       "term": "dilogarithm sum",
       "heading": false
+    },
+    {
+      "term": "quantum dilogarithm",
+      "heading": true
     },
     {
       "term": "single-valued dilogarithm",

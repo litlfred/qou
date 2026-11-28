@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "centro affine",
+          "term": "projective invariants",
           "heading": false
         },
         {
-          "term": "projective invariants",
+          "term": "centro affine",
           "heading": false
         },
         {
@@ -445,15 +445,15 @@
           "heading": false
         },
         {
+          "term": "institutes",
+          "heading": false
+        },
+        {
           "term": "yaron",
           "heading": false
         },
         {
           "term": "ostrover",
-          "heading": false
-        },
-        {
-          "term": "udem",
           "heading": false
         }
       ],
@@ -563,7 +563,7 @@
           "heading": false
         },
         {
-          "term": "cross ratio",
+          "term": "pencil",
           "heading": false
         }
       ],
@@ -643,11 +643,11 @@
           "heading": false
         },
         {
-          "term": "finsler structure",
+          "term": "projective co-nomadic",
           "heading": false
         },
         {
-          "term": "projective co-nomadic",
+          "term": "finsler structure",
           "heading": false
         },
         {
@@ -691,19 +691,19 @@
           "heading": false
         },
         {
-          "term": "holmes thompson",
-          "heading": false
-        },
-        {
           "term": "otimes mathop",
           "heading": false
         },
         {
-          "term": "int vee",
+          "term": "holmes thompson",
           "heading": false
         },
         {
           "term": "mathbb vee",
+          "heading": false
+        },
+        {
+          "term": "int vee",
           "heading": false
         },
         {
@@ -943,11 +943,11 @@
           "heading": false
         },
         {
-          "term": "convex bodies",
+          "term": "frac rho",
           "heading": false
         },
         {
-          "term": "frac rho",
+          "term": "convex bodies",
           "heading": false
         }
       ],
@@ -1031,11 +1031,11 @@
           "heading": false
         },
         {
-          "term": "vernicos",
+          "term": "duke math",
           "heading": false
         },
         {
-          "term": "duke math",
+          "term": "vernicos",
           "heading": false
         },
         {

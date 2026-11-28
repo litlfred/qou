@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "otimes mrm",
+          "term": "bar chi",
           "heading": false
         },
         {
-          "term": "bar chi",
+          "term": "otimes mrm",
           "heading": false
         },
         {
@@ -375,11 +375,11 @@
           "heading": false
         },
         {
-          "term": "sequence til",
+          "term": "opn ker",
           "heading": false
         },
         {
-          "term": "opn ker",
+          "term": "sequence til",
           "heading": false
         },
         {
@@ -439,7 +439,7 @@
           "heading": false
         },
         {
-          "term": "suppose bsym",
+          "term": "define bsym",
           "heading": false
         }
       ],

@@ -1081,11 +1081,11 @@
           "heading": false
         },
         {
-          "term": "exercises",
+          "term": "uoa",
           "heading": false
         },
         {
-          "term": "uoa",
+          "term": "baggage",
           "heading": false
         }
       ],
@@ -1415,7 +1415,7 @@
           "heading": false
         },
         {
-          "term": "norm topology",
+          "term": "strong topology",
           "heading": false
         }
       ],
@@ -1639,11 +1639,11 @@
           "heading": true
         },
         {
-          "term": "ultrastrong",
+          "term": "xξi",
           "heading": false
         },
         {
-          "term": "xξi",
+          "term": "ultrastrong",
           "heading": false
         },
         {
@@ -1947,11 +1947,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite",
+          "term": "chapter",
           "heading": false
         },
         {
-          "term": "chapter",
+          "term": "ﬁnite",
           "heading": false
         },
         {
@@ -2023,19 +2023,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "contradic",
-          "heading": false
-        },
-        {
           "term": "supa",
           "heading": false
         },
         {
-          "term": "hahn-banach",
+          "term": "contradic",
           "heading": false
         },
         {
           "term": "radon-nikodym",
+          "heading": false
+        },
+        {
+          "term": "hahn-banach",
           "heading": false
         }
       ],
@@ -2054,6 +2054,10 @@
       "words": 4284,
       "summary": null,
       "keywords": [
+        {
+          "term": "m-linear isometry",
+          "heading": false
+        },
         {
           "term": "dimm",
           "heading": false
@@ -2080,10 +2084,6 @@
         },
         {
           "term": "funda mental",
-          "heading": false
-        },
-        {
-          "term": "coupling constant",
           "heading": false
         }
       ],
@@ -2163,11 +2163,11 @@
           "heading": false
         },
         {
-          "term": "countable dense",
+          "term": "ergodic actions",
           "heading": false
         },
         {
-          "term": "ergodic actions",
+          "term": "countable dense",
           "heading": false
         },
         {
@@ -2263,12 +2263,12 @@
           "heading": false
         },
         {
-          "term": "wrinkle",
-          "heading": true
-        },
-        {
           "term": "von neumann",
           "heading": false
+        },
+        {
+          "term": "wrinkle",
+          "heading": true
         },
         {
           "term": "ugh",
@@ -2558,11 +2558,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnal space",
+          "term": "core",
           "heading": false
         },
         {
-          "term": "core",
+          "term": "ﬁnal space",
           "heading": false
         },
         {
@@ -2709,11 +2709,11 @@
           "heading": false
         },
         {
-          "term": "deﬁned operator",
+          "term": "graph",
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "deﬁned operator",
           "heading": false
         }
       ],
@@ -2745,11 +2745,11 @@
           "heading": false
         },
         {
-          "term": "strip",
+          "term": "auto",
           "heading": false
         },
         {
-          "term": "auto",
+          "term": "strip",
           "heading": false
         },
         {
@@ -3327,11 +3327,11 @@
           "heading": false
         },
         {
-          "term": "vacuum",
+          "term": "gns",
           "heading": false
         },
         {
-          "term": "gns",
+          "term": "vacuum",
           "heading": false
         },
         {
@@ -3363,15 +3363,7 @@
           "heading": true
         },
         {
-          "term": "car",
-          "heading": false
-        },
-        {
           "term": "complex hilbert",
-          "heading": false
-        },
-        {
-          "term": "quasi-free states",
           "heading": false
         },
         {
@@ -3379,7 +3371,15 @@
           "heading": false
         },
         {
+          "term": "quasi-free states",
+          "heading": false
+        },
+        {
           "term": "real hilbert",
+          "heading": false
+        },
+        {
+          "term": "car",
           "heading": false
         },
         {
@@ -3526,7 +3526,7 @@
           "heading": false
         },
         {
-          "term": "von neumann",
+          "term": "dimm",
           "heading": false
         }
       ],
@@ -3610,11 +3610,11 @@
           "heading": true
         },
         {
-          "term": "temperley-lieb",
+          "term": "subfactors",
           "heading": false
         },
         {
-          "term": "subfactors",
+          "term": "temperley-lieb",
           "heading": false
         }
       ],
@@ -3646,11 +3646,11 @@
           "heading": false
         },
         {
-          "term": "expecta",
+          "term": "algebra generated",
           "heading": false
         },
         {
-          "term": "algebra generated",
+          "term": "expecta",
           "heading": false
         }
       ],
@@ -3776,8 +3776,8 @@
           "heading": false
         },
         {
-          "term": "strip",
-          "heading": false
+          "term": "modular",
+          "heading": true
         }
       ],
       "extract": "t is the unique one parameter automorphism group of M which satisﬁes the KMS condition for φ. Proof. Perform the GNS construction with canonical cyclic and separating vector Ωand modular operators S = J∆1/2. Recall that f(∆)Ω= Ωfor any function of ∆with f(1) = 1. In particular φ(σφ t (x) = ⟨(∆itx∆−itΩ, Ω⟩so σφ t preserves φ. Now let us check the rest of the KMS condition. We have φ(σφ t (x)y) = ⟨∆−ityΩ, x∗Ω⟩ and",

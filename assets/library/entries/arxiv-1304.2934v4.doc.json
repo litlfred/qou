@@ -627,11 +627,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mod-φ convergence",
+          "term": "ashkan nikeghbali",
           "heading": false
         },
         {
-          "term": "ashkan nikeghbali",
+          "term": "mod-φ convergence",
           "heading": false
         },
         {
@@ -651,11 +651,11 @@
           "heading": false
         },
         {
-          "term": "precise deviations",
+          "term": "valentin féray",
           "heading": false
         },
         {
-          "term": "valentin féray",
+          "term": "precise deviations",
           "heading": false
         }
       ],
@@ -690,11 +690,11 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "naive probabilistic",
           "heading": false
         },
         {
-          "term": "naive probabilistic",
+          "term": "random variables",
           "heading": false
         },
         {
@@ -750,7 +750,7 @@
           "heading": false
         },
         {
-          "term": "random variables",
+          "term": "begin itemize",
           "heading": false
         },
         {
@@ -782,11 +782,11 @@
           "heading": false
         },
         {
-          "term": "deviation probabilities",
+          "term": "normality zone",
           "heading": false
         },
         {
-          "term": "normality zone",
+          "term": "deviation probabilities",
           "heading": false
         },
         {
@@ -798,11 +798,11 @@
           "heading": false
         },
         {
-          "term": "moment generating",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "moment generating",
           "heading": false
         }
       ],
@@ -945,19 +945,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "node mod-convergence",
-          "heading": false
-        },
-        {
           "term": "tikzpicture draw",
           "heading": false
         },
         {
-          "term": "node underline",
+          "term": "node mod-convergence",
           "heading": false
         },
         {
           "term": "node frac",
+          "heading": false
+        },
+        {
+          "term": "node underline",
           "heading": false
         },
         {
@@ -1005,15 +1005,15 @@
           "heading": false
         },
         {
-          "term": "poisson law",
-          "heading": false
-        },
-        {
           "term": "qquad mathcal",
           "heading": false
         },
         {
           "term": "eta",
+          "heading": false
+        },
+        {
+          "term": "poisson law",
           "heading": false
         },
         {
@@ -1376,11 +1376,11 @@
           "heading": false
         },
         {
-          "term": "lim sup",
+          "term": "absolute continuity",
           "heading": false
         },
         {
-          "term": "absolute continuity",
+          "term": "lim sup",
           "heading": false
         },
         {
@@ -1464,11 +1464,11 @@
           "heading": false
         },
         {
-          "term": "esper",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "esper",
           "heading": false
         }
       ],
@@ -1520,20 +1520,20 @@
           "heading": false
         },
         {
+          "term": "frac kappa",
+          "heading": false
+        },
+        {
           "term": "betan",
           "heading": false
         },
         {
-          "term": "frac kappa",
+          "term": "infty frac",
           "heading": false
         },
         {
           "term": "cumulants",
           "heading": true
-        },
-        {
-          "term": "infty frac",
-          "heading": false
         },
         {
           "term": "frac sigma",
@@ -1948,11 +1948,11 @@
           "heading": false
         },
         {
-          "term": "sublinear growth",
+          "term": "frac omega",
           "heading": false
         },
         {
-          "term": "frac omega",
+          "term": "sublinear growth",
           "heading": false
         },
         {
@@ -2256,11 +2256,11 @@
           "heading": false
         },
         {
-          "term": "modgaussianfromzeros",
+          "term": "frac right",
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "modgaussianfromzeros",
           "heading": false
         },
         {
@@ -2532,19 +2532,19 @@
           "heading": false
         },
         {
-          "term": "tikzstyle vertex",
-          "heading": false
-        },
-        {
           "term": "alpha right",
           "heading": false
         },
         {
-          "term": "line width",
+          "term": "sum alpha",
           "heading": false
         },
         {
-          "term": "sum alpha",
+          "term": "tikzstyle vertex",
+          "heading": false
+        },
+        {
+          "term": "line width",
           "heading": false
         },
         {
@@ -2588,23 +2588,23 @@
           "heading": false
         },
         {
-          "term": "sparse",
-          "heading": true
-        },
-        {
           "term": "frac right",
           "heading": false
+        },
+        {
+          "term": "sparse",
+          "heading": true
         },
         {
           "term": "modgaussiangeneralsparsegraph",
           "heading": false
         },
         {
-          "term": "mod-gaussian sense",
+          "term": "infty frac",
           "heading": false
         },
         {
-          "term": "infty frac",
+          "term": "mod-gaussian sense",
           "heading": false
         }
       ],
@@ -2736,11 +2736,11 @@
           "heading": false
         },
         {
-          "term": "arrangements",
+          "term": "kappa left",
           "heading": false
         },
         {
-          "term": "kappa left",
+          "term": "arrangements",
           "heading": false
         },
         {
@@ -2780,11 +2780,11 @@
           "heading": false
         },
         {
-          "term": "line width",
+          "term": "frac subgraph",
           "heading": false
         },
         {
-          "term": "frac subgraph",
+          "term": "line width",
           "heading": false
         },
         {
@@ -2912,11 +2912,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "join delta",
+          "term": "subgraph rho",
           "heading": false
         },
         {
-          "term": "subgraph rho",
+          "term": "join delta",
           "heading": false
         },
         {
@@ -2976,11 +2976,11 @@
           "heading": false
         },
         {
-          "term": "mod-gaussian convergence",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "mod-gaussian convergence",
           "heading": false
         },
         {
@@ -3028,11 +3028,11 @@
           "heading": false
         },
         {
-          "term": "ruci nski",
+          "term": "für mathematik",
           "heading": false
         },
         {
-          "term": "für mathematik",
+          "term": "ruci nski",
           "heading": false
         },
         {
@@ -3092,7 +3092,7 @@
       "heading": false
     },
     {
-      "term": "lemma bigskip",
+      "term": "frac right",
       "heading": false
     },
     {
@@ -3100,7 +3100,7 @@
       "heading": false
     },
     {
-      "term": "frac right",
+      "term": "lemma bigskip",
       "heading": false
     },
     {
@@ -3108,11 +3108,11 @@
       "heading": false
     },
     {
-      "term": "proof bigskip",
+      "term": "bigskip noindent",
       "heading": false
     },
     {
-      "term": "bigskip noindent",
+      "term": "proof bigskip",
       "heading": false
     },
     {

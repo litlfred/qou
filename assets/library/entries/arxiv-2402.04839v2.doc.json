@@ -587,7 +587,7 @@
           "heading": false
         },
         {
-          "term": "cusped hyperbolic",
+          "term": "rightarrow infty",
           "heading": false
         }
       ],
@@ -635,11 +635,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "oct tet",
+          "term": "adams augmented",
           "heading": false
         },
         {
-          "term": "adams augmented",
+          "term": "oct tet",
           "heading": false
         },
         {
@@ -771,11 +771,11 @@
           "heading": true
         },
         {
-          "term": "exceptional fillings",
+          "term": "non-hyperbolic manifolds",
           "heading": false
         },
         {
-          "term": "non-hyperbolic manifolds",
+          "term": "exceptional fillings",
           "heading": false
         },
         {
@@ -1019,7 +1019,7 @@
           "heading": false
         },
         {
-          "term": "bigg",
+          "term": "end align",
           "heading": false
         }
       ],
@@ -1047,11 +1047,11 @@
           "heading": false
         },
         {
-          "term": "filling slopes",
+          "term": "dehn filling",
           "heading": false
         },
         {
-          "term": "dehn filling",
+          "term": "filling slopes",
           "heading": false
         },
         {
@@ -1091,11 +1091,11 @@
           "heading": true
         },
         {
-          "term": "nsw australia",
+          "term": "dehn filling",
           "heading": false
         },
         {
-          "term": "dehn filling",
+          "term": "nsw australia",
           "heading": false
         },
         {
@@ -1249,12 +1249,12 @@
       "heading": false
     },
     {
-      "term": "equation volt",
-      "heading": false
-    },
-    {
       "term": "manifold volume",
       "heading": true
+    },
+    {
+      "term": "equation volt",
+      "heading": false
     },
     {
       "term": "cref sec",
@@ -1269,11 +1269,11 @@
       "heading": false
     },
     {
-      "term": "volume orientable",
+      "term": "cref prop",
       "heading": false
     },
     {
-      "term": "cref prop",
+      "term": "volume orientable",
       "heading": false
     }
   ],

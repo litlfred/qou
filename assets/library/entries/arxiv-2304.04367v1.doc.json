@@ -251,11 +251,11 @@
           "heading": false
         },
         {
-          "term": "colliding photons",
+          "term": "photon polarization",
           "heading": false
         },
         {
-          "term": "photon polarization",
+          "term": "colliding photons",
           "heading": false
         },
         {
@@ -263,7 +263,7 @@
           "heading": false
         },
         {
-          "term": "real photons",
+          "term": "linear polarization",
           "heading": false
         }
       ],
@@ -347,7 +347,7 @@
           "heading": false
         },
         {
-          "term": "arbitrary frame",
+          "term": "diﬀerential cross",
           "heading": false
         }
       ],
@@ -387,11 +387,11 @@
           "heading": false
         },
         {
-          "term": "scattering angle",
+          "term": "linear polarization",
           "heading": false
         },
         {
-          "term": "linear polarization",
+          "term": "scattering angle",
           "heading": false
         },
         {
@@ -450,12 +450,12 @@
           "heading": false
         },
         {
-          "term": "cross section",
-          "heading": true
-        },
-        {
           "term": "helicity ﬂip",
           "heading": false
+        },
+        {
+          "term": "cross section",
+          "heading": true
         },
         {
           "term": "colliding axis",
@@ -506,8 +506,8 @@
           "heading": false
         },
         {
-          "term": "photon",
-          "heading": true
+          "term": "azimuthal dependence",
+          "heading": false
         }
       ],
       "extract": "polarization of photon from numerical simulation To retrieve the azimuthal and polar dependence of e+e− pairs independently, we perform a MC numerical simulation. We initialize approximately 1011 photons into a bi-gaussian beam with uniform energy distribution between 0.1 MeV-2 FIG 5. (a) and (b) Distributions of produced number density Npair of LBW pairs for collision scenarios with relatively parallel (ξ(1) 3 ξ(2)",
@@ -526,11 +526,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dation",
+          "term": "laboratory",
           "heading": false
         },
         {
-          "term": "laboratory",
+          "term": "dation",
           "heading": false
         },
         {
@@ -602,11 +602,11 @@
           "heading": false
         },
         {
-          "term": "pair production",
+          "term": "linear breit-wheeler",
           "heading": false
         },
         {
-          "term": "linear breit-wheeler",
+          "term": "pair production",
           "heading": false
         },
         {
@@ -640,11 +640,11 @@
       "heading": true
     },
     {
-      "term": "longitudinal polarization",
+      "term": "transverse polarization",
       "heading": true
     },
     {
-      "term": "transverse polarization",
+      "term": "longitudinal polarization",
       "heading": true
     },
     {
@@ -668,11 +668,11 @@
       "heading": false
     },
     {
-      "term": "photon beams",
-      "heading": false
+      "term": "polarization ptot",
+      "heading": true
     },
     {
-      "term": "polarization ptot",
+      "term": "linear polarization",
       "heading": true
     }
   ],

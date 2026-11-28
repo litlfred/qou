@@ -342,11 +342,11 @@
           "heading": false
         },
         {
-          "term": "fractional circuit",
+          "term": "imbalance measures",
           "heading": false
         },
         {
-          "term": "imbalance measures",
+          "term": "fractional circuit",
           "heading": false
         },
         {
@@ -389,15 +389,15 @@
           "heading": false
         },
         {
-          "term": "imbalance measure",
-          "heading": false
-        },
-        {
           "term": "dot kappa",
           "heading": false
         },
         {
           "term": "bar kappa",
+          "heading": false
+        },
+        {
+          "term": "imbalance measure",
           "heading": false
         },
         {
@@ -445,19 +445,19 @@
           "heading": false
         },
         {
-          "term": "circuit decomposition",
-          "heading": false
-        },
-        {
           "term": "primal dual",
           "heading": false
         },
         {
-          "term": "aligned max",
+          "term": "circuit decomposition",
           "heading": false
         },
         {
           "term": "subset subseteq",
+          "heading": false
+        },
+        {
+          "term": "aligned max",
           "heading": false
         }
       ],
@@ -601,7 +601,7 @@
           "heading": false
         },
         {
-          "term": "a'x",
+          "term": "ref thm",
           "heading": false
         }
       ],
@@ -645,7 +645,7 @@
           "heading": false
         },
         {
-          "term": "supp",
+          "term": "left lcm",
           "heading": false
         },
         {
@@ -677,11 +677,11 @@
           "heading": false
         },
         {
-          "term": "dot kappa",
+          "term": "sub-inverse",
           "heading": false
         },
         {
-          "term": "sub-inverse",
+          "term": "dot kappa",
           "heading": false
         },
         {
@@ -689,11 +689,11 @@
           "heading": false
         },
         {
-          "term": "dot delta",
+          "term": "ref lem",
           "heading": false
         },
         {
-          "term": "ref lem",
+          "term": "dot delta",
           "heading": false
         },
         {
@@ -737,15 +737,15 @@
           "heading": false
         },
         {
-          "term": "notin supp",
-          "heading": false
-        },
-        {
           "term": "helper triangle",
           "heading": false
         },
         {
-          "term": "subset supp",
+          "term": "notin supp",
+          "heading": false
+        },
+        {
+          "term": "tilde cdot",
           "heading": false
         }
       ],
@@ -800,12 +800,12 @@
           "heading": false
         },
         {
-          "term": "condition number",
-          "heading": true
-        },
-        {
           "term": "kappa",
           "heading": false
+        },
+        {
+          "term": "condition number",
+          "heading": true
         },
         {
           "term": "subspace subseteq",
@@ -888,10 +888,6 @@
           "heading": false
         },
         {
-          "term": "circuit",
-          "heading": true
-        },
-        {
           "term": "ref thm",
           "heading": false
         },
@@ -901,6 +897,10 @@
         },
         {
           "term": "imbalances",
+          "heading": true
+        },
+        {
+          "term": "circuit",
           "heading": true
         },
         {
@@ -932,15 +932,11 @@
           "heading": false
         },
         {
-          "term": "cong circuits",
-          "heading": false
-        },
-        {
           "term": "divides dot",
           "heading": false
         },
         {
-          "term": "outcome ref",
+          "term": "cong circuits",
           "heading": false
         },
         {
@@ -948,11 +944,15 @@
           "heading": false
         },
         {
-          "term": "seymour algorithm",
+          "term": "outcome ref",
           "heading": false
         },
         {
           "term": "gamma end",
+          "heading": false
+        },
+        {
+          "term": "seymour algorithm",
           "heading": false
         }
       ],
@@ -988,11 +988,11 @@
           "heading": false
         },
         {
-          "term": "proximity",
+          "term": "hoffman",
           "heading": true
         },
         {
-          "term": "hoffman",
+          "term": "proximity",
           "heading": true
         },
         {
@@ -1000,7 +1000,7 @@
           "heading": false
         },
         {
-          "term": "optimal solution",
+          "term": "ref lp-subspace-f",
           "heading": false
         }
       ],
@@ -1032,11 +1032,11 @@
           "heading": false
         },
         {
-          "term": "black-box",
+          "term": "vavasis",
           "heading": false
         },
         {
-          "term": "vavasis",
+          "term": "black-box",
           "heading": false
         },
         {
@@ -1044,11 +1044,11 @@
           "heading": false
         },
         {
-          "term": "brand",
+          "term": "ref sec",
           "heading": false
         },
         {
-          "term": "smale",
+          "term": "brand",
           "heading": false
         }
       ],
@@ -1076,6 +1076,14 @@
           "heading": false
         },
         {
+          "term": "opt mathrm",
+          "heading": false
+        },
+        {
+          "term": "operatorname opt",
+          "heading": false
+        },
+        {
           "term": "feasibility algorithm",
           "heading": false
         },
@@ -1085,14 +1093,6 @@
         },
         {
           "term": "gets texttt",
-          "heading": false
-        },
-        {
-          "term": "opt mathrm",
-          "heading": false
-        },
-        {
-          "term": "operatorname opt",
           "heading": false
         },
         {
@@ -1132,11 +1132,11 @@
           "heading": false
         },
         {
-          "term": "predictor step",
+          "term": "lls direction",
           "heading": false
         },
         {
-          "term": "lls direction",
+          "term": "predictor step",
           "heading": false
         },
         {
@@ -1232,12 +1232,12 @@
           "heading": false
         },
         {
-          "term": "hirsch conjecture",
-          "heading": false
-        },
-        {
           "term": "augmentation",
           "heading": true
+        },
+        {
+          "term": "hirsch conjecture",
+          "heading": false
         },
         {
           "term": "algorithms",
@@ -1324,11 +1324,11 @@
           "heading": false
         },
         {
-          "term": "steepest-descent direction",
+          "term": "augmentation rules",
           "heading": false
         },
         {
-          "term": "augmentation rules",
+          "term": "steepest-descent direction",
           "heading": false
         },
         {
@@ -1364,11 +1364,11 @@
           "heading": false
         },
         {
-          "term": "residual graph",
+          "term": "deepest-descent direction",
           "heading": false
         },
         {
-          "term": "deepest-descent direction",
+          "term": "residual graph",
           "heading": false
         },
         {
@@ -1420,11 +1420,11 @@
           "heading": false
         },
         {
-          "term": "optimal solution",
+          "term": "cite dhl",
           "heading": false
         },
         {
-          "term": "cite dhl",
+          "term": "optimal solution",
           "heading": false
         },
         {
@@ -1508,11 +1508,11 @@
           "heading": false
         },
         {
-          "term": "optimal solution",
+          "term": "ref lp-augment",
           "heading": false
         },
         {
-          "term": "ref lp-augment",
+          "term": "optimal solution",
           "heading": false
         },
         {
@@ -1520,15 +1520,15 @@
           "heading": false
         },
         {
-          "term": "dual optimal",
-          "heading": false
-        },
-        {
           "term": "bar mbox",
           "heading": false
         },
         {
-          "term": "basic optimal",
+          "term": "dual optimal",
+          "heading": false
+        },
+        {
+          "term": "feasible solution",
           "heading": false
         }
       ],
@@ -1608,10 +1608,6 @@
           "heading": false
         },
         {
-          "term": "conformal circuit",
-          "heading": false
-        },
-        {
           "term": "acm-siam symposium",
           "heading": false
         },
@@ -1624,7 +1620,11 @@
           "heading": false
         },
         {
-          "term": "circuit diameter",
+          "term": "conformal circuit",
+          "heading": false
+        },
+        {
+          "term": "annual acm",
           "heading": false
         }
       ],
@@ -1690,24 +1690,16 @@
       "heading": false
     },
     {
-      "term": "emph circuit",
-      "heading": false
-    },
-    {
       "term": "imbalance kappa",
       "heading": false
     },
     {
-      "term": "circuit augmentation",
-      "heading": true
+      "term": "emph circuit",
+      "heading": false
     },
     {
       "term": "dot kappa",
       "heading": false
-    },
-    {
-      "term": "circuit diameter",
-      "heading": true
     },
     {
       "term": "kappa alpha",
@@ -1716,6 +1708,10 @@
     {
       "term": "kappa tilde",
       "heading": false
+    },
+    {
+      "term": "circuit augmentation",
+      "heading": true
     },
     {
       "term": "kappa log",
@@ -1728,6 +1724,10 @@
     {
       "term": "kappa chi",
       "heading": false
+    },
+    {
+      "term": "circuit diameter",
+      "heading": true
     },
     {
       "term": "hat kappa",

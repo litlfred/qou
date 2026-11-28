@@ -78,7 +78,7 @@
           "heading": false
         },
         {
-          "term": "round",
+          "term": "crystal",
           "heading": false
         }
       ],
@@ -125,11 +125,11 @@
           "heading": false
         },
         {
-          "term": "topological charge",
+          "term": "parameter alpha",
           "heading": false
         },
         {
-          "term": "parameter alpha",
+          "term": "topological charge",
           "heading": false
         }
       ],
@@ -221,11 +221,11 @@
           "heading": false
         },
         {
-          "term": "triply-periodic solutions",
+          "term": "leq alpha",
           "heading": false
         },
         {
-          "term": "leq alpha",
+          "term": "triply-periodic solutions",
           "heading": false
         }
       ],
@@ -253,15 +253,15 @@
           "heading": false
         },
         {
+          "term": "crystal",
+          "heading": false
+        },
+        {
           "term": "multi-sheet",
           "heading": false
         },
         {
           "term": "vortex-antivortex",
-          "heading": false
-        },
-        {
-          "term": "half-skyrmion",
           "heading": false
         }
       ],
@@ -299,11 +299,11 @@
       "heading": true
     },
     {
-      "term": "triply-periodic solutions",
+      "term": "skyrme model",
       "heading": false
     },
     {
-      "term": "skyrme model",
+      "term": "triply-periodic solutions",
       "heading": false
     },
     {

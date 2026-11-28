@@ -303,11 +303,11 @@
           "heading": false
         },
         {
-          "term": "eigenfunctions",
+          "term": "ample line",
           "heading": false
         },
         {
-          "term": "ample line",
+          "term": "eigenfunctions",
           "heading": false
         },
         {
@@ -398,7 +398,7 @@
           "heading": false
         },
         {
-          "term": "laplacian",
+          "term": "delta",
           "heading": false
         }
       ],
@@ -438,11 +438,11 @@
           "heading": false
         },
         {
-          "term": "theta-functions",
+          "term": "omega",
           "heading": false
         },
         {
-          "term": "omega",
+          "term": "theta-functions",
           "heading": false
         },
         {
@@ -538,11 +538,11 @@
           "heading": false
         },
         {
-          "term": "heisenberg class",
+          "term": "mathcal infty",
           "heading": false
         },
         {
-          "term": "mathcal infty",
+          "term": "heisenberg class",
           "heading": false
         },
         {
@@ -916,7 +916,7 @@
       "heading": false
     },
     {
-      "term": "chaotic eigenfunctions",
+      "term": "frac omega",
       "heading": false
     },
     {
@@ -924,15 +924,15 @@
       "heading": false
     },
     {
-      "term": "frac omega",
-      "heading": false
-    },
-    {
-      "term": "complex case",
+      "term": "chaotic eigenfunctions",
       "heading": false
     },
     {
       "term": "frac sqrt",
+      "heading": false
+    },
+    {
+      "term": "complex case",
       "heading": false
     },
     {

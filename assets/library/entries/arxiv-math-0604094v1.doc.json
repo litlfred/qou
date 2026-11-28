@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "mathcal prime",
+          "term": "frac gamma",
           "heading": false
         }
       ],
@@ -284,15 +284,15 @@
           "heading": false
         },
         {
+          "term": "frac gamma",
+          "heading": false
+        },
+        {
           "term": "eqref consistency",
           "heading": false
         },
         {
           "term": "end multline",
-          "heading": false
-        },
-        {
-          "term": "frac gamma",
           "heading": false
         },
         {
@@ -400,11 +400,11 @@
           "heading": false
         },
         {
-          "term": "consistent l2r",
+          "term": "begin multline",
           "heading": false
         },
         {
-          "term": "begin multline",
+          "term": "consistent l2r",
           "heading": false
         },
         {
@@ -558,11 +558,11 @@
       "heading": false
     },
     {
-      "term": "a-polynomials potential",
+      "term": "log left",
       "heading": false
     },
     {
-      "term": "log left",
+      "term": "a-polynomials potential",
       "heading": false
     },
     {

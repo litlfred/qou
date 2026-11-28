@@ -25,11 +25,11 @@
           "heading": false
         },
         {
-          "term": "julia",
+          "term": "rational maps",
           "heading": false
         },
         {
-          "term": "rational maps",
+          "term": "julia",
           "heading": false
         },
         {
@@ -241,11 +241,11 @@
           "heading": false
         },
         {
-          "term": "julia",
+          "term": "every braid",
           "heading": false
         },
         {
-          "term": "every braid",
+          "term": "julia",
           "heading": false
         },
         {
@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "monodromy group",
+          "term": "periodic cycles",
           "heading": false
         },
         {
-          "term": "periodic cycles",
+          "term": "monodromy group",
           "heading": false
         },
         {
@@ -300,11 +300,11 @@
           "heading": false
         },
         {
-          "term": "transitive",
+          "term": "braiding",
           "heading": false
         },
         {
-          "term": "braiding",
+          "term": "transitive",
           "heading": false
         }
       ],
@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "singleton",
+          "term": "separator",
           "heading": false
         },
         {
-          "term": "separator",
+          "term": "singleton",
           "heading": false
         },
         {
@@ -696,7 +696,7 @@
           "heading": false
         },
         {
-          "term": "smale",
+          "term": "rational maps",
           "heading": false
         }
       ],
@@ -745,7 +745,7 @@
       "heading": false
     },
     {
-      "term": "expanding map",
+      "term": "expanding rational",
       "heading": false
     },
     {

@@ -195,7 +195,7 @@
           "heading": false
         },
         {
-          "term": "sequence",
+          "term": "boxes",
           "heading": false
         }
       ],
@@ -526,15 +526,15 @@
           "heading": false
         },
         {
+          "term": "sige",
+          "heading": false
+        },
+        {
           "term": "trt",
           "heading": false
         },
         {
           "term": "tty",
-          "heading": false
-        },
-        {
-          "term": "ttn",
           "heading": false
         }
       ],

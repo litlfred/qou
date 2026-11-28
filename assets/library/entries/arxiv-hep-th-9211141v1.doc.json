@@ -329,11 +329,11 @@
           "heading": false
         },
         {
-          "term": "fredholm determinant",
+          "term": "infinitesimal intervals",
           "heading": false
         },
         {
-          "term": "infinitesimal intervals",
+          "term": "fredholm determinant",
           "heading": false
         },
         {
@@ -477,11 +477,11 @@
           "heading": false
         },
         {
-          "term": "partial lambda",
+          "term": "rightarrow infty",
           "heading": false
         },
         {
-          "term": "rightarrow infty",
+          "term": "partial lambda",
           "heading": false
         }
       ],
@@ -564,11 +564,11 @@
           "heading": false
         },
         {
-          "term": "eqnarray par",
+          "term": "ref airy",
           "heading": false
         },
         {
-          "term": "ref airy",
+          "term": "eqnarray par",
           "heading": false
         },
         {
@@ -600,12 +600,12 @@
           "heading": false
         },
         {
-          "term": "hamiltonian",
-          "heading": true
-        },
-        {
           "term": "prime left",
           "heading": false
+        },
+        {
+          "term": "hamiltonian",
+          "heading": true
         },
         {
           "term": "hamilton eqn",
@@ -616,11 +616,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonian system",
+          "term": "rbrace",
           "heading": false
         },
         {
-          "term": "rbrace",
+          "term": "hamiltonian system",
           "heading": false
         }
       ],
@@ -703,11 +703,11 @@
           "heading": false
         },
         {
-          "term": "analogous expansions",
+          "term": "rde",
           "heading": false
         },
         {
-          "term": "rde",
+          "term": "analogous expansions",
           "heading": false
         },
         {
@@ -863,7 +863,7 @@
           "heading": false
         },
         {
-          "term": "t-x",
+          "term": "left lbrack",
           "heading": false
         }
       ],
@@ -911,8 +911,8 @@
           "heading": false
         },
         {
-          "term": "asymptotics",
-          "heading": true
+          "term": "widom",
+          "heading": false
         }
       ],
       "extract": "If we look at the asymptotics of $f_i(x)$ (the eigenfunction associated with the eigenvalue $\\mu_i$ of $L$, normalized so that $f_i(0)=1$) given by ([\\[appx1\\]](#appx1){reference-type=\"ref\" reference=\"appx1\"}), ([\\[appx3\\]](#appx3){reference-type=\"ref\" reference=\"appx3\"}), ([\\[appx5\\]](#appx5){reference-type=\"ref\" reference=\"appx5\"}), and ([\\[appx8\\]](#appx8){reference-type=\"ref\" reference=\"appx8\"}) we see that the",
@@ -973,7 +973,7 @@
       "heading": false
     },
     {
-      "term": "sine kernel",
+      "term": "infty left",
       "heading": false
     }
   ],

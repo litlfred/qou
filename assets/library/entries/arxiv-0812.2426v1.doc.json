@@ -599,7 +599,7 @@
           "heading": false
         },
         {
-          "term": "idy",
+          "term": "centralizable",
           "heading": false
         }
       ],
@@ -811,11 +811,11 @@
           "heading": false
         },
         {
-          "term": "rank bbbk",
+          "term": "dim mathcal",
           "heading": false
         },
         {
-          "term": "dim mathcal",
+          "term": "rank bbbk",
           "heading": false
         },
         {
@@ -1537,11 +1537,11 @@
       "heading": false
     },
     {
-      "term": "leftidx vee",
+      "term": "autonomous mathcal",
       "heading": false
     },
     {
-      "term": "autonomous mathcal",
+      "term": "leftidx vee",
       "heading": false
     },
     {

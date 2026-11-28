@@ -99,11 +99,11 @@
           "heading": false
         },
         {
-          "term": "greg",
+          "term": "link invariants",
           "heading": false
         },
         {
-          "term": "link invariants",
+          "term": "greg",
           "heading": false
         },
         {
@@ -158,15 +158,15 @@
           "heading": false
         },
         {
-          "term": "stitch",
-          "heading": false
-        },
-        {
           "term": "basis webs",
           "heading": false
         },
         {
           "term": "internal clasp",
+          "heading": false
+        },
+        {
+          "term": "stitch",
           "heading": false
         }
       ],
@@ -198,6 +198,10 @@
           "heading": false
         },
         {
+          "term": "compound web",
+          "heading": false
+        },
+        {
           "term": "combinatorial spider",
           "heading": false
         },
@@ -207,10 +211,6 @@
         },
         {
           "term": "algebraic spider",
-          "heading": false
-        },
-        {
-          "term": "compound web",
           "heading": false
         },
         {
@@ -258,7 +258,7 @@
           "heading": false
         },
         {
-          "term": "rank spiders",
+          "term": "h-web attached",
           "heading": false
         },
         {
@@ -294,7 +294,15 @@
           "heading": false
         },
         {
+          "term": "h-maps",
+          "heading": false
+        },
+        {
           "term": "spiders",
+          "heading": false
+        },
+        {
+          "term": "sign string",
           "heading": false
         },
         {
@@ -303,14 +311,6 @@
         },
         {
           "term": "children",
-          "heading": false
-        },
-        {
-          "term": "sign string",
-          "heading": false
-        },
-        {
-          "term": "point star",
           "heading": false
         }
       ],
@@ -376,11 +376,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "clasped spiders",
+      "term": "clasped web",
       "heading": false
     },
     {
-      "term": "clasped web",
+      "term": "clasped spiders",
       "heading": false
     },
     {
@@ -392,15 +392,7 @@
       "heading": false
     },
     {
-      "term": "spider operations",
-      "heading": false
-    },
-    {
       "term": "rank spiders",
-      "heading": false
-    },
-    {
-      "term": "linear spider",
       "heading": false
     },
     {
@@ -408,15 +400,23 @@
       "heading": false
     },
     {
+      "term": "spider operations",
+      "heading": false
+    },
+    {
       "term": "basis web",
       "heading": false
     },
     {
-      "term": "algebraic spider",
+      "term": "compound web",
       "heading": false
     },
     {
-      "term": "compound web",
+      "term": "linear spider",
+      "heading": false
+    },
+    {
+      "term": "algebraic spider",
       "heading": false
     },
     {

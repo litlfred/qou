@@ -397,12 +397,12 @@
           "heading": false
         },
         {
-          "term": "bigrading",
-          "heading": true
-        },
-        {
           "term": "delta otimes",
           "heading": false
+        },
+        {
+          "term": "bigrading",
+          "heading": true
         },
         {
           "term": "widetilde",
@@ -581,6 +581,10 @@
           "heading": true
         },
         {
+          "term": "w2n",
+          "heading": false
+        },
+        {
           "term": "circ label",
           "heading": false
         },
@@ -589,11 +593,11 @@
           "heading": true
         },
         {
-          "term": "growth operator",
+          "term": "primitives",
           "heading": false
         },
         {
-          "term": "primitives",
+          "term": "growth operator",
           "heading": false
         },
         {
@@ -602,10 +606,6 @@
         },
         {
           "term": "prime",
-          "heading": false
-        },
-        {
-          "term": "weight",
           "heading": false
         }
       ],

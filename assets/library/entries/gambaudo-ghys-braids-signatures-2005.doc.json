@@ -351,11 +351,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnite",
+          "term": "orientation",
           "heading": false
         },
         {
-          "term": "orientation",
+          "term": "inﬁnite",
           "heading": false
         }
       ],
@@ -533,11 +533,11 @@
           "heading": false
         },
         {
-          "term": "real vector",
+          "term": "vector space",
           "heading": false
         },
         {
-          "term": "vector space",
+          "term": "real vector",
           "heading": false
         },
         {
@@ -568,11 +568,11 @@
           "heading": false
         },
         {
-          "term": "eigenspace corresponding",
+          "term": "erk",
           "heading": false
         },
         {
-          "term": "erk",
+          "term": "eigenspace corresponding",
           "heading": false
         },
         {
@@ -682,11 +682,11 @@
           "heading": false
         },
         {
-          "term": "signature",
+          "term": "non degenerate",
           "heading": false
         },
         {
-          "term": "non degenerate",
+          "term": "signature",
           "heading": false
         },
         {
@@ -845,11 +845,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst homology",
+          "term": "homology group",
           "heading": false
         },
         {
-          "term": "homology group",
+          "term": "ﬁrst homology",
           "heading": false
         }
       ],
@@ -1042,7 +1042,7 @@
           "heading": false
         },
         {
-          "term": "surface",
+          "term": "ﬁber",
           "heading": false
         }
       ],
@@ -1229,11 +1229,11 @@
           "heading": false
         },
         {
-          "term": "scribed",
+          "term": "manifold",
           "heading": false
         },
         {
-          "term": "manifold",
+          "term": "scribed",
           "heading": false
         }
       ],
@@ -1532,11 +1532,11 @@
           "heading": false
         },
         {
-          "term": "bounded",
+          "term": "identiﬁcation",
           "heading": false
         },
         {
-          "term": "identiﬁcation",
+          "term": "bounded",
           "heading": false
         }
       ],
@@ -1797,7 +1797,7 @@
           "heading": false
         },
         {
-          "term": "distance",
+          "term": "knots",
           "heading": false
         }
       ],
@@ -1828,11 +1828,11 @@
           "heading": false
         },
         {
-          "term": "university press",
+          "term": "gambaudo",
           "heading": false
         },
         {
-          "term": "gambaudo",
+          "term": "university press",
           "heading": false
         },
         {
@@ -1934,12 +1934,12 @@
       "heading": false
     },
     {
-      "term": "seifert surface",
-      "heading": true
-    },
-    {
       "term": "math ematique",
       "heading": false
+    },
+    {
+      "term": "seifert surface",
+      "heading": true
     },
     {
       "term": "oriented surface",
@@ -1950,15 +1950,15 @@
       "heading": false
     },
     {
-      "term": "signatures",
-      "heading": false
-    },
-    {
       "term": "trivial braid",
       "heading": false
     },
     {
       "term": "closed braids",
+      "heading": false
+    },
+    {
+      "term": "signatures",
       "heading": false
     },
     {

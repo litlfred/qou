@@ -365,23 +365,23 @@
       "summary": null,
       "keywords": [
         {
-          "term": "vertex orderings",
-          "heading": false
-        },
-        {
           "term": "cusped",
           "heading": true
+        },
+        {
+          "term": "vertex orderings",
+          "heading": false
         },
         {
           "term": "fibred",
           "heading": true
         },
         {
-          "term": "orientation",
+          "term": "branching",
           "heading": false
         },
         {
-          "term": "branching",
+          "term": "orientation",
           "heading": false
         },
         {
@@ -425,11 +425,11 @@
           "heading": false
         },
         {
-          "term": "hol",
+          "term": "abstract edges",
           "heading": false
         },
         {
-          "term": "abstract edges",
+          "term": "hol",
           "heading": false
         },
         {
@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "load",
+          "term": "edge weights",
           "heading": false
         },
         {
-          "term": "edge weights",
+          "term": "load",
           "heading": false
         },
         {
@@ -949,11 +949,11 @@
           "heading": false
         },
         {
-          "term": "q2w",
+          "term": "iλj",
           "heading": false
         },
         {
-          "term": "iλj",
+          "term": "q2w",
           "heading": false
         },
         {
@@ -965,12 +965,12 @@
           "heading": false
         },
         {
-          "term": "labels",
-          "heading": false
-        },
-        {
           "term": "teichm",
           "heading": true
+        },
+        {
+          "term": "labels",
+          "heading": false
         }
       ],
       "extract": "ON THE QUANTUM TEICHM¨ULLER INVARIANTS OF FIBRED CUSPED 3-MANIFOLDS 19 For X = X4 recall that ϕq λλ′(X′ 4) = (1 + qX−1 5 )−1X4; in this case the identity (25) reads (28) LT N(∆, b, w) ◦(y3 2A2 ⊗IN) = (1 + qy2 2y0 1A2 ⊗A1) ◦(IN ⊗y0 0A0) ◦LT N(∆, b, w). Now we have: LT N(∆, b, w)◦(y3 2A2 ⊗IN) = Ψw(−A0A1 ⊗A−1 1 ) ◦(y3 2A2 ⊗IN) ◦  1 N N−1 X i,j=0 q−2i(j+1)−jAi 0 ⊗(A1A0)−j   = Ψw(−A0A1 ⊗A−1 1 ) ◦(qy3 2A2 ⊗A1A0) ◦Υ =",
@@ -1065,8 +1065,8 @@
           "heading": false
         },
         {
-          "term": "edge relations",
-          "heading": false
+          "term": "cusped",
+          "heading": true
         }
       ],
       "extract": "ON THE QUANTUM TEICHM¨ULLER INVARIANTS OF FIBRED CUSPED 3-MANIFOLDS 21 according to the cases (a) or (b) described at the beginning of Step 3. A simple dimensional count shows that π0 is surjective, with generic ﬁbre isomorphic to (C∗)3m. Then, take a point y0 ∈π−1 0 (x0). We get (31) ρ0(Xs) = x0(es)Ali ai ⊗Ari bi or ρ0(Xs) = q−1x0(es)Aki aiAki bi again according to the cases (a) or (b) above. We have to check that",
@@ -1319,7 +1319,7 @@
       "heading": false
     },
     {
-      "term": "intertwins local",
+      "term": "local representations",
       "heading": false
     }
   ],

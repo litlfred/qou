@@ -711,7 +711,7 @@
           "heading": false
         },
         {
-          "term": "com",
+          "term": "charge",
           "heading": false
         }
       ],
@@ -742,11 +742,11 @@
           "heading": false
         },
         {
-          "term": "moebius strip",
+          "term": "albert einstein",
           "heading": false
         },
         {
-          "term": "albert einstein",
+          "term": "moebius strip",
           "heading": false
         },
         {
@@ -861,7 +861,7 @@
           "heading": false
         },
         {
-          "term": "rai",
+          "term": "traverse",
           "heading": false
         },
         {
@@ -869,7 +869,7 @@
           "heading": false
         },
         {
-          "term": "traverse",
+          "term": "rai",
           "heading": false
         },
         {
@@ -916,7 +916,7 @@
           "heading": false
         },
         {
-          "term": "junction",
+          "term": "planform",
           "heading": false
         },
         {
@@ -924,11 +924,11 @@
           "heading": false
         },
         {
-          "term": "planform",
+          "term": "fission",
           "heading": false
         },
         {
-          "term": "fission",
+          "term": "junction",
           "heading": false
         },
         {
@@ -980,11 +980,11 @@
           "heading": false
         },
         {
-          "term": "entity",
+          "term": "fusion",
           "heading": false
         },
         {
-          "term": "fusion",
+          "term": "entity",
           "heading": false
         }
       ],
@@ -1128,7 +1128,7 @@
           "heading": false
         },
         {
-          "term": "spin spaces",
+          "term": "order fusion",
           "heading": false
         }
       ],
@@ -1272,10 +1272,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "junction formed",
-          "heading": false
-        },
-        {
           "term": "first-order fusion",
           "heading": false
         },
@@ -1285,6 +1281,10 @@
         },
         {
           "term": "second-order fusion",
+          "heading": false
+        },
+        {
+          "term": "junction formed",
           "heading": false
         },
         {
@@ -1300,7 +1300,7 @@
           "heading": false
         },
         {
-          "term": "potential exclusions",
+          "term": "antiquirk",
           "heading": false
         }
       ],
@@ -1483,7 +1483,7 @@
           "heading": false
         },
         {
-          "term": "excited state",
+          "term": "lepton number",
           "heading": false
         }
       ],
@@ -1511,11 +1511,11 @@
           "heading": false
         },
         {
-          "term": "deuteron stability",
+          "term": "neutrino pair",
           "heading": false
         },
         {
-          "term": "neutrino pair",
+          "term": "deuteron stability",
           "heading": false
         },
         {
@@ -1826,11 +1826,11 @@
           "heading": false
         },
         {
-          "term": "connection",
+          "term": "quark",
           "heading": false
         },
         {
-          "term": "quark",
+          "term": "connection",
           "heading": false
         },
         {
@@ -1917,6 +1917,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "decayed",
+          "heading": false
+        },
+        {
           "term": "antiquirk",
           "heading": false
         },
@@ -1942,10 +1946,6 @@
         },
         {
           "term": "bosons",
-          "heading": false
-        },
-        {
-          "term": "decay",
           "heading": false
         }
       ],
@@ -2192,7 +2192,7 @@
           "heading": false
         },
         {
-          "term": "alternative model",
+          "term": "comultiplication",
           "heading": false
         }
       ],
@@ -2495,11 +2495,11 @@
           "heading": false
         },
         {
-          "term": "moebius strips",
+          "term": "theory ramif",
           "heading": false
         },
         {
-          "term": "theory ramif",
+          "term": "moebius strips",
           "heading": false
         },
         {
@@ -2618,12 +2618,12 @@
       "heading": false
     },
     {
-      "term": "second-order fusion",
-      "heading": true
-    },
-    {
       "term": "nht column",
       "heading": false
+    },
+    {
+      "term": "second-order fusion",
+      "heading": true
     },
     {
       "term": "quirk antiquirk",

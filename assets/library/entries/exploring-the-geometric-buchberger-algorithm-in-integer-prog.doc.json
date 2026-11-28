@@ -193,11 +193,11 @@
           "heading": false
         },
         {
-          "term": "supp",
+          "term": "grébner basis",
           "heading": false
         },
         {
-          "term": "grébner basis",
+          "term": "supp",
           "heading": false
         },
         {
@@ -410,11 +410,11 @@
           "heading": false
         },
         {
-          "term": "bernd sturmfels",
+          "term": "buchberger algorithm",
           "heading": false
         },
         {
-          "term": "buchberger algorithm",
+          "term": "bernd sturmfels",
           "heading": false
         }
       ],

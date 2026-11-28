@@ -726,12 +726,12 @@
           "heading": false
         },
         {
-          "term": "kontsevich model",
-          "heading": true
-        },
-        {
           "term": "cal frac",
           "heading": false
+        },
+        {
+          "term": "kontsevich model",
+          "heading": true
         },
         {
           "term": "lambda otimes",
@@ -793,11 +793,11 @@
           "heading": false
         },
         {
-          "term": "matrix models",
+          "term": "alpha dagger",
           "heading": false
         },
         {
-          "term": "alpha dagger",
+          "term": "matrix models",
           "heading": false
         },
         {
@@ -837,12 +837,12 @@
           "heading": false
         },
         {
-          "term": "infinitesimal norm",
-          "heading": false
-        },
-        {
           "term": "matrix model",
           "heading": true
+        },
+        {
+          "term": "infinitesimal norm",
+          "heading": false
         },
         {
           "term": "haar measure",
@@ -889,11 +889,11 @@
           "heading": false
         },
         {
-          "term": "cal lambda",
+          "term": "gamma frac",
           "heading": false
         },
         {
-          "term": "gamma frac",
+          "term": "cal lambda",
           "heading": false
         },
         {
@@ -989,12 +989,12 @@
           "heading": false
         },
         {
-          "term": "eigenvalue models",
-          "heading": true
-        },
-        {
           "term": "bar phi",
           "heading": false
+        },
+        {
+          "term": "eigenvalue models",
+          "heading": true
         },
         {
           "term": "bar delta",
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "dhd bar",
+          "term": "alpha bar",
           "heading": false
         },
         {
-          "term": "alpha bar",
+          "term": "dhd bar",
           "heading": false
         },
         {
@@ -1089,11 +1089,11 @@
           "heading": false
         },
         {
-          "term": "scalar-product model",
+          "term": "varphi gamma",
           "heading": false
         },
         {
-          "term": "varphi gamma",
+          "term": "scalar-product model",
           "heading": false
         }
       ],
@@ -1133,12 +1133,12 @@
           "heading": false
         },
         {
-          "term": "analytical continuation",
-          "heading": false
-        },
-        {
           "term": "kontsevich",
           "heading": true
+        },
+        {
+          "term": "analytical continuation",
+          "heading": false
         },
         {
           "term": "varphi",
@@ -1244,7 +1244,7 @@
           "heading": false
         },
         {
-          "term": "plain waves",
+          "term": "psi lambda",
           "heading": false
         },
         {
@@ -1252,7 +1252,7 @@
           "heading": false
         },
         {
-          "term": "psi lambda",
+          "term": "plain waves",
           "heading": false
         }
       ],
@@ -1344,11 +1344,11 @@
           "heading": false
         },
         {
-          "term": "langle mid",
+          "term": "psi left",
           "heading": false
         },
         {
-          "term": "psi left",
+          "term": "langle mid",
           "heading": false
         }
       ],
@@ -1536,11 +1536,11 @@
           "heading": false
         },
         {
-          "term": "det varphi",
+          "term": "varphi delta",
           "heading": false
         },
         {
-          "term": "varphi delta",
+          "term": "det varphi",
           "heading": false
         }
       ],
@@ -1564,11 +1564,11 @@
           "heading": true
         },
         {
-          "term": "discretized gkm",
+          "term": "cite gkm",
           "heading": false
         },
         {
-          "term": "cite gkm",
+          "term": "discretized gkm",
           "heading": false
         },
         {
@@ -1679,11 +1679,11 @@
           "heading": false
         },
         {
-          "term": "continuum theory",
+          "term": "kontsevich models",
           "heading": false
         },
         {
-          "term": "kontsevich models",
+          "term": "continuum theory",
           "heading": false
         },
         {
@@ -1739,11 +1739,11 @@
           "heading": false
         },
         {
-          "term": "epsilon cal",
+          "term": "frac epsilon",
           "heading": false
         },
         {
-          "term": "frac epsilon",
+          "term": "epsilon cal",
           "heading": false
         },
         {
@@ -1981,15 +1981,11 @@
       "heading": false
     },
     {
-      "term": "det cal",
-      "heading": false
-    },
-    {
       "term": "frac lambda",
       "heading": false
     },
     {
-      "term": "matrix cal",
+      "term": "det cal",
       "heading": false
     },
     {
@@ -1998,6 +1994,10 @@
     },
     {
       "term": "array frac",
+      "heading": false
+    },
+    {
+      "term": "matrix cal",
       "heading": false
     },
     {

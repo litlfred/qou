@@ -280,11 +280,11 @@
           "heading": false
         },
         {
-          "term": "juliana erlijman",
+          "term": "tensor category",
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "juliana erlijman",
           "heading": false
         }
       ],
@@ -380,7 +380,7 @@
           "heading": false
         },
         {
-          "term": "hans wenzl",
+          "term": "periodic commuting",
           "heading": false
         }
       ],
@@ -404,12 +404,16 @@
           "heading": true
         },
         {
-          "term": "m-bimodules deﬁned",
+          "term": "pλi ami",
           "heading": false
         },
         {
           "term": "bimodules",
           "heading": true
+        },
+        {
+          "term": "m-bimodules deﬁned",
+          "heading": false
         },
         {
           "term": "juliana erlijman",
@@ -425,10 +429,6 @@
         },
         {
           "term": "bimodule structure",
-          "heading": false
-        },
-        {
-          "term": "dimn",
           "heading": false
         }
       ],
@@ -524,7 +524,7 @@
           "heading": false
         },
         {
-          "term": "principal graph",
+          "term": "algebra subfactors",
           "heading": false
         }
       ],
@@ -571,11 +571,11 @@
           "heading": false
         },
         {
-          "term": "paciﬁc journal",
+          "term": "zbl",
           "heading": false
         },
         {
-          "term": "zbl",
+          "term": "paciﬁc journal",
           "heading": false
         },
         {
@@ -643,12 +643,12 @@
       "heading": true
     },
     {
-      "term": "lim ind",
-      "heading": true
-    },
-    {
       "term": "irreducible bimodules",
       "heading": false
+    },
+    {
+      "term": "lim ind",
+      "heading": true
     },
     {
       "term": "tensor category",

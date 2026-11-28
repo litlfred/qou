@@ -816,11 +816,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "qgq",
+          "term": "mathbbm gamma",
           "heading": false
         },
         {
-          "term": "mathbbm gamma",
+          "term": "qgq",
           "heading": false
         },
         {
@@ -924,11 +924,11 @@
           "heading": false
         },
         {
-          "term": "charge operators",
+          "term": "vec",
           "heading": false
         },
         {
-          "term": "vec",
+          "term": "charge operators",
           "heading": false
         },
         {
@@ -972,11 +972,11 @@
           "heading": false
         },
         {
-          "term": "cal partial",
+          "term": "singlet axial-vector",
           "heading": false
         },
         {
-          "term": "singlet axial-vector",
+          "term": "cal partial",
           "heading": false
         },
         {
@@ -1239,11 +1239,11 @@
           "heading": false
         },
         {
-          "term": "quark densities",
+          "term": "non-vanishing singlet",
           "heading": false
         },
         {
-          "term": "non-vanishing singlet",
+          "term": "quark densities",
           "heading": false
         }
       ],
@@ -1471,7 +1471,7 @@
           "heading": false
         },
         {
-          "term": "axial-vector currents",
+          "term": "lambda partial",
           "heading": false
         }
       ],
@@ -1595,10 +1595,6 @@
           "heading": false
         },
         {
-          "term": "scattering",
-          "heading": true
-        },
-        {
           "term": "pipi scattering",
           "heading": false
         },
@@ -1616,6 +1612,10 @@
         },
         {
           "term": "mbox mev",
+          "heading": false
+        },
+        {
+          "term": "phi partial",
           "heading": false
         }
       ],
@@ -1711,7 +1711,7 @@
           "heading": false
         },
         {
-          "term": "internal lines",
+          "term": "sum infty",
           "heading": false
         }
       ],
@@ -1835,11 +1835,11 @@
           "heading": false
         },
         {
-          "term": "dagger partial",
+          "term": "dagger sigma",
           "heading": false
         },
         {
-          "term": "dagger sigma",
+          "term": "dagger partial",
           "heading": false
         },
         {
@@ -2361,11 +2361,11 @@
           "heading": false
         },
         {
-          "term": "infrared singular",
+          "term": "frac right",
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "infrared singular",
           "heading": false
         },
         {
@@ -2409,11 +2409,11 @@
           "heading": false
         },
         {
-          "term": "rdef",
+          "term": "mbox cdots",
           "heading": false
         },
         {
-          "term": "mbox cdots",
+          "term": "rdef",
           "heading": false
         },
         {
@@ -2421,7 +2421,7 @@
           "heading": false
         },
         {
-          "term": "defhthr",
+          "term": "frac cal",
           "heading": false
         }
       ],
@@ -2497,12 +2497,12 @@
           "heading": true
         },
         {
-          "term": "counting analysis",
-          "heading": true
-        },
-        {
           "term": "frac tilde",
           "heading": false
+        },
+        {
+          "term": "counting analysis",
+          "heading": true
         },
         {
           "term": "mbox tilde",
@@ -2585,11 +2585,11 @@
           "heading": false
         },
         {
-          "term": "subsection pcrd",
+          "term": "quad sigma",
           "heading": false
         },
         {
-          "term": "quad sigma",
+          "term": "subsection pcrd",
           "heading": false
         },
         {
@@ -2633,12 +2633,12 @@
           "heading": false
         },
         {
-          "term": "leading non-analytic",
-          "heading": false
-        },
-        {
           "term": "chiral",
           "heading": true
+        },
+        {
+          "term": "leading non-analytic",
+          "heading": false
         },
         {
           "term": "dashed line",
@@ -2872,15 +2872,15 @@
           "heading": false
         },
         {
-          "term": "notes phys",
-          "heading": false
-        },
-        {
           "term": "pion polarizabilities",
           "heading": false
         },
         {
           "term": "pion photoproduction",
+          "heading": false
+        },
+        {
+          "term": "notes phys",
           "heading": false
         }
       ],

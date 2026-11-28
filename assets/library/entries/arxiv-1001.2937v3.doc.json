@@ -73,15 +73,15 @@
           "heading": false
         },
         {
+          "term": "wilson fermions",
+          "heading": false
+        },
+        {
           "term": "iˆz cos",
           "heading": false
         },
         {
           "term": "microscopic scaling",
-          "heading": false
-        },
-        {
-          "term": "wilson fermions",
           "heading": false
         }
       ],
@@ -111,15 +111,15 @@
       "heading": false
     },
     {
+      "term": "wilson fermions",
+      "heading": false
+    },
+    {
       "term": "iˆz cos",
       "heading": false
     },
     {
       "term": "microscopic scaling",
-      "heading": false
-    },
-    {
-      "term": "wilson fermions",
       "heading": false
     },
     {
@@ -135,15 +135,15 @@
       "heading": true
     },
     {
-      "term": "microscopic domain",
-      "heading": false
-    },
-    {
       "term": "chiral lagrangian",
       "heading": false
     },
     {
-      "term": "spectral density",
+      "term": "microscopic domain",
+      "heading": false
+    },
+    {
+      "term": "lattice simulations",
       "heading": false
     }
   ],

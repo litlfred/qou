@@ -239,15 +239,15 @@
           "heading": false
         },
         {
+          "term": "horizontal cohomology",
+          "heading": false
+        },
+        {
           "term": "pdes",
           "heading": false
         },
         {
-          "term": "pde",
-          "heading": false
-        },
-        {
-          "term": "horizontal cohomology",
+          "term": "vinogradov",
           "heading": false
         }
       ],
@@ -355,11 +355,11 @@
           "heading": false
         },
         {
-          "term": "jet prolongation",
+          "term": "infty jet",
           "heading": false
         },
         {
-          "term": "infty jet",
+          "term": "jet prolongation",
           "heading": false
         },
         {
@@ -725,11 +725,11 @@
           "heading": false
         },
         {
-          "term": "transverse dos",
+          "term": "boldsymbol mathfrak",
           "heading": false
         },
         {
-          "term": "boldsymbol mathfrak",
+          "term": "transverse dos",
           "heading": false
         },
         {
@@ -773,11 +773,11 @@
           "heading": false
         },
         {
-          "term": "università degli",
+          "term": "degli studi",
           "heading": false
         },
         {
-          "term": "degli studi",
+          "term": "università degli",
           "heading": false
         },
         {
@@ -846,11 +846,11 @@
       "heading": false
     },
     {
-      "term": "wedge mathscr",
+      "term": "mathscr subseteq",
       "heading": false
     },
     {
-      "term": "mathscr subseteq",
+      "term": "wedge mathscr",
       "heading": false
     },
     {

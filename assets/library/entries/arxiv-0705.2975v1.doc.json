@@ -151,7 +151,7 @@
           "heading": false
         },
         {
-          "term": "subﬁelds",
+          "term": "hardouin",
           "heading": false
         }
       ],
@@ -401,12 +401,12 @@
           "heading": false
         },
         {
-          "term": "dcl",
-          "heading": false
-        },
-        {
           "term": "model-theoretic",
           "heading": true
+        },
+        {
+          "term": "dcl",
+          "heading": false
         },
         {
           "term": "difference equations",
@@ -485,11 +485,11 @@
           "heading": false
         },
         {
-          "term": "leq krd",
+          "term": "calu containing",
           "heading": false
         },
         {
-          "term": "calu containing",
+          "term": "leq krd",
           "heading": false
         },
         {
@@ -591,11 +591,11 @@
       "heading": false
     },
     {
-      "term": "calu containing",
+      "term": "let calu",
       "heading": false
     },
     {
-      "term": "let calu",
+      "term": "calu containing",
       "heading": false
     },
     {

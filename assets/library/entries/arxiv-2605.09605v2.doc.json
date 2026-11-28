@@ -300,7 +300,7 @@
           "heading": false
         },
         {
-          "term": "emission map",
+          "term": "initial invariance",
           "heading": false
         }
       ],
@@ -374,15 +374,15 @@
       "heading": false
     },
     {
-      "term": "aklt emission",
-      "heading": false
-    },
-    {
       "term": "eoh covariance",
       "heading": false
     },
     {
       "term": "causal hqmm",
+      "heading": false
+    },
+    {
+      "term": "aklt emission",
       "heading": false
     },
     {
@@ -402,15 +402,15 @@
       "heading": true
     },
     {
-      "term": "hqmm state",
-      "heading": false
-    },
-    {
       "term": "caus invariance",
       "heading": false
     },
     {
-      "term": "aklt initial",
+      "term": "hqmm state",
+      "heading": false
+    },
+    {
+      "term": "equivariance mathcal",
       "heading": false
     }
   ],

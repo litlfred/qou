@@ -777,7 +777,7 @@
           "heading": false
         },
         {
-          "term": "density theorem",
+          "term": "hecke algebras",
           "heading": false
         }
       ],
@@ -809,11 +809,11 @@
           "heading": false
         },
         {
-          "term": "tempered",
+          "term": "iwahori",
           "heading": false
         },
         {
-          "term": "iwahori",
+          "term": "tempered",
           "heading": false
         },
         {
@@ -1231,11 +1231,11 @@
           "heading": false
         },
         {
-          "term": "deﬁne",
+          "term": "generic",
           "heading": false
         },
         {
-          "term": "generic",
+          "term": "deﬁne",
           "heading": false
         },
         {
@@ -1856,11 +1856,11 @@
           "heading": false
         },
         {
-          "term": "t0t",
+          "term": "hecke algebra",
           "heading": false
         },
         {
-          "term": "hecke algebra",
+          "term": "t0t",
           "heading": false
         },
         {
@@ -1980,7 +1980,7 @@
           "heading": false
         },
         {
-          "term": "paley-wiener",
+          "term": "hrigid",
           "heading": false
         }
       ],
@@ -2095,11 +2095,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnitesimal character",
+          "term": "hermitian form",
           "heading": false
         },
         {
-          "term": "hermitian form",
+          "term": "inﬁnitesimal character",
           "heading": false
         },
         {
@@ -2277,11 +2277,11 @@
       "heading": true
     },
     {
-      "term": "hell hrigid",
+      "term": "hecke algebra",
       "heading": false
     },
     {
-      "term": "hecke algebra",
+      "term": "hell hrigid",
       "heading": false
     },
     {
@@ -2297,10 +2297,6 @@
       "heading": false
     },
     {
-      "term": "dim hrigid",
-      "heading": false
-    },
-    {
       "term": "graded hecke",
       "heading": false
     },
@@ -2309,7 +2305,11 @@
       "heading": false
     },
     {
-      "term": "elliptic cocenter",
+      "term": "dim hrigid",
+      "heading": false
+    },
+    {
+      "term": "hecke algeb",
       "heading": false
     }
   ],

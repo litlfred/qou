@@ -79,10 +79,6 @@
           "heading": false
         },
         {
-          "term": "monopole-antimonopole ﬂux",
-          "heading": false
-        },
-        {
           "term": "helical baby",
           "heading": false
         },
@@ -91,11 +87,15 @@
           "heading": false
         },
         {
+          "term": "monopole-antimonopole ﬂux",
+          "heading": false
+        },
+        {
           "term": "ﬂux rings",
           "heading": false
         },
         {
-          "term": "magnetic ﬂux",
+          "term": "magnetic vortex",
           "heading": false
         }
       ],
@@ -119,11 +119,11 @@
           "heading": false
         },
         {
-          "term": "cho",
+          "term": "phys",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "cho",
           "heading": false
         },
         {
@@ -143,7 +143,7 @@
           "heading": false
         },
         {
-          "term": "cond-mat",
+          "term": "babaev",
           "heading": false
         }
       ],
@@ -165,10 +165,6 @@
       "heading": false
     },
     {
-      "term": "monopole-antimonopole ﬂux",
-      "heading": false
-    },
-    {
       "term": "helical baby",
       "heading": false
     },
@@ -181,11 +177,7 @@
       "heading": false
     },
     {
-      "term": "ﬂux rings",
-      "heading": false
-    },
-    {
-      "term": "magnetic ﬂux",
+      "term": "monopole-antimonopole ﬂux",
       "heading": false
     },
     {
@@ -195,6 +187,14 @@
     {
       "term": "skyrme theory",
       "heading": true
+    },
+    {
+      "term": "ﬂux rings",
+      "heading": false
+    },
+    {
+      "term": "magnetic vortex",
+      "heading": false
     },
     {
       "term": "two-component superﬂuid",

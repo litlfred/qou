@@ -268,11 +268,11 @@
           "heading": false
         },
         {
-          "term": "composition-diamond lemmas",
+          "term": "gröbner-shirshov bases",
           "heading": false
         },
         {
-          "term": "gröbner-shirshov bases",
+          "term": "composition-diamond lemmas",
           "heading": false
         }
       ],
@@ -654,12 +654,12 @@
           "heading": false
         },
         {
-          "term": "normal",
-          "heading": true
-        },
-        {
           "term": "czhong",
           "heading": false
+        },
+        {
+          "term": "normal",
+          "heading": true
         },
         {
           "term": "bokut",

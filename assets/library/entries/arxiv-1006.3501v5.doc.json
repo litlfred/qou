@@ -359,11 +359,11 @@
           "heading": true
         },
         {
-          "term": "cone bijections",
+          "term": "signed objects",
           "heading": false
         },
         {
-          "term": "signed objects",
+          "term": "cone bijections",
           "heading": false
         },
         {
@@ -499,16 +499,16 @@
           "heading": false
         },
         {
-          "term": "boltzmann weight",
-          "heading": false
-        },
-        {
           "term": "oriented manifolds",
           "heading": false
         },
         {
           "term": "triangulated",
           "heading": true
+        },
+        {
+          "term": "boltzmann weight",
+          "heading": false
         },
         {
           "term": "closed oriented",
@@ -791,12 +791,12 @@
           "heading": false
         },
         {
-          "term": "main theorems",
-          "heading": true
-        },
-        {
           "term": "hermitian fusion",
           "heading": false
+        },
+        {
+          "term": "main theorems",
+          "heading": true
         },
         {
           "term": "fusion categories",
@@ -839,15 +839,15 @@
           "heading": false
         },
         {
-          "term": "regions adjacent",
-          "heading": false
-        },
-        {
           "term": "enriched link",
           "heading": false
         },
         {
           "term": "oriented enriched",
+          "heading": false
+        },
+        {
+          "term": "regions adjacent",
           "heading": false
         },
         {
@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "mono ıdales",
+          "term": "cat egories",
           "heading": false
         },
         {
-          "term": "cat egories",
+          "term": "mono ıdales",
           "heading": false
         },
         {

@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "ﬂagged",
           "heading": false
         },
         {
-          "term": "ﬂagged",
+          "term": "ground state",
           "heading": false
         }
       ],
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "experimental data",
+          "term": "ensdf",
           "heading": false
         },
         {
-          "term": "ensdf",
+          "term": "experimental data",
           "heading": false
         },
         {
@@ -648,7 +648,7 @@
           "heading": false
         },
         {
-          "term": "intensity",
+          "term": "delayed",
           "heading": false
         },
         {
@@ -656,7 +656,7 @@
           "heading": false
         },
         {
-          "term": "delayed",
+          "term": "intensity",
           "heading": false
         }
       ],
@@ -1316,7 +1316,7 @@
           "heading": false
         },
         {
-          "term": "asn",
+          "term": "nim",
           "heading": false
         }
       ],
@@ -1740,11 +1740,11 @@
           "heading": false
         },
         {
-          "term": "nbn",
+          "term": "zrm",
           "heading": false
         },
         {
-          "term": "zrm",
+          "term": "nbn",
           "heading": false
         }
       ],
@@ -1772,11 +1772,11 @@
           "heading": false
         },
         {
-          "term": "nbn",
+          "term": "mom",
           "heading": false
         },
         {
-          "term": "mom",
+          "term": "nbn",
           "heading": false
         }
       ],
@@ -1872,7 +1872,7 @@
           "heading": false
         },
         {
-          "term": "rbn",
+          "term": "krm",
           "heading": false
         }
       ],
@@ -1908,11 +1908,11 @@
           "heading": false
         },
         {
-          "term": "average",
+          "term": "pdm",
           "heading": false
         },
         {
-          "term": "pdm",
+          "term": "average",
           "heading": false
         }
       ],
@@ -2068,11 +2068,11 @@
           "heading": false
         },
         {
-          "term": "decaying state",
+          "term": "pfzx",
           "heading": false
         },
         {
-          "term": "pfzx",
+          "term": "decaying state",
           "heading": false
         },
         {
@@ -2132,7 +2132,7 @@
           "heading": false
         },
         {
-          "term": "average",
+          "term": "inm",
           "heading": false
         }
       ],
@@ -2188,11 +2188,11 @@
           "heading": false
         },
         {
-          "term": "gated",
+          "term": "isomer",
           "heading": false
         },
         {
-          "term": "isomer",
+          "term": "gated",
           "heading": false
         }
       ],
@@ -2440,11 +2440,11 @@
           "heading": false
         },
         {
-          "term": "decay feeding",
+          "term": "nubase table",
           "heading": false
         },
         {
-          "term": "nubase table",
+          "term": "decay feeding",
           "heading": false
         },
         {
@@ -2860,7 +2860,7 @@
           "heading": false
         },
         {
-          "term": "irn",
+          "term": "pbn",
           "heading": false
         }
       ],
@@ -3728,11 +3728,11 @@
           "heading": false
         },
         {
-          "term": "ejd",
+          "term": "metallic",
           "heading": false
         },
         {
-          "term": "metallic",
+          "term": "ejd",
           "heading": false
         }
       ],
@@ -3952,19 +3952,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "fmm",
-          "heading": false
-        },
-        {
           "term": "mdm",
           "heading": false
         },
         {
-          "term": "nom",
+          "term": "fmm",
           "heading": false
         },
         {
           "term": "bkm",
+          "heading": false
+        },
+        {
+          "term": "cfm",
           "heading": false
         }
       ],
@@ -4410,6 +4410,10 @@
       "heading": false
     },
     {
+      "term": "kev lower",
+      "heading": false
+    },
+    {
       "term": "favored decay",
       "heading": false
     },
@@ -4418,11 +4422,7 @@
       "heading": true
     },
     {
-      "term": "excitation energy",
-      "heading": false
-    },
-    {
-      "term": "kev lower",
+      "term": "kev higher",
       "heading": false
     }
   ],

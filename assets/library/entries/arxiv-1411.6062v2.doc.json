@@ -323,7 +323,7 @@
           "heading": false
         },
         {
-          "term": "parabolic mathrm",
+          "term": "quad theta",
           "heading": false
         }
       ],
@@ -367,11 +367,11 @@
           "heading": false
         },
         {
-          "term": "orv",
+          "term": "infty frac",
           "heading": false
         },
         {
-          "term": "infty frac",
+          "term": "orv",
           "heading": false
         }
       ],
@@ -606,11 +606,11 @@
           "heading": false
         },
         {
-          "term": "res mathsf",
+          "term": "phi mathsf",
           "heading": false
         },
         {
-          "term": "phi mathsf",
+          "term": "res mathsf",
           "heading": false
         }
       ],

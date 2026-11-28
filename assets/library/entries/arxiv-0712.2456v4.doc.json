@@ -579,11 +579,11 @@
           "heading": false
         },
         {
-          "term": "black brane",
+          "term": "ﬂuid dual",
           "heading": false
         },
         {
-          "term": "ﬂuid dual",
+          "term": "black brane",
           "heading": false
         },
         {
@@ -1222,11 +1222,11 @@
           "heading": false
         },
         {
-          "term": "stress",
+          "term": "tensor",
           "heading": true
         },
         {
-          "term": "tensor",
+          "term": "stress",
           "heading": true
         },
         {
@@ -1310,15 +1310,11 @@
           "heading": false
         },
         {
-          "term": "dynamical equation",
-          "heading": false
-        },
-        {
           "term": "vector sector",
           "heading": false
         },
         {
-          "term": "evi",
+          "term": "dynamical equation",
           "heading": false
         },
         {
@@ -1326,11 +1322,15 @@
           "heading": false
         },
         {
-          "term": "dxi",
+          "term": "evi",
           "heading": false
         },
         {
           "term": "einstein equations",
+          "heading": false
+        },
+        {
+          "term": "dxi",
           "heading": false
         }
       ],
@@ -1362,11 +1362,11 @@
           "heading": false
         },
         {
-          "term": "source term",
+          "term": "stress tensor",
           "heading": false
         },
         {
-          "term": "stress tensor",
+          "term": "source term",
           "heading": false
         },
         {
@@ -1458,7 +1458,7 @@
           "heading": false
         },
         {
-          "term": "utiliz",
+          "term": "impli",
           "heading": false
         }
       ],
@@ -1498,11 +1498,11 @@
           "heading": false
         },
         {
-          "term": "derivative expansion",
+          "term": "einstein equations",
           "heading": false
         },
         {
-          "term": "einstein equations",
+          "term": "derivative expansion",
           "heading": false
         },
         {
@@ -1538,11 +1538,11 @@
           "heading": false
         },
         {
-          "term": "behaviour",
+          "term": "one-form",
           "heading": false
         },
         {
-          "term": "one-form",
+          "term": "behaviour",
           "heading": false
         },
         {
@@ -2025,15 +2025,15 @@
       "heading": false
     },
     {
-      "term": "stress ensor",
-      "heading": false
-    },
-    {
       "term": "ﬂuid dual",
       "heading": false
     },
     {
-      "term": "full stress",
+      "term": "stress ensor",
+      "heading": false
+    },
+    {
+      "term": "conformal ﬂuid",
       "heading": false
     },
     {
@@ -2041,7 +2041,7 @@
       "heading": true
     },
     {
-      "term": "stress energy",
+      "term": "full stress",
       "heading": false
     }
   ],

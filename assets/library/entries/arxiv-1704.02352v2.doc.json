@@ -836,11 +836,11 @@
           "heading": false
         },
         {
-          "term": "proba-linearcomb",
+          "term": "character chi",
           "heading": false
         },
         {
-          "term": "character chi",
+          "term": "proba-linearcomb",
           "heading": false
         },
         {
@@ -1212,15 +1212,15 @@
           "heading": false
         },
         {
+          "term": "lambda infty",
+          "heading": false
+        },
+        {
           "term": "schwartz distribution",
           "heading": false
         },
         {
           "term": "gaussian distribution",
-          "heading": false
-        },
-        {
-          "term": "lambda infty",
           "heading": false
         },
         {
@@ -1264,10 +1264,6 @@
           "heading": false
         },
         {
-          "term": "rectangular young",
-          "heading": false
-        },
-        {
           "term": "sqrt alpha",
           "heading": false
         },
@@ -1277,6 +1273,10 @@
         },
         {
           "term": "lambda infty",
+          "heading": false
+        },
+        {
+          "term": "rectangular young",
           "heading": false
         }
       ],
@@ -1584,7 +1584,7 @@
           "heading": false
         },
         {
-          "term": "conditional expectation",
+          "term": "colon mathscr",
           "heading": false
         }
       ],
@@ -1668,12 +1668,12 @@
           "heading": false
         },
         {
-          "term": "factorization property",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
+        },
+        {
+          "term": "factorization property",
+          "heading": true
         },
         {
           "term": "second-named author",
@@ -2008,11 +2008,11 @@
           "heading": false
         },
         {
-          "term": "expander prod",
+          "term": "u-v",
           "heading": false
         },
         {
-          "term": "u-v",
+          "term": "expander prod",
           "heading": false
         },
         {
@@ -2096,11 +2096,11 @@
           "heading": false
         },
         {
-          "term": "measureassociatedwithyoung",
+          "term": "frac sqrt",
           "heading": false
         },
         {
-          "term": "frac sqrt",
+          "term": "measureassociatedwithyoung",
           "heading": false
         },
         {
@@ -2316,11 +2316,11 @@
           "heading": true
         },
         {
-          "term": "int dif",
+          "term": "lambda converges",
           "heading": false
         },
         {
-          "term": "lambda converges",
+          "term": "int dif",
           "heading": false
         },
         {
@@ -2380,20 +2380,16 @@
       "summary": null,
       "keywords": [
         {
-          "term": "clt",
-          "heading": true
-        },
-        {
           "term": "kappa ell",
           "heading": false
         },
         {
-          "term": "mathcal ell",
-          "heading": false
+          "term": "clt",
+          "heading": true
         },
         {
-          "term": "theo",
-          "heading": true
+          "term": "mathcal ell",
+          "heading": false
         },
         {
           "term": "ell geq",
@@ -2402,6 +2398,10 @@
         {
           "term": "frac ell",
           "heading": false
+        },
+        {
+          "term": "theo",
+          "heading": true
         },
         {
           "term": "ell right",
@@ -2513,11 +2513,11 @@
       "heading": false
     },
     {
-      "term": "mathbb dots",
+      "term": "left lambda",
       "heading": false
     },
     {
-      "term": "left lambda",
+      "term": "mathbb dots",
       "heading": false
     },
     {
@@ -2525,11 +2525,11 @@
       "heading": false
     },
     {
-      "term": "dif lambda",
+      "term": "ell geq",
       "heading": false
     },
     {
-      "term": "ell geq",
+      "term": "dif lambda",
       "heading": false
     },
     {

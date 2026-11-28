@@ -268,11 +268,11 @@
           "heading": false
         },
         {
-          "term": "free recurrence",
+          "term": "begin aligned",
           "heading": false
         },
         {
-          "term": "begin aligned",
+          "term": "free recurrence",
           "heading": false
         }
       ],
@@ -370,19 +370,19 @@
       "heading": false
     },
     {
-      "term": "inhomogeneous recursive",
-      "heading": false
-    },
-    {
       "term": "knot pictured",
       "heading": false
     },
     {
-      "term": "recall masbaum",
+      "term": "inhomogeneous recursive",
       "heading": false
     },
     {
       "term": "eight knot",
+      "heading": false
+    },
+    {
+      "term": "recall masbaum",
       "heading": false
     }
   ],

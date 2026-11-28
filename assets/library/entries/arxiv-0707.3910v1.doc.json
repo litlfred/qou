@@ -496,12 +496,12 @@
           "heading": false
         },
         {
-          "term": "sums",
-          "heading": true
-        },
-        {
           "term": "left hand",
           "heading": false
+        },
+        {
+          "term": "sums",
+          "heading": true
         },
         {
           "term": "style",
@@ -528,15 +528,15 @@
           "heading": false
         },
         {
+          "term": "boros",
+          "heading": false
+        },
+        {
           "term": "moll",
           "heading": false
         },
         {
           "term": "integration des",
-          "heading": false
-        },
-        {
-          "term": "boros",
           "heading": false
         },
         {

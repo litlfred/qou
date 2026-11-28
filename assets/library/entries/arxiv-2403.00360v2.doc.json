@@ -604,8 +604,8 @@
           "heading": true
         },
         {
-          "term": "cfsweblink",
-          "heading": false
+          "term": "fermion",
+          "heading": true
         }
       ],
       "extract": "[]{#seccfsintro label=\"seccfsintro\"} We now give a self-contained introduction to the basic structures of a causal fermion system. We keep the explanations short, noting that detailed and elementary introductions to the physical and mathematical concepts can be found in the review papers [@dice2014; @review] and the comparison paper [@mmt-cfs Section 2.1]. We also refer the interested reader to the textbooks [@cfs;",
@@ -728,16 +728,16 @@
           "heading": true
         },
         {
+          "term": "propagation",
+          "heading": false
+        },
+        {
           "term": "causal",
           "heading": false
         },
         {
           "term": "spacetime",
           "heading": true
-        },
-        {
-          "term": "propagation",
-          "heading": false
         }
       ],
       "extract": "ciple satisfies the following Euler-Lagrange (EL) equations. For a suitable value of the parameter s > 0, the function ℓ: F →R+ 0 defined by ℓ(x) := Z M Lκ(x, y) dρ(y) −s (3.8) is minimal and vanishes on spacetime M := supp ρ, ℓ|M ≡inf F ℓ= 0 . (3.9) Here the parameter s ≥0 in (3.8) is the Lagrange parameter corresponding to the volume constraint. For the derivation and further details we refer to [54, Section 2] or",
@@ -760,11 +760,11 @@
           "heading": false
         },
         {
-          "term": "bosonic potentials",
+          "term": "vacuum fermionic",
           "heading": false
         },
         {
-          "term": "vacuum fermionic",
+          "term": "bosonic potentials",
           "heading": false
         },
         {
@@ -1305,12 +1305,12 @@
       "heading": false
     },
     {
-      "term": "reduced causal",
-      "heading": true
-    },
-    {
       "term": "octonions mathbb",
       "heading": false
+    },
+    {
+      "term": "reduced causal",
+      "heading": true
     },
     {
       "term": "fermion systems",
@@ -1325,11 +1325,11 @@
       "heading": false
     },
     {
-      "term": "complex octonions",
+      "term": "spinor mathbb",
       "heading": false
     },
     {
-      "term": "spinor mathbb",
+      "term": "complex octonions",
       "heading": false
     }
   ],

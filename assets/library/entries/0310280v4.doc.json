@@ -319,15 +319,15 @@
           "heading": false
         },
         {
-          "term": "clasp arc",
-          "heading": false
-        },
-        {
           "term": "transversal link",
           "heading": false
         },
         {
           "term": "exists transversal",
+          "heading": false
+        },
+        {
+          "term": "clasp arc",
           "heading": false
         }
       ],

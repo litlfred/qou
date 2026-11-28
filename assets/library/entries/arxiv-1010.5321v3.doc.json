@@ -838,19 +838,19 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "sinh tanh",
-      "heading": false
-    },
-    {
       "term": "frac sinh",
       "heading": false
     },
     {
-      "term": "sinh cosh",
+      "term": "sinh tanh",
       "heading": false
     },
     {
       "term": "sinh mathrm",
+      "heading": false
+    },
+    {
+      "term": "sinh cosh",
       "heading": false
     },
     {
@@ -870,19 +870,19 @@
       "heading": false
     },
     {
-      "term": "sinh cos",
-      "heading": false
-    },
-    {
       "term": "frac int",
       "heading": false
     },
     {
-      "term": "sinh sqrt",
+      "term": "sinh cos",
       "heading": false
     },
     {
-      "term": "lambda sinh",
+      "term": "frac cdots",
+      "heading": false
+    },
+    {
+      "term": "sinh sqrt",
       "heading": false
     }
   ],

@@ -147,11 +147,11 @@
           "heading": false
         },
         {
-          "term": "state space",
+          "term": "tetrahedron",
           "heading": false
         },
         {
-          "term": "tetrahedron",
+          "term": "state space",
           "heading": false
         }
       ],
@@ -523,11 +523,11 @@
           "heading": false
         },
         {
-          "term": "labelling",
+          "term": "every ordered",
           "heading": false
         },
         {
-          "term": "every ordered",
+          "term": "labelling",
           "heading": false
         },
         {
@@ -726,7 +726,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bistellar move",
+          "term": "bistellar moves",
           "heading": false
         },
         {
@@ -1053,7 +1053,7 @@
           "heading": false
         },
         {
-          "term": "condition",
+          "term": "ribbon",
           "heading": false
         }
       ],
@@ -1248,11 +1248,11 @@
           "heading": false
         },
         {
-          "term": "quan tum",
+          "term": "international journal",
           "heading": false
         },
         {
-          "term": "international journal",
+          "term": "quan tum",
           "heading": false
         },
         {
@@ -1268,7 +1268,7 @@
           "heading": false
         },
         {
-          "term": "e-mail address",
+          "term": "turaev",
           "heading": false
         }
       ],
@@ -1329,11 +1329,11 @@
       "heading": false
     },
     {
-      "term": "spherical subcategory",
+      "term": "simplicial map",
       "heading": false
     },
     {
-      "term": "simplicial map",
+      "term": "spherical subcategory",
       "heading": false
     }
   ],

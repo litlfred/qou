@@ -392,11 +392,11 @@
           "heading": false
         },
         {
-          "term": "bridge knot",
+          "term": "knot admits",
           "heading": false
         },
         {
-          "term": "knot admits",
+          "term": "bridge knot",
           "heading": false
         },
         {
@@ -404,11 +404,11 @@
           "heading": false
         },
         {
-          "term": "knot notation",
+          "term": "eight knot",
           "heading": false
         },
         {
-          "term": "eight knot",
+          "term": "knot notation",
           "heading": false
         }
       ],
@@ -643,11 +643,11 @@
           "heading": true
         },
         {
-          "term": "word omega",
+          "term": "mathbf phi",
           "heading": false
         },
         {
-          "term": "mathbf phi",
+          "term": "word omega",
           "heading": false
         },
         {
@@ -822,7 +822,7 @@
           "heading": false
         },
         {
-          "term": "homology orientation",
+          "term": "rho right",
           "heading": false
         }
       ],
@@ -934,15 +934,11 @@
           "heading": true
         },
         {
-          "term": "align trace",
-          "heading": false
-        },
-        {
           "term": "align frac",
           "heading": false
         },
         {
-          "term": "array right",
+          "term": "align trace",
           "heading": false
         },
         {
@@ -950,11 +946,15 @@
           "heading": false
         },
         {
+          "term": "array right",
+          "heading": false
+        },
+        {
           "term": "beta frac",
           "heading": false
         },
         {
-          "term": "align lefteqn",
+          "term": "alpha beta",
           "heading": false
         }
       ],
@@ -1261,11 +1261,11 @@
           "heading": false
         },
         {
-          "term": "institut fourier",
+          "term": "knot groups",
           "heading": false
         },
         {
-          "term": "knot groups",
+          "term": "institut fourier",
           "heading": false
         }
       ],

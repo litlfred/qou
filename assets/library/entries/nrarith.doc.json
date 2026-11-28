@@ -225,15 +225,15 @@
           "heading": false
         },
         {
-          "term": "number ﬁeld",
-          "heading": false
-        },
-        {
           "term": "tractability",
           "heading": false
         },
         {
-          "term": "parabolic ﬁxed",
+          "term": "number ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "arithmetic",
           "heading": false
         }
       ],
@@ -373,11 +373,11 @@
           "heading": true
         },
         {
-          "term": "ﬁnite covolume",
+          "term": "group commensurable",
           "heading": false
         },
         {
-          "term": "group commensurable",
+          "term": "ﬁnite covolume",
           "heading": false
         }
       ],
@@ -665,7 +665,7 @@
           "heading": false
         },
         {
-          "term": "non-commensurable",
+          "term": "bass theorem",
           "heading": false
         }
       ],

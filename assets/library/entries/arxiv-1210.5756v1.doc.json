@@ -232,7 +232,7 @@
           "heading": false
         },
         {
-          "term": "convex body",
+          "term": "congruent circular",
           "heading": false
         }
       ],
@@ -264,15 +264,11 @@
           "heading": false
         },
         {
-          "term": "truncated voronoi",
-          "heading": false
-        },
-        {
           "term": "unit balls",
           "heading": false
         },
         {
-          "term": "ball centered",
+          "term": "truncated voronoi",
           "heading": false
         },
         {
@@ -280,7 +276,11 @@
           "heading": false
         },
         {
-          "term": "uij",
+          "term": "ball centered",
+          "heading": false
+        },
+        {
+          "term": "packing assigned",
           "heading": false
         }
       ],
@@ -339,11 +339,11 @@
           "heading": false
         },
         {
-          "term": "dist",
+          "term": "packings",
           "heading": false
         },
         {
-          "term": "packings",
+          "term": "dist",
           "heading": false
         }
       ],
@@ -551,7 +551,7 @@
           "heading": false
         },
         {
-          "term": "irregular ones",
+          "term": "vertices mathbf",
           "heading": false
         }
       ],
@@ -579,7 +579,7 @@
           "heading": false
         },
         {
-          "term": "indirect assumption",
+          "term": "spherical-main-theorem",
           "heading": false
         },
         {
@@ -587,7 +587,7 @@
           "heading": false
         },
         {
-          "term": "spherical-main-theorem",
+          "term": "indirect assumption",
           "heading": false
         },
         {
@@ -740,11 +740,11 @@
       "heading": true
     },
     {
-      "term": "touching neighbours",
+      "term": "least touching",
       "heading": false
     },
     {
-      "term": "least touching",
+      "term": "touching neighbours",
       "heading": false
     },
     {
@@ -752,11 +752,11 @@
       "heading": true
     },
     {
-      "term": "arbitrary packing",
+      "term": "lattice packing",
       "heading": false
     },
     {
-      "term": "lattice packing",
+      "term": "arbitrary packing",
       "heading": false
     },
     {

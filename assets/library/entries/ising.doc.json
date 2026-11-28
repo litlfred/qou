@@ -102,15 +102,15 @@
           "heading": false
         },
         {
-          "term": "diﬀerent regimes",
-          "heading": false
-        },
-        {
           "term": "cluster expansion",
           "heading": false
         },
         {
           "term": "dependency graphs",
+          "heading": false
+        },
+        {
+          "term": "diﬀerent regimes",
           "heading": false
         }
       ],
@@ -363,11 +363,11 @@
       "heading": false
     },
     {
-      "term": "maximal weighted",
+      "term": "cluster expansion",
       "heading": false
     },
     {
-      "term": "cluster expansion",
+      "term": "maximal weighted",
       "heading": false
     },
     {

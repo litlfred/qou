@@ -310,11 +310,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "reduced iterated",
+          "term": "iterated functors",
           "heading": false
         },
         {
-          "term": "iterated functors",
+          "term": "reduced iterated",
           "heading": false
         },
         {
@@ -370,11 +370,11 @@
           "heading": false
         },
         {
-          "term": "reduced iterated",
+          "term": "strict monoidal",
           "heading": false
         },
         {
-          "term": "strict monoidal",
+          "term": "reduced iterated",
           "heading": false
         },
         {
@@ -521,11 +521,11 @@
           "heading": false
         },
         {
-          "term": "non-degenerate",
+          "term": "generated modules",
           "heading": false
         },
         {
-          "term": "generated modules",
+          "term": "non-degenerate",
           "heading": false
         }
       ],
@@ -774,11 +774,11 @@
           "heading": false
         },
         {
-          "term": "maclane",
+          "term": "turaev",
           "heading": false
         },
         {
-          "term": "turaev",
+          "term": "maclane",
           "heading": false
         },
         {

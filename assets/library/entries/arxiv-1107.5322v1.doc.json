@@ -260,11 +260,11 @@
           "heading": false
         },
         {
-          "term": "mechanism",
+          "term": "heavy",
           "heading": false
         },
         {
-          "term": "heavy",
+          "term": "mechanism",
           "heading": false
         }
       ],
@@ -456,7 +456,7 @@
           "heading": false
         },
         {
-          "term": "beta decay",
+          "term": "ad-hoc",
           "heading": false
         }
       ],
@@ -582,7 +582,7 @@
       "heading": false
     },
     {
-      "term": "beta decay",
+      "term": "gut scale",
       "heading": true
     }
   ],

@@ -249,15 +249,11 @@
           "heading": false
         },
         {
-          "term": "ode",
-          "heading": false
-        },
-        {
-          "term": "resolvent",
-          "heading": false
-        },
-        {
           "term": "integral operator",
+          "heading": false
+        },
+        {
+          "term": "ode",
           "heading": false
         },
         {
@@ -266,6 +262,10 @@
         },
         {
           "term": "riemann-hilbert",
+          "heading": false
+        },
+        {
+          "term": "unstable",
           "heading": false
         }
       ],
@@ -293,11 +293,11 @@
           "heading": false
         },
         {
-          "term": "resolvent",
+          "term": "harold",
           "heading": false
         },
         {
-          "term": "harold",
+          "term": "resolvent",
           "heading": false
         },
         {
@@ -389,11 +389,11 @@
           "heading": false
         },
         {
-          "term": "bbb bigl",
+          "term": "brownian motions",
           "heading": false
         },
         {
-          "term": "brownian motions",
+          "term": "bbb bigl",
           "heading": false
         },
         {
@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "tracy-widom distributions",
+          "term": "alpha beta",
           "heading": false
         },
         {
-          "term": "alpha beta",
+          "term": "tracy-widom distributions",
           "heading": false
         },
         {
@@ -523,10 +523,6 @@
       "heading": true
     },
     {
-      "term": "fredholm determinant",
-      "heading": false
-    },
-    {
       "term": "random matrix",
       "heading": false
     },
@@ -535,7 +531,15 @@
       "heading": true
     },
     {
+      "term": "fredholm determinant",
+      "heading": false
+    },
+    {
       "term": "random matrices",
+      "heading": false
+    },
+    {
+      "term": "widom proved",
       "heading": false
     },
     {
@@ -544,10 +548,6 @@
     },
     {
       "term": "kernel fredholm",
-      "heading": false
-    },
-    {
-      "term": "widom proved",
       "heading": false
     },
     {

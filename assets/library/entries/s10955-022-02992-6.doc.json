@@ -338,11 +338,11 @@
           "heading": false
         },
         {
-          "term": "sufﬁcient conditions",
+          "term": "abstract polymers",
           "heading": false
         },
         {
-          "term": "abstract polymers",
+          "term": "sufﬁcient conditions",
           "heading": false
         },
         {
@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "cluster expansions",
+          "term": "sufﬁcient condition",
           "heading": false
         },
         {
-          "term": "sufﬁcient condition",
+          "term": "cluster expansions",
           "heading": false
         },
         {
@@ -549,7 +549,7 @@
           "heading": false
         },
         {
-          "term": "expansions",
+          "term": "non-negative",
           "heading": false
         }
       ],
@@ -720,11 +720,11 @@
           "heading": false
         },
         {
-          "term": "non-negative activity",
+          "term": "ﬁnite subsets",
           "heading": false
         },
         {
-          "term": "ﬁnite subsets",
+          "term": "non-negative activity",
           "heading": false
         },
         {
@@ -992,11 +992,11 @@
           "heading": false
         },
         {
-          "term": "polymer models",
+          "term": "fernández",
           "heading": false
         },
         {
-          "term": "fernández",
+          "term": "polymer models",
           "heading": false
         },
         {
@@ -1042,12 +1042,12 @@
       "heading": false
     },
     {
-      "term": "activity function",
-      "heading": false
-    },
-    {
       "term": "kirkwood salsburg",
       "heading": true
+    },
+    {
+      "term": "activity function",
+      "heading": false
     },
     {
       "term": "fernández procacci",
@@ -1062,11 +1062,11 @@
       "heading": false
     },
     {
-      "term": "virial expansions",
+      "term": "classical sufﬁcient",
       "heading": false
     },
     {
-      "term": "classical sufﬁcient",
+      "term": "virial expansions",
       "heading": false
     },
     {

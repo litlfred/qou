@@ -248,7 +248,7 @@
           "heading": false
         },
         {
-          "term": "nonabelian poincar",
+          "term": "lie algebras",
           "heading": false
         }
       ],
@@ -562,11 +562,11 @@
           "heading": false
         },
         {
-          "term": "mathsf fld",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mathsf fld",
           "heading": false
         },
         {
@@ -1026,11 +1026,11 @@
           "heading": false
         },
         {
-          "term": "conﬁguration spaces",
+          "term": "factorization homology",
           "heading": false
         },
         {
-          "term": "factorization homology",
+          "term": "conﬁguration spaces",
           "heading": false
         },
         {
@@ -1118,11 +1118,11 @@
       "heading": false
     },
     {
-      "term": "spaces mathop",
+      "term": "simeq mathop",
       "heading": false
     },
     {
-      "term": "simeq mathop",
+      "term": "spaces mathop",
       "heading": false
     },
     {

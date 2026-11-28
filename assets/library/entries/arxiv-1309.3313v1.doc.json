@@ -182,12 +182,12 @@
           "heading": false
         },
         {
-          "term": "momentum transfers",
-          "heading": false
-        },
-        {
           "term": "form factor",
           "heading": true
+        },
+        {
+          "term": "momentum transfers",
+          "heading": false
         },
         {
           "term": "off-shell form",
@@ -202,7 +202,7 @@
           "heading": false
         },
         {
-          "term": "box correction",
+          "term": "mbox gev",
           "heading": false
         }
       ],
@@ -408,7 +408,7 @@
       "heading": false
     },
     {
-      "term": "compton scattering",
+      "term": "boldsymbol sigma",
       "heading": false
     }
   ],

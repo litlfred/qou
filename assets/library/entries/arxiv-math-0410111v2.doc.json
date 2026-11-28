@@ -205,8 +205,8 @@
           "heading": false
         },
         {
-          "term": "bounds",
-          "heading": true
+          "term": "lenstra",
+          "heading": false
         }
       ],
       "extract": "[]{#bounds label=\"bounds\"} All the results we present refer to the complexity model where the number of operations is given in terms of the input size measured in the standard binary encoding. The results of H. W. Lenstra Jr. [@lenstra] imply the entry of Table [\\[gogo\\]](#gogo){reference-type=\"ref\" reference=\"gogo\"} marked with $(*)$, i.e. solving linear integer programming problems with a fixed number of variables",
@@ -277,12 +277,12 @@
           "heading": false
         },
         {
-          "term": "mixed integer",
-          "heading": true
-        },
-        {
           "term": "mathbb hbox",
           "heading": false
+        },
+        {
+          "term": "mixed integer",
+          "heading": true
         },
         {
           "term": "hbox subject",
@@ -343,19 +343,19 @@
       "heading": false
     },
     {
-      "term": "convex polytope",
-      "heading": false
-    },
-    {
       "term": "cap mathbb",
       "heading": false
     },
     {
-      "term": "integer variables",
+      "term": "convex polytope",
       "heading": false
     },
     {
       "term": "mathbb leq",
+      "heading": false
+    },
+    {
+      "term": "integer variables",
       "heading": false
     },
     {

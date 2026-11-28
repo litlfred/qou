@@ -587,12 +587,12 @@
           "heading": false
         },
         {
-          "term": "compact group",
-          "heading": false
-        },
-        {
           "term": "representation theory",
           "heading": true
+        },
+        {
+          "term": "compact group",
+          "heading": false
         }
       ],
       "extract": "we mention that the commutative-compact case can be described in terms of the algebra of regular functions on a compact group, and we make here an analytic statement concerning both cases. Proposition 2.18 Let (A, ∆) be an aqg with analytic extension (Ar, ∆r). Then 1. (A, ∆) is compact and commutative iﬀthere exists a compact group G such that (Ar, ∆r) ∼= (C(G), ∆r). 2. (A, ∆) is discrete and cocommutative iﬀthere",
@@ -890,7 +890,7 @@
           "heading": false
         },
         {
-          "term": "cal rightarrow",
+          "term": "otimes rightarrow",
           "heading": false
         },
         {
@@ -938,11 +938,11 @@
           "heading": false
         },
         {
-          "term": "cal rightarrow",
+          "term": "iota otimes",
           "heading": false
         },
         {
-          "term": "iota otimes",
+          "term": "cal rightarrow",
           "heading": false
         }
       ],

@@ -238,11 +238,11 @@
           "heading": false
         },
         {
-          "term": "quartic",
+          "term": "mbox",
           "heading": false
         },
         {
-          "term": "mbox",
+          "term": "quartic",
           "heading": false
         }
       ],
@@ -270,15 +270,15 @@
           "heading": false
         },
         {
-          "term": "fermat quartic",
-          "heading": false
-        },
-        {
           "term": "fixed points",
           "heading": false
         },
         {
           "term": "mathscr",
+          "heading": false
+        },
+        {
+          "term": "fermat quartic",
           "heading": false
         },
         {
@@ -465,15 +465,15 @@
           "heading": true
         },
         {
-          "term": "non-classical",
-          "heading": false
-        },
-        {
           "term": "gap sequence",
           "heading": false
         },
         {
           "term": "closed field",
+          "heading": false
+        },
+        {
+          "term": "non-classical",
           "heading": false
         },
         {
@@ -532,11 +532,11 @@
           "heading": false
         },
         {
-          "term": "riemann surfaces",
+          "term": "london math",
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "riemann surfaces",
           "heading": false
         },
         {
@@ -606,11 +606,11 @@
       "heading": false
     },
     {
-      "term": "platonic riemann",
+      "term": "cite laings",
       "heading": false
     },
     {
-      "term": "cite laings",
+      "term": "platonic riemann",
       "heading": false
     }
   ],

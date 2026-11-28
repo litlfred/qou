@@ -578,11 +578,11 @@
           "heading": false
         },
         {
-          "term": "radial asymptotics",
+          "term": "andersen kashaev",
           "heading": false
         },
         {
-          "term": "andersen kashaev",
+          "term": "radial asymptotics",
           "heading": false
         },
         {
@@ -698,11 +698,11 @@
           "heading": false
         },
         {
-          "term": "growth rates",
+          "term": "real axis",
           "heading": false
         },
         {
-          "term": "real axis",
+          "term": "growth rates",
           "heading": false
         },
         {
@@ -710,7 +710,7 @@
           "heading": false
         },
         {
-          "term": "optimal truncation",
+          "term": "power series",
           "heading": false
         }
       ],
@@ -842,11 +842,11 @@
           "heading": false
         },
         {
-          "term": "optimal truncation",
+          "term": "qeε",
           "heading": false
         },
         {
-          "term": "qeε",
+          "term": "optimal truncation",
           "heading": false
         },
         {
@@ -882,15 +882,15 @@
           "heading": false
         },
         {
-          "term": "growth rates",
-          "heading": false
-        },
-        {
           "term": "asymptotic series",
           "heading": false
         },
         {
           "term": "galois orbits",
+          "heading": false
+        },
+        {
+          "term": "growth rates",
           "heading": false
         },
         {
@@ -1066,7 +1066,7 @@
           "heading": true
         },
         {
-          "term": "piece-wise",
+          "term": "binds",
           "heading": false
         }
       ],
@@ -1186,15 +1186,15 @@
           "heading": false
         },
         {
+          "term": "periodic function",
+          "heading": false
+        },
+        {
           "term": "current paper",
           "heading": false
         },
         {
           "term": "den",
-          "heading": false
-        },
-        {
-          "term": "periodic function",
           "heading": false
         }
       ],
@@ -1234,11 +1234,11 @@
           "heading": false
         },
         {
-          "term": "piecewise analytic",
+          "term": "completed power",
           "heading": false
         },
         {
-          "term": "completed power",
+          "term": "piecewise analytic",
           "heading": false
         },
         {
@@ -1286,12 +1286,12 @@
           "heading": false
         },
         {
-          "term": "remarks",
-          "heading": true
-        },
-        {
           "term": "jacobi",
           "heading": false
+        },
+        {
+          "term": "remarks",
+          "heading": true
         }
       ],
       "extract": "Final remarks In this paper, we discussed the properties of a 2 by 2 matrix Q of periodic functions on C \\ R associated to the 41 knot (see equation (4.4)). On the other hand, in our companion paper [32], we constructed a 3 by 3 matrix Q+ of periodic functions on Q (see equation (5.5)). Wheeler [51] has found an extension of our 2 by 2 matrix Q (with one boring column (1, 0, 0)t and one interesting row) using the",
@@ -1421,11 +1421,11 @@
           "heading": true
         },
         {
-          "term": "num",
+          "term": "den",
           "heading": false
         },
         {
-          "term": "den",
+          "term": "num",
           "heading": false
         },
         {
@@ -1643,11 +1643,11 @@
       "heading": false
     },
     {
-      "term": "asymptotic series",
+      "term": "quantum knot",
       "heading": false
     },
     {
-      "term": "quantum knot",
+      "term": "asymptotic series",
       "heading": false
     },
     {
@@ -1659,11 +1659,11 @@
       "heading": false
     },
     {
-      "term": "power series",
+      "term": "pretzel knot",
       "heading": true
     },
     {
-      "term": "pretzel knot",
+      "term": "power series",
       "heading": true
     },
     {

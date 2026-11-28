@@ -78,7 +78,7 @@
           "heading": false
         },
         {
-          "term": "earth orbit",
+          "term": "psl2c",
           "heading": false
         }
       ],
@@ -165,20 +165,20 @@
           "heading": false
         },
         {
-          "term": "les groupes",
+          "term": "acta math",
           "heading": false
         },
         {
-          "term": "acta math",
-          "heading": false
+          "term": "humbert",
+          "heading": true
         },
         {
           "term": "école norm",
           "heading": false
         },
         {
-          "term": "humbert",
-          "heading": true
+          "term": "les groupes",
+          "heading": false
         }
       ],
       "extract": "of Humbert. Here (-D/ri) is a generalized quadratic residue symbol, with values ± 1 or 0. In order to express this infinite series in terms of the function JI(0), note first that the real-valued function n \\-^ (-D/ri) on Z/D is equal to its own Fourier transform, up to a factor of V-D = iVD . More precisely k£àD\\ k I \\ n I for every positive integer n. (See Hecke §§52, 58.) Substituting this formula in (3), we",
@@ -215,11 +215,11 @@
       "heading": true
     },
     {
-      "term": "dimensional non-euclidean",
+      "term": "gieseking manifold",
       "heading": false
     },
     {
-      "term": "gieseking manifold",
+      "term": "dimensional non-euclidean",
       "heading": false
     },
     {
@@ -239,7 +239,7 @@
       "heading": false
     },
     {
-      "term": "clifford-klein space",
+      "term": "finite volume",
       "heading": false
     }
   ],

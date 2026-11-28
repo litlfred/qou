@@ -900,11 +900,11 @@
           "heading": false
         },
         {
-          "term": "nucleon decay",
+          "term": "string-m-theory models",
           "heading": false
         },
         {
-          "term": "string-m-theory models",
+          "term": "nucleon decay",
           "heading": false
         }
       ],
@@ -999,11 +999,11 @@
           "heading": false
         },
         {
-          "term": "decay experiments",
+          "term": "centerline epsfxsize",
           "heading": false
         },
         {
-          "term": "centerline epsfxsize",
+          "term": "decay experiments",
           "heading": false
         }
       ],
@@ -1143,7 +1143,7 @@
           "heading": false
         },
         {
-          "term": "ijk overline",
+          "term": "beta gamma",
           "heading": false
         }
       ],
@@ -1191,7 +1191,7 @@
           "heading": false
         },
         {
-          "term": "higgs contributions",
+          "term": "superheavy higgs",
           "heading": false
         }
       ],
@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "higgs triplets",
+          "term": "higgs sector",
           "heading": false
         },
         {
-          "term": "higgs sector",
+          "term": "higgs triplets",
           "heading": false
         },
         {
@@ -1335,7 +1335,7 @@
           "heading": false
         },
         {
-          "term": "radiative breaking",
+          "term": "sector superpotential",
           "heading": false
         }
       ],
@@ -1371,11 +1371,11 @@
           "heading": false
         },
         {
-          "term": "neutralino exchanges",
+          "term": "beqn tilde",
           "heading": false
         },
         {
-          "term": "beqn tilde",
+          "term": "neutralino exchanges",
           "heading": false
         },
         {
@@ -1475,11 +1475,11 @@
           "heading": false
         },
         {
-          "term": "triplet fields",
+          "term": "higgs sector",
           "heading": false
         },
         {
-          "term": "proton lifetime",
+          "term": "triplet fields",
           "heading": false
         }
       ],
@@ -1515,11 +1515,11 @@
           "heading": false
         },
         {
-          "term": "quark-lepton textures",
+          "term": "light higgs",
           "heading": false
         },
         {
-          "term": "light higgs",
+          "term": "quark-lepton textures",
           "heading": false
         },
         {
@@ -1655,12 +1655,12 @@
           "heading": true
         },
         {
-          "term": "proton decay",
-          "heading": true
-        },
-        {
           "term": "involves textures",
           "heading": false
+        },
+        {
+          "term": "proton decay",
+          "heading": true
         },
         {
           "term": "textures both",
@@ -1911,7 +1911,7 @@
           "heading": false
         },
         {
-          "term": "nucleon lifetime",
+          "term": "cite dorsner",
           "heading": false
         }
       ],
@@ -2007,7 +2007,7 @@
           "heading": false
         },
         {
-          "term": "higgs triplets",
+          "term": "bar sigma",
           "heading": false
         }
       ],
@@ -2031,11 +2031,11 @@
           "heading": false
         },
         {
-          "term": "proton decay",
+          "term": "brane model",
           "heading": false
         },
         {
-          "term": "brane model",
+          "term": "proton decay",
           "heading": false
         },
         {
@@ -2235,12 +2235,12 @@
           "heading": false
         },
         {
-          "term": "ued",
-          "heading": true
-        },
-        {
           "term": "cal psi",
           "heading": false
+        },
+        {
+          "term": "ued",
+          "heading": true
         },
         {
           "term": "violating operators",
@@ -2335,11 +2335,11 @@
           "heading": false
         },
         {
-          "term": "extra dimensions",
+          "term": "unified models",
           "heading": false
         },
         {
-          "term": "unified models",
+          "term": "extra dimensions",
           "heading": false
         },
         {
@@ -2439,8 +2439,8 @@
           "heading": false
         },
         {
-          "term": "matter parity",
-          "heading": false
+          "term": "proton",
+          "heading": true
         }
       ],
       "extract": "We begin with a discussion of a class of heterotic string models which on compactifications maintain $N=1$ supersymmetry~\\cite{Candelas:1985en}. These compactifications are of the type $M_4\\times K$ where $M_4$ is the four dimensional Minkowski space and $K$ is a compact six-dimensional Calabi-Yau manifold~\\cite{yau}. The fact that one has residual $N=1$ supersymmetry after compactification is attractive for model",
@@ -2671,11 +2671,11 @@
           "heading": false
         },
         {
-          "term": "sitter vacua",
+          "term": "breaking scale",
           "heading": false
         },
         {
-          "term": "breaking scale",
+          "term": "sitter vacua",
           "heading": false
         },
         {
@@ -2719,11 +2719,11 @@
           "heading": false
         },
         {
-          "term": "virtual black",
+          "term": "cite adams",
           "heading": false
         },
         {
-          "term": "cite adams",
+          "term": "virtual black",
           "heading": false
         },
         {
@@ -2907,11 +2907,11 @@
           "heading": false
         },
         {
-          "term": "atmospheric neutrino",
+          "term": "neutrino sector",
           "heading": false
         },
         {
-          "term": "neutrino sector",
+          "term": "atmospheric neutrino",
           "heading": false
         }
       ],
@@ -3238,19 +3238,19 @@
           "heading": false
         },
         {
-          "term": "proton lifetime",
-          "heading": false
-        },
-        {
           "term": "cite jcpati",
           "heading": false
         },
         {
-          "term": "proton decay",
+          "term": "proton lifetime",
           "heading": false
         },
         {
           "term": "cite dorsner",
+          "heading": false
+        },
+        {
+          "term": "proton decay",
           "heading": false
         },
         {
@@ -3553,11 +3553,11 @@
           "heading": false
         },
         {
-          "term": "decay beqn",
+          "term": "d-f sqrt",
           "heading": false
         },
         {
-          "term": "d-f sqrt",
+          "term": "decay beqn",
           "heading": false
         },
         {
@@ -3641,7 +3641,11 @@
           "heading": false
         },
         {
-          "term": "decay rates",
+          "term": "beta alpha",
+          "heading": false
+        },
+        {
+          "term": "textrm gev",
           "heading": false
         },
         {
@@ -3649,11 +3653,7 @@
           "heading": false
         },
         {
-          "term": "beta alpha",
-          "heading": false
-        },
-        {
-          "term": "textrm gev",
+          "term": "decay rates",
           "heading": false
         },
         {
@@ -3801,11 +3801,11 @@
       "heading": true
     },
     {
-      "term": "decay cite",
+      "term": "eeqn beqn",
       "heading": false
     },
     {
-      "term": "eeqn beqn",
+      "term": "decay cite",
       "heading": false
     },
     {
@@ -3821,15 +3821,15 @@
       "heading": false
     },
     {
+      "term": "supersymmetric proton",
+      "heading": true
+    },
+    {
       "term": "decay operators",
       "heading": false
     },
     {
       "term": "decay scale",
-      "heading": true
-    },
-    {
-      "term": "supersymmetric proton",
       "heading": true
     }
   ],

@@ -272,11 +272,11 @@
           "heading": false
         },
         {
-          "term": "rme rmi",
+          "term": "categorical volume",
           "heading": false
         },
         {
-          "term": "categorical volume",
+          "term": "rme rmi",
           "heading": false
         },
         {
@@ -479,12 +479,12 @@
           "heading": false
         },
         {
-          "term": "chakrabarti",
-          "heading": true
-        },
-        {
           "term": "momentum vec",
           "heading": false
+        },
+        {
+          "term": "chakrabarti",
+          "heading": true
         },
         {
           "term": "ket iota",
@@ -571,15 +571,15 @@
           "heading": false
         },
         {
-          "term": "current bounding",
-          "heading": false
-        },
-        {
           "term": "begin tikzpicture",
           "heading": false
         },
         {
           "term": "end tikzpicture",
+          "heading": false
+        },
+        {
+          "term": "current bounding",
           "heading": false
         },
         {
@@ -723,11 +723,11 @@
           "heading": false
         },
         {
-          "term": "rme frac",
+          "term": "alpha kappa",
           "heading": false
         },
         {
-          "term": "alpha kappa",
+          "term": "rme frac",
           "heading": false
         }
       ],
@@ -771,12 +771,12 @@
           "heading": false
         },
         {
-          "term": "volume operator",
-          "heading": true
-        },
-        {
           "term": "mathcal ell",
           "heading": false
+        },
+        {
+          "term": "volume operator",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:recovery} In this section, we show that our construction recovers the standard volume operator for $\\SU(2)$, see Eq.~\\eqref{eq:QRS} and Eq.~\\eqref{eq:QCh}\\@. For this, we consider the input category $\\SU(2)_k$, which is the $q$-deformed version of $\\SU(2)$ with deformation parameter $q=\\rme^{\\frac{2\\pi\\rmi}{k+2}}$. In the limit $k\\rightarrow\\infty$, we have $q \\rightarrow 1$ and recover $\\SU(2)$. The",
@@ -811,11 +811,11 @@
           "heading": false
         },
         {
-          "term": "mathrm max",
+          "term": "input labels",
           "heading": false
         },
         {
-          "term": "input labels",
+          "term": "mathrm max",
           "heading": false
         },
         {
@@ -859,11 +859,11 @@
           "heading": false
         },
         {
-          "term": "quantum gravity",
+          "term": "ref subsec",
           "heading": false
         },
         {
-          "term": "ref subsec",
+          "term": "quantum gravity",
           "heading": false
         },
         {
@@ -967,7 +967,7 @@
           "heading": false
         },
         {
-          "term": "mor phisms",
+          "term": "rigid braided",
           "heading": false
         }
       ],

@@ -290,19 +290,19 @@
           "heading": false
         },
         {
-          "term": "non-linear odes",
-          "heading": false
-        },
-        {
           "term": "borel resummations",
           "heading": false
         },
         {
-          "term": "nonlinear odes",
+          "term": "non-linear odes",
           "heading": false
         },
         {
           "term": "lateral borel",
+          "heading": false
+        },
+        {
+          "term": "nonlinear odes",
           "heading": false
         },
         {
@@ -342,6 +342,10 @@
           "heading": false
         },
         {
+          "term": "n-dependent constant",
+          "heading": false
+        },
+        {
           "term": "perturbative series",
           "heading": false
         },
@@ -355,10 +359,6 @@
         },
         {
           "term": "convergence property",
-          "heading": false
-        },
-        {
-          "term": "two-point function",
           "heading": false
         }
       ],
@@ -449,7 +449,15 @@
           "heading": false
         },
         {
+          "term": "cite bbv",
+          "heading": false
+        },
+        {
           "term": "equation epsilon",
+          "heading": false
+        },
+        {
+          "term": "omega sigma",
           "heading": false
         },
         {
@@ -458,14 +466,6 @@
         },
         {
           "term": "epsilon integral",
-          "heading": false
-        },
-        {
-          "term": "omega sigma",
-          "heading": false
-        },
-        {
-          "term": "cite hmn",
           "heading": false
         },
         {
@@ -561,11 +561,11 @@
           "heading": false
         },
         {
-          "term": "trans-series ansatz",
+          "term": "frac omega",
           "heading": false
         },
         {
-          "term": "frac omega",
+          "term": "trans-series ansatz",
           "heading": false
         }
       ],
@@ -613,7 +613,7 @@
           "heading": false
         },
         {
-          "term": "non-linear sigma",
+          "term": "ell right",
           "heading": false
         }
       ],
@@ -865,6 +865,10 @@
           "heading": false
         },
         {
+          "term": "mass gap",
+          "heading": false
+        },
+        {
           "term": "renormalons",
           "heading": false
         },
@@ -874,10 +878,6 @@
         },
         {
           "term": "vona",
-          "heading": false
-        },
-        {
-          "term": "mass gap",
           "heading": false
         },
         {

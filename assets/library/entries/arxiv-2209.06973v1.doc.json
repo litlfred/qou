@@ -206,11 +206,11 @@
           "heading": false
         },
         {
-          "term": "walks",
+          "term": "arc-graph",
           "heading": false
         },
         {
-          "term": "arc-graph",
+          "term": "walks",
           "heading": false
         },
         {
@@ -302,15 +302,15 @@
           "heading": false
         },
         {
+          "term": "arc-graph mathcal",
+          "heading": false
+        },
+        {
           "term": "incoming red",
           "heading": false
         },
         {
-          "term": "incoming blue",
-          "heading": false
-        },
-        {
-          "term": "arc-graph mathcal",
+          "term": "undercrossing arcs",
           "heading": false
         }
       ],
@@ -550,7 +550,7 @@
           "heading": false
         },
         {
-          "term": "contributing states",
+          "term": "sum ell",
           "heading": false
         }
       ],

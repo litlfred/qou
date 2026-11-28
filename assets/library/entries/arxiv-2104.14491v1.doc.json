@@ -462,11 +462,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "solid torus",
+          "term": "widetilde mathcal",
           "heading": false
         },
         {
-          "term": "widetilde mathcal",
+          "term": "solid torus",
           "heading": false
         },
         {
@@ -934,7 +934,7 @@
           "heading": false
         },
         {
-          "term": "simplest prime",
+          "term": "prime knots",
           "heading": true
         }
       ],
@@ -1366,8 +1366,8 @@
           "heading": true
         },
         {
-          "term": "simplest",
-          "heading": true
+          "term": "two-strand",
+          "heading": false
         }
       ],
       "extract": "First symmetric polynomials for the simplest knot families Here we summarise the explicit formulae and the basic properties of the coloured HOMFLY polynomials of the two-strand torus and twist knots. The need references can be found in [37].",

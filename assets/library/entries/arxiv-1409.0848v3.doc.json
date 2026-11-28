@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "bch bigl",
+          "term": "homology theories",
           "heading": false
         },
         {
-          "term": "homology theories",
+          "term": "bch bigl",
           "heading": false
         },
         {
@@ -838,15 +838,15 @@
           "heading": false
         },
         {
-          "term": "fin factors",
-          "heading": false
-        },
-        {
           "term": "filtered colimits",
           "heading": false
         },
         {
           "term": "subset psh",
+          "heading": false
+        },
+        {
+          "term": "fin factors",
           "heading": false
         }
       ],
@@ -970,15 +970,15 @@
           "heading": false
         },
         {
+          "term": "simeq ast",
+          "heading": false
+        },
+        {
           "term": "entr bigl",
           "heading": false
         },
         {
           "term": "n-k times",
-          "heading": false
-        },
-        {
-          "term": "simeq ast",
           "heading": false
         },
         {
@@ -1150,11 +1150,11 @@
           "heading": false
         },
         {
-          "term": "e-mail address",
+          "term": "mathematical society",
           "heading": false
         },
         {
-          "term": "mathematical society",
+          "term": "e-mail address",
           "heading": false
         },
         {
@@ -1222,11 +1222,11 @@
       "heading": false
     },
     {
-      "term": "ast underset",
+      "term": "category mfld",
       "heading": false
     },
     {
-      "term": "category mfld",
+      "term": "ast underset",
       "heading": false
     },
     {

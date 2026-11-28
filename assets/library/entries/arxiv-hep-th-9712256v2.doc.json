@@ -41,11 +41,11 @@
           "heading": false
         },
         {
-          "term": "black hole",
+          "term": "fusion rules",
           "heading": false
         },
         {
-          "term": "fusion rules",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -80,11 +80,11 @@
           "heading": false
         },
         {
-          "term": "current algebra",
+          "term": "zero mode",
           "heading": false
         },
         {
-          "term": "zero mode",
+          "term": "current algebra",
           "heading": false
         },
         {
@@ -174,15 +174,15 @@
           "heading": false
         },
         {
-          "term": "oscillators",
-          "heading": false
-        },
-        {
           "term": "aiω",
           "heading": false
         },
         {
           "term": "hermitian form",
+          "heading": false
+        },
+        {
+          "term": "oscillators",
           "heading": false
         },
         {
@@ -366,7 +366,7 @@
           "heading": false
         },
         {
-          "term": "jil",
+          "term": "jak",
           "heading": false
         }
       ],
@@ -511,15 +511,15 @@
           "heading": false
         },
         {
+          "term": "j1x",
+          "heading": false
+        },
+        {
           "term": "ﬁelds satisfy",
           "heading": false
         },
         {
           "term": "crossing symmetry",
-          "heading": false
-        },
-        {
-          "term": "four point",
           "heading": false
         }
       ],
@@ -699,11 +699,11 @@
           "heading": false
         },
         {
-          "term": "allow",
+          "term": "representations",
           "heading": false
         },
         {
-          "term": "representations",
+          "term": "allow",
           "heading": false
         }
       ],
@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "πiα",
+          "term": "exempliﬁed",
           "heading": false
         },
         {
-          "term": "exempliﬁed",
+          "term": "πiα",
           "heading": false
         }
       ],

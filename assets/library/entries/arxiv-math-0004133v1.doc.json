@@ -130,7 +130,7 @@
           "heading": false
         },
         {
-          "term": "structure types",
+          "term": "baez",
           "heading": false
         }
       ],
@@ -161,11 +161,11 @@
           "heading": false
         },
         {
-          "term": "joyal",
+          "term": "decategorifying",
           "heading": false
         },
         {
-          "term": "decategorifying",
+          "term": "joyal",
           "heading": false
         },
         {
@@ -221,15 +221,15 @@
           "heading": false
         },
         {
-          "term": "morphism colon",
-          "heading": false
-        },
-        {
           "term": "colon rightarrow",
           "heading": false
         },
         {
           "term": "homotopy type",
+          "heading": false
+        },
+        {
+          "term": "fundamental groupoid",
           "heading": false
         }
       ],
@@ -309,11 +309,11 @@
           "heading": false
         },
         {
-          "term": "stuff type",
+          "term": "groupoid equipped",
           "heading": false
         },
         {
-          "term": "groupoid equipped",
+          "term": "stuff type",
           "heading": false
         },
         {
@@ -353,15 +353,11 @@
           "heading": false
         },
         {
-          "term": "extra stuff",
-          "heading": false
-        },
-        {
           "term": "feynman diagrams",
           "heading": true
         },
         {
-          "term": "photons occupying",
+          "term": "extra stuff",
           "heading": false
         },
         {
@@ -373,7 +369,11 @@
           "heading": false
         },
         {
-          "term": "creation operators",
+          "term": "photons occupying",
+          "heading": false
+        },
+        {
+          "term": "colon rightarrow",
           "heading": false
         }
       ],
@@ -471,12 +471,12 @@
       "heading": false
     },
     {
-      "term": "structure types",
-      "heading": true
-    },
-    {
       "term": "extra stuff",
       "heading": false
+    },
+    {
+      "term": "structure types",
+      "heading": true
     },
     {
       "term": "stuff operators",

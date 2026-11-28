@@ -394,11 +394,11 @@
           "heading": false
         },
         {
-          "term": "magnetic densities",
+          "term": "pastore",
           "heading": false
         },
         {
-          "term": "pastore",
+          "term": "magnetic densities",
           "heading": false
         }
       ],
@@ -589,15 +589,11 @@
           "heading": false
         },
         {
-          "term": "multipole operators",
-          "heading": false
-        },
-        {
           "term": "mathbf lambda",
           "heading": false
         },
         {
-          "term": "magnetic moment",
+          "term": "multipole operators",
           "heading": false
         },
         {
@@ -606,6 +602,10 @@
         },
         {
           "term": "cdot mathbf",
+          "heading": false
+        },
+        {
+          "term": "magnetic moment",
           "heading": false
         }
       ],
@@ -725,12 +725,12 @@
           "heading": false
         },
         {
-          "term": "n2lo contributions",
-          "heading": false
-        },
-        {
           "term": "nuclei",
           "heading": true
+        },
+        {
+          "term": "n2lo contributions",
+          "heading": false
         }
       ],
       "extract": "The computation of the $^3$H and $^3$He magnetic moments represents a benchmark with the exact hyperspherical harmonics calculation of Ref. [@Gnech:2022vwr]. The VMC calculations are in excellent agreement with the previous results, and thus we do not summarize again the findings contained therein. The salient features of these systems are a strong two-body component of $\\sim13\\%~(16\\%)$ to the overall $^3{\\rm",
@@ -773,12 +773,12 @@
           "heading": false
         },
         {
-          "term": "n2lo contributions",
-          "heading": false
-        },
-        {
           "term": "nuclei",
           "heading": true
+        },
+        {
+          "term": "n2lo contributions",
+          "heading": false
         }
       ],
       "extract": "The computation of the $^3$H and $^3$He magnetic moments represents a benchmark with the exact hyperspherical harmonics calculation of Ref. [@Gnech:2022vwr]. The VMC calculations are in excellent agreement with the previous results, and thus we do not summarize again the findings contained therein. The salient features of these systems are a strong two-body component of $\\sim13\\%~(16\\%)$ to the overall $^3{\\rm",
@@ -953,11 +953,11 @@
           "heading": false
         },
         {
-          "term": "linewidth",
+          "term": "iib star",
           "heading": false
         },
         {
-          "term": "iib star",
+          "term": "linewidth",
           "heading": false
         },
         {
@@ -997,11 +997,11 @@
           "heading": false
         },
         {
-          "term": "diffraction",
+          "term": "gnech",
           "heading": false
         },
         {
-          "term": "gnech",
+          "term": "diffraction",
           "heading": false
         },
         {
@@ -1281,7 +1281,7 @@
           "heading": false
         },
         {
-          "term": "col",
+          "term": "nuclear",
           "heading": false
         }
       ],
@@ -1424,19 +1424,19 @@
           "heading": false
         },
         {
-          "term": "nuclear magnetic",
-          "heading": false
-        },
-        {
-          "term": "electron scattering",
-          "heading": false
-        },
-        {
           "term": "light nuclei",
           "heading": false
         },
         {
+          "term": "nuclear magnetic",
+          "heading": false
+        },
+        {
           "term": "monte carlo",
+          "heading": false
+        },
+        {
+          "term": "electron scattering",
           "heading": false
         },
         {
@@ -1458,11 +1458,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "two-body magnetic",
+      "term": "n3lo two-body",
       "heading": true
     },
     {
-      "term": "n3lo two-body",
+      "term": "two-body magnetic",
       "heading": true
     },
     {
@@ -1482,10 +1482,6 @@
       "heading": true
     },
     {
-      "term": "magnetic moments",
-      "heading": true
-    },
-    {
       "term": "mff iib",
       "heading": false
     },
@@ -1494,11 +1490,15 @@
       "heading": true
     },
     {
-      "term": "magnetic densities",
+      "term": "magnetic moments",
       "heading": true
     },
     {
       "term": "n3lo ope",
+      "heading": true
+    },
+    {
+      "term": "magnetic densities",
       "heading": true
     },
     {

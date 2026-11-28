@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "shapes",
+          "term": "hyperbolic",
           "heading": false
         },
         {
-          "term": "hyperbolic",
+          "term": "shapes",
           "heading": false
         }
       ],
@@ -676,11 +676,11 @@
           "heading": false
         },
         {
-          "term": "invariant trace",
+          "term": "gar",
           "heading": false
         },
         {
-          "term": "gar",
+          "term": "invariant trace",
           "heading": false
         },
         {
@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "bloch group",
+          "term": "mathbf",
           "heading": false
         },
         {
-          "term": "mathbf",
+          "term": "bloch group",
           "heading": false
         },
         {
@@ -828,7 +828,7 @@
           "heading": false
         },
         {
-          "term": "que",
+          "term": "loop",
           "heading": false
         }
       ],
@@ -936,11 +936,11 @@
           "heading": false
         },
         {
-          "term": "ℏof",
+          "term": "symmetry factors",
           "heading": false
         },
         {
-          "term": "symmetry factors",
+          "term": "ℏof",
           "heading": false
         }
       ],
@@ -1020,7 +1020,7 @@
           "heading": false
         },
         {
-          "term": "sec",
+          "term": "thm",
           "heading": false
         }
       ],
@@ -1999,12 +1999,12 @@
           "heading": false
         },
         {
-          "term": "state integral",
-          "heading": true
-        },
-        {
           "term": "hbar mathcal",
           "heading": false
+        },
+        {
+          "term": "state integral",
+          "heading": true
         },
         {
           "term": "hbar big",
@@ -2155,11 +2155,11 @@
           "heading": false
         },
         {
-          "term": "torintro",
+          "term": "frac cdot",
           "heading": false
         },
         {
-          "term": "frac cdot",
+          "term": "torintro",
           "heading": false
         },
         {
@@ -2379,11 +2379,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "shape parameters",
+          "term": "character variety",
           "heading": true
         },
         {
-          "term": "character variety",
+          "term": "shape parameters",
           "heading": true
         },
         {
@@ -2699,7 +2699,7 @@
           "heading": false
         },
         {
-          "term": "precision",
+          "term": "snappy",
           "heading": false
         }
       ],
@@ -2813,11 +2813,11 @@
       "heading": false
     },
     {
-      "term": "equations mathbf",
+      "term": "delta mathbf",
       "heading": false
     },
     {
-      "term": "delta mathbf",
+      "term": "equations mathbf",
       "heading": false
     },
     {

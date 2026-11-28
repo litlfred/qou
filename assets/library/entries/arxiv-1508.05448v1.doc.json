@@ -764,11 +764,11 @@
           "heading": false
         },
         {
-          "term": "leq min",
+          "term": "subseteq omega",
           "heading": false
         },
         {
-          "term": "subseteq omega",
+          "term": "leq min",
           "heading": false
         }
       ],
@@ -808,12 +808,12 @@
           "heading": false
         },
         {
-          "term": "infty leq",
+          "term": "spectral gap",
           "heading": false
         },
         {
-          "term": "measure",
-          "heading": true
+          "term": "infty leq",
+          "heading": false
         },
         {
           "term": "leq frac",
@@ -923,7 +923,7 @@
           "heading": false
         },
         {
-          "term": "empirical",
+          "term": "transposition",
           "heading": false
         }
       ],
@@ -1007,7 +1007,7 @@
           "heading": false
         },
         {
-          "term": "spectral distribution",
+          "term": "chatterjee",
           "heading": false
         }
       ],
@@ -1043,11 +1043,11 @@
           "heading": false
         },
         {
-          "term": "kac walk",
+          "term": "leq frac",
           "heading": false
         },
         {
-          "term": "leq frac",
+          "term": "kac walk",
           "heading": false
         },
         {
@@ -1103,7 +1103,7 @@
           "heading": false
         },
         {
-          "term": "mathrm var",
+          "term": "sqrt frac",
           "heading": false
         }
       ],
@@ -1399,12 +1399,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "euler-maclaurin summation",
-          "heading": false
-        },
-        {
           "term": "mehlig",
           "heading": true
+        },
+        {
+          "term": "euler-maclaurin summation",
+          "heading": false
         },
         {
           "term": "chalker",
@@ -1427,7 +1427,7 @@
           "heading": false
         },
         {
-          "term": "easier problem",
+          "term": "lambda right",
           "heading": false
         }
       ],
@@ -1586,7 +1586,7 @@
           "heading": false
         },
         {
-          "term": "stirling formula",
+          "term": "rightarrow infty",
           "heading": false
         }
       ],
@@ -1654,11 +1654,11 @@
           "heading": false
         },
         {
-          "term": "permutation distributed",
+          "term": "random permutation",
           "heading": false
         },
         {
-          "term": "random permutation",
+          "term": "permutation distributed",
           "heading": false
         },
         {
@@ -1742,15 +1742,15 @@
           "heading": false
         },
         {
-          "term": "increasing subsequence",
-          "heading": false
-        },
-        {
           "term": "array ccc",
           "heading": false
         },
         {
           "term": "sorting algorithm",
+          "heading": false
+        },
+        {
+          "term": "increasing subsequence",
           "heading": false
         },
         {
@@ -1886,11 +1886,11 @@
           "heading": false
         },
         {
-          "term": "shannon starr",
+          "term": "michel talagrand",
           "heading": false
         },
         {
-          "term": "michel talagrand",
+          "term": "shannon starr",
           "heading": false
         },
         {
@@ -1975,16 +1975,16 @@
       "heading": false
     },
     {
+      "term": "frac sum",
+      "heading": false
+    },
+    {
       "term": "random permutation",
       "heading": true
     },
     {
       "term": "random walk",
       "heading": true
-    },
-    {
-      "term": "frac sum",
-      "heading": false
     },
     {
       "term": "random matrix",

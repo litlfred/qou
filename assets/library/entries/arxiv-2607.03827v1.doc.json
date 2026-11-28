@@ -187,11 +187,11 @@
           "heading": false
         },
         {
-          "term": "cellular algebras",
+          "term": "cite kxaffine",
           "heading": false
         },
         {
-          "term": "cite kxaffine",
+          "term": "cellular algebras",
           "heading": false
         },
         {
@@ -227,11 +227,11 @@
           "heading": false
         },
         {
-          "term": "emph cell",
+          "term": "delta otimes",
           "heading": false
         },
         {
-          "term": "delta otimes",
+          "term": "emph cell",
           "heading": false
         },
         {
@@ -279,19 +279,19 @@
           "heading": false
         },
         {
-          "term": "cell modules",
-          "heading": false
-        },
-        {
           "term": "delta otimes",
           "heading": false
         },
         {
-          "term": "cell ideal",
+          "term": "cell modules",
           "heading": false
         },
         {
           "term": "alpha overline",
+          "heading": false
+        },
+        {
+          "term": "cell ideal",
           "heading": false
         }
       ],
@@ -335,11 +335,11 @@
           "heading": false
         },
         {
-          "term": "affine cell",
+          "term": "cong mathrm",
           "heading": false
         },
         {
-          "term": "cong mathrm",
+          "term": "affine cell",
           "heading": false
         }
       ],
@@ -574,11 +574,11 @@
           "heading": false
         },
         {
-          "term": "campo alegre",
+          "term": "rua campo",
           "heading": false
         },
         {
-          "term": "rua campo",
+          "term": "campo alegre",
           "heading": false
         },
         {
@@ -640,12 +640,12 @@
       "heading": true
     },
     {
-      "term": "affine hecke",
-      "heading": true
-    },
-    {
       "term": "psi alpha",
       "heading": false
+    },
+    {
+      "term": "affine hecke",
+      "heading": true
     },
     {
       "term": "affine rings",
@@ -660,6 +660,10 @@
       "heading": false
     },
     {
+      "term": "cite kxaffine",
+      "heading": false
+    },
+    {
       "term": "cell ideals",
       "heading": true
     },
@@ -668,11 +672,7 @@
       "heading": false
     },
     {
-      "term": "cite kxaffine",
-      "heading": false
-    },
-    {
-      "term": "cell modules",
+      "term": "widetilde psi",
       "heading": false
     }
   ],

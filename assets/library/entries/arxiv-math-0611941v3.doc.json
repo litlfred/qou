@@ -263,11 +263,11 @@
           "heading": false
         },
         {
-          "term": "gepf",
+          "term": "integers mathbf",
           "heading": false
         },
         {
-          "term": "integers mathbf",
+          "term": "gepf",
           "heading": false
         },
         {
@@ -585,12 +585,12 @@
       "heading": false
     },
     {
-      "term": "kazhdan lusztig",
-      "heading": true
-    },
-    {
       "term": "mathbf lambda",
       "heading": false
+    },
+    {
+      "term": "kazhdan lusztig",
+      "heading": true
     },
     {
       "term": "lambda mbox",

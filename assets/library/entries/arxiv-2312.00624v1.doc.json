@@ -312,11 +312,11 @@
           "heading": false
         },
         {
-          "term": "topological string",
+          "term": "integrality structure",
           "heading": false
         },
         {
-          "term": "integrality structure",
+          "term": "topological string",
           "heading": false
         },
         {
@@ -324,7 +324,7 @@
           "heading": false
         },
         {
-          "term": "open string",
+          "term": "string theory",
           "heading": false
         }
       ],
@@ -535,12 +535,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cancellation",
-          "heading": true
-        },
-        {
           "term": "ahatf-def",
           "heading": false
+        },
+        {
+          "term": "cancellation",
+          "heading": true
         },
         {
           "term": "hbar epsilon",
@@ -767,15 +767,15 @@
           "heading": false
         },
         {
+          "term": "cross-check",
+          "heading": false
+        },
+        {
           "term": "sec",
           "heading": false
         },
         {
           "term": "three-twist",
-          "heading": false
-        },
-        {
-          "term": "rational",
           "heading": false
         }
       ],
@@ -819,11 +819,11 @@
           "heading": false
         },
         {
-          "term": "geometric branch",
+          "term": "align phi",
           "heading": false
         },
         {
-          "term": "align phi",
+          "term": "geometric branch",
           "heading": false
         }
       ],
@@ -867,11 +867,11 @@
           "heading": false
         },
         {
-          "term": "self",
+          "term": "dtilde",
           "heading": false
         },
         {
-          "term": "geometric branch",
+          "term": "self",
           "heading": false
         }
       ],
@@ -903,7 +903,7 @@
           "heading": false
         },
         {
-          "term": "zakany",
+          "term": "hbar",
           "heading": false
         }
       ],
@@ -927,11 +927,11 @@
           "heading": false
         },
         {
-          "term": "mathsf right",
+          "term": "phi mathsf",
           "heading": false
         },
         {
-          "term": "phi mathsf",
+          "term": "mathsf right",
           "heading": false
         },
         {
@@ -1031,11 +1031,11 @@
           "heading": false
         },
         {
-          "term": "wkb expansion",
+          "term": "quantum mechanical",
           "heading": false
         },
         {
-          "term": "quantum mechanical",
+          "term": "wkb expansion",
           "heading": false
         },
         {
@@ -1217,11 +1217,11 @@
       "heading": false
     },
     {
-      "term": "resummed wkb",
+      "term": "hat cal",
       "heading": false
     },
     {
-      "term": "hat cal",
+      "term": "resummed wkb",
       "heading": false
     },
     {
@@ -1233,15 +1233,11 @@
       "heading": false
     },
     {
-      "term": "function cal",
-      "heading": false
-    },
-    {
       "term": "mathsf alpha",
       "heading": false
     },
     {
-      "term": "log cal",
+      "term": "function cal",
       "heading": false
     },
     {
@@ -1249,12 +1245,16 @@
       "heading": false
     },
     {
-      "term": "wave function",
-      "heading": true
+      "term": "log cal",
+      "heading": false
     },
     {
       "term": "knot cal",
       "heading": false
+    },
+    {
+      "term": "wave function",
+      "heading": true
     }
   ],
   "pageLabels": [

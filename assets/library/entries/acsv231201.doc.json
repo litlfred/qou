@@ -1263,11 +1263,11 @@
           "heading": false
         },
         {
-          "term": "analytic combinatorics",
+          "term": "chapters",
           "heading": false
         },
         {
-          "term": "chapters",
+          "term": "analytic combinatorics",
           "heading": false
         }
       ],
@@ -1315,7 +1315,7 @@
           "heading": false
         },
         {
-          "term": "morse theory",
+          "term": "univariate theory",
           "heading": false
         }
       ],
@@ -1383,11 +1383,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "arrays indexed",
+          "term": "multinomial coeﬃcients",
           "heading": false
         },
         {
-          "term": "multinomial coeﬃcients",
+          "term": "arrays indexed",
           "heading": false
         },
         {
@@ -1619,11 +1619,11 @@
           "heading": false
         },
         {
-          "term": "repeated diﬀerentiation",
+          "term": "exponential generating",
           "heading": false
         },
         {
-          "term": "exponential generating",
+          "term": "repeated diﬀerentiation",
           "heading": false
         },
         {
@@ -1811,11 +1811,11 @@
           "heading": false
         },
         {
-          "term": "exponential generating",
+          "term": "labeled class",
           "heading": false
         },
         {
-          "term": "labeled class",
+          "term": "exponential generating",
           "heading": false
         },
         {
@@ -1883,11 +1883,11 @@
           "heading": false
         },
         {
-          "term": "dominant asymptotic",
+          "term": "distinct roots",
           "heading": false
         },
         {
-          "term": "distinct roots",
+          "term": "dominant asymptotic",
           "heading": false
         },
         {
@@ -1931,11 +1931,11 @@
           "heading": false
         },
         {
-          "term": "oriented circle",
+          "term": "rational functions",
           "heading": false
         },
         {
-          "term": "rational functions",
+          "term": "oriented circle",
           "heading": false
         },
         {
@@ -1971,11 +1971,11 @@
           "heading": true
         },
         {
-          "term": "branch cuts",
+          "term": "darboux theorem",
           "heading": false
         },
         {
-          "term": "darboux theorem",
+          "term": "branch cuts",
           "heading": false
         },
         {
@@ -2019,11 +2019,11 @@
           "heading": true
         },
         {
-          "term": "cauchy integral",
+          "term": "random walk",
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "cauchy integral",
           "heading": false
         },
         {
@@ -2031,11 +2031,11 @@
           "heading": false
         },
         {
-          "term": "flajolet",
+          "term": "power series",
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "flajolet",
           "heading": false
         },
         {
@@ -2043,7 +2043,7 @@
           "heading": false
         },
         {
-          "term": "modulus",
+          "term": "odlyzko",
           "heading": false
         }
       ],
@@ -2223,19 +2223,19 @@
           "heading": false
         },
         {
-          "term": "fourier laplace",
-          "heading": false
-        },
-        {
           "term": "kth root",
           "heading": false
         },
         {
-          "term": "laplace transform",
+          "term": "fourier laplace",
           "heading": false
         },
         {
           "term": "two-sided integral",
+          "heading": false
+        },
+        {
+          "term": "laplace transform",
           "heading": false
         }
       ],
@@ -2338,11 +2338,11 @@
           "heading": false
         },
         {
-          "term": "phase function",
+          "term": "multivariate fourier",
           "heading": false
         },
         {
-          "term": "multivariate fourier",
+          "term": "phase function",
           "heading": false
         },
         {
@@ -2394,7 +2394,7 @@
           "heading": false
         },
         {
-          "term": "amplitude",
+          "term": "one-dimensional",
           "heading": false
         }
       ],
@@ -2434,11 +2434,11 @@
           "heading": false
         },
         {
-          "term": "complex analytic",
+          "term": "multivariate fourier",
           "heading": false
         },
         {
-          "term": "multivariate fourier",
+          "term": "complex analytic",
           "heading": false
         },
         {
@@ -2490,7 +2490,7 @@
           "heading": false
         },
         {
-          "term": "complexiﬁcation",
+          "term": "chain representing",
           "heading": false
         }
       ],
@@ -2670,11 +2670,11 @@
           "heading": false
         },
         {
-          "term": "laurent series",
+          "term": "relog",
           "heading": false
         },
         {
-          "term": "relog",
+          "term": "laurent series",
           "heading": false
         },
         {
@@ -2726,7 +2726,7 @@
           "heading": false
         },
         {
-          "term": "normalx",
+          "term": "newton polytope",
           "heading": false
         }
       ],
@@ -2766,15 +2766,15 @@
           "heading": true
         },
         {
-          "term": "growth rate",
-          "heading": false
-        },
-        {
           "term": "relog",
           "heading": false
         },
         {
           "term": "general laurent",
+          "heading": false
+        },
+        {
+          "term": "growth rate",
           "heading": false
         }
       ],
@@ -2810,15 +2810,15 @@
           "heading": false
         },
         {
-          "term": "analytic hypersurfaces",
-          "heading": false
-        },
-        {
           "term": "legendre transform",
           "heading": false
         },
         {
           "term": "mik",
+          "heading": false
+        },
+        {
+          "term": "analytic hypersurfaces",
           "heading": false
         },
         {
@@ -2862,15 +2862,15 @@
           "heading": false
         },
         {
-          "term": "overview",
-          "heading": true
-        },
-        {
           "term": "later chapters",
           "heading": false
         },
         {
-          "term": "critical points",
+          "term": "overview",
+          "heading": true
+        },
+        {
+          "term": "current chapter",
           "heading": false
         }
       ],
@@ -3046,11 +3046,11 @@
           "heading": false
         },
         {
-          "term": "arrangement points",
+          "term": "cone points",
           "heading": false
         },
         {
-          "term": "cone points",
+          "term": "arrangement points",
           "heading": false
         },
         {
@@ -3098,15 +3098,15 @@
           "heading": false
         },
         {
-          "term": "critical value",
-          "heading": false
-        },
-        {
           "term": "morse theory",
           "heading": false
         },
         {
           "term": "cpd",
+          "heading": false
+        },
+        {
+          "term": "critical value",
           "heading": false
         },
         {
@@ -3138,11 +3138,15 @@
           "heading": false
         },
         {
-          "term": "eﬀective computations",
+          "term": "polynomial equalities",
           "heading": false
         },
         {
-          "term": "polynomial equalities",
+          "term": "computations",
+          "heading": true
+        },
+        {
+          "term": "eﬀective computations",
           "heading": false
         },
         {
@@ -3154,11 +3158,7 @@
           "heading": false
         },
         {
-          "term": "determining",
-          "heading": false
-        },
-        {
-          "term": "domain",
+          "term": "chapter",
           "heading": false
         }
       ],
@@ -3378,11 +3378,11 @@
           "heading": true
         },
         {
-          "term": "smooth critical",
+          "term": "smooth acsv",
           "heading": false
         },
         {
-          "term": "smooth acsv",
+          "term": "smooth critical",
           "heading": false
         },
         {
@@ -3438,11 +3438,11 @@
           "heading": false
         },
         {
-          "term": "residue computation",
+          "term": "strong torality",
           "heading": false
         },
         {
-          "term": "strong torality",
+          "term": "residue computation",
           "heading": false
         },
         {
@@ -3538,11 +3538,11 @@
           "heading": false
         },
         {
-          "term": "descending regions",
+          "term": "intersection cycle",
           "heading": false
         },
         {
-          "term": "intersection cycle",
+          "term": "descending regions",
           "heading": false
         }
       ],
@@ -3814,11 +3814,11 @@
           "heading": false
         },
         {
-          "term": "transverse multiple",
+          "term": "homogeneous polynomial",
           "heading": false
         },
         {
-          "term": "homogeneous polynomial",
+          "term": "transverse multiple",
           "heading": false
         },
         {
@@ -3870,11 +3870,11 @@
           "heading": false
         },
         {
-          "term": "multiple points",
+          "term": "surgery method",
           "heading": false
         },
         {
-          "term": "surgery method",
+          "term": "multiple points",
           "heading": false
         },
         {
@@ -3910,11 +3910,11 @@
           "heading": false
         },
         {
-          "term": "growth rate",
+          "term": "smooth points",
           "heading": false
         },
         {
-          "term": "smooth points",
+          "term": "growth rate",
           "heading": false
         },
         {
@@ -3922,11 +3922,11 @@
           "heading": false
         },
         {
-          "term": "critical points",
+          "term": "log-linear",
           "heading": false
         },
         {
-          "term": "log-linear",
+          "term": "critical points",
           "heading": false
         }
       ],
@@ -3998,11 +3998,11 @@
           "heading": false
         },
         {
-          "term": "strong hyperbolicity",
+          "term": "containing tanx",
           "heading": false
         },
         {
-          "term": "containing tanx",
+          "term": "strong hyperbolicity",
           "heading": false
         },
         {
@@ -4046,11 +4046,11 @@
           "heading": true
         },
         {
-          "term": "lorentzian quadratic",
+          "term": "fourier transform",
           "heading": false
         },
         {
-          "term": "fourier transform",
+          "term": "lorentzian quadratic",
           "heading": false
         },
         {
@@ -4294,11 +4294,11 @@
           "heading": false
         },
         {
-          "term": "trees",
+          "term": "power series",
           "heading": false
         },
         {
-          "term": "power series",
+          "term": "trees",
           "heading": false
         }
       ],
@@ -4334,11 +4334,11 @@
           "heading": false
         },
         {
-          "term": "message passing",
+          "term": "tracking time",
           "heading": false
         },
         {
-          "term": "tracking time",
+          "term": "message passing",
           "heading": false
         },
         {
@@ -4382,11 +4382,11 @@
           "heading": false
         },
         {
-          "term": "undeﬁned",
+          "term": "relative error",
           "heading": false
         },
         {
-          "term": "relative error",
+          "term": "undeﬁned",
           "heading": false
         },
         {
@@ -4442,7 +4442,7 @@
           "heading": false
         },
         {
-          "term": "series coeﬃcients",
+          "term": "subseries",
           "heading": false
         }
       ],
@@ -4518,15 +4518,15 @@
           "heading": false
         },
         {
-          "term": "riordan arrays",
-          "heading": false
-        },
-        {
           "term": "ornstein zernike",
           "heading": false
         },
         {
           "term": "probability generating",
+          "heading": false
+        },
+        {
+          "term": "riordan arrays",
           "heading": false
         },
         {
@@ -4698,11 +4698,11 @@
           "heading": false
         },
         {
-          "term": "eiθ",
+          "term": "generating function",
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "eiθ",
           "heading": false
         }
       ],
@@ -4894,12 +4894,12 @@
           "heading": false
         },
         {
-          "term": "conclusion",
-          "heading": true
-        },
-        {
           "term": "obner basis",
           "heading": false
+        },
+        {
+          "term": "conclusion",
+          "heading": true
         },
         {
           "term": "eﬀective methods",
@@ -4950,8 +4950,8 @@
           "heading": false
         },
         {
-          "term": "real manifolds",
-          "heading": false
+          "term": "manifolds",
+          "heading": true
         },
         {
           "term": "embedded real",
@@ -4986,11 +4986,11 @@
           "heading": false
         },
         {
-          "term": "cotangent bundle",
+          "term": "chart map",
           "heading": false
         },
         {
-          "term": "chart map",
+          "term": "cotangent bundle",
           "heading": false
         },
         {
@@ -5054,7 +5054,7 @@
           "heading": false
         },
         {
-          "term": "boundary operator",
+          "term": "zero map",
           "heading": false
         }
       ],
@@ -5146,7 +5146,7 @@
           "heading": false
         },
         {
-          "term": "nth singular",
+          "term": "deformation retract",
           "heading": false
         },
         {
@@ -5182,15 +5182,15 @@
           "heading": false
         },
         {
+          "term": "exact homology",
+          "heading": false
+        },
+        {
           "term": "cellular chain",
           "heading": false
         },
         {
           "term": "relative homology",
-          "heading": false
-        },
-        {
-          "term": "exact homology",
           "heading": false
         },
         {
@@ -5242,11 +5242,11 @@
           "heading": false
         },
         {
-          "term": "p-form",
+          "term": "cohomology class",
           "heading": false
         },
         {
-          "term": "cohomology class",
+          "term": "p-form",
           "heading": false
         }
       ],
@@ -5434,11 +5434,11 @@
           "heading": false
         },
         {
-          "term": "distinct critical",
+          "term": "morse lemma",
           "heading": false
         },
         {
-          "term": "morse lemma",
+          "term": "distinct critical",
           "heading": false
         }
       ],
@@ -5462,12 +5462,12 @@
           "heading": false
         },
         {
-          "term": "morse function",
-          "heading": false
-        },
-        {
           "term": "homology",
           "heading": true
+        },
+        {
+          "term": "morse function",
+          "heading": false
         },
         {
           "term": "attachment map",
@@ -5522,11 +5522,11 @@
           "heading": false
         },
         {
-          "term": "stratiﬁed spaces",
+          "term": "admits whitney",
           "heading": false
         },
         {
-          "term": "admits whitney",
+          "term": "stratiﬁed spaces",
           "heading": false
         },
         {
@@ -5722,11 +5722,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic enumeration",
+          "term": "algo rithms",
           "heading": false
         },
         {
-          "term": "algo rithms",
+          "term": "asymptotic enumeration",
           "heading": false
         }
       ],
@@ -5770,11 +5770,11 @@
           "heading": false
         },
         {
-          "term": "wong",
+          "term": "szeg",
           "heading": false
         },
         {
-          "term": "szeg",
+          "term": "wong",
           "heading": false
         }
       ],
@@ -5897,8 +5897,8 @@
       "heading": false
     },
     {
-      "term": "smooth function",
-      "heading": true
+      "term": "generating function",
+      "heading": false
     },
     {
       "term": "stratiﬁed critical",
@@ -5921,11 +5921,11 @@
       "heading": false
     },
     {
-      "term": "near critical",
-      "heading": false
+      "term": "algebraic generating",
+      "heading": true
     },
     {
-      "term": "ﬁnite critical",
+      "term": "near critical",
       "heading": false
     }
   ],

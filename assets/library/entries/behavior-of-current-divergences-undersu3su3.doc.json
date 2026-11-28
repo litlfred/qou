@@ -241,11 +241,11 @@
           "heading": false
         },
         {
-          "term": "admixture",
+          "term": "chiral symmetry",
           "heading": false
         },
         {
-          "term": "chiral symmetry",
+          "term": "admixture",
           "heading": false
         },
         {
@@ -300,19 +300,19 @@
       "heading": false
     },
     {
-      "term": "equal-time commutators",
-      "heading": false
-    },
-    {
       "term": "isotopic singlet",
       "heading": false
     },
     {
-      "term": "susxsu",
+      "term": "equal-time commutators",
       "heading": false
     },
     {
-      "term": "mass term",
+      "term": "chiral symmetry",
+      "heading": false
+    },
+    {
+      "term": "susxsu",
       "heading": false
     }
   ],

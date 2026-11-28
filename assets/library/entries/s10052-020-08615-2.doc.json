@@ -578,11 +578,11 @@
           "heading": true
         },
         {
-          "term": "born terms",
+          "term": "q2t",
           "heading": false
         },
         {
-          "term": "q2t",
+          "term": "born terms",
           "heading": false
         },
         {
@@ -798,11 +798,11 @@
           "heading": false
         },
         {
-          "term": "bare parameters",
+          "term": "mass difference",
           "heading": false
         },
         {
-          "term": "mass difference",
+          "term": "bare parameters",
           "heading": false
         },
         {
@@ -902,11 +902,11 @@
           "heading": false
         },
         {
-          "term": "current conservation",
+          "term": "gαβ",
           "heading": false
         },
         {
-          "term": "gαβ",
+          "term": "current conservation",
           "heading": false
         }
       ],
@@ -1014,12 +1014,12 @@
           "heading": false
         },
         {
-          "term": "dispersive representation",
-          "heading": false
-        },
-        {
           "term": "structure functions",
           "heading": true
+        },
+        {
+          "term": "dispersive representation",
+          "heading": false
         }
       ],
       "extract": "Let us now compare the dispersive representation (15) with the asymptotic formulae (55) obtained from perturbation the- ory. Since the form factors rapidly tend to zero when Q2 becomes large, the elastic part of the amplitudes does not show up in the asymptotic behaviour. The dispersion inte- grals approach moments of the structure functions: Mk(Q2) = \u0002 xth 0 dx Fk(x, Q2), k = 2, L ¯M(Q2) = \u0002 xth 0 dx ¯F(x, Q2).",
@@ -1042,11 +1042,11 @@
           "heading": false
         },
         {
-          "term": "mass ratio",
+          "term": "mass difference",
           "heading": false
         },
         {
-          "term": "mass difference",
+          "term": "mass ratio",
           "heading": false
         },
         {
@@ -1102,11 +1102,11 @@
           "heading": false
         },
         {
-          "term": "δmn",
+          "term": "δmu",
           "heading": false
         },
         {
-          "term": "δmu",
+          "term": "δmn",
           "heading": false
         },
         {
@@ -1114,7 +1114,7 @@
           "heading": false
         },
         {
-          "term": "asymptotic behaviour",
+          "term": "neglecting",
           "heading": false
         }
       ],
@@ -1206,12 +1206,12 @@
           "heading": false
         },
         {
-          "term": "sum rule",
-          "heading": false
-        },
-        {
           "term": "structure functions",
           "heading": true
+        },
+        {
+          "term": "sum rule",
+          "heading": false
         }
       ],
       "extract": "Forthenumericalevaluationoftheinelasticcontributions,we need a representation for the difference between the structure functions of proton and neutron, and not only for the rela- tively well explored quantity F2, but also for the longitudinal component FL, which is known less well. At low values of Q2, we closely follow the analysis of [11] and distinguish 123 three different regions in the centre of mass energy W =",
@@ -1242,11 +1242,11 @@
           "heading": false
         },
         {
-          "term": "resonance",
+          "term": "uncertainty",
           "heading": false
         },
         {
-          "term": "uncertainty",
+          "term": "resonance",
           "heading": false
         },
         {
@@ -1294,11 +1294,11 @@
           "heading": false
         },
         {
-          "term": "down",
+          "term": "differ",
           "heading": false
         },
         {
-          "term": "differ",
+          "term": "down",
           "heading": false
         }
       ],
@@ -1342,12 +1342,12 @@
           "heading": false
         },
         {
-          "term": "dominance",
-          "heading": true
+          "term": "band",
+          "heading": false
         },
         {
-          "term": "ﬁtting",
-          "heading": false
+          "term": "dominance",
+          "heading": true
         }
       ],
       "extract": "parametrization of our results in that region, while the dashed red lines represent the extrapolation of this band for Q2 < 1. The signiﬁcance of the remaining entries is indicated in the caption of Fig. 2 are replaced by those obtained on the basis of ABM. The black dots in Fig. 5 show the outcome – the error bars are obtained by adding those of the contributions from W < 1.3 (MD), 1.3 < W < 3 (BC) and W > 3 (ABM)",
@@ -1366,11 +1366,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "asymptotic behaviour",
+          "term": "q4sinel",
           "heading": false
         },
         {
-          "term": "q4sinel",
+          "term": "asymptotic behaviour",
           "heading": false
         },
         {
@@ -1465,7 +1465,7 @@
           "heading": false
         },
         {
-          "term": "region",
+          "term": "band",
           "heading": false
         },
         {
@@ -1473,7 +1473,7 @@
           "heading": false
         },
         {
-          "term": "band",
+          "term": "region",
           "heading": false
         },
         {
@@ -1529,12 +1529,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "elastic contribution",
-          "heading": false
-        },
-        {
           "term": "lattice",
           "heading": true
+        },
+        {
+          "term": "elastic contribution",
+          "heading": false
         },
         {
           "term": "mqed",
@@ -1869,11 +1869,11 @@
           "heading": false
         },
         {
-          "term": "spin operator",
+          "term": "quark ﬁelds",
           "heading": false
         },
         {
-          "term": "quark ﬁelds",
+          "term": "spin operator",
           "heading": false
         },
         {

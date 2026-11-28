@@ -291,7 +291,7 @@
           "heading": false
         },
         {
-          "term": "appropriate boxes",
+          "term": "notation alpha",
           "heading": false
         }
       ],
@@ -335,7 +335,7 @@
           "heading": false
         },
         {
-          "term": "schur function",
+          "term": "delta det",
           "heading": false
         }
       ],
@@ -542,7 +542,7 @@
           "heading": false
         },
         {
-          "term": "ftr",
+          "term": "contain lambda",
           "heading": false
         }
       ],
@@ -736,11 +736,11 @@
       "heading": false
     },
     {
-      "term": "alpha boxes",
+      "term": "alpha leq",
       "heading": false
     },
     {
-      "term": "alpha leq",
+      "term": "alpha boxes",
       "heading": false
     },
     {

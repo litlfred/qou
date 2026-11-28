@@ -165,11 +165,11 @@
           "heading": false
         },
         {
-          "term": "stretched mutation",
+          "term": "floer cohomology",
           "heading": false
         },
         {
-          "term": "floer cohomology",
+          "term": "stretched mutation",
           "heading": false
         }
       ],
@@ -213,11 +213,11 @@
           "heading": false
         },
         {
-          "term": "admissible path",
+          "term": "lagrangian torus",
           "heading": false
         },
         {
-          "term": "lagrangian torus",
+          "term": "admissible path",
           "heading": false
         }
       ],
@@ -261,7 +261,7 @@
           "heading": false
         },
         {
-          "term": "holomorphic strips",
+          "term": "reeb field",
           "heading": false
         },
         {
@@ -345,11 +345,11 @@
           "heading": false
         },
         {
-          "term": "discs touch",
+          "term": "constrained discs",
           "heading": false
         },
         {
-          "term": "constrained discs",
+          "term": "discs touch",
           "heading": false
         },
         {
@@ -361,7 +361,7 @@
           "heading": false
         },
         {
-          "term": "holomorphic strip",
+          "term": "bundle tcn",
           "heading": false
         }
       ],
@@ -441,11 +441,11 @@
           "heading": false
         },
         {
-          "term": "holomorphic strips",
+          "term": "parameterized strips",
           "heading": false
         },
         {
-          "term": "parameterized strips",
+          "term": "holomorphic strips",
           "heading": false
         },
         {
@@ -453,11 +453,11 @@
           "heading": false
         },
         {
-          "term": "counting strips",
+          "term": "floer coboundary",
           "heading": false
         },
         {
-          "term": "floer coboundary",
+          "term": "maslov discs",
           "heading": false
         }
       ],
@@ -527,15 +527,11 @@
       "heading": false
     },
     {
-      "term": "reeb chord",
-      "heading": false
-    },
-    {
       "term": "lagrangian floer",
       "heading": false
     },
     {
-      "term": "broken strips",
+      "term": "reeb chord",
       "heading": false
     },
     {
@@ -559,15 +555,19 @@
       "heading": false
     },
     {
-      "term": "holomorphic strips",
-      "heading": false
-    },
-    {
       "term": "higher mutations",
       "heading": false
     },
     {
-      "term": "rigid strips",
+      "term": "holomorphic discs",
+      "heading": false
+    },
+    {
+      "term": "rigid discs",
+      "heading": false
+    },
+    {
+      "term": "reeb orbits",
       "heading": false
     }
   ],

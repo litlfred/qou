@@ -1144,11 +1144,11 @@
           "heading": false
         },
         {
-          "term": "conﬁguration spaces",
+          "term": "poisson manifolds",
           "heading": false
         },
         {
-          "term": "poisson manifolds",
+          "term": "conﬁguration spaces",
           "heading": false
         },
         {
@@ -1160,7 +1160,7 @@
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "diﬀerential graded",
           "heading": false
         }
       ],
@@ -1755,11 +1755,11 @@
           "heading": false
         },
         {
-          "term": "taylor coeﬃcients",
+          "term": "base point",
           "heading": false
         },
         {
-          "term": "base point",
+          "term": "taylor coeﬃcients",
           "heading": false
         },
         {
@@ -1918,11 +1918,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "formal graded",
+          "term": "linear contractible",
           "heading": false
         },
         {
-          "term": "linear contractible",
+          "term": "formal graded",
           "heading": false
         },
         {
@@ -1942,11 +1942,11 @@
           "heading": false
         },
         {
-          "term": "germ",
+          "term": "trivial cohomology",
           "heading": false
         },
         {
-          "term": "trivial cohomology",
+          "term": "quasi-isomorphism",
           "heading": false
         }
       ],
@@ -2205,11 +2205,11 @@
           "heading": false
         },
         {
-          "term": "inﬁnitesimal",
+          "term": "quasi-isomorphisms",
           "heading": false
         },
         {
-          "term": "quasi-isomorphisms",
+          "term": "inﬁnitesimal",
           "heading": false
         }
       ],
@@ -2843,11 +2843,11 @@
           "heading": false
         },
         {
-          "term": "normal crossings",
+          "term": "diﬀerential form",
           "heading": false
         },
         {
-          "term": "diﬀerential form",
+          "term": "normal crossings",
           "heading": false
         },
         {
@@ -3751,7 +3751,7 @@
           "heading": false
         },
         {
-          "term": "hinich",
+          "term": "math",
           "heading": false
         }
       ],
@@ -3785,11 +3785,11 @@
       "heading": true
     },
     {
-      "term": "graded space",
+      "term": "graded vector",
       "heading": false
     },
     {
-      "term": "graded vector",
+      "term": "graded space",
       "heading": false
     },
     {
@@ -3813,8 +3813,8 @@
       "heading": false
     },
     {
-      "term": "graded coalgebra",
-      "heading": false
+      "term": "diﬀerential forms",
+      "heading": true
     }
   ],
   "pageLabels": [

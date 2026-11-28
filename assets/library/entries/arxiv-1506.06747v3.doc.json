@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "universit",
+          "term": "germany",
           "heading": false
         },
         {
-          "term": "germany",
+          "term": "universit",
           "heading": false
         }
       ],
@@ -548,11 +548,11 @@
           "heading": false
         },
         {
-          "term": "low-energy theorems",
+          "term": "quark mass",
           "heading": false
         },
         {
-          "term": "quark mass",
+          "term": "low-energy theorems",
           "heading": false
         },
         {
@@ -776,12 +776,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "unsubtracted dispersion",
-          "heading": false
-        },
-        {
           "term": "subtraction function",
           "heading": true
+        },
+        {
+          "term": "unsubtracted dispersion",
+          "heading": false
         },
         {
           "term": "regge amplitude",
@@ -1094,7 +1094,7 @@
           "heading": false
         },
         {
-          "term": "regge",
+          "term": "low-energy theorem",
           "heading": false
         }
       ],
@@ -1129,11 +1129,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "longitudinal cross",
+          "term": "transverse cross",
           "heading": false
         },
         {
-          "term": "transverse cross",
+          "term": "longitudinal cross",
           "heading": false
         },
         {
@@ -1241,15 +1241,15 @@
           "heading": false
         },
         {
+          "term": "ﬁgure",
+          "heading": false
+        },
+        {
           "term": "diﬀerence",
           "heading": false
         },
         {
           "term": "parameterization",
-          "heading": false
-        },
-        {
-          "term": "ﬁgure",
           "heading": false
         },
         {
@@ -1337,11 +1337,11 @@
           "heading": false
         },
         {
-          "term": "sum rule",
+          "term": "neutron",
           "heading": false
         },
         {
-          "term": "neutron",
+          "term": "sum rule",
           "heading": false
         },
         {
@@ -1381,12 +1381,12 @@
           "heading": true
         },
         {
-          "term": "current experimental",
-          "heading": false
-        },
-        {
           "term": "prediction",
           "heading": true
+        },
+        {
+          "term": "current experimental",
+          "heading": false
         },
         {
           "term": "self-energy",
@@ -1737,11 +1737,11 @@
           "heading": false
         },
         {
-          "term": "photon virtualities",
+          "term": "subtraction function",
           "heading": false
         },
         {
-          "term": "subtraction function",
+          "term": "photon virtualities",
           "heading": false
         },
         {
@@ -1793,8 +1793,8 @@
           "heading": false
         },
         {
-          "term": "par",
-          "heading": false
+          "term": "notation",
+          "heading": true
         }
       ],
       "extract": "The structure functions are related to the Fourier trans- form of the spin-averaged matrix element of the current commutator, V µν(p, q) = 1 4π Z d4xeiq·x⟨p|[jµ(x), jν(0)]|p⟩. (A.1) The states are normalized with ⟨p′, s′|p, s⟩= 2p0(2π)3δ3(p ′ −p)δs′s (A.2) and ⟨p|O|p⟩ stands for 1 2 P s⟨p, s|O|p, s⟩. For the Fourier transform of the time-ordered matrix element, ⟨p|T jµ(x)jν(y)|p⟩, we use the normalization T µν(p, q)",
@@ -1897,12 +1897,12 @@
           "heading": true
         },
         {
-          "term": "ﬁnal states",
-          "heading": false
-        },
-        {
           "term": "symmetry",
           "heading": true
+        },
+        {
+          "term": "ﬁnal states",
+          "heading": false
         },
         {
           "term": "inverts",
@@ -1993,11 +1993,11 @@
           "heading": false
         },
         {
-          "term": "frame",
+          "term": "hand side",
           "heading": false
         },
         {
-          "term": "hand side",
+          "term": "frame",
           "heading": false
         },
         {
@@ -2205,12 +2205,12 @@
           "heading": false
         },
         {
-          "term": "cross sections",
-          "heading": false
-        },
-        {
           "term": "causality",
           "heading": true
+        },
+        {
+          "term": "cross sections",
+          "heading": false
         },
         {
           "term": "space-like region",
@@ -2317,11 +2317,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "nucl-th",
           "heading": false
         },
         {
-          "term": "nucl-th",
+          "term": "rev",
           "heading": false
         },
         {
@@ -2384,12 +2384,12 @@
       "heading": false
     },
     {
-      "term": "self-energy diﬀerence",
-      "heading": false
-    },
-    {
       "term": "subtraction function",
       "heading": true
+    },
+    {
+      "term": "self-energy diﬀerence",
+      "heading": false
     },
     {
       "term": "proton compton",
@@ -2404,23 +2404,23 @@
       "heading": true
     },
     {
-      "term": "cross sections",
-      "heading": true
-    },
-    {
       "term": "inelastic region",
       "heading": false
+    },
+    {
+      "term": "cross sections",
+      "heading": true
     },
     {
       "term": "compton amplitude",
       "heading": false
     },
     {
-      "term": "regge contributions",
+      "term": "requires subtraction",
       "heading": false
     },
     {
-      "term": "requires subtraction",
+      "term": "regge contributions",
       "heading": false
     },
     {

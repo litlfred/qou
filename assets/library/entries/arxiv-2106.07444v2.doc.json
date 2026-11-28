@@ -266,7 +266,7 @@
           "heading": false
         },
         {
-          "term": "cal times",
+          "term": "ast langle",
           "heading": false
         }
       ],
@@ -314,7 +314,7 @@
           "heading": false
         },
         {
-          "term": "font scriptsize",
+          "term": "node rho",
           "heading": false
         }
       ],
@@ -554,7 +554,7 @@
           "heading": false
         },
         {
-          "term": "simeq hom",
+          "term": "langle rangle",
           "heading": false
         }
       ],
@@ -646,11 +646,11 @@
           "heading": false
         },
         {
-          "term": "cal times",
+          "term": "hat beta",
           "heading": false
         },
         {
-          "term": "hat beta",
+          "term": "cal times",
           "heading": false
         }
       ],
@@ -1002,11 +1002,11 @@
       "heading": false
     },
     {
-      "term": "times mathit",
+      "term": "cal phi",
       "heading": false
     },
     {
-      "term": "cal phi",
+      "term": "times mathit",
       "heading": false
     },
     {

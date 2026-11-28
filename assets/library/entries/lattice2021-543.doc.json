@@ -289,12 +289,12 @@
           "heading": false
         },
         {
-          "term": "separation",
-          "heading": true
-        },
-        {
           "term": "universal qed",
           "heading": false
+        },
+        {
+          "term": "separation",
+          "heading": true
         }
       ],
       "extract": "Counterterms and separation between QCD and QED In tmQCD the inclusion of QED introduces counterterms to the critical and physical masses. In this work the former are tuned from the inﬁnite volume limit of the PCAC Ward Identity (WI) integrated over the 3 spatial directions. Our values of 푎푚푐푟 0 have been already tuned to get maximal twist in absence of IB [16]. Here we require to preserve maximal twist (and hence",
@@ -381,11 +381,11 @@
           "heading": false
         },
         {
-          "term": "panel",
+          "term": "free parameters",
           "heading": false
         },
         {
-          "term": "free parameters",
+          "term": "panel",
           "heading": false
         },
         {
@@ -421,11 +421,11 @@
           "heading": false
         },
         {
-          "term": "qed",
+          "term": "extrapolation",
           "heading": false
         },
         {
-          "term": "extrapolation",
+          "term": "qed",
           "heading": false
         },
         {
@@ -465,15 +465,15 @@
           "heading": false
         },
         {
+          "term": "mass lattice",
+          "heading": false
+        },
+        {
           "term": "meson masses",
           "heading": false
         },
         {
           "term": "qcd qed",
-          "heading": false
-        },
-        {
-          "term": "mass lattice",
           "heading": false
         },
         {
@@ -543,7 +543,7 @@
       "heading": false
     },
     {
-      "term": "qcd disconnected",
+      "term": "quark masses",
       "heading": false
     }
   ],

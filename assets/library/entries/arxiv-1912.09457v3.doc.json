@@ -217,7 +217,7 @@
           "heading": false
         },
         {
-          "term": "negligible objects",
+          "term": "hom mathcal",
           "heading": false
         }
       ],
@@ -253,11 +253,11 @@
           "heading": false
         },
         {
-          "term": "monoidal supercategories",
+          "term": "mathfrak hom",
           "heading": false
         },
         {
-          "term": "mathfrak hom",
+          "term": "monoidal supercategories",
           "heading": false
         },
         {
@@ -265,7 +265,7 @@
           "heading": false
         },
         {
-          "term": "mathcal subseteq",
+          "term": "category mathcal",
           "heading": false
         }
       ],
@@ -313,7 +313,7 @@
           "heading": false
         },
         {
-          "term": "modified dimension",
+          "term": "end mathcal",
           "heading": false
         }
       ],
@@ -505,7 +505,7 @@
           "heading": false
         },
         {
-          "term": "category tilt",
+          "term": "cdot lambda",
           "heading": false
         }
       ],
@@ -743,11 +743,11 @@
       "heading": false
     },
     {
-      "term": "negligible ideals",
+      "term": "otimes mathfrak",
       "heading": false
     },
     {
-      "term": "otimes mathfrak",
+      "term": "negligible ideals",
       "heading": false
     },
     {
@@ -755,12 +755,12 @@
       "heading": true
     },
     {
-      "term": "tensor ideals",
-      "heading": true
-    },
-    {
       "term": "bbbk mathfrak",
       "heading": false
+    },
+    {
+      "term": "tensor ideals",
+      "heading": true
     },
     {
       "term": "indecomposable tilting",
@@ -771,15 +771,15 @@
       "heading": false
     },
     {
-      "term": "quantum tilting",
-      "heading": true
-    },
-    {
       "term": "maximal mathfrak",
       "heading": false
     },
     {
-      "term": "every thick",
+      "term": "quantum tilting",
+      "heading": true
+    },
+    {
+      "term": "define tilting",
       "heading": false
     }
   ],

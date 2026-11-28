@@ -165,11 +165,11 @@
           "heading": false
         },
         {
-          "term": "chern--simons invariant",
+          "term": "homology spheres",
           "heading": false
         },
         {
-          "term": "homology spheres",
+          "term": "chern--simons invariant",
           "heading": false
         },
         {
@@ -349,19 +349,19 @@
           "heading": true
         },
         {
-          "term": "eichler fraction",
-          "heading": false
-        },
-        {
           "term": "frac mathrm",
           "heading": false
         },
         {
-          "term": "asymptotics eichler",
+          "term": "eichler fraction",
           "heading": false
         },
         {
           "term": "eichler integer",
+          "heading": false
+        },
+        {
+          "term": "asymptotics eichler",
           "heading": false
         },
         {
@@ -409,15 +409,15 @@
           "heading": false
         },
         {
-          "term": "cot bigl",
-          "heading": false
-        },
-        {
           "term": "tau poincare",
           "heading": false
         },
         {
-          "term": "sin bigl",
+          "term": "cot bigl",
+          "heading": false
+        },
+        {
+          "term": "ell condition",
           "heading": false
         }
       ],
@@ -561,12 +561,12 @@
       "heading": false
     },
     {
-      "term": "invariant eichler",
-      "heading": true
-    },
-    {
       "term": "boldsymbol ell",
       "heading": false
+    },
+    {
+      "term": "invariant eichler",
+      "heading": true
     },
     {
       "term": "mathrm left",

@@ -1060,11 +1060,11 @@
           "heading": false
         },
         {
-          "term": "basic characteristics",
+          "term": "fqxi",
           "heading": false
         },
         {
-          "term": "fqxi",
+          "term": "basic characteristics",
           "heading": false
         },
         {
@@ -1152,7 +1152,7 @@
           "heading": false
         },
         {
-          "term": "information processing",
+          "term": "surya",
           "heading": false
         }
       ],
@@ -1216,6 +1216,10 @@
           "heading": true
         },
         {
+          "term": "persisting",
+          "heading": false
+        },
+        {
           "term": "weak isospin",
           "heading": false
         },
@@ -1225,10 +1229,6 @@
         },
         {
           "term": "dixon",
-          "heading": false
-        },
-        {
-          "term": "begin center",
           "heading": false
         }
       ],
@@ -1260,11 +1260,11 @@
           "heading": false
         },
         {
-          "term": "irreversible",
+          "term": "materialize",
           "heading": false
         },
         {
-          "term": "sketching",
+          "term": "irreversible",
           "heading": false
         }
       ],
@@ -1474,11 +1474,11 @@
           "heading": false
         },
         {
-          "term": "lll epsilon",
+          "term": "underline hspace",
           "heading": false
         },
         {
-          "term": "underline hspace",
+          "term": "lll epsilon",
           "heading": false
         }
       ],
@@ -1706,11 +1706,11 @@
           "heading": false
         },
         {
-          "term": "strength tensor",
+          "term": "lorentz group",
           "heading": false
         },
         {
-          "term": "field strength",
+          "term": "strength tensor",
           "heading": false
         }
       ],
@@ -1865,11 +1865,11 @@
           "heading": false
         },
         {
-          "term": "quarks",
+          "term": "mathbb",
           "heading": false
         },
         {
-          "term": "mathbb",
+          "term": "quarks",
           "heading": false
         },
         {
@@ -2005,11 +2005,11 @@
           "heading": false
         },
         {
-          "term": "complex-dimensional",
+          "term": "column vectors",
           "heading": false
         },
         {
-          "term": "column vectors",
+          "term": "complex-dimensional",
           "heading": false
         }
       ],
@@ -2420,15 +2420,15 @@
           "heading": false
         },
         {
-          "term": "dark",
-          "heading": false
-        },
-        {
           "term": "incompleteness",
           "heading": false
         },
         {
           "term": "neutrinos",
+          "heading": false
+        },
+        {
+          "term": "dark",
           "heading": false
         }
       ],
@@ -2556,11 +2556,11 @@
           "heading": false
         },
         {
-          "term": "rsey model",
+          "term": "cite grass",
           "heading": false
         },
         {
-          "term": "cite grass",
+          "term": "rsey model",
           "heading": false
         },
         {
@@ -2696,11 +2696,11 @@
           "heading": false
         },
         {
-          "term": "cooo",
+          "term": "ref alpha",
           "heading": false
         },
         {
-          "term": "ref alpha",
+          "term": "cooo",
           "heading": false
         },
         {
@@ -3030,11 +3030,11 @@
           "heading": false
         },
         {
-          "term": "spin-down",
+          "term": "previous chapters",
           "heading": false
         },
         {
-          "term": "previous chapters",
+          "term": "spin-down",
           "heading": false
         },
         {
@@ -3042,11 +3042,11 @@
           "heading": false
         },
         {
-          "term": "octonionic",
+          "term": "right ideal",
           "heading": false
         },
         {
-          "term": "right ideal",
+          "term": "octonionic",
           "heading": false
         }
       ],
@@ -3225,11 +3225,11 @@
           "heading": true
         },
         {
-          "term": "standard model",
+          "term": "model gauge",
           "heading": false
         },
         {
-          "term": "model gauge",
+          "term": "standard model",
           "heading": false
         },
         {
@@ -3329,11 +3329,11 @@
           "heading": false
         },
         {
-          "term": "particles reside",
+          "term": "both isospin",
           "heading": false
         },
         {
-          "term": "both isospin",
+          "term": "particles reside",
           "heading": false
         },
         {
@@ -3377,11 +3377,11 @@
           "heading": false
         },
         {
-          "term": "written underneath",
+          "term": "binary code",
           "heading": false
         },
         {
-          "term": "binary code",
+          "term": "written underneath",
           "heading": false
         },
         {
@@ -3692,15 +3692,15 @@
           "heading": false
         },
         {
-          "term": "states",
-          "heading": false
-        },
-        {
           "term": "basis vectors",
           "heading": false
         },
         {
           "term": "projector",
+          "heading": false
+        },
+        {
+          "term": "states",
           "heading": false
         },
         {
@@ -3776,11 +3776,11 @@
           "heading": false
         },
         {
-          "term": "generation",
+          "term": "ideals",
           "heading": false
         },
         {
-          "term": "ideals",
+          "term": "generation",
           "heading": false
         },
         {

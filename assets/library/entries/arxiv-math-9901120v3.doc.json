@@ -197,11 +197,11 @@
           "heading": false
         },
         {
-          "term": "errors",
+          "term": "output",
           "heading": false
         },
         {
-          "term": "output",
+          "term": "errors",
           "heading": false
         }
       ],
@@ -251,11 +251,11 @@
       "heading": false
     },
     {
-      "term": "boundary slopes",
+      "term": "montesinos knots",
       "heading": false
     },
     {
-      "term": "montesinos knots",
+      "term": "boundary slopes",
       "heading": false
     },
     {
@@ -271,11 +271,11 @@
       "heading": false
     },
     {
-      "term": "additional errors",
+      "term": "gettingprogram",
       "heading": false
     },
     {
-      "term": "gettingprogram",
+      "term": "additional errors",
       "heading": false
     },
     {

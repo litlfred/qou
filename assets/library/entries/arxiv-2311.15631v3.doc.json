@@ -235,7 +235,7 @@
           "heading": false
         },
         {
-          "term": "text rank",
+          "term": "categories mathcal",
           "heading": false
         }
       ],
@@ -422,11 +422,11 @@
           "heading": false
         },
         {
-          "term": "text fib",
+          "term": "mathcal module",
           "heading": false
         },
         {
-          "term": "mathcal module",
+          "term": "text fib",
           "heading": false
         }
       ],
@@ -548,11 +548,11 @@
       "heading": false
     },
     {
-      "term": "connected étale",
+      "term": "cong mathcal",
       "heading": false
     },
     {
-      "term": "cong mathcal",
+      "term": "connected étale",
       "heading": false
     },
     {

@@ -246,10 +246,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "moments tilp",
-          "heading": false
-        },
-        {
           "term": "frac downarrow",
           "heading": false
         },
@@ -259,6 +255,10 @@
         },
         {
           "term": "frac rfloor",
+          "heading": false
+        },
+        {
+          "term": "moments tilp",
           "heading": false
         },
         {
@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "marne-la-vallée",
+          "term": "mathematical society",
           "heading": false
         },
         {
-          "term": "mathematical society",
+          "term": "marne-la-vallée",
           "heading": false
         },
         {
@@ -508,10 +508,6 @@
       "heading": false
     },
     {
-      "term": "moments tilp",
-      "heading": false
-    },
-    {
       "term": "lambda right",
       "heading": false
     },
@@ -520,15 +516,19 @@
       "heading": false
     },
     {
+      "term": "moments tilp",
+      "heading": false
+    },
+    {
       "term": "frac downarrow",
       "heading": false
     },
     {
-      "term": "qquad tilp",
+      "term": "lfloor frac",
       "heading": false
     },
     {
-      "term": "symbols varsigma",
+      "term": "frac rfloor",
       "heading": false
     }
   ],

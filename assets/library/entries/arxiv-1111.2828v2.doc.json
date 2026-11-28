@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "sigma geo",
+          "term": "ptolemy variety",
           "heading": false
         },
         {
-          "term": "ptolemy variety",
+          "term": "sigma geo",
           "heading": false
         },
         {
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
+          "term": "decorated representations",
           "heading": false
         },
         {
-          "term": "decorated representations",
+          "term": "extended bloch",
           "heading": false
         },
         {
@@ -740,12 +740,12 @@
           "heading": false
         },
         {
-          "term": "complex volume",
-          "heading": true
-        },
-        {
           "term": "rho equivariant",
           "heading": false
+        },
+        {
+          "term": "complex volume",
+          "heading": true
         },
         {
           "term": "widetilde times",
@@ -948,11 +948,11 @@
           "heading": false
         },
         {
-          "term": "odd flattenings",
+          "term": "cong widehat",
           "heading": false
         },
         {
-          "term": "cong widehat",
+          "term": "odd flattenings",
           "heading": false
         },
         {
@@ -964,11 +964,11 @@
           "heading": false
         },
         {
-          "term": "qed end",
+          "term": "end equation",
           "heading": false
         },
         {
-          "term": "setlength",
+          "term": "qed end",
           "heading": false
         }
       ],
@@ -1056,7 +1056,7 @@
           "heading": false
         },
         {
-          "term": "boundary component",
+          "term": "cycle structure",
           "heading": false
         }
       ],
@@ -1124,11 +1124,11 @@
           "heading": false
         },
         {
-          "term": "equation lbl",
+          "term": "proposition lbl",
           "heading": false
         },
         {
-          "term": "proposition lbl",
+          "term": "equation lbl",
           "heading": false
         },
         {
@@ -1228,11 +1228,11 @@
           "heading": false
         },
         {
-          "term": "lbl",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "lbl",
           "heading": false
         },
         {
@@ -1476,7 +1476,7 @@
           "heading": false
         },
         {
-          "term": "norm n-j",
+          "term": "cocycle delta",
           "heading": false
         }
       ],
@@ -1496,16 +1496,16 @@
       "summary": null,
       "keywords": [
         {
+          "term": "ﬁne",
+          "heading": false
+        },
+        {
           "term": "decoration",
           "heading": false
         },
         {
           "term": "theorem",
           "heading": true
-        },
-        {
-          "term": "ﬁne",
-          "heading": false
         }
       ],
       "extract": "\u000e Conj be the com- position of the map in (9.26) with the forgetful map ignoring the decoration. Let c ∈Pn(K). By Proposition 6.12, λ(c) is in bB(C) and by Proposition 7.8, λ(c) only depends on ρ(c). Commutativity of diagram (1.10) follows from Remark 8.4, and the fact that ρ is surjective if K is suﬃciently ﬁne follows from Proposition 5.4. This concludes the proof of Theorem 1.3. The ﬁrst part of Theorem 1.8 is",

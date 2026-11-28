@@ -305,12 +305,12 @@
           "heading": false
         },
         {
-          "term": "generating",
-          "heading": true
-        },
-        {
           "term": "end aligned",
           "heading": false
+        },
+        {
+          "term": "generating",
+          "heading": true
         }
       ],
       "extract": "For any function $\\psi\\in C_0(\\Gamma_0)$ define *generating functional* : $$\\begin{aligned} \\label{GFf} \\widetilde{F}_\\psi(j)&\\;=\\;\\sum_{N=0}^{\\infty}\\frac{1}{N!}\\int_{\\Bbb R^{dN}}(dx)^{N}j(x_1)\\cdots j(x_N)\\psi(x_1,\\ldots, x_N)=\\notag \\\\ &\\;=\\;\\int_{\\Gamma_0}e(j;\\gamma)\\psi(\\gamma)\\lambda_\\sigma(d\\gamma), \\end{aligned}$$ where functional $e(j;\\gamma)$ is defined by the formula $$\\begin{aligned} \\label{I-lam4}",
@@ -344,11 +344,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "configuration gamma",
+          "term": "gamma phi",
           "heading": false
         },
         {
-          "term": "gamma phi",
+          "term": "configuration gamma",
           "heading": false
         },
         {
@@ -552,11 +552,11 @@
           "heading": false
         },
         {
-          "term": "statistical equilibrium",
+          "term": "zapiski zhitom",
           "heading": false
         },
         {
-          "term": "zapiski zhitom",
+          "term": "statistical equilibrium",
           "heading": false
         },
         {
@@ -572,12 +572,12 @@
           "heading": false
         },
         {
-          "term": "convergence",
-          "heading": true
-        },
-        {
           "term": "khatset",
           "heading": false
+        },
+        {
+          "term": "convergence",
+          "heading": true
         }
       ],
       "extract": "Conclusion on the convergence of the expansion. Existence of a unique solution of the nonlinear equation (3.29) as an oper- ator equation in the Banach space Eξ was proved in [15]. In a recent work of Jansen [5] a generalized version of Groeneveld’s convergence criterion for the virial expansion and generating functionals for weighted 2-connected graphs was proven. In fact, the present paper turned out to be very",

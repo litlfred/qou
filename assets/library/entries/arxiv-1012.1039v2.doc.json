@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "sharp c-c",
+          "term": "singular simplices",
           "heading": false
         },
         {
-          "term": "singular simplices",
+          "term": "sharp c-c",
           "heading": false
         }
       ],
@@ -411,10 +411,6 @@
       "keywords": [
         {
           "term": "singular simplex",
-          "heading": false
-        },
-        {
-          "term": "singular chain",
           "heading": false
         },
         {
@@ -439,6 +435,10 @@
         },
         {
           "term": "same piece",
+          "heading": false
+        },
+        {
+          "term": "injectivity radius",
           "heading": false
         }
       ],
@@ -600,11 +600,11 @@
       "heading": false
     },
     {
-      "term": "singular homology",
+      "term": "volume mathrm",
       "heading": false
     },
     {
-      "term": "volume mathrm",
+      "term": "singular homology",
       "heading": false
     },
     {
@@ -612,19 +612,19 @@
       "heading": false
     },
     {
-      "term": "singular relative",
-      "heading": false
-    },
-    {
       "term": "hyperbolic manifolds",
       "heading": false
     },
     {
-      "term": "affine singular",
+      "term": "singular relative",
       "heading": false
     },
     {
       "term": "gromov norm",
+      "heading": false
+    },
+    {
+      "term": "affine singular",
       "heading": false
     }
   ],

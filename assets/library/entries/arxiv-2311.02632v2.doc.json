@@ -435,11 +435,11 @@
           "heading": true
         },
         {
-          "term": "mathscr varepsilon",
+          "term": "gamma backslash",
           "heading": false
         },
         {
-          "term": "gamma backslash",
+          "term": "mathscr varepsilon",
           "heading": false
         },
         {
@@ -825,7 +825,7 @@
           "heading": false
         },
         {
-          "term": "eigenfunctions",
+          "term": "abcdef",
           "heading": false
         }
       ],
@@ -932,11 +932,11 @@
           "heading": false
         },
         {
-          "term": "riemann surfaces",
+          "term": "coxeter groups",
           "heading": false
         },
         {
-          "term": "coxeter groups",
+          "term": "riemann surfaces",
           "heading": false
         },
         {
@@ -993,12 +993,12 @@
       "heading": false
     },
     {
-      "term": "fricke-macbeath surface",
-      "heading": true
-    },
-    {
       "term": "gamma xrightarrow",
       "heading": false
+    },
+    {
+      "term": "fricke-macbeath surface",
+      "heading": true
     },
     {
       "term": "elements gamma",

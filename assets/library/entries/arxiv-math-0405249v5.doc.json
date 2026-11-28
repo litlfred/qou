@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "mathematik",
+          "term": "twisted",
           "heading": false
         },
         {
-          "term": "twisted",
+          "term": "mathematik",
           "heading": false
         },
         {
@@ -879,7 +879,7 @@
           "heading": false
         },
         {
-          "term": "mathrm ker",
+          "term": "nonumber cup",
           "heading": false
         }
       ],
@@ -1023,11 +1023,11 @@
           "heading": false
         },
         {
-          "term": "handy formula",
+          "term": "cyclic cocycle",
           "heading": false
         },
         {
-          "term": "cyclic cocycle",
+          "term": "handy formula",
           "heading": false
         },
         {
@@ -1039,7 +1039,7 @@
           "heading": false
         },
         {
-          "term": "tch case",
+          "term": "phi defined",
           "heading": false
         }
       ],
@@ -1183,11 +1183,11 @@
           "heading": false
         },
         {
-          "term": "dimension drop",
+          "term": "twisted cyclic",
           "heading": false
         },
         {
-          "term": "twisted cyclic",
+          "term": "dimension drop",
           "heading": false
         }
       ],
@@ -1281,11 +1281,11 @@
       "heading": false
     },
     {
-      "term": "twisted cocycle",
+      "term": "mathcal otimes",
       "heading": false
     },
     {
-      "term": "mathcal otimes",
+      "term": "twisted cocycle",
       "heading": false
     },
     {

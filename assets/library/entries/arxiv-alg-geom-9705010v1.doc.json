@@ -450,11 +450,11 @@
           "heading": false
         },
         {
-          "term": "spectral curves",
+          "term": "seiberg-witten",
           "heading": false
         },
         {
-          "term": "seiberg-witten",
+          "term": "spectral curves",
           "heading": false
         },
         {
@@ -558,7 +558,7 @@
           "heading": false
         },
         {
-          "term": "ﬁrst equation",
+          "term": "monopole",
           "heading": false
         }
       ],
@@ -618,11 +618,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "divergent diagram",
+          "term": "renormalizable theory",
           "heading": false
         },
         {
-          "term": "renormalizable theory",
+          "term": "divergent diagram",
           "heading": false
         },
         {
@@ -638,11 +638,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian density",
+          "term": "feynman diagrams",
           "heading": false
         },
         {
-          "term": "feynman diagrams",
+          "term": "lagrangian density",
           "heading": false
         },
         {
@@ -818,10 +818,6 @@
           "heading": false
         },
         {
-          "term": "elliptic curve",
-          "heading": false
-        },
-        {
           "term": "seiberg",
           "heading": false
         },
@@ -830,11 +826,15 @@
           "heading": false
         },
         {
-          "term": "sing",
+          "term": "elliptic curve",
           "heading": false
         },
         {
           "term": "meromorphic form",
+          "heading": false
+        },
+        {
+          "term": "sing",
           "heading": false
         },
         {
@@ -1062,11 +1062,11 @@
           "heading": false
         },
         {
-          "term": "natural",
+          "term": "theory",
           "heading": false
         },
         {
-          "term": "theory",
+          "term": "natural",
           "heading": false
         },
         {
@@ -1350,11 +1350,11 @@
           "heading": false
         },
         {
-          "term": "distinct eigenvalues",
+          "term": "centralizer",
           "heading": false
         },
         {
-          "term": "centralizer",
+          "term": "distinct eigenvalues",
           "heading": false
         },
         {
@@ -1398,11 +1398,11 @@
           "heading": false
         },
         {
-          "term": "maple",
+          "term": "locus",
           "heading": false
         },
         {
-          "term": "locus",
+          "term": "maple",
           "heading": false
         },
         {
@@ -1550,11 +1550,11 @@
           "heading": false
         },
         {
-          "term": "orbit consists",
+          "term": "w-cover",
           "heading": false
         },
         {
-          "term": "w-cover",
+          "term": "orbit consists",
           "heading": false
         }
       ],
@@ -1586,19 +1586,19 @@
           "heading": false
         },
         {
-          "term": "trigonal construction",
-          "heading": false
-        },
-        {
           "term": "n-dimensional piece",
           "heading": false
         },
         {
-          "term": "corresponding genera",
+          "term": "trigonal construction",
           "heading": false
         },
         {
           "term": "seiberg-witten integrable",
+          "heading": false
+        },
+        {
+          "term": "corresponding genera",
           "heading": false
         },
         {
@@ -1666,11 +1666,11 @@
           "heading": false
         },
         {
-          "term": "integrable systems",
+          "term": "semistable bundles",
           "heading": false
         },
         {
-          "term": "semistable bundles",
+          "term": "integrable systems",
           "heading": false
         },
         {
@@ -1788,7 +1788,7 @@
       "heading": false
     },
     {
-      "term": "integrable systems",
+      "term": "integrable system",
       "heading": true
     },
     {
@@ -1796,20 +1796,20 @@
       "heading": true
     },
     {
-      "term": "toda systems",
-      "heading": false
+      "term": "toda system",
+      "heading": true
     },
     {
       "term": "stringy integrable",
       "heading": true
     },
     {
-      "term": "seiberg-witten solution",
-      "heading": true
-    },
-    {
       "term": "seiberg-witten diﬀerential",
       "heading": false
+    },
+    {
+      "term": "seiberg-witten solution",
+      "heading": true
     },
     {
       "term": "elliptic curves",

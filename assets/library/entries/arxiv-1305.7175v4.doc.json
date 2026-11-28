@@ -337,11 +337,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "linearizations",
+          "term": "atiyah-bott-lefschetz",
           "heading": false
         },
         {
-          "term": "atiyah-bott-lefschetz",
+          "term": "linearizations",
           "heading": false
         },
         {
@@ -381,19 +381,19 @@
           "heading": false
         },
         {
-          "term": "sheaf intro",
-          "heading": false
-        },
-        {
           "term": "simeq omega",
           "heading": false
         },
         {
-          "term": "coherent sheaf",
+          "term": "sheaf intro",
           "heading": false
         },
         {
           "term": "stack conventions",
+          "heading": false
+        },
+        {
+          "term": "coherent sheaf",
           "heading": false
         },
         {
@@ -445,7 +445,7 @@
           "heading": false
         },
         {
-          "term": "trace formula",
+          "term": "lurie",
           "heading": false
         }
       ],
@@ -473,7 +473,7 @@
           "heading": false
         },
         {
-          "term": "dennis",
+          "term": "gaitsgory",
           "heading": false
         }
       ],
@@ -831,11 +831,11 @@
           "heading": false
         },
         {
-          "term": "bottom edge",
+          "term": "top left",
           "heading": false
         },
         {
-          "term": "top left",
+          "term": "bottom edge",
           "heading": false
         },
         {
@@ -887,7 +887,7 @@
           "heading": false
         },
         {
-          "term": "deﬁne morphism",
+          "term": "ψab",
           "heading": false
         }
       ],
@@ -1206,12 +1206,12 @@
           "heading": false
         },
         {
-          "term": "integration",
-          "heading": true
-        },
-        {
           "term": "xymatrix int",
           "heading": false
+        },
+        {
+          "term": "integration",
+          "heading": true
         },
         {
           "term": "morphism xymatrix",
@@ -1388,11 +1388,11 @@
       "heading": false
     },
     {
-      "term": "dimensions xymatrix",
+      "term": "dualizable morphisms",
       "heading": false
     },
     {
-      "term": "dualizable morphisms",
+      "term": "dimensions xymatrix",
       "heading": false
     },
     {

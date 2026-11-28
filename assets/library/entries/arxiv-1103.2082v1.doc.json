@@ -523,7 +523,7 @@
           "heading": false
         },
         {
-          "term": "fortuitous",
+          "term": "workshop",
           "heading": false
         }
       ],
@@ -615,11 +615,11 @@
           "heading": false
         },
         {
-          "term": "coev",
+          "term": "otimes",
           "heading": false
         },
         {
-          "term": "otimes",
+          "term": "coev",
           "heading": false
         }
       ],
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "inc",
+          "term": "every pair",
           "heading": false
         },
         {
-          "term": "every pair",
+          "term": "inc",
           "heading": false
         },
         {
@@ -1086,11 +1086,11 @@
       "heading": false
     },
     {
-      "term": "modiﬁed trace",
+      "term": "end urep",
       "heading": false
     },
     {
-      "term": "end urep",
+      "term": "modiﬁed trace",
       "heading": false
     },
     {

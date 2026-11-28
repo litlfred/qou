@@ -327,11 +327,11 @@
           "heading": false
         },
         {
-          "term": "exchangeable measures",
+          "term": "cite fkg",
           "heading": false
         },
         {
-          "term": "cite fkg",
+          "term": "exchangeable measures",
           "heading": false
         },
         {
@@ -838,11 +838,11 @@
           "heading": false
         },
         {
-          "term": "exclusion process",
+          "term": "symmetric exclusion",
           "heading": false
         },
         {
-          "term": "symmetric exclusion",
+          "term": "exclusion process",
           "heading": false
         },
         {
@@ -930,19 +930,19 @@
           "heading": false
         },
         {
-          "term": "stable polynomials",
-          "heading": false
-        },
-        {
-          "term": "real stable",
-          "heading": false
-        },
-        {
           "term": "itemize item",
           "heading": false
         },
         {
+          "term": "stable polynomials",
+          "heading": false
+        },
+        {
           "term": "enumerate item",
+          "heading": false
+        },
+        {
+          "term": "real stable",
           "heading": false
         }
       ],
@@ -1154,12 +1154,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "almost exchangeable",
-          "heading": true
-        },
-        {
           "term": "geq ell-m",
           "heading": false
+        },
+        {
+          "term": "almost exchangeable",
+          "heading": true
         },
         {
           "term": "rayleigh h-nlc",

@@ -933,15 +933,15 @@
           "heading": true
         },
         {
+          "term": "partit ive",
+          "heading": false
+        },
+        {
           "term": "moda",
           "heading": false
         },
         {
           "term": "left noetherian",
-          "heading": false
-        },
-        {
-          "term": "injective dimension",
           "heading": false
         },
         {
@@ -1625,11 +1625,11 @@
           "heading": false
         },
         {
-          "term": "alizing complex",
+          "term": "cdimr",
           "heading": false
         },
         {
-          "term": "cdimr",
+          "term": "alizing complex",
           "heading": false
         },
         {
@@ -1976,11 +1976,11 @@
           "heading": true
         },
         {
-          "term": "maa",
+          "term": "vdb",
           "heading": false
         },
         {
-          "term": "vdb",
+          "term": "maa",
           "heading": false
         }
       ],
@@ -2323,8 +2323,8 @@
           "heading": false
         },
         {
-          "term": "satisﬁes",
-          "heading": true
+          "term": "graded",
+          "heading": false
         }
       ],
       "extract": "torsion-free, ﬁnitely generated, graded A-module M has graded submodules N ′ ⫋ N ⊂M with N ′ similar to N (−l) for some l> 0. We remark that two complexes M,N ∈ Db f (GrModA) are isomorphic in D(GrModk) if and only if they have equal Hilbert functions, namely rank k(HiM )j = rankk(HiN )j for alli,j ∈ Z. This deﬁnition of similar submodule condition is equiv- alent to the deﬁnition given in [Zh] Section 2 when A is",

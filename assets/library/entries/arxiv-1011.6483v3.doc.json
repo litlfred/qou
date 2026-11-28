@@ -258,11 +258,11 @@
           "heading": false
         },
         {
-          "term": "factorization algebras",
+          "term": "chiral homology",
           "heading": false
         },
         {
-          "term": "chiral homology",
+          "term": "factorization algebras",
           "heading": false
         },
         {
@@ -305,11 +305,11 @@
           "heading": false
         },
         {
-          "term": "times cdga",
+          "term": "hochschild homology",
           "heading": false
         },
         {
-          "term": "hochschild homology",
+          "term": "times cdga",
           "heading": false
         },
         {
@@ -720,7 +720,7 @@
           "heading": false
         },
         {
-          "term": "longrightarrow sset",
+          "term": "bullet tilde",
           "heading": false
         }
       ],
@@ -792,19 +792,15 @@
           "heading": true
         },
         {
-          "term": "cvx factorization",
-          "heading": false
-        },
-        {
           "term": "mathcal cvx",
           "heading": false
         },
         {
-          "term": "mathop fac",
+          "term": "mathcal mathit",
           "heading": false
         },
         {
-          "term": "mathcal mathit",
+          "term": "mathop fac",
           "heading": false
         },
         {
@@ -817,6 +813,10 @@
         },
         {
           "term": "mathcal big",
+          "heading": false
+        },
+        {
+          "term": "textit alg",
           "heading": false
         }
       ],
@@ -907,12 +907,12 @@
           "heading": false
         },
         {
-          "term": "limits textstyle",
-          "heading": false
-        },
-        {
           "term": "chiral homology",
           "heading": true
+        },
+        {
+          "term": "limits textstyle",
+          "heading": false
         },
         {
           "term": "times m-j",
@@ -1051,10 +1051,6 @@
           "heading": false
         },
         {
-          "term": "times n-m",
-          "heading": false
-        },
-        {
           "term": "mathcal mathfrak",
           "heading": false
         },
@@ -1067,11 +1063,15 @@
           "heading": false
         },
         {
+          "term": "times n-m",
+          "heading": false
+        },
+        {
           "term": "fubinitch",
           "heading": false
         },
         {
-          "term": "tch",
+          "term": "mathbb mathop",
           "heading": false
         }
       ],
@@ -1107,11 +1107,11 @@
           "heading": false
         },
         {
-          "term": "zeinalian",
+          "term": "homotopy theory",
           "heading": false
         },
         {
-          "term": "homotopy theory",
+          "term": "zeinalian",
           "heading": false
         },
         {

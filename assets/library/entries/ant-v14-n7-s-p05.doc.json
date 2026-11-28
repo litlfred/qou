@@ -319,11 +319,11 @@
           "heading": false
         },
         {
-          "term": "arpon raksit",
+          "term": "category spc",
           "heading": false
         },
         {
-          "term": "category spc",
+          "term": "arpon raksit",
           "heading": false
         },
         {
@@ -367,11 +367,11 @@
           "heading": false
         },
         {
-          "term": "class thv",
+          "term": "thom isomorphism",
           "heading": false
         },
         {
-          "term": "thom isomorphism",
+          "term": "class thv",
           "heading": false
         },
         {
@@ -423,11 +423,11 @@
           "heading": false
         },
         {
-          "term": "motivic spectrum",
+          "term": "marc levine",
           "heading": false
         },
         {
-          "term": "marc levine",
+          "term": "motivic spectrum",
           "heading": false
         }
       ],
@@ -503,11 +503,11 @@
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "sm-lb",
           "heading": false
         },
         {
-          "term": "sm-lb",
+          "term": "line bundle",
           "heading": false
         },
         {
@@ -729,12 +729,12 @@
       "heading": false
     },
     {
-      "term": "gauss bonnet",
-      "heading": true
-    },
-    {
       "term": "motivic euler",
       "heading": false
+    },
+    {
+      "term": "gauss bonnet",
+      "heading": true
     },
     {
       "term": "motivic homotopy",
@@ -745,11 +745,11 @@
       "heading": false
     },
     {
-      "term": "arpon raksit",
+      "term": "motivic commutative",
       "heading": false
     },
     {
-      "term": "motivic commutative",
+      "term": "arpon raksit",
       "heading": false
     },
     {
