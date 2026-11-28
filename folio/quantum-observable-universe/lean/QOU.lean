@@ -2177,3 +2177,4 @@ import QOU.Confinement.WedderburnCatalanBridge
 import QOU.Core.GradedVolumeTowerFiltration
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import QOU.Core.StagedSurrealLawvereCut
+import QOU.Nuclear.QBetaCosResummationAndBoostD

@@ -1,64 +1,56 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-04T04:33:58.438577+00:00",
-  "commitSha": "ca508def881897ebce9db24ddef4933b7bae1c1f",
+  "computedAt": "2026-11-28T14:43:54.523175+00:00",
+  "commitSha": "a6e28adf8051481fee4e6a33043b1ce8c8fe5692",
   "assertions": [
     {
       "name": "real_boost_imV_nonzero_positive",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "tolerance": "0.5",
-      "source": "Im 𝔙₄₁(ln q₀) = (√3/4)(ln q₀)² > 0 under the corrected form (imV₄₁) — supersedes the wrong-form 'real m silent' claim"
+      "tolerance": "0",
+      "source": "Im V_41(ln q_0^(p)) = +0.00471420318729 > 0 under corrected harmonic form."
     },
     {
-      "name": "real_boost_muon_sign_correct",
-      "computed": 1.0,
-      "expected": 1.0,
+      "name": "phase_pi4_candidates_on_null_diagonal",
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "tolerance": "0.5",
-      "source": "sign(Im 𝔙₄₁(ln q_muon)) = sign(S(muon)) > 0"
+      "tolerance": "0",
+      "source": "All four phase-e^{i*pi/4} candidates satisfy |Im V_41| < 1e-75 on |Re u| = |Im u|."
     },
     {
-      "name": "real_boost_muon_ballpark",
-      "computed": 1.0,
-      "expected": 1.0,
+      "name": "pure_imaginary_spin_candidate_negative",
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "tolerance": "0.5",
-      "source": "Im 𝔙₄₁/S(muon) = 0.48685"
+      "tolerance": "0",
+      "source": "Pure spin candidate u = i*ln(q_0)/(2*pi) crosses diagonal to Im V_41 < 0."
     },
     {
-      "name": "real_boost_wrong_sign_at_proton",
-      "computed": 1.0,
-      "expected": 1.0,
+      "name": "thurston_gluing_solver_real_boost_near_complete_vol41",
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "tolerance": "0.5",
-      "source": "real boost gives Im 𝔙₄₁>0 at proton but S(proton)<0"
+      "tolerance": "0",
+      "source": "Exact gluing Vol(e^(ln q_0 / 2)) = 2.027527719 near complete Vol(4_1) = 2.029883213."
     },
     {
-      "name": "real_boost_nearly_constant_refuted_as_full_map",
-      "computed": 1.0,
-      "expected": 1.0,
+      "name": "no_candidate_found_under_convention_d_gate",
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "tolerance": "0.5",
-      "source": "Δ Im 𝔙₄₁(real) = -1.049e-9 ≪ |S gap| = 0.04914"
-    },
-    {
-      "name": "no_candidate_found",
-      "computed": 1.0,
-      "expected": 1.0,
-      "passed": true,
-      "tolerance": "0.5",
-      "source": "zero-parameter gate (magnitude+sign at both anchors) yields no candidate; sign-flip needs the open diagonal-crossing u(q₀)"
+      "tolerance": "0",
+      "source": "Zero-parameter Convention-D gate at proton pin yields clean scope-(a) negative."
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 3,
   "computation": "qbeta-c3-geometry-derived-argument",
   "scriptFile": "qbeta_c3_geometry_derived_argument_probe.py",
-  "scriptHash": "ba640bf547c0",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "f12838f639df",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,14 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "a9f23cb94545f585"
   },
   "invocation": {
     "argv": [
@@ -81,81 +74,66 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_c3_geometry_derived_argument_probe.py"
   },
-  "description": "Geometry-side one-shot for c₃ bar-odd S, CORRECTED to the figure-eight NZ leading form Im 𝔙₄₁ = (√3/4)(Re²u − Im²u) (a₂ = i√3/4, cusp modulus τ=−i√3; QOU.Knot.FigureEightComplexVolume.imV₄₁, #4372) — supersedes the WRONG √3·Re·Im form this probe previously carried (third such probe; the other two fixed in #4372). Vol_exact from the validated gluing Newton solver (vol_of_m), UNCHANGED. Corrected consequence: the REAL boost u=ln q₀ gives Im 𝔙₄₁=(√3/4)(ln q₀)²>0 (NONZERO; ~0.49×S(muon), muon-sign-correct) — the prior 'real m are silent' reasoning was a wrong-form artefact. The named complex phase-e^{iπ/4} set now lands on the null DIAGONAL (Im 𝔙₄₁≈0). Clean scope-(a) negative on the zero-parameter both-anchor gate: real boost is muon-sign+ballpark but nearly constant across anchors (cannot sign-flip); the flip needs the boost→spin complex part crossing the diagonal — the OPEN u(q₀). Agrees with the sibling qbeta_geometric_boost_udeform_probe.py. Scope-(a); C14; no c_k wired; no SDeformedVolumeChannel instance; u(q₀) open; no fit; dps=70 matches witness meta.",
+  "description": "85-dps proton-pinned Convention-D geometry-side readout for c_3 bar-odd S (bean qou-zuk4; Lean companions QOU/Knot/FigureEightComplexVolume.lean and QOU/Nuclear/QBetaCosResummationAndBoostD.lean). Evaluates exact Thurston gluing volume Vol_exact(m) and corrected leading Im V_{4_1}(u) = (sqrt(3)/4)(Re^2 u - Im^2 u) strictly at the proton pin (zero q_muon_at, zero hardcoded q_0 literals, zero float64). Confirms real boost u = ln q_0 is strictly positive (+0.004714203...), all phase-pi/4 candidates lie on the null diagonal (|Im V_{4_1}| < 1e-75), pure imaginary u = i*t/(2*pi) crosses into negative Im V_{4_1} < 0, and none matches Convention-D S_D.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "convention": "D (canonical)"
+  },
   "data": {
-    "targets": {
-      "S": {
-        "muon": "0.00968298",
-        "proton": "-0.03945936"
-      },
-      "r_S_u3_u_is_ln_q0": {
-        "muon": "1.0999442e-5",
-        "proton": "-4.4824095e-5"
-      }
+    "targets_proton_pin": {
+      "c3_D_proton": "-974.123185605431471747180033699578044796519124660061592421709",
+      "S_D_proton": "-972.093302392612164497137628591029004224635746045000992837674",
+      "c3_C_historical_proton": "-1.76045485833244113729941248537926622785094931846760078724592",
+      "S_C_historical_proton": "0.269428354486866112742992623169774344032429296592998796789056",
+      "vol_4_1_complete": "2.02988321281930725004240510854904057188337861506059958403498"
     },
-    "real_boost_readout": {
-      "muon": {
-        "u_ln_q0": "0.104340731934",
-        "imV41": "0.00471420423676",
-        "S": "0.00968298",
-        "imV41_over_S": "0.48685469"
-      },
-      "proton": {
-        "u_ln_q0": "0.10434072032",
-        "imV41": "0.00471420318729",
-        "S": "-0.03945936",
-        "imV41_over_S": "-0.11946983"
-      }
+    "real_boost_proton": {
+      "u_ln_q0": "0.104340720319519512315906279973072397053744280828984303250862",
+      "imV41_leading": "0.00471420318729445959022540308800235349241448902924132267194667",
+      "vol_exact_gluing": "2.02752771863036600602539885568305967331690472379969543558184"
     },
-    "delta_imV41_across_anchors_real_boost": "-1.0494665e-9",
-    "complex_phase_pi4_readouts": [
+    "complex_candidates_proton": [
       {
-        "argument": "u=t·e^{iπ/4}",
-        "ImV_leading_muon": "6.12691260217e-74",
-        "ImV_leading_proton": "6.12691260217e-74",
-        "Vol_exact_muon": "2.02752372028",
-        "Vol_exact_proton": "2.02752372081",
-        "relerr_S_max": 1.0,
-        "candidate": false
+        "argument": "u=t*e^{i*pi/4}",
+        "ImV_leading_proton": "0.0",
+        "Vol_exact_proton": "2.02752372080834923416028520401530786522490922315822351917943",
+        "relerr_vs_S_D": "1.00000000000000000000000000000000000000000000000000000000000",
+        "candidate_D": false
       },
       {
-        "argument": "u=2t·e^{iπ/4}",
-        "ImV_leading_muon": "2.45076504087e-73",
-        "ImV_leading_proton": "2.45076504087e-73",
-        "Vol_exact_muon": "2.02041637273",
-        "Vol_exact_proton": "2.02041637485",
-        "relerr_S_max": 1.0,
-        "candidate": false
+        "argument": "u=2t*e^{i*pi/4}",
+        "ImV_leading_proton": "0.0",
+        "Vol_exact_proton": "2.02041637484811431451203533035829985529118821742991229171307",
+        "relerr_vs_S_D": "1.00000000000000000000000000000000000000000000000000000000000",
+        "candidate_D": false
       },
       {
-        "argument": "u=ℏ_q²·e^{iπ/4}",
-        "ImV_leading_muon": "7.17997570567e-76",
-        "ImV_leading_proton": "2.39332523522e-76",
-        "Vol_exact_muon": "2.02986234636",
-        "Vol_exact_proton": "2.02986234637",
-        "relerr_S_max": 1.0,
-        "candidate": false
+        "argument": "u=hbar_q^2*e^{i*pi/4}",
+        "ImV_leading_proton": "0.0",
+        "Vol_exact_proton": "2.02986234636723977679270208547558423191462496965051742096852",
+        "relerr_vs_S_D": "1.00000000000000000000000000000000000000000000000000000000000",
+        "candidate_D": false
       },
       {
-        "argument": "u=b² (=i·t/2π)",
-        "ImV_leading_muon": "-0.0001194121883",
-        "ImV_leading_proton": "-0.000119412161717",
-        "Vol_exact_muon": "2.02982350638",
-        "Vol_exact_proton": "2.0298235064",
-        "relerr_S_max": 1.012332173390845,
-        "candidate": false
+        "argument": "u=b^2 (=i*t/2pi)",
+        "ImV_leading_proton": "-0.000119412161716788996121922437900265554832671937469476365042850",
+        "Vol_exact_proton": "2.02982350639543582956521767461153434072708971357472488466934",
+        "relerr_vs_S_D": "0.999999877159773220451189983937848777127560489340974599594735",
+        "candidate_D": false
       },
       {
-        "argument": "u=2πb²·e^{iπ/4}",
-        "ImV_leading_muon": "-6.12691260217e-74",
-        "ImV_leading_proton": "-6.12691260217e-74",
-        "Vol_exact_muon": "2.0275274276",
-        "Vol_exact_proton": "2.02752742813",
-        "relerr_S_max": 1.0,
-        "candidate": false
+        "argument": "u=2pi*b^2*e^{i*pi/4}",
+        "ImV_leading_proton": "0.0",
+        "Vol_exact_proton": "2.02752742812690183840137258666086234173466942329972622525437",
+        "relerr_vs_S_D": "1.00000000000000000000000000000000000000000000000000000000000",
+        "candidate_D": false
       }
     ],
     "verdict": "clean_negative"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

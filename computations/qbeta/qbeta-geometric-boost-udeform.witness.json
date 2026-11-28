@@ -1,42 +1,56 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:52:42.147473+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-11-28T14:44:49.655625+00:00",
+  "commitSha": "a6e28adf8051481fee4e6a33043b1ce8c8fe5692",
   "assertions": [
     {
-      "name": "real_boost_muon_sign_correct",
-      "computed": "True",
-      "expected": "True",
-      "passed": true
-    },
-    {
-      "name": "real_boost_muon_ballpark",
-      "computed": "True",
-      "expected": "True",
+      "name": "real_boost_imV41_strictly_positive_and_wrong_form_zero",
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "source": "Im 𝔙₄₁/S(muon) = 0.47034"
+      "tolerance": "0",
+      "source": "Im V_41(ln q_0^(p)) = +0.00471420318729 > 0 while wrong bilinear = 0.0."
     },
     {
-      "name": "real_boost_wrong_sign_at_proton",
-      "computed": "True",
-      "expected": "True",
-      "passed": true
-    },
-    {
-      "name": "real_boost_nearly_constant_refuted_as_full_map",
-      "computed": "True",
-      "expected": "True",
+      "name": "phase_pi_over_4_lies_on_null_diagonal",
+      "computed": "PASS",
+      "expected": "PASS",
       "passed": true,
-      "source": "Δ Im 𝔙₄₁ = -1.049e-9 ≪ |S gap| = 0.04948"
+      "tolerance": "0",
+      "source": "|Im V_41(ln q_0 * e^(i pi/4))| = 0.0 < 1e-75."
+    },
+    {
+      "name": "sp1_fibre_half_angle_stays_positive_three_quarters_boost",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SP1 fibre u = ln q_0*(1 + i/2) gives +0.00353565239047 == (3/4)*Im V_41(ln q_0) > 0."
+    },
+    {
+      "name": "cusp_longitude_0_1_crosses_diagonal_to_negative_half_boost",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Cusp longitude (0,1) gives Im V_41 = -0.00235710159365 == -(1/2)*Im V_41(ln q_0) < 0."
+    },
+    {
+      "name": "real_boost_opposite_sign_to_convention_d_proton_target",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At proton pin, Im V_41(ln q_0) = +0.0047142032 > 0 whereas Convention-D S_D = -972.0933 < 0."
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "qbeta-geometric-boost-udeform",
   "scriptFile": "qbeta_geometric_boost_udeform_probe.py",
-  "scriptHash": "2c3f75f45dcf",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "dd4a16d1ff33",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,14 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "a9f23cb94545f585"
   },
   "invocation": {
     "argv": [
@@ -59,20 +74,32 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_geometric_boost_udeform_probe.py"
   },
-  "description": "Geometric meridian-boost u(q₀)=ln q₀ (meridian-holonomy-boost.md) tested against the S-channel under the CORRECTED harmonic Im 𝔙₄₁=(√3/4)(Re²u−Im²u) (#4372). Real boost is muon-sign-correct + right ballpark (Im 𝔙₄₁>0, ~0.5×S_mu) but REFUTED as the full map (scope-(a)): nearly constant across the ~1e-6-apart anchor q₀'s, cannot produce S(proton)<0 or the S gap. Sign-flip requires the boost→spin transition (complex/spin part crossing the diagonal); that part is the OPEN u(q₀). Corrects the third wrong-form probe (qbeta_c3_geometry_derived_argument_probe.py). No fit, no c_k, no instance.",
+  "description": "85-dps proton-pinned Convention-D resolution of bean qou-zuk4 (Lean companions QOU/Knot/FigureEightComplexVolume.lean and QOU/Nuclear/QBetaCosResummationAndBoostD.lean). Evaluates the derived geometric meridian boost u = ln q_0^{(p)} under the corrected harmonic form Im V_{4_1}(u) = (sqrt(3)/4)(Re^2 u - Im^2 u) strictly at the proton pin (zero q_muon_at calls, zero float64). Retires the 2026-07 Convention-C cross-anchor swing as a C-frame artefact and confirms: (1) real boost gives Im V_{4_1} = +0.004714203... > 0 (not silent), (2) phase pi/4 lies on the null diagonal Im V_{4_1} = 0, (3) smooth SP1 fibre spin (1 + i/2) stays positive (+3/4 of real boost), (4) Convention-D proton-pin S_D = -972.093 < 0 (and ruled z_D base has O(1) +75.9% deficit), cleanly refuting pure real boost u = ln q_0 as the full S-channel map without any muon-pin comparison.",
   "contentBlock": "conj:binding-qbeta-complex-volume",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "convention": "D (canonical; C-historical proton scalar recorded for audit provenance only)"
+  },
   "data": {
-    "real_boost_readout": {
-      "u_muon_ln_q0": "0.104340731934",
-      "imV41_muon": "0.00471420423676",
-      "S_muon": "0.0100229009453",
-      "imV41_over_S_muon": "0.47034329",
-      "u_proton_ln_q0": "0.10434072032",
-      "imV41_proton": "0.00471420318729",
-      "S_proton": "-0.0394593642959",
-      "delta_ln_q0": "-1.161406e-8",
-      "delta_imV41_across_anchors": "-1.0494665e-9",
-      "verdict": "real boost u=ln q₀ is muon-sign+ballpark but scope-(a) refuted as the full map (nearly constant across anchors); sign-flip needs the boost→spin complex part crossing the diagonal — OPEN u(q₀)."
+    "proton_pin_harmonic_readout": {
+      "u_proton_ln_q0": "0.104340720319519512315906279973072397053744280828984303250862",
+      "imV41_real_boost": "0.00471420318729445959022540308800235349241448902924132267194667",
+      "superseded_wrong_bilinear_at_real_boost": "0.0",
+      "imV41_null_diagonal_pi_over_4": "0.0",
+      "imV41_sp1_smooth_fibre_half_angle": "0.00353565239047084469266905231600176511931086677193099200396000",
+      "imV41_cusp_longitude_0_1": "-0.00235710159364722979511270154400117674620724451462066133597334",
+      "vol_4_1": "2.02988321281930725004240510854904057188337861506059958403498",
+      "c3_D_proton_formA_alphaD": "-974.123185605431471747180033699578044796519124660061592421709",
+      "S_D_proton_formA_alphaD": "-972.093302392612164497137628591029004224635746045000992837674",
+      "Q_ruled_D_MeV": "0.444700408521780409100962213024942779024902777364464390773224",
+      "ruled_D_fractional_deficit_vs_codata": "0.759237329937561978309438547734060880095221743992223747073340",
+      "c3_C_historical_proton": "-1.76045485833244113729941248537926622785094931846760078724592",
+      "S_C_historical_proton": "0.269428354486866112742992623169774344032429296592998796789056",
+      "verdict": "At the active proton pin under Convention D, real meridian boost u = ln q_0 gives Im V_{4_1} = +0.004714203... > 0 (refuting the old wrong-form silence claim), while S_D(proton) = -972.093 < 0 and ruled Q^{z_D} has an O(1) deficit (+75.9%); pure real boost is scope-(a) refuted as the full map without any muon-pin reliance, and sign inversion of Im V_{4_1} requires crossing the diagonal |Im u| > |Re u| (realized arithmetically on cusp longitude (0,1), G = -2 < 0, but magnitudes remain open)."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
