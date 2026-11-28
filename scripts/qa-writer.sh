@@ -83,7 +83,11 @@ PY
     PYTHONPATH=computations:tools/pyhecke/python:tools/qou-substrate/python:computations/substrate \
       python3 scripts/compute-qa.py --every || true
     if git rev-parse --git-dir >/dev/null 2>&1; then
-      git diff --name-only | while IFS= read -r f; do
+      # Collect the list first: piping `git diff` into a loop that runs
+      # `git checkout` races on .git/index.lock (git diff refreshes the index).
+      changed=$(git diff --name-only)
+      printf '%s\n' "$changed" | while IFS= read -r f; do
+        [ -n "$f" ] || continue
         printf '%s\n' "$before" | grep -qxF "$f" || git checkout -q -- "$f"
       done
     fi
