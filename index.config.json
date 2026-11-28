@@ -106,7 +106,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "146a67a22c1af0762fe8286ca1b0ca936d89159e",
+          "ref": "775536f789ebc521a287df94204b89c0e9d801b3",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -128,8 +128,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "146a67a22c1af0762fe8286ca1b0ca936d89159e",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z; owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgLPj18ZqxNNR6nomqmiuyf9 at 17:47:57Z also approved merging the finished platform drafts). Re-pins qou to the platform mains after that pass: cat-harness-tools cdbc3db8 (#2537, #2517, #2529, #2533, #2535, #2524), folio-assistant-core 146a67a2 (#884, #877, #882), folio-assistant-sci 724caafe (#225)."
+              "ref": "775536f789ebc521a287df94204b89c0e9d801b3",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z); owner card 17:47:57Z \"Also finished platform drafts\" covers folio-assistant-core#885. Re-pins folio-assistant-core to main 775536f7 (#885: Download line on translated pages)."
             }
           }
         }
