@@ -2104,14 +2104,14 @@
     {
       "id": "8gzz",
       "title": "Frobenius-pairing + self-duality: use 4_1 amphichirality (self-mirror) + Markov-trace Frobenius form in Â_K construction",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-wp3h",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-30T20:35:58Z",
-      "updatedAt": "2026-11-16T19:07:00Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
       "preview": "## Progress Update (2026-11-16 — PR #8160)\n- **PR:** [`litlfred/qou#8160`](https://github.com/litlfred/qou/pull/8160) (`c0fb591249c67f13f6a77b40075589852babb011`)\n- **Resolution:**\n  - Extended `folio/quantum-observable-universe/lean/QOU/Knot/FigureEightSelfDuality.lean` (`0` `sorry`, `0` self-assuming audit hits) with §2 (`Markov-trace Frobenius pairing and 4₁ amphichiral self-duality`) over any ",
       "file": "beans/defs/8gzz--frobenius-pairing-self-duality-use-4-1-amphichiral.md"
     },
@@ -2384,14 +2384,14 @@
     {
       "id": "9tyj",
       "title": "Genuinely formalize prop:joint-galois-braid-discharged (replace self-assuming galois_central Lean shell)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-6qbv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-06T04:31:27Z",
-      "updatedAt": "2026-10-04T15:25:57Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
       "preview": "Blocked: Lean joint_action_discharged is sorry-free but SELF-ASSUMING (galois_central asserts commutation vs ALL f; theorem specializes to braid) — a degenerate §3b-cond projection failing proof-statement-integrity. Genuine fix needs disjoint tensor-factor decomposition Cell=A(x)B (galois on A, braid on B) + TensorProduct bifunctoriality; the disjointness of H_q^(n,K) is an unwritten domain gap. I",
       "file": "beans/defs/9tyj--genuinely-formalize-propjoint-galois-braid-dischar.md"
     },
@@ -28004,6 +28004,20 @@
       "file": "beans/defs/qou-aei3--resolve-qouparticleinteractionsatomic-lp-stability.md"
     },
     {
+      "id": "qou-aemd",
+      "title": "ACCURACY Conditional -> Derived (alpha_EM & R_inf): discharge BlochSuslinUniqueness & ArchimedeanLimit on Form B & narrow Form C AlphaEmTwoLoopBlochSchwingerClass",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 7`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `\\alpha_{\\mathrm{EM}}` and `R_\\infty`. Discharge `BlochSuslinUniqueness` and `ArchimedeanLimit` on Form B via `BlochRigidity.eq_mul_of_fiveTerm` + `CatalanConstantTermPeriodResidues` and narrow Form C `AlphaEmTwoLoopBlochSchwi",
+      "file": "beans/defs/qou-aemd--accuracy-conditional-to-derived-alpha-em-bloch-formb.md"
+    },
+    {
       "id": "qou-aemx",
       "title": "The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)",
       "status": "in-progress",
@@ -31766,6 +31780,20 @@
       "updatedAt": "2026-11-23T20:54:21Z",
       "preview": "**20 declarations** that project a class field verbatim with no disclosure and no citation — and are **non-exempt**, so they count against the scanner today.\n\nCriterion (1) — *disclosure*. The scanner's §3b carve-out is justified by the premise that these docstrings state the content is class-carried with derivation pending. For these the premise is simply absent.\n\nPriority above the exempt siblin",
       "file": "beans/defs/qou-bvo3--add-disclosure-20-bare-projections-that-are-non-ex.md"
+    },
+    {
+      "id": "qou-bvol",
+      "title": "ACCURACY Binding Gap (A=2..4 & A>=5): close E_0 keV vs E_osc MeV scale & Selected M3a gap via canonical quantum triangulation Delta Vol / na-Stokes / state-integral residues",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Siblings 4 & 6`): First-class `ACCURACY.md` binding-energy gap-closure bean across `A=2..4` and `A>=5`. Close the `E_0` keV vs `E_osc` MeV scale gap and `Selected` `M3a` gap via canonical quantum triangulation `\\Delta\\mathrm{Vol}`, non-abelian Stokes `\\|\\Omega_2\\|_F^2`, and state-integral residues; strictly pr",
+      "file": "beans/defs/qou-bvol--accuracy-binding-gap-a2-to-4-and-a5-quantum-vol.md"
     },
     {
       "id": "qou-bvp0",
@@ -49893,6 +49921,20 @@
       "file": "beans/defs/qou-kp9f--quantify-kc21kc22-glyph-collision-q-h-uq-name-two.md"
     },
     {
+      "id": "qou-kptp",
+      "title": "ACCURACY Conditional -> Derived (m_tau/m_e & m_mu): discharge KoideTopologicalProtectionHypothesis & test Whitehead 5^2_1 -> 4_1 (-1)-Dehn surgery mass bridge",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 8`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `m_tau/m_e` and `m_mu`. Discharge `KoideTopologicalProtectionHypothesis` via `q -> 1` RG/residue invariance and test the Whitehead `5^2_1 -> 4_1` `(-1)`-Dehn surgery mass bridge (keeping active witnesses strictly proton-pinned",
+      "file": "beans/defs/qou-kptp--accuracy-conditional-to-derived-koide-whitehead-521.md"
+    },
+    {
       "id": "qou-kpx7",
       "title": "content-scaling-correspondence: re-word to the JM-eigenvalue statement and demote the scaling table to a remark (options 1+2 of PR #6600)",
       "status": "completed",
@@ -53689,6 +53731,20 @@
       "file": "beans/defs/qou-mk7u--gap-muon-carrier-at-the-murakami-real-deformation-xi-2pi.md"
     },
     {
+      "id": "qou-mkdv",
+      "title": "ACCURACY Selected -> Derived (m_K/m_pi): derive (3,4) fusion pair & EM factor without scan selection",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Selected -> Derived` gap-closure bean for `m_K / m_pi`. Derive the `(3,4)` fusion pair and electromagnetic dressing factor from first principles without scan selection; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).",
+      "file": "beans/defs/qou-mkdv--accuracy-selected-to-derived-mk-mpi-fusion-em.md"
+    },
+    {
       "id": "qou-mkem",
       "title": "GAP: derive the m_K/m_pi EM addend (alpha/pi)*m_pi^2*(1+log(1+hbar_q)) -- scale and form are chosen, not derived",
       "status": "todo",
@@ -56027,6 +56083,20 @@
       "updatedAt": "2026-08-21T17:03:47Z",
       "preview": "No ref() entry exists; both key results need a citable source before either can be used.\n\nSource: `library/arxiv-1203.6551v1/1203.6551v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nRESOLVED 2026-08-21 (bean qou-kqbk, PR #5384). This bean's",
       "file": "beans/defs/qou-npbr--add-reference-for-12036551v1pdf-at-contentschemare.md"
+    },
+    {
+      "id": "qou-npdq",
+      "title": "ACCURACY Conditional (Q_beta, m_n, Delta m_np): discharge C1-C3 & test 2-scale O_q(SU(2)) Haar KMS + Schwinger/residue closure of -0.4569 MeV split",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 13`): First-class `ACCURACY.md` `Conditional` gap-closure bean for `Q_beta`, `m_n`, and `\\Delta m_{np}`. Discharge `C1-C3` and test 2-scale `\\mathcal{O}_q(\\mathrm{SU}(2))` Haar KMS + Schwinger/residue closure of the `-0.4569 MeV` proton-neutron split; strictly proton-pinned (`physical_proton`) and anti",
+      "file": "beans/defs/qou-npdq--accuracy-conditional-qbeta-mn-dnp-oqsu2-schwinger.md"
     },
     {
       "id": "qou-npvy",
@@ -65798,7 +65868,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T15:18:44Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -73253,6 +73323,20 @@
       "updatedAt": "2026-10-04T15:23:20Z",
       "preview": "## The measurement\n\nThe staleness sweep now records *which* fields move on a SUBSTANTIVE verdict.\nThe first one it measured, `cyclic_intertwiner_verify.py`, reports:\n\n```\nallPassed\nassertions.0.computed\nassertions.0.passed\ndata.h6_all_lambda6.max_abs_residual\ndata.q0\nq0Anchor  (removed)\nq0Value   (removed)\nscriptHash\n```\n\nThe committed witness carries `q0Anchor: \"muon\"` and\n`q0Value: \"1.1099785955",
       "file": "beans/defs/qou-veu1--regenerating-a-witness-can-drop-its-q0anchor-stamp.md"
+    },
+    {
+      "id": "qou-vewd",
+      "title": "ACCURACY Conditional -> Derived (v_weak): discharge ElectroweakDressingFactor via OqSU2 Haar KMS variance & audit BringZeroModeScaleIdentification",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `v_weak`. Discharge `ElectroweakDressingFactor` via `OqSU2` Haar KMS variance (`#10022`) and audit `BringZeroModeScaleIdentification`; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).",
+      "file": "beans/defs/qou-vewd--accuracy-conditional-to-derived-v-weak-oqsu2-haar.md"
     },
     {
       "id": "qou-vexf",
@@ -81845,14 +81929,14 @@
     {
       "id": "qou-zkia",
       "title": "887 sidecar entries claim a Lean sibling fails to compile; measured ~86% false",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T10:39:37Z",
-      "updatedAt": "2026-10-04T15:16:07Z",
+      "updatedAt": "2026-11-28T15:29:32Z",
       "preview": "## Measured\n\n`887` criteria entries across `258` blocks assert that a block's Lean sibling\nfails to compile. Found while deleting three shadowing stubs (`qou-lo1t`,\nPR #5533) whose sidecars made this claim — I checked out all three and built\nthem, and **all three compiled clean, exit 0**.\n\nBy criterion:\n\n| criterion | entries |\n|---|---|\n| `da-reproducibility` | 254 |\n| `da-lean-narrative-divergen",
       "file": "beans/defs/qou-zkia--887-sidecar-entries-claim-a-lean-sibling-fails-to.md"
     },
@@ -81873,14 +81957,14 @@
     {
       "id": "qou-zko1",
       "title": "PROVE(lean): skein_mass_from_linking — theorem skein_mass_from_linking [ctx : SkeinMassFromLinkingContext] : ctx.mass = ctx.Q * c [cited manuscript]",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-aabg",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-01T23:31:04Z",
-      "updatedAt": "2026-10-04T15:22:46Z",
+      "updatedAt": "2026-11-28T15:38:39Z",
       "preview": "**File:** `QOU/BraidsKnots/skein_mass_from_linking.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/BraidsKnots/skein_mass_from_linking.lean\n\n### `skein_mass_from_linking`  —  line 95  ·  tier **P** (repo-infra-dependent)\n- **Proposition:** `theorem skein_mass_from_linkin",
       "file": "beans/defs/qou-zko1--provelean-skein-mass-from-linking-theorem-skein-ma.md"
     },
@@ -82593,14 +82677,14 @@
     {
       "id": "qou-zufe",
       "title": "ROAST: m_e carries 11 CODATA digits so every MeV claim in the corpus is capped at ~11 - audit how many quote more",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-25T18:37:52Z",
-      "updatedAt": "2026-11-16T19:28:00Z",
+      "updatedAt": "2026-11-28T15:29:32Z",
       "preview": "## 2026-11-16 — CODATA m_e Relative Uncertainty Floor & Dimensionless Ratio Cancellation Formalized (PR #8169)\n\n- **Lean 4 formalization** (`folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean`, `0` `sorry`):\n  - `relVarProduct_ge_me_floor`: proves that for any dimensional MeV observable `M = m_e · R`, `(σ_M/M)² = (σ_{m_e}/m_e)² + (σ_R/R)² ≥ (σ_{m_e}/m_",
       "file": "beans/defs/qou-zufe--roast-m-e-carries-11-codata-digits-so-every-mev-cl.md"
     },
@@ -83015,14 +83099,14 @@
     {
       "id": "qou-zzwm",
       "title": "The C->D excision left published accuracy figures behind — my mass table was the first, not the only",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-cdx1",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T08:06:31Z",
-      "updatedAt": "2026-11-27T14:18:53Z",
+      "updatedAt": "2026-11-28T15:29:32Z",
       "preview": "FOUND while answering the owner's question \"investigate 2.4 accuracy loss --\nsome other related issues?\" after adopting the convention-D mass table (#6043).\nThe answer is YES, and the mass table was the FIRST case, not the only one.\n\n=== WHAT IS ALREADY KNOWN — do not re-report this as a discovery ===\n\ndocs/audits/2026-08-18-mass-binding-accuracy-what-is-closeable.md ALREADY says\nit, twice and exp",
       "file": "beans/defs/qou-zzwm--the-c-d-excision-left-published-accuracy-figures-b.md"
     },
@@ -88199,13 +88283,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 129,
-        "open": 242,
-        "inProgress": 171,
+        "closed": 131,
+        "open": 240,
+        "inProgress": 169,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3477088948787062
+        "share": 0.353099730458221
       },
       {
         "id": "qou-vkmt",
@@ -88273,14 +88357,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 433,
-        "closed": 187,
-        "open": 246,
-        "inProgress": 132,
-        "todo": 114,
+        "total": 439,
+        "closed": 188,
+        "open": 251,
+        "inProgress": 138,
+        "todo": 113,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.43187066974595845
+        "share": 0.428246013667426
       },
       {
         "id": "suwr",
@@ -88304,13 +88388,13 @@
         "status": "in-progress",
         "epics": 12,
         "total": 790,
-        "closed": 255,
-        "open": 535,
-        "inProgress": 273,
+        "closed": 258,
+        "open": 532,
+        "inProgress": 270,
         "todo": 262,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3227848101265823
+        "share": 0.3265822784810127
       },
       {
         "id": "szkf",
