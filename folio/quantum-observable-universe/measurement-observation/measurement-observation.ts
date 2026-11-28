@@ -53,6 +53,8 @@ export default chapter({
         "torsion-knot-flow",
         "torsion-knot-flow-remark",
         "bundle-category",
+        "adiabatic-boundary-observational-uncertainty",
+        "adiabatic-boundary-observational-uncertainty-proof",
         "outro-measurement-observation",
       ],
     }),
