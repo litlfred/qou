@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T14:42:06Z
+updated_at: 2026-11-28T14:45:01Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -240,3 +240,4 @@ Verbatim (`2026-11-28`): *"make sure you are working proton pin... no longer muo
 - **2026-11-28 (`#10030` & `#10031` landed)**: Merged PR `#10030` (`edf4d8dfb262` -> `f1d8e26cbfdd` -> `b3a65cbaa42e34f70bdb5a679fd395f9279437b6`, Tranche 2A `gap1b_4he` + `mass_table_comprehensive` `39.6 min -> 35.2 s` + `tool-defs` refresh; note `mass-table-comprehensive.witness.json` & `gap1b-4he-tetrahedral-k4-flux-ring.witness.json` now need 35s re-stamp for `accuracy-scorecard`) and PR `#10031` (`32c827f98fa6` -> `728497a6c4f13f75a44eb7c406a9b96d8212b06b`, `bday` completed, `0 sorry`); `47` QOU PRs + `2` platform KG PRs = `49` PRs landed in session.
 
 - **2026-11-28 (`#10033`, `#10034`, `#10036` landed)**: Merged PR `#10033` (`21167212eac3` -> `30ce901fa40f9a54e72e5219b18a584627a16269`), PR `#10034` (`c89a5ca71897` -> `1a57e4453d616e131628dc4e4b83956b9973a2de`, `8ed2` & `qou-zsw6` completed), and PR `#10036` (`014807148e46` -> `a6e28adf8051481fee4e6a33043b1ce8c8fe5692`, `cj05` & `cj151` updated, `transcendental-boundary-baseline.json` shrunk); `50` QOU PRs + `2` platform KG PRs = `52` PRs landed in session.
+- **2026-11-28 (`#10035` landed)**: Merged PR `#10035` (`d2d7f11455a6` -> `4e02b32373c9dfd5dc96a0382c66d4a8627b43dc`, `MISSING: 0`, `qou-zynz`, `qou-zwzd`, & `qou-zxlz` completed); `51` QOU PRs + `2` platform KG PRs = `53` PRs landed in session.
