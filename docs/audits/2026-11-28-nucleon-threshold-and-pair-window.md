@@ -1,0 +1,74 @@
+# Nucleon threshold and the two-nucleon window in q
+
+- **Date:** 2026-11-28
+- **Thread:** "Model JWST little red dots as aeon relics". Owner chose "Exclusion then helium ratio" on 2026-11-28 and added: *"be honest on what works and what doesn't.... don't force an issue, but explore improved models. at bang with lots of photonic information intensity, q will be super extreme and take a while to relax so rate of change is low"*.
+- **Lean:** [`QOU/MassTheory/GammaGammaNucleonThreshold.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaNucleonThreshold.lean), sorry-free; `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`.
+- **Probe:** [`computations/probes/nucleon_pair_window_q_scan_probe.py`](../../computations/probes/nucleon_pair_window_q_scan_probe.py). mpmath at 50 digits; no witness file. The run log (1 min 24 s) is in the project files at `lrd-aeon-2026-11-28/window.log`.
+- **Builds on:** reading 3 (`FrobeniusFeasible`, PR #10153's endpoint rule) and the collision landscape of `ToricConicOpt/CollisionBarrier.lean` (branch `claude/collision-barrier-2026-11-28`).
+
+Mathematics only. No measured value enters any statement below. Observations are named only in §5, for comparison.
+
+## 1. Question
+
+The proved H₃ selection results (`frobeniusSelected_borromean`, `…_ten`, `…_all`) carry `1 < q ≤ 23/20`. On that interval the sign tables are uniform in q, so confinement alone gives no q-band. The owner's route asks whether a band exists in which γγ production confines single nucleons but not anything heavier. This note leaves the interval and scans all `q > 1`.
+
+Notation: `V = σ₀σ₁⁻¹`, `h = q − q⁻¹`, `x = h²`, `χ_k = χ_(2,1)(V^k) = tr V^k` on the Hoefsmit (2,1) block.
+
+## 2. Proved (Lean, sorry-free)
+
+1. **Trace recurrence.** For any 2×2 matrix with `M² = t·M − 1`: `tr M^(k+2) = t·tr M^(k+1) − tr M^k` (`trace_pow_add_two`). With `t = −1 − x` this gives `χ_k = 2 T_k(−(1+x)/2)`, a Chebyshev polynomial. The probe checks this closed form against the Hoefsmit blocks at every scanned q (`chebyshev_closed_form_matches: true`, 21 of 21).
+2. **Nucleon threshold** (`borromean_feasible_iff`). For every `q > 1` and every weight with `y_(2,1) > 0`, `β_Bor = V³` is feasible if and only if `x² + 2x ≤ 2`, that is `h² ≤ √3 − 1`. This gives `q_N = 1.51546371216421353…`. Above `q_N` the three-strand nucleon is not a confined endpoint. The proof factors `χ₃ = (1 + x)(2 − 2x − x²)`.
+3. **Large-q regime** (`vertexPow_feasible_iff_even`, `borromean_not_feasible_of_big`). If `h² ≥ 1`, that is `q ≥ φ = 1.6180339887…`, then `V^k` is feasible if and only if `k` is even. No odd power is confined there, so the nucleon is not. The proof shows that `(−1)^k χ_k ≥ 2` for all `k` once `t ≤ −2`.
+
+This corrects one statement relayed into this thread earlier today: "no q-dependent confinement threshold on the canonical form". That was true on `(1, 23/20]`, the only interval checked. On `q > 1` there is an exact threshold at `h² = √3 − 1`.
+
+## 3. Measured (probe, not proved)
+
+| q | h² | confined `V^k`, k ≤ 12 | bonded pair `(3,3,m)` confined, m ≤ 40 |
+|---|---|---|---|
+| 1.0001 – 1.15 | ≤ 0.0786 | 0, 3, 6, 9, 12 | yes |
+| 1.16 – 1.18 | | 0, 3, 6, 9, 11, 12 | yes (m ≤ 2 at 1.15–1.2) |
+| 1.3 | 0.400 | 0, 3, 5, 6, 8, 9, 11 | m even |
+| 1.47 | | | m even |
+| 1.48 – 1.49 | | | m = 2 only |
+| **1.50 – 1.515** | 0.69 – 0.73 | 0, 2, 3, 5, 7, 10, 12 | **none** |
+| 1.516 – 1.6 | | 0, 2, 5, 7, 9, 10, 12 / 0, 2, 4, 6, 9, 11 | none |
+| ≥ φ | ≥ 1 | even k only (proved) | none |
+
+Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contains the exact value. The pair edge is `q_D ∈ [1.4937453857085074, 1.4937453857085529]` for m ≤ 40. No closed form for `q_D` was found.
+
+- **Clean period-3 band.** The confined set is exactly `{0, 3, 6, 9, 12}` up to `k = 12` for `1 < q ≤ 1.15`. It breaks between 1.15 and 1.16, where `k = 11` becomes confined. The edge depends on the word length: `χ_k = 2cos kθ` with `θ = 2π/3 + δ(q)` and `δ > 0` for every `q > 1`, so some `k ≢ 0 (mod 3)` is confined for every `q > 1`. The corpus already records the first break at `k = 23` at the proton pin (`GammaGammaSelectionAllK` docstring). The clean band therefore shrinks to `q → 1⁺` as the word length grows. Stated as "no q > 1 excludes every non-nucleon power", this follows from the cosine form, but it is not formalised here.
+- **Two-nucleon window.** On `q_D < q ≤ q_N` (about 1.4937 to 1.5155), single nucleons `V³` are confined and no bonded nucleon pair `(3,3,m)`, m ≤ 40, is. This is the only q-band found where a single nucleon passes and a nucleon pair fails.
+
+## 4. What works and what does not
+
+**Works:**
+
+- There is an exact, derived nucleon threshold on the canonical form, and an exact large-q regime with no nucleons. Both are theorems.
+- Read along a q that decreases slowly from very large values (the owner's picture of the bang), the order is forced:
+  1. `q ≥ φ`: no odd powers, so no nucleons.
+  2. `φ > q > q_N`: still no nucleon.
+  3. `q_N > q > q_D`: nucleons confined, nucleon pairs not.
+  4. `q < q_D`: pairs confined.
+
+  Single nucleons are admitted before any bonded pair. A slowly relaxing q spends longer in step 3. The ordering is mathematics. The dwell time is not (see below).
+
+**Does not work, or not yet:**
+
+1. **The window is not "hydrogen only".** At `q ≈ 1.5`, the confined single-particle words include `V², V⁵, V⁷, V¹⁰` as well as `V³`, and pairs built on them (for example `(2,3,2)`, `(3,5,2)`, `(5,5,2)`) are confined. These words have no identification in the corpus. Until they are identified or excluded, the window confines more than nucleons.
+2. **Confined is not formed.** The collision height counts crossings, and every bond adds `4m` whatever q is. No height in the corpus gives a bonded pair a binding advantage over two free nucleons. The height cannot say whether fusion happens, so it cannot give a helium-to-hydrogen ratio. Option B (the derived helium fraction) needs an energy functional with binding. The fusion-resonances thread flags the same gap as the energy map.
+3. **No time.** No `q(t)` is derived. "Slow relaxation" lengthens step 3 only qualitatively, and the window is narrow in q (width about 0.022).
+4. **Direction of q.** The corpus places the aeon boundary at `q → 1⁺` and the aether at `q₀ ≈ 1.10998`. The owner's picture has q extreme at the bang and relaxing down. If the bang is instead `q → 1⁺` and q rises to `q₀`, the window is never crossed: pairs are confined throughout. The two readings give opposite answers, and this needs an owner ruling.
+5. **Many-body.** The A = 3 relaxation is degenerate (collisions thread: 27 unconfined local minima of the Lagrangian height). The A = 4 (alpha) level was not computed across q. The H₁₂ character caches exist only at the proton pin.
+6. **Not distinctive.** "Free nucleons before bound pairs" is qualitatively the deuterium bottleneck of standard Big Bang nucleosynthesis. Hydrogen dominance by itself does not separate this model from the standard one.
+
+## 5. Comparison boundary (not used above)
+
+Little red dots appear at `z ≈ 4–9` (about 0.5–1.5 Gyr after the bang), with local analogues at `z ≈ 0.1`. Some show He I 10830 absorption, so their gas is not hydrogen-only. Any primordial window at the bang is long over by then. Linking the window to LRDs would need a local `q_local` excursion toward `q_N` late in cosmic time, and no mechanism for one is derived. Sources: Inayoshi & Ho, arXiv:2512.03130; arXiv:2507.10659.
+
+## 6. Next steps that would change the verdict
+
+- Identify or exclude the non-nucleon confined words `V², V⁵, V⁷, V¹⁰` in the window. This is cheap, and it is the first thing that decides whether the window means "hydrogen only".
+- An energy functional with binding for bonded states. Without it, B (helium ratio) cannot start.
+- An owner ruling on the direction of q at the bang (§4 item 4).
+- The A = 4 confinement scan across q, which needs H₁₂ characters off the pin. This is long compute.
