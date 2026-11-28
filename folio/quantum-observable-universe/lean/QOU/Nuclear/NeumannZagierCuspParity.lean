@@ -71,7 +71,7 @@
   Sorry-free. No `axiom`, no conditional class, no `native_decide`.
 
   -- Ref: [neumann-zagier1985] Volumes of hyperbolic three-manifolds,
-  --      Topology 24 (1985) 307-332, eqs (52), (65)-(66), (68)
+  --      Topology 24 (1985) 307-332, §4 Lemma 4.1(b), eqs (52), (65)-(66), (68)
   -- Ref: [leitner2026] computations/qbeta/qbeta_neumann_zagier_cusp_modulus_probe.py
   -- Ref: [leitner2026] QOU/QBeta/CuspShapeBarParity.lean  (the hexagonal lattice)
   -- Ref: [leitner2026] .beans/qou-yh67 (the NZ-1/2 binary, OPEN)

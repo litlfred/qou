@@ -2305,5 +2305,6 @@ import QOU.Confinement.NucleonConventionDPositivity
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
 import QOU.Core.QIntegerConventionBridge
+import QOU.Nuclear.TetrahedralAlphaSimplexCoordination
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift

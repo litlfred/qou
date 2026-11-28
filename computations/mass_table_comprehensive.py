@@ -376,22 +376,22 @@ def try_binding_canonical(Z: int, N: int, q_str: str) -> dict | None:
     if A < 2:
         return {"B_pred_MeV": mp.mpf(0), "B_E0_MeV": mp.mpf(0), "method": "no binding (single nucleon)"}
 
-    # If A>12 and alpha cluster, try alpha_cluster_binding first
+    # If A>12 and alpha cluster, use Lean-backed tetrahedral alpha-simplex coordination
     if A > 12 and Z == N and A % 4 == 0:
         try:
-            from alpha.alpha_cluster_recursion import alpha_cluster_binding
-            r = alpha_cluster_binding(Z, N)
+            from alpha.tetrahedral_alpha_simplex import alpha_simplex_cluster_binding
+            r = alpha_simplex_cluster_binding(Z, N)
             if r.get("applicable"):
                 b_ac = mp.mpf(str(r["B_pred_MeV"]))
                 return {
                     "B_pred_MeV": b_ac,
                     "B_E0_MeV": b_ac,  # same scale
-                    "method": "alpha_cluster_recursion (recursive-on-⁴He)",
+                    "method": "tetrahedral_alpha_simplex (Lean-backed 3D simplex, 0-fit)",
                     "formula": r.get("formula"),
                 }
         except Exception as e:
             print(
-                f"WARN: alpha_cluster_binding failed for (Z={Z}, N={N}, A={A}): {e!s}",
+                f"WARN: alpha_simplex_cluster_binding failed for (Z={Z}, N={N}, A={A}): {e!s}",
                 file=sys.stderr,
             )
 
@@ -776,8 +776,8 @@ def main() -> int:
             atlas_tag = ATLAS_TAG[name]
         elif B_method and "Exact symbolic" in B_method:
             atlas_tag = "principled-derivation (Q-CLT proxy)"
-        elif B_method and "alpha_cluster_recursion" in B_method:
-            atlas_tag = "recursive-on-⁴He"
+        elif B_method and "tetrahedral_alpha_simplex" in B_method:
+            atlas_tag = "principled-derivation (3D tetrahedral alpha-simplex)"
         else:
             atlas_tag = "principled-derivation (extrapolated)"
 

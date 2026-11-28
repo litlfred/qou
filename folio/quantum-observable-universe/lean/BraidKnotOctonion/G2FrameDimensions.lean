@@ -85,6 +85,10 @@ as the numeral it is).
 -- Ref: [hitchin2000] Hitchin (2000), The geometry of three-forms in six and seven dimensions, J. Differential Geom. 55(3), 547-576 (arXiv:math/0010054v1), §7.1 pp. 28-29 eqs. (30)-(31) — G₂ ⊂ GL(7,ℝ) as the 14-dimensional stabiliser of a positive 3-form on ℝ⁷ with open 35-dimensional orbit
 -- Ref: [bryant1987] Bryant (1987), Metrics with Exceptional Holonomy, Ann. of Math. 126(3), 525-576, §2 Theorem 1 — G₂ as the stabiliser in GL(7,ℝ) of a definite 3-form on ℝ⁷ and openness of the orbit
 -- Ref: [baez2002] Baez (2002), The Octonions, Bull. AMS 39, 145-205, §4.1 (https://doi.org/10.1090/S0273-0979-01-00934-X) — Der(𝕆) ≅ 𝔤₂ of dimension 14 (backing dimG2 = 14 via OctonionDerivations.octonion_derivation_dim, distinct from the generic 3-form orbit)
+-- Ref: [butruille2005] Ann. Global Anal. Geom. 27(3), 201–225 (2005), Thms. 1.1–1.2 & §7 (classification of 6-dimensional homogeneous strictly nearly-Kähler manifolds: S⁶ = G₂/SU(3), S³×S³, ℂP³, F(1,2); held copy, library/arxiv-math-0401152v2)
+-- Ref: [butruille2010] IRMA Lect. Math. Theor. Phys. 16, 399–423 (2010), Thm. 1 & §4 (S⁶ = G₂/SU(3) nearly-Kähler structure from the open orbit GL(7,ℝ)/G₂ ⊂ Λ³ℝ⁷ on the Riemannian cone; held copy, library/arxiv-math-0612655v1)
+-- Ref: [gray1970] J. Diff. Geom. 4(3), 283–309 (1970); [gray1976] Math. Ann. 223(3), 233–248 (1976) (nearly-Kähler definition and 6-dimensional structure theory)
+-- Ref: [fernandez-gray1982] Ann. Mat. Pura Appl. 132(1), 19–45 (1982) (16-class G₂-structure classification and parallel 3-form characterization on ℝ⁷)
 -/
 
 namespace QOU.Eightfold.G2Frame
