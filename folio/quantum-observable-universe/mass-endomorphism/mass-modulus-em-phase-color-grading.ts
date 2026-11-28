@@ -22,6 +22,7 @@ export default remark({
     "neumann-zagier1985",
     "kashaev1997",
     "murakami-murakami2001",
+    "murakami-murakami-okamoto-takata-yokota2002",
     "witten1989",
     "witten2011",
     "reshetikhin1991",

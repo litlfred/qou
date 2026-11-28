@@ -9,7 +9,15 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:b1-soft-sharpness-theorem"],
-  cites: ["murakami-murakami2001", "bloch2000", "suslin1991", "thurston1978"],
+  proofs: ["prf:b1-figure-8-row-theorem"],
+  cites: [
+    "murakami-murakami2001",
+    "andersen-hansen2006",
+    "murakami2008-acta-vietnam",
+    "bloch2000",
+    "suslin1991",
+    "thurston1978",
+  ],
   tags: [
     "B1-discharge",
     "figure-8-knot",
