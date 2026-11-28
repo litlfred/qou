@@ -1,7 +1,7 @@
-The $q$-deformed Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#ex:q-reeb-flow)) restricted to the exceptional divisor $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ ([Reeb on exceptional divisor](#rem:reeb-exceptional-divisor)) generates a discrete dynamical system. Its Julia set encodes the photon diffraction envelope.
+The $q$-deformed Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#ex:q-reeb-flow)) restricted to the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ ([Reeb on exceptional divisor](#rem:reeb-exceptional-divisor)) generates a discrete dynamical system. Its Julia set encodes the :refterm[photon]{#photon} diffraction envelope.
 
 **The iteration.**
-The aether parameter $q$ drives the main-cardioid parameterization of the Mandelbrot set:
+The :refterm[aether parameter]{#aether-parameter} $q$ drives the main-cardioid parameterization of the Mandelbrot set:
 
 $$
   c(q) =  \tfrac{1}{2}e^{2\pi i q}
@@ -50,7 +50,7 @@ The Julia set is symmetric under $q \leftrightarrow 1/q$ (via the complementary 
 | **Reeb flow** | No smooth carrier | Strong torsion, deep quantum |
 | **Physics** | No stable chiral structure | Stable; Big Bang territory |
 
-At $q = \varphi^2$, the photon envelope exhibits its richest fractal structure (the same $d_H$ as the golden threshold), and the Reeb bundle retains a smooth elliptic fiber. This characterizes the deep-quantum regime: maximal fractal diffraction paired with stable chiral geometry.
+At $q = \varphi^2$, the photon envelope exhibits its richest fractal structure (the same $d_H$ as the golden threshold), and the :refterm[Reeb bundle]{#reeb-bundle} retains a smooth elliptic fiber. This characterizes the deep-quantum regime: maximal fractal diffraction paired with stable chiral geometry.
 
 **Information-theoretic content.**
 The Hausdorff dimension $d_H(q)$ measures the **information density** of the photon envelope. A higher $d_H$ indicates that the diffraction pattern encodes more structure per unit angle. The golden angle maximizes $d_H$ because the Fibonacci convergents of $1/\varphi$ are the worst rational approximants. The iteration $f_q$ cannot lock into any periodic orbit. The dynamics must explore the full complexity of the Julia set. This directly connects to the golden-angle phyllotaxis of the Bring surface ([golden ratio degeneration](#rem:golden-ratio-degeneration)). The irrationality optimizing surface packing also maximizes the information content of photon scattering.

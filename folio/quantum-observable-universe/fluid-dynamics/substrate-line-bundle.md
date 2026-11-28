@@ -10,7 +10,7 @@ $$
   \mathrm{Spec}R,
 $$
 
-with fibre $\mathbb{G}_m(R) = R^\times$ over each $R$-point. A **aether section** is a global section $q \colon \mathrm{Spec}R \to \mathcal{Q}$, that is, an element $q \in R^\times$.
+with fibre $\mathbb{G}_m(R) = R^\times$ over each $R$-point. A **:refterm[aether]{#aether} section** is a global section $q \colon \mathrm{Spec}R \to \mathcal{Q}$, that is, an element $q \in R^\times$.
 
 Over $\mathbb{G}_m = \mathrm{Spec}\mathbb{Z}[q, q^{-1}]$, the **universal aether differential** is
 

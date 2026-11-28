@@ -16,7 +16,7 @@ Consequently, $d \neq \mathrm{eval}(p)$. Because $p$ was arbitrary, $d \notin \m
 
 The diagonal argument builds $d$ by evaluating program $e(n)$ on input $n$. This self-application imposes two requirements:
 
-1. **Countability of programs**: The map $e$ must surject from $\mathbb{N}$ onto $P$, indexing programs by natural numbers. In the QOU, the braid group $B_n$ on $n$ strands is finitely generated and thus countable. The set of all finite braids $\bigsqcup_n B_n$ forms a countable union of countable sets, satisfying the requirement.
+1. **Countability of programs**: The map $e$ must surject from $\mathbb{N}$ onto $P$, indexing programs by natural numbers. In the QOU, the :refterm[braid group]{#braid-group} $B_n$ on $n$ strands is finitely generated and thus countable. The set of all finite braids $\bigsqcup_n B_n$ forms a countable union of countable sets, satisfying the requirement.
 
 2. **$\mathbb{N}$ as input domain**: Programs must compute functions $\mathbb{N} \to \mathbb{N}$, requiring the system to represent and manipulate natural numbers. The QOU satisfies this via Turing completeness ([Skein Turing machine](#rem:skein-turing-machine)). Each Toffoli gate acts on bit strings ($\{0,1\}^n \hookrightarrow \mathbb{N}$), and the Skein polynomial evaluates to values that distinguish inputs.
 

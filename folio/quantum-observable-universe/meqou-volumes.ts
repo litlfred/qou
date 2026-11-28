@@ -1,9 +1,9 @@
 /**
- * MEQOW volume map: which existing chapter of this paper belongs to which
- * volume of *Mechanics and Elements of Quantum Observable Worlds*.
+ * MEQOU volume map: which existing chapter of this paper belongs to which
+ * volume of *The Mechanics and Elements of Quantum Observable Universes*.
  *
  * Owner ruling 2026-11-28 (docs/coordination/owner-rulings.md): the monograph
- * is to be split into separate papers MEQOW 0, I, II, ..., in logical order.
+ * is to be split into separate papers MEQOU 0, I, II, ..., in logical order.
  * Volume 0 is the entry point that tells a physicist where the results and key
  * formulas are. Comparisons with experimental data sit in one marked
  * comparison chapter at the end of Volumes IV and V, and no proof cites them.
@@ -11,7 +11,7 @@
  * This file is DATA ONLY and changes nothing that is rendered. The paper
  * manifest (./quantum-observable-universe.ts) still lists every chapter in its
  * current order. Two things stand between this map and separate volume PDFs,
- * and `scripts/check-meqow-volumes.ts` measures the first:
+ * and `scripts/check-meqou-volumes.ts` measures the first:
  *
  *  1. Forward dependencies across volumes. A block whose `uses[]` names a block
  *     in a LATER volume cannot be compiled in its own volume. The checker
@@ -26,7 +26,7 @@
  * either in a volume or in `annexes`. The checker enforces that.
  */
 
-export interface MeqowVolume {
+export interface MeqouVolume {
   /** Roman numeral, "0" for the prolegomena. */
   number: string;
   title: string;
@@ -44,9 +44,9 @@ export interface MeqowVolume {
   comparison?: string[];
 }
 
-export const MEQOW_TITLE = "Mechanics and Elements of Quantum Observable Worlds";
+export const MEQOU_TITLE = "The Mechanics and Elements of Quantum Observable Universes";
 
-export const meqowVolumes: MeqowVolume[] = [
+export const meqouVolumes: MeqouVolume[] = [
   {
     number: "0",
     title: "Prolegomena",

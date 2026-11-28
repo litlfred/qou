@@ -1,4 +1,4 @@
-When two vortex filaments approach, the divisor $\{\psi = 0\}$ undergoes surgery. In smooth inviscid (Euler) flow, vortex lines are transported by the flow and their link type is fixed, so a change of topology is incompatible with smoothness there. Viscous reconnection carries no such obstruction: there exist smooth solutions of the three-dimensional Navier--Stokes equations in which vortex lines and vortex tubes of arbitrary knot and link type are created and destroyed in arbitrarily short time \cite{enciso2017}. Reconnection by itself is therefore compatible with smooth classical viscous flow, and the role assigned here to the quantum pressure $Q_q$ is to organise the surgery. Let $D = \sum_i n_i\varrho_i$ denote the effective divisor framing the vortex configuration, where $\varrho_i$ represent the filament components and $n_i \in \frac{1}{2}\mathbb{Z}$ identify their intensity levels. Reconnection constitutes a **birational transformation** on the divisor:
+When two vortex filaments approach, the divisor $\{\psi = 0\}$ undergoes surgery. In smooth inviscid (Euler) flow, vortex lines are transported by the flow and their :refterm[link type]{#link-type} is fixed, so a change of topology is incompatible with smoothness there. Viscous reconnection carries no such obstruction: there exist smooth solutions of the three-dimensional Navier--Stokes equations in which vortex lines and vortex tubes of arbitrary knot and link type are created and destroyed in arbitrarily short time \cite{enciso2017}. Reconnection by itself is therefore compatible with smooth classical viscous flow, and the role assigned here to the :refterm[quantum pressure]{#quantum-pressure} $Q_q$ is to organise the surgery. Let $D = \sum_i n_i\varrho_i$ denote the effective divisor framing the vortex configuration, where $\varrho_i$ represent the filament components and $n_i \in \frac{1}{2}\mathbb{Z}$ identify their intensity levels. Reconnection constitutes a **birational transformation** on the divisor:
 
 $$
   D =  \cdots + \varrho_i + \varrho_j + \cdots
@@ -18,7 +18,7 @@ where $\varrho_i'$ and $\varrho_j'$ designate the reconnected filaments. The sur
 |---|---|---|---|
 | **Pass-through** | $\varrho_i, \varrho_j \to \varrho_i, \varrho_j$ | Elastic scattering | $q$ (symmetric) |
 | **Strand exchange** | $\varrho_i, \varrho_j \to \varrho_i', \varrho_j'$ | Reconnection | $-q^{-1}$ (antisymmetric) |
-| **Annihilation** | $\varrho_i, \bar\varrho_i \to E_0$ | Pair annihilation $\to$ exceptional divisor | — |
+| **Annihilation** | $\varrho_i, \bar\varrho_i \to E_0$ | Pair annihilation $\to$ :refterm[exceptional divisor]{#exceptional-divisor} | — |
 
 The first two classes map exactly to the two eigenvalues of the [Hecke relation](#rem:braid-fluid) $(T - q)(T + q^{-1}) = 0$, explicitly verifying the [braid--fluid correspondence](#rem:braid-fluid). The third class, annihilation, triggers when a filament encounters its orientation-reversed partner $\bar\varrho_i$. The pair physically collapses into an exceptional divisor $E_0 \cong \mathbb{CP}^1$, jettisoning energy $2\mathcal{E}_q[\varrho_i]$ as Kelvin-wave radiation along adjacent filaments.
 
@@ -29,7 +29,7 @@ $$
   E_0  \to  \varrho_{\mathrm{new}} + \bar\varrho_{\mathrm{new}}.
 $$
 
-These newly spawned filaments adopt the absolute minimum intensity level $j = \frac{1}{2}$. This serves as the precise fluid-dynamical mapping of pair production: a photon (the Kelvin wave) generates an electron--positron pair (the vortex--antivortex pair).
+These newly spawned filaments adopt the absolute minimum intensity level $j = \frac{1}{2}$. This serves as the precise fluid-dynamical mapping of pair production: a :refterm[photon]{#photon} (the Kelvin wave) generates an electron--positron pair (the vortex--antivortex pair).
 
 **Selection rules.**
 Reconnections are strictly filtered. The $\mathrm{SU}_q(2)$ representation theory issues rigid **fusion rules** controlling divisor surgery. The specific reconnection $\varrho_i + \varrho_j \to \varrho_{i'} + \varrho_{j'}$ proceeds if and only if the Clebsch--Gordan decomposition
@@ -40,11 +40,11 @@ $$
   \bigoplus_{J = |j_i - j_j|}^{j_i + j_j} V_J
 $$
 
-incorporates the target representation $V_{j_{i'}} \otimes V_{j_{j'}}$ as a viable summand. This binds vortex reconnection entirely to the structural Clebsch--Gordan coefficients of the quantum group.
+incorporates the target representation $V_{j_{i'}} \otimes V_{j_{j'}}$ as a viable summand. This binds vortex reconnection entirely to the structural Clebsch--Gordan coefficients of the :refterm[quantum group]{#quantum-su2}.
 
 **Connection to chirality.**
 The [trefoil chirality flip](#rem:trefoil-vortex-chirality-flip) defines three avenues for chirality reversal. Translated to divisor terms:
 
 1. **Passage through exceptional divisor**: The vortex collapses briefly to $E_0$ and re-inflates bearing reversed orientation. This is effectively pair annihilation paired directly with opposite-chirality pair creation.
-2. **Complex aether rotation**: The divisor sweeps through a homotopically non-trivial path mapped inside the complexified state bundle. No surgery occurs, but the ambient manifold must accommodate complexification.
+2. **Complex :refterm[aether]{#aether} rotation**: The divisor sweeps through a homotopically non-trivial path mapped inside the complexified state bundle. No surgery occurs, but the ambient manifold must accommodate complexification.
 3. **Reidemeister reconnection**: A structural series of strand exchanges (Reidemeister moves) explicitly alters the core knot type. This denotes a shell transition, not a modification of particle identity.
