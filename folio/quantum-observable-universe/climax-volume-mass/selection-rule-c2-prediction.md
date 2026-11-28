@@ -5,11 +5,11 @@ $$
   \;=\; \frac{2 + [2]_q}{3} \;=\; \frac{(q+1)^2}{3q}.
 $$
 
-*This supplies the rule's prediction for a 2-component link (e.g. the Hopf link). The closed form is a finite Laurent rational over $\mathbb{Z}[q, q^{-1}]$. Like the c=1 and c=3 anchors, it is derivation-tight (no fit, zero free parameters).*
+*This supplies the rule's prediction for any 2-component link (including the Hopf gluon link and the primary three-strand charged-lepton closures $2^2_1 = T(2,2)$, $4^2_1 = T(2,4)$, and $5^2_1$ Whitehead). The closed form is a finite Laurent rational over $\mathbb{Z}[q, q^{-1}]$. Like the c=1 and c=3 anchors, it is derivation-tight (no fit, zero free parameters).*
 
 ## Significance
 
-The per-component rule states $\mathrm{lw}(c) = (1/(c+1)) \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda$. It is anchored at c=1 (muon, $\mathrm{lw}=1$ exactly $\forall q$) and c=3 (proton, $\mathrm{lw} = 5/2 + (3/4)h^2$ via Family-A). The c=2 case provides the **first testable prediction** of the rule beyond the two known anchors.
+The per-component rule states $\mathrm{lw}(c) = (1/(c+1)) \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda$. It is anchored at $c=1$ (single-component knots such as the $4_1$ Higgs period knot, $\mathrm{lw}=1$ for all $q$) and $c=3$ (proton Borromean 3-link, $\mathrm{lw} = 5/2 + (3/4)h^2$ via Family-A). The $c=2$ case provides the **first testable prediction** of the rule beyond the two anchors, covering both gauge two-links and the two-component closures of the three-strand lepton ladder.
 
 This proposition derives the closed form for c=2 *from the hook-length formula itself*: the sum runs over the three partitions of 3, with $\dim_q V_{(2,1)} = [2]_q$ derived from the hook multiset $\{3,1,1\}$ rather than asserted. Its anchors are derived the same way. Any independent determination of a 2-component link's linking_weight—such as a Hopf-link or gluon EM-linking application—can be tested against this exact formula.
 

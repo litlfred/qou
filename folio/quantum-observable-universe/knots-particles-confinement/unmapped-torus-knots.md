@@ -8,12 +8,12 @@ The particle dictionary assigns physical identities to five of the seven torus k
 Both saturate the Seifert genus limit of Bring's surface. Their crossing numbers maximize complexity within $\mathcal{G}$.
 
 **The assignment gap.**
-The mapping uses:
+Within the Bring-surface torus-knot generator set $\mathcal{G}$ (which supplies the quark-generation winding partners and the two-strand backup lepton tower alongside the primary three-strand charged-lepton link ladder $2^2_1, 4^2_1, 5^2_1$), the mapping uses:
 
 - $T_{1,0}$: neutrino $\nu$ (genus 0)
-- $T_{2,3}$: electron $e^-$; lepton partner of the up quark $\mathfrak{u}$ (genus 1)
-- $T_{2,5}$: muon $\mu$; lepton partner of the charm quark $\mathfrak{c}$ (genus 2)
-- $T_{2,7}$: tau lepton $\tau$; lepton partner of $\mathfrak{b}^{\sigma}$ (genus 3)
+- $T_{2,3}$: winding partner of the up quark $\mathfrak{u}$; two-strand backup $e^-$ (primary $e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, genus 1)
+- $T_{2,5}$: winding partner of the charm quark $\mathfrak{c}$; two-strand backup $\mu^-$ (primary $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, genus 2)
+- $T_{2,7}$: winding partner of $\mathfrak{b}^{\sigma}$; two-strand backup $\tau^-$ (primary $\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$, genus 3)
 - $T_{3,4}$: Hopf${}^2$ color binding (genus 3, force carrier)
 
 Standard Model fermions exhaust at genus 3. Bring's surface supplies two additional genus-4 generators. Known matter particles do not require them.
@@ -24,9 +24,9 @@ The longitudinal winding number of $T_{2,9}$ factors as $9 = 3 \times 3$. This f
 
 | Generator | $n$ | $n/3$ | Role |
 |-----------|-----|-------|------|
-| $T_{2,3}$ | $3$ | $1$ | Matter (electron; partner of the up quark) |
-| $T_{2,5}$ | $5$ | — | Matter (muon; partner of charm) |
-| $T_{2,7}$ | $7$ | — | Matter (tau; partner of bottom) |
+| $T_{2,3}$ | $3$ | $1$ | Matter (winding partner of up quark; two-strand backup $e^-$) |
+| $T_{2,5}$ | $5$ | — | Matter (winding partner of charm; two-strand backup $\mu^-$) |
+| $T_{2,7}$ | $7$ | — | Matter (winding partner of bottom; two-strand backup $\tau^-$) |
 | $T_{2,9}$ | $9$ | $\mathbf{3}$ | **Three-fold cover of $T_{2,3}$** |
 
 On the torus, $T_{2,9}$ traces the trefoil pattern three times around the longitude. It is the unique three-fold cover of $T_{2,3}$ within $\mathcal{G}$. The knot group relation $x^2 = y^9 = (y^3)^3$ reflects this factorization: the longitudinal generator $y$ completes three $T_{2,3}$ periods before closing.
