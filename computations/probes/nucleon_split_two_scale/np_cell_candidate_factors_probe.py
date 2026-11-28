@@ -25,6 +25,8 @@ from mpmath import mp, mpf, log
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
+sys.path.insert(0, str(ROOT / "computations"))
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 mp.dps = 50
@@ -53,7 +55,7 @@ for name, g, gam in cands:
     assert not flips
 print()
 print("-- comparison boundary (data enter only here) --")
-me = mpf("0.51099895069")
+me = M_E_MEV
 target = mpf("1.29333205") / me
 print("measured / log-chart cell", mp.nstr(target / cell_log, 8))
 print("measured / |mass-chart cell|", mp.nstr(target / -cell_mass, 8))
@@ -71,6 +73,6 @@ print()
 print("nucleon chart: tau_p", mp.nstr(tau_p, 12), " L_p", mp.nstr(L_p, 12), " w_p", mp.nstr(w_p, 12))
 assert L_p > 0 and w_p > 0   # both give m_n - m_p < 0: wrong sign in either nucleon chart
 print("-- comparison boundary (data enter only here) --")
-Mp = mpf("938.27208816")
+Mp = M_P_MEV_VALIDATION
 print("nucleon log chart split MeV ", mp.nstr(-2 * b * Mp / L_p, 10))
 print("nucleon mass chart split MeV", mp.nstr(-2 * Mp / w_p, 10))

@@ -14,9 +14,14 @@ Checks:
 4. The axis separates e and mu at q != 1.
 Lean: QOU/Observations/AxisConvolutionOperator.lean. Audit §16.
 """
+import sys
+from pathlib import Path
 import numpy as np
 
-Q0 = 1.1099785827513808  # display only
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+
+Q0 = float(Q_50_DIGIT_STR)  # display only
 checks = []
 
 

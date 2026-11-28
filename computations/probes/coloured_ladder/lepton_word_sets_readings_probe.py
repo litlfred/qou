@@ -12,9 +12,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from coloured_delta_ladder_probe import ring_mass  # noqa: E402  (runs its own checks on import)
+from coloured_delta_ladder_probe import Q0, ring_mass  # noqa: E402  (runs its own checks on import)
 
-Q0 = 1.1099785827513808
 A = np.array([[1, 1], [0, 1]])
 B = np.array([[1, 0], [-1, 1]])
 G = {1: A, 2: B, -1: np.round(np.linalg.inv(A)).astype(int), -2: np.round(np.linalg.inv(B)).astype(int)}
