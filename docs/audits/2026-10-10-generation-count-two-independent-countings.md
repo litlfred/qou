@@ -202,9 +202,18 @@ Lean, standard axioms) extends it to Seifert surfaces `Σ_{h,2} ⊂ Σ₄`.
 
 - The filter depends only on `(g, h, r)`, so it cannot separate `μ` from `τ`
   (`filter_blind_mu_tau`).
-- Genus is derived twice and the two routes agree: from the homogeneous braid
-  words (Stallings 1978), and from the two-variable Alexander polynomials of
-  commit `a28cdee0d` (Torres 1953, Crowell 1959, Murasugi 1958).
+- Genus is computed twice and the two computations agree: from the
+  homogeneous braid words, and from the two-variable Alexander polynomials of
+  commit `a28cdee0d`.
+- **Conditional, not cited** (owner ruling 2026-11-28). The topological facts
+  these computations rest on are not proved in this repository. They are
+  carried as three named hypothesis classes with no instance:
+  `SubsurfaceClassification` (curves on surfaces), `StallingsHomogeneous`
+  (minimal genus of homogeneous braid closures) and
+  `AlternatingAlexanderGenus` (genus of alternating links from `Δ`). The
+  topological statements `ladder_strict_embeds`, `ladder_weak_embeds` and
+  `ladder_strict_both_orientations` take them as explicit hypotheses. The
+  Hopf band annulus itself is proved on draft PR #10156 (not merged).
 - The genus in both orientation classes is `e (0,0)`, `μ (1,0)`, `τ (1,1)`.
   This separates the three links, but it is not a count that stops at three.
 
