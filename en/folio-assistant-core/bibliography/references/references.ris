@@ -1853,6 +1853,24 @@ UR  - https://doi.org/10.1111/j.2517-6161.1963.tb00504.x
 ER  - 
 
 TY  - JOUR
+ID  - birkedal2012
+AU  - Birkedal, Lars
+AU  - Møgelberg, Rasmus Ejlers
+AU  - Schwinghammer, Jan
+AU  - Støvring, Kristian
+TI  - First steps in synthetic guarded domain theory: step-indexing in the topos of trees
+T2  - Logical Methods in Computer Science
+PY  - 2012
+DA  - 2012/10/03
+VL  - 8
+IS  - 4
+SP  - 1
+EP  - 45
+DO  - 10.2168/LMCS-8(4:1)2012
+UR  - https://doi.org/10.2168/LMCS-8(4:1)2012
+ER  - 
+
+TY  - JOUR
 ID  - birkhoff1913
 AU  - Birkhoff, George D.
 TI  - The Generalized Riemann Problem for Linear Differential Equations and the Allied Problems for Linear Difference and q-Difference Equations
@@ -6452,6 +6470,21 @@ DO  - 10.1007/978-1-4612-4728-9
 ER  - 
 
 TY  - JOUR
+ID  - goedel1930
+AU  - Gödel, Kurt
+TI  - Die Vollständigkeit der Axiome des logischen Funktionenkalküls
+T2  - Monatshefte für Mathematik und Physik
+PY  - 1930
+DA  - 1930/12
+VL  - 37
+IS  - 1
+SP  - 349
+EP  - 360
+DO  - 10.1007/BF01696781
+UR  - https://doi.org/10.1007/BF01696781
+ER  - 
+
+TY  - JOUR
 ID  - goedel1931
 AU  - Gödel, Kurt
 TI  - Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I
@@ -9281,6 +9314,21 @@ EP  - 108
 DO  - 10.4310/AJM.1999.v3.n1.a5
 ER  - 
 
+TY  - CHAP
+ID  - lawvere1969
+AU  - Lawvere, F. William
+TI  - Diagonal arguments and cartesian closed categories
+T2  - Category Theory, Homology Theory and their Applications II
+PY  - 1969
+DA  - 1969
+PB  - Springer
+VL  - 92
+SP  - 134
+EP  - 145
+DO  - 10.1007/BFb0080769
+UR  - https://doi.org/10.1007/BFb0080769
+ER  - 
+
 TY  - JOUR
 ID  - lawvere1973
 AU  - Lawvere, F. William
@@ -9737,6 +9785,21 @@ SP  - 1047
 EP  - 1054
 DO  - 10.1038/35023282
 UR  - https://arxiv.org/abs/quant-ph/9908043
+ER  - 
+
+TY  - JOUR
+ID  - loeb1955
+AU  - Löb, M. H.
+TI  - Solution of a problem of Leon Henkin
+T2  - Journal of Symbolic Logic
+PY  - 1955
+DA  - 1955/03
+VL  - 20
+IS  - 2
+SP  - 115
+EP  - 118
+DO  - 10.2307/2266895
+UR  - https://doi.org/10.2307/2266895
 ER  - 
 
 TY  - BOOK
@@ -12145,6 +12208,21 @@ TI  - History of Knot Theory
 PY  - 2007
 DA  - 2007
 UR  - https://arxiv.org/abs/math/0703096
+ER  - 
+
+TY  - CHAP
+ID  - pudlak1986
+AU  - Pudlák, Pavel
+TI  - On the length of proofs of finitistic consistency statements in first order theories
+T2  - Logic Colloquium '84
+PY  - 1986
+DA  - 1986
+PB  - North-Holland
+VL  - 120
+SP  - 165
+EP  - 196
+DO  - 10.1016/S0049-237X(08)70462-2
+UR  - https://doi.org/10.1016/S0049-237X(08)70462-2
 ER  - 
 
 TY  - JOUR
@@ -14828,6 +14906,21 @@ SP  - 347
 EP  - 446
 DO  - 10.1090/conm/560
 UR  - https://arxiv.org/abs/1001.2933
+ER  - 
+
+TY  - JOUR
+ID  - wolpert2008
+AU  - Wolpert, David H.
+TI  - Physical limits of inference
+T2  - Physica D: Nonlinear Phenomena
+PY  - 2008
+DA  - 2008/07
+VL  - 237
+IS  - 9
+SP  - 1257
+EP  - 1281
+DO  - 10.1016/j.physd.2008.03.040
+UR  - https://doi.org/10.1016/j.physd.2008.03.040
 ER  - 
 
 TY  - JOUR

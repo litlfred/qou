@@ -3678,6 +3678,45 @@
     "URL": "https://doi.org/10.1111/j.2517-6161.1963.tb00504.x"
   },
   {
+    "id": "birkedal2012",
+    "type": "article-journal",
+    "title": "First steps in synthetic guarded domain theory: step-indexing in the topos of trees",
+    "author": [
+      {
+        "family": "Birkedal",
+        "given": "Lars"
+      },
+      {
+        "family": "Møgelberg",
+        "given": "Rasmus Ejlers"
+      },
+      {
+        "family": "Schwinghammer",
+        "given": "Jan"
+      },
+      {
+        "family": "Støvring",
+        "given": "Kristian"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012,
+          10,
+          3
+        ]
+      ]
+    },
+    "container-title": "Logical Methods in Computer Science",
+    "volume": "8",
+    "issue": "4",
+    "page": "1-45",
+    "DOI": "10.2168/LMCS-8(4:1)2012",
+    "URL": "https://doi.org/10.2168/LMCS-8(4:1)2012",
+    "note": "Logical Methods in Computer Science 8 (2012), Issue 4, Paper 1, pp. 1-45. Develops synthetic guarded recursion and unique fixed points of 1-tick contractive operators in the topos of trees Set^{N^op}, directly underlying `AccuracyTower` and `GuardedFeedbackOp.guarded_feedback_unique_consistent_jet` in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref & OpenAlex APIs (2026-11-28)."
+  },
+  {
     "id": "birkhoff1913",
     "type": "article",
     "title": "The Generalized Riemann Problem for Linear Differential Equations and the Allied Problems for Linear Difference and q-Difference Equations",
@@ -13161,6 +13200,32 @@
     "publisher-place": "New York"
   },
   {
+    "id": "goedel1930",
+    "type": "article-journal",
+    "title": "Die Vollständigkeit der Axiome des logischen Funktionenkalküls",
+    "author": [
+      {
+        "family": "Gödel",
+        "given": "Kurt"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1930,
+          12
+        ]
+      ]
+    },
+    "container-title": "Monatshefte für Mathematik und Physik",
+    "volume": "37",
+    "issue": "1",
+    "page": "349-360",
+    "DOI": "10.1007/BF01696781",
+    "URL": "https://doi.org/10.1007/BF01696781",
+    "note": "Monatshefte für Math. Phys. 37 (1930), no. 1, 349-360. Establishes semantic completeness of first-order predicate logic, corresponding at each finite accuracy stage N to graded soundness and completeness in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref API (2026-11-28)."
+  },
+  {
     "id": "goedel1931",
     "type": "article-journal",
     "title": "Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I",
@@ -18821,6 +18886,33 @@
     "note": "The Poincare-sphere WRT invariant as an Eichler integral of a weight-3/2 false theta; flat-connection asymptotics via near-modularity. Foundation of the Sigma(2,3,5) keystone false-theta machinery. NOT READ AT FULL TEXT IN-REPO and not needed for it: `hikami2005brieskorn` (library/arxiv-math-ph-0405028v2/0405028v2.pdf) restates the Poincare-sphere result as its Theorem 10, attributed to this paper, and generalises it to all Sigma(p1,p2,p3). Every host carrying this paper is EGRESS_BLOCKED from the remote execution environment (math.huji.ac.il, people.mpim-bonn.mpg.de, arxiv.org, doi.org), so read Hikami instead unless the PDF is uploaded. RELEVANCE TO c_sigma: the Brieskorn asymptotic has the shape sqrt(N) * sum_l S_l e^{i CS N}, with S_l the Reidemeister torsion (Hikami section 6) and the exponential a PHASE only since Vol = 0 -- so it is the non-hyperbolic analogue of c_sigma = k |tau_DG|^{-1/2}, with a different N-power and no Lobachevsky saddle. The two must not be conflated."
   },
   {
+    "id": "lawvere1969",
+    "type": "chapter",
+    "title": "Diagonal arguments and cartesian closed categories",
+    "author": [
+      {
+        "family": "Lawvere",
+        "given": "F. William"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1969
+        ]
+      ]
+    },
+    "container-title": "Category Theory, Homology Theory and their Applications II",
+    "publisher": "Springer",
+    "volume": "92",
+    "page": "134-145",
+    "DOI": "10.1007/BFb0080769",
+    "URL": "https://doi.org/10.1007/BFb0080769",
+    "collection-title": "Lecture Notes in Mathematics",
+    "publisher-place": "Berlin, Heidelberg",
+    "note": "Lecture Notes in Mathematics, vol. 92, Springer, 1969, pp. 134-145 (reprinted in Repr. Theory Appl. Categ. 15 (2006), 1-13). Unifies Cantor, Russell, Gödel I, Turing, and Tarski diagonal theorems via point-surjectivity in cartesian closed categories; formalized for inner intent-actuating cellular observers in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref API (2026-11-28)."
+  },
+  {
     "id": "lawvere1973",
     "type": "article-journal",
     "title": "Metric spaces, generalized logic, and closed categories",
@@ -19737,6 +19829,32 @@
     "page": "1047-1054",
     "DOI": "10.1038/35023282",
     "URL": "https://arxiv.org/abs/quant-ph/9908043"
+  },
+  {
+    "id": "loeb1955",
+    "type": "article-journal",
+    "title": "Solution of a problem of Leon Henkin",
+    "author": [
+      {
+        "family": "Löb",
+        "given": "M. H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1955,
+          3
+        ]
+      ]
+    },
+    "container-title": "Journal of Symbolic Logic",
+    "volume": "20",
+    "issue": "2",
+    "page": "115-118",
+    "DOI": "10.2307/2266895",
+    "URL": "https://doi.org/10.2307/2266895",
+    "note": "J. Symbolic Logic 20 (1955), no. 2, 115-118. Proves Löb's theorem on guarded self-referential provability, providing the modal fixed-point counterpart to 1-tick causal contraction in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref API (2026-11-28)."
   },
   {
     "id": "loday-1998",
@@ -24450,6 +24568,33 @@
     },
     "URL": "https://arxiv.org/abs/math/0703096",
     "note": "arXiv:math/0703096. Open-access survey from Gauss and Listing through Kelvin, Tait, Kirkman and Little to the twentieth century."
+  },
+  {
+    "id": "pudlak1986",
+    "type": "chapter",
+    "title": "On the length of proofs of finitistic consistency statements in first order theories",
+    "author": [
+      {
+        "family": "Pudlák",
+        "given": "Pavel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "container-title": "Logic Colloquium '84",
+    "publisher": "North-Holland",
+    "volume": "120",
+    "page": "165-196",
+    "DOI": "10.1016/S0049-237X(08)70462-2",
+    "URL": "https://doi.org/10.1016/S0049-237X(08)70462-2",
+    "collection-title": "Studies in Logic and the Foundations of Mathematics",
+    "publisher-place": "Amsterdam",
+    "note": "In Logic Colloquium '84 (Studies in Logic and the Foundations of Mathematics, vol. 120), North-Holland, 1986, pp. 165-196. Establishes polynomial-length proofs and stratified reflection properties for finitistic consistency statements Con(n), corresponding to order-(N+1) certification of order-N consistency in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref & OpenAlex APIs (2026-11-28)."
   },
   {
     "id": "pugliese2023",
@@ -29636,6 +29781,32 @@
     "URL": "https://arxiv.org/abs/1001.2933",
     "collection-title": "AMS/IP Studies in Advanced Mathematics",
     "note": "arXiv:1001.2933. Text extract of v4 (28 Aug 2010, 126 pp) held at library/arxiv-1001.2933v4/ — NO PDF; sections/ built from the plain-text extraction."
+  },
+  {
+    "id": "wolpert2008",
+    "type": "article-journal",
+    "title": "Physical limits of inference",
+    "author": [
+      {
+        "family": "Wolpert",
+        "given": "David H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008,
+          7
+        ]
+      ]
+    },
+    "container-title": "Physica D: Nonlinear Phenomena",
+    "volume": "237",
+    "issue": "9",
+    "page": "1257-1281",
+    "DOI": "10.1016/j.physd.2008.03.040",
+    "URL": "https://doi.org/10.1016/j.physd.2008.03.040",
+    "note": "Physica D 237 (2008), no. 9, 1257-1281. Proves diagonal impossibility theorems for inference and control devices embedded inside the dynamical universe they observe and actuate, contrasting embedded inner observers with decoupled outer observers as formalized in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref API (2026-11-28)."
   },
   {
     "id": "wong-2019",

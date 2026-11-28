@@ -9822,6 +9822,54 @@
         ]
       }
     },
+    "/tools/produce-probes-uq-sl2-hochschild-obstruction-probe": {
+      "post": {
+        "operationId": "produce-probes-uq-sl2-hochschild-obstruction-probe",
+        "summary": "Produce uq-sl2-hochschild-obstruction-probe.witness.json",
+        "description": "Run the computation `computations/probes/uq_sl2_hochschild_obstruction_probe.py`, which writes `computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "produce-probes-uq-sl2-hochschild-obstruction-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "uq-sl2-hochschild-obstruction-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-uq-sl2-hochschild-obstruction-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/uq_sl2_hochschild_obstruction_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
     "/tools/produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe": {
       "post": {
         "operationId": "produce-probes-w6-inhomogeneous-lepton-resolvent-w6-inhomogeneous-lepton-resolvent-probe",
