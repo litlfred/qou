@@ -66,7 +66,7 @@ $$
   T_{\gamma e}(q) = T_{pp}(q) = \begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix}
 $$
 
-The bare photon identity channel contributes no crossing deformation.
+This matrix records only the inter-strand crossing channel. The photon itself acts on $H_3(q)$ by left multiplication $L_\gamma$, whose vertex term $\phi_{01}\sigma_0\sigma_1^{-1}$ no single-generator $2 \times 2$ matrix can carry ([the photon's action](#rem:transfer-matrix-operator-properties)).
 
 **3b. Electron--electron ($e$-$e$)**
 Motifs: two electrons $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$) of identical chirality:

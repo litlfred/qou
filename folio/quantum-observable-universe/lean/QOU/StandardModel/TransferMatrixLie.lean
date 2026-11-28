@@ -47,7 +47,9 @@ hold in any algebra over a commutative ring or field with the Hecke quadratic; o
 order.
 
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987)
--- Ref: [jones1990] Jones, Baxterization, Int. J. Mod. Phys. B 4 (1990) 701-713
+Standard reference, not yet in the bibliography (bib verification pending: Crossref is
+unreachable from this session): V. F. R. Jones, *Baxterization*, Int. J. Mod. Phys. B 4
+(1990) 701-713.
 -- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/transfer-matrix-operator.md
 -/
 

@@ -28,15 +28,11 @@ $$
   \Delta_{\beta^+}(q) = -\Delta_\beta(q)
 $$
 
-## 3. Photon absorption (Reidemeister I move)
+## 3. Photon absorption
 
-Photon absorption appends a new transfer matrix factor $T_{\gamma e}$ to the chain at the absorbing generator:
+Photon absorption multiplies the word by the [photon](#def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Its operator is left multiplication $L_\gamma$ on $H_3(q)$, not a $2 \times 2$ factor at one generator: the vertex $\sigma_0\sigma_1^{-1}$ uses two adjacent generators, so it cannot be grouped into the per-generator chain $M_i$ ([factorization caveat](#thm:markov-trace-factorization)). On the blocks of $H_3(q)$, $L_\gamma$ acts as in [the photon's action](#rem:transfer-matrix-operator-properties).
 
-$$
-  M_i^{(n+1)}(q) = T_{\gamma e}(q) \cdot M_i^{(n)}(q) = T_{pp}(q) \cdot M_i^{(n)}(q)
-$$
-
-The energy change for shell $n \to n+1$ is $\Delta E_{n \to n+1} = \hat{V}(M_i^{(n+1)}) - \hat{V}(M_i^{(n)})$. For hydrogen, the transfer matrix at shell $n$ is $T_{pp}^n$, and the energy scales as $\lambda_+^n$.
+Appending one generator $\sigma_i$ to the chain, $M_i^{(n+1)} = T_{pp}\,M_i^{(n)}$, is a different operation. Its powers solve the [transfer-matrix difference equation](#prop:transfer-matrix-difference-equation), with characteristic roots $q$ and $-q^{-1}$.
 
 ## 4. Pair creation ($\gamma\gamma \to e^- e^+$)
 
