@@ -30,6 +30,8 @@ DPS = 500
 D = 44
 EXTRA = 7
 MS = range(1, 9)
+GRID = 200
+MBIG = 400
 BLOCKS = ["(6)", "(5,1)", "(4,2)", "(3,3)"]
 
 
@@ -48,6 +50,7 @@ def main() -> int:
     Q, X = sp.symbols("q x")
     x_nucleon = sp.sqrt(3) - 1
     out = {"degree_bound": D, "dps": DPS, "pairs": {}}
+    exprs = {}
     for m in MS:
         chis = {}
         for b in range(4):
@@ -80,7 +83,41 @@ def main() -> int:
             "edge_x_value": str(sp.N(edge, 30)),
         }
         print(json.dumps({"m": m, **out["pairs"]["(3,3,%d)" % m]}), flush=True)
+        exprs[m] = {b: sp.expand(sp.sympify(v["chi_of_x"]).subs(sp.Symbol("x"), X))
+                    for b, v in chis.items()}
+    print(json.dumps(all_m(exprs, X)), flush=True)
     return 0
+
+
+def all_m(exprs, X):
+    """Bond recurrence chi_{m+3} = -(1+x) chi_{m+2} + (1+x) chi_{m+1} + chi_m (the bond word has
+    eigenvalues 1 and the roots of mu^2 + (2+x) mu + 1), checked as exact polynomial identities,
+    then the large-m sign of the even pairs and a sign scan of every m <= MBIG on the window."""
+    rec = {b: [sp.expand(exprs[m + 3][b] + (1 + X) * exprs[m + 2][b] - (1 + X) * exprs[m + 1][b]
+                         - exprs[m][b]) == 0 for m in range(1, 6)] for b in BLOCKS[1:]}
+    c51 = {m: exprs[m]["(5,1)"] for m in exprs}
+    c42 = {m: exprs[m]["(4,2)"] for m in exprs}
+    c51[0] = sp.expand(c51[3] + (1 + X) * c51[2] - (1 + X) * c51[1])
+    c42[0] = sp.expand(c42[3] + (1 + X) * c42[2] - (1 + X) * c42[1])
+    # leading coefficient of mu^m on (5,1): zero where (1-x^2)^2 (x+4) = x^3 (x+2)^2
+    lim = sp.expand((1 - X ** 2) ** 2 * (X + 4) - X ** 3 * (X + 2) ** 2)
+    xinf = [r for r in sp.Poly(lim, X).real_roots() if 0 < r < 1][0]
+    mp.mp.dps = 60
+    xd, xn = (mp.sqrt(19) - 3) / 2, mp.sqrt(3) - 1
+    bad = []
+    for i in range(1, GRID + 1):
+        x = xd + (xn - xd) * i / GRID
+        seqs = []
+        for c in (c51, c42):
+            v = [mp.mpf(sp.N(c[k].subs(X, sp.Float(mp.nstr(x, 55), 55)), 55)) for k in range(3)]
+            for k in range(3, MBIG + 1):
+                v.append(-(1 + x) * v[k - 1] + (1 + x) * v[k - 2] + v[k - 3])
+            seqs.append(v)
+        bad += [m for m in range(1, MBIG + 1) if seqs[0][m] >= 0 and seqs[1][m] >= 0]
+    return {"recurrence_exact": rec, "even_limit_polynomial": str(sp.factor(lim)),
+            "even_limit_edge_x": str(sp.N(xinf, 25)),
+            "window_scan": {"grid": GRID, "m_max": MBIG,
+                            "pairs_with_both_(5,1)_and_(4,2)_nonnegative": bad}}
 
 
 if __name__ == "__main__":

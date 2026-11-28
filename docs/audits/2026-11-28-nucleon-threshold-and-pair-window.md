@@ -151,7 +151,21 @@ Two further findings:
 - **Odd and even bonds behave differently.** Odd bond counts lose confinement early and their edges fall toward `0` as `m` grows. Even counts keep it until about `x = 0.63`, and their edges decrease toward a limit near `0.6278`.
 - **The single-bond pair breaks at `q = √φ`.** There `q² = φ` and `x = √5 − 2 = φ⁻³`.
 
-Scope. `m ≤ 8` is exact. The window scan of §3 measured `m ≤ 40` and found no pair confined above `q_D`. "`q_D` is the edge for all `m`" is therefore proved for `m ≤ 8` and measured for `m ≤ 40`. For all `m` it is not shown.
+**All m: the bond recurrence.** Every block character of `(3,3,m)` satisfies
+
+    χ_{m+3} = −(1+x)·χ_{m+2} + (1+x)·χ_{m+1} + χ_m.
+
+This holds as an exact polynomial identity at `m = 1..5` on `(5,1)`, `(4,2)` and `(3,3)`. It says that the bond word has eigenvalues `1` and `μ, ν`, the roots of `μ² + (2+x)μ + 1`. The pair `(μ, ν)` has the same shape as the vertex's, with trace `−2 − x` in place of `−1 − x`. So `χ_m = α + βμ^m + γν^m`, with `μ < −1 < ν < 0`. Two consequences:
+
+- **Odd m** pick up the sign of `μ^m < 0`. On `(4,2)` the coefficient `β` is positive, so every odd pair is eventually unconfined at every `x > 0`. This is why the odd edges fall to 0.
+- **Even m** are decided on `(5,1)`, where `β = (1 − x²) − x^{3/2}(x+2)/√(x+4)`. It vanishes where `(1−x²)²(x+4) = x³(x+2)²`, which reduces to the cubic **`6x³ + 8x² − x − 4 = 0`**. So the even edges decrease to `x∞ = 0.6271872340…`, that is `q = 1.4715206567`, which lies below `x_D`.
+
+The probe also generates `χ_m` from the recurrence on a 200-point grid of `(x_D, √3 − 1]` for every `m ≤ 400`. No pair is confined there on both `(5,1)` and `(4,2)`.
+
+Scope:
+- `m ≤ 8` is exact.
+- The recurrence is an exact identity at five steps per block. The matrix identity behind it, `(B − 1)(B² + (2+x)B + 1) = 0` on each block, is not proved.
+- "`q_D` is the edge for all `m`" holds on the grid for `m ≤ 400`, with the large-`m` sign derived. A proof for every `m` would bound the `α + γν^m` terms. That is not done.
 
 **The closed-form ladder.** In the ruled direction, q falls, and the edges in `x = h²` are reached in this order: `1` (`φ`, odd powers become possible), `√3 − 1` (nucleons), `(√19 − 3)/2` (bonded pairs, `m = 2`), `√2 − 1` (`4₁` leaves), `√5 − 2` (single-bond pairs, `q = √φ`). The order is proved in `edges_ordered`.
 
