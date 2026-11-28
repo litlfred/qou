@@ -43,8 +43,8 @@ import QOU.EightfoldWay.Sym2AdjointSpinTwo
 --   - `proof-objects.json` in the repo root tracks formalization status
 --   - LeanBlueprint macros in the LaTeX source link to declarations here
 
--- NOTE: Fred2005 has moved to folio/fred2005-formal-groups/lean/
--- import Fred2005
+-- NOTE: Leitner2005 has moved to folio/leitner2005-formal-groups/lean/
+-- import Leitner2005
 
 import QOU.Core.Basic
 import QOU.Core.LawvereCut

@@ -12,7 +12,7 @@ Poisson structure `π`,
 Its consequence (Prop. 1.13) is that `Δ` descends to an algebra map `U → U ⊗ U` on
 `U = T / (fg − gf − π(f, g))`. Everything there is over a field of characteristic `p`.
 
-**Corrected 2026-11-21.** This module used to cite "[fred2005, Theorem 4.12]" for the claim
+**Corrected 2026-11-21.** This module used to cite "[leitner2005, Theorem 4.12]" for the claim
 that the Frobenius relation is preserved under the deformation and survives the passage
 from characteristic `p` to characteristic `0`. arXiv:math/0602138 has no Theorem 4.12,
 makes no characteristic-`0` claim, and its condition is not the Frobenius relation. Two
@@ -145,7 +145,7 @@ projection (AGENTS.md §3b-cond item 5), trading one flagged shape for another.
 Taking a `FilteredBialgebra` as a hypothesis *assumes* strong multiplicativity;
 no theorem over such a hypothesis can prove it.
 
-**What [fred2005, Thm 4.12] actually asserts is a CONSTRUCTION, not a property
+**What [leitner2005, Thm 4.12] actually asserts is a CONSTRUCTION, not a property
 of a given bialgebra**: that a Gröbner–Shirshov basis for the rewriting system
 yields a `FilteredBialgebra` on `Dist(G)` — i.e. that `comul_is_alg_hom` can be
 *discharged* from the GS data, via the explicit formal group law, the

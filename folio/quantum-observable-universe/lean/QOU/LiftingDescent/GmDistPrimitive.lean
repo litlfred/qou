@@ -25,7 +25,7 @@ convolution `⟨μ * ν, f⟩ = ⟨μ ⊠ ν, f(F(X, Y))⟩`. For the multiplica
 
 Pure algebra, sorry-free. No measured values.
 
--- Ref: [fred2005]
+-- Ref: [leitner2005]
 -/
 
 namespace QOU.FormalGroups

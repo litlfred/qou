@@ -251,7 +251,7 @@
             ]
           }
         ],
-        "_visualiser_comment": "The Lean store: the combined render of all three packages (cat/folio-assistant-sci/lean-docs, mounted at lean/), which the per-package sub-KGs (lean, lean-ugb, lean-fred2005) are cut from. The site does not publish the combined render; /lean/ is a page listing the three sub-KGs, written by scripts/site-step.sh lean."
+        "_visualiser_comment": "The Lean store: the combined render of all three packages (cat/folio-assistant-sci/lean-docs, mounted at lean/), which the per-package sub-KGs (lean, lean-ugb, lean-leitner2005) are cut from. The site does not publish the combined render; /lean/ is a page listing the three sub-KGs, written by scripts/site-step.sh lean."
       }
     },
     {
@@ -260,7 +260,7 @@
       "graphTypologies": [
         "lean"
       ],
-      "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Fred2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
+      "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
       "coverage": {
         "visualiser": [
           {
@@ -280,7 +280,7 @@
       "graphTypologies": [
         "lean"
       ],
-      "description": "Lean sub-KG of the ugb Lake package (libraries UGB and UGBBlocks). Owner ruling 2026-11-24, \"separate qou, UGB and Fred2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/ugb/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
+      "description": "Lean sub-KG of the ugb Lake package (libraries UGB and UGBBlocks). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/ugb/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
       "coverage": {
         "visualiser": [
           {
@@ -295,23 +295,23 @@
       }
     },
     {
-      "id": "lean-fred2005",
-      "path": "folio/fred2005-formal-groups/lean/",
+      "id": "lean-leitner2005",
+      "path": "folio/leitner2005-formal-groups/lean/",
       "graphTypologies": [
         "lean"
       ],
-      "description": "Lean sub-KG of the fred2005 Lake package (libraries Fred2005 and Fred2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Fred2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/fred2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
+      "description": "Lean sub-KG of the leitner2005 Lake package (libraries Leitner2005 and Leitner2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/leitner2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
       "coverage": {
         "visualiser": [
           {
-            "ref": "lean/fred2005/index.html",
-            "title": "Lean: Fred2005",
+            "ref": "lean/leitner2005/index.html",
+            "title": "Lean: Leitner2005",
             "writer": [
               "scripts/site-step.sh"
             ]
           }
         ],
-        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` (never committed): folio-assistant-sci lean-kg-publish --from-kg cuts this package's sub-KG out of the mounted Lean store (lean-docs, cat/folio-assistant-sci/lean-docs) with --modules the roots of its lakefile and --sibling the other packages' roots, at route lean/fred2005/, so no Lean is built for the site. It is staged before the document pages (site:document passes it as --lean-docs-index, so each block's ∀ links into its own paper's sub-KG) and moved into the site by site:lean. Ruling \"2 verso\" later adds the Verso render at verso/fred2005/."
+        "_visualiser_comment": "Built at publish by `scripts/site-step.sh` (never committed): folio-assistant-sci lean-kg-publish --from-kg cuts this package's sub-KG out of the mounted Lean store (lean-docs, cat/folio-assistant-sci/lean-docs) with --modules the roots of its lakefile and --sibling the other packages' roots, at route lean/leitner2005/, so no Lean is built for the site. It is staged before the document pages (site:document passes it as --lean-docs-index, so each block's ∀ links into its own paper's sub-KG) and moved into the site by site:lean. Ruling \"2 verso\" later adds the Verso render at verso/leitner2005/."
       }
     }
   ],
