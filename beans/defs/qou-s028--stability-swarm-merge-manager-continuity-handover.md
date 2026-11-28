@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T15:11:06Z
+updated_at: 2026-11-28T15:18:44Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -243,3 +243,4 @@ Verbatim (`2026-11-28`): *"make sure you are working proton pin... no longer muo
 - **2026-11-28 (`#10035` landed)**: Merged PR `#10035` (`d2d7f11455a6` -> `4e02b32373c9dfd5dc96a0382c66d4a8627b43dc`, `MISSING: 0`, `qou-zynz`, `qou-zwzd`, & `qou-zxlz` completed); `51` QOU PRs + `2` platform KG PRs = `53` PRs landed in session.
 
 - **2026-11-28 (`#10037`, `#10039`, `#10040` landed)**: Merged PR `#10037` (`f336afbf70e1` -> `5ef1d6376cb1cbe8e0031b97c1b694ed4a70b92d`), PR `#10039` (`76620063e877` -> `a5ab6bcab40795fc95bf31d1769c43497e3c939c`, `qou-zzhw`, `qou-zuln`, `46ke` completed, `codata_truncation_audit` `exit 0`), and PR `#10040` (`bae80a340168` -> `e8c9a97154c2256e71fa925f668e7aa5b99d5c17`, `cdup` completed); `54` QOU PRs + `2` platform KG PRs = `56` PRs landed in session.
+- **2026-11-28 (`#10041` & `#10042` landed)**: Merged PR `#10041` (`a82f7113fe8e` -> `c62fa6218d668f8cfe923830e90be84130c8f9b3`, `5lcg`, `qou-zovy`, `qou-hnri`, `qou-zkzs` completed) and PR `#10042` (`67a9b0351def` -> `1b28564df68ccd3cbbc42cdb138673d272f81356`, `qou-zuva`, `qou-zuk4` completed); `56` QOU PRs + `2` platform KG PRs = `58` PRs landed in session.

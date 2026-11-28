@@ -1,13 +1,13 @@
 ---
 # qou-hnri
 title: 'Three different filtrations are all called depth: transcendence n, partition depth(lambda), curvature-rank k'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T13:59:16Z
-updated_at: 2026-10-04T15:25:04Z
+updated_at: 2026-11-28T15:18:44Z
 parent: qou-lv2z
 ---
 
@@ -30,3 +30,5 @@ AND THE PRIOR AUDIT IS MUCH STRONGER THAN A NAMING COMPLAINT: object 2 (image of
 CONSEQUENCE BEYOND NOTATION: the curvature-rank attack route (option C of docs/audits/2026-09-04-depth-one-is-empty.md) is DEAD - the curvature 2-cocycle F has no established filtration to be a cocycle on. And conj:two-filtration-bridge, which is the corpus's own statement of the owner's 'maps and operators are related to filtration' question, flags in its OWN statement that it presupposes the unestablished word-to-partition step.
 
 So the notation drain should be scoped as: transcendence depth n, cell lambda_K, curvature-rank k - and it should record that the third is currently attached to no well-defined filtration.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10041` (`claude/drain-5lcg-scope-b-and-zovy-depth-notation-20261128` @ `a82f7113fe8e`) onto `origin/main` at `c62fa6218d668f8cfe923830e90be84130c8f9b3` (`MISSING: 0`). Marked `completed`.

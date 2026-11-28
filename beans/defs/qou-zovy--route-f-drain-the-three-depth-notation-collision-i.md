@@ -1,13 +1,13 @@
 ---
 # qou-zovy
 title: 'ROUTE F: drain the three-depth notation collision in the notation register'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T20:42:09Z
-updated_at: 2026-10-04T15:13:53Z
+updated_at: 2026-11-28T15:18:44Z
 parent: qou-lv2z
 ---
 
@@ -112,3 +112,5 @@ Re-close it when the work its body names is actually done.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10041` (`claude/drain-5lcg-scope-b-and-zovy-depth-notation-20261128` @ `a82f7113fe8e`) onto `origin/main` at `c62fa6218d668f8cfe923830e90be84130c8f9b3` (`MISSING: 0`). Marked `completed`.
