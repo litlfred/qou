@@ -22,9 +22,10 @@ Static and conservative. It resolves:
   * `importlib.util.spec_from_file_location(name, <path>)` at module scope,
     with the same kind of path expression.
 
-An imported module counts when its OWN module-scope code raises (a
-`set_compute_dps()` / `workdps` call, or an `X.dps = ...` / `X.prec = ...`
-assignment), or when it imports, by the same rules, a module that does
+An imported module counts when its OWN module-scope code raises the global
+precision (a `set_compute_dps()` call, or an `X.dps = ...` / `X.prec = ...`
+assignment; a `with workdps(...)` block restores dps on exit and does not
+count), or when it imports, by the same rules, a module that does
 (depth-limited). Anything it cannot resolve is treated as not raising, so it
 under-reports rather than over-reports.
 """
@@ -35,41 +36,44 @@ import ast
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RAISERS = {"set_compute_dps", "workdps"}
 _MAX_DEPTH = 3
 
 
 def _module_stmts(body: list) -> list:
-    """Module-scope statements, descending into try/if/with (not def/class)."""
+    """Statements that run unconditionally at import, in source order.
+
+    Descends into `try:` bodies / `finally:` and `with` blocks, which run on
+    import. Does NOT descend into `if` (a branch may not run: substrate
+    `q_parameter` raises dps only on its muon-anchor branch, measured dps 15
+    after import on the default anchor), `except` / `else`, loops, or
+    def/class bodies. Conservative: it can only miss a raise.
+    """
     out: list = []
     for n in body:
-        if isinstance(n, ast.If) and "__main__" in ast.dump(n.test):
-            continue                 # a __main__ body does not run on import
         out.append(n)
-        if isinstance(n, (ast.Try, ast.If, ast.With)):
-            for attr in ("body", "orelse", "finalbody"):
-                out.extend(_module_stmts(getattr(n, attr, None) or []))
-            for h in getattr(n, "handlers", None) or []:
-                out.extend(_module_stmts(h.body))
+        if isinstance(n, ast.Try):
+            out.extend(_module_stmts(n.body))
+            out.extend(_module_stmts(n.finalbody))
+        elif isinstance(n, ast.With):
+            out.extend(_module_stmts(n.body))
     return out
 
 
 def stmt_raises_locally(stmt: ast.stmt) -> bool:
-    """Does this single statement itself raise working precision?"""
+    """Does this single statement raise the GLOBAL working precision?
+
+    Only a `set_compute_dps()` call or an `X.dps = ...` / `X.prec = ...`
+    assignment. A `with mp.workdps(...)` block restores dps when it exits, so
+    it raises nothing for the importer and does not count here.
+    """
     if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
         f = stmt.value.func
         nm = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
-        if nm in RAISERS:
+        if nm == "set_compute_dps":
             return True
     if isinstance(stmt, ast.Assign):
         for t in stmt.targets:
             if isinstance(t, ast.Attribute) and t.attr in {"dps", "prec"}:
-                return True
-    if isinstance(stmt, ast.With):
-        for item in stmt.items:
-            f = getattr(item.context_expr, "func", None)
-            nm = (f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")) if f else ""
-            if nm in RAISERS:
                 return True
     return False
 
@@ -135,6 +139,7 @@ class _Resolver:
         self.env: dict[str, Path] = {}
         self.roots: list[Path] = [self.path.parent, HERE, HERE / "substrate"]
         self.tree = tree
+        self.pending_specs: list[Path] = []
 
     def observe(self, stmt: ast.stmt) -> None:
         """Update path bindings / sys.path roots from one module statement."""
@@ -169,13 +174,21 @@ class _Resolver:
                 if cand.is_file():
                     out.append((name, cand))
                     break
-        # importlib.util.spec_from_file_location(name, <path>) at module scope
-        for node in ast.walk(stmt) if isinstance(stmt, (ast.Assign, ast.Expr)) else ():
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
-                    and node.func.attr == "spec_from_file_location" and len(node.args) >= 2:
-                p = _eval_path(node.args[1], self.env, self.path)
-                if p is not None and p.is_file():
-                    out.append((p.stem, p))
+        # importlib: `spec = importlib.util.spec_from_file_location(name, <path>)`
+        # records the file; the module's code runs at `<...>.exec_module(...)`,
+        # so that is the line credited.
+        if isinstance(stmt, ast.Assign):
+            for node in ast.walk(stmt.value):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                        and node.func.attr == "spec_from_file_location" and len(node.args) >= 2:
+                    p = _eval_path(node.args[1], self.env, self.path)
+                    if p is not None and p.is_file():
+                        self.pending_specs.append(p)
+        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call) \
+                and isinstance(stmt.value.func, ast.Attribute) \
+                and stmt.value.func.attr == "exec_module":
+            out.extend((p.stem, p) for p in self.pending_specs)
+            self.pending_specs = []
         return out
 
 
@@ -225,7 +238,14 @@ def self_test(tmp: Path) -> list[tuple[str, bool]]:
     (tmp / "p").mkdir(exist_ok=True)
     (tmp / "lib" / "mainonly.py").write_text(
         "import mpmath as mp\nif __name__ == '__main__':\n    mp.mp.dps = 50\n")
+    (tmp / "lib" / "branchy.py").write_text(
+        "import mpmath as mp\nimport os\nif os.environ.get('NOPE_X'):\n    mp.mp.dps = 50\n")
+    (tmp / "lib" / "scoped.py").write_text(
+        "import mpmath as mp\nwith mp.workdps(60):\n    X = mp.mpf(1)\n")
     cases = {
+        "a module that only uses `with workdps` raises nothing globally":
+            ("import sys\nfrom pathlib import Path\nHERE = Path(__file__).resolve().parent\n"
+             "sys.path.insert(0, str(HERE.parent / 'lib'))\nimport scoped\n", False),
         "a raise inside the imported module's __main__ block does not count":
             ("import sys\nfrom pathlib import Path\nHERE = Path(__file__).resolve().parent\n"
              "sys.path.insert(0, str(HERE.parent / 'lib'))\nimport mainonly\n", False),
@@ -242,7 +262,14 @@ def self_test(tmp: Path) -> list[tuple[str, bool]]:
              "sys.path.insert(0, str(HERE.parent / 'lib'))\nimport relay\n", True),
         "importlib spec_from_file_location of a raiser":
             ("import importlib.util\nfrom pathlib import Path\nHERE = Path(__file__).resolve().parent\n"
-             "spec = importlib.util.spec_from_file_location('r', HERE.parent / 'lib' / 'raiser.py')\n", True),
+             "spec = importlib.util.spec_from_file_location('r', HERE.parent / 'lib' / 'raiser.py')\n"
+             "m = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(m)\n", True),
+        "importlib spec created but never executed":
+            ("import importlib.util\nfrom pathlib import Path\nHERE = Path(__file__).resolve().parent\n"
+             "spec = importlib.util.spec_from_file_location('r', HERE.parent / 'lib' / 'raiser.py')\n", False),
+        "a raise only inside an `if` branch of the imported module does not count":
+            ("import sys\nfrom pathlib import Path\nHERE = Path(__file__).resolve().parent\n"
+             "sys.path.insert(0, str(HERE.parent / 'lib'))\nimport branchy\n", False),
     }
     out = []
     for i, (label, (src, want)) in enumerate(cases.items()):
