@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bugeaud2004",
+  "type": "book",
+  "title": "Approximation by Algebraic Numbers",
+  "author": [
+    {
+      "family": "Bugeaud",
+      "given": "Yann"
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "collection-title": "Cambridge Tracts in Mathematics",
+  "collection-number": 160,
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "ISBN": "978-0521823296",
+  "DOI": "10.1017/CBO9780511542886",
+  "URL": "https://doi.org/10.1017/CBO9780511542886",
+  "note": "Cambridge Tracts in Mathematics 160, Cambridge University Press (2004). Comprehensive reference for Mahler's classification, Weil heights, Mahler measures, and quantitative approximation of real/complex numbers by algebraic numbers of bounded degree and height (`h_Weil(alpha) = m(P_min) / deg(P_min)`). Verified via Crossref API (2026-11-28)."
+}
