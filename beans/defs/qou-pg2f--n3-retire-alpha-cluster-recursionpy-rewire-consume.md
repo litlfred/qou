@@ -1,11 +1,11 @@
 ---
 # qou-pg2f
 title: 'N3 [Retire alpha_cluster_recursion.py & Rewire Consumers]: Excise Non-Lean 64 m_e G + Vol(7^2_1) Cluster Recursion & Wire Lean-Backed Simplicial/H_4 Compute'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T09:36:33Z
-updated_at: 2026-11-19T09:36:33Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-8ffl
 ---
 
@@ -18,3 +18,8 @@ Parent Epic: `qou-8ffl`. Coordinates with `qou-yd54` and depends on `N1` + `N2`.
    - Audit every live importer of `alpha_cluster_recursion.py` and `magic_A_formula.py` (`b_over_a_v5_unified.py`, `canonical_isotope_witness.py`, `mass_binding_dashboard.py`, `atlas_render_canonical_table.py`, etc.).
 2. **Rewire Consumers to Lean-Backed Multi-Crossing Simplicial / `H_4(q_2t)` + GPMT Compute:**
    - Replace `alpha_cluster_recursion` imports with the `N1`/`N2` Lean-backed parameter-free `H_4(q_2t)` + GPMT + transfer-matrix Gröbner–Shirshov facade, move `alpha_cluster_recursion.py` out of active production paths, and verify `0` float64 and `0` broken witness dependencies.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 8 (`a508bf94`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
+- **Branch:** `claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`

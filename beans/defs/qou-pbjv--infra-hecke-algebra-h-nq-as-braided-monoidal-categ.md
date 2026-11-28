@@ -1,13 +1,13 @@
 ---
 # qou-pbjv
 title: 'Infra: Hecke algebra H_n(q) as braided monoidal category in Lean (n≥3) — τ-functor F1/F2 source'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T23:53:03Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-o9ge
 ---
 
@@ -22,3 +22,8 @@ The dominant Mathlib gap behind the τ-functor (PR #4028). Mathlib has no H_n(q)
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 9 (`62596b78`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6`
+- **Branch:** `claude/drain-pbjv-hecke-braided-monoidal-category-20261128`

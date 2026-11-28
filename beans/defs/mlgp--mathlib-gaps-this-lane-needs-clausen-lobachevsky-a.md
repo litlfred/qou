@@ -1,7 +1,7 @@
 ---
 # mlgp
 title: 'Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - mathlib-gap
     - hyperbolic-volume
 created_at: 2026-08-09T19:45:00Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-c8p8
 ---
 
@@ -569,3 +569,6 @@ unmoved.
 - **Holder:** Sibling 1 (`487a37fa`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`
 - **Branch:** `claude/drain-mlgp-rivin-affine-concavity-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10176 (`RivinAffineSliceStrictConcavity.lean`) (`9699ebd4b6b780eff08faa680c535d46036082a3`).

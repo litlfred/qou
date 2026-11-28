@@ -1,13 +1,13 @@
 ---
 # qou-2u6r
 title: 'CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:06Z
-updated_at: 2026-11-28T21:55:00Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-mub3
 ---
 
@@ -73,3 +73,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8475, closed o
 - **Holder:** Sibling 11 (`e98f8bcc`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
 - **Branch:** `claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10177 (`bryant1987` & `[hitchin2000]` G2 3-form stabiliser) (`a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94`).

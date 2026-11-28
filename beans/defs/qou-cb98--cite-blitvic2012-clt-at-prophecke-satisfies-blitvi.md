@@ -1,13 +1,13 @@
 ---
 # qou-cb98
 title: Cite [blitvic2012-clt] at prop:hecke-satisfies-blitvic-hypothesis
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:12Z
-updated_at: 2026-11-28T21:55:00Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-mub3
 ---
 
@@ -36,3 +36,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8486, closed o
 - **Holder:** Sibling 11 (`e98f8bcc`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
 - **Branch:** `claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10177 (`[blitvic2012-clt]` Thm 2 eqs. 12-13) (`a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94`).

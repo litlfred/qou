@@ -1,13 +1,13 @@
 ---
 # qou-x09d
 title: 'GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - 8f-decide
 created_at: 2026-11-27T20:00:00Z
-updated_at: 2026-11-27T20:00:00Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-x08k
 ---
 
@@ -25,3 +25,8 @@ Open (keep this bean open until the math closes):
 3. Λ²W ≅ Wᘁ is a hypothesis; would follow from a perfect wedge pairing.
 4. Multi-fibre groupoid not examined as a source of the Z/3.
 5. Corpus defect: braiding-eigenvalue-extraction asserts λ₊λ₋ = −1, which is the GL_q normalisation, inconsistent with Λ²V ≅ 1 in Rep_q(SL2). Not edited.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 1 (`487a37fa`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`
+- **Branch:** `claude/drain-x09d-exterior-pivotal-wedge-duality-20261128`

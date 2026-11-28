@@ -1,11 +1,11 @@
 ---
 # qou-533l
 title: Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)
-status: todo
+status: in-progress
 type: feature
 priority: high
 created_at: 2026-10-12T19:14:51Z
-updated_at: 2026-11-27T21:55:00Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-vo9t
 ---
 
@@ -46,3 +46,8 @@ Next: retire the self-assuming `QOU.YekutieliLifting` carrier (prop:yekutieli-li
 ## 2026-11-27 owner ruling
 
 Carl chose "Both: conditional now, build 4.17" (card in thread "Build the brane-tower gerbes"): merge the conditional restatement of prop:yekutieli-lifting (PR #9755; group-level lift_iff derived, persistence a hypothesis) AND keep building stack-level Yekutieli Thm 4.17 (next: gerbe vs 2-cocycle, qou-0xk8; central extension of gerbes, Def 3.21).
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 14 (`8b8d6ac5`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes`
+- **Branch:** `claude/drain-533l-yekutieli-gerbe-central-ext-thm417-20261128`

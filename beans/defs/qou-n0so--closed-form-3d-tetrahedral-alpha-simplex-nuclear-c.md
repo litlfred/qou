@@ -1,11 +1,11 @@
 ---
 # qou-n0so
 title: Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination & Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T06:42:39Z
-updated_at: 2026-11-19T06:42:39Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-v2om
 ---
 
@@ -46,3 +46,8 @@ Nuclide |  Z |   N |   A | B_AME (MeV) | E_C (MeV) | B_old (MeV) | B_old nn-shar
 3. **Deliverables:**
    - Derive the closed-form 3D simplex coordination operator and Pauli content-sum asymmetry term directly from the $H_{3A}(q_0)$ confinement SDP / Wedderburn trace without free parameters.
    - Formalize the content-sum isospin quadratic identity in Lean and verify across the full 10-nuclide table (`2H`..`238U`).
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 8 (`a508bf94`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
+- **Branch:** `claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`

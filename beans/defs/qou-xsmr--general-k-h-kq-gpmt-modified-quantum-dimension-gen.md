@@ -1,11 +1,11 @@
 ---
 # qou-xsmr
 title: General-K H_K(q) GPMT Modified Quantum Dimension Generating Function & Mayer/Ursell Cluster Resummation
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T06:41:41Z
-updated_at: 2026-11-19T06:41:41Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-rgj8
 ---
 
@@ -40,3 +40,8 @@ K | #parts | #ord-1 (c=-2) | #ord>=2 | 2-row sum | s_GPMT(K) (signed) | Mayer cu
    Derive and formalize in Lean (`folio/quantum-observable-universe/lean/QOU/`) the exponential cumulant generating function
    $$\mathcal{Z}_{\mathrm{GPMT}}(t; q) = 1 + \sum_{K\ge 3} s_{\mathrm{GPMT}}(K; q)\frac{t^K}{K!} = \exp\!\left(\sum_{K\ge 3} \mu_K(q)\frac{t^K}{K!}\right)$$
    and its Borel/Padé cluster resummation screening the $\binom{A}{2}$ pairwise divergence at large $A$.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 4 (`b9bebe13`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`
+- **Branch:** `claude/drain-ozdk-xsmr-second-order-gpmt-cabled-20261128`

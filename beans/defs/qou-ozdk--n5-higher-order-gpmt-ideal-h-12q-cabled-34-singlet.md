@@ -1,11 +1,11 @@
 ---
 # qou-ozdk
 title: 'N5 [Higher-Order GPMT Ideal & H_12(q) Cabled (3^4) Singlet Bridge]: Formalize (z - z_D)^m Filtration & Bridge H_12(q) supset H_3(q)^4 to H_4(q) Alpha Cell'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-19T11:13:48Z
-updated_at: 2026-11-20T16:40:00Z
+updated_at: 2026-11-28T22:00:00Z
 parent: qou-8ffl
 ---
 
@@ -27,3 +27,8 @@ Completed & Red-Team PASSED (`0` blockers): `folio/quantum-observable-universe/l
 
 ## Reopened (owner instruction 2026-11-20, via W12)
 This bean was set to completed by local commits on `cat/cat-harness/beans` (e223ed1 / 4fcd2cb / 89bb5e0, 2026-11-19, `litlfred@fenugreek.home`, no session trailer). The Lean / probe / witness files its resolution names are not on main, on any branch, or in any PR found by the bean id (measured 2026-11-20). See GAP bean qou-w12g.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:00:00Z)
+- **Holder:** Sibling 4 (`b9bebe13`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`
+- **Branch:** `claude/drain-ozdk-xsmr-second-order-gpmt-cabled-20261128`
