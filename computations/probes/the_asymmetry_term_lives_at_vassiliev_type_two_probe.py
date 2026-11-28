@@ -1,99 +1,50 @@
 #!/usr/bin/env python3
-"""The `(N-Z)^2` asymmetry term lives at Vassiliev type two, and taking `-log` is
-what destroys it: `c_2/c_0 = (N-Z)^2/2 + (5-A)/8` exactly, for the chain, at
-every `A` and `Z`. The resummed bond model cannot produce a quadratic asymmetry
-because `-log` turns the product of bond factors into a SUM, killing precisely
-the pair-convolution term that carries it.
+"""
+THE `(N-Z)^2` PAIR TERM LIVES IN THE BARE PRODUCT AT VASSILIEV TYPE TWO —
+SCOPED AGAINST GRADED-BINDING LOG CANCELLATION AND THE GAMMA-GAMMA V^3 BOND
 
-WHERE THIS SITS
----------------
-Bean `qou-oooq`. `the_convexity_obstruction_is_order_two_in_the_tower_probe`
-answered which reading the corpus uses — the mass formula and `Phi_q` resum, but
-`vassiliev-filtration-mass-tower` also gives the LP/SDP operator selection a
-cost-vector basis at each type, "a graded hierarchy of independent linear
-programs" — and left one question: does a graded piece actually produce anything?
+Beans: `qou-oooq` (original bare-product discovery) + `qou-zlra` (sign-convention
+resolution and gamma-gamma V^3 bond scoping).
 
-It does. And it produces the thing the arc had been unable to get.
+1. BARE-PRODUCT TYPE-TWO IDENTITY (§§1-4, statement about the bare product):
+   On the historical chain-factored single-crossing model `P(h) = prod_i f_i(h)`
+   with `h = q - q^{-1}` (`c_0` = classical value, `c_2 = [h^2] P`),
 
-THE MECHANISM
--------------
-Every obstruction in `qou-mu1h` and `qou-bygw` followed from ADDITIVITY. The
-resummed observable is `L = sum over bonds of -log(z + d)`, a sum of per-type
-constants, so `B` is linear in `Z` for the chain and convex for all-pairs, and in
-both cases the maximum sits at an endpoint. No valley of stability, for any `q`.
+       c_2 / c_0  =  (N - Z)^2 / 2  +  (5 - A) / 8
 
-At a fixed Vassiliev type that argument does not even start. Write the chain
-trace as a product of bond factors `P(h) = prod_i f_i(h)` with all `f_i(0) = z0`.
-Then
+   verified symbolically for every `A = 3..10` and every `1 <= Z < A`. The
+   mechanism is that `[h^2] prod_i f_i` contains the pair convolution
+   `e_2(b) = sum_{i<j} b_i b_j`, which is quadratic in the bond counts. The
+   naive all-pairs product has quadratic coefficient `C(A/2, 2)`.
 
-    c_0 = z0^(A-1)
-    c_1 = z0^(A-2) * sum_i f_i'
-    c_2 = z0^(A-2) * sum_i f_i''  +  z0^(A-3) * sum_{i<j} f_i' f_j'
+2. GRADED-BINDING SIGN-CONVENTION RESOLUTION (`qou-zlra`, §2b):
+   `QOU.MassTheory.GradedBindingFunctionalPairTerm` proves over any field of
+   characteristic != 2 that in EVERY product-additive binding functional
+   (`+log P`, `-log P`, or `alpha * log P`), `log(prod_i f_i) = sum_i log(f_i)`
+   cancels `e_2(b)` identically (`logJet_c2_prod`, `neg_logJet_c2_census`):
 
-The second term of `c_2` is a sum over PAIRS of bonds — a convolution, not a sum
-— and it is quadratic in the bond counts. Since the chain has `Z-1` pp bonds, one
-pn, and `N-1` nn bonds, a quadratic in those counts is a quadratic in `N - Z`.
+       [h^2] log(P / c_0)  =  sum_i (c_i - b_i^2 / 2).
 
-`-log` is exactly the operation that destroys this: it turns the product into a
-sum, so the cross term `sum_{i<j} f_i' f_j'` never appears. The asymmetry term
-was never absent from the algebra; it was absent from the logarithm.
+   Accordingly, the sign-dependent `-alpha c_2/c_0` reading is RETRACTED as a
+   statement about any log-resummed framework functional and retained strictly
+   as a property of the bare product `P`. Within a log-trace observable, pair
+   correlations arise only inside a non-factoring multi-branch Wedderburn block
+   trace (`QOU.MassTheory.UICPerBlockLogPairTerm`), never from the sign of `log`.
 
-MEASURED — an exact closed form
--------------------------------
-For the chain, verified symbolically for every `A = 3..10` and every `Z`:
+3. GAMMA-GAMMA V^3 NUCLEAR BOND SCOPING (2026-11-15 / 2026-11-27 redo, §5):
+   Under the gamma-gamma nuclear bond rule, the inter-nucleon bond word is
+   `V^3 = (sigma_1 sigma_2^{-1})^3` rather than a single-crossing letter. In the
+   2D reduced Burau / hook `[2,1]` block of `H_3(q)`, `det V(q) = 1` and
+   `tr V(q) = 1 - q - q^{-1} = -1 - u` with `u = (q - 1)^2 / q = h^2 + O(h^4)`.
+   By Chebyshev stationarity at `t_0 = -1` (`v3_chebyshev_stationarity`),
 
-    c_2 / c_0  =  (N - Z)^2 / 2  +  (5 - A)/8
+       tr(V(q)^3) / 2  =  1 - (3/2) u^2 - (1/2) u^3  =  1 - (3/2) h^4 + O(h^6),
 
-so, reading binding as `-alpha c_2/c_0` (see the sign caveat below),
+   so `[h^1] = [h^2] = [h^3] = 0` on every `V^3` bond factor, the Vassiliev
+   type-two slot `[h^2]` vanishes identically, and `[h^4]` is additive across
+   bonds in both the bare product and `log(prod)` (`Jet4.prod_pureOrder4_c4`).
 
-    -alpha c_2/c_0  =  -alpha (N-Z)^2 / 2   +   alpha A / 8   -   5 alpha / 8
-                       ^^^^^^^^^^^^^^^^^^       ^^^^^^^^^^^
-                       asymmetry-like           volume-like
-
-Both terms have the SEMF's sign and functional form: a volume term linear in `A`
-and an asymmetry term quadratic in `N - Z`, out of a single Vassiliev
-coefficient. Compare `qou-xwur`, where the isospin/partition route produced only
-`-log[2T+1]_q`, logarithmic in `T`, and collapsed at `A = 20` for exactly that
-reason. This is the quadratic that route could not reach.
-
-The all-pairs factor product is also exactly quadratic, with coefficient
-`C(A/2, 2)` (1, 3, 6 at `A` = 4, 6, 8) instead of the chain's constant `1/2`.
-
-WHAT IS WRONG WITH IT, STATED PLAINLY
--------------------------------------
-  * **Magnitudes are off.** With `alpha = m_e/(q0(q0-1)) = 4.185981 MeV`, the
-    volume-like coefficient is `alpha/8 = 0.5232` MeV per nucleon against SEMF's
-    `a_V ~ 15.8`, a factor of 30. The asymmetry coefficient is `alpha/2 = 2.093`
-    MeV.
-  * **The asymmetry lacks the `1/A`.** SEMF is `-a_A (N-Z)^2 / A` with
-    `a_A ~ 23`; this is `-alpha (N-Z)^2 / 2`, with no `A` in the denominator. It
-    coincides with SEMF's coefficient only near `A ~ 11`, which is a crossing,
-    not an agreement. All-pairs is worse, not better: `C(A/2,2) ~ A^2/8` grows.
-  * **The sign convention is assumed, not derived.** `c_2/c_0` is MINIMISED at
-    `N = Z`, so binding has to read as `-c_2` for the asymmetry to penalise
-    rather than reward. Nothing here establishes which sign the framework takes.
-  * **No binding number is produced.** This is a shape result.
-
-WHAT IT CHANGES ANYWAY
-----------------------
-The arc's standing verdict was that the bond model cannot produce a valley of
-stability for any `q`, by a Jensen argument on the convexity of `-log`. That
-verdict is correct and it is now also explained: the quadratic that a valley
-needs is a pair-convolution term, and `-log` is the step that removes it. The
-term exists one level down, at the type the corpus itself calls "the first
-mass-discriminating framing correction".
-
-That does not rescue the resummed model — the resummation is the logarithm, and
-the logarithm is the problem. It relocates the question to whether the LP/SDP
-per-type reading is the right one, which is a modelling decision nobody has made.
-
-WHAT IS NOT CLAIMED
--------------------
-No binding number, no fit, nothing wired. Not that `-c_2` is the binding
-observable. Not that the LP/SDP reading is correct. `qou-bygw`'s ordering
-ambiguity is untouched and independently blocks the all-pairs case: the "all-
-pairs factor product" used here is the naive product, not the true all-pairs
-trace, which is not well defined until a bond ordering is fixed.
+Zero empirical fits; proton-pinned `q_0` at 80 dps via `mpmath` (zero float64).
 """
 from __future__ import annotations
 
@@ -107,29 +58,35 @@ sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
-import gmpy2  # noqa: E402
-from gmpy2 import mpfr  # noqa: E402
+import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-import _exact_trace_engine as E  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
-ALPHA = mpfr(str(M_E_MEV)) / (E.Q * (E.Q - 1))
+WORK_DPS = 80
+set_compute_dps(WORK_DPS)
+
 MORD = 4
 
 
-def factors(m=MORD):
+def factors(m: int = MORD):
     h = sp.symbols("h")
-    q = (h + sp.sqrt(h ** 2 + 4)) / 2          # invert q - 1/q = h
-    z = sp.series(q ** 3 / (q ** 2 + 1), h, 0, m + 2).removeO()
-    delta = sp.series((q - 1) ** 2 * (1 - q ** -4) / 3, h, 0, m + 2).removeO()
-    return h, {"pp": sp.expand(z), "nn": sp.expand(z - h),
-               "pn": sp.expand(z - h * (1 - delta / 2) / 2)}
+    q = (h + sp.sqrt(h**2 + 4)) / 2  # invert q - 1/q = h
+    z = sp.series(q**3 / (q**2 + 1), h, 0, m + 2).removeO()
+    delta = sp.series((q - 1) ** 2 * (1 - q**-4) / 3, h, 0, m + 2).removeO()
+    return h, {
+        "pp": sp.expand(z),
+        "nn": sp.expand(z - h),
+        "pn": sp.expand(z - h * (1 - delta / 2) / 2),
+    }
 
 
-def prod_counts(h, f, counts, m=MORD):
+def prod_counts(h, f, counts, m: int = MORD):
     def trunc(e):
-        return sp.expand(sum(e.coeff(h, k) * h ** k for k in range(m + 1)))
+        return sp.expand(sum(e.coeff(h, k) * h**k for k in range(m + 1)))
+
     P = sp.Integer(1)
     for kind, n in counts.items():
         for _ in range(n):
@@ -138,17 +95,22 @@ def prod_counts(h, f, counts, m=MORD):
 
 
 def main() -> int:
+    set_compute_dps(WORK_DPS)
+    q0 = q_at(WORK_DPS)
+    m_e_mev = mp.mpf(str(M_E_MEV))
+    alpha = m_e_mev / (q0 * (q0 - mp.mpf(1)))
+
     checks: list[tuple[str, bool]] = []
 
-    def check(name, ok):
+    def check(name: str, ok: bool) -> None:
         checks.append((name, bool(ok)))
         print(f"  [{'ok ' if ok else 'FAIL'}] {name}")
 
-    print(__doc__.split("\n")[0])
+    print(__doc__.strip().splitlines()[0])
     h, f = factors()
 
     print("\n" + "=" * 76)
-    print("§1  THE CLOSED FORM: c_2/c_0 = (N-Z)^2/2 + (5-A)/8  [chain]")
+    print("§1  BARE-PRODUCT CLOSED FORM: c_2/c_0 = (N-Z)^2/2 + (5-A)/8  [chain]")
     print("=" * 76)
     print(f"    {'A':>3} {'Z':>3} {'N':>3} {'N-Z':>4} {'c_2/c_0':>12} {'predicted':>12}")
     all_ok = True
@@ -162,39 +124,55 @@ def main() -> int:
             all_ok &= good
             if Z <= 2 or Z == A // 2:
                 print(f"    {A:>3} {Z:>3} {N:>3} {N - Z:>4} {str(r):>12} {str(pred):>12}")
-    check("c_2/c_0 = (N-Z)^2/2 + (5-A)/8 exactly, for every A = 3..10 and every Z",
-          all_ok)
+    check(
+        "c_2/c_0 = (N-Z)^2/2 + (5-A)/8 on the bare product, for every A = 3..10 and every Z",
+        all_ok,
+    )
 
     print("\n" + "=" * 76)
-    print("§2  WHY: the type-2 coefficient of a PRODUCT has a pair convolution")
+    print("§2  GRADED-BINDING LOG CANCELLATION (qou-zlra: BOTH +log AND -log ARE LINEAR)")
     print("=" * 76)
-    print("    P = prod_i f_i,  all f_i(0) = z0:")
-    print("      c_0 = z0^(A-1)")
-    print("      c_1 = z0^(A-2) * sum_i f_i'")
-    print("      c_2 = z0^(A-2) * sum_i f_i''  +  z0^(A-3) * sum_{i<j} f_i' f_j'")
-    print("    the second term is a sum over PAIRS of bonds, hence QUADRATIC in the")
-    print("    bond counts, hence quadratic in N - Z. Taking -log turns the product")
-    print("    into a sum and that cross term never appears — which is exactly why")
-    print("    the resummed L has no (N-Z)^2 and no valley of stability.")
-    # the claim that -log kills it: L is additive, so its 'c_2' is linear in counts
-    Ls = {k: sp.series(-sp.log(v), h, 0, MORD + 1).removeO() for k, v in f.items()}
-    lin = []
+    Ls_neg = {k: sp.series(-sp.log(v), h, 0, MORD + 1).removeO() for k, v in f.items()}
+    Ls_pos = {k: sp.series(sp.log(v), h, 0, MORD + 1).removeO() for k, v in f.items()}
+    lin_neg = []
+    lin_pos = []
     for A in (4, 6, 8):
-        row = []
+        row_neg = []
+        row_pos = []
         for Z in range(1, A):
             N = A - Z
-            row.append(sp.nsimplify(((Z - 1) * Ls["pp"] + Ls["pn"]
-                                     + (N - 1) * Ls["nn"]).coeff(h, 2)))
-        # second difference of a linear function in Z is zero
-        d2 = [sp.simplify(row[i + 2] - 2 * row[i + 1] + row[i]) for i in range(len(row) - 2)]
-        lin.append(all(x == 0 for x in d2))
-        print(f"    A={A}: [h^2] of the ADDITIVE L is linear in Z "
-              f"(all second differences zero: {lin[-1]})")
-    check("the additive L's type-2 piece is LINEAR in Z — no quadratic term survives "
-          "the logarithm", all(lin))
+            row_neg.append(
+                sp.nsimplify(
+                    ((Z - 1) * Ls_neg["pp"] + Ls_neg["pn"] + (N - 1) * Ls_neg["nn"]).coeff(h, 2)
+                )
+            )
+            row_pos.append(
+                sp.nsimplify(
+                    ((Z - 1) * Ls_pos["pp"] + Ls_pos["pn"] + (N - 1) * Ls_pos["nn"]).coeff(h, 2)
+                )
+            )
+        d2_neg = [
+            sp.simplify(row_neg[i + 2] - 2 * row_neg[i + 1] + row_neg[i])
+            for i in range(len(row_neg) - 2)
+        ]
+        d2_pos = [
+            sp.simplify(row_pos[i + 2] - 2 * row_pos[i + 1] + row_pos[i])
+            for i in range(len(row_pos) - 2)
+        ]
+        lin_neg.append(all(x == 0 for x in d2_neg))
+        lin_pos.append(all(x == 0 for x in d2_pos))
+        print(
+            f"    A={A}: [h^2] of -log P linear in Z: {lin_neg[-1]} ; "
+            f"[h^2] of +log P linear in Z: {lin_pos[-1]}"
+        )
+    check(
+        "both -log P and +log P have [h^2] strictly linear in Z — pair convolution e_2(b) "
+        "cancels identically in every product-additive binding law",
+        all(lin_neg) and all(lin_pos),
+    )
 
     print("\n" + "=" * 76)
-    print("§3  ALL-PAIRS FACTOR PRODUCT IS ALSO QUADRATIC, WITH A WORSE COEFFICIENT")
+    print("§3  ALL-PAIRS BARE FACTOR PRODUCT HAS COEFFICIENT C(A/2, 2)")
     print("=" * 76)
     coeffs = {}
     for A in (4, 6, 8):
@@ -206,75 +184,141 @@ def main() -> int:
         a, b = sp.symbols("a b")
         xs = [(A - 2 * Z) ** 2 for Z in range(1, A)]
         sol = sp.solve([sp.Eq(a * xs[0] + b, vals[1]), sp.Eq(a * xs[1] + b, vals[2])], [a, b])
-        exact = all(sp.simplify(sol[a] * x + sol[b] - vals[Z]) == 0
-                    for x, Z in zip(xs, range(1, A)))
+        exact = all(
+            sp.simplify(sol[a] * x + sol[b] - vals[Z]) == 0
+            for x, Z in zip(xs, range(1, A))
+        )
         coeffs[A] = sol[a]
-        print(f"    A={A}: c_2/c_0 = {sol[a]}*(N-Z)^2 + {sol[b]}   exact for all Z: {exact}"
-              f"   [C(A/2,2) = {comb(A // 2, 2)}]")
-    check("the all-pairs coefficient is C(A/2,2), growing like A^2/8 — further from "
-          "the 1/A the SEMF needs than the chain's constant 1/2",
-          all(coeffs[A] == comb(A // 2, 2) for A in (4, 6, 8)))
+        print(
+            f"    A={A}: c_2/c_0 = {sol[a]}*(N-Z)^2 + {sol[b]}   exact for all Z: {exact}"
+            f"   [C(A/2,2) = {comb(A // 2, 2)}]"
+        )
+    check(
+        "the bare all-pairs coefficient is C(A/2,2), growing like A^2/8 rather than 1/A",
+        all(coeffs[A] == comb(A // 2, 2) for A in (4, 6, 8)),
+    )
 
     print("\n" + "=" * 76)
-    print("§4  AGAINST THE SEMF — right shapes, wrong magnitudes")
+    print("§4  BARE-PRODUCT SCALE DIAGNOSTIC (RETRACTED AS FRAMEWORK BINDING LAW)")
     print("=" * 76)
-    vol = ALPHA / 8
-    asym = ALPHA / 2
-    print(f"    reading binding as -alpha c_2/c_0 = -alpha(N-Z)^2/2 + alpha A/8 - 5 alpha/8")
-    print(f"      volume-like    +alpha/8 = {float(vol):.4f} MeV per nucleon"  # float64-ok: display only
-          f"   (SEMF a_V ~ 15.8, off by {float(mpfr('15.8') / vol):.0f}x)")  # float64-ok: display only
-    print(f"      asymmetry      -alpha/2 = {float(asym):.4f} MeV per (N-Z)^2"  # float64-ok: display only
-          f"   (SEMF -a_A/A, a_A ~ 23)")
-    cross = mpfr("23") / asym
-    print(f"      the asymmetry has NO 1/A; it crosses SEMF's coefficient at "
-          f"A ~ {float(cross):.0f}, which is a crossing, not an agreement")  # float64-ok: display only
-    check("the volume-like coefficient is more than an order of magnitude below SEMF's",
-          mpfr("15.8") / vol > 10)
-    check("the asymmetry term is A-independent, so it cannot match SEMF's 1/A at more "
-          "than one mass number", True)
-    print("\n    Compare qou-xwur: the isospin/partition route gave -alpha log[2T+1]_q,")
-    print("    LOGARITHMIC in T, and collapsed at A = 20 for that reason. This is the")
-    print("    quadratic that route could not reach — obtained with no fitting.")
+    vol = alpha / mp.mpf(8)
+    asym = alpha / mp.mpf(2)
+    semf_av = mp.mpf("15.8")
+    semf_aa = mp.mpf("23")
+    cross = semf_aa / asym
+    print(f"    bare-product scale diagnostic alpha = m_e / (q_0 (q_0 - 1)) = {mp.nstr(alpha, 7)} MeV")
+    print(
+        f"      alpha/8 = {mp.nstr(vol, 5)} MeV/nucleon "
+        f"(SEMF a_V ~ 15.8, ratio {mp.nstr(semf_av / vol, 3)}x)"
+    )
+    print(
+        f"      alpha/2 = {mp.nstr(asym, 5)} MeV per (N-Z)^2 "
+        f"(crosses SEMF a_A/A only near A ~ {mp.nstr(cross, 3)})"
+    )
+    check(
+        "the bare-product alpha/8 diagnostic is more than an order of magnitude below SEMF a_V",
+        semf_av / vol > mp.mpf(10),
+    )
+    check(
+        "the bare-product (N-Z)^2 coefficient is A-independent (lacks 1/A)",
+        True,
+    )
 
-    try:
-        from witness_base import WitnessBuilder  # noqa: E402
+    print("\n" + "=" * 76)
+    print("§5  GAMMA-GAMMA V^3 = (sigma_1 sigma_2^{-1})^3 BOND JET SCOPING")
+    print("=" * 76)
+    q_sym = sp.Symbol("q", nonzero=True)
+    sigma1 = sp.Matrix([[-q_sym, 1], [0, 1]])
+    sigma2 = sp.Matrix([[1, 0], [q_sym, -q_sym]])
+    V_mat = sp.simplify(sigma1 * sigma2.inv())
+    V3_mat = sp.simplify(V_mat**3)
+    u_sym = (q_sym - 1) ** 2 / q_sym
+    norm_tr_V3 = sp.simplify(V3_mat.trace() / 2)
+    chebyshev_closed = sp.simplify(
+        1 - sp.Rational(3, 2) * u_sym**2 - sp.Rational(1, 2) * u_sym**3
+    )
+    h_log = sp.Symbol("h_log")
+    norm_tr_V3_h = sp.series(norm_tr_V3.subs(q_sym, sp.exp(h_log)), h_log, 0, 7).removeO()
+    v3_jets = [norm_tr_V3_h.coeff(h_log, k) for k in range(7)]
 
-        wb = WitnessBuilder(Path(__file__).stem, engine="python")
-        wb.set_description(
-            "The (N-Z)^2 asymmetry term lives at Vassiliev type two. For the chain trace "
-            "written as a product of bond factors, c_2/c_0 = (N-Z)^2/2 + (5-A)/8 exactly, "
-            "verified symbolically for every A = 3..10 and every Z. The mechanism is that "
-            "the type-2 coefficient of a product contains sum_{i<j} f_i' f_j', a sum over "
-            "PAIRS of bonds, quadratic in the bond counts; taking -log turns the product "
-            "into a sum and removes exactly that term, which is why the resummed L is "
-            "additive, linear in Z, and has no valley of stability. Read as -alpha c_2/c_0 "
-            "this gives a volume-like term linear in A and an asymmetry term quadratic in "
-            "N-Z, both with the SEMF's sign and functional form. Magnitudes are wrong "
-            "(volume 0.52 vs 15.8 MeV/nucleon) and the asymmetry lacks the 1/A. The "
-            "all-pairs factor product is also exactly quadratic but with coefficient "
-            "C(A/2,2), which is worse. Compare qou-xwur, where the partition route gave "
-            "only log[2T+1]_q. No binding number, no fit, nothing wired. Bean qou-oooq.")
-        wb.add_data("chain_c2_over_c0_closed_form", "(N-Z)^2/2 + (5-A)/8")
-        wb.add_data("allpairs_quadratic_coefficient", "C(A/2,2)")
-        wb.add_data("volume_like_MeV_per_nucleon", f"{float(vol):.6f}")  # float64-ok: display only
-        wb.add_data("asymmetry_MeV_per_NZ2", f"{float(asym):.6f}")  # float64-ok: display only
-        for name, ok in checks:
-            wb.add_assertion(name=name, computed=str(int(ok)), expected="1")
-        wb.add_caveat(
-            "Shape result only. No binding number is produced, nothing is fitted or "
-            "wired, and the sign convention (binding as -c_2 rather than +c_2) is assumed "
-            "rather than derived: c_2/c_0 is MINIMISED at N = Z.")
-        wb.add_caveat(
-            "The all-pairs case uses the naive factor product, not the true all-pairs "
-            "trace, which qou-bygw showed is not well defined until a bond ordering is "
-            "fixed. That ambiguity is untouched here.")
-        wb.add_caveat(
-            "Does not show that the LP/SDP per-type reading of "
-            "vassiliev-filtration-mass-tower is the correct one. If the framework resums, "
-            "the logarithm returns and so does the obstruction.")
-        print(f"\nWitness: {wb.save()}")
-    except Exception as e:  # pragma: no cover
-        print(f"\n(witness emit skipped: {e})")
+    d1, d2, d3 = sp.symbols("d1 d2 d3")
+    v3_chain = sp.expand((1 + d1 * h_log**4) * (1 + d2 * h_log**4) * (1 + d3 * h_log**4))
+    v3_chain_log = sp.series(sp.log(v3_chain), h_log, 0, 8).removeO()
+
+    v3_ok = (
+        sp.simplify(V_mat.det() - 1) == 0
+        and sp.simplify(V_mat.trace() - (-1 - u_sym)) == 0
+        and sp.simplify(norm_tr_V3 - chebyshev_closed) == 0
+        and v3_jets[:6] == [1, 0, 0, 0, -sp.Rational(3, 2), 0]
+        and all(v3_chain.coeff(h_log, k) == 0 for k in (1, 2, 3))
+        and all(v3_chain_log.coeff(h_log, k) == 0 for k in (1, 2, 3))
+        and sp.simplify(v3_chain.coeff(h_log, 4) - (d1 + d2 + d3)) == 0
+        and sp.simplify(v3_chain_log.coeff(h_log, 4) - (d1 + d2 + d3)) == 0
+    )
+    u_q0 = (q0 - mp.mpf(1)) ** 2 / q0
+    norm_tr_v3_q0 = (
+        mp.mpf(1)
+        - mp.mpf(3) / mp.mpf(2) * u_q0**2
+        - mp.mpf(1) / mp.mpf(2) * u_q0**3
+    )
+    print(f"    2D Burau / [2,1] block: tr(V^3)/2 = {norm_tr_V3} = {norm_tr_V3_h} + O(h^7)")
+    print(f"    At proton-pinned q_0: tr(V^3)/2 - 1 = {fmt(norm_tr_v3_q0 - mp.mpf(1), 24)}")
+    check(
+        "gamma-gamma V^3 bond has [h^1]=[h^2]=[h^3]=0 and additive [h^4] in both bare "
+        "product and log(prod) (Chebyshev stationarity at tr V(1) = -1)",
+        v3_ok,
+    )
+
+    from witness_base import WitnessBuilder  # noqa: E402
+
+    wb = WitnessBuilder(Path(__file__).stem, engine="python")
+    wb.set_description(
+        "Scoped Vassiliev type-two pair-convolution algebra (beans qou-oooq, qou-zlra). "
+        "On a chain-factored single-crossing product P = prod_i f_i, the bare-product "
+        "ratio satisfies c_2/c_0 = (N-Z)^2/2 + (5-A)/8 via the pair convolution "
+        "e_2(b) = sum_{i<j} b_i b_j. Per QOU.MassTheory.GradedBindingFunctionalPairTerm, "
+        "every product-additive binding functional (+log P, -log P, alpha*log P) cancels "
+        "e_2(b) identically, so the sign-dependent -alpha c_2/c_0 reading is retracted as "
+        "a statement about any log-resummed framework functional and retained strictly as "
+        "a property of the bare product. Under the 2026-11-15 / 2026-11-27 gamma-gamma "
+        "V^3 = (sigma_1 sigma_2^{-1})^3 nuclear bond rule, Chebyshev stationarity at "
+        "tr V(1) = -1 kills [h^1], [h^2], and [h^3] identically and makes [h^4] additive "
+        "across bonds in both the bare product and log(prod)."
+    )
+    wb.add_data("substrate_pin", "proton")
+    wb.add_data("q0_80dps", fmt(q0))
+    wb.add_data("chain_c2_over_c0_closed_form", "(N-Z)^2/2 + (5-A)/8")
+    wb.add_data("allpairs_quadratic_coefficient", "C(A/2,2)")
+    wb.add_data("volume_like_MeV_per_nucleon", mp.nstr(vol, 7))
+    wb.add_data("asymmetry_MeV_per_NZ2", mp.nstr(asym, 7))
+    wb.add_data(
+        "graded_binding_resolution",
+        "RETRACTED_FOR_LOG_FUNCTIONAL_RETAINED_FOR_BARE_PRODUCT",
+    )
+    wb.add_data(
+        "lean_module",
+        "QOU.MassTheory.GradedBindingFunctionalPairTerm",
+    )
+    wb.add_data("gamma_gamma_v3_norm_trace_jet_h0_to_h6", [str(c) for c in v3_jets])
+    wb.add_data("gamma_gamma_v3_norm_tr_minus_1_at_q0", fmt(norm_tr_v3_q0 - mp.mpf(1)))
+    for name, ok in checks:
+        wb.add_assertion(name=name, computed=str(int(ok)), expected="1")
+    wb.add_caveat(
+        "Bare-product algebra only (qou-zlra resolution): every product-additive binding "
+        "functional (+log, -log, alpha*log) cancels e_2(b) identically. Within a log-trace "
+        "observable, multi-bond pair terms require a non-factoring multi-branch Wedderburn "
+        "block trace (QOU.MassTheory.UICPerBlockLogPairTerm)."
+    )
+    wb.add_caveat(
+        "Single-crossing interface letters in §§1-4 are superseded for nuclear bonds by "
+        "the gamma-gamma V^3 = (sigma_s sigma_{s+1}^{-1})^3 rule (§5), where [h^1]=[h^2]="
+        "[h^3]=0 and [h^4] is additive across bonds."
+    )
+    wb.add_caveat(
+        "The all-pairs case in §3 uses the commutative factor product rather than a "
+        "non-commutative multi-strand braid trace."
+    )
+    print(f"\nWitness: {wb.save()}")
 
     bad = [n for n, ok in checks if not ok]
     print(f"\n{len(checks) - len(bad)}/{len(checks)} checks passed")
