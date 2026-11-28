@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T14:20:56.428086+00:00",
-  "commitSha": "b745052dfe52bd67c1fd897e24fbb04c95b913b3",
+  "computedAt": "2026-11-28T14:28:53.676787+00:00",
+  "commitSha": "8040406cd59552118a7081313aeb814859233922",
   "assertions": [
     {
       "name": "proton_pin_cal2_excess_is_211_21_ppb",
@@ -58,7 +58,7 @@
   "computation": "muon-pin-lepton-ladder-rederivation-probe",
   "scriptFile": "muon_pin_lepton_ladder_rederivation_probe.py",
   "scriptHash": "721a44ae17cc",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "8040406cd59552118a7081313aeb814859233922",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
