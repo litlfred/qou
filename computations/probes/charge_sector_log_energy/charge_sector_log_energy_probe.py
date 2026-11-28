@@ -112,7 +112,22 @@ def main() -> int:
             ee = -mp.log(sp.lambdify(q, Zek, "mpmath")(q0))
             # Z_e = 1 on a sector means zero electron energy: CAL-1 cannot fix a scale there.
             sectors[str(k)] = "undefined (E_e = 0)" if ee == 0 else fmt(2 * mp.log(q0) / ee, dps=OUT_DPS)
+        # Euler (mass) chart of the energy-scale bridge (docs/audits/2026-11-27-energy-scale-bridge.md):
+        # E1(X) = m_e * w_X / w_e, w = q d/dq log Z. Also additive on split unions.
+        wfun = lambda Z: sp.simplify(q * sp.diff(sp.log(Z), q))
+        wp_, wn_, we_ = wfun(Zp), wfun(Zn), wfun(Ze)
+        r1 = sp.simplify((wn_ - wp_) / we_)
+        mass_chart = {
+            "w_e": str(sp.factor(we_)),
+            "ratio_np_over_me_exact": str(sp.factor(r1)),
+            "ratio_np_over_me_at_q0": fmt(sp.lambdify(q, r1, "mpmath")(q0), dps=OUT_DPS),
+            "limit_q_to_1": str(sp.limit(r1, q, 1)),
+            "proton_energy_over_me_at_q0": fmt(sp.lambdify(q, sp.simplify(wp_ / we_), "mpmath")(q0), dps=OUT_DPS),
+        }
+        print("   mass chart:", mass_chart["ratio_np_over_me_exact"], "| E_p/m_e:",
+              mp.nstr(mp.mpf(mass_chart["proton_energy_over_me_at_q0"]), 8))
         rows[norm] = {
+            "mass_chart_euler": mass_chart,
             "Zn_over_Zp": str(ratio_np),
             "Ze": str(sp.factor(Ze)),
             "ratio_np_over_me_exact": str(r),
@@ -167,6 +182,10 @@ def main() -> int:
     wb.add_assertion("B_gives_negative_proton_energy",
                      int(mp.mpf(rows["B"]["proton_energy_over_electron_at_q0"]) < 0), 1, 0,
                      source="positivity excludes normalisation B")
+    wb.add_assertion("mass_chart_gives_negative_proton_energy_in_every_normalisation",
+                     int(all(mp.mpf(rows[k]["mass_chart_euler"]["proton_energy_over_me_at_q0"]) < 0
+                             for k in rows)), 1, 0,
+                     source="Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)")
     wb.add_caveat(
         "Diagnostic, scope (a). Measured masses enter only comparison_only and the "
         "comparison_measured_over_model fields. Not pre-registered (see docstring). "

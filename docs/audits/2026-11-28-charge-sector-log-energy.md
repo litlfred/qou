@@ -28,8 +28,11 @@ sense the energy of a split union must be the sum of the energies of its parts.
 
 - m is multiplicative on split unions: n and w add, and the Markov trace factorises
   (route L, `DisjointBlockTrace`).
-- So an energy φ(m) that is additive on split unions and monotone in m must be φ = Λ·log m. This is
-  the Cauchy functional equation. Λ is a scale, and its sign is the only remaining choice.
+- So an energy φ(m) that is a monotone function of the weight at fixed q and additive on split unions
+  must be φ = Λ·log m (Cauchy functional equation). **Scope correction (same day):** this uniqueness is
+  only among pointwise functions of the weight. Any linear operator applied to log m is additive too,
+  in particular the Euler (mass) chart w = q∂_q log m of the energy-scale bridge
+  (`QOU.Observations.EnergyScaleBridge`). §8 tests that chart.
 - Consequence: the scored linear cell E₀·|ε_n − ε_p| is not additive. That is one more reason, alongside
   the owner's working conjecture, that it cannot be the Q-value of a decay into free particles.
 - Consequence: the interaction word (Gröbner–Shirshov reduction, pair-creation word, 𝒲(q)) does not
@@ -126,3 +129,27 @@ What would settle it is a derived energy map in which split unions add **and** m
 10³ appear. That is the open owner call `qou-91w7` (𝔈 is categorical; its scale "coming from CAL-1/2/3,
 hopefully", ruling 2026-11-22). This note narrows that call: within log-additive maps, the scale
 cannot be universal.
+
+## 8. The other additive chart: the Euler (mass) chart (`2026-11-27-energy-scale-bridge.md`)
+
+The energy-scale bridge proves that the mass chart E₁(X) = m_e · w_X/w_e, with w = q∂_q log Z, is the
+β-derivative of the log chart, and that a mass difference should be read in the chart of its masses.
+It is additive on split unions as well. Read on the charge sectors (probe, field `mass_chart_euler`):
+
+| normalisation | w_e | (m_n − m_p)/m_e exactly | at q₀ | q → 1 | E_p/m_e at q₀ |
+|---|---|---|---|---|---|
+| B | −6 | 1/3 | 0.3333 | 1/3 | −0.154 |
+| A | −3h/[2]_q | 2[2]_q/(3h) = 2(q²+1)/(3(q²−1)) | 6.412 | ∞ | −1.965 |
+| A′ | −3(3q²+1)/(q²+1) | 2(q²+1)/(3(3q²+1)) | 0.3169 | 1/3 | −0.097 |
+
+- In every normalisation the neutron is heavier and the electron positive, but **the proton energy is
+  negative**. So the mass chart fails positivity on these sectors, as the log chart did under B.
+- The 0.3169 of A′ is the bridge's own n − p magnitude (0.319 MeV, there with the opposite sign).
+- Under A the ratio diverges at q = 1, against `qou-az9l`.
+
+This extends the bridge's §8 no-go (no single CAL-1 chart gets both n − p and Δ − N right) to the
+charge-sector reading: neither additive chart gives all of e, p and n − p positive with one scale
+fixed by CAL-1. The bridge names the missing input as a second structural sign or scale, not a choice
+of electron. This note agrees. Recent results checked and not closing the gap: `qou-npdq` (KMS log
+ratio, an m_n − m_p reading, −40 %), the energy-scale bridge and its orientation note, and the G5
+strand-end merge ceiling (binding only).

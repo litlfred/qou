@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T19:02:13.256809+00:00",
-  "commitSha": "a637a94d4df80aba0428c2f59dff4e84bd44e0e0",
+  "computedAt": "2026-11-28T19:20:01.928450+00:00",
+  "commitSha": "a0ca1fce81401dfad4f0a9b060fd3d0c644b70b8",
   "assertions": [
     {
       "name": "nucleon_sectors_equal_trace",
@@ -51,14 +51,22 @@
       "passed": true,
       "tolerance": 0,
       "source": "positivity excludes normalisation B"
+    },
+    {
+      "name": "mass_chart_gives_negative_proton_energy_in_every_normalisation",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)"
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 95,
   "computation": "charge_sector_log_energy_probe",
   "scriptFile": "charge_sector_log_energy_probe.py",
-  "scriptHash": "d22258b270eb",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8242c52beb83",
+  "scriptCommitSha": "09b07ac0ddf13d01417ecb2bb9f3b48a230575d0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -100,6 +108,13 @@
     },
     "normalisations": {
       "B": {
+        "mass_chart_euler": {
+          "w_e": "-6",
+          "ratio_np_over_me_exact": "1/3",
+          "ratio_np_over_me_at_q0": "0.33333333333333333333333333333333333333333333333333",
+          "limit_q_to_1": "1/3",
+          "proton_energy_over_me_at_q0": "-0.15412531881637437230480899610345738773531727052694"
+        },
         "Zn_over_Zp": "q**(-2)",
         "Ze": "q**(-6)",
         "ratio_np_over_me_exact": "1/3",
@@ -116,6 +131,13 @@
         "comparison_measured_over_model": "7.5929648676594232558"
       },
       "A": {
+        "mass_chart_euler": {
+          "w_e": "-3*(q - 1)*(q + 1)/(q**2 + 1)",
+          "ratio_np_over_me_exact": "2*(q**2 + 1)/(3*(q - 1)*(q + 1))",
+          "ratio_np_over_me_at_q0": "6.4124939974784174411259542437020760610704322222307",
+          "limit_q_to_1": "oo",
+          "proton_energy_over_me_at_q0": "-1.9649830453083441450502473674237680055650866485495"
+        },
         "Zn_over_Zp": "q**(-2)",
         "Ze": "q**3/(q**2 + 1)**3",
         "ratio_np_over_me_exact": "-log(q**(2/3))/log(q/(q**2 + 1))",
@@ -132,6 +154,13 @@
         "comparison_measured_over_model": "25.418166773234846247"
       },
       "A'": {
+        "mass_chart_euler": {
+          "w_e": "-3*(3*q**2 + 1)/(q**2 + 1)",
+          "ratio_np_over_me_exact": "2*(q**2 + 1)/(3*(3*q**2 + 1))",
+          "ratio_np_over_me_at_q0": "0.31686224599855853511582231593389666760979628158759",
+          "limit_q_to_1": "1/3",
+          "proton_energy_over_me_at_q0": "-0.097096222051876442198983391975095201091773449319619"
+        },
         "Zn_over_Zp": "q**(-2)",
         "Ze": "1/(q**3*(q**2 + 1)**3)",
         "ratio_np_over_me_exact": "log(q**(2/3))/log(q**3 + q)",

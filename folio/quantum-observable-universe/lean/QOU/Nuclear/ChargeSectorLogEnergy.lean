@@ -7,10 +7,11 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 Archimedean half of `QOU.Nuclear.ChargeSectorWeights` (`Real.log`, ordering; §7c). The weights
 themselves (`Z_n = q⁻² Z_p`, `Z_e`) are proved there; this file takes them as stated.
 
-The energy of a state is `E = −Λ · log Z`, with `Z` its charge-sector weight. This is the only
-energy, up to the scale `Λ`, that is additive where the weight is multiplicative (split unions;
-`QOU.QBeta.LogTraceAdditiveEnergy.logEnergy_mul`), and a Q-value compares free states, so it
-must be additive. The scale is fixed by CAL-1 on the same functional: `Λ = m_e / (−log Z_e)`.
+The energy of a state is `E = −Λ · log Z`, with `Z` its charge-sector weight. Among energies that
+are functions of the weight at fixed `q`, this is the only one, up to the scale `Λ`, that is additive
+where the weight is multiplicative (split unions; `QOU.QBeta.LogTraceAdditiveEnergy.logEnergy_mul`),
+and a Q-value compares free states, so it must be additive. (Operators on `log Z`, such as the Euler
+chart of `QOU.Observations.EnergyScaleBridge`, are additive too; the audit treats that chart.) The scale is fixed by CAL-1 on the same functional: `Λ = m_e / (−log Z_e)`.
 Then `(m_n − m_p)/m_e = (−log Z_n + log Z_p)/(−log Z_e)`, which this file computes exactly.
 
 * `np_energy_gap`: `Z_n = q⁻² Z_p` gives `E(n) − E(p) = 2Λ log q` (any normalisation).
