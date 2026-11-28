@@ -99,6 +99,8 @@ export default chapter({
         "birthday-axioms-do-not-pin-the-birthday",
         "staged-surreal-lawvere-cuts",
         "all-orders-saddle-and-knot-cut-separation",
+        "garoufalidis-zagier-torsion-denominators",
+        "denominator-free-commring-formulations",
       ],
     },
     {

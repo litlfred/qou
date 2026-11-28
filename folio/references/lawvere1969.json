@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawvere1969",
+  "type": "chapter",
+  "title": "Diagonal arguments and cartesian closed categories",
+  "author": [
+    {
+      "family": "Lawvere",
+      "given": "F. William"
+    }
+  ],
+  "container-title": "Category Theory, Homology Theory and their Applications II",
+  "collection-title": "Lecture Notes in Mathematics",
+  "volume": "92",
+  "page": "134-145",
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "DOI": "10.1007/BFb0080769",
+  "URL": "https://doi.org/10.1007/BFb0080769",
+  "note": "Lecture Notes in Mathematics, vol. 92, Springer, 1969, pp. 134-145 (reprinted in Repr. Theory Appl. Categ. 15 (2006), 1-13). Unifies Cantor, Russell, Gödel I, Turing, and Tarski diagonal theorems via point-surjectivity in cartesian closed categories; formalized for inner intent-actuating cellular observers in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref API (2026-11-28)."
+}
