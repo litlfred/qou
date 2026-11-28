@@ -282,6 +282,10 @@
           "heading": false
         },
         {
+          "term": "homogeneous paces",
+          "heading": false
+        },
+        {
           "term": "quantum homogeneous",
           "heading": false
         },
@@ -299,10 +303,6 @@
         },
         {
           "term": "peter-weyl",
-          "heading": false
-        },
-        {
-          "term": "hopf dual",
           "heading": false
         }
       ],

@@ -707,11 +707,11 @@
           "heading": false
         },
         {
-          "term": "des fonctions",
+          "term": "fonctions centrales",
           "heading": false
         },
         {
-          "term": "fonctions centrales",
+          "term": "par suite",
           "heading": false
         }
       ],
@@ -839,11 +839,11 @@
           "heading": false
         },
         {
-          "term": "les groupes",
+          "term": "que nous",
           "heading": false
         },
         {
-          "term": "que nous",
+          "term": "les groupes",
           "heading": false
         },
         {
@@ -1146,12 +1146,12 @@
           "heading": false
         },
         {
-          "term": "tous les",
-          "heading": false
-        },
-        {
           "term": "réduite",
           "heading": true
+        },
+        {
+          "term": "tous les",
+          "heading": false
         },
         {
           "term": "sont des",
@@ -1250,11 +1250,11 @@
           "heading": false
         },
         {
-          "term": "pour des",
+          "term": "deux décompositions",
           "heading": false
         },
         {
-          "term": "deux décompositions",
+          "term": "pour des",
           "heading": false
         }
       ],
@@ -1389,11 +1389,11 @@
           "heading": true
         },
         {
-          "term": "que les",
+          "term": "lla bis",
           "heading": false
         },
         {
-          "term": "lla bis",
+          "term": "que les",
           "heading": false
         },
         {
@@ -1501,11 +1501,11 @@
           "heading": false
         },
         {
-          "term": "que les",
+          "term": "d'éléments étrangers",
           "heading": false
         },
         {
-          "term": "d'éléments étrangers",
+          "term": "que les",
           "heading": false
         },
         {
@@ -1585,11 +1585,11 @@
           "heading": false
         },
         {
-          "term": "par les",
+          "term": "fonction des",
           "heading": false
         },
         {
-          "term": "fonction des",
+          "term": "par les",
           "heading": false
         },
         {
@@ -1601,11 +1601,11 @@
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "une fonction",
           "heading": false
         },
         {
-          "term": "que tout",
+          "term": "est une",
           "heading": false
         }
       ],
@@ -1737,7 +1737,7 @@
           "heading": false
         },
         {
-          "term": "pour couple",
+          "term": "itérateurs sectoriels",
           "heading": false
         },
         {
@@ -1745,7 +1745,7 @@
           "heading": false
         },
         {
-          "term": "itérateurs sectoriels",
+          "term": "pour couple",
           "heading": false
         },
         {
@@ -1977,15 +1977,15 @@
           "heading": false
         },
         {
-          "term": "une représentation",
-          "heading": false
-        },
-        {
           "term": "par les",
           "heading": false
         },
         {
           "term": "moyennant une",
+          "heading": false
+        },
+        {
+          "term": "une représentation",
           "heading": false
         },
         {

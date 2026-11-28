@@ -1868,12 +1868,12 @@
           "heading": false
         },
         {
-          "term": "mathbb dif",
-          "heading": false
-        },
-        {
           "term": "measure",
           "heading": true
+        },
+        {
+          "term": "mathbb dif",
+          "heading": false
         },
         {
           "term": "carleman",
@@ -2124,11 +2124,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "afp-a",
+          "term": "frac mathcal",
           "heading": false
         },
         {
-          "term": "frac mathcal",
+          "term": "afp-a",
           "heading": false
         },
         {

@@ -1659,11 +1659,11 @@
           "heading": false
         },
         {
-          "term": "euclidean manifold",
+          "term": "bieberbach proved",
           "heading": false
         },
         {
-          "term": "bieberbach proved",
+          "term": "euclidean manifold",
           "heading": false
         },
         {
@@ -4025,12 +4025,12 @@
           "heading": false
         },
         {
-          "term": "chain",
-          "heading": false
-        },
-        {
           "term": "hyperbolic",
           "heading": true
+        },
+        {
+          "term": "chain",
+          "heading": false
         },
         {
           "term": "aﬃne",

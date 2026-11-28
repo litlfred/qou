@@ -955,12 +955,12 @@
           "heading": false
         },
         {
-          "term": "stringy",
-          "heading": true
-        },
-        {
           "term": "string coupling",
           "heading": false
+        },
+        {
+          "term": "stringy",
+          "heading": true
         },
         {
           "term": "hat alpha",

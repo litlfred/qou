@@ -1168,11 +1168,11 @@
           "heading": true
         },
         {
-          "term": "des systèmes",
+          "term": "difféos locaux",
           "heading": false
         },
         {
-          "term": "difféos locaux",
+          "term": "des systèmes",
           "heading": false
         },
         {
@@ -1435,7 +1435,7 @@
           "heading": false
         },
         {
-          "term": "les équations",
+          "term": "série formelle",
           "heading": false
         }
       ],
@@ -1667,11 +1667,11 @@
           "heading": true
         },
         {
-          "term": "est",
+          "term": "résurgente",
           "heading": false
         },
         {
-          "term": "résurgente",
+          "term": "est",
           "heading": false
         },
         {
@@ -1763,11 +1763,11 @@
           "heading": false
         },
         {
-          "term": "linéaire homogène",
+          "term": "tableau des",
           "heading": false
         },
         {
-          "term": "tableau des",
+          "term": "linéaire homogène",
           "heading": false
         },
         {
@@ -1863,11 +1863,11 @@
           "heading": false
         },
         {
-          "term": "pour les",
+          "term": "résonance extrinsèque",
           "heading": false
         },
         {
-          "term": "résonance extrinsèque",
+          "term": "résonance virtuelle",
           "heading": false
         }
       ],
@@ -1887,11 +1887,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "l'équation homogène",
+          "term": "lorsque les",
           "heading": false
         },
         {
-          "term": "lorsque les",
+          "term": "l'équation homogène",
           "heading": false
         },
         {
@@ -1959,11 +1959,11 @@
           "heading": false
         },
         {
-          "term": "permutant les",
+          "term": "des formules",
           "heading": false
         },
         {
-          "term": "des formules",
+          "term": "permutant les",
           "heading": false
         }
       ],
@@ -2358,11 +2358,11 @@
           "heading": false
         },
         {
-          "term": "que les",
+          "term": "les majeurs",
           "heading": false
         },
         {
-          "term": "les majeurs",
+          "term": "que les",
           "heading": false
         }
       ],
@@ -3239,11 +3239,11 @@
           "heading": false
         },
         {
-          "term": "qui sont",
+          "term": "critère d'analycité",
           "heading": false
         },
         {
-          "term": "critère d'analycité",
+          "term": "qui sont",
           "heading": false
         },
         {
@@ -3483,11 +3483,11 @@
           "heading": false
         },
         {
-          "term": "pour les",
+          "term": "d'un champ",
           "heading": false
         },
         {
-          "term": "d'un champ",
+          "term": "pour les",
           "heading": false
         },
         {
@@ -3734,11 +3734,11 @@
           "heading": true
         },
         {
-          "term": "que les",
+          "term": "champ analytique",
           "heading": false
         },
         {
-          "term": "champ analytique",
+          "term": "que les",
           "heading": false
         },
         {
@@ -3794,7 +3794,7 @@
           "heading": false
         },
         {
-          "term": "forme différentielle",
+          "term": "champ s'écrit",
           "heading": false
         }
       ],
@@ -3877,11 +3877,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "des difféos",
+          "term": "difféos locaux",
           "heading": false
         },
         {
-          "term": "difféos locaux",
+          "term": "des difféos",
           "heading": false
         },
         {
@@ -4108,11 +4108,11 @@
           "heading": false
         },
         {
-          "term": "avec des",
+          "term": "chaque génération",
           "heading": false
         },
         {
-          "term": "chaque génération",
+          "term": "avec des",
           "heading": false
         }
       ],
@@ -4292,11 +4292,11 @@
           "heading": false
         },
         {
-          "term": "qui sont",
+          "term": "fonctions analytiques",
           "heading": false
         },
         {
-          "term": "fonctions analytiques",
+          "term": "qui sont",
           "heading": false
         },
         {
@@ -4439,12 +4439,12 @@
           "heading": false
         },
         {
-          "term": "les équations",
-          "heading": false
-        },
-        {
           "term": "résurgence",
           "heading": true
+        },
+        {
+          "term": "les équations",
+          "heading": false
         },
         {
           "term": "les séries",
@@ -4897,11 +4897,11 @@
       "heading": false
     },
     {
-      "term": "cas les",
+      "term": "résurgence les",
       "heading": true
     },
     {
-      "term": "résurgence les",
+      "term": "cas les",
       "heading": true
     },
     {

@@ -742,11 +742,11 @@
           "heading": false
         },
         {
-          "term": "albert einstein",
+          "term": "moebius strip",
           "heading": false
         },
         {
-          "term": "moebius strip",
+          "term": "albert einstein",
           "heading": false
         },
         {
@@ -2618,12 +2618,12 @@
       "heading": false
     },
     {
-      "term": "nht column",
-      "heading": false
-    },
-    {
       "term": "second-order fusion",
       "heading": true
+    },
+    {
+      "term": "nht column",
+      "heading": false
     },
     {
       "term": "quirk antiquirk",

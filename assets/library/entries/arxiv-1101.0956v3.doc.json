@@ -577,12 +577,12 @@
           "heading": false
         },
         {
-          "term": "differential exterior",
-          "heading": true
-        },
-        {
           "term": "overset underset",
           "heading": false
+        },
+        {
+          "term": "differential exterior",
+          "heading": true
         },
         {
           "term": "omega wedge",

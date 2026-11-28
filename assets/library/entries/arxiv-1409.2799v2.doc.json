@@ -945,10 +945,6 @@
           "heading": true
         },
         {
-          "term": "endo theta",
-          "heading": false
-        },
-        {
           "term": "prime theta",
           "heading": false
         },
@@ -962,6 +958,10 @@
         },
         {
           "term": "colon endo",
+          "heading": false
+        },
+        {
+          "term": "green bullet",
           "heading": false
         }
       ],

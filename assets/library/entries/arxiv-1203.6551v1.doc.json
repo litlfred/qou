@@ -673,12 +673,12 @@
       "heading": false
     },
     {
-      "term": "cusp torus",
-      "heading": true
-    },
-    {
       "term": "orientable hyperbolic",
       "heading": false
+    },
+    {
+      "term": "cusp torus",
+      "heading": true
     },
     {
       "term": "cusp shape",

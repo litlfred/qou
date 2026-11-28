@@ -5900,6 +5900,58 @@
     "DOI": "10.1090/jams/908"
   },
   {
+    "id": "butruille2005",
+    "type": "article-journal",
+    "title": "Classification des variétés approximativement kähleriennes homogènes",
+    "author": [
+      {
+        "family": "Butruille",
+        "given": "Jean-Baptiste"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "container-title": "Annals of Global Analysis and Geometry",
+    "volume": "27",
+    "issue": "3",
+    "page": "201-225",
+    "DOI": "10.1007/s10455-005-1581-x",
+    "URL": "https://arxiv.org/abs/math/0401152",
+    "note": "arXiv:math/0401152v2 (Crossref-verified DOI 10.1007/s10455-005-1581-x), ingested with fra+eng OCR and LaTeX headings at library/arxiv-math-0401152v2/ (22 pp., 9 sections, 11 candidates). Proves the Gray-Wolf conjecture in dimension 6 (Theoremes 1.1-1.2): the only simply connected 6-dimensional homogeneous strictly nearly-Kahler manifolds are S^3 x S^3, S^6 = G_2/SU(3) (§7, Prop. 7.1), CP^3, and F(1,2) = SU(3)/T^2."
+  },
+  {
+    "id": "butruille2010",
+    "type": "chapter",
+    "title": "Homogeneous nearly Kähler manifolds",
+    "author": [
+      {
+        "family": "Butruille",
+        "given": "Jean-Baptiste"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "Handbook of Pseudo-Riemannian Geometry and Supersymmetry",
+    "publisher": "European Mathematical Society",
+    "volume": "16",
+    "page": "399-423",
+    "DOI": "10.4171/079-1/12",
+    "URL": "https://arxiv.org/abs/math/0612655",
+    "collection-title": "IRMA Lectures in Mathematics and Theoretical Physics",
+    "publisher-place": "Zürich",
+    "note": "arXiv:math/0612655v1, ingested with OCR and LaTeX headings at library/arxiv-math-0612655v1/ (25 pp., 5 sections, 29 candidates). English exposition of the 6-dimensional homogeneous nearly-Kahler classification (Theorem 1) and the S^6 = G_2/SU(3) cone/open-orbit construction (§4)."
+  },
+  {
     "id": "caldararu-willerton-2010",
     "type": "article-journal",
     "title": "The Mukai pairing, I: a categorical approach",
@@ -9406,7 +9458,8 @@
     "container-title": "Soviet Mathematics Doklady",
     "volume": "32",
     "page": "254-258",
-    "note": "PLACEHOLDER: Drinfeld's 1985 Doklady paper introducing the quantum Yang–Baxter / Hopf-algebra framework. Cited in R-matrix work; verify whether the QOU Lean Ref intends the 1985 Doklady note or the 1986 ICM (Berkeley) address 'Quantum Groups'."
+    "URL": "https://zbmath.org/?q=an:0588.17015",
+    "note": "Russian original Dokl. Akad. Nauk SSSR 283(5) (1985), 1060-1064 (zbMATH 0588.17015). Cited-only (not open access): introduces quantized universal enveloping Hopf algebras U_h(g) and universal R-matrices solving the quantum Yang-Baxter equation; for the quasi-Hopf KZ-associator half of the Drinfeld-Kohno theorem see drinfeld1990."
   },
   {
     "id": "drinfeld1990",
@@ -11137,6 +11190,35 @@
     "page": "589-624",
     "DOI": "10.1007/s00440-010-0331-6",
     "note": "Central limit theorem for the q-Plancherel measure on Young PDF library/arxiv-1001.2180v2/ — the entry writes the title with TeX math delimiters ($q$-Plancherel) and the copy's title page does not, so a title match does not join them.diagrams, with convergence rate $O(1/\\sqrt{k})$. Provides the asymptotic theory for iterative q-hook walk accumulation."
+  },
+  {
+    "id": "fernandez-gray1982",
+    "type": "article-journal",
+    "title": "Riemannian manifolds with structure group G₂",
+    "author": [
+      {
+        "family": "Fernández",
+        "given": "Marisa"
+      },
+      {
+        "family": "Gray",
+        "given": "Alfred"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1982
+        ]
+      ]
+    },
+    "container-title": "Annali di Matematica Pura ed Applicata",
+    "volume": "132",
+    "issue": "1",
+    "page": "19-45",
+    "DOI": "10.1007/BF01760975",
+    "URL": "https://doi.org/10.1007/BF01760975",
+    "note": "Crossref-verified (DOI 10.1007/BF01760975). Establishes the 16-class Fernandez-Gray classification of G_2-structures on 7-manifolds and proves that nabla phi = 0 iff d phi = 0 and d(*phi) = 0."
   },
   {
     "id": "fetter2009",
@@ -14413,6 +14495,56 @@
     "issue": "1",
     "page": "207-226",
     "DOI": "10.1007/BF01681344"
+  },
+  {
+    "id": "gray1970",
+    "type": "article-journal",
+    "title": "Nearly Kähler manifolds",
+    "author": [
+      {
+        "family": "Gray",
+        "given": "Alfred"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1970
+        ]
+      ]
+    },
+    "container-title": "Journal of Differential Geometry",
+    "volume": "4",
+    "issue": "3",
+    "page": "283-309",
+    "DOI": "10.4310/jdg/1214429504",
+    "URL": "https://doi.org/10.4310/jdg/1214429504",
+    "note": "Crossref-verified (DOI 10.4310/jdg/1214429504). Foundational definition and curvature identities of nearly Kahler manifolds, including the canonical octonionic nearly Kahler structure on S^6 = G_2/SU(3)."
+  },
+  {
+    "id": "gray1976",
+    "type": "article-journal",
+    "title": "The structure of nearly Kähler manifolds",
+    "author": [
+      {
+        "family": "Gray",
+        "given": "Alfred"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "container-title": "Mathematische Annalen",
+    "volume": "223",
+    "issue": "3",
+    "page": "233-248",
+    "DOI": "10.1007/BF01360955",
+    "URL": "https://doi.org/10.1007/BF01360955",
+    "note": "Crossref-verified (DOI 10.1007/BF01360955). Proves the de Rham splitting and 6-dimensional Einstein/3-symmetric structure theorems for strict nearly Kahler manifolds."
   },
   {
     "id": "greenberg1964",
@@ -19078,7 +19210,8 @@
     "issue": "4",
     "page": "139-160",
     "DOI": "10.5802/aif.1114",
-    "note": "Proves that monodromy of the Knizhnik-Zamolodchikov connection on the configuration space $X_n$ coincides with the quantum-group R-matrix representation of $U_q(g)$.  Flatness of the KZ connection at generic q is the mathematical content behind the lifted-crossing locality hypothesis in the mass-volume expansion.  PDF library/kohno1987-aif/ — Numdam copy."
+    "URL": "https://www.numdam.org/item/AIF_1987__37_4_139_0/",
+    "note": "Open-access NUMDAM copy ingested at library/kohno1987-aif/ (23 pp., 6 sections). Proves that the monodromy of the Knizhnik-Zamolodchikov connection over X_n is equivalent to the Jimbo quantum R-matrix representation factoring through Iwahori's Hecke algebra H_n(q) for sl(m,C) (Theorem 1.2.8, eq. 1.2.9, and Remark 1.3.14 for arbitrary complex coupling when completely reducible) and for higher spin-j representations of sl(2,C) (Theorem 2.2.4)."
   },
   {
     "id": "komendarczyk2008",
@@ -19515,7 +19648,7 @@
     },
     "container-title": "arXiv preprint",
     "URL": "https://arxiv.org/abs/1203.4538",
-    "note": "arXiv:1203.4538. Added 2026-05-19 from library/ gap audit. Fits QOU's Surreal Numbers appendix content (alongside berarducci2018, ehrlich2012, gonshor1986). Potential citation target."
+    "note": "arXiv:1203.4538. Added 2026-05-19 from library/ gap audit. Fits QOU's Surreal Numbers appendix content (alongside berarducci-mantova2018, ehrlich2012, gonshor1986). Potential citation target."
   },
   {
     "id": "kuenzer-mathas2003",

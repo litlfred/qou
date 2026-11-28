@@ -673,12 +673,12 @@
           "heading": true
         },
         {
-          "term": "torsion",
-          "heading": true
-        },
-        {
           "term": "xrightarrow partial",
           "heading": false
+        },
+        {
+          "term": "torsion",
+          "heading": true
         },
         {
           "term": "cochain complex",

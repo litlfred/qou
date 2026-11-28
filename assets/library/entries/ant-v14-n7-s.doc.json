@@ -2869,7 +2869,7 @@
           "heading": false
         },
         {
-          "term": "compact",
+          "term": "level",
           "heading": false
         }
       ],
@@ -5498,15 +5498,11 @@
           "heading": false
         },
         {
-          "term": "que est",
+          "term": "catégorie monoïdale",
           "heading": false
         },
         {
           "term": "que susp",
-          "heading": false
-        },
-        {
-          "term": "catégorie monoïdale",
           "heading": false
         },
         {
@@ -5515,6 +5511,10 @@
         },
         {
           "term": "catégorie triangulée",
+          "heading": false
+        },
+        {
+          "term": "enrichi fct",
           "heading": false
         }
       ],
@@ -5658,7 +5658,7 @@
           "heading": false
         },
         {
-          "term": "est dans",
+          "term": "dans étape",
           "heading": false
         }
       ],
@@ -5802,7 +5802,7 @@
           "heading": false
         },
         {
-          "term": "est donné",
+          "term": "quasi-isomorphe colim",
           "heading": false
         }
       ],

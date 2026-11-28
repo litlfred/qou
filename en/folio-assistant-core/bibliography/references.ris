@@ -4443,6 +4443,53 @@ EP  - 193
 DO  - 10.1090/jams/908
 ER  - 
 
+TY  - JOUR
+ID  - arxiv-math-0612655v1
+AU  - Butruille, Jean-Baptiste
+TI  - Homogeneous nearly Kähler manifolds
+DA  - D:20181109
+UR  - https://arxiv.org/abs/math/0612655
+AB  - We classify six-dimensional homogeneous nearly Kahler manifolds and give a positive answer to Gray and Wolf’s conjecture: every homogeneous nearly Kahler manifold is a Riemannian 3-symmetric space equipped with its canonical almost Hermitian structure. The only four examples in di- mension 6 are S* x $®, the complex projective space CP®, the flag manifold F? and the sphere S°. We develop, about each of these spaces, a distinct aspect of nearly Kahler geometry and make in the same time a sharp description of its specific homogeneous structure.
+ER  - 
+
+TY  - JOUR
+ID  - butruille2005
+AU  - Butruille, Jean-Baptiste
+TI  - Classification des variétés approximativement kähleriennes homogènes
+T2  - Annals of Global Analysis and Geometry
+PY  - 2005
+DA  - 2005
+VL  - 27
+IS  - 3
+SP  - 201
+EP  - 225
+DO  - 10.1007/s10455-005-1581-x
+UR  - https://arxiv.org/abs/math/0401152
+ER  - 
+
+TY  - CHAP
+ID  - butruille2010
+AU  - Butruille, Jean-Baptiste
+TI  - Homogeneous nearly Kähler manifolds
+T2  - Handbook of Pseudo-Riemannian Geometry and Supersymmetry
+PY  - 2010
+DA  - 2010
+PB  - European Mathematical Society
+VL  - 16
+SP  - 399
+EP  - 423
+DO  - 10.4171/079-1/12
+UR  - https://arxiv.org/abs/math/0612655
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-math-0401152v2
+AU  - Butruillef, Jean-Baptiste
+TI  - Classification des variétés approximativement kähleriennes homogènes
+DA  - D:20210914
+UR  - https://arxiv.org/abs/math/0401152
+ER  - 
+
 TY  - GEN
 ID  - woronowicz1987-twisted-su2
 AU  - Calculus, Non-Commutative Differential
@@ -6994,6 +7041,7 @@ DA  - 1985
 VL  - 32
 SP  - 254
 EP  - 258
+UR  - https://zbmath.org/?q=an:0588.17015
 ER  - 
 
 TY  - JOUR
@@ -8135,6 +8183,22 @@ VL  - 152
 SP  - 589
 EP  - 624
 DO  - 10.1007/s00440-010-0331-6
+ER  - 
+
+TY  - JOUR
+ID  - fernandez-gray1982
+AU  - Fernández, Marisa
+AU  - Gray, Alfred
+TI  - Riemannian manifolds with structure group G₂
+T2  - Annali di Matematica Pura ed Applicata
+PY  - 1982
+DA  - 1982
+VL  - 132
+IS  - 1
+SP  - 19
+EP  - 45
+DO  - 10.1007/BF01760975
+UR  - https://doi.org/10.1007/BF01760975
 ER  - 
 
 TY  - JOUR
@@ -10421,6 +10485,36 @@ IS  - 1
 SP  - 207
 EP  - 226
 DO  - 10.1007/BF01681344
+ER  - 
+
+TY  - JOUR
+ID  - gray1970
+AU  - Gray, Alfred
+TI  - Nearly Kähler manifolds
+T2  - Journal of Differential Geometry
+PY  - 1970
+DA  - 1970
+VL  - 4
+IS  - 3
+SP  - 283
+EP  - 309
+DO  - 10.4310/jdg/1214429504
+UR  - https://doi.org/10.4310/jdg/1214429504
+ER  - 
+
+TY  - JOUR
+ID  - gray1976
+AU  - Gray, Alfred
+TI  - The structure of nearly Kähler manifolds
+T2  - Mathematische Annalen
+PY  - 1976
+DA  - 1976
+VL  - 223
+IS  - 3
+SP  - 233
+EP  - 248
+DO  - 10.1007/BF01360955
+UR  - https://doi.org/10.1007/BF01360955
 ER  - 
 
 TY  - JOUR
@@ -13776,6 +13870,7 @@ IS  - 4
 SP  - 139
 EP  - 160
 DO  - 10.5802/aif.1114
+UR  - https://www.numdam.org/item/AIF_1987__37_4_139_0/
 ER  - 
 
 TY  - JOUR

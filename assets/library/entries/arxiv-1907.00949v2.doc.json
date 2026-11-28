@@ -910,12 +910,12 @@
           "heading": false
         },
         {
-          "term": "flag manifold",
-          "heading": true
-        },
-        {
           "term": "bmatrix scriptscriptstyle",
           "heading": false
+        },
+        {
+          "term": "flag manifold",
+          "heading": true
         },
         {
           "term": "rrbracket mathop",
@@ -958,12 +958,12 @@
           "heading": true
         },
         {
-          "term": "flag manifold",
-          "heading": true
-        },
-        {
           "term": "llbracket rrbracket",
           "heading": false
+        },
+        {
+          "term": "flag manifold",
+          "heading": true
         },
         {
           "term": "rrbracket mathop",
@@ -1370,11 +1370,11 @@
           "heading": false
         },
         {
-          "term": "flag",
+          "term": "num",
           "heading": false
         },
         {
-          "term": "num",
+          "term": "flag",
           "heading": false
         }
       ],
@@ -1510,7 +1510,7 @@
           "heading": false
         },
         {
-          "term": "plus",
+          "term": "affine",
           "heading": false
         }
       ],

@@ -38462,7 +38462,7 @@
     {
       "id": "qou-ezhl",
       "title": "Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0",
-      "status": "todo",
+      "status": "in-progress",
       "type": "bug",
       "priority": "normal",
       "parent": "",
@@ -63300,6 +63300,20 @@
       "updatedAt": "2026-11-15T17:10:00Z",
       "preview": "OPENED 2026-09-07 on branch `claude/8-fold-way-qou-derivation-qj9uzv` (PR #6898), as the\nhonest exit from formalising the Ptolemy variety. `PtolemyTwist.lean` is sorry-free and\nEXIT 0; this is what it deliberately does NOT prove.\n\n## THE GAP, precisely\n\nThe Sym-squared gate for the 13 nontrivial L6a4 obstruction classes runs on two legs.\n\n- **Absolute leg (derived, and now in Lean).** Duality on r",
       "file": "beans/defs/qou-qjhc--gap-identify-the-duality-involution-on-pgl3c-reps.md"
+    },
+    {
+      "id": "qou-qjkc",
+      "title": "Escalate cited results: claim node, Lean named hypothesis, proof",
+      "status": "completed",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-1qhv",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T22:31:53Z",
+      "updatedAt": "2026-11-28T22:43:20Z",
+      "preview": "Owner, project thread \"Deepen literature ingestion for cited results\", 2026-11-28T22:10:58Z, verbatim: *\"update processes for ingestion. math papers should get key results (i think already does) for paper KG. if an author acutally cites a particular result then fuller KG ingestion should start. including formalization of result statment in lean at a minimum and ideally proof to build out full KG. ",
+      "file": "beans/defs/qou-qjkc--escalate-cited-results-claim-node-lean-named-hypot.md"
     },
     {
       "id": "qou-qk51",
@@ -88946,14 +88960,14 @@
         "file": "beans/defs/qou-lpep--exposition-and-paper.md",
         "status": "todo",
         "epics": 8,
-        "total": 489,
-        "closed": 324,
+        "total": 490,
+        "closed": 325,
         "open": 165,
         "inProgress": 24,
         "todo": 141,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6625766871165644
+        "share": 0.6632653061224489
       },
       {
         "id": "qou-rtxm",

@@ -1399,8 +1399,8 @@
           "heading": true
         },
         {
-          "term": "sections",
-          "heading": true
+          "term": "mapping class",
+          "heading": false
         }
       ],
       "extract": "Refik Inanc Baykur Surface bundles and Lefschetz ﬁbrations over surfaces constitute a rich source of examples of smooth, symplectic, and complex manifolds. Their sections and multisections carry interesting information on the smooth structure of the un- derlying four-manifold. In this talk we will discuss several problems and recent results on surface bundles, Lefschetz ﬁbrations, and their (multi)sections, which we",

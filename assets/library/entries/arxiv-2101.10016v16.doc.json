@@ -1054,11 +1054,11 @@
           "heading": false
         },
         {
-          "term": "weak quasi-bialgebra",
+          "term": "quasi bialgebra",
           "heading": false
         },
         {
-          "term": "quasi bialgebra",
+          "term": "weak quasi-bialgebra",
           "heading": false
         }
       ],
@@ -1622,6 +1622,10 @@
           "heading": false
         },
         {
+          "term": "asu",
+          "heading": false
+        },
+        {
           "term": "rational conformal",
           "heading": false
         },
@@ -1631,10 +1635,6 @@
         },
         {
           "term": "local voas",
-          "heading": false
-        },
-        {
-          "term": "modular tensor",
           "heading": false
         }
       ],
@@ -2438,11 +2438,11 @@
       "heading": true
     },
     {
-      "term": "weak quasi-tensor",
+      "term": "quasi-hopf structure",
       "heading": false
     },
     {
-      "term": "quasi-hopf structure",
+      "term": "weak quasi-tensor",
       "heading": false
     },
     {

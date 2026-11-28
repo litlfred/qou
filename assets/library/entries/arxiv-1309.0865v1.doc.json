@@ -1378,10 +1378,6 @@
           "heading": true
         },
         {
-          "term": "realizations",
-          "heading": true
-        },
-        {
           "term": "realization emph",
           "heading": false
         },
@@ -1391,6 +1387,10 @@
         },
         {
           "term": "let bbbk",
+          "heading": false
+        },
+        {
+          "term": "vee subset",
           "heading": false
         }
       ],

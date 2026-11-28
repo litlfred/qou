@@ -1102,11 +1102,11 @@
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "begin eqnarray",
           "heading": false
         },
         {

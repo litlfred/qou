@@ -1715,15 +1715,15 @@
           "heading": false
         },
         {
-          "term": "que est",
-          "heading": false
-        },
-        {
           "term": "hbox mod",
           "heading": false
         },
         {
           "term": "varinjlim mathcal",
+          "heading": false
+        },
+        {
+          "term": "que est",
           "heading": false
         },
         {
@@ -1751,15 +1751,15 @@
           "heading": false
         },
         {
-          "term": "est strictement",
-          "heading": false
-        },
-        {
           "term": "mathcal est",
           "heading": false
         },
         {
           "term": "radical est",
+          "heading": false
+        },
+        {
+          "term": "est strictement",
           "heading": false
         },
         {
@@ -1771,11 +1771,11 @@
           "heading": false
         },
         {
-          "term": "catégorie strictement",
+          "term": "est une",
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "catégorie mathcal",
           "heading": false
         }
       ],
@@ -1867,11 +1867,11 @@
           "heading": false
         },
         {
-          "term": "dal symétrique",
+          "term": "bullet vee",
           "heading": false
         },
         {
-          "term": "bullet vee",
+          "term": "dal symétrique",
           "heading": false
         }
       ],
@@ -2135,11 +2135,11 @@
           "heading": false
         },
         {
-          "term": "ıdale stricte",
+          "term": "egorie mono",
           "heading": false
         },
         {
-          "term": "egorie mono",
+          "term": "ıdale stricte",
           "heading": false
         },
         {
@@ -2407,7 +2407,7 @@
           "heading": false
         },
         {
-          "term": "vérifiant les",
+          "term": "mathcal n'est",
           "heading": false
         }
       ],
@@ -2483,10 +2483,6 @@
           "heading": false
         },
         {
-          "term": "ıde est",
-          "heading": false
-        },
-        {
           "term": "groupo ıde",
           "heading": false
         },
@@ -2504,6 +2500,10 @@
         },
         {
           "term": "est une",
+          "heading": false
+        },
+        {
+          "term": "cat egorie",
           "heading": false
         }
       ],
@@ -2531,11 +2531,11 @@
           "heading": false
         },
         {
-          "term": "est pas",
+          "term": "pred",
           "heading": false
         },
         {
-          "term": "pred",
+          "term": "est pas",
           "heading": false
         },
         {
@@ -2579,11 +2579,11 @@
           "heading": false
         },
         {
-          "term": "dans est",
+          "term": "groupe eductif",
           "heading": false
         },
         {
-          "term": "groupe eductif",
+          "term": "dans est",
           "heading": false
         },
         {
@@ -2647,7 +2647,7 @@
           "heading": false
         },
         {
-          "term": "est facteur",
+          "term": "pour tout",
           "heading": false
         }
       ],

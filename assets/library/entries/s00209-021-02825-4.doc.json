@@ -985,15 +985,15 @@
           "heading": false
         },
         {
-          "term": "real stable",
-          "heading": false
-        },
-        {
           "term": "stable polynomials",
           "heading": false
         },
         {
           "term": "doesn vanish",
+          "heading": false
+        },
+        {
+          "term": "operator preserves",
           "heading": false
         }
       ],
@@ -1660,11 +1660,11 @@
           "heading": false
         },
         {
-          "term": "weak real-rootedness",
+          "term": "w0x z0y",
           "heading": false
         },
         {
-          "term": "w0x z0y",
+          "term": "weak real-rootedness",
           "heading": false
         }
       ],

@@ -459,11 +459,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "une des",
+          "term": "repr esentation",
           "heading": false
         },
         {
-          "term": "repr esentation",
+          "term": "une des",
           "heading": false
         },
         {
@@ -631,11 +631,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "est q-gevrey",
+          "term": "eries enti",
           "heading": false
         },
         {
-          "term": "eries enti",
+          "term": "est q-gevrey",
           "heading": false
         },
         {
@@ -849,12 +849,12 @@
       "heading": false
     },
     {
-      "term": "qui est",
-      "heading": false
-    },
-    {
       "term": "q-diﬀ erences",
       "heading": true
+    },
+    {
+      "term": "qui est",
+      "heading": false
     },
     {
       "term": "par une",

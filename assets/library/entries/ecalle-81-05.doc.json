@@ -132,11 +132,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "les fonctions",
+          "term": "fonctions résurgentes",
           "heading": false
         },
         {
-          "term": "fonctions résurgentes",
+          "term": "les fonctions",
           "heading": false
         },
         {
@@ -196,7 +196,7 @@
           "heading": false
         },
         {
-          "term": "les fonctions",
+          "term": "groupes apparentés",
           "heading": false
         }
       ],
@@ -235,15 +235,11 @@
           "heading": false
         },
         {
-          "term": "que les",
-          "heading": false
-        },
-        {
           "term": "les moules",
           "heading": false
         },
         {
-          "term": "est que",
+          "term": "que les",
           "heading": false
         },
         {
@@ -251,15 +247,19 @@
           "heading": false
         },
         {
+          "term": "est que",
+          "heading": false
+        },
+        {
           "term": "sur les",
           "heading": false
         },
         {
-          "term": "les sont",
+          "term": "les dérivations",
           "heading": false
         },
         {
-          "term": "les dérivations",
+          "term": "les sont",
           "heading": false
         }
       ],
@@ -303,11 +303,11 @@
           "heading": false
         },
         {
-          "term": "moules qui",
+          "term": "moule alterné",
           "heading": false
         },
         {
-          "term": "moule alterné",
+          "term": "moules qui",
           "heading": false
         }
       ],

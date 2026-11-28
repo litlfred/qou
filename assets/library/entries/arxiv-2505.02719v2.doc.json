@@ -598,8 +598,8 @@
           "heading": false
         },
         {
-          "term": "riemannian",
-          "heading": true
+          "term": "cauchy problem",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:grad_flows} Let $(\\ML,g)$ be a Riemannian manifold without boundary of class $C^2$ over a Hilbert space $\\HL$ with Riemannian metric $g$ given fibrewise as $g_x(\\cdot,\\cdot)$ inducing a norm $\\|\\cdot\\|_{g_x} \\ceq \\sqrt{g_x(\\cdot,\\cdot)}$ on the tangent space $T_x\\ML$. For two points $x,y$ in the same connected component of $\\ML$ we consider the set of connecting $C^1$-paths,",
@@ -1300,11 +1300,11 @@
       "heading": false
     },
     {
-      "term": "ceq inner",
+      "term": "ceq infty",
       "heading": false
     },
     {
-      "term": "ceq infty",
+      "term": "ceq inner",
       "heading": false
     },
     {

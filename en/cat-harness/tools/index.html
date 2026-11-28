@@ -320,9 +320,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>479</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>102</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>450</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>480</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>103</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>451</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>27</b><span>reachable over MCP</span></a>
 </div>
 
@@ -363,7 +363,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/">folio-assistant-sci</a></td>
-      <td>26</td>
+      <td>27</td>
     </tr>
   </tbody>
 </table></div>
@@ -388,7 +388,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>450</td>
+      <td>451</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span></td>
@@ -419,7 +419,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>465</td>
+      <td>466</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cli</code></td>
@@ -444,7 +444,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>102</strong> skills named across <strong>479</strong> tools resolve to a
+<p>Yes — all <strong>103</strong> skills named across <strong>480</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -456,7 +456,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (30)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (450)</button><span><span id="tg-shown">479</span> of 479 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (30)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (451)</button><span><span id="tg-shown">480</span> of 480 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -708,6 +708,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">npm-kg-distribution</code></td>
       <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="cited-result-audit"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/cited-result-audit/"><code class="language-plaintext highlighter-rouge">cited-result-audit</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/cited-result-audit.jsonld">JSON-LD</a><br />Cited-result escalation audit</td>
+      <td>List every external result a paper folio cites (Lean <code class="language-plaintext highlighter-rouge">-- Ref: [key] Theorem 3.2</code>, <code class="language-plaintext highlighter-rouge">\\cite[Thm. 3.2]{key}</code>, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by <code class="language-plaintext highlighter-rouge">Cited result: &lt;claim id&gt;</code>), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">cited-result-escalation</code></td>
+      <td>3 in / 1 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>

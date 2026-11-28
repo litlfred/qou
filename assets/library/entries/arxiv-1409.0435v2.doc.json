@@ -1019,11 +1019,11 @@
       "heading": false
     },
     {
-      "term": "pmatrix mbox",
+      "term": "begin pmatrix",
       "heading": false
     },
     {
-      "term": "begin pmatrix",
+      "term": "pmatrix mbox",
       "heading": false
     },
     {

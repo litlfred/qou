@@ -638,12 +638,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "adj",
-          "heading": false
-        },
-        {
           "term": "jones",
           "heading": true
+        },
+        {
+          "term": "adj",
+          "heading": false
         },
         {
           "term": "twist knots",

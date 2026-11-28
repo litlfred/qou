@@ -432,15 +432,15 @@
           "heading": false
         },
         {
-          "term": "three-forms",
-          "heading": false
-        },
-        {
           "term": "diﬀeomorphism-invariant",
           "heading": false
         },
         {
           "term": "giles",
+          "heading": false
+        },
+        {
+          "term": "nigel",
           "heading": false
         }
       ],
@@ -1573,7 +1573,7 @@
       "heading": false
     },
     {
-      "term": "closed forms",
+      "term": "ahler metric",
       "heading": false
     }
   ],

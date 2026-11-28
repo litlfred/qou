@@ -657,11 +657,11 @@
           "heading": false
         },
         {
-          "term": "restriction",
+          "term": "diﬀerence",
           "heading": false
         },
         {
-          "term": "diﬀerence",
+          "term": "restriction",
           "heading": false
         },
         {
@@ -753,7 +753,7 @@
           "heading": false
         },
         {
-          "term": "summand",
+          "term": "estimate",
           "heading": false
         }
       ],

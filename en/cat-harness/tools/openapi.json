@@ -38,6 +38,9 @@
       "name": "ci-health"
     },
     {
+      "name": "cited-result-escalation"
+    },
+    {
       "name": "code-node-review"
     },
     {
@@ -2646,6 +2649,79 @@
           "limits": "Needs a token that may dispatch workflows (actions: write) on the repository.",
           "cost": "A full CI run on GitHub's runners."
         }
+      }
+    },
+    "/tools/cited-result-audit": {
+      "post": {
+        "operationId": "cited-result-audit",
+        "summary": "Cited-result escalation audit",
+        "description": "List every external result a paper folio cites (Lean `-- Ref: [key] Theorem 3.2`, `\\cite[Thm. 3.2]{key}`, claim ids), resolve each to its library claim node, and report its rung: not-held, paper-only, not-extracted, extracted, stated (a named hypothesis linked by `Cited result: <claim id>`), proved, or defect (a sorry or an axiom carries it). A result whose own proof the source gives elsewhere lists the external markers it builds on. Report-only: it exits 0.",
+        "tags": [
+          "cited-result-escalation"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/cited-result-audit/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio repository root (default: the working directory)."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the full report as JSON (`cited-result-audit/v1`)."
+                  },
+                  "queue": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "Write one action per cited result that is not yet proved."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "Counts by rung, then the cited results with the most citing sites first, each with its next action. A citation it cannot resolve is reported as unknown-reference or not-held, never dropped."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/cited-result-audit.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/cited-result-audit.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "cited-result-escalation"
+        ]
       }
     },
     "/tools/compose-docs": {

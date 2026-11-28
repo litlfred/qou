@@ -1620,12 +1620,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rho geo",
-          "heading": false
-        },
-        {
           "term": "essential",
           "heading": true
+        },
+        {
+          "term": "rho geo",
+          "heading": false
         },
         {
           "term": "cup infty",

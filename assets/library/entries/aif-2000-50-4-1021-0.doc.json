@@ -776,11 +776,11 @@
           "heading": false
         },
         {
-          "term": "est alors",
+          "term": "système est",
           "heading": false
         },
         {
-          "term": "système est",
+          "term": "est alors",
           "heading": false
         }
       ],
@@ -1032,11 +1032,11 @@
           "heading": false
         },
         {
-          "term": "les propriétés",
+          "term": "dunford multiplicative",
           "heading": false
         },
         {
-          "term": "dunford multiplicative",
+          "term": "les propriétés",
           "heading": false
         },
         {
@@ -1132,7 +1132,7 @@
           "heading": false
         },
         {
-          "term": "dans",
+          "term": "tqm",
           "heading": false
         }
       ],
@@ -1315,7 +1315,7 @@
           "heading": false
         },
         {
-          "term": "lemme",
+          "term": "système",
           "heading": false
         }
       ],
@@ -1554,11 +1554,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "diagonale sds",
+          "term": "tend vers",
           "heading": false
         },
         {
-          "term": "tend vers",
+          "term": "diagonale sds",
           "heading": false
         },
         {
@@ -1817,7 +1817,7 @@
           "heading": false
         },
         {
-          "term": "sont",
+          "term": "coupures",
           "heading": false
         }
       ],
@@ -1841,12 +1841,12 @@
           "heading": false
         },
         {
-          "term": "localement constante",
-          "heading": false
-        },
-        {
           "term": "log",
           "heading": true
+        },
+        {
+          "term": "localement constante",
+          "heading": false
         },
         {
           "term": "posé",

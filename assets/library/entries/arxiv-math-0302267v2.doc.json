@@ -291,12 +291,12 @@
           "heading": true
         },
         {
-          "term": "dans",
-          "heading": false
-        },
-        {
           "term": "mixte",
           "heading": true
+        },
+        {
+          "term": "dans",
+          "heading": false
         },
         {
           "term": "sur",
@@ -331,11 +331,11 @@
           "heading": false
         },
         {
-          "term": "une ﬁltration",
+          "term": "cat egorie",
           "heading": false
         },
         {
-          "term": "cat egorie",
+          "term": "une ﬁltration",
           "heading": false
         },
         {
@@ -375,15 +375,19 @@
           "heading": false
         },
         {
-          "term": "par les",
-          "heading": false
-        },
-        {
           "term": "cat egorie",
           "heading": false
         },
         {
+          "term": "par les",
+          "heading": false
+        },
+        {
           "term": "des chemins",
+          "heading": false
+        },
+        {
+          "term": "objet cosimplicial",
           "heading": false
         },
         {
@@ -392,10 +396,6 @@
         },
         {
           "term": "est universel",
-          "heading": false
-        },
-        {
-          "term": "objet cosimplicial",
           "heading": false
         }
       ],
@@ -427,11 +427,11 @@
           "heading": false
         },
         {
-          "term": "est dans",
+          "term": "sch ema",
           "heading": false
         },
         {
-          "term": "sch ema",
+          "term": "est dans",
           "heading": false
         },
         {
@@ -439,11 +439,11 @@
           "heading": false
         },
         {
-          "term": "est une",
+          "term": "chemins motivique",
           "heading": false
         },
         {
-          "term": "chemins motivique",
+          "term": "est une",
           "heading": false
         }
       ],
@@ -487,11 +487,11 @@
           "heading": false
         },
         {
-          "term": "sur par",
+          "term": "alg ebre",
           "heading": false
         },
         {
-          "term": "alg ebre",
+          "term": "sur par",
           "heading": false
         }
       ],
@@ -535,11 +535,11 @@
           "heading": false
         },
         {
-          "term": "ﬁltration par",
+          "term": "ebre enveloppante",
           "heading": false
         },
         {
-          "term": "ebre enveloppante",
+          "term": "ﬁltration par",
           "heading": false
         }
       ],
@@ -604,11 +604,11 @@
       "heading": true
     },
     {
-      "term": "groupe est",
+      "term": "par sur",
       "heading": false
     },
     {
-      "term": "par sur",
+      "term": "groupe est",
       "heading": false
     },
     {
