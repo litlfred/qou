@@ -5,8 +5,8 @@ from different angles, yet the things measured do not depend on where
 the observer stands or which way it faces. Time flows in one
 direction, and observers are carried along with it. Three-fold
 structure recurs throughout nature (three colours, three generations
-of matter, three-fold chirality) too insistently to be coincidence; it
-asks for explanation rather than stipulation. Many observers share one
+of matter) often enough to ask for an explanation rather than a
+stipulation. Many observers share one
 world: they do not each illuminate a private universe but navigate a
 common landscape.
 
@@ -27,21 +27,24 @@ the capacity for computation, to reason, count and calculate,
 seems woven into the fabric rather than added on.
 
 One assumption is deliberately left out: that the constants of nature
-are constant. A physical theory usually takes its constants as fixed
-numbers, measured once and then held still. If they are allowed to
-vary, not arbitrarily but in a controlled, algebraic way, how does
-that change the mechanics of observation? That is the question the paper asks, and the
+are fixed in advance. A physical theory usually takes its constants as
+numbers, measured once and then held still. Here the structure comes
+as a family of universes indexed by an algebraic parameter $q$, and
+measurement picks out one member of the family. The constants are not
+assumed to vary in time; the question is how the mechanics of
+observation depend on which member is chosen. The
 [aether parameter](#sec:introduction-aether-parameter) below is
-the form it takes.
+that index.
 
 Einstein taught that geometry and mass are bound together: spacetime
 is not a passive stage on which matter performs, but a participant
 shaped by the matter it contains. The motivating hope here is that a
 similar bond holds one level down, between the *algebra* of processes
 and the mass and interactions of what those processes describe. The
-algebraic counterpart of curvature is torsion — the failure of two
-operations to commute — and the paper asks how much of the structure
-of particles that failure can carry. Gravity itself is taken up in
+algebraic counterpart of curvature is the failure of two operations
+to commute, and its global form is an obstruction class
+([Lifting and Descent](#chap:torsion)). The paper asks how much of the
+structure of particles that failure can carry. Gravity itself is taken up in
 its own chapter
 ([Gravity and Spacetime Emergence](#chap:gravity-spacetime-emergence)).
 
@@ -53,10 +56,8 @@ compose and transform. Wigner found the effectiveness of mathematics
 in describing nature "unreasonable", a "wonderful gift which we
 neither understand nor deserve" \cite{wigner1960}. This paper takes
 that unreasonableness not as a mystery to be explained but as a
-principle to be *axiomatised*: it posits that the observable universe
-*is* the mathematical structure its own observations force, so that
-the fit between mathematics and the world is built in rather than
-discovered.
+working hypothesis to be tested: it asks whether the structure that
+its observations force is enough to reproduce what is measured.
 
 The natural home for such a structure is category theory, the study
 of how processes combine. A category records objects and the
@@ -86,9 +87,13 @@ Volume is the requirement that this trace be non-degenerate. A
 structure that meets all of these requirements, including that its
 states be observable and its measurements consistent, is called
 a **quantum observable universe** (QOU)
-([definition](#def:quantum-observable-universe)). The force of the
-thesis is that the observations *determine* the ingredients; nothing
-else is added by hand.
+([definition](#def:quantum-observable-universe)). The aim is that the
+observations determine the ingredients. Where something is added by
+hand, the paper says so: the linking-neutrality rule that fixes the
+photon weights, the crossing-energy rule that selects the proton word,
+and the normaliser of the Borromean observable, which is asserted
+rather than derived. These are collected in
+[Accuracy and derivation status](#sec:introduction-mathematics-measurement).
 
 The approach is relational in the sense Gottfried Wilhelm
 Leibniz set out in his 1715--1716 correspondence with Samuel Clarke
@@ -96,23 +101,26 @@ Leibniz set out in his 1715--1716 correspondence with Samuel Clarke
 records the chronological order of successions, the monoidal product
 and braiding ($\otimes, \sigma$) record the order of coexistences, and
 the Principle of the Identity of Indiscernibles equates processes that
-agree on every closed trace pairing. On the $n$-strand Iwahori--Hecke
+agree on every closed trace pairing.
+
+The technical form of that last principle is as follows. On the $n$-strand Iwahori--Hecke
 braid algebra $H_n(q)$, a quotient of the group algebra of the braid
 group $B_n$ ([Hecke algebra from braiding](#rem:hecke-algebra-from-braiding)),
-equipped with the Jones--Markov trace $\tau_q$, a linear functional on
+equipped with the Jones--Markov trace $\mathrm{tr}_M$, a linear functional on
 $H_n(q)$ whose value on one crossing is the scalar $z = q^3/(q^2 + 1)$
 ([Markov trace](#thm:jones-markov-trace)), the trace radical, a
 two-sided ideal of $H_n(q)$,
-$\mathrm{rad}\,\tau_q = \{a \in H_n(q) : \tau_q(a b) = 0 \text{ for all } b\}$
+$\mathrm{rad}\,\mathrm{tr}_M = \{a \in H_n(q) : \mathrm{tr}_M(a b) = 0 \text{ for all } b\}$
 vanishes for $n \le 2$ and is nonzero for every $n \ge 3$, where
 three-strand antisymmetrisation annihilates all trace pairings and
 blocks any finite spectral distance on $H_n(q)$
 ([Gram degeneracy](#prop:gram-degeneracy-blocks-connes)). Quotienting
-by that null ideal in the algebraic sense of Israel M. Gelfand, Mark A.
-Naimark, and Irving E. Segal \cite{gelfand-naimark1943,segal1947} yields,
+by that null ideal, by analogy with the construction of Israel M.
+Gelfand, Mark A. Naimark, and Irving E. Segal
+\cite{gelfand-naimark1943,segal1947}, yields,
 for nonzero $q \in \mathbb{C}$ with $q^k \neq 1$ ($k \ge 1$), the
 planar Temperley--Lieb algebra
-$H_n(q)/\mathrm{rad}\,\tau_q \cong TL_n(q + q^{-1})$
+$H_n(q)/\mathrm{rad}\,\mathrm{tr}_M \cong TL_n(q + q^{-1})$
 ([Temperley--Lieb trace-radical quotient](#ex:rieffel-quotient-temperley-lieb)),
 on whose faithful state space Marc A. Rieffel's compact quantum metric
 seminorms \cite{rieffel1999} induce a finite Kantorovich--Rubinstein
@@ -147,8 +155,8 @@ the classical dictionary.
 
 Noether taught that every continuous symmetry of a physical system
 yields a conserved quantity: invariance under rotation gives angular
-momentum, under translation in time gives energy, under a change of
-gauge gives charge. Her theorem is the bridge from the symmetries
+momentum, under translation in time gives energy, and under a global
+change of phase gives charge. Her theorem is the bridge from the symmetries
 that are *observed* to the quantities that are *measured*, and it
 suggests why a trace
 should be the notion of integration here: a trace is a device for

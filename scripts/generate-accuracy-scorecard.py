@@ -14,7 +14,7 @@ Usage:
     python3 scripts/generate-accuracy-scorecard.py --self-test
 
 `--write` also emits the authors'-note content block
-`folio/quantum-observable-universe/authors-note/accuracy-dashboard.{md,ts}` from
+`folio/quantum-observable-universe/introduction/accuracy-dashboard.{md,ts}` from
 `scripts/templates/accuracy-dashboard.md.tmpl`, built from the same computed
 values; `--check` fails when that block drifts.
 """
@@ -43,8 +43,8 @@ ACCURACY_REL = "ACCURACY.md"
 README_REL = "README.md"
 QA_OUT_REL = "test/results/compute-qa/accuracy-scorecard.json"
 DASHBOARD_TEMPLATE_REL = "scripts/templates/accuracy-dashboard.md.tmpl"
-DASHBOARD_MD_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.md"
-DASHBOARD_TS_REL = "folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts"
+DASHBOARD_MD_REL = "folio/quantum-observable-universe/introduction/accuracy-dashboard.md"
+DASHBOARD_TS_REL = "folio/quantum-observable-universe/introduction/accuracy-dashboard.ts"
 
 TEN_3 = mpf("1e3")
 TEN_6 = mpf("1e6")

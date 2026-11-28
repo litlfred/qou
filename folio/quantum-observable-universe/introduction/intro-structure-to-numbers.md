@@ -1,23 +1,25 @@
 The route from the axioms to a number that can be compared with
-experiment passes through a short sequence of steps, each of them a
-standard construction applied to the structure above. They are stated
+experiment passes through a short sequence of steps, each a construction
+applied to the structure above. They are stated
 here in words; the mass-analysis chapter records each step with its
 algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 
 1. **From processes to braids.** Follow a few strands through the
    internal time-flow and they trace out a braid. Doing one process
    after another stacks their braids. The braiding of the category
-   therefore gives a representation of the [braid group](#def:braid-group) $B_n$, and
-   integrating it over surfaces lands in the Iwahori–Hecke algebra
+   therefore gives a representation of the [braid group](#def:braid-group) $B_n$.
+   Because each crossing has exactly two eigenvalues, the
+   representation factors through the Iwahori–Hecke algebra
    $H_n(q)$ ([Hecke algebra from braiding](#rem:hecke-algebra-from-braiding)).
 
 2. **From braids to knots.** Joining the ends of a braid closes it
-   into a knot or link. A theorem of Jones and Ocneanu gives a unique
-   normalised trace on $H_n(q)$ compatible with closing, the *Markov
-   trace* $\mathrm{tr}_M$, a linear functional on $H_n(q)$ with
-   $\mathrm{tr}_M(1) = 1$, and evaluated on a closed braid it is the
-   Jones polynomial $J_K(q)$ ([Markov trace](#thm:jones-markov-trace)).
-   Each knot thus receives a rational function of $q$.
+   into a knot or link. A theorem of Jones and Ocneanu gives, for each
+   value $z$ of a single crossing, a unique normalised trace on $H_n(q)$
+   compatible with closing, the *Markov trace* $\mathrm{tr}_M$, a linear
+   functional on $H_n(q)$ with $\mathrm{tr}_M(1) = 1$. Up to a
+   normalisation by the writhe it gives the Jones polynomial of the
+   closure ([Markov trace](#thm:jones-markov-trace)). Each braid word
+   thus receives a rational function of $q$.
 
 3. **From one trace to finitely many pieces.** The algebra $H_n(q)$
    splits into matrix blocks indexed by the partitions $\lambda$ of
@@ -31,18 +33,20 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
    ([Wedderburn decomposition](#prop:wedderburn-as-noncomm-fourier)).
 
 4. **From many candidates to one element.** Which element of the
-   algebra represents a given composite is not chosen by hand.
-   Candidates are built by pair production from photons, and a
-   semidefinite program over the Frobenius pairing selects among them;
-   its dual variables record which blocks the selected state saturates
-   ([confinement program](#prop:confinement-sdp)). Where this selection
-   is complete and where it is still open is recorded composite by
-   composite in the nuclear and mass chapters.
+   algebra represents a given composite is decided by stated rules,
+   not by comparison with data. Candidates are built by pair
+   production from photons; a semidefinite program over the Frobenius
+   pairing tests them, and its dual variables record which blocks the
+   selected state saturates ([confinement program](#prop:confinement-sdp));
+   the crossing-energy rule, an owner ruling, chooses among the
+   survivors ([crossing energy](#def:crossing-energy)). Where this
+   selection is complete and where it is still open is recorded
+   composite by composite in the nuclear and mass chapters.
 
 5. **From rational functions to numbers.** Everything up to this point
    is algebra in the variable $q$. The last step is the archimedean
    realisation, which lands in the real numbers $\mathbb{R}$:
-   substitute the measured value $q_0$ and multiply by a
+   substitute the value $q_0$ solved from a measured ratio and multiply by a
    single unit of scale ([archimedean functor](#def:archimedean-realization-functor)).
 
 > **A worked miniature.** Write $h = q - q^{-1}$, so that the quadratic
@@ -67,9 +71,11 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 >    block carries no weight: this is the trace radical of $H_3(q)$
 >    ([Gram degeneracy](#prop:gram-degeneracy-blocks-connes)) seen in one
 >    line.
-> 4. *Number.* Substituting $q_0$ gives $0.998562\ldots$. This is the
->    rational function through which the proton-to-electron ratio pins
->    $q_0$ ([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
+> 4. *Number.* Substituting $q_0$ gives $0.998562\ldots$. This rational
+>    function enters the proton pin through
+>    $F_{\mathrm{Bor}} = \lvert\mathrm{tr}_M(V^3)\rvert\,[3]_q!/q^3$
+>    ([Borromean observable](#def:f-bor-borromean-observable);
+>    [which pin the numbers use](#rem:epistemic-status-of-calibrations)).
 >
 > The first three steps of the miniature are identities in $\mathbb{Q}(q)$ and involve no measurement.
 > The figure-eight word $V^2$ gives $(h^4 + 3h^2 + 1)/(h^2+4)$ by the same

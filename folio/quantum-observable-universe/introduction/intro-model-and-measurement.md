@@ -3,8 +3,8 @@ Everything described so far is mathematics. The words *electron*,
 model, and a statement about them is a statement about those
 constructions. The physical content of the paper is located in one
 place: where a quantity computed in the model is set beside a measured
-one — the CODATA fundamental constants, the Particle Data Group
-tables, the AME2020 atomic-mass evaluation. Those comparisons are the
+one, from the CODATA fundamental constants, the Particle Data Group
+tables or the AME2020 atomic-mass evaluation. Those comparisons are the
 empirical claims, and the [Physical Observations](#chap:observations)
 chapter collects them.
 
@@ -31,23 +31,24 @@ three calibrations are:
   fixes the aether parameter $q_0 \approx 1.10997858$, the *modulus*,
   through the proton pin above. The older muon relation
   $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a labelled
-  calibration, not a derivation, and $m_\mu/m_e$ is scored as a
-  forward comparison at $q_0$
+  calibration, not a derivation, and $m_\mu/m_e$ is evaluated at
+  $q_0$ for comparison only
   ([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
 - **CAL-3.** The charged-pion mass $m_{\pi^\pm}$ fixes the one
   remaining *orthogonal* class, the meson scale.
 
-Nothing else is fitted. In particular no object — a knot, a partition,
-a truncation order — is chosen because it reproduces a measured value;
-such a choice would be a fourth calibration in disguise
+No continuous parameter is tuned. An object (a knot, a partition, a
+truncation order) chosen because it reproduces a measured value would
+be a fourth calibration in disguise. Where such a choice has been
+made, the result is marked *selected* and counts as a fit; the
+selected rows are listed on the
+[accuracy dashboard](#sec:authors-note-accuracy-dashboard)
 ([calibration discipline](#def:three-calibration-discipline);
 [epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)).
 Because $m_e$ sets the unit by fiat, an absolute mass in MeV carries no
 information beyond the dimensionless ratio behind it, so the
 comparisons are made on ratios, binding energies, decay $Q$-values and
-mass splittings; the same boundary separates dimensionless $\mathbb{Q}(q)$
-clock grains and state-space moduli from empirical Compton and SI
-Planck length bridges ([stratified spacetime, length, and distance scales](#rem:spacetime-length-distance-layers)).
+mass splittings.
 
 The standard applied to each comparison is strict: a prediction is
 counted as meeting its target only when its residual is below one
@@ -58,5 +59,5 @@ reported as a miss rather than tuned away, because only an untuned
 model can be corrected by what its errors teach.
 [Table](#tbl:intro-sm-26-parameters) groups all twenty-six parameters of
 the Standard Model (including massive neutrinos) against these three
-calibration pins, recording which relations are proved algebraically,
+calibration inputs, recording which relations are proved algebraically,
 which are conditional on named hypotheses, and which are open.
