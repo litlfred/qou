@@ -15,5 +15,6 @@ export default prose({
     "sim:beta-decay-braid",
     "sim:knot-atom-diagrams",
     "sim:knot-periodic-table",
+    "app:compute-libraries",
   ],
 });

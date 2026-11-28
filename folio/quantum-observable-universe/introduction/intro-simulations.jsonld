@@ -22,7 +22,8 @@
     "papers/quantum-observable-universe/blocks/sim-beta-decay-halflife",
     "papers/quantum-observable-universe/blocks/sim-beta-decay-braid",
     "papers/quantum-observable-universe/blocks/sim-knot-atom-diagrams",
-    "papers/quantum-observable-universe/blocks/sim-knot-periodic-table"
+    "papers/quantum-observable-universe/blocks/sim-knot-periodic-table",
+    "papers/quantum-observable-universe/blocks/app-compute-libraries"
   ],
   "tags": [
     "navigation",
