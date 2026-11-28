@@ -1,0 +1,116 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T15:35:46.015372+00:00",
+  "commitSha": "abf2cacb4a70ec85c3762383fbe93cefd009eeb5",
+  "assertions": [
+    {
+      "name": "levin_wen_unregularized_d2_diverges_gt_1e9_by_n100",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "D_100^2(q_0) = 1.40417e+11 > 1e9 and Lean dominance q^(12m) <= (q^m[m+1]_q)^6 holds for m=0..40."
+    },
+    {
+      "name": "four_valent_spin_half_quantum_6j_orthogonal_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2x2 4-valent recoupling F-matrix orthogonality residual 3.217e-86 (< 1e-75)."
+    },
+    {
+      "name": "ags_br_genus4_partition_sum_converges_to_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Z_{AGS/BR}(Sigma_4; q_0) = 1.01666172057851985 converged to < 1e-80 by N=350, bounded in (1, zeta(6))."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "uq-su2-bring54-lattice-gauge-probe",
+  "scriptFile": "uq_su2_bring54_lattice_gauge_probe.py",
+  "scriptHash": "9d54a147698e",
+  "scriptCommitSha": "abf2cacb4a70ec85c3762383fbe93cefd009eeb5",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/uq_su2_bring54_lattice_gauge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/uq_su2_bring54_lattice_gauge_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of bean qou-zwz6 (Lean companion QOU/BringsSurface/BringFourValentUqLatticeGauge.lean): Route-2 U_q(su_2) combinatorial-quantisation / lattice gauge theory on Bring's 4-valent {5,4} graph (V=30, E=60, F=24, chi=-6, g=4) at real q_0^{(p)}. Proves scope-(b) failure of unregularized Levin-Wen string nets (4-valent vertex multiplicity 2j+1 > 1 and exponential divergence of D_N^2 = sum [n]_{q_0}^2) while establishing super-exponential convergence of the global Alekseev-Grosse-Schomerus / Buffenoir-Roche genus-4 flat-connection partition function Z_{AGS/BR}(Sigma_4; q_0) = sum [n]_{q_0}^{-6} = 1.01666172057851984887... (< zeta(6) = 1.01734306...).",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "lean_module": "QOU/BringsSurface/BringFourValentUqLatticeGauge.lean"
+  },
+  "data": {
+    "bring54_combinatorics": {
+      "V": 30,
+      "E": 60,
+      "F": 24,
+      "chi": -6,
+      "genus": 4,
+      "valence": 4
+    },
+    "levin_wen_D_N_sq_divergence_profile": {
+      "2": "5.04370620853252198940201933567738830976821396071350610903595",
+      "5": "58.4503503225205912213682175970944994212817141088357164395695",
+      "10": "486.305488136318109164053171935914821947645665664984072716815",
+      "25": "21231.6460470299949512511514466106490928684845151085124286000",
+      "50": "4127781.87454650697831643509143107974448960214274029372597514",
+      "100": "140417002889.299299624437684571970246166288302299610498548068"
+    },
+    "four_valent_spin_half_6j_recoupling": {
+      "inv_dim_V_half_tensor_4": 2,
+      "F_matrix_spin_half": [
+        [
+          "-0.497290545604915555995839231664869631848190730328513976348528",
+          "0.867584066965251155651162891536052395704979377394314188595950"
+        ],
+        [
+          "0.867584066965251155651162891536052395704979377394314188595950",
+          "0.497290545604915555995839231664869631848190730328513976348528"
+        ]
+      ],
+      "orthogonality_max_residual": "3.21722349341751807383684510841980560538023723827163926699150e-86"
+    },
+    "ags_buffenoir_roche_genus4_partition_sum": {
+      "Z_AGS_BR_Sigma4_q0": "1.01666172057851984887172016426607302128971988048993086974023",
+      "higher_spin_tail_above_trivial_j0": "0.0166617205785198488717201642660730212897198804899308697402300",
+      "truncation_tail_350_to_420": "0.0",
+      "classical_q1_witten_zeta6": "1.01734306198444913971451792979092052790181749003285356184241",
+      "geometric_majorant_1_over_1_minus_q_inv6": "2.14916371821228682572678260325052412916588746304324986579097",
+      "casimir_heat_kernel_by_beta": {
+        "0": "1.01666172057851984887172016426607302128971988048993086974023",
+        "0.1": "1.01650438608352063556013388276147564639286410792739845182426",
+        "0.5": "1.01589671873809687599961800080400380062017702783941149668783",
+        "1": "1.01518088680783202275621455756457125263275159137709770513632",
+        "2": "1.01387316962048782817412152710542169315344177805744260768692"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

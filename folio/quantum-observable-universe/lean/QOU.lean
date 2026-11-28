@@ -2187,3 +2187,6 @@ import QOU.Nuclear.QBetaCosResummationAndBoostD
 import QOU.Core.AllOrdersSaddleAndGenericKnotCuts
 import MathlibExt.CategoricalPolyJets
 import QOU.Core.QBesselAndQJacobiPerturbationJets
+import QOU.Nuclear.URungCasoratianAndH4Leakage
+import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
+import QOU.BringsSurface.BringFourValentUqLatticeGauge
