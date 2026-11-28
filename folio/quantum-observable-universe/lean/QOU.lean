@@ -16,6 +16,7 @@ import BraidKnotOctonion.A5LeastHyperbolicChi
 import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.A5VoltageMapChi
 import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
+import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.CommutativeImageDegeneration
