@@ -36,7 +36,7 @@
     "conditional-class",
     "derivation-lead"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.bring_zero_mode_additive_form",
+  "leanRef": "qou:QOU.Archimedean.bring_zero_mode_additive_form",
   "text": "em-coupling-bring-zero-mode.md",
   "provenance": "authored"
 }

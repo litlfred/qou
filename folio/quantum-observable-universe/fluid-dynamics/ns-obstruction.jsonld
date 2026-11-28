@@ -28,7 +28,7 @@
   "defines": [
     "ns-obstruction"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.NSObstruction",
+  "leanRef": "qou:NSObstruction",
   "text": "ns-obstruction.md",
   "leanSource": "ns-obstruction.lean",
   "provenance": "authored"

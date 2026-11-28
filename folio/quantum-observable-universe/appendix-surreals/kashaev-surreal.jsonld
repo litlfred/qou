@@ -46,7 +46,7 @@
     "omega-grade",
     "asymptotics"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.KashaevSurreal",
+  "leanRef": "qou:QOU.AppendixSurreals.KashaevSurreal",
   "text": "kashaev-surreal.md",
   "provenance": "authored"
 }

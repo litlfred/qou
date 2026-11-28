@@ -30,7 +30,7 @@
     "ideal-triangulation",
     "number-field"
   ],
-  "leanRef": "qou:BraidKnotOctonion.GeneratedGluing.K61.edge_0",
+  "leanRef": "qou:QOU.Knot.GeneratedGluing.K61.edge_0",
   "text": "hyperbolic-knot-shape-fields.md",
   "provenance": "authored"
 }

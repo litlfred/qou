@@ -24,7 +24,7 @@
     "archimedean",
     "unknot"
   ],
-  "leanRef": "qou:QOU.StandardModel.Photon.linearVol_eq_zero_of_mem_span",
+  "leanRef": "qou:QOU.Photon.linearVol_eq_zero_of_mem_span",
   "text": "degree-one-braid-trivial-volume.md",
   "leanSource": "degree-one-braid-trivial-volume.lean",
   "provenance": "authored"

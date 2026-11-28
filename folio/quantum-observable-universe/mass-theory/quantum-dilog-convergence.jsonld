@@ -26,7 +26,7 @@
     "convergence",
     "algebraic-cauchy-limit-half"
   ],
-  "leanRef": "qou:QOU.MassTheory.PhiQConvergence.quantumDilog_multipliable",
+  "leanRef": "qou:QOU.MassEndomorphism.PhiQConvergence.quantumDilog_multipliable",
   "text": "quantum-dilog-convergence.md",
   "provenance": "authored"
 }

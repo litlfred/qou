@@ -34,7 +34,7 @@
     "phi-q",
     "wedderburn"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.perBraidMassTower",
+  "leanRef": "qou:QOU.BraidKnot.perBraidMassTower",
   "text": "per-braid-mass-tower.md",
   "leanSource": "per-braid-mass-tower.lean",
   "provenance": "authored"

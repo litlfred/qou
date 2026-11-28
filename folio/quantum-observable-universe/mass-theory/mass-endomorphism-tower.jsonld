@@ -17,7 +17,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-photon-channel-wedderburn-chain"
   ],
-  "leanRef": "qou:QOU.MassTheory.MassEndomorphism.mass_endomorphism_positive",
+  "leanRef": "qou:QOU.MassEndomorphism.mass_endomorphism_positive",
   "text": "mass-endomorphism-tower.md",
   "leanSource": "mass-endomorphism-tower.lean",
   "provenance": "authored"

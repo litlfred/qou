@@ -33,7 +33,7 @@
     "generator-volume",
     "ratio"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.trace_ratio_observable",
+  "leanRef": "qou:QOU.Archimedean.trace_ratio_observable",
   "text": "trace-ratio-observable.md",
   "leanSource": "trace-ratio-observable.lean",
   "provenance": "authored"

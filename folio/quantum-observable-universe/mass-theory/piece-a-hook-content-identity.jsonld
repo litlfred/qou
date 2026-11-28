@@ -27,7 +27,7 @@
     "hlf-free",
     "plancherel"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.PieceA.pieceA",
+  "leanRef": "qou:QOU.BraidKnot.PieceA.pieceA",
   "text": "piece-a-hook-content-identity.md",
   "provenance": "authored"
 }

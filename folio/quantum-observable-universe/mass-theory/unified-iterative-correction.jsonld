@@ -32,7 +32,7 @@
     "binding",
     "restartable-witness"
   ],
-  "leanRef": "qou:QOU.MassTheory.ConfinedKnotBinding.Unified.unified_iterative_correction",
+  "leanRef": "qou:QOU.Archimedean.ConfinedKnotBinding.Unified.unified_iterative_correction",
   "text": "unified-iterative-correction.md",
   "leanSource": "unified-iterative-correction.lean",
   "provenance": "authored"

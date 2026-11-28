@@ -30,7 +30,7 @@
     "binding",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.SchwingerMeasureComputationalTime.BorelProperTimeIdentification",
+  "leanRef": "qou:QOU.Archimedean.SchwingerMeasureComputationalTime.BorelProperTimeIdentification",
   "text": "schwinger-measure-computational-time.md",
   "leanSource": "schwinger-measure-computational-time.lean",
   "provenance": "authored"

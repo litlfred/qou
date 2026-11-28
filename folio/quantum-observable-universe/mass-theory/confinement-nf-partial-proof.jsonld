@@ -30,7 +30,7 @@
     "littlewood-richardson",
     "partial-proof"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality",
   "text": "confinement-nf-partial-proof.md",
   "leanSource": "confinement-nf-partial-proof.lean",
   "provenance": "authored"

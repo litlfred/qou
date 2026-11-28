@@ -21,7 +21,7 @@
     "extremal-cancellation",
     "confined-knot"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.confined_knot_weighted_cancellation",
+  "leanRef": "qou:QOU.BraidKnot.confined_knot_weighted_cancellation",
   "text": "confined-knot-binding.md",
   "provenance": "authored"
 }

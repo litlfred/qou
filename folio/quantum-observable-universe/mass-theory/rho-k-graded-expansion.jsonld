@@ -28,7 +28,7 @@
     "brane-tower",
     "wedderburn-coupling"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.rhoKGradedExpansion",
+  "leanRef": "qou:QOU.BraidKnot.GradedRhoKExpansion.rhoKGradedExpansion",
   "text": "rho-k-graded-expansion.md",
   "leanSource": "rho-k-graded-expansion.lean",
   "provenance": "authored"

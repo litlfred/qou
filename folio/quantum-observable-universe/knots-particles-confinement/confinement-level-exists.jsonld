@@ -19,7 +19,7 @@
     "confinement",
     "filtration"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementLevel.nonempty",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementLevel.nonempty",
   "text": "confinement-level-exists.md",
   "leanSource": "confinement-level-exists.lean",
   "provenance": "authored"

@@ -27,7 +27,7 @@
   "defines": [
     "unstable-atom"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.UnstableAtom",
+  "leanRef": "qou:QOU.BraidKnot.UnstableAtom",
   "text": "unstable-atom.md",
   "leanSource": "unstable-atom.lean",
   "provenance": "authored"

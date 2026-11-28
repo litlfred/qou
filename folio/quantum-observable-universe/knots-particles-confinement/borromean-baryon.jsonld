@@ -28,7 +28,7 @@
   "defines": [
     "borromean-baryon"
   ],
-  "leanRef": "qou:QOU.Braiding.BorromeanBaryon",
+  "leanRef": "qou:QOU.Archimedean.BorromeanBaryon",
   "text": "borromean-baryon.md",
   "leanSource": "borromean-baryon.lean",
   "provenance": "authored"

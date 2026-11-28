@@ -27,7 +27,7 @@
   "defines": [
     "local-shadow-ordering"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering",
+  "leanRef": "qou:QOU.BraidKnot.LocalShadowOrdering",
   "text": "local-shadow-ordering.md",
   "leanSource": "local-shadow-ordering.lean",
   "provenance": "authored"

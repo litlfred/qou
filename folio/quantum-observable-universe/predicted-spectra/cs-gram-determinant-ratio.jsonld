@@ -26,7 +26,7 @@
   "defines": [
     "cs-gram-determinant-ratio"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.csGramDetRatio",
+  "leanRef": "qou:QOU.Archimedean.csGramDetRatio",
   "text": "cs-gram-determinant-ratio.md",
   "leanSource": "cs-gram-determinant-ratio.lean",
   "provenance": "authored"

@@ -24,7 +24,7 @@
   "defines": [
     "hopf-diquark"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.HopfDiquark",
+  "leanRef": "qou:QOU.Archimedean.HopfDiquark",
   "text": "hopf-diquark.md",
   "leanSource": "hopf-diquark.lean",
   "provenance": "authored"

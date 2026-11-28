@@ -25,7 +25,7 @@
     "convergence",
     "mass-tower"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.plancherel_weight_boundedness",
+  "leanRef": "qou:QOU.BraidKnot.plancherel_weight_boundedness",
   "text": "plancherel-weight-boundedness.md",
   "provenance": "authored"
 }

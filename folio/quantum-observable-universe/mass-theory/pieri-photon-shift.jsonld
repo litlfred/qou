@@ -30,7 +30,7 @@
     "photon",
     "raising-lowering-operator"
   ],
-  "leanRef": "qou:QOU.StandardModel.Photon.pieri_one_box_shift",
+  "leanRef": "qou:QOU.Photon.pieri_one_box_shift",
   "text": "pieri-photon-shift.md",
   "leanSource": "pieri-photon-shift.lean",
   "provenance": "authored"

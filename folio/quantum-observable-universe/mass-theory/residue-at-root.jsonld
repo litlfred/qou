@@ -27,7 +27,7 @@
     "gs-filtration",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.residue_at_root",
+  "leanRef": "qou:QOU.BraidKnot.residue_at_root",
   "text": "residue-at-root.md",
   "leanSource": "residue-at-root.lean",
   "provenance": "authored"
