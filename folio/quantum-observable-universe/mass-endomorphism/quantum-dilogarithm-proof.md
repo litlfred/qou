@@ -1,8 +1,8 @@
-The transient trace at the $i$-th exceptional divisor
+The transient trace at the $i$-th :refterm[exceptional divisor]{#exceptional-divisor}
 $E_i \cong \mathbb{P}^1(\mathbb{C})$ is the geometric integration
 of the $q$-deformed expansion flow over the resolved defect.
 Integrating the spectral uncertainty flow $\ln_q$ along the radial
-coordinate of the Briggs--Klein affine chart yields:
+coordinate of the :refterm[Briggs--Klein affine chart]{#briggs-klein-chart} yields:
 
 ```tex
 \begin{equation}

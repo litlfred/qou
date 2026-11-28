@@ -8,7 +8,7 @@ $$
 weights positive crossings by $q$ and negative crossings by $q^{-1}$. Because $q > 1$, positive crossings contribute *more* to the Skein polynomial than negative ones. This asymmetry constitutes the topological origin of electromagnetic repulsion.
 
 **Emergent Coulomb repulsion.**
-For a hadron $\mathfrak{H}$ with Coulomb charge $Q(\mathfrak{H})$ ([Coulomb charge](#def:coulomb-charge)), the crossing energy ([crossing energy](#def:crossing-energy)) decomposes into a symmetric (strong) baseline and an antisymmetric (Coulomb) correction. The per-crossing repulsive correction between composites of the same charge relative to a mixed-charge baseline is
+For a :refterm[hadron]{#hadron} $\mathfrak{H}$ with Coulomb charge $Q(\mathfrak{H})$ ([Coulomb charge](#def:coulomb-charge)), the crossing energy ([crossing energy](#def:crossing-energy)) decomposes into a symmetric (strong) baseline and an antisymmetric (Coulomb) correction. The per-crossing repulsive correction between composites of the same charge relative to a mixed-charge baseline is
 
 $$
   \delta_{\mathrm{Coulomb}}
@@ -31,6 +31,6 @@ $$
   =  \tanh\!\left(\ln q\right).
 $$
 
-At $q = 1$ (classical limit), the asymmetry vanishes and the electromagnetic interaction disappears. At $q \to \infty$ (deep-quantum regime), the ratio approaches $1$ and the two interactions balance.
+At $q = 1$ (:refterm[classical limit]{#classical-limit-functor}), the asymmetry vanishes and the electromagnetic interaction disappears. At $q \to \infty$ (deep-quantum regime), the ratio approaches $1$ and the two interactions balance.
 
 Chapter 6 details the specific assignment of Coulomb charges to protons and neutrons, and its consequences for nuclear stability, which require the Descartes universe ($\chi = -6$).
