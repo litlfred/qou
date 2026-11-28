@@ -12,7 +12,8 @@
       "adapterModule": "./folio-assistant-sci/adapters/paper/index.ts",
       "translation": {
         "defaultLocale": "en",
-        "supportedLocales": ["ar", "es", "fr", "ru", "zh"]
+        "supportedLocales": ["ar", "es", "fr", "ru", "zh"],
+        "publishUntranslated": true
       },
       "dependencies": {
         "folioAssistant": [
