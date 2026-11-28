@@ -54,7 +54,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "3d1b4e847cbde3934a25c10b546cf35f38d39b3a",
+          "ref": "c3ed8ff9746f3929ddaa8a42425cc1462db4c066",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -79,8 +79,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "3d1b4e847cbde3934a25c10b546cf35f38d39b3a",
-              "evidence": "litlfred 2026-11-28 17:02Z, card answer \"Open both PRs\" to: open the platform PR (folio-assistant-sci#231, stacked on #222) and the qou PR with the platform pin updated to it. Earlier pin 78f3321 approved 2026-11-25 (\"Approve both (Recommended)\"). Re-pin to the merge commit when #231 lands."
+              "ref": "c3ed8ff9746f3929ddaa8a42425cc1462db4c066",
+              "evidence": "litlfred 2026-11-28 17:02Z, card answer \"Open both PRs\" to: open the platform PR (folio-assistant-sci#231, which carries #222 and targets main) and the qou PR with the platform pin updated to it. Earlier pin 78f3321 approved 2026-11-25 (\"Approve both (Recommended)\"). Re-pin to the merge commit when #231 lands."
             }
           }
         }
