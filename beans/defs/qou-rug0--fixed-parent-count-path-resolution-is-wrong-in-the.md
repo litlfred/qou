@@ -1,13 +1,13 @@
 ---
 # qou-rug0
 title: Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:32:58Z
-updated_at: 2026-11-28T19:07:50Z
+updated_at: 2026-11-28T19:08:18Z
 parent: qou-trd0
 ---
 
@@ -75,3 +75,6 @@ Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while
 
 ## 2026-11-28 — PR #10123 (session_01Qmmkt91SEt3Ws59KCeuxmR)
 Audited every __file__-relative path to tools/qou-substrate/python in computations/ and qou-mass/src: 280 right, 31 wrong (30 producers one .parent too many; codata_2022_source.py wrong in its vendored copy). All 31 now use the upward-search form; a path-setup check goes 0/28 -> 28/28 resolving. No number moved. Left open for the owner: q_parameter.py:105 reads q0_anchor_manifest.json, which the vendored layout does not have at any depth; making it resolve could change the anchor. Also noticed: tools/pyhecke/python/pyhecke/_legacy.py searches for folio-assistant/computations/hecke_core.py (nonexistent); replacement ambiguous between two files, left. Complete on merge.
+
+
+## 2026-11-28 — merged in PR #10123.
