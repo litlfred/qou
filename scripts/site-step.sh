@@ -30,8 +30,12 @@
 #   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
 #              (owner, 2026-11-24, "separate qou, UGB and Fred2005 into own
-#              lean sub-KGs"): /lean/qou/, /lean/ugb/, /lean/fred2005/, and
-#              /lean/ a page listing them. Each is folio-assistant-sci
+#              lean sub-KGs"): /en/lean/qou/, /en/lean/ugb/, /en/lean/fred2005/,
+#              and /en/lean/ a page listing them, under the language prefix
+#              like the papers (owner, 2026-11-28: "should be localized under
+#              en/"). /lean/ and /lean/<package>/ redirect there, keeping the
+#              #/m/... route. Each declaration links back to the blocks it
+#              formalizes in the rendered paper (--content-root, --paper-base). Each is folio-assistant-sci
 #              lean-kg-publish --from-kg over the Lean store mounted at lean/
 #              (qou.json `lean-docs`), so the site never builds Lean. With
 #              QOU_LEAN_RENDERER=verso, the Verso tool once it exists (owner
@@ -54,7 +58,7 @@ mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
 LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases fred2005:fred2005-formal-groups"
 
-# Stage the Lean sub-KGs under $1/lean/<package>/ from the mounted Lean store.
+# Stage the Lean sub-KGs under $1/en/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.
 lean_subkgs() {
   local dest=$1 kg="$PLAT/folio-assistant-sci/adapters/paper/lean/lean-kg-publish.ts"
@@ -64,6 +68,7 @@ lean_subkgs() {
     return 1
   fi
   grep -q -- '--from-kg' "$kg" || { echo "site-step: $kg has no --from-kg (re-pin folio-assistant-sci)" >&2; exit 2; }
+  grep -q -- '--paper-base' "$kg" || { echo "site-step: $kg has no --paper-base (re-pin folio-assistant-sci)" >&2; exit 2; }
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
@@ -75,10 +80,24 @@ lean_subkgs() {
       o=${other%%:*}; [ "$o" = "$pkg" ] && continue
       sib+=(--sibling "$(python3 -I scripts/site-extras.py --lean-roots "folio/${other#*:}/lean/lakefile.toml" | tr , '\n' | sed "s#^#$o/#" | paste -sd,)")
     done
-    bun run "$kg" --from-kg lean --site "$dest" --route "lean/$pkg" --modules "$roots" "${sib[@]}" \
-      --repo "$repo" --ref "$ref" --content-prefix folio/ --no-rail | grep -v 'NOT railed' || true
-    [ -f "$dest/lean/$pkg/data/index.json" ] || { echo "site-step: the $pkg sub-KG was not written" >&2; exit 1; }
+    bun run "$kg" --from-kg lean --site "$dest" --route "en/lean/$pkg" --modules "$roots" "${sib[@]}" \
+      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ --no-rail | grep -v 'NOT railed' || true
+    [ -f "$dest/en/lean/$pkg/data/index.json" ] || { echo "site-step: the $pkg sub-KG was not written" >&2; exit 1; }
   done
+}
+
+# lean_redirect <file> <relative target dir>: a page that sends the reader to
+# the target, keeping the #/m/... route (the old /lean/ addresses).
+lean_redirect() {
+  mkdir -p "$(dirname "$1")"
+  cat > "$1" <<HTML
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url=$2">
+<link rel="canonical" href="$2">
+<script>location.replace("$2" + location.search + location.hash);</script></head>
+<body><p>This page moved to <a href="$2">$2</a>.</p></body></html>
+HTML
 }
 
 pages_pdf() {  # pages_pdf <slug> <dest>: the paper PDF paper-pdf.yml published on GitHub Pages
@@ -181,28 +200,30 @@ lean)
   store)
     # The sub-KGs site:document staged; staged here when it did not run.
     STAGE="$(dirname "$DIR")/lean-subkg"
-    if [ ! -f "$STAGE/lean/qou/data/index.json" ]; then
+    if [ ! -f "$STAGE/en/lean/qou/data/index.json" ]; then
       rm -rf "$STAGE"
       lean_subkgs "$STAGE" || { echo "== site-step lean SKIPPED: no sub-KGs"; exit 0; }
     fi
-    mkdir -p "$DIR/lean"
+    mkdir -p "$DIR/en/lean" "$DIR/lean"
     LIST=""
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
-      rm -rf "$DIR/lean/$pkg"; mv "$STAGE/lean/$pkg" "$DIR/lean/$pkg"
-      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/lean/$pkg/data/index.json")
+      rm -rf "$DIR/en/lean/$pkg" "$DIR/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
+      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
-      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../en/$paper/\">its paper</a>; $n</li>"
-      echo "== site-step lean: sub-KG $pkg -> /lean/$pkg/ ($n)"
+      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
+      echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
+      lean_redirect "$DIR/lean/$pkg/index.html" "../../en/lean/$pkg/"
     done
     rm -rf "$STAGE"
-    cat > "$DIR/lean/index.html" <<HTML
+    cat > "$DIR/en/lean/index.html" <<HTML
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lean | Quantum Observable Universe</title></head>
 <body><main><h1>Lean</h1>
-<p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph.</p>
+<p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul></main></body></html>
 HTML
+    lean_redirect "$DIR/lean/index.html" "../en/lean/"
     ;;
   verso)
     VERSO="$PLAT/folio-assistant-sci/tools/verso-render/verso-render.ts"
