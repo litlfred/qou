@@ -1,0 +1,16 @@
+---
+# qou-p52r
+title: 'Lint ratchet for every language: scripts/lint-gates.sh + lint-baseline.json + dispatch-only lint-report.yml'
+status: in-progress
+type: task
+priority: normal
+tags:
+    - lint
+    - qa
+created_at: 2026-11-28T18:24:56Z
+updated_at: 2026-11-28T18:24:56Z
+---
+
+Owner 2026-11-28: linting is part of the development process for every language. qou ran no lint at all (baseline doc: lint-baseline-2026-11-28). This bean adds scripts/lint-gates.sh (report-only ratchet over ruff must-pass set, clippy, rustfmt, shellcheck -S error, actionlint >= 1.7.12, eslint, Batteries runLinter via generated aggregators, lean-best-practices critical, sorry/axiom), commits scripts/lint-baseline.json with the 2026-11-28 counts, adds dispatch-only .github/workflows/lint-report.yml, and documents it in AGENTS.md (post-merge sweep) and skills/local/lean-build-hygiene.md. Not a pre-merge gate (owner ruling 2026-11-27). Branch claude/qou-lint-gates-20261128.
+
+Follow-up needing owner OK (code untouched here): 8 clippy deny-by-default errors — 7 not_unsafe_ptr_arg_deref in crates/hecke-engine-c/src/lib.rs (FFI signatures would become unsafe fn) and 1 approx_constant in crates/hecke-engine/src/seminormal_mpfr.rs:28 (LOG2_10 literal).
