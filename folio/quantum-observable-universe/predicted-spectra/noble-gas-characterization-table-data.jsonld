@@ -13,7 +13,7 @@
   ],
   "label": "tbl:noble-gas-characterization-table-data",
   "kind": "table",
-  "title": "Data table from prop:noble-gas-characterization",
+  "title": "Closed-shell partitions $2n^2$ and atomic numbers of the noble gases",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-noble-gas-characterization"
   ],

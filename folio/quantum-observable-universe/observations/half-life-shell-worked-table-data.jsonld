@@ -13,7 +13,7 @@
   ],
   "label": "tbl:half-life-shell-worked-table-data",
   "kind": "table",
-  "title": "Data table from ex:half-life-shell-worked",
+  "title": "Log-$ft$ values, sub-link shell-breaking status, and half-life residuals for ${}^3\\mathrm{H}$, ${}^{14}\\mathrm{C}$, and ${}^{60}\\mathrm{Co}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-half-life-shell-worked"
   ],

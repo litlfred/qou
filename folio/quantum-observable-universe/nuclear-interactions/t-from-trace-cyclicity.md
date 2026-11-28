@@ -11,7 +11,7 @@ $$
 
 For a braid word $\beta$, define $\beta^T$ as the reversed word. Trace cyclicity gives $\mathrm{tr}_M(\beta) = \mathrm{tr}_M(\beta^T)$. The reversed word produces the mirror-orientation link, which has the same Jones polynomial as the original. $T$ alone is the trace-cyclicity dual. Composed with $C$ and $P$, it recovers the :refterm[bar-involution]{#bar-involution} = $CPT$ composite.
 
-## Status (2026-11-27): proved
+## Proof of word-reversal invariance
 
 The invariance $\mathrm{tr}(\beta^T) = \mathrm{tr}(\beta)$ is a theorem, for every number of strands, over any commutative ring and any Hecke quadratic. Two remarks on the argument above. Cyclicity alone gives invariance under rotation of a word, not under reversal. What does give reversal is the anti-involution $\iota$ of $H_n(q)$ that fixes every generator, $\iota(\sigma_{i_1}\cdots\sigma_{i_\ell}) = \sigma_{i_\ell}\cdots\sigma_{i_1}$.
 

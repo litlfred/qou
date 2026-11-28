@@ -13,7 +13,7 @@
   ],
   "label": "tbl:joint-tower-sdp-confinement-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:joint-tower-sdp-confinement",
+  "title": "Evaluation stages of the joint Hecke-tower confinement semidefinite program",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-joint-tower-sdp-confinement"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:double-magic-delta-i-bound-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:double-magic-delta-i-bound",
+  "title": "Empirical incidence and Littlewood–Richardson compatibility by shell-index separation $\\Delta i$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-double-magic-delta-i-bound"
   ],

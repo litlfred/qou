@@ -13,7 +13,7 @@
   ],
   "label": "tbl:confinement-operator-selection-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:confinement-operator-selection",
+  "title": "Ranking of candidate three-strand confinement operators by $|\\Delta\\mathrm{net}|$ and Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
   ],

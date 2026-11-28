@@ -13,7 +13,7 @@
   ],
   "label": "tbl:w-boson-mass-discrepancy-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:w-boson-mass-discrepancy",
+  "title": "Predicted vertex mass shifts $\\delta m$ versus collider measurements for $H$ and $W$ production",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy"
   ],

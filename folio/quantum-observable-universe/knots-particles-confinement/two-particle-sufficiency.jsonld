@@ -13,7 +13,7 @@
   ],
   "label": "rem:two-particle-sufficiency",
   "kind": "remark",
-  "title": "Why two-particle interactions suffice",
+  "title": "Sufficiency of pairwise two-particle interactions",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition"
   ],
