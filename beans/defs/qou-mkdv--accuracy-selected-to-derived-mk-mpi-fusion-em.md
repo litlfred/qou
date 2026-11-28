@@ -1,14 +1,14 @@
 ---
 # qou-mkdv
 title: "ACCURACY Selected -> Derived (m_K/m_pi): derive (3,4) fusion pair & EM factor without scan selection"
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - accuracy
     - gap-closure
 created_at: 2026-11-28T15:38:39Z
-updated_at: 2026-11-28T16:19:42Z
+updated_at: 2026-11-28T21:20:00Z
 parent: qou-s028
 ---
 

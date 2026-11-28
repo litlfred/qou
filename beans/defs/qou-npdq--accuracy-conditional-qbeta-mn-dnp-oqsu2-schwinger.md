@@ -1,14 +1,14 @@
 ---
 # qou-npdq
 title: "ACCURACY Conditional (Q_beta, m_n, Delta m_np): discharge C1-C3 & test 2-scale O_q(SU(2)) Haar KMS + Schwinger/residue closure of -0.4569 MeV split"
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - accuracy
     - gap-closure
 created_at: 2026-11-28T15:38:39Z
-updated_at: 2026-11-28T16:42:58Z
+updated_at: 2026-11-28T21:20:00Z
 parent: qou-s028
 ---
 

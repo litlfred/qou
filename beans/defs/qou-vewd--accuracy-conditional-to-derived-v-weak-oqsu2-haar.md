@@ -1,14 +1,14 @@
 ---
 # qou-vewd
 title: "ACCURACY Conditional -> Derived (v_weak): discharge ElectroweakDressingFactor via OqSU2 Haar KMS variance & audit BringZeroModeScaleIdentification"
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - accuracy
     - gap-closure
 created_at: 2026-11-28T15:38:39Z
-updated_at: 2026-11-28T16:19:42Z
+updated_at: 2026-11-28T21:20:00Z
 parent: qou-s028
 ---
 
