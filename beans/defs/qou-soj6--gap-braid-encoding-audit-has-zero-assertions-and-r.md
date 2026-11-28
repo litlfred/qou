@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T15:12:00Z
-updated_at: 2026-11-28T18:46:24Z
+updated_at: 2026-11-28T19:07:02Z
 parent: qou-trd0
 ---
 
@@ -133,3 +133,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8407, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — PR #10121 (session_01Qmmkt91SEt3Ws59KCeuxmR)
+Re-measured on main 8841f8959: the headline is stale. The audit already carries 3 assertions (allPassed=false; assertion 2 'two tr_M(p,q0) derivations agree' fails at rel 0.666 vs tol 1e-3, a real documented disagreement). Remaining hole: assertions 1 and 2 were skipped silently when the option-b or assembly-chain upstream was missing, so losing both would report allPassed=true. Fixed in #10121: a missing input records a failing 'input missing' assertion; stale vacuous-green-baseline.json entry drained. No number moved. Complete on merge. The 0.666 disagreement itself is untouched (needs option-b recomputed on the canonical word).
