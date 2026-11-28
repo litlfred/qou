@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1781,
+      "count": 1776,
       "unit": "open beans"
     }
   },
@@ -93,8 +93,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-25T15:51:16Z",
-      "updatedAt": "2026-06-25T16:37:51Z",
-      "preview": "Faithful §3b class for conj:jet-filtered-knot-factor. File: .../BraidKnot/jet_filtered_knot_factor.lean ; .md: mass-theory/jet-filtered-knot-factor.md.\n\nMatured 2026-06-25: faithful §3b class (real relation over abstracted objects, §3b sorry instance). lean-direct exit 0; compile-validity gate clean. On branch claude/keystone-3b-maturation-2026-06-25.",
+      "updatedAt": "2026-11-28T14:42:06Z",
+      "preview": "Faithful §3b class for conj:jet-filtered-knot-factor. File: .../BraidKnot/jet_filtered_knot_factor.lean ; .md: mass-theory/jet-filtered-knot-factor.md.\n\nMatured 2026-06-25: faithful §3b class (real relation over abstracted objects, §3b sorry instance). lean-direct exit 0; compile-validity gate clean. On branch claude/keystone-3b-maturation-2026-06-25.\n\n- **2026-11-28 (merge-steward)**: Landed PR `",
       "file": "beans/defs/0dc4--mature-keystone-jet-filtered-knot-factor.md"
     },
     {
@@ -2062,14 +2062,14 @@
     {
       "id": "8ed2",
       "title": "OV brick-5: seminormalVector_data_exists de-abstraction (piece 3)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-1oif",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-03T00:33:16Z",
-      "updatedAt": "2026-10-04T15:13:26Z",
+      "updatedAt": "2026-11-28T14:42:06Z",
       "preview": "OV brick-5 syt_all_connect_to_some — CLOSED sorry-free (PR #3935).\nFULL CHAIN MERGED: #3843 base tableau+bridge+swapCellsSYT+swap-symm; #3893 content_ne_of_succ (d!=0); #3904 d^2!=1 admissibility; #3910 REALIZATION adjacentSwapStep_swapCells; #3922 PermInversion measure kernel (invCount_mul_swap_lt + WF helpers).\nCLOSURE #3935 (open): JucysMurphy.lean permOf + permOf_swapCells + descent_ne_row/col",
       "file": "beans/defs/8ed2--ov-brick-5-seminormalvector-data-exists-de-abstrac.md"
     },
@@ -3487,7 +3487,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T14:42:06Z",
       "preview": "§3b conjecture-class Lean carrier `instance : q_gl_kummer_filtration := sorry` at folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/q_gl_kummer_filtration.lean:47. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed",
       "file": "beans/defs/cj05--conjecture-q-gl-kummer-filtration.md"
     },
@@ -3515,7 +3515,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T14:42:06Z",
       "preview": "§3b conjecture-class Lean carrier `instance : jet_filtered_knot_factor := sorry` at folio/quantum-observable-universe/lean/QOU/BraidKnot/jet_filtered_knot_factor.lean:67. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed refra",
       "file": "beans/defs/cj151--conjecture-jet-filtered-knot-factor.md"
     },
@@ -65798,7 +65798,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T14:35:24Z",
+      "updatedAt": "2026-11-28T14:45:01Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -82477,14 +82477,14 @@
     {
       "id": "qou-zsw6",
       "title": "Cross-check [oeis-A006752] at qou:QOU.Interactions.WedderburnMassFormula.catalan_G",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:35:38Z",
-      "updatedAt": "2026-10-04T15:18:26Z",
+      "updatedAt": "2026-11-28T14:42:06Z",
       "preview": "The 50-digit catalan_G literal in WedderburnMassFormula.lean feeds alpha_bind and vol_B3 = 8 G. Its only source is a missing .txt. Re-verify the digits against a computed Catalan constant at >= 60 dps in a producer with a witness, so the literal stops depending on a file that is no longer in the tree.\n\nSource: `library/oeis-A006752.txt` (`oeis-A006752`)\nRelevance: **undetermined** — agent assessme",
       "file": "beans/defs/qou-zsw6--cross-check-oeis-a006752-at-qouqouinteractionswedd.md"
     },
@@ -82847,14 +82847,14 @@
     {
       "id": "qou-zwzd",
       "title": "B5d: Schur-element ↔ q-factorial connection (product formula relating ∏ Schur to [n]_q!). [track5]",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-59vq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-24T16:34:39Z",
-      "updatedAt": "2026-11-17T11:53:03Z",
+      "updatedAt": "2026-11-28T14:45:01Z",
       "preview": "## Progress 2026-11-17 (Round 65 — PR #8331)\n\n- Formalized in `folio/quantum-observable-universe/lean/QOU/Foundations/CumulativeSwapCentralityTabloidTransitionCellProductFactorialCurlTrace.lean` (Lean 4.24.0, `0` `sorry`, `0` `axiom`, `0` warnings, `0` directory-mode static vacuity & borrowed-name advisories).\n- 80-dps `mpmath` numerical witness stamped in `computations/probes/cumulative-swap-cent",
       "file": "beans/defs/qou-zwzd--b5d-schur-element-q-factorial-connection-product-f.md"
     },
@@ -82889,14 +82889,14 @@
     {
       "id": "qou-zxlz",
       "title": "Cite [dimofte-gaiotto-gukov2013] at folio/quantum-observable-universe/lean/QOU/QBeta/WindingGFT…",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:34:14Z",
-      "updatedAt": "2026-11-27T14:18:52Z",
+      "updatedAt": "2026-11-28T14:45:01Z",
       "preview": "Fix both Ref: lines in WindingGFTransform.lean — the identifier attached to this key (use the registered one) and the garoufalidis-gu-marino2021 / arXiv-2012.00062 mismatch (that arXiv id belongs to garoufalidis-gu-marino2023peacock).\n\nSource: `library/arxiv-1112.5179v1/1112.5179v1.pdf` (`dimofte-gaiotto-gukov2013`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/pap",
       "file": "beans/defs/qou-zxlz--cite-dimofte-gaiotto-gukov2013-at-contentquantum-o.md"
     },
@@ -82945,14 +82945,14 @@
     {
       "id": "qou-zynz",
       "title": "DEFECT: VolumeTowerDecomposition is UNGRADED (plain HasSum). The rem:yekutieli-transcendence-shadow inference 'polynomial relation among volumes => tower closes at finite height' is a non sequitur for a plain convergent sum - a relation among sums imposes ONE equation and cannot force termwise vanishing",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-n4nr",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T22:14:21Z",
-      "updatedAt": "2026-11-22T21:33:09Z",
+      "updatedAt": "2026-11-28T14:45:01Z",
       "preview": "## Progress Update (PR litlfred/qou#8244)\n- **Status**: `in-progress` (awaiting PR merge)\n- **PR**: https://github.com/litlfred/qou/pull/8244 (`457d28e500f11a4249f57fd33fcd18112faef23b`, scriptCommitSha `1086b0ae6f630df61ca513a195514ef5d6137b5c`)\n- **Summary**: Added `gradewise_three_term_determines_level` and `gradewise_three_term_closure_propagates` in `QOU/Archimedean/TowerHeightAttack.lean`, v",
       "file": "beans/defs/qou-zynz--defect-volumetowerdecomposition-is-ungraded-plain.md"
     },
@@ -88115,13 +88115,13 @@
         "status": "todo",
         "epics": 6,
         "total": 451,
-        "closed": 307,
-        "open": 144,
+        "closed": 309,
+        "open": 142,
         "inProgress": 11,
-        "todo": 133,
+        "todo": 131,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6807095343680709
+        "share": 0.6851441241685144
       },
       {
         "id": "qou-a46k",
@@ -88205,13 +88205,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 125,
-        "open": 246,
-        "inProgress": 175,
+        "closed": 127,
+        "open": 244,
+        "inProgress": 173,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.33692722371967654
+        "share": 0.3423180592991914
       },
       {
         "id": "qou-vkmt",
@@ -88490,13 +88490,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 91,
-        "open": 302,
-        "inProgress": 181,
+        "closed": 92,
+        "open": 301,
+        "inProgress": 180,
         "todo": 120,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.23155216284987276
+        "share": 0.2340966921119593
       },
       {
         "id": "qou-u8fj",
@@ -88545,8 +88545,8 @@
       }
     ],
     "orphanOpen": 138,
-    "openTotal": 1781,
-    "coveredOpen": 1635,
+    "openTotal": 1776,
+    "coveredOpen": 1630,
     "duplicateIds": 0
   }
 }

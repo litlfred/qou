@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/fe2859ce1c333a99609b66312d59f8dade9953e4",
-  "sourceCommitSha": "fe2859ce1c333a99609b66312d59f8dade9953e4",
-  "sourceTree": "ef9aad4c3bc77d7193e554b925397c8285151126",
-  "sourceCommitAt": "2026-11-28T15:20:34+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/4e02b32373c9dfd5dc96a0382c66d4a8627b43dc",
+  "sourceCommitSha": "4e02b32373c9dfd5dc96a0382c66d4a8627b43dc",
+  "sourceTree": "d5a7c21f9300512eb658a6ae42bbb15192994480",
+  "sourceCommitAt": "2026-11-28T15:43:47+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -12340,7 +12340,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 22596,
+      "fileCount": 22604,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -12390,7 +12390,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 11276,
+      "fileCount": 11280,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -12406,7 +12406,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code"
       ],
       "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
-      "fileCount": 283,
+      "fileCount": 285,
       "inSubgraph": "https://litlfred.github.io/qou/directory/crates"
     },
     {
@@ -12628,7 +12628,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Fred2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 4464,
+      "fileCount": 4472,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -13541,7 +13541,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-hecke-engine",
       "title": "Rust crate hecke-engine (crates/hecke-engine)",
-      "description": "Gröbner reduction engine for H_n(q) — nuclear normal forms (Workspace member in root `Cargo.toml`. Version 0.8.0, edition 2021, license MIT. Binaries (37): `clarabel-certify`, `clarabel-confinement-moment-sdp`, `clarabel-h3-exact-lp`, `clarabel-operator-selection-lp`, `clarabel-phase8b-mpfr-smoke`, `clarabel-round4-rational-smoke`, `clarabel-round4-sdp-smoke`, `dump-block-matrices`, `faddeev_fk`, `gp-cross-validate`, `hecke`, `hecke-allparts`, `hecke-atomic`, `hecke-bigint`, `hecke-canonical-chi`, `hecke-crt`, `hecke-engine`, `hecke-float`, `hecke-gram`, `hecke-hapower`, `hecke-irrep`, `hecke-mass`, `hecke-modular`, `hecke-molecular`, `hecke-pergen`, `hecke-qvalues`, `hecke-stream`, `hecke-tensor`, `hecke-tower-trace`, `hecke-tr-m-wenzl-lr`, `joint-tower-sdp`, `r5-5-diagnose-h5`, `r5-5-minimal-h5`, `r5-5-scale-test`, `r5-6-smoke`, `tl-cable-mpfr`, `tl-cable-qstar`. Optional features: `clarabel-bigrational`, `clarabel-mpfr`, `clarabel-mpfr-sdp`, `clarabel-sdp`, `mpfr`, `wasm-core`. Generated from `crates/hecke-engine/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "Gröbner reduction engine for H_n(q) — nuclear normal forms (Workspace member in root `Cargo.toml`. Version 0.8.0, edition 2021, license MIT. Binaries (38): `clarabel-certify`, `clarabel-confinement-moment-sdp`, `clarabel-h3-exact-lp`, `clarabel-operator-selection-lp`, `clarabel-phase8b-mpfr-smoke`, `clarabel-round4-rational-smoke`, `clarabel-round4-sdp-smoke`, `dump-block-matrices`, `faddeev_fk`, `gap1b-hoefsmit-mpfr`, `gp-cross-validate`, `hecke`, `hecke-allparts`, `hecke-atomic`, `hecke-bigint`, `hecke-canonical-chi`, `hecke-crt`, `hecke-engine`, `hecke-float`, `hecke-gram`, `hecke-hapower`, `hecke-irrep`, `hecke-mass`, `hecke-modular`, `hecke-molecular`, `hecke-pergen`, `hecke-qvalues`, `hecke-stream`, `hecke-tensor`, `hecke-tower-trace`, `hecke-tr-m-wenzl-lr`, `joint-tower-sdp`, `r5-5-diagnose-h5`, `r5-5-minimal-h5`, `r5-5-scale-test`, `r5-6-smoke`, `tl-cable-mpfr`, `tl-cable-qstar`. Optional features: `clarabel-bigrational`, `clarabel-mpfr`, `clarabel-mpfr-sdp`, `clarabel-sdp`, `mpfr`, `wasm-core`. Generated from `crates/hecke-engine/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },

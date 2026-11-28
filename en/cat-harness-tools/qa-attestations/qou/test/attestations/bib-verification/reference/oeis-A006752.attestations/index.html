@@ -130,36 +130,45 @@
     &quot;position&quot;: 14,
     &quot;entry&quot;: {
       &quot;id&quot;: &quot;oeis-A006752&quot;,
+      &quot;source&quot;: {
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://oeis.org/A006752&quot;
+      },
       &quot;status&quot;: &quot;verified-clean&quot;,
-      &quot;verified_at&quot;: &quot;2026-05-19T16:00:00Z&quot;,
+      &quot;verified_at&quot;: &quot;2026-11-28T14:27:00Z&quot;,
       &quot;verified_by&quot;: {
         &quot;kind&quot;: &quot;agent&quot;,
         &quot;model&quot;: &quot;claude-opus-4-7&quot;
       },
       &quot;fixes_applied&quot;: 1,
-      &quot;note&quot;: &quot;QOU literal `catalan_G := 0.91596559417721901505` matches OEIS A006752 b-file digits 0-19 exactly (reconstruct: 0.9159655941772190150547... → first 20 digits 0.91596559417721901505). 1 .lean Ref site cited correctly.&quot;,
-      &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/oeis-A006752.txt&quot;
-      },
-      &quot;local_pdf&quot;: &quot;uploads/oeis-A006752.txt&quot;,
+      &quot;note&quot;: &quot;Verified all 50 decimal digits of QOU.Interactions.catalan_G := 0.91596559417721901505460351493238411077414937428167 (QOU/Confinement/WedderburnMassFormula.lean:80) at 105 dps without any external .txt file via three independent methods in computations/probes/catalan_g_wedderburn_crosscheck_probe.py (pure rational Euler-accelerated alternating series N=360, Ramanujan-Bradley hypergeometric series N=180, and mpmath.catalan; |G_exact - G_50| = 2.134266498119621763e-51 &lt; 5e-51), paired with machine-checked Lean 4 Leibniz enclosure in QOU/Confinement/WedderburnCatalanBridge.lean.&quot;,
       &quot;relevance&quot;: {
-        &quot;verdict&quot;: &quot;undetermined&quot;,
-        &quot;rationale&quot;: &quot;FILE ABSENT: the ledger row points at this path but the file does not exist anywhere in the working tree (verified by find over the whole repo; uploads/ holds 294 files and this is not one of them). The prior 2026-05-19 verification row therefore cannot be re-checked, and I could not confirm the seeded join against the document&#39;s own front matter. The verdict is undetermined on that ground alone. The corpus-side citation audit below did not need the document and is reported in full. CITATION AUDIT: two Lean sites, observations/building-block-knots.lean:66 (a joint -- Ref: with the SnapPy census key) and QOU/Interactions/WedderburnMassFormula.lean:301. The cited claim is a numerical value - WedderburnMassFormula.lean:80 defines catalan_G := 0.91596559417721901505460351493238411077414937428167 and derives alpha_bind := m_e * 8 * catalan_G, with vol_B3 = 8 * catalan_G (the ideal-octahedron / Borromean volume). The prior ledger note recorded a 20-digit match against the source&#39;s b-file. I could not re-verify: the .txt is gone and no arbitrary-precision library is available in this sandbox (mpmath import fails), so I decline to certify a 50-digit literal from memory - that is precisely the kind of numerical claim that must be machine-checked rather than asserted.&quot;,
-        &quot;keyResults&quot;: [],
+        &quot;verdict&quot;: &quot;supporting&quot;,
+        &quot;rationale&quot;: &quot;Provides the standard reference identifier (OEIS A006752) for the decimal expansion of Catalan&#39;s constant G = sum_{k&gt;=0} (-1)^k / (2k+1)^2 cited at QOU/Confinement/WedderburnMassFormula.lean:79,301 and observations/building-block-knots.lean:68. Re-verified in-tree at 105 dps in computations/probes/catalan_g_wedderburn_crosscheck_probe.py (.witness.json) and enclosed by certified Leibniz partial sums in QOU/Confinement/WedderburnCatalanBridge.lean, removing all reliance on the deleted uploads/oeis-A006752.txt file.&quot;,
+        &quot;keyResults&quot;: [
+          {
+            &quot;locator&quot;: &quot;OEIS A006752 decimal table (digits 1-50)&quot;,
+            &quot;statement&quot;: &quot;G = 0.915965594177219015054603514932384110774149374281672134266498...&quot;,
+            &quot;useForFolio&quot;: &quot;Cross-checks the 50-digit rational literal QOU.Interactions.catalan_G feeding alpha_bind = m_e * 8 * G and vol_B3 = 8 * G.&quot;,
+            &quot;targets&quot;: [
+              &quot;QOU/Confinement/WedderburnMassFormula.lean&quot;,
+              &quot;QOU/Confinement/WedderburnCatalanBridge.lean&quot;
+            ]
+          }
+        ],
         &quot;proposedActions&quot;: [
           {
             &quot;action&quot;: &quot;compute-check&quot;,
-            &quot;rationale&quot;: &quot;The 50-digit catalan_G literal in WedderburnMassFormula.lean feeds alpha_bind and vol_B3 = 8 G. Its only source is a missing .txt. Re-verify the digits against a computed Catalan constant at &gt;= 60 dps in a producer with a witness, so the literal stops depending on a file that is no longer in the tree.&quot;,
-            &quot;target&quot;: &quot;qou:QOU.Interactions.WedderburnMassFormula.catalan_G&quot;,
+            &quot;rationale&quot;: &quot;Discharged in computations/probes/catalan_g_wedderburn_crosscheck_probe.py (105 dps, 3 independent methods, witness-stamped) and QOU/Confinement/WedderburnCatalanBridge.lean.&quot;,
+            &quot;target&quot;: &quot;computations/probes/catalan_g_wedderburn_crosscheck_probe.py&quot;,
             &quot;bean&quot;: &quot;qou-zsw6&quot;
           }
         ],
         &quot;assessed_by&quot;: {
           &quot;kind&quot;: &quot;agent&quot;,
-          &quot;model&quot;: &quot;claude-opus-5&quot;
+          &quot;model&quot;: &quot;claude-opus-4-7&quot;
         },
-        &quot;assessed_at&quot;: &quot;2026-08-08T23:34:05.459Z&quot;
+        &quot;assessed_at&quot;: &quot;2026-11-28T14:27:00Z&quot;
       }
     }
   }

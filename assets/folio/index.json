@@ -27800,6 +27800,11 @@
           "size": "2.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/BraidKnotOctonion/IntegralSeminormalJucysMurphy.lean",
+          "bytes": 23959,
+          "size": "23.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/InterfaceKernel.lean",
           "bytes": 5906,
           "size": "5.8 KB"
@@ -30146,8 +30151,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/jet_filtered_knot_factor.lean",
-          "bytes": 3661,
-          "size": "3.6 KB"
+          "bytes": 15562,
+          "size": "15.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/jet_prefix_gb_filtration.lean",
@@ -30191,8 +30196,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/q_gl_kummer_filtration.lean",
-          "bytes": 4399,
-          "size": "4.3 KB"
+          "bytes": 16012,
+          "size": "15.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/r_matrix_braiding_structure.lean",
@@ -32278,6 +32283,11 @@
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SchenstedTableau.lean",
           "bytes": 4751,
           "size": "4.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SchurElementQFactorialProduct.lean",
+          "bytes": 26229,
+          "size": "25.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/SchurInvariantFormProportional.lean",
@@ -34936,8 +34946,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 121783,
-          "size": "118.9 KB"
+          "bytes": 122185,
+          "size": "119.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/AJMinimality.lean",
@@ -37725,6 +37735,11 @@
           "size": "4.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/WedderburnCatalanBridge.lean",
+          "bytes": 7000,
+          "size": "6.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Confinement/WedderburnMassFormula.lean",
           "bytes": 12665,
           "size": "12.4 KB"
@@ -38103,6 +38118,11 @@
           "path": "quantum-observable-universe/lean/QOU/Core/GradedFrobeniusHopf.lean",
           "bytes": 9292,
           "size": "9.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/GradedVolumeTowerFiltration.lean",
+          "bytes": 14264,
+          "size": "13.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/GroebnerErrorNear.lean",
@@ -45181,8 +45201,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/WindingGFTransform.lean",
-          "bytes": 18157,
-          "size": "17.7 KB"
+          "bytes": 18233,
+          "size": "17.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/WindingLatticeNormForm.lean",
@@ -45211,7 +45231,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/AppendixSurreals.lean",
-          "bytes": 1131,
+          "bytes": 1177,
           "size": "1.1 KB"
         },
         {
@@ -45266,8 +45286,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/BirthdayGrading.lean",
-          "bytes": 3084,
-          "size": "3.0 KB"
+          "bytes": 3369,
+          "size": "3.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/Blowup.lean",
@@ -45366,12 +45386,12 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/DiophantineBirthday.lean",
-          "bytes": 9923,
-          "size": "9.7 KB"
+          "bytes": 10715,
+          "size": "10.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/DiophantineBirthdayScope.lean",
-          "bytes": 6591,
+          "bytes": 6592,
           "size": "6.4 KB"
         },
         {
@@ -45438,6 +45458,11 @@
           "path": "quantum-observable-universe/lean/QOU/Observations/FiniteJetNormPoleOrder.lean",
           "bytes": 11433,
           "size": "11.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/GenuineDyadicBirthday.lean",
+          "bytes": 34336,
+          "size": "33.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/GonshorConvergence.lean",
@@ -45533,6 +45558,11 @@
           "path": "quantum-observable-universe/lean/QOU/Observations/LeptonMassGrowthBound.lean",
           "bytes": 11051,
           "size": "10.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/LeptonTwoColourHabiroRatio.lean",
+          "bytes": 20417,
+          "size": "19.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/LeptonUniversalityLadder.lean",
@@ -45631,8 +45661,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/SignSequence.lean",
-          "bytes": 9758,
-          "size": "9.5 KB"
+          "bytes": 10120,
+          "size": "9.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/SpectralNormalForm.lean",
@@ -46070,6 +46100,11 @@
           "size": "5.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/KoideFiniteQSectorDriftExclusion.lean",
+          "bytes": 17442,
+          "size": "17.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/KoideSingletDoubletEquipartition.lean",
           "bytes": 50861,
           "size": "49.7 KB"
@@ -46463,6 +46498,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/su2_emergence_volume_determinant.lean",
           "bytes": 4696,
           "size": "4.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BirthdayAxiomAudit.lean",
+          "bytes": 20368,
+          "size": "19.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/AngleStructureUniquenessTetVol.lean",
@@ -47891,8 +47931,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/TowerHeightAttack.lean",
-          "bytes": 17261,
-          "size": "16.9 KB"
+          "bytes": 19314,
+          "size": "18.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/UniversalityVolumeBlind.lean",
@@ -62991,8 +63031,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-filtered-knot-factor.ts",
-          "bytes": 988,
-          "size": "988 B"
+          "bytes": 2217,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/jet-filtration-binding-extensive.jsonld",
@@ -89796,8 +89836,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/implications-algebraic-dependence.md",
-          "bytes": 2549,
-          "size": "2.5 KB"
+          "bytes": 2752,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/implications-algebraic-dependence.qa.json",
@@ -89816,8 +89856,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/implications-algebraic-independence.md",
-          "bytes": 1949,
-          "size": "1.9 KB"
+          "bytes": 2012,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/implications-algebraic-independence.qa.json",
@@ -93071,8 +93111,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/yekutieli-transcendence-shadow.md",
-          "bytes": 2220,
-          "size": "2.2 KB"
+          "bytes": 2604,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/yekutieli-transcendence-shadow.qa.json",
@@ -93666,8 +93706,8 @@
         },
         {
           "path": "quantum-observable-universe/q-geometric-langlands/q-gl-kummer-filtration.md",
-          "bytes": 1556,
-          "size": "1.5 KB"
+          "bytes": 2111,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/q-geometric-langlands/q-gl-kummer-filtration.qa.json",
@@ -93676,8 +93716,8 @@
         },
         {
           "path": "quantum-observable-universe/q-geometric-langlands/q-gl-kummer-filtration.ts",
-          "bytes": 436,
-          "size": "436 B"
+          "bytes": 1650,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/q-geometric-langlands/q-gl-obstruction-calc-proof.jsonld",
