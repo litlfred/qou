@@ -3561,8 +3561,8 @@ On the \refterm{exceptional-divisor}{exceptional divisor} $\mathcal{S}_p$, restr
   \blockannot[drafted]{prf:u1-equivariant-reduction}{}{quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction-proof.md}
   \uses{prop:u1-equivariant-reduction}
 \textbf{Sketch.}
-Using the spherical parametrisation of
-\hyperref[def:exceptional-divisor]{def}, the
+Using the spherical parametrisation of the
+\hyperref[def:exceptional-divisor]{exceptional divisor}, the
 $\mathrm{U}(1)$ action is $\psi \mapsto \psi + \alpha$, leaving $\phi$
 fixed.  Quotienting by $\psi$ identifies orbits with $\phi \in [0,\pi]$;
 the two fixed points $\phi = 0, \pi$ (the poles) collapse the $\psi$
@@ -4019,10 +4019,8 @@ Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum o
   \label{prf:categorical-dirac-operator-exists}
   \blockannot[drafted]{prf:categorical-dirac-operator-exists}{}{quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists-proof.md}
   \uses{prop:categorical-dirac-operator-exists}
-The proof strategy is constructive. Define the operator $D_q =\allowbreak{} q^{-1} \nabla +\allowbreak{} (1-\allowbreak{}q^{-1}) \iota_\xi \nabla$ and check that it satisfies the defining properties of the \refterm{categorical-dirac-operator}{categorical Dirac operator}.
-
 The connection $\nabla$ is part of the \refterm{categorical-connection}{categorical connection} data, and
-enters $\mathcal{D}_\nabla$ through its endomorphism representative in
+enters the \refterm{categorical-dirac-operator}{categorical Dirac operator} $\mathcal{D}_\nabla$ through its endomorphism representative in
 $\mathrm{End}_{\mathbf{C}}(A)$.  The interior product
 $\iota_\xi \colon \Omega^1(A) \to A$ with the Reeb derivation is a
 morphism in $\mathbf{C}$, so composing it after the $1$-form-valued
@@ -4045,9 +4043,7 @@ Given fixed $\nabla$, $q$, and $\xi$, the \refterm{categorical-dirac-operator}{c
   \label{prf:categorical-dirac-operator-unique}
   \blockannot[drafted]{prf:categorical-dirac-operator-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique-proof.md}
   \uses{prop:categorical-dirac-operator-unique}
-The strategy relies on a direct algebraic classification. Take a general affine operator of the form $\alpha \nabla +\allowbreak{} \beta \iota_\xi \nabla$ and apply the defining categorical constraints; they algebraically force the unique solution $\alpha=q^{-1}$ and $\beta=1-q^{-1}$.
-
-The formula is a fixed $R$-linear combination of $\nabla$ and
+The formula $\mathcal{D}_\nabla =\allowbreak{} q^{-1}\nabla +\allowbreak{} (1 -\allowbreak{} q^{-1})\iota_\xi\nabla$ is a fixed $R$-linear combination of $\nabla$ and
 $\iota_\xi \nabla$.  Any morphism $\mathcal{D}'$ that equals this
 combination with the same coefficients is literally the same
 morphism, since the underlying data $(\nabla, \xi, q)$ is part of the
@@ -4094,9 +4090,7 @@ Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum o
   \label{prf:categorical-lagrangian-exists}
   \blockannot[drafted]{prf:categorical-lagrangian-exists}{}{quantum-observable-universe/quantum-observable-universes/categorical-lagrangian-exists-proof.md}
   \uses{prop:categorical-lagrangian-exists}
-The strategy is constructive. Define the endomorphism $L_q = D^2 + \psi^* \otimes D \psi$ in $\mathrm{End}(A)$ and check that it encapsulates both the kinetic and interaction terms, satisfying the requirements for the \refterm{categorical-lagrangian}{categorical Lagrangian}.
-
-$\mathcal{D}_\nabla$ exists by
+The operator $\mathcal{D}_\nabla$ exists by
 (\hyperref[prop:categorical-dirac-operator-exists]{existence of Dirac operator}),
 and $\mathcal{D}_\nabla^2 \in \mathrm{End}_{\mathbf{C}}(A)$ is
 composition.  The adjoint section
@@ -4106,7 +4100,7 @@ and the Frobenius form.  The matter term
 $\psi^* \otimes \mathcal{D}_\nabla \psi$ is the composite
 $A \xrightarrow{\psi^*} \mathbf{1} \xrightarrow{\psi} A \xrightarrow{\mathcal{D}_\nabla} A$,
 an element of $\mathrm{End}(A)$.  Addition of
-morphisms exists in any $R$-linear category; hence the sum
+morphisms exists in any $R$-linear category; hence the \refterm{categorical-lagrangian}{categorical Lagrangian}
 $\mathcal{L}_q \in \mathrm{End}(A)$.
 \end{proof}
 
@@ -4121,9 +4115,7 @@ For fixed $(\nabla, \psi)$, the \refterm{categorical-lagrangian}{categorical Lag
   \label{prf:categorical-lagrangian-unique}
   \blockannot[drafted]{prf:categorical-lagrangian-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-lagrangian-unique-proof.md}
   \uses{prop:categorical-lagrangian-unique}
-The proof strategy rests on algebraic rigidity and the variational principle. For an arbitrary endomorphism in $\mathrm{End}(A)$ that acts as a Lagrangian, enforcing the variational equations uniquely constrains it to be identical to $L_q = D^2 + \psi^* \otimes D \psi$.
-
-$\mathcal{D}_\nabla$ is unique by
+The operator $\mathcal{D}_\nabla$ is unique by
 (\hyperref[prop:categorical-dirac-operator-unique]{uniqueness of Dirac operator}),
 and $\mathcal{D}_\nabla^2$ is unique by composition.  The adjoint section
 $\psi^* =\allowbreak{} \int_A \circ\, \mu \circ ((S \circ \psi) \otimes \mathrm{id}_A) \circ \ell_A^{-1}$
@@ -4874,8 +4866,6 @@ The \refterm{categorical-instanton}{categorical instanton} moduli space $\mathca
   \label{prf:categorical-instanton-unique}
   \blockannot[drafted]{prf:categorical-instanton-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-instanton-unique-proof.md}
   \uses{prop:categorical-instanton-unique}
-The proof strategy uses characteristic classes and gauge equivalence. The second Chern class $c_2$ completely classifies the solutions up to gauge transformations. Consequently, any two instantons with the same $c_2$ coincide, and the moduli space of solutions is faithfully parameterized by $H^4$.
-
 Two self-dual connections with the same $c_2$ differ by an element
 of $\ker(d_{\nabla_1})$ acting on the fibre — i.e. by an
 automorphism of $A$ preserving the Frobenius--Hopf structure. Such
@@ -5050,7 +5040,7 @@ define
 
 Then these data assemble into a \hyperref[def:categorical-q-connection]{categorical $q$-connection} whose $q$-connection morphism is $\nabla_q$.
 
-The existence is by construction: $\nabla_q$ is defined by the formula above. That $\nabla$ is a \refterm{categorical-connection}{categorical connection} in the sense of \hyperref[prop:categorical-connection-exists]{prop}, and any property of $\nabla_q$ beyond its formula, are not part of this statement.
+The existence is by construction: $\nabla_q$ is defined by the formula above. That $\nabla$ is a \refterm{categorical-connection}{categorical connection} (\hyperref[prop:categorical-connection-exists]{existence of categorical connections}), and any property of $\nabla_q$ beyond its formula, are not part of this statement.
 \end{proposition}
 
 \begin{proof}[{Proof of existence of the categorical $q$-connection}]
@@ -5250,7 +5240,7 @@ the formal sum has the same categorical meaning.
   \label{prop:q-heat-equation-unique}
   \blockannot[compiled]{prop:q-heat-equation-unique}{QOU.QHeatEquation.unique_solution}{quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique.md}
   \uses{prop:q-heat-equation-exists}
-Let $V$ be a complex vector space that is the algebraic direct sum $V = \bigoplus_j V_j$ of finite-dimensional subspaces, and let $\Delta_q \colon V \to V$ be a linear operator with $\Delta_q(V_j) \subseteq V_j$ for every $j$. (For the function algebra of a \refterm{quantum-observable-universe}{quantum observable universe} the $V_j$ are the Peter–Weyl isotypic components and $\Delta_q$ is the $q$-Laplacian of \hyperref[prop:q-heat-equation-exists]{prop}.) Write $\pi_j \colon V \to V_j$ for the projections. A \emph{solution} of the $q$-heat equation $\partial_t u = -\Delta_q u$ on $[0, T)$ is a map $u \colon [0, T) \to V$ such that every $\pi_j u$ is differentiable and $\tfrac{d}{dt}\, \pi_j u =\allowbreak{} -\Delta_q\, \pi_j u$.
+Let $V$ be a complex vector space that is the algebraic direct sum $V = \bigoplus_j V_j$ of finite-dimensional subspaces, and let $\Delta_q \colon V \to V$ be a linear operator with $\Delta_q(V_j) \subseteq V_j$ for every $j$. (For the function algebra of a \refterm{quantum-observable-universe}{quantum observable universe} the $V_j$ are the Peter–Weyl isotypic components and $\Delta_q$ is the $q$-Laplacian of \hyperref[prop:q-heat-equation-exists]{existence and uniqueness for the $q$-heat equation}.) Write $\pi_j \colon V \to V_j$ for the projections. A \emph{solution} of the $q$-heat equation $\partial_t u = -\Delta_q u$ on $[0, T)$ is a map $u \colon [0, T) \to V$ such that every $\pi_j u$ is differentiable and $\tfrac{d}{dt}\, \pi_j u =\allowbreak{} -\Delta_q\, \pi_j u$.
 
 Then for every $u_0 \in V$ there is exactly one solution with $u(0) = u_0$, namely
 
@@ -5364,16 +5354,13 @@ For the ground ring $R_q = \mathbb{Z}[q, q^{-1}]$, the Peter–Weyl decompositio
   \label{prf:categorical-fourier-exists}
   \blockannot[drafted]{prf:categorical-fourier-exists}{}{quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-exists-proof.md}
   \uses{prop:categorical-fourier-exists}
-The proof strategy is constructive. Form the operator $\mathcal{F}[f](\xi) =\allowbreak{} \mathrm{tr}_M(\exp_q(i \xi \cdot) \cdot f)$ using the categorical trace and the quantum exponential. This construction satisfies the monoidal functor properties required for the \refterm{categorical-fourier}{categorical Fourier transform}.
-
-Identical to
-(\hyperref[prop:categorical-laplace-exists]{existence of categorical Laplace transform})
-with the substitution $s \mapsto -i\xi$: the grouplike
+By \hyperref[prop:categorical-laplace-exists]{existence of the categorical Laplace transform}
+under the substitution $s \mapsto -i\xi$, the grouplike
 $\exp_q(i\xi\cdot)$ exists for every categorical spectrum value
 $\xi \in \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)$, and pairing
-against the Markov trace yields a well-defined \refterm{monoidal-functor}{monoidal functor}.
+against the Markov trace yields a well-defined \refterm{monoidal-functor}{monoidal functor} defining the \refterm{categorical-fourier}{categorical Fourier transform}.
 Equivalently, $\mathcal{F}[f](\xi) =\allowbreak{} \mathcal{L}[f](-i\xi)$ (Wick
-rotation) inherits existence from the Laplace case.
+rotation) inherits existence directly from $\mathcal{L}$.
 \end{proof}
 
 \phantomsection\label{rem:categorical-fourier-exists-harmonic}\begin{proposition}[{Uniqueness of the categorical Fourier transform}]
@@ -5387,9 +5374,7 @@ The \refterm{categorical-fourier}{categorical Fourier transform} $\mathcal{F}$, 
   \label{prf:categorical-fourier-unique}
   \blockannot[drafted]{prf:categorical-fourier-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-unique-proof.md}
   \uses{prop:categorical-fourier-unique}
-The strategy leverages the Peter-Weyl theorem. By requiring the transform to agree with the dual action $\mathcal{L}[f](-i \xi)$ on irreducible components, the representation ring structure uniquely pins down the labels and forces the uniqueness of the \refterm{monoidal-functor}{monoidal functor} $\mathcal{F}$.
-
-Wick rotation inherits uniqueness from
+Wick rotation inherits uniqueness of the \refterm{monoidal-functor}{monoidal functor} $\mathcal{F}$ from
 (\hyperref[prop:categorical-laplace-unique]{uniqueness of categorical Laplace transform}):
 $\mathcal{F}[f](\xi) =\allowbreak{} \mathcal{L}[f](-i\xi)$ for a unique $\mathcal{L}$
 gives a unique $\mathcal{F}$.  Independently, the Peter--Weyl
@@ -5595,7 +5580,7 @@ is what makes the iteration terminate.
 
 \phantomsection\label{rem:q-exp-finite-field-obstruction}\phantomsection\label{rem:q-exp-p-adic}\begin{table}[htbp]
   \centering
-  \caption{Data table from rem:q-exp-p-adic}
+  \caption{Grouplike existence and series convergence of $\exp_q$ across base rings}
   \label{tbl:q-exp-p-adic-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.411\linewidth}}
@@ -5998,7 +5983,7 @@ $\langle q \rangle$ — forcing the \emph{semi}direct (not direct) product.
 Equivalent reading: $q$ and $q^{-1}$ are the two eigenvalues of the
 braiding ($\lambda_+ = q$, $\lambda_- = -q^{-1}$), and the chart-swap
 is exactly the involution exchanging them
-(\hyperref[rem:braiding-unit-circle-convention]{rem}).
+(\hyperref[rem:braiding-unit-circle-convention]{the unit-circle convention for the braiding eigenvalue}).
 
 The same semidirect persists in the commutative limit: in
 $R[i, q^{\pm 1}]$ the chart-swap acts on the $i$-generator by
@@ -6009,7 +5994,7 @@ $R[i, q^{\pm 1}]$ the chart-swap acts on the $i$-generator by
 since the Galois action $\mathrm{Gal}(R[i]/R) = \mathbb{Z}_2$ on
 $\pm i$ coincides with the chart-swap $\mathbb{Z}_2$ (one
 $\mathbb{Z}_2$, three faces — chart-swap, Galois, braiding orientation
-— per \hyperref[rem:i-as-braiding-orientation]{rem}).
+— see \hyperref[rem:i-as-braiding-orientation]{the imaginary unit $i$ as braiding-orientation datum}).
 
 Universality: any $R$-algebra $S$ satisfying (1) and (2) admits a
 unique $R$-algebra homomorphism $R[q, q^{-1}] \to S$ sending the
@@ -6019,9 +6004,8 @@ $R[q, q^{-1}][i]/(i^2 + 1) \to S$ sending $i$ to the chosen square
 root (universal property of polynomial-ring quotients).
 
 The two structural pieces — invertible scaling generator and
-square root of involution-eigenvalue — are exactly the data
-recorded by the affine-chart-origin remark
-(\hyperref[rem:affine-chart-origin-of-i-and-q]{rem}).
+square root of involution-eigenvalue — are the data
+recorded in \hyperref[rem:affine-chart-origin-of-i-and-q]{affine-chart origin of the categorical coordinates $i$ and $q$}.
 
 \textbf{Specialisations.}
 
@@ -6038,15 +6022,14 @@ Universal $R = \mathbb{Z}$ & $\mathbb{Z}[i, q, q^{-1}]$ & Lusztig integral form 
 \end{tabular}
 \end{adjustbox}
 
-\textbf{Relation to existing structure.}  The proposition is a
-\emph{structural} statement: it does not add new categorical content
-beyond (\hyperref[rem:affine-chart-origin-of-i-and-q]{rem})
+\textbf{Relation to existing structure.}  The proposition does not add new categorical content
+beyond \hyperref[rem:affine-chart-origin-of-i-and-q]{affine-chart origin of the categorical coordinates $i$ and $q$},
 but pins down the universal $R$-algebra extension that makes the
-informal categorical-coordinate principle precise.  The convention
-$q := \lambda_+$ (\hyperref[rem:braiding-unit-circle-convention]{rem})
+categorical-coordinate construction precise.  The convention
+$q := \lambda_+$ (\hyperref[rem:braiding-unit-circle-convention]{the unit-circle convention for the braiding eigenvalue})
 fixes which Laurent generator is named $q$; the sign of $i$ is
 fixed by the braiding orientation
-(\hyperref[rem:i-as-braiding-orientation]{rem}). $\square$
+(\hyperref[rem:i-as-braiding-orientation]{the imaginary unit $i$ as braiding-orientation datum}). $\square$
 \end{proof}
 
 \section{Elaboration: categorical context}
@@ -10787,14 +10770,14 @@ Five distribute symmetrically on the unit circle; the last lies at infinity. By 
 
 Thus $\mathcal{X}_5$ is a \textbf{\defterm{hyperelliptic-quintic}{hyperelliptic}} Riemann surface of genus $2$ in the Bolza family \cite{bolza1887}. Its hyperelliptic involution is $\iota \colon (x, y) \mapsto (x, -y)$.
 
-\textbf{Relation to \refterm{brings-surface}{Bring's surface}.} The coordinate $x$ on $\mathcal{X}_5$ is a $\mathbb{Z}_5$-equivariant observable. It is identified with the first Lagrange resolvent $w_1$ of \hyperref[prop:lagrange-resolvent-transform]{prop}, restricted to the cyclic subgroup $\mathbb{Z}_5 \subset S_5$. Under this identification, the five branch points $\zeta_5^k$ are the cyclic images of a single $\mathbb{Z}_5$-orbit.
+\textbf{Relation to \refterm{brings-surface}{Bring's surface}.} The coordinate $x$ on $\mathcal{X}_5$ is a $\mathbb{Z}_5$-equivariant observable. It is identified with the first Lagrange resolvent $w_1$ (\hyperref[prop:lagrange-resolvent-transform]{discrete Fourier transform diagonalising $C_5$ on Bring's surface}), restricted to the cyclic subgroup $\mathbb{Z}_5 \subset S_5$. Under this identification, the five branch points $\zeta_5^k$ are the cyclic images of a single $\mathbb{Z}_5$-orbit.
 \end{definition}
 
 \begin{proposition}[{$\mathbb{Z}_5$ automorphism of the hyperelliptic quintic}]
   \label{prop:x5-z5-automorphism}
   \blockannot[compiled]{prop:x5-z5-automorphism}{QOU.HyperellipticQuintic.z5_automorphism}{quantum-observable-universe/brings-surface/x5-z5-automorphism.md}
   \uses{def:hyperelliptic-quintic, rem:lagrange-resolvents}
-Let $\mathcal{X}_5 \colon y^2 = x^5 - 1$ be the hyperelliptic quintic of Definition \hyperref[def:hyperelliptic-quintic]{def}. The map
+Let $\mathcal{X}_5 \colon y^2 = x^5 - 1$ be \hyperref[def:hyperelliptic-quintic]{the hyperelliptic quintic}. The map
 
 \[
   \phi_5 \colon \mathcal{X}_5 \longrightarrow \mathcal{X}_5,
@@ -10832,7 +10815,7 @@ to the smooth projective model, fixing the single point at infinity.  $\square$
   \label{prop:x5-bring-weight-identification}
   \blockannot[compiled]{prop:x5-bring-weight-identification}{QOU.HyperellipticQuintic.bring_weight_match}{quantum-observable-universe/brings-surface/x5-bring-weight-identification.md}
   \uses{prop:x5-z5-automorphism}
-Let $\sigma$ denote the cyclic generator of $\mathbb{Z}_5$. Its induced action on regular functions is written on the left. On \refterm{brings-surface}{Bring's surface}, the first Lagrange resolvent $w_1$ is an eigenvector of $\sigma$ with eigenvalue $\zeta_5^{-1}$ (\hyperref[prop:lagrange-resolvent-transform]{prop}). On $\mathcal{X}_5$, the coordinate $x$ is an eigenvector of $\sigma$ with the same eigenvalue (\hyperref[prop:x5-z5-automorphism]{prop}). Consequently, there is a canonical $\mathbb{Z}_5$-equivariant identification
+Let $\sigma$ denote the cyclic generator of $\mathbb{Z}_5$. Its induced action on regular functions is written on the left. On \refterm{brings-surface}{Bring's surface}, the first Lagrange resolvent $w_1$ is an eigenvector of $\sigma$ with eigenvalue $\zeta_5^{-1}$ (\hyperref[prop:lagrange-resolvent-transform]{discrete Fourier transform diagonalising $C_5$ on Bring's surface}). On $\mathcal{X}_5$, the coordinate $x$ is an eigenvector of $\sigma$ with the same eigenvalue (\hyperref[prop:x5-z5-automorphism]{$\mathbb{Z}_5$ automorphism of the hyperelliptic quintic}). Consequently, there is a canonical $\mathbb{Z}_5$-equivariant identification
 
 \[
   \mathcal{O}(\mathcal{X}_5)_{\zeta_5^{-1}}
@@ -10856,7 +10839,7 @@ eigenvalue $\zeta_5^{-1}$.
 
 Eigenvalue on Bring: the cyclic permutation $\sigma(x_j) = x_{j+1}$
 diagonalises on the Lagrange resolvents as $\sigma(w_k) = \zeta_5^{-k} w_k$
-(\hyperref[prop:lagrange-resolvent-transform]{prop});
+(\hyperref[prop:lagrange-resolvent-transform]{discrete Fourier transform diagonalising $C_5$ on Bring's surface});
 specialising to $k = 1$ gives $\sigma(w_1) = \zeta_5^{-1} w_1$.
 
 Both $x$ and $w_1$ span their respective weight-$(-1)$ eigenspaces
@@ -11691,13 +11674,13 @@ Let $\mathcal{S}_c \cong\allowbreak{} \mathbb{P}^1(\mathbb{C})$ be the \refterm{
 2\pi i \sum_{p\,\in\,E}\mathrm{Res}_p\,\lambda_{\mathrm{SW}}^{(n)}.
 \]
 
-\textbf{The enclosed set $E$ is part of the claim, not a bookkeeping detail.} The sum cannot range over \emph{all} $p \in \mathcal{S}_c$ by appeal to the residue theorem on the compact Riemann surface: on a \textbf{compact} surface the residue theorem says the residues of a meromorphic $1$-form \textbf{sum to zero}, so summing over every pole would force $a_D^{(n)} = 0$ at every jet level. Relatedly, $\mathbb{P}^1(\mathbb{C})$ has $H_1 = 0$ and so has no generating cycle for a period to be taken over; only a \emph{bounding} cycle has a residue-sum value at all. Identifying $E$ was recorded here as the open geometric content the keystone conjecture (the prolongation period equals the mean quantum dimension) still needs.
+\textbf{Dependence on the enclosed pole subset $E$.} The sum cannot range over \emph{all} $p \in \mathcal{S}_c$ by appeal to the residue theorem on the compact Riemann surface: on a \textbf{compact} surface the residues of any meromorphic $1$-form \textbf{sum to zero}, so summing over every pole would force $a_D^{(n)} = 0$ at every jet level. Likewise, $\mathbb{P}^1(\mathbb{C})$ has $H_1 = 0$ and therefore admits no non-bounding cycle; only a \emph{bounding} cycle defines a residue sum. Identifying a distinguished proper subset $E$ of poles is therefore necessary whenever $a_D^{(n)} \neq 0$.
 
-\textbf{$E$ is not identifiable, because under the classical-jet rule there is nothing to enclose.} Every residue vanishes \emph{individually}, so every subset gives period zero and the choice of $E$ carries no information. The reason is local and needs neither a global primitive nor the compact surface: writing $z = z_c + t^2$ at a simple branch point, $d/dz = (1/2t)\,d/dt$ acts on Laurent coefficients as $f \mapsto\allowbreak{} \bigl(e \mapsto\allowbreak{} (e+\allowbreak{}2)f(e+\allowbreak{}2)\bigr)$ — and at the residue slot $e = -2$ its multiplier is $(-2)+2 = 0$. The $t^{-2}$ coefficient of a $z$-derivative is always zero, because the only input that could reach it is the \emph{constant} term and differentiating a constant kills it.
+\textbf{Vanishing under classical-jet prolongation.} Under the classical differential prolongation $d/dz$, every branch-point residue vanishes \emph{individually}, so every subset $E$ yields period zero. Locally at a simple branch point $z = z_c + t^2$, the operator $d/dz = (1/2t)\,d/dt$ acts on Laurent coefficients by $f \mapsto\allowbreak{} \bigl(e \mapsto\allowbreak{} (e+\allowbreak{}2)f(e+\allowbreak{}2)\bigr)$, whose multiplier at the residue slot $e = -2$ is $(-2)+2 = 0$: the $t^{-2}$ coefficient of a $z$-derivative is identically zero because differentiating a constant vanishes.
 
-\textbf{The branch locus is also bar-symmetric, which excludes the natural contour.} $\Delta$'s coefficient list $[16,24,35,50,35,24,16]$ is palindromic, so $z^6\Delta(1/z) = \Delta(z)$ and the locus is invariant under the Hecke \refterm{bar-involution} $z \mapsto 1/z$. Reducing by $w = z + 1/z$ gives $16w^3 + 24w^2 - 13w + 2$, whose discriminant $-80000 < 0$ leaves one real root, located in $(-2,-1)$ by $C(-2) = -4 < 0 < 23 = C(-1)$; and a real $w$ with $\vert w\vert  < 2$ gives $\vert z\vert  = 1$ exactly. So the six branch points split $2+4$: two bar-\textbf{fixed} points lying \emph{on} the unit circle, and one bar-orbit of four with reciprocal moduli. \textbf{The unit circle is therefore not an admissible contour} — it passes through two branch points, and it is the candidate the $\oint_{\mathcal{S}_c}$ notation above suggests.
+\textbf{Bar-symmetry of the branch locus.} The discriminant $\Delta$ has palindromic coefficients $[16,24,35,50,35,24,16]$, so $z^6\Delta(1/z) = \Delta(z)$ and the branch locus is invariant under the Hecke \refterm{bar-involution} $z \mapsto 1/z$. Substituting $w = z + 1/z$ gives $C(w) = 16w^3 + 24w^2 - 13w + 2$, whose discriminant $-80000 < 0$ leaves a unique real root in $(-2,-1)$ since $C(-2) = -4 < 0 < 23 = C(-1)$; a real value $w$ with $\vert w\vert  < 2$ forces $\vert z\vert  = 1$. Thus the six branch points split as $2+4$: two bar-fixed points on the unit circle and one four-element bar-orbit off the unit circle with reciprocal moduli. Consequently, the unit circle passes directly through two branch points and is not an admissible integration contour.
 
-So the open problem is \emph{upstream} of $E$: which prolongation. The $q$-difference prolongation is untouched by this.
+Non-vanishing prolonged periods therefore require replacing classical $d/dz$ prolongation by a $q$-difference prolongation operator prior to choosing $E$.
 
 Subject to that, once $E$ is fixed the prolonged Seiberg--Witten period $a_D^{(n)} =\allowbreak{} \oint_{\gamma}\lambda_{\mathrm{SW}}^{(n)}$ functions as an \textbf{algebraic residue sum}: it is evaluated by collecting the local residues at the poles in $E$, with no contour integration beyond identifying which poles $\gamma$ encloses.
 
@@ -12152,7 +12135,7 @@ m_{[3,1^2]} &= d_{S_3} - d_{S_3\times S_2} - d_{S_4} + d_{S_5}. &&&&
   \label{prf:bring-harmonic-types}
   \blockannot[drafted]{prf:bring-harmonic-types}{}{quantum-observable-universe/brings-surface/bring-harmonic-types-proof.md}
   \uses{prop:bring-harmonic-types}
-Item 1: the seven characters satisfy both the row and the column orthogonality relations, so they form a basis of the class functions on the seven classes of $S_5$, and $\sum_\rho (\dim\rho)^2 = 120$. A class function $f$ is therefore $\sum_\rho \langle f, \chi_\rho\rangle \chi_\rho$, uniquely; by Maschke the character of $E$ determines $E$. Item 2 is $\dim \rho^H =\allowbreak{} \vert H\vert ^{-1}\sum_{h\in H}\chi_\rho(h)$, evaluated on the class distribution of each of the 19 subgroup classes, and Frobenius reciprocity for $\mathrm{Ind}_H^{S_5} 1$. The $[2,1^3]$ column agrees with the genus table of the quotients because $H^0(\mathcal{B}, K) \cong [2,1^3]$ and $g(\mathcal{B}/H) = \dim H^0(K)^H$. Item 3: the block times the displayed integer matrix is the identity, so its determinant is $\pm 1$. Item 4 reads off two rows with no zero entry. Item 5: the cells of the map are the cosets of $\langle S\rangle \cong C_4$, $\langle A\rangle \cong C_2$ and $\langle SA\rangle \cong C_5$, and the edge stabiliser reverses its edge, so the cochain characters are $\mathrm{Ind}\,1$, $\mathrm{Ind}\,\mathrm{sgn}$ and $\mathrm{Ind}\,1$. The Hopf trace formula with $H^0 = H^2 = [5]$ gives $\chi_{H^1} =\allowbreak{} 2[5] -\allowbreak{} (\chi_{C^0} -\allowbreak{} \chi_{C^1} +\allowbreak{} \chi_{C^2}) =\allowbreak{} 2\,\chi_{[2,1^3]}$. Every step is integer arithmetic checked in Lean. $\square$
+Item 1: the seven characters satisfy both the row and the column orthogonality relations, so they form a basis of the class functions on the seven classes of $S_5$, and $\sum_\rho (\dim\rho)^2 = 120$. A class function $f$ is therefore $\sum_\rho \langle f, \chi_\rho\rangle \chi_\rho$, uniquely; by Maschke the character of $E$ determines $E$. Item 2 is $\dim \rho^H =\allowbreak{} \vert H\vert ^{-1}\sum_{h\in H}\chi_\rho(h)$, evaluated on the class distribution of each of the 19 subgroup classes, and Frobenius reciprocity for $\mathrm{Ind}_H^{S_5} 1$. The $[2,1^3]$ column agrees with the genus table of the quotients because $H^0(\mathcal{B}, K) \cong [2,1^3]$ and $g(\mathcal{B}/H) = \dim H^0(K)^H$. Item 3: the block times the displayed integer matrix is the identity, so its determinant is $\pm 1$. Item 4 reads off two rows with no zero entry. Item 5: the cells of the map are the cosets of $\langle S\rangle \cong C_4$, $\langle A\rangle \cong C_2$ and $\langle SA\rangle \cong C_5$, and the edge stabiliser reverses its edge, so the cochain characters are $\mathrm{Ind}\,1$, $\mathrm{Ind}\,\mathrm{sgn}$ and $\mathrm{Ind}\,1$. The Hopf trace formula with $H^0 = H^2 = [5]$ gives $\chi_{H^1} =\allowbreak{} 2[5] -\allowbreak{} (\chi_{C^0} -\allowbreak{} \chi_{C^1} +\allowbreak{} \chi_{C^2}) =\allowbreak{} 2\,\chi_{[2,1^3]}$. Every step is finite integer arithmetic. $\square$
 \end{proof}
 
 \begin{proposition}[{Hopf trace formula for a two-step complex}]
@@ -12169,14 +12152,14 @@ Item 1: the seven characters satisfy both the row and the column orthogonality r
 
 \emph{Proof.} For an endomorphism $f$ of $V$ preserving a subspace $W$, $\operatorname{tr} f =\allowbreak{} \operatorname{tr}(f\vert _W) +\allowbreak{} \operatorname{tr}(f \text{ on } V/W)$. To see this, choose a linear section $s$ of $\pi : V \to V/W$ and put $r = \mathrm{id} - s\pi$, a map into $W$, so $\iota r + s\pi = \mathrm{id}$; then cyclicity of trace gives $\operatorname{tr} f =\allowbreak{} \operatorname{tr}(r f \iota) +\allowbreak{} \operatorname{tr}(\pi f s)$. Apply this to $\operatorname{im} d_1 \subseteq C_0$, $\ker d_1 \subseteq C_1$, $\operatorname{im} d_2 \subseteq \ker d_1$ and $\ker d_2 \subseteq C_2$. The isomorphisms $C_1/\ker d_1 \cong\allowbreak{} \operatorname{im} d_1$ and $C_2/\ker d_2 \cong\allowbreak{} \operatorname{im} d_2$ intertwine the induced maps, so the two middle terms cancel in pairs. For a permuted basis, the diagonal entry at a cell is $1$ when the cell is fixed and $0$ otherwise. $\square$
 
-\textbf{Use.} This is the formula behind \texttt{hopf\_\allowbreak{}trace\_\allowbreak{}h1} in \href{bring-harmonic-types.md}{\hyperref[prop:bring-harmonic-types]{The harmonics of Bring's surface by S5 type, exhaustively}}, where $\chi_{C_k}(g)$ counts the cells of Bring's map fixed by $g$. What stays cited there is that the cellular homology of the map is the homology of the surface, with $H_0$ trivial and $H_2$ the orientation character, and the Hodge splitting of $H^1$.
+\textbf{Application to \refterm{brings-surface}{Bring's surface}.} In \href{bring-harmonic-types.md}{the harmonics of Bring's surface by $S_5$ type}, $\chi_{C_k}(g)$ counts the $k$-cells of Bring's map fixed by $g \in S_5$; together with the identification of cellular and singular homology ($H_0$ trivial, $H_2$ the orientation character) and the Hodge splitting of $H^1$, the alternating trace identity determines the $S_5$-character of $H^1$.
 \end{proposition}
 
 \begin{proposition}[{Quaternion conjugation, orientation and the cone chirality}]
   \label{prop:quaternion-conjugation-orientation}
   \blockannot[compiled]{prop:quaternion-conjugation-orientation}{QOU.Tetraplectic.leftMul_star_flips}{quantum-observable-universe/brings-surface/quaternion-conjugation-orientation.md}
   \uses{prop:hypercharge-sign-is-bring-orientation, prop:complex-volume-sign-placement}
-\textbf{Proposition.} \emph{On the cone $\mathbb{H}_R = $ \texttt{Quaternion R}, over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.}
+\textbf{Proposition.} \emph{On the quaternion algebra $\mathbb{H}_R$ over any commutative ring $R$, let $\Gamma_i(p) = i\,p\,i$ be the chirality grading.}
 
 \begin{enumerate}
   \item \emph{Conjugation $p \mapsto \bar p$ satisfies $\overline{qp} = \bar p\,\bar q$, so it turns left multiplication by $q$ into right multiplication by $\bar q$, and it exchanges the two $\mathrm{SU}(2)$ factors of $\mathrm{Spin}(4)$.}
@@ -12187,7 +12170,7 @@ Item 1: the seven characters satisfy both the row and the column orthogonality r
 
 \emph{Proof.} (1) and (3) are $\overline{ab} = \bar b \bar a$ with $\bar i = -i$. (2) is a determinant expansion. (4) uses $i\bar w = -\bar w i$, which follows from $wi = -iw$ and $w\bar w = \bar w w = 1$. $\square$
 
-\textbf{Reading.} By \href{../appendix-standard-model/hypercharge-sign-is-bring-orientation.md}{\hyperref[prop:hypercharge-sign-is-bring-orientation]{The hypercharge sign is the orientation of Bring's surface}}, the hypercharge sign is the orientation bit of \refterm{brings-surface}{Bring's surface}. On the cone, conjugation reverses orientation but keeps $\Gamma_i$. A perpendicular unit $w$, for example in $2I$, flips $\Gamma_i$ but keeps orientation. Only $L_w \circ \bar{\ }$ does both. So the cone's chirality equals the hypercharge sign exactly when Bring's reflection acts on the cone as $L_w \circ \bar{\ }$ rather than as conjugation alone. The corpus does not yet construct the $S_5 \times C_2$ action on the cone, so this is open. As with the complex volume (\href{../appendix-standard-model/complex-volume-sign-placement.md}{\hyperref[prop:complex-volume-sign-placement]{Where the complex volume can carry the hypercharge sign}}), the quaternions place the bit but do not fix it.
+\textbf{Geometric interpretation.} By \href{../appendix-standard-model/hypercharge-sign-is-bring-orientation.md}{the hypercharge sign as the orientation of Bring's surface}, the hypercharge sign coincides with the orientation bit of \refterm{brings-surface}{Bring's surface}. On $\mathbb{H}_R$, conjugation reverses orientation while preserving $\Gamma_i$, whereas left multiplication by an anticommuting unit $w$ (for example in the binary icosahedral group $2I$) flips $\Gamma_i$ while preserving orientation; only the composite $L_w \circ \bar{\ }$ reverses both. Consequently, quaternion chirality equals the hypercharge sign if and only if Bring's reflection acts on $\mathbb{H}_R$ via $L_w \circ \bar{\ }$ rather than conjugation alone. Constructing that $S_5 \times C_2$ action on $\mathbb{H}_R$ remains open; as in \href{../appendix-standard-model/complex-volume-sign-placement.md}{where the complex volume can carry the hypercharge sign}, the quaternion algebra locates the orientation bit without fixing its sign.
 \end{proposition}
 
 \begin{proposition}[{Reflection parity of the harmonics of Bring's surface}]
@@ -12260,7 +12243,7 @@ $N(\rho,\sigma,\tau) =\allowbreak{} \langle \chi_\rho\chi_\sigma\chi_\tau, 1\ran
   \label{prf:bring-discrete-sunset}
   \blockannot[drafted]{prf:bring-discrete-sunset}{}{quantum-observable-universe/brings-surface/bring-discrete-sunset-proof.md}
   \uses{prop:bring-discrete-sunset}
-Everything is a finite computation over $\mathbb{Z}$, checked in Lean by kernel evaluation. The $30$ vertex representatives lie in distinct cosets of $\langle S\rangle$, which therefore exhaust $S_5$. The neighbour table and the action tables of $S$, $A$ (which generate $S_5$), of the class representatives, and of the reflection $x \mapsto xT$ are checked against the map, coset by coset. The seven integer matrices $120 P_k$ sum to $120 I$. They satisfy $P_k P_l = \delta_{kl} P_k$ and commute with $S$, $A$ and $c$. On the image of $P_k$, the trace of $g$ and of $gc$ is $\chi_{\rho_k}(g)$ and $\pm\chi_{\rho_k}(g)$ on every class, so that image is $\rho_k^\pm$. Each $P_k$ satisfies $\Delta P_k = \lambda_k P_k$, and the traces give the multiplicities. With $50400\,G =\allowbreak{} \sum_k (420/\lambda_k)\, 120 P_k$, the identity $\Delta G = I - J/30$ is checked directly. For each of the $7^3$ ordered typed triples, $\sum_{x,y}(120P_a)(120P_b)(120P_c)$ is evaluated: it is $0$ whenever the triple is forbidden, and it is $0$ for $(\mathrm{std}^+\allowbreak{}, \mathrm{std}^+\allowbreak{}, [3,2]^+\allowbreak{})$. Finally $\sum_{x,y}(50400\,G)^3 =\allowbreak{} 103662241804800$, and dividing by $50400^3$ gives (iv). $\square$
+Everything is a finite computation over $\mathbb{Z}$. The $30$ vertex representatives lie in distinct cosets of $\langle S\rangle$, which therefore exhaust $S_5$. The neighbour table and the action tables of $S$, $A$ (which generate $S_5$), of the class representatives, and of the reflection $x \mapsto xT$ are checked against the map, coset by coset. The seven integer matrices $120 P_k$ sum to $120 I$. They satisfy $P_k P_l = \delta_{kl} P_k$ and commute with $S$, $A$ and $c$. On the image of $P_k$, the trace of $g$ and of $gc$ is $\chi_{\rho_k}(g)$ and $\pm\chi_{\rho_k}(g)$ on every class, so that image is $\rho_k^\pm$. Each $P_k$ satisfies $\Delta P_k = \lambda_k P_k$, and the traces give the multiplicities. With $50400\,G =\allowbreak{} \sum_k (420/\lambda_k)\, 120 P_k$, the identity $\Delta G = I - J/30$ is checked directly. For each of the $7^3$ ordered typed triples, $\sum_{x,y}(120P_a)(120P_b)(120P_c)$ is evaluated: it is $0$ whenever the triple is forbidden, and it is $0$ for $(\mathrm{std}^+\allowbreak{}, \mathrm{std}^+\allowbreak{}, [3,2]^+\allowbreak{})$. Finally $\sum_{x,y}(50400\,G)^3 =\allowbreak{} 103662241804800$, and dividing by $50400^3$ gives (iv). $\square$
 \end{proof}
 
 \begin{proposition}[{Orbifold signatures of the symmetry quotients of Bring's surface}]
@@ -12286,7 +12269,7 @@ Everything is a finite computation over $\mathbb{Z}$, checked in Lean by kernel 
   \label{prf:bring-orbifold-signatures}
   \blockannot[drafted]{prf:bring-orbifold-signatures}{}{quantum-observable-universe/brings-surface/bring-orbifold-signatures-proof.md}
   \uses{prop:bring-orbifold-signatures}
-On the map, $S_5$ acts freely on darts, so every cell stabiliser is cyclic. At a vertex it is a conjugate of $\langle S\rangle \cong C_4$; at an edge it is generated by a conjugate of the transposition $A$, which reverses the edge; at a face it is a conjugate of $\langle AS\rangle \cong C_5$. Let $n_d$ count the cells whose $H$-stabiliser has order exactly $d$. These cells fall into $d\,n_d/\vert H\vert $ orbits, each a cone point of order $d$. By Burnside, $n_d$ is a sum of fixed-cell counts over elements of $H$. A $4$-cycle fixes $2$ vertices and each $C_4$ has two generators, so $n_4 = k_{(4)}$. A double transposition fixes $2$ vertices and each $C_4$ contains one, so $n_2^V = 2k_{(22)} - k_{(4)}$. A transposition fixes $6$ edges, so $n_2^E = 6k_{(2)}$. A $5$-cycle fixes $4$ faces and each $C_5$ has four generators, so $n_5 = k_{(5)}$. This gives (i). The genera agree with \hyperref[prop:bring-harmonic-types]{the harmonic types}, and the Euler characteristic check is integer arithmetic. For (ii), $(g,c)$ fixes a point only when $g$ is a transposition or a double transposition. The quotient complexes of the barycentric $(2,4,5)$ triangulation, on which $S_5\times C_2$ acts simply transitively on the $240$ triangles, give the table: orbits of cells, stabilisers, mirror edges, and a $2$-colouring for orientability. Lean checks this table against (iii), against the mirror criterion, and against the classification of compact surfaces. $\square$
+On the map, $S_5$ acts freely on darts, so every cell stabiliser is cyclic. At a vertex it is a conjugate of $\langle S\rangle \cong C_4$; at an edge it is generated by a conjugate of the transposition $A$, which reverses the edge; at a face it is a conjugate of $\langle AS\rangle \cong C_5$. Let $n_d$ count the cells whose $H$-stabiliser has order exactly $d$. These cells fall into $d\,n_d/\vert H\vert $ orbits, each a cone point of order $d$. By Burnside, $n_d$ is a sum of fixed-cell counts over elements of $H$. A $4$-cycle fixes $2$ vertices and each $C_4$ has two generators, so $n_4 = k_{(4)}$. A double transposition fixes $2$ vertices and each $C_4$ contains one, so $n_2^V = 2k_{(22)} - k_{(4)}$. A transposition fixes $6$ edges, so $n_2^E = 6k_{(2)}$. A $5$-cycle fixes $4$ faces and each $C_5$ has four generators, so $n_5 = k_{(5)}$. This gives (i). The genera agree with \hyperref[prop:bring-harmonic-types]{the harmonic types}, and the Euler characteristic check is integer arithmetic. For (ii), $(g,c)$ fixes a point only when $g$ is a transposition or a double transposition. The quotient complexes of the barycentric $(2,4,5)$ triangulation, on which $S_5\times C_2$ acts simply transitively on the $240$ triangles, give the table: orbits of cells, stabilisers, mirror edges, and a $2$-colouring for orientability. Direct finite verification checks this table against (iii), against the mirror criterion, and against the classification of compact surfaces. $\square$
 \end{proof}
 
 \begin{proposition}[{Bounds on the photon stopping depth $L(n)$}]
@@ -12299,7 +12282,7 @@ On the map, $S_5$ acts freely on darts, so every cell stabiliser is cyclic. At a
   \left\lceil \tfrac{N}{2} \right\rceil \;\le\; L(n) \;\le\; \left\lfloor \tfrac{n^2}{4} \right\rfloor .
 \]
 
-\textbf{Proof.} Let $C_m$ be the span of the Iwahori–Matsumoto basis elements $T_w$ with $\ell(w) \le m$. Then $C_aC_b \subseteq C_{a+b}$, and $T_{w_0} \notin C_{N-1}$ \cite{iwahori1964}. Since $\sigma_i = T_{s_i}$ and $\sigma_i\sigma_{i+1}^{-1} =\allowbreak{} T_{s_is_{i+1}} -\allowbreak{} (q -\allowbreak{} q^{-1})\,T_{s_i}$, we have $F_1 \subseteq C_2$. Hence $F_k \subseteq C_{2k}$, and $T_{w_0} \in F_k$ forces $N \le 2k$.
+\textbf{Proof.} Let $C_m$ be the span of the Iwahori–Matsumoto basis elements $T_w$ with $\ell(w) \le m$. Then $C_aC_b \subseteq C_{a+b}$, and $T_{w_0} \notin C_{N-1}$ \cite{iwahori1964}. Since $\sigma_i = T_{s_i}$ and $\sigma_i\sigma_{i+1}^{-1} =\allowbreak{} T_{s_is_{i+1}} -\allowbreak{} (q -\allowbreak{} q^{-1})\,T_{s_i}$, it follows that $F_1 \subseteq C_2$. Hence $F_k \subseteq C_{2k}$, and $T_{w_0} \in F_k$ forces $N \le 2k$.
 
 For the upper bound, write every $w$ as a reduced product of increasing runs $s_a s_{a+1} \cdots s_b$ of lengths $r_j \le j$, $j = 1, \dots, n-1$. This is the inverse of the decreasing-run normal form of $w^{-1}$. A run of length $r$ equals a product of $\lfloor r/2 \rfloor$ elements $\sigma_i\sigma_{i+1}^{-1}$ and at most one $\sigma_i$, up to terms of smaller length. So $F_K$ contains $T_w + (\text{shorter terms})$ for every $w$, with $K =\allowbreak{} \sum_{j=1}^{n-1}\lceil j/2\rceil =\allowbreak{} \lfloor n^2/4 \rfloor$. These $n!$ elements are unitriangular in the basis $\{T_w\}$, so they span $H_n(q)$. $\square$
 \end{proposition}
@@ -12370,7 +12353,7 @@ The $6$ embeddable knots form a complete basis spanning the $5$-dimensional spac
 
 \begin{table}[htbp]
   \centering
-  \caption{Data table 1 from prop:cohomological-embedding}
+  \caption{Seifert rank, branched-cover degree, and minimum embedding genus of torus knots}
   \label{tbl:cohomological-embedding-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c c c c c c}
@@ -12390,7 +12373,7 @@ $T_{3,5}$ & $3$ & $5 = 5^1$ & $4$ & $1$ & $4$ \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Data table 2 from prop:cohomological-embedding}
+  \caption{Hodge cohomology basis of Bring's surface and associated knot-particle channels}
   \label{tbl:cohomological-embedding-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{ccc>{\raggedright\arraybackslash}p{0.318\linewidth}>{\raggedright\arraybackslash}p{0.318\linewidth}}
@@ -12432,7 +12415,7 @@ The generation scheme is thus closed under observability.
 
 \phantomsection\label{rem:embeddability-closure-spectral-filter}\begin{table}[htbp]
   \centering
-  \caption{Data table from thm:embeddability-closure}
+  \caption{Torus-knot generators and skein descendants admitted at genus four}
   \label{tbl:embeddability-closure-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llll>{\raggedright\arraybackslash}p{0.246\linewidth}}
@@ -12602,7 +12585,7 @@ At $g = 4$ the embeddable torus knots $T_{r,s}$, $r \in \{2, 3\}$, first number 
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 1 from prop:genus-filtration-ideal}
+  \caption{Admitted torus knots and period-matrix rank by ambient surface genus}
   \label{tbl:genus-filtration-ideal-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.329\linewidth}ccc}
@@ -12620,7 +12603,7 @@ $5$ & $+ T_{2,11}$ & $7$ & $5$ & Yes (redundant) \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 2 from prop:genus-filtration-ideal}
+  \caption{Reduced Alexander polynomials $a_p(u)$ and genus-four embedding threshold for $T_{2,p}$}
   \label{tbl:genus-filtration-ideal-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.399\linewidth}ccc}
@@ -12998,7 +12981,7 @@ The $3$-fold symmetry (Borromean, color, periodic) and $5$-fold symmetry (aperio
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 2 from rem:fivefold-symmetry}
+  \caption{Manifestations of fivefold symmetry across physical and algebraic scales}
   \label{tbl:fivefold-symmetry-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.364\linewidth}>{\raggedright\arraybackslash}p{0.364\linewidth}}
@@ -13019,7 +13002,7 @@ Macroscopic & Quasicrystals, icosahedral viruses & Crystallographic obstruction 
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 1 from rem:fivefold-symmetry}
+  \caption{Crystallographic compatibility and algebraic roles of rotational orders two through six}
   \label{tbl:fivefold-symmetry-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.282\linewidth}>{\raggedright\arraybackslash}p{0.376\linewidth}}
@@ -13051,7 +13034,7 @@ The $\zeta_5$ pentad and the colour trefoil are both parity-even, generating $A_
 
 \phantomsection\label{rem:poincare-sphere-ohtsuki-slope-prior-art}\begin{table}[htbp]
   \centering
-  \caption{Table 5 from rem:trivial-knot-photon-interpretation}
+  \caption{Channel decomposition and normal-form coefficients of the two-photon product}
   \label{tbl:trivial-knot-photon-interpretation-table5-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.417\linewidth}>{\raggedright\arraybackslash}p{0.417\linewidth}}
@@ -13071,7 +13054,7 @@ $e^-$ & $\varphi_{01}\psi_0 +\allowbreak{} \varphi_1\psi_{01}$ & (12), (14) \\
 
 \phantomsection\label{rem:knot-basis-color-content}\phantomsection\label{rem:trivial-knot-photon-interpretation}\begin{table}[htbp]
   \centering
-  \caption{Table 4 from rem:trivial-knot-photon-interpretation}
+  \caption{Two-photon Hecke normal-form expansion: chiral-vertex products (terms 13–16)}
   \label{tbl:trivial-knot-photon-interpretation-table4-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cl>{\raggedright\arraybackslash}p{0.367\linewidth}>{\raggedright\arraybackslash}p{0.367\linewidth}}
@@ -13089,7 +13072,7 @@ Term & Product & NF & Interpretation \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 3 from rem:trivial-knot-photon-interpretation}
+  \caption{Two-photon Hecke normal-form expansion: vertical-polarization products (terms 9–12)}
   \label{tbl:trivial-knot-photon-interpretation-table3-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cll>{\raggedright\arraybackslash}p{0.535\linewidth}}
@@ -13107,7 +13090,7 @@ Term & Product & NF & Interpretation \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 2 from rem:trivial-knot-photon-interpretation}
+  \caption{Two-photon Hecke normal-form expansion: horizontal-polarization products (terms 5–8)}
   \label{tbl:trivial-knot-photon-interpretation-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cl>{\raggedright\arraybackslash}p{0.367\linewidth}>{\raggedright\arraybackslash}p{0.367\linewidth}}
@@ -13125,7 +13108,7 @@ Term & Product & NF & Interpretation \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 1 from rem:trivial-knot-photon-interpretation}
+  \caption{Two-photon Hecke normal-form expansion: bare-core products (terms 1–4)}
   \label{tbl:trivial-knot-photon-interpretation-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cll>{\raggedright\arraybackslash}p{0.535\linewidth}}
@@ -13268,18 +13251,18 @@ which is proved. The $\mathrm{SO}(3)$ characters are exactly the polynomials in 
 The framework historically collapses C, P, T into the single bar-involution \hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections} on Hecke generators ($q \mapsto q^{-1}$ together with $\sigma_i \mapsto \sigma_i^{-1}$). That conflation suppresses the \textbf{distinct categorical sources} of the three discrete symmetries:
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.346\linewidth}>{\raggedright\arraybackslash}p{0.346\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.399\linewidth}>{\raggedright\arraybackslash}p{0.423\linewidth}}
 \toprule
 Symmetry & Categorical source & Acts on \\
 \midrule
-\textbf{C} (this conjecture) & flavor swap on color sheets & quark-flavor content of nucleon braid strands \\
-\textbf{P} & mirror reflection of braid diagram & writhe / signed-crossing classification (\href{../stochastic-mechanics/bar-involution-table3-data.md}{\texttt{bar-\allowbreak{}involution-\allowbreak{}table3-\allowbreak{}data}}) \\
+\textbf{C} & flavor swap on color sheets & quark-flavor content of nucleon braid strands \\
+\textbf{P} & mirror reflection of braid diagram & writhe / signed-crossing classification (\href{../stochastic-mechanics/bar-involution-table3-data.md}{signed-crossing bar-involution classification}) \\
 \textbf{T} & Markov-trace word reversal & trace-cyclicity dual \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the \textbf{composite CPT} in this categorisation, not as C alone. This conjecture locates the C-component on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
+The bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the \textbf{composite CPT} in this categorisation, not as C alone. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
 
 \paragraph{The conjectural content}
 
@@ -13288,32 +13271,30 @@ The proposition relies on the color-sheet flavor structure established in \hyper
 \begin{enumerate}
   \item \textbf{C is well-defined.} The flavor-content map $(F_1, F_2) \mapsto\allowbreak{} (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) =\allowbreak{} W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
   \item \textbf{C is an involution.} Each color sheet flips back to its original flavor under two applications.
-  \item \textbf{C commutes with bar-involution on the algebraic side.} This forces $\mathrm{CP} \cdot \mathrm{T}$ and $\mathrm{C} \cdot \mathrm{PT}$ to reduce to the bar-involution identity classified in \href{../braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections} §Bar-symmetric.
+  \item \textbf{C commutes with bar-involution on the algebraic side.} This forces $\mathrm{CP} \cdot \mathrm{T}$ and $\mathrm{C} \cdot \mathrm{PT}$ to reduce to the bar-involution identity classified in \href{../braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}.
 \end{enumerate}
 
 When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. The CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order, as three commuting Z/2 actions on the color-tube structure.
 
-\paragraph{Structural position}
+\paragraph{Algebraic invariants}
 
 \begin{itemize}
-  \item \textbf{GB filtration level.} None: the claim addresses a Z/2 categorical symmetry on color-sheet metadata, not Hecke elements at a particular Coxeter length.
-  \item \textbf{Jet order.} $h^0$: the $C$-action is independent of $q$, and the flavor-conjugation map forms a structural Z/2 lifting through the color-tube tensor.
-  \item \textbf{Bar-symmetry.} $C$ is bar-symmetric. It preserves $q$ and commutes with $\sigma_i \leftrightarrow \sigma_i^{-1}$, since it acts on color-sheet labels and not on Hecke generators. It is $C$ composed with $PT$ that yields the bar-involution; $C$ itself is bar-trivial in \href{../stochastic-mechanics/bar-involution-table4-data.md}{\texttt{bar-\allowbreak{}involution-\allowbreak{}table4-\allowbreak{}data}}.
+  \item \textbf{Gröbner–Shirshov filtration degree.} Degree zero: $C$ is a $\mathbb{Z}/2$ symmetry on color-sheet labels rather than on Hecke words of positive Coxeter length.
+  \item \textbf{Jet order.} Order $h^0$: the $C$-action is independent of $q$ and lifts directly through the color-tube tensor.
+  \item \textbf{Bar-symmetry.} $C$ is bar-symmetric: it preserves $q$ and commutes with $\sigma_i \leftrightarrow \sigma_i^{-1}$, since it acts on color-sheet labels rather than on Hecke generators. Composing $C$ with $PT$ yields the bar-involution, while $C$ alone is bar-trivial (\href{../stochastic-mechanics/bar-involution-table4-data.md}{discrete-symmetry bar-involution table}).
 \end{itemize}
 
 \paragraph{The hypothesis in summary}
 
 The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) =\allowbreak{} W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the bar-involution factoring as $C \circ P \circ T$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once \hyperref[conj:inter-nucleon-channel-color-tube]{Inter-nucleon Hecke channel assignment from Bring color-tube weighting} is established.
 
-\paragraph{Consumers / downstream}
+\paragraph{Downstream consequence}
 
-\begin{itemize}
-  \item The matter/antimatter sheet structure on Bring's quintic surface (\href{color-tube-fibers.md}{Color tube fibers}) acquires a natural C-action that descends to the SO(3) fiber.
-\end{itemize}
+The matter/antimatter sheet structure on Bring's quintic surface (\href{color-tube-fibers.md}{Color tube fibers}) acquires an induced $C$-action that descends to the $\mathrm{SO}(3)$ fiber.
 
-\paragraph{Numerical cross-check and open content}
+\paragraph{Numerical evaluation and open inputs}
 
-At the 50-digit aether $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant for all sixteen nucleon pairs drawn from $\{p, n, \bar p, \bar n\}$, in two two-dimensional Hecke representations (the diagonal eigenvalue model and a non-diagonal conjugate of it), with the $\epsilon$ and $W$ tables invariant cell by cell. The check runs the uniform projection $W = 1/9$—the only realisation of $W$ available while its closed form remains open—so it corroborates the derivation rather than testing the conjectural Bring-derived $W$. No parameter is fitted.
+At the 50-digit aether parameter $q_0$, the flavor-conjugation involution leaves the color-tube weighted inter-nucleon Hecke generator invariant across all sixteen nucleon pairs in $\{p, n, \bar p, \bar n\}$, in both the diagonal two-dimensional Hecke representation and a non-diagonal conjugate of it, with the $\epsilon$ and $W$ tensors invariant entry by entry under the uniform specialization $W = 1/9$ while the closed form of $W$ remains open.
 
 The statement is conjectural only for as long as \hyperref[conj:inter-nucleon-channel-color-tube]{Inter-nucleon Hecke channel assignment from Bring color-tube weighting} and the $S_5 \leftrightarrow \mathrm{SO}(3)$ fiber-action conjecture remain open; establishing both makes it unconditional.
 
@@ -67061,7 +67042,7 @@ In the deep-quantum regime ($q \to \infty$), $n_R \to 1$ and $\eta_q \to 0$. The
 
 \phantomsection\label{rem:reeb-operations-per-planck-physical}\phantomsection\label{rem:information-theoretic-time-properties}\phantomsection\label{rem:information-theoretic-time-julia-microscopic}\phantomsection\label{rem:information-theoretic-time-arrow}\phantomsection\label{rem:statistical-mechanical-time}\begin{table}[htbp]
   \centering
-  \caption{Data table from rem:statistical-mechanical-time}
+  \caption{Correspondence between statistical-mechanical ensembles and Reeb-flow time}
   \label{tbl:statistical-mechanical-time-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.458\linewidth}>{\raggedright\arraybackslash}p{0.486\linewidth}}
@@ -67168,7 +67149,7 @@ This measures the information generated per $f_q$-iteration in natural units ($q
 
 \phantomsection\label{rem:operational-entropy-properties}\phantomsection\label{rem:discrete-planck-step}\phantomsection\label{rem:planck-step-arithmetic-realisations}\phantomsection\label{rem:golden-threshold-time-marker}\phantomsection\label{rem:jet-planck-steps}\begin{table}[htbp]
   \centering
-  \caption{Data table 1 from rem:jet-planck-steps}
+  \caption{Jet-order hierarchy of knot topologies, particle states, and mirror partners}
   \label{tbl:jet-planck-steps-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{clcl>{\raggedright\arraybackslash}p{0.158\linewidth}>{\raggedright\arraybackslash}p{0.158\linewidth}>{\raggedright\arraybackslash}p{0.158\linewidth}}
@@ -67193,7 +67174,7 @@ Step & Jet & $c$ & Knot & Particles & Mirror & Why \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Data table 2 from rem:jet-planck-steps}
+  \caption{Emergence of particle generations, chirality, and linking invariants by jet order}
   \label{tbl:jet-planck-steps-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cl>{\raggedright\arraybackslash}p{0.191\linewidth}>{\raggedright\arraybackslash}p{0.191\linewidth}c>{\raggedright\arraybackslash}p{0.191\linewidth}}
@@ -67373,7 +67354,7 @@ where $c_q = 1/(q-1)$ is the \hyperref[def:information-speed-of-light]{speed of 
 
 \phantomsection\label{rem:gravitational-constant-remark}\phantomsection\label{rem:gravitational-constant-properties}\phantomsection\label{rem:g-q-closed-form}\phantomsection\label{rem:operational-entropy-self-consistency}\phantomsection\label{rem:julia-hausdorff-dimension-prediction}\phantomsection\label{rem:hausdorff-dimension-recurrence}\begin{table}[htbp]
   \centering
-  \caption{Table 3 from rem:hausdorff-dimension-recurrence}
+  \caption{Relaxation of $q_n$, $\hbar_{q_n}$, $d_{H,q}$, and $\eta_q$ across iterative steps}
   \label{tbl:hausdorff-dimension-recurrence-table3-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c l l l l}
@@ -67391,7 +67372,7 @@ Step & $q_n$ & $\hbar_{q_n}$ & $d_{H,q}$ & $\eta_q$ \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 2 from rem:hausdorff-dimension-recurrence}
+  \caption{Comparison of classical and $q$-deformed entropy, Lyapunov exponent, and Hausdorff dimension}
   \label{tbl:hausdorff-dimension-recurrence-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l}
@@ -67408,7 +67389,7 @@ Dimension & $0.693/0.662 = 1.047$ & $0.892/0.820 = 1.088$ \\
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 1 from rem:hausdorff-dimension-recurrence}
+  \caption{Deformed Hausdorff dimension $d_{H,q}$ across regimes of the aether parameter $q$}
   \label{tbl:hausdorff-dimension-recurrence-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{ll>{\raggedright\arraybackslash}p{0.61\linewidth}}
@@ -67430,7 +67411,7 @@ $10$ & $0.361$ & Near Big Bang \\
 
 \phantomsection\label{rem:hausdorff-dimension-classical-comparison}\phantomsection\label{rem:information-causality}\begin{table}[htbp]
   \centering
-  \caption{Table 1 from rem:information-causality}
+  \caption{Information-theoretic causality bounds and their evaluation at $q_0$}
   \label{tbl:information-causality-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.311\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.311\linewidth}}
@@ -67793,12 +67774,12 @@ so $p$ is strictly increasing on $[0,\infty)$. Because $p(1/4) =\allowbreak{} -8
 Meanwhile $W_{\mathrm{std}}(q) =\allowbreak{} (q^2+\allowbreak{}1)^2/(q^4+\allowbreak{}4q^2+\allowbreak{}1) >\allowbreak{} 0$ and $P_{7,7}(q)W_{\mathrm{std}}(q) > 0$ for all $q > 0$, while $P_{7,6}(q) =\allowbreak{} -\hbar_\times(q^6+\allowbreak{}q^4+\allowbreak{}2q^2+\allowbreak{}1)/(2(q^2+\allowbreak{}1)^2)$ satisfies $P_{7,6}(q)\,\hbar_\times \leq 0$ everywhere on $(0,\infty)$ and remains strictly positive at both $q = 1/2$ and $q = 9/10$. No monomial product of $P_{7,7}W_{\mathrm{std}}$ with a sign determined by $P_{7,6}$ can vanish at $q_c \neq 1$. Clearing the common denominator $q^6(q^2+1)^4$ verifies directly both the degree-2 polynomial identity in $(M_{00}, M_{33}, M_{44}, P_{7,7})$ and the degree-4 curve identity $\hbar_\times^3 z -\allowbreak{} \hbar_\times^2 z^2 +\allowbreak{} 4\hbar_\times z -\allowbreak{} 4z^2 +\allowbreak{} 1 =\allowbreak{} 0$.
 
 \textbf{Physical consequence.}
-The \refterm{aether-parameter}{aether parameter} $q_0 \approx 1.1100$ lies strictly above both the cone threshold $q_c \approx 0.8945$ and the classical limit $q = 1$: at $q_0$, all eight strand-type orderings satisfy $G\vec{t}_k(q_0) > 0$, the diagonal amplitudes are strictly positive ($P_{7,7}(q_0) \approx 0.6912$), and the q-AND flip amplitude is strictly nonzero ($P_{7,6}(q_0) \approx -0.1438$). $\square$
+The \refterm{aether-parameter}{aether parameter} $q_0 \approx 1.1100$ lies strictly above both the cone threshold $q_c \approx 0.8945$ and the \refterm{classical-limit-functor}{classical limit} $q = 1$: at $q_0$, all eight strand-type orderings satisfy $G\vec{t}_k(q_0) > 0$, the diagonal amplitudes are strictly positive ($P_{7,7}(q_0) \approx 0.6912$), and the q-AND flip amplitude is strictly nonzero ($P_{7,6}(q_0) \approx -0.1438$). $\square$
 \end{proof}
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 2 from prop:toffoli-lp-stability}
+  \caption{Sign regimes and linear-programming cone feasibility of Toffoli amplitudes}
   \label{tbl:toffoli-lp-stability-table2-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{cccc>{\raggedright\arraybackslash}p{0.354\linewidth}}
@@ -67819,7 +67800,7 @@ Evaluated at $z = q^3/(q^2+1)$ throughout. Across all eight strand-type ordering
 
 \begin{table}[htbp]
   \centering
-  \caption{Table 1 from prop:toffoli-lp-stability}
+  \caption{Real-axis root structure of Toffoli transition amplitudes}
   \label{tbl:toffoli-lp-stability-table1-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{c>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.469\linewidth}}
@@ -68294,7 +68275,7 @@ where $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ is the symmetric quantum integer. It
 \[
   \Delta_\xi^{(q)} = (q - q^{-1})^{-2} \sum_{k=0}^{n-1} \bigl( q\,H_k + q^{-1} H_k^{-1} - (q + q^{-1}) \bigr), \qquad H_k = (\Delta^2_{k-1})^{-1}\Delta^2_k,
 \]
-where $\Delta^2_k$ is the full twist of the first $k+1$ strands. Each $H_k$ is the $k$-th Jucys--Murphy element of $H_n(q)$, and $\Delta_\xi^{(q)}$ is central. Writing $q = e^{h}$, each summand is a symmetric second difference of step $h$, and as $h \to 0$ the operator tends to $\sum_k X_k(X_k+1)$, where $X_k$ are the classical Jucys--Murphy elements. So $\Delta_\xi^{(q)}$ is the finite-step form of the Reeb Laplacian $\mathcal{L}_\xi^*\mathcal{L}_\xi$, with a half-integer shift. The Reeb part of $\Delta_q$ enters with weight $1$, not $\hbar_q^2$: on a mode with no horizontal derivative, $d_q$ and $\delta_q$ reduce to $d$ and $\delta$, because $q^{-1} + \hbar_q = 1$. The classical-core and cross-coupling terms of rem act on such modes as well, and the three coefficients sum to $(q^{-1} + \hbar_q)^2 = 1$. The spatial part contributes a separate eigenvalue $q^{-2}\vert \mathbf{k}\vert ^2$, dependent on the spatial wavenumber $\mathbf{k}$.
+where $\Delta^2_k$ is the full twist of the first $k+1$ strands. Each $H_k$ is the $k$-th Jucys--Murphy element of $H_n(q)$, and $\Delta_\xi^{(q)}$ is central. Writing $q = e^{h}$, each summand is a symmetric second difference of step $h$, and as $h \to 0$ the operator tends to $\sum_k X_k(X_k+1)$, where $X_k$ are the classical Jucys--Murphy elements. So $\Delta_\xi^{(q)}$ is the finite-step form of the Reeb Laplacian $\mathcal{L}_\xi^*\mathcal{L}_\xi$, with a half-integer shift. The Reeb part of $\Delta_q$ enters with weight $1$, not $\hbar_q^2$: on a mode with no horizontal derivative, $d_q$ and $\delta_q$ reduce to $d$ and $\delta$, because $q^{-1} + \hbar_q = 1$. The classical-core and cross-coupling terms of \hyperref[rem:q-laplacian-expansion]{the three-term expansion of the $q$-Laplacian} act on such modes as well, and the three coefficients sum to $(q^{-1} + \hbar_q)^2 = 1$. The spatial part contributes a separate eigenvalue $q^{-2}\vert \mathbf{k}\vert ^2$, dependent on the spatial wavenumber $\mathbf{k}$.
 
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{proposition}
@@ -68314,7 +68295,7 @@ The Reeb part carries no $\hbar_q^2$. Let $f$ be a mode with $df = (\xi f)\,\var
 
 \begin{table}[htbp]
   \centering
-  \caption{Data table from prop:q-heat-kernel-peter-weyl}
+  \caption{Content-Casimir eigenvalues $\mu_\lambda(q_0)$ on low-rank partitions}
   \label{tbl:q-heat-kernel-peter-weyl-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l l l}
@@ -68441,7 +68422,7 @@ at leading order. The $q$-anomaly from $d_q^2 \neq 0$ at $\partial U$ corrects t
 
 \phantomsection\label{rem:quantum-ideal-gas-law-interpretation}\begin{table}[htbp]
   \centering
-  \caption{Data table from rem:quantum-ideal-gas-law-interpretation}
+  \caption{Comparison of classical kinetic gas postulates and braid-partition thermodynamics}
   \label{tbl:quantum-ideal-gas-law-interpretation-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.434\linewidth}>{\raggedright\arraybackslash}p{0.509\linewidth}}
@@ -68529,7 +68510,7 @@ simultaneously determines the nuclear shell structure and the thermodynamic phas
 
 \phantomsection\label{rem:composite-crossing-sublimation-criteria}\phantomsection\label{rem:phase-transition-interpretation}\phantomsection\label{rem:crossing-parity-test}\begin{table}[htbp]
   \centering
-  \caption{Data table from rem:crossing-parity-test}
+  \caption{Valence-shell crossing-parity criterion and phase behavior across light elements}
   \label{tbl:crossing-parity-test-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lllcc>{\raggedright\arraybackslash}p{0.235\linewidth}lc}
@@ -68672,7 +68653,7 @@ The proposition ensures that such $E_d$ exist whenever the system meets arithmet
 
 \phantomsection\label{rem:incompleteness-horizon-nontriviality}\phantomsection\label{rem:stat-mech-computational-horizon}\begin{table}[htbp]
   \centering
-  \caption{Data table from rem:stat-mech-computational-horizon}
+  \caption{Dictionary between computational-horizon invariants and statistical mechanics}
   \label{tbl:stat-mech-computational-horizon-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.472\linewidth}>{\raggedright\arraybackslash}p{0.472\linewidth}}
@@ -69022,7 +69003,7 @@ On $\mathcal{H}$, the ideal $\mathfrak{h}$ vanishes: $s\vert _{\mathcal{H}} = 0$
 
 \phantomsection\label{rem:penrose-ccc}\begin{table}[htbp]
   \centering
-  \caption{Data table from rem:penrose-ccc}
+  \caption{Correspondence between conformal cyclic cosmology and jet-horizon quotients}
   \label{tbl:penrose-ccc-table-data}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.638\linewidth}}
