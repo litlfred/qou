@@ -143,9 +143,7 @@ $(\mathbb{Q}^6, J_6)$ with the stabilizer $\mathfrak{su}(3) \subset
 \mathrm{Der}(\mathbb{O})$ acting, every $J_6$-compatible invariant bilinear
 form vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and
 $\mathbf{3} \not\cong \bar{\mathbf{3}}$
-(`colourTriple_invariant_complexBilinear_eq_zero` in
-`QOU/StandardModel/OctonionColourTripletComplexType.lean`; two stabilizer
-elements already force it).  The underlying real $\mathbf{6}$ does carry the
+(two stabilizer elements already force it).  The underlying real $\mathbf{6}$ does carry the
 invariant norm form, and it fails exactly the $J_6$-compatibility, so the
 statement is about the complex triple.  Whether the route yields *flavour*
 $\mathrm{SU}(3)_{\mathrm{f}}$ (not just colour $\mathrm{SU}(3)_{\mathrm{c}}$)

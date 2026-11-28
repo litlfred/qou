@@ -80,10 +80,15 @@ This appendix does **not**:
 
 ## Structure of the appendix
 
-Section 1 states the algebraic core that survives unchanged;
-Section 2 lists the analytic obstructions; Section 3 shows what
-survives of calculus up to infinitesimals. Sections 4--5 construct
+The [Archimedean specialisation](#sec:surreals-archimedean-algebraic) states the
+algebraic core that survives unchanged and lists the analytic
+obstructions; the [depth-correspondence status](#sec:surreal-b1-status)
+shows what survives of calculus up to infinitesimals. The
+[construction and grading](#sec:surreal-construction-grading) and
+[standard-part](#sec:standard-part-classical-limits) sections construct
 the birthday and sign-sequence gradings and the standard-part
-functor. Section 6 relaxes the strict QOU axioms. Section 7 gives
-two speculative reformulations: the aether as a Hahn series,
-and Kashaev's conjecture as a standard-part identity.
+functor. [Relaxing strict equalities](#sec:relaxing-strict-equalities)
+relaxes the strict QOU axioms. The
+[speculative reformulations](#sec:surreal-speculative) give two:
+the aether as a Hahn series, and Kashaev's conjecture as a
+standard-part identity.

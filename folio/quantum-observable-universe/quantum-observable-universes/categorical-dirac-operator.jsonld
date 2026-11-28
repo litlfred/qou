@@ -16,7 +16,8 @@
   "title": "Categorical Dirac operator",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-connection",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
   ],
   "tags": [
     "dirac",

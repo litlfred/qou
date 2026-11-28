@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.CategoricalLagrangian",
     validation: "not_checked",
   },
-  uses: ["def:categorical-dirac-operator"],
+  uses: ["def:categorical-dirac-operator", "def:frobenius-hopf-aether"],
 });
