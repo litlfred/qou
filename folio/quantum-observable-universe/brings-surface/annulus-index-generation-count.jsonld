@@ -13,7 +13,7 @@
   ],
   "label": "conj:annulus-index-generation-count",
   "kind": "conjecture",
-  "title": "The orientation-annulus index counts the charged-lepton generations",
+  "title": "Candidate identification: a charged-lepton generation is an orientation-annulus index class",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-orientation-annulus-index",
     "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
@@ -27,7 +27,6 @@
     "conjectural-framing",
     "three-generations"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.ladder_genIndex_injective",
   "text": "annulus-index-generation-count.md",
   "provenance": "authored"
 }

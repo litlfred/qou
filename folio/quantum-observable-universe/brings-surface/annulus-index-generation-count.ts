@@ -2,7 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:annulus-index-generation-count",
-  title: "The orientation-annulus index counts the charged-lepton generations",
+  title: "Candidate identification: a charged-lepton generation is an orientation-annulus index class",
   tags: ["generation", "leptons", "annulus", "conjectural-framing", "three-generations"],
   uses: [
     "def:orientation-annulus-index",
@@ -10,7 +10,6 @@ export default conjecture({
     "prop:lepton-ladder-annulus-index",
     "rem:knot-particle-dictionary",
   ],
-  lean: { ref: "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.ladder_genIndex_injective", validation: "not_checked" },
   authorNotes: [
     {
       kind: "caveat",
@@ -30,7 +29,7 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-11-28",
-      body: "Candidate, awaiting the owner's decision on adoption (PR #10137, stacked on #10129).",
+      body: "Owner card 2026-11-28, \"Split it: theorem + your call\": this block carries only the identification of a generation with an index class, which is a modelling choice and cannot be proved. The mathematics it rests on is in the two conditional propositions (classification under H1–H3, ladder values under H4). Awaiting the owner's ruling on adoption (PR #10137, stacked on #10129).",
       see: "https://github.com/litlfred/qou/pull/10137",
     },
   ],
