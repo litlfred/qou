@@ -157,6 +157,11 @@ above as arithmetic.
   careful and is **not** disturbed by anything here.
 
 Base ring: none — integer arithmetic (§7c: no `ℝ`, no ring at all).
+
+-- Ref: [mostow1968] Mostow (1968), Quasi-conformal mappings in n-space and the rigidity of hyperbolic space forms, Publ. Math. IHÉS 34, 53–104 — Mostow rigidity of complete finite-volume hyperbolic n-manifolds (n ≥ 3)
+-- Ref: [milnor1982] Milnor (1982), Hyperbolic geometry: The first 150 years, Bull. AMS 6(1), 9–24, pp. 21–22 — Riley/Thurston ideal-simplex triangulation of the figure-eight complement giving Vol(4₁) = 6 Λ(π/3) = 2 Cl₂(π/3)
+-- Ref: [thurston1978] Thurston (1978), The Geometry and Topology of Three-Manifolds, Chs. 3–7 — infinite fundamental group of complete finite-volume hyperbolic 3-manifolds ℍ³/Γ and ideal-tetrahedron volume of 4₁
+-- Ref: [ratcliffe] Ratcliffe (2019), Foundations of Hyperbolic Manifolds, 3rd ed., Springer GTM 149, Ch. 8 & Theorem 11.8.1 — structure of hyperbolic space-forms ℍ³/Γ (π₁ = Γ infinite) and Mostow rigidity
 -/
 
 namespace QOU.Eightfold.HyperbolicVolumeFormType

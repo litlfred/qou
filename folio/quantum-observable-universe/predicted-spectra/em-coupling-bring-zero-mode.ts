@@ -7,7 +7,7 @@ export default proposition({
   uses: [
     "prop:exterior-square-borromean",
   ],
-  cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992"],
+  cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992", "beardon1983", "ratcliffe"],
   computation: {
     engine: "mpmath",
     script: "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",

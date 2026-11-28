@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "murakami-murakami2001",
+  "library": {
+    "docId": "arxiv-math-9905075v2",
+    "dir": "library/arxiv-math-9905075v2",
+    "pdf": "library/arxiv-math-9905075v2/arxiv-math-9905075v2.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 5,
+    "arxiv": "math/9905075v2"
+  },
   "type": "article-journal",
   "title": "The colored Jones polynomials and the simplicial volume of a knot",
   "author": [
@@ -15,6 +24,7 @@
   ],
   "container-title": "Acta Mathematica",
   "volume": "186",
+  "issue": "1",
   "page": "85-104",
   "issued": {
     "date-parts": [
@@ -23,5 +33,7 @@
       ]
     ]
   },
-  "DOI": "10.1007/BF02392716"
+  "DOI": "10.1007/BF02392716",
+  "URL": "https://arxiv.org/abs/math/9905075v2",
+  "note": "Acta Math. 186 (2001), no. 1, 85-104; arXiv:math/9905075v2 (ingested as library/arxiv-math-9905075v2, 18 pp., 5 sections, 14 extracted candidates; PDF not committed under arXiv assumed-1991-2003 licence). Proves Theorem 4.9 identifying Kashaev's quantum-dilogarithm invariant <L>_N with the normalized N-colored Jones polynomial J_N(L) at the primitive N-th root of unity and formulates the Simplicial Volume Conjecture (Conjecture 5.1). Verified via Crossref & arXiv APIs (2026-11-28)."
 }

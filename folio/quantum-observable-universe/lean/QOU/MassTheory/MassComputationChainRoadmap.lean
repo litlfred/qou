@@ -279,7 +279,7 @@ with #636 on naming if R1 (rename to `w̃_λ`) is adopted.
 -- said `unfold <local>` become `simp only [<local>, ...qIntBal]` -- `unfold`
 -- reduces through the alias and leaves the follow-up tactic nothing to act on.
 -- See QOU/MathlibExt/QIntegerCanonical.lean.
-noncomputable abbrev qInt (q : ℝ) (n : ℕ) : ℝ := QOU.QInteger.qIntBal q n
+noncomputable abbrev qIntBal (q : ℝ) (n : ℕ) : ℝ := QOU.QInteger.qIntBal q n
 
 -- Ref: [leitner2026] prop:schur-weyl-mass-decomposition
 -- Ref: [wenzl1988] Hecke algebra Markov trace
@@ -297,11 +297,11 @@ genuine computations underlying gap 6:
 
 (Coordinate with PR #636 on the `w̃_λ` vs `w_λ` symbol convention.) -/
 theorem wedderburn_weights_H3 (q : ℝ) (hq : q - q⁻¹ ≠ 0) :
-    qInt q 1 = 1 ∧
-      qInt q 3 * qInt q 2 * qInt q 1 = qInt q 3 * qInt q 2 := by
+    qIntBal q 1 = 1 ∧
+      qIntBal q 3 * qIntBal q 2 * qIntBal q 1 = qIntBal q 3 * qIntBal q 2 := by
   -- Ref: [leitner2026] prop:schur-weyl-mass-decomposition formulas
-  have h1 : qInt q 1 = 1 := by
-    simp only [qInt, QOU.Mass.QHookDimensionBalanced.qIntBal]; rw [pow_one, pow_one]; exact div_self hq
+  have h1 : qIntBal q 1 = 1 := by
+    simp only [qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]; rw [pow_one, pow_one]; exact div_self hq
   exact ⟨h1, by rw [h1, mul_one]⟩
 
 /-! ## Gap 7: Atomic braid word `atom_braid_word_3A(Z, N)` at H_{3A}

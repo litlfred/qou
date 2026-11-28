@@ -15,6 +15,7 @@ import BraidKnotOctonion.GenusFourFromEquivariantMap
 import BraidKnotOctonion.A5LeastHyperbolicChi
 import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.A5VoltageMapChi
+import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.CommutativeImageDegeneration
@@ -52,6 +53,7 @@ import QOU.Core.TarskiSign
 import QOU.Core.TarskiSignKashaev
 import QOU.Core.KashaevHermitianCertificate
 import QOU.Core.ExteriorAntisymmetryDerivation
+import QOU.Core.ExteriorPivotalTraceAndWedgeDuality
 import QOU.Core.TarskiSignKashaevGen
 import QOU.Core.KashaevHabiroBridge
 import QCalculus.HabiroDoubleTwist
@@ -2302,3 +2304,8 @@ import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
+import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
+import QOU.Core.QIntegerConventionBridge
+import QOU.Nuclear.TetrahedralAlphaSimplexCoordination
+import MathlibExt.CechH2ColimitAndBundleClassification
+import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift

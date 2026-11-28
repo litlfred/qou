@@ -13,6 +13,7 @@ export default proposition({
     "koelink-stokman-2003",
     "kashaev1997",
     "murakami-murakami2001",
+    "murakami-murakami-okamoto-takata-yokota2002",
   ],
   lean: {
     ref: "qou:QOU.BraidsAndKnots.FigureEightSelfDuality.higgs_complex_volume_real",
