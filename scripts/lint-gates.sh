@@ -69,7 +69,7 @@ BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
 LEAN_LIBS=(MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion)
 ACTIONLINT_MIN="1.7.12"
-TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry)
+TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry lean-refs)
 
 ONLY="" JSON_OUT="" WRITE_BASELINE=0
 while [ $# -gt 0 ]; do
@@ -315,6 +315,17 @@ print(f"lean-axiom\t{a}\ttracked .lean, `axiom` declarations")
 PY
 }
 
+# ---------------------------------------------------------------- lean.ref links
+# Block lean.refs that name no declaration or module of the Lean sources, so
+# the definition and volume indices cannot link them (gen-volume-indices.ts).
+run_lean_refs() {
+  command -v bun >/dev/null || { skip lean-refs "bun not installed"; return; }
+  local n
+  n=$($NICE bun scripts/gen-volume-indices.ts --unresolved-count 2>/dev/null | tail -1)
+  [[ "$n" =~ ^[0-9]+$ ]] || { skip lean-refs "gen-volume-indices.ts failed"; return; }
+  put lean-refs "$n" "block lean.refs that resolve to no Lean declaration or module"
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -324,6 +335,7 @@ want eslint     && run_eslint
 want lean-lint  && run_lean_lint
 want lean-bp    && run_lean_bp
 want lean-sorry && run_lean_sorry
+want lean-refs  && run_lean_refs
 
 # ---------------------------------------------------------------- compare
 python3 - "$RESULTS" "$BASELINE" "$WRITE_BASELINE" "${JSON_OUT:-}" <<'PY'
