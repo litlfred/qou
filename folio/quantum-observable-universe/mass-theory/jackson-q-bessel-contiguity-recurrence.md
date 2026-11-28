@@ -1,4 +1,4 @@
-Let $q$ and $a = q^{\nu}$ be formal parameters in a field $K$, and write $(x;q)_k = \prod_{j=0}^{k-1}(1 - x q^j)$ for the finite $q$-Pochhammer symbol. Up to a $k$-independent prefactor, Jackson's first- and second-kind $q$-Bessel functions $J_\nu^{(1)}(x;q)$ and $J_\nu^{(2)}(x;q)$ have power-series coefficients
+Let $q$ and $a = q^{\nu}$ be formal parameters in a field $K$, and write $(x;q)_k = \prod_{j=0}^{k-1}(1 - x q^j)$ for the finite $q$-Pochhammer symbol. Up to a $k$-independent prefactor, Jackson's first- and second-kind $q$-Bessel functions $J_\nu^{(1)}(x;q)$ and $J_\nu^{(2)}(x;q)$ \cite{jackson1905} have power-series coefficients
 
 $$
 A_k \;=\; \frac{(-1)^k}{(q;q)_k\,(a q;q)_k},

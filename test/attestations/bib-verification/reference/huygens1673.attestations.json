@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "huygens1673",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 509,
+      "entry": {
+        "id": "huygens1673",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.5479/sil.127979.39088002701910"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:10:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref / Smithsonian Libraries DOI 10.5479/sil.127979.39088002701910 (Horologium Oscillatorium, F. Muguet, Paris, 1673).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Establishes the cycloidal tautochrone (isochronous pendulum) property and the differential-geometric theory of evolutes and involutes.",
+          "keyResults": [
+            {
+              "locator": "Parts II-III",
+              "statement": "Proves the cycloid is tautochronous under uniform gravity and constructs its evolute/involute curve pair.",
+              "useForFolio": "Classical tautochrone and evolute-wavefront foundation cited in rem:wavefront-propagation.",
+              "targets": [
+                "rem:wavefront-propagation"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:10:00Z"
+        }
+      }
+    }
+  ]
+}

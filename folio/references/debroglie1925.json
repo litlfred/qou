@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "debroglie1925",
+  "type": "article-journal",
+  "title": "Recherches sur la théorie des Quanta",
+  "author": [
+    {
+      "family": "de Broglie",
+      "given": "Louis"
+    }
+  ],
+  "container-title": "Annales de Physique",
+  "volume": "10",
+  "issue": "3",
+  "page": "22-128",
+  "issued": {
+    "date-parts": [
+      [
+        1925,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1051/anphys/192510030022",
+  "URL": "https://doi.org/10.1051/anphys/192510030022",
+  "note": "Annales de Physique, 10e série, Tome 3 (1925), pp. 22-128 (published journal edition of the November 1924 Paris doctoral thesis). Derives the relativistic matter-wave wavelength lambda = h / p and phase-harmony relation from Lorentz-boosted rest-frame internal clock ticks omega_0 = m c^2 / hbar. Verified via Crossref & OpenAlex APIs (2026-11-28)."
+}

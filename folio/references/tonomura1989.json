@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tonomura1989",
+  "type": "article-journal",
+  "title": "Demonstration of single-electron buildup of an interference pattern",
+  "author": [
+    {
+      "family": "Tonomura",
+      "given": "Akira"
+    },
+    {
+      "family": "Endo",
+      "given": "Junji"
+    },
+    {
+      "family": "Matsuda",
+      "given": "Tsuyoshi"
+    },
+    {
+      "family": "Kawasaki",
+      "given": "Takeshi"
+    },
+    {
+      "family": "Ezawa",
+      "given": "Hiroshi"
+    }
+  ],
+  "container-title": "American Journal of Physics",
+  "volume": "57",
+  "issue": "2",
+  "page": "117-120",
+  "issued": {
+    "date-parts": [
+      [
+        1989,
+        2
+      ]
+    ]
+  },
+  "DOI": "10.1119/1.16104",
+  "URL": "https://doi.org/10.1119/1.16104",
+  "note": "American Journal of Physics 57 (1989), no. 2, 117-120. High-contrast single-electron interference buildup demonstration using a field-emission electron microscope and electrostatic biprism. Verified via Crossref & OpenAlex APIs (2026-11-28)."
+}

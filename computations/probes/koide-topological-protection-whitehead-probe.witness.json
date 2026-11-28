@@ -1,0 +1,156 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T16:08:40.356234+00:00",
+  "commitSha": "6ed523fa472ebfa3a7f5732b5552543ba4974b8c",
+  "assertions": [
+    {
+      "name": "untwisted_8x8_schur_weyl_idempotent_rank_4_eq_4_at_q0",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "8x8 idempotent/orthogonality res 4.022e-87, untwisted rank 4=4 res 0.0, ribbon K^3 res 6.434e-86 (< 1e-75)."
+    },
+    {
+      "name": "untwisted_koide_gives_m_tau_m_e_within_1_sigma",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Untwisted 4=4 equipartition at q_0^(p) predicts m_tau/m_e = 3477.442306 (+0.9231 sigma CODATA22, +0.4374 sigma PDG24)."
+    },
+    {
+      "name": "thurston_whitehead_dehn_surgery_reproduces_4_1_and_5_2_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "5^2_1 Dehn surgery matches Vol(4_1) and Vol(5_2) with max residual 3.862e-85 (< 1e-75), and closed 4_1(m,1) surgeries converge monotonically to Vol(4_1)."
+    },
+    {
+      "name": "habiro_kirby_minus1_surgery_identities_verified_b0_to_3",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Habiro-Masbaum Kirby (-1)-surgery decomposition J_Wh(V_b, V_b) = sum W_k P_k(b)^2 verified for b=0..3 to 1.158e-84 (< 1e-75)."
+    },
+    {
+      "name": "kashaev_omega1_omega2_and_211ppb_residual_quantified",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact omega_1 = 11*sqrt(3)*pi/108, omega_2 = 2*pi^2/27 verified (< 1e-75); bare saddle/QED terms >> 211.206 ppb while unadopted -(alpha/pi)*hbar_q^4 = -223.867 ppb."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 19,
+  "computation": "koide-topological-protection-whitehead-probe",
+  "scriptFile": "koide_topological_protection_whitehead_probe.py",
+  "scriptHash": "b371545da188",
+  "scriptCommitSha": "6ed523fa472ebfa3a7f5732b5552543ba4974b8c",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/koide_topological_protection_whitehead_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/koide_topological_protection_whitehead_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of Scorecard Bean qou-kptp (Lean companion QOU/StandardModel/KoideIdempotentRankProtectionAndWhiteheadBridge.lean): (a) explicit 8x8 q-deformed Schur-Weyl / TL_3 idempotents on V_1^{otimes 3} proving untwisted Hilbert trace equipartition Tr(Pi_sym) = 4 = Tr(Pi_mixed) for ALL q > 1 (giving Q = 2/3 and m_tau/m_e = 3477.442306 at finite q_0^{(p)} without q -> 1 RG flow) vs ribbon K^{otimes 3}-twisted drift; (b) exact 85-dps 4-tetrahedron Thurston hyperbolic Dehn surgery on Whitehead 5^2_1 reproducing Vol(4_1), Vol(5_2), Vol(6_1) and closed 4_1(m,1) limits plus Habiro-Masbaum Kirby (-1)-surgery specialization W_k * W_k^{-1} = 1; (c) +211.206 ppb proton-vs-muon audit against #10045 Kashaev saddle rungs and QED scales.",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "lean_module": "QOU/StandardModel/KoideIdempotentRankProtectionAndWhiteheadBridge.lean"
+  },
+  "data": {
+    "mechanism_a_idempotent_rank_protection": {
+      "d3_clear_q0": "3.75000570398510986881691469631190982447046193243015501460390",
+      "idempotency_orthogonality_max_residual": "4.02152936677189759229605638552475700672529654783954908373938e-87",
+      "untwisted_hilbert_trace_sym": "4.00000000000000000000000000000000000000000000000000000000000",
+      "untwisted_hilbert_trace_mixed": "4.00000000000000000000000000000000000000000000000000000000000",
+      "untwisted_rank_residual_from_4_eq_4": "0.0",
+      "ribbon_k_twisted_trace_sym_qint4": "4.10968241120794116176056878909633024336432807858638301743490",
+      "ribbon_k_twisted_trace_mixed_2qint2": "4.02179373341424459950498395618372563177848149696826583352786",
+      "koide_Q_untwisted_all_q": "0.666666666666666666666666666666666666666666666666666666666667",
+      "koide_Q_ribbon_k_twisted_q0": "0.659538080318647313379561629834694452182830123612348671551266",
+      "m_tau_over_m_e_untwisted_proton_pin": "3477.44230641587302254989135891453305268231576034191181569033",
+      "pull_vs_codata22_sigma": "0.923071373360967608223299628404576879633740617007894305778732",
+      "pull_vs_pdg24_sigma": "0.437440705828547591924361986939636799842705044093552703576936",
+      "remaining_rule13a_axiom": "UntwistedYukawaProjectorBridge (open-strand Hilbert trace vs closed-braid K-trace)"
+    },
+    "mechanism_b_whitehead_dehn_surgery_and_habiro_bridge": {
+      "vol_whitehead_5_2_1_complete_4G": "3.66386237670887606021841405972953644309659749712668853706599",
+      "vol_5_2_1_cusp1_1_1_fig8_4_1": "2.02988321281930725004240510854904057188337861506059958403498",
+      "vol_4_1_exact_2cl2_pi3": "2.02988321281930725004240510854904057188337861506059958403498",
+      "vol_5_2_1_cusp1_m1_2_three_twist_5_2": "2.82812208833078316276389880927663494277098131730064947704352",
+      "vol_5_2_exact_3bloch_plastic": "2.82812208833078316276389880927663494277098131730064947704352",
+      "vol_5_2_1_cusp1_1_2_stevedore_6_1": "3.16396322888314398399101471597315448481278767151811526658292",
+      "vol_5_2_1_cusp1_1_25_large_slope": "3.65999145468060041105134517144178016640538977688025824024718",
+      "closed_two_cusp_5_2_1_m_1_and_1_1": {
+        "6": {
+          "vol": "1.28448530046835444246033708486871125891241877318392809214944",
+          "newton_residual": "1.43878608601818352175617867375482831353153269317347096140065e-85",
+          "deficit_below_vol_4_1": "0.745397912350952807582068023680329312970959841876671491885541"
+        },
+        "10": {
+          "vol": "1.73033792374088794748061464481342914721520162180996511031479",
+          "newton_residual": "5.96922852806058207402831716318134084690635579096338868621480e-85",
+          "deficit_below_vol_4_1": "0.299545289078419302561790463735611424668176993250634473720187"
+        },
+        "20": {
+          "vol": "1.94792098222945151325165357263391717239986004822532771093815",
+          "newton_residual": "3.94356017164857299313708013382672533568856892957855308631389e-85",
+          "deficit_below_vol_4_1": "0.0819622305898557367907515359151233994835185668352718730968311"
+        },
+        "50": {
+          "vol": "2.01630699349977391558819025548436059986251386160870887632278",
+          "newton_residual": "4.37900046764075075813008762179499882957270312619928157720060e-84",
+          "deficit_below_vol_4_1": "0.0135762193195333344542148530646799720208647534518907077121938"
+        }
+      },
+      "habiro_kirby_minus1_surgery_b0_to_3_max_residual": "1.15820045763030650658126423903113001793688540577779013611694e-84",
+      "naive_vol_whitehead_over_hbar_q_sq": "373.209003798983569493967554632287407107562053770949562496620",
+      "naive_whitehead_shortfall_factor_vs_m_tau_m_e": "9.31711176473355543579677425195070299440349782271282176612411"
+    },
+    "mechanism_c_proton_vs_muon_211ppb_kashaev_qed_audit": {
+      "r_mu_proton_pin_vol41_over_hbar_q_sq": "206.768326370673890289609586409902675938458204551029986085254",
+      "r_mu_codata22": "206.768282700000000000000000000000000000000000000000000000000",
+      "proton_pin_excess_ppb": "211.205864458677005718585013309386344313585721849617381865171",
+      "fractional_shift_needed_ppb": "-211.205819850769245433262427459419704085911784599575802299445",
+      "n_eff_2pi_over_ln_q0": "60.2179598524791980753277313288083778406700514519646463011164",
+      "omega_1_4_1_11sqrt3pi_over_108": "0.554216472404899898792635023168436473753464686917226286979687",
+      "omega_2_4_1_2pi2_over_27": "0.731081807488100638432184518509344528541755511647465972326915",
+      "omega_3_4_1": "2.65452705694954534760901557815989934493202729775885919027771",
+      "omega_4_4_1": "13.0947749263816719467368348470412906755463695417327453028311",
+      "kashaev_omega1_over_Neff_ppm": "9203.50795282020135708300172928837060941241158423535190722867",
+      "kashaev_omega2_over_Neff_sq_ppm": "201.610850311040593338403262229972110568274491410134465831674",
+      "kashaev_2term_bar_even_tq_ppm": "-6407.19999482237445267492968003378980318987267526382419671425",
+      "qed_schwinger_alpha_over_2pi_ppm": "1161.40973209766444792070407784271153637738433826909541392870",
+      "qed_2loop_alpha_over_pi_sq_ppm": "5.39549026324467481832225641993950962523494055863219188327633",
+      "qed_3loop_alpha_over_pi_cubed_ppb": "12.5327498023411096179922519949470224282355966010304625130135",
+      "unadopted_scale_minus_alpha_over_pi_hbar_q_4_ppb": "-223.866719640293503754182433855281797480352428205404645746524",
+      "unadopted_scale_residual_pull_sigma": "-0.569102839092771349773490551126810830520996866486302721394390"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

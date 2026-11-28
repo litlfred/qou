@@ -14,11 +14,11 @@ $$
   \mathrm{lw}(3)(q) \;=\; \frac{3q^2 + 4 + 3q^{-2}}{4} \;=\; \frac{5}{2} + \frac{3}{4} h^2.
 $$
 
-*These form the muon (c=1, knot) and the proton (c=3, Borromean 3-link) anchors of the per-component selection rule.*
+*These form the single-component knot ($c=1$, governing the $4_1$ Higgs period-coupling knot in the muon mass relation as well as single-component backup knots) and three-component Borromean baryon ($c=3$, proton) anchors of the per-component selection rule.*
 
 ## Significance
 
-The zero-parameter selection rule reads $\mathrm{lw}(L) = \frac{1}{c+1}\sum_{\lambda\vdash(c+1)} \dim_q V_\lambda$, where $c$ is the number of link components. The $c=1$ case equals $1$ for all $q$ (muon, a single-component knot with $\mathrm{lw} = 1$), and the $c=3$ case equals the Family-A formula $\frac{5}{2} + \frac{3}{4}h^2$ (proton, a three-component Borromean link). This proposition derives both identities directly from the hook-length formula: the sums run over the partitions of $2$ and $4$, and each $\dim_q V_\lambda$ is $[n]_q!$ divided by the product of the hook $q$-integers of $\lambda$.
+The zero-parameter selection rule reads $\mathrm{lw}(L) = \frac{1}{c+1}\sum_{\lambda\vdash(c+1)} \dim_q V_\lambda$, where $c$ is the number of link components. The $c=1$ case equals $1$ for all $q$ (single-component knots such as the $4_1$ Higgs period knot entering $m_\mu/m_e$, whereas the primary three-strand charged leptons $2^2_1, 4^2_1, 5^2_1$ are two-component links at $c=2$), and the $c=3$ case equals the Family-A formula $\frac{5}{2} + \frac{3}{4}h^2$ (proton, a three-component Borromean link). This proposition derives both identities directly from the hook-length formula: the sums run over the partitions of $2$ and $4$, and each $\dim_q V_\lambda$ is $[n]_q!$ divided by the product of the hook $q$-integers of $\lambda$.
 
 ## Proof structure
 

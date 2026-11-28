@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arnold1966",
+  "type": "article-journal",
+  "title": "Sur la géométrie différentielle des groupes de Lie de dimension infinie et ses applications à l'hydrodynamique des fluides parfaits",
+  "author": [
+    {
+      "family": "Arnold",
+      "given": "Vladimir I."
+    }
+  ],
+  "container-title": "Annales de l'Institut Fourier",
+  "volume": "16",
+  "issue": "1",
+  "page": "319-361",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "DOI": "10.5802/aif.233",
+  "URL": "https://www.numdam.org/item/AIF_1966__16_1_319_0/",
+  "note": "Annales de l'Institut Fourier 16 (1966), no. 1, 319-361. Establishes that the incompressible Euler equation on a Riemannian manifold (M, g) is the geodesic equation on the volume-preserving diffeomorphism group SDiff(M) equipped with the right-invariant L^2 metric, grounding `rem:braid-fluid`. Verified via OpenAlex API & Numdam (2026-11-28)."
+}

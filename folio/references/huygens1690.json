@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "huygens1690",
+  "type": "book",
+  "title": "Traité de la Lumière",
+  "author": [
+    {
+      "family": "Huygens",
+      "given": "Christiaan"
+    }
+  ],
+  "publisher": "Pieter van der Aa",
+  "publisher-place": "Leiden",
+  "issued": {
+    "date-parts": [
+      [
+        1690
+      ]
+    ]
+  },
+  "URL": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w",
+  "note": "Pieter van der Aa, Leiden (1690; completed 1678). Formulates Huygens's wavefront envelope construction from spherical and spheroidal secondary wavelets, including double refraction in Iceland spar; grounds the classical limit of `ex:photon-wavefront` and `rem:wavefront-propagation`."
+}

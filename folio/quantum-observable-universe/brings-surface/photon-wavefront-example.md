@@ -8,7 +8,7 @@ $$
   \tau(y) = \hbar_q \cdot \mathrm{Vol}(K_{\mathrm{mat}}) \cdot \eta(y)^2 \cdot k w,
 $$
 
-where $\eta = |y|/(d/2)$ is the normalized slit coordinate, $k = 2\pi/\lambda$ is the wavenumber, and $w$ is the slit thickness. This constitutes the $q$-deformed Huygens--Fresnel correction.
+where $\eta = |y|/(d/2)$ is the normalized slit coordinate, $k = 2\pi/\lambda$ is the wavenumber, and $w$ is the slit thickness. This constitutes the $q$-deformed secondary-wavelet Huygens--Fresnel correction \cite{huygens1690}.
 
 **Post-slit propagation (barrier to screen):** After passing through the slits, $\psi$ satisfies $\mathcal{D}_\nabla\psi = 0$ on a flat background with boundary conditions set by the two slit openings. The wavefronts interfere, producing the intensity pattern
 

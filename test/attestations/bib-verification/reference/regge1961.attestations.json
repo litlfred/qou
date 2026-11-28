@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "regge1961",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 506,
+      "entry": {
+        "id": "regge1961",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1007/BF02733251"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:07:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via OpenAlex API (DOI 10.1007/BF02733251, Nuovo Cimento 19(3), 558-571, 1961).",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Formulates coordinate-free piecewise-linear Riemannian geometry and discrete Einstein-Hilbert curvature via simplicial deficit angles.",
+          "keyResults": [
+            {
+              "locator": "Sections 1-4 (pp. 558-568)",
+              "statement": "Expresses scalar curvature on a simplicial complex via hinge deficit angles without coordinate charts.",
+              "useForFolio": "Classical simplicial-curvature counterpart cited in rem:lattice-qcd-from-qou.",
+              "targets": [
+                "rem:lattice-qcd-from-qou"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks / Lean formalization."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:07:00Z"
+        }
+      }
+    }
+  ]
+}

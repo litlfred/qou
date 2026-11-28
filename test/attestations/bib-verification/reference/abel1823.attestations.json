@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "abel1823",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 511,
+      "entry": {
+        "id": "abel1823",
+        "source": {
+          "kind": "external",
+          "url": "https://archive.org/details/oeuvrescompltes01abelgoog"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:10:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified against \u0152uvres compl\u00e8tes Vol. 1 pp. 11-27 & Crelle 1 (1826) 153-157 DOI 10.1515/crll.1826.1.153 (Mag. Naturvidensk. 1, 1-27, 1823).",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Solves the generalized mechanical tautochrone problem by inverting the half-order Volterra/Riemann-Liouville fractional integral equation.",
+          "keyResults": [
+            {
+              "locator": "pp. 1-27 (\u0152uvres Vol. 1, pp. 11-27)",
+              "statement": "Inverts the Abel fractional integral operator to recover a curve from its descent-time function.",
+              "useForFolio": "Fractional-integral tautochrone foundation cited in rem:wavefront-propagation.",
+              "targets": [
+                "rem:wavefront-propagation"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:10:00Z"
+        }
+      }
+    }
+  ]
+}

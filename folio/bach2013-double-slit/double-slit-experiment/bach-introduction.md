@@ -12,9 +12,10 @@ single- and double-slits, and the build-up of a diffraction pattern at
 single-electron detection rates.
 
 The general perception that the electron double-slit experiment has
-already been performed is true only in the sense that Jönsson (1961)
-demonstrated diffraction from multiple micro-slits without single
-particle detection, and Tonomura (1989) recorded single-electron
-buildup using biprisms rather than true double-slits.  This paper is
-the first to combine both elements: true nano-fabricated double-slits
+already been performed is true only in the sense that Claus Jönsson \cite{jonsson1961}
+demonstrated diffraction from multiple micro-slits without single-particle
+detection, while Pier Giorgio Merli, Gian Franco Missiroli, and Giulio Pozzi \cite{merli-missiroli-pozzi1976}
+and Akira Tonomura, Junji Endo, Tsuyoshi Matsuda, Takeshi Kawasaki, and Hiroshi Ezawa \cite{tonomura1989}
+recorded single-electron buildup using electrostatic biprisms rather than physical double slits.  The experiment of Bach, Pope, Liou, and Batelaan \cite{bach2013} is
+the first to combine both elements: nano-fabricated physical double slits
 with single-electron event recording.

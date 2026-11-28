@@ -1,0 +1,171 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T16:26:29.201594+00:00",
+  "commitSha": "031ba351eb1f9161f4c9dc4d0ecb2bd3f96388c1",
+  "assertions": [
+    {
+      "name": "vol41_binary_split_matches_clausen_within_certified_bound",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "Vol(4_1) = 2 sum_{n=0}^N C(2n,n)/(16^n(2n+1)^2) err 4.99079e-120 <= certified bound 1.21901e-118 < 1e-95"
+    },
+    {
+      "name": "qpochhammer_pole_residue_and_2tet_hahnexton_square_exact_85dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "StateIntegralResidueHolomorphicBlocks.lean Theorems 1 & 2 evaluated at p = 1/q_0^(p) (< 1e-85)"
+    },
+    {
+      "name": "ak_contour_integral_matches_bilinear_holomorphic_blocks_80dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "max rel |I_AK - (G_0(q)g_0(qt) - b^-2 g_0(q)G_0(qt))| = 5.1197812e-109 < 1e-80 across 3 chambers"
+    },
+    {
+      "name": "nastokes_sl2_ray_crossing_and_contour_tilt_invariance_80dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "SL_2(Z[[q]]) bilinear invariance (< 1e-85) + Cauchy contour-tilt independence (< 1e-80)"
+    },
+    {
+      "name": "proton_substrate_ray_maps_q_to_reciprocal_q0_proton_85dps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "source": "e^{2 pi i tau_proton} = 1/q_0^(p) to < 1e-85 with SL_2 Stokes invariance at q_0^(p)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "state-integral-qresidue-holomorphic-blocks-probe",
+  "scriptFile": "state_integral_qresidue_holomorphic_blocks_probe.py",
+  "scriptHash": "582864ee87c5",
+  "scriptCommitSha": "031ba351eb1f9161f4c9dc4d0ecb2bd3f96388c1",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/state_integral_qresidue_holomorphic_blocks_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/state_integral_qresidue_holomorphic_blocks_probe.py"
+  },
+  "description": "85-dps proton-pinned verification that Faddeev Phi_b state-integral double-pole residues on 4_1's canonical 2-tetrahedron triangulation reproduce the Hahn–Exton q-Bessel / Garoufalidis–Kashaev–Beem–Dimofte–Pasquetti bilinear holomorphic block sum I_{4_1}(b) = G_0(q) g_0(qtilde) - b^{-2} g_0(q) G_0(qtilde) to >80 dps across both Stokes chambers and the imaginary Stokes ray, remain strictly invariant under unimodular SL_2(Z[[q]]) na-Stokes rotations, map tau_proton = i ln(q_0^(p))/(2 pi) to q = 1/q_0^(p) and qtilde ~ 4.787e-165, and cross-check first-principles binary-splitting Vol(4_1) = 2 sum C(2n,n)/(16^n (2n+1)^2).",
+  "parameters": {
+    "work_dps": 108,
+    "out_dps": 85,
+    "q0_anchor": "physical_proton"
+  },
+  "data": {
+    "bibliography_verified": {
+      "beem_dimofte_pasquetti2014": {
+        "id": "beem-dimofte-pasquetti2014",
+        "title": "Holomorphic Blocks in Three Dimensions",
+        "authors": [
+          "Christopher Beem",
+          "Tudor Dimofte",
+          "Sara Pasquetti"
+        ],
+        "journal": "JHEP 12 (2014) 177",
+        "doi": "10.1007/JHEP12(2014)177",
+        "arxiv": "1211.1986",
+        "crossref_note": "Third author verified via Crossref/arXiv as Sara Pasquetti (correcting Pasukonis)."
+      },
+      "garoufalidis_kashaev2017": {
+        "id": "garoufalidis-kashaev2017",
+        "title": "From State Integrals to q-Series",
+        "authors": [
+          "Stavros Garoufalidis",
+          "Rinat M. Kashaev"
+        ],
+        "journal": "Math. Res. Lett. 24(3) (2017), 781-801",
+        "doi": "10.4310/MRL.2017.v24.n3.a8",
+        "arxiv": "1304.2705"
+      },
+      "garoufalidis_kashaev2015": {
+        "id": "garoufalidis-kashaev2015",
+        "title": "Evaluation of State Integrals at Rational Points",
+        "journal": "Commun. Number Theory Phys. 9(3) (2015), 549-582",
+        "doi": "10.4310/CNTP.2015.v9.n3.a3",
+        "arxiv": "1411.6062"
+      },
+      "garoufalidis_gu_marino2021": {
+        "id": "garoufalidis-gu-marino2021",
+        "title": "The Resurgent Structure of Quantum Knot Invariants",
+        "journal": "Commun. Math. Phys. 386 (2021), 469-493",
+        "doi": "10.1007/s00220-021-04076-0",
+        "arxiv": "2007.10190"
+      }
+    },
+    "vol41_binary_splitting": {
+      "value_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "n_terms_N": 187,
+      "abs_diff_vs_clausen": "4.99079416053e-120",
+      "certified_rational_bound": "1.2190111056e-118"
+    },
+    "chambers_85dps": [
+      {
+        "chamber": "left_chamber_Re_neg",
+        "tau": "-0.15 + 0.85i",
+        "I_ak_re": "0.5910111941851904719692117938349638439369506429308311643797068181819441672152549339724",
+        "I_ak_im": "0.5812002270195691353661723614675180889800699124127239015244252602739999502475883454383",
+        "B_bilinear_re": "0.5910111941851904719692117938349638439369506429308311643797068181819441672152549339724",
+        "B_bilinear_im": "0.5812002270195691353661723614675180889800699124127239015244252602739999502475883454383",
+        "rel_err_ak_vs_blocks": "2.87157663089e-109",
+        "rel_err_nastokes_sl2": "1.18398137612e-108",
+        "contour_endpoint_mag": "9.1918457e-188"
+      },
+      {
+        "chamber": "stokes_ray_Re_zero",
+        "tau": "0.0 + 0.85i",
+        "I_ak_re": "0.4827670897883314785632665928222897270757362563366874453799680800165459621228747342221",
+        "I_ak_im": "0.5828610185501063830062461790851887023074500219735307412530900053110312757583628652524",
+        "B_bilinear_re": "0.4827670897883314785632665928222897270757362563366874453799680800165459621228747342221",
+        "B_bilinear_im": "0.5828610185501063830062461790851887023074500219735307412530900053110312757583628652524",
+        "rel_err_ak_vs_blocks": "5.11978124021e-109",
+        "rel_err_nastokes_sl2": "2.77050748838e-108",
+        "contour_endpoint_mag": "6.0171783e-190"
+      },
+      {
+        "chamber": "right_chamber_Re_pos",
+        "tau": "0.15 + 0.85i",
+        "I_ak_re": "0.3891642043952153415124436083684593561682081296220561011627725163789140853033635155027",
+        "I_ak_im": "0.5544809356993085740170540603791753705745311539453164732885001260600009273696374523421",
+        "B_bilinear_re": "0.3891642043952153415124436083684593561682081296220561011627725163789140853033635155027",
+        "B_bilinear_im": "0.5544809356993085740170540603791753705745311539453164732885001260600009273696374523421",
+        "rel_err_ak_vs_blocks": "3.92847098413e-109",
+        "rel_err_nastokes_sl2": "2.66673453367e-108",
+        "contour_endpoint_mag": "9.1378618e-192"
+      }
+    ],
+    "proton_substrate_ray": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "p_reciprocal_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "beta_im_tau_85dps": "0.01660634140462049529815530031803435416011197469487293506951899548889924536307594950713",
+      "qtilde_nonperturbative_instanton": "4.78717166575794746046373922936e-165",
+      "g0_at_p_proton_85dps": "0.1922789823530699386455031776808023877691542094501932074937120354609780917207741697406",
+      "G0_at_p_proton_85dps": "1.112040941979299594020134402584668255192994349712852503716876586525739739914238121831",
+      "I_41_proton_re_85dps": "1.112040941979299594020134402584668255192994349712852503716876586525739739914238121831",
+      "I_41_proton_im_85dps": "5.789324019906360886286289772624384066204833190335804315492624030624692374572589648675"
+    }
+  }
+}

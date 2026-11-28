@@ -1,7 +1,7 @@
 The categorical [braid-group action](#prop:braid-action-tensor) possesses a direct hydrodynamic interpretation on the brane fluid.
 
 **Arnold's geodesic framework.**
-Arnold demonstrated that the Euler equation on $(M, g)$ behaves exactly as the geodesic equation over $\mathrm{SDiff}(M)$ acting under the $L^2$ metric: $\nabla_{\dot\phi}\dot\phi = 0$. The velocity vector $v = \dot\phi \circ \phi^{-1}$ solves $\partial_t v + \nabla_v v = -\nabla p$.
+Vladimir Arnold \cite{arnold1966} demonstrated that the incompressible Euler equation on $(M, g)$ is the geodesic equation on the volume-preserving diffeomorphism group $\mathrm{SDiff}(M)$ equipped with the right-invariant $L^2$ metric: $\nabla_{\dot\phi}\dot\phi = 0$. The Eulerian velocity field $v = \dot\phi \circ \phi^{-1}$ solves $\partial_t v + \nabla_v v = -\nabla p$.
 
 **$q$-deformed diffeomorphisms.**
 The [state bundle](#ex:c-quantum-observable-universe) promotes the classical $\mathrm{SDiff}(M)$ group to $\mathrm{SDiff}_q(\mathcal{S})$. This imposes two structural shifts:

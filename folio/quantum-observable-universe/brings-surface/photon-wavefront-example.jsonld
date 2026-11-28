@@ -20,6 +20,9 @@
     "papers/quantum-observable-universe/blocks/rem-knot-basis-color-content"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-localized-knot",
+  "cites": [
+    "references/huygens1690"
+  ],
   "tags": [
     "photon",
     "wavefront",
