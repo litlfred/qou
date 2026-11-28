@@ -72,6 +72,6 @@ $$
   \text{ eV}
 $$
 
-The $1/n^2$ dependence emerges from the Skein resolution of the Hopf link at linking level $n$: the :refterm[crossing energy]{#crossing-energy} of a level-$n$ Hopf link scales as $1/n^2$ because the Seifert surface area grows as $n^2$.
+The $1/n^2$ dependence is a heuristic, not a derivation: the argument is that the :refterm[crossing energy]{#crossing-energy} of a level-$n$ Hopf link scales as $1/n^2$ because the Seifert surface area grows as $n^2$. The 13.6 eV scale is a measured input, used only at this comparison.
 
 See [Table 3](#tbl:hydrogen-knot-structure-table3-data).
