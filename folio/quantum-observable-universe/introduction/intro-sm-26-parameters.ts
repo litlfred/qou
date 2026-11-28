@@ -21,6 +21,8 @@ export default table({
     "rem:epistemic-status-of-calibrations",
     "prop:em-coupling-fixed-point",
     "conj:weinberg-angle-categorical",
+    "prop:neutral-lepton-fixes-charges",
+    "prose:sm-params-higgs",
     "conj:electroweak-higgs-torus-link-triplet",
     "chap:observations",
   ],
