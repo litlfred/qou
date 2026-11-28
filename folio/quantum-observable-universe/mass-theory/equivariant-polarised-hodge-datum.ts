@@ -5,6 +5,6 @@ export default definition({
   title: "Equivariant polarised weight-one Hodge datum on two copies of the standard representation",
   tags: ["hodge-theory", "representation-theory", "s5", "bring-curve", "lean-proved"],
   lean: { ref: "qou:MathlibExt.HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum" },
-  uses: ["prop:prolonged-periods-fixed-depth"],
+  uses: [],
   defines: ["equivariant-polarised-hodge-datum", "standard-representation-of-s5"],
 });

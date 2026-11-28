@@ -14,9 +14,6 @@
   "label": "def:equivariant-polarised-hodge-datum",
   "kind": "definition",
   "title": "Equivariant polarised weight-one Hodge datum on two copies of the standard representation",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-prolonged-periods-fixed-depth"
-  ],
   "tags": [
     "hodge-theory",
     "representation-theory",
