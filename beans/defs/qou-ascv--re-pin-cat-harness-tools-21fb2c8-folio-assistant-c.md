@@ -3,8 +3,9 @@
 title: Re-pin cat-harness-tools 21fb2c8, folio-assistant-core bd9f4d3, folio-assistant-sci 2c9c322
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-11-28T17:39:55Z
-updated_at: 2026-11-28T17:39:55Z
+updated_at: 2026-11-28T17:46:26Z
 ---
 
 Branch `claude/repin-platform-20261128`. Re-pin qou to the platform main commits that carry the merged fixes:
@@ -16,3 +17,7 @@ Branch `claude/repin-platform-20261128`. Re-pin qou to the platform main commits
 Written with `mount:remote --seed ... --consent-by litlfred` and `WORKFLOW_PINS_WRITE=1 mount:remote`. Merge after qou#10058 (site.build.keep papers), which the site thread owns.
 
 Owner consent: decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme ("Open qou PRs and merge all", 2026-11-28T17:33:28Z).
+
+
+
+PR: litlfred/qou#10100 (draft).

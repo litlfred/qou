@@ -3,8 +3,9 @@
 title: 'Precision gates: repair atomic-mass generator path, witness-provenance alias, dps-via-import detection'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-11-28T17:39:54Z
-updated_at: 2026-11-28T17:39:54Z
+updated_at: 2026-11-28T17:46:25Z
 ---
 
 Branch `claude/ci-green-gates-20261128`. Repairs three precision-gate checkers, not math content:
@@ -17,3 +18,7 @@ Branch `claude/ci-green-gates-20261128`. Repairs three precision-gate checkers, 
 Measured effect: `scripts/precision-gates.sh` goes from 7 blocking reds to 4. The remaining 4 come from new probes: q0-anchor stamps missing on 28 witnesses, float64 padding in 4 witnesses, 6 hand-copied values, and the dps ordering in `catalan_residue_period_compute_probe`.
 
 Owner consent: decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme ("Open qou PRs and merge all", 2026-11-28T17:33:28Z).
+
+
+
+PR: litlfred/qou#10105 (draft).
