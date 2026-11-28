@@ -1927,6 +1927,37 @@ def substrateDirac {d : ℕ} (q qinv : R) (hq : q * qinv = 1)
 def e00Costate (d : ℕ) : matObj R (d + 2) ⟶ 𝟙_ (FinMatObj R) :=
   ⟨Matrix.of fun _ p => if p = (0, 0) then 1 else 0⟩
 
+/-- The `(0,0)`-entry costate is the adjoint section of the state `E₀₀`:
+    `X ↦ tr(S(E₀₀) X) = tr(E₀₀ᵀ X) = X₀₀`. -/
+theorem e00Costate_eq_adjointSection (d : ℕ) :
+    e00Costate (R := R) d =
+      QOU.adjointSection (matFrobHopf (R := R) (d + 2))
+        (ofMat (Matrix.single (0 : Fin (d + 2)) 0 (1 : R))) := by
+  have hψ : act (ofMat (Matrix.single (0 : Fin (d + 2)) 0 (1 : R)))
+      (stdVec (𝟙_ (FinMatObj R)) ()) = stdVec (matObj R (d + 2)) (0, 0) := by
+    rw [act_ofMat]
+    rw [Fintype.sum_eq_single (0 : Fin (d + 2)) (fun a ha =>
+      Finset.sum_eq_zero fun b _ => by simp [Matrix.single_apply, Ne.symm ha])]
+    rw [Fintype.sum_eq_single (0 : Fin (d + 2)) (fun b hb => by
+      simp [Matrix.single_apply, Ne.symm hb])]
+    simp [Matrix.single_apply]
+  refine hom_eq_of_act_stdVec fun ⟨i, j⟩ => ?_
+  simp only [QOU.adjointSection, act_comp, act_leftUnitor_inv_std, act_whiskerRight, hψ]
+  change _ = act (matCounit (R := R) (d + 2))
+    (act (matMul (R := R) (d + 2))
+      (prodVec (X := matObj R (d + 2)) (Y := matObj R (d + 2))
+        (act (matAntipode (R := R) (d + 2)) (stdVec (matObj R (d + 2)) (0, 0)))
+        (stdVec (matObj R (d + 2)) (i, j))))
+  rw [act_matAntipode, act_matMul]
+  funext ⟨⟩
+  by_cases hi : (0 : Fin (d + 2)) = i
+  · subst hi
+    by_cases hj : (0 : Fin (d + 2)) = j
+    · subst hj
+      simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply]
+    · simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply, Ne.symm hj, hj]
+  · simp [act, e00Costate, stdVec, Matrix.mulVec, dotProduct, Matrix.of_apply, Ne.symm hi, hi]
+
 /-- Concrete normalised `CategoricalLagrangian` on `matFrobHopf (d + 2)`. -/
 def substrateLagrangian {d : ℕ} (q qinv : R) (hq : q * qinv = 1)
     (Ω M N : Matrix (Fin (d + 2)) (Fin (d + 2)) R) :
@@ -1934,6 +1965,7 @@ def substrateLagrangian {d : ℕ} (q qinv : R) (hq : q * qinv = 1)
   dirac := substrateDirac q qinv hq Ω M N
   state := ofMat (Matrix.single 0 0 1)
   costate := e00Costate d
+  costate_formula := e00Costate_eq_adjointSection d
   lagrangian :=
     ((substrateDirac q qinv hq Ω M N).dirac ≫ (substrateDirac q qinv hq Ω M N).dirac) +
       (e00Costate d ≫ ofMat (Matrix.single 0 0 1) ≫ (substrateDirac q qinv hq Ω M N).dirac)
