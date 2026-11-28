@@ -2,10 +2,11 @@
 # qou-y5pi
 title: 'Session: claude/w4-colour-reconn-stokes-aomega-20261123 (W4 colour-reconnection & A_omega=3)'
 status: completed
-type: milestone
+type: epic
 priority: normal
 created_at: 2026-11-23T20:59:33Z
-updated_at: 2026-11-23T22:17:27Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 ## EOS 2026-11-23 (Worker 16 — PR litlfred/qou#9221, Issue litlfred/qou#9220, head cc9bf82aa8b)

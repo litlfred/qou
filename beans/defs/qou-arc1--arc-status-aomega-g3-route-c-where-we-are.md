@@ -2,14 +2,15 @@
 # qou-arc1
 title: 'ARC STATUS: A_omega / G3 / Route C — what is settled, what is open, and the four options at the decision point'
 status: completed
-type: milestone
+type: epic
 priority: high
 tags:
     - g3-aomega
     - route-c
     - arc-status
 created_at: 2026-08-11T11:40:00Z
-updated_at: 2026-08-15T00:51:53Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 Consolidated position after the 2026-08-11 session (PR #4972). Read this before opening any

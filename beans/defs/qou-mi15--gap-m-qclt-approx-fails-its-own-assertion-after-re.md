@@ -5,7 +5,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-24T20:49:37Z
-updated_at: 2026-11-25T10:14:12Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 Found by the 2026-11-24 paper-compute refresh (PR #9395, branch `claude/compute-refresh-2026-11-24`, main `dd5f163edbd`). The witness `computations/m-qclt-approx.witness.json` was self-stale (scriptHash drift). Re-running the current producer `computations/m_qclt_approx.py` (exit 0, Python 3.13.18, mpmath 1.3.0, sympy 1.14.0) writes `allPassed: false`. The refreshed witness was **NOT committed** (owner decision 2026-11-24, "D2 commit all 42": hold the producers that fail their own assertion). The committed witness on main still says `allPassed: true` and is stale.

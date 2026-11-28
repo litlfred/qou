@@ -5,7 +5,8 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-10-10T07:00:10Z
-updated_at: 2026-11-19T00:40:00Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 One home for every bean whose subject is the mathematics of `chap:mass-endomorphism`

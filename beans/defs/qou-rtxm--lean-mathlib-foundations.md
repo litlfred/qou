@@ -1,12 +1,12 @@
 ---
 # qou-rtxm
-title: Lean / Mathlib foundations
+title: 'Lean / Mathlib foundations'
 status: in-progress
 type: milestone
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:55Z
-updated_at: 2026-11-18T11:45:08Z
+updated_at: 2026-11-28T17:23:42Z
 ---
 
 Foundational Lean infrastructure. Measured 2026-10-04: 9-15 real `sorry` on main; open gaps now sit in axioms and instance-less classes. The only item on the L2 critical path is SW-WIRE (WedderburnDecomp instance, markov_trace_unique_axiom), gated by owner decision qou-ar7f.

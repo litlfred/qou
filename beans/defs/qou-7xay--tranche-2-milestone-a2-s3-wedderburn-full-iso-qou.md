@@ -2,12 +2,13 @@
 # qou-7xay
 title: 'Tranche-2 milestone: A2-s3 wedderburn₄ full iso (qou-308a) + WenzlTowerStep 3→4 concrete ascent attack'
 status: scrapped
-type: milestone
+type: epic
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T17:24:18Z
-updated_at: 2026-10-04T15:15:13Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 

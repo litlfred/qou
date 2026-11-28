@@ -2,10 +2,11 @@
 # qou-rq9n
 title: Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance
 status: completed
-type: milestone
+type: epic
 priority: normal
 created_at: 2026-08-29T19:45:34Z
-updated_at: 2026-08-30T13:07:33Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-b9cj
 ---
 
 `lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean` declares five `Prop`

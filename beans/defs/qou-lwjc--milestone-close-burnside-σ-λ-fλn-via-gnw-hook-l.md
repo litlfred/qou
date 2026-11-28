@@ -2,12 +2,13 @@
 # qou-lwjc
 title: 'MILESTONE: close burnside (Σ_λ (f^λ)²=n!) via GNW hook-length + reindexing — core is ALREADY proved (SYTHookGNW.numSYTenum_mul_prodHooks); remaining = encoding-bridge wiring'
 status: completed
-type: milestone
+type: epic
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:34:16Z
-updated_at: 2026-10-04T15:11:15Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 

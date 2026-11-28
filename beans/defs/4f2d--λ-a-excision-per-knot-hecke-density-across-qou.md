@@ -2,10 +2,11 @@
 # 4f2d
 title: 'λ_A excision: per-knot Hecke density across QOU'
 status: completed
-type: milestone
+type: epic
 priority: normal
 created_at: 2026-06-24T01:21:09Z
-updated_at: 2026-08-08T22:13:01Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 

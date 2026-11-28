@@ -5,7 +5,8 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-23T21:14:50Z
-updated_at: 2026-11-24T19:46:52Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-5vkl
 ---
 
 EXTERNAL AGENT ACTIVE (HANDS-OFF FOR SWARM, 2026-11-23):

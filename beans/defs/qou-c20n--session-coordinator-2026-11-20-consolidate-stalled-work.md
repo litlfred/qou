@@ -5,7 +5,8 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-20T07:20:00Z
-updated_at: 2026-11-20T14:26:46Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-5vkl
 ---
 
 Coordinator session (merge manager) taking over after all agents stalled. Plan:

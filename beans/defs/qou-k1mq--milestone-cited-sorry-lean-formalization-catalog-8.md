@@ -2,7 +2,7 @@
 # qou-k1mq
 title: 'MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)'
 status: completed
-type: milestone
+type: epic
 priority: normal
 tags:
     - lean
@@ -10,7 +10,8 @@ tags:
     - catalog
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:00Z
-updated_at: 2026-10-04T15:15:12Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 Catalog of every real (cited) `sorry` in the Lean corpus (`content/**/lean/`, `tools/**`), with a per-sorry plan to prove it in Lean + a literature link.

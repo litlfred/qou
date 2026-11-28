@@ -5,7 +5,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-27T23:10:57Z
-updated_at: 2026-11-27T23:24:28Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 Thread 'Audit the q-Bessel special-function dictionary' 2026-11-27. After PR #9804 + #9812 (L = X₊X₋ lower bidiagonal with eigenbasis on all four PBW quadrants alpha^a beta^m, alpha^a gamma^m, delta^a beta^m, delta^a gamma^m times K[zeta]).

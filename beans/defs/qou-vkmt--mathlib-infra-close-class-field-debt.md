@@ -2,12 +2,13 @@
 # qou-vkmt
 title: 'Mathlib infra: close class field debt'
 status: scrapped
-type: milestone
+type: epic
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T06:43:02Z
-updated_at: 2026-10-04T15:11:14Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 Epic: close conjectural class fields that are standard math

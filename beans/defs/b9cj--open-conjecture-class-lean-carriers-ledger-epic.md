@@ -1,11 +1,11 @@
 ---
 # b9cj
-title: 'UMBRELLA: open conjectures (formal mathematics only)'
+title: 'Open conjectures (formal mathematics)'
 status: in-progress
 type: milestone
 priority: normal
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-16T21:22:30Z
+updated_at: 2026-11-28T17:23:42Z
 ---
 
 Ledger of all 23 open §3b conjecture-class Lean carriers (`instance : X := sorry`) across the QOU lean tree. Per AGENTS.md §3b/§1a these are HONEST conjecture placeholders — the `sorry` IS the conjecture, not missing proof; filling with a fabricated instance is an audit-dodge. Beans below track each for status/backing; famous-open encodings (RH/BSD/Collatz/…) are aspirational and NOT action items to 'prove'. Corpus also has ~153 conj: content-block labels (58 already bean-referenced); this epic scopes the open LEAN carriers specifically. One child bean per carrier.

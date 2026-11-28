@@ -2,10 +2,11 @@
 # qou-u8fj
 title: Week-in-review 2026-07-24 + workplan refresh (492 commits)
 status: scrapped
-type: milestone
+type: epic
 priority: normal
 created_at: 2026-07-24T15:55:00Z
-updated_at: 2026-08-03T15:15:47Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-5vkl
 ---
 
 Review of ~492 commits / ~6 days on `main` + 40 open sibling PRs, with a refreshed

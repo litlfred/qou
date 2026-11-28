@@ -5,7 +5,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-27T21:59:36Z
-updated_at: 2026-11-27T22:30:56Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 Thread 'Audit the q-Bessel special-function dictionary' 2026-11-27. The Coulomb shape factor f = 0.520011 (PR #9665) rests on q-Hankel orthogonality on p^Z checked numerically only. State the base p^2 explicitly against the sphere side's q^2 Haar convention.

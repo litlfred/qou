@@ -1,13 +1,13 @@
 ---
 # qou-10v9
-title: 'PROGRAM: L2 at 1 ppQ (mass and binding accuracy)'
+title: 'Compute & accuracy'
 status: in-progress
 type: milestone
 priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-11-22T21:54:03Z
+updated_at: 2026-11-28T17:23:42Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.

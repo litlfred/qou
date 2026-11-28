@@ -2,9 +2,10 @@
 # 9pxo
 title: 'Triage QA fails surfaced by PR #3327 sidecar refresh'
 status: completed
-type: milestone
+type: epic
 priority: normal
 created_at: 2026-07-04T22:41:59Z
-updated_at: 2026-07-05T11:16:52Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-5vkl
 ---
 

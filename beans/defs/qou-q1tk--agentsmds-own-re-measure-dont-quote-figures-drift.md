@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-09-27T10:52:15Z
-updated_at: 2026-11-27T15:30:00Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-5vkl
 ---
 
 ## The pattern, measured 2026-09-27

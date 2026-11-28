@@ -5,7 +5,8 @@ status: todo
 type: feature
 priority: normal
 created_at: 2026-11-27T14:19:06Z
-updated_at: 2026-11-27T14:19:06Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-5vkl
 ---
 
 Owner card 2026-11-27 ~14:17Z: "Yes, and plan full merge guard" (thread 'Get QOU site running on harness', PR #9440, ruling row in docs/coordination/owner-rulings.md). SCOPE ONLY until the owner picks a tier.

@@ -2,11 +2,11 @@
 # qcz10
 title: 'HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)'
 status: completed
-type: milestone
+type: epic
 priority: medium
 parent: qcz6
 created_at: 2026-07-24T21:52:00Z
-updated_at: 2026-07-24T21:05:32Z
+updated_at: 2026-11-28T17:23:42Z
 ---
 
 The only real forward path on reaches_cycle (qcz7). Big investment, uncertain

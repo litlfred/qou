@@ -5,7 +5,8 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-10-10T07:15:58Z
-updated_at: 2026-11-15T13:30:00Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 ## Measurement record — 2026-10-10, `main` 77695711d

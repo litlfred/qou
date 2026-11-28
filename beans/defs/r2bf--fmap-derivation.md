@@ -2,12 +2,13 @@
 # r2bf
 title: fmap-derivation
 status: scrapped
-type: milestone
+type: epic
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-07T03:17:22Z
-updated_at: 2026-10-04T15:15:11Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 

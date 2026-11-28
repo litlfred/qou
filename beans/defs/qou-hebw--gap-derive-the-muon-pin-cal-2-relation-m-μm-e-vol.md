@@ -4,7 +4,8 @@ title: 'GAP: derive the muon pin — CAL-2 relation m_μ/m_e = Vol(4₁)/ℏ_q²
 status: todo
 type: task
 created_at: 2026-11-28T01:59:16Z
-updated_at: 2026-11-28T01:59:16Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-10v9
 ---
 
 Owner 2026-11-28 (cmsg …RqPTJH, …TBxqUe): 'swap everything back to the proton pin unless we can prove that relation'; 'Keep the muon pin as open bean to derive.' Card ruling 01:54Z: keep the relation, labelled a calibration.

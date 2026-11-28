@@ -2,10 +2,11 @@
 # qou-i7rq
 title: 'TRANCHE: close the PivotalCategory instance — drinfeldIso naturality + FGModuleCat'
 status: completed
-type: milestone
+type: epic
 priority: normal
 created_at: 2026-08-26T16:22:41Z
-updated_at: 2026-08-26T17:01:28Z
+updated_at: 2026-11-28T17:23:42Z
+parent: qou-rtxm
 ---
 
 CLOSED 2026-08-26. Both PRs merged: #5819 (f03cf592a4) shipped the ribbon/pivotal
