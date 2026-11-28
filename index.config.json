@@ -12,7 +12,13 @@
       "adapterModule": "./folio-assistant-sci/adapters/paper/index.ts",
       "translation": {
         "defaultLocale": "en",
-        "supportedLocales": ["ar", "es", "fr", "ru", "zh"]
+        "supportedLocales": [
+          "ar",
+          "es",
+          "fr",
+          "ru",
+          "zh"
+        ]
       },
       "dependencies": {
         "folioAssistant": [
@@ -63,7 +69,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "2c9c322caff5583604e39f22d280ac2efabb4d9d",
+          "ref": "724caafe3dcc8ff9443dcff7283a8f49826b515b",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -88,8 +94,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "2c9c322caff5583604e39f22d280ac2efabb4d9d",
-              "evidence": "litlfred 2026-11-28T17:33:28Z: tapped \"Open qou PRs and merge all\" on decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgLcSdNTxa1PaLgsXup2yFcB), which covers opening the qou tooling PRs and re-pinning qou to the merged platform fixes: cat-harness-tools #2526 and #2528 (main 21fb2c8f), folio-assistant-sci #228 and #230 (main 2c9c322c), folio-assistant-core #879 and #880 (main bd9f4d3a)."
+              "ref": "724caafe3dcc8ff9443dcff7283a8f49826b515b",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z; owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgLPj18ZqxNNR6nomqmiuyf9 at 17:47:57Z also approved merging the finished platform drafts). Re-pins qou to the platform mains after that pass: cat-harness-tools cdbc3db8 (#2537, #2517, #2529, #2533, #2535, #2524), folio-assistant-core 146a67a2 (#884, #877, #882), folio-assistant-sci 724caafe (#225)."
             }
           }
         }
@@ -100,7 +106,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "bd9f4d3a2d73b95a0e8853489674b55d92adc4f9",
+          "ref": "146a67a22c1af0762fe8286ca1b0ca936d89159e",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -122,8 +128,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "bd9f4d3a2d73b95a0e8853489674b55d92adc4f9",
-              "evidence": "litlfred 2026-11-28T17:33:28Z: tapped \"Open qou PRs and merge all\" on decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgLcSdNTxa1PaLgsXup2yFcB), which covers opening the qou tooling PRs and re-pinning qou to the merged platform fixes: cat-harness-tools #2526 and #2528 (main 21fb2c8f), folio-assistant-sci #228 and #230 (main 2c9c322c), folio-assistant-core #879 and #880 (main bd9f4d3a)."
+              "ref": "146a67a22c1af0762fe8286ca1b0ca936d89159e",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z; owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgLPj18ZqxNNR6nomqmiuyf9 at 17:47:57Z also approved merging the finished platform drafts). Re-pins qou to the platform mains after that pass: cat-harness-tools cdbc3db8 (#2537, #2517, #2529, #2533, #2535, #2524), folio-assistant-core 146a67a2 (#884, #877, #882), folio-assistant-sci 724caafe (#225)."
             }
           }
         }
@@ -162,7 +168,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "21fb2c8ff8202d3c6bb694f7e8ea4128c1e35281",
+          "ref": "cdbc3db8139847ef3b0d58e7b44d7edc0fe60966",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -181,8 +187,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "21fb2c8ff8202d3c6bb694f7e8ea4128c1e35281",
-              "evidence": "litlfred 2026-11-28T17:33:28Z: tapped \"Open qou PRs and merge all\" on decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxfQiH3DJi3orViuRAjWme (project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgLcSdNTxa1PaLgsXup2yFcB), which covers opening the qou tooling PRs and re-pinning qou to the merged platform fixes: cat-harness-tools #2526 and #2528 (main 21fb2c8f), folio-assistant-sci #228 and #230 (main 2c9c322c), folio-assistant-core #879 and #880 (main bd9f4d3a)."
+              "ref": "cdbc3db8139847ef3b0d58e7b44d7edc0fe60966",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z; owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgLPj18ZqxNNR6nomqmiuyf9 at 17:47:57Z also approved merging the finished platform drafts). Re-pins qou to the platform mains after that pass: cat-harness-tools cdbc3db8 (#2537, #2517, #2529, #2533, #2535, #2524), folio-assistant-core 146a67a2 (#884, #877, #882), folio-assistant-sci 724caafe (#225)."
             }
           }
         }
