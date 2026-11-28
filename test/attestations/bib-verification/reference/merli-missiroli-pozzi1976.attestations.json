@@ -29,9 +29,8 @@
             {
               "locator": "pp. 306-307",
               "statement": "Records statistical accumulation of individual electron arrivals into an interference pattern using a M\u00f6llenstedt-D\u00fcker biprism.",
-              "useForFolio": "Comparison-boundary benchmark cited in sec:bach-intro-prose and sim:double-slit-analytical.",
+              "useForFolio": "Comparison-boundary benchmark cited in sim:double-slit-analytical (and, until 2026-11-28, in the retired folio paper bach2013-double-slit).",
               "targets": [
-                "sec:bach-intro-prose",
                 "sim:double-slit-analytical"
               ]
             }

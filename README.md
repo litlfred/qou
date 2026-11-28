@@ -103,14 +103,6 @@ and shows `—` for a chapter that has not been published.
 | — | Index of Definitions | [`index-of-definitions/`](folio/quantum-observable-universe/index-of-definitions/) | [index-of-definitions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/index-of-definitions.pdf) |
 | 24 | Notation | [`notation/`](folio/quantum-observable-universe/notation/) | — |
 
-### Controlled Double-Slit Electron Diffraction
-
-[`folio/bach2013-double-slit/`](folio/bach2013-double-slit/)
-
-| # | Chapter | Source | PDF |
-|---|---------|--------|-----|
-| 0 | Controlled Double-Slit Electron Diffraction | [`double-slit-experiment/`](folio/bach2013-double-slit/double-slit-experiment/) | — |
-
 ### Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings
 
 [`folio/unital-groebner-bases/`](folio/unital-groebner-bases/)
