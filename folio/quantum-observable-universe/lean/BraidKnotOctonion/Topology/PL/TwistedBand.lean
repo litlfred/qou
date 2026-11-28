@@ -467,6 +467,153 @@ theorem meets_far (hm : 0 < w.length) (hN0 : 0 < passLen w) (k k' : Fin (passLen
 
 end far
 
+section adj
+
+variable (w : BraidWord 2) (hw : endPerm w = 1)
+
+/-- The two boundary vertices of a column of the band are distinct. -/
+lemma band_PQ (j : Fin (passLen w)) : bandMap w (0, j) ≠ bandMap w (2, j) := by
+  intro h
+  have := (pt_injective w j.isLt j.isLt (u := 0) (u' := 0) ⟨le_rfl, one_pos⟩ ⟨le_rfl, one_pos⟩
+    h).1
+  exact absurd this (by decide)
+
+/-- Consecutive steps meet properly once a functional is below a level on the first column,
+at it on the shared column and above it on the third. -/
+lemma band_adj (hN0 : 0 < passLen w) (ℓ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ) (k : Fin (passLen w))
+    {j₁ j₂ : ℕ} (e₁ : (nx hN0 k).val = j₁) (e₂ : (nx hN0 (nx hN0 k)).val = j₂)
+    (hk : ∀ q, ℓ (pt w q k.val 0) < c) (h₁ : ∀ q, ℓ (pt w q j₁ 0) = c)
+    (h₂ : ∀ q, c < ℓ (pt w q j₂ 0)) (p p' : Fin 4) :
+    MeetsProperly (bandMap w) (annTri hN0 k p) (annTri hN0 (nx hN0 k) p') := by
+  have hf := bandMap_mid w
+  subst e₁ e₂
+  exact meets_adj (two_le_passLen w) hf ℓ c k (rows_lt hf ℓ (hk 0) (hk 1))
+    (rows_eq hf ℓ (h₁ 0) (h₁ 1)) (rows_gt hf ℓ (h₂ 0) (h₂ 1)) (band_PQ w _) p p'
+
+include hw in
+lemma x_strip {c : ℕ} (hc : c ≤ 2 * w.length) (q : Fin 2) : 2 * pt w q c 0 0 = c := by
+  have h := col_in_box w hw (c := c) (by unfold passLen; omega) q
+  rw [(cx_strip hc).1, (cx_strip hc).2] at h
+  push_cast at h
+  linarith [h.1, h.2.1]
+
+include hw in
+lemma x_ge {c : ℕ} (hc : c ≤ 2 * w.length + 2) (q : Fin 2) : (c : ℝ) ≤ 2 * pt w q c 0 0 := by
+  rcases Nat.lt_or_ge (2 * w.length) c with h | h
+  · have hb := col_in_box w hw (c := c) (by unfold passLen; omega) q
+    rw [(cx_mid h hc).1] at hb
+    have : (c : ℝ) ≤ 2 * w.length + 2 := by exact_mod_cast hc
+    push_cast at hb; linarith [hb.1]
+  · rw [x_strip w hw h]
+
+include hw in
+/-- **Consecutive steps meet properly.** -/
+theorem meets_next (hm : 0 < w.length) (hN0 : 0 < passLen w) (k : Fin (passLen w))
+    (p p' : Fin 4) : MeetsProperly (bandMap w) (annTri hN0 k p) (annTri hN0 (nx hN0 k) p') := by
+  have hK := k.isLt
+  unfold passLen at hK
+  have nv : ∀ j : Fin (passLen w), j.val + 1 < passLen w → (nx hN0 j).val = j.val + 1 :=
+    fun j hj => nx_val_of_lt hN0 j hj
+  have hl : ∀ q : Fin 2, lvl q = 1 ∨ lvl q = 2 := lvl_two
+  have hL : (0 : ℝ) ≤ w.length := Nat.cast_nonneg _
+  rcases (show k.val < 2 * w.length ∨ k.val = 2 * w.length ∨ k.val = 2 * w.length + 1 ∨ k.val = 2 * w.length + 2 ∨
+      k.val = 2 * w.length + 3 ∨ k.val = 2 * w.length + 4 by omega) with h | h | h | h | h | h
+  · -- a strip step: the `x`-coordinate increases by `1/2` per column
+    have e₁ := nv k (by unfold passLen; omega)
+    have e₂ : (nx hN0 (nx hN0 k)).val = k.val + 2 := by
+      rw [nv _ (by rw [e₁]; unfold passLen; omega), e₁]
+    refine band_adj w hN0 (lin3 1 0 0) ((k.val + 1 : ℝ) / 2) k e₁ e₂ (fun q => ?_) (fun q => ?_)
+      (fun q => ?_) p p'
+    · have := x_strip w hw (c := k.val) (by omega) q
+      simp only [lin3_apply]; linarith
+    · have := x_strip w hw (c := k.val + 1) (by omega) q
+      push_cast at this; simp only [lin3_apply]; linarith
+    · have := x_ge w hw (c := k.val + 2) (by omega) q
+      push_cast at this; simp only [lin3_apply]; linarith
+  · have e₁ : (nx hN0 k).val = 2 * w.length + 1 := by
+      rw [nv k (by unfold passLen; omega)]; omega
+    have e₂ : (nx hN0 (nx hN0 k)).val = 2 * w.length + 2 := by
+      rw [nv _ (by rw [e₁]; unfold passLen; omega), e₁]
+    refine band_adj w hN0 (lin3 1 1 0) (w.length : ℝ) k e₁ e₂ (fun q => ?_) (fun q => ?_) (fun q => ?_) p p'
+    · rw [h, ← Nat.add_zero (2 * w.length), pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq] <;> linarith
+  · have e₁ : (nx hN0 k).val = 2 * w.length + 2 := by
+      rw [nv k (by unfold passLen; omega)]; omega
+    have e₂ : (nx hN0 (nx hN0 k)).val = 2 * w.length + 3 := by
+      rw [nv _ (by rw [e₁]; unfold passLen; omega), e₁]
+    refine band_adj w hN0 (lin3 (-1) 1 0) (-(w.length : ℝ)) k e₁ e₂ (fun q => ?_) (fun q => ?_) (fun q => ?_)
+      p p'
+    · rw [h, pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq] <;> linarith
+  · have e₁ : (nx hN0 k).val = 2 * w.length + 3 := by
+      rw [nv k (by unfold passLen; omega)]; omega
+    have e₂ : (nx hN0 (nx hN0 k)).val = 2 * w.length + 4 := by
+      rw [nv _ (by rw [e₁]; unfold passLen; omega), e₁]
+    refine band_adj w hN0 (lin3 (-1) (-1) 0) 0 k e₁ e₂ (fun q => ?_) (fun q => ?_) (fun q => ?_)
+      p p'
+    · rw [h, pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq] <;> linarith
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+  · have e₁ : (nx hN0 k).val = 2 * w.length + 4 := by
+      rw [nv k (by unfold passLen; omega)]; omega
+    have e₂ : (nx hN0 (nx hN0 k)).val = 0 := by
+      rw [nx_val_last hN0 _ (by rw [e₁]; unfold passLen; omega)]
+    refine band_adj w hN0 (lin3 1 (-1) 0) 0 k e₁ e₂ (fun q => ?_) (fun q => ?_) (fun q => ?_)
+      p p'
+    · rw [h, pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_arcCol w hw q (by norm_num)]
+      rcases hl q with hq | hq <;> simp [cornerX, cornerY, hq]
+    · rw [pt_zeroCol w hw q]
+      rcases hl q with hq | hq <;> simp [hq]
+  · have e₁ : (nx hN0 k).val = 0 := nx_val_last hN0 k (by unfold passLen; omega)
+    have e₂ : (nx hN0 (nx hN0 k)).val = 1 := by
+      rw [nv _ (by rw [e₁]; unfold passLen; omega), e₁]
+    refine band_adj w hN0 (lin3 1 0 0) 0 k e₁ e₂ (fun q => ?_) (fun q => ?_) (fun q => ?_) p p'
+    · have hb := col_in_box w hw k.isLt q
+      rw [(cx_far (m := w.length) (c := k.val) (by omega)).2] at hb
+      simp only [lin3_apply]; push_cast at hb; linarith [hb.2.1]
+    · rw [pt_zeroCol w hw q]; simp
+    · have := x_strip w hw (c := 1) (by omega) q
+      simp only [lin3_apply]; push_cast at this; linarith
+
+include hw in
+/-- **The twisted band is embedded.** For a two-strand braid word of positive length whose
+strand permutation is trivial, the band spanned by the two closure strands (row `0` and row `2`,
+with the midpoint core as row `1`) is an embedded annulus. -/
+theorem bandMap_embedded (hm : 0 < w.length) :
+    (annulus (passLen w) (two_le_passLen w)).Embedded (bandMap w) := by
+  have hN := two_le_passLen w
+  refine annulus_embedded hN fun k p k' p' => ?_
+  have hN0 : 0 < passLen w := by omega
+  by_cases e : k = k'
+  · subst e
+    have hK := k.isLt
+    unfold passLen at hK
+    rcases Nat.lt_or_ge k.val (2 * w.length) with h | h
+    · rcases Nat.even_or_odd' k.val with ⟨s, hs | hs⟩
+      · exact slab_even w hw k (by omega) hs p p'
+      · exact slab_odd w hw k (by omega) hs p p'
+    · exact slab_arc w hw k (j := k.val - 2 * w.length) (by omega) (by omega) p p'
+  by_cases e₂ : k' = nx hN0 k
+  · subst e₂; exact meets_next w hw hm hN0 k p p'
+  by_cases e₃ : k = nx hN0 k'
+  · subst e₃; exact (meets_next w hw hm hN0 k' p' p).symm
+  exact meets_far w hw hm hN0 k k' e e₂ e₃ p p'
+
+end adj
+
 end GeomBraid
 
 end QOU.MathlibExt.PL
