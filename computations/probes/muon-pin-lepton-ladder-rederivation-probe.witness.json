@@ -1,0 +1,169 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T14:20:56.428086+00:00",
+  "commitSha": "b745052dfe52bd67c1fd897e24fbb04c95b913b3",
+  "assertions": [
+    {
+      "name": "proton_pin_cal2_excess_is_211_21_ppb",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Vol(4_1)/hbar_q^2 at proton pin q_0^(p) gives +211.205864 ppb (+9.4936 sigma) vs CODATA-2022."
+    },
+    {
+      "name": "brannen_delta_2_over_9_cleanly_refuted_gt_400_sigma",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Brannen delta = 2/9 predicts m_mu/m_e = 206.770316 (+9.83358 ppm = +442.02 sigma)."
+    },
+    {
+      "name": "lean_habiro_spin_half_all_b_and_universal_ratio_verified",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Rosso-Jones spin-1/2 Habiro factorization (b=1..8) residual 9.652e-86 and universal q^2(C_tau-1)=(q^2-1)(C_mu-1) residual 2.89e-86 (< 1e-70)."
+    },
+    {
+      "name": "lean_hecke_sym_vs_gendeg_trace_duality_verified",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "tau_sym(e)=0, tau_sym(tau)=(q-q^-1)^3, tau_GenDeg(mu)=0, tau_GenDeg(e)=tau_GenDeg(tau)=-tau_sym(mu) residual 2.119e-86 (< 1e-70)."
+    },
+    {
+      "name": "lean_fulltwist_crossover_bracketed_and_gns_monotone",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Full-twist crossover q_* = 1.09614537826 bracketed in (109/100, 11/10), while framed GNS satisfies ||e||_D^2 < ||mu||_D^2 < ||tau||_D^2."
+    },
+    {
+      "name": "lean_koide_tl3_schurweyl_equivalence_and_1400sigma_exclusion",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "TL_3 == V^3 sector ratio diff 2.413e-86; finite-q_0 Q = 0.65953808 (-1402.57 sigma) vs 1:1 Koide (0.4336 sigma)."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "muon-pin-lepton-ladder-rederivation-probe",
+  "scriptFile": "muon_pin_lepton_ladder_rederivation_probe.py",
+  "scriptHash": "721a44ae17cc",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "a9f23cb94545f585"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/muon_pin_lepton_ladder_rederivation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/muon_pin_lepton_ladder_rederivation_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of QOU/Observations/LeptonTwoColourHabiroRatio.lean and QOU/StandardModel/KoideFiniteQSectorDriftExclusion.lean on the 2026-11-28 least-crossing 2-component lepton link ladder (e = Hopf 2^2_1, mu = Solomon T(2,4) = 4^2_1, tau = Whitehead 5^2_1): held muon-pin vs active proton-pin audit (+211.21 ppb / +9.49 sigma), Brannen delta = 2/9 refutation (+9.834 ppm / +442 sigma), all-b Rosso-Jones & universal spin-1/2 Habiro ratio 1 - q^{-2}, tau_sym vs tau_GenDeg trace duality, full-twist crossover q_* = 1.09614538, and -1402.6 sigma exclusion of finite-q_0 Koide sector drift.",
+  "parameters": {
+    "compute_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "lean_modules": [
+      "QOU/Observations/LeptonTwoColourHabiroRatio.lean",
+      "QOU/StandardModel/KoideFiniteQSectorDriftExclusion.lean"
+    ]
+  },
+  "data": {
+    "pin_comparison": {
+      "q0_proton": "1.10997858275138080759166909561076887987449912187357873607281",
+      "q0_muon_on_hold_comparison_only": "1.10997859564273904668179512938000175270006556102901155697405",
+      "delta_q0_proton_minus_muon": "-0.0000000128913582390901260337692328728255664391554328209012315298173",
+      "rel_q0_shift_ppb": "-11.6140602077333897125698198393307843523239313945208345688154",
+      "vol_4_1": "2.02988321281930725004240510854904057188337861506059958403498",
+      "vol_whitehead_5_2_1": "3.66386237670887606021841405972953644309659749712668853706599",
+      "vol_4_1_over_hbar_q_sq_proton_pin": "206.768326370673890289609586409902675938458204551029986085254",
+      "m_mu_over_m_e_codata22": "206.768282700000000000000000000000000000000000000000000000000",
+      "rel_excess_ppb": "211.205864458677005718585013309386344313585721849617381865171",
+      "pull_vs_codata22_sigma": "9.49362475875861077965432666868227352272848477958375080441991",
+      "eps_mu_p_fractional": "-0.000000211205819850769245433262427459419704085911784599575802299445",
+      "unadopted_scale_minus_alpha_over_pi_hbar_q_4": "-0.000000223866719640293503754182433855281797480352428205404645746524"
+    },
+    "brannen_rational_phase_refutation": {
+      "delta_codata22_rad": "2.31661714946628334106734464119679687503733544025209225503091",
+      "delta_qou_proton_rad": "2.31661715322816546804018780019559781291638722477178175309663",
+      "delta_exact_2_over_9_rad": "0.222222222222222222222222222222222222222222222222222222222222",
+      "r_mu_at_delta_2_over_9": "206.770315972729388612550339317775077462178794910034156120250",
+      "r_tau_at_delta_2_over_9": "3477.47283710459853231300122552264834459933186019922646179716",
+      "r_mu_2_over_9_vs_codata22_ppm": "9.83358135415133740112703356643713218204771613241299242184861",
+      "r_mu_2_over_9_pull_sigma": "442.015810736654902247677777190752647564110876990460923963859"
+    },
+    "habiro_and_hecke_traces": {
+      "habiro_H_mu_1_q0": "0.00643333263101602820477177824698069579830367596134501600136954",
+      "habiro_H_tau_1_q0": "0.00121169404796812882775984874692420852426103104096890413282845",
+      "habiro_ratio_one_minus_q_inv_sq": "0.188346245634241941867785177858247875081467462203493692447336",
+      "max_habiro_mu_all_b_1_to_8_residual": "9.65167048025255422151053532525941681614071171481491780097451e-86",
+      "max_habiro_tau_mu_ratio_b_1_to_3_residual": "2.89047423236730139446279052709591909858380689375967590393768e-86",
+      "tau_sym_e_mu_tau": [
+        "0.0",
+        "-0.218197531810672883063678822554904686227592720917236541777455",
+        "0.00913723301503356763283260942522974236783522565421198639575934"
+      ],
+      "tau_GenDeg_e_mu_tau": [
+        "0.218197531810672883063678822554904686227592720917236541777455",
+        "-9.12497960796272963746300421600105744424048870091602009037258e-87",
+        "0.218197531810672883063678822554904686227592720917236541777455"
+      ],
+      "hecke_trace_duality_residual": "2.11895677082784224143511733725753284644163783444346673415907e-86"
+    },
+    "fulltwist_crossover_vs_framed_gns": {
+      "fulltwist_crossover_q_star": "1.09614537826021091320898977623974360318952926803558548948611",
+      "p14_at_109_over_100": "-0.233997690711010027497417443900000000000000000000000000000000",
+      "p14_at_11_over_10": "0.157424175932410000000000000000000000000000000000000000000000",
+      "p14_at_q0_proton": "0.606129774548820942331999473692988743182453572845511705178510",
+      "framed_gns_norm_sq_e_mu_tau": [
+        "0.769865939339659572838907011385244648634884095821199090825521",
+        "0.901659623081869755717642365736461674323566210211097293703665",
+        "0.947193405942643559718896667113939569607416410193021533636143"
+      ]
+    },
+    "koide_sector_drift_exclusion": {
+      "Q_pdg24": "0.666664463406384901839997843300584133093267624132083530426422",
+      "Q_pdg24_sigma": "0.00000508095780689098549593177603585562116351179944914951314662525",
+      "R_sd_TL3_convD_q0": "0.978614240955941940138684889504083356548490370837046014653799",
+      "R_sd_SchurWeyl_V3_q0": "0.978614240955941940138684889504083356548490370837046014653799",
+      "TL3_minus_SchurWeyl_abs_diff": "2.41291762006313855537763383131485420403517792870372945024363e-86",
+      "Q_exact_1_to_1_equipartition": "0.666666666666666666666666666666666666666666666666666666666667",
+      "pull_1_to_1_vs_pdg24_sigma": "0.433630895099479562712553715240875475171587599040276390236383",
+      "Q_finite_q0_doublet_over_singlet": "0.659538080318647313379561629834694452182830123612348671551266",
+      "pull_finite_q0_vs_pdg24_sigma": "-1402.56686998512770609790724483269873571546466766128393427179",
+      "Q_finite_q0_singlet_over_doublet": "0.673951034755420331567003222612898051628035660118917684839325",
+      "pull_finite_q0_inv_vs_pdg24_sigma": "1434.09404800667867038558526592469641988434972937069362836288",
+      "Q_naive_2_to_1_dim_ratio": "1.00000000000000000000000000000000000000000000000000000000000",
+      "pull_naive_2_to_1_vs_pdg24_sigma": "65604.8621662500217005876215337014744353693107776789131990711",
+      "r_tau_from_proton_pin_plus_1_to_1_koide": "3477.44230641587302254989135891453305268231576034191181569033",
+      "m_tau_from_proton_pin_plus_1_to_1_koide_MeV": "1776.96936966352456928327319257882456731198584345396841974332",
+      "m_tau_pull_vs_pdg24_sigma": "0.437440705828547591924361986939636799842705044093552703576936"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

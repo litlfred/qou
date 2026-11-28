@@ -908,6 +908,7 @@
     "multi_level_jet_sum",
     "multiplicity_trace_epsilon_probe",
     "muon_pin_A_residual_surface_audit",
+    "muon_pin_lepton_ladder_rederivation_probe",
     "muon_pin_migration_stage1_inventory",
     "n_sym_numerical_anchor",
     "nastokes_germ_gauge_covariance_probe",
