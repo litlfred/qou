@@ -5,7 +5,7 @@ $\ell_n$ ([:refterm[descent]{#descent} involution](#def:descent-involution)).  T
 $\Sigma$ with $\partial\Sigma = \varrho$ decomposes under the topological
 blow-up as $\Sigma = \Sigma_0 \cup \bigcup_{i=1}^N D_i$, where
 $\Sigma_0$ is a disc spanning the unknot core $\varrho_0$ and each
-$D_i$ is the disc (exceptional divisor) inserted at the $i$-th blow-up.
+$D_i$ is the disc (:refterm[exceptional divisor]{#exceptional-divisor}) inserted at the $i$-th blow-up.
 On $\Sigma_0$ the transient component vanishes
 ($\alpha - \hat{\tau}_n(\alpha) = 0$ on the unknot complement, since $\varrho_0$
 has trivial topology and all sections there factor through level $n$).
