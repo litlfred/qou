@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/visualizer/blocks/sim-viz-double-slit",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:viz-double-slit",
+  "kind": "simulator",
+  "title": "QOU Double-Slit Interferometry Visualizer (Rust/WASM)",
+  "uses": [
+    "papers/visualizer/blocks/def-viz-double-slit"
+  ],
+  "cites": [
+    "references/bach2013",
+    "references/feynman1965"
+  ],
+  "tags": [
+    "visualizer",
+    "double-slit",
+    "q-deformation",
+    "huygens",
+    "simulation"
+  ],
+  "text": "viz-double-slit-sim.md",
+  "provenance": "authored"
+}
