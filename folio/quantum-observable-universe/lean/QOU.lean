@@ -2287,3 +2287,6 @@ import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep
 import QOU.FluidDynamics.CrowInstabilityDispersion
 import QOU.Core.QCltQBesselAndLittleQJacobiBridge
+import MathlibExt.GerbeCentralExtensionAndCocycleComparison
+import QOU.Nuclear.ThetaKHeatKernelDefinitionAndC3Bridge
+import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal
