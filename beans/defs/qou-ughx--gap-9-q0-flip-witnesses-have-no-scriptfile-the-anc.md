@@ -1,13 +1,13 @@
 ---
 # qou-ughx
 title: 'GAP: 9 Q0_FLIP witnesses have no scriptFile — the anchor migration cannot recompute them'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T20:09:36Z
-updated_at: 2026-11-28T19:19:09Z
+updated_at: 2026-11-28T19:19:45Z
 parent: qou-5vkl
 ---
 
@@ -23,3 +23,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8505, closed o
 
 ## 2026-11-28 — resolved on main (re-measured, session_01Qmmkt91SEt3Ws59KCeuxmR)
 The 9 come from #5500's audit witness (693ce98a0d, 83 Q0_FLIP): a3/a4-precision-order-decomposition, binding-weight-markov-pinning, deltalambda-additive-signchanging-term, deltalambda-kappa-interface-residual-simplex, deuteron-naive-z-physical-but-does-not-close, deuteron_trefoil_qinvariant_closed_form, mu3-target-frame-robustness, theta_jet_gb_grading_probe. All 9 gained a top-level scriptFile in 8eafac7128 (2026-08-29), each resolving to exactly one live producer; Q0_FLIP on main is 0. q0_flip_runnability_triage.py crashed with TypeError on any non-empty Q0_FLIP list after 77b39c7d1f; PR #10124 fixes it. Re-run on #5500's witness: 82/83 runnable, 1 archived, 0 with no scriptFile. Complete on merge.
+
+
+## 2026-11-28 — merged in PR #10124.
