@@ -116,6 +116,8 @@ def main() -> int:
         "producer": Path(__file__).name,
         "block": "conj:cyclotomic-boundary-at-keystone",
         "source": "Billey-Swanson arXiv:2305.07620 Cor. 43",
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read",
         "results": out}, indent=1) + "\n")
     return 0
 

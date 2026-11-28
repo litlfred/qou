@@ -42,6 +42,10 @@ except ImportError:
     sys.exit(1)
 
 
+# 8·G from the substrate registry, as binary64: this registry compares in float.
+from knot_volumes import VOL_BORROMEAN_F64 as _EIGHT_CATALAN  # noqa: E402
+
+
 # ── Registry: knot → expected volume ─────────────────────────────
 # Values from folio/quantum-observable-universe/lean/QOU/KnotRegistry.lean and Ch11 content blocks.
 
@@ -139,7 +143,9 @@ LINK_REGISTRY = [
     {
         "name": "Vol(L6a4) — Borromean rings (nucleon)",
         "manifold": "L6a4",
-        "expected": 7.32772475341775,
+        # Computed, not typed: the 15-digit literal this replaced was a
+        # copy of a value another witness also records (witness_value_copy_audit).
+        "expected": _EIGHT_CATALAN,
         "tolerance": _tol(1e-10),
         "source": "8·G (Catalan's constant), OEIS A006752",
         "unit": "volume",
@@ -213,7 +219,7 @@ def main():
         computed = compute_volume(entry["manifold"])
         expected = entry["expected"]
         tol = entry["tolerance"]
-        passed = abs(computed - expected) <= tol
+        passed = abs(computed - expected) <= float(tol)  # _tol may return a str
 
         if not passed:
             all_passed = False
@@ -251,7 +257,7 @@ def main():
         computed = mass_computed[entry["name"]]
         expected = entry["expected"]
         tol = entry["tolerance"]
-        passed = abs(computed - expected) <= tol
+        passed = abs(computed - expected) <= float(tol)  # _tol may return a str
 
         if not passed:
             all_passed = False
