@@ -13,7 +13,7 @@ export default proposition({
     {
       kind: "deprecated",
       date: "2026-09-05",
-      body: "Retired as a knot-selection route by owner ruling 2026-09-05. See docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md.",
+      body: "Retired as a knot-selection route by owner ruling 2026-09-05 (kept for the historical record, not as a live binding route; editorial status banner relocated from prose on 2026-11-28 per `s8ho` / one-voice rules). See docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md.",
     },
     {
       kind: "status",
