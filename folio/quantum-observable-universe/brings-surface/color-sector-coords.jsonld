@@ -24,6 +24,9 @@
     "color-sectors",
     "colour-charge"
   ],
+  "defines": [
+    "color-sector-coords"
+  ],
   "leanRef": "qou:QOU.ColorSectorCoords",
   "text": "color-sector-coords.md",
   "leanSource": "color-sector-coords.lean",

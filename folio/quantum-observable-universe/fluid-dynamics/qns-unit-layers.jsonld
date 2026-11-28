@@ -23,6 +23,9 @@
     "unit-convention",
     "fluid-dynamics"
   ],
+  "defines": [
+    "qns-unit-layers"
+  ],
   "leanRef": "qou:QOU.FluidDynamics.qns_unit_layers",
   "text": "qns-unit-layers.md",
   "leanSource": "qns-unit-layers.lean",

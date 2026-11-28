@@ -1,6 +1,6 @@
 Three independent results force the denominator $[9]_q \cdot [10]_q$:
 
-1. The existence axiom for the quantum observable universe embeds the brane into a genus-$4$ modular curve.
+1. The existence axiom for the :refterm[quantum observable universe]{#quantum-observable-universe} embeds the :refterm[brane]{#brane} into a genus-$4$ modular curve.
 2. The genus-$4$ Diophantine classification exhausts torus knots of that genus by the pair $\{T_{2,9}, T_{3,5}\}$.
 3. The categorical $q$-dimension assignment to torus simples is a fixed datum of $\mathbf{Rep}_q(\mathrm{SU}_q(2))$.
 

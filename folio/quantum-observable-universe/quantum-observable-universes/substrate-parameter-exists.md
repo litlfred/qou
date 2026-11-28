@@ -1,1 +1,1 @@
-For any quantum observable universe, the parameter $q \in \mathrm{End}(\mathbf{1})$ exists and is distinct from roots of unity. In the archimedean realization, it specializes to a real-valued field $q(p) \ge 1$ interpolating the differential.
+For any :refterm[quantum observable universe]{#quantum-observable-universe}, the parameter $q \in \mathrm{End}(\mathbf{1})$ exists and is distinct from roots of unity. In the archimedean realization, it specializes to a real-valued field $q(p) \ge 1$ interpolating the differential.

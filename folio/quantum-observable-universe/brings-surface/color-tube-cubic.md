@@ -1,4 +1,4 @@
-At a fixed $z \in \mathbb{P}^1(\mathbb{C})$, the three color roots of the elliptic cubic ([color elliptic curve](#prop:color-elliptic)) each satisfy the cubic in the color tube coordinate $\mathbf{c} \in \{\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z\}$, obtained by substituting $X = \mathbf{c} + z$ into the color elliptic equation. Expanding this yields the *color tube cubic*:
+At a fixed $z \in \mathbb{P}^1(\mathbb{C})$, the three color roots of the elliptic cubic ([color elliptic curve](#prop:color-elliptic)) each satisfy the cubic in the :refterm[color tube]{#color-tube-fibers} coordinate $\mathbf{c} \in \{\mathbf{r}_z, \mathbf{g}_z, \mathbf{b}_z\}$, obtained by substituting $X = \mathbf{c} + z$ into the color elliptic equation. Expanding this yields the *color tube cubic*:
 
 ```tex
 \begin{equation}\label{eq:color-tube-cubic}

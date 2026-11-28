@@ -13,7 +13,7 @@ Each factor $\hat{V}_i = z \cdot a_i + b_i$ is a rational function of $q$ (since
 
 The grouping hypothesis is essential. Letters at adjacent generators do not commute, so a word that interleaves them, such as $\sigma_1\sigma_2\sigma_1$ or the Borromean core $(\sigma_1\sigma_2^{-1})^3$, cannot be regrouped into this form, and its trace does not factor: $\mathrm{tr}_M(\sigma_1\sigma_2\sigma_1) = h z^2 + z \neq z^3$.
 
-**The transfer matrix IS the polynomial.**
+**The :refterm[transfer matrix]{#transfer-matrix-operator} IS the polynomial.**
 At each crossing between nucleons $i$ and $j$, the transfer matrix
 
 $$

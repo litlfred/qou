@@ -1,4 +1,4 @@
-*The SDP multiplicity $\rho$ for a confined particle $\mathfrak{H}$ equals the nearest integer to the quantum dimension of the dominant Wedderburn block:*
+*The SDP multiplicity $\rho$ for a :refterm[confined particle]{#confined-particle} $\mathfrak{H}$ equals the nearest integer to the quantum dimension of the dominant Wedderburn block:*
 
 $$
   \rho(\mathfrak{H}) \;\approx\; \dim_q\!\bigl(\lambda^*(T_w)\bigr).

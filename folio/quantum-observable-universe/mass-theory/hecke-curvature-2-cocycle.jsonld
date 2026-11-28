@@ -25,6 +25,9 @@
     "yang-baxter",
     "gb-filtration"
   ],
+  "defines": [
+    "hecke-curvature-2-cocycle"
+  ],
   "leanRef": "qou:QOU.WedderburnMass.heckeResidue",
   "text": "hecke-curvature-2-cocycle.md",
   "leanSource": "hecke-curvature-2-cocycle.lean",

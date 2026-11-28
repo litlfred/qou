@@ -5,9 +5,15 @@ import { chapter } from "../../schema/builders";
  *
  * Evolves `appendix-formalisation-notes` in place (preserving `label: "app:formalisation-notes"`
  * for `authors-note` compatibility and `CODE_BY_DESIGN` voice exemption):
- *   - §E.1 Four-tier knowledge-graph DAG, kernel axiom discipline, and vacuity gates;
- *   - §E.2 Tier-A Mathlib4 core upstreaming additions (Laurent units, PL links, dilogarithms);
- *   - §E.3 Tier-B six standalone Reservoir-ready community libraries.
+ *   - §E.1 Four-tier knowledge-graph DAG, `[CommRing R]` constructivist transcription boundary,
+ *     kernel axiom discipline, and formalize-first gates;
+ *   - §E.2 Tier-A `MathlibExt` core upstreaming subgraphs (`295` modules: dilogarithms, Bloch
+ *     quotients, Laurent units, PL links, categorical polynomial jets, divided-power Hurwitz
+ *     series, motivic period filtrations, paged spectral sequences, cubical Serre fibrations,
+ *     and Grothendieck-site torsor gerbes);
+ *   - §E.3 Tier-B six standalone Reservoir-ready community libraries (`1,465` modules:
+ *     `QCalculus`, `TwistedFrobeniusHopf`, `ToricConicOpt`, `CompactQuantumMetrics`,
+ *     `HeckeTemperleyLieb`, `BraidKnotOctonion`).
  */
 export default chapter({
   tabLabel: "E",
@@ -15,10 +21,12 @@ export default chapter({
   title: "Lean 4 Formalization Architecture and Reusable Community Libraries",
   sections: [
     {
-      title: "Four-tier formalisation DAG, kernel trust boundary, and mass-kernel gates",
+      title:
+        "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
       label: "sec:lean-dag-trust-boundary",
       blocks: [
         "formalisation-coverage",
+        "commring-constructivist-trust-boundary",
         "q-beta-bar-even-kernel-typeclass",
         "mass-side-kernel-formalize-first-gates",
         "mass-tower-deeper-fillers",
@@ -26,7 +34,7 @@ export default chapter({
       ],
     },
     {
-      title: "Tier-A Mathlib4 core upstreaming targets",
+      title: "Tier-A MathlibExt core upstreaming subgraphs",
       label: "sec:lean-mathlib-upstreaming",
       blocks: [],
       subsections: [
@@ -61,6 +69,12 @@ export default chapter({
             "cl2-pentagon-and-faddeev-partial-formalization-status",
             "type-b-folded-crystal-combinatorics-table-data",
           ],
+        },
+        {
+          title:
+            "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes",
+          label: "sec:lean-mathlib-algebraic-homological",
+          blocks: ["mathlib-ext-jets-periods-homotopy-gerbes"],
         },
       ],
     },

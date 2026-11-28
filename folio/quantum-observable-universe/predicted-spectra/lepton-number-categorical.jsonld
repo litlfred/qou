@@ -25,6 +25,9 @@
     "categorical",
     "weak-force"
   ],
+  "defines": [
+    "lepton-number-categorical"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.LeptonNumber",
   "text": "lepton-number-categorical.md",
   "leanSource": "lepton-number-categorical.lean",

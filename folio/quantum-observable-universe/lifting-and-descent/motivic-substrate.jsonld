@@ -31,6 +31,9 @@
     "realization-tower",
     "axiom"
   ],
+  "defines": [
+    "motivic-base-ring"
+  ],
   "leanRef": "qou:QOU.BringsSurface.MotivicBaseRing",
   "text": "motivic-substrate.md",
   "leanSource": "motivic-substrate.lean",

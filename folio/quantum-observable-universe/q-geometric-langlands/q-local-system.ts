@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-local-system",
+  defines: ["q-local-system"],
   lean: { ref: "qou:QOU.QLocalSystem", validation: "not_checked" },
   title: "$q$-Local system",
   uses: [

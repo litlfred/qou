@@ -6,11 +6,11 @@ $$
   \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
 $$
 
-*is the ideal-layer CAL-2 relation linking the muon-to-electron ratio to the figure-eight period. In active Physical-Observations evaluations $q_0$ is anchored on the proton ratio $m_p/m_e$, leaving the muon-ratio pin on hold pending rederivation from the three-strand muon word and turning $m_\mu = m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ into a $+211.21\;\mathrm{ppb}$ forward prediction; the 50-decimal computation below certifies the forward/inverse round-trip of the ideal-layer muon-pin equation itself:*
+*is the ideal-layer CAL-2 relation linking the muon-to-electron ratio to the figure-eight period. In active Physical-Observations evaluations $q_0$ is anchored on the :refterm[proton]{#categorical-proton} ratio $m_p/m_e$, leaving the muon-ratio pin on hold pending rederivation from the three-strand muon word and turning $m_\mu = m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ into a $+211.21\;\mathrm{ppb}$ forward prediction; the 50-decimal computation below certifies the forward/inverse round-trip of the ideal-layer muon-pin equation itself:*
 
 | Quantity | 50-dps value | Source |
 |----------|-------------|--------|
-| $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $2.0298832128\ldots$ | aether (figure-8 archimedean image) |
+| $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $2.0298832128\ldots$ | :refterm[aether]{#aether} (figure-8 archimedean image) |
 | $\hbar_q^2 = ((q_0 - 1)/q_0)^2$ at $q_0$ | $9.8174\ldots \times 10^{-3}$ | aether (CAL-2) |
 | $\mathrm{Vol}(4_1)/\hbar_q^2$ at $q_0$ | $206.76828305\ldots$ | aether |
 | $m_\mu/m_e$ (CODATA **2018**) | $206.7682830\ldots$ | empirical |

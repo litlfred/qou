@@ -23,6 +23,9 @@
     "local-system",
     "q-deformation"
   ],
+  "defines": [
+    "q-local-system"
+  ],
   "leanRef": "qou:QOU.QLocalSystem",
   "text": "q-local-system.md",
   "leanSource": "q-local-system.lean",

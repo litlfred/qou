@@ -6,6 +6,7 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:iterated-confinement-layer",
+  defines: ["iterated-confinement-layer"],
   title:
     "Confinement layer, confined motif, and functorial column promotion",
   lean: {

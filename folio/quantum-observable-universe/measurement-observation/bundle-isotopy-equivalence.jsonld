@@ -22,6 +22,9 @@
     "isotopy",
     "equivalence"
   ],
+  "defines": [
+    "bundle-isotopy-equivalence"
+  ],
   "leanRef": "qou:QOU.BundleIsotopyEquiv",
   "text": "bundle-isotopy-equivalence.md",
   "leanSource": "bundle-isotopy-equivalence.lean",

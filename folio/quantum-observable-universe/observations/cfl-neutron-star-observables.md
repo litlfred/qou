@@ -11,7 +11,7 @@ $$
   \rho^{5/3} \cdot \frac{(q-1)^4}{q^4 \cdot V_B}.
 $$
 
-In the CFL phase, $\mathrm{Vol}(\mathcal{L}_H) = 0$ and the mass arises from crossing energy alone. The equation of state becomes:
+In the CFL phase, $\mathrm{Vol}(\mathcal{L}_H) = 0$ and the mass arises from :refterm[crossing energy]{#crossing-energy} alone. The equation of state becomes:
 
 $$
   P_D(\rho)
@@ -23,9 +23,9 @@ $$
 
 The ratio $P_D / P_B \sim V_B / [\hbar_q^2 \cdot (q + q^{-1})] \gg 1$. The CFL phase has a much stiffer equation of state. This produces a kink in the mass-radius relation $M(R)$ at the critical central density $\rho_c$.
 
-**Prediction**: Neutron stars with $M \gtrsim 2M_\odot$ (those with CFL cores) possess systematically larger radii at a given mass than predicted by purely hadronic equations of state. The NICER X-ray timing mission measures $R \approx 12\text{--}13$ km for $\sim 2M_\odot$ pulsars. This is consistent with stiffening but does not discriminate the mechanism.
+**Prediction**: :refterm[Neutron]{#categorical-neutron} stars with $M \gtrsim 2M_\odot$ (those with CFL cores) possess systematically larger radii at a given mass than predicted by purely hadronic equations of state. The NICER X-ray timing mission measures $R \approx 12\text{--}13$ km for $\sim 2M_\odot$ pulsars. This is consistent with stiffening but does not discriminate the mechanism.
 
-**2. Cooling anomaly: CFL gap suppresses neutrino emission.**
+**2. Cooling anomaly: CFL gap suppresses :refterm[neutrino]{#neutrino-knot} emission.**
 The CFL gap $\Delta_{\mathrm{CFL}} \approx 2.5$ MeV ([energy crossover](#prop:borromean-hopf-energy-crossover)) suppresses the modified Urca neutrino emission process below:
 
 $$

@@ -1,6 +1,6 @@
 The Tannaka--Krein reconstruction algorithm is executed concretely for $\mathrm{SU}(2)$.
 
-**Step 1: The monoidal category.** Start with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ and the forgetful fibre functor $\tau \colon \mathbf{C} \to \mathrm{Vect}_\mathbb{C}$. The simple objects are $V_0, V_{1/2}, V_1, V_{3/2}, \ldots$ with dimension $\dim V_j = 2j + 1$.
+**Step 1: The :refterm[monoidal category]{#monoidal-category}.** Start with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ and the forgetful fibre functor $\tau \colon \mathbf{C} \to \mathrm{Vect}_\mathbb{C}$. The simple objects are $V_0, V_{1/2}, V_1, V_{3/2}, \ldots$ with dimension $\dim V_j = 2j + 1$.
 
 **Step 2: Compute the coend.** The reconstructed Hopf algebra is $H = \mathrm{coend}(\tau^\vee \otimes \tau)$:
 
@@ -36,4 +36,4 @@ The counit is $\varepsilon(t^j_{m,m'}) = \delta_{mm'}$. The antipode is $S(\alph
 
 **Result.** The algorithm outputs $H \cong \mathcal{O}_q(\mathrm{SU}(2))$. The quantum coordinate ring is recovered entirely from the monoidal structure of its representation category. 
 
-On Bring's quantum observable universe, $q$ assumes the value dictated by the Descartes condition. The reconstruction then yields $\mathcal{O}_{q_{\mathrm{Bring}}}(\mathrm{SU}(2))$ equipped with its $S_5$-equivariant structure. The weight spaces of $H$ automatically encode the Reeb spectrum.
+On Bring's :refterm[quantum observable universe]{#quantum-observable-universe}, $q$ assumes the value dictated by the :refterm[Descartes condition]{#archimedean-condition}. The reconstruction then yields $\mathcal{O}_{q_{\mathrm{Bring}}}(\mathrm{SU}(2))$ equipped with its $S_5$-equivariant structure. The weight spaces of $H$ automatically encode the Reeb spectrum.

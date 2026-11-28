@@ -1,4 +1,4 @@
-*The chirality factor $a_K$ derives exactly from the symmetric-channel trace structure of the $H_3(q)$ Hecke generators. For every mixed $\mathrm{pn}$ crossing $c$ in the braid:*
+*The :refterm[chirality factor]{#frobenius-self-pairing-chirality} $a_K$ derives exactly from the symmetric-channel trace structure of the $H_3(q)$ Hecke generators. For every mixed $\mathrm{pn}$ crossing $c$ in the braid:*
 
 $$
   a_K \;=\; \prod_{\substack{\text{pn crossings}\\ c \in \mathcal{B}_K}}

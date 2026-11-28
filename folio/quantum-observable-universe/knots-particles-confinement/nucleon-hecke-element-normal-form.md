@@ -11,7 +11,7 @@ $$
   + c_{e^-}\sigma_0\sigma_1\sigma_0
 $$
 
-The coefficients $c_\bullet \in \mathbb{Z}[q, q^{-1}]$ encode the particle content of the nucleon: the photon channel $\gamma$ ($\mathbf{1}$), virtual crossings $\sigma_0, \sigma_1$, $L_+, L_-$ ($\sigma_0\sigma_1, \sigma_1\sigma_0$, each closing in $B_3$ to the unknot), and the electron $e^-$ ($\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link).
+The coefficients $c_\bullet \in \mathbb{Z}[q, q^{-1}]$ encode the particle content of the nucleon: the :refterm[photon]{#photon} channel $\gamma$ ($\mathbf{1}$), virtual crossings $\sigma_0, \sigma_1$, $L_+, L_-$ ($\sigma_0\sigma_1, \sigma_1\sigma_0$, each closing in $B_3$ to the unknot), and the :refterm[electron]{#electron-knot} $e^-$ ($\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link).
 
 The **net** of the nucleon is:
 
@@ -21,4 +21,4 @@ $$
   \sum_{\text{basis } w} c_w(q_0)
 $$
 
-evaluated at the aether parameter $q_0$.
+evaluated at the :refterm[aether parameter]{#aether-parameter} $q_0$.

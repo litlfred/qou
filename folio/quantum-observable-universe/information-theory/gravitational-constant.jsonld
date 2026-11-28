@@ -32,6 +32,9 @@
     "speed-of-light",
     "emergent-gravity"
   ],
+  "defines": [
+    "gravitational-constant"
+  ],
   "leanRef": "qou:QOU.Information.gravitationalConstant",
   "text": "gravitational-constant.md",
   "leanSource": "gravitational-constant.lean",

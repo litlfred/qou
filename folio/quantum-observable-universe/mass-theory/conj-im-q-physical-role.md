@@ -1,4 +1,4 @@
-*The aether parameter $q$ admits a complex extension
+*The :refterm[aether parameter]{#aether-parameter} $q$ admits a complex extension
 ([prop:q-zero-complex-extension](q-zero-complex-extension.md)).
 The current QOU framework's observables (categorical masses
 $\mathfrak{m}_{q,\mathcal{K}} = |\mathrm{tr}_M|$ and per-braid
@@ -16,7 +16,7 @@ evaluation at $q_0$ — and all three remain open on the **fibre**,
 where $q$ is a formal variable and $\mathrm{Im}(q)$ is
 unconstrained. The conjecture is therefore restated as a
 fibre-level question; the archimedean findings are recorded in
-the section *Reality of $\mathfrak{Q}_\beta$ at the aether*
+the section *Reality of $\mathfrak{Q}_\beta$ at the :refterm[aether]{#aether}*
 below.*
 
 ## Exclusions for Im(q)

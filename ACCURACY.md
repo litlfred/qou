@@ -1,6 +1,6 @@
 # Observational Accuracy & Precision Scorecard
 
-Every object in *On the Mechanics of Quantum Observables* (QOU) is a mathematical construction evaluated in arbitrary-precision arithmetic (`80` decimal places, `mp.dps = 80`). Empirical physics enters strictly at the comparison boundary where a derived model quantity is set against experimental metrology (CODATA 2022, PDG 2024, NIST, and AME2020).
+Every object in *The Mechanics and Elements of Quantum Observable Universes* (QOU) is a mathematical construction evaluated in arbitrary-precision arithmetic (`80` decimal places, `mp.dps = 80`). Empirical physics enters strictly at the comparison boundary where a derived model quantity is set against experimental metrology (CODATA 2022, PDG 2024, NIST, and AME2020).
 
 This scorecard is deterministically generated from the repository's machine-verified computation witnesses by [`scripts/generate-accuracy-scorecard.py`](scripts/generate-accuracy-scorecard.py) and gated in continuous quality assurance (`compute-qa`, site rendering, and post-merge publishing).
 
@@ -290,5 +290,5 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/beta-decay-from-q.witness.json`](computations/beta-decay-from-q.witness.json) | `4a7c38a8f780` | Audit witness (`verified`) | §2, §3.4a, §5.1 |
 | [`computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json`](computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json) | `7b152b846217` | `allPassed: true` | §2, §3.5a–b |
 | [`computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json`](computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json) | `21d99eb9cffd` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2 cross-check) |
-| [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `908185ab7e2a` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
+| [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `1e1a7de73c9a` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
 | [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `94de11f03054` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a (row labels) |

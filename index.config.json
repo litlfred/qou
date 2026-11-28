@@ -69,7 +69,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "1418645f096b1f9f240897a7b81fb458c7155d75",
+          "ref": "e26af99cf4ace8a172374d84b2a996331a256936",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -94,8 +94,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "1418645f096b1f9f240897a7b81fb458c7155d75",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pins qou to folio-assistant-sci 1418645f (the #231 merge: Lean render linked to the paper, carrying #222, on top of bb3d5d55 #235, libraryOrigin on the math block kinds, which check:l1-complete needs) and the current cat-harness-tools a52cfc30 and folio-assistant-core 146a67a2 mains."
+              "ref": "e26af99cf4ace8a172374d84b2a996331a256936",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
             }
           }
         }
@@ -106,7 +106,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "775536f789ebc521a287df94204b89c0e9d801b3",
+          "ref": "c27f16afdaeb1616b2361d81e39bcdaf973598e5",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -128,8 +128,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "775536f789ebc521a287df94204b89c0e9d801b3",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z); owner card 17:47:57Z \"Also finished platform drafts\" covers folio-assistant-core#885. Re-pins folio-assistant-core to main 775536f7 (#885: Download line on translated pages)."
+              "ref": "c27f16afdaeb1616b2361d81e39bcdaf973598e5",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
             }
           }
         }
@@ -168,7 +168,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "a52cfc304dcd5659facbf9fc47403a5e9676d5d4",
+          "ref": "ca9508ed6526896a8555b29c5af187a8cca0496d",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -187,8 +187,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-28",
-              "ref": "a52cfc304dcd5659facbf9fc47403a5e9676d5d4",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pins qou to folio-assistant-sci 1418645f (the #231 merge: Lean render linked to the paper, carrying #222, on top of bb3d5d55 #235, libraryOrigin on the math block kinds, which check:l1-complete needs) and the current cat-harness-tools a52cfc30 and folio-assistant-core 146a67a2 mains."
+              "ref": "ca9508ed6526896a8555b29c5af187a8cca0496d",
+              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
             }
           }
         }

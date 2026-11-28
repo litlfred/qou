@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:motivic-base-ring",
+  defines: ["motivic-base-ring"],
   renamedFrom: ["def:motivic-substrate"],
   title:
     "The motivic base ring $(K_0(\\mathrm{Var}_k), \\mathbb{L}, \\{\\rho_v\\})$",

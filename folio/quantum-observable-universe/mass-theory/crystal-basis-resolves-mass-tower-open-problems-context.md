@@ -1,4 +1,4 @@
-The chirality factor average reduces to an integer multiplicity sum on a Type-B folded crystal. The folded Demazure components evaluate the matter-antimatter imbalance.
+The :refterm[chirality factor]{#frobenius-self-pairing-chirality} average reduces to an integer multiplicity sum on a Type-B folded crystal. The folded Demazure components evaluate the matter-antimatter imbalance.
 
 The Term 7 shell correction reduces to enumerating crystal vertices at depth 6. The Demazure sub-crystal structure determines the negative binding-enhancing sign.
 

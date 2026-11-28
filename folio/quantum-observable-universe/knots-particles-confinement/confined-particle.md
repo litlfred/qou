@@ -1,4 +1,4 @@
-*A **confined particle** is a tuple*
+*A **:defterm[confined particle]{#confined-particle}** is a tuple*
 
 $$
   P \;=\; (\mathrm{name},\ \ell,\ [K]_M,\ n_0)
@@ -7,7 +7,7 @@ $$
 *where:*
 
 1. *$\mathrm{name}$ is a symbol drawn from a fixed registry of particle shortcuts.*
-2. *$\ell \in \mathbb{Z}_{\ge 0}$ is the **confinement level** (quark = 0, nucleon = 1, atom = 2, molecule/compound = 3, $\ldots$).*
+2. *$\ell \in \mathbb{Z}_{\ge 0}$ is the **:refterm[confinement level]{#confinement-level}** (quark = 0, nucleon = 1, atom = 2, molecule/compound = 3, $\ldots$).*
 3. *$[K]_M$ is the **Markov-equivalence class** of a closed braid $K$. It is represented canonically by the Gröbner–Shirshov normal form of its associated Hecke element $T_w \in H_{n_0}(q)$.*
 4. *$n_0$ is the **coarse strand count** at level $\ell$: the minimal number of strands needed to express $K$ as a closed braid at its own level.*
 

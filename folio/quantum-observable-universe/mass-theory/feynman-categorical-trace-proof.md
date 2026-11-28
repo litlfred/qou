@@ -2,4 +2,4 @@ By ([Markov identification](#lem:feynman-markov-identification)), the Markov-wei
 
 The rule for $\sigma_n^{-1}$ follows from the quadratic relation $\sigma_n^{-1} = \sigma_n - h$: $\mathrm{tr}_M(x\sigma_n^{-1}) = \mathrm{tr}_M(x\sigma_n) - h\,\mathrm{tr}_M(x) = (z - h)\,\mathrm{tr}_M(x)$.
 
-By ([categorical mass as Markov trace](#prop:categorical-mass-markov)), the categorical mass at a single brane level is $|\mathrm{tr}_M(\rho(\beta))|$, which by the first step is the absolute value of the eigenbasis amplitude. $\square$
+By ([categorical mass as Markov trace](#prop:categorical-mass-markov)), the categorical mass at a single :refterm[brane]{#brane} level is $|\mathrm{tr}_M(\rho(\beta))|$, which by the first step is the absolute value of the eigenbasis amplitude. $\square$

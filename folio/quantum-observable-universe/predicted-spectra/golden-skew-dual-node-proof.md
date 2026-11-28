@@ -12,7 +12,7 @@ The asymmetry places $q_0$ closer to the sub-classical node. The ratio $(\varphi
 
 The Descartes elliptic curve $\mathcal{E}_q$ does not acquire a node at $q = \varphi^2$, as its Weierstrass factor $s^2 + s - 1$ remains non-zero. Instead, the bar-dual node signifies the degeneration of the dual curve $\mathcal{E}^{*}_q := \mathcal{E}_{q^{-1}}$. The $q \leftrightarrow q^{-1}$ symmetry of the Iwahori--Hecke algebra $H_n(q)$ identifies this dual curve with the original curve by exchanging the Hecke eigenvalues $\{q, -q^{-1}\}$.
 
-The skew-dual node is the threshold where the inverse aether $q^{-1}$ falls into the sub-golden regime. Equivalently, it is where the symmetric channel of the Hecke generator decouples from the antisymmetric channel.
+The skew-dual node is the threshold where the inverse :refterm[aether]{#aether} $q^{-1}$ falls into the sub-golden regime. Equivalently, it is where the symmetric channel of the Hecke generator decouples from the antisymmetric channel.
 
 **Connection to the Möbius fixed points.**
 

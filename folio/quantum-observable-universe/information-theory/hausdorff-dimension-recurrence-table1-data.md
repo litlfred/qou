@@ -1,6 +1,6 @@
 | $q$ | $d_{H,q}$ | Regime |
 |-----|----------|-------|
-| $1$ | $1.000$ | Classical limit (unit circle) |
+| $1$ | $1.000$ | :refterm[Classical limit]{#classical-limit-functor} (unit circle) |
 | $1.01$ | $1.010$ | Near-classical |
 | $q_0$ | $1.088$ | The observed universe |
 | $1.5$ | $1.185$ | Basilica ($c = -3/4$) |

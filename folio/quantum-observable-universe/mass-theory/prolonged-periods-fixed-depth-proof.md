@@ -1,5 +1,5 @@
 Let $V$ be the Gauss--Manin period space of the Seiberg--Witten family over
-Bring's surface — the de Rham cohomology of the family, a finitely generated
+:refterm[Bring's surface]{#brings-surface} — the de Rham cohomology of the family, a finitely generated
 free $R$-module of rank $r = \dim V \leq 2g = 8$. Let $M : V \to V$ be the
 jet-prolongation operator ([Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation)),
 $v_0 \in V$ the base period vector, and $\varphi : V \to R$ the period functional,

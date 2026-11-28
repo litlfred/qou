@@ -23,7 +23,7 @@ $(q-1)$-proportional commutators.  The perpetual obstruction
 ensures this non-commutativity persists at cofinitely many
 Kummer levels.
 
-**Classical limit, curvature decomposition and $q$-local systems.**
+**:refterm[Classical limit]{#classical-limit-functor}, curvature decomposition and $q$-local systems.**
 In the classical limit $q \to 1$, the prefactor $(q - 1)$
 vanishes, so the intrinsic term drops out and $q$-flatness reduces to
 ordinary flatness ($\nabla_q^2 = 0$); the residual curvature is present

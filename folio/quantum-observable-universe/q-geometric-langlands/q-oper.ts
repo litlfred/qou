@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-oper",
+  defines: ["q-oper"],
   lean: { ref: "qou:QOU.QOper", validation: "not_checked" },
   title: "$q$-Oper",
   uses: [

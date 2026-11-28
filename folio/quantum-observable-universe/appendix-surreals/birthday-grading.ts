@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:birthday-grading",
+  defines: ["birthday-grading"],
   lean: {
     ref: "qou:QOU.Observations.BirthdayGrading",
     validation: "not_checked",

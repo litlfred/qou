@@ -21,6 +21,9 @@
     "confinement-sdp",
     "naming"
   ],
+  "defines": [
+    "algebraic-primality"
+  ],
   "leanRef": "qou:QOU.Confinement.AlgebraicPrimality.IsAlgebraicallyPrime",
   "text": "algebraic-primality.md",
   "leanSource": "algebraic-primality.lean",

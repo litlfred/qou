@@ -24,6 +24,9 @@
     "categorical",
     "configuration-space"
   ],
+  "defines": [
+    "bundle-initial-conditions"
+  ],
   "leanRef": "qou:QOU.BundleInitialConditions",
   "text": "bundle-initial-conditions.md",
   "leanSource": "bundle-initial-conditions.lean",

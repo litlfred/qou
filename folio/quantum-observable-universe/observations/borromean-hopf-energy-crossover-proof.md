@@ -2,7 +2,7 @@
 
 Part (1): The topological mass formula $\mathfrak{m} = V/\hbar_q^2$ with $V_B = 7.32772$ yields the Borromean mass. The diquark mass calculation uses $\mathrm{Vol}(\mathcal{L}_H) = 0$.
 
-Part (2): The crossing energy formula gives the binding energies. In the Borromean phase, the binding is topological, originating from the hyperbolic volume of the complement. In the diquark phase, the binding arises from the $R$-matrix braiding of the Hopf link ($2$ crossings per diquark pair, $3$ pairs per $6$-quark unit).
+Part (2): The :refterm[crossing energy]{#crossing-energy} formula gives the binding energies. In the Borromean phase, the binding is topological, originating from the hyperbolic volume of the complement. In the diquark phase, the binding arises from the $R$-matrix braiding of the Hopf link ($2$ crossings per diquark pair, $3$ pairs per $6$-quark unit).
 
 Part (3): Direct evaluation at $q = q_0$.
 

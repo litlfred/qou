@@ -2,7 +2,7 @@ The [sign identity](#thm:parity-regime-selection) is used to select one of three
 
 1. **Odd $A$** ($A \geq 3$): the factorization $a^Z b^{N-1}(a-b)$ is positive, and the prescription is $Q = |S \cdot \Delta| \times m_e$.
 2. **Even $A$**: the factorization is negative. The prescription restricts the sum to Frobenius-positive configurations ([confinement LP](#prop:confinement-lp)) and takes $Q = (\Sigma_{\mathrm{FP}} + 1) \times m_e$.
-3. **$A = 1$** (neutron decay): there are no spectators, and the prescription adds the positron correction, $Q = (S\Delta + 1) \times m_e$.
+3. **$A = 1$** (:refterm[neutron]{#categorical-neutron} decay): there are no spectators, and the prescription adds the :refterm[positron]{#positron-knot} correction, $Q = (S\Delta + 1) \times m_e$.
 
 The comparison of $a$ against $b$ is fixed: $a - b = (q^2-1)\bigl(3(q^2+1)^2 - 2q^2\bigr)/(4q^3) > 0$ for $q > 1$, so $|b| > |a|$.
 

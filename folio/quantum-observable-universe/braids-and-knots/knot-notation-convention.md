@@ -4,13 +4,13 @@ See [Table 1](#tbl:knot-notation-convention-table1-data).
 
 For amphichiral knots like $\mathfrak{K}_H = 4_1$, the sign is trivial since $K \cong K^{\sigma}$; these are the entries whose antiparticle column reads *(self)*. The muon carrier $\mathfrak{K}_\mu = T(2,4)$ (and its two-strand backup $T_{2,5}$) is **not** among them: oriented positive and negative torus links/knots are chiral mirrors ($T(2,4) \neq T(2,-4)$ and $T_{2,5} \neq T_{2,-5}$), so $\mu^-$ and $\mu^+$ carry mirror-distinct closures just as $e^-$ and $e^+$ do, while $\tau^-$ and $\tau^+$ are distinguished by oriented three-strand mirror inversion of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$. 
 
-While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed neutrino $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$ are distinguished by framing rather than knot type.
+While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed :refterm[neutrino]{#neutrino-knot} $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$ are distinguished by framing rather than knot type.
 
 Torus knots are denoted $T_{m,n}$, with mirror image $T_{m,n}^{\sigma} = T_{m,-n}$.
 
 See [Table 2](#tbl:knot-notation-convention-table2-data).
 
-The connected sum is $\mathfrak{K}_1 \mathbin{\#} \mathfrak{K}_2$. A hadron is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p \oplus \mathcal{L}_H$, where the subscript designates colour-tube coupling and $\oplus$ denotes linking. The proton is:
+The connected sum is $\mathfrak{K}_1 \mathbin{\#} \mathfrak{K}_2$. A :refterm[hadron]{#hadron} is written $[\mathfrak{K}_1, \mathfrak{K}_2, \mathfrak{K}_3]_p \oplus \mathcal{L}_H$, where the subscript designates colour-tube coupling and $\oplus$ denotes linking. The :refterm[proton]{#categorical-proton} is:
 $$
   \mathfrak{p} = [\mathfrak{K}_u, \mathfrak{K}_u, \mathfrak{K}_d]_p
   \oplus \mathcal{L}_H.

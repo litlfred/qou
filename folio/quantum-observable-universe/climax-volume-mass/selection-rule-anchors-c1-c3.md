@@ -14,7 +14,7 @@ $$
   \mathrm{lw}(3)(q) \;=\; \frac{3q^2 + 4 + 3q^{-2}}{4} \;=\; \frac{5}{2} + \frac{3}{4} h^2.
 $$
 
-*These form the single-component knot ($c=1$, governing the $4_1$ Higgs period-coupling knot in the muon mass relation as well as single-component backup knots) and three-component Borromean baryon ($c=3$, proton) anchors of the per-component selection rule.*
+*These form the single-component knot ($c=1$, governing the $4_1$ Higgs period-coupling knot in the muon mass relation as well as single-component backup knots) and three-component :refterm[Borromean baryon]{#borromean-baryon} ($c=3$, :refterm[proton]{#categorical-proton}) anchors of the per-component selection rule.*
 
 ## Significance
 

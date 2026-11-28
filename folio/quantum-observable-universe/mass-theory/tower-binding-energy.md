@@ -1,4 +1,4 @@
-*The nuclear binding energy evaluates the brane tower partition function over all three Wedderburn channels of $H_3(q)$.*
+*The nuclear binding energy evaluates the :refterm[brane]{#brane} tower partition function over all three Wedderburn channels of $H_3(q)$.*
 
 *The binding energy sum is:*
 
