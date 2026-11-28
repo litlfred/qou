@@ -65,7 +65,7 @@ name = "QOU"
 srcDir = "."
 globs = ["QOU", "QOU.+"]
 moreLeanArgs = ["-s", "65536"]
-# NOTE: Fred2005 has moved to folio/fred2005-formal-groups/lean/
+# NOTE: Leitner2005 has moved to folio/leitner2005-formal-groups/lean/
 # NOTE: GrobnerShirshov (formerly QOU.GrobnerShirshov) has moved to
 #       folio/unital-groebner-bases/lean/
 

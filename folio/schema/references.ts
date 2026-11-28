@@ -409,8 +409,8 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Kronheimer and Mrowka 2004 ────────────────────────────────
   { id: "kronheimer2004" },
 
-  // ── Fred 2005 (dissertation) ──────────────────────────────────
-  { id: "fred2005" },
+  // ── Leitner 2005 (dissertation) ──────────────────────────────────
+  { id: "leitner2005" },
   { id: "leitner2006" },
   { id: "luweinstein1990" },
 

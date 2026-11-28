@@ -7,7 +7,7 @@
 # Lake decides a module is up to date from its `.trace` sibling, not from the
 # `.olean`. An olean with no trace is "out of date", so `lake build` rebuilds
 # it -- and rebuilding EVICTS the untraced olean. Measured 2026-08-15 on a
-# restored tree: `lake build QOU UGB Fred2005` took root mathlib oleans from
+# restored tree: `lake build QOU UGB Leitner2005` took root mathlib oleans from
 # 6990 to 334 in ten minutes with zero paper-library progress, silently.
 #
 # The restore recipe's response was to `touch .lake/RESTORED-NO-TRACES`

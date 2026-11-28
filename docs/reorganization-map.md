@@ -34,7 +34,7 @@ auto-derived at runtime.
 | Old | New |
 |-----|-----|
 | `bach2013-double-slit/ch0-*` | `bach2013-double-slit/<slug>/` |
-| `fred2005-formal-groups/ch0-*` | `fred2005-formal-groups/<slug>/` |
+| `leitner2005-formal-groups/ch0-*` | `leitner2005-formal-groups/<slug>/` |
 | `unital-groebner-bases/ch0-*, ch1-*, ch2-*` | `unital-groebner-bases/<slug>/` |
 | `visualizer/ch0-*` | `visualizer/<slug>/` |
 
@@ -492,3 +492,22 @@ Consolidated the 14 back-matter appendices (`glossary`, `notation`, `appendix-kn
 - **12 Canonical Monograph `QOU/<Chapter>/` Subgraphs (`83 dirs + 106 loose -> 12 dirs + 0 loose`):**
   `QOU/Core/`, `QOU/LiftingDescent/`, `QOU/BraidsAndKnots/`, `QOU/BringsSurface/`, `QOU/Confinement/`, `QOU/EightfoldWay/`, `QOU/MassTheory/`, `QOU/Nuclear/`, `QOU/StandardModel/`, `QOU/FluidDynamics/`, `QOU/InformationTheory/`, `QOU/Observations/`.
 - **Open-PR Fixup Command:** Run `nice -n 10 python3 scripts/apply-lean-reservoir-migration.py --fixup-branch` on any branch authored against legacy `QOU/<OldSynonym>/` paths.
+
+## 2026-11-28 — `bach2013-double-slit` retired to its library entry
+
+Owner, verbatim: *"this is not a leitner paper so just should be in library as
+extracted KG"*; no redirects. The folio paper `folio/bach2013-double-slit/` and
+its `paperRef` are removed. Its extracted content is held by the library entry
+`library/arxiv-1210.6243v1/` (cite as `\cite{bach2013}`).
+
+| Old block | Now |
+|-----------|-----|
+| `fig:bach-setup`, `fig:bach-mask-movement`, `fig:bach-electron-buildup` | `images/img-p006-1.png`, `figures/vfig-p007.png`, `images/img-p008-1.png`; captions as draft narratives in `images.json` / `vector-figures.json` |
+| `rem:bach-apparatus`, `rem:bach-slit-parameters` | `tables/table-1-apparatus-and-geometry.csv`; claims `blocks/prop-sec-001-01`, `prop-sec-001-02` |
+| `rem:bach-mask-control` | `tables/table-2-fig2-mask-positions.csv`; claims `blocks/prop-sec-002-01`, `prop-sec-002-02` |
+| `ex:bach-single-electron-buildup` | `tables/table-3-fig3-buildup.csv`; claims `blocks/prop-sec-002-03`, `prop-sec-003-01` |
+| `ex:bach-intensity-profile` | `tables/table-4-fig3e-profile-digitised.csv` |
+| `sec:bach-intro-prose` | the paper's own introduction, `sections/sec-000-1-introduction.md` |
+| `library/bach2013-import-meta.json` | removed; its bibliographic fields are in `folio/references/bach2013.json` |
+
+`sec:double-slit-intro` no longer `uses` `bach2013-double-slit:rem:bach-slit-parameters`; it cites `bach2013`.

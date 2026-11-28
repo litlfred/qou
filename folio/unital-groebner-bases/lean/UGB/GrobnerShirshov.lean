@@ -52,7 +52,7 @@ declarations of all the moved files are named `QOU.GrobnerShirshov.*`
 
 ## References
 
-- [fred2005] L. Fred, PhD thesis, University of Arizona, 2005.
+- [leitner2005] F. Leitner, PhD thesis, University of Arizona, 2005.
 - Bergman, *The diamond lemma for ring theory*, Adv. Math. 29 (1978).
 - Bokut & Chen, *Gröbner–Shirshov bases*, Bull. Math. Sci. 4 (2014).
 -/

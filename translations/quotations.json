@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-quotations/v1",
+  "$comment": "Quotations in a language other than the source (en) that every locale keeps VERBATIM. Owner, 2026-11-28 (via the coordinator): a quoted non-English source is kept verbatim with its source language, citation and a hash of the original; a translation goes beside it as a gloss. sha256 is of `original` as UTF-8, NFC, no trailing newline.",
+  "quotations": [
+    {
+      "id": "q:cantor-1867",
+      "block": "folio/quantum-observable-universe/authors-note/authors-note-authoring.md",
+      "lang": "la",
+      "original": "In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+      "sha256": "ebf489b50e072664bfd307aed305b17f2ab13aa8189171f6099bb5d91d3377d9",
+      "citation": {
+        "author": "Georg Cantor",
+        "title": "De aequationibus secundi gradus indeterminatis (doctoral dissertation, Berlin); the third of the theses defended with it",
+        "year": 1867,
+        "locator": "thesis III"
+      },
+      "gloss": {
+        "en": "In mathematics the art of proposing a question must be held of higher value than solving it."
+      }
+    },
+    {
+      "id": "q:pascal-1657",
+      "block": "folio/quantum-observable-universe/authors-note/authors-note-verification.md",
+      "lang": "fr",
+      "original": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte.",
+      "sha256": "765ad326fa6736891f58d9b3a869ddfadea792378ca04148f0e445cfbc8a44b8",
+      "citation": {
+        "author": "Blaise Pascal",
+        "title": "Lettres provinciales",
+        "year": 1657,
+        "locator": "letter XVI"
+      },
+      "gloss": {
+        "en": "I have made this one longer only because I have not had the leisure to make it shorter."
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import Mathlib.Algebra.RingQuot
 
 This file formalises §1 of F. Leitner, *Non-Commutative Formal Groups in Positive
 Characteristic*, arXiv:math/0602138 (`library/arxiv-math-0602138v1`). The paper is the
-owner's source for the skewed-Poisson material cited as `[fred2005]`.
+owner's source for the skewed-Poisson material cited as `[leitner2005]`.
 
 What is formalised, by paper reference:
 

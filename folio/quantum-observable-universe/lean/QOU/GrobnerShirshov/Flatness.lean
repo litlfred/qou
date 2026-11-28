@@ -32,7 +32,7 @@ is unchanged under quantisation.
 
 ## References
 
-- [fred2005, §3, Theorem 3.15] — flatness of the GS deformation
+- [leitner2005, §3, Theorem 3.15] — flatness of the GS deformation
 - Bergman 1978, §5 — filtered deformations and the diamond lemma
 - Beilinson–Ginzburg–Soergel, *Koszul duality*, JAMS 9 (1996) —
   PBW deformations and Koszulity
@@ -115,7 +115,7 @@ end GsImpliesFlatRefutation
     equality. So any GS basis (here the one-rule system `{K ↦ 0}` over `ℚ`)
     together with the Hilbert functions `0` and `1` refutes it.
 
-    The true statement ([fred2005, Theorem 3.15]) is about the Hilbert
+    The true statement ([leitner2005, Theorem 3.15]) is about the Hilbert
     functions *of* the deformed algebra and its associated graded, which
     need to be defined from `sys`; open in Lean. -/
 theorem gs_implies_flat_false :
@@ -132,7 +132,7 @@ theorem gs_implies_flat_false :
 
 The former theorem `dist_flat_deformation` restated `gs_implies_flat`
 verbatim (same hypotheses, same conclusion) and is removed with it
-(2026-11-15). The `Dist(G)` statement ([fred2005, Theorem 3.15]) needs the
+(2026-11-15). The `Dist(G)` statement ([leitner2005, Theorem 3.15]) needs the
 Hilbert functions of `Dist(G)` and `Dist(H)`, defined from their relations;
 open in Lean. -/
 

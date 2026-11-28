@@ -42,10 +42,10 @@ export const LEAN_PACKAGES: readonly LeanPackage[] = [
     lib: "UGB",
   },
   {
-    name: "fred2005",
-    paperDir: "fred2005-formal-groups",
-    lakeRoot: "folio/fred2005-formal-groups/lean",
-    lib: "Fred2005",
+    name: "leitner2005",
+    paperDir: "leitner2005-formal-groups",
+    lakeRoot: "folio/leitner2005-formal-groups/lean",
+    lib: "Leitner2005",
   },
 ] as const;
 

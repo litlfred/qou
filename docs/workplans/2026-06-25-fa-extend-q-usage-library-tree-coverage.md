@@ -49,7 +49,7 @@ In `folio-assistant`, read:
 - `content/pipeline/qa-checkers-q-usage.ts` (regime detector + `CHAPTER_EXPECTED_REGIMES`)
 - `content/pipeline/qa-checkers-voice.ts` → `checkWallSide`
 - the `lean.ref` resolver (look for `parseLeanRef` / the resolution that the LaTeX/validate pipeline
-  already uses; `schemas/lean-packages.ts` has the package registry `qou`/`ugb`/`fred2005`).
+  already uses; `schemas/lean-packages.ts` has the package registry `qou`/`ugb`/`leitner2005`).
 
 **Determine:** when a block's `lean.ref` resolves via **candidate 2** (library tree, no sibling), does
 the checker (a) read and audit that resolved file, or (b) only look for a chapter-dir sibling and audit

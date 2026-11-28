@@ -25,12 +25,13 @@
 #              the LaTeX PDF (scripts/build-paper-pdf.sh; pandoc PDF is not
 #              used for this paper, see that script's header) and the Word
 #              .docx (document-export.ts docx), plus an index.html listing them.
-#   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /accuracy/.
+#   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
+#              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
 #   beans      (site) the work plan, /beans/ (cat-harness-tools beans-board.ts).
 #   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
-#              (owner, 2026-11-24, "separate qou, UGB and Fred2005 into own
-#              lean sub-KGs"): /lean/qou/, /lean/ugb/, /lean/fred2005/, and
+#              (owner, 2026-11-24, "separate qou, UGB and Leitner2005 into own
+#              lean sub-KGs"): /lean/qou/, /lean/ugb/, /lean/leitner2005/, and
 #              /lean/ a page listing them. Each is folio-assistant-sci
 #              lean-kg-publish --from-kg over the Lean store mounted at lean/
 #              (qou.json `lean-docs`), so the site never builds Lean. With
@@ -38,13 +39,43 @@
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
 #   papers     (site) /papers/<slug>/ -> the paper's page en/<slug>/, keeping
 #              ?query#fragment. Files already on gh-pages under papers/ are
-#              not this build's to touch.
+#              not this build's to touch: papers/ is in site.build.keep
+#              (index.config.json), because paper-pdf.yml publishes the PDF
+#              there. So these redirects reach gh-pages only for a paper whose
+#              papers/<slug>/ is not there yet.
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
+#   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
+#              branch into test/results/ (qa-store fetch --ref main), so the
+#              QA pages report the published results instead of "QA: not
+#              published ... was not fetched" (owner, 2026-11-28: "no QA??????").
+#              Never overwrites a committed file; a miss is said, not fatal.
 set -euo pipefail
-STEP=${1:?step}; DIR=${2:?site or source dir}
+STEP=${1:?step}
+if [ "$STEP" = qa-fetch ]; then
+  ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  . scripts/lib/platform-root.sh
+  PLAT=$(qou_platform_root "$ROOT") || { echo "::warning::site-step qa-fetch: no platform mounted; QA pages will say not published"; exit 0; }
+  TMP=$(mktemp -d)
+  if bun "$PLAT/cat-harness-tools/scripts/qa-store.ts" fetch --ref main --into "$TMP"; then
+    # The entries name the instance (qou/test/results/**) or not (test/results/**).
+    src="$TMP/qou/test/results"; [ -d "$src" ] || src="$TMP/test/results"
+    if [ -d "$src" ]; then
+      mkdir -p test/results
+      cp -rn "$src/." test/results/ 2>/dev/null || true
+      echo "== site-step qa-fetch: $(find "$src" -type f | wc -l) QA result file(s) from qa-reports into test/results/ (committed files kept)"
+    else
+      echo "::warning::site-step qa-fetch: the qa-reports entry holds no test/results/; QA pages will say not published"
+    fi
+  else
+    echo "::warning::site-step qa-fetch: qa-store fetch --ref main did not hit; QA pages will say not published"
+  fi
+  rm -rf "$TMP"
+  exit 0
+fi
+DIR=${2:?site or source dir}
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 . scripts/lib/platform-root.sh
@@ -52,7 +83,7 @@ PLAT=$(qou_platform_root "$ROOT") || { echo "site-step: no platform (mount the l
 TOOLS="$PLAT/cat-harness-tools/scripts"
 mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
-LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases fred2005:fred2005-formal-groups"
+LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
 
 # Stage the Lean sub-KGs under $1/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.
@@ -153,7 +184,10 @@ accuracy)
   # Owner ruling 2026-11-27: no red gates except JSON-LD KG publication. The page is
   # rendered from the current witnesses; the strict --check (ACCURACY.md drift,
   # stale witnesses) is reported to QA and never stops the publish.
-  python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/accuracy/index.html"
+  # Under en/ like every other page of the site (owner, 2026-11-28: "accuracy/
+  # should also have an en/ version an be properly harnessed"). No redirect from
+  # the old /accuracy/ (owner, 2026-11-28: "Breaking changes are okay. Clean break").
+  python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/en/accuracy/index.html"
   python3 scripts/generate-accuracy-scorecard.py --check --qa-report \
     || echo "::warning::site-step accuracy: --check failed (reported, not gated; see test/results/compute-qa/accuracy-scorecard.json)"
   ;;

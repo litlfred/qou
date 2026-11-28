@@ -227,7 +227,7 @@ def _stamp_stale(olean: pathlib.Path, src: pathlib.Path):
     `lean_freshness.olean_is_current`: a stamp is exact in both directions, so
     no clock is consulted.  Without this, a fresh checkout over a restored,
     fully-stamped refresh addon read as 100 % dirty (measured 2026-11-25:
-    3913/3913 QOU, 46/46 UGB, 3/3 Fred2005 "changed"), while
+    3913/3913 QOU, 46/46 UGB, 3/3 Leitner2005 "changed"), while
     `lean-direct-cone.sh`, which reads the stamps, found all 3913 up to date.
     """
     recorded = read_source_sha(olean)
@@ -445,7 +445,7 @@ def main() -> int:
                          "than its seed; print it here so the check is one "
                          "command and that class of error has nowhere to live.")
     ap.add_argument("--package", action="append", metavar="LIB",
-                    help="library name (QOU, UGB, Fred2005); repeatable, "
+                    help="library name (QOU, UGB, Leitner2005); repeatable, "
                          "default all discovered")
     args = ap.parse_args()
 

@@ -14,8 +14,8 @@
       "lake-root": "folio/unital-groebner-bases/lean"
     },
     {
-      "package": "fred2005",
-      "lake-root": "folio/fred2005-formal-groups/lean"
+      "package": "leitner2005",
+      "lake-root": "folio/leitner2005-formal-groups/lean"
     }
   ]
 }

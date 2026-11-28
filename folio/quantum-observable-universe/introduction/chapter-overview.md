@@ -11,19 +11,19 @@ comprising a rigid monoidal category $\mathbf{C}$, a Frobenius–Hopf object $A$
 $$
   (\mathbf{C}, \varTheta, G, \mathcal{S}).
 $$
-In this language, a Lagrangian forms a categorical trace. Every [categorical action](#def:categorical-action) equals the trace of a single *Lagrangian endomorphism* $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ dictating the dynamics:
-$$
-  \mathfrak{S} = \mathrm{tr}(\Phi).
-$$
-The dynamics enters through the categorical **Dirac operator**, blending the connection $\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\xi$):
+In this language the dynamics is carried by a single endomorphism of $A$, and the action is its trace. The dynamics enters through the categorical **Dirac operator**, which blends the connection $\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\xi$):
 $$
   \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla.
 $$
-This reduces to the standard covariant derivative at $q = 1$. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the Lagrangian endomorphism of a QOU, the **[categorical Lagrangian](#def:categorical-lagrangian)**
+At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the **[categorical Lagrangian](#def:categorical-lagrangian)**, an endomorphism of $A$:
 $$
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 $$
-where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. It exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. Its first summand is bosonic: the square $\mathcal{D}_\nabla^{2}$ decomposes—forced by the Frobenius–Hopf structure—into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). Its second summand, the coupling of the matter state $\psi$, supplies the third. The categorical action $\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)$ sums these three components:
+where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. The Lagrangian exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. The [categorical action](#def:categorical-action) is its trace,
+$$
+  \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),
+$$
+and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The first summand of $\mathcal{L}_q$ is bosonic: the Frobenius–Hopf structure forces the square $\mathcal{D}_\nabla^{2}$ to split into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). The second summand, the coupling of the matter state $\psi$, supplies the third. The action is the sum of the three:
 $$
   \mathfrak{S}_q = \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl(q \cdot R_{\int}\bigr)}_{\text{gravity}} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl( F_\nabla \wedge_q \star_q F_\nabla \bigr)}_{\text{gauge}} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl(\psi^{\ast} \otimes \mathcal{D}_\nabla\psi\bigr)}_{\text{matter}}.
 $$
