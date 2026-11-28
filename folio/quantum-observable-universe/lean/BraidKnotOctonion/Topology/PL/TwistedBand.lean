@@ -29,10 +29,19 @@ Write `m` for the length of `w`. Column `k` of the band is the rung from `pt w 0
 
 * `bandMap w` — the realization of `annulus (passLen w)` with row `0` along the strand from
   position `0`, row `2` along the strand from position `1`, and row `1` the midpoint.
+* `CoboundAnnulus P Q` — two polygons are the parallel boundary rows of an embedded annulus.
 
 ## What is a THEOREM here
 
-* `bandMap_embedded` — the realization is an embedding.
+* `bandMap_embedded` — for `w` of positive length the realization is an embedding.
+* `closure_cobound` — the two closure components cobound an embedded annulus.
+
+## Proof
+
+Pairs of steps (consecutive columns) split three ways: the same step (an explicit slab of
+three affine functionals, `slab_even` / `slab_odd` / `slab_arc`), consecutive steps (a
+functional below, at and above a level on the three columns, `meets_next`), and steps sharing
+no column (an axis-parallel box separation, `meets_far`, whose combinatorics is `far_sep`).
 -/
 
 namespace QOU.MathlibExt.PL
@@ -613,6 +622,46 @@ theorem bandMap_embedded (hm : 0 < w.length) :
   exact meets_far w hw hm hN0 k k' e e₂ e₃ p p'
 
 end adj
+
+section cobound
+
+/-- **Two polygons cobound an embedded annulus**: they have the same number of vertices and are
+the two boundary rows, traversed in parallel, of an embedded realization of the standard
+annulus. -/
+def CoboundAnnulus (P Q : Polygon (Fin 3 → ℝ)) : Prop :=
+  ∃ (N : ℕ) (hN : 2 ≤ N) (eP : P.n + 1 = N) (eQ : Q.n + 1 = N)
+    (f : Fin 3 × Fin N → Fin 3 → ℝ), (annulus N hN).Embedded f ∧
+      (∀ k : Fin N, f (0, k) = P.v (Fin.cast eP.symm k)) ∧
+      (∀ k : Fin N, f (2, k) = Q.v (Fin.cast eQ.symm k))
+
+variable (w : BraidWord 2) (hw : endPerm w = 1)
+
+include hw in
+lemma period_eq_one (r : Fin 2) : period w r = 1 := by
+  unfold period; rw [hw, Equiv.Perm.coe_one]; exact Function.minimalPeriod_id
+
+include hw in
+lemma closureComp_card (r : Fin 2) : (closureComp w r).n + 1 = passLen w := by
+  rw [closureComp_N, period_eq_one w hw, one_mul]
+
+include hw in
+lemma closureComp_v_eq (r : Fin 2) (k : Fin (passLen w)) :
+    (closureComp w r).v (Fin.cast (closureComp_card w hw r).symm k) = pt w r k.val 0 := by
+  show compVerts w r k.val = _
+  unfold compVerts
+  rw [hw, one_pow, Nat.mod_eq_of_lt k.isLt]
+  rfl
+
+include hw in
+/-- **The two components of a pure two-strand braid closure cobound an embedded annulus**: the
+twisted band. -/
+theorem closure_cobound (hm : 0 < w.length) :
+    CoboundAnnulus (closureComp w 0) (closureComp w 1) :=
+  ⟨passLen w, two_le_passLen w, closureComp_card w hw 0, closureComp_card w hw 1, bandMap w,
+    bandMap_embedded w hw hm, fun k => (closureComp_v_eq w hw 0 k).symm,
+    fun k => (closureComp_v_eq w hw 1 k).symm⟩
+
+end cobound
 
 end GeomBraid
 
