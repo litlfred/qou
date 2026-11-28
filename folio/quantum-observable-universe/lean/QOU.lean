@@ -2190,5 +2190,11 @@ import QOU.Core.QBesselAndQJacobiPerturbationJets
 import QOU.Nuclear.URungCasoratianAndH4Leakage
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.BringsSurface.BringFourValentUqLatticeGauge
+import QCalculus.CyclicFaddeevZeta4RingBridge
+import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge
+import BraidKnotOctonion.FourOneQZeilbergerBarParity
+import QOU.MassTheory.RingEnergyDlogJetPairCancellation
+import QOU.Transcendental.MassTheory.DilogPartBAECapstone
+import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.MassTheory.GradedBindingFunctionalPairTerm
 import QOU.MassTheory.UICPerBlockLogPairTerm
