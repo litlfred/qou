@@ -2266,3 +2266,6 @@ import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.Observations.ElectronShellCapacity
 import QOU.BringsSurface.QVonMangoldtFunction
 import QOU.Nuclear.DilogarithmSaddleOscillatorScaleAndStokesK4
+import BraidKnotOctonion.Vassiliev.BraidSingularSetup
+import QOU.Transcendental.MathlibExt.SerreCubePairBridge
+import QOU.Transcendental.MassTheory.JetOrderColumnExtensionAndAlgDep
