@@ -2,7 +2,7 @@
 # qou-oacl
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest open-access coloured link-invariant sources (Murakami-Murakami 2001, Kuperberg sl3 spiders)'
-status: todo
+status: in-progress
 type: task
 priority: high
 owner: Antigravity
@@ -14,7 +14,8 @@ tags:
 blocking:
     - qou-g71v
 created_at: 2026-11-28T20:45:00Z
-updated_at: 2026-11-28T20:45:00Z
+updated_at: 2026-11-28T21:35:00Z
+parent: qou-s028
 ---
 
 **For agy.** Owner request 2026-11-28 (the open-access literature thread).
@@ -39,3 +40,8 @@ Habiro math/0605314; the colored-Jones / HOMFLY / BMW papers in `library/INDEX.m
 5. One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.
 
 Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see `qou-agth`, `qou-cb98`), so the fetch cannot be done there. Owner ruling 2026-11-21 (`docs/coordination/owner-rulings.md`): resource-limited work goes to a work item for Antigravity.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:35:00Z)
+- **Holder:** Sibling 3 (`aff53963`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
+- **Branch:** `claude/library-ingest-oacl-coloured-invariants-20261128`

@@ -2,7 +2,7 @@
 # qou-oamr
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest open-access papers with measured or calculated resonance numbers (materials survey: biomolecules, quartz, NV, transmons, circuit QED, spin qubits, oscillators)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 owner: Antigravity
@@ -12,7 +12,8 @@ tags:
     - library-ingest
     - open-access
 created_at: 2026-11-28T20:55:00Z
-updated_at: 2026-11-28T20:55:00Z
+updated_at: 2026-11-28T21:35:00Z
+parent: qou-s028
 ---
 
 **For agy.** Companion to `qou-oars` (theory of resonance). Owner request 2026-11-28 ("Bean it up for anti-gravity retrieve and ingest"), list from the owner's materials-with-measured-resonance survey, `/mnt/project-files/crystal-photon-collision/materials-survey.md`, sent by the thread "Prove coherent q-tower structure survives collisions". The owner's bar: only papers that report measured or calculated resonance numbers. These are reference data for that thread; they never enter a formal proof.
@@ -47,3 +48,8 @@ None of the above is in `library/` (checked by arXiv id on 2026-11-28).
 5. One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.
 
 Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see `qou-agth`, `qou-cb98`), so the fetch cannot be done there. Owner ruling 2026-11-21 (`docs/coordination/owner-rulings.md`): resource-limited work goes to a work item for Antigravity.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:35:00Z)
+- **Holder:** Sibling 8 (`a508bf94`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
+- **Branch:** `claude/library-ingest-oamr-measured-resonance-20261128`

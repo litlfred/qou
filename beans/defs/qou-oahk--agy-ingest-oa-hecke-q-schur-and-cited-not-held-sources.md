@@ -2,7 +2,7 @@
 # qou-oahk
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 owner: Antigravity
@@ -15,7 +15,8 @@ blocking:
     - qou-cb98
     - qou-2u6r
 created_at: 2026-11-28T20:45:00Z
-updated_at: 2026-11-28T20:45:00Z
+updated_at: 2026-11-28T21:35:00Z
+parent: qou-s028
 ---
 
 **For agy.** Owner request 2026-11-28 (the open-access literature thread).
@@ -43,3 +44,8 @@ Dipper-James, *The q-Schur algebra*, Proc. LMS 59 (1989); Dipper-James, *Represe
 5. One PR (or one commit on the state branch for this work item) per batch is fine. Do not change any content block or Lean file: ingest only. The consuming thread does the citation work.
 
 Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several publisher hosts (see `qou-agth`, `qou-cb98`), so the fetch cannot be done there. Owner ruling 2026-11-21 (`docs/coordination/owner-rulings.md`): resource-limited work goes to a work item for Antigravity.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:35:00Z)
+- **Holder:** Sibling 11 (`e98f8bcc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
+- **Branch:** `claude/library-ingest-oahk-hecke-qschur-20261128`
