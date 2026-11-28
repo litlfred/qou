@@ -1,13 +1,13 @@
 ---
 # qou-2u6r
 title: 'CITE: Bryant 1987 / Hitchin 2000 (G2 as the generic-3-form stabiliser) is neither held nor registered — U — G2FrameDimensions.lean:75; baez2002 does not contain it'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:06Z
-updated_at: 2026-11-28T21:44:00Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-mub3
 ---
 
@@ -68,3 +68,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8475, closed o
 
 ## Literature Handoff (2026-11-28)
 - **OA Literature Handoff (`qou-oahk`, 2026-11-28, PR #10169 `161bf9431664`):** Ingested `arxiv-math-0010054v1` (`hitchin2000`) and linked `wenzl1988` on `origin/main` — inspect `library/arxiv-math-0010054v1/sections/sec-020..023`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:55:00Z)
+- **Holder:** Sibling 11 (`e98f8bcc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
+- **Branch:** `claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128`

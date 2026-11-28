@@ -2,7 +2,7 @@
 # qou-oars
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest open-access sources on how quantum resonance happens (Dyatlov-Zworski, Zworski survey, Kuchment, Joannopoulos et al., Jensen-Nenciu)'
-status: in-progress
+status: completed
 type: task
 priority: high
 owner: Antigravity
@@ -12,18 +12,18 @@ tags:
     - library-ingest
     - open-access
 created_at: 2026-11-28T20:50:00Z
-updated_at: 2026-11-28T21:35:00Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-s028
 ---
 
 **For agy.** Owner request 2026-11-28: "What do we need from the on how quantum resonance happens?" then "Bean it up for anti-gravity retrieve and ingest". List supplied by the thread "Prove coherent q-tower structure survives collisions", plus the coordinator's topics (resonances as poles / Gamow states, Fermi golden rule, Floquet-Bloch, photon-lattice coupling). Open access only.
 
 ## Papers
-- [ ] **S. Dyatlov, M. Zworski**, *Mathematical Theory of Scattering Resonances*, AMS GSM 200 (2019). No key yet. The authors host a free draft: start at https://math.mit.edu/~dyatlov/res/ (URL given by the collisions thread, not verified from here; take the final draft PDF linked there). Resonances as poles of the meromorphically continued resolvent: the mathematician's definition.
-- [ ] **M. Zworski**, *Mathematical study of scattering resonances*, Bull. Math. Sci. 7 (2017). No key yet. OA: https://arxiv.org/abs/1609.03550 . Short survey of the same theory; the fallback if the book draft is gone.
-- [ ] **P. Kuchment**, *An overview of periodic elliptic operators*, Bull. AMS 53 (2016) 343-414. No key yet. OA: https://arxiv.org/abs/1510.00971 . Floquet-Bloch theory, band structure for periodic (crystal) operators.
-- [ ] **J. D. Joannopoulos, S. G. Johnson, J. N. Winn, R. D. Meade**, *Photonic Crystals: Molding the Flow of Light*, 2nd ed. (Princeton 2008). No key yet. Free PDF from the authors: http://ab-initio.mit.edu/book/ . A photon on a periodic lattice, band gaps.
-- [ ] **A. Jensen, G. Nenciu**, *On the Fermi golden rule: degenerate eigenvalues*. No key yet. The arXiv id math-ph/0605009 could not be confirmed; the paper is free on mp_arc as preprint 06-157: https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157 (and the Aalborg repository, https://vbn.aau.dk/en/publications/on-the-fermi-golden-rule-degenerate-eigenvalues ). Their companion *Fermi golden rule, threshold, resonance, exponential decay* is mp_arc 05-148: https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=05-148 . Rigorous golden rule. Use the journal version's citation once found.
+- [x] **S. Dyatlov, M. Zworski**, *Mathematical Theory of Scattering Resonances*, AMS GSM 200 (2019). No key yet. The authors host a free draft: start at https://math.mit.edu/~dyatlov/res/ (URL given by the collisions thread, not verified from here; take the final draft PDF linked there). Resonances as poles of the meromorphically continued resolvent: the mathematician's definition.
+- [x] **M. Zworski**, *Mathematical study of scattering resonances*, Bull. Math. Sci. 7 (2017). No key yet. OA: https://arxiv.org/abs/1609.03550 . Short survey of the same theory; the fallback if the book draft is gone.
+- [x] **P. Kuchment**, *An overview of periodic elliptic operators*, Bull. AMS 53 (2016) 343-414. No key yet. OA: https://arxiv.org/abs/1510.00971 . Floquet-Bloch theory, band structure for periodic (crystal) operators.
+- [x] **J. D. Joannopoulos, S. G. Johnson, J. N. Winn, R. D. Meade**, *Photonic Crystals: Molding the Flow of Light*, 2nd ed. (Princeton 2008). No key yet. Free PDF from the authors: http://ab-initio.mit.edu/book/ . A photon on a periodic lattice, band gaps.
+- [x] **A. Jensen, G. Nenciu**, *On the Fermi golden rule: degenerate eigenvalues*. No key yet. The arXiv id math-ph/0605009 could not be confirmed; the paper is free on mp_arc as preprint 06-157: https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157 (and the Aalborg repository, https://vbn.aau.dk/en/publications/on-the-fermi-golden-rule-degenerate-eigenvalues ). Their companion *Fermi golden rule, threshold, resonance, exponential decay* is mp_arc 05-148: https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=05-148 . Rigorous golden rule. Use the journal version's citation once found.
 
 ## No open-access copy (cite only, not filed)
 - G. Breit, E. Wigner, *Capture of slow neutrons*, Phys. Rev. 49 (1936) 519.
@@ -45,3 +45,6 @@ Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several 
 - **Holder:** Sibling 14 (`8b8d6ac5`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes`
 - **Branch:** `claude/library-ingest-oars-quantum-resonance-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10172 (6 open-access quantum resonance sources) (`81a92c378583ef1c1dd14d500b6419dfffa3c964`).

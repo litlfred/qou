@@ -1,13 +1,13 @@
 ---
 # qou-g71v
 title: 'CITE: Murakami-Murakami 2001 (Acta Math. 186) is not held — U — 63 citers, the volume conjecture''s founding statement'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:03:28Z
-updated_at: 2026-10-04T15:14:44Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-1qhv
 ---
 
@@ -51,3 +51,11 @@ survey-level locators a key.
 `references.ts:5111`.
 
 Found by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.
+
+## Literature Handoff (2026-11-28)
+- **OA Literature Handoff (`qou-oacl`, 2026-11-28, PR #10170 `4f8c3bc2fd20`):** Ingested `library/arxiv-math-9905075v2` (`murakami-murakami2001`) and `library/arxiv-q-alg-9712003v1` (`kuperberg1996`) on `origin/main`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:55:00Z)
+- **Holder:** Sibling 3 (`aff53963`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
+- **Branch:** `claude/drain-g71v-murakami-locators-20261128`

@@ -7,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T20:05:00Z
-updated_at: 2026-11-28T20:05:00Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-dk7p
 ---
 
@@ -61,3 +61,6 @@ Oscillation and its character-variety source, as finite checks only:
 - Transseries side: the two instanton sectors e^{∓v/h} as monomials of
   Trans with actions ±v in V; the oscillation is the statement that the
   leading singularity sits off the real Borel axis.
+
+## Literature Handoff (2026-11-28)
+- **OA Literature Handoff (`qou-oatr`, 2026-11-28, PR #10174 `f98cd3e35806`):** Ingested 10 OA transseries/resurgence works (Écalle Tomes I–III, Berarducci–Mantova 2018/2019, van der Hoeven 2006, Edgar 2010, Sauzin 2006/2014, Aniceto–Başar–Schiappa 2019 + `dimofte-gaiotto-gukov2014` link) on `origin/main`.

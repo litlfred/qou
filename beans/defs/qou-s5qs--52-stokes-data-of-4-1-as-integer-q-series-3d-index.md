@@ -7,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-11-28T20:25:00Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-dk7p
 ---
 
@@ -38,3 +38,6 @@ Moves content to the algebraic side. Derives no physical number and closes no de
 - Erratum found in GGM (5.59a) as printed in the v3 TeX source held at library/arxiv-2012.00062v3: left factor's first row has the wrong sign (gives S^+(0) = [[-1,-3],[0,1]], det S^+ = -1). Fixed independently by eq. (21): rotated 3D index from the DGG tetrahedral index gives 1 - 8q - 9q^2 + 18q^3 + 46q^4 + 90q^5 + 62q^6, matching (61).
 - Probe `computations/probes/figure_eight_stokes_q_series_probe.py` + witness, int/Fraction only, 8/8 checks; det S^+ = 1 to q^8.
 - Not yet: the tetrahedral index in Lean (needs Laurent series in q^{1/2}); integrality of S^+ beyond q^0; rewiring StokesDTBPSBridge / StokesConstantQDimCategoricity (plan step 3).
+
+## Literature Handoff (2026-11-28)
+- **OA Literature Handoff (`qou-oatr`, 2026-11-28, PR #10174 `f98cd3e35806`):** Ingested 10 OA transseries/resurgence works + linked `dimofte-gaiotto-gukov2014` on `origin/main`.

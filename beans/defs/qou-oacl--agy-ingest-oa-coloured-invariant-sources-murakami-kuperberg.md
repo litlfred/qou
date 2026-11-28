@@ -2,7 +2,7 @@
 # qou-oacl
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest open-access coloured link-invariant sources (Murakami-Murakami 2001, Kuperberg sl3 spiders)'
-status: in-progress
+status: completed
 type: task
 priority: high
 owner: Antigravity
@@ -14,7 +14,7 @@ tags:
 blocking:
     - qou-g71v
 created_at: 2026-11-28T20:45:00Z
-updated_at: 2026-11-28T21:35:00Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-s028
 ---
 
@@ -23,8 +23,8 @@ parent: qou-s028
 Needed by: the n-p thread ("Split n from p with a coloured invariant"), which is testing coloured (sl2 and sl3) Markov-invariant traces on the n and p words, and work item `qou-g71v` (Murakami-Murakami is cited 63 times and is not held).
 
 ## Papers
-- [ ] **H. Murakami, J. Murakami**, *The colored Jones polynomials and the simplicial volume of a knot*, Acta Math. 186 (2001) 85-104, DOI 10.1007/BF02392716. Key `murakami-murakami2001` (no library block). OA: https://arxiv.org/abs/math/9905075 . Hand back to `qou-g71v` to check its locators.
-- [ ] **G. Kuperberg**, *Spiders for rank 2 Lie algebras*, Comm. Math. Phys. 180 (1996). No key yet. OA: https://arxiv.org/abs/q-alg/9712003 . The sl3 (A2) web calculus, for the sl3 coloured check in the n-p thread (item 3 of its shortlist).
+- [x] **H. Murakami, J. Murakami**, *The colored Jones polynomials and the simplicial volume of a knot*, Acta Math. 186 (2001) 85-104, DOI 10.1007/BF02392716. Key `murakami-murakami2001` (no library block). OA: https://arxiv.org/abs/math/9905075 . Hand back to `qou-g71v` to check its locators.
+- [x] **G. Kuperberg**, *Spiders for rank 2 Lie algebras*, Comm. Math. Phys. 180 (1996). No key yet. OA: https://arxiv.org/abs/q-alg/9712003 . The sl3 (A2) web calculus, for the sl3 coloured check in the n-p thread (item 3 of its shortlist).
 
 ## No open-access copy found (not filed)
 - J. Milnor, *Link groups*, Ann. of Math. 59 (1954) (the mu-bar invariants).
@@ -45,3 +45,6 @@ Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several 
 - **Holder:** Sibling 3 (`aff53963`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
 - **Branch:** `claude/library-ingest-oacl-coloured-invariants-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10170 (`arxiv-math-9905075v2` `murakami-murakami2001` & `arxiv-q-alg-9712003v1` `kuperberg1996`) (`4f8c3bc2fd20d3b8f46332ec95a667631a596479`).

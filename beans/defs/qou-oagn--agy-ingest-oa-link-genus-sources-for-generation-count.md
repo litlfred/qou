@@ -2,7 +2,7 @@
 # qou-oagn
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest open-access link-genus sources for the generation-count PRs (Epstein 1966, Murasugi 1958 I-II)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 owner: Antigravity
@@ -12,7 +12,7 @@ tags:
     - library-ingest
     - open-access
 created_at: 2026-11-28T20:45:00Z
-updated_at: 2026-11-28T21:35:00Z
+updated_at: 2026-11-28T21:55:00Z
 parent: qou-s028
 ---
 
@@ -21,8 +21,8 @@ parent: qou-s028
 Needed by: draft PRs litlfred/qou#10129 (`EssentialSeparatingLinkCount.lean`) and #10137 (`LinkAnnulusGenerationIndex.lean`), whose module docstrings cite Epstein, Farb-Margalit, Stallings, Torres, Crowell-Murasugi, Thurston and Rolfsen as unformalised pure-math inputs. None of them is in `library/`. The two below are the ones with a free copy.
 
 ## Papers
-- [ ] **D. B. A. Epstein**, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966) 83-107, DOI 10.1007/BF02392204. No key yet. Acta Mathematica back issues are free on Project Euclid: https://projecteuclid.org/download/pdf_1/euclid.acta/1485889458 . Cited for §2 (disjoint essential curves, the multicurve step) in #10129.
-- [ ] **K. Murasugi**, *On the genus of the alternating knot I, II*, J. Math. Soc. Japan 10 (1958) 94-105 and 235-248. No key yet (`murasugi1987`/`murasugi1996` are other works). Free on J-STAGE / Project Euclid: part II https://www.jstage.jst.go.jp/article/jmath1948/10/3/10_3_235/_article/-char/en ; part I is in the same journal, vol. 10 no. 1 (J-STAGE jmath1948, or Project Euclid euclid.jmsj). The Murasugi half of Crowell-Murasugi (genus = span of Alexander polynomial for alternating links), used for the genus route in #10129.
+- [x] **D. B. A. Epstein**, *Curves on 2-manifolds and isotopies*, Acta Math. 115 (1966) 83-107, DOI 10.1007/BF02392204. No key yet. Acta Mathematica back issues are free on Project Euclid: https://projecteuclid.org/download/pdf_1/euclid.acta/1485889458 . Cited for §2 (disjoint essential curves, the multicurve step) in #10129.
+- [x] **K. Murasugi**, *On the genus of the alternating knot I, II*, J. Math. Soc. Japan 10 (1958) 94-105 and 235-248. No key yet (`murasugi1987`/`murasugi1996` are other works). Free on J-STAGE / Project Euclid: part II https://www.jstage.jst.go.jp/article/jmath1948/10/3/10_3_235/_article/-char/en ; part I is in the same journal, vol. 10 no. 1 (J-STAGE jmath1948, or Project Euclid euclid.jmsj). The Murasugi half of Crowell-Murasugi (genus = span of Alexander polynomial for alternating links), used for the genus route in #10129.
 
 ## No open-access copy found (not filed; owner upload needed if wanted)
 - J. Stallings, *Constructions of fibred knots and links*, Proc. Symp. Pure Math. 32 (1978).
@@ -44,3 +44,6 @@ Why Antigravity: the cloud sessions' egress proxy refuses arxiv.org and several 
 - **Holder:** Sibling 4 (`b9bebe13`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`
 - **Branch:** `claude/library-ingest-oagn-link-genus-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10171 (`murasugi-1958-genus-alternating-knot-i/ii` & Crossref-verified `epstein1966`) (`8de4aff066b01fe219c9efa3bba44cfbe5cfe899`).
