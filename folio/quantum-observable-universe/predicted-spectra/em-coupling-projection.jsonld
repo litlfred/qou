@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
+    "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"
   ],
   "tags": [
     "electromagnetic",

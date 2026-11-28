@@ -7,6 +7,7 @@ export default prose({
     "prop:chirality-writhe-ribbon-derivation",
     "prop:x5-bring-weight-identification",
     "conj:canonical-knot-id-sdp",
+    "def:archimedean-realization-functor",
   ],
   tags: [
     "derivation-chain",

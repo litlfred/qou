@@ -14,6 +14,9 @@
   "label": "prop:residue-at-root",
   "kind": "proposition",
   "title": "Cyclotomic residues of $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — algebraic definition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration"
+  ],
   "cites": [
     "references/kassel1995",
     "references/geckpfeiffer2000",

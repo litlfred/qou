@@ -14,6 +14,9 @@
   "label": "rem:penrose-ccc",
   "kind": "remark",
   "title": "Penrose's conformal cyclic cosmology",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-big-bang-state"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aeon",
   "cites": [
     "references/penrose2010"

@@ -14,6 +14,9 @@
   "label": "prop:per-nucleon-shift-additive-linearity",
   "kind": "proposition",
   "title": "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot"
+  ],
   "tags": [
     "atomic-markov-trace",
     "shift-exponent",

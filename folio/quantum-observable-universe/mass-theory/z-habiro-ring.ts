@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.HabiroRing.ZHabiroElement",
     validation: "not_checked",
   },
-  uses: ["cor:habiro-expansion-atomic"],
+  uses: ["cor:habiro-expansion-atomic", "def:habiro-ring"],
   tags: [
     "habiro-ring",
     "cyclotomic-completion",

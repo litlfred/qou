@@ -14,6 +14,10 @@
   "label": "prop:cyclotomic-orbit-sum-all-depths",
   "kind": "proposition",
   "title": "General orbit-sum at every depth: $\\sum_k \\mathrm{Cl}_n(2\\pi k/N) = (N^{1-n} - 1)\\zeta(n)$ for $n$ odd, $0$ for $n$ even",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality",
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-cl3-orbit-sum-general"
+  ],
   "cites": [
     "references/bloch2000",
     "references/zagier1986"

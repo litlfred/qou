@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.LiftingDescent.Torsion.AlgebraicMassFormula",
     validation: "not_checked",
   },
-  uses: ["lem:tower-pair-equality-fixed-level"],
+  uses: ["lem:tower-pair-equality-fixed-level", "def:quantum-planck-constant"],
   cites: [
     "kassel1995",
     "habiro2002",

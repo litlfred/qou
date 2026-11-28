@@ -11,6 +11,7 @@ export default proposition({
   uses: [
     "prop:spin-involution-lp-dual-invariance",
     "conj:brane-tower-z-habiro",
+    "prop:operator-selection-lp",
   ],
   computation: {
     engine: "python",

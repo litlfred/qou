@@ -16,7 +16,8 @@
   "title": "He-4: alpha particle from pair production",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection",
-    "papers/quantum-observable-universe/blocks/rem-helium-hopf-diagram"
+    "papers/quantum-observable-universe/blocks/rem-helium-hopf-diagram",
+    "papers/quantum-observable-universe/blocks/def-categorical-neutron"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-four-term-pair-nucleon",
   "tags": [

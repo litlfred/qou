@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Nuclear energy from the quantum dilogarithm of the Markov trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
+    "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm"
   ],
   "tags": [
     "quantum-dilogarithm",

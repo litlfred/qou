@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.FluidDynamics.NSObstruction",
     validation: "not_checked",
   },
-  uses: ["def:ns-regular-qou"],
+  uses: ["def:ns-regular-qou", "rem:hecke-algebra-from-braiding"],
   tags: [
     "definition",
     "obstruction",

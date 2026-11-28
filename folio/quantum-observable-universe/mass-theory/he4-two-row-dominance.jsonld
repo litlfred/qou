@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Two-row stratum carries $\\ge 80\\%$ of $\\mathrm{tr}_M(\\beta_{^4\\mathrm{He}})$ at $q_0$ (exactly $1$ empirically)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-two-row-stratum"
+    "papers/quantum-observable-universe/blocks/def-two-row-stratum",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
   ],
   "tags": [
     "he4",
