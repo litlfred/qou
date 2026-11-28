@@ -33,8 +33,9 @@
 #              lean sub-KGs"): /en/lean/qou/, /en/lean/ugb/, /en/lean/fred2005/,
 #              and /en/lean/ a page listing them, under the language prefix
 #              like the papers (owner, 2026-11-28: "should be localized under
-#              en/"). /lean/ and /lean/<package>/ redirect there, keeping the
-#              #/m/... route. Each declaration links back to the blocks it
+#              en/"). The old /lean/ addresses are gone, with no redirect
+#              (owner, 2026-11-28: "Breaking changes are okay. Clean
+#              break"). Each declaration links back to the blocks it
 #              formalizes in the rendered paper (--content-root, --paper-base). Each is folio-assistant-sci
 #              lean-kg-publish --from-kg over the Lean store mounted at lean/
 #              (qou.json `lean-docs`), so the site never builds Lean. With
@@ -84,20 +85,6 @@ lean_subkgs() {
       --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ --no-rail | grep -v 'NOT railed' || true
     [ -f "$dest/en/lean/$pkg/data/index.json" ] || { echo "site-step: the $pkg sub-KG was not written" >&2; exit 1; }
   done
-}
-
-# lean_redirect <file> <relative target dir>: a page that sends the reader to
-# the target, keeping the #/m/... route (the old /lean/ addresses).
-lean_redirect() {
-  mkdir -p "$(dirname "$1")"
-  cat > "$1" <<HTML
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
-<meta http-equiv="refresh" content="0; url=$2">
-<link rel="canonical" href="$2">
-<script>location.replace("$2" + location.search + location.hash);</script></head>
-<body><p>This page moved to <a href="$2">$2</a>.</p></body></html>
-HTML
 }
 
 pages_pdf() {  # pages_pdf <slug> <dest>: the paper PDF paper-pdf.yml published on GitHub Pages
@@ -204,16 +191,15 @@ lean)
       rm -rf "$STAGE"
       lean_subkgs "$STAGE" || { echo "== site-step lean SKIPPED: no sub-KGs"; exit 0; }
     fi
-    mkdir -p "$DIR/en/lean" "$DIR/lean"
+    mkdir -p "$DIR/en/lean"
     LIST=""
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
-      rm -rf "$DIR/en/lean/$pkg" "$DIR/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
+      rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
       n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
       LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
-      lean_redirect "$DIR/lean/$pkg/index.html" "../../en/lean/$pkg/"
     done
     rm -rf "$STAGE"
     cat > "$DIR/en/lean/index.html" <<HTML
@@ -223,7 +209,6 @@ lean)
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul></main></body></html>
 HTML
-    lean_redirect "$DIR/lean/index.html" "../en/lean/"
     ;;
   verso)
     VERSO="$PLAT/folio-assistant-sci/tools/verso-render/verso-render.ts"
