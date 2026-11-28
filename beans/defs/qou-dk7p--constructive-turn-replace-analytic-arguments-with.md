@@ -1,14 +1,13 @@
 ---
 # qou-dk7p
-title: 'Constructive turn: replace analytic arguments with algebraic ones'
+title: 'Analytic / transcendental strangulation'
 status: in-progress
-type: epic
+type: milestone
 priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-11-27T14:50:12Z
-parent: qou-rtxm
+updated_at: 2026-11-28T19:32:35Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
