@@ -19,9 +19,10 @@ export const paperIdentity: {
   authors: string[];
   date: string;
 } = {
-  title: "On the Mechanics of Quantum Observables",
+  title: "Mechanics and Elements of Quantum Observable Worlds",
   authors: ["Frederick Carl Leitner"],
   date: "2026-03-21",
-  // Title changed 2026-11-27 (owner ruling): was "On the Mechanics of Quantum
-  // Observable Universes".
+  // Title changed 2026-11-28 (owner ruling, MEQOW): was "On the Mechanics of
+  // Quantum Observables" (2026-11-27), before that "On the Mechanics of Quantum
+  // Observable Universes". The volume split is declared in ./meqow-volumes.ts.
 };
