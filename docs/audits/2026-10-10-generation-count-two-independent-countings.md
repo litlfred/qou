@@ -238,3 +238,24 @@ known. `Σ₄` does not enter it. It is **not** connected to the Prym count
 same file: the linking number mod 3 is two-valued once orientation is
 forgotten, and the image in `PSL(2,5)` makes `e` and `τ` collide (orders
 `2, 3, 2`). No criterion is adopted.
+
+### Confinement inside the index classes (owner card: C, then A)
+
+Pick, in each class, the fewest-crossing three-strand word with
+`χ_(2,1) ≥ 0` at the proton `q₀` (reading 3, convention D; the `(1³)` block
+is dead and `χ_(3) = q^{exp sum} > 0`). Exact characters from the 2-dim
+`H₃` representation `σ₀ = [[q,1],[0,−1/q]]`, `σ₁ = [[−1/q,0],[1,q]]`.
+
+| class | least length | link type | ruled word | `χ_(2,1)` at `q₀` |
+|---|---|---|---|---|
+| 0 | 3 | Hopf | `σ₀σ₁σ₀` | `0` exactly (boundary) |
+| 1 | 5 | `T(2,4)` | `σ₀⁴σ₁⁻¹` | `≈ −0.66413` (**fails**); mirror `σ₀⁻⁴σ₁` gives `+0.66413` |
+| 2 | 5 | Whitehead, tied with Hopf # trefoil | `σ₀²σ₁⁻¹σ₀σ₁⁻¹` | `≈ +0.23687` |
+
+The link types agree with the ladder. The chirality does not: confinement
+picks the muon's mirror, which the knot-notation convention reads as the
+antimuon. It also does not break the class-2 tie, so primality is still
+needed. This is a scope-(a) negative for confinement as a generation
+selector. The owner chose to record it and keep the ruled muon word
+(owner-rulings row 28). Exact factorisations are in the block's author
+notes.
