@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:41:28.101308+00:00",
-  "commitSha": "c21a8bdff5d21b6d1ff5d5aa3bdc690b9674256a",
+  "computedAt": "2026-11-28T16:48:08.637694+00:00",
+  "commitSha": "95c8f6443baae02b523008ea096ea63ea2549496",
   "assertions": [
     {
       "name": "convd_x_d_strictly_bar_even_and_rung_product_prunes_bar_odd",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 21,
   "computation": "aj-two-saddle-bar-parity-convd-probe",
   "scriptFile": "aj_two_saddle_bar_parity_convd_probe.py",
   "scriptHash": "a7fe1ff8db1b",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "95c8f6443baae02b523008ea096ea63ea2549496",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
