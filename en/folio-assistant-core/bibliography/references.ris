@@ -471,6 +471,22 @@ UR  - https://arxiv.org/abs/2311.05446
 ER  - 
 
 TY  - JOUR
+ID  - aistleitner-borda2025
+AU  - Aistleitner, Christoph
+AU  - Borda, Bence
+TI  - A conjecture of Zagier and the value distribution of quantum modular forms
+T2  - Journal of the European Mathematical Society
+PY  - 2025
+DA  - 2025
+VL  - 27
+IS  - 12
+SP  - 5043
+EP  - 5092
+DO  - 10.4171/jems/1468
+UR  - https://doi.org/10.4171/jems/1468
+ER  - 
+
+TY  - JOUR
 ID  - aiston-morton-1997
 AU  - Aiston, A. K.
 AU  - Morton, H. R.
@@ -2509,9 +2525,15 @@ ID  - bettin-drappeau2019
 AU  - Bettin, S.
 AU  - Drappeau, S.
 TI  - Modularity and value distribution of quantum invariants of hyperbolic knots
-PY  - 2019
-DA  - 2019
-UR  - https://arxiv.org/abs/1905.02045
+T2  - Mathematische Annalen
+PY  - 2022
+DA  - 2022/04
+VL  - 382
+IS  - 3-4
+SP  - 1631
+EP  - 1679
+DO  - 10.1007/s00208-021-02288-2
+UR  - https://doi.org/10.1007/s00208-021-02288-2
 ER  - 
 
 TY  - JOUR
@@ -4001,6 +4023,18 @@ SP  - 1037
 EP  - 1039
 DO  - 10.1016/j.crma.2011.09.002
 UR  - https://doi.org/10.1016/j.crma.2011.09.002
+ER  - 
+
+TY  - BOOK
+ID  - bugeaud2004
+AU  - Bugeaud, Yann
+TI  - Approximation by Algebraic Numbers
+PY  - 2004
+DA  - 2004
+PB  - Cambridge University Press
+DO  - 10.1017/CBO9780511542886
+SN  - 978-0521823296
+UR  - https://doi.org/10.1017/CBO9780511542886
 ER  - 
 
 TY  - JOUR
@@ -13443,6 +13477,21 @@ DO  - 10.4310/AJM.1999.v3.n1.a5
 ER  - 
 
 TY  - JOUR
+ID  - lawvere1973
+AU  - Lawvere, F. William
+TI  - Metric spaces, generalized logic, and closed categories
+T2  - Rendiconti del Seminario Matematico e Fisico di Milano
+PY  - 1973
+DA  - 1973/12
+VL  - 43
+IS  - 1
+SP  - 135
+EP  - 166
+DO  - 10.1007/BF02924844
+UR  - https://doi.org/10.1007/BF02924844
+ER  - 
+
+TY  - JOUR
 ID  - le2000
 AU  - Lê, Thang T. Q.
 TI  - Integrality and symmetry of quantum link invariants
@@ -14402,6 +14451,20 @@ ID  - roth-lemma
 AU  - Mahler, Kurt
 TI  - ROTH'S LEMMA
 DA  - D:20070206
+ER  - 
+
+TY  - JOUR
+ID  - mahler1932
+AU  - Mahler, Kurt
+TI  - Zur Approximation der Exponentialfunktion und des Logarithmus. Teil I.
+T2  - Journal für die reine und angewandte Mathematik
+PY  - 1932
+DA  - 1932
+VL  - 166
+SP  - 118
+EP  - 136
+DO  - 10.1515/crll.1932.166.118
+UR  - https://doi.org/10.1515/crll.1932.166.118
 ER  - 
 
 TY  - JOUR
@@ -21966,6 +22029,22 @@ ID  - yang2017
 AU  - Yang, Lei
 TI  - Modular curves, invariant theory and E8
 UR  - https://arxiv.org/abs/1704.01735
+ER  - 
+
+TY  - JOUR
+ID  - yao-knuth1975
+AU  - Yao, Andrew C.
+AU  - Knuth, Donald E.
+TI  - Analysis of the subtractive algorithm for greatest common divisors
+T2  - Proceedings of the National Academy of Sciences
+PY  - 1975
+DA  - 1975/12
+VL  - 72
+IS  - 12
+SP  - 4720
+EP  - 4722
+DO  - 10.1073/pnas.72.12.4720
+UR  - https://doi.org/10.1073/pnas.72.12.4720
 ER  - 
 
 TY  - JOUR

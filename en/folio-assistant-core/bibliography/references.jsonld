@@ -720,6 +720,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/2311.05446"
     },
     {
+      "@id": "references/aistleitner-borda2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A conjecture of Zagier and the value distribution of quantum modular forms",
+      "dcterms:creator": [
+        "Aistleitner, Christoph",
+        "Borda, Bence"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:isPartOf": "Journal of the European Mathematical Society",
+      "bibo:volume": "27",
+      "bibo:issue": "12",
+      "bibo:pages": "5043-5092",
+      "bibo:doi": "10.4171/jems/1468",
+      "dcterms:identifier": "https://doi.org/10.4171/jems/1468"
+    },
+    {
       "@id": "references/aiston-morton-1997",
       "@type": [
         "fabio:Work",
@@ -3649,15 +3668,20 @@
       "@id": "references/bettin-drappeau2019",
       "@type": [
         "fabio:Work",
-        "bibo:Article"
+        "bibo:AcademicArticle"
       ],
       "dcterms:title": "Modularity and value distribution of quantum invariants of hyperbolic knots",
       "dcterms:creator": [
         "Bettin, S.",
         "Drappeau, S."
       ],
-      "dcterms:issued": "2019",
-      "dcterms:identifier": "https://arxiv.org/abs/1905.02045"
+      "dcterms:issued": "2022-04",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "382",
+      "bibo:issue": "3-4",
+      "bibo:pages": "1631-1679",
+      "bibo:doi": "10.1007/s00208-021-02288-2",
+      "dcterms:identifier": "https://doi.org/10.1007/s00208-021-02288-2"
     },
     {
       "@id": "references/beukers1979",
@@ -5762,6 +5786,22 @@
       "bibo:pages": "1037-1039",
       "bibo:doi": "10.1016/j.crma.2011.09.002",
       "dcterms:identifier": "https://doi.org/10.1016/j.crma.2011.09.002"
+    },
+    {
+      "@id": "references/bugeaud2004",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Approximation by Algebraic Numbers",
+      "dcterms:creator": [
+        "Bugeaud, Yann"
+      ],
+      "dcterms:issued": "2004",
+      "dcterms:publisher": "Cambridge University Press",
+      "bibo:doi": "10.1017/CBO9780511542886",
+      "bibo:isbn": "978-0521823296",
+      "dcterms:identifier": "https://doi.org/10.1017/CBO9780511542886"
     },
     {
       "@id": "references/ant-v14-n7-s-p06",
@@ -19251,6 +19291,24 @@
       "bibo:doi": "10.4310/AJM.1999.v3.n1.a5"
     },
     {
+      "@id": "references/lawvere1973",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Metric spaces, generalized logic, and closed categories",
+      "dcterms:creator": [
+        "Lawvere, F. William"
+      ],
+      "dcterms:issued": "1973-12",
+      "dcterms:isPartOf": "Rendiconti del Seminario Matematico e Fisico di Milano",
+      "bibo:volume": "43",
+      "bibo:issue": "1",
+      "bibo:pages": "135-166",
+      "bibo:doi": "10.1007/BF02924844",
+      "dcterms:identifier": "https://doi.org/10.1007/BF02924844"
+    },
+    {
       "@id": "references/le2000",
       "@type": [
         "fabio:Work",
@@ -20638,6 +20696,23 @@
       "dcterms:issued": "D:20070206",
       "dcterms:source": "library/roth-lemma/manifest.jsonld",
       "dcterms:hasVersion": "library/roth-lemma"
+    },
+    {
+      "@id": "references/mahler1932",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Zur Approximation der Exponentialfunktion und des Logarithmus. Teil I.",
+      "dcterms:creator": [
+        "Mahler, Kurt"
+      ],
+      "dcterms:issued": "1932",
+      "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+      "bibo:volume": "166",
+      "bibo:pages": "118-136",
+      "bibo:doi": "10.1515/crll.1932.166.118",
+      "dcterms:identifier": "https://doi.org/10.1515/crll.1932.166.118"
     },
     {
       "@id": "references/arxiv-2202.03067v4",
@@ -31754,6 +31829,25 @@
         "Yang, Lei"
       ],
       "dcterms:identifier": "https://arxiv.org/abs/1704.01735"
+    },
+    {
+      "@id": "references/yao-knuth1975",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Analysis of the subtractive algorithm for greatest common divisors",
+      "dcterms:creator": [
+        "Yao, Andrew C.",
+        "Knuth, Donald E."
+      ],
+      "dcterms:issued": "1975-12",
+      "dcterms:isPartOf": "Proceedings of the National Academy of Sciences",
+      "bibo:volume": "72",
+      "bibo:issue": "12",
+      "bibo:pages": "4720-4722",
+      "bibo:doi": "10.1073/pnas.72.12.4720",
+      "dcterms:identifier": "https://doi.org/10.1073/pnas.72.12.4720"
     },
     {
       "@id": "references/yao2024",

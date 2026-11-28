@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1776,
+      "count": 1766,
       "unit": "open beans"
     }
   },
@@ -79,8 +79,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-25T17:06:54Z",
-      "updatedAt": "2026-06-25T17:13:17Z",
-      "preview": "Build/locate GB-depth = max hook length on YoungDiagram (Mathlib YoungDiagram cached; hookLength may need building from cells). De-abstract dGB. File: QOU/BraidKnot/TwoFiltrationBridge.lean (already YoungDiagram-based after #2797).\n\nDone 2026-06-25: hookLength+gbDepth built (max hook over YoungDiagram cells); TwoFiltrationBridge.dGB de-abstracted. lean-direct exit 0.",
+      "updatedAt": "2026-11-28T15:11:06Z",
+      "preview": "Build/locate GB-depth = max hook length on YoungDiagram (Mathlib YoungDiagram cached; hookLength may need building from cells). De-abstract dGB. File: QOU/BraidKnot/TwoFiltrationBridge.lean (already YoungDiagram-based after #2797).\n\nDone 2026-06-25: hookLength+gbDepth built (max hook over YoungDiagram cells); TwoFiltrationBridge.dGB de-abstracted. lean-direct exit 0.\n\n- **2026-11-28 (merge-steward",
       "file": "beans/defs/0bt9--t1-twofiltrationbridgedgb-hook-length-over-youngdi.md"
     },
     {
@@ -1080,14 +1080,14 @@
     {
       "id": "46ke",
       "title": "Integration: canonical watcher - hidden codata literals rollup (53 scripts)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-21T21:44:26Z",
-      "updatedAt": "2026-11-16T20:23:00Z",
+      "updatedAt": "2026-11-28T15:11:06Z",
       "preview": "## 2026-06-22 — PR #2606 (branch claude/tender-wright-oyyyky)\nRouted 3 high-value production scripts off hardcoded CODATA literals:\n- meson_mass_from_hecke.py (7 literals → registry; output bit-identical)\n- beta-decay-from-q.py (m_e/m_e_err → M_E_MEV/M_E_MEV_ERR; output unchanged)\n- canonical_isotope_witness.py (u→MeV → new public U_MEV export; identical)\nAdded public U_MEV alias + __all__ entry t",
       "file": "beans/defs/46ke--integration-canonical-watcher-hidden-codata-litera.md"
     },
@@ -1528,14 +1528,14 @@
     {
       "id": "5lcg",
       "title": "Try ζ₄-residue route: Lean-certify the scope-(b) exclusion + pin surviving cubic C(y)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-07T14:01:52Z",
-      "updatedAt": "2026-11-17T06:35:30Z",
+      "updatedAt": "2026-11-28T15:18:44Z",
       "preview": "## 2026-11-17 — ζ₄-Residue Scope-(b) Exclusion & Surviving Cubic `C(y)` (`litlfred/qou#8227`)\n- Formalized `zeta4SymmetricOddTerm_eq_zero`, `zeta4_fourth_power_eq_one`, `survivingCubic_add_one_eq_factored`, and `survivingCubic_at_one_add_one_eq_zero` in `folio/quantum-observable-universe/lean/QOU/Foundations/Zeta4GenericRingPlancherel.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` va",
       "file": "beans/defs/5lcg--try-ζ-residue-route-lean-certify-the-scope-b-excl.md"
     },
@@ -3382,14 +3382,14 @@
     {
       "id": "cdup",
       "title": "The cell-content definition exists five times in the Lean tree, under four names",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-59vq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-16T11:00:00Z",
-      "updatedAt": "2026-11-18T11:23:08Z",
+      "updatedAt": "2026-11-28T15:11:06Z",
       "preview": "Found while adding a sixth — caught in review of my own PR (#5205, bean `wpdb`).\n\n`(c.2 : ℤ) - (c.1 : ℤ)` — the content / diagonal index of a Young-diagram cell —\nis defined **verbatim** in five places under four names:\n\n| declaration | file |\n|---|---|\n| `QOU.SchurWeyl.cellContent` | `SchurWeyl/HoefsmitRep.lean:115` |\n| `QOU.BraidKnot.IdentityAArmLeg.content` | `BraidKnot/IdentityAArmLeg.lean:73`",
       "file": "beans/defs/cdup--five-copies-of-the-content-definition-in-the-lean-tree.md"
     },
@@ -43661,14 +43661,14 @@
     {
       "id": "qou-hnri",
       "title": "Three different filtrations are all called depth: transcendence n, partition depth(lambda), curvature-rank k",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-lv2z",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T13:59:16Z",
-      "updatedAt": "2026-10-04T15:25:04Z",
+      "updatedAt": "2026-11-28T15:18:44Z",
       "preview": "MEASURED 2026-09-04, and it has produced repeated errors including my own. THREE distinct filtrations in this corpus are all indexed by something called 'depth':\n\n  1. TRANSCENDENCE / iterated-integral depth n   - G^(n) adjoins Li_n^q; tau_arch(G^(n)) subset P_n. Moved ADDITIVELY by the q-shuffle. (def:hq-bi-filtration, horizontal axis)\n  2. KNOT / Hecke cell K                         - refined by",
       "file": "beans/defs/qou-hnri--three-different-filtrations-are-all-called-depth-t.md"
     },
@@ -65798,7 +65798,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T14:45:01Z",
+      "updatedAt": "2026-11-28T15:18:44Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -81901,15 +81901,15 @@
     {
       "id": "qou-zkzs",
       "title": "Land Milnor exposition drain — review+prepare-merge ~9 block-split PRs",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-24T15:43:42Z",
-      "updatedAt": "2026-10-04T15:21:07Z",
-      "preview": "",
+      "updatedAt": "2026-11-28T15:18:44Z",
+      "preview": "- **2026-11-28 (merge-steward)**: Verified already merged on `origin/main` and verified in PR `#10041` (`c62fa6218d668f8cfe923830e90be84130c8f9b3`). Marked `completed`.",
       "file": "beans/defs/qou-zkzs--land-milnor-exposition-drain-reviewprepare-merge-9.md"
     },
     {
@@ -82223,14 +82223,14 @@
     {
       "id": "qou-zovy",
       "title": "ROUTE F: drain the three-depth notation collision in the notation register",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-lv2z",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T20:42:09Z",
-      "updatedAt": "2026-10-04T15:13:53Z",
+      "updatedAt": "2026-11-28T15:18:44Z",
       "preview": "ROUTE F of epic qou-2q85. Cheap hygiene, worth doing regardless of which route is chosen, and it is the direct countermeasure to an error class that produced SEVEN corrections in one session.\n\nTHREE FILTRATIONS ARE ALL INDEXED BY SOMETHING CALLED 'DEPTH':\n  1. TRANSCENDENCE / iterated-integral depth n - G^(n) adjoins Li_n^q; tau_arch(G^(n)) subset P_n. Moved ADDITIVELY by the q-shuffle.\n  2. KNOT ",
       "file": "beans/defs/qou-zovy--route-f-drain-the-three-depth-notation-collision-i.md"
     },
@@ -82607,7 +82607,7 @@
     {
       "id": "qou-zuk4",
       "title": "Geometric u(q₀): real boost u=ln q₀ is muon-sign-correct under corrected form but refuted as full map (nearly-const across anchors); sign-flip needs the boost→spin complex part (diagonal-crossing). Correct third wrong-form probe.",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-avtq",
@@ -82616,21 +82616,21 @@
         "qou-cds1"
       ],
       "createdAt": "2026-07-27T00:27:42Z",
-      "updatedAt": "2026-11-15T17:33:15Z",
+      "updatedAt": "2026-11-28T15:18:44Z",
       "preview": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: EVIDENCE-UNRELIABLE.** Both conclusions presuppose the anchor sign flip, which CAL-3 does not resolve, and the C-frame swing. Redo after qou-cds1 or a sign-resolved c3.\n\nEvidence: Commit 81ae834c38. \"Muon-sign-correct\" and \"sign-flip needs spin\" both presuppose the anchor signs (unresolved per the witness). \"Nearly co",
       "file": "beans/defs/qou-zuk4--geometric-uq-real-boost-uln-q-is-muon-sign-correct.md"
     },
     {
       "id": "qou-zuln",
       "title": "Forked producer scripts: 4 pairs diverged across the reorg, each writing its own witness copy",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-15T23:17:41Z",
-      "updatedAt": "2026-10-04T15:19:16Z",
+      "updatedAt": "2026-11-28T15:11:06Z",
       "preview": "## Found while closing qou-zdz5 (PR #5170)\n\n#5170 fixed `computations/knot-volumes.py`, whose witness was frozen because\nthe producer wrote beside itself while consumers cited a different directory.\nFixed with the `output_dir=` argument `WitnessBuilder.wrap_legacy` already\nhad. I then swept the other 24 duplicate-basename witnesses for the same\nshape and found something different — and worse.\n\n## ",
       "file": "beans/defs/qou-zuln--forked-producer-scripts-4-pairs-diverged-across-th.md"
     },
@@ -82693,14 +82693,14 @@
     {
       "id": "qou-zuva",
       "title": "M6: redo q-beta-cos-resummation family in convention D",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-wxhi",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-10T08:58:08Z",
-      "updatedAt": "2026-11-16T17:56:00Z",
+      "updatedAt": "2026-11-28T15:18:44Z",
       "preview": "nuclear-interactions/q-beta-cos-resummation.md:8,12 and table data use z_C; residual +305.7 ppm is C-measured (6 users). Overlaps qou-cds1. Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.\n\n\n2026-10-10: redone in D on PR #7562 (subagent, reviewed). Ruled base 0.4447004085 MeV (-431571.8 ppm); cos factor 0.99918 makes it worse (-432037.5 ppm), forced since ",
       "file": "beans/defs/qou-zuva--m6-redo-q-beta-cos-resummation-family-in-conventio.md"
     },
@@ -82987,14 +82987,14 @@
     {
       "id": "qou-zzhw",
       "title": "PentagonUvCommutation's placeholder theorem is vacuous (∨ True) — now that it compiles, the vacuity scanner will see it",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5p7n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T21:40:00Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-28T15:11:06Z",
       "preview": "Surfaced while draining `QOU/QuantumBloch/PentagonUvCommutation.lean` (bean\nqou-rc7b). Flagging rather than silently greening it.\n\n## The issue\n\n`pentagon_uv_commutation_inter_level_placeholder` concludes\n\n    u * v = q • (v * u) ∨ True\n\nand is proved `exact Or.inr trivial`. The right disjunct makes the statement\n**assert nothing** — it is `proof-no-trivial-true` from\n`.claude/skills/local/lean-pr",
       "file": "beans/defs/qou-zzhw--pentagonuvcommutations-placeholder-theorem-is-vacu.md"
     },
@@ -87738,12 +87738,6 @@
     {
       "kind": "blocked-without-expiry",
       "bean": "qou-cds1",
-      "blocks": "qou-zuk4",
-      "detail": "blocks `qou-zuk4` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-cds1",
       "blocks": "zqtv",
       "detail": "blocks `zqtv` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
     },
@@ -88115,13 +88109,13 @@
         "status": "todo",
         "epics": 6,
         "total": 451,
-        "closed": 309,
-        "open": 142,
+        "closed": 312,
+        "open": 139,
         "inProgress": 11,
-        "todo": 131,
+        "todo": 128,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6851441241685144
+        "share": 0.6917960088691796
       },
       {
         "id": "qou-a46k",
@@ -88205,13 +88199,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 127,
-        "open": 244,
-        "inProgress": 173,
+        "closed": 129,
+        "open": 242,
+        "inProgress": 171,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3423180592991914
+        "share": 0.3477088948787062
       },
       {
         "id": "qou-vkmt",
@@ -88280,13 +88274,13 @@
         "status": "in-progress",
         "epics": 9,
         "total": 433,
-        "closed": 186,
-        "open": 247,
+        "closed": 187,
+        "open": 246,
         "inProgress": 132,
-        "todo": 115,
+        "todo": 114,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4295612009237875
+        "share": 0.43187066974595845
       },
       {
         "id": "suwr",
@@ -88310,13 +88304,13 @@
         "status": "in-progress",
         "epics": 12,
         "total": 790,
-        "closed": 252,
-        "open": 538,
-        "inProgress": 275,
-        "todo": 263,
+        "closed": 255,
+        "open": 535,
+        "inProgress": 273,
+        "todo": 262,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3189873417721519
+        "share": 0.3227848101265823
       },
       {
         "id": "szkf",
@@ -88490,13 +88484,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 92,
-        "open": 301,
-        "inProgress": 180,
+        "closed": 93,
+        "open": 300,
+        "inProgress": 179,
         "todo": 120,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.2340966921119593
+        "share": 0.2366412213740458
       },
       {
         "id": "qou-u8fj",
@@ -88545,8 +88539,8 @@
       }
     ],
     "orphanOpen": 138,
-    "openTotal": 1776,
-    "coveredOpen": 1630,
+    "openTotal": 1766,
+    "coveredOpen": 1620,
     "duplicateIds": 0
   }
 }
