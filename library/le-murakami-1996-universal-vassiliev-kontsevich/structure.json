@@ -1,0 +1,616 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "le-murakami-1996-universal-vassiliev-kontsevich",
+ "source": {
+  "file": "le-murakami-1996-universal-vassiliev-kontsevich.pdf",
+  "sha256": "04b195a2ed9fd7be0f21ac81593db2a81ac30b5ba320bba14463c6bcce31df2b",
+  "bytes": 2155793,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:12:48Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "The universal Vassiliev-Kontsevich invariant for framed oriented links",
+  "authors_raw": "TU QUOC THANG LE",
+  "title_lines": [
+   "COMPOSITIO MATHEMATICA"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Title": "The universal Vassiliev-Kontsevich invariant for framed oriented links",
+   "Author": "Tu Quoc Thang Le Jun Murakami",
+   "Producer": "pdfTeX-1.40.16",
+   "Creator": "NUMDAM",
+   "CreationDate": "D:20241104132608+01'00'"
+  },
+  "title_raw": "The universal Vassiliev-Kontsevich invariant for framed oriented links",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "The universal Vassiliev-Kontsevich invariant for framed oriented links",
+   "heading": "C OMPOSITIO M ATHEMATICA",
+   "text": "The universal Vassiliev-Kontsevich invariant for framed oriented links",
+   "corroborated_by": [
+    "text",
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Then",
+   "page": 8,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.7,
+   "evidence": [
+    "style",
+    "numbered-style"
+   ],
+   "page_label": "47"
+  },
+  {
+   "level": 1,
+   "title": "The Kontsevich integral",
+   "page": 12,
+   "source": "inferred",
+   "number": "6",
+   "confidence": 0.9,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "51"
+  },
+  {
+   "level": 2,
+   "title": "OTHER REALIZATIONS OF P n",
+   "page": 16,
+   "source": "inferred",
+   "number": "9.1",
+   "confidence": 0.9,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "PROOF OF PROPOSITION 3",
+   "page": 19,
+   "source": "inferred",
+   "number": "9.3",
+   "confidence": 0.9,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "58"
+  },
+  {
+   "level": 1,
+   "title": "Bar1]):",
+   "page": 20,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.7,
+   "evidence": [
+    "style",
+    "numbered-style"
+   ],
+   "page_label": "59"
+  },
+  {
+   "level": 1,
+   "title": "Pn C[6n",
+   "page": 23,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": "62"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgement",
+   "page": 24,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.7,
+   "evidence": [
+    "style",
+    "stock-name"
+   ],
+   "page_label": "63"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "",
+   "page": 3,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "42"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "",
+   "page": 7,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "46"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "",
+   "page": 11,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "50"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "",
+   "page": 16,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "55"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "56"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "59"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "61"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "",
+   "page": 23,
+   "confidence": 0.6,
+   "evidence": [
+    "graphic"
+   ],
+   "page_label": "62"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 8,
+   "n_chars": 14993,
+   "n_words": 2658,
+   "label_start": null,
+   "label_end": "47"
+  },
+  {
+   "id": "sec-000-then",
+   "number": null,
+   "title": "Then",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 12,
+   "n_chars": 6624,
+   "n_words": 1219,
+   "label_start": "47",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-001-6-the-kontsevich-integral",
+   "number": "6",
+   "title": "The Kontsevich integral",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 16,
+   "n_chars": 5687,
+   "n_words": 1081,
+   "label_start": "51",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-002-91-other-realizations-of-p-n",
+   "number": "9.1",
+   "title": "OTHER REALIZATIONS OF P n",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 19,
+   "n_chars": 6662,
+   "n_words": 1214,
+   "label_start": "55",
+   "label_end": "58"
+  },
+  {
+   "id": "sec-003-93-proof-of-proposition-3",
+   "number": "9.3",
+   "title": "PROOF OF PROPOSITION 3",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 20,
+   "n_chars": 2183,
+   "n_words": 437,
+   "label_start": "58",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-004-bar1",
+   "number": null,
+   "title": "Bar1]):",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 23,
+   "n_chars": 5873,
+   "n_words": 1065,
+   "label_start": "59",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-005-pn-c6n",
+   "number": null,
+   "title": "Pn C[6n",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 24,
+   "n_chars": 972,
+   "n_words": 201,
+   "label_start": "62",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-006-acknowledgement",
+   "number": null,
+   "title": "Acknowledgement",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 25,
+   "n_chars": 4238,
+   "n_words": 614,
+   "label_start": "63",
+   "label_end": "64"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 7,
+  "toc_inferred_entries": 8,
+  "toc_inferred_mean_confidence": 0.75,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 8,
+  "figure_sequence_gaps": [
+   "figure 3"
+  ],
+  "page_label_conflicts": {
+   "count": 24,
+   "items": [
+    "p2: pdf-labels 1, printed 41",
+    "p3: pdf-labels 2, printed 42",
+    "p4: pdf-labels 3, printed 43",
+    "p5: pdf-labels 4, printed 44",
+    "p6: pdf-labels 5, printed 45",
+    "p7: pdf-labels 6, printed 46",
+    "p8: pdf-labels 7, printed 47",
+    "p9: pdf-labels 8, printed 48",
+    "p10: pdf-labels 9, printed 49",
+    "p11: pdf-labels 10, printed 50",
+    "p12: pdf-labels 11, printed 51",
+    "p13: pdf-labels 12, printed 52",
+    "p14: pdf-labels 13, printed 53",
+    "p15: pdf-labels 14, printed 54",
+    "p16: pdf-labels 15, printed 55",
+    "p17: pdf-labels 16, printed 56",
+    "p18: pdf-labels 17, printed 57",
+    "p19: pdf-labels 18, printed 58",
+    "p20: pdf-labels 19, printed 59",
+    "p21: pdf-labels 20, printed 60",
+    "p22: pdf-labels 21, printed 61",
+    "p23: pdf-labels 22, printed 62",
+    "p24: pdf-labels 23, printed 63",
+    "p25: pdf-labels 24, printed 64"
+   ]
+  },
+  "sections": 8,
+  "chars_total": 47232,
+  "furniture_lines_stripped": 0,
+  "headings_tidied": [
+   {
+    "title": "Pn",
+    "page": 24,
+    "action": "dropped",
+    "why": "a single short word"
+   }
+  ]
+ }
+}
