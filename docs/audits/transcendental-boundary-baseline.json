@@ -165,9 +165,6 @@
    "analysis",
    "transcendental-function"
   ],
-  "BraidKnotOctonion/jet_convergence_classical_limit.lean": [
-   "analysis"
-  ],
   "BraidKnotOctonion/lagrange_resolvent_transform.lean": [
    "real-completion",
    "transcendental-function"
@@ -442,6 +439,7 @@
    "transcendental-function"
   ],
   "MathlibExt/RothContradiction.lean": [
+   "real-completion",
    "transcendental-function"
   ],
   "MathlibExt/RothFinalAssembly.lean": [
