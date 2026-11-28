@@ -9488,11 +9488,11 @@ The braid group $B_3$ acts on $V^{\otimes 3}$ by letting $\sigma_i$ braid the $i
 \end{example}
 
 \phantomsection\label{sec:knot-notation-convention}
-Particles in this framework are identified with their knots. The notation is $\mathfrak{K}_x^{\pm}$, where $x$ designates the particle and $\pm$ designates the knot's chirality. The superscript denotes \textbf{mirror reflection}, $T_{m,n}^{\sigma} = T_{m,-n}$; what that mirror \emph{means} physically depends on the sector. In the lepton sector it exchanges a particle with its antiparticle (charge conjugation): $\mathfrak{K}_e^- = T_{2,3}$ is the electron, $\mathfrak{K}_e^+ = T_{2,3}^{\sigma}$ the positron. Quarks are not torus knots: each quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter, and $T_{2,n}$ names its \textbf{lepton partner}. In the quark sector the mirror exchanges a quark with its \textbf{weak-isospin partner}, not with its antiquark: $\mathfrak{u} \leftarrow T_{2,3}$ and $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$ are the up and down quarks of one doublet, and likewise $(\mathfrak{c}, \mathfrak{s})$ at $n = 5$, where the arrow reads "has lepton partner". Concretely the mirror flips the quark strand's crossing orientation, and the weak isospin is that sign: $T_3 =\allowbreak{} \tfrac{1}{2}\mathrm{sgn}\,\kappa$ with $\kappa(\mathfrak{u},\mathfrak{c},\mathfrak{t}) =\allowbreak{} +(3,5,7)$ and $\kappa(\mathfrak{d},\mathfrak{s},\mathfrak{b}) =\allowbreak{} -(3,5,7)$ (\texttt{qou:\allowbreak{}QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}Meson\allowbreak{}Operator\allowbreak{}Selection\allowbreak{}T3.\allowbreak{}T3}). The magnitude $\vert \kappa\vert $ is the lepton partner's crossing count, a generation label; the sign is the quark's own crossing orientation. Reading the quark rows as charge conjugation instead would assert $\mathfrak{d} = \bar{\mathfrak{u}}$, identifying charge $-1/3$ with charge $-2/3$.
+Particles in this framework are identified with braid closures. We write $\mathfrak{K}_x^{\pm}$, where $x$ designates the particle and $\pm$ designates chirality under \textbf{mirror reflection} (braid inversion / crossing reversal, $T_{m,n}^{\sigma} = T_{m,-n}$). What that mirror means physically depends on the sector. In the charged-lepton sector, the primary working ladder consists of the least-crossing non-split prime two-component closures of odd three-braids in $B_3$: $\mathfrak{K}_e^- = 2^2_1 = T(2,2)$ ($\sigma_0\sigma_1\sigma_0$), $\mathfrak{K}_\mu^- = 4^2_1 = T(2,4)$ ($\sigma_0^4\sigma_1^{-1}$), and $\mathfrak{K}_\tau^- = 5^2_1$ (the Whitehead link $L5a1$, closure of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$), while the single-component two-strand torus knots $T_{2,3}, T_{2,5}, T_{2,7}$ ($\sigma_0^{2m+1} \in B_2$) are retained as a two-strand comparison model; in both ladders, mirror reflection exchanges a lepton with its antiparticle (charge conjugation). Quarks are not torus knots: each quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter, and $T_{2,n}$ names its two-strand \textbf{generation-partner winding label}. In the quark sector the mirror exchanges a quark with its \textbf{weak-isospin partner}, not with its antiquark: $\mathfrak{u} \leftarrow T_{2,3}$ and $\mathfrak{d} \leftarrow T_{2,3}^{\sigma}$ are the up and down quarks of one doublet, and likewise $(\mathfrak{c}, \mathfrak{s})$ at $n = 5$, where the arrow reads "has winding partner". Concretely the mirror flips the quark strand's crossing orientation, and the weak isospin is that sign: $T_3 =\allowbreak{} \tfrac{1}{2}\mathrm{sgn}\,\kappa$ with $\kappa(\mathfrak{u},\mathfrak{c},\mathfrak{t}) =\allowbreak{} +(3,5,7)$ and $\kappa(\mathfrak{d},\mathfrak{s},\mathfrak{b}) =\allowbreak{} -(3,5,7)$ (\texttt{qou:\allowbreak{}QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}Meson\allowbreak{}Operator\allowbreak{}Selection\allowbreak{}T3.\allowbreak{}T3}). The magnitude $\vert \kappa\vert $ is the two-strand generation winding count; the sign is the quark's own crossing orientation. Reading the quark rows as charge conjugation instead would assert $\mathfrak{d} = \bar{\mathfrak{u}}$, identifying charge $-1/3$ with charge $-2/3$.
 
 See \hyperref[tbl:knot-notation-convention-table1-data]{Table 1}.
 
-For amphichiral knots like $\mathfrak{K}_H$, the sign is trivial since $K \cong K^{\sigma}$; these are exactly the entries whose antiparticle column reads \emph{(self)}. The cinquefoil $\mathfrak{K}_\mu = T_{2,5}$ is \textbf{not} among them: no nontrivial torus knot is amphichiral, which is why $\mu^-$ and $\mu^+$ carry distinct knots just as $e^-$ and $e^+$ do.
+For amphichiral knots like $\mathfrak{K}_H = 4_1$, the sign is trivial since $K \cong K^{\sigma}$; these are the entries whose antiparticle column reads \emph{(self)}. The muon carrier $\mathfrak{K}_\mu = T(2,4)$ (and its two-strand backup $T_{2,5}$) is \textbf{not} among them: oriented positive and negative torus links/knots are chiral mirrors ($T(2,4) \neq T(2,-4)$ and $T_{2,5} \neq T_{2,-5}$), so $\mu^-$ and $\mu^+$ carry mirror-distinct closures just as $e^-$ and $e^+$ do, while $\tau^-$ and $\tau^+$ are distinguished by oriented three-strand mirror inversion of $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$.
 
 While the unknot $\mathfrak{K}_\nu$ is amphichiral unoriented, the left-handed neutrino $\nu_L$ and right-handed antineutrino $\nu_R^{\sigma}$ are distinguished by framing rather than knot type.
 
@@ -9530,16 +9530,16 @@ $\mathcal{B}_n$ & Borromean $n$-component link \\
   \caption{Table 1 from sec:knot-notation-convention}
   \label{tbl:knot-notation-convention-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{c>{\raggedright\arraybackslash}p{0.308\linewidth}ccc}
+\begin{tabular}{c>{\raggedright\arraybackslash}p{0.272\linewidth}ccc}
 \toprule
 $\mathfrak{K}$ & Knot & Alexander–Briggs & Particle ($+$) & Antiparticle ($-$) \\
 \midrule
 $\mathfrak{K}_\nu$ & unknot $0_1$ & $0_1$ & neutrino $\nu$ & $\nu^{\sigma}$ \\
 $\mathfrak{K}_g$ & Hopf link & $L2a1$ & gluon & (self) \\
 $\mathfrak{K}_e$ & positive Hopf link ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. trefoil $T_{2,3}$) & $T(2,2)$ (alt. $3_1$) & $e^-$ & $e^+$ \\
-$\mathfrak{K}_\mu$ & cinquefoil & $5_1$ & $\mu^-$ & $\mu^+$ \\
-$\mathfrak{K}_\tau$ & septafoil & $7_1$ & $\tau^-$ & $\tau^+$ \\
-$\mathfrak{K}_c$ & unknot strand; lepton partner $(2,5)$-torus knot & $0_1$ (partner $5_1$) & charm $c$ & $c^{\sigma}$ \\
+$\mathfrak{K}_\mu$ & Solomon torus link ($\sigma_0^4\sigma_1^{-1} \in B_3$; alt. cinquefoil $T_{2,5}$) & $T(2,4) = 4^2_1$ (alt. $5_1$) & $\mu^-$ & $\mu^+$ \\
+$\mathfrak{K}_\tau$ & Whitehead link ($\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$; alt. septafoil $T_{2,7}$) & $5^2_1 = L5a1$ (alt. $7_1$) & $\tau^-$ & $\tau^+$ \\
+$\mathfrak{K}_c$ & unknot strand; two-strand winding partner $T_{2,5}$ & $0_1$ (partner $5_1$) & charm $c$ & $c^{\sigma}$ \\
 $\mathfrak{K}_H$ & figure-eight & $4_1$ & Higgs $H$ & (self) \\
 \bottomrule
 \end{tabular}
@@ -12227,8 +12227,8 @@ Cohomology & dim & Degree & Knot basis element & Knot-particle / force \\
 $H^0$ & $1$ & $0$ & Point (trivial knot) & $\gamma$ (photon) \\
 $H^2$ & $1$ & $0$ & $\tau(1,0)$ (unknot) & $\nu / \nu^{\sigma}$ (neutrino) \\
 $H^{1,0}$ & $1$ & $1$ & $\tau(2,2)$ from $\sigma_0\sigma_1\sigma_0 \in B_3$ (alt. $\tau(2,3)$ trefoil) & $e^- / e^+$; partner label for $\mathfrak{u}/\mathfrak{d}$ \\
-$H^{1,0}$ & $1$ & $1$ & $\tau(2,5)$ (cinquefoil) & $\mu$; on divisor: gen-$2$ quarks \\
-$H^{1,0}$ & $1$ & $1$ & $\tau(2,7)$ (septafoil) & $\tau$-lepton; on divisor: gen-$3$ quarks \\
+$H^{1,0}$ & $1$ & $1$ & $\tau(2,4)$ from $\sigma_0^4\sigma_1^{-1} \in B_3$ (alt. $\tau(2,5)$ cinquefoil) & $\mu^- / \mu^+$; $\tau(2,5)$ partner label for gen-$2$ quarks \\
+$H^{1,0}$ & $1$ & $1$ & $5^2_1$ Whitehead from $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ (alt. $\tau(2,7)$ septafoil) & $\tau^- / \tau^+$; $\tau(2,7)$ partner label for gen-$3$ quarks \\
 $H^{1,0}$ & $1$ & $1$ & $\tau(3,5)$ & Weak force ($\beta$-decay vertex) \\
 $H^{0,1}$ & $1$ & $2$ & $\tau(2,9) = \tau(2,3^2)$ & Strong binding (gluon) \\
 $H^{0,1}$ & $1$ & $2$ & $\tau(3,4) = \tau(3,2^2)$ & Hopf\allowbreak{}${}^2$ binding (color) \\
@@ -13914,9 +13914,9 @@ One reserves $q$ for the aether parameter and $p$ for base points. The winding i
 Generator & Knot & Genus & Crossings & Particle sector \\
 \midrule
 $T_{1,0}$ & Unknot $0_1$ & $0$ & $0$ & Neutrino (trivial braiding) \\
-$T_{2,3}$ & Trefoil $3_1$ & $1$ & $3$ & Electron (gen. 1); lepton partner of $\mathfrak{u}$, $\mathfrak{d}$ \\
-$T_{2,5}$ & Cinquefoil $5_1$ & $2$ & $5$ & Muon (gen. 2); lepton partner of the gen-$2$ quarks \\
-$T_{2,7}$ & Septafoil $7_1$ & $3$ & $7$ & Tau (gen. 3); lepton partner of the gen-$3$ quarks \\
+$T_{2,3}$ & Trefoil $3_1$ & $1$ & $3$ & Gen. 1 winding partner of $\mathfrak{u}$, $\mathfrak{d}$; two-strand backup $e^-$ (primary $e^-\allowbreak{}: \sigma_0\sigma_1\sigma_0 \to\allowbreak{} 2^2_1$) \\
+$T_{2,5}$ & Cinquefoil $5_1$ & $2$ & $5$ & Gen. 2 winding partner of $\mathfrak{c}$, $\mathfrak{s}$; two-strand backup $\mu^-$ (primary $\mu^-\allowbreak{}: \sigma_0^4\sigma_1^{-1} \to\allowbreak{} 4^2_1$) \\
+$T_{2,7}$ & Septafoil $7_1$ & $3$ & $7$ & Gen. 3 winding partner of $\mathfrak{t}$, $\mathfrak{b}$; two-strand backup $\tau^-$ (primary $\tau^-\allowbreak{}: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$) \\
 $T_{3,4}$ & $8_{19}$ & $3$ & $8$ & Force carrier (Hopf\allowbreak{}${}^2$ color binding) \\
 $T_{3,5}$ & $10_{124}$ & $4$ & $10$ & Weak force ($\beta$-decay) \\
 \bottomrule
@@ -13951,9 +13951,9 @@ Having established that torus links $T(m, n)$ generate the hadron monoid under s
 The localized knot framework assigns a topological identity to each fundamental particle. This dictionary is derived from the categorical braiding on $V = V_{1/2}$. The $R$-matrix of $\mathcal{U}_q(\mathfrak{su}(2))$ endows $V^{\otimes n}$ with a faithful $B_n$-action. The $q$-Schur--Weyl duality decomposes $V^{\otimes n}$ into irreducible summands labelled by partitions $\lambda \vdash n$. By Alexander's theorem, every oriented knot is the closure of a braid $\beta \in B_n$. The Markov trace on the Iwahori--Hecke algebra $H_n(R, q)$ identifies each irreducible summand with a knot type.
 
 \textbf{Fermion--boson principle.}
-In the $T(2,n)$ torus family on the Bring's surface, the number of connected components is $\gcd(2,n)$. \textbf{Fermions} ($n$ odd) are knots (1 component, half-integer spin). \textbf{Bosons} ($n$ even) are links (2 components, integer spin). Quarks are Borromean-linked unknots in the exceptional divisor.
+Within the single-generator two-strand $T(2,n)$ torus family on Bring's surface, the number of connected components is $\gcd(2,n)$: odd-$n$ torus knots have $1$ component and even-$n$ torus links have $2$ components. In the primary three-strand charged-lepton ladder ($e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \to\allowbreak{} T(2,2)$, $\mu^-\allowbreak{} = \sigma_0^4\sigma_1^{-1} \to\allowbreak{} T(2,4)$, $\tau^-\allowbreak{} = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$), all three odd three-braids close to two-component links, so their fermionic statistics remain open outside the two-strand $T(2,n)$ rule (\hyperref[prop:fermion-boson-knot-link]{fermion--boson principle}). Quarks are Borromean-linked unknots in the exceptional divisor.
 
-\textbf{Table 1: Fermion sector} (knots, 1 component).
+\textbf{Table 1: Lepton and higher-genus matter/binding sector} (three-strand primary closures with two-strand $T(2,2m+1)$ backups).
 
 See \hyperref[tbl:knot-particle-dictionary-table1-data]{Table 1}.
 
@@ -13971,7 +13971,7 @@ Each quark is an \textbf{unknot} ($0_1$) within the Borromean braid $\mathcal{B}
 
 See \hyperref[tbl:knot-particle-dictionary-table4-data]{Table 4}.
 
-\textbf{Precision data.} All torus knots have zero hyperbolic volume ($\mathrm{Vol} = 0$), so their bare mass vanishes. Mass arises entirely from crossing energy $\mathfrak{E}_{\times}(q) =\allowbreak{} \tfrac{1}{2}(q -\allowbreak{} q^{-1})$ at each self-crossing and from Hopf linking. The figure-eight knot ($4_1$) is the unique amphichiral knot among the building-block knots, and is the one driving the mass mechanism, with $\mathrm{Vol}(4_1) = 2.0299$. Jones polynomial values at $q = q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) are listed for the building-block knots.
+\textbf{Precision data.} All torus knots and torus links have zero hyperbolic volume ($\mathrm{Vol} = 0$), whereas the Whitehead link closure $5^2_1$ of the three-strand tau word carries $\mathrm{Vol}(5^2_1) =\allowbreak{} 4G \approx\allowbreak{} 3.6639$. The figure-eight knot ($4_1$) is the amphichiral scalar knot driving the Higgs period coupling, with $\mathrm{Vol}(4_1) \approx 2.0299$. Jones polynomial values at the proton-pinned aether parameter $q = q_0 \approx 1.1099785827513808$ (with the muon-ratio pin held in reserve) are listed for the building-block knots.
 
 In a bundle initial condition $\mathcal{S}_0$, each entry $(p_i, K_i)$ is one row of this dictionary placed at a specific point on $\mathbb{P}(V)$.
 \end{remark}
@@ -13986,9 +13986,9 @@ In a bundle initial condition $\mathcal{S}_0$, each entry $(p_i, K_i)$ is one ro
 Knot type & Symbol & Braid word & Particle / field & Genus & Crossings & Role in bundle \\
 \midrule
 Unknot & $T_{1,0}$ ($0_1$) & $\mathbf{1}$ & Neutrino $\nu$ & $0$ & $0$ & Trivial braiding; vacuum drag \\
-Hopf link (alt. trefoil) & $T(2,2)$ (alt. $T_{2,3} = 3_1$) & $\sigma_0\sigma_1\sigma_0 \in B_3$ (alt. $\sigma_0^3 \in B_2$) & Electron $e^-$ & $1$ & $3$ & Primary 3-strand lepton ($T_{2,3}$ single-component alt.) \\
-Cinquefoil & $T_{2,5}$ ($5_1$) & $\sigma_0^5 \in B_2$ & Muon $\mu^-$ & $2$ & $5$ & Gen. 2 lepton on Reeb divisor \\
-Septafoil & $T_{2,7}$ ($7_1$) & $\sigma_0^7 \in B_2$ & Tau $\tau^-$ & $3$ & $7$ & Gen. 3 lepton on Reeb divisor \\
+Hopf link (alt. trefoil) & $T(2,2)$ (alt. $T_{2,3} = 3_1$) & $\sigma_0\sigma_1\sigma_0 \in B_3$ (alt. $\sigma_0^3 \in B_2$) & Electron $e^-$ & $0$ (alt. $1$) & $2$ (alt. $3$) & Primary 3-strand lepton ($T_{2,3}$ two-strand alt.) \\
+Solomon link (alt. cinquefoil) & $T(2,4) = 4^2_1$ (alt. $T_{2,5} = 5_1$) & $\sigma_0^4\sigma_1^{-1} \in B_3$ (alt. $\sigma_0^5 \in B_2$) & Muon $\mu^-$ & $1$ (alt. $2$) & $4$ (alt. $5$) & Primary 3-strand gen. 2 lepton ($T_{2,5}$ two-strand alt.) \\
+Whitehead link (alt. septafoil) & $5^2_1 = L5a1$ (alt. $T_{2,7} = 7_1$) & $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ (alt. $\sigma_0^7 \in B_2$) & Tau $\tau^-$ & $1$ (alt. $3$) & $5$ (alt. $7$) & Primary 3-strand gen. 3 lepton, $\mathrm{Vol}=4G$ ($T_{2,7}$ two-strand alt.) \\
 $T_{2,9}$ & $T_{2,9}$ ($9_1$) & $\sigma_0^9 \in B_2$ & Strong binding & $4$ & $9$ & Gluonic binding; saturating genus \\
 $T_{3,4}$ & $T_{3,4}$ ($8_{19}$) & $(\sigma_0\sigma_1)^4 \in B_3$ & Hopf\allowbreak{}${}^2$ color binding & $3$ & $8$ & Force carrier sector $H^{0,1}$ \\
 $T_{3,5}$ & $T_{3,5}$ ($10_{124}$) & $(\sigma_0\sigma_1)^5 \in B_3$ & Weak force ($\beta$-decay) & $4$ & $10$ & Mediates $\beta$-decay vertex \\
@@ -14114,16 +14114,18 @@ $7^2_1$ (Whitehead-pair) & $\alpha$-$\alpha$ coupling $c_{\alpha\alpha} =\allowb
   \caption{Table 1 from rem:binding-knots-visual-inventory}
   \label{tbl:binding-knots-visual-inventory-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.189\linewidth}>{\raggedright\arraybackslash}p{0.189\linewidth}>{\raggedright\arraybackslash}p{0.189\linewidth}}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.185\linewidth}>{\raggedright\arraybackslash}p{0.185\linewidth}>{\raggedright\arraybackslash}p{0.185\linewidth}}
 \toprule
 Knot / link & Symbol & Braid (in $B_n$) & Binding role & First appearance \\
 \midrule
 Unknot & $0_1$ & $\mathbf{1} \in B_1$ & $\nu$, individual quark & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
-Hopf & $L2a1$ & $\sigma_0^2 \in B_2$ & gluon & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 2 \\
-Trefoil & $3_1$ & $\sigma_0^3 \in B_2$ & electron $e^-$ & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
-Cinquefoil & $5_1$ & $\sigma_0^5 \in B_2$ & muon $\mu^-$ & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
-Septafoil & $7_1$ & $\sigma_0^7 \in B_2$ & tau $\tau^-$ & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
-Figure-8 & $4_1$ & $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ & Higgs / mass mechanism (CAL-2 anchor) &  \\
+Hopf & $L2a1$ ($2^2_1$) & $\sigma_0^2 \in B_2$; $\sigma_0\sigma_1\sigma_0 \in B_3$ & gluon ($B_2$); primary electron $e^-$ ($B_3$) & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Tables 1, 2 \\
+Solomon & $L4a1$ ($4^2_1$) & $\sigma_0^4\sigma_1^{-1} \in B_3$ & primary muon $\mu^-$ ($T(2,4)$ closure) & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
+Whitehead & $L5a1$ ($5^2_1$) & $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ & primary tau $\tau^-$ ($\mathrm{Vol} = 4G$) & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
+Trefoil & $3_1$ & $\sigma_0^3 \in B_2$ & two-strand backup $e^-$; partner of $\mathfrak{u},\mathfrak{d}$ & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
+Cinquefoil & $5_1$ & $\sigma_0^5 \in B_2$ & two-strand backup $\mu^-$; partner of $\mathfrak{c},\mathfrak{s}$ & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
+Septafoil & $7_1$ & $\sigma_0^7 \in B_2$ & two-strand backup $\tau^-$; partner of $\mathfrak{t},\mathfrak{b}$ & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
+Figure-8 & $4_1$ & $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ & Higgs / period-coupling mechanism ($q_0$ proton-pinned) &  \\
 $T_{2,9}$ & $9_1$ & $\sigma_0^9 \in B_2$ & strong (gluonic, saturating genus) & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
 $T_{3,4}$ & $8_{19}$ & $(\sigma_0\sigma_1)^4 \in B_3$ & Hopf\allowbreak{}$^2$ color binding & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
 $T_{3,5}$ & $10_{124}$ & $(\sigma_0\sigma_1)^5 \in B_3$ & $\beta$-decay vertex & \hyperref[rem:knot-particle-dictionary]{knot-particle-dictionary} Table 1 \\
@@ -14269,23 +14271,23 @@ The proposition classifies the two-strand torus family $T(2,n)$ only. In the pri
   \caption{Data table from prop:fermion-boson-knot-link}
   \label{tbl:fermion-boson-knot-link-table-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{r c l c c l}
+\begin{tabular}{rclcc>{\raggedright\arraybackslash}p{0.481\linewidth}}
 \toprule
 $n$ & $\gcd(2,n)$ & Type & $\alpha_V$ & Statistics & Particle \\
 \midrule
 2 & 2 & Link & $= 0$ & Boson & Gluon \\
-3 & 1 & Knot & $\neq 0$ & Fermion & Electron (backup reading) \\
-4 & 2 & Link & $= 0$ & Boson & $W$ boson \\
-5 & 1 & Knot & $\neq 0$ & Fermion & Muon \\
+3 & 1 & Knot & $\neq 0$ & Fermion & Electron (two-strand backup reading) \\
+4 & 2 & Link & $= 0$ & Boson & $W$ boson (in $B_2$; $\sigma_0^4\sigma_1^{-1} \in B_3$ is primary $\mu^-$) \\
+5 & 1 & Knot & $\neq 0$ & Fermion & Muon (two-strand backup reading) \\
 6 & 2 & Link & $= 0$ & Boson & $Z$ boson \\
-7 & 1 & Knot & $\neq 0$ & Fermion & Tau \\
+7 & 1 & Knot & $\neq 0$ & Fermion & Tau (two-strand backup reading) \\
 8 & 2 & Link & $= 0$ & Boson & Higgs? \\
 9 & 1 & Knot & $\neq 0$ & Fermion & Saturating \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The electron is the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link; the trefoil row is its backup reading. The table does not classify the electron's statistics, which remain open.
+In the primary three-strand charged-lepton ladder, $e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \in B_3$ (Hopf closure $T(2,2)$), $\mu^-\allowbreak{} = \sigma_0^4\sigma_1^{-1} \in B_3$ (Solomon closure $T(2,4)$), and $\tau^-\allowbreak{} = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ (Whitehead closure $5^2_1$) all close to two-component links; the $T(2,3)$, $T(2,5)$, and $T(2,7)$ rows record their two-strand backup readings. The two-strand $T(2,n)$ rule above does not classify the statistics of the three-strand charged leptons, which remain open.
 \end{table}
 
 \begin{proof}[{Proof of fermion boson knot link}]
@@ -14606,25 +14608,25 @@ One uses this conjecture to upgrade the heuristic confinement filtration to a $\
 \label{sec:lepton-meson-structural-parallel}
 \sectionannot{sec:lepton-meson-structural-parallel}
 \phantomsection\label{prose:lepton-meson-parallel}
-Leptons and mesons occupy dual positions in the Hecke hierarchy. Both are indexed by the torus-knot family $T(2,n)$. Both participate in a mass-ratio tower governed by hyperbolic volume. Both feature the flavor transition $3 \to 5$ (electron $\to$ muon; $d$-quark $\to$ $s$-quark).
+Within the preserved two-strand torus-knot comparison model, leptons and mesons occupy dual positions in the Hecke hierarchy (whereas the primary three-strand charged-lepton ladder closes odd three-braids in $B_3$ to the two-component links $2^2_1 = T(2,2)$, $4^2_1 = T(2,4)$, and $5^2_1$ Whitehead). In the two-strand comparison tower, both sectors are indexed by the torus-knot family $T(2,n)$, participate in a mass-ratio tower governed by hyperbolic volume, and feature the winding transition $3 \to 5$ (two-strand electron $\to$ muon; $d$-quark $\to$ $s$-quark).
 
-This duality exchanges fundamental particles (leptons, single strand) with composite bound states (mesons, quark–antiquark pair). It exchanges highest-weight representations with lowest-weight representations.
+This two-strand comparison exchanges single-generator words ($\sigma_0^n \in H_2(q)$) with composite quark--antiquark bound states in $H_3(q)$, pairing highest-weight representations with lowest-weight representations.
 
-\paragraph{The torus-knot dictionary}\mbox{}\par
+\paragraph{The two-strand torus-knot comparison dictionary}\mbox{}\par
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l>{\raggedright\arraybackslash}p{0.358\linewidth}>{\raggedright\arraybackslash}p{0.358\linewidth}}
 \toprule
- & Lepton sector & Meson sector \\
+ & Lepton sector (two-strand backup) & Meson sector \\
 \midrule
-\textbf{Hecke level} & $H_2(q)$ (2-strand) & $H_3(q)$ (3-strand) \\
+\textbf{Hecke level} & $H_2(q)$ (2-strand backup; primary ladder in $H_3(q)$) & $H_3(q)$ (3-strand) \\
 \textbf{Braid} & $\sigma_0^n$ (torus knot $T(2,n)$) & $(\sigma_0\sigma_1)^2 \cdot \sigma_1\sigma_0$ (Hopf-bound pair) \\
-\textbf{Valence} & 1 (fundamental) & 2 (quark–antiquark composite) \\
-\textbf{First generation} & $\mathfrak{e}$: $n = 3$ (trefoil) & $\pi$: quark pair $\bar{u}d$, 6 crossings \\
-\textbf{Second generation} & $\mu$: $n = 5$ (cinquefoil) & $K$: quark pair $\bar{u}s$, 8 crossings \\
-\textbf{Third generation} & $\tau$: $n = 7$ (septafoil) & $\eta, \phi$: heavy-strange, 10 crossings \\
-\textbf{Flavor transition} & $3 \to 5$: $\mathfrak{e} \to \mu$ & $3 \to 5$: $d \to s$ (same torus-knot step) \\
-\textbf{Mass ratio} & $m_\mu / m_\mathfrak{e} =\allowbreak{} \mathrm{Vol}(4_1) / \hbar_q^2$ (CAL-2 calibration, not derived) & $m_K / m_\pi = \;?$ \\
+\textbf{Valence} & 1 (two-strand model; 2-component link in $B_3$) & 2 (quark--antiquark composite) \\
+\textbf{First generation} & $\mathfrak{e}$: $n = 3$ ($T(2,3)$ backup; primary $\sigma_0\sigma_1\sigma_0 \to 2^2_1$) & $\pi$: quark pair $\bar{u}d$, 6 crossings \\
+\textbf{Second generation} & $\mu$: $n = 5$ ($T(2,5)$ backup; primary $\sigma_0^4\sigma_1^{-1} \to 4^2_1$) & $K$: quark pair $\bar{u}s$, 8 crossings \\
+\textbf{Third generation} & $\tau$: $n = 7$ ($T(2,7)$ backup; primary $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$) & $\eta, \phi$: heavy-strange, 10 crossings \\
+\textbf{Flavor transition} & $3 \to 5$: $\mathfrak{e} \to \mu$ (two-strand winding step) & $3 \to 5$: $d \to s$ (same torus-knot step) \\
+\textbf{Mass ratio} & $m_\mu / m_\mathfrak{e} =\allowbreak{} \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ ($+211.21\;\mathrm{ppb}$ at proton $q_0$; muon pin on hold) & $m_{K^\pm} / m_{\pi^\pm}$ (selected $(3,4)$ fusion channel) \\
 \textbf{Weight type} & highest weight ($\sigma^n$ saturates positive eigenvalue) & lowest weight ($\sigma^{-1}$ crossings in binding) \\
 \bottomrule
 \end{tabular}
@@ -21076,11 +21078,11 @@ This section proves existence, uniqueness, continuity, and local constancy of th
   \mathrm{lw}(3)(q) \;=\; \frac{3q^2 + 4 + 3q^{-2}}{4} \;=\; \frac{5}{2} + \frac{3}{4} h^2.
 \]
 
-\emph{These form the muon (c=1, knot) and the proton (c=3, Borromean 3-link) anchors of the per-component selection rule.}
+\emph{These form the single-component knot ($c=1$, governing the $4_1$ Higgs period-coupling knot in the muon mass relation as well as single-component backup knots) and three-component Borromean baryon ($c=3$, proton) anchors of the per-component selection rule.}
 
 \paragraph{Significance}
 
-The zero-parameter selection rule reads $\mathrm{lw}(L) =\allowbreak{} \frac{1}{c+1}\sum_{\lambda\vdash(c+1)} \dim_q V_\lambda$, where $c$ is the number of link components. The $c=1$ case equals $1$ for all $q$ (muon, a single-component knot with $\mathrm{lw} = 1$), and the $c=3$ case equals the Family-A formula $\frac{5}{2} + \frac{3}{4}h^2$ (proton, a three-component Borromean link). This proposition derives both identities directly from the hook-length formula: the sums run over the partitions of $2$ and $4$, and each $\dim_q V_\lambda$ is $[n]_q!$ divided by the product of the hook $q$-integers of $\lambda$.
+The zero-parameter selection rule reads $\mathrm{lw}(L) =\allowbreak{} \frac{1}{c+1}\sum_{\lambda\vdash(c+1)} \dim_q V_\lambda$, where $c$ is the number of link components. The $c=1$ case equals $1$ for all $q$ (single-component knots such as the $4_1$ Higgs period knot entering $m_\mu/m_e$, whereas the primary three-strand charged leptons $2^2_1, 4^2_1, 5^2_1$ are two-component links at $c=2$), and the $c=3$ case equals the Family-A formula $\frac{5}{2} + \frac{3}{4}h^2$ (proton, a three-component Borromean link). This proposition derives both identities directly from the hook-length formula: the sums run over the partitions of $2$ and $4$, and each $\dim_q V_\lambda$ is $[n]_q!$ divided by the product of the hook $q$-integers of $\lambda$.
 
 \paragraph{Proof structure}
 
@@ -21125,11 +21127,11 @@ This holds over real $q > 0$ (the aether-anchor regime). Both identities are q-r
   \;=\; \frac{2 + [2]_q}{3} \;=\; \frac{(q+1)^2}{3q}.
 \]
 
-\emph{This supplies the rule's prediction for a 2-component link (e.g. the Hopf link). The closed form is a finite Laurent rational over $\mathbb{Z}[q, q^{-1}]$. Like the c=1 and c=3 anchors, it is derivation-tight (no fit, zero free parameters).}
+\emph{This supplies the rule's prediction for any 2-component link (including the Hopf gluon link and the primary three-strand charged-lepton closures $2^2_1 = T(2,2)$, $4^2_1 = T(2,4)$, and $5^2_1$ Whitehead). The closed form is a finite Laurent rational over $\mathbb{Z}[q, q^{-1}]$. Like the c=1 and c=3 anchors, it is derivation-tight (no fit, zero free parameters).}
 
 \paragraph{Significance}
 
-The per-component rule states $\mathrm{lw}(c) =\allowbreak{} (1/(c+\allowbreak{}1)) \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda$. It is anchored at c=1 (muon, $\mathrm{lw}=1$ exactly $\forall q$) and c=3 (proton, $\mathrm{lw} = 5/2 + (3/4)h^2$ via Family-A). The c=2 case provides the \textbf{first testable prediction} of the rule beyond the two known anchors.
+The per-component rule states $\mathrm{lw}(c) =\allowbreak{} (1/(c+\allowbreak{}1)) \sum_{\lambda \vdash (c+1)} \dim_q V_\lambda$. It is anchored at $c=1$ (single-component knots such as the $4_1$ Higgs period knot, $\mathrm{lw}=1$ for all $q$) and $c=3$ (proton Borromean 3-link, $\mathrm{lw} = 5/2 + (3/4)h^2$ via Family-A). The $c=2$ case provides the \textbf{first testable prediction} of the rule beyond the two anchors, covering both gauge two-links and the two-component closures of the three-strand lepton ladder.
 
 This proposition derives the closed form for c=2 \emph{from the hook-length formula itself}: the sum runs over the three partitions of 3, with $\dim_q V_{(2,1)} = [2]_q$ derived from the hook multiset $\{3,1,1\}$ rather than asserted. Its anchors are derived the same way. Any independent determination of a 2-component link's linking\_weight—such as a Hopf-link or gluon EM-linking application—can be tested against this exact formula.
 
@@ -22811,8 +22813,8 @@ Photon & The Point (Empty Knot) & Background flux on the exceptional divisor \\
 Neutrino & Unknot ($\mathcal{O}$) & Baseline vacuum drag; trivial braiding \\
 Electron & Positive Hopf link $T(2,2)$ from $\sigma_0\sigma_1\sigma_0 \in B_3$ (alt. trefoil $T_{2,3}$) & Three-crossing gen. 1 lepton (alt. $T_{2,3}$ has $\deg\alpha_V = 1$) \\
 Higgs field & Figure-Eight ($4_1$) & Mass mechanism; amphichiral ($4_1 = 4_1^{-1}$) \\
-Muon & Cinquefoil ($T_{2,5}$) & Gen. 2 lepton on Reeb divisor ($\deg\alpha_V = 2$) \\
-Tau & Septafoil ($T_{2,7}$) & Gen. 3 lepton on Reeb divisor ($\deg\alpha_V = 3$) \\
+Muon & Solomon link $T(2,4)$ from $\sigma_0^4\sigma_1^{-1} \in B_3$ (alt. cinquefoil $T_{2,5}$) & Four-crossing gen. 2 lepton, $4_1$ Higgs period coupling (alt. $T_{2,5}$ has $\deg\alpha_V = 2$) \\
+Tau & Whitehead link $5^2_1$ from $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$ (alt. septafoil $T_{2,7}$) & Five-crossing hyperbolic gen. 3 lepton, $\mathrm{Vol} = 4G$ (alt. $T_{2,7}$ has $\deg\alpha_V = 3$) \\
 Nucleon & Borromean Rings ($6_2^3$) & Color-exchange entanglement of three tubes \\
 Strong Force & Hopf Link ($\mathcal{L}_{Hopf}$) & Internal binding energy; invisible to $\mathbb{P}^1(\mathbb{C})$ base \\
 \bottomrule
@@ -38319,29 +38321,29 @@ term & Markov-trace form \\
 
 The atomic graded expansion evaluates nuclear mass by adding constituent nucleon masses to binding-energy corrections. Leptons lack nucleon constituents. The isolated lepton mass requires a separate canonical formula.
 
-The operative Skein formula evaluates the $m_\mu / m_e$ ratio using the Kashaev limit $\mathrm{Vol}(4_1)/\hbar_q^2$. That formula is the CAL-2 calibration relation, the equation solved for $q_0$, not a derivation. The direct operator-level Markov-trace ratio yields $\sim 0.27$, falsifying the Skein formula as a direct pre-limit identity. The canonical $\mathcal{F}_\ell(q)$ must supply the missing magnitude at the finite aether $q_0$.
+The operative period relation evaluates $m_\mu / m_e$ using the Kashaev limit $\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ of the Higgs coupling knot $4_1$ (a $+211.21\;\mathrm{ppb}$ forward prediction at proton-pinned $q_0$, with the ideal-layer CAL-2 muon-ratio pin held on hold). On both the primary three-strand link ladder ($e^-\allowbreak{} = \sigma_0\sigma_1\sigma_0 \to\allowbreak{} 2^2_1$, $\mu^-\allowbreak{} = \sigma_0^4\sigma_1^{-1} \to\allowbreak{} 4^2_1$, $\tau^-\allowbreak{} = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$) and the preserved two-strand torus-knot backup ladder ($T(2,3), T(2,5), T(2,7)$), direct operator-level Markov-trace ratios remain $O(1)$ ($\sim 0.27\text{--}4.07$), falsifying bare pre-limit trace ratios without period or resolvent dressing. The canonical $\mathcal{F}_\ell(q)$ must supply the missing magnitude at finite $q_0$.
 
 \textbf{Two-constraint obstruction.}
 Any working $\mathcal{F}_\ell(q)$ must satisfy two constraints simultaneously.
 
 \begin{enumerate}
-  \item \textbf{Nonzero on torus knots.} The electron $T(2,3)$ and tau $T(2,7)$ are torus knots. Their hyperbolic volume vanishes identically. The Skein formula fails to predict $m_\tau / m_e$ entirely.
-  \item \textbf{$O(10^2)$ mass ratios.} If $\xi_\ell(q)$ is a universal scalar, it cancels in inter-lepton ratios. The symmetric $\mathrm{Li}_2^q$ tower yields $O(1)$ ratios, missing CODATA values by factors of $30$ to $130$.
+  \item \textbf{Nonzero on zero-volume torus closures.} In the primary three-strand ladder, $e^- \to T(2,2)$ and $\mu^- \to T(2,4)$ are zero-volume torus links while $\tau^- \to 5^2_1$ has $\mathrm{Vol}(5^2_1) =\allowbreak{} 4G \approx\allowbreak{} 3.6639$ (giving $\mathrm{Vol}(5^2_1)/\hbar_{q_0}^2 \approx\allowbreak{} 373.2 \neq\allowbreak{} 3477.23$); in the two-strand backup ladder ($T(2,3), T(2,5), T(2,7)$), all three hyperbolic volumes vanish identically. Bare link/knot volume alone therefore fails to reproduce the lepton hierarchy.
+  \item \textbf{$O(10^2\text{--}10^3)$ mass ratios.} If $\xi_\ell(q)$ is a universal scalar, it cancels in inter-lepton ratios. The symmetric $\mathrm{Li}_2^q$ tower yields $O(1)$ ratios, missing CODATA values by factors of $30$ to $130$.
 \end{enumerate}
 
 The symmetric $\mathrm{Li}_2^q$ tower lacks the $1/\hbar$ Kashaev blow-up required to supply the $O(10^2)$ magnitude.
 
 \textbf{Faddeev $\Phi_q$ probe.}
-Substituting the Faddeev quantum dilogarithm $\Phi_q$ injects the required $1/\hbar$ enhancement but fails to reproduce CODATA. The muon $4_1$ evaluation diverges severely near the $\Phi_q$ convergence radius. The $T(2,5)$ evaluation undershoots. The muon knot-ID split ($4_1$ vs $T(2,5)$) governs the divergence behavior entirely.
+Substituting the Faddeev quantum dilogarithm $\Phi_q$ injects the required $1/\hbar$ enhancement but fails to reproduce CODATA on isolated single-knot inputs: the $4_1$ evaluation diverges near the $\Phi_q$ convergence radius, while the two-strand backup $T(2,5)$ evaluation undershoots.
 
-The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios. The mass generation requires the $4_1$ Higgs coupling mechanism.
+The isolated $\Phi_q$ per-braid tower cannot close the lepton mass ratios by itself; generation scaling requires the $4_1$ Higgs period coupling (for $m_\mu$) and the conditional $Q = 2/3$ Koide singlet--doublet equipartition resolvent (for $m_\tau$).
 \end{conjecture}
 
 \begin{proposition}[{Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $hat{V}_ell$}]
   \label{prop:lepton-bring-surface-h3-3channel}
   \blockannot[compiled]{prop:lepton-bring-surface-h3-3channel}{QOU.BraidsAndKnots.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel}{quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.md}
   \uses{def:bar-involution, prop:per-braid-mass-tower}
-\emph{For any torus-knot lepton candidate $K_\ell = \sigma_1^{2m+1}$, the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:}
+\emph{For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the preserved two-strand lepton backup tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:}
 
 \[
   \hat V_\ell^{\mathrm{full}}
@@ -38364,7 +38366,7 @@ Evaluating the electron $\sigma_1^3$ recovers the calibration $\hat V_e^{\mathrm
   \label{conj:lepton-tower-h-n-plus-1-branching}
   \blockannot[spec]{conj:lepton-tower-h-n-plus-1-branching}{QOU.BraidsAndKnots.BraidKnot.LeptonTowerHnPlus1.lepton_xi}{quantum-observable-universe/mass-theory/conj-lepton-tower-h-n-plus-1-branching.md}
   \uses{prop:three-parameters-wedderburn, prop:three-halves-structural-factor}
-\emph{Let $K_\ell$ be the canonical knot for the lepton at tower-index $m$ (electron $m=1$, muon $m=2$, tau $m=3$). The canonical mass-tower correction factor is}
+\emph{Let $K_\ell$ denote the generation-$m$ lepton carrier (electron $m=1$, muon $m=2$, tau $m=3$, indexed on the preserved two-strand odd-winding backup tower $T(2,2m+1)$ alongside the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$). The conjectured mass-tower branching factor is}
 
 \[
   \xi_m \;=\; \frac{[2m-1]_q \cdot [m]_q}{[2m]_q}.
@@ -52333,9 +52335,9 @@ $\mathfrak{n}$ & $\mathfrak{n}$ & $\mathfrak{n} \oplus \mathfrak{n}$ & $6$ & Din
 \toprule
 Input & Operation & Output & Physical meaning \\
 \midrule
-$T_{2,3}$ ($e^-$; partner of $u$) & Global mirror $\sigma$ & $T_{2,3}^{\sigma}$ ($e^+$; partner of $d$) & Particle $\to$ antiparticle \\
-$T_{2,5}$ ($\mu$; partner of $c$) & Global mirror $\sigma$ & $T_{2,5}^{\sigma}$ ($\mu^+$; partner of $s$) & Muon $\to$ antimuon (partners of $c$, $s$) \\
-$T_{2,7}$ ($\tau$; partner of $b^{\sigma}$) & Global mirror $\sigma$ & $T_{2,7}^{\sigma}$ ($\tau^+$; partner of $b$) & Tau $\to$ antitau (partners of $b^{\sigma}$, $b$) \\
+$T_{2,3}$ (backup $e^-$; partner of $u$; primary $e^-: 2^2_1$) & Global mirror $\sigma$ & $T_{2,3}^{\sigma}$ (backup $e^+$; partner of $d$) & Particle $\to$ antiparticle / weak partner \\
+$T_{2,5}$ (backup $\mu^-$; partner of $c$; primary $\mu^-: 4^2_1$) & Global mirror $\sigma$ & $T_{2,5}^{\sigma}$ (backup $\mu^+$; partner of $s$) & Muon $\to$ antimuon (two-strand backup; partners of $c$, $s$) \\
+$T_{2,7}$ (backup $\tau^-$; partner of $b^{\sigma}$; primary $\tau^-: 5^2_1$) & Global mirror $\sigma$ & $T_{2,7}^{\sigma}$ (backup $\tau^+$; partner of $b$) & Tau $\to$ antitau (two-strand backup; partners of $b^{\sigma}$, $b$) \\
 $T_{1,0}$ ($\nu$) & Global mirror $\sigma$ & $T_{1,0}^{\sigma}$ ($\nu^{\sigma}$) & Neutrino $\to$ antineutrino \\
 $4_1$ ($H$) & Global mirror $\sigma$ & $4_1$ ($H$) & Self-mirror (amphichiral Higgs) \\
 $\mathfrak{n}$ = $[u,d,d]_p$ & Local $\sigma$ at one $d$ & $\mathfrak{p}$ = $[u,u,d]_p$ & Beta decay ($n \to p$) \\
@@ -54736,9 +54738,9 @@ Lepton universality is the statement that the weak interaction couples equally t
   \uses{prop:tau-leptonic-universality}
 \textbf{Sketch.}
 
-The $T_{3,5}$ weak vertex acts as a \textbf{mediator} between the parent tau $T_{2,7}$ and the daughter lepton $T_{2,n_\ell}$. In the Iwahori--Hecke algebra $H_3(q)$, one may form the product $T_{2,n_\ell} \cdot T_{3,5} \cdot T_{2,7}$ and reduce to normal form. However, the correct physical amplitude is \textbf{not} this product trace.
+The $T_{3,5}$ weak vertex acts as a \textbf{mediator} between the parent tau carrier $\mathfrak{K}_\tau$ (Whitehead closure $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$ in the primary three-strand ladder, or $T_{2,7}$ in the preserved two-strand torus-knot backup model) and the daughter lepton $\mathfrak{K}_\ell$ ($2^2_1 / 4^2_1$, or two-strand $T_{2,n_\ell}$). In the Iwahori--Hecke algebra $H_3(q)$, one may form the naive algebra product $\mathfrak{K}_\ell \cdot T_{3,5} \cdot \mathfrak{K}_\tau$ and reduce to normal form. However, the physical amplitude is \textbf{not} this composed-braid trace.
 
-The key observation is that the weak vertex \textbf{creates} the daughter lepton (preserving the topological quantum number), rather than composing with it. The $T_{3,5}$ braid mediates the crossing change. The daughter lepton $T_{2,n_\ell}$ and the two neutrinos ($\nu = \mathbf{1}$) are produced as separate link components. The transition amplitude therefore \textbf{factorises}:
+The key observation is that the weak vertex \textbf{creates} the daughter lepton (preserving the topological quantum number), rather than composing with it on the same strands. The $T_{3,5}$ braid mediates the crossing change, while the daughter lepton $\mathfrak{K}_\ell$ and the two neutrinos ($\nu = \mathbf{1}$) are produced as separate link components. Whether $\mathfrak{K}_\ell$ and $\mathfrak{K}_\tau$ are represented on the primary three-strand link ladder or on the two-strand $T_{2,n_\ell}$ backup ladder, the transition amplitude \textbf{factorises}:
 
 \[
   \mathcal{M}(\tau \to \ell\bar\nu\nu_\tau)
@@ -57962,7 +57964,7 @@ CAL-3 & $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) & the meson scal
 \]
 has exactly one root $q > 1$, namely $q = 1/(1 - \sqrt{r})$. The \textbf{calibrated aether parameter} $q_0$ is this root. In terms of the \hyperref[def:quantum-planck-constant]{quantum Planck constant} $\hbar_q = 1 - q^{-1}$, the defining equation reads $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_{q_0}^{2}$.
 
-This is the definition of $q_0$ in the ideal layer. In the Physical-Observations layer, $q_0$ may instead be pinned to the proton ratio $m_p/m_e$, which is measured more precisely. That is a substitution of the anchor, not a fourth calibration.
+This is the definition of $q_0$ in the ideal layer. In all active Physical-Observations evaluations, $q_0$ is pinned on the proton ratio $m_p/m_e$ (which is measured more precisely), while the muon-ratio pin remains on hold pending rederivation of the $4_1$ Higgs period coupling from the three-strand muon word $\sigma_0^4\sigma_1^{-1} \to T(2,4)$. That anchor substitution introduces no fourth calibration and turns $m_\mu =\allowbreak{} m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ into a $+211.21\;\mathrm{ppb}$ forward prediction.
 
 The definition makes no claim about how masses depend on the three inputs. The claim that every hadronic mass factors as $m_e^{a}\,m_\pi^{c}\,Q_X(q_0)$ with $Q_X \in \mathbb{Q}(q)$ is the conjecture \hyperref[conj:three-calibration-inputs]{Exactly three calibration inputs}. The claim that the three inputs are the three real moduli of the polarised Hodge structure on $H^1(\text{Bring}) = 2W$ is the conjecture \hyperref[conj:calibration-cohomology-alignment]{The three calibrations are the three cohomological data of H¹(Bring)}.
 \end{definition}
@@ -58342,10 +58344,10 @@ Unknot & $T_{1,0}$ & $0_1$ & $0$ & $0$ & ○ & $\nu$ (neutrino) & $1$ & $0$ \\
 Mirror unknot & $T_{1,0}^{\sigma}$ & $0_1$ & $0$ & $0$ & ⊙ & $\nu^{\sigma}$ (antineutrino) & $1$ & $0$ \\
 Left trefoil & $T_{2,3}$ & $3_1$ & $1$ & $3$ & ● & Alt. $e^-$ model (primary $e^-$ is $\sigma_0\sigma_1\sigma_0 \in B_3 \to\allowbreak{} T(2,2)$); partner label of $\mathfrak{u}$ & $-q^{-4} + q^{-3} + q^{-1}$ & $0$ \\
 Right trefoil & $T_{2,3}^{\sigma}$ & $3_1^{\sigma}$ & $1$ & $3$ & ○ & Alt. $e^+$ model (primary $e^+$ is $(\sigma_0\sigma_1\sigma_0)^{-1} \in B_3$); partner label of $\mathfrak{d}$ & $-q^{4} + q^{3} + q$ & $0$ \\
-Cinquefoil & $T_{2,5}$ & $5_1$ & $2$ & $5$ & ● & $\mu^-$ (muon); on divisor: $\mathfrak{b}$ / $\mathfrak{s}$ & $-q^{-7} +\allowbreak{} q^{-6} -\allowbreak{} q^{-5} +\allowbreak{} q^{-4} +\allowbreak{} q^{-2}$ & $0$ \\
-Mirror cinquefoil & $T_{2,5}^{\sigma}$ & $5_1^{\sigma}$ & $2$ & $5$ & ○ & $\mu^+$ (antimuon); on divisor: $\mathfrak{s}$ / $\mathfrak{b}^{\sigma}$ & $-q^{7} +\allowbreak{} q^{6} -\allowbreak{} q^{5} +\allowbreak{} q^{4} +\allowbreak{} q^{2}$ & $0$ \\
-Septafoil & $T_{2,7}$ & $7_1$ & $3$ & $7$ & ● & $\tau^-$ (tau); on divisor: $\mathfrak{c}$ & $-q^{-10} +\allowbreak{} q^{-9} -\allowbreak{} q^{-8} +\allowbreak{} q^{-7} -\allowbreak{} q^{-6} +\allowbreak{} q^{-5} +\allowbreak{} q^{-3}$ & $0$ \\
-Mirror septafoil & $T_{2,7}^{\sigma}$ & $7_1^{\sigma}$ & $3$ & $7$ & ○ & $\tau^+$ (antitau); on divisor: $\mathfrak{c}^{\sigma}$ & $-q^{10} +\allowbreak{} q^{9} -\allowbreak{} q^{8} +\allowbreak{} q^{7} -\allowbreak{} q^{6} +\allowbreak{} q^{5} +\allowbreak{} q^{3}$ & $0$ \\
+Cinquefoil & $T_{2,5}$ & $5_1$ & $2$ & $5$ & ● & Alt. $\mu^-$ model (primary $\mu^-$ is $\sigma_0^4\sigma_1^{-1} \in B_3 \to\allowbreak{} T(2,4)$); partner label of $\mathfrak{c}$ / $\mathfrak{s}$ & $-q^{-7} +\allowbreak{} q^{-6} -\allowbreak{} q^{-5} +\allowbreak{} q^{-4} +\allowbreak{} q^{-2}$ & $0$ \\
+Mirror cinquefoil & $T_{2,5}^{\sigma}$ & $5_1^{\sigma}$ & $2$ & $5$ & ○ & Alt. $\mu^+$ model (primary $\mu^+$ is $(\sigma_0^4\sigma_1^{-1})^{-1} \in B_3$); partner label of $\mathfrak{s}$ / $\mathfrak{c}^{\sigma}$ & $-q^{7} +\allowbreak{} q^{6} -\allowbreak{} q^{5} +\allowbreak{} q^{4} +\allowbreak{} q^{2}$ & $0$ \\
+Septafoil & $T_{2,7}$ & $7_1$ & $3$ & $7$ & ● & Alt. $\tau^-$ model (primary $\tau^-$ is $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3 \to\allowbreak{} 5^2_1$); partner label of $\mathfrak{t}$ / $\mathfrak{b}$ & $-q^{-10} +\allowbreak{} q^{-9} -\allowbreak{} q^{-8} +\allowbreak{} q^{-7} -\allowbreak{} q^{-6} +\allowbreak{} q^{-5} +\allowbreak{} q^{-3}$ & $0$ \\
+Mirror septafoil & $T_{2,7}^{\sigma}$ & $7_1^{\sigma}$ & $3$ & $7$ & ○ & Alt. $\tau^+$ model (primary $\tau^+$ is $(\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1})^{-1} \in B_3$); partner label of $\mathfrak{b}^{\sigma}$ & $-q^{10} +\allowbreak{} q^{9} -\allowbreak{} q^{8} +\allowbreak{} q^{7} -\allowbreak{} q^{6} +\allowbreak{} q^{5} +\allowbreak{} q^{3}$ & $0$ \\
 $T_{2,9}$ & $T_{2,9}$ & $9_1$ & $4$ & $9$ & ● & Strong binding (gluon) & $-q^{-13} +\allowbreak{} q^{-12} -\allowbreak{} q^{-11} +\allowbreak{} q^{-10} -\allowbreak{} q^{-9} +\allowbreak{} q^{-8} -\allowbreak{} q^{-7} +\allowbreak{} q^{-6} +\allowbreak{} q^{-4}$ & $0$ \\
 $T_{3,4}$ & $T_{3,4}$ & $8_{19}$ & $3$ & $8$ & ● & Hopf\allowbreak{}${}^2$ color binding & $-q^{-8} + q^{-5} + q^{-3}$ & $0$ \\
 $T_{3,5}$ & $T_{3,5}$ & $10_{124}$ & $4$ & $10$ & ● & Weak force ($\beta$-decay) & $-q^{-10} + q^{-6} + q^{-4}$ & $0$ \\
@@ -58379,10 +58381,10 @@ Three-twist & $5_2$ & $T_{2,3}^{\sigma}$ variant & $1$ & $5$ & ● & — & $2.82
 \toprule
 Link & AB index & Components & Visual & Role & Jones $J(q)$ & Vol \\
 \midrule
-Hopf link & $L2a1$ & $2$ & ●● & Strong force / boson & $-(q^{1/2} + q^{5/2})$ & $0$ \\
+Hopf link & $L2a1$ & $2$ & ●● & Strong force / boson ($B_2$); primary $e^-$ ($\sigma_0\sigma_1\sigma_0 \in B_3$) & $-(q^{1/2} + q^{5/2})$ & $0$ \\
 Borromean rings & $L6a4$ & $3$ & ●●● & Nucleon (baryon) & $-q^{3} +\allowbreak{} 3q^{2} -\allowbreak{} 2q +\allowbreak{} 4 -\allowbreak{} 2q^{-1} +\allowbreak{} 3q^{-2} -\allowbreak{} q^{-3}$ & $7.3277$ \\
-Solomon link & $L4a1$ & $2$ & ●● & (doubly-linked pair) & $-q^{11/2} +\allowbreak{} q^{9/2} -\allowbreak{} q^{7/2} -\allowbreak{} q^{3/2}$ & $0$ \\
-Whitehead link & $L5a1$ & $2$ & ●● & — & $q^{7/2} -\allowbreak{} 2q^{5/2} +\allowbreak{} q^{3/2} -\allowbreak{} 2q^{1/2} +\allowbreak{} q^{-1/2} -\allowbreak{} q^{-3/2}$ & $3.6639$ \\
+Solomon link & $L4a1$ & $2$ & ●● & Primary $\mu^-$ ($\sigma_0^4\sigma_1^{-1} \in B_3$, $T(2,4)$); $W$ boson ($B_2$) & $-q^{11/2} +\allowbreak{} q^{9/2} -\allowbreak{} q^{7/2} -\allowbreak{} q^{3/2}$ & $0$ \\
+Whitehead link & $L5a1$ & $2$ & ●● & Primary $\tau^-$ ($\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$, $\mathrm{Vol}=4G$) & $q^{7/2} -\allowbreak{} 2q^{5/2} +\allowbreak{} q^{3/2} -\allowbreak{} 2q^{1/2} +\allowbreak{} q^{-1/2} -\allowbreak{} q^{-3/2}$ & $3.6639$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -58393,14 +58395,14 @@ Whitehead link & $L5a1$ & $2$ & ●● & — & $q^{7/2} -\allowbreak{} 2q^{5/2} 
   \caption{Data table 4 from rem:building-block-knots}
   \label{tbl:building-block-knots-table4-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l l c}
+\begin{tabular}{llll>{\raggedright\arraybackslash}p{0.225\linewidth}}
 \toprule
 Particle & Knot & Antiparticle & Knot & Same type? \\
 \midrule
 $\nu$ & $T_{1,0}$ & $\nu^{\sigma}$ & $T_{1,0}^{\sigma}$ & Yes (amphichiral) \\
-$e^-$ & $T_{2,3}$ & $e^+$ & $T_{2,3}^{\sigma}$ & No (chiral) \\
-$\mu^-$ & $T_{2,5}$ & $\mu^+$ & $T_{2,5}^{\sigma}$ & No (chiral) \\
-$\tau^-$ & $T_{2,7}$ & $\tau^+$ & $T_{2,7}^{\sigma}$ & No (chiral) \\
+$e^-$ & $T(2,2)$ (alt. $T_{2,3}$) & $e^+$ & $T(2,-2)$ (alt. $T_{2,3}^{\sigma}$) & No (oriented mirror) \\
+$\mu^-$ & $T(2,4)$ (alt. $T_{2,5}$) & $\mu^+$ & $T(2,-4)$ (alt. $T_{2,5}^{\sigma}$) & No (oriented mirror) \\
+$\tau^-$ & $5^2_1$ (alt. $T_{2,7}$) & $\tau^+$ & $(5^2_1)^{\sigma}$ (alt. $T_{2,7}^{\sigma}$) & No (oriented braid mirror) \\
 $H$ & $4_1$ & $H^{\sigma}$ & $4_1^{\sigma}$ & Yes (amphichiral) \\
 $u$ & $T_{2,3}$ & $u^{\sigma}$ & $T_{2,3}^{\sigma}$ & No (chiral) \\
 $d$ & $T_{2,3}^{\sigma}$ & $d^{\sigma}$ & $T_{2,3}$ & No (chiral) \\
@@ -58459,10 +58461,10 @@ $[2]_q$ & $q + q^{-1}$ & $2.01090$ \\
 Particle & Knot & $n_c$ & $\mathrm{Vol}$ & $\mathfrak{E}_{\mathrm{cross}}(q)$ & $\mathfrak{S}_q(K)$ & Mass ($\mu_0$ units) \\
 \midrule
 $\nu$ & $0_1$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
-$e^-$ & $T_{2,3}$ & $3$ & $0$ & $3q = 3.330$ & $3\mathfrak{E}_{\times}$ & $3\mathfrak{E}_{\times}\mu_0$ \\
-$e^+$ & $T_{2,3}^{\sigma}$ & $3$ & $0$ & $3q^{-1} = 2.703$ & $3\mathfrak{E}_{\times}$ & $3\mathfrak{E}_{\times}\mu_0$ \\
-$\mu^-$ & $T_{2,5}$ & $5$ & $0$ & $5\mathfrak{E}_{\times}$ & via Higgs mechanism & $207.1\mu_0$ \\
-$\tau^-$ & $T_{2,7}$ & $7$ & $0$ & $7\mathfrak{E}_{\times}$ & via Higgs mechanism & (gen-$3$ mass) \\
+$e^-$ (alt. $B_2$) & $T_{2,3}$ (primary $2^2_1$) & $3$ & $0$ & $3q = 3.330$ & $3\mathfrak{E}_{\times}$ & $3\mathfrak{E}_{\times}\mu_0$ (CAL-1 unit) \\
+$e^+$ (alt. $B_2$) & $T_{2,3}^{\sigma}$ (primary $(2^2_1)^{\sigma}$) & $3$ & $0$ & $3q^{-1} = 2.703$ & $3\mathfrak{E}_{\times}$ & $3\mathfrak{E}_{\times}\mu_0$ \\
+$\mu^-$ & $4^2_1 = T(2,4)$ (alt. $T_{2,5}$) & $4$ (alt. $5$) & $0$ & $5\mathfrak{E}_{\times}$ (alt.) & via $4_1$ Higgs period coupling & $207.1\mu_0$ ($+211\;\mathrm{ppb}$ at proton $q_0$) \\
+$\tau^-$ & $5^2_1$ Whitehead (alt. $T_{2,7}$) & $5$ (alt. $7$) & $3.6639$ (alt. $0$) & $7\mathfrak{E}_{\times}$ (alt.) & conditional Koide $Q=2/3$ resolvent & $3477.44\,m_e$ (conditional) \\
 $u,d$ (quarks) & $T_{2,3}$ & $3$ & $0$ & $3q$ & $3\mathfrak{E}_{\times}$ & (bound; see below) \\
 $c$ & $T_{2,5}$ & $5$ & $0$ & $5q = 5.550$ & $5\mathfrak{E}_{\times}$ & $5\mathfrak{E}_{\times}\mu_0$ \\
 $H$ (Higgs) & $4_1$ & $4$ & $2.0299$ & $4\mathfrak{E}_{\times}$ & $\mathrm{Vol}/\hbar_q^2 +\allowbreak{} 4\mathfrak{E}_{\times}$ & mass mechanism \\
@@ -58730,7 +58732,8 @@ Particle & Knot formula & Mass formula & QOU (MeV) & Observed (MeV) & Source \\
 \midrule
 $\nu$ & $T_{1,0}$ & $\mathrm{Vol}(0_1)/\hbar_q^2 = 0$ & $0$ & $< 0.8 \times 10^{-6}$ & KATRIN \\
 $e^-$ & $\sigma_0\sigma_1\sigma_0 \to T(2,2)$ (alt. $T_{2,3}$) & $\mathcal{S}_{\mathfrak{u}\mathfrak{u}}(q) / 3$ (overall MeV scale input) & $0.51100$ & $0.51100$ & CODATA \\
-$\mu^-$ & $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ & $m_e\,\mathrm{Vol}(4_1)/\hbar_q^2$ (CAL-2 calibration, by construction) & $105.658$ & $105.658$ & CODATA \\
+$\mu^-$ & $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ (alt. $T_{2,5}$) & $m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ (Derived at proton $q_0$, $+211.21\;\mathrm{ppb}$; muon pin on hold) & $105.658$ & $105.658$ & CODATA \\
+$\tau^-$ & $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$ (alt. $T_{2,7}$) & $m_e\,(m_\tau/m_e)_{\mathrm{Koide}}$ (Conditional on $Q = 2/3$ equipartition, $+0.44\,\sigma_{\mathrm{exp}}$) & $1776.97$ & $1776.93 \pm 0.09$ & PDG \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -66800,20 +66803,20 @@ This measures the information generated per $f_q$-iteration in natural units ($q
   \caption{Data table 1 from rem:jet-planck-steps}
   \label{tbl:jet-planck-steps-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{clcl>{\raggedright\arraybackslash}p{0.182\linewidth}>{\raggedright\arraybackslash}p{0.182\linewidth}>{\raggedright\arraybackslash}p{0.182\linewidth}}
+\begin{tabular}{clcl>{\raggedright\arraybackslash}p{0.158\linewidth}>{\raggedright\arraybackslash}p{0.158\linewidth}>{\raggedright\arraybackslash}p{0.158\linewidth}}
 \toprule
 Step & Jet & $c$ & Knot & Particles & Mirror & Why \\
 \midrule
 0 & value & — & $\varnothing$ & \textbf{Photon} & (self) & No knot, no transport; fiber value only \\
 1 & linear & 0 & $0_1$ & \textbf{Neutrino} $\nu$ & $\nu^{\sigma}$ (orientation) & Unknot; amphichiral; framing distinguishes $\nu/\nu^{\sigma}$ \\
-2 & quadratic & 0 & $L2a1$ & \textbf{Gluon} & (self) & Hopf link; linking number requires curvature \\
-3 & cubic & 3 & $3_1$ & \textbf{Electron} $e^-$, \textbf{up} $u$ & \textbf{Positron} $e^+$, \textbf{down} $u^{\sigma}$ & Trefoil is chiral ($T_{2,3} \neq T_{2,3}^{\sigma}$); mirror = antiparticle \\
-3 & cubic & 3 & $3_1^{\sigma}$ & \textbf{Positron} $e^+$, \textbf{down} $d$ & \textbf{Electron} $e^-$, $d^{\sigma}$ & Right trefoil; opposite chirality \\
-4 & quartic & 4 & $4_1$ & \textbf{Higgs} $H$ (mass mechanism) & (self) & Figure-eight is amphichiral ($H = H^{\sigma}$) \\
+2 & quadratic & 2 & $L2a1$ ($2^2_1$) & \textbf{Gluon} ($B_2$); primary $e^-$ ($\sigma_0\sigma_1\sigma_0 \in B_3$) & (self) / $e^+$ & Hopf link; linking number requires curvature \\
+3 & cubic & 3 & $3_1$ & Backup \textbf{electron} $e^-$, partner of \textbf{up} $u$ & Backup $e^+$, partner of $d$ & Trefoil is chiral ($T_{2,3} \neq T_{2,3}^{\sigma}$); two-strand backup and quark partner \\
+3 & cubic & 3 & $3_1^{\sigma}$ & Backup \textbf{positron} $e^+$, partner of \textbf{down} $d$ & Backup $e^-$, $d^{\sigma}$ & Right trefoil; opposite chirality \\
+4 & quartic & 4 & $4_1$; $4^2_1$ & \textbf{Higgs} $H$ ($4_1$); primary \textbf{muon} $\mu^-$ ($T(2,4)$) & (self) / $\mu^+$ & Amphichiral $4_1$ mass mechanism; Solomon link from $\sigma_0^4\sigma_1^{-1} \in B_3$ \\
 4 & quartic & 0+0+0 & $\mathcal{B}_3$ & \textbf{Proton} $p$, \textbf{neutron} $n$ & $p^{\sigma}$, $n^{\sigma}$ & Borromean link of 3 quarks; linking requires quartic \\
-5 & quintic & 5 & $5_1$ & \textbf{Muon} $\mu^-$, \textbf{charm} $c$ & $\mu^+$, $c^{\sigma}$ & Cinquefoil; chiral, genus 2 \\
-5 & quintic & 5 & $5_1^{\sigma}$ & \textbf{Antimuon} $\mu^+$, \textbf{strange} $s$ & $\mu^-$, $s^{\sigma}$ & Mirror cinquefoil \\
-7 & septic & 7 & $7_1$ & \textbf{Tau} $\tau^-$, \textbf{bottom} $b$ & $\tau^+$, $b^{\sigma}$ & Third-generation torus knot \\
+5 & quintic & 5 & $5^2_1$; $5_1$ & Primary \textbf{tau} $\tau^-$ ($5^2_1$); backup $\mu^-$, partner of \textbf{charm} $c$ ($5_1$) & $\tau^+$; $\mu^+$, $c^{\sigma}$ & Hyperbolic Whitehead link ($\mathrm{Vol}=4G$) and chiral cinquefoil \\
+5 & quintic & 5 & $5_1^{\sigma}$ & Backup \textbf{antimuon} $\mu^+$, partner of \textbf{strange} $s$ & $\mu^-$, $s^{\sigma}$ & Mirror cinquefoil \\
+7 & septic & 7 & $7_1$ & Backup \textbf{tau} $\tau^-$, partner of \textbf{bottom} $b$ & $\tau^+$, $b^{\sigma}$ & Third-generation two-strand torus knot and quark partner \\
 8 & octic & 8 & $8_{19}$ & Hopf\allowbreak{}${}^2$ \textbf{color binding} & — & $T_{3,4}$ force carrier in $H^{0,1}$ \\
 \bottomrule
 \end{tabular}
@@ -66825,17 +66828,17 @@ Step & Jet & $c$ & Knot & Particles & Mirror & Why \\
   \caption{Data table 2 from rem:jet-planck-steps}
   \label{tbl:jet-planck-steps-table2-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{cll>{\raggedright\arraybackslash}p{0.198\linewidth}c>{\raggedright\arraybackslash}p{0.198\linewidth}}
+\begin{tabular}{cl>{\raggedright\arraybackslash}p{0.191\linewidth}>{\raggedright\arraybackslash}p{0.191\linewidth}c>{\raggedright\arraybackslash}p{0.191\linewidth}}
 \toprule
 Step & Jet & New particles & Antiparticles & Chirality & New structure \\
 \midrule
 0 & value $a_0$ & photon $\gamma$ & (self) & — & fiber value \\
 1 & linear & $\nu$ & $\nu^{\sigma}$ (orientation only) & no & transport, winding \\
-2 & quadratic & gluon $g$ & (self) & no & curvature, linking \\
-3 & cubic & $e^-$, $u$, $d$ & $e^+$, $u^{\sigma}$, $d^{\sigma}$ & yes & chirality, $\varphi$, $B_3$ \\
-4 & quartic & $H$ (Higgs), $p$, $n$ & (amphi), $p^{\sigma}$, $n^{\sigma}$ & mixed & hyperbolic volume, mass mechanism, baryons \\
-5 & quintic & $\mu^-$, $b$, $s$ & $\mu^+$, $b^{\sigma}$, $s^{\sigma}$ & yes & genus 2 \\
-7 & septic & $\tau^-$, $c$ & $\tau^+$, $c^{\sigma}$ & yes & genus 3 \\
+2 & quadratic & gluon $g$, primary $e^-$ ($2^2_1$) & (self), $e^+$ & oriented & curvature, linking \\
+3 & cubic & backup $e^-$, partners of $u$, $d$ & backup $e^+$, partners of $d$, $u$ & yes & torus chirality, $\varphi$, $B_3$ \\
+4 & quartic & $H$ (Higgs), primary $\mu^-$ ($4^2_1$), $p$, $n$ & (amphi), $\mu^+$, $p^{\sigma}$, $n^{\sigma}$ & mixed & hyperbolic volume, Solomon link, baryons \\
+5 & quintic & primary $\tau^-$ ($5^2_1$), backup $\mu^-$, partners of $c$, $s$ & $\tau^+$, $\mu^+$, partners of $c^{\sigma}$, $s^{\sigma}$ & yes & Whitehead link ($\mathrm{Vol}=4G$), genus 2 \\
+7 & septic & backup $\tau^-$, partners of $t$, $b$ & $\tau^+$, partners of $t^{\sigma}$, $b^{\sigma}$ & yes & genus 3 \\
 8 & octic & color binding & — & — & $T_{3,4}$ force carrier in $H^{0,1}$ \\
 \bottomrule
 \end{tabular}
@@ -70240,7 +70243,7 @@ $T_{2,4}^{(3)}$ & $(\sigma_0\sigma_1)^2\sigma_0$ & \textbf{36/36} & \textbf{Yes}
 
 \begin{enumerate}
   \item \textbf{Leptonic mass unit ($m_e$).} Electron rest-mass energy $m_e =\allowbreak{} 0.51099895069 \pm\allowbreak{} 0.00000000016\;\mathrm{MeV}$ (codata2022; relative uncertainty $0.3131\;\mathrm{ppb}$), setting the overall energy scale on $2W$.
-  \item \textbf{Weak decay-width modulus ($\mathfrak{D}_\beta \mapsto q_0$).} Dimensionless aether deformation parameter $q_0 > 1$, anchored numerically on the most precise measured dimensionless baryon-to-lepton ratio (\textbf{Arm P}, $R_p =\allowbreak{} m_{\mathfrak{p}}/m_e =\allowbreak{} 1836.152673426 \pm\allowbreak{} 0.000000032$, codata2022) via $2(\mathrm{Vol}(4_1)/\hbar_{q_0}^2)F_{\mathrm{Bor}}(q_0) -\allowbreak{} 12 =\allowbreak{} R_p$, yielding $q_0^{(p)} =$ $1.10997858275138 \pm 0.000000000000921$. Evaluated instead on the muon-to-electron ratio (\textbf{Arm M}, $R_\mu =\allowbreak{} m_\mu/m_e =\allowbreak{} 206.7682827 \pm\allowbreak{} 0.0000046$, codata2022) via $\mathrm{Vol}(4_1)/\hbar_{q_0}^2 =\allowbreak{} R_\mu$, the comparison pin is $q_0^{(\mu)} =$ $1.10997859564 \pm 0.00000000136$, shifted by $q_0^{(\mu)} -\allowbreak{} q_0^{(p)} =\allowbreak{} +1.289 \times 10^{-8}$ ($+11.61\;\mathrm{ppb}$).
+  \item \textbf{Weak decay-width modulus ($\mathfrak{D}_\beta \mapsto q_0$).} Dimensionless aether deformation parameter $q_0 > 1$, anchored numerically in all active evaluations on the most precise measured dimensionless baryon-to-lepton ratio (\textbf{Arm P}, $R_p =\allowbreak{} m_{\mathfrak{p}}/m_e =\allowbreak{} 1836.152673426 \pm\allowbreak{} 0.000000032$, codata2022) via $2(\mathrm{Vol}(4_1)/\hbar_{q_0}^2)F_{\mathrm{Bor}}(q_0) -\allowbreak{} 12 =\allowbreak{} R_p$, yielding $q_0^{(p)} =$ $1.10997858275138 \pm 0.000000000000921$. The muon-to-electron pin (\textbf{Arm M}, $R_\mu =\allowbreak{} m_\mu/m_e =\allowbreak{} 206.7682827 \pm\allowbreak{} 0.0000046$, codata2022) via $\mathrm{Vol}(4_1)/\hbar_{q_0}^2 =\allowbreak{} R_\mu$ is held on hold pending rederivation from the three-strand muon carrier $\sigma_0^4\sigma_1^{-1} \to T(2,4)$, and appears solely as the diagnostic reference $q_0^{(\mu)} =$ $1.10997859564 \pm 0.00000000136$, shifted by $q_0^{(\mu)} -\allowbreak{} q_0^{(p)} =\allowbreak{} +1.289 \times 10^{-8}$ ($+11.61\;\mathrm{ppb}$).
   \item \textbf{Orthogonal meson scale ($m_{\pi^\pm}$).} Charged pion rest-mass energy $m_{\pi^\pm} =\allowbreak{} 139.57039 \pm\allowbreak{} 0.00018\;\mathrm{MeV}$ (pdg2024; relative uncertainty $1.290\;\mathrm{ppm}$), fixing the zero-volume Hopf meson sector.
 \end{enumerate}
 
@@ -70260,7 +70263,7 @@ $T_{2,4}^{(3)}$ & $(\sigma_0\sigma_1)^2\sigma_0$ & \textbf{36/36} & \textbf{Yes}
   }.
 \]
 
-\textbf{Uniform six-column master-table contract.} Each of the five Master Reference Tables below (Tables A.1 through A.5) reports: (1) species or observable and confinement layer $\mathcal{L}_0\text{--}\mathcal{L}_4$; (2) canonical braid or motif normal form; (3) symbolic formula and explicit epistemic tier (\emph{Calibration Pin}, \emph{Proved}, \emph{Derived}, \emph{Conditional}, or \emph{Open}); (4) predicted value $O_{\mathrm{pred}} \pm\allowbreak{} \sigma_{\mathrm{pred}}$ together with the cross-anchor shift diagnostic $[\Delta_{\mu\text{-pin}} =\allowbreak{} O(q_0^{(\mu)}) -\allowbreak{} O(q_0^{(p)})]$; (5) experimental value $O_{\mathrm{exp}} \pm\allowbreak{} \sigma_{\mathrm{exp}}$ with pinpoint bibliographic source; and (6) signed residual $\Delta =\allowbreak{} O_{\mathrm{pred}} -\allowbreak{} O_{\mathrm{exp}}$, fractional miss, experimental pull $\Delta/\sigma_{\mathrm{exp}}$, and combined calibration-aware pull $z_{\mathrm{comb}} =\allowbreak{} \Delta / \sqrt{\sigma_{\mathrm{pred}}^{2} + \sigma_{\mathrm{exp}}^{2}}$. Calibration-pin rows satisfy $\Delta \equiv 0$ by construction and are excluded from accuracy counts (as summarized in the per-observable accuracy status remark immediately below).
+\textbf{Uniform six-column master-table contract.} Each of the five Master Reference Tables below (Tables A.1 through A.5) reports: (1) species or observable and confinement layer $\mathcal{L}_0\text{--}\mathcal{L}_4$; (2) canonical braid or motif normal form; (3) symbolic formula and explicit epistemic tier (\emph{Calibration Pin}, \emph{Proved}, \emph{Derived}, \emph{Selected}, \emph{Conditional}, or \emph{Open}); (4) predicted value $O_{\mathrm{pred}} \pm\allowbreak{} \sigma_{\mathrm{pred}}$ together with the cross-anchor shift diagnostic $[\Delta_{\mu\text{-pin}} =\allowbreak{} O(q_0^{(\mu)}) -\allowbreak{} O(q_0^{(p)})]$; (5) experimental value $O_{\mathrm{exp}} \pm\allowbreak{} \sigma_{\mathrm{exp}}$ with pinpoint bibliographic source; and (6) signed residual $\Delta =\allowbreak{} O_{\mathrm{pred}} -\allowbreak{} O_{\mathrm{exp}}$, fractional miss, experimental pull $\Delta/\sigma_{\mathrm{exp}}$, and combined calibration-aware pull $z_{\mathrm{comb}} =\allowbreak{} \Delta / \sqrt{\sigma_{\mathrm{pred}}^{2} + \sigma_{\mathrm{exp}}^{2}}$. Calibration-pin rows satisfy $\Delta \equiv 0$ by construction and are excluded from accuracy counts (as summarized in the per-observable accuracy status remark immediately below).
 
 \phantomsection\label{rem:per-observable-100x-status-dashboard}\begin{table}[htbp]
   \centering
@@ -70276,8 +70279,8 @@ $T_{2,4}^{(3)}$ & $(\sigma_0\sigma_1)^2\sigma_0$ & \textbf{36/36} & \textbf{Yes}
 $\gamma$ (photon, $\mathcal{L}_0$) & $1 +\allowbreak{} \phi_0\sigma_0 +\allowbreak{} \phi_1\sigma_1 +\allowbreak{} \phi_{01}\sigma_0\sigma_1^{-1} \in H_3(q_0)$ & $\mathfrak{m}_\gamma = 0$; \emph{Proved} & $0 \pm 0\;\mathrm{MeV}$ ($[\Delta_{\mu\text{-pin}} = 0]$) & $< 10^{-24}\;\mathrm{MeV}$ (pdg2024) & $0$ (\emph{Exact gauge invariance}) \\
 $\nu_e$ (neutrino, $\mathcal{L}_0$) & Closed single-strand unknot $0_1$ & $\mathfrak{m}_\nu$: topological twist floor; \emph{Open} & \emph{Open} & $< 8.0 \times 10^{-7}\;\mathrm{MeV}$ (pdg2024) & \emph{Open} (see \hyperref[sec:sm-parameters]{Annex C}) \\
 $e^-$ (electron, $\mathcal{L}_1$) & $\sigma_0\sigma_1\sigma_0 \in B_3$, Hopf closure $T(2,2)$ & $m_e$: leptonic mass unit ($2W$ scale); \emph{Calibration Pin} & $0.51099895069 \pm 0.00000000016$\,MeV ($[\Delta_{\mu\text{-pin}} = 0]$) & $0.51099895069 \pm\allowbreak{} 1.6 \times 10^{-10}\;\mathrm{MeV}$ (codata2022) & $\Delta \equiv 0$ (\emph{Calibration Pin — Non-Scored}) \\
-$\mu^-$ (muon, $\mathcal{L}_1$) & Cinquefoil $T(2,5)$ carrier, $4_1$ period coupling & $m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$; \emph{Derived} & $105.6583978 \pm 0.000000033$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} -2.23 \times 10^{-5}\;\mathrm{MeV}]$) & $105.6583755 \pm\allowbreak{} 2.3 \times 10^{-6}\;\mathrm{MeV}$ (codata2022) & $+2.23 \times 10^{-5}$, $+211.2\;\mathrm{ppb}$, $(+9.7\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} +9.7)$ \\
-$\tau^-$ (tau lepton, $\mathcal{L}_1$) & Hyperbolic $3$-braid resolvent candidate ($\le 8$ crossings) & Inhomogeneous hyperbolic period resolvent; \emph{Open} & \emph{Open} & $1776.86 \pm 0.12\;\mathrm{MeV}$ (pdg2024) & \emph{Open} (see \hyperref[sec:sm-parameters]{Annex C}) \\
+$\mu^-$ (muon, $\mathcal{L}_1$) & $\sigma_0^4\sigma_1^{-1} \in B_3$, Solomon closure $T(2,4)$ ($4_1$ period coupling; alt. $T(2,5)$) & $m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$; \emph{Derived} & $105.6583978 \pm 0.000000033$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} -2.23 \times 10^{-5}\;\mathrm{MeV}]$) & $105.6583755 \pm\allowbreak{} 2.3 \times 10^{-6}\;\mathrm{MeV}$ (codata2022) & $+2.23 \times 10^{-5}$, $+211.2\;\mathrm{ppb}$, $(+9.7\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} +9.7)$ \\
+$\tau^-$ (tau lepton, $\mathcal{L}_1$) & $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \in B_3$, Whitehead closure $5^2_1$ (alt. $T(2,7)$) & Koide $Q = 2/3$ resolvent $m_\tau/m_e$; \emph{Conditional (singlet--doublet equipartition)} & $m_\tau/m_e = 3477.442306$ ($1776.97\;\mathrm{MeV}$) & $3477.23 \pm 0.23$ (codata2022); $1776.93 \pm 0.09\;\mathrm{MeV}$ (pdg2024) & $+0.212$, $+61.06\;\mathrm{ppm}$, $(+0.92\,\sigma_{\mathrm{exp}})$ CODATA ($+22.16\;\mathrm{ppm}$, $+0.44\,\sigma_{\mathrm{exp}}$ PDG) \\
 $\alpha_{\mathrm{EM}}^{-1}$ (Form B cubic, $\mathcal{L}_1/\mathcal{L}_3$) & $T(3,5) \in B_3$, $[10]_{q_0}$ loop arm ($c=1$) & $T(q_0) +\allowbreak{} \alpha H(q_0)(1 -\allowbreak{} h_{q_0}^2\alpha)$; \emph{Conditional (arm open)} & $137.035999127 \pm 0.00000000078$ ($[\Delta_{\mu\text{-pin}} =\allowbreak{} +1.09 \times 10^{-5}]$) & $137.035999177 \pm\allowbreak{} 2.1 \times 10^{-8}$ (codata2022) & $-5.0 \times 10^{-8}$, $-0.3652\;\mathrm{ppb}$, $(-2.38\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} -2.38)$ \\
 $\alpha_{\mathrm{EM}}^{-1}$ (CS tower resummation, $\mathcal{L}_1/\mathcal{L}_3$) & $T(2,9),\,T(3,5)$ genus-$4$ force-carrier pair & $q_0[9]_{q_0}[10]_{q_0}\bigl(1 +\allowbreak{} c_1/(1 -\allowbreak{} c_1\kappa_{\mathrm{Gram}})\bigr)$; \emph{Conditional (Witten-$\kappa$)} & $137.035935094 \pm 0.00000000078$ ($[\Delta_{\mu\text{-pin}} =\allowbreak{} +1.09 \times 10^{-5}]$) & $137.035999177 \pm\allowbreak{} 2.1 \times 10^{-8}$ (codata2022) & $-6.41 \times 10^{-5}$, $-467.6\;\mathrm{ppb}$, $(-3.05 \times 10^{3}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} -3.05 \times 10^{3})$ \\
 $W^\pm,\,Z^0,\,H^0$ ($\mathcal{L}_1$ electroweak) & Torus-link electroweak triplet \& $4_1$ scalar & Electroweak vacuum scale \& mixing angle; \emph{Open} & \emph{Open} & $m_W =\allowbreak{} 80.3692 \pm\allowbreak{} 0.0133\;\mathrm{GeV}$ (pdg2024) & \emph{Open} (see \hyperref[sec:sm-parameters]{Annex C}) \\
@@ -70299,8 +70302,8 @@ $W^\pm,\,Z^0,\,H^0$ ($\mathcal{L}_1$ electroweak) & Torus-link electroweak tripl
 \midrule
 $\pi^\pm$ (charged pion, $\mathcal{L}_1$) & Orthogonal $\mathrm{Vol}=0$ Hopf meson $\sigma_0^2 \in B_2$ & $m_{\pi^\pm}$: orthogonal meson class; \emph{Calibration Pin} & $139.57039 \pm 0.00018$\,MeV ($[\Delta_{\mu\text{-pin}} = 0]$) & $139.57039 \pm 0.00018\;\mathrm{MeV}$ (pdg2024) & $\Delta \equiv 0$ (\emph{Calibration Pin — Non-Scored}) \\
 $\pi^0$ (neutral pion, $\mathcal{L}_1$) & Neutral Hopf meson $\mathcal{L}_H^0$ & Electromagnetic pion splitting $m_{\pi^\pm} - m_{\pi^0}$; \emph{Open} & \emph{Open} & $134.9768 \pm 0.0005\;\mathrm{MeV}$ (pdg2024) & \emph{Open} \\
-$m_{K^\pm}/m_{\pi^\pm}$ (strange/non-strange meson ratio, $\mathcal{L}_1$) & $q$-Clebsch--Gordan $(3,4)$ fusion + $\sinh$-channel EM & $\sqrt{[3]_{q_0}[4]_{q_0} + (\alpha_{\mathrm{EM}}/\pi)(1 + \ln(1+\hbar_{q_0}))}$; \emph{Conditional (Witten-$\kappa$, $(3,4)$ pair)} & $3.537118621 \pm 0.0000000000012$ ($[\Delta_{\mu\text{-pin}} =\allowbreak{} +1.62 \times 10^{-8}]$) & $3.53711844 \pm 9.33 \times 10^{-5}$ (pdg2024) & $+1.82 \times 10^{-7}$, $+51.48\;\mathrm{ppb}$, $(+1.95 \times 10^{-3}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} +1.95 \times 10^{-3})$ \\
-$K^\pm$ (charged kaon, $\mathcal{L}_1$) & Strange meson scaled by $m_{\pi^\pm}$ & $m_{\pi^\pm}\cdot(m_{K^\pm}/m_{\pi^\pm})_{\mathrm{pred}}$; \emph{Conditional} & $493.67703 \pm 0.00064$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} +2.27 \times 10^{-6}\;\mathrm{MeV}]$) & $493.677 \pm 0.013\;\mathrm{MeV}$ (pdg2024) & $+2.54 \times 10^{-5}$, $+51.48\;\mathrm{ppb}$, $(+1.95 \times 10^{-3}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} +1.95 \times 10^{-3})$ \\
+$m_{K^\pm}/m_{\pi^\pm}$ (strange/non-strange meson ratio, $\mathcal{L}_1$) & $q$-Clebsch--Gordan $(3,4)$ fusion + $\sinh$-channel EM & $\sqrt{[3]_{q_0}[4]_{q_0} + (\alpha_{\mathrm{EM}}/\pi)(1 + \ln(1+\hbar_{q_0}))}$; \emph{Selected ($(3,4)$ fusion pair scan-selected)} & $3.537118621 \pm 0.0000000000012$ ($[\Delta_{\mu\text{-pin}} =\allowbreak{} +1.62 \times 10^{-8}]$) & $3.53711844 \pm 9.33 \times 10^{-5}$ (pdg2024) & $+1.82 \times 10^{-7}$, $+51.48\;\mathrm{ppb}$, $(+1.95 \times 10^{-3}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} +1.95 \times 10^{-3})$ \\
+$K^\pm$ (charged kaon, $\mathcal{L}_1$) & Strange meson scaled by $m_{\pi^\pm}$ & $m_{\pi^\pm}\cdot(m_{K^\pm}/m_{\pi^\pm})_{\mathrm{pred}}$; \emph{Selected (inherits $m_{K^\pm}/m_{\pi^\pm}$)} & $493.67703 \pm 0.00064$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} +2.27 \times 10^{-6}\;\mathrm{MeV}]$) & $493.677 \pm 0.013\;\mathrm{MeV}$ (pdg2024) & $+2.54 \times 10^{-5}$, $+51.48\;\mathrm{ppb}$, $(+1.95 \times 10^{-3}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} +1.95 \times 10^{-3})$ \\
 $\mathfrak{p}$ (proton, $\mathcal{L}_1$) & Borromean $(\sigma_0\sigma_1^{-1})^3 \in B_3$ ($\mathrm{uud}$) & $m_e\bigl[2(\mathrm{Vol}(4_1)/\hbar_{q_0}^2)F_{\mathrm{Bor}}(q_0) -\allowbreak{} 12\bigr]$; \emph{Calibration Pin (Arm P)} & $938.27208943 \pm 0.00000029$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} -2.29 \times 10^{-4}\;\mathrm{MeV}]$) & $938.27208943 \pm\allowbreak{} 2.9 \times 10^{-7}\;\mathrm{MeV}$ (codata2022) & $\Delta \equiv 0$ (\emph{Calibration Pin — Non-Scored}) \\
 $\mathfrak{n}$ (neutron, $\mathcal{L}_1$) & Borromean $(\sigma_0\sigma_1^{-1})^3 \in B_3$ ($\mathrm{udd}$) & $m_{\mathfrak{p}} +\allowbreak{} m_e +\allowbreak{} \mathfrak{Q}_\beta^{\mathrm{base}}$; \emph{Conditional (C1--C3, base only)} & $939.1085223 \pm 0.00000029$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} -2.29 \times 10^{-4}\;\mathrm{MeV}]$) & $939.56542194 \pm\allowbreak{} 4.8 \times 10^{-7}\;\mathrm{MeV}$ (codata2022) & $-0.457$, $-486.3\;\mathrm{ppm}$, $(-9.52 \times 10^{5}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} -8.11 \times 10^{5})$ \\
 $\Delta m_{np} =\allowbreak{} m_{\mathfrak{n}} -\allowbreak{} m_{\mathfrak{p}}$ ($\mathcal{L}_1$) & Pivotal $T^3$ weight-space trace difference on $\mathcal{B}_3$ & $m_e +\allowbreak{} \vert \varepsilon_{\mathfrak{n}} -\allowbreak{} \varepsilon_{\mathfrak{p}}\vert \,\mathfrak{E}_0^{\mathrm{full}}$; \emph{Conditional (C1--C3, base only)} & $0.83643288 \pm 0.00000000026$\,MeV ($[\Delta_{\mu\text{-pin}} =\allowbreak{} -6.35 \times 10^{-9}\;\mathrm{MeV}]$) & $1.29333251 \pm\allowbreak{} 3.8 \times 10^{-7}\;\mathrm{MeV}$ (codata2022) & $-0.457$, $-35.3\%$, $(-1.2 \times 10^{6}\,\sigma_{\mathrm{exp}},\; z_{\mathrm{comb}} =\allowbreak{} -1.2 \times 10^{6})$ \\
@@ -73642,16 +73645,16 @@ The headline count is stated up front so that the chunk tables cannot be misread
 \toprule
 Parameter & Framework status & Anchor \\
 \midrule
-$m_e$ & input — the dimensional unit & calibration triple \\
-$m_\mu$ & proxy for the $\beta$-sector bar-skew calibration; as a proton-pinned prediction it misses the per-observable target by $970.2\times$ & $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ \\
-$m_\tau$ & open — no knot identification; the direct volume reading is refuted over a 25-knot search & \hyperref[rem:m-tau-knot-prediction]{tau knot prediction} \\
+$m_e$ & input --- the dimensional unit ($\sigma_0\sigma_1\sigma_0 \in B_3 \to\allowbreak{} T(2,2)$) & calibration triple (\texttt{CAL-\allowbreak{}1}) \\
+$m_\mu$ & proton-pinned forward prediction (\texttt{+211.\allowbreak{}21 ppb}, $+9.70\,\sigma_{\mathrm{exp}}$); Solomon carrier $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ with $4_1$ Higgs period coupling (muon $q_0$ pin on hold) & $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_{q_0}^2$ (\hyperref[rem:cal2-higgs-knot-coupling]{Higgs knot coupling}) \\
+$m_\tau$ & conditional on $1:1$ Koide singlet--doublet equipartition ($Q = 2/3$): $m_\tau/m_e \approx 3477.4423$ ($+0.92\,\sigma_{\mathrm{exp}}$ CODATA, $+0.44\,\sigma_{\mathrm{exp}}$ PDG) on Whitehead carrier $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$; direct $\mathrm{Vol}(K_\tau)/\hbar_q^{k_\tau}$ refuted & \hyperref[rem:m-tau-knot-prediction]{tau knot prediction} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The electron mass is the framework's dimensional unit and is an input, not a prediction. The muon mass is the numerical proxy for the neutron $\beta$-sector bar-skew calibration $P_{\mathrm{skew}}^{\beta}$: the ratio $m_\mu/m_e \approx\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ pins the aether modulus $q_0$, so under the canonical (muon) pin the muon mass is exact \emph{by construction} — a calibration tautology, not an accuracy result. Under the experimental (proton) pin, $m_\mu$ becomes a genuine prediction and misses its hundredfold-experimental-precision target by $970.2\times$ ($211.2$ ppb against a target of $0.2177$ ppb), the $\mu$–$p$ aether tension recorded in the precision-goals ledger. Either way, $m_\mu$ does not count as a derived Standard-Model parameter.
+The three charged leptons form the least-crossing ladder of non-split prime two-component closures of odd three-braids in $B_3$: the electron $\sigma_0\sigma_1\sigma_0 \to\allowbreak{} 2^2_1 =\allowbreak{} T(2,2)$ ($\mathrm{lk} = +1$, $\mathrm{Vol} = 0$), the muon $\sigma_0^4\sigma_1^{-1} \to\allowbreak{} 4^2_1 =\allowbreak{} T(2,4)$ ($\mathrm{lk} = +2$, $\mathrm{Vol} = 0$; braid $\cup$ axis volume $\approx 6.354587$), and the tau $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to\allowbreak{} 5^2_1$ Whitehead link ($\mathrm{lk} = 0$, $\mathrm{Vol} = 4G \approx 3.663862$; braid $\cup$ axis volume $\approx 9.503404$), with the two-strand torus-knot tower $T(2,3), T(2,5), T(2,7)$ retained as a comparison model. The electron mass is the dimensional unit (\texttt{CAL-\allowbreak{}1}) and is an input, not a prediction. At the active proton-pinned aether modulus $q_0^{(p)} \approx\allowbreak{} 1.1099785827513808$, the muon relation $m_\mu =\allowbreak{} m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ evaluates the figure-eight Higgs period coupling (\hyperref[rem:cal2-higgs-knot-coupling]{Higgs knot coupling}) as a forward prediction, giving $+211.21\;\mathrm{ppb}$ ($+9.70\,\sigma_{\mathrm{exp}}$ vs CODATA, missing the hundredfold-experimental-precision target by $970.2\times$); the alternative muon-ratio $q_0$ pin remains on hold until the $4_1$ period factor is rederived from the $T(2,4)$ carrier.
 
-The tau mass is open, and the obvious route has a recorded negative: \hyperref[rem:m-tau-knot-prediction]{the tau knot-prediction remark} reports that a direct search over 25 hyperbolic knots found no $K_\tau$ with $m_\tau/m_e \approx\allowbreak{} \mathrm{Vol}(K_\tau)/\hbar_q^{k_\tau}$ within one percent — a scope-limited refutation of the naive volume reading as tested, not an exclusion of a tau carrier altogether. The framework does treat the tau's \emph{decay structure} through the $T(3,5)$ weak vertex — \hyperref[prop:tau-leptonic-universality]{the tau leptonic-universality proposition} derives lepton universality of the leptonic branching ratios from the Hecke amplitude's independence of the daughter lepton — but universality of ratios is not a mass. The missing object is the tau's carrier identification, together with whatever correction to the direct volume reading the 25-knot negative is pointing at.
+For the tau lepton, \hyperref[rem:m-tau-knot-prediction]{the tau knot-prediction remark} records that a direct single-knot ratio $m_\tau/m_e \approx\allowbreak{} \mathrm{Vol}(K_\tau)/\hbar_q^{k_\tau}$ is refuted over the 25-knot low-crossing census (and on the Whitehead link itself $\mathrm{Vol}(5^2_1)/\hbar_{q_0}^2 \approx\allowbreak{} 373.2 \neq\allowbreak{} 3477.23$). Conditional on topological protection of the classical $q \to 1$ singlet--doublet Koide equipartition ($Q = 2/3$, \texttt{Koide\allowbreak{}Topological\allowbreak{}Protection\allowbreak{}Hypothesis}), welding the monic quadratic resolvent to $(m_e, m_\mu)$ yields $m_\tau/m_e \approx 3477.442306$ ($+61.06\;\mathrm{ppm}$, $+0.92\,\sigma_{\mathrm{exp}}$ vs CODATA $3477.23 \pm 0.23$; $+22.16\;\mathrm{ppm}$, $+0.44\,\sigma_{\mathrm{exp}}$ vs PDG $1776.93 \pm 0.09\;\mathrm{MeV}$), whereas undressed finite-$q_0$ Temperley--Lieb trace weights shift $Q(q_0)$ by $-1.07\%$ without protection. Independently of the mass map, \hyperref[prop:tau-leptonic-universality]{the tau leptonic-universality proposition} derives lepton universality of the leptonic branching ratios from the $T(3,5)$ weak-vertex factorisation.
 
 \phantomsection\label{prose:sm-params-quark-masses}
 \begin{adjustbox}{max width=\linewidth}
