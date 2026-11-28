@@ -1660,7 +1660,21 @@ Let $\mathbf{C}$ be an $R$-linear rigid \refterm{monoidal-category}{monoidal cat
 — the categorical determinant $\Lambda^2 V \to \mathbf{1}$ — together with an adjoint coform $\eta \colon \mathbf{1} \to\allowbreak{} V \otimes V$ satisfying the two snake identities.
 \end{definition}
 
-\phantomsection\label{rem:fundamental-object-remark}\begin{definition}[{Tannaka dual (emergent gauge group)}]
+\phantomsection\label{rem:fundamental-object-remark}\begin{example}[{The fundamental object of $\mathrm{SU}(2)$}]
+  \label{ex:fundamental-object-su2}
+  \blockannot[drafted]{ex:fundamental-object-su2}{}{quantum-observable-universe/quantum-universes/fundamental-object-su2.md}
+  \uses{def:fundamental-object, ex:quantum-universe-su2}
+For $G = \mathrm{SU}(2)$, the fundamental object in $\mathrm{Rep}(\mathrm{SU}(2))$ is the defining two-dimensional representation $V = \mathbb{C}^2$ with standard basis $e_+, e_-$. The volume form $\epsilon \colon V \otimes V \to\allowbreak{} \mathbb{C}$ is the determinant pairing
+
+\[
+  \epsilon(e_+ \otimes e_-) = 1, \qquad
+  \epsilon(e_- \otimes e_+) = -1, \qquad
+  \epsilon(e_+ \otimes e_+) = \epsilon(e_- \otimes e_-) = 0,
+\]
+which is $\mathrm{SU}(2)$-equivariant because $\epsilon(g u \otimes g v) =\allowbreak{} (\det g)\,\epsilon(u \otimes v) =\allowbreak{} \epsilon(u \otimes v)$ for every $g \in \mathrm{SU}(2)$; on $\mathrm{U}(2)$ the factor $\det g \in \mathrm{U}(1)$ obstructs equivariance. The adjoint coform $\eta \colon \mathbb{C} \to\allowbreak{} V \otimes V$ sends $1 \mapsto\allowbreak{} e_-\allowbreak{} \otimes e_+\allowbreak{} - e_+\allowbreak{} \otimes e_-\allowbreak{}$, and evaluating on $e_+$ and $e_-$ gives $(\epsilon \otimes \mathrm{id}_V)(\mathrm{id}_V \otimes \eta)(e_\pm\allowbreak{}) =\allowbreak{} e_\pm\allowbreak{}$ and $(\mathrm{id}_V \otimes \epsilon)(\eta \otimes \mathrm{id}_V)(e_\pm\allowbreak{}) =\allowbreak{} e_\pm\allowbreak{}$, verifying both snake identities directly in $\mathbb{C}^2$.
+\end{example}
+
+\begin{definition}[{Tannaka dual (emergent gauge group)}]
   \label{def:tannaka-dual}
   \blockannot[compiled]{def:tannaka-dual}{QOU.TannakaDual}{quantum-observable-universe/quantum-universes/tannaka-dual.md}
   \uses{def:quantum-universe}
@@ -1672,7 +1686,14 @@ Let $\tau \colon \mathbf{C} \to\allowbreak{} R\text{-}\mathrm{Mod}$ be the fibre
 collects these families.
 \end{definition}
 
-\phantomsection\label{rem:tannaka-dual-remark}\phantomsection\label{rem:simple-objects-V}\phantomsection\label{rem:unit-simplicity}\begin{definition}[{Hochschild homology}]
+\phantomsection\label{rem:tannaka-dual-remark}\begin{example}[{Tannaka dual of $\mathrm{Rep}(\mathrm{SU}(2))$}]
+  \label{ex:tannaka-dual-su2}
+  \blockannot[drafted]{ex:tannaka-dual-su2}{}{quantum-observable-universe/quantum-universes/tannaka-dual-su2.md}
+  \uses{def:tannaka-dual, ex:fundamental-object-su2}
+For $\mathbf{C} =\allowbreak{} \mathrm{Rep}(\mathrm{SU}(2))$ equipped with the forgetful functor $\tau \colon \mathrm{Rep}(\mathrm{SU}(2)) \to\allowbreak{} \mathrm{Vect}_{\mathbb{C}}$, every monoidal natural automorphism $\gamma \in \mathrm{Aut}^{\otimes}(\tau)$ is completely determined by its linear action $g =\allowbreak{} \gamma_V \in \mathrm{GL}_2(\mathbb{C})$ on the fundamental representation $V = \mathbb{C}^2$, because every irreducible representation $V_n = \mathrm{Sym}^n(V)$ is an equivariant summand of $V^{\otimes n}$ and naturality fixes $\gamma_{V_n}$ from $\gamma_{V^{\otimes n}} =\allowbreak{} g^{\otimes n}$. Naturality with respect to the $\mathrm{SU}(2)$-invariant determinant $\epsilon \colon V \otimes V \to\allowbreak{} \mathbb{C}$ requires $\epsilon(g u \otimes g v) =\allowbreak{} \epsilon(u \otimes v)$, forcing $\det g = 1$. Compatibility with the unitary structure on $\mathbf{C}$ requires $g^* g = I_2$, so the reconstructed group $\mathrm{Aut}^{\otimes}(\tau)$ consists precisely of the $2 \times 2$ special unitary matrices $\mathrm{SU}(2)$.
+\end{example}
+
+\phantomsection\label{rem:simple-objects-V}\phantomsection\label{rem:unit-simplicity}\begin{definition}[{Hochschild homology}]
   \label{def:hochschild-homology}
   \blockannot[compiled]{def:hochschild-homology}{QOU.QuantumUniverses.HochschildZero}{quantum-observable-universe/quantum-universes/hochschild-homology.md}
   \uses{def:quantum-universe}
@@ -2796,6 +2817,20 @@ Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with maximal torus 
 The horizontal component $\alpha_H = \pi_H(\alpha)$ is invariant under $T$. The vertical component $\alpha_V = \pi_V(\alpha)$ carries non-zero weight. A form is \emph{purely horizontal} if and only if $\alpha_V = 0$.
 \end{definition}
 
+\begin{example}[{Horizontal and vertical $1$-forms on $\mathrm{SU}(2)$}]
+  \label{ex:weight-decomposition-def-su2}
+  \blockannot[drafted]{ex:weight-decomposition-def-su2}{}{quantum-observable-universe/quantum-observable-universes/weight-decomposition-def-su2.md}
+  \uses{def:weight-decomposition, ex:maximal-torus-su2, ex:higher-forms-su2}
+Under the diagonal torus $T =\allowbreak{} \mathrm{U}(1) \subset \mathrm{SU}(2)$, the three Maurer--Cartan $1$-forms spanning $\Omega^1(\mathcal{O}(\mathrm{SU}(2)))$ organise into weight-eigenforms $\omega_0$ (of torus weight $0$, dual to the Cartan generator along the Hopf fibre) and $\omega_\pm$ (of torus weights $\pm 2$, spanning the complexified cotangent directions transverse to $T$). Writing an arbitrary $1$-form as $\alpha =\allowbreak{} f_0\,\omega_0 +\allowbreak{} f_+\allowbreak{}\,\omega_+\allowbreak{} + f_-\allowbreak{}\,\omega_-\allowbreak{}$ and expanding each coefficient $f_\bullet =\allowbreak{} \sum_{m \in \mathbb{Z}} f_{\bullet, m}$ into $T$-characters, the projections $\pi_H$ and $\pi_V$ isolate the total-weight-zero and non-zero-weight pieces:
+
+\[
+  \alpha_H = \pi_H(\alpha) = f_{0, 0}\,\omega_0 + f_{+, -2}\,\omega_+ + f_{-, 2}\,\omega_-, \qquad
+  \alpha_V = \pi_V(\alpha) = \alpha - \alpha_H.
+\]
+
+In particular, a left-invariant $1$-form with constant coefficients ($f_\bullet \in \mathbb{C}$) splits as $\pi_H(c_0\omega_0 +\allowbreak{} c_+\allowbreak{}\omega_+\allowbreak{} + c_-\allowbreak{}\omega_-\allowbreak{}) =\allowbreak{} c_0\omega_0$ and $\pi_V(c_0\omega_0 +\allowbreak{} c_+\allowbreak{}\omega_+\allowbreak{} + c_-\allowbreak{}\omega_-\allowbreak{}) =\allowbreak{} c_+\allowbreak{}\omega_+\allowbreak{} + c_-\allowbreak{}\omega_-\allowbreak{}$, separating the Cartan direction from the root directions of $\mathfrak{su}(2)^*$.
+\end{example}
+
 \begin{theorem}[{Existence of the weight decomposition}]
   \label{thm:weight-decomposition-exists}
   \blockannot[compiled]{thm:weight-decomposition-exists}{QOU.WeightDecomposition.ofMaximalTorus}{quantum-observable-universe/quantum-observable-universes/weight-decomposition-exists.md}
@@ -3767,7 +3802,26 @@ Let $A$ be a Frobenius--Hopf aether in a rigid monoidal category $\mathbf{C}$. T
 The period of the Reeb derivation is the smallest positive integer $\Omega_q$ such that the iterated composition satisfies $\xi_q^{\Omega_q} = \mathrm{id}_A$.
 \end{definition}
 
-\phantomsection\label{rem:categorical-reeb-derivation-remark}\phantomsection\label{rem:reeb-flow-bridge}\phantomsection\label{rem:reeb-contact-universal-computer}\begin{definition}[{Rigid dualizing complex}]
+\phantomsection\label{rem:categorical-reeb-derivation-remark}\begin{example}[{Hopf-fibration Reeb derivation on $\mathcal{O}(\mathrm{SU}(2))$}]
+  \label{ex:categorical-reeb-derivation-su2}
+  \blockannot[drafted]{ex:categorical-reeb-derivation-su2}{}{quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation-su2.md}
+  \uses{def:categorical-reeb-derivation, ex:quantum-universe-su2}
+Identifying $\mathrm{SU}(2)$ with the unit three-sphere $S^3 \subset \mathbb{C}^2$, the Hopf fibration $\pi \colon S^3 \to S^2$ is the quotient by the right diagonal circle action $g \mapsto\allowbreak{} g \cdot \mathrm{diag}(e^{i\psi}, e^{-i\psi})$. The standard contact $1$-form on $S^3$,
+
+\[
+  \varTheta = \frac{i}{2}\bigl(\bar\alpha\,d\alpha - \alpha\,d\bar\alpha + \bar\beta\,d\beta - \beta\,d\bar\beta\bigr),
+\]
+satisfies $\varTheta \wedge d\varTheta \neq 0$ everywhere on $S^3$. Its Reeb vector field generates the Hopf circle fibres and induces on $A = \mathcal{O}(\mathrm{SU}(2))$ the derivation $\xi \colon A \to A$ acting on the coordinate generators by
+
+\[
+  \xi(\alpha) = i\alpha, \qquad \xi(\beta) = -i\beta, \qquad
+  \xi(\bar\alpha) = -i\bar\alpha, \qquad \xi(\bar\beta) = i\bar\beta.
+\]
+
+The derivation $\xi$ obeys the Leibniz rule on products, pairs to $\varTheta(\xi) =\allowbreak{} \bar\alpha\alpha +\allowbreak{} \bar\beta\beta =\allowbreak{} 1$ along the unit sphere, and diagonalises $A$ into integer weight spaces whose weight-zero kernel $\ker \xi = \mathcal{O}(S^2)$ is the subalgebra of functions pulled back from the base two-sphere.
+\end{example}
+
+\phantomsection\label{rem:reeb-flow-bridge}\phantomsection\label{rem:reeb-contact-universal-computer}\begin{definition}[{Rigid dualizing complex}]
   \label{def:rigid-dualizing-complex}
   \blockannot[compiled]{def:rigid-dualizing-complex}{QOU.Core.AlgebraicSubstrate.RigidDualizingComplex}{quantum-observable-universe/quantum-observable-universes/rigid-dualizing-complex.md}
   \uses{def:frobenius-hopf-aether}
@@ -4366,6 +4420,19 @@ $\mathfrak{m}_p =\allowbreak{} \ker(p^* \colon A \to\allowbreak{} \mathbf{1})$, 
 $p^* = \int_A \circ \mu(p \otimes -)$.  The \emph{germ} of $A$
 at $p$ is the quotient $A / \mathfrak{m}_p^2$, which captures the
 first-order behaviour of $A$ near $p$.
+
+\begin{example}[{Categorical points and germs on $\mathcal{O}(\mathrm{SU}(2))$}]
+  \label{ex:categorical-point-su2}
+  \blockannot[drafted]{ex:categorical-point-su2}{}{quantum-observable-universe/quantum-observable-universes/categorical-point-su2.md}
+  \uses{def:categorical-point, ex:quantum-universe-su2}
+On $A =\allowbreak{} \mathcal{O}(\mathrm{SU}(2)) =\allowbreak{} \mathbb{C}[\alpha, \beta, \bar\alpha, \bar\beta] / (\alpha\bar\alpha +\allowbreak{} \beta\bar\beta -\allowbreak{} 1)$, dualising a point gives an algebra homomorphism $\mathrm{ev}_g \colon A \to\allowbreak{} \mathbb{C}$ evaluating polynomial functions at a matrix
+
+\[
+  g = \begin{pmatrix} a & b \\ -\bar b & \bar a \end{pmatrix} \in \mathrm{SU}(2), \qquad |a|^2 + |b|^2 = 1.
+\]
+
+At the identity matrix $e = I_2$ ($a = 1, b = 0$), the augmentation ideal $\mathfrak{m}_e =\allowbreak{} \ker(\mathrm{ev}_e)$ is generated by $\alpha - 1$, $\beta$, $\bar\alpha - 1$, and $\bar\beta$. Expanding the defining relation $(\alpha -\allowbreak{} 1 +\allowbreak{} 1)(\bar\alpha -\allowbreak{} 1 +\allowbreak{} 1) +\allowbreak{} \beta\bar\beta =\allowbreak{} 1$ modulo $\mathfrak{m}_e^2$ gives $(\alpha -\allowbreak{} 1) +\allowbreak{} (\bar\alpha -\allowbreak{} 1) \equiv\allowbreak{} 0 \pmod{\mathfrak{m}_e^2}$, eliminating one generator and leaving a three-dimensional cotangent space $\mathfrak{m}_e / \mathfrak{m}_e^2 \cong\allowbreak{} \mathfrak{su}(2)^*$ together with a four-dimensional first-order germ $A / \mathfrak{m}_e^2 \cong\allowbreak{} \mathbb{C} \oplus\allowbreak{} \mathfrak{su}(2)^*$.
+\end{example}
 
 \begin{definition}[{Observation}]
   \label{def:observation}
