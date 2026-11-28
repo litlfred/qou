@@ -8,7 +8,7 @@ export default definition({
   defines: ["borromean-baryon"],
   title: "Borromean baryon",
   tags: ["borromean", "baryon", "unknot", "color-confinement", "link"],
-  lean: { ref: "qou:QOU.Braiding.BorromeanBaryon",
+  lean: { ref: "qou:QOU.Archimedean.BorromeanBaryon",
     validation: "not_checked",
   },
   // The three-strand word realising the baryon costs exactly the three

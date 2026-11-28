@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:habiro-tail-star-identity",
   lean: {
-    ref: "qou:QCalculus.HabiroTailStar.star",
+    ref: "qou:QOU.QBeta.HabiroTailStar.star",
     validation: "not_checked",
   },
   title:
