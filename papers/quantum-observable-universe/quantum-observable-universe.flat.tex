@@ -12535,7 +12535,7 @@ $13$ & $u^6 +\allowbreak{} 11u^5 +\allowbreak{} 45u^4 +\allowbreak{} 84u^3 +\all
 \phantomsection\label{rem:genus-filtration-ideal-derivation}\begin{proof}[{Proof of genus-filtration ideal characterisation}]
   \label{prf:genus-filtration-ideal}
   \blockannot[drafted]{prf:genus-filtration-ideal}{}{quantum-observable-universe/brings-surface/genus-filtration-ideal-proof.md}
-  \uses{prop:genus-filtration-ideal, lem:yekutieli-leading-coefficient}
+  \uses{prop:genus-filtration-ideal, lem:genus-from-hecke-completeness, rem:torus-evaluation-block-rank, lem:chebyshev-degree-genus, lem:genus-ideal-characterisation, lem:yekutieli-leading-coefficient}
 The argument decomposes into four steps.  By
 (\hyperref[lem:genus-from-hecke-completeness]{genus from Hecke completeness}),
 $g = 4$ is the least genus at which the embeddable
@@ -32916,6 +32916,7 @@ This argument supplies the fibre-level skeleton of the recursion only: the ident
 \begin{proof}
   \label{prf:q-bessel-second-order-qdifference}
   \blockannot[compiled]{prf:q-bessel-second-order-qdifference}{QOU.Nuclear.QBeta.qbessel_second_order_recurrence}{quantum-observable-universe/mass-theory/q-bessel-second-order-qdifference.md}
+  \uses{prf:q-bessel-c-k-recurrence-cfinite}
 Throughout, $q$ and the order $\nu$ are formal parameters in a field; the argument is purely $q$-difference-algebraic. Write $(x;q)_k =\allowbreak{} \prod_{j=0}^{k-1}\bigl(1 -\allowbreak{} x q^{j}\bigr)$ for the $q$-Pochhammer symbol, and let
 
 \[
@@ -33945,7 +33946,7 @@ $-(q^4 + q^2 + 1)/(q^2 + 1)^2$.}
 \begin{proof}
   \label{prf:transfer-matrix-level-independence}
   \blockannot[drafted]{prf:transfer-matrix-level-independence}{}{quantum-observable-universe/mass-theory/transfer-matrix-level-independence-proof.md}
-  \uses{prop:transfer-matrix-level-independence, lem:tmli-constituent-composite-agreement}
+  \uses{prop:transfer-matrix-level-independence, lem:tmli-constituent-composite-agreement, prop:vertex-is-exceptional-divisor, thm:jones-markov-trace, thm:markov-trace-product}
 \textbf{(1) Constituent-composite agreement.}
 By
 (\hyperref[lem:tmli-constituent-composite-agreement]{constituent-composite agreement}),
