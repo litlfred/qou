@@ -29,6 +29,7 @@
     "jacobi-identity",
     "pbw"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.prop_3_2_1_of_jacobi",
   "text": "jacobi-gs.md",
   "provenance": "authored"
 }
