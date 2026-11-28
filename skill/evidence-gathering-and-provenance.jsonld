@@ -10,7 +10,7 @@
       "title": "Evidence Gathering, Multi-Database KG Ingestion & Authoring Provenance",
       "description": "Mandatory evidence-gathering, multi-database literature/data retrieval, Knowledge Graph ingestion, relevancy assessment, and authoring provenance workflow for QOU research and authoring agents (owner directive 2026-11-28). Use whenever researching an open mathematical or physical topic, surveying prior art, or authoring/updating content blocks grounded in external papers or reference datasets.",
       "instructionsPath": "skills/local/evidence-gathering-and-provenance.md",
-      "instructionLines": 73,
+      "instructionLines": 74,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true

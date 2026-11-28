@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1748,
+      "count": 1749,
       "unit": "open beans"
     }
   },
@@ -3543,7 +3543,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
       "preview": "§3b conjecture-class Lean carrier `instance : q_gl_classical_limit := sorry` at folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/q_gl_classical_limit.lean:50. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed ref",
       "file": "beans/defs/cj1f2--conjecture-q-gl-classical-limit.md"
     },
@@ -3683,7 +3683,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
       "preview": "§3b conjecture-class Lean carrier `instance : q_gl_fiber_functor := sorry` at folio/quantum-observable-universe/lean/QOU/QGeometricLanglands/q_gl_fiber_functor.lean:39. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframi",
       "file": "beans/defs/cj463--conjecture-q-gl-fiber-functor.md"
     },
@@ -3781,14 +3781,14 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-05T13:20:00Z",
-      "updatedAt": "2026-11-22T21:58:00Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
       "preview": "§3b conjecture-class Lean carrier `instance : jet_convergence_classical_limit := sorry` at folio/quantum-observable-universe/lean/QOU/BraidKnot/jet_convergence_classical_limit.lean:44. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-",
       "file": "beans/defs/cj8c--conjecture-jet-convergence-classical-limit.md"
     },
     {
       "id": "cjo1",
       "title": "Test hypothesis: two AJ saddles emit c_2=-1 (bar-odd) and c_2=-8 (bar-even) [may not match — honest]",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-avtq",
@@ -3797,7 +3797,7 @@
         "qou-cds1"
       ],
       "createdAt": "2026-06-30T20:35:58Z",
-      "updatedAt": "2026-11-15T17:33:11Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
       "preview": "SCOPING (2026-07-06, PR #3434 — probe NOT run, deliberately):\n\n1. The bar-even target is NOT the integer -8: it is the MEASURED,\n   NORMALIZATION-DEPENDENT rung c2^even = -8.00641 (net route; see\n   docs/audits/2026-07-03-u-tilde-bar-weight-normalization.md — rung\n   values change with the u-normalization). A saddle computation\n   \"emitting -8\" would still miss the measured value by 6.4e-3; the\n  ",
       "file": "beans/defs/cjo1--test-hypothesis-two-aj-saddles-emit-c-2-1-bar-odd.md"
     },
@@ -27836,6 +27836,20 @@
       "file": "beans/defs/qou-abzr--gap-no-scale-variable-for-a-running-coupling.md"
     },
     {
+      "id": "qou-acfc--alpha-cluster-fcc-saturation-and-coulomb-iron-peak",
+      "title": "A >= 5 alpha-cluster FCC saturation, 3-row Delta_lambda, & parameter-free r_0^FCC Coulomb iron-peak turnover",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T17:02:20Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
+      "preview": "## Scope & Deliverables (`Sibling 6`, `main-base`)\n- Lean 4 `AlphaClusterFccSaturationAndPeak.lean` (`0 sorry`, algebraic core over `[CommRing R]` / `ℚ` outside `Transcendental/`).\n- 85-dps proton-pinned (`physical_proton`) compute witness & manifest entry testing $A \\ge 5$ $\\alpha$-cluster FCC coordination saturation, 3-row $\\Delta_\\lambda$, and parameter-free $r_0^{\\mathrm{FCC}}$ Coulomb iron-pe",
+      "file": "beans/defs/qou-acfc--alpha-cluster-fcc-saturation-and-coulomb-iron-peak.md"
+    },
+    {
       "id": "qou-acu1",
       "title": "tetraplectic→Bruhat→Young→partitions reduction probe (transpose≠bar correction)",
       "status": "completed",
@@ -28013,7 +28027,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T16:51:58Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 7`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `\\alpha_{\\mathrm{EM}}` and `R_\\infty`. Discharge `BlochSuslinUniqueness` and `ArchimedeanLimit` on Form B via `BlochRigidity.eq_mul_of_fiveTerm` + `CatalanConstantTermPeriodResidues` and narrow Form C `AlphaEmTwoLoopBlochSchwi",
       "file": "beans/defs/qou-aemd--accuracy-conditional-to-derived-alpha-em-bloch-formb.md"
     },
@@ -35264,6 +35278,20 @@
       "updatedAt": "2026-11-24T13:50:40Z",
       "preview": "\\n**Note:** requires LaTeX template investigation, not a simple content fix\n\nClosed post-merge: landed on origin/main in PR #9344 (0ab6f377e99).",
       "file": "beans/defs/qou-df74--rendering-junk-margin-markers-draft-leak-into-prop.md"
+    },
+    {
+      "id": "qou-dfrg--denominator-free-commring-divided-power-euler-habiro",
+      "title": "Denominator-free [CommRing R] reformulations: Hurwitz divided-power ring, Euler/Picard-Fuchs operators, Habiro Z[[u]], Cayley-Kummer & A_QOU",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T17:02:20Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
+      "preview": "## Scope & Deliverables (`Sibling 8`, `ws12-pr9180`)\nFormalize the 5 systematic denominator-free `[CommRing R]` reformulations (`MathlibExt/DividedPowerHurwitzRing.lean` + `QOU/Core/DenominatorFreeCommRingFormulations.lean`):\n1. **Grothendieck–Berthelot divided-power (Hurwitz) ring** $\\Gamma_\\bullet(R) = R\\langle\\langle u\\rangle\\rangle$ ($\\gamma_i \\cdot \\gamma_j = \\binom{i+j}{i}\\gamma_{i+j}$, elim",
+      "file": "beans/defs/qou-dfrg--denominator-free-commring-divided-power-euler-habiro.md"
     },
     {
       "id": "qou-dg07",
@@ -57484,7 +57512,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T16:05:00Z",
-      "updatedAt": "2026-11-28T16:42:58Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 3`): Author the Online Sequence/Knot/Number-Theory Database Skill & BPMN Process (`OEIS`, `KnotInfo/LinkInfo`, `LMFDB`, `SnapPy/Regina`, `PSLQ`) across `cat-harness`, `folio-assistant-sci`, and `qou`, plus formalize `GaroufalidisZagierTorsionDenominators.lean` (`A301732`/`A301733` `24^k` von Staudt-Cla",
       "file": "beans/defs/qou-oeis--online-sequence-knot-nt-db-skill-bpmn-and-24k-torsion.md"
     },
@@ -65101,6 +65129,20 @@
       "file": "beans/defs/qou-rkyd--1a-q-borel-coefficient-algebra-done-sorry-free.md"
     },
     {
+      "id": "qou-rlay--stall-safe-epic-continuity-lease-table-and-relay-reentry",
+      "title": "Cross-repo Stall-Safe Epic Continuity, Write-Ahead Lease Table & Bidirectional Relay Re-Entry skills + BPMN",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T17:02:20Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
+      "preview": "## Scope & Deliverables (`Sibling 3`, `ws5-nov19-rebase`)\n1. `litlfred/cat-harness`: Stall-safe epic continuity, write-ahead worktree lease table, and bidirectional relay takeover / returning-coordinator re-entry skill + BPMN updates.\n2. `litlfred/folio-assistant-sci`: Adapter-level scientific epic continuity & compute/formalization handover checklist wiring.\n3. `litlfred/qou`: `.claude/skills/loc",
+      "file": "beans/defs/qou-rlay--stall-safe-epic-continuity-lease-table-and-relay-reentry.md"
+    },
+    {
       "id": "qou-rlhr",
       "title": "Session: claude/qdiff-kernel-quaternionic-monodromy-2026-07-19",
       "status": "completed",
@@ -65896,8 +65938,8 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T16:42:58Z",
-      "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
+      "updatedAt": "2026-11-28T17:02:20Z",
+      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (Write-Ahead Stall & Re-Entry Ledger)\n\n> **Last Refreshed:** `2026-11-28T17:02:20Z` by Merge Steward (`c6fa3383-522d-4518-b24a-87b874869190`) under Swarm Coordinator (`92bff8c9-777d-458a-a380-8dd5bf5cc0f3`).\n> **Owner Continuity Directive (`2026-11-28 11:44 EST`):** Zero state may live solely in chat. Any incoming replacement Coordinator or",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
     {
@@ -66929,6 +66971,20 @@
       "updatedAt": "2026-11-24T00:28:32Z",
       "preview": "A defect class §0a makes structurally likely and nothing currently looks for.\n\n## The instance that found it\n\n`spectral-half-line.lean` carried\n\n```lean\n(hw : ∀ i, ‖Z.eigenvalues i‖ = Z.q ^ (1 / 2 : ℝ))\n```\n\nas a hypothesis of `reeb_spectrum_on_critical_line`. That statement is exactly\nthe conclusion of `hasse_weil_bound`, **proved** in `hasse-weil-bound.lean` from\n`[IsWeilZeta Z]` — the file next",
       "file": "beans/defs/qou-sibdup--content-block-sibling-assumes-what-sibling-proves.md"
+    },
+    {
+      "id": "qou-sihb--state-integral-holomorphic-blocks-and-huygens-abel-catalan",
+      "title": "Faddeev Phi_b state-integral holomorphic blocks, qou-values MPFR binary splitting & Huygens-Abel-Catalan bridge",
+      "status": "completed",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T17:02:20Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
+      "preview": "## Summary\nFormalize Faddeev $\\Phi_b$ state-integral pole residues = Hahn–Exton $q$-Bessel holomorphic blocks, `crates/qou-values` 250-dps MPFR binary splitting for $\\mathrm{Vol}(4_1)$ and Catalan $G$, and `HuygensTautochroneAndAbelCatalanBridge.lean`.\n\n- **2026-11-28 (completed)**: Landed PR `#10065` (`cabd5bcf90a2` -> `9eb571ce75ea2ed078c028d0413a3b733202e4b2`): Faddeev $\\Phi_b$ state-integral p",
+      "file": "beans/defs/qou-sihb--state-integral-holomorphic-blocks-and-huygens-abel-catalan.md"
     },
     {
       "id": "qou-siin",
@@ -73649,14 +73705,14 @@
     {
       "id": "qou-visr",
       "title": "Rust+WASM QOU Double-Slit & Evolving Particle-Network Visualizers + reusable crate API (qou-visualizer-core, qou-visualizer-wasm, folio/visualizer/)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T16:05:00Z",
-      "updatedAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T17:02:20Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 11`): Build Rust+WASM QOU Double-Slit and Evolving Particle-Network Visualizers with a clean reusable crate API (`crates/qou-visualizer-core`, `crates/qou-visualizer-wasm`, `folio/visualizer/`), clean up `simulations/*.py`, and register verified interferometry references in `references.bib`/`library/`.",
       "file": "beans/defs/qou-visr--rust-wasm-double-slit-particle-network-visualizers-crate.md"
     },
@@ -87738,12 +87794,6 @@
     {
       "kind": "blocked-without-expiry",
       "bean": "qou-cds1",
-      "blocks": "cjo1",
-      "detail": "blocks `cjo1` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-cds1",
       "blocks": "kehn",
       "detail": "blocks `kehn` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
     },
@@ -88399,14 +88449,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 442,
-        "closed": 197,
-        "open": 245,
-        "inProgress": 134,
+        "total": 446,
+        "closed": 199,
+        "open": 247,
+        "inProgress": 136,
         "todo": 111,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4457013574660634
+        "share": 0.4461883408071749
       },
       {
         "id": "suwr",
@@ -88430,13 +88480,13 @@
         "status": "in-progress",
         "epics": 12,
         "total": 790,
-        "closed": 263,
-        "open": 527,
+        "closed": 264,
+        "open": 526,
         "inProgress": 267,
-        "todo": 260,
+        "todo": 259,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3329113924050633
+        "share": 0.3341772151898734
       },
       {
         "id": "szkf",
@@ -88665,8 +88715,8 @@
       }
     ],
     "orphanOpen": 137,
-    "openTotal": 1748,
-    "coveredOpen": 1603,
+    "openTotal": 1749,
+    "coveredOpen": 1604,
     "duplicateIds": 0
   }
 }

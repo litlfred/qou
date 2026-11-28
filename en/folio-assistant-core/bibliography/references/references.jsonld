@@ -64,6 +64,23 @@
       "bibo:doi": "10.1038/nature08574"
     },
     {
+      "@id": "references/abel1823",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Solution de quelques problèmes à l'aide d'intégrales définies",
+      "dcterms:creator": [
+        "Abel, Niels Henrik"
+      ],
+      "dcterms:issued": "1823",
+      "dcterms:isPartOf": "Magazin for Naturvidenskaberne",
+      "bibo:volume": "1",
+      "bibo:issue": "2",
+      "bibo:pages": "1-27",
+      "dcterms:identifier": "https://archive.org/details/oeuvrescompltes01abelgoog"
+    },
+    {
       "@id": "references/abel1826",
       "@type": [
         "fabio:Work",
@@ -745,6 +762,29 @@
       "dcterms:identifier": "https://doi.org/10.1088/1126-6708/2007/06/060"
     },
     {
+      "@id": "references/arndt1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Wave–particle duality of C60 molecules",
+      "dcterms:creator": [
+        "Arndt, Markus",
+        "Nairz, Olaf",
+        "Vos-Andreae, Julian",
+        "Keller, Claudia",
+        "van der Zouw, Gerbrand",
+        "Zeilinger, Anton"
+      ],
+      "dcterms:issued": "1999-10",
+      "dcterms:isPartOf": "Nature",
+      "bibo:volume": "401",
+      "bibo:issue": "6754",
+      "bibo:pages": "680-682",
+      "bibo:doi": "10.1038/44348",
+      "dcterms:identifier": "https://doi.org/10.1038/44348"
+    },
+    {
       "@id": "references/arnold1969",
       "@type": [
         "fabio:Work",
@@ -777,6 +817,24 @@
       "dcterms:publisher": "Birkhäuser",
       "bibo:volume": "83",
       "bibo:isbn": "978-0-8176-3185-5"
+    },
+    {
+      "@id": "references/arnold1966",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Sur la géométrie différentielle des groupes de Lie de dimension infinie et ses applications à l'hydrodynamique des fluides parfaits",
+      "dcterms:creator": [
+        "Arnold, Vladimir I."
+      ],
+      "dcterms:issued": "1966",
+      "dcterms:isPartOf": "Annales de l'Institut Fourier",
+      "bibo:volume": "16",
+      "bibo:issue": "1",
+      "bibo:pages": "319-361",
+      "bibo:doi": "10.5802/aif.233",
+      "dcterms:identifier": "https://www.numdam.org/item/AIF_1966__16_1_319_0/"
     },
     {
       "@id": "references/arora2009",
@@ -1545,6 +1603,26 @@
       "dcterms:isPartOf": "Journal of Differential Geometry",
       "bibo:doi": "10.4310/jdg/1143593746",
       "dcterms:identifier": "https://doi.org/10.4310/jdg/1143593746"
+    },
+    {
+      "@id": "references/beem-dimofte-pasquetti2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Holomorphic Blocks in Three Dimensions",
+      "dcterms:creator": [
+        "Beem, Christopher",
+        "Dimofte, Tudor",
+        "Pasquetti, Sara"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Journal of High Energy Physics",
+      "bibo:volume": "2014",
+      "bibo:issue": "12",
+      "bibo:pages": "177",
+      "bibo:doi": "10.1007/JHEP12(2014)177",
+      "dcterms:identifier": "https://arxiv.org/abs/1211.1986"
     },
     {
       "@id": "references/blm1990",
@@ -4725,6 +4803,24 @@
       "bibo:doi": "10.4171/RMI/1408"
     },
     {
+      "@id": "references/debroglie1925",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Recherches sur la théorie des Quanta",
+      "dcterms:creator": [
+        "de Broglie, Louis"
+      ],
+      "dcterms:issued": "1925-01",
+      "dcterms:isPartOf": "Annales de Physique",
+      "bibo:volume": "10",
+      "bibo:issue": "3",
+      "bibo:pages": "22-128",
+      "bibo:doi": "10.1051/anphys/192510030022",
+      "dcterms:identifier": "https://doi.org/10.1051/anphys/192510030022"
+    },
+    {
       "@id": "references/deloera-hemmecke-koeppe2013",
       "@type": [
         "fabio:Work",
@@ -5931,6 +6027,28 @@
       "bibo:issue": "1",
       "bibo:pages": "1-45",
       "bibo:doi": "10.2178/bsl/1327328438"
+    },
+    {
+      "@id": "references/eibenberger2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Matter–wave interference of particles selected from a molecular library with masses exceeding 10 000 amu",
+      "dcterms:creator": [
+        "Eibenberger, Sandra",
+        "Gerlich, Stefan",
+        "Arndt, Markus",
+        "Mayor, Marcel",
+        "Tüxen, Jens"
+      ],
+      "dcterms:issued": "2013-09",
+      "dcterms:isPartOf": "Physical Chemistry Chemical Physics",
+      "bibo:volume": "15",
+      "bibo:issue": "35",
+      "bibo:pages": "14696-14700",
+      "bibo:doi": "10.1039/C3CP51500A",
+      "dcterms:identifier": "https://arxiv.org/abs/1310.8343"
     },
     {
       "@id": "references/einstein1925",
@@ -7557,6 +7675,43 @@
       ],
       "dcterms:issued": "2016",
       "dcterms:identifier": "https://arxiv.org/abs/1604.02688"
+    },
+    {
+      "@id": "references/garoufalidis-kashaev2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "From State Integrals to q-Series",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros",
+        "Kashaev, Rinat M."
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Mathematical Research Letters",
+      "bibo:volume": "24",
+      "bibo:issue": "3",
+      "bibo:pages": "781-801",
+      "bibo:doi": "10.4310/MRL.2017.v24.n3.a8",
+      "dcterms:identifier": "https://arxiv.org/abs/1304.2705"
+    },
+    {
+      "@id": "references/garoufalidis2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum knot invariants",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros"
+      ],
+      "dcterms:issued": "2018-02",
+      "dcterms:isPartOf": "Research in the Mathematical Sciences",
+      "bibo:volume": "5",
+      "bibo:issue": "1",
+      "bibo:pages": "11",
+      "bibo:doi": "10.1007/s40687-018-0127-3",
+      "dcterms:identifier": "https://arxiv.org/abs/1201.3314"
     },
     {
       "@id": "references/garoufalidis-gu-marino2021",
@@ -9741,6 +9896,35 @@
       "bibo:doi": "10.1017/CBO9780511623646"
     },
     {
+      "@id": "references/huygens1673",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Horologium Oscillatorium sive de motu pendulorum ad horologia aptato demonstrationes geometricae",
+      "dcterms:creator": [
+        "Huygens, Christiaan"
+      ],
+      "dcterms:issued": "1673",
+      "dcterms:publisher": "F. Muguet",
+      "bibo:doi": "10.5479/sil.127979.39088002701910",
+      "dcterms:identifier": "https://doi.org/10.5479/sil.127979.39088002701910"
+    },
+    {
+      "@id": "references/huygens1690",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Traité de la Lumière",
+      "dcterms:creator": [
+        "Huygens, Christiaan"
+      ],
+      "dcterms:issued": "1690",
+      "dcterms:publisher": "Pieter van der Aa",
+      "dcterms:identifier": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w"
+    },
+    {
       "@id": "references/iau2024",
       "@type": [
         "fabio:Work",
@@ -9862,6 +10046,24 @@
       "dcterms:isPartOf": "Journal of the Faculty of Science, University of Tokyo, Section IA",
       "bibo:volume": "10",
       "bibo:pages": "215-236"
+    },
+    {
+      "@id": "references/jackson1905",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The application of basic numbers to Bessel's and Legendre's functions",
+      "dcterms:creator": [
+        "Jackson, F. H."
+      ],
+      "dcterms:issued": "1905",
+      "dcterms:isPartOf": "Proceedings of the London Mathematical Society",
+      "bibo:volume": "s2-2",
+      "bibo:issue": "1",
+      "bibo:pages": "192-220",
+      "bibo:doi": "10.1112/plms/s2-2.1.192",
+      "dcterms:identifier": "https://doi.org/10.1112/plms/s2-2.1.192"
     },
     {
       "@id": "references/jacobson1995",
@@ -10136,6 +10338,24 @@
         "Jones, Vaughan F. R."
       ],
       "dcterms:issued": "2015"
+    },
+    {
+      "@id": "references/jonsson1961",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Elektroneninterferenzen an mehreren künstlich hergestellten Feinspalten",
+      "dcterms:creator": [
+        "Jönsson, Claus"
+      ],
+      "dcterms:issued": "1961-08",
+      "dcterms:isPartOf": "Zeitschrift für Physik",
+      "bibo:volume": "161",
+      "bibo:issue": "4",
+      "bibo:pages": "454-474",
+      "bibo:doi": "10.1007/BF01342460",
+      "dcterms:identifier": "https://doi.org/10.1007/BF01342460"
     },
     {
       "@id": "references/joyce1982",
@@ -13353,6 +13573,26 @@
       "bibo:doi": "10.2307/2946636"
     },
     {
+      "@id": "references/merli-missiroli-pozzi1976",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the statistical aspect of electron interference phenomena",
+      "dcterms:creator": [
+        "Merli, Pier Giorgio",
+        "Missiroli, Gian Franco",
+        "Pozzi, Giulio"
+      ],
+      "dcterms:issued": "1976-03",
+      "dcterms:isPartOf": "American Journal of Physics",
+      "bibo:volume": "44",
+      "bibo:issue": "3",
+      "bibo:pages": "306-307",
+      "bibo:doi": "10.1119/1.10184",
+      "dcterms:identifier": "https://doi.org/10.1119/1.10184"
+    },
+    {
       "@id": "references/miki2007",
       "@type": [
         "fabio:Work",
@@ -15786,6 +16026,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/2205.07095"
     },
     {
+      "@id": "references/regge1961",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "General relativity without coordinates",
+      "dcterms:creator": [
+        "Regge, Tullio"
+      ],
+      "dcterms:issued": "1961-02",
+      "dcterms:isPartOf": "Il Nuovo Cimento",
+      "bibo:volume": "19",
+      "bibo:issue": "3",
+      "bibo:pages": "558-571",
+      "bibo:doi": "10.1007/BF02733251",
+      "dcterms:identifier": "https://doi.org/10.1007/BF02733251"
+    },
+    {
       "@id": "references/reid1990",
       "@type": [
         "fabio:Work",
@@ -17808,6 +18066,28 @@
       ],
       "dcterms:issued": "2020",
       "dcterms:identifier": "https://arxiv.org/abs/2010.12445"
+    },
+    {
+      "@id": "references/tonomura1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Demonstration of single-electron buildup of an interference pattern",
+      "dcterms:creator": [
+        "Tonomura, Akira",
+        "Endo, Junji",
+        "Matsuda, Tsuyoshi",
+        "Kawasaki, Takeshi",
+        "Ezawa, Hiroshi"
+      ],
+      "dcterms:issued": "1989-02",
+      "dcterms:isPartOf": "American Journal of Physics",
+      "bibo:volume": "57",
+      "bibo:issue": "2",
+      "bibo:pages": "117-120",
+      "bibo:doi": "10.1119/1.16104",
+      "dcterms:identifier": "https://doi.org/10.1119/1.16104"
     },
     {
       "@id": "references/townsend1951",

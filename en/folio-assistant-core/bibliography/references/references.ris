@@ -40,6 +40,20 @@ DO  - 10.1038/nature08574
 ER  - 
 
 TY  - JOUR
+ID  - abel1823
+AU  - Abel, Niels Henrik
+TI  - Solution de quelques problèmes à l'aide d'intégrales définies
+T2  - Magazin for Naturvidenskaberne
+PY  - 1823
+DA  - 1823
+VL  - 1
+IS  - 2
+SP  - 1
+EP  - 27
+UR  - https://archive.org/details/oeuvrescompltes01abelgoog
+ER  - 
+
+TY  - JOUR
 ID  - abel1826
 AU  - Abel, Niels Henrik
 TI  - Recherches sur les fonctions elliptiques
@@ -578,6 +592,26 @@ UR  - https://doi.org/10.1088/1126-6708/2007/06/060
 ER  - 
 
 TY  - JOUR
+ID  - arndt1999
+AU  - Arndt, Markus
+AU  - Nairz, Olaf
+AU  - Vos-Andreae, Julian
+AU  - Keller, Claudia
+AU  - van der Zouw, Gerbrand
+AU  - Zeilinger, Anton
+TI  - Wave–particle duality of C60 molecules
+T2  - Nature
+PY  - 1999
+DA  - 1999/10
+VL  - 401
+IS  - 6754
+SP  - 680
+EP  - 682
+DO  - 10.1038/44348
+UR  - https://doi.org/10.1038/44348
+ER  - 
+
+TY  - JOUR
 ID  - arnold1969
 AU  - Arnol'd, V. I.
 TI  - The cohomology ring of the colored braid group
@@ -602,6 +636,21 @@ DA  - 1988
 PB  - Birkhäuser
 VL  - 83
 SN  - 978-0-8176-3185-5
+ER  - 
+
+TY  - JOUR
+ID  - arnold1966
+AU  - Arnold, Vladimir I.
+TI  - Sur la géométrie différentielle des groupes de Lie de dimension infinie et ses applications à l'hydrodynamique des fluides parfaits
+T2  - Annales de l'Institut Fourier
+PY  - 1966
+DA  - 1966
+VL  - 16
+IS  - 1
+SP  - 319
+EP  - 361
+DO  - 10.5802/aif.233
+UR  - https://www.numdam.org/item/AIF_1966__16_1_319_0/
 ER  - 
 
 TY  - BOOK
@@ -1198,6 +1247,22 @@ PY  - 2005
 DA  - 2005
 DO  - 10.4310/jdg/1143593746
 UR  - https://doi.org/10.4310/jdg/1143593746
+ER  - 
+
+TY  - JOUR
+ID  - beem-dimofte-pasquetti2014
+AU  - Beem, Christopher
+AU  - Dimofte, Tudor
+AU  - Pasquetti, Sara
+TI  - Holomorphic Blocks in Three Dimensions
+T2  - Journal of High Energy Physics
+PY  - 2014
+DA  - 2014
+VL  - 2014
+IS  - 12
+SP  - 177
+DO  - 10.1007/JHEP12(2014)177
+UR  - https://arxiv.org/abs/1211.1986
 ER  - 
 
 TY  - JOUR
@@ -3659,6 +3724,21 @@ TI  - From octonions to composition superalgebras via tensor categories
 DO  - 10.4171/RMI/1408
 ER  - 
 
+TY  - JOUR
+ID  - debroglie1925
+AU  - de Broglie, Louis
+TI  - Recherches sur la théorie des Quanta
+T2  - Annales de Physique
+PY  - 1925
+DA  - 1925/01
+VL  - 10
+IS  - 3
+SP  - 22
+EP  - 128
+DO  - 10.1051/anphys/192510030022
+UR  - https://doi.org/10.1051/anphys/192510030022
+ER  - 
+
 TY  - BOOK
 ID  - deloera-hemmecke-koeppe2013
 AU  - De Loera, Jesús A.
@@ -4602,6 +4682,25 @@ IS  - 1
 SP  - 1
 EP  - 45
 DO  - 10.2178/bsl/1327328438
+ER  - 
+
+TY  - JOUR
+ID  - eibenberger2013
+AU  - Eibenberger, Sandra
+AU  - Gerlich, Stefan
+AU  - Arndt, Markus
+AU  - Mayor, Marcel
+AU  - Tüxen, Jens
+TI  - Matter–wave interference of particles selected from a molecular library with masses exceeding 10 000 amu
+T2  - Physical Chemistry Chemical Physics
+PY  - 2013
+DA  - 2013/09
+VL  - 15
+IS  - 35
+SP  - 14696
+EP  - 14700
+DO  - 10.1039/C3CP51500A
+UR  - https://arxiv.org/abs/1310.8343
 ER  - 
 
 TY  - JOUR
@@ -5865,6 +5964,36 @@ TI  - The 3D-index and normal surfaces
 PY  - 2016
 DA  - 2016
 UR  - https://arxiv.org/abs/1604.02688
+ER  - 
+
+TY  - JOUR
+ID  - garoufalidis-kashaev2017
+AU  - Garoufalidis, Stavros
+AU  - Kashaev, Rinat M.
+TI  - From State Integrals to q-Series
+T2  - Mathematical Research Letters
+PY  - 2017
+DA  - 2017
+VL  - 24
+IS  - 3
+SP  - 781
+EP  - 801
+DO  - 10.4310/MRL.2017.v24.n3.a8
+UR  - https://arxiv.org/abs/1304.2705
+ER  - 
+
+TY  - JOUR
+ID  - garoufalidis2018
+AU  - Garoufalidis, Stavros
+TI  - Quantum knot invariants
+T2  - Research in the Mathematical Sciences
+PY  - 2018
+DA  - 2018/02
+VL  - 5
+IS  - 1
+SP  - 11
+DO  - 10.1007/s40687-018-0127-3
+UR  - https://arxiv.org/abs/1201.3314
 ER  - 
 
 TY  - JOUR
@@ -7577,6 +7706,27 @@ PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511623646
 ER  - 
 
+TY  - BOOK
+ID  - huygens1673
+AU  - Huygens, Christiaan
+TI  - Horologium Oscillatorium sive de motu pendulorum ad horologia aptato demonstrationes geometricae
+PY  - 1673
+DA  - 1673
+PB  - F. Muguet
+DO  - 10.5479/sil.127979.39088002701910
+UR  - https://doi.org/10.5479/sil.127979.39088002701910
+ER  - 
+
+TY  - BOOK
+ID  - huygens1690
+AU  - Huygens, Christiaan
+TI  - Traité de la Lumière
+PY  - 1690
+DA  - 1690
+PB  - Pieter van der Aa
+UR  - https://gallica.bnf.fr/ark:/12148/bpt6k94887w
+ER  - 
+
 TY  - ELEC
 ID  - iau2024
 AU  - International Astronomical Union
@@ -7669,6 +7819,21 @@ DA  - 1964
 VL  - 10
 SP  - 215
 EP  - 236
+ER  - 
+
+TY  - JOUR
+ID  - jackson1905
+AU  - Jackson, F. H.
+TI  - The application of basic numbers to Bessel's and Legendre's functions
+T2  - Proceedings of the London Mathematical Society
+PY  - 1905
+DA  - 1905
+VL  - s2-2
+IS  - 1
+SP  - 192
+EP  - 220
+DO  - 10.1112/plms/s2-2.1.192
+UR  - https://doi.org/10.1112/plms/s2-2.1.192
 ER  - 
 
 TY  - JOUR
@@ -7884,6 +8049,21 @@ AU  - Jones, Vaughan F. R.
 TI  - Von Neumann Algebras
 PY  - 2015
 DA  - 2015
+ER  - 
+
+TY  - JOUR
+ID  - jonsson1961
+AU  - Jönsson, Claus
+TI  - Elektroneninterferenzen an mehreren künstlich hergestellten Feinspalten
+T2  - Zeitschrift für Physik
+PY  - 1961
+DA  - 1961/08
+VL  - 161
+IS  - 4
+SP  - 454
+EP  - 474
+DO  - 10.1007/BF01342460
+UR  - https://doi.org/10.1007/BF01342460
 ER  - 
 
 TY  - JOUR
@@ -10344,6 +10524,23 @@ DO  - 10.2307/2946636
 ER  - 
 
 TY  - JOUR
+ID  - merli-missiroli-pozzi1976
+AU  - Merli, Pier Giorgio
+AU  - Missiroli, Gian Franco
+AU  - Pozzi, Giulio
+TI  - On the statistical aspect of electron interference phenomena
+T2  - American Journal of Physics
+PY  - 1976
+DA  - 1976/03
+VL  - 44
+IS  - 3
+SP  - 306
+EP  - 307
+DO  - 10.1119/1.10184
+UR  - https://doi.org/10.1119/1.10184
+ER  - 
+
+TY  - JOUR
 ID  - miki2007
 AU  - Miki, Kei
 TI  - A $(q,\gamma)$ analog of the $W_{1+\infty}$ algebra
@@ -12206,6 +12403,21 @@ UR  - https://arxiv.org/abs/2205.07095
 ER  - 
 
 TY  - JOUR
+ID  - regge1961
+AU  - Regge, Tullio
+TI  - General relativity without coordinates
+T2  - Il Nuovo Cimento
+PY  - 1961
+DA  - 1961/02
+VL  - 19
+IS  - 3
+SP  - 558
+EP  - 571
+DO  - 10.1007/BF02733251
+UR  - https://doi.org/10.1007/BF02733251
+ER  - 
+
+TY  - JOUR
 ID  - reid1990
 AU  - Reid, Alan W.
 TI  - A note on trace-fields of Kleinian groups
@@ -13757,6 +13969,25 @@ TI  - Stacks of fiber functors and Tannaka's reconstruction
 PY  - 2020
 DA  - 2020
 UR  - https://arxiv.org/abs/2010.12445
+ER  - 
+
+TY  - JOUR
+ID  - tonomura1989
+AU  - Tonomura, Akira
+AU  - Endo, Junji
+AU  - Matsuda, Tsuyoshi
+AU  - Kawasaki, Takeshi
+AU  - Ezawa, Hiroshi
+TI  - Demonstration of single-electron buildup of an interference pattern
+T2  - American Journal of Physics
+PY  - 1989
+DA  - 1989/02
+VL  - 57
+IS  - 2
+SP  - 117
+EP  - 120
+DO  - 10.1119/1.16104
+UR  - https://doi.org/10.1119/1.16104
 ER  - 
 
 TY  - JOUR

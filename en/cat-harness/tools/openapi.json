@@ -4795,6 +4795,116 @@
         }
       }
     },
+    "/tools/crate-qou-visualizer-core": {
+      "post": {
+        "operationId": "crate-qou-visualizer-core",
+        "summary": "Rust crate qou-visualizer-core (crates/qou-visualizer-core)",
+        "description": "Lightweight pure-Rust physics, interferometry, and topological network library for QOU interactive visualizers (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license Apache-2.0. Binaries (1): `qou-visualizer-cli`. Optional features: `serde`. Generated from `crates/qou-visualizer-core/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+        "tags": [
+          "rust-crates-and-values",
+          "compute-author"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/crate-qou-visualizer-core/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "qou_visualizer_core": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "Rust crate `qou-visualizer-core` at `crates/qou-visualizer-core` (`crates/qou-visualizer-core/Cargo.toml`)."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/crate-qou-visualizer-core.jsonld",
+        "x-invoke": {
+          "shell": "CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15 cargo check -p qou-visualizer-core"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "cargo"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "rust-crates-and-values",
+          "compute-author"
+        ],
+        "x-selection": {
+          "when": "Building, type-checking, or consuming `qou-visualizer-core` (`crates/qou-visualizer-core`).",
+          "limits": "Requires Rust/Cargo toolchain (and system GMP/MPFR when `mpfr` feature is active).",
+          "cost": "Incremental `cargo check` under shared `/tmp/qou-shared-cargo-target` (`CARGO_BUILD_JOBS=2`)."
+        }
+      }
+    },
+    "/tools/crate-qou-visualizer-wasm": {
+      "post": {
+        "operationId": "crate-qou-visualizer-wasm",
+        "summary": "Rust crate qou-visualizer-wasm (crates/qou-visualizer-wasm)",
+        "description": "Thin WebAssembly bindings for qou-visualizer-core (Target-specific FFI crate listed in root `Cargo.toml` `[workspace].exclude`. Version 0.1.0, edition 2021, license Apache-2.0. Generated from `crates/qou-visualizer-wasm/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+        "tags": [
+          "rust-crates-and-values",
+          "compute-author"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/crate-qou-visualizer-wasm/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "qou_visualizer_wasm": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "Rust crate `qou-visualizer-wasm` at `crates/qou-visualizer-wasm` (`crates/qou-visualizer-wasm/Cargo.toml`)."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/crate-qou-visualizer-wasm.jsonld",
+        "x-invoke": {
+          "shell": "CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15 cargo check --manifest-path crates/qou-visualizer-wasm/Cargo.toml"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "cargo"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "rust-crates-and-values",
+          "compute-author"
+        ],
+        "x-selection": {
+          "when": "Building, type-checking, or consuming `qou-visualizer-wasm` (`crates/qou-visualizer-wasm`).",
+          "limits": "Target-specific FFI crate (`[workspace].exclude`); invoke with its target toolchain flags for release artefacts.",
+          "cost": "Incremental `cargo check` under shared `/tmp/qou-shared-cargo-target` (`CARGO_BUILD_JOBS=2`)."
+        }
+      }
+    },
     "/tools/crate-tools-sync-check": {
       "post": {
         "operationId": "crate-tools-sync-check",
