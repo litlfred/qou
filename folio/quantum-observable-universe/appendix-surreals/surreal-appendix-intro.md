@@ -1,5 +1,5 @@
 This appendix develops Conway's surreal numbers $\mathbf{No}$ as a
-realisation of the Quantum Observable Universe alongside $\mathbb{R}$
+realisation of the :refterm[Quantum Observable Universe]{#quantum-observable-universe} alongside $\mathbb{R}$
 (or $\mathbb{C}$). $\mathbf{No}$ is the unique proper-class
 real-closed field containing every ordered-field extension of
 $\mathbb{R}$, including the hyperreals $^{*}\mathbb{R}$, the ordinals

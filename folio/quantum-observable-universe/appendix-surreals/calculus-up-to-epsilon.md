@@ -1,4 +1,4 @@
-While surreal numbers lack a Hilbert-space completion and canonical Lebesgue measure, a substantial fragment of differential and formal integral calculus lifts to $\mathbf{No}$ up to an infinitesimal correction. This section records what works and how classical analysis is recovered via the standard-part map.
+While surreal numbers lack a Hilbert-space completion and canonical Lebesgue measure, a substantial fragment of differential and formal integral calculus lifts to $\mathbf{No}$ up to an infinitesimal correction. This section records what works and how classical analysis is recovered via the :refterm[standard-part map]{#standard-part-functor}.
 
 **1. Differential calculus: Jackson derivative as the native $d/dx$**
 Fix an infinitesimal $\varepsilon \in \mathbf{No}$ with $\varepsilon > 0$ and set $q = 1 + \varepsilon$. The Jackson $q$-derivative
