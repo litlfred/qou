@@ -141,6 +141,26 @@ def main() -> int:
         print(norm, rows[norm]["ratio_np_over_me_exact"], "at q0:", mp.nstr(f(q0), 15),
               "| E_p/E_e:", mp.nstr(fp(q0), 10))
 
+    # Legendre family E_c = -log Z - c q d/dq log Z under A' (link-invariant, unknot = vacuum).
+    Zp_, Ze_ = weight(1, tn[1], wn, "A'"), weight(-3, te[-3], we, "A'")
+    ev = lambda e: sp.lambdify(q, e, "mpmath")(q0)
+    Le, Lp = ev(-sp.log(Ze_)), ev(-sp.log(Zp_))
+    we_, wp_ = ev(-q * sp.diff(sp.log(Ze_), q)), ev(-q * sp.diff(sp.log(Zp_), q))
+    c_min = -Le / we_                       # electron positive above this
+    c_max = -Lp / wp_ if wp_ < 0 else mp.inf  # proton positive below this
+    ratio_c = lambda cv: (2 * mp.log(q0) + 2 * cv) / (Le + cv * we_)
+    legendre = {
+        "electron_log_energy": fmt(Le, dps=OUT_DPS),
+        "electron_euler_weight": fmt(we_, dps=OUT_DPS),
+        "proton_log_energy": fmt(Lp, dps=OUT_DPS),
+        "proton_euler_weight": fmt(wp_, dps=OUT_DPS),
+        "c_window_electron_and_proton_positive": [fmt(c_min, dps=20), fmt(c_max, dps=20)],
+        "ratio_at_c0_log_chart": fmt(ratio_c(0), dps=OUT_DPS),
+        "ratio_sup_on_window": fmt(ratio_c(c_max), dps=OUT_DPS),
+        "lean_bound_two_over_we": fmt(2 / we_, dps=OUT_DPS),
+    }
+    print("Legendre family A':", mp.nstr(ratio_c(c_max), 10), "sup; Lean bound 2/w_e =", mp.nstr(2 / we_, 10))
+
     needed_Ze_A = mp.e ** (-2 * mp.log(q0) / measured)
     lam_N = measured / (2 * mp.log(q0))
     e0_over_me = 1 / (q0 * (q0 - 1))
@@ -160,6 +180,7 @@ def main() -> int:
     wb.add_data("nucleon_sector_traces", {str(k): str(v) for k, v in tn.items()})
     wb.add_data("electron_sector_traces", {str(k): str(v) for k, v in te.items()})
     wb.add_data("normalisations", rows)
+    wb.add_data("legendre_family_Aprime", legendre)
     wb.add_data("comparison_only", {
         "measured_np_over_me": fmt(measured, dps=20),
         "Ze_A_that_would_match": fmt(needed_Ze_A, dps=20),
@@ -186,6 +207,9 @@ def main() -> int:
                      int(all(mp.mpf(rows[k]["mass_chart_euler"]["proton_energy_over_me_at_q0"]) < 0
                              for k in rows)), 1, 0,
                      source="Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)")
+    wb.add_assertion("legendre_sup_below_lean_bound",
+                     int(ratio_c(c_max) < 2 / we_ <= mp.mpf(1) / 3), 1, 0,
+                     source="QOU.Nuclear.ChargeSectorLogEnergy.legendre_ratio_lt_third")
     wb.add_caveat(
         "Diagnostic, scope (a). Measured masses enter only comparison_only and the "
         "comparison_measured_over_model fields. Not pre-registered (see docstring). "

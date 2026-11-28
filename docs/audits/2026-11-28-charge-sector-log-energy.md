@@ -153,3 +153,44 @@ fixed by CAL-1. The bridge names the missing input as a second structural sign o
 of electron. This note agrees. Recent results checked and not closing the gap: `qou-npdq` (KMS log
 ratio, an m_n − m_p reading, −40 %), the energy-scale bridge and its orientation note, and the G5
 strand-end merge ceiling (binding only).
+
+## 9. Which additive functionals are left, and the bound on all of them (owner: "close derivation gaps")
+
+On split unions these quantities add: log Z, every q∂_q-derivative of it, the strand count n, the
+writhe w and the number of components. So the general additive energy is
+
+  E = −a·log Z − b·q∂_q log Z + μ·n + ν·w + κ·(components) (+ higher δ^k log Z terms).
+
+Each coefficient, and the principle that fixes it:
+
+| coefficient | fixed by | value |
+|---|---|---|
+| ν (writhe) | energy is a link invariant, so framing is corrected: normalisation A′, not A | built into A′ |
+| μ (per strand) | Markov stabilisation: the unknot on 1 and on 2 strands are the same link | μ = 0 relative to A′'s 1/[2]ⁿ |
+| κ (per component) | the unknot is the vacuum: E(unknot) = 0 | κ = 0 |
+| a | CAL-1 on the same functional | Λ = m_e/E(e) |
+| c = b/a (log chart vs mean energy) | **not fixed by any principle on record** | free |
+| higher δ^k terms (k ≥ 2) | not fixed; the n–p pure power gives 0 for them, so they only move the electron | free |
+
+Lean, new:
+- `QOU.Nuclear.ElectronChargeSectorTrace`: σ₀σ₁σ₀ acts by q³ on the all-down sector. This discharges
+  the stated trace input of `ChargeSectorWeights`.
+- `ChargeSectorLogEnergy.legendre_ratio_lt_third`: for **every** c with the neutron heavier and the
+  electron positive, (m_n − m_p)/m_e < 2/w_e ≤ 1/3, for every q > 1.
+
+At q₀ (probe, `legendre_family_Aprime`), requiring the proton to be positive as well limits c to
+(−0.431, 1.460). The supremum of the ratio there is 0.2621, against the Lean bound 2/w_e = 0.3169.
+Comparison only: the measured ratio is 2.531, which is 9.7 times the supremum.
+
+**What this closes.** Under the principles in the table, the whole log ↔ mean-energy (Legendre) family
+of additive, link-invariant, vacuum-normalised energies is excluded for n − p, with one scale fixed by
+CAL-1. That holds for every q, not just q₀.
+
+**What is left (scope (a)).** Only two escapes remain:
+1. **Higher Euler terms δ^k log Z, k ≥ 2.** They leave n − p unchanged and only lower the electron's
+   energy. A coefficient chosen to lower it far enough would be a fit, unless a principle fixes the
+   tower (none does; the bridge's §8 says the same).
+2. **A non-additive energy.** The production mass identity is one. It would need a derivation of why
+   split unions do not add.
+
+Either is an owner-level change to the energy dictionary (`qou-91w7`), not a derivation step.

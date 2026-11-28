@@ -96,4 +96,62 @@ theorem ratioA'_lt_two_ninths (q : ℝ) (hq : 1 < q) : ratioA' q < 2 / 9 := by
   rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
   nlinarith
 
+/-! ## The Legendre family: free energy plus `c` times mean energy
+
+Under A′ the electron has `−log Z_e = 6 log q + 3 log [2]_q` (`electronLogA'`) and Euler weight
+`−q∂_q log Z_e = 6 + 3(q² − 1)/(q² + 1) = (9q² + 3)/(q² + 1)` (`electronEulerA'`; the derivative is
+computed in the probe). The family `E_c = −log Z − c · q∂_q log Z` interpolates the log chart
+(`c = 0`) and the Euler mass chart (`c → ∞`), and every member is additive on split unions. The n–p
+cell `Z_n = q⁻² Z_p` gives `E_c(n) − E_c(p) = 2 log q + 2c`.
+
+`legendre_ratio_lt`: whenever the neutron is heavier (`log q + c > 0`) and the electron positive
+(`E_c(e) > 0`), the CAL-1 ratio `(m_n − m_p)/m_e` is below `2/w_e`, and `two_div_euler_le_third`
+gives `2/w_e ≤ 1/3`. So no member of the family reaches `1/3`, at any `q > 1`. -/
+
+/-- `−log Z_e` under A′. -/
+noncomputable def electronLogA' (q : ℝ) : ℝ := 6 * log q + 3 * log (q + q⁻¹)
+
+/-- The Euler weight `−q∂_q log Z_e` under A′, in closed form. -/
+noncomputable def electronEulerA' (q : ℝ) : ℝ := (9 * q ^ 2 + 3) / (q ^ 2 + 1)
+
+lemma electronEulerA'_pos (q : ℝ) : 0 < electronEulerA' q := by
+  unfold electronEulerA'; positivity
+
+lemma two_div_euler_le_third (q : ℝ) (hq : 1 ≤ q) : 2 / electronEulerA' q ≤ 1 / 3 := by
+  unfold electronEulerA'
+  rw [div_le_div_iff₀ (by positivity) (by norm_num), one_mul, le_div_iff₀ (by positivity)]
+  nlinarith
+
+/-- `log q · w_e < −log Z_e` for every `q > 1`. -/
+lemma log_mul_euler_lt (q : ℝ) (hq : 1 < q) : log q * electronEulerA' q < electronLogA' q := by
+  have h0 : 0 < q := by linarith
+  have hl : 0 < log q := log_pos hq
+  have hlt := log_q_lt_log_qTwo q h0
+  have hden : 0 < q ^ 2 + 1 := by positivity
+  have hfrac : (q ^ 2 - 1) / (q ^ 2 + 1) < 1 := by
+    rw [div_lt_one hden]; linarith
+  have hsplit : electronEulerA' q = 6 + 3 * ((q ^ 2 - 1) / (q ^ 2 + 1)) := by
+    unfold electronEulerA'; field_simp; ring
+  rw [hsplit]
+  unfold electronLogA'
+  have hfrac0 : 0 ≤ (q ^ 2 - 1) / (q ^ 2 + 1) := by
+    apply div_nonneg _ hden.le; nlinarith
+  nlinarith [mul_lt_mul_of_pos_left hfrac hl]
+
+/-- **The Legendre-family bound.** For every `c` with the neutron heavier and the electron positive,
+`(2 log q + 2c)/(−log Z_e + c w_e) < 2/w_e`. -/
+theorem legendre_ratio_lt (q c : ℝ) (hq : 1 < q) (hn : 0 < log q + c)
+    (he : 0 < electronLogA' q + c * electronEulerA' q) :
+    (2 * log q + 2 * c) / (electronLogA' q + c * electronEulerA' q) < 2 / electronEulerA' q := by
+  have hw := electronEulerA'_pos q
+  have key := log_mul_euler_lt q hq
+  rw [div_lt_div_iff₀ he hw]
+  nlinarith
+
+/-- Hence no member of the family reaches `(m_n − m_p)/m_e = 1/3`. -/
+theorem legendre_ratio_lt_third (q c : ℝ) (hq : 1 < q) (hn : 0 < log q + c)
+    (he : 0 < electronLogA' q + c * electronEulerA' q) :
+    (2 * log q + 2 * c) / (electronLogA' q + c * electronEulerA' q) < 1 / 3 :=
+  lt_of_lt_of_le (legendre_ratio_lt q c hq hn he) (two_div_euler_le_third q hq.le)
+
 end QOU.Nuclear.ChargeSectorLogEnergy

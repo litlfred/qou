@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T19:20:01.928450+00:00",
-  "commitSha": "a0ca1fce81401dfad4f0a9b060fd3d0c644b70b8",
+  "computedAt": "2026-11-28T19:34:06.268818+00:00",
+  "commitSha": "d9959cb2ef873a151b6ed5c1ede3834fe2e3850e",
   "assertions": [
     {
       "name": "nucleon_sectors_equal_trace",
@@ -59,14 +59,22 @@
       "passed": true,
       "tolerance": 0,
       "source": "Euler chart E1 = m_e w_X / w_e (QOU.Observations.EnergyScaleBridge)"
+    },
+    {
+      "name": "legendre_sup_below_lean_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.ChargeSectorLogEnergy.legendre_ratio_lt_third"
     }
   ],
   "allPassed": true,
-  "durationMs": 95,
+  "durationMs": 16,
   "computation": "charge_sector_log_energy_probe",
   "scriptFile": "charge_sector_log_energy_probe.py",
-  "scriptHash": "8242c52beb83",
-  "scriptCommitSha": "09b07ac0ddf13d01417ecb2bb9f3b48a230575d0",
+  "scriptHash": "1e04519b359e",
+  "scriptCommitSha": "d9959cb2ef873a151b6ed5c1ede3834fe2e3850e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -176,6 +184,19 @@
         },
         "comparison_measured_over_model": "33.011131640894269503"
       }
+    },
+    "legendre_family_Aprime": {
+      "electron_log_energy": "2.7217867965996387020105258621607346093362332735297",
+      "electron_euler_weight": "6.3118911301572304370299585756091704066985958124854",
+      "proton_log_energy": "0.89472940850776317489953342282411899727095778309849",
+      "proton_euler_weight": "-0.61286078274101579679889540101157391971330781067629",
+      "c_window_electron_and_proton_positive": [
+        "-0.43121573874989166091",
+        "1.4599227650137635074"
+      ],
+      "ratio_at_c0_log_chart": "0.076670752058811984326010995989459676041426300543714",
+      "ratio_sup_on_window": "0.26209399275082489986778735635905470117370250073143",
+      "lean_bound_two_over_we": "0.31686224599855853511582231593389666760979628158759"
     },
     "comparison_only": {
       "measured_np_over_me": "2.5309882892198077519",
