@@ -1,13 +1,13 @@
 ---
 # qou-qexu
 title: 'q-RH: QExplicitFormula is uninhabitable — proved for empty spectrum, general case open'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:30:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-11-28T14:16:13Z
 parent: qou-4fqg
 ---
 
@@ -180,3 +180,5 @@ route the docstring names). Bean stays open.
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Pure analytic number theory; no retired premise. Whether QExplicitFormulaSeq is inhabited for a nonempty spectrum is still unresolved.
+
+- **2026-11-28 (merge-steward, Owner Ruling 1A)**: Landed PR `#9764` (`claude/q-explicit-formula-trivial-zeros-2026-11-27` @ `6ab74b99d07a`) onto `origin/main` at `67413b233f3287d18fa29a5f4363d29c99df25d1` (`MISSING: 0`). Marked `completed`.
