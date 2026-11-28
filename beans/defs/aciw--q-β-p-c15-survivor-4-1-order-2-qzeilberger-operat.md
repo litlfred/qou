@@ -1,14 +1,14 @@
 ---
 # aciw
 title: 'Q_β P-C15 survivor: 4_1 order-2 qZeilberger operator clears bar-parity gate as fibre kernel R(q,ξ) candidate; gated next = H4 Hoefsmit c4^even build (8we6)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-07-03T19:12:19Z
-updated_at: 2026-11-27T14:18:12Z
+updated_at: 2026-11-28T16:05:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -46,3 +46,5 @@ Evidence: `computations/qbeta/qbeta_pc15_casoratian_bar_parity_probe.py` re-run:
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10049` (`claude/drain-ztod-cyclic-faddeev-and-aciw-41-qzeilberger-20261128` @ `e3f4aa044f22`) onto `origin/main` at `5105d1f2e24a896484ee26018075a2e7a52a8ae1` (`MISSING: 0`). Marked `completed`.

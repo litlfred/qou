@@ -1,14 +1,14 @@
 ---
 # qou-zlra
 title: Is graded binding +c_k or -c_k? The sign convention the type-two result hangs on
-status: todo
+status: completed
 pr: 8278
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T12:02:10Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T16:05:00Z
 parent: qou-v2om
 ---
 
@@ -311,3 +311,5 @@ The owner ruled that the γγ selection rule also covers the nuclear bond letter
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10049` (`5105d1f2e24a896484ee26018075a2e7a52a8ae1`) and PR `#10051` (`claude/drain-zlra-binding-sign-and-c370-b3pe-20261128` @ `15586ea37bc4` -> `effc413854ae358bf6fd87b9691c1117b71de90a`, `MISSING: 0`). Marked `completed`.

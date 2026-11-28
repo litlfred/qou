@@ -1,13 +1,13 @@
 ---
 # qou-ztod
 title: 'FIBRE-A: bridge CyclicFaddeevPhi at N=4 to the zeta4 analytic model -- the two sorry-free zeta4 artifacts do not touch'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T14:21:19Z
-updated_at: 2026-11-16T19:56:51Z
+updated_at: 2026-11-28T16:05:00Z
 parent: qou-avtq
 ---
 
@@ -32,3 +32,5 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 - **50-dps Witness:** `computations/probes/round50-zeta4-bridge-and-alpha-em-cs-tower.witness.json` (`scriptHash: e7bf4a93b887`, `scriptCommitSha: cf283b8e199f4643fb9e0259ec0a2702096bdd9b`).
 - **PR:** `litlfred/qou#8177` (`https://github.com/litlfred/qou/pull/8177`, head SHA `3fdbeeb87a6b1821ff8d57a95f95d4d20cf72628`).
 - **Status:** Kept at `status: in-progress` per reviewer-separated closure discipline.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10049` (`claude/drain-ztod-cyclic-faddeev-and-aciw-41-qzeilberger-20261128` @ `e3f4aa044f22`) onto `origin/main` at `5105d1f2e24a896484ee26018075a2e7a52a8ae1` (`MISSING: 0`). Marked `completed`.

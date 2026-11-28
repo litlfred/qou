@@ -1,13 +1,13 @@
 ---
 # b3pe
 title: qou/lean/Archimedean — track 3 intentional research-grade TODO markers (0 actionable sorries; §3b excluded) [re-scoped from 87]
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-22T02:25:51Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-28T16:05:00Z
 parent: qou-5p7n
 ---
 
@@ -35,3 +35,5 @@ resweep 2026-06-25 (count-actionable-placeholders.ts, #2796 session): 0 uncited 
 ## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, branch claude/honesty-audits-2026-11-21)
 - Measured: PR #8471 / #8474 / #8481 (2026-11-18, `QOU/Foundations/*` new files) do **not** resolve this bean. Each adds a standalone Lean file whose structures hold the bean's own audit counts as `Int` fields, with a `canonical…` def filling in the counts and theorems such as `x*x = 0 ↔ x = 0`. No corpus file named by this bean is touched, so the defect it tracks is unchanged by those PRs. Read from the PR patches; not merged.
 - Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10051` (`claude/drain-zlra-binding-sign-and-c370-b3pe-20261128` @ `15586ea37bc4`) onto `origin/main` at `effc413854ae358bf6fd87b9691c1117b71de90a` (`MISSING: 0`, `block-manifest-audit.ts` repair). Marked `completed`.

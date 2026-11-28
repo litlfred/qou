@@ -1,13 +1,13 @@
 ---
 # c370
 title: Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-29T20:02:32Z
-updated_at: 2026-10-04T15:19:10Z
+updated_at: 2026-11-28T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -57,3 +57,5 @@ Remaining pre-existing structural items, each DEFERRED with its blocker:
   sec:enveloping-algebras-models; braids section keeps sec:enveloping-algebras).
 
 - **Round 94 PR (`litlfred/qou#8500`)**: Formalized `DeferredStructuralCleanupLedger`, `canonicalDeferredStructuralCleanupLedger`, `structural_cleanup_trinomial_square`, and `structural_cleanup_cluster_recovery` in `QOU.Foundations.LeafOleanConeBatchingDeferredStructuralCleanupSiblingVerificationClassificationFamilyChainErrorPartitionSubstrateProbeCancelHotspot` with 80-dps witness (`HEAD = 37841388326f8fad43c7ffaa9f1c59e901153736`).
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10051` (`claude/drain-zlra-binding-sign-and-c370-b3pe-20261128` @ `15586ea37bc4`) onto `origin/main` at `effc413854ae358bf6fd87b9691c1117b71de90a` (`MISSING: 0`). Marked `completed`.
