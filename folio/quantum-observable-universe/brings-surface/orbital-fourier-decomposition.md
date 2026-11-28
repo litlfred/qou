@@ -1,4 +1,4 @@
-Let $\varrho: S^1 \hookrightarrow \Sigma_4$ be the trefoil $T_{2,3}$ embedded in Bring's surface, and let $N = N_{\varrho/\Sigma_4}$ be the normal bundle. The four quantum numbers $(n, \ell, m, s)$ arise directly from the Fourier decomposition of sections $\sigma \in \Gamma(N)$.
+Let $\varrho: S^1 \hookrightarrow \Sigma_4$ be the trefoil $T_{2,3}$ embedded in :refterm[Bring's surface]{#brings-surface}, and let $N = N_{\varrho/\Sigma_4}$ be the normal bundle. The four quantum numbers $(n, \ell, m, s)$ arise directly from the Fourier decomposition of sections $\sigma \in \Gamma(N)$.
 
 At each point of the trefoil, $N_p \cong \mathbb{R}^2$. Let $\varTheta \in [0, 2\pi)$ parametrise the trefoil. A section decomposes into orthogonal modes:
 $$
@@ -18,7 +18,7 @@ The $\ell$-th Fourier mode acts as a resonance frequency of the trefoil's transv
 The $\mathrm{SO}(3)$ rotation group acts on $\mathbb{R}^3$ and the normal-bundle sections. Mode-$\ell$ sections transform as the irreducible representation $V_\ell$ of $\mathrm{SO}(3)$. The magnetic quantum number $m = -\ell, \ldots, +\ell$ labels the weight spaces relative to the Reeb axis.
 
 **(4) Spin quantum number $s$.**
-The fiber adjoint involution acts on the normal bundle by exchanging the two orientations of the Hopf link between electron and proton. This involution $\sigma \mapsto -\sigma$ splits each orbital $(n, \ell, m)$ into two eigenspaces ($s = \pm 1/2$), doubling the orbital count to $2n^2$ states per shell.
+The fiber adjoint involution acts on the normal bundle by exchanging the two orientations of the Hopf link between :refterm[electron]{#electron-knot} and :refterm[proton]{#categorical-proton}. This involution $\sigma \mapsto -\sigma$ splits each orbital $(n, \ell, m)$ into two eigenspaces ($s = \pm 1/2$), doubling the orbital count to $2n^2$ states per shell.
 
 | Quantum number | Fourier origin | Representation |
 |:-:|---|---|

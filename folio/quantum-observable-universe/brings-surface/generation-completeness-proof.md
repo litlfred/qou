@@ -12,7 +12,7 @@ operations.
 *Step 2: The spectral filter selects genus $\leq 4$.*
 Not every knot reachable from $T_{1,0}$ by crossing changes has
 genus $\leq 4$ — intermediate steps may pass through arbitrarily
-high genus.  However, the Bring's surface imposes a spectral filter:
+high genus.  However, the :refterm[Bring's surface]{#brings-surface} imposes a spectral filter:
 in the Skein module $\mathrm{Sk}_q(\mathbf{C})$, the mass functional
 $\mathfrak{m} \colon \mathrm{Sk}_q \to \mathbb{R}_{\geq 0}$ annihilates
 any term whose knot type has $g > 4$

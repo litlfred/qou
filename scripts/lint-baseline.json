@@ -38,6 +38,6 @@
     "ruff:F82": 201,
     "rustfmt:files": 109,
     "shellcheck:error": 2,
-    "term-links:unlinked": 3181
+    "term-links:unlinked": 2942
   }
 }
