@@ -363,11 +363,12 @@ observer interacts with the world. Colours are seen, and three of them
 mix to produce white. An observer moves around, rotates, and looks
 from different angles, yet the things measured do not depend on where
 the observer stands or which way it faces. Time flows in one
-direction, and observers are carried along with it. Three-fold structure recurs throughout nature — three
-colours, three generations of matter, three-fold chirality — too
-insistently to be coincidence; it asks for explanation rather than
-stipulation. Multiple observers share the same world; they do not
-each illuminate a private universe but navigate a common landscape.
+direction, and observers are carried along with it. Three-fold
+structure recurs throughout nature (three colours, three generations
+of matter, three-fold chirality) too insistently to be coincidence; it
+asks for explanation rather than stipulation. Many observers share one
+world: they do not each illuminate a private universe but navigate a
+common landscape.
 
 Some observations run deeper. Observers measure, record, and compare,
 and the comparisons are consistent: there is a pairing between what is
@@ -375,22 +376,21 @@ observed and the instruments used. Smooth change is the rule across
 scales, so linear approximation describes the world from planetary
 orbits to particle scattering, with integration and differentiation
 as its native operations. Things occupy space, and that space can be
-measured — the universe has \emph{volume}. There is the experience of
+measured: the universe has \emph{volume}. There is the experience of
 choice: an observer decides what to measure and when, and the decision
 shapes what is recorded. Whether that experience reflects something in
 the structure of the world, or only ignorance of it, is a question
 rather than a premise; the paper returns to it when observation is
 treated as a process inside the structure
 (\hyperref[chap:measurement-observation]{Measurement and Observation}). Even
-the capacity for computation — to reason, count, and calculate —
+the capacity for computation, to reason, count and calculate,
 seems woven into the fabric rather than added on.
 
 One assumption is deliberately left out: that the constants of nature
 are constant. A physical theory usually takes its constants as fixed
 numbers, measured once and then held still. If they are allowed to
-vary — not arbitrarily, but in a controlled, algebraic way — how does
-that change the mechanics, or more precisely the mechanics of
-observation? That is the question the paper asks, and the
+vary, not arbitrarily but in a controlled, algebraic way, how does
+that change the mechanics of observation? That is the question the paper asks, and the
 \hyperref[sec:introduction-aether-parameter]{aether parameter} below is
 the form it takes.
 
@@ -405,12 +405,15 @@ of particles that failure can carry. Gravity itself is taken up in
 its own chapter
 (\hyperref[chap:gravity-spacetime-emergence]{Gravity and Spacetime Emergence}).
 
-Heisenberg wrote that "what we observe is not nature in itself but nature exposed to our method of questioning" \cite{heisenberg1958}. So the question is not what
+Heisenberg wrote that "what we observe is not nature in itself but
+nature exposed to our method of questioning" \cite{heisenberg1958}.
+So the question is not what
 the universe \emph{is} but what its mechanics \emph{do} — how its processes
 compose and transform. Wigner found the effectiveness of mathematics
-in describing nature "unreasonable", a "wonderful gift which we neither understand nor deserve" \cite{wigner1960}. The approach of this paper is to take
+in describing nature "unreasonable", a "wonderful gift which we
+neither understand nor deserve" \cite{wigner1960}. This paper takes
 that unreasonableness not as a mystery to be explained but as a
-principle to be \emph{axiomatised}: the paper posits that the observable universe
+principle to be \emph{axiomatised}: it posits that the observable universe
 \emph{is} the mathematical structure its own observations force, so that
 the fit between mathematics and the world is built in rather than
 discovered.
@@ -447,7 +450,7 @@ a \textbf{quantum observable universe} (QOU)
 thesis is that the observations \emph{determine} the ingredients; nothing
 else is added by hand.
 
-This starting point is relational in the sense Gottfried Wilhelm
+The approach is relational in the sense Gottfried Wilhelm
 Leibniz set out in his 1715--1716 correspondence with Samuel Clarke
 \cite{leibniz-clarke1717,earman1989}: sequential composition ($\circ$)
 records the chronological order of successions, the monoidal product
@@ -489,19 +492,21 @@ conjectural
 
 The categorical language then recovers, as internal pieces of the
 structure, the concepts that describe a universe's mechanics. The
-Lagrangian is a trace and the action is an integral
+Dirac operator is a connection twisted by the system's own internal
+time-flow (\hyperref[def:categorical-dirac-operator]{categorical Dirac operator});
+the Lagrangian is an endomorphism built from it, and the action is
+the trace of that endomorphism, the categorical integral
 (\hyperref[def:categorical-action]{categorical action}); curvature, the gauge
-field, and the matter current are specific processes in the category;
-the Dirac operator is a connection twisted by the system's own
-internal time-flow (\hyperref[def:categorical-dirac-operator]{categorical Dirac operator}).
+field and the matter current are specific processes in the category.
 Each is a construction the axioms allow, not an entry borrowed from
 the classical dictionary.
 
 Noether taught that every continuous symmetry of a physical system
 yields a conserved quantity: invariance under rotation gives angular
 momentum, under translation in time gives energy, under a change of
-gauge gives charge. Her theorem is the bridge from the symmetries that are
-\emph{observed} to the quantities that are \emph{measured}, and it suggests why a trace
+gauge gives charge. Her theorem is the bridge from the symmetries
+that are \emph{observed} to the quantities that are \emph{measured}, and it
+suggests why a trace
 should be the notion of integration here: a trace is a device for
 extracting one number from a symmetric process. Once the structure is
 deformed by the parameter of the next section, the bridge bends
@@ -548,8 +553,21 @@ produce are rational functions of $q$ with rational coefficients
 (\hyperref[prose:pre-archimedean-derivation-chain]{derivation chain}) — and
 only at the very end is a particular value $q_0$ substituted. The observed
 universe is then one member of a family of mathematically consistent
-universes, picked out by measurement rather than by the axioms. Which
-member, and how it is picked out, is the subject of the calibration
+universes, picked out by measurement rather than by the axioms. The
+measurement is the proton-to-electron mass ratio. The \textbf{proton pin}
+fixes $q_0 \approx 1.10997858$ as the root of
+
+\[
+  \frac{m_{\mathfrak{p}}}{m_e}
+  = \frac{2\,\mathrm{Vol}(4_1)}{\hbar_q^{2}}\,F_{\mathrm{Bor}}(q) - 12,
+\]
+where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
+figure-eight knot complement and $F_{\mathrm{Bor}}$ is the Borromean
+observable of the proton's braid word
+(\hyperref[def:f-bor-borromean-observable]{Borromean observable}). The older
+relation $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^{2}$ is kept as a
+labelled alternative calibration, not a derivation
+(\hyperref[rem:calibration-inputs]{calibration inputs}). The calibration is
 discussed below.
 
 \subsection{Why not the real numbers}
@@ -694,9 +712,9 @@ invariants can be read off closed braids through a Markov trace. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
 $m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
-the evaluation point $q_0$, not as a derived output (the figure-eight
-muon-ratio relation $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ is held on
-hold pending rederivation on the two-component lepton link ladder;
+the evaluation point $q_0$, not as a derived output (the older muon
+relation $m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a
+labelled calibration, not a derivation;
 \hyperref[rem:epistemic-status-of-calibrations]{which pin the numbers use}); the overall magnitude
 of nuclear binding energies is open; and a derivation of the
 fermion generation count from Bring's curve is not established. How far
@@ -851,7 +869,7 @@ the six basis elements $1, \sigma_0, \sigma_1, \sigma_0\sigma_1,
 coefficients in $\mathbb{Z}[q, q^{-1}]$.
   \item \emph{Trace.} The Markov trace sends these six elements to
 $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to
-$\mathrm{tr}_M(V^3) =\allowbreak{} \frac{4 + h^{2} - 3h^{4} - h^{6}}{h^{2} + 4}.$
+$\mathrm{tr}_M(V^3) =\allowbreak{} (4 +\allowbreak{} h^2 -\allowbreak{} 3h^4 -\allowbreak{} h^6)/(h^2 +\allowbreak{} 4)$.
   \item \emph{Blocks.} The same rational function is
 $\sum_\lambda y_\lambda\chi_\lambda$ over
 $\lambda = (3), (2,1), (1^3)$, with
@@ -898,12 +916,12 @@ of freedom of the first cohomology of the genus-four state space
 \begin{itemize}
   \item the electron mass $m_e$ fixes the unit of mass, the \emph{scale};
   \item the proton-to-electron mass ratio $m_{\mathfrak{p}}/m_e$ fixes the
-aether parameter $q_0 \approx 1.10997858$, the \emph{modulus} (the
-figure-eight muon-ratio relation
-$m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ is held on hold pending
-rederivation on the two-component lepton link ladder, so $m_\mu/m_e$
-is scored as a forward comparison at $q_0$;
-\hyperref[rem:epistemic-status-of-calibrations]{which pin the numbers use});
+aether parameter $q_0 \approx 1.10997858$, the \emph{modulus}, through
+the proton pin above; the older muon relation
+$m_\mu/m_e =\allowbreak{} \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a labelled
+calibration, not a derivation, and $m_\mu/m_e$ is scored as a
+forward comparison at $q_0$
+(\hyperref[rem:epistemic-status-of-calibrations]{which pin the numbers use});
   \item the charged-pion mass $m_{\pi^\pm}$ fixes the one remaining
 \emph{orthogonal} class, the meson scale.
 \end{itemize}
@@ -977,24 +995,23 @@ comprising a rigid monoidal category $\mathbf{C}$, a Frobenius–Hopf object $A$
   (\mathbf{C}, \varTheta, G, \mathcal{S}).
 \]
 
-In this language, a Lagrangian forms a categorical trace. Every \hyperref[def:categorical-action]{categorical action} equals the trace of a single \emph{Lagrangian endomorphism} $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ dictating the dynamics:
-
-\[
-  \mathfrak{S} = \mathrm{tr}(\Phi).
-\]
-
-The dynamics enters through the categorical \textbf{Dirac operator}, blending the connection $\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\xi$):
+In this language the dynamics is carried by a single endomorphism of $A$, and the action is its trace. The dynamics enters through the categorical \textbf{Dirac operator}, which blends the connection $\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\xi$):
 
 \[
   \mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\,\iota_\xi\nabla.
 \]
 
-This reduces to the standard covariant derivative at $q = 1$. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the Lagrangian endomorphism of a QOU, the \textbf{\hyperref[def:categorical-lagrangian]{categorical Lagrangian}}
+At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac operator to a state $\psi \colon \mathbf{1} \to A$ gives the \textbf{\hyperref[def:categorical-lagrangian]{categorical Lagrangian}}, an endomorphism of $A$:
 
 \[
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 \]
-where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. It exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. Its first summand is bosonic: the square $\mathcal{D}_\nabla^{2}$ decomposes—forced by the Frobenius–Hopf structure—into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). Its second summand, the coupling of the matter state $\psi$, supplies the third. The categorical action $\mathfrak{S}_q =\allowbreak{} \mathrm{tr}(\mathcal{L}_q)$ sums these three components:
+where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. The Lagrangian exists and is unique once $\nabla$, $\psi$, $q$ and $\xi$ are chosen. The \hyperref[def:categorical-action]{categorical action} is its trace,
+
+\[
+  \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),
+\]
+and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The first summand of $\mathcal{L}_q$ is bosonic: the Frobenius–Hopf structure forces the square $\mathcal{D}_\nabla^{2}$ to split into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). The second summand, the coupling of the matter state $\psi$, supplies the third. The action is the sum of the three:
 
 \[
   \mathfrak{S}_q = \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl(q \cdot R_{\int}\bigr)}_{\text{gravity}} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl( F_\nabla \wedge_q \star_q F_\nabla \bigr)}_{\text{gauge}} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl(\psi^{\ast} \otimes \mathcal{D}_\nabla\psi\bigr)}_{\text{matter}}.
@@ -25931,7 +25948,7 @@ The Markov trace of the braid word $\sigma_0 \sigma_1 \sigma_0$ (whose closure i
 and $h = q - q^{-1}$.}
 \end{proposition}
 
-\begin{proof}[{Proof of corrected markov trace}]
+\begin{proof}[{Proof of the Markov trace of $\sigma_0\sigma_1\sigma_0$}]
   \label{prf:corrected-markov-trace}
   \blockannot[drafted]{prf:corrected-markov-trace}{}{quantum-observable-universe/mass-theory/corrected-markov-trace-proof.md}
   \uses{prop:corrected-markov-trace}
@@ -25953,11 +25970,9 @@ $\mathrm{tr}_M(\sigma_0^2) = hz + 1$.
 \end{enumerate}
 
 Therefore $\mathrm{tr}_M(\sigma_0 \sigma_1 \sigma_0) =\allowbreak{} z(hz +\allowbreak{} 1) =\allowbreak{} hz^2 +\allowbreak{} z$.
-$\square$
-
-The value $z^3$ is obtained by peeling the outer $\sigma_0$ with the
-Markov property. That step is invalid, because $\sigma_0$ is not the
-largest generator of $\sigma_0\sigma_1\sigma_0$.
+The value $z^3$ would come from peeling the outer $\sigma_0$ with the
+Markov property, which is invalid because $\sigma_0$ is not the
+largest generator of $\sigma_0\sigma_1\sigma_0$. $\square$
 \end{proof}
 
 \phantomsection\label{rem:mass-ordering-corrected}\begin{proposition}[{Frobenius Gram matrix and dual construction in $H_3(q)$}]
