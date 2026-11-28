@@ -19,7 +19,7 @@
         },
         {
           "path": "folio.ts",
-          "bytes": 3028,
+          "bytes": 3040,
           "size": "3.0 KB"
         },
         {
@@ -18279,8 +18279,8 @@
         },
         {
           "path": "quantum-observable-universe/identity.ts",
-          "bytes": 1184,
-          "size": "1.2 KB"
+          "bytes": 1328,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/aeon-adjacency-remark.jsonld",
@@ -73418,6 +73418,11 @@
           "size": "609 B"
         },
         {
+          "path": "quantum-observable-universe/meqow-volumes.ts",
+          "bytes": 4534,
+          "size": "4.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/models-of-qous/ale.jsonld",
           "bytes": 805,
           "size": "805 B"
@@ -112189,7 +112194,7 @@
         },
         {
           "path": "speculative-open-problems/speculative-open-problems.ts",
-          "bytes": 2644,
+          "bytes": 2656,
           "size": "2.6 KB"
         },
         {
