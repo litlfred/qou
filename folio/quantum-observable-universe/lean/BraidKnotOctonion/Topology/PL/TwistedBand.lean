@@ -1,0 +1,311 @@
+-- mathlib-contrib candidate
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import BraidKnotOctonion.Topology.PL.Annulus
+import BraidKnotOctonion.Topology.PL.BraidClosure
+
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+
+/-!
+# The twisted band of a two-strand closure
+
+For a braid word `w` on two strands whose strand permutation is the identity, the two
+components of the closure `closureLink w` bound an embedded annulus: the band swept by the
+segment joining the two strands, one rung per piece vertex.
+
+## Coordinates
+
+Write `m` for the length of `w`. Column `k` of the band is the rung from `pt w 0 k 0` to
+`pt w 1 k 0`.
+
+* `k = 2s ≤ 2m`: both strands are at `x = s`, `z = 0`, one at `y = -1` and one at `y = -2`.
+* `k = 2s + 1 < 2m`: both are at `x = s + 1/2`, `y = -3/2`, one at `z = 1` and one at `z = -1`.
+* `k = 2m + j`, `1 ≤ j ≤ 4`: the `j`-th corner of the closing rectangles at levels `1` and `2`.
+
+## What is a DEFINITION here
+
+* `bandMap w` — the realization of `annulus (passLen w)` with row `0` along the strand from
+  position `0`, row `2` along the strand from position `1`, and row `1` the midpoint.
+
+## What is a THEOREM here
+
+* `bandMap_embedded` — the realization is an embedding.
+-/
+
+namespace QOU.MathlibExt.PL
+
+namespace GeomBraid
+
+open QOU.BraidKnot QOU.Knot.BraidClosure
+
+section two
+
+variable (w : BraidWord 2)
+
+lemma lo_two (c : BraidCrossing 2) : loIdx c.gen = (0 : Fin 2) := by
+  apply Fin.ext; have := c.gen.isLt; simp [loIdx]
+
+lemma hi_two (c : BraidCrossing 2) : hiIdx c.gen = (1 : Fin 2) := by
+  apply Fin.ext; have := c.gen.isLt; simp [hiIdx]
+
+lemma crossingSwap_two (c : BraidCrossing 2) : crossingSwap c = Equiv.swap 0 1 := by
+  simp [crossingSwap, lo_two, hi_two]
+
+lemma lvl_two (q : Fin 2) : lvl q = 1 ∨ lvl q = 2 := by
+  fin_cases q <;> simp [lvl]; norm_num
+
+lemma lvl_add_swap (q : Fin 2) : lvl q + lvl (Equiv.swap (0 : Fin 2) 1 q) = 3 := by
+  fin_cases q <;> simp [lvl] <;> norm_num
+
+lemma lvl_perm_add (π : Equiv.Perm (Fin 2)) : lvl (π 0) + lvl (π 1) = 3 := by
+  have h : π 0 ≠ π 1 := π.injective.ne (by decide)
+  generalize π 0 = a at h; generalize π 1 = b at h
+  fin_cases a <;> fin_cases b <;> simp_all [lvl] <;> norm_num
+
+lemma zeta_two {s : ℕ} (hs : s < w.length) (π : Equiv.Perm (Fin 2)) :
+    (zeta w s (π 0) = 1 ∨ zeta w s (π 0) = -1) ∧ zeta w s (π 1) = - zeta w s (π 0) := by
+  have h : π 0 ≠ π 1 := π.injective.ne (by decide)
+  have h0 := lo_two (w.get ⟨s, hs⟩)
+  have h1 := hi_two (w.get ⟨s, hs⟩)
+  generalize π 0 = a at h; generalize π 1 = b at h
+  unfold zeta
+  rw [dif_pos hs, dif_pos hs, h0, h1]
+  fin_cases a <;> fin_cases b <;> simp_all <;> split_ifs <;> norm_num
+
+/-- Even strip columns, including the last one `2m`. -/
+lemma pt_even {s : ℕ} (hs : s ≤ w.length) (hw : endPerm w = 1) (q : Fin 2) :
+    pt w q (2 * s) 0 = ![(s : ℝ), -lvl (prefixPerm w s q), 0] := by
+  rcases Nat.lt_or_ge s w.length with h | h
+  · rw [pt_strip w (by omega)]
+    have e1 : 2 * s / 2 = s := by omega
+    have e2 : 2 * s % 2 = 0 := by omega
+    rw [e1, e2, stripYZ_zero w _ _ 0]
+    ext i; fin_cases i <;> simp
+  · have e : s = w.length := by omega
+    subst e
+    rw [pt_arc w (by omega)]
+    have e3 : 2 * w.length - 2 * w.length = 0 := by omega
+    have e4 : prefixPerm w w.length = endPerm w := rfl
+    rw [e3, e4, hw]
+    ext i; fin_cases i <;> simp [closureRect]
+
+/-- Odd strip columns. -/
+lemma pt_odd {s : ℕ} (hs : s < w.length) (q : Fin 2) :
+    pt w q (2 * s + 1) 0 = ![(s : ℝ) + 1 / 2, -3 / 2, zeta w s (prefixPerm w s q)] := by
+  rw [pt_strip w (by omega)]
+  have e1 : (2 * s + 1) / 2 = s := by omega
+  have e2 : (2 * s + 1) % 2 = 1 := by omega
+  rw [e1, e2]
+  have hl := lvl_add_swap (prefixPerm w s q)
+  ext i; fin_cases i <;> simp [stripYZ, hs, crossingSwap_two]
+  · ring
+  · linarith
+
+/-- The corners of the closing rectangles. -/
+lemma pt_corner (hw : endPerm w = 1) (q : Fin 2) (j : ℕ) (hj : 1 ≤ j) :
+    pt w q (2 * w.length + j) 0 =
+      ![(closureRect (w.length : ℝ) (lvl q) j 0).1, (closureRect (w.length : ℝ) (lvl q) j 0).2,
+        0] := by
+  rw [pt_arc w (by omega), hw]
+  simp
+
+lemma lvl_zero_two : lvl (0 : Fin 2) = 1 := by simp [lvl]
+lemma lvl_one_two : lvl (1 : Fin 2) = 2 := by simp [lvl]; norm_num
+
+/-- The `x`-coordinate of corner `j` of the closing rectangle at level `a`. -/
+def cornerX (m a : ℝ) : ℕ → ℝ
+  | 0 => m
+  | 1 => m + a
+  | 2 => m + a
+  | _ => -a
+
+/-- The `y`-coordinate of corner `j` of the closing rectangle at level `a`. -/
+def cornerY (a : ℝ) : ℕ → ℝ
+  | 0 => -a
+  | 1 => -a
+  | 2 => a
+  | 3 => a
+  | _ => -a
+
+/-- The arc columns `2m + j`, `j ≤ 4`. -/
+lemma pt_arcCol (hw : endPerm w = 1) (q : Fin 2) {j : ℕ} (hj : j ≤ 4) :
+    pt w q (2 * w.length + j) 0 =
+      ![cornerX (w.length : ℝ) (lvl q) j, cornerY (lvl q) j, 0] := by
+  rcases Nat.eq_zero_or_pos j with rfl | hj1
+  · rw [Nat.add_zero, pt_even w le_rfl hw]
+    show _ = ![(w.length : ℝ), -lvl q, 0]
+    rw [show prefixPerm w w.length = endPerm w from rfl, hw]; rfl
+  · rw [pt_corner w hw q j hj1]
+    interval_cases j <;> simp [closureRect, cornerX, cornerY]
+
+/-- Column `0`. -/
+lemma pt_zeroCol (hw : endPerm w = 1) (q : Fin 2) : pt w q 0 0 = ![0, -lvl q, 0] := by
+  have := pt_even w (Nat.zero_le _) hw q
+  simpa [prefixPerm] using this
+
+end two
+
+section band
+
+variable (w : BraidWord 2)
+
+/-- **The twisted band**, as a realization of the standard annulus with `passLen w` columns. -/
+noncomputable def bandMap (x : Fin 3 × Fin (passLen w)) : Fin 3 → ℝ :=
+  ![pt w 0 x.2 0, (1 / 2 : ℝ) • (pt w 0 x.2 0 + pt w 1 x.2 0), pt w 1 x.2 0] x.1
+
+lemma bandMap_mid : IsMidRealization (bandMap w) := fun _ => rfl
+
+lemma two_le_passLen : 2 ≤ passLen w := by unfold passLen; omega
+
+lemma nx_val_of_lt {N : ℕ} (h : 0 < N) (k : Fin N) (hk : k.val + 1 < N) :
+    (nx h k).val = k.val + 1 := Nat.mod_eq_of_lt hk
+
+lemma nx_val_last {N : ℕ} (h : 0 < N) (k : Fin N) (hk : k.val + 1 = N) : (nx h k).val = 0 := by
+  show (k.val + 1) % N = 0; rw [hk, Nat.mod_self]
+
+/-- A column of the band from its two boundary points. -/
+lemma band_col (k : Fin (passLen w)) {a b c a' b' c' : ℝ} (h0 : pt w 0 k.val 0 = ![a, b, c])
+    (h2 : pt w 1 k.val 0 = ![a', b', c']) :
+    bandMap w (0, k) = ![a, b, c] ∧
+      bandMap w (1, k) = ![(a + a') / 2, (b + b') / 2, (c + c') / 2] ∧
+      bandMap w (2, k) = ![a', b', c'] := by
+  refine ⟨h0, ?_, h2⟩
+  show (1 / 2 : ℝ) • (pt w 0 k.val 0 + pt w 1 k.val 0) = _
+  rw [h0, h2]; ext i; fin_cases i <;> simp <;> ring
+
+end band
+
+section slabs
+
+variable (w : BraidWord 2) (hw : endPerm w = 1)
+
+include hw in
+/-- The step from an even strip column `2s` to the odd column `2s + 1`. -/
+lemma slab_even (k : Fin (passLen w)) {s : ℕ} (hs : s < w.length) (hk : k.val = 2 * s)
+    (p p' : Fin 4) :
+    MeetsProperly (bandMap w) (annTri (by have := two_le_passLen w; omega) k p)
+      (annTri (by have := two_le_passLen w; omega) k p') := by
+  have hN := two_le_passLen w
+  have hN0 : 0 < passLen w := by omega
+  have hne := nx_ne hN k
+  have hk1 : (nx hN0 k).val = 2 * s + 1 := by
+    rw [nx_val_of_lt hN0 k (by unfold passLen at *; omega), hk]
+  have hl2 := lvl_perm_add (prefixPerm w s)
+  have hz2 := (zeta_two w hs (prefixPerm w s)).2
+  obtain ⟨y, hy, hyv⟩ : ∃ y, lvl (prefixPerm w s 0) = y ∧ (y = 1 ∨ y = 2) := ⟨_, rfl, lvl_two _⟩
+  obtain ⟨z, hz, hzv⟩ : ∃ z, zeta w s (prefixPerm w s 0) = z ∧ (z = 1 ∨ z = -1) :=
+    ⟨_, rfl, (zeta_two w hs (prefixPerm w s)).1⟩
+  obtain ⟨c0, c1, c2⟩ := band_col w k (a := s) (b := -y) (c := 0) (a' := s) (b' := y - 3)
+    (c' := 0) (by rw [hk, pt_even w hs.le hw, hy])
+    (by rw [hk, pt_even w hs.le hw]; congr 2; linarith)
+  obtain ⟨d0, d1, d2⟩ := band_col w (nx hN0 k) (a := s + 1 / 2) (b := -3 / 2) (c := z)
+    (a' := s + 1 / 2) (b' := -3 / 2) (c' := -z) (by rw [hk1, pt_odd w hs, hz])
+    (by rw [hk1, pt_odd w hs, hz2, hz])
+  refine meets_slab k hne (lin3 0 (3 - 2 * y) z) (lin3 1 (3 - 2 * y) z) (lin3 2 (3 - 2 * y) z)
+    (lin3 0 (3 - 2 * y) z (bandMap w (1, k))) (lin3 1 (3 - 2 * y) z (bandMap w (0, k)))
+    (lin3 2 (3 - 2 * y) z (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl ?_ ?_ ?_
+    ?_ ?_ ?_ ?_ p p' <;>
+  rcases hyv with rfl | rfl <;> rcases hzv with rfl | rfl <;>
+  simp only [c0, c1, c2, d0, d1, d2, lin3_apply, cross_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, ne_eq,
+    Matrix.cons_eq_zero_iff, Matrix.zero_empty, Matrix.cons_sub_cons] <;> norm_num <;> linarith
+
+include hw in
+/-- The step from an odd strip column `2s + 1` to the even column `2s + 2`. -/
+lemma slab_odd (k : Fin (passLen w)) {s : ℕ} (hs : s < w.length) (hk : k.val = 2 * s + 1)
+    (p p' : Fin 4) :
+    MeetsProperly (bandMap w) (annTri (by have := two_le_passLen w; omega) k p)
+      (annTri (by have := two_le_passLen w; omega) k p') := by
+  have hN := two_le_passLen w
+  have hN0 : 0 < passLen w := by omega
+  have hne := nx_ne hN k
+  have hk1 : (nx hN0 k).val = 2 * (s + 1) := by
+    rw [nx_val_of_lt hN0 k (by unfold passLen at *; omega), hk]; ring
+  have hl2 := lvl_perm_add (prefixPerm w (s + 1))
+  have hz2 := (zeta_two w hs (prefixPerm w s)).2
+  obtain ⟨y, hy, hyv⟩ : ∃ y, lvl (prefixPerm w (s + 1) 0) = y ∧ (y = 1 ∨ y = 2) :=
+    ⟨_, rfl, lvl_two _⟩
+  obtain ⟨z, hz, hzv⟩ : ∃ z, zeta w s (prefixPerm w s 0) = z ∧ (z = 1 ∨ z = -1) :=
+    ⟨_, rfl, (zeta_two w hs (prefixPerm w s)).1⟩
+  obtain ⟨c0, c1, c2⟩ := band_col w k (a := s + 1 / 2) (b := -3 / 2) (c := z)
+    (a' := s + 1 / 2) (b' := -3 / 2) (c' := -z) (by rw [hk, pt_odd w hs, hz])
+    (by rw [hk, pt_odd w hs, hz2, hz])
+  obtain ⟨d0, d1, d2⟩ := band_col w (nx hN0 k) (a := s + 1) (b := -y) (c := 0) (a' := s + 1)
+    (b' := y - 3) (c' := 0) (by rw [hk1, pt_even w (by omega) hw, hy]; push_cast; rfl)
+    (by rw [hk1, pt_even w (by omega) hw]; push_cast; congr 2; linarith)
+  refine meets_slab k hne (lin3 0 (3 - 2 * y) z) (lin3 2 (3 - 2 * y) z) (lin3 1 (3 - 2 * y) z)
+    (lin3 0 (3 - 2 * y) z (bandMap w (1, k))) (lin3 2 (3 - 2 * y) z (bandMap w (0, k)))
+    (lin3 1 (3 - 2 * y) z (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl ?_ ?_ ?_
+    ?_ ?_ ?_ ?_ p p' <;>
+  rcases hyv with rfl | rfl <;> rcases hzv with rfl | rfl <;>
+  simp only [c0, c1, c2, d0, d1, d2, lin3_apply, cross_apply, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, ne_eq,
+    Matrix.cons_eq_zero_iff, Matrix.zero_empty, Matrix.cons_sub_cons] <;> norm_num <;> linarith
+
+/-- The evaluation used to close every arithmetic goal of a step. -/
+macro "band_close" : tactic => `(tactic|
+  (simp only [*, lin3_apply, cross_apply, Matrix.cons_val_zero, cornerX, cornerY, lvl_zero_two,
+    lvl_one_two, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
+    ne_eq, Matrix.cons_eq_zero_iff, Matrix.zero_empty, Matrix.cons_sub_cons] <;>
+    norm_num <;> linarith))
+
+include hw in
+/-- The steps along the closing arcs, `k = 2m + j`. -/
+lemma slab_arc (k : Fin (passLen w)) {j : ℕ} (hj : j ≤ 4) (hk : k.val = 2 * w.length + j)
+    (p p' : Fin 4) :
+    MeetsProperly (bandMap w) (annTri (by have := two_le_passLen w; omega) k p)
+      (annTri (by have := two_le_passLen w; omega) k p') := by
+  have hN := two_le_passLen w
+  have hN0 : 0 < passLen w := by omega
+  have hne := nx_ne hN k
+  set m : ℝ := (w.length : ℝ) with hm
+  have e0 : pt w 0 k.val 0 = ![cornerX m (lvl (0 : Fin 2)) j, cornerY (lvl (0 : Fin 2)) j, 0] := by
+    rw [hk]; exact pt_arcCol w hw 0 hj
+  have e2 : pt w 1 k.val 0 = ![cornerX m (lvl (1 : Fin 2)) j, cornerY (lvl (1 : Fin 2)) j, 0] := by
+    rw [hk]; exact pt_arcCol w hw 1 hj
+  obtain ⟨c0, c1, c2⟩ := band_col w k e0 e2
+  rcases (show j < 4 ∨ j = 4 by omega) with hj4 | rfl
+  · have hk1 : (nx hN0 k).val = 2 * w.length + (j + 1) := by
+      rw [nx_val_of_lt hN0 k (by unfold passLen; omega), hk]; ring
+    have f0 : pt w 0 (nx hN0 k).val 0 =
+        ![cornerX m (lvl (0 : Fin 2)) (j + 1), cornerY (lvl (0 : Fin 2)) (j + 1), 0] := by
+      rw [hk1]; exact pt_arcCol w hw 0 (by omega)
+    have f2 : pt w 1 (nx hN0 k).val 0 =
+        ![cornerX m (lvl (1 : Fin 2)) (j + 1), cornerY (lvl (1 : Fin 2)) (j + 1), 0] := by
+      rw [hk1]; exact pt_arcCol w hw 1 (by omega)
+    obtain ⟨d0, d1, d2⟩ := band_col w (nx hN0 k) f0 f2
+    interval_cases j
+    · refine meets_slab k hne (lin3 0 1 0) (lin3 1 3 0) (lin3 1 4 0)
+        (lin3 0 1 0 (bandMap w (1, k))) (lin3 1 3 0 (bandMap w (0, k)))
+        (lin3 1 4 0 (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl ?_ ?_ ?_
+        ?_ ?_ ?_ ?_ p p' <;> band_close
+    · refine meets_slab k hne (lin3 (-1) 0 0) (lin3 (-5) 1 0) (lin3 (-7) 1 0)
+        (lin3 (-1) 0 0 (bandMap w (1, k))) (lin3 (-5) 1 0 (bandMap w (0, k)))
+        (lin3 (-7) 1 0 (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl ?_ ?_ ?_
+        ?_ ?_ ?_ ?_ p p' <;> band_close
+    · refine meets_slab k hne (lin3 0 (-1) 0) (lin3 (-1) (-(2 * m + 5)) 0)
+        (lin3 (-1) (-(2 * m + 7)) 0)
+        (lin3 0 (-1) 0 (bandMap w (1, k))) (lin3 (-1) (-(2 * m + 5)) 0 (bandMap w (0, k)))
+        (lin3 (-1) (-(2 * m + 7)) 0 (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl
+        ?_ ?_ ?_ ?_ ?_ ?_ ?_ p p' <;> band_close
+    · refine meets_slab k hne (lin3 1 0 0) (lin3 5 (-1) 0) (lin3 7 (-1) 0)
+        (lin3 1 0 0 (bandMap w (1, k))) (lin3 5 (-1) 0 (bandMap w (0, k)))
+        (lin3 7 (-1) 0 (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl ?_ ?_ ?_
+        ?_ ?_ ?_ ?_ p p' <;> band_close
+  · have hk1 : (nx hN0 k).val = 0 := nx_val_last hN0 k (by unfold passLen; omega)
+    have f0 : pt w 0 (nx hN0 k).val 0 = ![0, -lvl (0 : Fin 2), 0] := by rw [hk1]; exact pt_zeroCol w hw 0
+    have f2 : pt w 1 (nx hN0 k).val 0 = ![0, -lvl (1 : Fin 2), 0] := by rw [hk1]; exact pt_zeroCol w hw 1
+    obtain ⟨d0, d1, d2⟩ := band_col w (nx hN0 k) f0 f2
+    refine meets_slab k hne (lin3 0 1 0) (lin3 1 2 0) (lin3 1 3 0)
+      (lin3 0 1 0 (bandMap w (1, k))) (lin3 1 2 0 (bandMap w (0, k)))
+      (lin3 1 3 0 (bandMap w (1, k))) rfl ?_ ?_ ?_ ?_ ?_ rfl ?_ ?_ ?_ rfl ?_ ?_ ?_
+      ?_ ?_ ?_ ?_ p p' <;> band_close
+
+end slabs
+
+end GeomBraid
+
+end QOU.MathlibExt.PL
