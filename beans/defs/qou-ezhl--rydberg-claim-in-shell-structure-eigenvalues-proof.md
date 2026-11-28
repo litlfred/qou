@@ -1,7 +1,7 @@
 ---
 # qou-ezhl
 title: Rydberg claim in shell-structure-eigenvalues-proof does not hold at q0
-status: todo
+status: in-progress
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
@@ -13,3 +13,5 @@ Found in thread 'Model JWST little red dots as aeon relics' (2026-11-28). predic
 Survey 2026-11-28: three routes disagree. R1 (T^n, q^{-n}) claim false; R2 (Seifert area) heuristic; R3 (2k+1) gives odd n only, so no Balmer. Report /mnt/project-files/lrd-aeon-2026-11-28/rydberg-audit.md. Awaiting owner choice of fix.
 
 2026-11-28: R1 text corrected and R2/R3 labelled (commit 1403f346c, PR #10182). geometric_ne_rydberg proved. Research thread for a derived 1/n² ladder requested from the coordinator.
+
+2026-11-28 (thread "Derive the hydrogen 1/n2 ladder"): research start. Branch claude/rydberg-content-ladder-2026-11-28, file QOU/Observations/RydbergContentLadder.lean (lean-verify exit 0, sorry-free). Proved: two-row Hecke content sum gives 4C+1 = (a-b+1)^2 exactly, q-independent, every n>=1 incl. even; Pauli relation E(4C+1) = -kappa => E_n = -kappa/n^2 (conditional); no-go: q-deformed so(4) via quantum dimension gives 1/[n]_q^2, ratio E_2/E_1 = 1/(q+q^-1)^2 = 1/4 only at q=1. Open: derive the Pauli/Fock relation itself; prove full-twist eigenvalue q^{2c(lambda)} on Specht modules in Lean.
