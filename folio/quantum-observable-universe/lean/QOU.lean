@@ -2292,3 +2292,4 @@ import QOU.Nuclear.ThetaKHeatKernelDefinitionAndC3Bridge
 import QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
+import QOU.InformationTheory.GradedGodelCompletenessAndInnerOuterCA
