@@ -274,7 +274,21 @@ def raises_via_import(path: Path, tree: ast.Module) -> str | None:
                         return name
                 except (SyntaxError, OSError):
                     pass
-    return None
+    # The roots above miss the commonest probe idiom: a module-scope
+    # `sys.path.insert(0, str(HERE.parent / "<sibling probe dir>"))` followed
+    # by `import <sibling> as bc`, or an importlib `spec_from_file_location`
+    # load, possibly one module removed. Measured 2026-11-28 by execution:
+    # strand_end_merge_ceiling_probe and bond_rules_length_bound/rule1_* /
+    # rule3b_* go 15 -> 40 through binding_ceiling_q0_probe
+    # (`mp.mp.dps = max(mp.mp.dps, 40)`), and were reported here as NEW
+    # producers computing at 15. Same rule as above (the IMPORTED module's own
+    # module-scope code must raise), resolved through _dps_import_raise.
+    try:
+        from _dps_import_raise import import_raise_lines
+    except ImportError:
+        return None
+    hits = import_raise_lines(path, tree)
+    return hits[min(hits)] if hits else None
 
 
 def is_runnable(tree: ast.Module) -> bool:
@@ -422,6 +436,15 @@ def self_test() -> int:
                 print(f"  FAIL {name}: expected {want!r}, got {got!r}")
                 bad += 1
         n_extra = len(import_cases)
+    # sys.path / importlib resolution (shared helper's own cases).
+    sys.path.insert(0, str(HERE))
+    from _dps_import_raise import self_test as _helper_self_test
+    with tempfile.TemporaryDirectory() as td:
+        for label, ok in _helper_self_test(Path(td)):
+            if not ok:
+                print(f"  FAIL import resolution: {label}")
+                bad += 1
+            n_extra += 1
 
     # A file that does not parse must be reported, never counted as clean.
     try:

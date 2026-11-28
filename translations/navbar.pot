@@ -1,0 +1,81 @@
+# qou navbar catalogue template.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. Navbar section heading: the site's pages.
+msgid "Pages"
+msgstr ""
+
+#. Navbar section heading: the headings of the page being read.
+msgid "On this page"
+msgstr ""
+
+#. Navbar section heading: the site's folders (its graphs).
+msgid "Folders"
+msgstr ""
+
+#. Navbar section heading: the harnesses (layers) the site is built on.
+msgid "Harnesses"
+msgstr ""
+
+#. Tooltip and accessible name of the navbar's open/close control.
+msgid "Open or close navigation"
+msgstr ""
+
+#. Tooltip and accessible name of the navbar's drag-to-resize edge.
+msgid "Drag to widen or narrow the navigation"
+msgstr ""
+
+#. Navbar row: the site's documents (landing page).
+msgid "Documents"
+msgstr ""
+
+#. Navbar folder row.
+msgid "Attestations"
+msgstr ""
+
+#. Navbar folder row.
+msgid "Code"
+msgstr ""
+
+#. Navbar folder row.
+msgid "Graph typologies"
+msgstr ""
+
+#. Navbar folder row; Lean is a proof assistant's name.
+msgid "Lean packages"
+msgstr ""
+
+#. Navbar folder row: ingested source documents.
+msgid "Library"
+msgstr ""
+
+#. Navbar folder row: the work plan.
+msgid "Plans and work"
+msgstr ""
+
+#. Navbar folder row: BPMN processes.
+msgid "Processes"
+msgstr ""
+
+#. Navbar folder row: quality assurance results.
+msgid "QA"
+msgstr ""
+
+#. Navbar row: tool definitions.
+msgid "Tools"
+msgstr ""
+
+#. Navbar page row.
+msgid "Bibliography"
+msgstr ""
+
+#. Navbar/landing row: the accuracy scorecard against measurement.
+msgid "Accuracy"
+msgstr ""
+
+#. Navbar/landing row: the beans work plan.
+msgid "Work plan"
+msgstr ""
+
