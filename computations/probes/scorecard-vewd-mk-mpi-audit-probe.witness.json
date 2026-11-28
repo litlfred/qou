@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T15:56:09.331349+00:00",
-  "commitSha": "69803b0724c3d0c22ac15fbe7ed00f55d4192a32",
+  "computedAt": "2026-11-28T16:05:47.050558+00:00",
+  "commitSha": "bc92be2cb6bfe0239ba14eb0a11ef4edf4c9eb4c",
   "assertions": [
     {
       "name": "symbolic_vewd_and_mkdv_identities_and_schur_exclusion",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 17,
   "computation": "scorecard-vewd-mk-mpi-audit-probe",
   "scriptFile": "scorecard_vewd_mk_mpi_audit_probe.py",
   "scriptHash": "b972e9c96704",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "bc92be2cb6bfe0239ba14eb0a11ef4edf4c9eb4c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
