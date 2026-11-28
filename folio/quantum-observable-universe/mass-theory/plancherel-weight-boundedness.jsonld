@@ -15,7 +15,7 @@
   "kind": "proposition",
   "title": "Plancherel weights define a probability distribution: $\\sum_\\lambda w_\\lambda = 1$, $0 \\leq w_\\lambda \\leq 1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
   ],
   "tags": [
     "plancherel",

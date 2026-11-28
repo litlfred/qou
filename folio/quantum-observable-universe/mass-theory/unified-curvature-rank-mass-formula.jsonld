@@ -6,13 +6,13 @@
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula",
+  "@id": "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:unified-curvature-rank-mass-formula",
-  "kind": "proposition",
+  "label": "conj:unified-curvature-rank-mass-formula",
+  "kind": "conjecture",
   "title": "Unified curvature-rank mass formula (clarifies six terms + Term 7)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation"

@@ -4,10 +4,10 @@
   "generated_from": "block .md narratives (](#kind:label) links + `kind:label` mentions), filtered to labels later in reading order and absent from uses[], unioned with the manifest's declared foreshadows[]",
   "note": "GENERATED — do not hand-edit. Rebuild with `bun run cat-harness-tools/pipeline/build-foreshadows.ts <paper>`. The QA checkers derive the same data from source on every run and never read this file, so it cannot go stale in a way that changes a verdict.",
   "totals": {
-    "blocks": 210,
-    "derived": 362,
+    "blocks": 211,
+    "derived": 363,
     "declared": 40,
-    "effective": 402
+    "effective": 403
   },
   "blocks": {
     "conj:algebraic-geometric-dilog-equivalence": {
@@ -1462,6 +1462,15 @@
       "declared": [],
       "effective": [
         "tbl:francium-extremal-metal-table-data"
+      ]
+    },
+    "rem:gg-hadron-datum-table": {
+      "derived": [
+        "tbl:gg-hadron-datum-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:gg-hadron-datum-table-data"
       ]
     },
     "rem:gravitational-constant-properties": {
