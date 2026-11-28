@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+fraction",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T23:24:09.109320+00:00",
-  "commitSha": "86a920386fd2aea4adffaf8d1c49356325ade324",
+  "computedAt": "2026-11-28T23:24:14.374150+00:00",
+  "commitSha": "52197462f5c4df377e39b9584fadb453bd77d2a9",
   "assertions": [
     {
       "name": "stanley_jack_plancherel_specialization_and_cauchy_norm_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "jack-beta-derivative-stein-transfer",
   "scriptFile": "jack_beta_derivative_stein_transfer_probe.py",
   "scriptHash": "ac5717d31144",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "52197462f5c4df377e39b9584fadb453bd77d2a9",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,

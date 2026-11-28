@@ -21,6 +21,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "compute_no_mpf_to_float_cast": [
@@ -37,6 +51,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "respects_archimedean_wall": [
@@ -53,6 +81,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "code_is_commented": [
@@ -69,6 +111,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "variables_typed": [
@@ -85,6 +141,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "has_references_to_paper": [
@@ -101,6 +171,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "connected_to_ci_pipeline": [
@@ -119,6 +203,22 @@
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c",
         "severity": "minor",
         "evidence": "computations/probes/jack_beta_derivative_stein_transfer_probe.py:1: script `jack_beta_derivative_stein_transfer_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986",
+        "severity": "minor",
+        "evidence": "computations/probes/jack_beta_derivative_stein_transfer_probe.py:1: script `jack_beta_derivative_stein_transfer_probe.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
       }
     ],
     "deprecated": [
@@ -135,6 +235,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "uses_library_framework_appropriately": [
@@ -151,6 +265,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ],
     "assertions_are_falsifiable": [
@@ -167,6 +295,20 @@
           "script_commit_sha": "unknown"
         },
         "reviewed_tree": "541454d720cf795924827b8ab817dfb86205866c"
+      },
+      {
+        "field_hash": {
+          "ts": "ac5717d31144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "19fd9db8a2d594d763f37106c03602c815037986"
       }
     ]
   },
