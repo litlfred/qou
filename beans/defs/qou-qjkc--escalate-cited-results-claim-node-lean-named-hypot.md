@@ -9,7 +9,7 @@ tags:
     - lean
     - cited-result
 created_at: 2026-11-28T22:31:53Z
-updated_at: 2026-11-28T22:31:53Z
+updated_at: 2026-11-28T22:33:56Z
 parent: qou-1qhv
 ---
 
@@ -25,3 +25,6 @@ qou side (this bean):
 - [ ] Re-pin folio-assistant-sci once #240 merges (separate re-pin train).
 
 Baseline, `cited-result-audit --root .` on main 4ce2dfd: not-held 567, unknown-reference 74, paper-only 230, not-extracted 94, extracted 49, stated 0, proved 0.
+
+
+2026-11-28T22:45Z: qou draft PR litlfred/qou#10206 (script + skills + ruling row); platform PR litlfred/folio-assistant-sci#240. Waiting on owner merge of #240, then re-pin.
