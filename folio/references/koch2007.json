@@ -1,0 +1,71 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koch2007",
+  "library": {
+    "docId": "arxiv-cond-mat-0703002v2",
+    "dir": "library/arxiv-cond-mat-0703002v2",
+    "pdf": "library/arxiv-cond-mat-0703002v2/0703002v2.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 21,
+    "arxiv": "cond-mat/0703002v2"
+  },
+  "type": "article-journal",
+  "title": "Charge-insensitive qubit design derived from the Cooper pair box",
+  "author": [
+    {
+      "family": "Koch",
+      "given": "Jens"
+    },
+    {
+      "family": "Yu",
+      "given": "Terri M."
+    },
+    {
+      "family": "Gambetta",
+      "given": "Jay"
+    },
+    {
+      "family": "Houck",
+      "given": "A. A."
+    },
+    {
+      "family": "Schuster",
+      "given": "D. I."
+    },
+    {
+      "family": "Majer",
+      "given": "J."
+    },
+    {
+      "family": "Blais",
+      "given": "Alexandre"
+    },
+    {
+      "family": "Devoret",
+      "given": "M. H."
+    },
+    {
+      "family": "Girvin",
+      "given": "S. M."
+    },
+    {
+      "family": "Schoelkopf",
+      "given": "R. J."
+    }
+  ],
+  "container-title": "Physical Review A",
+  "volume": "76",
+  "issue": "4",
+  "page": "042319",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevA.76.042319",
+  "URL": "https://arxiv.org/abs/cond-mat/0703002",
+  "note": "Held at library/arxiv-cond-mat-0703002v2/ — arXiv:cond-mat/0703002v2; foundational transmon E_J/E_Cexponential charge-dispersion suppression and anharmonicity derivation (bean qou-oamr)."
+}

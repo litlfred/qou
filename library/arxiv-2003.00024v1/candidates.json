@@ -1,0 +1,45 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-2003.00024v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "c213effe738e7b9597f70f5a07cb173e0dfc33aa2213d61834234f9ab1a28844",
+  "file": "2003.00024v1.pdf"
+ },
+ "provenance": {
+  "title": "New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds",
+  "authors": "Alex P. M. Place1\u2217, Lila V. H. Rodgers1\u2217, Pranav Mundada1",
+  "arxiv": {
+   "id": "2003.00024",
+   "version": "1",
+   "primary_class": "quant-ph",
+   "stamp_date": "28 Feb 2020"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "example": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "example",
+   "source_kind": "example",
+   "number": null,
+   "name": null,
+   "statement": "s of surface roughening after a 8:3:2 CHF3:SF6:Ar dry etch with a 5-7 mTorr pressure",
+   "section_file": "sections/sec-019-18-fitting-procedure.md",
+   "section_title": "Fitting Procedure",
+   "pages": "19-37",
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}
