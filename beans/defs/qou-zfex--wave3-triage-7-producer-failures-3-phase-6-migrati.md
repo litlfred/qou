@@ -1,13 +1,13 @@
 ---
 # qou-zfex
 title: 'wave3 triage: 7 producer failures — 3 Phase-6 migration stragglers + 4 timeouts'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:31:03Z
-updated_at: 2026-10-04T15:14:23Z
+updated_at: 2026-11-28T18:50:31Z
 parent: qou-5vkl
 ---
 
@@ -88,3 +88,6 @@ cleanup path. Cause not established; the four 900 s timeouts consumed 60 of the
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+## 2026-11-28T19:00Z — claimed (Stability drain, session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR)
