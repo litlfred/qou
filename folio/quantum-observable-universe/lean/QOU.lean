@@ -2168,3 +2168,5 @@ import QOU.StandardModel.OqSU2HaarYukawaAndPodlesHiggs
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
+import BraidKnotOctonion.IntegralSeminormalJucysMurphy
+import QOU.Confinement.WedderburnCatalanBridge
