@@ -38,8 +38,8 @@ between the two paths.  The current run achieves:
 
 | Atom | Polynomial path $\rho_\infty(\mathcal{H}.\mathrm{trace})$ | Residue path $\mathcal{R}.\mathrm{mass}$ | $|\mathrm{rel\ diff}|$ |
 |------|-----------------------------------------------------------|-------------------------------------------|------------------------|
-| $\mathfrak{p}$ (proton, $A=1$)   | $2.1225825095$ | $2.1225825095$ | $0$ |
-| $\mathfrak{n}$ (neutron, $A=1$)  | $1.5893934460$ | $1.5893934460$ | $2.79\!\times\!10^{-16}$ |
+| $\mathfrak{p}$ (:refterm[proton]{#categorical-proton}, $A=1$)   | $2.1225825095$ | $2.1225825095$ | $0$ |
+| $\mathfrak{n}$ (:refterm[neutron]{#categorical-neutron}, $A=1$)  | $1.5893934460$ | $1.5893934460$ | $2.79\!\times\!10^{-16}$ |
 | D (deuteron, $A=2$)              | $0.1774369242$ | $0.1774369242$ | $0$ |
 
 All differences fall within the relative tolerance $10^{-9}$ — the

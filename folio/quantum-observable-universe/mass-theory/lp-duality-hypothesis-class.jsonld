@@ -29,6 +29,9 @@
     "schrijver",
     "infrastructure"
   ],
+  "defines": [
+    "lp-duality-hypothesis-class"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HasFiniteLPDuality",
   "text": "lp-duality-hypothesis-class.md",
   "provenance": "authored"

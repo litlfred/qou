@@ -13,7 +13,7 @@
   ],
   "label": "prf:lepton-continuant-recurrence",
   "kind": "proof",
-  "title": "Proof of lepton continuant recurrence",
+  "title": "Proof of Continuant recurrence for the lepton tower $T_{2,n}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lepton-continuant-recurrence"
   ],

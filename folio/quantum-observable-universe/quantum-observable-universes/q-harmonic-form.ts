@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-harmonic-form",
+  defines: ["q-harmonic-form"],
   title: "Particle ($q$-harmonic form)",
   tags: ["particle", "harmonic"],
   lean: { ref: "qou:QOU.QHarmonicForm",

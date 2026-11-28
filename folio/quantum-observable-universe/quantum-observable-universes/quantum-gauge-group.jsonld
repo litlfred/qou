@@ -21,6 +21,9 @@
     "gauge-group",
     "quantum-group"
   ],
+  "defines": [
+    "quantum-gauge-group"
+  ],
   "leanRef": "qou:QOU.QuantumGaugeGroup",
   "text": "quantum-gauge-group.md",
   "leanSource": "quantum-gauge-group.lean",

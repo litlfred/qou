@@ -30,7 +30,7 @@ Neither is the bare sum $\sum_\lambda \dim_q(\lambda)^2$: that sum is a
 separate $q$-polynomial — the global dimension of the block algebra —
 and equals $[n]_q!$ only at $q = 1$.
 
-**Classical limit.** At $q = 1$ the block dimensions satisfy the
+**:refterm[Classical limit]{#classical-limit-functor}.** At $q = 1$ the block dimensions satisfy the
 Wedderburn–Artin count $\sum_\lambda d_\lambda^2 = n! = \dim H_n$ for
 $\mathbb{C}[S_n]$. Dividing by $n!$ gives the unit-sum normalization
 for the Plancherel weights $d_\lambda/n!$, which are the Markov weights

@@ -5,7 +5,7 @@ For the polynomial, $P(z/i) = P(-iz) = z^4 + 3z^2 + 1$. The product is a differe
 $$
   (z^4 - 3z^2 + 1)(z^4 + 3z^2 + 1)
    =  (z^4 + 1)^2 - (3z^2)^2
-   =  z^8 - 7z^4 + 1.  \quad\square
+   =  z^8 - 7z^4 + 1.
 $$
 
 **Real subgroup.**
@@ -60,4 +60,4 @@ These primitive eighth roots of unity lie outside $G_8$, but inhabit the same $D
 | Real $\pm 1$ | $1$ | $\langle\tau\rangle$ | 4 (= 4th roots) |
 | Origin / infinity | $0$, $\infty$ | $D_4$ | 1 each |
 
-The coordinates $q$ and $i$ govern the structure: $q$ generates radial motion, while $i$ generates the $\sigma$-rotation connecting rays.
+The coordinates $q$ and $i$ govern the structure: $q$ generates radial motion, while $i$ generates the $\sigma$-rotation connecting rays. $\square$

@@ -1,4 +1,4 @@
-| Term | $\ell$ | Curvature-rank stratum | Physical meaning |
+| Term | $\ell$ | :refterm[Curvature-rank]{#curvature-rank} stratum | Physical meaning |
 |---|---|---|---|
 | 1. descended Markov | $0$ | flat connection (no Hecke relations) | abelian holonomy |
 | 2. single-gen tower | $1$ | one Hecke reduction | first-order curvature |

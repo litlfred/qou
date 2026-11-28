@@ -29,10 +29,8 @@
             {
               "locator": "pp. 454-474",
               "statement": "Demonstrates multi-slit electron diffraction fringes at 50 keV without single-particle event recording.",
-              "useForFolio": "Comparison-boundary historical benchmark cited in sec:bach-intro-prose.",
-              "targets": [
-                "sec:bach-intro-prose"
-              ]
+              "useForFolio": "Comparison-boundary historical benchmark; cited until 2026-11-28 in the introduction of the retired folio paper bach2013-double-slit, and in no folio block since.",
+              "targets": []
             }
           ],
           "proposedActions": [

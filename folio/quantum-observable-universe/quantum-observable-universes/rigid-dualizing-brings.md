@@ -1,4 +1,4 @@
-The rigid dualizing complex $\omega_A^\bullet$ for Bring's coordinate ring is constructed explicitly as follows.
+The :refterm[rigid dualizing complex]{#rigid-dualizing-complex} $\omega_A^\bullet$ for Bring's coordinate ring is constructed explicitly as follows.
 
 **Step 1: Identify the algebra.** Set $A = \mathcal{O}_q(\mathrm{SU}(2))$. As a $q$-deformation of a $3$-dimensional Lie group, $A$ is an Artin–Schelter regular algebra of global dimension $d = 3$.
 
@@ -25,4 +25,4 @@ $$
 
 **Step 5: Van den Bergh duality.** For any finitely generated $A$-bimodule $M$, $\mathrm{Ext}^i_A(M, \omega_A^\bullet) \cong \mathrm{Tor}_{3-i}^A(M, A_\sigma)^\vee$.
 
-On Bring's quantum observable universe, the dualizing complex encodes the Serre duality of the genus-$4$ curve. The Nakayama automorphism at $q = q_{\mathrm{Bring}}$ acts on the $8$ differentials by scaling with $q^{\pm 2}$, reflecting the $q$-deformed Hodge structure. The rigidity condition ensures this complex is intrinsic to Bring's curve.
+On Bring's :refterm[quantum observable universe]{#quantum-observable-universe}, the dualizing complex encodes the Serre duality of the genus-$4$ curve. The Nakayama automorphism at $q = q_{\mathrm{Bring}}$ acts on the $8$ differentials by scaling with $q^{\pm 2}$, reflecting the $q$-deformed Hodge structure. The rigidity condition ensures this complex is intrinsic to Bring's curve.

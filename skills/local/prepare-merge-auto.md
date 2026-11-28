@@ -123,7 +123,7 @@ verification gate's evidence and the distinction it turns on:
   Say so, and say why the sweep was not run.
 
 A sweep result is **container-scoped** (the dirty closure is computed against
-this container's olean tree) and does **not** cover the UGB or Fred2005
+this container's olean tree) and does **not** cover the UGB or Leitner2005
 packages. Do not write either limit out of the PR. Bean `qou-56qy`.
 
 **Sidecar conflicts during the rebase.** Resolve `content/**/*.qa.json`

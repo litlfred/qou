@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:ecalle-borel-resummation",
+  defines: ["ecalle-borel-resummation"],
   lean: {
     ref: "qou:QOU.Observations.AppendixSurreals.EcalleBorelResummation.borelCoeff",
     validation: "not_checked",

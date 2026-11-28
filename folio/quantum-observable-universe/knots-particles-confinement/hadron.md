@@ -1,4 +1,4 @@
-Let $K_1, \ldots, K_n$ be prime knot types in the representation category $\mathbf{C}$. Let $\mathcal{L}$ be a link encoding their internal entanglement. A **hadron** is a composite
+Let $K_1, \ldots, K_n$ be prime knot types in the representation category $\mathbf{C}$. Let $\mathcal{L}$ be a link encoding their internal entanglement. A **:defterm[hadron]{#hadron}** is a composite
 
 $$
   \mathfrak{H}_p = [K_1, \ldots, K_n]_p \oplus \mathcal{L}

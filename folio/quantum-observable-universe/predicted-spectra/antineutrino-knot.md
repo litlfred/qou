@@ -1,4 +1,4 @@
-The **antineutrino** corresponds to the **mirror unknot** $T_{1,0}^{\sigma}$. It serves as the antiparticle of the neutrino.
+The **antineutrino** corresponds to the **:defterm[mirror unknot]{#antineutrino-knot}** $T_{1,0}^{\sigma}$. It serves as the antiparticle of the :refterm[neutrino]{#neutrino-knot}.
 
 $$
   \nu^{\sigma} =  T_{1,0}^{\sigma} \qquad \text{(mirror unknot, dashed circle ⊙)}
@@ -6,7 +6,7 @@ $$
 
 Because the unknot is amphichiral, the antineutrino shares identical knot invariants with the neutrino: Seifert genus $0$, crossing number $0$, zero hyperbolic volume, and trivial Jones and Alexander polynomials.
 
-Orientation—not knot type—distinguishes the neutrino and antineutrino. In the braid group, the neutrino acts as the identity braid $e \in B_1$ with positive orientation, while the antineutrino acts as $e$ with negative orientation. The antineutrino is drawn as a dashed circle (⊙).
+Orientation—not knot type—distinguishes the neutrino and antineutrino. In the :refterm[braid group]{#braid-group}, the neutrino acts as the identity braid $e \in B_1$ with positive orientation, while the antineutrino acts as $e$ with negative orientation. The antineutrino is drawn as a dashed circle (⊙).
 
 In $\beta^-$ decay, the $L_0^{-}$ smoothing of the $\mathfrak{d} \to \mathfrak{u}$ crossing change yields the decay products:
 
@@ -15,6 +15,6 @@ $$
   \quad=\quad e^- +  \nu_e^{\sigma}.
 $$
 
-The electron $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)) carries the crossing energy of its $3$ positive crossings. The antineutrino $T_{1,0}^{\sigma}$ carries zero topological mass and exits as a massless particle.
+The electron $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)) carries the :refterm[crossing energy]{#crossing-energy} of its $3$ positive crossings. The antineutrino $T_{1,0}^{\sigma}$ carries zero topological mass and exits as a massless particle.
 
-The $L_0^{\pm}$ smoothing strictly produces one charged lepton word ($e^-$ or $e^+$) and one (anti)neutrino ($T_{1,0}$ or $T_{1,0}^{\sigma}$). By creating exactly one lepton-antilepton pair, each smoothing conserves lepton number.
+The $L_0^{\pm}$ smoothing strictly produces one charged lepton word ($e^-$ or $e^+$) and one (anti)neutrino ($T_{1,0}$ or $T_{1,0}^{\sigma}$). By creating exactly one lepton-antilepton pair, each smoothing conserves :refterm[lepton number]{#lepton-number-categorical}.

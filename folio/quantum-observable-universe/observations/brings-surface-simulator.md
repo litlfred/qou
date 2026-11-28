@@ -1,4 +1,4 @@
-This is a 3D visualisation of quaternionic spectral resolvent coordinates on Bring's surface.
+This is a 3D visualisation of quaternionic spectral resolvent coordinates on :refterm[Bring's surface]{#brings-surface}.
 
 The simulator renders the four $\beta$-branches of the spectral resolvent:
 

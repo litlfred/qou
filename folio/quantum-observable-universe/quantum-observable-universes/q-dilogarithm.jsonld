@@ -24,6 +24,9 @@
     "associator",
     "q-series"
   ],
+  "defines": [
+    "q-dilogarithm"
+  ],
   "leanRef": "qou:QOU.QDilogarithm",
   "text": "q-dilogarithm.md",
   "leanSource": "q-dilogarithm.lean",

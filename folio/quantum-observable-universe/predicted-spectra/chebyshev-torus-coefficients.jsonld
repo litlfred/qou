@@ -21,6 +21,9 @@
     "hecke-algebra",
     "recurrence"
   ],
+  "defines": [
+    "chebyshev-torus-coefficients"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.chebyshevTorusCoefficients",
   "text": "chebyshev-torus-coefficients.md",
   "leanSource": "chebyshev-torus-coefficients.lean",

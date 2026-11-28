@@ -33,7 +33,7 @@ S-polynomial work from `O(n²)` to `O(n)` per jet level.
 
 ## References
 
-- [fred2005, §3] — Gröbner–Shirshov basis for Dist(G)
+- [leitner2005, §3] — Gröbner–Shirshov basis for Dist(G)
 - [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5
 - [bokutchen2014] Bokut & Chen, Bull. Math. Sci. 4 (2014), §2.1.
 -/
@@ -353,7 +353,7 @@ theorem JetStratifiedSystem.descended_sub_full
     docstring's worry — that transient rules might "interfere" — does not
     arise: adding rules never removes a reduction, and zero is normal for every
     system. No condition on the transient leading monomials is used. -/
--- Ref: [fred2005] §3, Proposition 3.8
+-- Ref: [leitner2005] §3, Proposition 3.8
 -- Ref: [bergman1978] Bergman, "The diamond lemma for ring theory," Adv. Math. 29 (1978)
 theorem descended_gs_inherited
     {G : Type u} {k : Type v} [Ring k] [DecidableEq G]
@@ -388,7 +388,7 @@ theorem descended_gs_inherited_inclusion
     descended. If so, `descended_gs_inherited` (or its inclusion twin) resolves
     it; otherwise the hypothesis does. This is only the "if" half of the
     original docstring's "if and only if"; that is all the axiom stated. -/
--- Ref: [fred2005] §3, Proposition 3.8
+-- Ref: [leitner2005] §3, Proposition 3.8
 -- Ref: [bergman1978] Bergman, "The diamond lemma for ring theory," Adv. Math. 29 (1978)
 theorem jet_stratified_gs_criterion
     {G : Type u} {k : Type v} [Ring k] [DecidableEq G]
@@ -531,8 +531,8 @@ def spolySavings (m _k : ℕ) : ℕ := m * (m - 1) / 2
     also cited `degree_filtered_reduction_correct`, deleted 2026-09-06, and
     `normal_form_unique`; neither is used.)
 
-    Reference: [fred2005, §3] + [bergman1978, §5]. -/
--- Ref: [fred2005] §3, Proposition 3.8
+    Reference: [leitner2005, §3] + [bergman1978, §5]. -/
+-- Ref: [leitner2005] §3, Proposition 3.8
 -- Ref: [bergman1978] Bergman, "The diamond lemma for ring theory," Adv. Math. 29 (1978)
 theorem jet_stratified_correct
     {G : Type u} {k : Type v} [Field k] [DecidableEq G]

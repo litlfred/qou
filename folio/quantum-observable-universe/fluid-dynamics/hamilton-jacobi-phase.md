@@ -1,4 +1,4 @@
-The [Madelung decomposition](#rem:madelung-fluid) $\psi = \sqrt{\rho}\exp(JS/\hbar_q)$ separates the Schrödinger equation into continuity (for $\rho$) and quantum Euler (for $v = \nabla_A S$) equations. The equation for the phase $S$ itself — the **quantum Hamilton--Jacobi equation** — forms the other face of the Madelung picture, linking the brane fluid directly to classical mechanics.
+The [Madelung decomposition](#rem:madelung-fluid) $\psi = \sqrt{\rho}\exp(JS/\hbar_q)$ separates the Schrödinger equation into continuity (for $\rho$) and quantum Euler (for $v = \nabla_A S$) equations. The equation for the phase $S$ itself — the **quantum Hamilton--Jacobi equation** — forms the other face of the Madelung picture, linking the :refterm[brane]{#brane} fluid directly to classical mechanics.
 
 **The $q$-deformed Hamilton--Jacobi equation.**
 Substituting $\psi$ into the [q-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) and isolating the real part yields
@@ -12,7 +12,7 @@ $$
   =  0,
 $$
 
-where $V$ is the external potential (curvature of the $\mathrm{SU}(2)$ connection) and $Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}$ is the quantum pressure. This constitutes the Hamilton--Jacobi equation for a classical particle in the potential $V + Q_q$. The term $Q_q$ completely absorbs the quantum correction.
+where $V$ is the external potential (curvature of the $\mathrm{SU}(2)$ connection) and $Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}$ is the :refterm[quantum pressure]{#quantum-pressure}. This constitutes the Hamilton--Jacobi equation for a classical particle in the potential $V + Q_q$. The term $Q_q$ completely absorbs the quantum correction.
 
 **Classical trajectories.**
 The characteristics of the Hamilton--Jacobi equation define the classical trajectories

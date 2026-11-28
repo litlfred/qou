@@ -1,4 +1,4 @@
-The Skein relation assigns coefficient $q$ to $[L_+]$ and $q^{-1}$ to $[L_-]$. Parity exchanges $L_+ \leftrightarrow L_-$ but preserves $q$. The relation is $\mathcal{P}$-invariant if and only if $q = q^{-1}$. Since $q > 0$, this requires $q = 1$. $\square$
+The Skein relation assigns coefficient $q$ to $[L_+]$ and $q^{-1}$ to $[L_-]$. Parity exchanges $L_+ \leftrightarrow L_-$ but preserves $q$. The relation is $\mathcal{P}$-invariant if and only if $q = q^{-1}$. Since $q > 0$, this requires $q = 1$.
 
 ## Origin: Hecke eigenvalue asymmetry
 
@@ -42,4 +42,4 @@ $$
   (q^{1/2} - q^{-1/2})  [L_0]
 $$
 
-These are the same equation if and only if $q = q^{-1}$, meaning $q = 1$.
+These are the same equation if and only if $q = q^{-1}$, meaning $q = 1$. $\square$

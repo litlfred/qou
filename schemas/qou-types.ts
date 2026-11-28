@@ -466,7 +466,7 @@ export interface TestDefinition {
   description: string;
   category: TestCategory;
   severity: TestSeverity;
-  /** Lean project this test applies to (e.g., "QOU", "Fred2005"). Null = repo-wide. */
+  /** Lean project this test applies to (e.g., "QOU", "Leitner2005"). Null = repo-wide. */
   lean_project?: string;
   /** File path relevant to this test (relative to repo root). */
   file?: string;
@@ -520,7 +520,7 @@ export interface TestReport {
   generated_at: string;
   /** Git commit SHA. */
   commit_sha: string;
-  /** Lean project(s) tested (e.g., ["QOU", "Fred2005"]). */
+  /** Lean project(s) tested (e.g., ["QOU", "Leitner2005"]). */
   lean_projects: string[];
   summary: TestSummary;
   results: TestResult[];

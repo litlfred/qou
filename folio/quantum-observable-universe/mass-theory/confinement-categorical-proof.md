@@ -22,7 +22,7 @@ $\mathrm{tr}(x_\lambda)$, gives $\tau(\pi_Z(x)) = \tau(x)$.
 
 $(3)$ If $x$ is central, each $x_\lambda$ commutes with all of
 $\mathrm{Mat}_{f^\lambda}(K)$ and is therefore a scalar $s_\lambda\, 1$.
-Then $\mathrm{tr}(x_\lambda)/f^\lambda = s_\lambda$ and $\pi_Z(x) = x$. $\square$
+Then $\mathrm{tr}(x_\lambda)/f^\lambda = s_\lambda$ and $\pi_Z(x) = x$.
 
 Reading $Z(A)$ as the $E_\infty^{0,0}$ page of
 the GB-filtration spectral sequence additionally uses
@@ -49,7 +49,7 @@ obstruction to extracting a non-central element through the GB
 filtration, just as the QCD string tension is the obstruction to
 extracting an isolated quark.*
 
-**Curvature-rank as confinement layer.**
+**:refterm[Curvature-rank]{#curvature-rank} as confinement layer.**
 
 *The strata $J^k / J^{k+1}$ index confinement layers: higher $k$
 corresponds to greater commutator depth and stronger obstruction to
@@ -60,7 +60,7 @@ analogous to the gluon condensate.*
 
 **Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula) (a conjecture) — predictive consequence.**
 
-*The hadron mass formula
+*The :refterm[hadron]{#hadron} mass formula
 ([unified mass formula](#conj:unified-curvature-rank-mass-formula))
 $\mathfrak{m}_{q,\mathcal{K}} = \sum_k \alpha_k \cdot
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
@@ -69,4 +69,4 @@ layers. Term $k$ of the formula is the contribution of the
 curvature-rank-$k$ confinement stratum. The rank-3 chirality residue
 ($\mathrm{Vol}(6_1) \cdot |(q;q)_3|$) and the rank-$\geq 4$ universal
 Pochhammer tail in the structural $\mathfrak{Q}_\beta$ derivation
-are confinement residues, not independent ingredients.*
+are confinement residues, not independent ingredients.* $\square$

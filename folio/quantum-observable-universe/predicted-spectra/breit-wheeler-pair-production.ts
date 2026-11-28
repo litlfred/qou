@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:breit-wheeler-pair-production",
+  defines: ["breit-wheeler-pair-production"],
   title: "Breit--Wheeler pair production (categorical)",
   tags: [
     "breit-wheeler",

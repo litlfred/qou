@@ -27,6 +27,9 @@
     "normal-form",
     "staircase"
   ],
+  "defines": [
+    "typed-garside-element"
+  ],
   "leanRef": "qou:QOU.MassTheory.TypedGarsideElement",
   "text": "typed-garside-element.md",
   "leanSource": "typed-garside-element.lean",

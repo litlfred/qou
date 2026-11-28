@@ -1,0 +1,1 @@
+Build-up patterns were recorded with the mask centred, at a detection rate of about 1 Hz; at this rate and energy the mean distance between consecutive electrons was 2.3 x 10^6 m, so only one electron was in the 1 m system at a time. The quadrupole lens was set to the central five diffraction orders.

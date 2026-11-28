@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-beta-c-k-leading-bias-correction-identity",
   "kind": "proof",
-  "title": "Proof of q beta c k leading bias correction identity",
+  "title": "Proof of Leading-bias correction identity for joint-fit extraction of the $c_k$ ladder",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-leading-bias-correction-identity"
   ],

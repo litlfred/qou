@@ -1,4 +1,4 @@
-The chain from the algebra to Bring's surface runs:
+The chain from the algebra to :refterm[Bring's surface]{#brings-surface} runs:
 
 1. **QOU axioms** give $G = \mathrm{SU}_q(2)$ with braiding on $V_1^{\otimes n}$, producing $H_n(q)$.
 2. **Strand count closure**: Only $m \in \{2, 3\}$ contribute new torus knots. The algebra is $H_2(q) \oplus H_3(q)$, with $5$ irreps.

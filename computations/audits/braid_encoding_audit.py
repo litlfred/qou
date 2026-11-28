@@ -605,6 +605,20 @@ def main() -> int:
         except (TypeError, ValueError):
             return None
 
+    # A live upstream that is absent (or unparseable) must FAIL its check, not
+    # skip it. Before this, `if _ob is not None` simply dropped the assertion,
+    # so losing both live upstreams would have left only assertion (3) and
+    # `allPassed: true` -- the vacuous-green shape bean qou-soj6 was filed on,
+    # after the Strategy-3 input was deleted behind an `.exists()` guard.
+    def _record_input_missing(w, check, **inputs):
+        missing = sorted(k for k, v in inputs.items() if _to_mpf(v) is None)
+        w.add_assertion(
+            f"input missing: {check}",
+            computed=0, expected=1, tolerance=0,
+            source=f"required upstream value(s) absent or unparseable: "
+                   f"{', '.join(missing)}; the check could not run, so it "
+                   "is recorded as failed rather than skipped (bean qou-soj6)")
+
     _ob = _to_mpf(_ob_raw)
     _ax = _to_mpf(_ax_raw)
     _ch = _to_mpf(_ch_raw)
@@ -622,6 +636,10 @@ def main() -> int:
             tolerance="1e-5",
             source=f"axiomatic_content_block={_ax_raw}, phase_1_6_closed_form={_ob_raw}; "
                    "the content block quotes 6 sig figs")
+    else:
+        _record_input_missing(
+            w, "axiomatic content block tracks the phase-1.6 closed form",
+            phase_1_6_closed_form=_ob_raw, axiomatic_content_block=_ax_raw)
 
     # (2) The two INDEPENDENT derivations of tr_M(p, q_0) must agree.
     #     `markov-trace-assembly-proton.derivation.json` declares
@@ -656,6 +674,10 @@ def main() -> int:
             source=f"markov_trace_assembly_chain={_ch_raw} (Wenzl-bridge, its own "
                    f"target_tolerance=1e-9) vs phase_1_6_closed_form={_ob_raw} "
                    "(option-b full chain). EXPECTED TO FAIL -- see bean qou-soj6")
+    else:
+        _record_input_missing(
+            w, "the two independent tr_M(p,q0) derivations agree",
+            markov_trace_assembly_chain=_ch_raw, phase_1_6_closed_form=_ob_raw)
 
     # (3) Records the deleted Strategy-3 upstream as absent, and FAILS if it
     #     ever silently returns. It was removed 2026-05-19 (commit

@@ -7,7 +7,7 @@ $$
   |g(L_+) - g(L_-)| \leq 1, \qquad
   g(L_0) \leq \max\{g(L_+), g(L_-)\}.
 $$
-While a crossing change might produce a knot of genus $5$, Bring's surface imposes a spectral filter: only knots with $g(K) \leq 4$ admit localized knot structures. The physical state space $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ vanishes for $g = 5$ descendants because the fibre functor $\tau$ cannot evaluate them.
+While a crossing change might produce a knot of genus $5$, :refterm[Bring's surface]{#brings-surface} imposes a spectral filter: only knots with $g(K) \leq 4$ admit :refterm[localized knot]{#localized-knot} structures. The physical state space $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ vanishes for $g = 5$ descendants because the fibre functor $\tau$ cannot evaluate them.
 
 This spectral filter acts directly at the level of the Skein resolution:
 $$

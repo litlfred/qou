@@ -13,7 +13,7 @@
   ],
   "label": "prf:staircase-corner-hook",
   "kind": "proof",
-  "title": "Proof of staircase corner hook",
+  "title": "Proof of Staircase corner hook $h_{\\mathrm{corner}}(\\rho_k) = 2k - 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-staircase-corner-hook"
   ],

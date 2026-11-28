@@ -411,7 +411,7 @@ def _lean_env():
 
 def _module_of(fn: str):
     for root in ("folio/quantum-observable-universe/lean/", "folio/unital-groebner-bases/lean/",
-                 "folio/fred2005-formal-groups/lean/"):
+                 "folio/leitner2005-formal-groups/lean/"):
         if fn.startswith(root) and re.match(r"[A-Z]", fn[len(root):]):
             return fn[len(root):-5].replace("/", ".")
     return None

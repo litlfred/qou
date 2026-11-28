@@ -17,6 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom"
   ],
+  "defines": [
+    "atomic-braid"
+  ],
   "leanRef": "qou:QOU.AtomicBraid.NeutralAtom",
   "text": "atomic-braid.md",
   "leanSource": "atomic-braid.lean",

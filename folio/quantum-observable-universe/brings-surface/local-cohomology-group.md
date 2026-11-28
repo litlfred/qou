@@ -1,1 +1,1 @@
-Let $\mathfrak{m}_1 \subset A$ be the [maximal ideal at the unit coordinate](#def:maximal-ideal-defect). The **local cohomology group** at the unit defect is $H^1_{\mathfrak{m}_1}(A) = R^1\Gamma_{\mathfrak{m}_1}(A)$.
+Let $\mathfrak{m}_1 \subset A$ be the [maximal ideal at the unit coordinate](#def:maximal-ideal-defect). The **:defterm[local cohomology group]{#local-cohomology-group}** at the unit defect is $H^1_{\mathfrak{m}_1}(A) = R^1\Gamma_{\mathfrak{m}_1}(A)$.

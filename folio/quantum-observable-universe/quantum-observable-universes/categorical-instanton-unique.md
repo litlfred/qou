@@ -4,4 +4,4 @@ $$
   \nabla_2 \;=\; g \cdot \nabla_1 \cdot g^{-1} + g\,dg^{-1}.
 $$
 
-The categorical instanton moduli space $\mathcal{M}^{\mathrm{inst}}_k$ is parameterised by $H^4$.
+The :refterm[categorical instanton]{#categorical-instanton} moduli space $\mathcal{M}^{\mathrm{inst}}_k$ is parameterised by $H^4$.

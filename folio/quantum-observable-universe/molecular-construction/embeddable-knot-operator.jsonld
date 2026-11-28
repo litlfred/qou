@@ -21,6 +21,9 @@
     "sigma-pi",
     "reusable"
   ],
+  "defines": [
+    "embeddable-knot-operator"
+  ],
   "leanRef": "qou:QOU.Molecular.embeddableBinding",
   "text": "embeddable-knot-operator.md",
   "leanSource": "embeddable-knot-operator.lean",

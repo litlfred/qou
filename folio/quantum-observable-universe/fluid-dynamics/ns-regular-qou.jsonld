@@ -24,6 +24,9 @@
     "euler-characteristic",
     "categorical"
   ],
+  "defines": [
+    "ns-regular-qou"
+  ],
   "leanRef": "qou:QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability",
   "text": "ns-regular-qou.md",
   "leanSource": "ns-regular-qou.lean",

@@ -1,4 +1,4 @@
-Interactive visualization of beta decay as a $T_{3,5}$ braid insertion on the nuclear braid word.
+Interactive visualization of :refterm[beta decay]{#beta-decay-skein} as a $T_{3,5}$ braid insertion on the nuclear braid word.
 
 ## The $T_{3,5}$ weak vertex
 

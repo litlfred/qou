@@ -2,7 +2,7 @@
 
 The construction proceeds by induction on nucleon count, with shell closures detected by palindromic word-length histograms.
 
-**(i) Shell closure triggers the inter-shell operator.**
+**(i) Shell closure triggers the :refterm[inter-shell operator]{#inter-shell-operator}.**
 When the word-length histogram of $\bar{\mathcal{N}}(p, n)$ is palindromic at nucleon count $A = A_{\mathrm{close}}$, the next nucleon crosses the closed shell via $\Phi_{\mathrm{shell}}^{(\ell)}$ with the torus knot $T_{2, n_s}$, where $n_s = A_{\mathrm{close}} - A_{\mathrm{prev}}$ is the size of the closing shell.
 
 **(ii) Normalization is preserved across shell boundaries.**
@@ -13,7 +13,7 @@ The embeddable torus knots on the Bring surface assign shell sizes via their $r 
 
 See [Table 2](#tbl:torus-knot-shell-binding-table2-data).
 
-The shell capacity is the number of nucleon pairs that the torus knot can bind. Each torus knot $T_{r,s}$ mediates a shell of size $r \times s$ nucleon crossings. The actual shell occupancy is the number of nucleon pairs (proton + neutron) that fill the shell before palindromic closure.
+The :refterm[shell capacity]{#electron-shell-braid-capacity} is the number of nucleon pairs that the torus knot can bind. Each torus knot $T_{r,s}$ mediates a shell of size $r \times s$ nucleon crossings. The actual shell occupancy is the number of nucleon pairs (:refterm[proton]{#categorical-proton} + :refterm[neutron]{#categorical-neutron}) that fill the shell before palindromic closure.
 
 The degree-1 knots ($T_{2,n}$, single-strand meridional winding) establish the primary shell sequence. The degree-2 knots ($T_{2,9}$, $T_{3,4}$) provide sub-shell splittings that refine the primary shells.
 

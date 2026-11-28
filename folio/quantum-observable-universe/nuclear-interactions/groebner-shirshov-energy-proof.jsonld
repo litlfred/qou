@@ -13,7 +13,7 @@
   ],
   "label": "prf:groebner-shirshov-energy",
   "kind": "proof",
-  "title": "Proof of groebner shirshov energy",
+  "title": "Proof of Energy as a Gröbner--Shirshov invariant of the nuclear braid",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"

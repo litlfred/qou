@@ -25,6 +25,9 @@
     "color-confinement",
     "link"
   ],
+  "defines": [
+    "borromean-baryon"
+  ],
   "leanRef": "qou:QOU.Braiding.BorromeanBaryon",
   "text": "borromean-baryon.md",
   "leanSource": "borromean-baryon.lean",

@@ -26,6 +26,9 @@
     "c2v",
     "lone-pair"
   ],
+  "defines": [
+    "h2o-molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.waterParts",
   "text": "h2o-molecular-braid.md",
   "leanSource": "h2o-molecular-braid.lean",

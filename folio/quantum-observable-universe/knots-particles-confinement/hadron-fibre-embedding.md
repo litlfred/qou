@@ -1,4 +1,4 @@
-Let $\mathfrak{H} \in \mathrm{Sym}^n(K) \otimes \mathcal{L}_{\mathrm{Hopf}}$ be a hadron. Let $\mathcal{S}_p$ denote the fibre over a point $p \in \mathbb{P}(V)$. A **fibre-compatible hadron embedding** is a morphism
+Let $\mathfrak{H} \in \mathrm{Sym}^n(K) \otimes \mathcal{L}_{\mathrm{Hopf}}$ be a :refterm[hadron]{#hadron}. Let $\mathcal{S}_p$ denote the fibre over a point $p \in \mathbb{P}(V)$. A **:defterm[fibre-compatible hadron embedding]{#hadron-fibre-embedding}** is a morphism
 
 $$
   \iota_p \colon \mathrm{Sym}^n(K) \otimes \mathcal{L}_{\mathrm{Hopf}} \longrightarrow \mathcal{S}_p
@@ -11,4 +11,4 @@ satisfying four conditions.
 3. **Hopf compatibility.** The embedding respects the Hopf structure.
 4. **Volume compatibility.** The embedding preserves hyperbolic volumes: $\mathrm{vol}(\iota_p(K_i)) = \mathrm{vol}(K_i)$.
 
-A localized hadron with a fibre-compatible embedding is a **physically realized hadron**.
+A :refterm[localized hadron]{#localized-hadron} with a fibre-compatible embedding is a **physically realized hadron**.

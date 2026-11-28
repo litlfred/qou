@@ -21,6 +21,9 @@
     "so3",
     "rotation-group"
   ],
+  "defines": [
+    "so3-generators"
+  ],
   "leanRef": "qou:QOU.StandardModel.PathIntegrals.SO3Generators",
   "text": "so3-generators.md",
   "leanSource": "so3-generators.lean",

@@ -13,7 +13,7 @@
   ],
   "label": "prf:jucys-murphy-central-elements-qou",
   "kind": "proof",
-  "title": "Proof of jucys murphy central elements qou",
+  "title": "Proof of Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou"
   ],

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:molecular-assembly-projector",
+  defines: ["molecular-assembly-projector"],
   title: "Molecular assembly projector $e_{\\lambda,\\mu}$",
   lean: {
     ref: "qou:QOU.Molecular.AssemblyProjector",

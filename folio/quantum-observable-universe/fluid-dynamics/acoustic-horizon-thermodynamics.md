@@ -16,7 +16,7 @@ $$
   \frac{\hbar_q\kappa_H}{2\pi c_s}.
 $$
 
-Applying the brane fluid identity $\hbar_q = (q-1)/q$ produces:
+Applying the :refterm[brane]{#brane} fluid identity $\hbar_q = (q-1)/q$ produces:
 
 $$
   T_H
@@ -25,7 +25,7 @@ $$
   \frac{\kappa_H}{c_s}.
 $$
 
-As $q \to 1$, $T_H \to 0$: the classical limit eliminates Hawking radiation entirely, matching the collapse of $\hbar_q$. At the physical value $q \approx 1.110$, the geometric factor $(q-1)/q \approx 0.099$ heavily suppresses $T_H$ compared to the generic estimate $\kappa_H / (2\pi c_s)$.
+As $q \to 1$, $T_H \to 0$: the :refterm[classical limit]{#classical-limit-functor} eliminates Hawking radiation entirely, matching the collapse of $\hbar_q$. At the physical value $q \approx 1.110$, the geometric factor $(q-1)/q \approx 0.099$ heavily suppresses $T_H$ compared to the generic estimate $\kappa_H / (2\pi c_s)$.
 
 **Types of acoustic horizon in the brane fluid.**
 

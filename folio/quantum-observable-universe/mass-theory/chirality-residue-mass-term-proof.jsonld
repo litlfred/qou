@@ -13,7 +13,7 @@
   ],
   "label": "prf:chirality-residue-mass-term",
   "kind": "proof",
-  "title": "Proof of chirality residue mass term",
+  "title": "Proof of Chirality / non-chirality split",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term"
   ],

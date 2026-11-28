@@ -13,7 +13,7 @@
   ],
   "label": "prf:inductive-gb-reduction",
   "kind": "proof",
-  "title": "Proof of inductive gb reduction",
+  "title": "Proof of Inductive Gröbner--Shirshov reduction",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction"
   ],

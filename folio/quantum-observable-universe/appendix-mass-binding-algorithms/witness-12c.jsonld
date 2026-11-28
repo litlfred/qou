@@ -24,6 +24,9 @@
     "doubly-magic",
     "exact-polynomial"
   ],
+  "defines": [
+    "witness-12c"
+  ],
   "leanRef": "qou:QOU.MassTheory.PauliWitness.witness_12C",
   "text": "witness-12c.md",
   "leanSource": "witness-12c.lean",

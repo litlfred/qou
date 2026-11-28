@@ -13,7 +13,7 @@
   ],
   "label": "prf:hecke-baer-star-generic",
   "kind": "proof",
-  "title": "Proof of hecke baer star generic",
+  "title": "Proof of Iwahori--Hecke algebra $H_n(q)$ is a Baer-*-ring at generic $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic"
   ],

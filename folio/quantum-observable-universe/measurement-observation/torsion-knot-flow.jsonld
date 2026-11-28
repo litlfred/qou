@@ -25,6 +25,9 @@
     "geodesic",
     "categorical"
   ],
+  "defines": [
+    "torsion-knot-flow"
+  ],
   "leanRef": "qou:QOU.ParticleState",
   "text": "torsion-knot-flow.md",
   "leanSource": "torsion-knot-flow.lean",

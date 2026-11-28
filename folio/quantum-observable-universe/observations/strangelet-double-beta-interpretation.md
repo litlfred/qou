@@ -40,13 +40,13 @@ the two beta decays.
 **The degree-$2$ to degree-$1$ fiber transition.**
 
 The cinquefoil $T_{2,5}^{\sigma}$ lives on the
-genus-$2$ part of Bring's surface: it wraps the surface with
+genus-$2$ part of :refterm[Bring's surface]{#brings-surface}: it wraps the surface with
 winding $(2, 5)$, engaging two of the five sheets.  The trefoil
 $T_{2,3}^{\sigma}$ lives on the genus-$1$ part: winding
 $(2, 3)$, engaging the same two sheets but with fewer
 crossings.
 
-The double beta decay is a **fiber :refterm[descent]{#descent}**: the interaction
+The double :refterm[beta decay]{#beta-decay-skein} is a **fiber :refterm[descent]{#descent}**: the interaction
 products, born in the genus-$2$ sector where electromagnetism
 is absent ($Q = 0$), cascade through two Skein smoothings to
 the genus-$1$ sector where electromagnetism is active
@@ -70,7 +70,7 @@ The double beta decay of a strangelet interaction produces:
 
 The $2.3$ MeV endpoint and the $s^4 \approx 10^{-4}$
 suppression place this in the regime of **rare, low-energy
-electron pair events**, detectable in underground
+:refterm[electron]{#electron-knot} pair events**, detectable in underground
 experiments designed for double beta decay searches
 (GERDA, MAJORANA, nEXO, LEGEND).  The distinctive prediction:
 the electron pair spectrum has a **parity-symmetric angular

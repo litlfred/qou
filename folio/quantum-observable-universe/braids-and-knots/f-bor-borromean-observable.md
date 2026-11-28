@@ -1,4 +1,4 @@
-The **Borromean categorical observable** is
+The **:defterm[Borromean categorical observable]{#f-bor-borromean-observable}** is
 $$
   F_{\mathrm{Bor}}(q) \;:=\;
     \frac{\bigl|\mathrm{tr}_M(\beta_{\mathrm{Bor}}, q)\bigr| \cdot [3]_q!}{q^3}.
@@ -16,7 +16,7 @@ $$
 $$
 So $F_{\mathrm{Bor}}(q) = |\mathrm{tr}_M(\beta_{\mathrm{Bor}}, q)| \cdot c_{\mathrm{sign}}(q)$. The same constant appears in $x_-^2 = c_{\mathrm{sign}}\,x_-$ for the unnormalised $q$-antisymmetriser $x_- = \sum_{w \in S_3} (-q)^{-\ell(w)}\,\sigma_w$. The relation $x_-^2 = c_{\mathrm{sign}}\,x_-$ is the standard quasi-idempotent identity for the sign block.
 
-The normaliser is asserted, not derived. Every normaliser $q^k [3]_q!$ equals $|S_3| = 6$ at $q = 1$, so the classical limit does not fix $k$. For $q > 1$, $q^k [3]_q!$ is the Schur element of a linear character only for $k = 3$ (trivial) or $k = -3$ (sign), and it is invariant under $q \mapsto q^{-1}$ only for $k = 0$. The observable uses $k = -3$. Two candidate algebraic routes do not produce it:
+The normaliser is asserted, not derived. Every normaliser $q^k [3]_q!$ equals $|S_3| = 6$ at $q = 1$, so the :refterm[classical limit]{#classical-limit-functor} does not fix $k$. For $q > 1$, $q^k [3]_q!$ is the Schur element of a linear character only for $k = 3$ (trivial) or $k = -3$ (sign), and it is invariant under $q \mapsto q^{-1}$ only for $k = 0$. The observable uses $k = -3$. Two candidate algebraic routes do not produce it:
 
 - Let $z = q^3/(q^2+1)$ be the Markov parameter, $\mathrm{tr}_M(\sigma_i) = z$. The Jones–Markov normalisation of a writhe-zero three-strand closure is $[2]_q^2$, since $z \cdot \mathrm{tr}_M(\sigma_i^{-1}) = [2]_q^{-2}$.
 - The braid word of the Borromean rings is $V^3 = (\sigma_0 \sigma_1^{-1})^3$. It has writhe zero and is a pure braid, so every framing correction is $1$.

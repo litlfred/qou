@@ -60,7 +60,7 @@ reduced word of length $\geq k$).*
 *Jones–Markov weights $y_\lambda$ for $n \in \{2, 3, \ldots, 12\}$
 are tabulated by the formal derivation.  Each table records:*
 
-- *partition $\lambda \vdash n$ and curvature-rank
+- *partition $\lambda \vdash n$ and :refterm[curvature-rank]{#curvature-rank}
   $\mathrm{depth}(\lambda)$;*
 - *Jones–Markov weight $y_\lambda$: at $z = q^{3}/(q^{2}+1)$ it vanishes on
   every shape with three or more rows and equals
@@ -160,4 +160,4 @@ Markov pairing $\langle \mathrm{tr}_M, r_k \rangle$ via the
 witnessed $y_\lambda$.  Step (i) is the open work; step (ii) is
 mechanical once (i) is fixed.*
 
-Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the Quantum Observable Universe.
+Although the derivation mechanism utilizes the standard Jones-Markov linear system extraction across Wenzl bridges, employing this machinery to extract the mass-spectrum coefficients $\alpha_k$ constitutes a mathematically novel physical framework unique to the :refterm[Quantum Observable Universe]{#quantum-observable-universe}.

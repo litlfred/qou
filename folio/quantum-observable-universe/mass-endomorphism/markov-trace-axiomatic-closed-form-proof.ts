@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:markov-trace-axiomatic-closed-form",
-  title: "Proof of markov trace axiomatic closed form",
+  title: "Proof of Direct axiomatic closed form of the Markov trace for atomic-braid words in $H_n(q)$",
   uses: ["prop:markov-trace-axiomatic-closed-form"],
   authorNotes: [
     {

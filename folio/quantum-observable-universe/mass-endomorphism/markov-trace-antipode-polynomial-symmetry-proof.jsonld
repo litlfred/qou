@@ -13,7 +13,7 @@
   ],
   "label": "prf:markov-trace-antipode-polynomial-symmetry",
   "kind": "proof",
-  "title": "Proof of markov trace antipode polynomial symmetry",
+  "title": "Proof of Antipode-induced polynomial symmetry $q^{20} p(1/q) = -p(q)$ of the proton Markov trace closed form",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-antipode-polynomial-symmetry"
   ],

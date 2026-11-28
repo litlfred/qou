@@ -12,7 +12,7 @@ package's Lake root). It declares:
 
 - `jet_stratified_gs_criterion`, `descended_gs_inherited` —
   axiomatised GS-criterion results (each carries a `-- Ref:` to
-  [fred2005] §3 / [bergman1978]).  A third,
+  [leitner2005] §3 / [bergman1978]).  A third,
   `degree_filtered_reduction_correct`, was **deleted 2026-09-06**: it
   bound `nf_filtered` and never mentioned it again, so it asserted
   `nf_full = X` for every `X` and collapsed `AlgElement G k` to a
@@ -37,7 +37,7 @@ S-polynomial savings is checkable standalone.
 LaTeX label: `def:jet-stratified-reduction`
 
 ## References
-- [fred2005] §3, Proposition 3.8
+- [leitner2005] §3, Proposition 3.8
 - [bergman1978] https://doi.org/10.1016/0001-8708(78)90010-5
 -/
 

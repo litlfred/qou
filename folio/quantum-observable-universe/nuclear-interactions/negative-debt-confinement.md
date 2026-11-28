@@ -1,4 +1,4 @@
-The NF$_+$ / NF$_-$ decomposition of the nucleon normal forms reveals a quantitative signature of confinement. The neutron carries significantly more internal cancellation than the proton.
+The NF$_+$ / NF$_-$ decomposition of the nucleon normal forms reveals a quantitative signature of confinement. The :refterm[neutron]{#categorical-neutron} carries significantly more internal cancellation than the :refterm[proton]{#categorical-proton}.
 
 ## The topological-deficit
 

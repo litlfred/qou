@@ -1,4 +1,4 @@
-Continuing the [jet prolongation for SU(2)](#ex:jet-prolongation-su2), one constructs the explicit brane tower for $G = \mathrm{SU}(2)$.
+Continuing the [jet prolongation for SU(2)](#ex:jet-prolongation-su2), one constructs the explicit :refterm[brane]{#brane} tower for $G = \mathrm{SU}(2)$.
 
 **Level 0.** $A_0 = \mathcal{O}(\mathrm{SU}(2))$, the coordinate ring of polynomial functions on $\mathrm{SU}(2)$. As an $\mathrm{SU}(2)$ representation, it decomposes via Peter–Weyl as $A_0 \cong \bigoplus_{j \geq 0} V_j \otimes V_j^*$, where $V_j$ denotes the spin-$j$ representation of dimension $2j + 1$.
 

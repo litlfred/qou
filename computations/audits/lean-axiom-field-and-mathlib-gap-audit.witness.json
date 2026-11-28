@@ -60,10 +60,10 @@
    ]
   },
   {
-   "name": "Fred2005.CommutativeFormalGroup",
+   "name": "Leitner2005.CommutativeFormalGroup",
    "short": "CommutativeFormalGroup",
    "kind": "structure",
-   "file": "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
+   "file": "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
    "line": 52,
    "prop_fields": 1,
    "fields": 6,
@@ -73,10 +73,10 @@
    "evidence": []
   },
   {
-   "name": "Fred2005.GrobnerShirshovBasis",
+   "name": "Leitner2005.GrobnerShirshovBasis",
    "short": "GrobnerShirshovBasis",
    "kind": "structure",
-   "file": "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
+   "file": "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
    "line": 181,
    "prop_fields": 1,
    "fields": 6,
@@ -86,10 +86,10 @@
    "evidence": []
   },
   {
-   "name": "Fred2005.NoncommutativeFormalGroup",
+   "name": "Leitner2005.NoncommutativeFormalGroup",
    "short": "NoncommutativeFormalGroup",
    "kind": "structure",
-   "file": "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
+   "file": "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
    "line": 105,
    "prop_fields": 1,
    "fields": 6,
@@ -99,10 +99,10 @@
    "evidence": []
   },
   {
-   "name": "Fred2005.SkewedPoissonStructure",
+   "name": "Leitner2005.SkewedPoissonStructure",
    "short": "SkewedPoissonStructure",
    "kind": "structure",
-   "file": "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
+   "file": "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
    "line": 78,
    "prop_fields": 2,
    "fields": 4,
@@ -112,10 +112,10 @@
    "evidence": []
   },
   {
-   "name": "Fred2005.UnitRootFCrystal",
+   "name": "Leitner2005.UnitRootFCrystal",
    "short": "UnitRootFCrystal",
    "kind": "structure",
-   "file": "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
+   "file": "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
    "line": 291,
    "prop_fields": 2,
    "fields": 3,
@@ -125,10 +125,10 @@
    "evidence": []
   },
   {
-   "name": "Fred2005.WittVectorLift",
+   "name": "Leitner2005.WittVectorLift",
    "short": "WittVectorLift",
    "kind": "structure",
-   "file": "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
+   "file": "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
    "line": 263,
    "prop_fields": 1,
    "fields": 4,

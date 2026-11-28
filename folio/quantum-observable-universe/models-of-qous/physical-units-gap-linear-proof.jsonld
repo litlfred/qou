@@ -13,7 +13,7 @@
   ],
   "label": "prf:physical-units-gap-linear",
   "kind": "proof",
-  "title": "Proof of physical units gap linear",
+  "title": "Proof of the physically normalised gap vanishes linearly at $q = 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-physical-units-gap-linear"
   ],

@@ -35,9 +35,9 @@ The resulting class avoids zero if and only if $n \nmid \kappa_0$, that is, if a
 2. The integer set $\{n : n \nmid \chi_{\mathrm{eu}}(\mathcal{S})\}$ extends to infinity (encompassing all primes not dividing $\chi_{\mathrm{eu}}(\mathcal{S})$), so the obstruction remains **persistently nonzero**, piercing infinitely many levels of the Kummer tower.
 3. The obstruction vanishes only at the finite, isolated Kummer levels $n \mid \chi_{\mathrm{eu}}(\mathcal{S})$, which align with the finite set of roots of unity where the category's truncation is compatible with the fixed Euler class.
 
-**What persistence does and does not buy (the genericity caveat).** Items 2 and 3 say the set of surviving Kummer levels is *cofinite*. That measures how **cheap** the condition is, not how strong — and here the cofiniteness is elementary arithmetic: only $n \in \{1, 2, 3, 6\}$ divide $-6$, so the obstruction persists at every other level for no reason having to do with fluid dynamics. (The analogous statement for the aether *parameter* $q$ — a nonzero polynomial obstruction has cofinite non-vanishing locus — is a parallel fact over a different index set, not the same one, and does not support the level-indexed claim.) A cheap condition cannot **by itself** be equivalent to a uniform statement without collapsing the equivalence.
+**What persistence does and does not buy (the genericity caveat).** Items 2 and 3 say the set of surviving Kummer levels is *cofinite*. That measures how **cheap** the condition is, not how strong — and here the cofiniteness is elementary arithmetic: only $n \in \{1, 2, 3, 6\}$ divide $-6$, so the obstruction persists at every other level for no reason having to do with fluid dynamics. (The analogous statement for the :refterm[aether]{#aether} *parameter* $q$ — a nonzero polynomial obstruction has cofinite non-vanishing locus — is a parallel fact over a different index set, not the same one, and does not support the level-indexed claim.) A cheap condition cannot **by itself** be equivalent to a uniform statement without collapsing the equivalence.
 
-Consequently "persistently nonzero" is **not** by itself evidence that the NS obstruction is a faithful regularity criterion.
+Consequently "persistently nonzero" is **not** by itself evidence that the :refterm[NS obstruction]{#ns-obstruction} is a faithful regularity criterion.
 
 Note also that the divisibility structure is what makes the verdict level-dependent: at $\chi_{\mathrm{eu}}(\mathcal{S}) = -6$ the obstruction *vanishes* at levels $n \in \{1, 2, 3, 6\}$ while persisting at all others. Different root-of-unity specialisations of $\kappa_0$ therefore carry different Kummer verdicts at once, and non-vanishing of $\kappa_0 \bmod n$ at generic $n$ transfers no analytical blowup conclusion to the hydrodynamic limit.
 
@@ -80,4 +80,4 @@ $$
   \qquad\text{for all } \kappa \geq 4.
 $$
 
-The topological component driving the NS obstruction **rigorously avoids vanishing** through the $q \to 1$ classical limit. Items 1–3 follow: the vanishing set is exactly $\{n : n \mid \chi_{\mathrm{eu}}(\mathcal{S})\}$, finite and complementary to the infinitely many levels where $\kappa_0 \bmod n \neq 0$.
+The topological component driving the NS obstruction **rigorously avoids vanishing** through the $q \to 1$ :refterm[classical limit]{#classical-limit-functor}. Items 1–3 follow: the vanishing set is exactly $\{n : n \mid \chi_{\mathrm{eu}}(\mathcal{S})\}$, finite and complementary to the infinitely many levels where $\kappa_0 \bmod n \neq 0$.

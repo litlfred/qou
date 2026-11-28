@@ -25,6 +25,9 @@
     "hecke-algebra",
     "nuclear-structure"
   ],
+  "defines": [
+    "gs-quotient-ideals-i8-i9"
+  ],
   "leanRef": "qou:QOU.OptimalNF.GSQuotientIdealsI8I9",
   "text": "gs-quotient-ideals-i8-i9.md",
   "leanSource": "gs-quotient-ideals-i8-i9.lean",
