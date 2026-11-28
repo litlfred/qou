@@ -22,8 +22,8 @@ $\dim V = 2$; the two constraints cannot hold on one fibre, so $V$ and $W$ are d
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
 self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Clause 3 excludes it, and since
-every $\mathrm{SU}(2)$ irrep is self-dual it excludes every object of the single-fibre
-category ([the Schur--Weyl proposition](#prop:schur-weyl-eightfold)). So the datum asks for
+every $\mathrm{SU}(2)$ irrep is self-dual, it excludes every object of the single-fibre
+category. So the datum asks for
 genuinely new structure, which is the content of the $N = 3$ problem.
 
 **A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear

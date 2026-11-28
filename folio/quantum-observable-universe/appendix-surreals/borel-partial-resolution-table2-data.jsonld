@@ -13,7 +13,7 @@
   ],
   "label": "tbl:borel-partial-resolution-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:borel-partial-resolution",
+  "title": "Inclusion, Borel-rank sharpness, and period generation by depth",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
   ],

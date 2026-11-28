@@ -13,7 +13,7 @@
   ],
   "label": "tbl:knot-centric-table-table3-data",
   "kind": "table",
-  "title": "Data table 3 from rem:knot-centric-table",
+  "title": "Nucleon-pair crossing weights $(c, d)$ in the skein contact form",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-centric-table"
   ],
