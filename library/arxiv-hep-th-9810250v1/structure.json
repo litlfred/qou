@@ -1,0 +1,1523 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-hep-th-9810250v1",
+ "source": {
+  "file": "9810250v1.pdf",
+  "sha256": "6fa5866a408150bc6e556df0d65db89299ccd37bfef43e1a3aa8caf188f852f7",
+  "bytes": 587424,
+  "pages": 59,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:39Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "hep-th/9810250",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "30 Oct 1998"
+  },
+  "doi": null,
+  "title": "3-Sasakian Manifolds",
+  "authors_raw": "Charles P. Boyer and Krzysztof Galicki",
+  "title_lines": [
+   "3-Sasakian Manifolds"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Title": "arXiv:hep-th/9810250v1  30 Oct 1998",
+   "Producer": "GPL Ghostscript 10.01.2",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20241126160157-05'00'"
+  },
+  "title_raw": "3-Sasakian Manifolds",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:hep-th/9810250v1 30 Oct 1998",
+   "heading": "3-Sasakian Manifolds",
+   "text": "3-Sasakian Manifolds",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Deﬁnitions and Basic Properties",
+   "page": 4,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Sasakian Manifolds",
+   "page": 4,
+   "source": "inferred",
+   "number": "1.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "3-Sasakian Spaces",
+   "page": 7,
+   "source": "inferred",
+   "number": "1.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "The Fundamental Foliations",
+   "page": 9,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "The Sasakian Foliation",
+   "page": 9,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "The One Dimensional 3-Sasakian Foliation",
+   "page": 10,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "The Three Dimensional 3-Sasakian Foliation",
+   "page": 13,
+   "source": "inferred",
+   "number": "2.3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "The Second Einstein Metric",
+   "page": 16,
+   "source": "inferred",
+   "number": "2.4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Invariants and the Classiﬁcation of 3-Sasakian Structures",
+   "page": 17,
+   "source": "inferred",
+   "number": "2.5",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "Homogeneous Spaces",
+   "page": 20,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "Homogeneous Sasakian-Einstein Manifolds",
+   "page": 20,
+   "source": "inferred",
+   "number": "3.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "Homogeneous 3-Sasakian Manifolds",
+   "page": 21,
+   "source": "inferred",
+   "number": "3.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Let LX denote the Lie derivative with respect to X. Then the following conditions are",
+   "page": 21,
+   "source": "inferred",
+   "number": "S",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "21"
+  },
+  {
+   "level": 1,
+   "title": "3-Sasakian Cohomology",
+   "page": 23,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "Sasakian Manifolds and Harmonic Theory",
+   "page": 23,
+   "source": "inferred",
+   "number": "4.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "A Vanishing Theorem",
+   "page": 24,
+   "source": "inferred",
+   "number": "4.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "24"
+  },
+  {
+   "level": 2,
+   "title": "3-Sasakian Cohomology As Primitive Cohomology",
+   "page": 26,
+   "source": "inferred",
+   "number": "4.3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "26"
+  },
+  {
+   "level": 2,
+   "title": "Regular 3-Sasakian Cohomology, Finiteness, and Rigidity",
+   "page": 27,
+   "source": "inferred",
+   "number": "4.4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "27"
+  },
+  {
+   "level": 1,
+   "title": "Killing Spinors and G2-Structures",
+   "page": 29,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "Killing Spinors",
+   "page": 29,
+   "source": "inferred",
+   "number": "5.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "29"
+  },
+  {
+   "level": 2,
+   "title": "G2-Structures",
+   "page": 31,
+   "source": "inferred",
+   "number": "5.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "31"
+  },
+  {
+   "level": 1,
+   "title": "The Quotient Construction",
+   "page": 33,
+   "source": "inferred",
+   "number": "6",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "33"
+  },
+  {
+   "level": 2,
+   "title": "The 3-Sasakian Moment Map",
+   "page": 33,
+   "source": "inferred",
+   "number": "6.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "33"
+  },
+  {
+   "level": 2,
+   "title": "Regular Quotients And Classical Homogeneous Metrics",
+   "page": 35,
+   "source": "inferred",
+   "number": "6.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "35"
+  },
+  {
+   "level": 2,
+   "title": "The Structure of Singular Quotients",
+   "page": 36,
+   "source": "inferred",
+   "number": "6.3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "36"
+  },
+  {
+   "level": 1,
+   "title": "Toric 3-Sasakian Manifolds",
+   "page": 37,
+   "source": "inferred",
+   "number": "7",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "37"
+  },
+  {
+   "level": 2,
+   "title": "Toral Reductions of Spheres",
+   "page": 37,
+   "source": "inferred",
+   "number": "7.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "37"
+  },
+  {
+   "level": 2,
+   "title": "Equivalence Problem and Admissibility",
+   "page": 38,
+   "source": "inferred",
+   "number": "7.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "38"
+  },
+  {
+   "level": 3,
+   "title": "Combinatorics and Admissibility",
+   "page": 39,
+   "source": "inferred",
+   "number": "7.3.3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "3-Sasakian Structures on Bi-Quotients",
+   "page": 41,
+   "source": "inferred",
+   "number": "7.4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "41"
+  },
+  {
+   "level": 2,
+   "title": "Higher Dimensional Toric 3-Sasakian Manifolds",
+   "page": 47,
+   "source": "inferred",
+   "number": "7.6",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "47"
+  },
+  {
+   "level": 1,
+   "title": "Open Problems and Questions",
+   "page": 49,
+   "source": "inferred",
+   "number": "8",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "49"
+  },
+  {
+   "level": 2,
+   "title": "Appendix: Fundamentals of Orbifolds",
+   "page": 51,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "51"
+  },
+  {
+   "level": 2,
+   "title": "Bibliography",
+   "page": 54,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "54"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Betti number relations in lower dimensions Proposition 4.4.2: The Betti numbers of a regular compact 3-Sasakian manifold S of",
+   "page": 27,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "27"
+  },
+  {
+   "kind": "table",
+   "number": "2",
+   "title": "Betti numbers of 3-Sasakian homogeneous spaces We conclude this section with a translation of two well-known classiﬁcation results",
+   "page": 28,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "28"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 11700,
+   "n_words": 1869,
+   "label_start": "1",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-000-1-deﬁnitions-and-basic-properties",
+   "number": "1",
+   "title": "Deﬁnitions and Basic Properties",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 84,
+   "n_words": 12,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-001-11-sasakian-manifolds",
+   "number": "1.1",
+   "title": "Sasakian Manifolds",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 7,
+   "n_chars": 8581,
+   "n_words": 1630,
+   "label_start": "4",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-002-12-3-sasakian-spaces",
+   "number": "1.2",
+   "title": "3-Sasakian Spaces",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 9,
+   "n_chars": 6936,
+   "n_words": 1223,
+   "label_start": "7",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-003-2-the-fundamental-foliations",
+   "number": "2",
+   "title": "The Fundamental Foliations",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 124,
+   "n_words": 17,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-004-21-the-sasakian-foliation",
+   "number": "2.1",
+   "title": "The Sasakian Foliation",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 3641,
+   "n_words": 635,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-005-22-the-one-dimensional-3-sasakian-foliation",
+   "number": "2.2",
+   "title": "The One Dimensional 3-Sasakian Foliation",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 13,
+   "n_chars": 9371,
+   "n_words": 1754,
+   "label_start": "10",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-006-23-the-three-dimensional-3-sasakian-foliation",
+   "number": "2.3",
+   "title": "The Three Dimensional 3-Sasakian Foliation",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 16,
+   "n_chars": 11383,
+   "n_words": 2078,
+   "label_start": "13",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-007-24-the-second-einstein-metric",
+   "number": "2.4",
+   "title": "The Second Einstein Metric",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 2762,
+   "n_words": 502,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-008-25-invariants-and-the-classiﬁcation-of-3-sasakia",
+   "number": "2.5",
+   "title": "Invariants and the Classiﬁcation of 3-Sasakian Structures",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 20,
+   "n_chars": 7343,
+   "n_words": 1280,
+   "label_start": "17",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-009-3-homogeneous-spaces",
+   "number": "3",
+   "title": "Homogeneous Spaces",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 20,
+   "n_chars": 122,
+   "n_words": 16,
+   "label_start": "20",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-010-31-homogeneous-sasakian-einstein-manifolds",
+   "number": "3.1",
+   "title": "Homogeneous Sasakian-Einstein Manifolds",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 21,
+   "n_chars": 2940,
+   "n_words": 510,
+   "label_start": "20",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-011-32-homogeneous-3-sasakian-manifolds",
+   "number": "3.2",
+   "title": "Homogeneous 3-Sasakian Manifolds",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 21,
+   "n_chars": 637,
+   "n_words": 119,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-012-s-let-lx-denote-the-lie-derivative-with-respect",
+   "number": "S",
+   "title": "Let LX denote the Lie derivative with respect to X. Then the following conditions are",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 23,
+   "n_chars": 6227,
+   "n_words": 1114,
+   "label_start": "21",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-013-4-3-sasakian-cohomology",
+   "number": "4",
+   "title": "3-Sasakian Cohomology",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 23,
+   "n_chars": 318,
+   "n_words": 54,
+   "label_start": "23",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-014-41-sasakian-manifolds-and-harmonic-theory",
+   "number": "4.1",
+   "title": "Sasakian Manifolds and Harmonic Theory",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 24,
+   "n_chars": 2430,
+   "n_words": 466,
+   "label_start": "23",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-015-42-a-vanishing-theorem",
+   "number": "4.2",
+   "title": "A Vanishing Theorem",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 26,
+   "n_chars": 3634,
+   "n_words": 708,
+   "label_start": "24",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-016-43-3-sasakian-cohomology-as-primitive-cohomology",
+   "number": "4.3",
+   "title": "3-Sasakian Cohomology As Primitive Cohomology",
+   "level": 2,
+   "page_start": 26,
+   "page_end": 27,
+   "n_chars": 3201,
+   "n_words": 599,
+   "label_start": "26",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-017-44-regular-3-sasakian-cohomology-finiteness-and",
+   "number": "4.4",
+   "title": "Regular 3-Sasakian Cohomology, Finiteness, and Rigidity",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 29,
+   "n_chars": 19833,
+   "n_words": 749,
+   "label_start": "27",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-018-5-killing-spinors-and-g2-structures",
+   "number": "5",
+   "title": "Killing Spinors and G2-Structures",
+   "level": 1,
+   "page_start": 29,
+   "page_end": 31,
+   "n_chars": 7397,
+   "n_words": 1334,
+   "label_start": "29",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-019-52-g2-structures",
+   "number": "5.2",
+   "title": "G2-Structures",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 33,
+   "n_chars": 6865,
+   "n_words": 1248,
+   "label_start": "31",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-020-6-the-quotient-construction",
+   "number": "6",
+   "title": "The Quotient Construction",
+   "level": 1,
+   "page_start": 33,
+   "page_end": 33,
+   "n_chars": 1240,
+   "n_words": 201,
+   "label_start": "33",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-021-61-the-3-sasakian-moment-map",
+   "number": "6.1",
+   "title": "The 3-Sasakian Moment Map",
+   "level": 2,
+   "page_start": 33,
+   "page_end": 35,
+   "n_chars": 4000,
+   "n_words": 711,
+   "label_start": "33",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-022-62-regular-quotients-and-classical-homogeneous-m",
+   "number": "6.2",
+   "title": "Regular Quotients And Classical Homogeneous Metrics",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 36,
+   "n_chars": 3039,
+   "n_words": 547,
+   "label_start": "35",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-023-63-the-structure-of-singular-quotients",
+   "number": "6.3",
+   "title": "The Structure of Singular Quotients",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 37,
+   "n_chars": 2939,
+   "n_words": 567,
+   "label_start": "36",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-024-7-toric-3-sasakian-manifolds",
+   "number": "7",
+   "title": "Toric 3-Sasakian Manifolds",
+   "level": 1,
+   "page_start": 37,
+   "page_end": 37,
+   "n_chars": 510,
+   "n_words": 82,
+   "label_start": "37",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-025-71-toral-reductions-of-spheres",
+   "number": "7.1",
+   "title": "Toral Reductions of Spheres",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 3228,
+   "n_words": 654,
+   "label_start": "37",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-026-72-equivalence-problem-and-admissibility",
+   "number": "7.2",
+   "title": "Equivalence Problem and Admissibility",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 39,
+   "n_chars": 3357,
+   "n_words": 596,
+   "label_start": "38",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-027-733-combinatorics-and-admissibility",
+   "number": "7.3.3",
+   "title": "Combinatorics and Admissibility",
+   "level": 3,
+   "page_start": 39,
+   "page_end": 41,
+   "n_chars": 3201,
+   "n_words": 675,
+   "label_start": "39",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-028-74-3-sasakian-structures-on-bi-quotients",
+   "number": "7.4",
+   "title": "3-Sasakian Structures on Bi-Quotients",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 47,
+   "n_chars": 15599,
+   "n_words": 2643,
+   "label_start": "41",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-029-76-higher-dimensional-toric-3-sasakian-manifolds",
+   "number": "7.6",
+   "title": "Higher Dimensional Toric 3-Sasakian Manifolds",
+   "level": 2,
+   "page_start": 47,
+   "page_end": 49,
+   "n_chars": 4026,
+   "n_words": 804,
+   "label_start": "47",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-030-8-open-problems-and-questions",
+   "number": "8",
+   "title": "Open Problems and Questions",
+   "level": 1,
+   "page_start": 49,
+   "page_end": 51,
+   "n_chars": 7398,
+   "n_words": 1200,
+   "label_start": "49",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-031-appendix-fundamentals-of-orbifolds",
+   "number": null,
+   "title": "Appendix: Fundamentals of Orbifolds",
+   "level": 2,
+   "page_start": 51,
+   "page_end": 54,
+   "n_chars": 13128,
+   "n_words": 2349,
+   "label_start": "51",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-032-bibliography",
+   "number": null,
+   "title": "Bibliography",
+   "level": 2,
+   "page_start": 54,
+   "page_end": 59,
+   "n_chars": 17165,
+   "n_words": 2571,
+   "label_start": "54",
+   "label_end": "59"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 34,
+  "toc_inferred_entries": 35,
+  "toc_inferred_mean_confidence": 0.744,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 2,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 34,
+  "chars_total": 194359,
+  "furniture_lines_stripped": 0,
+  "headings_tidied": [
+   {
+    "title": "7-dimensional Toric 3-Sasakian Manifolds",
+    "page": 43,
+    "action": "dropped",
+    "why": "opens in lower case"
+   }
+  ]
+ }
+}

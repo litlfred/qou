@@ -88,7 +88,7 @@ namespace QOU.QPochhammer
     but `im_pos` already excludes every real (flattened) shape, so the
     predicate is not dischargeable by a *real* constant witness — see
     `exists_geometricShape` for why that is much weaker than it sounds. -/
--- Ref: [thurston1978] §4.5 (gluing equations)
+-- Ref: [thurston1978] §§4.1–4.2 (ideal-tetrahedron shape Im z > 0 and gluing consistency conditions), §§4.4–4.5 (cusp completion and generalized Dehn surgery invariant) — held copy, library/thurston
 -- Ref: [futer-gueritaud-angled] Def 2.4 (edge and completeness equations), Prop 2.5 (they glue to a hyperbolic metric; complete iff completeness eqns hold) — held copy, library/angled-survey
 structure GeometricShape (z : ℂ) : Prop where
   /-- Shape nondegeneracy: `z ≠ 0` (the degenerate collapsed vertex; the
