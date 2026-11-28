@@ -452,11 +452,23 @@ multi-conflict rebase storm. If you're discharging many small commits
 in a row (axiom sweep, witness regen, content cleanup), invoke this
 between every ~5 commits OR after every 30 min of foreground work.
 
-#### 8d.  Long-task drift recovery
+#### 8d.  Long-task drift recovery & bidirectional stall/re-entry reconciliation
 
-If you discover ≥ 5 new main commits AFTER a Monitor timeout or
-hooks-busy window, do NOT just "re-arm and continue":
+If you discover ≥ 5 new main commits AFTER a Monitor timeout, quota pause, or
+hooks-busy window — OR when taking over from a stalled session or returning on a
+later turn after another agent advanced `origin/main` / PRs / `beans` — do NOT
+just "re-arm and continue":
 
+0. **Run the sub-2-second read-only handover snapshot first** (see
+   [`epic-continuity-and-stall-handover.md`](epic-continuity-and-stall-handover.md)):
+   ```bash
+   nice -n 10 python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sha <last-known-main-sha>
+   ```
+   If your claim was superseded (`holder != self` or a `triage:` note landed) or
+   `origin/<your-branch>` advanced while you were paused, **never push to
+   `<your-branch>` or `--force`** — quarantine unpushed local commits onto
+   `wip/reentry-<bean-id>-<short-session>`, record a `reentry:` note on `beans`,
+   and yield cleanly.
 1. **Compare**: `git diff --name-only HEAD..origin/main` to find
    overlapping files.
 2. **If overlap is empty**: re-arm watch (silent OK).
@@ -710,6 +722,9 @@ adopt the sibling's framing without an §6 conversation.
   queue update protocol (the durable-state arm of coordination).
 - `local/pending-show` — read-only display of current session's
   pending work (todos, intent, queue assignments).
+- `local/epic-continuity-and-stall-handover` — write-ahead epic checkpointing
+  at dispatch time + 5-step non-destructive stall takeover and returning-agent
+  re-entry (`scripts/swarm-handover-snapshot.py`).
 - `local/prepare-merge-auto` — autonomous merge pipeline (uses
   this skill's §0 sibling-coord pattern).
 
