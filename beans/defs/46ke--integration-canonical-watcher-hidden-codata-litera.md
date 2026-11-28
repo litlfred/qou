@@ -1,14 +1,14 @@
 ---
 # 46ke
 title: 'Integration: canonical watcher - hidden codata literals rollup (53 scripts)'
-status: in-progress
+status: completed
 pr: 8188
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-21T21:44:26Z
-updated_at: 2026-11-16T20:23:00Z
+updated_at: 2026-11-28T15:11:06Z
 parent: qou-2002
 ---
 
@@ -119,3 +119,4 @@ files is its own sweep.
 - [x] Paired with 50-dps `mpmath` + `sympy` verification probe `computations/probes/codata_truncation_and_q0_anchor_recentering_probe.py` and stamped witness `computations/probes/codata-truncation-and-q0-anchor-recentering.witness.json` (`allPassed: true`, `0` raw `float64` fields, `scriptCommitSha: 4f0055fd85b9bb82232f9b87ef757139e895bd6d`).
 - [ ] Awaiting merge of PR [`litlfred/qou#8188`](https://github.com/litlfred/qou/pull/8188) (`548ed6acbe88e5772065a0fdb4d623f3472d3430`).
 
+- **2026-11-28 (merge-steward)**: Landed PR `#10039` (`claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128` @ `76620063e877`) onto `origin/main` at `a5ab6bcab40795fc95bf31d1769c43497e3c939c` (`MISSING: 0`, `codata_truncation_audit.py --baseline` `0 NEW`, `exit 0`). Marked `completed`.

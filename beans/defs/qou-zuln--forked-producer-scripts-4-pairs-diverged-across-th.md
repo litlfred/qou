@@ -1,13 +1,13 @@
 ---
 # qou-zuln
 title: 'Forked producer scripts: 4 pairs diverged across the reorg, each writing its own witness copy'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T23:17:41Z
-updated_at: 2026-10-04T15:19:16Z
+updated_at: 2026-11-28T15:11:06Z
 parent: qou-5vkl
 ---
 
@@ -80,3 +80,5 @@ for n, paths in ((n, p) for n, p in py.items() if len(p) > 1):
     hs = {hashlib.sha256(open(p, "rb").read()).hexdigest() for p in paths}
     print("DIVERGED" if len(hs) > 1 else "identical", n, paths)
 ```
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10039` (`claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128` @ `76620063e877`) onto `origin/main` at `a5ab6bcab40795fc95bf31d1769c43497e3c939c` (`MISSING: 0`). Marked `completed`.

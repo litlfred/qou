@@ -1,14 +1,14 @@
 ---
 # qou-zzhw
 title: PentagonUvCommutation's placeholder theorem is vacuous (∨ True) — now that it compiles, the vacuity scanner will see it
-status: in-progress
+status: completed
 pr: 8206
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T21:40:00Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-28T15:11:06Z
 parent: qou-5p7n
 ---
 
@@ -76,3 +76,5 @@ belongs to the author, not to a build-drain pass.
 - Verified on main 2ae54ab40: the `∨ True` placeholder is gone from `QOU/QuantumBloch/PentagonUvCommutation.lean` (only the module docstring quotes it). PR #8206 itself was closed unmerged; the replacement is on main.
 - **New finding on the replacement (disclosure, not changed):** `pentagon_uv_commutation_inter_level` concludes `u * v = q • (v * u)` from the structure field `residual_in_descended` (τ̂ R_q = R_q) plus the hypothesis `hker` (τ̂ R_q = 0). Together these say R_q = 0, which is the conclusion restated, so the headline theorem derives nothing beyond its inputs (§3b-cond item 5 shape, carried by a hypothesis rather than a class field). `pentagon_uv_commutation_on_transient` is the same: it holds because the residual is assumed to lie in the image of τ̂. Steps 1 and 3 (`hatV_pair_commutes_of_farCommuting`, `hatV_braid_quadratic_swap`) and the 2×2 Weyl model are genuine. Not touched: changing what the theorem asserts is a claim change.
 - Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40; list: L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, single-term trace, trefoil-primary electron, 'c_2 = −1 PROVED', χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory): none found in this bean's premises or in the files it names.
+
+- **2026-11-28 (merge-steward)**: Landed PR `#10039` (`claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128` @ `76620063e877`) onto `origin/main` at `a5ab6bcab40795fc95bf31d1769c43497e3c939c` (`MISSING: 0`). Marked `completed`.
