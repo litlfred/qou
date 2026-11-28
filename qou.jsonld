@@ -367,14 +367,14 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c8ef63caad3aaa1cdddd83e2abd4aefcbb665de4",
-  "sourceCommitSha": "c8ef63caad3aaa1cdddd83e2abd4aefcbb665de4",
-  "sourceTree": "413a7c6f96efde1a3dad53b0abf65748e9b91cb9",
-  "sourceCommitAt": "2026-11-28T17:59:27+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799",
+  "sourceCommitSha": "3bfdab97cbc87b4fda7b6c7a3fa9887f2cee2799",
+  "sourceTree": "1889af4083763b462c98753fc20af0fdb87b8ef9",
+  "sourceCommitAt": "2026-11-28T18:34:46+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
-    "Skill": 100,
+    "Skill": 101,
     "Process": 5,
     "SequenceFlow": 48,
     "Lane": 9,
@@ -665,7 +665,7 @@
       "title": "/coordinate — multi-agent / multi-PR coordination",
       "description": "Coordinate work across multiple in-flight Claude PRs working toward a shared goal (e.g. 1ppb mass-prediction). Post intent + asks on related PRs, identify cherry-pickable work, respond to code-review comments on your own PR, periodically triage sibling PR activity (new comments, CI status, new commits), watch main + newly created branches/PRs, escalate inconsistent findings to the author, and keep a coordination ledger up to date.",
       "instructionsPath": "skills/local/coordinate.md",
-      "instructionLines": 763,
+      "instructionLines": 778,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -882,6 +882,18 @@
       "ambiguous": true
     },
     {
+      "@id": "https://litlfred.github.io/qou/skill/epic-continuity-and-stall-handover",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "epic-continuity-and-stall-handover",
+      "title": "Epic Continuity & Bidirectional Stall / Re-Entry Handover",
+      "description": "Bidirectional Relay Continuity for multi-agent swarms and long-running QOU research/compute waves: write-ahead checkpointing of the parent epic (`qou-s028`) and `beans/notes/*` AT DISPATCH TIME (never waiting for post-merge, and never mutating claimed child executor beans) paired with the 5-step non-destructive takeover and returning-agent re-entry reconciliation via `scripts/swarm-handover-snapshot.py`.",
+      "instructionsPath": "skills/local/epic-continuity-and-stall-handover.md",
+      "instructionLines": 119,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    },
+    {
       "@id": "https://litlfred.github.io/qou/skill/bib-qa",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
       "name": "bib-qa",
@@ -1020,7 +1032,7 @@
       "title": "Bean Coordination",
       "description": "Pointer to the bean-based session work-plan system (the `beans` CLI flat-file issue tracker, data under `.beans/`). Operational usage lives in todo-manager.md / session-intent.md; the generic coordinator/orchestrator logic is owned upstream by the folio-assistant repository.",
       "instructionsPath": "skills/local/bean-coordination.md",
-      "instructionLines": 69,
+      "instructionLines": 70,
       "hasInstructions": true,
       "hasIOContract": false,
       "ambiguous": true
@@ -12523,7 +12535,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 22687,
+      "fileCount": 22724,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -12573,7 +12585,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 11312,
+      "fileCount": 11325,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -12811,7 +12823,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Fred2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 4505,
+      "fileCount": 4527,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
