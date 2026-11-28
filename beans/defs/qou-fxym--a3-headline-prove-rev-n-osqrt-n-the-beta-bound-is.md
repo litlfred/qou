@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-10T07:03:49Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-28T17:00:00Z
 parent: qou-3e6w
 ---
 
@@ -353,3 +353,20 @@ Per owner ruling `Q-3E6W-2 = 1` (session `session_012EE90758AE4945AC814D43`), cr
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.
+
+## 2026-11-28: the kappa conjecture fails off the triangular numbers (session_01Qmmkt8qREoAzcE1YKVx5nz)
+
+**Claim.** The conjecture `M_n = A√(2n+1/4) + κ + o(1)` with `κ = −10.72317` is false as a statement about ALL n. Along `n = T_k + 14` and `n = T_k + 21` the excess `e_n := M_n − A√(2n+1/4)` stays above κ by 2.1 and 2.7.
+
+**Witness shapes (explicit, no search in the bound).** Gap sequence of the β-set, top to bottom, with a bulk of 2-gaps of any length:
+- `3,3,2,3,2, 2^bulk, 1,2,2,1,2,1,2` gives n = T_k + 14, H − H_min(n) = 8;
+- `3,3,2,3,2,2,3,2, 2^bulk, 2,2,2,1,2,2,1,2,1,2` gives n = T_k + 21, H − H_min(n) = 15.
+For each family, `Ψ(λ) − L(H − H_min) − A(k+1/2)` (with `Ψ = Σ_c ε(h) − F(n)`) is independent of k to 15 digits at k = 109, 209, 409 and 115, 215, 415: **−8.61162632203045** and **−7.99685760615951**. Since `√(2n+1/4) − (k+1/2) → 0` at fixed offset, `liminf e_{T_k+14} ≥ −8.6116` and `liminf e_{T_k+21} ≥ −7.9969`, against κ = −10.7232.
+
+**What it rests on.** H_min(n) = H(δ_k + r outer corners), proved by `diagonal_exchange` (#7731; see the 2026-10-11 entry above). ε at the proton pin q0 (one-term, `q_at(70)`). mpmath, 30 dps search and evaluation; the β-form evaluator agrees with a direct hook count to 2e-28 on the n = 449 member. Scratch code: `/mnt/project-files/qou-bean-drain/wave2/rev-kappa-probe/` (osc.py, ext.py, lim.py). Not yet a committed probe or witness.
+
+**Scope.** This is a refutation by explicit construction of the conjunction "e_∞ = 2.4393 is the triangular limit AND e_n → κ for every n". At least one is false. Which one is open: either e_n has no limit (its limit points include κ_tri and ≥ −7.997), or the triangular maximum is larger than the e_∞ shape class found. Nothing is wrong with the proved two-sided bracket −21.955 ≤ e_n ≤ 85.366, and no physics number moves (this arc gates nothing since the 2026-11-22 ruling).
+
+**Mechanism (reading, not proof).** At triangular n the e_∞ optimum carries an interior run (Xrun(16) = −1.49) to balance the two edge blocks' cell counts. Off the triangular numbers the extra r cells let the edge blocks sit with no run, and larger blocks become available as r grows. Local search at k = 20 and 30 shows the same hump inside each period (mid-period about 0.6 above the triangular value at those k), with the run visible in the r = 0 optimum and absent at r = 14.
+
+**Next.** Find sup over r of the fixed-offset limits L(r) (local search at k = 40, 50 running), then decide whether to state the correct conjecture as a limit-point set. Bean stays open (13a).
