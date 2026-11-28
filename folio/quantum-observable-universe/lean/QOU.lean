@@ -1292,6 +1292,7 @@ import QOU.BraidsAndKnots.QuantumTorusSymbol
 import QOU.BraidsAndKnots.StrongAJFigureEight
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 import QOU.BraidsAndKnots.AJMinimality
+import QOU.BraidsAndKnots.DepthFiltrationRewriteExclusion
 import MathlibExt.EndSemisimple
 import QOU.BringsSurface.zeta5_residue_monodromy
 

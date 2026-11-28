@@ -39,6 +39,7 @@ one `Field` lemma is the literal `q⁻²` restatement only.
 
 Sorry-free.
 -/
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
@@ -290,5 +291,149 @@ theorem cubicC_Hopf_disc : cubicDisc (-6 : R) 10 (-6) = -76 := by
 theorem disc_shared_prime_19 :
     (-152 : ℤ) = -(2 ^ 3 * 19) ∧ (-76 : ℤ) = -(2 ^ 2 * 19) := by
   norm_num
+
+/-! ## §9. `[CommRing R]` odd-grading, bar-antisymmetry, s-adic odd-pair vanishing & `ℤ[y]` irreducibility (`5lcg`)
+
+Completes the purely algebraic `[CommRing R]` (`0` `Real.*`) formalisation of
+both legs of the `5lcg` / `0zr0` refutation and pins `C(y)` and `C_Hopf(y)` up
+to full `ℤ[y]` irreducibility:
+
+1. **(Q1) `ζ₄`-faithful odd-exponent grading over `[CommRing R]`**: `numOdd` and
+   `R12` are even in `q` (`numOdd (-q) = numOdd q`, `R12 (-q) = R12 q`), and for
+   any unit `q : Rˣ` (no `Field` hypothesis needed), `R12 q = q⁶ · C(q² + q⁻²)`,
+   `q¹² · R12(q⁻¹) = R12(q)` (palindromic), and `q¹⁴ · numOdd(q⁻¹) = -numOdd(q)`
+   (bar-antisymmetric carrier numerator).
+2. **Companion s-adic bar-symmetric odd-mode vanishing at `q = ζ₄` (`ζ² = -1`)**:
+   `ζ⁴ = 1`, `ζ * (-ζ) = 1`, and for every `m : ℕ` the bar-symmetric odd Laurent
+   pair `c · ζ^{2m+1} + c · (-ζ)^{2m+1}` vanishes identically over any `[CommRing R]`.
+3. **Finite-ring scope-(b) `Φ₄` non-divisibility & `ℤ[y]` irreducibility**:
+   `ZMod 5` at `q = 2` witnesses `q² + 1 = 0 ∧ numOdd q ≠ 0` purely algebraically;
+   `cubicC` has no root in `ZMod 3` and `cubicC_Hopf` has no root in `ZMod 5`,
+   certifying `∀ y : ℤ, cubicC y ≠ 0`, `∀ y : ℤ, cubicC_Hopf y ≠ 0`, and absence of
+   any monic linear-times-quadratic factorisation in `ℤ[y]`. -/
+
+/-- **(Q1) Even parity of `numOdd` in `q` over any `[CommRing R]`**: combined with
+    the odd denominator `4q⁷`, `Δ_odd(q)` is supported purely on odd powers of `q`. -/
+theorem numOdd_even (q : R) : numOdd (-q) = numOdd q := by
+  unfold numOdd; ring
+
+/-- Even parity of the palindromic degree-12 cofactor `R12` over `[CommRing R]`. -/
+theorem R12_even (q : R) : R12 (-q) = R12 q := by
+  unfold R12; ring
+
+/-- **`[CommRing R]` units trace-cubic identity (`0` `Field` needed)**:
+    for any unit `q : Rˣ`, `R₁₂(q) = q⁶ · C(q² + q⁻²)`. -/
+theorem R12_eq_units_cubic_trace (q : Rˣ) :
+    R12 (q : R) = (q : R) ^ 6 * cubicC ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) := by
+  have h2 : (q : R) ^ 2 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) = (q : R) ^ 4 + 1 := by
+    calc (q : R) ^ 2 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2)
+        = (q : R) ^ 4 + ((q : R) * (↑q⁻¹ : R)) ^ 2 := by ring
+      _ = (q : R) ^ 4 + 1 := by rw [Units.mul_inv]; ring
+  rw [R12_eq_trace_cubic_shift]
+  unfold cubicC
+  calc ((q : R) ^ 4 + 1) ^ 3 - 4 * (q : R) ^ 2 * ((q : R) ^ 4 + 1) ^ 2
+        + 3 * (q : R) ^ 4 * ((q : R) ^ 4 + 1) - 2 * (q : R) ^ 6
+      = ((q : R) ^ 2 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2)) ^ 3
+        - 4 * (q : R) ^ 2 * ((q : R) ^ 2 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2)) ^ 2
+        + 3 * (q : R) ^ 4 * ((q : R) ^ 2 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2))
+        - 2 * (q : R) ^ 6 := by rw [h2]
+    _ = (q : R) ^ 6 * (((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) ^ 3
+        - 4 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) ^ 2
+        + 3 * ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) - 2) := by ring
+
+/-- **Bar-palindromicity of `R₁₂` over `[CommRing R]`**: `q¹² · R₁₂(q⁻¹) = R₁₂(q)`. -/
+theorem R12_units_bar_palindromic (q : Rˣ) :
+    (q : R) ^ 12 * R12 (↑q⁻¹ : R) = R12 (q : R) := by
+  have hinv := R12_eq_units_cubic_trace q⁻¹
+  simp only [inv_inv] at hinv
+  rw [hinv, R12_eq_units_cubic_trace q]
+  have h6 : (q : R) ^ 12 * (↑q⁻¹ : R) ^ 6 = (q : R) ^ 6 := by
+    calc (q : R) ^ 12 * (↑q⁻¹ : R) ^ 6
+        = (q : R) ^ 6 * ((q : R) * (↑q⁻¹ : R)) ^ 6 := by ring
+      _ = (q : R) ^ 6 := by rw [Units.mul_inv]; ring
+  calc (q : R) ^ 12 * ((↑q⁻¹ : R) ^ 6 * cubicC ((↑q⁻¹ : R) ^ 2 + (q : R) ^ 2))
+      = ((q : R) ^ 12 * (↑q⁻¹ : R) ^ 6) * cubicC ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) := by
+          rw [add_comm ((↑q⁻¹ : R) ^ 2) ((q : R) ^ 2), mul_assoc]
+    _ = (q : R) ^ 6 * cubicC ((q : R) ^ 2 + (↑q⁻¹ : R) ^ 2) := by rw [h6]
+
+/-- **Bar-antisymmetry of `numOdd` over `[CommRing R]`**: `q¹⁴ · numOdd(q⁻¹) = -numOdd(q)`. -/
+theorem numOdd_units_bar_antisym (q : Rˣ) :
+    (q : R) ^ 14 * numOdd (↑q⁻¹ : R) = - numOdd (q : R) := by
+  rw [numOdd_factor (↑q⁻¹ : R), numOdd_factor (q : R)]
+  have hfac : (q : R) ^ 2 * ((↑q⁻¹ : R) ^ 2 - 1) = -((q : R) ^ 2 - 1) := by
+    calc (q : R) ^ 2 * ((↑q⁻¹ : R) ^ 2 - 1)
+        = ((q : R) * (↑q⁻¹ : R)) ^ 2 - (q : R) ^ 2 := by ring
+      _ = -((q : R) ^ 2 - 1) := by rw [Units.mul_inv]; ring
+  calc (q : R) ^ 14 * (((↑q⁻¹ : R) ^ 2 - 1) * R12 (↑q⁻¹ : R))
+      = ((q : R) ^ 2 * ((↑q⁻¹ : R) ^ 2 - 1)) * ((q : R) ^ 12 * R12 (↑q⁻¹ : R)) := by ring
+    _ = -((q : R) ^ 2 - 1) * R12 (q : R) := by rw [hfac, R12_units_bar_palindromic]
+    _ = -(((q : R) ^ 2 - 1) * R12 (q : R)) := by ring
+
+/-- At `ζ² = -1` in any `[CommRing R]`, `ζ⁴ = 1` and `ζ * (-ζ) = 1`. -/
+theorem zeta4_pow_four_and_inv {ζ : R} (hζ : ζ ^ 2 = -1) :
+    ζ ^ 4 = 1 ∧ ζ * (-ζ) = 1 := by
+  refine ⟨by linear_combination (ζ ^ 2 - 1) * hζ, ?_⟩
+  linear_combination -hζ
+
+/-- **Scope-(b) s-adic odd-mode exclusion over `[CommRing R]` (`5lcg`)**:
+    for every `m : ℕ`, any bar-symmetric odd-exponent Laurent pair
+    `c · ζ^{2m+1} + c · (-ζ)^{2m+1}` (where `-ζ = ζ⁻¹` at `ζ² = -1`) vanishes identically. -/
+theorem zeta4_barSymmetric_oddPair_eq_zero (c ζ : R) (m : ℕ) :
+    c * ζ ^ (2 * m + 1) + c * (-ζ) ^ (2 * m + 1) = 0 := by
+  have hodd : Odd (2 * m + 1) := ⟨m, rfl⟩
+  rw [hodd.neg_pow]
+  ring
+
+/-- **Finite-ring scope-(b) `Φ₄` non-divisibility certificate (`0` `ℂ`/`ℝ`)**:
+    in `ZMod 5`, `q = 2` satisfies `q² + 1 = 0` while `numOdd 2 = 1 ≠ 0`,
+    proving `X² + 1 ∤ numOdd(X)` in `ℤ[X]`. -/
+theorem numOdd_phi4_nondivisible_zmod5 :
+    ((2 : ZMod 5) ^ 2 + 1 = 0) ∧ numOdd (2 : ZMod 5) ≠ 0 := by
+  unfold numOdd
+  decide
+
+/-- `cubicC` has no root in `ZMod 3`. -/
+theorem cubicC_no_root_zmod3 : ∀ x : ZMod 3, cubicC x ≠ 0 := by
+  unfold cubicC
+  decide
+
+/-- `cubicC` has **no integer root** (`∀ y : ℤ, C(y) ≠ 0`). -/
+theorem cubicC_no_int_root (y : ℤ) : cubicC y ≠ 0 := by
+  intro hy
+  have hcast : cubicC (y : ZMod 3) = 0 := by
+    have h0 := congrArg (Int.cast : ℤ → ZMod 3) hy
+    unfold cubicC at h0 ⊢
+    simpa using h0
+  exact cubicC_no_root_zmod3 (y : ZMod 3) hcast
+
+/-- **Monic irreducibility of `cubicC(y) = y³ - 4y² + 3y - 2` over `ℤ[y]`**:
+    `cubicC` admits no `(y - r)(y² + p y + q)` factorisation over `ℤ`. -/
+theorem cubicC_irreducible_int :
+    ¬ ∃ r p q : ℤ, ∀ y : ℤ, cubicC y = (y - r) * (y ^ 2 + p * y + q) := by
+  rintro ⟨r, p, q, hfac⟩
+  apply cubicC_no_int_root r
+  rw [hfac r, sub_self, zero_mul]
+
+/-- `cubicC_Hopf` has no root in `ZMod 5`. -/
+theorem cubicC_Hopf_no_root_zmod5 : ∀ x : ZMod 5, cubicC_Hopf x ≠ 0 := by
+  unfold cubicC_Hopf
+  decide
+
+/-- `cubicC_Hopf` has **no integer root** (`∀ y : ℤ, C_Hopf(y) ≠ 0`). -/
+theorem cubicC_Hopf_no_int_root (y : ℤ) : cubicC_Hopf y ≠ 0 := by
+  intro hy
+  have hcast : cubicC_Hopf (y : ZMod 5) = 0 := by
+    have h0 := congrArg (Int.cast : ℤ → ZMod 5) hy
+    unfold cubicC_Hopf at h0 ⊢
+    simpa using h0
+  exact cubicC_Hopf_no_root_zmod5 (y : ZMod 5) hcast
+
+/-- **Monic irreducibility of `cubicC_Hopf(y) = y³ - 6y² + 10y - 6` over `ℤ[y]`**:
+    `cubicC_Hopf` admits no `(y - r)(y² + p y + q)` factorisation over `ℤ`. -/
+theorem cubicC_Hopf_irreducible_int :
+    ¬ ∃ r p q : ℤ, ∀ y : ℤ, cubicC_Hopf y = (y - r) * (y ^ 2 + p * y + q) := by
+  rintro ⟨r, p, q, hfac⟩
+  apply cubicC_Hopf_no_int_root r
+  rw [hfac r, sub_self, zero_mul]
 
 end QOU.QBeta.Zeta4Residue
