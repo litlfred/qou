@@ -1,13 +1,13 @@
 ---
 # qou-n7mj
 title: 3 live probes import probe_staircase_ew_k3_categorical from _deprecated/
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T14:15:16Z
-updated_at: 2026-11-28T18:46:24Z
+updated_at: 2026-11-28T19:07:50Z
 parent: qou-trd0
 ---
 
@@ -127,3 +127,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — already fixed via qou-ti1n (session_01Qmmkt91SEt3Ws59KCeuxmR)
+All 10 probes import build_hoefsmit_mpfr from the live computations/hecke/hoefsmit_mpfr.py and import cleanly (an 11th, lambda_scale_homflypt, too). The 3 named probes run exit 0 in ~2 s each; re-run witnesses differ only in metadata and a ~1e-71 identity residual, not committed.

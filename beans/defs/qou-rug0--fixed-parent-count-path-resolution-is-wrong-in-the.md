@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T10:32:58Z
-updated_at: 2026-11-28T18:46:24Z
+updated_at: 2026-11-28T19:07:50Z
 parent: qou-trd0
 ---
 
@@ -71,3 +71,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8411, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — PR #10123 (session_01Qmmkt91SEt3Ws59KCeuxmR)
+Audited every __file__-relative path to tools/qou-substrate/python in computations/ and qou-mass/src: 280 right, 31 wrong (30 producers one .parent too many; codata_2022_source.py wrong in its vendored copy). All 31 now use the upward-search form; a path-setup check goes 0/28 -> 28/28 resolving. No number moved. Left open for the owner: q_parameter.py:105 reads q0_anchor_manifest.json, which the vendored layout does not have at any depth; making it resolve could change the anchor. Also noticed: tools/pyhecke/python/pyhecke/_legacy.py searches for folio-assistant/computations/hecke_core.py (nonexistent); replacement ambiguous between two files, left. Complete on merge.
