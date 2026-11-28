@@ -1,0 +1,94 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 18,
+  "outputs": [
+    {
+      "slug": "introduction",
+      "title": "Introduction",
+      "pages": [
+        1,
+        3
+      ],
+      "path": "introduction.pdf"
+    },
+    {
+      "slug": "yang-mills-framing",
+      "title": "Yang\u2013Mills Mass Gap Framing",
+      "pages": [
+        4,
+        5
+      ],
+      "path": "yang-mills-framing.pdf"
+    },
+    {
+      "slug": "riemann-hypothesis-framing",
+      "title": "Riemann Hypothesis Framing",
+      "pages": [
+        6,
+        7
+      ],
+      "path": "riemann-hypothesis-framing.pdf"
+    },
+    {
+      "slug": "birch-swinnerton-dyer-framing",
+      "title": "Birch and Swinnerton-Dyer Framing",
+      "pages": [
+        8,
+        9
+      ],
+      "path": "birch-swinnerton-dyer-framing.pdf"
+    },
+    {
+      "slug": "p-vs-np-framing",
+      "title": "P versus NP Framing",
+      "pages": [
+        10,
+        12
+      ],
+      "path": "p-vs-np-framing.pdf"
+    },
+    {
+      "slug": "collatz-framing",
+      "title": "Collatz Problem Framing",
+      "pages": [
+        13,
+        15
+      ],
+      "path": "collatz-framing.pdf"
+    },
+    {
+      "slug": "cross-problem-unification",
+      "title": "Cross-Problem Speculative Tables and Analogies",
+      "pages": [
+        16,
+        16
+      ],
+      "path": "cross-problem-unification.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        17,
+        18
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          3
+        ]
+      ],
+      "bundled_chapters": [
+        "introduction",
+        "glossary"
+      ]
+    }
+  ]
+}
