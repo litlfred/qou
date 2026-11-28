@@ -306,6 +306,50 @@ lemma slab_arc (k : Fin (passLen w)) {j : ℕ} (hj : j ≤ 4) (hk : k.val = 2 * 
 
 end slabs
 
+section boxes
+
+variable (w : BraidWord 2) (hw : endPerm w = 1)
+
+/-- Twice the least `x`-coordinate on column `c` (`m` the length of the word). -/
+def cxlo (m c : ℕ) : ℤ := if c ≤ 2 * m then c else if c ≤ 2 * m + 2 then 2 * m + 2 else -4
+/-- Twice the greatest `x`-coordinate on column `c`. -/
+def cxhi (m c : ℕ) : ℤ := if c ≤ 2 * m then c else if c ≤ 2 * m + 2 then 2 * m + 4 else -2
+/-- Twice the least `y`-coordinate on column `c`. -/
+def cylo (m c : ℕ) : ℤ := if c ≤ 2 * m + 1 then -4 else if c ≤ 2 * m + 3 then 2 else -4
+/-- Twice the greatest `y`-coordinate on column `c`. -/
+def cyhi (m c : ℕ) : ℤ := if c ≤ 2 * m + 1 then -2 else if c ≤ 2 * m + 3 then 4 else -2
+
+include hw in
+/-- Every point of column `c` lies in its box. -/
+lemma col_in_box {c : ℕ} (hc : c < passLen w) (q : Fin 2) :
+    ((cxlo w.length c : ℤ) : ℝ) ≤ 2 * pt w q c 0 0 ∧ 2 * pt w q c 0 0 ≤ (cxhi w.length c : ℝ) ∧
+      ((cylo w.length c : ℤ) : ℝ) ≤ 2 * pt w q c 0 1 ∧
+        2 * pt w q c 0 1 ≤ (cyhi w.length c : ℝ) := by
+  unfold passLen at hc
+  have hl := lvl_two q
+  rcases Nat.lt_or_ge c (2 * w.length + 1) with h | h
+  · have h1 : c ≤ 2 * w.length := by omega
+    have h2 : c ≤ 2 * w.length + 1 := by omega
+    simp only [cxlo, cxhi, cylo, cyhi, h1, h2, if_true]
+    rcases Nat.even_or_odd' c with ⟨s, rfl | rfl⟩
+    · rw [pt_even w (by omega) hw]
+      have := lvl_two (prefixPerm w s q)
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+      push_cast
+      refine ⟨by linarith, by linarith, ?_, ?_⟩ <;> rcases this with h | h <;> rw [h] <;> norm_num
+    · rw [pt_odd w (by omega)]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+      push_cast
+      refine ⟨by linarith, by linarith, by norm_num, by norm_num⟩
+  · obtain ⟨j, rfl⟩ : ∃ j, c = 2 * w.length + j := ⟨c - 2 * w.length, by omega⟩
+    have hj : j ≤ 4 := by omega
+    rw [pt_arcCol w hw q hj]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    interval_cases j <;> simp [cxlo, cxhi, cylo, cyhi, cornerX, cornerY] <;>
+      rcases hl with h | h <;> rw [h] <;> norm_num <;> refine ⟨?_, ?_⟩ <;> linarith
+
+end boxes
+
 end GeomBraid
 
 end QOU.MathlibExt.PL
