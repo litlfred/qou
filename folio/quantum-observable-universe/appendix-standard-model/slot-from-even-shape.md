@@ -7,7 +7,7 @@ $1 \le |S \cap C| \le 2$. Then:
    all different; the other four even subsets $\varnothing$, $\{3,4\}$, $\{3\}^c$, $\{4\}^c$
    are colour singlets;
 2. at $\alpha = 1/6$ the charges $y_S$ of these four shapes are $+2/3$, $-1/3$, $-2/3$,
-   $+1/3$, independent of $c$, and they are the charges `slotCharge` assigns to the slots
+   $+1/3$, independent of $c$, and they are the charges assigned to the slots
    colour$\wedge 3$, colour$\wedge 4$, colour$\wedge$colour and colour;
 3. these four charges are distinct, so any assignment of slots to the eight
    first-generation quark states that reproduces their charges, with the dual flag as
@@ -27,9 +27,3 @@ each state.
 
 **What stays an input.** The dual flag: which states lie in the even part and which in
 its conjugate. It equals the helicity, so it carries the open chirality sign.
-
-## Lean structure
-
-`QOU.EightfoldWay.SlotFromEvenShape`: `quark_iff_slotSubset`, `card_quarkEven`,
-`card_leptonEven`, `stateCharge_slotSubset`, `slotCharge_injective`, `slot_forced`.
-Sorry-free; base ring $\mathbb{Q}$.
