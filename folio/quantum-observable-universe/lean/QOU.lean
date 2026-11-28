@@ -2278,3 +2278,5 @@ import QOU.Confinement.ConfinementLPHomogeneity
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.DressedParticle
+import QOU.Molecular.AtomicBraidTraceFactorization
+import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
