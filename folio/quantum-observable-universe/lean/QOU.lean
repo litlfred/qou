@@ -2203,3 +2203,6 @@ import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.EightfoldWay.MesonTwoGateConditionalBridgeReal
 import QOU.StandardModel.KoideIdempotentRankProtectionAndWhiteheadBridge
+import MathlibExt.MotivicPeriodFiltration
+import QOU.Core.GrothendieckPeriodConjecture
+import QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge
