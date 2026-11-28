@@ -1,0 +1,109 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T16:51:24.654761+00:00",
+  "commitSha": "9f90c657b910ec5158217acac78ea3fc42e98c7f",
+  "assertions": [
+    {
+      "name": "proton_pin_cds1_algebraic_lock_residual",
+      "computed": "1.53286554240293e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-98",
+      "source": "cds1 proton-pin lock at q_at(110)"
+    },
+    {
+      "name": "cleared_schur_two_row_cap_and_wedderburn_sum_identity_n1_to_7",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges.clearedTraceSum_eq_twoRow"
+    },
+    {
+      "name": "three_second_moment_structures_plancherel_vs_qclt_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges.three_second_moment_structures_separated"
+    },
+    {
+      "name": "wedderburn_catalan_leibniz_12_13_enclosure",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Transcendental.Confinement.WedderburnCatalanConfinementBridge.shiftNF_mem_catalan_leibniz_band"
+    },
+    {
+      "name": "bring54_ags_partition_dominance_and_polyjet_kummer_oper_eigenvalues",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "hecke-wenzl-qgl-conjecture-bridges-probe",
+  "scriptFile": "hecke_wenzl_qgl_conjecture_bridges_probe.py",
+  "scriptHash": "ea89d9bb7e5f",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/hecke_wenzl_qgl_conjecture_bridges_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/hecke_wenzl_qgl_conjecture_bridges_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of Hecke/Markov/Wenzl conjecture bridges (qou-m6dn: qou-i52l, qou-3exu, qou-c6s9, cj421) and q-Geometric Langlands PolyJet/Bring {5,4} bridges (qou-m9o4: cj05, cj1f2, cj463, cj7c).",
+  "parameters": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "q0_anchor": "proton",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "plancherel_scaled_var_omega3_k1_to_6": {
+      "1": 0,
+      "2": 0,
+      "3": 72,
+      "4": 4608,
+      "5": 288000,
+      "6": 20736000
+    },
+    "catalan_G_85dps": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694794",
+    "catalan_leibniz_S12_85dps": "0.9151019961827470864589841661572165756180891564952368003166006133006401530689578717426",
+    "catalan_leibniz_S13_85dps": "0.9167019961827470864589841661572165756180891564952368003166006133006401530689578717426",
+    "bring_ags_partition_sum_Z_Sigma4_q0_85dps": "1.016661720578519848871720164266073021062994586235477340090707768771023521805741987414",
+    "bring_54_euler_characteristic": -6,
+    "bring_kummer_lifting_levels_le_12": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "kummer_oper_cyclotomic_residual_85dps": "4.15816390625796e-112"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
