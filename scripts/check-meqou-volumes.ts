@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 /**
- * Check the MEQOW volume map against the paper (owner ruling 2026-11-28).
+ * Check the MEQOU volume map against the paper (owner ruling 2026-11-28).
  *
- *   bun scripts/check-meqow-volumes.ts            # report
- *   bun scripts/check-meqow-volumes.ts --strict   # also fail on forward edges
+ *   bun scripts/check-meqou-volumes.ts            # report
+ *   bun scripts/check-meqou-volumes.ts --strict   # also fail on forward edges
  *
  * 1. Coverage (always blocking): every chapter in the paper manifest is in
  *    exactly one volume or annex, and the map names no chapter the manifest
@@ -21,7 +21,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import manifest from "../folio/quantum-observable-universe/quantum-observable-universe";
-import { meqowVolumes, annexes } from "../folio/quantum-observable-universe/meqow-volumes";
+import { meqouVolumes, annexes } from "../folio/quantum-observable-universe/meqou-volumes";
 
 const paperDir = join(import.meta.dir, "..", "folio", "quantum-observable-universe");
 const strict = process.argv.includes("--strict");
@@ -30,7 +30,7 @@ let failed = false;
 // 1. Coverage
 const manifestDirs: string[] = manifest.chapters.map((c: { dir: string }) => c.dir);
 const seen = new Map<string, string>();
-for (const v of meqowVolumes)
+for (const v of meqouVolumes)
   for (const d of v.chapters) {
     if (seen.has(d)) {
       console.error(`coverage: ${d} is in volume ${seen.get(d)} and ${v.number}`);
@@ -60,7 +60,7 @@ console.log(`coverage: ${manifestDirs.length} manifest chapters, ${seen.size} ma
 // 2 + 3. Edges
 const volIndex = new Map<string, number>();
 const comparison = new Set<string>();
-meqowVolumes.forEach((v, i) => {
+meqouVolumes.forEach((v, i) => {
   for (const d of v.chapters) volIndex.set(d, i);
   for (const d of v.comparison ?? []) comparison.add(d);
 });
