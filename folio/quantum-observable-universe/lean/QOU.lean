@@ -2174,6 +2174,7 @@ import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.Observations.NVTowerDepthNinetyBridge
+import QOU.Core.QFaithfulObservableUniverseWitness
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.BringTessellationNonAbelianStokes
