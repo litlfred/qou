@@ -38,7 +38,10 @@
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
 #   papers     (site) /papers/<slug>/ -> the paper's page en/<slug>/, keeping
 #              ?query#fragment. Files already on gh-pages under papers/ are
-#              not this build's to touch.
+#              not this build's to touch: papers/ is in site.build.keep
+#              (index.config.json), because paper-pdf.yml publishes the PDF
+#              there. So these redirects reach gh-pages only for a paper whose
+#              papers/<slug>/ is not there yet.
 #   relink     (site) the papers' own links the page cannot serve: a block's
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
