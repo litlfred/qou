@@ -1,13 +1,13 @@
 ---
 # qou-zvi7
 title: 'qou-nmuz: four deltalambda consumers re-run on the borromean 5Li/6Li chi caches (#7160 follow-up)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T08:04:05Z
-updated_at: 2026-10-04T15:13:39Z
+updated_at: 2026-11-28T16:32:47Z
 parent: qou-5vkl
 ---
 
@@ -137,3 +137,5 @@ https://github.com/litlfred/qou/pull/7172 (non-draft, opened 2026-09-08). Commit
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+- **2026-11-28 (completed)**: Landed on `origin/main` via PR `#10062` (`a1d62c22095c` -> `4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2`): `b0vf` `77/77` ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, `qou-zvi7` 4 $\Delta_\lambda$ consumers at `>= 80 dps`, and `adhb` / `qou-sogb` `637 -> 0` raw `float64` drain on `r5_full_canonical_knot_solver.py` with 300-bit MPFR Clarabel.

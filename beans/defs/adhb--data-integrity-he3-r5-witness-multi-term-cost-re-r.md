@@ -1,13 +1,13 @@
 ---
 # adhb
 title: 'Data-integrity: He3 R5 witness multi-term-cost re-run (regen winner diverged)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-26T03:39:52Z
-updated_at: 2026-10-04T15:18:35Z
+updated_at: 2026-11-28T16:32:47Z
 parent: qou-5vkl
 ---
 
@@ -105,3 +105,5 @@ T2/T3 into the solver.** Keep ³He frozen + documented (PR #2836). Re-open when 
 binding-closure frontier resolves T2/T3 at q₀.
 
 - **Round 93 PR (`litlfred/qou#8497`)**: Formalized `NoFitChiralitySeparationLedger`, `canonicalNoFitChiralitySeparationLedger`, `chirality_polarization_identity`, and `no_fit_chirality_strict_separation` in `QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion` with 80-dps witness (`HEAD = 25e6a2cd52af041cf68fa20d385161f4542be774`).
+
+- **2026-11-28 (completed)**: Landed on `origin/main` via PR `#10062` (`a1d62c22095c` -> `4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2`): `b0vf` `77/77` ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, `qou-zvi7` 4 $\Delta_\lambda$ consumers at `>= 80 dps`, and `adhb` / `qou-sogb` `637 -> 0` raw `float64` drain on `r5_full_canonical_knot_solver.py` with 300-bit MPFR Clarabel.

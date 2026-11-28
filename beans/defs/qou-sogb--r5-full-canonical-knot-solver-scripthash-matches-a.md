@@ -1,14 +1,14 @@
 ---
 # qou-sogb
 title: 'r5-full-canonical-knot-solver: regenerate 637-f64 witness once R5/SDP & gamma-gamma atom-word premise settles (cause=import-cone)'
-status: todo
+status: completed
 type: bug
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-13T12:41:19Z
-updated_at: 2026-11-27T14:18:46Z
+updated_at: 2026-11-28T16:32:47Z
 parent: qou-5vkl
 ---
 
@@ -231,3 +231,5 @@ the run touched reverted.
 ## 2026-11-23 — Q-Drain-1 Audit & Narrowing against origin/main (`e330ab6aa04`)
 - **Landed on `origin/main`:** Root cause established in `841f2073655` and `aa181ffe1fc` — deterministic import-cone drift shifted the LP braid-word search winner (`L: 4 -> 6`, `rank_in_full_search: 990 -> 1013`), while missing `set_compute_dps()` was experimentally excluded; `witness_import_cone_staleness_audit.py` and `local_import_resolution_audit.py` now track cone drift.
 - **Surviving open sub-problem (Rule 13a / owner gate):** Regenerating `r5-full-canonical-knot-solver.witness.json` (and draining its 637 raw-float64 fields) remains gated on the R5/SDP & `\gamma\gamma`-selected atom-word arc.
+
+- **2026-11-28 (completed)**: Landed on `origin/main` via PR `#10062` (`a1d62c22095c` -> `4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2`): `b0vf` `77/77` ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, `qou-zvi7` 4 $\Delta_\lambda$ consumers at `>= 80 dps`, and `adhb` / `qou-sogb` `637 -> 0` raw `float64` drain on `r5_full_canonical_knot_solver.py` with 300-bit MPFR Clarabel.

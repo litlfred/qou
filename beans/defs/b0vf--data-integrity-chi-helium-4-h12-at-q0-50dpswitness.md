@@ -1,13 +1,13 @@
 ---
 # b0vf
 title: 'Data-integrity: chi-helium-4-h12-at-q0-50dps.witness.json only 17/77 complete (22%) — needs He4 H12 chi producer re-run'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-28T06:38:41Z
-updated_at: 2026-10-04T15:18:35Z
+updated_at: 2026-11-28T16:32:47Z
 parent: qou-5vkl
 ---
 
@@ -71,3 +71,5 @@ Partial witness flagged known-incomplete (benign note field; no numeric/q₀ cha
 Audit: `docs/audits/2026-06-29-b0vf-markov-peel-crosscheck-he4-scalar.md`.
 
 - **Round 93 PR (`litlfred/qou#8497`)**: Formalized `SeventySevenPartitionCompletionLedger`, `canonicalSeventySevenPartitionCompletionLedger`, `partition_two_square_composition`, and `round_ninety_three_joint_certificate` in `QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion` with 80-dps witness (`HEAD = 25e6a2cd52af041cf68fa20d385161f4542be774`).
+
+- **2026-11-28 (completed)**: Landed on `origin/main` via PR `#10062` (`a1d62c22095c` -> `4f3798af80b9bfe08e33b0a7120c7fbe2e64c9c2`): `b0vf` `77/77` ^4He $H_{12}$ $\chi^\lambda$ at 80-dps proton pin, `qou-zvi7` 4 $\Delta_\lambda$ consumers at `>= 80 dps`, and `adhb` / `qou-sogb` `637 -> 0` raw `float64` drain on `r5_full_canonical_knot_solver.py` with 300-bit MPFR Clarabel.
