@@ -69,7 +69,7 @@ BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
 LEAN_LIBS=(MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion)
 ACTIONLINT_MIN="1.7.12"
-TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry lean-refs)
+TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry lean-refs lean-callouts internal-refs)
 
 ONLY="" JSON_OUT="" WRITE_BASELINE=0
 while [ $# -gt 0 ]; do
@@ -326,6 +326,21 @@ run_lean_refs() {
   put lean-refs "$n" "block lean.refs that resolve to no Lean declaration or module"
 }
 
+# ---------------------------------------------------------------- narrative links
+# Owner rulings 2026-11-28 (docs/coordination/owner-rulings.md): narrative
+# prose names no Lean declarations (lean.ref on the node carries them), and
+# every internal chapter / section reference is a link.
+run_lean_callouts() {
+  local n
+  n=$(python3 scripts/lean-callout-check.py --count 2>/dev/null) || { skip lean-callouts "checker failed"; return; }
+  put lean-callouts "$n" "Lean declarations named in narrative .md"
+}
+run_internal_refs() {
+  local n
+  n=$(python3 scripts/internal-ref-check.py --count 2>/dev/null) || { skip internal-refs "checker failed"; return; }
+  put internal-refs "$n" "unlinked Chapter/Section/Appendix references in .md"
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -336,6 +351,8 @@ want lean-lint  && run_lean_lint
 want lean-bp    && run_lean_bp
 want lean-sorry && run_lean_sorry
 want lean-refs  && run_lean_refs
+want lean-callouts && run_lean_callouts
+want internal-refs && run_internal_refs
 
 # ---------------------------------------------------------------- compare
 python3 - "$RESULTS" "$BASELINE" "$WRITE_BASELINE" "${JSON_OUT:-}" <<'PY'

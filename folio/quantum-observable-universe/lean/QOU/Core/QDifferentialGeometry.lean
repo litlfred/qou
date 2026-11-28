@@ -62,9 +62,19 @@ structure CategoricalDiracOperator (R : Type*) [CommRing R]
   /-- **Defining formula**: `𝒟_∇ = q⁻¹ ∇ + (1 − q⁻¹) ι_ξ∇`. -/
   dirac_formula : dirac = qinv • nablaEndo + (1 - qinv) • reeb
 
+/-- **Adjoint section** of a state `ψ : 𝟙 → A`:
+    `ψ* = ∫_A ∘ μ ∘ ((S ∘ ψ) ⊗ id_A) ∘ ℓ_A⁻¹ : A → 𝟙`, i.e. `ψ*(a) = ∫_A S(ψ) a`,
+    where `∫_A = λ` is the Frobenius form, `S` the antipode and `ℓ_A` the left
+    unitor.  This is the costate of `def:categorical-lagrangian`. -/
+def adjointSection {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    (fh : FrobeniusHopfData C) (ψ : (𝟙_ C) ⟶ fh.obj) : fh.obj ⟶ (𝟙_ C) :=
+  (λ_ fh.obj).inv ≫ ((ψ ≫ fh.antipode) ▷ fh.obj) ≫ fh.mul ≫ fh.frobeniusForm
+
 /-- **Categorical Lagrangian** `ℒ_q = 𝒟_∇² + ψ* ⊗ 𝒟_∇ψ`, over an
     `R`-linear monoidal category.  `lagrangian` is pinned by
-    `lagrangian_formula`. -/
+    `lagrangian_formula`, and the costate is pinned to the adjoint section
+    of the state by `costate_formula`. -/
 -- Ref: [connes1994] Noncommutative Geometry
 structure CategoricalLagrangian (R : Type*) [CommRing R]
     (C : Type u) [CategoryTheory.Category.{v} C]
@@ -77,6 +87,8 @@ structure CategoricalLagrangian (R : Type*) [CommRing R]
   state : (𝟙_ C) ⟶ fh.obj
   /-- The costate `ψ* : A → 𝟙`. -/
   costate : fh.obj ⟶ (𝟙_ C)
+  /-- **Defining formula** for the costate: `ψ* = ∫_A ∘ μ ∘ ((S ∘ ψ) ⊗ id_A) ∘ ℓ_A⁻¹`. -/
+  costate_formula : costate = adjointSection fh state
   /-- The Lagrangian endomorphism `ℒ_q ∈ End(A)`. -/
   lagrangian : fh.obj ⟶ fh.obj
   /-- **Defining formula**: `ℒ_q = 𝒟_∇² + ψ* ⊗ 𝒟_∇ψ`. -/

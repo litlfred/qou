@@ -33,4 +33,4 @@ $$
 
 At $q = 1$ (classical limit), the asymmetry vanishes and the electromagnetic interaction disappears. At $q \to \infty$ (deep-quantum regime), the ratio approaches $1$ and the two interactions balance.
 
-Chapter 6 details the specific assignment of Coulomb charges to protons and neutrons, and its consequences for nuclear stability, which require the Descartes universe ($\chi = -6$).
+The [Coulomb charge](#def:coulomb-charge) definition in [Knots, Particles, and Confinement](#chap:knots-particles-confinement) details the specific assignment of Coulomb charges to protons and neutrons, and its consequences for nuclear stability, which require the Descartes universe ($\chi = -6$).

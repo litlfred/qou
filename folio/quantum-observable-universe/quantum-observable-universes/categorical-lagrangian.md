@@ -8,4 +8,12 @@ $$
    \in  \mathrm{End}_{\mathbf{C}}(A),
 $$
 
-where $\psi^* = \int_A \!\circ S(\psi) \colon A \to \mathbf{1}$ is the adjoint section.
+where the adjoint section $\psi^* \colon A \to \mathbf{1}$ pairs the antipode of the state with its argument under the Frobenius form $\int_A = \lambda \colon A \to \mathbf{1}$ of the [Frobenius--Hopf aether](#def:frobenius-hopf-aether):
+
+$$
+  \psi^*
+  = 
+  \int_A \circ\, \mu \circ \bigl((S \circ \psi) \otimes \mathrm{id}_A\bigr) \circ \ell_A^{-1},
+$$
+
+with $\ell_A \colon \mathbf{1} \otimes A \to A$ the left unitor; informally $\psi^*(a) = \int_A S(\psi)\,a$. The second term is the composite $A \xrightarrow{\psi^*} \mathbf{1} \xrightarrow{\psi} A \xrightarrow{\mathcal{D}_\nabla} A$.

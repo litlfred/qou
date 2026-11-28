@@ -6,7 +6,7 @@ $$
 \Delta\,\pi(x, y) \;=\; \pi(x, y) \otimes 1 \;+\; 1 \otimes \pi(x, y).
 $$
 
-So at a pair of primitive elements, strong multiplicativity says exactly that $\pi(x, y)$ is primitive. This is proved in Lean as `Leitner2005.StrongMult.strongMult_prim_iff`, for any bracket with $\pi(a, 1) = \pi(1, a) = 0$ on a not necessarily commutative algebra. For the tensor algebra of a Lie algebra $\mathfrak{g}$ with $\Delta$ induced by the diagonal of $\mathfrak{g}$, the elements of $\mathfrak{g}$ are primitive, and \cite{leitner2006}, Remark 1.12.2, notes that the $\pi \otimes \pi$ term vanishes there.
+So at a pair of primitive elements, strong multiplicativity says exactly that $\pi(x, y)$ is primitive. This is proved for any bracket with $\pi(a, 1) = \pi(1, a) = 0$ on a not necessarily commutative algebra. For the tensor algebra of a Lie algebra $\mathfrak{g}$ with $\Delta$ induced by the diagonal of $\mathfrak{g}$, the elements of $\mathfrak{g}$ are primitive, and \cite{leitner2006}, Remark 1.12.2, notes that the $\pi \otimes \pi$ term vanishes there.
 
 **Non-primitive elements.** The $\pi \otimes \pi$ term matters on non-primitive basis elements. For example $\Delta(x^2)$ contains $2\,x \otimes x$, so the right-hand side for $\pi(x^2, z^2)$ contains $4\,\pi(x, z) \otimes \pi(x, z)$. In characteristic $p$ the coordinate algebras $A_i$ carry divided powers, and the condition has content there.
 
