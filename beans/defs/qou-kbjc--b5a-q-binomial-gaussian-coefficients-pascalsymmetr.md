@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:34:38Z
-updated_at: 2026-11-23T20:54:10Z
+updated_at: 2026-11-28T16:08:39Z
 parent: qou-1oif
 ---
 
@@ -37,3 +37,6 @@ Most of this bean was already on main: `HabiroTailStar.gaussBinom` (generic Comm
 ## Resolution Verified on origin/main (2026-11-23)
 
 Verified resolved on `origin/main` via PR #9189 (`bdb0f07969a`, consolidating #9132, closing #9131): Gaussian binomial symmetry `gaussBinom_symm` (`[a+b, a]_q = [a+b, b]_q`) and `q = 1` specialization proved sorry-free in `QOU/MathlibExt/GaussBinomSymm.lean`.
+
+## 2026-11-28: closed completed — merged to main
+PR #9132 was consolidated onto main by the owner in PR #9189 (bdb0f07969); issue #9131 closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main.

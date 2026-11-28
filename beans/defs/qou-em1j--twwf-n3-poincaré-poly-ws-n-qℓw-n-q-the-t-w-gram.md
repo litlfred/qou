@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-31T20:00:58Z
-updated_at: 2026-11-23T20:54:10Z
+updated_at: 2026-11-28T16:08:39Z
 parent: qou-1oif
 ---
 
@@ -37,3 +37,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8323, closed o
 ## Resolution Verified on origin/main (2026-11-23)
 
 Verified resolved on `origin/main` via PR #9189 (`bdb0f07969a`, consolidating #9132, closing #9131): Symmetric-group Poincaré polynomial `poincare_poly_perm_eq_qFactorial` (`∑_{w ∈ S_n} q^{ℓ(w)} = [n]_q!`) proved for every `n` over any `CommRing R` (`0 sorryAx`) in `QOU/MathlibExt/SymmetricGroupPoincare.lean`.
+
+## 2026-11-28: closed completed — merged to main
+PR #9132 was consolidated onto main by the owner in PR #9189 (bdb0f07969); issue #9131 closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main.
