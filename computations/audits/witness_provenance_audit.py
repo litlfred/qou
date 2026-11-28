@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """I14 audit — witness provenance completeness.
 
+NOTE (beans qou-2r42, qou-zuln): NOT a fork of top-level
+`computations/witness_provenance_audit.py` (which statically traces whether a
+named `scriptFile` actually reaches a write sink for that witness). Both are
+wired separately in `scripts/precision-gates.sh`.
+
 Every `computations/*.witness.json` MUST declare:
 
   - `engine` (e.g. "mpmath", "python+snappy", "rust+mpmath",

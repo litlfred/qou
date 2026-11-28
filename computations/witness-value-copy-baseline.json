@@ -59,7 +59,6 @@
     "computations/per_knot_density_deuteron_perknot_probe.py::4.40083251612304610144120386564": 1,
     "computations/probe_4_validate_lanczos_on_he4.py::19.835887443514437": 1,
     "computations/probe_4_validate_lanczos_on_he4.py::20.735310518978903": 1,
-    "computations/probe_qbeta_form.py::0.78233341000": 1,
     "computations/probes/all_pairs_bonds_and_saturation_probe.py::0.676821586741": 1,
     "computations/probes/allpairs_decay_turnover_exclusion_probe.py::0.1218526500000021": 1,
     "computations/probes/aomega_o2_stokes_to_observable_mechanism.py::2.02020023502": 1,

@@ -1292,6 +1292,7 @@ import QOU.BraidsAndKnots.QuantumTorusSymbol
 import QOU.BraidsAndKnots.StrongAJFigureEight
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 import QOU.BraidsAndKnots.AJMinimality
+import QOU.BraidsAndKnots.DepthFiltrationRewriteExclusion
 import MathlibExt.EndSemisimple
 import QOU.BringsSurface.zeta5_residue_monodromy
 
@@ -2177,4 +2178,6 @@ import QOU.Confinement.WedderburnCatalanBridge
 import QOU.Core.GradedVolumeTowerFiltration
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import QOU.Core.StagedSurrealLawvereCut
+import QOU.Core.YoungDiagramCellsBridges
+import QOU.Core.HookLengthAndContentCompleteBridges
 import QOU.Nuclear.QBetaCosResummationAndBoostD
