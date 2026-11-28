@@ -5,7 +5,7 @@ status: todo
 type: epic
 priority: high
 created_at: 2026-11-28T20:57:55Z
-updated_at: 2026-11-28T20:57:55Z
+updated_at: 2026-11-28T20:59:43Z
 parent: qou-lpep
 ---
 
@@ -23,3 +23,10 @@ Lint rows (scripts/lint-gates.sh, ratchet): `lean-kg:needs-block` (baseline 4132
 Either a content block in the right chapter whose `lean.ref` names the module or its main declaration, with `defines[]` for the terms it introduces (block conventions: AGENTS.md content-object architecture), or `disposition: internal` with a `reason` in the ledger for a helper module used only by other Lean. Then `scripts/lean-kg-coverage.py --write` and lower the baseline with `scripts/lint-gates.sh --write-baseline`.
 
 Do not write blocks for a topic while the Lean reorg is moving its modules; check with that thread first. Rule 13a: no mass-generated stub blocks; each block states what the Lean proves.
+
+
+
+## Reorg thread, 2026-11-28 20:59Z
+- Backfill need not wait. Every Lean move PR carries an old-to-new name map and rewrites every lean.ref in the same commit, so blocks written against current names are repaired automatically.
+- **New blocks must use the full declaration name** (namespace path, e.g. `qou:QOU.Mass.BrunnianBindingChannel.X`), never module-path-plus-short-name (`BraidKnotOctonion.BrunnianBindingChannel.X`). Many of the 526 stale refs have that wrong shape.
+- Stable names now: UGB, and Leitner2005 except RingTheory/FormalGroup, Algebra/Lie/SkewedPoisson and RingTheory/GroebnerShirshov/LiePBW. Phase 3 (mathlib-contrib) and phase 4 (QOU regroup) are still to come.
