@@ -1,4 +1,4 @@
-A **quantum universe** is a tuple $(\mathbf{C}, A, \tau)$ consisting of:
+A **:defterm[quantum universe]{#quantum-universe}** is a tuple $(\mathbf{C}, A, \tau)$ consisting of:
 1. an $R$-linear braided [monoidal category](#def:rigid-monoidal-category) $\mathbf{C}$ over a commutative ring $R$, whose unit endomorphisms recover the ground ring: $R \xrightarrow{\ \sim\ } \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, $r \mapsto r \cdot \mathrm{id}_{\mathbf{1}}$,
 2. a distinguished object $A \in \mathrm{Ob}(\mathbf{C})$ equipped with a Frobenius–Hopf algebra structure, spelled out in axiom 2,
 3. an $R$-linear faithful monoidal fibre functor $\tau \colon \mathbf{C} \to R\text{-}\mathbf{Mod}$, the **transcription functor**, which transcribes each object of $\mathbf{C}$ into an $R$-module,

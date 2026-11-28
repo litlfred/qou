@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a quantum observable universe with $q$-Laplacian $\Delta_q$. The **$q$-heat equation** is the evolution equation
+Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a quantum observable universe with $q$-Laplacian $\Delta_q$. The **:defterm[$q$-heat equation]{#q-heat-equation}** is the evolution equation
 
 $$
   \partial_t u \;=\; -\Delta_q u

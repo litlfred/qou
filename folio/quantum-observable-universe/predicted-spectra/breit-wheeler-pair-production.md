@@ -1,4 +1,4 @@
-The Breit--Wheeler process models categorical pair production, $\gamma\gamma \to e^- e^+$. Two [photons](#def:photon) fuse by the product in the Iwahori--Hecke algebra $H_3(q)$:
+The :defterm[Breit--Wheeler process]{#breit-wheeler-pair-production} models categorical pair production, $\gamma\gamma \to e^- e^+$. Two [photons](#def:photon) fuse by the product in the Iwahori--Hecke algebra $H_3(q)$:
 
 $$
   \gamma(\varphi) \cdot \gamma(\psi),

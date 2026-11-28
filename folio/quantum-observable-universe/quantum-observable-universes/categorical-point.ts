@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-point",
+  defines: ["categorical-point"],
   title: "Categorical point",
   tags: ["point", "categorical"],
   lean: { ref: "qou:QOU.CategoricalPoint",

@@ -17,7 +17,7 @@ $$
 $$
 
 *The double-indexed family $\{\mathcal{H}_q^{(n, K)}\}_{n \geq 0,\;K}$
-is the **bi-filtration**: a horizontal axis of iterated-integral
+is the **:defterm[bi-filtration]{#hq-bi-filtration}**: a horizontal axis of iterated-integral
 depth $n$ (Goncharov side) and a vertical axis of knot/braid class
 $K$ (Hecke cell side).*
 

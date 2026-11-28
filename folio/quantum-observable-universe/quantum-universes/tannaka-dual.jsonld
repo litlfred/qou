@@ -27,6 +27,9 @@
     "gauge-group",
     "fibre-functor"
   ],
+  "defines": [
+    "tannaka-dual"
+  ],
   "leanRef": "qou:QOU.TannakaDual",
   "text": "tannaka-dual.md",
   "leanSource": "tannaka-dual.lean",

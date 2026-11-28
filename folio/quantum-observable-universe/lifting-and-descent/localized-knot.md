@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe carrying the [projective line object](#def:projective-line-object) $\mathbb{P}(V) = G/T$. A **localized knot** is a pair
+Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe carrying the [projective line object](#def:projective-line-object) $\mathbb{P}(V) = G/T$. A **:defterm[localized knot]{#localized-knot}** is a pair
 $$
   (p, K) \in \mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^{\mathrm{co}T}) \times \mathrm{Knot}
 $$

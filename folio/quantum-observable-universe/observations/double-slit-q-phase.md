@@ -15,7 +15,7 @@ $$
 
 The spatial gradient fixes the relativistic de Broglie wavenumber $k_{\mathrm{dB}} = p / \hbar$ and wavelength $\lambda_{\mathrm{dB}} = 2\pi\hbar / p = h / (\gamma m v)$, with phase velocity $E / p$ satisfying $(E / p)\,v = c^2$.
 
-Along each slit trajectory $\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d$ splits the accumulated **$q$-deformed path phase** into horizontal and vertical parts:
+Along each slit trajectory $\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d$ splits the accumulated **:defterm[$q$-deformed path phase]{#double-slit-q-phase}** into horizontal and vertical parts:
 
 $$
   \Phi_q^{(i)}(y)

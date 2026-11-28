@@ -5,7 +5,7 @@ $$
    \longrightarrow  \mathfrak{G}_n
    \longrightarrow  1.
 $$
-The **quantum characteristic classes** are the cohomology classes
+The **:defterm[quantum characteristic classes]{#quantum-characteristic-classes}** are the cohomology classes
 $$
   \kappa_n  \in  H^2(\mathcal{S}, \mathcal{B})
 $$

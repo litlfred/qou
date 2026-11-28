@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:ns-regular-qou",
+  defines: ["ns-regular-qou"],
   title: "NS-regular quantum observable universe",
   // Was `qou:QOU.FluidDynamics.NSRegularQOU`. Neither that namespace nor that
   // declaration exists anywhere in the tree, and the canonical resolver returns

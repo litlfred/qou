@@ -21,6 +21,9 @@
     "point",
     "categorical"
   ],
+  "defines": [
+    "categorical-point"
+  ],
   "leanRef": "qou:QOU.CategoricalPoint",
   "text": "categorical-point.md",
   "leanSource": "categorical-point.lean",

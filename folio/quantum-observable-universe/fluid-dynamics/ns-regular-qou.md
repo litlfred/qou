@@ -16,7 +16,7 @@ whose degree is the Euler characteristic $\deg e(\xi) = \mathrm{tr}(\kappa_0) = 
 
 Then $(\mathbf{C}, A, \tau)$ is classified as:
 
-- **NS-regular** if $\mathrm{NS}(A) = 0$ (equivalently $\chi(A) = 0$);
+- **:defterm[NS-regular]{#ns-regular-qou}** if $\mathrm{NS}(A) = 0$ (equivalently $\chi(A) = 0$);
 - **NS-singular** if $\mathrm{NS}(A) \neq 0$ (equivalently $\chi(A) \neq 0$).
 
 The NS obstruction tracks only the rigid categorical topology of $(\mathbf{C}, A, \tau)$ on $\mathcal{S}$. It operates independently of the selected aether section $q$ and ignores specific initial data:

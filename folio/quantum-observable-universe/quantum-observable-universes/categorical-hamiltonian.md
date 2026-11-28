@@ -18,7 +18,7 @@ Energy in a quantum observable universe is defined as the Legendre transform of 
    $$
    which cancels the degree-$1$ gyroscopic cross-term and Reeb-matter term without dividing by $2$ or assuming that $\nabla$ and $\iota_\xi\nabla$ commute.
 
-2. **Phase-space canonical Reeb-momentum Legendre transform.** Scaling $\iota_\xi\nabla \mapsto \omega\,\iota_\xi\nabla$ by a clock rate $\omega$ and applying a linear [categorical action](#def:categorical-action) trace $\tau$ yields the clock polynomial $L_{\mathrm{clock}}(\omega) = a_2\,\omega^2 + a_1\,\omega + a_0$ with $a_k = \tau(\mathcal{L}_k)$. Over a field $K$ with $2 \neq 0$ and $a_2 \neq 0$, the canonical Reeb momentum $\Pi = 2\,a_2\,\omega + a_1$ defines the **categorical Hamiltonian**
+2. **:defterm[Phase-space canonical Reeb-momentum Legendre transform.]{#categorical-hamiltonian}** Scaling $\iota_\xi\nabla \mapsto \omega\,\iota_\xi\nabla$ by a clock rate $\omega$ and applying a linear [categorical action](#def:categorical-action) trace $\tau$ yields the clock polynomial $L_{\mathrm{clock}}(\omega) = a_2\,\omega^2 + a_1\,\omega + a_0$ with $a_k = \tau(\mathcal{L}_k)$. Over a field $K$ with $2 \neq 0$ and $a_2 \neq 0$, the canonical Reeb momentum $\Pi = 2\,a_2\,\omega + a_1$ defines the **categorical Hamiltonian**
    $$
      H_{\mathrm{can}}(a_2, a_1, a_0; \Pi)
      = \Pi\,\omega - L_{\mathrm{clock}}(\omega)

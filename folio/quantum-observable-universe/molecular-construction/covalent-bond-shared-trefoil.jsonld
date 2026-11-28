@@ -22,6 +22,9 @@
     "hopf-link",
     "electron-sharing"
   ],
+  "defines": [
+    "covalent-bond-shared-trefoil"
+  ],
   "leanRef": "qou:QOU.Molecular.CovalentBond",
   "text": "covalent-bond-shared-trefoil.md",
   "leanSource": "covalent-bond-shared-trefoil.lean",

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quantum-universe",
+  defines: ["quantum-universe"],
   title: "Quantum Universe",
   tags: ["category-theory", "quantum"],
   lean: { ref: "qou:QOU.QuantumUniverse",

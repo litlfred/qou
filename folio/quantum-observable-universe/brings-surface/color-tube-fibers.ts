@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:color-tube-fibers",
+  defines: ["color-tube-fibers"],
   lean: { ref: "qou:QOU.Confinement.ColorTubeFibers", validation: "not_checked" },
   title: "Color tube fibers",
   tags: ["brings-surface", "color-tube"],

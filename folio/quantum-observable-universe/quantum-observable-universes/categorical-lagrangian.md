@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with categorical Dirac operator $\mathcal{D}_\nabla$ and a state $\psi \colon \mathbf{1} \to A$. The **categorical Lagrangian** is the endomorphism
+Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with categorical Dirac operator $\mathcal{D}_\nabla$ and a state $\psi \colon \mathbf{1} \to A$. The **:defterm[categorical Lagrangian]{#categorical-lagrangian}** is the endomorphism
 
 $$
   \mathcal{L}_q(\nabla, \psi)

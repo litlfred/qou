@@ -1,4 +1,4 @@
-The **Schwinger proper-time measure with unit $\varsigma$** is the scale-invariant density on the proper-time half-line,
+The **:defterm[Schwinger proper-time measure with unit $\varsigma$]{#schwinger-measure-unit}** is the scale-invariant density on the proper-time half-line,
 
 $$
 \mu_\varsigma \;=\; \varsigma\,\frac{ds}{s}, \qquad s \in (0, \infty),

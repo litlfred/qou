@@ -17,6 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-algebraic-quantum-volume"
   ],
+  "defines": [
+    "habiro-ring"
+  ],
   "leanRef": "qou:QOU.HabiroRing.HabiroElement",
   "text": "habiro-ring.md",
   "leanSource": "habiro-ring.lean",

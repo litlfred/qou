@@ -32,6 +32,9 @@
     "interference",
     "de-broglie"
   ],
+  "defines": [
+    "double-slit-q-phase"
+  ],
   "leanRef": "qou:QOU.Experimental.double_slit_q_phase",
   "text": "double-slit-q-phase.md",
   "leanSource": "double-slit-q-phase.lean",

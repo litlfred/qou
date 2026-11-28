@@ -1,1 +1,1 @@
-**Carbon dioxide** $CO_2$ is the molecular braid of one carbon atom $C(6, 6)$ and two oxygen atoms $O_1(8, 8)$, $O_2(8, 8)$, with two double bonds (O=C=O), each consisting of one $\sigma$ pair and one $\pi$ pair.
+**:defterm[Carbon dioxide]{#co2-molecular-braid}** $CO_2$ is the molecular braid of one carbon atom $C(6, 6)$ and two oxygen atoms $O_1(8, 8)$, $O_2(8, 8)$, with two double bonds (O=C=O), each consisting of one $\sigma$ pair and one $\pi$ pair.

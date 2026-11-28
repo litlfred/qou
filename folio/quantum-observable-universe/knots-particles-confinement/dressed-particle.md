@@ -4,7 +4,7 @@ $$
   \mathrm{dress}_S\,:\;P_{\mathrm{bare}}\;\longrightarrow\;P_{\mathrm{dressed}}
 $$
 
-*This morphism sends $P_{\mathrm{bare}}$ to the **dressed particle**:*
+*This morphism sends $P_{\mathrm{bare}}$ to the **:defterm[dressed particle]{#dressed-particle}**:*
 
 $$
   P_{\mathrm{dressed}}

@@ -5,6 +5,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c), accompanied by generic field infrastructure in QOU.MathlibInfra.LorentzBoostPhase and QOU.Observations.DeBroglieBoostedReebPhase." },
   ],
   label: "def:double-slit-q-phase",
+  defines: ["double-slit-q-phase"],
   lean: { ref: "qou:QOU.Experimental.double_slit_q_phase",
     validation: "not_checked",
   },

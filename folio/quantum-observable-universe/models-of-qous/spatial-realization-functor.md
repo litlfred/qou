@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **spatial realization** of $A$ is the space
+Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **:defterm[spatial realization]{#spatial-realization-functor}** of $A$ is the space
 
 $$
   M = \mathrm{Spec}(A) = \{ p \colon \mathbf{1} \to A \mid

@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum universe over $R$ with higher differential forms $\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **categorical Hodge star** is the involution $\star \colon \Omega^k(A) \to \Omega^{n-k}(A)$ defined by
+Let $(\mathbf{C}, A, \tau)$ be a quantum universe over $R$ with higher differential forms $\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **:defterm[categorical Hodge star]{#categorical-hodge-star}** is the involution $\star \colon \Omega^k(A) \to \Omega^{n-k}(A)$ defined by
 
 $$
   \alpha \wedge \star \beta

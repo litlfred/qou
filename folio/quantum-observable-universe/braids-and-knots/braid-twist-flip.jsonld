@@ -26,6 +26,9 @@
     "s3",
     "dihedral"
   ],
+  "defines": [
+    "braid-twist-flip"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidTwistFlip",
   "text": "braid-twist-flip.md",
   "leanSource": "braid-twist-flip.lean",

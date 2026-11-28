@@ -28,6 +28,9 @@
     "braid",
     "jones-wenzl"
   ],
+  "defines": [
+    "q-angular-momentum"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.QAngularMomentum",
   "text": "q-angular-momentum.md",
   "leanSource": "q-angular-momentum.lean",

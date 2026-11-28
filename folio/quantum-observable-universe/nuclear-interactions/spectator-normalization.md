@@ -1,4 +1,4 @@
-The **spectator normalization factor** of a beta decay with $Z$ protons and $N - 1$ spectator neutrons is
+The **:defterm[spectator normalization factor]{#spectator-normalization}** of a beta decay with $Z$ protons and $N - 1$ spectator neutrons is
 
 $$
   S(Z, N-1) = a^{Z} \cdot b^{N-1}

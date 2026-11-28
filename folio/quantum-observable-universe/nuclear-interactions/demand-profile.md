@@ -1,4 +1,4 @@
-*Let $\mathcal{A}(Z, N) = \sum_w c_w \cdot w$ be a derived atom in normal form. Its **demand profile** is*
+*Let $\mathcal{A}(Z, N) = \sum_w c_w \cdot w$ be a derived atom in normal form. Its **:defterm[demand profile]{#demand-profile}** is*
 
 $$
   \mathrm{dem}(\mathcal{A})

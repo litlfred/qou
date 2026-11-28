@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:aeon",
+  defines: ["aeon"],
   title: "Aeon",
   tags: [
     "aeon", "jet-horizon", "affine-chart",

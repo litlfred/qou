@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:weight-decomposition",
+  defines: ["weight-decomposition"],
   title: "Weight decomposition",
   lean: { ref: "qou:QOU.WeightDecomposition",
     validation: "not_checked",

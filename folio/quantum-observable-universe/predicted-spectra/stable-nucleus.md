@@ -1,4 +1,4 @@
-Let $\mathfrak{p}$ and $\mathfrak{n}$ be the categorical proton and neutron ([categorical proton](#def:categorical-proton), [categorical neutron](#def:categorical-neutron)). The **nucleus** with $Z$ protons and $N$ neutrons ($Z$ the **atomic number**) is the iterated Hopf link
+Let $\mathfrak{p}$ and $\mathfrak{n}$ be the categorical proton and neutron ([categorical proton](#def:categorical-proton), [categorical neutron](#def:categorical-neutron)). The **:defterm[nucleus]{#stable-nucleus}** with $Z$ protons and $N$ neutrons ($Z$ the **atomic number**) is the iterated Hopf link
 
 $$
   \mathcal{N}(Z, N)

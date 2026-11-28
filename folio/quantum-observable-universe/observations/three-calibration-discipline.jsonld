@@ -34,6 +34,9 @@
     "cohomology",
     "audit"
   ],
+  "defines": [
+    "three-calibration-discipline"
+  ],
   "leanRef": "qou:QOU.Observations.CalibrationTriple",
   "text": "three-calibration-discipline.md",
   "leanSource": "three-calibration-discipline.lean",

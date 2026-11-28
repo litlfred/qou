@@ -26,6 +26,9 @@
     "complexity",
     "information-barrier"
   ],
+  "defines": [
+    "computational-boundary"
+  ],
   "leanRef": "qou:QOU.PvsNPBoundary.computationalBoundary",
   "text": "computational-boundary.md",
   "leanSource": "computational-boundary.lean",

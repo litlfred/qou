@@ -1,4 +1,4 @@
-Let $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a composite of knots linked by $\mathcal{L}$, with braid word $\beta \in B_n$ representing the linking. The **crossing energy** of $\mathfrak{H}$ is defined by
+Let $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a composite of knots linked by $\mathcal{L}$, with braid word $\beta \in B_n$ representing the linking. The **:defterm[crossing energy]{#crossing-energy}** of $\mathfrak{H}$ is defined by
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})

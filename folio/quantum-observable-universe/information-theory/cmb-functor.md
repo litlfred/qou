@@ -1,6 +1,6 @@
 To aggregate the cosmic microwave background across an entire boundary, one promotes the pointwise boundary datum to a functor. 
 
-Let $\partial$ be the horizon functor  and let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the brane tower . The **CMB functor** maps each aeon $\mathcal{A}$ to the colimit of the degree $\geq 1$ jet quotients over its boundary. One defines this as the composition:
+Let $\partial$ be the horizon functor  and let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the brane tower . The **:defterm[CMB functor]{#cmb-functor}** maps each aeon $\mathcal{A}$ to the colimit of the degree $\geq 1$ jet quotients over its boundary. One defines this as the composition:
 
 $$
   \mathrm{CMB}

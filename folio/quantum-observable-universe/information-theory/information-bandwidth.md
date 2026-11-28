@@ -1,4 +1,4 @@
-The **information bandwidth** per Planck time is the product of the [speed of light](#def:information-speed-of-light) $c_q$ and the [operational entropy](#def:operational-entropy) per fibre:
+The **:defterm[information bandwidth]{#information-bandwidth}** per Planck time is the product of the [speed of light](#def:information-speed-of-light) $c_q$ and the [operational entropy](#def:operational-entropy) per fibre:
 
 $$
   \mathfrak{B}(q)

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:hecke-mass-element",
+  defines: ["hecke-mass-element"],
   title: "Hecke mass element",
   tags: [
     "hecke-algebra",
