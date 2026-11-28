@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "korber-berkowitz-luu2017",
+  "library": {
+    "docId": "arxiv-1706.06494v2",
+    "dir": "library/arxiv-1706.06494v2",
+    "pdf": "library/arxiv-1706.06494v2/1706.06494v2.pdf",
+    "stage": "candidates",
+    "pages": 5,
+    "sections": 2,
+    "arxiv": "1706.06494v2"
+  },
+  "type": "article-journal",
+  "title": "Sampling General N-Body Interactions with Auxiliary Fields",
+  "author": [
+    {
+      "family": "Körber",
+      "given": "Christopher"
+    },
+    {
+      "family": "Berkowitz",
+      "given": "Evan"
+    },
+    {
+      "family": "Luu",
+      "given": "Thomas"
+    }
+  ],
+  "container-title": "EPL (Europhysics Letters)",
+  "volume": "119",
+  "issue": "6",
+  "page": "60006",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1209/0295-5075/119/60006",
+  "URL": "https://doi.org/10.1209/0295-5075/119/60006",
+  "note": "arXiv:1706.06494 [nucl-th]. Crossref-verified DOI 10.1209/0295-5075/119/60006. Held at library/arxiv-1706.06494v2/. Rated supporting in the bean qou-jl8h library relevance triage (auxiliary-field sampling of N-body nuclear interactions (many-body binding context))."
+}

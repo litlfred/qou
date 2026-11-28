@@ -1,6 +1,4 @@
-The strategy is constructive. Define the endomorphism $L_q = D^2 + \psi^* \otimes D \psi$ in $\mathrm{End}(A)$ and check that it encapsulates both the kinetic and interaction terms, satisfying the requirements for the :refterm[categorical Lagrangian]{#categorical-lagrangian}.
-
-$\mathcal{D}_\nabla$ exists by
+The operator $\mathcal{D}_\nabla$ exists by
 ([existence of Dirac operator](#prop:categorical-dirac-operator-exists)),
 and $\mathcal{D}_\nabla^2 \in \mathrm{End}_{\mathbf{C}}(A)$ is
 composition.  The adjoint section
@@ -10,5 +8,5 @@ and the Frobenius form.  The matter term
 $\psi^* \otimes \mathcal{D}_\nabla \psi$ is the composite
 $A \xrightarrow{\psi^*} \mathbf{1} \xrightarrow{\psi} A \xrightarrow{\mathcal{D}_\nabla} A$,
 an element of $\mathrm{End}(A)$.  Addition of
-morphisms exists in any $R$-linear category; hence the sum
+morphisms exists in any $R$-linear category; hence the :refterm[categorical Lagrangian]{#categorical-lagrangian}
 $\mathcal{L}_q \in \mathrm{End}(A)$.

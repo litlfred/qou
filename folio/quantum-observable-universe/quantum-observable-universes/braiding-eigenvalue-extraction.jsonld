@@ -14,6 +14,9 @@
   "label": "prop:braiding-eigenvalue-extraction",
   "kind": "proposition",
   "title": "Extraction of $q$ from the braiding eigenvalues",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+  ],
   "cites": [
     "references/kassel1995",
     "references/woronowicz1988"

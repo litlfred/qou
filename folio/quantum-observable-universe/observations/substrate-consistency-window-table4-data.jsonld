@@ -13,7 +13,7 @@
   ],
   "label": "tbl:substrate-consistency-window-table4-data",
   "kind": "table",
-  "title": "Table 4 from prop:aether-consistency-window",
+  "title": "Logarithmic sensitivities $\\partial \\ln(\\mathrm{obs}) / \\partial \\ln q$ of electromagnetic and weak observables",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-aether-consistency-window"
   ],

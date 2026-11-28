@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Per-structure action of the archimedean realisation $\\tau$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
+    "papers/quantum-observable-universe/blocks/def-spatial-realization-functor"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
   "tags": [

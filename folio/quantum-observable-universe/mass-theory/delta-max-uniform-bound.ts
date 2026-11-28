@@ -24,6 +24,7 @@ export default proposition({
     // The End(A_{n+1}) splitting that puts every transient endomorphism in
     // ker tau-hat_n.
     "prop:descent-eigenspaces",
+    "thm:markov-trace-factorization",
   ],
   cites: ["kassel1995", "leitner2026"],
   computation: {

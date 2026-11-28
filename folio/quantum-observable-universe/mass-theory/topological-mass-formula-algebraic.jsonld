@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Topological mass formula (algebraic, $\\mathbb{Q}(q)$-side)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-tower-pair-equality-fixed-level"
+    "papers/quantum-observable-universe/blocks/lem-tower-pair-equality-fixed-level",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],
   "cites": [
     "references/kassel1995",

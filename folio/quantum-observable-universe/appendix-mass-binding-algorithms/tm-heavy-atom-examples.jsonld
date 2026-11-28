@@ -16,7 +16,8 @@
   "title": "Heavy-atom worked examples",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
-    "papers/quantum-observable-universe/blocks/rem-shell-construction-rules"
+    "papers/quantum-observable-universe/blocks/rem-shell-construction-rules",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [
     "transfer-matrix",

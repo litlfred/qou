@@ -14,6 +14,10 @@
   "label": "cor:spectral-decomposition-qvalue",
   "kind": "corollary",
   "title": "Spectral decomposition of the $\\mathcal{Q}_q$-value over the torus knot basis of $\\Sigma_4$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product",
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
+  ],
   "tags": [
     "shell-binding",
     "torus-knot",

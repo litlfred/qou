@@ -13,7 +13,7 @@
   ],
   "label": "rem:calibration-cohomology-alignment-sketch",
   "kind": "remark",
-  "title": "Why the calibrations match the cohomological data (sketch)",
+  "title": "Alignment of the three calibration inputs with cohomological invariants (sketch)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-calibration-cohomology-alignment",
     "papers/quantum-observable-universe/blocks/prop-meson-scale-independence"

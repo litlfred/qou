@@ -25,6 +25,7 @@ export default conjecture({
   uses: [
     "prop:borromean-hopf-energy-crossover",
     "rem:deconfinement-golden-threshold",
+    "conj:borromean-quark",
   ],
   cites: [
     "alford1999",

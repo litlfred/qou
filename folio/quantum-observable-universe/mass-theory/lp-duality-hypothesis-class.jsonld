@@ -13,7 +13,7 @@
   ],
   "label": "def:lp-duality-hypothesis-class",
   "kind": "definition",
-  "title": "Finite LP strong-duality + complementary-slackness hypothesis class (§3b-cond)",
+  "title": "Finite LP strong-duality and complementary-slackness hypothesis class",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],

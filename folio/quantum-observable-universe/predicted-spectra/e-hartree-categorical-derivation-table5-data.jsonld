@@ -13,7 +13,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table5-data",
   "kind": "table",
-  "title": "Data table 5 from conj:e-hartree-categorical-derivation",
+  "title": "Quantum dimensions $\\dim_q(V_\\lambda)$ of the three-strand Schur–Weyl modules",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],

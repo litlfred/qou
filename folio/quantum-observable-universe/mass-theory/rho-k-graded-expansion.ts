@@ -41,6 +41,7 @@ export default proposition({
   },
   uses: [
     "prop:atomic-mass-gb-nf",
+    "thm:wedderburn-mass-formula",
   ],
   tags: [
     "mass",

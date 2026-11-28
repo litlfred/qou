@@ -14,6 +14,11 @@
   "label": "rem:level-sufficiency-interprets",
   "kind": "remark",
   "title": "Physical interpretation of level sufficiency: default coarse, unfold on witness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-topological",
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp",
+    "papers/quantum-observable-universe/blocks/def-dressed-particle"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-level-sufficiency",
   "tags": [
     "confinement",

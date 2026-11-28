@@ -13,7 +13,7 @@
   ],
   "label": "rem:motivic-mass-rationale",
   "kind": "remark",
-  "title": "Why a motivic measure: singular intermediate states and the archimedean realization",
+  "title": "Motivic mass measure across singular intermediate states and archimedean realization",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
     "papers/quantum-observable-universe/blocks/def-motivic-mass-measure",

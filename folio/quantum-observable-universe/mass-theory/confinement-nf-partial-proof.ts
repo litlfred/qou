@@ -31,6 +31,7 @@ export default proposition({
   uses: [
     "conj:crystal-graph-realization",
     "def:lp-duality-hypothesis-class",
+    "prop:alpha-shift-torus-knot",
   ],
   cites: ["schrijver1986theory", "macdonald1995"],
   lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },

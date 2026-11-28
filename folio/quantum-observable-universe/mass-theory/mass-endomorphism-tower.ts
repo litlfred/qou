@@ -10,7 +10,12 @@ export default proposition({
   // rem:kashaev-volume-density dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
-  uses: ["rem:photon-channel-wedderburn-chain"],
+  uses: [
+    "rem:photon-channel-wedderburn-chain",
+    "def:quantum-bloch-group",
+    "rem:mass-endomorphism-jet-tower",
+    "cor:quantum-dilogarithm",
+  ],
   computation: {
     engine: "mpmath",
     script: "computations/habiro/habiro_exact_mass_endomorphism.py",

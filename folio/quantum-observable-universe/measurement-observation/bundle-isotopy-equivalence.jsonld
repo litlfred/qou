@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Isotopy equivalence of bundle initial conditions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-bundle-initial-conditions"
+    "papers/quantum-observable-universe/blocks/def-bundle-initial-conditions",
+    "papers/quantum-observable-universe/blocks/def-localized-hadron"
   ],
   "tags": [
     "bundle",

@@ -15,7 +15,8 @@
   "kind": "conjecture",
   "title": "Archimedean QOU is the standard-part of surreal QOU",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
+    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart",
+    "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
   ],
   "cites": [
     "references/robinson1966",

@@ -13,7 +13,7 @@
   ],
   "label": "rem:pion-mass-hyperbolic-threshold",
   "kind": "remark",
-  "title": "Why $m_\\pi$ is a calibration: the pion sits below the hyperbolic threshold",
+  "title": "Calibration role of $m_\\pi$ below the hyperbolic volume threshold",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-meson-scale-independence",
     "papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight",

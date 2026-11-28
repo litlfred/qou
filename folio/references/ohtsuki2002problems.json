@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ohtsuki2002problems",
+  "library": {
+    "docId": "m4-24",
+    "dir": "library/m4-24",
+    "pdf": "library/m4-24/m4-24.pdf",
+    "stage": "candidates",
+    "pages": 200,
+    "sections": 200
+  },
+  "type": "article-journal",
+  "title": "Problems on invariants of knots and 3-manifolds",
+  "author": [
+    {
+      "family": "Ohtsuki",
+      "given": "Tomotada"
+    }
+  ],
+  "container-title": "Geometry & Topology Monographs",
+  "volume": "4",
+  "page": "377-572",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.2140/gtm.2002.4.377",
+  "URL": "https://doi.org/10.2140/gtm.2002.4.377",
+  "note": "Verified DOI 10.2140/gtm.2002.4.377. Held at library/m4-24/. Rated core in bean qou-xjfp non-arXiv library triage (RIMS problem list on Jones, Kashaev, Volume Conjecture, Ohtsuki, and Habiro invariants)."
+}

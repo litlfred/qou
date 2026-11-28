@@ -21,7 +21,8 @@
     "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
     "papers/quantum-observable-universe/blocks/def-demand-profile",
     "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
-    "papers/quantum-observable-universe/blocks/def-crossing-energy"
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
   "tags": [
     "lp-dual",

@@ -49,8 +49,8 @@ surgery-and-modular corroboration witness
      `10`-th root of unity) certifying non-vacuity of every hypothesis.
 
 -- Ref: [beasleywitten2005] https://doi.org/10.4310/jdg/1143593746
--- Ref: [kirbymelvin1991] https://doi.org/10.1007/BF01239527
--- Ref: [lawrencezagier1999] Asian J. Math. 3 (1999), 93–108
+-- Ref: [kirbymelvin1991] Kirby & Melvin, Invent. Math. 105 (1991) 473-545, https://doi.org/10.1007/BF01232277
+-- Ref: [lawrence-zagier-1999] Asian J. Math. 3 (1999), 93–108
 -- Ref: [turaev1994] Quantum invariants of knots and 3-manifolds, ch. II
 -/
 

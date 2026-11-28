@@ -6,6 +6,6 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidKnot.ConfinementLevel.nonempty",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["def:hecke-normal-form"],
   tags: ["existence", "confinement", "filtration"],
 });

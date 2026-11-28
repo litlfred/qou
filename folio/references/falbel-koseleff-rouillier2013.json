@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "falbel-koseleff-rouillier2013",
+  "library": {
+    "docId": "arxiv-1307.6697v2",
+    "dir": "library/arxiv-1307.6697v2",
+    "pdf": "library/arxiv-1307.6697v2/1307.6697v2.pdf",
+    "stage": "candidates",
+    "pages": 28,
+    "sections": 10,
+    "arxiv": "1307.6697v2"
+  },
+  "type": "article",
+  "title": "Representations of fundamental groups of 3-manifolds into PGL(3,C): Exact computations in low complexity",
+  "author": [
+    {
+      "family": "Falbel",
+      "given": "E."
+    },
+    {
+      "family": "Koseleff",
+      "given": "P. -V."
+    },
+    {
+      "family": "Rouillier",
+      "given": "F."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1307.6697",
+  "note": "arXiv:1307.6697 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1307.6697v2/. Rated supporting in the bean qou-jl8h library relevance triage (PGL(3,C) reps of 3-manifold groups via decorated tetrahedra)."
+}

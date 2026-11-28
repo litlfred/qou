@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:degree-one-braid-trivial-volume",
+  uses: ["def:archimedean-realization-functor"],
   title:
     "Braid words of a degree-one element have non-hyperbolic closures",
   lean: {

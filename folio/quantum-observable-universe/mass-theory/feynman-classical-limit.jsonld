@@ -17,7 +17,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace",
     "papers/quantum-observable-universe/blocks/def-q-energy",
-    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
+    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "tags": [
     "path-integral",

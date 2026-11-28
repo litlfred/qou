@@ -11,6 +11,7 @@ export default proposition({
     "prop:feynman-categorical-trace",
     "def:q-energy",
     "conj:classical-limit-stpart",
+    "rem:hecke-algebra-from-braiding",
   ],
   proofs: [],
   authorNotes: [

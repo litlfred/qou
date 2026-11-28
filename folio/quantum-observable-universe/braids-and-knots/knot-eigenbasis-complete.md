@@ -15,4 +15,4 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 
 3. **Algebraic spanning.** The physical state space is the algebraic direct limit $V_{\mathrm{phys}} := \varinjlim V^{\otimes n}$ under the inclusions $\iota_n \colon V^{\otimes n} \to V^{\otimes (n+1)}$, $x \mapsto x \otimes v_0$, for a fixed nonzero $v_0 \in V$. Each $\iota_n$ intertwines the action of $H_n(R, q)$ with its restriction from $H_{n+1}(R, q)$ along $H_n \subset H_{n+1}$; it is not $\mathrm{SU}_q(2)$-equivariant, and no equivariant inclusion exists because $\mathrm{Hom}(\mathbf{1}, V) = 0$. Because each $V^{\otimes n}$ is completely decomposed, the set of irreducible summands, labelled by the partitions $\lambda$ with $\ell(\lambda) \leq 2$, spans $V_{\mathrm{phys}}$ without requiring metric completion.
 
-A reading of this decomposition as a knot-type eigenbasis is given in [rem:knot-eigenbasis-complete-reading](#rem:knot-eigenbasis-complete-reading).
+A reading of this decomposition as a knot-type eigenbasis is given in [the knot-type tensor-tower basis remark](#rem:knot-eigenbasis-complete-reading).

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:knot-notation-convention-table2-data",
   "kind": "table",
-  "title": "Table 2 from sec:knot-notation-convention",
+  "title": "Multi-component link symbols and topological closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],

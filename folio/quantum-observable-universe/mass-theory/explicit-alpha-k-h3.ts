@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.explicit_alpha_k_h3",
     validation: "leanok",
   },
-  uses: ["prop:spectral-sequence-h3-explicit"],
+  uses: ["prop:spectral-sequence-h3-explicit", "conj:unified-curvature-rank-mass-formula"],
   tags: [
     "spectral-sequence",
     "alpha-k",

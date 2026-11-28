@@ -13,7 +13,7 @@
   ],
   "label": "tbl:rho-k-graded-expansion-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:rho-k-graded-expansion",
+  "title": "Alignment of graded $\\rho_K$ pieces with the six-term mass-formula expansion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rho-k-graded-expansion"
   ],

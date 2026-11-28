@@ -14,6 +14,9 @@
   "label": "prop:full-pole-structure-mass-trace",
   "kind": "proposition",
   "title": "Cyclotomic expansion of the cleared mass trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gb-residue-spectral-sum"
+  ],
   "cites": [
     "references/habiro2004cyclotomic",
     "references/habiro2008",

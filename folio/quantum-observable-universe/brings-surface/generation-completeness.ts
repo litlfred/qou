@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:generation-completeness",
+  uses: ["prop:torus-embeddable-complete"],
   title:
     "Generation completeness: all embeddable knots are reachable",
   tags: [

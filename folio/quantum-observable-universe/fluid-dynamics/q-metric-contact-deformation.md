@@ -19,7 +19,7 @@ The [NS obstruction class](#def:ns-obstruction) gauges how the classical $q = 1$
 **Location in the proof strategy.**
 The [q-NS research programme](#rem:q-ns-research-programme) incorporates two implications:
 
-1. Global well-posedness for $q > 1$ ([thm:q-ns-wellposedness](#thm:q-ns-wellposedness)) versus breakdown at $q = 1$ is a feature of the smooth-vs-degenerate contact dichotomy, not an independent quantum effect.
+1. Global well-posedness for $q > 1$ ([global $q$-NS well-posedness](#thm:q-ns-wellposedness)) versus breakdown at $q = 1$ is a feature of the smooth-vs-degenerate contact dichotomy, not an independent quantum effect.
 2. The [Levi degeneracy conjecture](#conj:levi-degeneracy) asks whether vanishing of $\xi\cdot\mathrm{curl}\,\xi$ on the high-vorticity set prevents blow-up; that question is open, whereas the converse claim that preserving contact non-degeneracy forces blow-up is refuted by steady Beltrami flows. The [Biot–Savart](#rem:townsend-biot-savart-strain) and [hyperbolic overlap](#rem:hyperbolic-overlap-saturation) remarks give the core aspect ratio as the solution of ODEs; that ratio carries no Levi information.
 
 In the Cardona–Miranda grammar: the parameter $q$ selects the contact metric, and that choice determines whether the Reeb dynamics persists.

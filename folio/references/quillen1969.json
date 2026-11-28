@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "quillen1969",
+  "type": "article-journal",
+  "title": "Rational homotopy theory",
+  "author": [
+    {
+      "family": "Quillen",
+      "given": "Daniel"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "90",
+  "issue": "2",
+  "page": "205-295",
+  "issued": {
+    "date-parts": [
+      [
+        1969
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970725",
+  "URL": "https://doi.org/10.2307/1970725",
+  "note": "Appendix A establishes the equivalence between complete Hopf algebras, Mal'cev completions of groups via group-like elements, and complete Lie algebras via formal exp/log between group-likes and primitives (Pillar 5, bean qou-oaex). Closed-access JSTOR/Annals archive (OpenAlex is_oa=false)."
+}

@@ -14,5 +14,5 @@ export default definition({
   // The three-strand word realising the baryon costs exactly the three
   // pairwise crossings that prop:pairwise-interaction-decomposition (part 3)
   // shows to be the minimum for a mutually-interacting triple.
-  uses: ["def:hadron", "prop:pairwise-interaction-decomposition"],
+  uses: ["def:hadron", "prop:pairwise-interaction-decomposition", "sec:knot-notation-convention"],
 });

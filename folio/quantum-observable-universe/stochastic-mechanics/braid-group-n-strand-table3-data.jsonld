@@ -13,7 +13,7 @@
   ],
   "label": "tbl:braid-group-n-strand-table3-data",
   "kind": "table",
-  "title": "Table 3 from rem:braid-group-n-strand",
+  "title": "Compatibility bridges for two-strand closure and three-strand conversion",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-braid-group-n-strand"
   ],
