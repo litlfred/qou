@@ -1,6 +1,6 @@
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -13,7 +13,8 @@ Canonical declaration for content block `thm:parity-regime-selection`.
 The **sign identity**: if both per-nucleon channel sums are negative,
 `a < 0` and `b < 0`, and `N ≥ 1`, then the spectator product
 `a^Z · b^(N−1)` has sign `(−1)^(A−1)` with `A = Z + N`. Stated as
-`0 < (−1)^(Z+N−1) · (a^Z · b^(N−1))` over any strictly ordered field.
+`0 < (−1)^(Z+N−1) · (a^Z · b^(N−1))` over any strictly ordered commutative ring
+(`0` `[Field]` markers, upgraded per `AGENTS.md` §7c).
 
 ## What is NOT proved here (owner ruling 2026-11-16)
 
@@ -26,7 +27,7 @@ and are not derived; they now live in the remark
 
 namespace QOU.ParticleInteractions
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Parity regime selection — sign identity**
     ([`thm:parity-regime-selection`]).
