@@ -291,7 +291,7 @@
           "heading": false
         },
         {
-          "term": "big varrho",
+          "term": "dfrac big",
           "heading": false
         },
         {
@@ -299,7 +299,7 @@
           "heading": false
         },
         {
-          "term": "varrho dot",
+          "term": "dfrac dot",
           "heading": false
         }
       ],

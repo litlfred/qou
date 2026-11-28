@@ -1079,12 +1079,12 @@
       "heading": true
     },
     {
-      "term": "string-net con",
-      "heading": false
-    },
-    {
       "term": "string-net model",
       "heading": true
+    },
+    {
+      "term": "string-net con",
+      "heading": false
     },
     {
       "term": "string-net conﬁguration",

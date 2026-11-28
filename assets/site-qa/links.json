@@ -1,11 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 69896,
+ "pages": 68628,
  "unresolved": [
-  {
-   "page": "ar/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
   {
    "page": "ar/quantum-observable-universe/index.html",
    "href": "../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json"
@@ -960,10 +956,6 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -1401,100 +1393,12 @@
   {
    "page": "ar/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../attestations/cat-harness-tools/"
-  },
-  {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../lsi/"
-  },
-  {
-   "page": "en/cat-harness/qa/cat-harness-tools/index.html",
-   "href": "../../translation-status/cat-harness-tools/"
-  },
-  {
-   "page": "en/cat-harness/qa/cat-harness/index.html",
-   "href": "../../lsi/"
-  },
-  {
-   "page": "en/cat-harness/qa/folio-assistant-core/index.html",
-   "href": "../../lsi/"
-  },
-  {
-   "page": "en/cat-harness/qa/folio-assistant-sci/index.html",
-   "href": "../../health/folio-assistant-sci/"
-  },
-  {
-   "page": "en/cat-harness/qa/folio-assistant-sci/index.html",
-   "href": "../../lsi/"
-  },
-  {
-   "page": "en/leitner2005-formal-groups/assets/index.html",
-   "href": "../export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/leitner2005-formal-groups/index.html",
-   "href": "export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/assets/index.html",
-   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../lean/QOU/MassTheory/BlochWignerMathlibFiller.lean"
   },
   {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/assets/index.html",
-   "href": "../export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/assets/index.html",
-   "href": "../export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/index.html",
-   "href": "export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/assets/index.html",
-   "href": "../export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/visualizer/index.html",
-   "href": "export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
    "page": "es/quantum-observable-universe/index.html",
    "href": "../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json"
   },
@@ -2448,10 +2352,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -2889,22 +2789,6 @@
   {
    "page": "es/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
@@ -3860,10 +3744,6 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -4301,42 +4181,6 @@
   {
    "page": "fr/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
@@ -5292,10 +5136,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -5733,22 +5573,6 @@
   {
    "page": "ru/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/leitner2005-formal-groups/index.html",
-   "href": "../../en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
@@ -6704,10 +6528,6 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -7145,18 +6965,6 @@
   {
    "page": "zh/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/unital-groebner-bases/index.html",
-   "href": "../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/visualizer/index.html",
-   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [
@@ -7186,6 +6994,6 @@
   }
  ],
  "content": [],
- "diagrams": 104,
+ "diagrams": 16,
  "inDiagrams": []
 }

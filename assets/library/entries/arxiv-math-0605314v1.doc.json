@@ -3500,12 +3500,12 @@
           "heading": false
         },
         {
-          "term": "borromean",
-          "heading": true
-        },
-        {
           "term": "begin split",
           "heading": false
+        },
+        {
+          "term": "borromean",
+          "heading": true
         },
         {
           "term": "end split",

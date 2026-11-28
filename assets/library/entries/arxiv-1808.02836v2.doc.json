@@ -561,11 +561,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "edge paths",
+          "term": "edge loops",
           "heading": true
         },
         {
-          "term": "edge loops",
+          "term": "edge paths",
           "heading": true
         },
         {

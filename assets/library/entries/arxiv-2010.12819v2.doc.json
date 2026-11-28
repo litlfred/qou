@@ -1357,11 +1357,11 @@
           "heading": false
         },
         {
-          "term": "null states",
-          "heading": false
+          "term": "states",
+          "heading": true
         },
         {
-          "term": "degenerate chiral",
+          "term": "null states",
           "heading": false
         }
       ],

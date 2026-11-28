@@ -744,11 +744,11 @@
           "heading": false
         },
         {
-          "term": "left lvert",
+          "term": "mathcal left",
           "heading": false
         },
         {
-          "term": "mathcal left",
+          "term": "left lvert",
           "heading": false
         }
       ],

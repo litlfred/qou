@@ -206,8 +206,12 @@ ID  - aishwarya-rotem2023
 AU  - Aishwarya, Gautam
 AU  - Rotem, Liran
 TI  - New Brunn-Minkowski and functional inequalities via convexity of entropy
-PY  - 2023
-DA  - 2023
+T2  - Advances in Mathematics
+PY  - 2026
+DA  - 2026
+VL  - 490
+SP  - 110841
+DO  - 10.1016/j.aim.2026.110841
 UR  - https://arxiv.org/abs/2311.05446
 ER  - 
 
@@ -540,6 +544,19 @@ DO  - 10.2140/ant.2020.14.1981
 ER  - 
 
 TY  - JOUR
+ID  - andruskiewitsch-et-al2012
+AU  - Andruskiewitsch, Nicolas
+AU  - Angiono, Ivan
+AU  - Iglesias, Agustin Garcia
+AU  - Torrecillas, Blas
+AU  - Vay, Cristian
+TI  - From Hopf algebras to tensor categories
+PY  - 2012
+DA  - 2012
+UR  - https://arxiv.org/abs/1204.5807
+ER  - 
+
+TY  - JOUR
 ID  - angeli-marinova2013
 AU  - Angeli, I.
 AU  - Marinova, K. P.
@@ -569,6 +586,22 @@ SP  - 1
 EP  - 135
 DO  - 10.1016/j.physrep.2019.02.003
 UR  - https://arxiv.org/abs/1802.10441
+ER  - 
+
+TY  - JOUR
+ID  - anokhina-morozov-popolitov2021
+AU  - Anokhina, A.
+AU  - Morozov, A.
+AU  - Popolitov, A.
+TI  - Khovanov polynomials for satellites and asymptotic adjoint polynomials
+T2  - International Journal of Modern Physics A
+PY  - 2021
+DA  - 2021
+VL  - 36
+IS  - 34n35
+SP  - 2150243
+DO  - 10.1142/S0217751X21502432
+UR  - https://doi.org/10.1142/S0217751X21502432
 ER  - 
 
 TY  - JOUR
@@ -1110,6 +1143,17 @@ DA  - 2022
 UR  - https://arxiv.org/abs/2206.14086
 ER  - 
 
+TY  - JOUR
+ID  - bajnok-boldis-le-plat2025
+AU  - Bajnok, Zoltan
+AU  - Boldis, Bercel
+AU  - le Plat, Dennis
+TI  - Universality in the resurgence of generalized Tracy-Widom distributions
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2509.20302
+ER  - 
+
 TY  - BOOK
 ID  - bakalovkirillov2001
 AU  - Bakalov, Bojko
@@ -1306,6 +1350,15 @@ SP  - 357
 EP  - 375
 DO  - 10.1006/aima.1999.1800
 UR  - https://arxiv.org/abs/hep-th/9310164
+ER  - 
+
+TY  - JOUR
+ID  - bartlett2015
+AU  - Bartlett, Bruce
+TI  - Fusion categories via string diagrams
+PY  - 2015
+DA  - 2015
+UR  - https://arxiv.org/abs/1502.02882
 ER  - 
 
 TY  - JOUR
@@ -1545,6 +1598,18 @@ PY  - 1992
 DA  - 1992
 PB  - Springer
 DO  - 10.1007/978-3-642-58158-8
+ER  - 
+
+TY  - JOUR
+ID  - benkart-et-al2011
+AU  - Benkart, Georgia
+AU  - Kang, Seok-Jin
+AU  - Oh, Se-jin
+AU  - Park, Euiyong
+TI  - Construction of Irreducible Representations over Khovanov-Lauda-Rouquier Algebras of Finite Classical Type
+PY  - 2011
+DA  - 2011
+UR  - https://arxiv.org/abs/1108.1048
 ER  - 
 
 TY  - JOUR
@@ -2168,6 +2233,16 @@ SP  - 1425
 EP  - 1452
 ER  - 
 
+TY  - JOUR
+ID  - birman-menasco2008
+AU  - Birman, Joan S.
+AU  - Menasco, William W.
+TI  - A note on closed 3-braids
+PY  - 2008
+DA  - 2008
+UR  - https://arxiv.org/abs/0802.1072
+ER  - 
+
 TY  - BOOK
 ID  - bjorner-brenti2005
 AU  - Björner, Anders
@@ -2195,8 +2270,13 @@ TY  - JOUR
 ID  - black2010
 AU  - Black, Samson
 TI  - A state-sum formula for the Alexander polynomial
-PY  - 2010
-DA  - 2010
+T2  - Journal of Knot Theory and Its Ramifications
+PY  - 2012
+DA  - 2012
+VL  - 21
+IS  - 03
+SP  - 1250008
+DO  - 10.1142/S0218216511009741
 UR  - https://arxiv.org/abs/1002.4860
 ER  - 
 
@@ -2274,6 +2354,54 @@ DO  - 10.1016/j.physrep.2008.11.001
 UR  - https://arxiv.org/abs/0810.5488
 ER  - 
 
+TY  - JOUR
+ID  - blatt-reiter2011
+AU  - Blatt, Simon
+AU  - Reiter, Philipp
+TI  - Stationary Points of O'Hara's Knot Energies
+PY  - 2011
+DA  - 2011
+UR  - https://arxiv.org/abs/1111.6782
+ER  - 
+
+TY  - JOUR
+ID  - blatt-reiter2013
+AU  - Blatt, Simon
+AU  - Reiter, Philipp
+TI  - Towards a regularity theory for integral Menger curvature
+PY  - 2013
+DA  - 2013
+UR  - https://arxiv.org/abs/1308.2499
+ER  - 
+
+TY  - JOUR
+ID  - blatt-reiter-schikorra2015
+AU  - Blatt, Simon
+AU  - Reiter, Philipp
+AU  - Schikorra, Armin
+TI  - Hard analysis meets critical knots (Stationary points of the Moebius energy are smooth)
+T2  - Transactions of the American Mathematical Society
+PY  - 2015
+DA  - 2015
+VL  - 368
+IS  - 9
+SP  - 6391
+EP  - 6438
+DO  - 10.1090/tran/6603
+UR  - https://doi.org/10.1090/tran/6603
+ER  - 
+
+TY  - JOUR
+ID  - blatt-reiter-schikorra2019
+AU  - Blatt, Simon
+AU  - Reiter, Philipp
+AU  - Schikorra, Armin
+TI  - On O'hara knot energies I: Regularity for critical knots
+PY  - 2019
+DA  - 2019
+UR  - https://arxiv.org/abs/1905.06064
+ER  - 
+
 TY  - BOOK
 ID  - bleecker1981
 AU  - Bleecker, David
@@ -2348,6 +2476,23 @@ AU  - SCHILDKRAUT, CARL
 AU  - ZHELEZOV, DMITRII
 TI  - THE SUM-PRODUCT CONJECTURE IS FALSE FOR REAL NUMBERS
 UR  - https://arxiv.org/abs/2605.28781
+ER  - 
+
+TY  - JOUR
+ID  - bodi-herr-joswig2011
+AU  - Bödi, Richard
+AU  - Herr, Katrin
+AU  - Joswig, Michael
+TI  - Algorithms for Highly Symmetric Linear and Integer Programs
+T2  - Mathematical Programming
+PY  - 2011
+DA  - 2011
+VL  - 137
+IS  - 1-2
+SP  - 65
+EP  - 90
+DO  - 10.1007/s10107-011-0487-6
+UR  - https://doi.org/10.1007/s10107-011-0487-6
 ER  - 
 
 TY  - JOUR
@@ -2953,6 +3098,22 @@ TI  - Harmonic Analysis on the quantum Lorentz group
 ER  - 
 
 TY  - JOUR
+ID  - buffenoir-roche2000
+AU  - Buffenoir, E.
+AU  - Roche, Ph.
+TI  - Tensor Products of Principal Unitary Representations of Quantum Lorentz Group and Askey-Wilson Polynomials
+T2  - Journal of Mathematical Physics
+PY  - 2000
+DA  - 2000
+VL  - 41
+IS  - 11
+SP  - 7715
+EP  - 7751
+DO  - 10.1063/1.1289828
+UR  - https://doi.org/10.1063/1.1289828
+ER  - 
+
+TY  - JOUR
 ID  - buffenoir1995
 AU  - Buffenoir, Eric
 AU  - Roche, Philippe
@@ -3267,6 +3428,21 @@ UR  - https://arxiv.org/abs/1610.09464
 ER  - 
 
 TY  - JOUR
+ID  - chae2024
+AU  - Chae, John
+TI  - A Cable Knot and BPS-Series II
+T2  - Experimental Mathematics
+PY  - 2024
+DA  - 2024
+VL  - 34
+IS  - 1
+SP  - 1
+EP  - 12
+DO  - 10.1080/10586458.2023.2300432
+UR  - https://doi.org/10.1080/10586458.2023.2300432
+ER  - 
+
+TY  - JOUR
 ID  - chakraborty-pal2003
 AU  - Chakraborty, Partha Sarathi
 AU  - Pal, Arupkumar
@@ -3280,6 +3456,26 @@ SP  - 107
 EP  - 126
 DO  - 10.1023/A:1024571719032
 UR  - https://arxiv.org/abs/math/0201004
+ER  - 
+
+TY  - JOUR
+ID  - chambers-wall-et-al2024
+AU  - Chambers-Wall, G.
+AU  - Gnech, A.
+AU  - King, G. B.
+AU  - Pastore, S.
+AU  - Piarulli, M.
+AU  - Schiavilla, R.
+AU  - Wiringa, R. B.
+TI  - Magnetic structure of $A \le 10$ nuclei using the Norfolk nuclear models with quantum Monte Carlo methods
+T2  - Physical Review C
+PY  - 2024
+DA  - 2024
+VL  - 110
+IS  - 5
+SP  - 054316
+DO  - 10.1103/PhysRevC.110.054316
+UR  - https://doi.org/10.1103/PhysRevC.110.054316
 ER  - 
 
 TY  - THES
@@ -3460,6 +3656,15 @@ UR  - https://arxiv.org/abs/2410.14661
 ER  - 
 
 TY  - JOUR
+ID  - chen2022
+AU  - Chen, Rong
+TI  - Path Integral Quantum Monte Carlo Method for Light Nuclei
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2207.07246
+ER  - 
+
+TY  - JOUR
 ID  - chenliu2009
 AU  - Chen, Yuqun
 AU  - Liu, Cihua
@@ -3562,6 +3767,30 @@ SP  - 1579
 EP  - 1598
 DO  - 10.2140/agt.2007.7.1579
 UR  - https://arxiv.org/abs/0704.1313
+ER  - 
+
+TY  - JOUR
+ID  - cho2001
+AU  - Cho, Y. M.
+TI  - Knots in Condensed Matters
+PY  - 2001
+DA  - 2001
+UR  - https://arxiv.org/abs/cond-mat/0112325
+ER  - 
+
+TY  - JOUR
+ID  - cho2004
+AU  - Cho, Y. M.
+TI  - Reinterpretation of Faddeev-Niemi Knot in Skyrme Theory
+T2  - Physics Letters B
+PY  - 2004
+DA  - 2004
+VL  - 603
+IS  - 1-2
+SP  - 88
+EP  - 93
+DO  - 10.1016/j.physletb.2004.09.077
+UR  - https://doi.org/10.1016/j.physletb.2004.09.077
 ER  - 
 
 TY  - JOUR
@@ -3712,6 +3941,19 @@ SP  - 689
 EP  - 714
 DO  - 10.4007/annals.2003.157.689
 UR  - https://arxiv.org/abs/math/0110009
+ER  - 
+
+TY  - JOUR
+ID  - colaco-et-al2026
+AU  - Colaço, E. L.
+AU  - Klimas, P.
+AU  - Livramento, L. R.
+AU  - Sawado, N.
+AU  - Yanai, S.
+TI  - Compact Q-balls and Q-shells within a $CP^N$ Skyrme-Faddeev type model
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2602.15276
 ER  - 
 
 TY  - JOUR
@@ -4191,6 +4433,23 @@ DO  - 10.1137/1.9781611972443
 UR  - https://doi.org/10.1137/1.9781611972443
 ER  - 
 
+TY  - JOUR
+ID  - de-loera-hemmecke-lee2015
+AU  - De Loera, Jesus A.
+AU  - Hemmecke, Raymond
+AU  - Lee, Jon
+TI  - On Augmentation Algorithms for Linear and Integer-Linear Programming: From Edmonds-Karp to Bland and Beyond
+T2  - SIAM Journal on Optimization
+PY  - 2015
+DA  - 2015
+VL  - 25
+IS  - 4
+SP  - 2494
+EP  - 2511
+DO  - 10.1137/151002915
+UR  - https://doi.org/10.1137/151002915
+ER  - 
+
 TY  - BOOK
 ID  - dehornoy2015
 AU  - Dehornoy, Patrick
@@ -4562,6 +4821,20 @@ UR  - https://doi.org/10.1007/s00220-013-1863-2
 ER  - 
 
 TY  - JOUR
+ID  - dimofte2017
+AU  - Dimofte, Tudor
+TI  - Perturbative and nonperturbative aspects of complex Chern-Simons Theory
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2017
+DA  - 2017
+VL  - 50
+IS  - 44
+SP  - 443009
+DO  - 10.1088/1751-8121/aa6a5b
+UR  - https://doi.org/10.1088/1751-8121/aa6a5b
+ER  - 
+
+TY  - JOUR
 ID  - ding-iohara1997
 AU  - Ding, Jintai
 AU  - Iohara, Kenji
@@ -4642,6 +4915,22 @@ TI  - On the generalisation of Roth's theorem
 PY  - 2021
 DA  - 2021
 UR  - https://arxiv.org/abs/2111.12409
+ER  - 
+
+TY  - JOUR
+ID  - do-ega-sniady2012
+AU  - Dołega, Maciej
+AU  - Śniady, Piotr
+TI  - Asymptotics of characters of symmetric groups: structure of Kerov character polynomials
+T2  - Journal of Combinatorial Theory, Series A
+PY  - 2012
+DA  - 2012
+VL  - 119
+IS  - 6
+SP  - 1174
+EP  - 1193
+DO  - 10.1016/j.jcta.2012.02.008
+UR  - https://doi.org/10.1016/j.jcta.2012.02.008
 ER  - 
 
 TY  - JOUR
@@ -5113,8 +5402,12 @@ AU  - Mukherjee, Debangshu
 AU  - Neetu
 AU  - Parihar, Sanhita
 TI  - A Unitary Matrix Model for q-deformed Plancherel Growth
+T2  - Nuclear Physics B
 PY  - 2021
 DA  - 2021
+VL  - 971
+SP  - 115531
+DO  - 10.1016/j.nuclphysb.2021.115531
 UR  - https://arxiv.org/abs/2105.09342
 ER  - 
 
@@ -5148,6 +5441,15 @@ PY  - 1989
 DA  - 1989
 PB  - MIT Press
 SN  - 978-0-262-05040-1
+ER  - 
+
+TY  - JOUR
+ID  - ebert2022
+AU  - Ebert, Mark
+TI  - A new presentation of the osp(1|2)-polynomial link invariant and categorification
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2210.09583
 ER  - 
 
 TY  - BOOK
@@ -5404,6 +5706,16 @@ UR  - https://arxiv.org/abs/math/0203060
 ER  - 
 
 TY  - JOUR
+ID  - etingof-moura2002
+AU  - Etingof, Pavel
+AU  - Moura, Adriano
+TI  - On the quantum Kazhdan-Lusztig functor
+PY  - 2002
+DA  - 2002
+UR  - https://arxiv.org/abs/math/0203003
+ER  - 
+
+TY  - JOUR
 ID  - etingof-ostrik2004
 AU  - Etingof, Pavel
 AU  - Ostrik, Viktor
@@ -5454,6 +5766,17 @@ ID  - evans-berger1992
 AU  - Evans, N.W.
 AU  - Berger, M.A.
 TI  - A Hierarchy of Linking Integrals
+ER  - 
+
+TY  - JOUR
+ID  - evseev-paget-wildon2012
+AU  - Evseev, Anton
+AU  - Paget, Rowena
+AU  - Wildon, Mark
+TI  - Character deflations and a generalization of the Murnaghan--Nakayama rule
+PY  - 2012
+DA  - 2012
+UR  - https://arxiv.org/abs/1202.0067
 ER  - 
 
 TY  - CHAP
@@ -5538,6 +5861,30 @@ PB  - IOS Press
 SP  - 117
 EP  - 135
 UR  - https://arxiv.org/abs/hep-th/9408041
+ER  - 
+
+TY  - JOUR
+ID  - falbel-koseleff-rouillier2013
+AU  - Falbel, E.
+AU  - Koseleff, P. -V.
+AU  - Rouillier, F.
+TI  - Representations of fundamental groups of 3-manifolds into PGL(3,C): Exact computations in low complexity
+PY  - 2013
+DA  - 2013
+UR  - https://arxiv.org/abs/1307.6697
+ER  - 
+
+TY  - JOUR
+ID  - falbel-et-al2014
+AU  - Falbel, Elisha
+AU  - Guilloux, Antonin
+AU  - Koseleff, Pierre-Vincent
+AU  - Rouillier, Fabrice
+AU  - Thistlethwaite, Morwen
+TI  - Character varieties for SL(3,C): the figure eight knot
+PY  - 2014
+DA  - 2014
+UR  - https://arxiv.org/abs/1412.4711
 ER  - 
 
 TY  - JOUR
@@ -5674,6 +6021,22 @@ DO  - 10.1007/s00026-009-0039-4
 ER  - 
 
 TY  - JOUR
+ID  - feray-sniady2011
+AU  - Féray, Valentin
+AU  - Sniady, Piotr
+TI  - Asymptotics of characters of symmetric groups related to Stanley character formula
+T2  - Annals of Mathematics
+PY  - 2011
+DA  - 2011
+VL  - 173
+IS  - 2
+SP  - 887
+EP  - 906
+DO  - 10.4007/annals.2011.173.2.6
+UR  - https://doi.org/10.4007/annals.2011.173.2.6
+ER  - 
+
+TY  - JOUR
 ID  - feray-meliot2012
 AU  - Féray, Valentin
 AU  - Méliot, Pierre-Loïc
@@ -5701,6 +6064,37 @@ SP  - 19
 EP  - 45
 DO  - 10.1007/BF01760975
 UR  - https://doi.org/10.1007/BF01760975
+ER  - 
+
+TY  - JOUR
+ID  - fernandez-procacci2007
+AU  - Fernandez, Roberto
+AU  - Procacci, Aldo
+TI  - Cluster expansion for abstract polymer models. New bounds from an old approach
+T2  - Communications in Mathematical Physics
+PY  - 2007
+DA  - 2007
+VL  - 274
+IS  - 1
+SP  - 123
+EP  - 140
+DO  - 10.1007/s00220-007-0279-2
+UR  - https://doi.org/10.1007/s00220-007-0279-2
+ER  - 
+
+TY  - JOUR
+ID  - ferreira2009
+AU  - Ferreira, L. A.
+TI  - Exact vortex solutions in an extended Skyrme-Faddeev model
+T2  - Journal of High Energy Physics
+PY  - 2009
+DA  - 2009
+VL  - 2009
+IS  - 05
+SP  - 001
+EP  - 001
+DO  - 10.1088/1126-6708/2009/05/001
+UR  - https://doi.org/10.1088/1126-6708/2009/05/001
 ER  - 
 
 TY  - JOUR
@@ -5827,6 +6221,25 @@ IS  - 16
 SP  - 165005
 DO  - 10.1088/1361-6382/ac7a86
 UR  - https://arxiv.org/abs/2111.05556
+ER  - 
+
+TY  - JOUR
+ID  - finster-et-al2024
+AU  - Finster, Felix
+AU  - Gresnigt, Niels G.
+AU  - Isidro, J. M.
+AU  - Marciano, Antonino
+AU  - Paganini, Claudio F.
+AU  - Singh, Tejinder P.
+TI  - Causal Fermion Systems and Octonions
+T2  - Fortschritte der Physik
+PY  - 2024
+DA  - 2024
+VL  - 72
+IS  - 11
+SP  - 2400055
+DO  - 10.1002/prop.202400055
+UR  - https://doi.org/10.1002/prop.202400055
 ER  - 
 
 TY  - JOUR
@@ -6074,6 +6487,22 @@ UR  - https://arxiv.org/abs/quant-ph/0101025
 ER  - 
 
 TY  - JOUR
+ID  - freedman-he1991
+AU  - Freedman, Michael H.
+AU  - He, Zheng-Xu
+TI  - Divergence-Free Fields: Energy and Asymptotic Crossing Number
+T2  - Annals of Mathematics
+PY  - 1991
+DA  - 1991
+VL  - 134
+IS  - 1
+SP  - 189
+EP  - 229
+DO  - 10.2307/2944336
+UR  - https://doi.org/10.2307/2944336
+ER  - 
+
+TY  - JOUR
 ID  - freedman1994
 AU  - Freedman, Michael H.
 AU  - He, Zheng-Xu
@@ -6271,6 +6700,15 @@ DA  - 2003
 UR  - https://arxiv.org/abs/math/0305423
 ER  - 
 
+TY  - JOUR
+ID  - fulman2005
+AU  - Fulman, Jason
+TI  - Stein's Method and Random Character Ratios
+PY  - 2005
+DA  - 2005
+UR  - https://arxiv.org/abs/math/0508291
+ER  - 
+
 TY  - BOOK
 ID  - fulton-harris1991
 AU  - Fulton, William
@@ -6314,6 +6752,23 @@ T2  - PhD thesis, University of Waterloo
 PY  - 2016
 DA  - 2016
 UR  - https://arxiv.org/abs/1611.09182
+ER  - 
+
+TY  - JOUR
+ID  - furlan-ganchev-petkova1999
+AU  - Furlan, P.
+AU  - Ganchev, A. Ch.
+AU  - Petkova, V. B.
+TI  - An Extension of the Character Ring of sl(3) and Its Quantisation
+T2  - Communications in Mathematical Physics
+PY  - 1999
+DA  - 1999
+VL  - 202
+IS  - 3
+SP  - 701
+EP  - 733
+DO  - 10.1007/s002200050602
+UR  - https://doi.org/10.1007/s002200050602
 ER  - 
 
 TY  - JOUR
@@ -6373,6 +6828,17 @@ UR  - https://arxiv.org/abs/0907.3987
 ER  - 
 
 TY  - JOUR
+ID  - galindo-gallego-morales2026
+AU  - Galindo, César
+AU  - Gallego, Claudia
+AU  - Morales, Yiby
+TI  - Fiber Functors of Equivariantizations of Finite Tensor Categories
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2607.10525
+ER  - 
+
+TY  - JOUR
 ID  - gambaudo-ghys2005
 AU  - Gambaudo, Jean-Marc
 AU  - Ghys, Étienne
@@ -6408,6 +6874,16 @@ TI  - Symmetry enhancement and closing of knots in 3d/3d correspondence
 PY  - 2018
 DA  - 2018
 UR  - https://arxiv.org/abs/1803.04009
+ER  - 
+
+TY  - JOUR
+ID  - gao-jing2024
+AU  - Gao, Huimin
+AU  - Jing, Naihuan
+TI  - Irreducible characters of the generalized symmetric group
+PY  - 2024
+DA  - 2024
+UR  - https://arxiv.org/abs/2408.04921
 ER  - 
 
 TY  - JOUR
@@ -6498,17 +6974,6 @@ UR  - https://arxiv.org/abs/math/0508100
 ER  - 
 
 TY  - JOUR
-ID  - garoufalidis-thurston-zickert2011
-AU  - Garoufalidis, Stavros
-AU  - Thurston, Dylan P.
-AU  - Zickert, Christian K.
-TI  - The complex volume of SL(n,C)-representations of 3-manifolds
-PY  - 2011
-DA  - 2011
-UR  - https://arxiv.org/abs/1111.2828
-ER  - 
-
-TY  - JOUR
 ID  - garoufalidis-goerner-zickert2012
 AU  - Garoufalidis, Stavros
 AU  - Goerner, Matthias
@@ -6570,6 +7035,40 @@ SP  - 549
 EP  - 582
 DO  - 10.4310/CNTP.2015.v9.n3.a3
 UR  - https://arxiv.org/abs/1411.6062
+ER  - 
+
+TY  - JOUR
+ID  - garoufalidis-thurston-zickert2011
+AU  - Garoufalidis, Stavros
+AU  - Thurston, Dylan P.
+AU  - Zickert, Christian K.
+TI  - The complex volume of SL(n,C)-representations of 3-manifolds
+T2  - Duke Mathematical Journal
+PY  - 2015
+DA  - 2015
+VL  - 164
+IS  - 11
+SP  - 2099
+EP  - 2160
+DO  - 10.1215/00127094-3121185
+UR  - https://arxiv.org/abs/1111.2828
+ER  - 
+
+TY  - JOUR
+ID  - garoufalidis-goerner-zickert2015
+AU  - Garoufalidis, Stavros
+AU  - Goerner, Matthias
+AU  - Zickert, Christian K.
+TI  - The Ptolemy field of $3$-manifold-representations
+T2  - Algebraic &amp; Geometric Topology
+PY  - 2015
+DA  - 2015
+VL  - 15
+IS  - 1
+SP  - 371
+EP  - 397
+DO  - 10.2140/agt.2015.15.371
+UR  - https://doi.org/10.2140/agt.2015.15.371
 ER  - 
 
 TY  - JOUR
@@ -7057,6 +7556,40 @@ DO  - 10.1016/j.jcta.2006.03.010
 ER  - 
 
 TY  - JOUR
+ID  - gillard-sutcliffe2010
+AU  - Gillard, Mike
+AU  - Sutcliffe, Paul
+TI  - Hopf solitons in the Nicole model
+T2  - Journal of Mathematical Physics
+PY  - 2010
+DA  - 2010
+VL  - 51
+IS  - 12
+SP  - 122305
+DO  - 10.1063/1.3525805
+UR  - https://doi.org/10.1063/1.3525805
+ER  - 
+
+TY  - JOUR
+ID  - gilles2021
+AU  - Gilles, S.
+TI  - Fock--Goncharov coordinates for semisimple Lie groups
+PY  - 2021
+DA  - 2021
+UR  - https://arxiv.org/abs/2104.04941
+ER  - 
+
+TY  - JOUR
+ID  - gilles-huston2016
+AU  - Gilles, Stephen
+AU  - Huston, Peter
+TI  - An experimental investigation of Neumann's conjecture
+PY  - 2016
+DA  - 2016
+UR  - https://arxiv.org/abs/1609.08719
+ER  - 
+
+TY  - JOUR
 ID  - ginot-tradler-zeinalian2014-higher-hochschild
 AU  - Ginot, Grégory
 AU  - Tradler, Thomas
@@ -7102,6 +7635,17 @@ PY  - 1981
 DA  - 1981
 PB  - Springer-Verlag
 DO  - 10.1007/978-1-4612-4728-9
+ER  - 
+
+TY  - JOUR
+ID  - gnech-fore-lovato2023
+AU  - Gnech, A.
+AU  - Fore, B.
+AU  - Lovato, A.
+TI  - Distilling the essential elements of nuclear binding via neural-network quantum states
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2308.16266
 ER  - 
 
 TY  - JOUR
@@ -7154,6 +7698,21 @@ AU  - GOERNER, MATTHIAS
 AU  - ZICKERT, CHRISTIAN K.
 TI  - TRIANGULATION INDEPENDENT PTOLEMY VARIETIES
 UR  - https://arxiv.org/abs/1507.03238
+ER  - 
+
+TY  - JOUR
+ID  - goerner2020
+AU  - Goerner, Matthias
+TI  - Verified computations for closed hyperbolic 3-manifolds
+T2  - Bulletin of the London Mathematical Society
+PY  - 2020
+DA  - 2020
+VL  - 53
+IS  - 2
+SP  - 596
+EP  - 618
+DO  - 10.1112/blms.12445
+UR  - https://doi.org/10.1112/blms.12445
 ER  - 
 
 TY  - BOOK
@@ -7393,8 +7952,13 @@ AU  - Gresnigt, Niels
 AU  - Marcianò, Antonino
 AU  - Zappala, Emanuele
 TI  - Braided matter interactions in quantum gravity via 1-handle attachment
+T2  - Physical Review D
 PY  - 2021
 DA  - 2021
+VL  - 104
+IS  - 8
+SP  - 086021
+DO  - 10.1103/PhysRevD.104.086021
 UR  - https://arxiv.org/abs/2106.01332
 ER  - 
 
@@ -7411,6 +7975,20 @@ VL  - 83
 SP  - 747
 DO  - 10.1140/epjc/s10052-023-11923-y
 UR  - https://arxiv.org/abs/2306.13098
+ER  - 
+
+TY  - JOUR
+ID  - gresnigt2016
+AU  - Gresnigt, Niels G.
+TI  - Charge specific baryon mass relations with deformed SU_q(3) flavor symmetry
+T2  - The European Physical Journal A
+PY  - 2016
+DA  - 2016
+VL  - 52
+IS  - 10
+SP  - 321
+DO  - 10.1140/epja/i2016-16321-9
+UR  - https://doi.org/10.1140/epja/i2016-16321-9
 ER  - 
 
 TY  - CPAPER
@@ -7493,6 +8071,21 @@ DA  - 2026
 PB  - Springer Nature
 DO  - 10.1038/s41563-026-02538-1
 UR  - https://www.nature.com/articles/s41563-026-02538-1
+ER  - 
+
+TY  - JOUR
+ID  - gu-marino2022
+AU  - Gu, Jie
+AU  - Marino, Marcos
+TI  - Peacock patterns and new integer invariants in topological string theory
+T2  - SciPost Physics
+PY  - 2022
+DA  - 2022
+VL  - 12
+IS  - 2
+SP  - 058
+DO  - 10.21468/SciPostPhys.12.2.058
+UR  - https://doi.org/10.21468/SciPostPhys.12.2.058
 ER  - 
 
 TY  - JOUR
@@ -7790,6 +8383,23 @@ UR  - https://arxiv.org/abs/math/0408078
 ER  - 
 
 TY  - JOUR
+ID  - hahn-et-al2024
+AU  - Hahn, Alexander
+AU  - Murk, Sebastian
+AU  - Singh, Sukhbinder
+AU  - Brennen, Gavin K.
+TI  - Categorical Quantum Volume Operator
+T2  - Physical Review D
+PY  - 2024
+DA  - 2024
+VL  - 110
+IS  - 8
+SP  - 086013
+DO  - 10.1103/PhysRevD.110.086013
+UR  - https://doi.org/10.1103/PhysRevD.110.086013
+ER  - 
+
+TY  - JOUR
 ID  - hain1997-malcev
 AU  - Hain, Richard
 TI  - Infinitesimal presentations of the Torelli groups
@@ -7827,6 +8437,18 @@ TI  - Analytic dilogarithm identities
 PY  - 2025
 DA  - 2025
 UR  - https://arxiv.org/abs/2506.10206
+ER  - 
+
+TY  - JOUR
+ID  - halacheva-et-al2021
+AU  - Halacheva, Iva
+AU  - Licata, Anthony
+AU  - Losev, Ivan
+AU  - Yacobi, Oded
+TI  - Categorical braid group actions and cactus groups
+PY  - 2021
+DA  - 2021
+UR  - https://arxiv.org/abs/2101.05931
 ER  - 
 
 TY  - JOUR
@@ -8246,8 +8868,14 @@ ID  - hikami-kirillov2003
 AU  - Hikami, Kazuhiro
 AU  - Kirillov, Anatol N.
 TI  - Torus knot and minimal model
+T2  - Physics Letters B
 PY  - 2003
 DA  - 2003
+VL  - 575
+IS  - 3-4
+SP  - 343
+EP  - 348
+DO  - 10.1016/j.physletb.2003.09.007
 UR  - https://arxiv.org/abs/hep-th/0308152
 ER  - 
 
@@ -8371,6 +8999,38 @@ T2  - arXiv preprint
 PY  - 2002
 DA  - 2002
 UR  - https://arxiv.org/abs/physics/0203048
+ER  - 
+
+TY  - JOUR
+ID  - horowitz-schwenk2006
+AU  - Horowitz, C. J.
+AU  - Schwenk, A.
+TI  - Cluster Formation and The Virial Equation of State of Low-Density Nuclear Matter
+T2  - Nuclear Physics A
+PY  - 2006
+DA  - 2006
+VL  - 776
+IS  - 1-2
+SP  - 55
+EP  - 79
+DO  - 10.1016/j.nuclphysa.2006.05.009
+UR  - https://doi.org/10.1016/j.nuclphysa.2006.05.009
+ER  - 
+
+TY  - JOUR
+ID  - horowitz-schwenk2006b
+AU  - Horowitz, C. J.
+AU  - Schwenk, A.
+TI  - The Virial Equation of State of Low-Density Neutron Matter
+T2  - Physics Letters B
+PY  - 2006
+DA  - 2006
+VL  - 638
+IS  - 2-3
+SP  - 153
+EP  - 159
+DO  - 10.1016/j.physletb.2006.05.055
+UR  - https://doi.org/10.1016/j.physletb.2006.05.055
 ER  - 
 
 TY  - JOUR
@@ -8645,6 +9305,24 @@ SP  - 192
 EP  - 220
 DO  - 10.1112/plms/s2-2.1.192
 UR  - https://doi.org/10.1112/plms/s2-2.1.192
+ER  - 
+
+TY  - JOUR
+ID  - jaco-et-al2019
+AU  - Jaco, William
+AU  - Rubinstein, Hyam
+AU  - Spreer, Jonathan
+AU  - Tillmann, Stephan
+TI  - On minimal ideal triangulations of cusped hyperbolic 3-manifolds
+T2  - Journal of Topology
+PY  - 2019
+DA  - 2019
+VL  - 13
+IS  - 1
+SP  - 308
+EP  - 342
+DO  - 10.1112/topo.12127
+UR  - https://doi.org/10.1112/topo.12127
 ER  - 
 
 TY  - JOUR
@@ -9037,6 +9715,26 @@ UR  - https://arxiv.org/abs/2209.06973
 ER  - 
 
 TY  - JOUR
+ID  - kalfagianni-tran2015
+AU  - Kalfagianni, Efstratia
+AU  - Tran, Anh T.
+TI  - Knot Cabling and the Degree of the Colored Jones Polynomial
+PY  - 2015
+DA  - 2015
+UR  - https://arxiv.org/abs/1501.01574
+ER  - 
+
+TY  - JOUR
+ID  - kalfagianni-tran2015b
+AU  - Kalfagianni, Efstratia
+AU  - Tran, Anh T.
+TI  - Knot Cabling and the Degree of the Colored Jones Polynomial II
+PY  - 2015
+DA  - 2015
+UR  - https://arxiv.org/abs/1501.04614
+ER  - 
+
+TY  - JOUR
 ID  - kamei-9-81
 AU  - Kamei, Satoshi
 TI  - Singular Euclidean Structures on a Simplicial Complex with Weighted Edges
@@ -9082,6 +9780,35 @@ SP  - 258
 EP  - 292
 DO  - 10.1016/S0021-8693(02)00071-6
 UR  - https://www2.math.uconn.edu/~khlee/Papers/GS-Hecke.pdf
+ER  - 
+
+TY  - JOUR
+ID  - kang-kashiwara-kim2017
+AU  - Kang, Seok-Jin
+AU  - Kashiwara, Masaki
+AU  - Kim, Myungho
+TI  - Symmetric quiver Hecke algebras and R-matrices of quantum affine algebras
+T2  - Inventiones mathematicae
+PY  - 2017
+DA  - 2017
+VL  - 211
+IS  - 2
+SP  - 591
+EP  - 685
+DO  - 10.1007/s00222-017-0754-0
+UR  - https://doi.org/10.1007/s00222-017-0754-0
+ER  - 
+
+TY  - JOUR
+ID  - kang-et-al2018
+AU  - Kang, Seok-Jin
+AU  - Kashiwara, Masaki
+AU  - Kim, Myungho
+AU  - Oh, Se-jin
+TI  - Monoidal categorification of cluster algebras (merged version)
+PY  - 2018
+DA  - 2018
+UR  - https://arxiv.org/abs/1801.05145
 ER  - 
 
 TY  - JOUR
@@ -9219,6 +9946,18 @@ DO  - 10.1215/S0012-7094-94-07317-1
 UR  - https://doi.org/10.1215/S0012-7094-94-07317-1
 ER  - 
 
+TY  - JOUR
+ID  - kashiwara-et-al2020
+AU  - Kashiwara, Masaki
+AU  - Kim, Myungho
+AU  - Oh, Se-jin
+AU  - Park, Euiyong
+TI  - Braid group action on the module category of quantum affine algebras
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2004.04939
+ER  - 
+
 TY  - BOOK
 ID  - kassel1995
 AU  - Kassel, Christian
@@ -9319,6 +10058,16 @@ VL  - 9873
 SP  - 98730E
 DO  - 10.1117/12.2228510
 UR  - https://arxiv.org/abs/1603.07827
+ER  - 
+
+TY  - JOUR
+ID  - kawakami-nagasawa2019
+AU  - Kawakami, Shoya
+AU  - Nagasawa, Takeyuki
+TI  - Variational formulae and estimates of O'Hara's knot energies
+PY  - 2019
+DA  - 2019
+UR  - https://arxiv.org/abs/1908.11677
 ER  - 
 
 TY  - BOOK
@@ -9566,6 +10315,15 @@ DO  - 10.1007/s00601-022-01745-1
 ER  - 
 
 TY  - JOUR
+ID  - kikuchi2023
+AU  - Kikuchi, Ken
+TI  - Classification of connected étale algebras in pre-modular fusion categories up to rank three
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2311.15631
+ER  - 
+
+TY  - JOUR
 ID  - kimlee2018
 AU  - Kim, Sungsoon
 AU  - Lee, Dong-il
@@ -9741,6 +10499,16 @@ PB  - Springer
 DO  - 10.1007/978-3-642-60896-4
 SN  - 978-3-540-63452-2
 UR  - https://doi.org/10.1007/978-3-642-60896-4
+ER  - 
+
+TY  - JOUR
+ID  - kobayashi-nitta2013
+AU  - Kobayashi, Michikazu
+AU  - Nitta, Muneto
+TI  - Toroidal domain walls as Hopfions
+PY  - 2013
+DA  - 2013
+UR  - https://arxiv.org/abs/1304.4737
 ER  - 
 
 TY  - BOOK
@@ -9931,11 +10699,30 @@ ER  -
 TY  - JOUR
 ID  - komendarczyk2008
 AU  - Komendarczyk, Rafal
-TI  - On the third order helicity of magnetic fields on invariant domains in S³
-T2  - arXiv preprint
-PY  - 2008
-DA  - 2008
+TI  - The Third Order Helicity of Magnetic Fields via Link Maps
+T2  - Communications in Mathematical Physics
+PY  - 2009
+DA  - 2009
+VL  - 292
+IS  - 2
+SP  - 431
+EP  - 456
+DO  - 10.1007/s00220-009-0896-z
 UR  - https://arxiv.org/abs/0808.1533
+ER  - 
+
+TY  - JOUR
+ID  - komendarczyk2010
+AU  - Komendarczyk, Rafał
+TI  - The third order helicity of magnetic fields via link maps. II
+T2  - Journal of Mathematical Physics
+PY  - 2010
+DA  - 2010
+VL  - 51
+IS  - 12
+SP  - 122702
+DO  - 10.1063/1.3516611
+UR  - https://doi.org/10.1063/1.3516611
 ER  - 
 
 TY  - JOUR
@@ -10046,6 +10833,22 @@ SP  - 97
 EP  - 117
 DO  - 10.1016/S1385-7258(89)80020-4
 UR  - https://doi.org/10.1016/S1385-7258(89)80020-4
+ER  - 
+
+TY  - JOUR
+ID  - korber-berkowitz-luu2017
+AU  - Körber, Christopher
+AU  - Berkowitz, Evan
+AU  - Luu, Thomas
+TI  - Sampling General N-Body Interactions with Auxiliary Fields
+T2  - EPL (Europhysics Letters)
+PY  - 2017
+DA  - 2017
+VL  - 119
+IS  - 6
+SP  - 60006
+DO  - 10.1209/0295-5075/119/60006
+UR  - https://doi.org/10.1209/0295-5075/119/60006
 ER  - 
 
 TY  - JOUR
@@ -10307,6 +11110,15 @@ UR  - https://doi.org/10.2307/2373270
 ER  - 
 
 TY  - JOUR
+ID  - lasenby2022
+AU  - Lasenby, Anthony
+TI  - Some recent results for $SU(3)$ and Octonions within the Geometric Algebra approach to the fundamental forces of nature
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2202.06733
+ER  - 
+
+TY  - JOUR
 ID  - lasy2012
 AU  - Lasy, Trafim
 TI  - Markov property and Khovanov-Rozansky homology: Coxeter case
@@ -10336,6 +11148,38 @@ SP  - 365
 EP  - 411
 DO  - 10.1090/tran/6334
 UR  - https://arxiv.org/abs/1302.4058
+ER  - 
+
+TY  - JOUR
+ID  - laurence-stredulinsky2000cras
+AU  - Laurence, Peter
+AU  - Stredulinsky, Edward
+TI  - A lower bound for the energy of magnetic fields supported in linked tori
+T2  - Comptes Rendus de l'Académie des Sciences - Series I - Mathematics
+PY  - 2000
+DA  - 2000
+VL  - 331
+IS  - 3
+SP  - 201
+EP  - 206
+DO  - 10.1016/S0764-4442(00)01598-6
+UR  - https://doi.org/10.1016/S0764-4442(00)01598-6
+ER  - 
+
+TY  - JOUR
+ID  - laurence-stredulinsky2000
+AU  - Laurence, Peter
+AU  - Stredulinsky, Edward
+TI  - Asymptotic Massey products, induced currents and Borromean torus links
+T2  - Journal of Mathematical Physics
+PY  - 2000
+DA  - 2000
+VL  - 41
+IS  - 5
+SP  - 3170
+EP  - 3191
+DO  - 10.1063/1.533299
+UR  - https://doi.org/10.1063/1.533299
 ER  - 
 
 TY  - CHAP
@@ -10619,8 +11463,14 @@ ID  - lentner-mombelli2023
 AU  - Lentner, Simon
 AU  - Mombelli, Martín
 TI  - Fibre functors and reconstruction of Hopf algebras
-PY  - 2023
-DA  - 2023
+T2  - Canadian Journal of Mathematics
+PY  - 2024
+DA  - 2024
+VL  - 77
+IS  - 5
+SP  - 1718
+EP  - 1761
+DO  - 10.4153/S0008414X24000531
 UR  - https://arxiv.org/abs/2311.14221
 ER  - 
 
@@ -10792,6 +11642,15 @@ UR  - https://arxiv.org/abs/2302.04022
 ER  - 
 
 TY  - JOUR
+ID  - libedinsky2017
+AU  - Libedinsky, Nicolas
+TI  - Gentle introduction to Soergel bimodules I: The basics
+PY  - 2017
+DA  - 2017
+UR  - https://arxiv.org/abs/1702.00039
+ER  - 
+
+TY  - JOUR
 ID  - lichnerowicz1963
 AU  - Lichnerowicz, André
 TI  - Spineurs harmoniques
@@ -10866,6 +11725,15 @@ EP  - 316
 ER  - 
 
 TY  - JOUR
+ID  - liu2008
+AU  - Liu, Qihou
+TI  - On the cable expansion formula
+PY  - 2008
+DA  - 2008
+UR  - https://arxiv.org/abs/0810.1697
+ER  - 
+
+TY  - JOUR
 ID  - liu-quintin-afshordi
 AU  - Liu, Ruolin
 AU  - Quintin, Jerome
@@ -10900,6 +11768,22 @@ SP  - 115
 EP  - 118
 DO  - 10.2307/2266895
 UR  - https://doi.org/10.2307/2266895
+ER  - 
+
+TY  - JOUR
+ID  - lobo-ward2011
+AU  - Lobo, J. Silva
+AU  - Ward, R. S.
+TI  - Generalized Skyrme Crystals
+T2  - Physics Letters B
+PY  - 2011
+DA  - 2011
+VL  - 696
+IS  - 3
+SP  - 283
+EP  - 287
+DO  - 10.1016/j.physletb.2010.12.037
+UR  - https://doi.org/10.1016/j.physletb.2010.12.037
 ER  - 
 
 TY  - BOOK
@@ -11249,6 +12133,16 @@ UR  - https://arxiv.org/abs/math/0307351
 ER  - 
 
 TY  - JOUR
+ID  - majid-simao2022
+AU  - Majid, Shahn
+AU  - Simão, Francisco
+TI  - Quantum Jet Bundles
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2202.03067
+ER  - 
+
+TY  - JOUR
 ID  - malcev1949
 AU  - Mal'cev, A. I.
 TI  - Nilpotent torsion-free groups
@@ -11594,6 +12488,20 @@ UR  - https://arxiv.org/abs/2509.02365
 ER  - 
 
 TY  - JOUR
+ID  - mcphail-snyder2025
+AU  - McPhail-Snyder, Calvin
+TI  - Octahedral coordinates from the Wirtinger presentation
+T2  - Geometriae Dedicata
+PY  - 2025
+DA  - 2025
+VL  - 219
+IS  - 4
+SP  - 53
+DO  - 10.1007/s10711-025-01012-7
+UR  - https://doi.org/10.1007/s10711-025-01012-7
+ER  - 
+
+TY  - JOUR
 ID  - mcphail-snyder-reshetikhin2025
 AU  - McPhail-Snyder, Calvin
 AU  - Reshetikhin, Nicolai
@@ -11665,6 +12573,24 @@ UR  - https://arxiv.org/abs/1011.1343
 ER  - 
 
 TY  - JOUR
+ID  - meliot2010
+AU  - Méliot, Pierre-Loïc
+TI  - Kerov's central limit theorem for Schur-Weyl measures of parameter 1/2
+PY  - 2010
+DA  - 2010
+UR  - https://arxiv.org/abs/1009.4034
+ER  - 
+
+TY  - JOUR
+ID  - meliot2011
+AU  - Méliot, Pierre-Loïc
+TI  - A central limit theorem for the characters of the infinite symmetric group and of the infinite Hecke algebra
+PY  - 2011
+DA  - 2011
+UR  - https://arxiv.org/abs/1105.0091
+ER  - 
+
+TY  - JOUR
 ID  - mellor-melvin2003
 AU  - Mellor, Blake
 AU  - Melvin, Paul
@@ -11729,6 +12655,15 @@ SP  - 306
 EP  - 307
 DO  - 10.1119/1.10184
 UR  - https://doi.org/10.1119/1.10184
+ER  - 
+
+TY  - JOUR
+ID  - meusburger2022
+AU  - Meusburger, Catherine
+TI  - State sum models with defects based on spherical fusion categories
+PY  - 2022
+DA  - 2022
+UR  - https://arxiv.org/abs/2205.06874
 ER  - 
 
 TY  - JOUR
@@ -12053,6 +12988,22 @@ UR  - https://arxiv.org/abs/1205.1453
 ER  - 
 
 TY  - JOUR
+ID  - morrison-snyder2012
+AU  - Morrison, Scott
+AU  - Snyder, Noah
+TI  - Non-cyclotomic fusion categories
+T2  - Transactions of the American Mathematical Society
+PY  - 2012
+DA  - 2012
+VL  - 364
+IS  - 9
+SP  - 4713
+EP  - 4733
+DO  - 10.1090/S0002-9947-2012-05498-5
+UR  - https://doi.org/10.1090/S0002-9947-2012-05498-5
+ER  - 
+
+TY  - JOUR
 ID  - morton1986
 AU  - Morton, Hugh R.
 TI  - Seifert circles and knot polynomials
@@ -12122,6 +13073,26 @@ VL  - 34
 SP  - 53
 EP  - 104
 UR  - https://www.numdam.org/item/PMIHES_1968__34__53_0/
+ER  - 
+
+TY  - JOUR
+ID  - mueger-roberts-tuset2002
+AU  - Mueger, M.
+AU  - Roberts, J. E.
+AU  - Tuset, L.
+TI  - Representations of algebraic quantum groups and reconstruction theorems for tensor categories
+PY  - 2002
+DA  - 2002
+UR  - https://arxiv.org/abs/math/0203206
+ER  - 
+
+TY  - JOUR
+ID  - mueger2001
+AU  - Mueger, Michael
+TI  - From Subfactors to Categories and Topology II. The quantum double of tensor categories and subfactors
+PY  - 2001
+DA  - 2001
+UR  - https://arxiv.org/abs/math/0111205
 ER  - 
 
 TY  - JOUR
@@ -12215,8 +13186,12 @@ TY  - JOUR
 ID  - murakami2000yokota
 AU  - Murakami, Hitoshi
 TI  - Kashaev's invariant and the volume of a hyperbolic knot after Y. Yokota
-PY  - 2000
-DA  - 2000
+T2  - Physics and Combinatorics
+PY  - 2001
+DA  - 2001
+SP  - 244
+EP  - 272
+DO  - 10.1142/9789812810199_0008
 UR  - https://arxiv.org/abs/math/0008027v1
 ER  - 
 
@@ -12760,6 +13735,31 @@ UR  - https://arxiv.org/abs/math/0006057
 ER  - 
 
 TY  - JOUR
+ID  - nimershiem2023
+AU  - Nimershiem, Barbara
+TI  - Geometric triangulations of a family of hyperbolic 3-braids
+T2  - Algebraic &amp; Geometric Topology
+PY  - 2023
+DA  - 2023
+VL  - 23
+IS  - 9
+SP  - 4309
+EP  - 4348
+DO  - 10.2140/agt.2023.23.4309
+UR  - https://doi.org/10.2140/agt.2023.23.4309
+ER  - 
+
+TY  - JOUR
+ID  - nuiten-toen2025
+AU  - Nuiten, Joost
+AU  - Toen, Bertrand
+TI  - Theta-Categories and Tannakian duality
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2508.03145
+ER  - 
+
+TY  - JOUR
 ID  - nurowski-trautman2002
 AU  - Nurowski, Paweł
 AU  - Trautman, Andrzej
@@ -12957,6 +13957,16 @@ SP  - 21
 EP  - 33
 DO  - 10.1016/j.nuclphysb.2006.10.033
 UR  - https://doi.org/10.1016/j.nuclphysb.2006.10.033
+ER  - 
+
+TY  - JOUR
+ID  - opdam-solleveld2010
+AU  - Opdam, Eric
+AU  - Solleveld, Maarten
+TI  - A formula of Arthur and affine Hecke algebras
+PY  - 2010
+DA  - 2010
+UR  - https://arxiv.org/abs/1011.0679
 ER  - 
 
 TY  - JOUR
@@ -13298,6 +14308,22 @@ T2  - Reports on Progress in Physics
 PY  - 1995
 DA  - 1995
 UR  - https://arxiv.org/abs/hep-ph/9502366
+ER  - 
+
+TY  - JOUR
+ID  - pieper-wiringa2001
+AU  - Pieper, Steven C.
+AU  - Wiringa, R. B.
+TI  - Quantum Monte Carlo Calculations of Light Nuclei
+T2  - Annual Review of Nuclear and Particle Science
+PY  - 2001
+DA  - 2001
+VL  - 51
+IS  - 1
+SP  - 53
+EP  - 90
+DO  - 10.1146/annurev.nucl.51.101701.132506
+UR  - https://doi.org/10.1146/annurev.nucl.51.101701.132506
 ER  - 
 
 TY  - JOUR
@@ -13786,6 +14812,16 @@ UR  - https://arxiv.org/abs/0807.0004
 ER  - 
 
 TY  - JOUR
+ID  - rawdon-simon2001
+AU  - Rawdon, Eric J.
+AU  - Simon, Jonathan
+TI  - Moebius energy of thick knots
+PY  - 2001
+DA  - 2001
+UR  - https://arxiv.org/abs/math/0108215
+ER  - 
+
+TY  - JOUR
 ID  - raychev1998
 AU  - Raychev, P. P.
 AU  - Roussev, R. P.
@@ -13839,6 +14875,15 @@ TI  - Virial Expansions for Correlation Functions in Canonical Ensemble
 PY  - 2022
 DA  - 2022
 UR  - https://arxiv.org/abs/2205.07095
+ER  - 
+
+TY  - JOUR
+ID  - regev2013
+AU  - Regev, Amitai
+TI  - The Murnaghan-Nakayama rule and some virtual S_n characters
+PY  - 2013
+DA  - 2013
+UR  - https://arxiv.org/abs/1306.3655
 ER  - 
 
 TY  - JOUR
@@ -14307,6 +15352,35 @@ PY  - 2001
 DA  - 2001
 PB  - Springer
 SN  - 978-0-387-95067-9
+ER  - 
+
+TY  - JOUR
+ID  - saito-zappala2026
+AU  - Saito, Masahico
+AU  - Zappala, Emanuele
+TI  - Quantum Cocycle Invariants of Knots from Yang-Baxter Cohomology
+T2  - Journal of Geometry and Physics
+PY  - 2026
+DA  - 2026
+VL  - 230
+SP  - 105985
+DO  - 10.1016/j.geomphys.2026.105985
+UR  - https://doi.org/10.1016/j.geomphys.2026.105985
+ER  - 
+
+TY  - JOUR
+ID  - samoilenka-shnir2017
+AU  - Samoilenka, A.
+AU  - Shnir, Ya.
+TI  - Fractional Hopfions in the Faddeev-Skyrme model with a symmetry breaking potential
+T2  - Journal of High Energy Physics
+PY  - 2017
+DA  - 2017
+VL  - 2017
+IS  - 9
+SP  - 29
+DO  - 10.1007/JHEP09(2017)029
+UR  - https://doi.org/10.1007/JHEP09(2017)029
 ER  - 
 
 TY  - JOUR
@@ -14810,6 +15884,21 @@ UR  - https://arxiv.org/abs/math/0411647
 ER  - 
 
 TY  - JOUR
+ID  - sniady2005
+AU  - Sniady, Piotr
+TI  - Gaussian fluctuations of characters of symmetric groups and of Young diagrams
+T2  - Probability Theory and Related Fields
+PY  - 2005
+DA  - 2005
+VL  - 136
+IS  - 2
+SP  - 263
+EP  - 297
+DO  - 10.1007/s00440-005-0483-y
+UR  - https://doi.org/10.1007/s00440-005-0483-y
+ER  - 
+
+TY  - JOUR
 ID  - sokal1980
 AU  - Sokal, Alan D.
 TI  - An improvement of Watson's theorem on Borel summability
@@ -14937,6 +16026,20 @@ UR  - https://arxiv.org/abs/1910.12400
 ER  - 
 
 TY  - JOUR
+ID  - steenebrugge-vorderobermeier2022
+AU  - Steenebrügge, Daniel
+AU  - Vorderobermeier, Nicole
+TI  - On the Analyticity of Critical Points of the Generalized Integral Menger Curvature in the Hilbert Case
+T2  - Nonlinear Analysis
+PY  - 2022
+DA  - 2022
+VL  - 221
+SP  - 112858
+DO  - 10.1016/j.na.2022.112858
+UR  - https://doi.org/10.1016/j.na.2022.112858
+ER  - 
+
+TY  - JOUR
 ID  - steinberg1964
 AU  - Steinberg, Robert
 TI  - Differential equations invariant under finite reflection groups
@@ -14946,6 +16049,15 @@ DA  - 1964
 VL  - 112
 SP  - 392
 EP  - 400
+ER  - 
+
+TY  - JOUR
+ID  - stoimenow2006
+AU  - Stoimenow, A.
+TI  - Properties of closed 3-braids
+PY  - 2006
+DA  - 2006
+UR  - https://arxiv.org/abs/math/0606435
 ER  - 
 
 TY  - JOUR
@@ -15051,6 +16163,21 @@ TI  - The stretched horizon and black hole complementarity
 PY  - 1993
 DA  - 1993
 UR  - https://arxiv.org/abs/hep-th/9306069
+ER  - 
+
+TY  - JOUR
+ID  - sutcliffe2007
+AU  - Sutcliffe, Paul
+TI  - Knots in the Skyrme-Faddeev model
+T2  - Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences
+PY  - 2007
+DA  - 2007
+VL  - 463
+IS  - 2087
+SP  - 3001
+EP  - 3020
+DO  - 10.1098/rspa.2007.0038
+UR  - https://doi.org/10.1098/rspa.2007.0038
 ER  - 
 
 TY  - JOUR
@@ -15257,6 +16384,21 @@ DA  - 1967
 PB  - Academic Press
 SP  - 305
 EP  - 347
+ER  - 
+
+TY  - JOUR
+ID  - tate2013
+AU  - Tate, Stephen James
+TI  - Virial Expansion Bounds
+T2  - Journal of Statistical Physics
+PY  - 2013
+DA  - 2013
+VL  - 153
+IS  - 2
+SP  - 325
+EP  - 338
+DO  - 10.1007/s10955-013-0831-8
+UR  - https://doi.org/10.1007/s10955-013-0831-8
 ER  - 
 
 TY  - JOUR
@@ -15621,6 +16763,23 @@ UR  - https://doi.org/10.1007/s002050050099
 ER  - 
 
 TY  - JOUR
+ID  - tseng-lai-yu2023
+AU  - Tseng, Pin-Chieh
+AU  - Lai, Ching-Yi
+AU  - Yu, Wei-Hsuan
+TI  - Semidefinite programming bounds for binary codes from a split Terwilliger algebra
+T2  - Designs, Codes and Cryptography
+PY  - 2023
+DA  - 2023
+VL  - 91
+IS  - 10
+SP  - 3241
+EP  - 3262
+DO  - 10.1007/s10623-023-01250-4
+UR  - https://doi.org/10.1007/s10623-023-01250-4
+ER  - 
+
+TY  - JOUR
 ID  - tsoukalas-etal2026
 AU  - Tsoukalas, George
 AU  - Kovsharov, Anton
@@ -15774,6 +16933,15 @@ UR  - https://www.texmacs.org/joris/ln/ln.pdf
 ER  - 
 
 TY  - JOUR
+ID  - van-der-hulst2026
+AU  - van der Hulst, Rolf
+TI  - Folding Mixed-Integer Linear Programs and Reflection Symmetries
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2603.12136
+ER  - 
+
+TY  - JOUR
 ID  - vanderput2006
 AU  - van der Put, Marius
 TI  - Analytic q-difference equations
@@ -15824,6 +16992,21 @@ ID  - vancea2019
 AU  - Vancea, Ion V.
 TI  - Knots and the Maxwell Equations
 UR  - https://arxiv.org/abs/1911.04486
+ER  - 
+
+TY  - JOUR
+ID  - vasselli2014
+AU  - Vasselli, Ezio
+TI  - Presheaves of superselection structures in curved spacetimes
+T2  - Communications in Mathematical Physics
+PY  - 2014
+DA  - 2014
+VL  - 335
+IS  - 2
+SP  - 895
+EP  - 933
+DO  - 10.1007/s00220-014-2251-2
+UR  - https://doi.org/10.1007/s00220-014-2251-2
 ER  - 
 
 TY  - JOUR
@@ -16055,6 +17238,20 @@ TI  - Zur Theorie der Kernmassen
 T2  - Zeitschrift für Physik
 PY  - 1935
 DA  - 1935
+ER  - 
+
+TY  - JOUR
+ID  - vorderobermeier2020
+AU  - Vorderobermeier, Nicole
+TI  - On the regularity of critical points for O'Hara's knot energies: From smoothness to analyticity
+T2  - Communications in Contemporary Mathematics
+PY  - 2020
+DA  - 2020
+VL  - 23
+IS  - 08
+SP  - 2050045
+DO  - 10.1142/S0219199720500455
+UR  - https://doi.org/10.1142/S0219199720500455
 ER  - 
 
 TY  - JOUR
@@ -16598,6 +17795,15 @@ DA  - 1957
 VL  - 105
 SP  - 1413
 DO  - 10.1103/PhysRev.105.1413
+ER  - 
+
+TY  - JOUR
+ID  - wynner2025
+AU  - Wynner, Ethan Eugene
+TI  - Soergel bimodules and Kazhdan-Lusztig polynomials
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2501.03424
 ER  - 
 
 TY  - JOUR

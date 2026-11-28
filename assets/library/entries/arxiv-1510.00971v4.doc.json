@@ -1657,7 +1657,7 @@
           "heading": false
         },
         {
-          "term": "laplace-beltrami operator",
+          "term": "periodic elliptic",
           "heading": false
         }
       ],
@@ -2508,11 +2508,11 @@
       "heading": false
     },
     {
-      "term": "periodic magnetic",
+      "term": "isospectral periodic",
       "heading": false
     },
     {
-      "term": "isospectral periodic",
+      "term": "periodic magnetic",
       "heading": false
     },
     {

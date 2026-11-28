@@ -1003,8 +1003,8 @@
           "heading": false
         },
         {
-          "term": "correspondence",
-          "heading": true
+          "term": "left text",
+          "heading": false
         }
       ],
       "extract": "The following result is proved in [@GaroufalidisThurstonZickert] for $\\mathop{\\mathrm{SL}}(n,\\mathbb C)$. For $n=2$ the correspondence is particularly simple, and is illustrated in Figure [1](#fig:FundamentalCorrespondence){reference-type=\"ref\" reference=\"fig:FundamentalCorrespondence\"}. ::: theorem We have a one-to-one-correspondence $$\\label{eq:FundamentalCorrespondence} \\left\\{\\text{Generic",

@@ -2,23 +2,31 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, qou/, rust-api/, schema-docs/, simulators/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: lean/, payload/, slices/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, qou/, rust-api/, schema-docs/, simulators/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "code/",
+   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
+  },
+  {
+   "what": "the theme's side bar (#site-nav)",
+   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 67843,
+  "pages": 69897,
   "counts": {
-   "siteNav": 0,
-   "search": 58623,
-   "navbarRow": 58623,
-   "rail": 61253,
-   "translationMeta": 4516
+   "siteNav": 1,
+   "search": 59816,
+   "navbarRow": 59816,
+   "rail": 62469,
+   "translationMeta": 5372
   },
   "dirs": [
    "ar",
@@ -27,6 +35,7 @@
    "beans",
    "cat-harness",
    "cat-harness-tools",
+   "code",
    "contributing",
    "directory",
    "en",
@@ -61,13 +70,13 @@
   ]
  },
  "candidate": {
-  "pages": 67870,
+  "pages": 68624,
   "counts": {
    "siteNav": 0,
-   "search": 58637,
-   "navbarRow": 58637,
-   "rail": 61269,
-   "translationMeta": 4519
+   "search": 59173,
+   "navbarRow": 59173,
+   "rail": 61806,
+   "translationMeta": 4720
   },
   "dirs": [
    "ar",
@@ -85,13 +94,11 @@
    "id-lookup",
    "leitner2005-formal-groups",
    "ns",
-   "payload",
    "process",
    "qa",
    "quantum-observable-universe",
    "ru",
    "skill",
-   "slices",
    "speculative-open-problems",
    "tools",
    "translationSource",

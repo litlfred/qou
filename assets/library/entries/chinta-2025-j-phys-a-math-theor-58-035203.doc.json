@@ -314,7 +314,7 @@
           "heading": false
         },
         {
-          "term": "laplacian",
+          "term": "tix",
           "heading": false
         }
       ],
@@ -394,12 +394,12 @@
           "heading": false
         },
         {
-          "term": "identities",
-          "heading": true
-        },
-        {
           "term": "bessel function",
           "heading": false
+        },
+        {
+          "term": "identities",
+          "heading": true
         },
         {
           "term": "chinta",

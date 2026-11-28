@@ -414,6 +414,10 @@
           "heading": false
         },
         {
+          "term": "singular chain",
+          "heading": false
+        },
+        {
           "term": "chain homotopy",
           "heading": false
         },
@@ -435,10 +439,6 @@
         },
         {
           "term": "same piece",
-          "heading": false
-        },
-        {
-          "term": "injectivity radius",
           "heading": false
         }
       ],

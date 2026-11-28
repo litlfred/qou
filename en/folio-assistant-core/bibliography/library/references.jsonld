@@ -7799,6 +7799,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0808.1533v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0906.3494v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "THE THIRD ORDER HELICITY OF MAGNETIC FIELDS VIA LINK MAPS II",
+      "dcterms:creator": [
+        "KOMENDARCZYK∗, R."
+      ],
+      "dcterms:issued": "D:20181030",
+      "dcterms:identifier": "https://arxiv.org/abs/0906.3494",
+      "dcterms:abstract": "In this sequel we extend the derivation of the third order helicity to magnetic ﬁelds supported on unlinked domains in 3-space. The formula is expressed in terms of generators of the deRham cohomology of the conﬁguration space of three points in R3, which is a more practical domain from the perspective of applications. It also admits an ergodic interpretation as an average asymptotic Milnor ¯µ123-invariant and allows us to obtain the L2-energy bound for the magnetic ﬁeld. As an intermediate step we derive an integral formula for Milnor ¯µ123-invariant for parametrized Borromean links in R3.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0906.3494v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0906.3494v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0808.1533v3",
       "@type": [
         "fabio:Work",

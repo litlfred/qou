@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1701,
+      "count": 1703,
       "unit": "open beans"
     }
   },
@@ -32898,6 +32898,22 @@
       "file": "beans/defs/qou-ccst--finding-bw-no-pair-for-parallel-polarizations-cont.md"
     },
     {
+      "id": "qou-cd2y",
+      "title": "GAP: beta-stability-line probe is degenerate either way — isobar-flat ruled binding, E_EM alone flips all pairs to β⁺; q0-stamp gate held red",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-myts",
+      "blocking": [],
+      "blockedBy": [
+        "qou-fiiz"
+      ],
+      "createdAt": "2026-11-28T22:20:58Z",
+      "updatedAt": "2026-11-28T22:20:58Z",
+      "preview": "**Found 2026-11-28 by the precision-gates drain (branch `claude/precision-gates-green-20261128*`).** Gate: `scripts/precision-gates.sh`, the q0-anchor stamp check on `computations/probes/beta_stability_line_probe.witness.json` (stem declared `physical_proton` in `computations/q0_anchor_manifest.json`, #10181). The gate stays RED on purpose: regenerating the witness flips its physics result, and th",
+      "file": "beans/defs/qou-cd2y--gap-beta-stability-line-probe-is-degenerate-either.md"
+    },
+    {
       "id": "qou-cdh1",
       "title": "H1 (hygiene): register the 2026-08-15 ruling in the trace-convention registry",
       "status": "completed",
@@ -39543,6 +39559,22 @@
       "updatedAt": "2026-08-15T00:14:55Z",
       "preview": "",
       "file": "beans/defs/qou-fiag--session-a-ω-route-c-m2-o2-mechanism-conditional-o.md"
+    },
+    {
+      "id": "qou-fiiz",
+      "title": "GAP: nuclear Coulomb E_EM in mass_table_comprehensive is conditional — r_rms coefficient on ħc/m_π and A^(1/3) law not derived",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-myts",
+      "blocking": [
+        "qou-cd2y"
+      ],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T22:20:59Z",
+      "updatedAt": "2026-11-28T22:20:59Z",
+      "preview": "**Found 2026-11-28 by the precision-gates drain.** Blocks the β-stability witness regeneration (qou-cd2y).\n\n`computations/mass_table_comprehensive.py` (~l.733) wires\n`E_EM = em_energy_mev(Z, A, r_rms_cal3_conditional(A))` for Z ≥ 2 into `m_ruled_em_MeV`.\n\n## Provenance verdict: NOT canonical (conditional), nothing fitted\n\n- `r_rms_cal3_conditional(A)` = √(3/5)·`nuclear_radius_fm(A)` in `computatio",
+      "file": "beans/defs/qou-fiiz--gap-nuclear-coulomb-e-em-in-mass-table-comprehensi.md"
     },
     {
       "id": "qou-filh",
@@ -87749,6 +87781,13 @@
       ]
     },
     {
+      "blocker": "qou-fiiz",
+      "blocked": "qou-cd2y",
+      "declaredOn": [
+        "blocking"
+      ]
+    },
+    {
       "blocker": "qou-fvzm",
       "blocked": "qou-l2t2",
       "declaredOn": [
@@ -88945,14 +88984,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 23,
-        "total": 838,
+        "total": 840,
         "closed": 304,
-        "open": 534,
+        "open": 536,
         "inProgress": 270,
-        "todo": 264,
+        "todo": 266,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3627684964200477
+        "share": 0.3619047619047619
       },
       {
         "id": "qou-lpep",
@@ -89031,8 +89070,8 @@
       }
     ],
     "orphanOpen": 45,
-    "openTotal": 1701,
-    "coveredOpen": 1649,
+    "openTotal": 1703,
+    "coveredOpen": 1651,
     "duplicateIds": 0
   }
 }

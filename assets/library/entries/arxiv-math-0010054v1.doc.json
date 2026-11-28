@@ -1164,12 +1164,12 @@
           "heading": false
         },
         {
-          "term": "derivative",
-          "heading": true
-        },
-        {
           "term": "surjectivity",
           "heading": false
+        },
+        {
+          "term": "derivative",
+          "heading": true
         },
         {
           "term": "invertibility",

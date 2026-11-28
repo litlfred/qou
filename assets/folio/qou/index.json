@@ -6874,7 +6874,7 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 14614,
+          "bytes": 14676,
           "size": "14.3 KB"
         },
         {
@@ -7281,6 +7281,31 @@
           "path": "quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.ts",
           "bytes": 780,
           "size": "780 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.jsonld",
+          "bytes": 2636,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.lean",
+          "bytes": 19626,
+          "size": "19.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.md",
+          "bytes": 8294,
+          "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.qa.json",
+          "bytes": 35128,
+          "size": "34.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/divided-power-and-q-exponential-tangent-dictionary.ts",
+          "bytes": 2059,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/eigenbasis-structural-lemmas.jsonld",
@@ -30888,6 +30913,11 @@
           "size": "7.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/GeneralNJucysMurphyAndBernsteinCenter.lean",
+          "bytes": 64190,
+          "size": "62.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/Generators.lean",
           "bytes": 2763,
           "size": "2.7 KB"
@@ -31006,6 +31036,11 @@
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeBraidedCategoryScaffoldInstances.lean",
           "bytes": 3277,
           "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeBraidedMonoidalCategory.lean",
+          "bytes": 169117,
+          "size": "165.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeBraidedPresentationRank.lean",
@@ -31506,6 +31541,11 @@
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HookLengthAddCell.lean",
           "bytes": 6382,
           "size": "6.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HookSquareContentAndMayaPolynomial.lean",
+          "bytes": 64047,
+          "size": "62.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HookSumComplete.lean",
@@ -35094,8 +35134,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 129577,
-          "size": "126.5 KB"
+          "bytes": 129757,
+          "size": "126.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/AJMinimality.lean",
@@ -106134,8 +106174,8 @@
         },
         {
           "path": "references/aishwarya-rotem2023.json",
-          "bytes": 822,
-          "size": "822 B"
+          "bytes": 1182,
+          "size": "1.2 KB"
         },
         {
           "path": "references/aistleitner-borda2025.json",
@@ -106273,6 +106313,11 @@
           "size": "699 B"
         },
         {
+          "path": "references/andruskiewitsch-et-al2012.json",
+          "bytes": 1114,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/angeli-marinova2013.json",
           "bytes": 757,
           "size": "757 B"
@@ -106281,6 +106326,11 @@
           "path": "references/aniceto-basar-schiappa2019.json",
           "bytes": 1067,
           "size": "1.0 KB"
+        },
+        {
+          "path": "references/anokhina-morozov-popolitov2021.json",
+          "bytes": 1186,
+          "size": "1.2 KB"
         },
         {
           "path": "references/apery1979.json",
@@ -106558,6 +106608,11 @@
           "size": "777 B"
         },
         {
+          "path": "references/bajnok-boldis-le-plat2025.json",
+          "bytes": 1019,
+          "size": "1019 B"
+        },
+        {
           "path": "references/bakalovkirillov2001.json",
           "bytes": 522,
           "size": "522 B"
@@ -106636,6 +106691,11 @@
           "path": "references/barrett1993.json",
           "bytes": 1098,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/bartlett2015.json",
+          "bytes": 829,
+          "size": "829 B"
         },
         {
           "path": "references/baseilhac-benedetti-fibred.json",
@@ -106723,6 +106783,11 @@
           "size": "607 B"
         },
         {
+          "path": "references/benkart-et-al2011.json",
+          "bytes": 1100,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/bennequin1983.json",
           "bytes": 1110,
           "size": "1.1 KB"
@@ -106799,8 +106864,8 @@
         },
         {
           "path": "references/bettin-drappeau2019.json",
-          "bytes": 1269,
-          "size": "1.2 KB"
+          "bytes": 1515,
+          "size": "1.5 KB"
         },
         {
           "path": "references/beukers1979.json",
@@ -106943,6 +107008,11 @@
           "size": "943 B"
         },
         {
+          "path": "references/birman-menasco2008.json",
+          "bytes": 916,
+          "size": "916 B"
+        },
+        {
           "path": "references/birman-williams1983.json",
           "bytes": 934,
           "size": "934 B"
@@ -106974,8 +107044,8 @@
         },
         {
           "path": "references/black2010.json",
-          "bytes": 667,
-          "size": "667 B"
+          "bytes": 1059,
+          "size": "1.0 KB"
         },
         {
           "path": "references/blair2010.json",
@@ -106996,6 +107066,26 @@
           "path": "references/blanes-casas-oteo-ros2009.json",
           "bytes": 1156,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/blatt-reiter-schikorra2015.json",
+          "bytes": 1166,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/blatt-reiter-schikorra2019.json",
+          "bytes": 983,
+          "size": "983 B"
+        },
+        {
+          "path": "references/blatt-reiter2011.json",
+          "bytes": 894,
+          "size": "894 B"
+        },
+        {
+          "path": "references/blatt-reiter2013.json",
+          "bytes": 892,
+          "size": "892 B"
         },
         {
           "path": "references/bleecker1981.json",
@@ -107031,6 +107121,11 @@
           "path": "references/bloom2026.json",
           "bytes": 870,
           "size": "870 B"
+        },
+        {
+          "path": "references/bodi-herr-joswig2011.json",
+          "bytes": 1151,
+          "size": "1.1 KB"
         },
         {
           "path": "references/bohm-nill-szlachanyi1999-weak-hopf.json",
@@ -107224,8 +107319,8 @@
         },
         {
           "path": "references/brundan2017.json",
-          "bytes": 709,
-          "size": "709 B"
+          "bytes": 946,
+          "size": "946 B"
         },
         {
           "path": "references/brundankleshchev2009.json",
@@ -107261,6 +107356,11 @@
           "path": "references/buffenoir-roche1999.json",
           "bytes": 622,
           "size": "622 B"
+        },
+        {
+          "path": "references/buffenoir-roche2000.json",
+          "bytes": 1096,
+          "size": "1.1 KB"
         },
         {
           "path": "references/buffenoir1995.json",
@@ -107373,9 +107473,19 @@
           "size": "559 B"
         },
         {
+          "path": "references/chae2024.json",
+          "bytes": 976,
+          "size": "976 B"
+        },
+        {
           "path": "references/chakraborty-pal2003.json",
           "bytes": 582,
           "size": "582 B"
+        },
+        {
+          "path": "references/chambers-wall-et-al2024.json",
+          "bytes": 1442,
+          "size": "1.4 KB"
         },
         {
           "path": "references/champanerkar2003.json",
@@ -107424,8 +107534,8 @@
         },
         {
           "path": "references/chattopadhyay-dutta-mukherjee-neetu2019.json",
-          "bytes": 911,
-          "size": "911 B"
+          "bytes": 1149,
+          "size": "1.1 KB"
         },
         {
           "path": "references/chen1957.json",
@@ -107436,6 +107546,11 @@
           "path": "references/chen1977.json",
           "bytes": 1131,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/chen2022.json",
+          "bytes": 860,
+          "size": "860 B"
         },
         {
           "path": "references/chenier2026.json",
@@ -107476,6 +107591,16 @@
           "path": "references/chmutov2007.json",
           "bytes": 771,
           "size": "771 B"
+        },
+        {
+          "path": "references/cho2001.json",
+          "bytes": 827,
+          "size": "827 B"
+        },
+        {
+          "path": "references/cho2004.json",
+          "bytes": 994,
+          "size": "994 B"
         },
         {
           "path": "references/christenson1964.json",
@@ -107536,6 +107661,11 @@
           "path": "references/cohn-elkies2003.json",
           "bytes": 548,
           "size": "548 B"
+        },
+        {
+          "path": "references/colaco-et-al2026.json",
+          "bytes": 1100,
+          "size": "1.1 KB"
         },
         {
           "path": "references/colemanglashow1961.json",
@@ -107723,6 +107853,11 @@
           "size": "784 B"
         },
         {
+          "path": "references/de-loera-hemmecke-lee2015.json",
+          "bytes": 1153,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/debroglie1925.json",
           "bytes": 870,
           "size": "870 B"
@@ -107863,6 +107998,11 @@
           "size": "746 B"
         },
         {
+          "path": "references/dimofte2017.json",
+          "bytes": 1054,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/ding-iohara1997.json",
           "bytes": 968,
           "size": "968 B"
@@ -107896,6 +108036,11 @@
           "path": "references/dlmf-ch12.json",
           "bytes": 805,
           "size": "805 B"
+        },
+        {
+          "path": "references/do-ega-sniady2012.json",
+          "bytes": 1127,
+          "size": "1.1 KB"
         },
         {
           "path": "references/doherty2013.json",
@@ -108074,8 +108219,8 @@
         },
         {
           "path": "references/dutta-mukherjee-neetu-parihar2021.json",
-          "bytes": 861,
-          "size": "861 B"
+          "bytes": 1227,
+          "size": "1.2 KB"
         },
         {
           "path": "references/dvorak-kolmogorov2024.json",
@@ -108091,6 +108236,11 @@
           "path": "references/earman1989.json",
           "bytes": 591,
           "size": "591 B"
+        },
+        {
+          "path": "references/ebert2022.json",
+          "bytes": 872,
+          "size": "872 B"
         },
         {
           "path": "references/ecalle1981.json",
@@ -108188,9 +108338,14 @@
           "size": "755 B"
         },
         {
+          "path": "references/etingof-moura2002.json",
+          "bytes": 886,
+          "size": "886 B"
+        },
+        {
           "path": "references/etingof-nikshych-ostrik2002.json",
-          "bytes": 893,
-          "size": "893 B"
+          "bytes": 1198,
+          "size": "1.2 KB"
         },
         {
           "path": "references/etingof-ostrik2004.json",
@@ -108211,6 +108366,11 @@
           "path": "references/evans-berger1992.json",
           "bytes": 637,
           "size": "637 B"
+        },
+        {
+          "path": "references/evseev-paget-wildon2012.json",
+          "bytes": 989,
+          "size": "989 B"
         },
         {
           "path": "references/faddeev-kashaev-volkov2000.json",
@@ -108240,6 +108400,16 @@
         {
           "path": "references/faddeevniemi1997.json",
           "bytes": 1043,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "references/falbel-et-al2014.json",
+          "bytes": 1154,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/falbel-koseleff-rouillier2013.json",
+          "bytes": 1034,
           "size": "1.0 KB"
         },
         {
@@ -108288,6 +108458,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/feray-sniady2011.json",
+          "bytes": 1089,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/feray2010.json",
           "bytes": 456,
           "size": "456 B"
@@ -108296,6 +108471,16 @@
           "path": "references/fernandez-gray1982.json",
           "bytes": 779,
           "size": "779 B"
+        },
+        {
+          "path": "references/fernandez-procacci2007.json",
+          "bytes": 1136,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/ferreira2009.json",
+          "bytes": 1017,
+          "size": "1017 B"
         },
         {
           "path": "references/fetter2009.json",
@@ -108331,6 +108516,11 @@
           "path": "references/finkelstein2008.json",
           "bytes": 943,
           "size": "943 B"
+        },
+        {
+          "path": "references/finster-et-al2024.json",
+          "bytes": 1342,
+          "size": "1.3 KB"
         },
         {
           "path": "references/finster2021.json",
@@ -108426,6 +108616,11 @@
           "path": "references/freed2010.json",
           "bytes": 1257,
           "size": "1.2 KB"
+        },
+        {
+          "path": "references/freedman-he1991.json",
+          "bytes": 1723,
+          "size": "1.7 KB"
         },
         {
           "path": "references/freedman1994.json",
@@ -108528,6 +108723,11 @@
           "size": "704 B"
         },
         {
+          "path": "references/fulman2005.json",
+          "bytes": 805,
+          "size": "805 B"
+        },
+        {
           "path": "references/fulton-harris1991.json",
           "bytes": 563,
           "size": "563 B"
@@ -108548,6 +108748,11 @@
           "size": "729 B"
         },
         {
+          "path": "references/furlan-ganchev-petkova1999.json",
+          "bytes": 1138,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/furusho2010.json",
           "bytes": 687,
           "size": "687 B"
@@ -108563,6 +108768,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/galindo-gallego-morales2026.json",
+          "bytes": 1012,
+          "size": "1012 B"
+        },
+        {
           "path": "references/gambaudo-ghys2005.json",
           "bytes": 895,
           "size": "895 B"
@@ -108573,9 +108783,19 @@
           "size": "422 B"
         },
         {
+          "path": "references/gao-jing2024.json",
+          "bytes": 907,
+          "size": "907 B"
+        },
+        {
           "path": "references/garoufalidis-goerner-zickert2012.json",
           "bytes": 1019,
           "size": "1019 B"
+        },
+        {
+          "path": "references/garoufalidis-goerner-zickert2015.json",
+          "bytes": 1155,
+          "size": "1.1 KB"
         },
         {
           "path": "references/garoufalidis-gu-marino2021.json",
@@ -108634,8 +108854,8 @@
         },
         {
           "path": "references/garoufalidis-thurston-zickert2011.json",
-          "bytes": 848,
-          "size": "848 B"
+          "bytes": 1223,
+          "size": "1.2 KB"
         },
         {
           "path": "references/garoufalidis-wheeler-modular.json",
@@ -108814,13 +109034,28 @@
         },
         {
           "path": "references/giambrone2014.json",
-          "bytes": 663,
-          "size": "663 B"
+          "bytes": 896,
+          "size": "896 B"
         },
         {
           "path": "references/gijswijt-schrijver-tanaka2006.json",
           "bytes": 671,
           "size": "671 B"
+        },
+        {
+          "path": "references/gillard-sutcliffe2010.json",
+          "bytes": 1009,
+          "size": "1009 B"
+        },
+        {
+          "path": "references/gilles-huston2016.json",
+          "bytes": 929,
+          "size": "929 B"
+        },
+        {
+          "path": "references/gilles2021.json",
+          "bytes": 866,
+          "size": "866 B"
         },
         {
           "path": "references/ginot-tradler-zeinalian2014-higher-hochschild.json",
@@ -108843,6 +109078,11 @@
           "size": "464 B"
         },
         {
+          "path": "references/gnech-fore-lovato2023.json",
+          "bytes": 1031,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/goedel1930.json",
           "bytes": 859,
           "size": "859 B"
@@ -108861,6 +109101,11 @@
           "path": "references/goerner2015.json",
           "bytes": 742,
           "size": "742 B"
+        },
+        {
+          "path": "references/goerner2020.json",
+          "bytes": 1029,
+          "size": "1.0 KB"
         },
         {
           "path": "references/gonshor1986.json",
@@ -108939,8 +109184,13 @@
         },
         {
           "path": "references/gresnigt-marciano-zappala2021.json",
-          "bytes": 846,
-          "size": "846 B"
+          "bytes": 1220,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/gresnigt2016.json",
+          "bytes": 1061,
+          "size": "1.0 KB"
         },
         {
           "path": "references/gresnigt2017.json",
@@ -108981,6 +109231,11 @@
           "path": "references/grothendieck1966.json",
           "bytes": 576,
           "size": "576 B"
+        },
+        {
+          "path": "references/gu-marino2022.json",
+          "bytes": 1104,
+          "size": "1.1 KB"
         },
         {
           "path": "references/gu2026.json",
@@ -109078,6 +109333,11 @@
           "size": "735 B"
         },
         {
+          "path": "references/hahn-et-al2024.json",
+          "bytes": 1205,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/hain1997-malcev.json",
           "bytes": 1086,
           "size": "1.1 KB"
@@ -109091,6 +109351,11 @@
           "path": "references/hakimoglu-brown2025.json",
           "bytes": 1431,
           "size": "1.4 KB"
+        },
+        {
+          "path": "references/halacheva-et-al2021.json",
+          "bytes": 1033,
+          "size": "1.0 KB"
         },
         {
           "path": "references/hales-etal2010.json",
@@ -109229,8 +109494,8 @@
         },
         {
           "path": "references/hikami-kirillov2003.json",
-          "bytes": 742,
-          "size": "742 B"
+          "bytes": 1137,
+          "size": "1.1 KB"
         },
         {
           "path": "references/hikami2001.json",
@@ -109286,6 +109551,16 @@
           "path": "references/hornig-mayer2002.json",
           "bytes": 1430,
           "size": "1.4 KB"
+        },
+        {
+          "path": "references/horowitz-schwenk2006.json",
+          "bytes": 1109,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/horowitz-schwenk2006b.json",
+          "bytes": 1086,
+          "size": "1.1 KB"
         },
         {
           "path": "references/horsley-et-al-2012-octet-baryon.json",
@@ -109398,6 +109673,11 @@
           "size": "904 B"
         },
         {
+          "path": "references/jaco-et-al2019.json",
+          "bytes": 1193,
+          "size": "1.2 KB"
+        },
+        {
           "path": "references/jacobson1995.json",
           "bytes": 512,
           "size": "512 B"
@@ -109454,8 +109734,8 @@
         },
         {
           "path": "references/jing-liu2025.json",
-          "bytes": 756,
-          "size": "756 B"
+          "bytes": 994,
+          "size": "994 B"
         },
         {
           "path": "references/joannopoulos2008.json",
@@ -109538,6 +109818,16 @@
           "size": "547 B"
         },
         {
+          "path": "references/kalfagianni-tran2015.json",
+          "bytes": 920,
+          "size": "920 B"
+        },
+        {
+          "path": "references/kalfagianni-tran2015b.json",
+          "bytes": 936,
+          "size": "936 B"
+        },
+        {
           "path": "references/kamei-9-81.json",
           "bytes": 558,
           "size": "558 B"
@@ -109546,6 +109836,16 @@
           "path": "references/kanelbelov2020.json",
           "bytes": 940,
           "size": "940 B"
+        },
+        {
+          "path": "references/kang-et-al2018.json",
+          "bytes": 1059,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "references/kang-kashiwara-kim2017.json",
+          "bytes": 1147,
+          "size": "1.1 KB"
         },
         {
           "path": "references/kanglee2000.json",
@@ -109581,6 +109881,11 @@
           "path": "references/kashaev1997.json",
           "bytes": 707,
           "size": "707 B"
+        },
+        {
+          "path": "references/kashiwara-et-al2020.json",
+          "bytes": 1072,
+          "size": "1.0 KB"
         },
         {
           "path": "references/kashiwara1990-cmp2.json",
@@ -109646,6 +109951,11 @@
           "path": "references/kauffman1991.json",
           "bytes": 396,
           "size": "396 B"
+        },
+        {
+          "path": "references/kawakami-nagasawa2019.json",
+          "bytes": 919,
+          "size": "919 B"
         },
         {
           "path": "references/kawauchi1996.json",
@@ -109743,6 +110053,11 @@
           "size": "796 B"
         },
         {
+          "path": "references/kikuchi2023.json",
+          "bytes": 898,
+          "size": "898 B"
+        },
+        {
           "path": "references/kimlee2018.json",
           "bytes": 2242,
           "size": "2.2 KB"
@@ -109813,6 +110128,11 @@
           "size": "559 B"
         },
         {
+          "path": "references/kobayashi-nitta2013.json",
+          "bytes": 870,
+          "size": "870 B"
+        },
+        {
           "path": "references/kobayashi1963.json",
           "bytes": 536,
           "size": "536 B"
@@ -109879,8 +110199,13 @@
         },
         {
           "path": "references/komendarczyk2008.json",
-          "bytes": 2183,
-          "size": "2.1 KB"
+          "bytes": 2293,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "references/komendarczyk2010.json",
+          "bytes": 1512,
+          "size": "1.5 KB"
         },
         {
           "path": "references/kontsevich-2003.json",
@@ -109915,6 +110240,11 @@
         {
           "path": "references/koornwinderswarttouw1992.json",
           "bytes": 1198,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "references/korber-berkowitz-luu2017.json",
+          "bytes": 1184,
           "size": "1.2 KB"
         },
         {
@@ -110023,9 +110353,14 @@
           "size": "740 B"
         },
         {
+          "path": "references/lasenby2022.json",
+          "bytes": 951,
+          "size": "951 B"
+        },
+        {
           "path": "references/lasy2012.json",
-          "bytes": 677,
-          "size": "677 B"
+          "bytes": 912,
+          "size": "912 B"
         },
         {
           "path": "references/laszlo-pauly-sorger.json",
@@ -110036,6 +110371,16 @@
           "path": "references/latremoliere2016.json",
           "bytes": 657,
           "size": "657 B"
+        },
+        {
+          "path": "references/laurence-stredulinsky2000.json",
+          "bytes": 1329,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "references/laurence-stredulinsky2000cras.json",
+          "bytes": 1237,
+          "size": "1.2 KB"
         },
         {
           "path": "references/laurent2009.json",
@@ -110154,8 +110499,8 @@
         },
         {
           "path": "references/lentner-mombelli2023.json",
-          "bytes": 750,
-          "size": "750 B"
+          "bytes": 1136,
+          "size": "1.1 KB"
         },
         {
           "path": "references/leray1934.json",
@@ -110228,6 +110573,11 @@
           "size": "1.8 KB"
         },
         {
+          "path": "references/libedinsky2017.json",
+          "bytes": 858,
+          "size": "858 B"
+        },
+        {
           "path": "references/lichnerowicz1963.json",
           "bytes": 401,
           "size": "401 B"
@@ -110263,9 +110613,19 @@
           "size": "632 B"
         },
         {
+          "path": "references/liu2008.json",
+          "bytes": 803,
+          "size": "803 B"
+        },
+        {
           "path": "references/lloyd2000.json",
           "bytes": 447,
           "size": "447 B"
+        },
+        {
+          "path": "references/lobo-ward2011.json",
+          "bytes": 1020,
+          "size": "1020 B"
         },
         {
           "path": "references/loday-1998.json",
@@ -110398,6 +110758,11 @@
           "size": "958 B"
         },
         {
+          "path": "references/majid-simao2022.json",
+          "bytes": 922,
+          "size": "922 B"
+        },
+        {
           "path": "references/majid1995.json",
           "bytes": 661,
           "size": "661 B"
@@ -110439,8 +110804,8 @@
         },
         {
           "path": "references/marin-wagner2014.json",
-          "bytes": 740,
-          "size": "740 B"
+          "bytes": 973,
+          "size": "973 B"
         },
         {
           "path": "references/mario2023.json",
@@ -110568,6 +110933,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/mcphail-snyder2025.json",
+          "bytes": 1052,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/mcphail-snyder2026.json",
           "bytes": 1564,
           "size": "1.5 KB"
@@ -110593,6 +110963,16 @@
           "size": "627 B"
         },
         {
+          "path": "references/meliot2010.json",
+          "bytes": 864,
+          "size": "864 B"
+        },
+        {
+          "path": "references/meliot2011.json",
+          "bytes": 902,
+          "size": "902 B"
+        },
+        {
           "path": "references/mellor-melvin2003.json",
           "bytes": 755,
           "size": "755 B"
@@ -110616,6 +110996,11 @@
           "path": "references/merli-missiroli-pozzi1976.json",
           "bytes": 971,
           "size": "971 B"
+        },
+        {
+          "path": "references/meusburger2022.json",
+          "bytes": 899,
+          "size": "899 B"
         },
         {
           "path": "references/miki2007.json",
@@ -110748,6 +111133,11 @@
           "size": "714 B"
         },
         {
+          "path": "references/morrison-snyder2012.json",
+          "bytes": 1105,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/morton-2001-skein-murphy.json",
           "bytes": 666,
           "size": "666 B"
@@ -110776,6 +111166,16 @@
           "path": "references/mostow1968.json",
           "bytes": 504,
           "size": "504 B"
+        },
+        {
+          "path": "references/mueger-roberts-tuset2002.json",
+          "bytes": 1004,
+          "size": "1004 B"
+        },
+        {
+          "path": "references/mueger2001.json",
+          "bytes": 879,
+          "size": "879 B"
         },
         {
           "path": "references/muller1993.json",
@@ -110829,8 +111229,8 @@
         },
         {
           "path": "references/murakami2000yokota.json",
-          "bytes": 956,
-          "size": "956 B"
+          "bytes": 1066,
+          "size": "1.0 KB"
         },
         {
           "path": "references/murakami2004.json",
@@ -111018,6 +111418,11 @@
           "size": "997 B"
         },
         {
+          "path": "references/nimershiem2023.json",
+          "bytes": 1049,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/nndc2024.json",
           "bytes": 512,
           "size": "512 B"
@@ -111026,6 +111431,11 @@
           "path": "references/nubase2020.json",
           "bytes": 1157,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/nuiten-toen2025.json",
+          "bytes": 879,
+          "size": "879 B"
         },
         {
           "path": "references/nurowski-trautman2002.json",
@@ -111098,6 +111508,11 @@
           "size": "584 B"
         },
         {
+          "path": "references/opdam-solleveld2010.json",
+          "bytes": 911,
+          "size": "911 B"
+        },
+        {
           "path": "references/orellana1998.json",
           "bytes": 2256,
           "size": "2.2 KB"
@@ -111164,8 +111579,8 @@
         },
         {
           "path": "references/parkinson2011.json",
-          "bytes": 708,
-          "size": "708 B"
+          "bytes": 940,
+          "size": "940 B"
         },
         {
           "path": "references/parr-pearson1983.json",
@@ -111236,6 +111651,11 @@
           "path": "references/pich-1995.json",
           "bytes": 1392,
           "size": "1.4 KB"
+        },
+        {
+          "path": "references/pieper-wiringa2001.json",
+          "bytes": 1127,
+          "size": "1.1 KB"
         },
         {
           "path": "references/pierce-xu2020.json",
@@ -111448,6 +111868,11 @@
           "size": "722 B"
         },
         {
+          "path": "references/rawdon-simon2001.json",
+          "bytes": 876,
+          "size": "876 B"
+        },
+        {
           "path": "references/raychev1998.json",
           "bytes": 728,
           "size": "728 B"
@@ -111466,6 +111891,11 @@
           "path": "references/rebenko2022virial.json",
           "bytes": 1073,
           "size": "1.0 KB"
+        },
+        {
+          "path": "references/regev2013.json",
+          "bytes": 830,
+          "size": "830 B"
         },
         {
           "path": "references/regge1961.json",
@@ -111668,6 +112098,16 @@
           "size": "446 B"
         },
         {
+          "path": "references/saito-zappala2026.json",
+          "bytes": 1092,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "references/samoilenka-shnir2017.json",
+          "bytes": 1112,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/satula1997.json",
           "bytes": 825,
           "size": "825 B"
@@ -111868,6 +112308,11 @@
           "size": "1.0 KB"
         },
         {
+          "path": "references/sniady2005.json",
+          "bytes": 1033,
+          "size": "1.0 KB"
+        },
+        {
           "path": "references/sniady2006asymptotics.json",
           "bytes": 1385,
           "size": "1.4 KB"
@@ -111923,9 +112368,19 @@
           "size": "869 B"
         },
         {
+          "path": "references/steenebrugge-vorderobermeier2022.json",
+          "bytes": 1132,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/steinberg1964.json",
           "bytes": 442,
           "size": "442 B"
+        },
+        {
+          "path": "references/stoimenow2006.json",
+          "bytes": 830,
+          "size": "830 B"
         },
         {
           "path": "references/stolz-teichner-2012.json",
@@ -111966,6 +112421,11 @@
           "path": "references/susskind2018.json",
           "bytes": 674,
           "size": "674 B"
+        },
+        {
+          "path": "references/sutcliffe2007.json",
+          "bytes": 1077,
+          "size": "1.1 KB"
         },
         {
           "path": "references/sutton-tubbenhauer-wedrich-zhu-2023.json",
@@ -112053,6 +112513,11 @@
           "size": "452 B"
         },
         {
+          "path": "references/tate2013.json",
+          "bytes": 991,
+          "size": "991 B"
+        },
+        {
           "path": "references/tegmark2000.json",
           "bytes": 964,
           "size": "964 B"
@@ -112134,8 +112599,8 @@
         },
         {
           "path": "references/tolmachov-zhylinskyi2025.json",
-          "bytes": 764,
-          "size": "764 B"
+          "bytes": 1002,
+          "size": "1002 B"
         },
         {
           "path": "references/tong2017.json",
@@ -112144,13 +112609,13 @@
         },
         {
           "path": "references/tonini2014.json",
-          "bytes": 666,
-          "size": "666 B"
+          "bytes": 899,
+          "size": "899 B"
         },
         {
           "path": "references/tonini2020.json",
-          "bytes": 670,
-          "size": "670 B"
+          "bytes": 908,
+          "size": "908 B"
         },
         {
           "path": "references/tonomura1989.json",
@@ -112191,6 +112656,11 @@
           "path": "references/tsai1998.json",
           "bytes": 561,
           "size": "561 B"
+        },
+        {
+          "path": "references/tseng-lai-yu2023.json",
+          "bytes": 1191,
+          "size": "1.2 KB"
         },
         {
           "path": "references/tsoukalas-etal2026.json",
@@ -112248,6 +112718,11 @@
           "size": "953 B"
         },
         {
+          "path": "references/van-der-hulst2026.json",
+          "bytes": 894,
+          "size": "894 B"
+        },
+        {
           "path": "references/vancea2019.json",
           "bytes": 655,
           "size": "655 B"
@@ -112274,8 +112749,13 @@
         },
         {
           "path": "references/vanderveen2008cabling.json",
-          "bytes": 688,
-          "size": "688 B"
+          "bytes": 920,
+          "size": "920 B"
+        },
+        {
+          "path": "references/vasselli2014.json",
+          "bytes": 1041,
+          "size": "1.0 KB"
         },
         {
           "path": "references/veldhorst2014.json",
@@ -112351,6 +112831,11 @@
           "path": "references/vonkoch1901.json",
           "bytes": 412,
           "size": "412 B"
+        },
+        {
+          "path": "references/vorderobermeier2020.json",
+          "bytes": 1081,
+          "size": "1.1 KB"
         },
         {
           "path": "references/wagner2025.json",
@@ -112558,6 +113043,11 @@
           "size": "1021 B"
         },
         {
+          "path": "references/wynner2025.json",
+          "bytes": 843,
+          "size": "843 B"
+        },
+        {
           "path": "references/xi2005.json",
           "bytes": 486,
           "size": "486 B"
@@ -112729,8 +113219,8 @@
         },
         {
           "path": "references/zhao2024markov.json",
-          "bytes": 677,
-          "size": "677 B"
+          "bytes": 914,
+          "size": "914 B"
         },
         {
           "path": "references/zhedanov1991.json",
@@ -112764,8 +113254,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 127528,
-          "size": "124.5 KB"
+          "bytes": 130320,
+          "size": "127.3 KB"
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/adelic-tate-bsd-reduction.jsonld",

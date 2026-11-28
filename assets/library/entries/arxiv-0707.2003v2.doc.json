@@ -246,11 +246,11 @@
           "heading": false
         },
         {
-          "term": "equivariant cohomology",
+          "term": "braid group",
           "heading": false
         },
         {
-          "term": "braid group",
+          "term": "equivariant cohomology",
           "heading": false
         },
         {
@@ -484,12 +484,12 @@
       "heading": false
     },
     {
-      "term": "equivariant intersection",
-      "heading": false
-    },
-    {
       "term": "soergel bimodules",
       "heading": true
+    },
+    {
+      "term": "equivariant intersection",
+      "heading": false
     },
     {
       "term": "equivariant hypercohomology",

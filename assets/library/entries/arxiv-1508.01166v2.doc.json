@@ -272,15 +272,15 @@
           "heading": false
         },
         {
-          "term": "incompressible ﬂows",
-          "heading": false
-        },
-        {
           "term": "presented discretization",
           "heading": false
         },
         {
           "term": "staggered mesh",
+          "heading": false
+        },
+        {
+          "term": "incompressible ﬂows",
           "heading": false
         },
         {
