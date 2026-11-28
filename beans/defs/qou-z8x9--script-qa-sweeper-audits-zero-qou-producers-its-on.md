@@ -1,13 +1,13 @@
 ---
 # qou-z8x9
 title: script-QA sweeper audits ZERO qou producers — its only root is folio-assistant/computations, which holds no .py
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T09:19:22Z
-updated_at: 2026-11-28T18:50:31Z
+updated_at: 2026-11-28T19:19:32Z
 parent: qou-5vkl
 ---
 
@@ -128,3 +128,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8510, closed o
 
 
 ## 2026-11-28T19:00Z — claimed (Stability drain, session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR)
+
+
+## 2026-11-28 — already fixed at the current platform pin (session_01Qmmkt91SEt3Ws59KCeuxmR)
+cat-harness-tools/pipeline/script-walker.ts:77 has SCRIPT_ROOTS=[{dir:'computations'}] resolved against findContentRepoRoot() (folio-assistant#136). script-sweep.ts --dry-run --filter '^computations/hecke/' audits 44 scripts = find computations/hecke -name '*.py'. A zero-target sweep now exits 1. Full unfiltered sweep did not finish in 500 s.

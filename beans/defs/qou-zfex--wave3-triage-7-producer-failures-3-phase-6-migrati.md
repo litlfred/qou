@@ -1,13 +1,13 @@
 ---
 # qou-zfex
 title: 'wave3 triage: 7 producer failures — 3 Phase-6 migration stragglers + 4 timeouts'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:31:03Z
-updated_at: 2026-11-28T18:50:31Z
+updated_at: 2026-11-28T19:19:32Z
 parent: qou-5vkl
 ---
 
@@ -91,3 +91,8 @@ Was in-progress with no bean update since 2026-08-08 and no main commit naming i
 
 
 ## 2026-11-28T19:00Z — claimed (Stability drain, session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR)
+
+
+## 2026-11-28 — re-measured on main 8841f89 (session_01Qmmkt91SEt3Ws59KCeuxmR); claim released
+timeout 300 each: he3_tritium_cosh_asymmetry_diagnosis completes (exit 0, 4 s, 2/2 pass). _habiro_coefficient_extract and extend_even_a_mirror_pair_test are long-compute (exit 124, no traceback, still writing). mass_at_3A_proper was a crash, not a timeout (TypeError: unsupported format string passed to mpf.__format__ at its prints); PR #10125 fixes the display sites; after the fix it is long-compute (D/T/3He rows print, rest goes to the p(3A) sweep). No numbers moved (22 habiro witnesses + he3-tritium regenerated identically in numeric fields, reverted).
+Still open: re-run the 25 producers the wave never reached; run the three long ones with a longer budget; audit mpf(repr( sites; mass_at_3A_proper still has --E0 type=float and float(M_P_MEV_VALIDATION) inside M_total (float64 in compute).
