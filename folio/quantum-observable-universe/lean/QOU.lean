@@ -2181,3 +2181,5 @@ import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.YoungDiagramCellsBridges
 import QOU.Core.HookLengthAndContentCompleteBridges
 import QOU.Nuclear.QBetaCosResummationAndBoostD
+import MathlibExt.CategoricalPolyJets
+import QOU.Core.QBesselAndQJacobiPerturbationJets
