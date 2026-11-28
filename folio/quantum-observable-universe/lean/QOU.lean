@@ -2278,3 +2278,6 @@ import QOU.Confinement.ConfinementLPHomogeneity
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.DressedParticle
+import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
+import QOU.Observations.LocalInfinitesimalJetAndHaloRigidity
+import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
