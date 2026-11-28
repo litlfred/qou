@@ -35,6 +35,9 @@ export default conjecture({
   cites: [
     "kashaev1997",
     "murakami-murakami2001",
+    "andersen-hansen2006",
+    "murakami2004a",
+    "murakami2008-acta-vietnam",
     "berarducci-mantova2018",
     "ecalle1981",
     "garoufalidis-zagier-2024",
