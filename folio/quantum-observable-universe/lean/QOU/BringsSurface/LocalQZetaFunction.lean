@@ -142,3 +142,12 @@ theorem weil_partner_complex_witness :
 end
 
 end QOU.AlgebraicSubstrate
+
+namespace QOU.BringsSurface
+
+/-- Canonical `lean.ref` alias (`qou:QOU.BringsSurface.LocalQZetaFunction`)
+    matching module path `QOU/BringsSurface/LocalQZetaFunction.lean` for
+    `def:local-q-zeta-function` (bean `qou-zkia`). -/
+abbrev LocalQZetaFunction := QOU.AlgebraicSubstrate.LocalQZetaFunction
+
+end QOU.BringsSurface

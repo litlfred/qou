@@ -27,14 +27,14 @@ namespace QOU.Braiding
 
 /-- q decomposes as cosh + sinh. -/
 -- Ref: [leitner2026] Ch. 7, §crossing-energy-decomposition
-theorem q_decomposition (q : ℝ) (hq : 0 < q) :
+theorem q_decomposition (q : ℝ) (_hq : 0 < q) :
     q = symmetricWeight q + antisymmetricWeight q := by
   unfold symmetricWeight antisymmetricWeight
   ring
 
 /-- q⁻¹ decomposes as cosh - sinh. -/
 -- Ref: [leitner2026] Ch. 7, §crossing-energy-decomposition
-theorem q_inv_decomposition (q : ℝ) (hq : 0 < q) :
+theorem q_inv_decomposition (q : ℝ) (_hq : 0 < q) :
     q⁻¹ = symmetricWeight q - antisymmetricWeight q := by
   unfold symmetricWeight antisymmetricWeight
   ring
