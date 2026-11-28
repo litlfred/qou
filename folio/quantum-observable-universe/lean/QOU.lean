@@ -2311,3 +2311,4 @@ import QOU.Nuclear.TetrahedralAlphaSimplexCoordination
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
 import MathlibExt.StackGerbeCentralExtensionTheorem417
+import HeckeTemperleyLieb.HookSquareContentAndMayaPolynomial
