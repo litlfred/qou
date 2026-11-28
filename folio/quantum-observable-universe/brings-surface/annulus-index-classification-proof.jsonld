@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/",
+      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-annulus-index-classification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:annulus-index-classification",
+  "kind": "proof",
+  "title": "Proof of the classification by the orientation-annulus index",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-annulus-index-classification",
+    "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
+  ],
+  "cites": [
+    "references/rolfsen",
+    "references/murasugi1996"
+  ],
+  "text": "annulus-index-classification-proof.md",
+  "provenance": "authored"
+}

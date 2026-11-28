@@ -1,0 +1,3 @@
+The charged-lepton generations correspond to the values of the :refterm[orientation-annulus index]{#orientation-annulus-index} on the two-component closures of odd three-braids: a generation is an index class, and its charged lepton is the prime closure of fewest crossings in that class.
+
+Under this reading there are exactly three charged-lepton generations, since the index takes exactly the values $0$, $1$ and $2$ ([classification](#prop:annulus-index-classification)). The least-crossing representatives are the Hopf link, $T(2,4)$ and the Whitehead link, which are the closures of the electron, muon and tau words ([ladder evaluation](#prop:lepton-ladder-annulus-index)). Every other two-component closure, for example $T(2,6)$, lies in one of these three classes.

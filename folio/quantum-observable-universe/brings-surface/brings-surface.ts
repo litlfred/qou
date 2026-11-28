@@ -273,6 +273,11 @@ export default chapter({
         "generation-completeness",
         "generation-completeness-proof",
         "generation-completeness-interpretation",
+        "orientation-annulus-index",
+        "annulus-index-classification",
+        "annulus-index-classification-proof",
+        "lepton-ladder-annulus-index",
+        "annulus-index-generation-count",
       ],
     }),
     section({

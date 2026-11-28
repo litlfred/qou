@@ -230,6 +230,14 @@ theorem ladder_psl25_orders :
     pslOrder (img5 eWord) = 2 ∧ pslOrder (img5 muWord) = 3 ∧
     pslOrder (img5 tauWord) = 2 := by decide
 
+/-- The composite word `σ₀³σ₁²` (Hopf link # trefoil) also closes to two
+components. Its knotted component bounds no annulus, so it has index 2 with
+five crossings, tying the Whitehead link; the least-crossing selection of `τ`
+therefore needs primality. -/
+def hopfTrefoilWord : Word := [1, 1, 1, 2, 2]
+
+theorem hopfTrefoil_two_components : components hopfTrefoilWord = 2 := by decide
+
 /-- So the `PSL(2,5)` order does not separate `e` from `τ`. -/
 theorem psl25_collides_e_tau : pslOrder (img5 eWord) = pslOrder (img5 tauWord) := by decide
 
