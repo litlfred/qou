@@ -1,4 +1,4 @@
-The Frobenius pairing is made concrete on $\mathrm{SU}(2)$, with the coordinate ring and Haar integral of the $\mathrm{SU}(2)$ example below.
+The :refterm[Frobenius pairing]{#frobenius-pairing} is made concrete on $\mathrm{SU}(2)$, with the coordinate ring and Haar integral of the $\mathrm{SU}(2)$ example below.
 
 Set $A = \mathcal{O}(\mathrm{SU}(2))$ with pointwise multiplication $\mu(f \otimes g) = fg$ and Haar integral $\int_A f = \int_{\mathrm{SU}(2)} f(x)\,d\mu_{\mathrm{Haar}}(x)$. The bilinear Frobenius pairing is
 

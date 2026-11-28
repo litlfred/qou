@@ -11,7 +11,7 @@ At a primitive $p$-th root of unity $q = \zeta_p$, the
 representation theory of $H_n(\zeta_p)$ acquires *p*-ary
 structure: when $\geq p$ copies of the fundamental representation
 $V$ are tensored, certain summands in the $q$-Schur--Weyl
-decomposition become trivial (Lusztig's small quantum group
+decomposition become trivial (Lusztig's small :refterm[quantum group]{#quantum-su2}
 $\mathfrak{u}_q(\mathfrak{sl}_2)$ is finite-dimensional, with
 truncation governed by $p$).
 

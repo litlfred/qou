@@ -40,7 +40,7 @@ $\mathcal{A}_\infty$.
 
 **Consequence for time.**  The braiding-induced ordering $\prec_c$ on
 $A_0$ propagates through the entire jet tower.  At every
-brane level, "forward time" (Gröbner--Shirshov reduction, braiding)
+:refterm[brane]{#brane} level, "forward time" (Gröbner--Shirshov reduction, braiding)
 and "backward time" (anti-involution, unbraiding) are
 well-defined and compatible with the algebraic structure.
 The arrow of time is inherited from the initial ordering;

@@ -1,4 +1,4 @@
-Let $\mathcal{H}_q^k = \ker\Delta_q \subset \Omega^k(A)$ denote the space of particles. The weight decomposition restricts to a short exact sequence
+Let $\mathcal{H}_q^k = \ker\Delta_q \subset \Omega^k(A)$ denote the space of particles. The :refterm[weight decomposition]{#weight-decomposition} restricts to a short exact sequence
 
 $$
   0 \to \mathcal{H}_{q,H}^k \to \mathcal{H}_q^k \xrightarrow{\pi_V} \mathcal{H}_{q,V}^k \to 0,

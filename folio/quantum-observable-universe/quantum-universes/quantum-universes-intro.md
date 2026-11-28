@@ -1,4 +1,4 @@
-A **quantum universe** is the purely categorical aether from which
+A **:refterm[quantum universe]{#quantum-universe}** is the purely categorical :refterm[aether]{#aether} from which
 the framework later reads off physics: its axioms are chosen so that,
 once observability and a volume constraint are imposed, they *force*
 $\mathrm{SU}_2(R)$ as the physical gauge group rather than assuming it.
@@ -16,8 +16,8 @@ a fibre functor, and a differential calculus.  Duals are not part of
 this definition.  They are imposed in [Quantum Observable Universes](#chap:qou), on the quantum
 observable universe, where they carry the antiparticles; the
 constructions later in this chapter that do use duals — the
-involutive structure, the categorical Hodge star, the internal
-Poisson object — say so in their own hypotheses.  The chapter opens with
+:refterm[involutive structure]{#involutive-structure}, the :refterm[categorical Hodge star]{#categorical-hodge-star}, the internal
+:refterm[Poisson object]{#poisson-object} — say so in their own hypotheses.  The chapter opens with
 categorical preliminaries
 ([§ Rigid monoidal categories](#sec:rigid-monoidal)), state the
 core axioms ([§ The Quantum Universe](#sec:quantum-universe)),
@@ -28,7 +28,7 @@ involutive structure, and Tannaka--Krein reconstruction
 The QU axioms also support differential-geometric structures:
 categorical connections, jet objects, and the Hodge star
 ([§ Structures](#sec:qu-structures)).  The passage from a quantum
-universe to a *quantum observable universe* — adding observability,
+universe to a *:refterm[quantum observable universe]{#quantum-observable-universe}* — adding observability,
 measurability, and the volume constraint that forces
 $\mathrm{SU}_2(R)$ as the gauge group — is the subject of
 [Quantum Observable Universes](#chap:qou).

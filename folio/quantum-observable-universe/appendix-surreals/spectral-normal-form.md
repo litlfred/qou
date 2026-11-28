@@ -1,5 +1,5 @@
 Under the surreal lift $q = 1 + \varepsilon$
-(Hahn aether), every spectral operator
+(Hahn :refterm[aether]{#aether}), every spectral operator
 $O_q$ of this paper (Hecke generators, transfer matrices, $q$-
 Hamiltonians, Feynman integrals, vortex operators) has eigenvalues
 $\lambda_i(q)$ that are rational in $\varepsilon$, hence elements
