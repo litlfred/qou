@@ -10,7 +10,7 @@ import Mathlib.Algebra.Algebra.Defs
 For f ∈ A (with B well-ordered), defines LM(f), LC(f), LT(f), and
 the divisibility relation β | f.
 
-LaTeX label: `def:leading-terms`
+LaTeX label: `def:divisibility` (Definition 3.6; this file was the sibling of the retired `def:leading-terms` until 2026-11-28). `Divides` is a placeholder record: it does not carry the equation λ·LT(u·β·v) = LT(f).
 
 ## References
 - [leitner2026] §1/leading-terms
