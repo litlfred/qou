@@ -21,6 +21,9 @@
     "color-superconductivity",
     "color-antitriplet"
   ],
+  "defines": [
+    "hopf-diquark"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.HopfDiquark",
   "text": "hopf-diquark.md",
   "leanSource": "hopf-diquark.lean",

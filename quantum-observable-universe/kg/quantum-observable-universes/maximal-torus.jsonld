@@ -24,6 +24,9 @@
     "torus",
     "weight"
   ],
+  "defines": [
+    "maximal-torus"
+  ],
   "leanRef": "qou:QOU.MaximalTorus",
   "text": "maximal-torus.md",
   "leanSource": "maximal-torus.lean",

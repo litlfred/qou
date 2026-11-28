@@ -23,6 +23,9 @@
     "braid-group",
     "drinfeld-kohno"
   ],
+  "defines": [
+    "kz-connection-sl2"
+  ],
   "leanRef": "qou:QOU.Mass.KZConnectionSl2.kzResidue",
   "text": "kz-connection-sl2.md",
   "leanSource": "kz-connection-sl2.lean",

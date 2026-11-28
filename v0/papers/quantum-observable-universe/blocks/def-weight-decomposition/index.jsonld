@@ -25,6 +25,9 @@
     "weight",
     "decomposition"
   ],
+  "defines": [
+    "weight-decomposition"
+  ],
   "leanRef": "qou:QOU.WeightDecomposition",
   "text": "weight-decomposition.md",
   "leanSource": "weight-decomposition.lean",

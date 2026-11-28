@@ -25,6 +25,9 @@
     "jet-quotient",
     "aeon"
   ],
+  "defines": [
+    "cmb-functor"
+  ],
   "leanRef": "qou:QOU.InformationTheory.CMBFunctor",
   "text": "cmb-functor.md",
   "leanSource": "cmb-functor.lean",

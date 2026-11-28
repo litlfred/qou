@@ -24,6 +24,9 @@
     "continuity",
     "phase-boundary"
   ],
+  "defines": [
+    "local-shadow-ordering"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering",
   "text": "local-shadow-ordering.md",
   "leanSource": "local-shadow-ordering.lean",

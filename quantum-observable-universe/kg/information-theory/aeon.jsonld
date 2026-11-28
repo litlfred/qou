@@ -25,6 +25,9 @@
     "light-cone",
     "cyclic-cosmology"
   ],
+  "defines": [
+    "aeon"
+  ],
   "leanRef": "qou:QOU.Aeon",
   "text": "aeon.md",
   "leanSource": "aeon.lean",

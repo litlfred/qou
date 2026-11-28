@@ -29,6 +29,9 @@
     "borromean",
     "typed-crossing"
   ],
+  "defines": [
+    "nucleon-hecke-element"
+  ],
   "leanRef": "qou:QOU.Braiding.NucleonHeckeElement",
   "text": "nucleon-hecke-element.md",
   "leanSource": "nucleon-hecke-element.lean",

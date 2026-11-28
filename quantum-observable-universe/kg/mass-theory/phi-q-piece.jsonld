@@ -29,6 +29,9 @@
     "sub-link",
     "archimedean"
   ],
+  "defines": [
+    "phi-q-piece"
+  ],
   "leanRef": "qou:MathlibExt.PhiQPiece.subLink",
   "text": "phi-q-piece.md",
   "leanSource": "phi-q-piece.lean",

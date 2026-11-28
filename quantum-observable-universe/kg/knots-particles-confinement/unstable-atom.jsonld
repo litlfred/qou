@@ -24,6 +24,9 @@
     "atom",
     "phase-boundary"
   ],
+  "defines": [
+    "unstable-atom"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.UnstableAtom",
   "text": "unstable-atom.md",
   "leanSource": "unstable-atom.lean",

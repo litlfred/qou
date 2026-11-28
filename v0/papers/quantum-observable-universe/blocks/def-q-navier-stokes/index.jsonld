@@ -23,6 +23,9 @@
     "dissipation",
     "fluid-dynamics"
   ],
+  "defines": [
+    "q-navier-stokes"
+  ],
   "leanRef": "qou:QOU.FluidDynamics.QNavierStokes",
   "text": "q-navier-stokes.md",
   "leanSource": "q-navier-stokes.lean",

@@ -23,6 +23,9 @@
     "levi-form",
     "functional"
   ],
+  "defines": [
+    "q-yang-mills-levi"
+  ],
   "leanRef": "qou:QOU.QYangMillsLevi",
   "text": "q-yang-mills-levi.md",
   "leanSource": "q-yang-mills-levi.lean",

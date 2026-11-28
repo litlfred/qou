@@ -22,6 +22,9 @@
     "valence",
     "hopf-link"
   ],
+  "defines": [
+    "electron-shell-braid-capacity"
+  ],
   "leanRef": "qou:QOU.Molecular.ElectronShell",
   "text": "electron-shell-braid-capacity.md",
   "leanSource": "electron-shell-braid-capacity.lean",

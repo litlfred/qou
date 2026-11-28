@@ -25,6 +25,9 @@
     "aeon",
     "degree-one"
   ],
+  "defines": [
+    "cmb-boundary-datum"
+  ],
   "leanRef": "qou:QOU.CMBBoundaryDatum",
   "text": "cmb-boundary-datum.md",
   "leanSource": "cmb-boundary-datum.lean",

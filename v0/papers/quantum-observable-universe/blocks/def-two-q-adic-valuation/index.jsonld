@@ -20,6 +20,9 @@
     "skein-module",
     "divisor"
   ],
+  "defines": [
+    "two-q-adic-valuation"
+  ],
   "leanRef": "qou:QOU.Core.AlgebraicSubstrate.TwoQAdicValuation",
   "text": "two-q-adic-valuation.md",
   "leanSource": "two-q-adic-valuation.lean",

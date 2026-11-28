@@ -18,6 +18,9 @@
     "lie-algebra",
     "su2"
   ],
+  "defines": [
+    "su2-basis"
+  ],
   "leanRef": "qou:QOU.StandardModel.PathIntegrals.SU2Basis",
   "text": "su2-basis.md",
   "leanSource": "su2-basis.lean",

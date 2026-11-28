@@ -31,6 +31,9 @@
     "groebner-shirshov",
     "canonical-basis"
   ],
+  "defines": [
+    "hecke-normal-form"
+  ],
   "leanRef": "qou:QOU.Braiding.HeckeNormalForm",
   "text": "hecke-normal-form.md",
   "leanSource": "hecke-normal-form.lean",

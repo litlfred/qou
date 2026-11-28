@@ -24,6 +24,9 @@
     "neutron-block",
     "categorical"
   ],
+  "defines": [
+    "isotope-knot"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.IsotopeKnot",
   "text": "isotope-knot.md",
   "leanSource": "isotope-knot.lean",

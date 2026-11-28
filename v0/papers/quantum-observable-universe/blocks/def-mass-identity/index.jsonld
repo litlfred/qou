@@ -25,6 +25,9 @@
     "categorical-trace",
     "frobenius-hopf"
   ],
+  "defines": [
+    "mass-identity"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.MassTraceIdentity.massIntegrand",
   "text": "mass-identity.md",
   "leanSource": "mass-identity.lean",

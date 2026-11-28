@@ -25,6 +25,9 @@
     "exceptional-divisor",
     "substrate-parameter"
   ],
+  "defines": [
+    "q-reeb-flow-on-color-coords"
+  ],
   "leanRef": "qou:QOU.Core.QReebFlowOnColorCoords",
   "text": "q-reeb-flow-on-color-coords.md",
   "leanSource": "q-reeb-flow-on-color-coords.lean",

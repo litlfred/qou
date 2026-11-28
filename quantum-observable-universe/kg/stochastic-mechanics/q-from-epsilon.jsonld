@@ -24,6 +24,9 @@
     "q-expansion",
     "classical-limit"
   ],
+  "defines": [
+    "q-from-epsilon"
+  ],
   "leanRef": "qou:QOU.BringsSurface.QFromEpsilon",
   "text": "q-from-epsilon.md",
   "leanSource": "q-from-epsilon.lean",

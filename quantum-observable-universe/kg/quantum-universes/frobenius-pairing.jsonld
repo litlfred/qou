@@ -25,6 +25,9 @@
     "frobenius",
     "hopf-algebra"
   ],
+  "defines": [
+    "frobenius-pairing"
+  ],
   "leanRef": "qou:QOU.FrobeniusPairing",
   "text": "frobenius-pairing.md",
   "leanSource": "frobenius-pairing.lean",

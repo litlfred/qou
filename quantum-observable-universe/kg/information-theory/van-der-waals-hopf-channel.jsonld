@@ -27,6 +27,9 @@
     "intermolecular",
     "vol-zero"
   ],
+  "defines": [
+    "van-der-waals-hopf-channel"
+  ],
   "leanRef": "qou:QOU.VanDerWaals.vdwSymmetricBlock",
   "text": "van-der-waals-hopf-channel.md",
   "leanSource": "van-der-waals-hopf-channel.lean",

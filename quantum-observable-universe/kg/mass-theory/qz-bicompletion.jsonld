@@ -25,6 +25,9 @@
     "colored-jones",
     "open-construction"
   ],
+  "defines": [
+    "qz-bicompletion"
+  ],
   "leanRef": "qou:QOU.HabiroRing.QZBicompletionElement",
   "text": "qz-bicompletion.md",
   "leanSource": "qz-bicompletion.lean",

@@ -24,6 +24,9 @@
     "antipode",
     "categorical"
   ],
+  "defines": [
+    "frobenius-self-pairing-chirality"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.chiralityFactor",
   "text": "frobenius-self-pairing-chirality.md",
   "leanSource": "frobenius-self-pairing-chirality.lean",

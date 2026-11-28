@@ -25,6 +25,9 @@
     "groebner-basis",
     "nuclear-structure"
   ],
+  "defines": [
+    "inter-shell-operator"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.InterShellOperator",
   "text": "inter-shell-operator.md",
   "leanSource": "inter-shell-operator.lean",

@@ -27,6 +27,9 @@
     "peter-weyl",
     "tannakian"
   ],
+  "defines": [
+    "categorical-fourier"
+  ],
   "leanRef": "qou:QOU.CategoricalFourier",
   "text": "categorical-fourier-transform.md",
   "leanSource": "categorical-fourier-transform.lean",

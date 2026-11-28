@@ -18,6 +18,9 @@
     "exceptional-divisor",
     "blow-up"
   ],
+  "defines": [
+    "exceptional-divisor"
+  ],
   "leanRef": "qou:QOU.ExceptionalDivisor",
   "text": "exceptional-divisor.md",
   "leanSource": "exceptional-divisor.lean",

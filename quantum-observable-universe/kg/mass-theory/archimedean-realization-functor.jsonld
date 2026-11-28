@@ -31,6 +31,9 @@
     "observable",
     "macroscopic-limit"
   ],
+  "defines": [
+    "archimedean-realization-functor"
+  ],
   "leanRef": "qou:QOU.BraidsKnots.ArchimedeanRealizationFunctor",
   "text": "archimedean-realization-functor.md",
   "leanSource": "archimedean-realization-functor.lean",

@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1753,
+      "count": 1751,
       "unit": "open beans"
     }
   },
@@ -13918,11 +13918,11 @@
       "status": "todo",
       "type": "task",
       "priority": "",
-      "parent": "qou-s028",
+      "parent": "qou-dk7p",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T20:21:35Z",
-      "updatedAt": "2026-11-27T20:21:35Z",
+      "updatedAt": "2026-11-28T19:32:35Z",
       "preview": "Thread 'Construct the O_q(SU(2)) Haar state' reports that the Field binders and field_simp calls flagged by scripts/base-ring-audit.py in HaarMomentKernel, OqSU2HaarPositivity, OqSU2HaarState and PickKernelSOS are intrinsic: haarMoment = (-q)^k/[k+1]_{q^2}, the Pick kernel 1/(1-xy), and the q-Pick denominators are quotients, and positivity needs an ordered field. The division-free parts (zeroWeigh",
       "file": "beans/defs/qou-38vi--base-ring-audit-haar-files-use-field-for-intrinsic.md"
     },
@@ -18880,6 +18880,20 @@
       "file": "beans/defs/qou-5rf8--refresh-70-stale-scripthashes.md"
     },
     {
+      "id": "qou-5rmx",
+      "title": "Prove the three-calibration count: classify S5-equivariant polarised Hodge structures on 2W",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T20:22:51Z",
+      "updatedAt": "2026-11-28T20:22:51Z",
+      "preview": "Thread 'Prove the three-calibration count' (2026-11-28). Restates conj:calibration-cohomology-alignment non-vacuously. Lean: MathlibExt/RepresentationTheory/SymFiveStandard.lean (real Schur + invariant forms for the S5 standard rep), MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean (classification ≃ ℝˣ × ℍ, 3 real params; with a fixed equivariant real structure, 2). Finding: the count is 3 bu",
+      "file": "beans/defs/qou-5rmx--prove-the-three-calibration-count-classify-s5-equi.md"
+    },
+    {
       "id": "qou-5rou",
       "title": "Cross-check Ohtsuki-99.pdf at computations/probes/keystone_colored_sigma235_wrt.py",
       "status": "completed",
@@ -19741,11 +19755,11 @@
       "status": "todo",
       "type": "task",
       "priority": "",
-      "parent": "qou-s028",
+      "parent": "qou-dk7p",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T21:41:44Z",
-      "updatedAt": "2026-11-27T21:41:44Z",
+      "updatedAt": "2026-11-28T19:32:35Z",
       "preview": "Post-merge warn from #9735 (eacb15dc0d): transcendental-boundary-audit flags MathlibExt/CechLocalLog.lean as new outside boundary (analysis, transcendental-function). 462 vs baseline 461. Fix per #9720 pattern.\n\n## 2026-11-27 (thread \"Build the brane-tower gerbes\")\n\nPR #9742 moves the file to QOU/Transcendental/MathlibExt/CechLocalLog.lean. transcendental-boundary-audit --check on that branch: 461",
       "file": "beans/defs/qou-68a4--boundary-move-mathlibextcechlocalloglean-under-qou.md"
     },
@@ -27906,6 +27920,20 @@
       "file": "beans/defs/qou-ad5s--cite-230208363v2pdf-at-defecalle-borel-resummation.md"
     },
     {
+      "id": "qou-adbu",
+      "title": "Adiabatic Switching Boundary Errors, [CommRing R] Discrete Abel-Kato Super-Adiabatic Telescoping, Window Saturation N >= 2(k+1), & Dynamical-vs-Berry Observational Uncertainty",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "User-requested mathematical & monograph synthesis (`2026-11-28T17:50Z`): (1) prove over `[CommRing R]` the k-fold discrete Abel-Kato summation-by-parts identity `lambda^{k+1} sum_{t=0}^{N-1} V_t u_t = boundary_defects_{0,N} + (-1)^{k+1} sum (Delta^{k+1} V)_t u_{t+k+1}` for finite-duration observation probe `(w_p, delta q_p)` (`def:observation`); (2) prove finite-tick saturation `2(k+1) > N => V = ",
+      "file": "beans/defs/qou-adbu--adiabatic-boundary-errors-and-observational-uncertainty.md"
+    },
+    {
       "id": "qou-adgd",
       "title": "GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)",
       "status": "in-progress",
@@ -31866,6 +31894,48 @@
       "file": "beans/defs/qou-bw2m--lean-formalize-the-cited-keystone-domainconvergenc.md"
     },
     {
+      "id": "qou-bwor",
+      "title": "Direct 2-Component Braid-Word Readout of Seifert Genus g = (c-s)/2 = l, b_1 = 2l+1 Orbital Multiplicity, & Dipole Selection Rules",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "Staged in `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout` on branch `claude/braid-word-orbital-seifert-and-spin-stats-20261128` (`dirty=8`: `TwoComponentSeifertOrbitalAndSpinStats.lean`, 85-dps probe, Ch 13 `predicted-spectra.ts` monograph blocks). Ready for final compile/gate check, commit, push, and PR creation on resume.",
+      "file": "beans/defs/qou-bwor--braid-word-seifert-orbital-and-dipole-selection.md"
+    },
+    {
+      "id": "qou-bwsh",
+      "title": "Direct Braid-Word Readout of Electron On-Shell, (n, l, m_l, s) & Derived 2..118 / 2..126 Magic Shells",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "COMPLETED & OPENED AS READY PR `#10109` (`dea3882f5d78`, branch `claude/braid-word-on-shell-and-magic-readout-20261128` in `ws4-mathlib-infra`). Queued for sequential Merge Steward landing.",
+      "file": "beans/defs/qou-bwsh--braid-word-on-shell-and-magic-readout.md"
+    },
+    {
+      "id": "qou-bwst",
+      "title": "Reshetikhin-Turaev Categorical 2pi-Ribbon Twist (-1)^{2j} Spin-Statistics Readout on Braid Words (Closing Issue #8822)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "Staged together with `qou-bwor` in `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout` on branch `claude/braid-word-orbital-seifert-and-spin-stats-20261128`.",
+      "file": "beans/defs/qou-bwst--ribbon-twist-spin-statistics-resolution-8822.md"
+    },
+    {
       "id": "qou-bwtf",
       "title": "prepare-merge-auto + merge the ready PRs (#4548 and any other ready)",
       "status": "completed",
@@ -34968,14 +35038,14 @@
     {
       "id": "qou-d9wf",
       "title": "chi_via_rust_lossless documents ~4 s for 5Li and is still running at 10 min — the cost model is off by >150x, with no progress output",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-07T13:29:22Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:00:56Z",
       "preview": "## The claim, and the measurement\n\n`computations/chi_via_rust_lossless.py` documents its own cost in its module\ndocstring:\n\n> The canonical Rust `pyhecke_native.chi_q_via_gp` returns the exact Laurent\n> character per λ in ~20 ms **independent of dim V_λ**, so a whole nucleus is\n> seconds:\n>\n>     ⁴He H₁₂ (77 λ) ≈ 2 s · ⁵Li H₁₅ (176 λ) ≈ 4 s · ⁶Li H₁₈ (385 λ) ≈ 8 s\n\nMeasured 2026-09-07, `--fresh 5L",
       "file": "beans/defs/qou-d9wf--chi-via-rust-lossless-documents-4-s-for-5li-and-is.md"
     },
@@ -35603,15 +35673,15 @@
     },
     {
       "id": "qou-dk7p",
-      "title": "Constructive turn: replace analytic arguments with algebraic ones",
+      "title": "Analytic / transcendental strangulation",
       "status": "in-progress",
-      "type": "epic",
+      "type": "milestone",
       "priority": "high",
-      "parent": "qou-rtxm",
+      "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-27T14:50:12Z",
-      "updatedAt": "2026-11-27T14:50:12Z",
+      "updatedAt": "2026-11-28T19:32:35Z",
       "preview": "Owner request (Carl/litlfred, 2026-11-27, verbatim): \"open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic\"\n\nTracking epic for replacing analytic arguments (limits, real/complex analysis, integrals, asymptotics, Classical.choose in definition",
       "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md"
     },
@@ -41183,6 +41253,20 @@
       "updatedAt": "2026-10-04T15:11:32Z",
       "preview": "Progress 2026-09-03: qou-8y7s (ledger), qou-65jh (audit doc + cheat sheet), qou-ok51 (4-C block fix) done and committed; owner ruling 'full tower / order zero observable' recorded in AGENTS.md + cheat sheet G9 + ledger + audit. Running: qou-08zf (Lean sweep, subagent), qou-bsu0 (per-term beans + roasts, subagent). PR not yet opened — owner asks to be consulted first.\n\nState 2026-09-03 ~10:00Z: all",
       "file": "beans/defs/qou-ggdk--session-sm-26-term-status-report-ledger-cheat-shee.md"
+    },
+    {
+      "id": "qou-ggdl",
+      "title": "Inner vs Outer Cellular Automata, Intent Back-Action, Lawvere Fixed-Point Obstruction, & Graded Godel Completeness",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "Staged in `/Users/litlfred/space_cats/qou-wt/main-base` on branch `claude/graded-godel-completeness-and-ca-inner-outer-20261128` (`dirty=24`: `GradedGodelCompletenessAndInnerOuterCA.lean`, 85-dps probe, monograph block pair, `computational-spacetime-observer.md` proton-pin scoping, BibTeX entries). Ready for final gate verification, 2-step witness commit, push, and PR creation on resume.",
+      "file": "beans/defs/qou-ggdl--graded-godel-completeness-and-ca-inner-outer.md"
     },
     {
       "id": "qou-gght",
@@ -55145,14 +55229,14 @@
     {
       "id": "qou-n7mj",
       "title": "3 live probes import probe_staircase_ew_k3_categorical from _deprecated/",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T14:15:16Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:07:50Z",
       "preview": "## What was found\n\nSurfaced as an `exit1` in the `qou-eea0` pass-2 regeneration run (PR #4928):\n\n```\nFile \"computations/probes/q_hecke_seminormal_character_closure_probe.py\"\n    from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr\nModuleNotFoundError: No module named 'probe_staircase_ew_k3_categorical'\n```\n\nThe module exists — at **`_deprecated/probes/probe_staircase_ew_k3_categorical",
       "file": "beans/defs/qou-n7mj--3-live-probes-import-probe-staircase-ew-k3-categor.md"
     },
@@ -57491,14 +57575,14 @@
     {
       "id": "qou-odh5",
       "title": "C1 infinity: extract the TWO Stokes multipliers via q-Borel/theta resummation (leading blocks now known)",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "high",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-06T23:30:00Z",
-      "updatedAt": "2026-11-17T06:37:48Z",
+      "updatedAt": "2026-11-28T19:55:00Z",
       "preview": "## Why this matters\n\nThe 1ppq L2 two-front survey names the `c₃` closure as the shared root of\n**three of the five L2 misses** (Q_β, m_n, Δ_pn), and KC22 closed the entire\n(q-)holonomic search — the object is in the Écalle acceleration class, so\n**q-Borel / Stokes is the only surviving route**. This is that route's\nconcrete next step.\n\n## What just landed (do not redo)\n\n`computations/qbeta/c3_w2_c",
       "file": "beans/defs/qou-odh5--c1-infinity-extract-the-two-stokes-multipliers-via.md"
     },
@@ -57526,7 +57610,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-19T21:03:40Z",
-      "updatedAt": "2026-11-21T14:33:40Z",
+      "updatedAt": "2026-11-28T18:50:14Z",
       "preview": "Measured on origin/main 5b158ef06c, 2026-08-19.\n`python3 computations/test_ctype_consumer_coverage.py` FAILS (3), with 3 stale\nbaseline entries alongside.\n\n    FAIL (3):\n      _habiro_coefficient_extract.py:171\n      closed_form_tau_M.py:238\n      closed_form_tau_M.py:502\n    note: baseline entries no longer needed (line numbers moved):\n      closed_form_tau_M.py:181, _habiro_coefficient_extract.p",
       "file": "beans/defs/qou-odkf--ctype-coverage-guard-is-red-on-main-3-new-family-b.md"
     },
@@ -58117,6 +58201,20 @@
       "updatedAt": "2026-10-04T15:16:54Z",
       "preview": "- **Round 87 (`https://github.com/litlfred/qou/pull/8401`, head `e8b8112ae090b9f21e8140c9696e25d7da0297c6`)**: Formalized theorem + 80-dps witness (`status: in-progress`).",
       "file": "beans/defs/qou-ontj--check-whether-any-production-compute-implements-th.md"
+    },
+    {
+      "id": "qou-ontr",
+      "title": "Ontological Aether-to-Counting-Ring Transcription Functor tau_R : A -> R & Constructivist Counting-Ring Tower",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "Staged in `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke` on branch `claude/ontological-aether-transcription-counting-ring-20261128` (`dirty=9`: `QOU/Core/OntologicalTranscriptionAndCountingTower.lean`, 85-dps witness, Part I monograph block after `rem:q-generic-ground-ring` in `quantum-observable-universes.ts`). Ready for final gate check, commit, push, and PR creation on resume.",
+      "file": "beans/defs/qou-ontr--ontological-aether-transcription-counting-ring.md"
     },
     {
       "id": "qou-ooeb",
@@ -62757,6 +62855,20 @@
       "file": "beans/defs/qou-qj21--pr-drain-3-salvageport-round-53-114-existing-carri.md"
     },
     {
+      "id": "qou-qjbj",
+      "title": "[CommRing R] 1D q-CLT, Jackson q-Bessel, & Little q-Jacobi Quantum-Group Spherical Bridge",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T18:00:01Z",
+      "updatedAt": "2026-11-28T18:00:01Z",
+      "preview": "COMPLETED & OPENED AS READY PR `#10108` (`4852ba135aee`, branch `claude/qclt-qbessel-little-qjacobi-spherical-bridge-20261128` in `ws12-pr9180`). Queued for sequential Merge Steward landing.",
+      "file": "beans/defs/qou-qjbj--qclt-qbessel-little-qjacobi-spherical-bridge.md"
+    },
+    {
       "id": "qou-qjh8",
       "title": "Interfaces CANNOT be dark matter: codim-1 gives rho ~ a^-1 vs DM a^-3; 8.25e-7 short at recombination; sigma^(1/3)=18.9 MeV vs ZKO bound 1 MeV (6775x)",
       "status": "todo",
@@ -65643,14 +65755,14 @@
     {
       "id": "qou-rug0",
       "title": "Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T10:32:58Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:08:18Z",
       "preview": "`_precision.py`, `q_parameter.py` and `witness_base.py` all carried the same\nbroken snippet for locating the substrate checkout — a fixed `.parent` count that\nwas wrong in **both** layouts the file lives in. Those four copies are fixed\n(upward search). But the wider corpus has the same *shape* at many different\ndepths, and those have not been audited.\n\n## The bug class\n\nA module computes a repo-re",
       "file": "beans/defs/qou-rug0--fixed-parent-count-path-resolution-is-wrong-in-the.md"
     },
@@ -65995,7 +66107,7 @@
       ],
       "createdAt": "2026-11-24T08:06:16Z",
       "updatedAt": "2026-11-28T17:02:20Z",
-      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (Write-Ahead Stall & Re-Entry Ledger)\n\n> **Last Refreshed:** `2026-11-28T17:02:20Z` by Merge Steward (`c6fa3383-522d-4518-b24a-87b874869190`) under Swarm Coordinator (`92bff8c9-777d-458a-a380-8dd5bf5cc0f3`).\n> **Owner Continuity Directive (`2026-11-28 11:44 EST`):** Zero state may live solely in chat. Any incoming replacement Coordinator or",
+      "preview": "<!-- BEGIN_LIVE_RELAY_SNAPSHOT -->\n## LIVE RELAY SNAPSHOT (`2026-11-28T18:00:01Z` — QUOTA PAUSE HANDOVER @ `origin/main` `322b39eae692`)\n\n### §A. Quota / Continuity State\n- Subagents hit `RESOURCE_EXHAUSTED (429)` at `17:57Z` (quota resets `~20:01Z` / `15:01 EST`). `/` free disk restored to **`21 GiB`** (use refspec-scoped `git fetch origin main`, NEVER bare `git fetch origin`!).\n- Any incoming ag",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
     {
@@ -66265,6 +66377,20 @@
       "updatedAt": "2026-10-04T15:24:57Z",
       "preview": "## Two producers, one filename\n\nBoth of these write `chi-{atom}-h{n}-at-q0-{dps}dps-matrix-m.witness.json`:\n\n- [`chi_at_q0_via_matrix_m_mpfr.py:185`](../computations/chi_at_q0_via_matrix_m_mpfr.py)\n  — `out_path = HERE / f\"chi-{atom_name}-h{n}-at-q0-{dps}dps-matrix-m.witness.json\"`\n- [`chi_via_rust_lossless.py:75`](../computations/chi_via_rust_lossless.py)\n  — `out = HERE / f\"chi-{atom}-h{n}-at-q0",
       "file": "beans/defs/qou-s5ik--the-matrix-m-chi-producer-and-chi-via-rust-lossles.md"
+    },
+    {
+      "id": "qou-s5qs",
+      "title": "5.2 Stokes data of 4_1 as integer q-series (3D index), beside the Habiro route",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-dk7p",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T19:58:00Z",
+      "updatedAt": "2026-11-28T20:25:00Z",
+      "preview": "Child of qou-gfsr (item 5, option 5.2), opened alongside 5.1 (qou-28qh), not instead of it. Owner pick 2026-11-28T19:50Z on the card \"Track Stokes data as integer q-series for 4_1 in a new bean?\" (option \"Yes, open a bean under qou-gfsr\"). Thread \"Assess alien calculus for open gaps\"; report https://claude.ai/artifact/1JqD2vjJhzDHNpnqZ1k5h8.\n\n## Goal\n\nDefine the Stokes data of the figure-eight kno",
+      "file": "beans/defs/qou-s5qs--52-stokes-data-of-4-1-as-integer-q-series-3d-index.md"
     },
     {
       "id": "qou-s5v5",
@@ -67497,14 +67623,14 @@
     {
       "id": "qou-soj6",
       "title": "GAP: braid_encoding_audit has ZERO assertions and reports allPassed=true",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T15:12:00Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:07:24Z",
       "preview": "`computations/audits/braid_encoding_audit.py` runs to **exit 0** and writes a\nwitness with **zero assertions** and **`allPassed: true`** — measured on both the\ncommitted witness and a fresh run. **It cannot fail.** Whatever it audits, it\nreports nothing about, and any consumer reading `allPassed` gets a green light.\n\nThis is pre-existing and not caused by the missing input — the committed witness\n",
       "file": "beans/defs/qou-soj6--gap-braid-encoding-audit-has-zero-assertions-and-r.md"
     },
@@ -69127,14 +69253,14 @@
     {
       "id": "qou-tdp0",
       "title": "The WITHDRAWN resurgent/Ecalle inference is still asserted live in 1ppq-qbeta.md",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-14T19:37:12Z",
-      "updatedAt": "2026-11-27T14:18:47Z",
+      "updatedAt": "2026-11-28T19:55:00Z",
       "preview": "Found while fixing the same defect one file over, in PR #5022 (registry §3).\nCopilot flagged the registry instance; this is the un-fixed remainder.\n\n## The fact\n\nThe 2026-08-09 convergence correction\n([`2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md`](../docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md))\n**withdrew** the resurgent/Écalle inference for the odd-channe",
       "file": "beans/defs/qou-tdp0--the-withdrawn-resurgentecalle-inference-is-still-a.md"
     },
@@ -69302,7 +69428,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T11:05:30Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:02:07Z",
       "preview": "Found at BASELINE while converting `hecke_core_symbolic` to convention D\n(`qou-cds1`, PR #5622). **Not caused by that conversion** — the run below is on\nan unmodified tree, before any edit.\n\n## The failure\n\n    python3 computations/probes/ground_state_ordering_argmin_sweep.py\n    -> exit 1, \"CROSS-CHECK FAILED — aborting.\"\n\nIts own closed-form-vs-corpus check, worst relative difference **0.283831*",
       "file": "beans/defs/qou-tfv2--gap-ground-state-ordering-argmin-sweep-fails-its-o.md"
     },
@@ -69993,6 +70119,20 @@
       "updatedAt": "2026-11-24T11:20:39Z",
       "preview": "The standard resolution for a `.qa.json` conflict is: do not hand-merge\ngenerated output, let `qa-sweep` regenerate it against the merged tree\n(`local/integration-audit`). That is right for **script** criteria and\nwrong for **agent-adjudicated** ones, and nothing in the tooling marks\nthe difference at the point where an agent is choosing a resolution.\n\nMeasured instance. The #5103 takeover (`0afc0",
       "file": "beans/defs/qou-tqr9--agent-adjudicated-qa-axes-are-lost-by-regenerate-not.md"
+    },
+    {
+      "id": "qou-tr5s",
+      "title": "Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-dk7p",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T20:05:00Z",
+      "updatedAt": "2026-11-28T20:05:00Z",
+      "preview": "Owner request 2026-11-28T19:51Z, thread \"Assess alien calculus for open gaps\", verbatim: \"Add transseroes formalism.  I bet we need for.polylogarithm work\". Related: option 7 of the strangulation discussion (qou-134z, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.\n\n## Why\n\nÉcalle transseries are formal, well-ordered sums of monomials such as ",
+      "file": "beans/defs/qou-tr5s--transseries-formalism-hahn-series-with-exponential-mono.md"
     },
     {
       "id": "qou-trd0",
@@ -71553,14 +71693,14 @@
     {
       "id": "qou-ughx",
       "title": "GAP: 9 Q0_FLIP witnesses have no scriptFile — the anchor migration cannot recompute them",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-28T20:09:36Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:19:45Z",
       "preview": "- **Round 95 PR (`litlfred/qou#8505`)**: Formalized `AnchorScriptlessWitnessLedger`, `canonicalAnchorScriptlessWitnessLedger`, `anchor_scriptless_polarization`, and `anchor_scriptless_diff_sq` in `QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging` with 80-dps witness (`HEAD = 42",
       "file": "beans/defs/qou-ughx--gap-9-q0-flip-witnesses-have-no-scriptfile-the-anc.md"
     },
@@ -72623,14 +72763,14 @@
     {
       "id": "qou-uz7q",
       "title": "alpha_5_lp_dual_crystal exceeds a 7-min budget and lacks the required progress logging — but editing it drifts scriptHash for zero payload change",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T08:55:10Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:00:56Z",
       "preview": "Surfaced by the #5519 staleness sweep. `computations/alpha/alpha_5_lp_dual_crystal.py`\nis TIMEOUT at a 420 s per-producer budget — twice, at 300 s and at 420 s.\n\n## Genuinely long, not hung\nStatic read: the dominant structure is `for sub in combinations(eigs, ell)`\n(line 133) over the cells of partitions with `height == 6` (line 183) — a\ncombinatorial enumeration, so a long wall time is expected r",
       "file": "beans/defs/qou-uz7q--alpha-5-lp-dual-crystal-exceeds-a-7-min-budget-and.md"
     },
@@ -73803,14 +73943,14 @@
     {
       "id": "qou-vkg5",
       "title": "GAP: the Ecalle bridge equation (AlienDerivation §4) is unproved",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T13:55:07Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:55:00Z",
       "preview": "`QOU/Mathlib/AlienDerivation.lean`.\n\nIts header used to list four things the file formalizes. Items 3 and 4 were\nnever in it — a plan read as an inventory. The header now says so (PR #4771).\n\n**§3 is closed**, and the reason it was stuck is worth recording: the obstacle\nwas a single lemma missing from *Mathlib*, not from this corpus. `Derivation`\nhas `leibniz`, `leibniz_pow`, `leibniz_inv`, `leibn",
       "file": "beans/defs/qou-vkg5--gap-the-ecalle-bridge-equation-alienderivation-4-i.md"
     },
@@ -75060,11 +75200,11 @@
       "status": "in-progress",
       "type": "feature",
       "priority": "normal",
-      "parent": "qou-rtxm",
+      "parent": "qou-dk7p",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-01T23:07:46Z",
-      "updatedAt": "2026-11-17T08:12:13Z",
+      "updatedAt": "2026-11-28T19:32:35Z",
       "preview": "## Round 57 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8254 (`e9795825b5e02ba1c5315e9cbd5d10db4bc08957`)\n- **Module:** `QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan` (`folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean`), wired into `QOU.lean`.\n- **Theorem:** `balanced_gen_two_sided_inverse_and_eigen_factor`",
       "file": "beans/defs/qou-w4la--push-qou-lean-decls-to-generic-r-7c-base-ring.md"
     },
@@ -75379,14 +75519,14 @@
     {
       "id": "qou-wc8f",
       "title": "GAP: topic2 mirror-pair Phi_8 multiplicities do not reproduce on main, and the fresh values violate the documented scaling law",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T14:21:18Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:02:07Z",
       "preview": "Found while draining `qou-srvu` slice C. Not drained — deliberately LEFT, and\nthe witness reverted to its `main` state, because refreshing it would land\nnumbers that contradict a documented, corpus-recorded regularity.\n\n## The measurement\n\nRe-running `computations/topic2_mirror_pair_phi8_boundary_scan.py` on current\n`main` (`bce13f8046`), with **zero source changes**, does not reproduce its own\nco",
       "file": "beans/defs/qou-wc8f--gap-topic2-mirror-pair-phi-8-multiplicities-do-not.md"
     },
@@ -76385,14 +76525,14 @@
     {
       "id": "qou-wu80",
       "title": "BUG: 22 producers reference nonexistent folio-assistant/computations path (miga residue)",
-      "status": "todo",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-07T09:00:39Z",
-      "updatedAt": "2026-10-04T15:15:35Z",
+      "updatedAt": "2026-11-28T19:07:50Z",
       "preview": "Found while sweeping producers for float64 re-padding (PR #4653).\n\n  repo_root = Path(__file__).resolve().parent.parent.parent   # = PARENT of the repo\n  fn = repo_root / \"folio-assistant\" / \"computations\" / \"atom-chi-rust-t.witness.json\"\n\nTwo faults: the parent depth is one too many, and the folio-assistant segment is\nstale. Verified NOT a setup problem -- the litlfred/folio-assistant repo carrie",
       "file": "beans/defs/qou-wu80--bug-22-producers-reference-nonexistent-folio-assis.md"
     },
@@ -81533,14 +81673,14 @@
     {
       "id": "qou-z8x9",
       "title": "script-QA sweeper audits ZERO qou producers — its only root is folio-assistant/computations, which holds no .py",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-26T09:19:22Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:19:32Z",
       "preview": "Found while wiring qou-3xk6. `computations/hecke/hecke_characters.py` changed, so\nits `script-qa` sidecar went hash-stale (`2acdad5c6887` -> `834fe83b2cdc`) and\nthe QA-is-agent-owned rule says refresh it before commit. It cannot be\nrefreshed: the sweeper audits nothing in this repo.\n\n    folio-assistant/content/pipeline/script-walker.ts\n\n    export const SCRIPT_ROOTS: ScriptRoot[] = [\n      { dir:",
       "file": "beans/defs/qou-z8x9--script-qa-sweeper-audits-zero-qou-producers-its-on.md"
     },
@@ -81934,7 +82074,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:31:03Z",
-      "updatedAt": "2026-10-04T15:14:23Z",
+      "updatedAt": "2026-11-28T19:21:01Z",
       "preview": "Branch: claude/anchor-followups-2026-08-08. Wave 3 report:\nscratchpad/f64regen3.json (76 of 101 producers run, 1.47 h wall).\n\n## The 7 failures, triaged\n\nTHREE were Phase-6 migration stragglers — same root cause class, all now fixed\nand verified exit 0:\n\n1. `multiterm_cost_deuteron_psd_gate_probe.py` — `ModuleNotFoundError:\n   _precision`. It does `sys.path.insert(HERE)` but `_precision` moved to\n",
       "file": "beans/defs/qou-zfex--wave3-triage-7-producer-failures-3-phase-6-migrati.md"
     },
@@ -88244,6 +88384,21 @@
   "plan": {
     "milestones": [
       {
+        "id": "qou-dk7p",
+        "title": "Analytic / transcendental strangulation",
+        "file": "beans/defs/qou-dk7p--constructive-turn-replace-analytic-arguments-with.md",
+        "status": "in-progress",
+        "epics": 0,
+        "total": 19,
+        "closed": 2,
+        "open": 17,
+        "inProgress": 6,
+        "todo": 11,
+        "draft": 0,
+        "unclassified": 0,
+        "share": 0.10526315789473684
+      },
+      {
         "id": "qou-10v9",
         "title": "Compute & accuracy",
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
@@ -88278,15 +88433,15 @@
         "title": "Lean / Mathlib foundations",
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
-        "epics": 23,
-        "total": 484,
-        "closed": 222,
-        "open": 253,
-        "inProgress": 181,
-        "todo": 72,
+        "epics": 22,
+        "total": 468,
+        "closed": 220,
+        "open": 239,
+        "inProgress": 175,
+        "todo": 64,
         "draft": 0,
         "unclassified": 9,
-        "share": 0.4673684210526316
+        "share": 0.4793028322440087
       },
       {
         "id": "b9cj",
@@ -88295,13 +88450,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 96,
-        "open": 297,
-        "inProgress": 176,
-        "todo": 120,
+        "closed": 99,
+        "open": 294,
+        "inProgress": 175,
+        "todo": 118,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.24427480916030533
+        "share": 0.25190839694656486
       },
       {
         "id": "qou-0uga",
@@ -88324,19 +88479,19 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 14,
-        "total": 531,
-        "closed": 248,
-        "open": 283,
-        "inProgress": 159,
-        "todo": 122,
+        "total": 536,
+        "closed": 257,
+        "open": 279,
+        "inProgress": 165,
+        "todo": 112,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.4670433145009416
+        "share": 0.47947761194029853
       }
     ],
-    "orphanOpen": 42,
-    "openTotal": 1753,
-    "coveredOpen": 1705,
+    "orphanOpen": 43,
+    "openTotal": 1751,
+    "coveredOpen": 1701,
     "duplicateIds": 0
   }
 }

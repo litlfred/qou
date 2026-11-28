@@ -27,6 +27,9 @@
     "asymptotic-series",
     "archimedean"
   ],
+  "defines": [
+    "ecalle-borel-resummation"
+  ],
   "leanRef": "qou:QOU.Observations.AppendixSurreals.EcalleBorelResummation.borelCoeff",
   "text": "ecalle-borel-resummation.md",
   "leanSource": "ecalle-borel-resummation.lean",

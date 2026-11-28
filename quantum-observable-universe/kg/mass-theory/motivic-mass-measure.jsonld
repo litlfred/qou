@@ -28,6 +28,9 @@
     "grobner-shirshov",
     "arc-space"
   ],
+  "defines": [
+    "motivic-mass-measure"
+  ],
   "leanRef": "qou:QOU.BraidsKnots.MotivicMassMeasure",
   "text": "motivic-mass-measure.md",
   "leanSource": "motivic-mass-measure.lean",

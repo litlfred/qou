@@ -25,6 +25,9 @@
     "boundary",
     "connected-components"
   ],
+  "defines": [
+    "horizon-functor"
+  ],
   "leanRef": "qou:QOU.InformationTheory.HorizonFunctor",
   "text": "horizon-functor.md",
   "leanSource": "horizon-functor.lean",
