@@ -13,7 +13,7 @@
   ],
   "label": "prf:symmetric-point-channel-collapse",
   "kind": "proof",
-  "title": "Proof of symmetric point channel collapse",
+  "title": "Proof of Channel collapse at the symmetric point",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-symmetric-point-channel-collapse"
   ],

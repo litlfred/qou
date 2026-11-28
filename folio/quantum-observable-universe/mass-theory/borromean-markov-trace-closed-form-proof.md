@@ -31,8 +31,6 @@ $$
   = \frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.
 $$
 
-$\square$
-
 ## The $h$-expansion (purely even)
 
 Taylor-expanding around $h = 0$:
@@ -200,4 +198,4 @@ Cross-isotope verification: the deuteron ($H_6$), tritium ($H_9$),
 and ${}^3\mathrm{He}$ ($H_9$) atom braids have $h^2 \ne 0$
 ($12.7$, $18.7$, $36.6$ respectively). The three conditions are
 sufficient for every $n$, so each of these braids violates at least one
-of them.
+of them. $\square$

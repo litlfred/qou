@@ -6,7 +6,7 @@ tame archimedean reference $0$, so the sum is finite and well-defined.
 Additivity is pointwise addition of local orders
 summed over $S$ ($\sum_S (a+b) = \sum_S a + \sum_S b$). The squeeze
 is the strict comparison of finite sums: a finite sum of
-weak inequalities with one strict term is strict. $\square$
+weak inequalities with one strict term is strict.
 
 **Tate's thesis.** This is the surreal-register form of Tate's adelic
 factorisation \cite{tate1967}: where Tate writes the global zeta integral as a
@@ -23,4 +23,4 @@ single coherent birthday filtration spanning every prime and the archimedean
 place $v = \infty$ simultaneously. Without it the sum $\sum_v \ordw_v(f_v)$ does
 not even typecheck. This shared $\Gamma$ is the genuine additional structure the
 adelic lift exposes
-(a linearly ordered abelian group).
+(a linearly ordered abelian group). $\square$

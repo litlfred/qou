@@ -38,7 +38,6 @@ Two ingredients:
  $$
  So the splitting is at most $\tfrac13 M_N \hbar_q^2 h_q [2]_q$,
  which is strictly below $M_N \hbar_q^2 h_q [2]_q$.
- $\square$
 
 ## Tightness
 
@@ -65,4 +64,4 @@ This theorem does not assert per-flavor bounds
 $0 < \mu_q < c \cdot M_N$. Such bounds require additional
 non-aether inputs (the nucleon-baryon sum rule for the average
 $\bar\mu$) and live in the open follow-up; see
-[Dressed-quark numerology at $q_0$](../observations/dressed-quark-numerology-at-q0.md).
+[Dressed-quark numerology at $q_0$](../observations/dressed-quark-numerology-at-q0.md). $\square$

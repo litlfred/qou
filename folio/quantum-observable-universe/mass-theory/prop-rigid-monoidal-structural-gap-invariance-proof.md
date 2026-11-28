@@ -86,7 +86,6 @@ $$
 so $\Delta_{\mathrm{cat}}(\mathfrak{H})$ depends only on the
 categorical-trace invariant $\tau(\beta_{\mathfrak{H}})$ and is
 strictly invariant under the choice of operator-volume convention.
-$\square$
 
 ## Falsifiable predictions
 
@@ -111,4 +110,4 @@ $\square$
    $\Delta_{\mathrm{cat}}(Z, N) = \Delta_0(A) + \mathbb{1}_{Z \in \mathrm{magic}} \cdot \Delta_p + \mathbb{1}_{N \in \mathrm{magic}} \cdot \Delta_n$
    with $\Delta_p = \Delta_n$ (the Z$\leftrightarrow$N symmetry constraint).  This
    is the precise content of
-   the magic-shell stabilization conjecture.
+   the magic-shell stabilization conjecture. $\square$

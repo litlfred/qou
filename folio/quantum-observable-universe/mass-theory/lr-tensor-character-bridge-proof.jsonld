@@ -13,7 +13,7 @@
   ],
   "label": "prf:lr-tensor-character-bridge",
   "kind": "proof",
-  "title": "Proof of lr tensor character bridge",
+  "title": "Proof of LR comultiplication bridge for tensor-product braids (trivial-interface, k-factor specialisation)",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-lr-tensor-character-bridge"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:nuclear-groebner-reduction",
   "kind": "proof",
-  "title": "Proof of nuclear groebner reduction",
+  "title": "Proof of Unique nuclear normal form via Gröbner reduction in $H_n(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"

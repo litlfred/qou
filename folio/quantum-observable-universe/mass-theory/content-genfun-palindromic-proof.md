@@ -19,11 +19,11 @@ $\sum_\lambda f^\lambda\,\mathrm{content}(\lambda)$; the same reindexing gives
 $\sum_\lambda f^\lambda\,\mathrm{content}(\lambda) = \sum_\lambda f^{\lambda'}\,\mathrm{content}(\lambda')
 = -\sum_\lambda f^\lambda\,\mathrm{content}(\lambda)$, hence it is $0$. So $C_n(q) - C_n(1)$
 has no linear term and is $O((q-1)^2)$. Finally $C_n(1) = \sum_\lambda f^\lambda = I(n)$
-is the classical identity counting involutions by RSK shape. $\blacksquare$
+is the classical identity counting involutions by RSK shape.
 
 **Verification.** The two structural steps — reindexing by an anti-invariant
 involution for palindromy, and the vanishing first moment for bar-evenness — are proved
 for arbitrary finite index sets.
 The $n=4$ instance is checked concretely. Exact symbolic verification of the closed
 form, palindromy, $C_n(1)=I(n)$ and the second-order rigidity has been carried out
-for $n \leq 8$, together with the parallel result for the Plancherel weight $(f^\lambda)^2$.
+for $n \leq 8$, together with the parallel result for the Plancherel weight $(f^\lambda)^2$. $\blacksquare$

@@ -6,7 +6,7 @@ The meson assignment uses the quark flavour–lepton partner relation. Each quar
 - $K$: $\bar{u}s = 3 + 5 = 8$
 - $\phi$: $s\bar{s} = 5 + 5 = 10$; $\eta$ sits at the same rung but is an $\mathrm{SU}(3)_{\mathrm{f}}$-octet mixture of $u\bar{u}$, $d\bar{d}$ and $s\bar{s}$ rather than pure $s\bar{s}$
 
-The normal form in $H_3(q)$ is determined by the Hecke reduction of the meson braid word $\mathfrak{M}_+$ ([Meson (categorical)](categorical-meson.md)). $\square$
+The normal form in $H_3(q)$ is determined by the Hecke reduction of the meson braid word $\mathfrak{M}_+$ ([Meson (categorical)](categorical-meson.md)).
 
 ## The structural duality
 
@@ -21,4 +21,4 @@ The dictionary reveals a highest-weight / lowest-weight duality between the two 
 | Calibration | CAL-2: $P_{\mathrm{skew}}^{\beta}$, proxy $m_\mu/m_\mathfrak{e}$ (exact, proved modulo CAL-2) | CAL-3: $P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$ (genuinely independent of $m_\mathfrak{e}$, $q_0$) |
 | Role of $4_1$ | transition knot $T(2,3) \to T(2,5)$ giving mass ratio | same transition, different evaluation (dual volume?) |
 
-The lepton sector evaluates in the Kashaev $N \to \infty$ limit (hyperbolic volume). The meson sector evaluates at finite $q_0$ (Markov trace). This is the highest-weight / lowest-weight exchange. The asymptotic invariant (volume) governs fundamental particles, while the finite-$q$ invariant (trace) governs composite bound states.
+The lepton sector evaluates in the Kashaev $N \to \infty$ limit (hyperbolic volume). The meson sector evaluates at finite $q_0$ (Markov trace). This is the highest-weight / lowest-weight exchange. The asymptotic invariant (volume) governs fundamental particles, while the finite-$q$ invariant (trace) governs composite bound states. $\square$

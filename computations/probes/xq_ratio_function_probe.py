@@ -4,7 +4,9 @@ from pathlib import Path
 import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent.parent.parent / "tools" / "qou-substrate" / "python"))
+_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parent.parent.parent)
+sys.path.insert(0, str(_QOU_ROOT / "tools" / "qou-substrate" / "python"))
 
 from qou_substrate.constants import q_at, q_muon_at
 

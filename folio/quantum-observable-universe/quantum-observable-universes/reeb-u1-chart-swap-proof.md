@@ -34,7 +34,6 @@ $\langle \rho_\varTheta \rangle = T_q \subset \mathrm{Aut}_{\mathbf{C}}(\mathbb{
 
 **Step 4: conclusion.** Both subgroups equal $T_q$ by Steps 2–3, so
 they are equal as subgroups of $\mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
-$\square$
 
 **Explicit parameterisation (corollary).** The two parameterisations
 differ only by a scale and sign determined by SU(2) conventions. With
@@ -50,4 +49,4 @@ $$
 consequently the chart-swap parameter $\varTheta$ and the Reeb parameter $t$
 are related by Wick rotation $\varTheta = i\,t$ (real Reeb time
 $\leftrightarrow$ imaginary chart-swap angle, recovering the
-Bargmann–Hall–Wightman forward-tube reading).
+Bargmann–Hall–Wightman forward-tube reading). $\square$

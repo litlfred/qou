@@ -13,7 +13,7 @@
   ],
   "label": "prf:wigner-np-pairing",
   "kind": "proof",
-  "title": "Proof of wigner np pairing",
+  "title": "Proof of Wigner energy from $T{=}0$ np pairing: $(2,2)$ partition at $k{=}4$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wigner-np-pairing"
   ],

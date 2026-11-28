@@ -13,7 +13,7 @@
   ],
   "label": "prf:qbeta-z-recursion-to-ck-recursion-bridge",
   "kind": "proof",
-  "title": "Proof of qbeta z recursion to ck recursion bridge",
+  "title": "Proof of Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qbeta-z-recursion-to-ck-recursion-bridge"
   ],

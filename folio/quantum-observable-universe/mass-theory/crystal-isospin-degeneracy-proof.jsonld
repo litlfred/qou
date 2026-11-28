@@ -13,7 +13,7 @@
   ],
   "label": "prf:crystal-isospin-degeneracy",
   "kind": "proof",
-  "title": "Proof of crystal isospin degeneracy",
+  "title": "Proof of Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy"
   ],

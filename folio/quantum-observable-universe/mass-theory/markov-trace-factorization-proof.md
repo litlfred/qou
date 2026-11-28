@@ -37,7 +37,7 @@ This works because:
    independent of $\sigma_i$.
 
 Applying this recursively from $i = A-2$ down to $i = 0$ gives
-the product formula.  $\square$
+the product formula.
 
 **The ratio = 1.000000 in the computational verification is
 exact by construction** — the product formula and the direct
@@ -57,4 +57,4 @@ $z$, because the factorization is an algebraic identity in $z$.
 | ${}^{6}\mathrm{Li}$ | 6 | 15 | $1.07955763$ | $1.07955763$ | $1$ |
 
 For heavy nuclei ($A > 6$), only the product formula is
-tractable — the direct computation exceeds $10^5$ terms.
+tractable — the direct computation exceeds $10^5$ terms. $\square$

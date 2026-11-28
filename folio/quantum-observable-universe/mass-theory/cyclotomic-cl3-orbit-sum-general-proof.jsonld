@@ -13,7 +13,7 @@
   ],
   "label": "prf:cyclotomic-cl3-orbit-sum-general",
   "kind": "proof",
-  "title": "Proof of cyclotomic cl3 orbit sum general",
+  "title": "Proof of General orbit-sum identity: $\\sum_k \\mathrm{Cl}_3(2\\pi k/N) = -(N^2-1)/N^2 \\cdot \\zeta(3)$ at every $N \\geq 2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-cl3-orbit-sum-general"
   ],

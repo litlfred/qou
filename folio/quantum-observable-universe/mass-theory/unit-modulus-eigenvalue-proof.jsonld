@@ -13,7 +13,7 @@
   ],
   "label": "prf:unit-modulus-eigenvalue",
   "kind": "proof",
-  "title": "Proof of unit modulus eigenvalue",
+  "title": "Proof of Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-unit-modulus-eigenvalue"
   ],

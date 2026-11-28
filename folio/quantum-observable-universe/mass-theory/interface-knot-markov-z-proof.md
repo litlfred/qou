@@ -42,7 +42,7 @@ $$
 In the second case $\mathrm{sh}(T_u)$ lies in $H_{m+k}(q)$ and the trace
 restricts. This is the same recursion that computes $\mathrm{tr}_M(y)$ from
 $\mathrm{tr}_M(1) = 1$, so the map equals $\mathrm{tr}_M(a)\,\mathrm{tr}_M(y)$.
-The Markov property gives $\mathrm{tr}_M(x\sigma_k) = z\,\mathrm{tr}_M(x)$. $\square$
+The Markov property gives $\mathrm{tr}_M(x\sigma_k) = z\,\mathrm{tr}_M(x)$.
 
 Now write $\mathcal{B}_K = b_1\,\varepsilon_1\,b_2\,\varepsilon_2 \cdots
 \varepsilon_{A-1}\,b_A$, where $b_i$ is the word of the $i$-th nucleon on
@@ -253,4 +253,4 @@ misses of $48.4\%$ and $6.1\%$. The full per-$Z$ step on the canonical word is
 correspondingly $\approx 0.38558198$, not $q^3(2q-1)/(q^2+1) \approx 0.7475$. This is a
 scope-limited negative: the identification $(2q-1)$ for the constituent factor does not
 hold at $z = q^3/(q^2+1)$ for either intra-nucleon ordering; it says nothing about
-whether some other closed form describes the per-$Z$ step.
+whether some other closed form describes the per-$Z$ step. $\square$

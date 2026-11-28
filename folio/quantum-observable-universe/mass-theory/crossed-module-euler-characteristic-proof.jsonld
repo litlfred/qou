@@ -13,7 +13,7 @@
   ],
   "label": "prf:crossed-module-euler-characteristic",
   "kind": "proof",
-  "title": "Proof of crossed module euler characteristic",
+  "title": "Proof of Borromean quaternion $h^2$ trace equals $-12$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:derived-mass-formula-light-isotopes",
   "kind": "proof",
-  "title": "Proof of derived mass formula light isotopes",
+  "title": "Proof of Derived-only mass formula reproduces light atomic masses to sub-percent",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-derived-mass-formula-light-isotopes"
   ],

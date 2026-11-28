@@ -13,7 +13,7 @@
   ],
   "label": "prf:flavor-mass-splitting-bound",
   "kind": "proof",
-  "title": "Proof of flavor mass splitting bound",
+  "title": "Proof of Two-sided aether bound on the dressed-quark splitting",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-flavor-mass-splitting-bound"
   ],

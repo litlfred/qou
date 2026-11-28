@@ -19,7 +19,6 @@ of $T=1$ same-flavor pairs).
 
 canonical evaluation at $q_0 = 1.1099785955541805\ldots$ (50 dps; the CODATA-2018 muon pin) uses
 the formal derivation.
-$\square$
 
 **Scope.** The formula is derived from Hecke partition theory and the
 paper's atomic-mass framework; no continuous parameters are fitted, and
@@ -43,4 +42,4 @@ identifies the binding gap at $A \geq 5$ with the GB-filtration
 level $\ell = 5$ (height-6 partitions) of the brane-tower
 spectral sequence. Adding the conjectural Term 7 to the formula
 above is expected to bridge the binding gap structurally; the
-specific shadow-price form is open research.
+specific shadow-price form is open research. $\square$

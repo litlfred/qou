@@ -13,7 +13,7 @@
   ],
   "label": "prf:em-spectral-completeness",
   "kind": "proof",
-  "title": "Proof of em spectral completeness",
+  "title": "Proof of Two-strand spectral completeness over a commutative ring $R$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-em-spectral-completeness"
   ],

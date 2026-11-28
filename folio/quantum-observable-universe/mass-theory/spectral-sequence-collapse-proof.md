@@ -6,7 +6,7 @@ algebra over a field of characteristic zero is separable.  The
 spectral sequence $E_r^{p, q} \Rightarrow \mathrm{HH}^{p+q}$ then has
 $E_\infty^{p,q} = 0$ for $p + q \geq 1$, and $E_\infty^{0, 0} =
 \mathrm{HH}^0 = Z(A)$. Nothing here forces the differentials $d_r$ to
-vanish. $\square$
+vanish.
 
 **Corollary (mass functional is a q-deformed Wedderburn-weighted centre projection).**
 *The categorical mass functional pairs the Frobenius integral
@@ -100,3 +100,5 @@ is not shown.*
 > **Not claimed:** that this block's conclusion is false — only that the step
 > it rests on is unestablished, and that the obvious ways to establish it do
 > not work.
+
+$\square$

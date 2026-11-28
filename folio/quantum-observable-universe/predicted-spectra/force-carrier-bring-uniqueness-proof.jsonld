@@ -13,7 +13,7 @@
   ],
   "label": "prf:force-carrier-bring-uniqueness",
   "kind": "proof",
-  "title": "Proof of force carrier bring uniqueness",
+  "title": "Proof of $(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness"
   ],

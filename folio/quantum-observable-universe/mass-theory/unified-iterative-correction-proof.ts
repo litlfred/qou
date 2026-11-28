@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:unified-iterative-correction",
-  title: "Proof of unified iterative correction",
+  title: "Proof of Unified iterative LP-dual correction",
   uses: ["prop:unified-iterative-correction"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ;\nsee [Big-O via $\\ordw$](#rem:conway-normal-form) and the\n[body asymptotics catalog](#rem:body-asymptotics-catalog)" },

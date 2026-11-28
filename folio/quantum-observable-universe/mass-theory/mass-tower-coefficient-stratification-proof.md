@@ -11,7 +11,7 @@ formula
 identifies each historical Bethe--Weizsäcker term with its
 $k$-stratum, and Plancherel boundedness
 ([Plancherel boundedness](#prop:plancherel-weight-boundedness))
-guarantees the sum is convergent.  $\square$
+guarantees the sum is convergent.
 
 **Computational handles.**
 
@@ -41,4 +41,4 @@ binding-energy gap is still under independent numerical verification.  This prop
 forcing structure: each Bethe--Weizsäcker coefficient is a specific
 Plancherel-weighted projection.  Combined with
 ([Plancherel boundedness](#prop:plancherel-weight-boundedness)) the
-fitting interpretation is replaced by structural derivation.
+fitting interpretation is replaced by structural derivation. $\square$

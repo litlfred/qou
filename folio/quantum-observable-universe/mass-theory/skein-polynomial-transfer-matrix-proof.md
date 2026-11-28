@@ -78,7 +78,7 @@ sequences for $A \le 5$ reaches it and never exceeds it.
 The computation requires exactly
 $\sum_i k_i = \binom{A}{2}$ transfer matrix multiplications
 (one per nucleon pair).  No polynomial expansion occurs — the
-factored form is never unfolded.  $\square$
+factored form is never unfolded.
 
 **The triple identity of $q$.**
 
@@ -146,4 +146,4 @@ $$
 $$
 
 The difference is the 2-jet cross-term: a polynomial in $q$
-encoding the nuclear matrix element of double beta decay.
+encoding the nuclear matrix element of double beta decay. $\square$
