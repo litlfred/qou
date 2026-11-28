@@ -85,7 +85,7 @@ No empirical value enters this file.
 -- Ref: [dimofte-gaiotto-gukov2014]
 -/
 
-namespace QCalculus.FigureEightStokes
+namespace QCalculus.FigureEightStokesQSeries
 
 open PowerSeries Finset
 
@@ -253,4 +253,4 @@ theorem stokesMinus_zero :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-end QCalculus.FigureEightStokes
+end QCalculus.FigureEightStokesQSeries

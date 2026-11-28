@@ -69,7 +69,7 @@ No empirical value enters this file.
 -- Ref: [costin2020]
 -/
 
-namespace QOU.Observations.Transseries
+namespace QOU.Observations.TransseriesDepthOne
 
 open HahnSeries
 
@@ -135,5 +135,5 @@ theorem leadingCoeff_mul [IsOrderedAddMonoid V] [Ring R] [NoZeroDivisors R] (x y
       simp [leadingCoeff_eq_zero.mp h]
   · rw [leadingCoeff_eq, order_mul_of_nonzero hxy, coeff_mul_order_add_order]
 
-end QOU.Observations.Transseries
+end QOU.Observations.TransseriesDepthOne
 
