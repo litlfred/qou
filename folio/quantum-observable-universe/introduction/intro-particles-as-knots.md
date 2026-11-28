@@ -1,9 +1,10 @@
 The state space on which all of this lives is not free to take any
-shape. It is a compact Riemann surface, and its Euler characteristic
-$\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the
+shape. It is a compact Riemann surface, and its Euler characteristic,
+the integer $\chi = 2 - 2g$, records its genus $g$. The lifting obstructions of the
 foundational chapters force $g \geq 1$; the *Descartes condition*
 $\chi = -6$ fixes $g = 4$. Among the universes satisfying that
-condition one surface is terminal: Bring's curve of genus four, whose
+condition one surface is terminal: Bring's curve of genus four, the projective variety
+$\Sigma_4 \subset \mathbb{P}^4_R$ cut out by the first three power sums, whose
 automorphism group is the symmetric group $S_5$
 ([Descartes theorem](#thm:descartes);
 [Bring's surface](#def:brings-surface)).
@@ -64,11 +65,11 @@ Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special
 $\dagger$-Frobenius algebras correspond to orthonormal bases
 \cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses
 as external parameters. This paper differs in working inside a braided
-category with $\sigma_i^2 \neq 1$ and testing whether dimensionless
+category, where the braiding $\sigma_i$ satisfies $\sigma_i^2 \neq 1$, and testing whether dimensionless
 invariants can be read off closed braids through a Markov trace. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
-$m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
+$m_{\mathfrak{p}}/m_e$, a dimensionless real number, serves as the active calibration pin that fixes
 the evaluation point $q_0$, not as a derived output (the older muon
 relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a
 labelled calibration, not a derivation;
@@ -79,12 +80,15 @@ the derived ratios agree with experiment within those boundaries is the
 subject of the comparison chapters.
 
 The algebra that describes how such strands cross is the
-Iwahori–Hecke algebra $H_n(q)$. Its generator $\sigma_i$ crosses
-strand $i$ over strand $i+1$, and the only rule beyond the braid
-relations is one quadratic equation,
+Iwahori–Hecke algebra $H_n(R, q)$, the quotient of the group algebra
+of the braid group $B_n$ by the Hecke relation
+([Hecke algebra from braiding](#rem:hecke-algebra-from-braiding)); it is
+written $H_n(q)$ when the ring $R$ is understood. Its generator
+$\sigma_i \in H_n(R, q)$ crosses strand $i$ over strand $i+1$, and the
+only rule beyond the braid relations is one quadratic equation,
 
 $$
-  (\sigma_i - q)(\sigma_i + q^{-1}) = 0,
+  (\sigma_i - q)(\sigma_i + q^{-1}) = 0 \quad \text{in } H_n(R, q),
 $$
 
 which says that a crossing has exactly two eigenvalues, $q$ and

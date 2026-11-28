@@ -97,8 +97,12 @@ records the chronological order of successions, the monoidal product
 and braiding ($\otimes, \sigma$) record the order of coexistences, and
 the Principle of the Identity of Indiscernibles equates processes that
 agree on every closed trace pairing. On the $n$-strand Iwahori--Hecke
-braid algebra $H_n(q)$ equipped with the Jones--Markov trace $\tau_q$
-at parameter $z = q^3/(q^2 + 1)$, the trace radical
+braid algebra $H_n(q)$, a quotient of the group algebra of the braid
+group $B_n$ ([Hecke algebra from braiding](#rem:hecke-algebra-from-braiding)),
+equipped with the Jones--Markov trace $\tau_q$, a linear functional on
+$H_n(q)$ whose value on one crossing is the scalar $z = q^3/(q^2 + 1)$
+([Markov trace](#thm:jones-markov-trace)), the trace radical, a
+two-sided ideal of $H_n(q)$,
 $\mathrm{rad}\,\tau_q = \{a \in H_n(q) : \tau_q(a b) = 0 \text{ for all } b\}$
 vanishes for $n \le 2$ and is nonzero for every $n \ge 3$, where
 three-strand antisymmetrisation annihilates all trace pairings and

@@ -14,14 +14,17 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 2. **From braids to knots.** Joining the ends of a braid closes it
    into a knot or link. A theorem of Jones and Ocneanu gives a unique
    normalised trace on $H_n(q)$ compatible with closing, the *Markov
-   trace* $\mathrm{tr}_M$, and evaluated on a closed braid it is the
+   trace* $\mathrm{tr}_M$, a linear functional on $H_n(q)$ with
+   $\mathrm{tr}_M(1) = 1$, and evaluated on a closed braid it is the
    Jones polynomial $J_K(q)$ ([Markov trace](#thm:jones-markov-trace)).
    Each knot thus receives a rational function of $q$.
 
 3. **From one trace to finitely many pieces.** The algebra $H_n(q)$
    splits into matrix blocks indexed by the partitions $\lambda$ of
    $n$, exactly as $\mathbb{C}[S_n]$ does at $q = 1$. On each block
-   the trace is an ordinary matrix trace, the character $\chi_\lambda$,
+   the trace is an ordinary matrix trace, the character $\chi_\lambda$
+   of the irreducible $H_n(q)$-module $S_\lambda$, times a scalar weight
+   $y_\lambda$ ([Markov trace](#thm:jones-markov-trace)),
    so the Markov trace becomes a finite weighted sum
    $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$ — the Fourier
    decomposition of the trace over the irreducible blocks
@@ -38,13 +41,14 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 
 5. **From rational functions to numbers.** Everything up to this point
    is algebra in the variable $q$. The last step is the archimedean
-   realisation: substitute the measured value $q_0$ and multiply by a
+   realisation, which lands in the real numbers $\mathbb{R}$:
+   substitute the measured value $q_0$ and multiply by a
    single unit of scale ([archimedean functor](#def:archimedean-realization-functor)).
 
 > **A worked miniature.** Write $h = q - q^{-1}$, so that the quadratic
 > relation reads $\sigma_i^2 = h\sigma_i + 1$ and
 > $\sigma_i^{-1} = \sigma_i - h$, and let $z = q^3/(q^2+1)$ be the Markov
-> parameter. Take the three-strand word $V^3 = (\sigma_0\sigma_1^{-1})^3$,
+> parameter. Take the three-strand word $V^3 = (\sigma_0\sigma_1^{-1})^3 \in H_3(q)$,
 > the core of the Borromean rings, and follow it along the route above.
 >
 > 1. *Braid to algebra.* Replacing each $\sigma_1^{-1}$ by $\sigma_1 - h$
