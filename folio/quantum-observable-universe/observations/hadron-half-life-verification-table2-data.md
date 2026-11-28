@@ -1,4 +1,4 @@
-| Nucleus | $A$ | $\binom{A}{2}$ | $Q^{\mathrm{exp}}$ (MeV) | $t_{1/2}^{\mathrm{obs}}$ |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\binom{A}{2}$ | $Q^{\mathrm{exp}}$ (MeV) | $t_{1/2}^{\mathrm{obs}}$ |
 |---------|-----|:-:|------|------|
 | ${}^{3}\mathrm{H}$ | 3 | 3 | $0.01861 \pm 0.00001$ | $12.32 \pm 0.02$ yr |
 | ${}^{14}\mathrm{C}$ | 14 | 91 | $0.15648 \pm 0.00004$ | $5730 \pm 40$ yr |

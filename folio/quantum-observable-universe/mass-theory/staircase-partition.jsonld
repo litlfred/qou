@@ -22,6 +22,9 @@
     "specht-module",
     "ew-residual"
   ],
+  "defines": [
+    "staircase-partition"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.Hecke.staircasePartition",
   "text": "staircase-partition.md",
   "provenance": "authored"

@@ -94,7 +94,8 @@ workflow WAY TOO SLOW"*). Recorded in
   advisory on a non-release merge), and the JSON-LD KG publication check
   (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
-  `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`, producer re-runs,
+  `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
+  `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
   and the site + QA publish (`site-publish.yml` on push to main;
   `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
   post-merge failure becomes a bean and a follow-up PR, never a revert by
@@ -1794,6 +1795,22 @@ table, against a path-filtered trigger and against full push+PR triggers. So
 this script is not a stopgap until CI returns; it *is* the gate. Treat a skipped
 run the way you would treat a skipped CI check, and do not re-propose enabling
 the trigger without a new reason.
+
+**Lint ratchet — every language, report-only (2026-11-28, bean `qou-p52r`).**
+Owner, 2026-11-28: linting is part of the development process for every
+language we use. [`scripts/lint-gates.sh`](scripts/lint-gates.sh) runs ruff
+(the must-pass set in [`ruff.toml`](ruff.toml)), `cargo clippy` and `cargo fmt
+--check`, `shellcheck -S error`, actionlint ≥ 1.7.12, eslint with the platform
+config, Batteries `runLinter` per community Lean library (warm `.lake` only),
+the critical count of `lean-best-practices-lint.py`, and the sorry / axiom
+counts. It prints one table and exits 1 only when a count **rises** above
+[`scripts/lint-baseline.json`](scripts/lint-baseline.json); a missing tool is
+skipped with a note. It is part of the post-merge sweep, not a pre-merge gate
+(ruling 2026-11-27), and `lint-report.yml` is its dispatch-only Actions route.
+Before committing, run it on the tools your change touches
+(`--only ruff,clippy`), and lint only the files you changed: never reformat a
+file you did not touch. `--write-baseline` only lowers an entry. When a row
+reaches 0, promote that rule to an error in the tool's own config.
 
 **A warn-only commit hook now surfaces the blocking gate (2026-08-25).** The
 paragraph above was true and nothing acted on it: `core.hooksPath` was unset,

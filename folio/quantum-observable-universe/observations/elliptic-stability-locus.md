@@ -1,4 +1,4 @@
-The stability curve and the color fibration of Bring's surface share the same algebraic origin. The conjecture is that the nuclear degeneracy locus — the curve in the $(p, A)$-plane where adjacent nuclei have equal energy — forms an elliptic curve isogenous to the fibrewise color curve $\mathcal{E}_z$.
+The stability curve and the color fibration of :refterm[Bring's surface]{#brings-surface} share the same algebraic origin. The conjecture is that the nuclear degeneracy locus — the curve in the $(p, A)$-plane where adjacent nuclei have equal energy — forms an elliptic curve isogenous to the fibrewise color curve $\mathcal{E}_z$.
 
 **The two cubics.**
 
@@ -19,7 +19,7 @@ $$
   \tag{S}
 $$
 
-Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (spacetime) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (Coulomb charge) and variable $t$ (cube root of mass number).
+Both are cubics in one variable parametrized by another. The color cubic (C) carries parameter $z$ (spacetime) and variable $X$ (color coordinate); the stability cubic (S) uses parameter $p$ (:refterm[Coulomb charge]{#coulomb-charge}) and variable $t$ (cube root of mass number).
 
 **Genus comparison.**
 
@@ -139,7 +139,7 @@ The genus-$0$ stability cubic accounts for all stable nuclei via lattice-point e
 
 **Established results:**
 
-- The stable nuclei represent lattice points on the stability cubic (exact, from the Skein binding Lagrangian).
+- The stable nuclei represent lattice points on the stability cubic (exact, from the :refterm[Skein binding Lagrangian]{#skein-binding-lagrangian}).
 - The Descartes elliptic curve $\mathcal{E}_q$ exists and carries the stated invariants (exact, from the color fibration).
 - Under $X = t$ at $z = -(cp+1)$, the color cubic and the stability cubic share their quadratic coefficient; their linear coefficients never agree (exact, by the table above).
 - No substitution $X \mapsto \alpha X + \beta$ carries (S) to (C) at real $z$, since $J_C > 0 > J_S$ (proved).

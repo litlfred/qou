@@ -1,4 +1,4 @@
-For $G = \mathrm{SU}(2)$, the fundamental object in $\mathrm{Rep}(\mathrm{SU}(2))$ is the defining two-dimensional representation $V = \mathbb{C}^2$ with standard basis $e_+, e_-$. The volume form $\epsilon \colon V \otimes V \to \mathbb{C}$ is the determinant pairing
+For $G = \mathrm{SU}(2)$, the :refterm[fundamental object]{#fundamental-object} in $\mathrm{Rep}(\mathrm{SU}(2))$ is the defining two-dimensional representation $V = \mathbb{C}^2$ with :refterm[standard basis]{#su2-basis} $e_+, e_-$. The volume form $\epsilon \colon V \otimes V \to \mathbb{C}$ is the determinant pairing
 
 $$
   \epsilon(e_+ \otimes e_-) = 1, \qquad

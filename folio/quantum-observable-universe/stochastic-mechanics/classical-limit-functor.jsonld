@@ -27,6 +27,9 @@
     "adelic-assembly",
     "realization-tower"
   ],
+  "defines": [
+    "classical-limit-functor"
+  ],
   "leanRef": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor",
   "text": "classical-limit-functor.md",
   "leanSource": "classical-limit-functor.lean",

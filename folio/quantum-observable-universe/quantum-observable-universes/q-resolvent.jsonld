@@ -23,6 +23,9 @@
     "spectral",
     "hopf-algebra"
   ],
+  "defines": [
+    "q-resolvent"
+  ],
   "leanRef": "qou:QOU.QResolvent",
   "text": "q-resolvent.md",
   "leanSource": "q-resolvent.lean",

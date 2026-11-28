@@ -1,7 +1,7 @@
 **On the hypothesis.**
 
 The hypothesis $|\Delta^{(n)}(\varrho)| \leq \Delta_{\max}(\varrho)$
-— uniform boundedness of per-level binding across the brane tower —
+— uniform boundedness of per-level binding across the :refterm[brane]{#brane} tower —
 is the named conjecture
 [uniform per-level binding bound](#conj:jet-tower-uniform-delta-max).
 This proposition therefore

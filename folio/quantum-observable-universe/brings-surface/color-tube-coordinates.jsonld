@@ -21,6 +21,9 @@
     "brings-surface",
     "color-tube"
   ],
+  "defines": [
+    "color-tube-coordinates"
+  ],
   "leanRef": "qou:QOU.ColorTubeCoordinates",
   "text": "color-tube-coordinates.md",
   "leanSource": "color-tube-coordinates.lean",

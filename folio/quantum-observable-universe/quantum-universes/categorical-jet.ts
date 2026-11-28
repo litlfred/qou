@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-jet",
+  defines: ["categorical-jet"],
   title: "Categorical jet object",
   lean: { ref: "qou:QOU.Core.Instanton.CategoricalJet",
     validation: "axioms_only",

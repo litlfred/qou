@@ -13,7 +13,7 @@
   ],
   "label": "prf:hoefsmit-binding-amplitude",
   "kind": "proof",
-  "title": "Proof of hoefsmit binding amplitude",
+  "title": "Proof of Hoefsmit binding amplitude $b^2 = [3]_q / [2]_q^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude"
   ],

@@ -4,6 +4,6 @@ $$
   = \langle x,y\mid xyx=yxy\rangle
    \cong B_3.
 $$
-This trefoil-knot group is isomorphic to the braid group on three strands. The relation $xyx=yxy$ is the braid relation. It dictates that closing the three-strand braid by identifying its top and bottom yields the trefoil.
+This trefoil-knot group is isomorphic to the :refterm[braid group on three strands]{#braid-group}. The relation $xyx=yxy$ is the braid relation. It dictates that closing the three-strand braid by identifying its top and bottom yields the trefoil.
 
 The group $B_3$ is also the fundamental group of the configuration space of three unordered points in the plane.

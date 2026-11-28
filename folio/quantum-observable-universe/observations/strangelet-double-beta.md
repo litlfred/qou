@@ -1,4 +1,4 @@
-*Let $\mathcal{S}$ be a strangelet and $\mathfrak{p}$ an ordinary hadron interacting with it. The interaction occurs in the degree-$2$ fiber of the chiral fibration, governed by the cinquefoil $T_{2,5}^{\sigma}$ ($5$ crossings, genus $2$). This sector is electromagnetically dark: the strangelet has $Q = 0$ ([strangelet crossing energy](#prop:strangelet-crossing-energy)), exchanging no photons.*
+*Let $\mathcal{S}$ be a strangelet and $\mathfrak{p}$ an ordinary :refterm[hadron]{#hadron} interacting with it. The interaction occurs in the degree-$2$ fiber of the chiral fibration, governed by the cinquefoil $T_{2,5}^{\sigma}$ ($5$ crossings, genus $2$). This sector is electromagnetically dark: the strangelet has $Q = 0$ ([strangelet crossing energy](#prop:strangelet-crossing-energy)), exchanging no photons.*
 
 **Skein :refterm[descent]{#descent}.**
 Each crossing change in the Skein relation
@@ -8,7 +8,7 @@ $$
   \qquad s = q^{1/2} - q^{-1/2},
 $$
 
-produces an $L_0$ smoothing. It splits into an electron (or positron) and a neutrino ([beta decay products](#rem:linking-relations-table)). The amplitude for each crossing change is $s$. Two crossing changes give the double beta amplitude $s^2$ and rate $s^4$:
+produces an $L_0$ smoothing. It splits into an :refterm[electron]{#electron-knot} (or :refterm[positron]{#positron-knot}) and a :refterm[neutrino]{#neutrino-knot} ([beta decay products](#rem:linking-relations-table)). The amplitude for each crossing change is $s$. Two crossing changes give the double beta amplitude $s^2$ and rate $s^4$:
 
 $$
   \Gamma_{2\beta} \sim s^4 \approx (0.104)^4 \sim 10^{-4}.

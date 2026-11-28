@@ -13,7 +13,7 @@
   ],
   "label": "prf:isotope-knot-equivalence",
   "kind": "proof",
-  "title": "Proof of isotope knot equivalence",
+  "title": "Proof of a reflexive, symmetric, transitive isotope relation is an equivalence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isotope-knot-equivalence"
   ],

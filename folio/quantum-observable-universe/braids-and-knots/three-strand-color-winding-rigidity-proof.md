@@ -29,10 +29,10 @@ $M^2 - (\mathrm{tr}\,M)\,M + (\det M)\,\mathrm{Id} = 0$, so
 $M^2 = -M - \mathrm{Id}$ (the $\zeta_3$ quadratic), and multiplying by $M$:
 
 $$
-M^3 = -M^2 - M = (M + \mathrm{Id}) - M = \mathrm{Id}. \qquad \blacksquare
+M^3 = -M^2 - M = (M + \mathrm{Id}) - M = \mathrm{Id}.
 $$
 
 Neither the trace nor the determinant identity involves $q$ beyond the
 nonvanishing conditions, so the conclusion holds for every $q$ with
 $q^4 \neq 1$: the eigenvalues of $M$ are the primitive cube roots of unity
-at every $q$ — the color winding is rigid.
+at every $q$ — the color winding is rigid. $\blacksquare$

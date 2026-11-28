@@ -13,7 +13,7 @@
   ],
   "label": "prf:hecke-markov-transition",
   "kind": "proof",
-  "title": "Proof of hecke markov transition",
+  "title": "Proof of Hecke generator as stochastic transition operator",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition"
   ],

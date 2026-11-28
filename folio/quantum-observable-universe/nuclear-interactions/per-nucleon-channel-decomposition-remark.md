@@ -1,6 +1,6 @@
 **$S_3^A$ branching.**
 
-The typed Garside element acts on $V^{\otimes 3A}$. The $S_3^A$ branching rule decomposes this action into a product of $A$ per-nucleon factors.
+The :refterm[typed Garside element]{#typed-garside-element} acts on $V^{\otimes 3A}$. The $S_3^A$ branching rule decomposes this action into a product of $A$ per-nucleon factors.
 
 **Four channels from the $T_{2,3}$ eigendecomposition.**
 

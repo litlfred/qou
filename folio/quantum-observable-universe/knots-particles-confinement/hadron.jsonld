@@ -26,6 +26,9 @@
     "stable",
     "crossing-energy"
   ],
+  "defines": [
+    "hadron"
+  ],
   "leanRef": "qou:QOU.Hadron",
   "text": "hadron.md",
   "leanSource": "hadron.lean",

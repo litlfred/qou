@@ -1,4 +1,4 @@
-Benzene ($\mathrm{C}_6\mathrm{H}_6$) is the prototypical threaded molecular ring: six carbon atoms bound by a single threading link $T(2,6)$.
+Benzene ($\mathrm{C}_6\mathrm{H}_6$) is the prototypical threaded molecular ring: six carbon atoms bound by a single :refterm[threading link]{#threading-link} $T(2,6)$.
 
 **Construction.**
 The six carbon atoms form the ring $\mathcal{R}_6$:
@@ -26,7 +26,7 @@ $$
   (q + q^{-1})^2 - 1.
 $$
 
-Under [conj:ring-closure-barrier](#conj:ring-closure-barrier) the crossing energy is proportional to this polynomial, strictly less than the weight of 6 separate Hopf links.
+Under [conj:ring-closure-barrier](#conj:ring-closure-barrier) the :refterm[crossing energy]{#crossing-energy} is proportional to this polynomial, strictly less than the weight of 6 separate Hopf links.
 
 **Bond order equalisation.**
 There are no individual bonds — the threading link distributes binding uniformly. Each carbon is threaded identically, producing equal bond lengths and equal bond orders of $3/2$.

@@ -7,11 +7,11 @@ The categorical trace admits three independent evaluation methods, each producin
 
 1. **Multiplicative integral** (analytic):
    $\mathfrak{m} = \lVert\mathrm{MI}\int_\Sigma(\nabla_A q, L \wedge F^+)\rVert$.
-   The surface $\Sigma$ is the disc swept by the photon threading the hadron braid. The multiplicative integral accumulates the connection along this surface.
+   The surface $\Sigma$ is the disc swept by the :refterm[photon]{#photon} threading the :refterm[hadron]{#hadron} braid. The multiplicative integral accumulates the connection along this surface.
 
 2. **Ribbon trace** (algebraic):
    $\mathfrak{m} = \lVert\mathrm{tr}_{\mathrm{ribbon}}(\rho(\beta))\rVert \cdot (q-1)^2$.
-   The Reshetikhin--Turaev invariant evaluated in the ribbon category gives the crossing energy. The factor $(q-1)^2 = c_q^{-2}$ converts to mass.
+   The Reshetikhin--Turaev invariant evaluated in the ribbon category gives the :refterm[crossing energy]{#crossing-energy}. The factor $(q-1)^2 = c_q^{-2}$ converts to mass.
 
 3. **Gröbner--Shirshov reduction** (computational):
    $\mathfrak{m} = (q-1)^2 \sum |c_w| \cdot |q - q^{-1}|$.

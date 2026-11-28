@@ -1,6 +1,6 @@
 *Argument (not a proof).*
 The nuclear braid $\mathcal{N}(Z,N)$ is built by interleaving $Z$
-proton NFs and $N$ neutron NFs with typed crossings (pp, nn, pn).
+:refterm[proton]{#categorical-proton} NFs and $N$ :refterm[neutron]{#categorical-neutron} NFs with typed crossings (pp, nn, pn).
 Each nucleon NF is the Borromean braid $\mathcal{B}_3$ dressed with
 quark crossings.
 
@@ -29,11 +29,11 @@ determines the energy scale at which the nuclear braid binds.
 Neither identification is proved, which is why the statement is a
 conjecture.
 
-**Comparison boundary.** At the aether parameter, the figure-eight
+**Comparison boundary.** At the :refterm[aether parameter]{#aether-parameter}, the figure-eight
 volume $\mathrm{Vol}(4_1) \approx 2.030$ is the volume through which
 the ideal calibration pins $q_0$, via $\hbar_q^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$ with
 the measured lepton mass ratio; the computed values use the numerical
 proton pin, about $11.6$ ppb away
 ([which pin the numbers use](#rem:epistemic-status-of-calibrations)). The remark that $A = 3$ nuclei then bind
-at the aether scale is a statement about that evaluation, not part of
+at the :refterm[aether]{#aether} scale is a statement about that evaluation, not part of
 the argument above.

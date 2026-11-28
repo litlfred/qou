@@ -1,7 +1,7 @@
 | $n$ | $\gcd(2,n)$ | Type | $\alpha_V$ | Statistics | Particle |
 |----:|:-----------:|------|:----------:|:----------:|----------|
 | 2 | 2 | Link | $= 0$ | Boson | Gluon |
-| 3 | 1 | Knot | $\neq 0$ | Fermion | Electron (two-strand backup reading) |
+| 3 | 1 | Knot | $\neq 0$ | Fermion | :refterm[Electron]{#electron-knot} (two-strand backup reading) |
 | 4 | 2 | Link | $= 0$ | Boson | $W$ boson (in $B_2$; $\sigma_0^4\sigma_1^{-1} \in B_3$ is primary $\mu^-$) |
 | 5 | 1 | Knot | $\neq 0$ | Fermion | Muon (two-strand backup reading) |
 | 6 | 2 | Link | $= 0$ | Boson | $Z$ boson |

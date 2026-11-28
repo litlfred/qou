@@ -1,6 +1,6 @@
-*Let $\beta_A$ be an atomic braid using the canonical operator-valued interface $\bowtie_K$. The regularised crystal functional leaves the canonical isospin swap invariant up to a single isospin-Z/2-anti-symmetric residue.*
+*Let $\beta_A$ be an :refterm[atomic braid]{#atomic-braid} using the canonical operator-valued interface $\bowtie_K$. The regularised crystal functional leaves the canonical isospin swap invariant up to a single isospin-Z/2-anti-symmetric residue.*
 
-*This residue resolves precisely to the aether flavor split evaluated at $q_0$:*
+*This residue resolves precisely to the :refterm[aether]{#aether} flavor split evaluated at $q_0$:*
 
 $$
   \frac{\Delta m}{M_N}

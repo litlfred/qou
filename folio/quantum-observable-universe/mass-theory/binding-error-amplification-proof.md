@@ -4,13 +4,12 @@ M_{\mathrm{bound}}(1+\delta)) - (M_{\mathrm{free}} - M_{\mathrm{bound}}) =
 $-\delta\,M_{\mathrm{bound}}/B = -\delta\,(M_{\mathrm{bound}}/B)$. The
 identity is purely algebraic — it holds over any field and assumes nothing
 about the q-deformation, the calibration inputs, or the knot assignment.
-$\qquad\blacksquare$
 
 The amplification factor is large precisely because binding is a small
 defect of two large, nearly equal masses. For the light nuclei
 (CODATA / AME-2020 values):
 
-| Nucleus | nuclear mass $M_{\mathrm{bound}}$ (MeV) | $B_{\mathrm{AME}}$ (MeV) | $\mathcal{A} = M_{\mathrm{bound}}/B$ |
+| :refterm[Nucleus]{#stable-nucleus} | nuclear mass $M_{\mathrm{bound}}$ (MeV) | $B_{\mathrm{AME}}$ (MeV) | $\mathcal{A} = M_{\mathrm{bound}}/B$ |
 |---|---|---|---|
 | ${}^2\mathrm{H}$ | $\approx 1875.6$ | $\approx 2.225$ | $\approx 843$ |
 | ${}^3\mathrm{H}$ | $\approx 2808.9$ | $\approx 8.482$ | $\approx 331$ |
@@ -39,4 +38,4 @@ is numerically hostile: it subjects the small binding signal to the same
 catastrophic cancellation, so any systematic in the trace is magnified by
 $\mathcal{A}$. Forming the difference object *before* evaluating — so that
 binding is computed as a single quantity rather than a cancellation of two
-large ones — is the structural way to avoid the amplification.
+large ones — is the structural way to avoid the amplification. $\blacksquare$

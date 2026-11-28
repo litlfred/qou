@@ -13,7 +13,7 @@
   ],
   "label": "prf:markov-pair-z2",
   "kind": "proof",
-  "title": "Proof of markov pair z2",
+  "title": "Proof of All-pairs Markov-trace identity $\\mathrm{tr}_M(\\sigma_i\\sigma_j) = z^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-pair-z2"
   ],

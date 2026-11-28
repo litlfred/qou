@@ -13,7 +13,7 @@
   ],
   "label": "prf:unified-iterative-correction",
   "kind": "proof",
-  "title": "Proof of unified iterative correction",
+  "title": "Proof of Unified iterative LP-dual correction",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-unified-iterative-correction"
   ],

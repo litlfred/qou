@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:parabolic-hecke-subalgebra",
+  defines: ["parabolic-hecke-subalgebra"],
   title: "Parabolic Hecke subalgebra $H_\\lambda(q) \\hookrightarrow H_N(q)$",
   lean: {
     ref: "qou:QOU.Molecular.ParabolicHecke",

@@ -26,6 +26,9 @@
     "tridiagonal",
     "spring"
   ],
+  "defines": [
+    "molecular-hopf-chain"
+  ],
   "leanRef": "qou:QOU.Organic.MolecularHopfChain",
   "text": "molecular-hopf-chain.md",
   "leanSource": "molecular-hopf-chain.lean",

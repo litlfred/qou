@@ -18,7 +18,7 @@ export default proposition({
     "hecke-algebra",
     "q-AND",
   ],
-  lean: { ref: "qou:QOU.Information.toffoli_lp_stable",
+  lean: { ref: "qou:QOU.InformationTheory.toffoli_all_eight_orderings_cone_pos_of_one_lt",
     validation: "not_checked",
   },
   uses: [

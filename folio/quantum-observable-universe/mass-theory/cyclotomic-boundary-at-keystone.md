@@ -96,8 +96,7 @@ said is the dovetail with $S(n)=\sum_{\lambda\vdash n}\dim_q(\lambda)=
 $E_8$ marks carries the Verlinde measure $W_\lambda$. Specific root
 magnitudes are not interpreted.
 
-**What is proved.** *Derived from the definition* (Lean,
-`QOU.Mass.CyclotomicBoundaryCertified`): for $2 \le n \le 9$, over a generic field with the hook
+**What is proved.** *Derived from the definition:* for $2 \le n \le 9$, over a generic field with the hook
 brackets nonzero, the hook-length definition above gives $q^{m_n}D(n) = P_n(q)$ for an explicit
 $P_n \in \mathbb{Z}[q]$. In particular $D(2) = D(3) = 0$, $D(4) = q^{-2}\Phi_1^2\Phi_3$ and
 $D(5) = 2q^{-4}\Phi_1^2\Phi_2^2\Phi_3\Phi_6$, so the forward direction holds for every $n \le 5$.
@@ -110,7 +109,7 @@ $p = 47$, $a = 28$, $m = 23$, $\varphi(23) = 22 > 14$). This uses no analysis an
 discriminant. The polynomials $P_{10}, \dots, P_{20}$ in the certificate are computed by
 `computations/cyclotomic_boundary_certificates.py`; for $n \le 9$ they are derived in Lean.
 The earlier $n = 6$ route (the deg-8 core $C_6$, palindrome identity, $\mathrm{disc}(\tilde C)
-= -44208 < 0$) remains proved in `QOU.Mass.CyclotomicBoundaryKeystone`.
+= -44208 < 0$) remains proved.
 
 **Two infinite families (pen-and-paper proof, 2026-11-27).** Write $n = T_j + r$ with
 $T_j = j(j+1)/2$ and $1 \le r \le j+1$.
@@ -184,52 +183,44 @@ and the power-sum test fails. **For every triangular $n \ge 10$, $D(n)$ is not c
 The formulas for $c, a_1, a_2, d$ agree with the exact $P_n$ for $n = 10, 15, 21, 28$, and with
 the near-staircase partition count for every triangular $n \le 91$.
 
-*Lean.* `QOU.Mass.CyclotomicPowerSum` proves both tests for every cyclotomic product
-(`leadingCoeff_dvd_coeff`, `abs_powerSum_two_le`), sorry-free. It also proves the arithmetic
-of the three families for every $j$, taking the top coefficients of $P_n$ as hypotheses
-(`not_isCycloProduct_triangular_of_topCoeffs`, `…_rEqJ_of_topCoeffs`, `…_rEqOne_of_topCoeffs`).
-The partition count that supplies those coefficients is proved above on paper. Its first step is
-formalised in `QOU.Mass.StaircaseMinimisers`, sorry-free: for any set $s$ of $T_m + r$ cells of
-$\mathbb N^2$ with $r \le m+1$, $N(s) \ge N(\delta_m) + rm$, with equality exactly when $s$ is
-$\delta_m$ plus $r$ cells on antidiagonal $m$ (`le_N_of_card`, `N_eq_iff`). Each of these is a
-Young diagram (`isLowerSet_stair_union`), and there are $\binom{m+1}{r}$ of them
-(`card_choices`). The second step is `QOU.Mass.StaircaseTopCoeff`, also sorry-free. Among the
-Young diagrams with $T_m + r$ cells ($1 \le r \le m+1$), exactly $\binom{m+1}{r}$ attain the
-minimum (`card_minimisers`), and $3N(\delta_{m+1}) = m(m+1)(m+2)$ (`three_mul_N_stair`).
-For any family of integer polynomials $f_\lambda$ of degree at most $M - N(\lambda)$ with
-coefficient $1$ there, the coefficient of $\sum_\lambda f_\lambda$ at degree $M - N_{\min}$ is
-$\binom{m+1}{r}$ (`coeff_sum_shapes_of_top`). This takes the top term of the $q$-hook formula as
-a hypothesis. `QOU.Mass.QHookTop` (sorry-free) discharges that hypothesis from the
-divisibility half of the $q$-hook formula. With $[k] = 1 + t + \dots + t^{k-1}$, if
-$[n]! = g_\lambda \prod_{c}[h(c)]$, then $g_\lambda$ is monic of degree $\binom n2 - N(\lambda)$
-(`qHook_top_of_eq`, via $\sum_c h(c) = n + N(\lambda)$, `sum_hook`), and its next coefficient is
-(corners of $\lambda$) $- 1$ (`qHook_nextCoeff_of_eq`). The same file proves the degree check
-(`top_exponent_gap`): when $2m < n-1$, $S(n-1)$ and $[n-1]S(n-2)$ stay strictly below the top
-exponent of $S(n)$. `QOU.Mass.StaircaseNearMin` (sorry-free) proves the $\delta = 1$ count. For
-$n = T_m + r$, write $N_{\min} = N(\mathrm{stair}_m) + rm$. A Young diagram with $N = N_{\min} + 1$
-has one of two shapes (`nearMin_classify`). Either it is the staircase, plus $r-1$ cells on
+*Machine-checked steps.* Both tests are proved, sorry-free, for every cyclotomic product: the
+divisibility of the coefficients by the leading coefficient, and the power-sum bound. The
+arithmetic of the three families is also proved for every $j$, taking the top coefficients of
+$P_n$ as hypotheses. The partition count that supplies those coefficients is proved above on
+paper, and each of its steps is machine-checked, sorry-free. The first step: for any set $s$ of
+$T_m + r$ cells of $\mathbb N^2$ with $r \le m+1$, $N(s) \ge N(\delta_m) + rm$, with equality
+exactly when $s$ is $\delta_m$ plus $r$ cells on antidiagonal $m$. Each of these is a Young
+diagram, and there are $\binom{m+1}{r}$ of them. The second step: among the Young diagrams with
+$T_m + r$ cells ($1 \le r \le m+1$), exactly $\binom{m+1}{r}$ attain the minimum, and
+$3N(\delta_{m+1}) = m(m+1)(m+2)$. For any family of integer polynomials $f_\lambda$ of degree at
+most $M - N(\lambda)$ with coefficient $1$ there, the coefficient of $\sum_\lambda f_\lambda$ at
+degree $M - N_{\min}$ is $\binom{m+1}{r}$. This takes the top term of the $q$-hook formula as a
+hypothesis, which is then discharged from the divisibility half of the $q$-hook formula. With
+$[k] = 1 + t + \dots + t^{k-1}$, if $[n]! = g_\lambda \prod_{c}[h(c)]$, then $g_\lambda$ is monic
+of degree $\binom n2 - N(\lambda)$ (via $\sum_c h(c) = n + N(\lambda)$), and its next coefficient
+is (corners of $\lambda$) $- 1$. The degree check is proved as well: when $2m < n-1$, $S(n-1)$
+and $[n-1]S(n-2)$ stay strictly below the top exponent of $S(n)$. Next comes the $\delta = 1$
+count. For $n = T_m + r$, write $N_{\min} = N(\mathrm{stair}_m) + rm$. A Young diagram with
+$N = N_{\min} + 1$ has one of two shapes. Either it is the staircase, plus $r-1$ cells on
 antidiagonal $m$, plus one cell on antidiagonal $m+1$ resting on them. Or it is the staircase less
 one cell $b$ of antidiagonal $m-1$, plus $r+1$ cells on antidiagonal $m$, none of them sitting on
 $b$. For $m \ge 1$ there are
-$2\binom{m}{r-2} + m\binom{m-1}{r-3} + m\binom{m-1}{r+1}$ such diagrams (`card_nearMin_eq`), which is
+$2\binom{m}{r-2} + m\binom{m-1}{r-3} + m\binom{m-1}{r+1}$ such diagrams, which is
 $a_1$. Under the same divisibility hypothesis, this count is the coefficient one step below the top
 of $\sum_\lambda X^{N(\lambda)} g_\lambda(X^2)$, which is $q^{\binom n2} S(n)$ in the symmetric
-normalisation (`coeff_sum_sym_qHook_of_eq`). `QOU.Mass.StaircaseNearMin2` (sorry-free) proves
-the $\delta = 2$ count and the formula for $a_2$ below: every diagram with $N = N_{\min} + 2$ adds
-a set $C$ of cells on antidiagonal $m+1$ and removes a set $B$ of cells of antidiagonal $m-1$ with
-$|C| + |B| = 2$ (`nearMin2_classify`), the three families are counted in closed form
-(`card_nearMin2_eq`), the minimisers have $r\binom{m+1}{r} + m\binom{m-1}{r}$ corners in total
-(`sum_corners_minimisers`), and for $n \ge 3$ the coefficient two steps below the top is the sum
-of the two (`coeff_sum_sym_qHook_two`). `QOU.Mass.QHookDvd` (sorry-free) proves the
-divisibility $\prod_c [h(c)] \mid [n]!$ itself (`hookProd_dvd_qfact`; Stanley, EC2, §7.21
-\cite{stanley1999}), so the three coefficient statements hold with no hypothesis
-(`coeff_sum_qHook`, `coeff_sum_sym_qHook`, `coeff_sum_sym_qHook_two_uncond`). Since
+normalisation. Then the $\delta = 2$ count and the formula for $a_2$ below: every diagram with
+$N = N_{\min} + 2$ adds a set $C$ of cells on antidiagonal $m+1$ and removes a set $B$ of cells of
+antidiagonal $m-1$ with $|C| + |B| = 2$, the three families are counted in closed form, the
+minimisers have $r\binom{m+1}{r} + m\binom{m-1}{r}$ corners in total, and for $n \ge 3$ the
+coefficient two steps below the top is the sum of the two. Finally the divisibility
+$\prod_c [h(c)] \mid [n]!$ itself is proved (Stanley, EC2, §7.21 \cite{stanley1999}), so the three
+coefficient statements hold with no hypothesis. Since
 $[k] = \prod_{1 < d \mid k} \Phi_d$, it suffices that for each $d \ge 2$ at most
 $\lfloor n/d \rfloor$ cells have $d \mid h(c)$. With $L = n$ rows and beta numbers
 $\beta_i = \lambda_i + L - 1 - i$, the cell $(i, j)$ gives a bead $\beta_i$ and an empty
 position $\beta_i - h(i,j) = L + j - \lambda'_j$ on the same runner of the $d$-abacus, this map is
 injective, and the beads satisfy $d \cdot \#\{\text{bead–gap pairs}\} + \binom L2 \le \sum_i \beta_i
-= n + \binom L2$ (`bead_bound`, `mul_card_hook_dvd_le`).
+= n + \binom L2$.
 
 Together with the finite certificates this settles $6 \le n \le 20$, every triangular $n$, and
 every $n \in \{T_j + 1, T_{j+1} - 1\}$ with $j \ge 4$.
@@ -274,10 +265,10 @@ proof. A heuristic count suggests finitely many solutions. When $A$, $B$, $C$ ar
 coprime there are none. Modulo $A$ the numerator of the three fractions over $ABC$ is
 $2C(C-1)(C-2)^2$, and $C - 2 \equiv -B$, so $A \mid 2(C-1)$. Since $0 < 2(C-1) < 2A$, this forces
 $A = 2(C-1)$, that is $B = C$, which contradicts $\gcd(B, C) = 1$
-(`QOU.Mass.StaircaseMinimisers.not_dvd_a1Num_of_coprime`, sorry-free). All eight solutions above
+(proved, sorry-free). All eight solutions above
 have a common factor between two of $A, B, C$. If only $A$ is coprime to $B$ and to $C$, the same
 step still gives $B = C$, and then the three fractions sum to $(B-2)^2/B$, so $B \mid 4$ and
-$(j, r) \in \{(1,1), (5,3)\}$ (`eq_and_dvd_four_of_coprime_A`). Every other solution has
+$(j, r) \in \{(1,1), (5,3)\}$ (also proved). Every other solution has
 $\gcd(A,B) > 1$ or $\gcd(A,C) > 1$. If $\gcd(A,B) = 1$, write $h = \gcd(B-1, C-1)$ and
 $g = \gcd(A, C)$. Then $A \mid 2C(C-1)$ gives $A \in \{hg, 2hg\}$; the solutions $(11,10)$, $(14,6)$
 and $(98,55)$ are of this kind. No proof of finiteness is known in general.
@@ -320,14 +311,13 @@ $9 \le n \le 3000$, so the test excludes all of these
 *All $n \ge 9$ (computer-assisted).* The steps above hold for every $n$:
 - The two hook identities are polynomial identities in $\ell$ and the power sums of a beta-set
   $\{b_1 > \dots > b_\ell\}$, since hooks are the pairs $b > g$ with $b$ in the set and $g$ not.
-  Both are proved in Lean for every finite beta-set (`QOU.Mass.HookContentBeta`, `hook_two`,
-  `hook_four`, sorry-free).
+  Both are proved in Lean, sorry-free, for every finite beta-set.
 - The sums $\sum_\lambda f^\lambda F(\lambda)$, with $F$ a content power sum or product of two,
   follow from expanding products of Jucys–Murphy transpositions over the orderings of their
   symbols. Each is a polynomial in $n$ times $I_{n-s}$ for each support $s$.
 - $d_2$, $d_4$ and $\Delta$ then come out symbolically in $n$
   (`computations/cyclotomic_boundary_q1_proof_checks.py` checks all three as identities).
-- $v_2(I_m) = \lfloor m/4\rfloor + (0,0,1,2)_{m \bmod 4}$ (`QOU.Mass.InvolutionTwoAdic`,
+- $v_2(I_m) = \lfloor m/4\rfloor + (0,0,1,2)_{m \bmod 4}$ (proved,
   sorry-free: $I_{4k} = 2^k\alpha$, $I_{4k+1} = 2^k\beta$ with $\alpha, \beta$ odd and
   $\alpha \equiv \beta \pmod 8$). A case split on $n \bmod 4$ then shows the two terms of
   $6d_2$ never have equal 2-adic valuation, so $v_2(d_2) \le v_2(c) + (n+1)/4$.

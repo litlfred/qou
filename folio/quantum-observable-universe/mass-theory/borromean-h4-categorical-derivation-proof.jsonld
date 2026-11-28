@@ -13,7 +13,7 @@
   ],
   "label": "prf:borromean-h4-categorical-derivation",
   "kind": "proof",
-  "title": "Proof of borromean h4 categorical derivation",
+  "title": "Proof of Borromean $h^4 = -3/4$ derived as $(-3) \\cdot (1/4)$ via R-matrix + Markov normalisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borromean-h4-categorical-derivation"
   ],

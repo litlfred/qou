@@ -1,4 +1,4 @@
-Let $E(N)$ denote the optimal ground-state energy of a frozen nuclear core $(Z, N_{\mathrm{nuc}})$ dressed by $N \ge 1$ bound electrons in Layer $\mathcal{L}_3$, with vertical ionization potential $I(N) := E(N-1) - E(N)$ and electron affinity $A_{\mathrm{ea}}(N) := E(N) - E(N+1)$. Because the electron count $N \in \mathbb{N}$ is discrete, the LP dual variable $y_0$ governing marginal electron attachment splits at each integer $N$ into right and left discrete shadow slopes
+Let $E(N)$ denote the optimal ground-state energy of a frozen nuclear core $(Z, N_{\mathrm{nuc}})$ dressed by $N \ge 1$ bound electrons in Layer $\mathcal{L}_3$, with vertical ionization potential $I(N) := E(N-1) - E(N)$ and :refterm[electron]{#electron-knot} affinity $A_{\mathrm{ea}}(N) := E(N) - E(N+1)$. Because the electron count $N \in \mathbb{N}$ is discrete, the LP dual variable $y_0$ governing marginal electron attachment splits at each integer $N$ into right and left discrete shadow slopes
 
 $$
   \mu_+(N) := E(N+1) - E(N) = -A_{\mathrm{ea}}(N),

@@ -30,7 +30,7 @@ $$
 Spectral completeness over $R_\mathbb{C}$ decomposes $F_{\mathrm{Pauli}}$. The alternating block $V_{(1^n)}$ provides phase asymmetry, carrying $(-q)^{-w}$ on a writhe-$w$ crossing ([antiparticle crossing reversal](#prop:antiparticle-crossing-reversal)). The symmetric block carries $q^w$. Their ratio's imaginary part isolates the CP-violating amplitude.
 
 **Falsifiability.**
-Amphicheiral knots must yield exactly $\delta_{\mathrm{CP}} = 0$. Any amphicheiral hadron exhibiting CP violation falsifies this characterization.
+Amphicheiral knots must yield exactly $\delta_{\mathrm{CP}} = 0$. Any amphicheiral :refterm[hadron]{#hadron} exhibiting CP violation falsifies this characterization.
 
 *Remark.* This relies on ([complex chirality rotation](#conj:complex-chirality-rotation)). Proof requires demonstrating $R_\mathbb{C}$-enrichment uniqueness and matching $\theta_{\mathrm{res}}$ to the Wolfenstein parameterization.
 

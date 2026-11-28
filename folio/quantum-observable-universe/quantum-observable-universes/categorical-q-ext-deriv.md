@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **$q$-deformed exterior derivative** $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ is
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}. The **:defterm[$q$-deformed exterior derivative]{#categorical-q-ext-deriv}** $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ is
 
 $$
   d_q =  q^{-1}d + (1 - q^{-1})\pi_V \circ d,

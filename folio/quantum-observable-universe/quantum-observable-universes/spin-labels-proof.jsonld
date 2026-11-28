@@ -13,7 +13,7 @@
   ],
   "label": "prf:spin-labels",
   "kind": "proof",
-  "title": "Proof of spin labels",
+  "title": "Proof of Spin labels and the fundamental object",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spin-labels"
   ],

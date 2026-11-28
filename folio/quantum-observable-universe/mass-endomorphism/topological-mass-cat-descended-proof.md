@@ -16,6 +16,6 @@ $$
   \mathrm{tr}_n(\alpha_0),
 $$
 
-where $\alpha_0 = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho_0$ is the mass integrand of the base-level cycle.  Hence
+where $\alpha_0 = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho_0$ is the :refterm[mass integrand]{#mass-identity} of the base-level cycle.  Hence
 $\lVert \mathrm{tr}(\hat{\tau}_n(\alpha)) \rVert = \mathfrak{m}(\varrho_0)$.
 $\square$

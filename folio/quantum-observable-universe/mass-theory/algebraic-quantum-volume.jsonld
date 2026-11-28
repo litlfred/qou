@@ -14,6 +14,9 @@
   "label": "def:algebraic-quantum-volume",
   "kind": "definition",
   "title": "Algebraic quantum volume $\\mathrm{Vol}_q(K)$",
+  "defines": [
+    "algebraic-quantum-volume"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume",
   "text": "algebraic-quantum-volume.md",
   "leanSource": "algebraic-quantum-volume.lean",

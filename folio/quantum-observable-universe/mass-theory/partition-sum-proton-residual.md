@@ -1,4 +1,4 @@
-*Let $\mathfrak{m}^{\mathrm{tower}}(\mathfrak{p}, q_0)$ be the pure-tower proton mass. The proton tower residual equals the electron mass times the inverse-quantum-dimension sum over partitions of $3$:*
+*Let $\mathfrak{m}^{\mathrm{tower}}(\mathfrak{p}, q_0)$ be the pure-tower :refterm[proton]{#categorical-proton} mass. The proton tower residual equals the :refterm[electron]{#electron-knot} mass times the inverse-quantum-dimension sum over partitions of $3$:*
 
 $$
     \Delta m_{\mathfrak{p}}

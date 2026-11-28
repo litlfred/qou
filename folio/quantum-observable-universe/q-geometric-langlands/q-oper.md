@@ -1,4 +1,4 @@
-Let $\check{G}_q$ be the $q$-Langlands dual group ([q-Langlands dual](#def:q-langlands-dual)) and let $\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q$ be a Borel subalgebra. A **$q$-oper** on $X$ is a $q$-flat connection ([q-flat connection](#def:q-flat-connection))
+Let $\check{G}_q$ be the $q$-Langlands dual group ([q-Langlands dual](#def:q-langlands-dual)) and let $\check{\mathfrak{b}}_q \subset \check{\mathfrak{g}}_q$ be a Borel subalgebra. A **:defterm[$q$-oper]{#q-oper}** on $X$ is a $q$-flat connection ([q-flat connection](#def:q-flat-connection))
 
 $$
   (\mathcal{P}_{\check{G}_q}, \nabla_q)

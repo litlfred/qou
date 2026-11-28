@@ -25,6 +25,9 @@
     "flavor",
     "skein"
   ],
+  "defines": [
+    "typed-crossing-operator"
+  ],
   "leanRef": "qou:QOU.Braiding.TypedCrossingOperator",
   "text": "typed-crossing-operator.md",
   "leanSource": "typed-crossing-operator.lean",

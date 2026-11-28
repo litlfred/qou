@@ -25,6 +25,9 @@
     "molecular",
     "wedderburn"
   ],
+  "defines": [
+    "parabolic-hecke-subalgebra"
+  ],
   "leanRef": "qou:QOU.Molecular.ParabolicHecke",
   "text": "parabolic-hecke-subalgebra.md",
   "leanSource": "parabolic-hecke-subalgebra.lean",

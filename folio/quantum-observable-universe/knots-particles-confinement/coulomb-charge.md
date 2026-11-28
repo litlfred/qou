@@ -1,4 +1,4 @@
-Let $\mathfrak{H}$ be a knot composite with braid word $\beta$. Let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the **Coulomb charge** of $\mathfrak{H}$ as the halved writhe:
+Let $\mathfrak{H}$ be a knot composite with braid word $\beta$. Let $n_+(\beta)$ and $n_-(\beta)$ denote the number of positive and negative crossings in $\beta$. One defines the **:defterm[Coulomb charge]{#coulomb-charge}** of $\mathfrak{H}$ as the halved writhe:
 
 $$
   Q(\mathfrak{H}) =  \tfrac{1}{2}\bigl(n_+(\beta) - n_-(\beta)\bigr).
@@ -24,8 +24,8 @@ The identification of $Q$ with an electromagnetic charge is therefore not establ
 
 **The halved writhe is not the electric charge.**
 
-- *Quarks.* The up quark is a single positive crossing $\sigma_i$ and the down quark a single negative crossing $\sigma_i^{-1}$, so their writhes are $+1$ and $-1$ while their charges are $+\tfrac{2}{3}$ and $-\tfrac{1}{3}$. No linear map $Q = c\,w$ fits both. Under charge conjugation, which negates the charge and mirrors the braid, the mirror of the up crossing is the down crossing; the anti-up and the down then share the writhe $-1$ but carry $-\tfrac{2}{3}$ and $-\tfrac{1}{3}$, so the charge is not a function of the writhe at all.
-- *Nucleons.* The proton and the neutron carry the same nucleon word $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$, which has writhe $0$; they differ only in which strands are up and down. Their charges are $1$ and $0$, so the charge is not a function of the writhe of the nucleon word, and $Q = w/2$ gives the proton charge $0$.
+- *Quarks.* The :refterm[up quark]{#up-quark} is a single positive crossing $\sigma_i$ and the :refterm[down quark]{#down-quark} a single negative crossing $\sigma_i^{-1}$, so their writhes are $+1$ and $-1$ while their charges are $+\tfrac{2}{3}$ and $-\tfrac{1}{3}$. No linear map $Q = c\,w$ fits both. Under charge conjugation, which negates the charge and mirrors the braid, the mirror of the up crossing is the down crossing; the anti-up and the down then share the writhe $-1$ but carry $-\tfrac{2}{3}$ and $-\tfrac{1}{3}$, so the charge is not a function of the writhe at all.
+- *Nucleons.* The :refterm[proton]{#categorical-proton} and the :refterm[neutron]{#categorical-neutron} carry the same nucleon word $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$, which has writhe $0$; they differ only in which strands are up and down. Their charges are $1$ and $0$, so the charge is not a function of the writhe of the nucleon word, and $Q = w/2$ gives the proton charge $0$.
 - *Hypercharge.* If the charge $Q$ and the isospin $I_3$ are both functions of the writhe, then so is $Y = 2(Q - I_3)$. Reading $Q = w/2$ while also reading $I_3$ as a writhe coordinate therefore leaves no hypercharge independent of the writhe: at least one of the two readings has to be given up.
 
 **No braid element or invariant pair coupling gives a Coulomb pair term.** Place two nucleon blocks on six strands, each carrying the core $V^3 = (\sigma_i\sigma_{i+1}^{-1})^3$ on its three strands, and let $\Pi_a$ project a block onto the sector with $a$ up strands. For an insertion $X$ set

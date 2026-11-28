@@ -23,6 +23,9 @@
     "hecke-algebra",
     "colored-photon"
   ],
+  "defines": [
+    "quark-antiquark-production"
+  ],
   "leanRef": "qou:QOU.MassTheory.QuarkAntiquarkProduction",
   "text": "quark-antiquark-production.md",
   "leanSource": "quark-antiquark-production.lean",

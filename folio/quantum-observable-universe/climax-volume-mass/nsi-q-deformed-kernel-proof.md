@@ -25,7 +25,7 @@ $$
 $$
 
 where $[2]_q = q + q^{-1}$ is the quantum integer and
-$\hbar_q = 1 - q^{-1}$ is the quantum Planck constant.  This
+$\hbar_q = 1 - q^{-1}$ is the :refterm[quantum Planck constant]{#quantum-planck-constant}.  This
 kernel has a hard singularity at
 $\lvert \varrho(s) - \varrho(t) \rvert = \hbar_q$, creating an
 energy barrier of infinite height at the quantum scale.  $\square$

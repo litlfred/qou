@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:skein-binding-lagrangian",
+  defines: ["skein-binding-lagrangian"],
   title: "Skein binding Lagrangian for multi-nucleon links",
   tags: [
     "lagrangian",

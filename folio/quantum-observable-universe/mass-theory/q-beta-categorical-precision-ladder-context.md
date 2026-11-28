@@ -1,6 +1,6 @@
 The per-rung coefficients $c_k$ below are the Taylor coefficients of the
 finite Habiro sum $\sum_{m=0}^{M} a_m(u)\,(u;u)_m$ with $a_m \in \mathbb{Z}[u]$
-and $M = 8$ for the proton and neutron
+and $M = 8$ for the :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron}
 ([Habiro–ladder equivalence](habiro-precision-ladder-equivalence.md)).
 The exact evaluation uses that sum directly, with no rung-by-rung truncation;
 the ladder records how the per-rung structure arises.

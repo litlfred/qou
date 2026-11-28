@@ -1,5 +1,5 @@
-**Conjecture (Aeon recycling).**
-*Let $\mathrm{CMB}$ be the CMB functor . Let $\Phi_1^q$ denote the first Planck step of the torsion flow , and let $\nabla_q$ be the $q$-connection.*
+**Conjecture (:refterm[Aeon]{#aeon} recycling).**
+*Let $\mathrm{CMB}$ be the :refterm[CMB functor]{#cmb-functor} . Let $\Phi_1^q$ denote the first Planck step of the torsion flow , and let $\nabla_q$ be the $q$-connection.*
 
 *Assume the degree-$1$ component of $\mathrm{CMB}(\mathcal{A})$ satisfies the integrability condition of $\nabla_q$. The composition*
 $$

@@ -14,6 +14,9 @@
   "label": "def:witt-vector-lift",
   "kind": "definition",
   "title": "Witt vector lift of a formal group",
+  "defines": [
+    "witt-vector-lift"
+  ],
   "leanRef": "qou:QOU.WittVectorLift",
   "text": "witt-vector-lift.md",
   "leanSource": "witt-vector-lift.lean",

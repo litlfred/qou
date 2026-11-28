@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:frobenius-dual-h3",
+  defines: ["frobenius-dual-h3"],
   title: "Frobenius dual $K^\\vee$ in $H_3(q)$",
   lean: {
     ref: "qou:QOU.MassTheory.Archimedean.frobeniusDual",

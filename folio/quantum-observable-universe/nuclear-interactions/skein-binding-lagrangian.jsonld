@@ -30,6 +30,9 @@
     "strong-force",
     "pauli"
   ],
+  "defines": [
+    "skein-binding-lagrangian"
+  ],
   "leanRef": "qou:QOU.Braiding.SkeinBindingLagrangian",
   "text": "skein-binding-lagrangian.md",
   "leanSource": "skein-binding-lagrangian.lean",

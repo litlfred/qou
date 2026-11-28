@@ -9,7 +9,7 @@ Let $K$ be a commutative ring equipped with a compatible linear order when inequ
    $$
      c(w) < c(u_1) + c(u_2).
    $$
-4. Given a selected family of $m'$ motifs $W = (w_1, \dots, w_{m'}) \in (\mathbb{N}^m)^{m'}$, a residual inter-motif cost shift $\delta c \in K^{m'}$, and a next-layer admissibility predicate $\mathcal{A}' \subseteq \mathbb{N}^{m'}$, **functorial column promotion** \cite{dantzig-wolfe1960,benders1962,deloera-hemmecke-koeppe2013} produces the next confinement layer $\mathcal{L}' = (A', c', \mathcal{A}')$ with
+4. Given a selected family of $m'$ motifs $W = (w_1, \dots, w_{m'}) \in (\mathbb{N}^m)^{m'}$, a residual inter-motif cost shift $\delta c \in K^{m'}$, and a next-layer admissibility predicate $\mathcal{A}' \subseteq \mathbb{N}^{m'}$, **:defterm[functorial column promotion]{#iterated-confinement-layer}** \cite{dantzig-wolfe1960,benders1962,deloera-hemmecke-koeppe2013} produces the next confinement layer $\mathcal{L}' = (A', c', \mathcal{A}')$ with
    $$
      A'_{i\alpha} := (A w_\alpha)_i,
      \qquad

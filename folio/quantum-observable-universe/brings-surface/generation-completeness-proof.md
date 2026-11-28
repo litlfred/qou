@@ -12,7 +12,7 @@ operations.
 *Step 2: The spectral filter selects genus $\leq 4$.*
 Not every knot reachable from $T_{1,0}$ by crossing changes has
 genus $\leq 4$ — intermediate steps may pass through arbitrarily
-high genus.  However, the Bring's surface imposes a spectral filter:
+high genus.  However, the :refterm[Bring's surface]{#brings-surface} imposes a spectral filter:
 in the Skein module $\mathrm{Sk}_q(\mathbf{C})$, the mass functional
 $\mathfrak{m} \colon \mathrm{Sk}_q \to \mathbb{R}_{\geq 0}$ annihilates
 any term whose knot type has $g > 4$
@@ -23,7 +23,7 @@ $g(K) \leq 4$, there exists a finite sequence of Skein crossing
 changes $\sigma_1, \ldots, \sigma_r$ (with $r \leq u(K)$) such that
 $K$ appears with nonzero coefficient in the Skein expansion of
 $\sigma_r \circ \cdots \circ \sigma_1(T_{1,0})$, and $K$ passes the
-spectral filter since $g(K) \leq 4$.  $\square$
+spectral filter since $g(K) \leq 4$.
 
 **Corollary.**
 The Descartes particle spectrum is *complete* over embeddable knots:
@@ -45,4 +45,4 @@ rapidly.  For $g \leq 4$, the knot tables give:
 The vast majority of these are hyperbolic (non-torus) knots.  The
 generation scheme reaches all of them: the $7$ generating torus knots
 are the *seeds*, and Skein crossing changes explore the full knot
-landscape within the genus bound.
+landscape within the genus bound. $\square$

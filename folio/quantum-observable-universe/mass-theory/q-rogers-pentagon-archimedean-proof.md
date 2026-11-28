@@ -1,4 +1,4 @@
-*(Classical limit and $q$-deformation.)*
+*(:refterm[Classical limit]{#classical-limit-functor} and $q$-deformation.)*
 
 **Classical limit ($q = 1$).** Set $q = 1$. The q-integers reduce
 to ordinary integers, $[n]_q \to n$, and $\mathrm{Li}_2^q(z) \to
