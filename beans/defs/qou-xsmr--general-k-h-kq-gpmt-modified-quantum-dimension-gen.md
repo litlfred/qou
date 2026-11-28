@@ -1,11 +1,11 @@
 ---
 # qou-xsmr
 title: General-K H_K(q) GPMT Modified Quantum Dimension Generating Function & Mayer/Ursell Cluster Resummation
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-11-19T06:41:41Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T22:15:00Z
 parent: qou-rgj8
 ---
 
@@ -45,3 +45,6 @@ K | #parts | #ord-1 (c=-2) | #ord>=2 | 2-row sum | s_GPMT(K) (signed) | Mayer cu
 - **Holder:** Sibling 4 (`b9bebe13`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`
 - **Branch:** `claude/drain-ozdk-xsmr-second-order-gpmt-cabled-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10188 (`SecondOrderGPMTCabledAlphaAndCarbon12.lean` `dMod2_3333_bridge_h4_cumulants` + division-free Mayer-Ursell recursions) (`4ce2dfdcdea07254fbbf5431f413e93aa8a683de`).

@@ -1,13 +1,13 @@
 ---
 # qou-qint
 title: Reconcile the 8 q-integer definitions — `qInt` names two conventions
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T13:40:00Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T22:15:00Z
 parent: qou-4cu3
 ---
 
@@ -392,3 +392,6 @@ Batch 3 audit (b0f4d4a4056): bridged TowerFibreLaplacian & T35TenLinchpinFromH3 
 - **Holder:** Sibling 2 (`96be6f9a`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase`
 - **Branch:** `claude/drain-qint-balanced-vs-geometric-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10186 (`QIntegerConventionBridge.lean` 35 `[CommRing R]` theorems + `BondChannelTzParity` fix + 99-module `qIntGeo`/`qIntBal` disambiguation) (`d36b04c44f48f8cf6b1216dc41d18fbeea062752`).

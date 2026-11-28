@@ -1,13 +1,13 @@
 ---
 # qou-6bla
 title: One notation per object — consolidate the ℏ_q spelling family; the q-integer split is the literature carve-out
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:38:14Z
-updated_at: 2026-10-04T15:11:02Z
+updated_at: 2026-11-28T22:15:00Z
 parent: qou-lv2z
 ---
 
@@ -73,3 +73,8 @@ literature distinction that must be named (`qInt`).
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-30 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:15:00Z)
+- **Holder:** Sibling 2 (`96be6f9a`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase`
+- **Branch:** `claude/drain-6bla-hbarq-consolidation-20261128`

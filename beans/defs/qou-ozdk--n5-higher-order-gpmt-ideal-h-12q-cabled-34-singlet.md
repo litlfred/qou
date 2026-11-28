@@ -1,11 +1,11 @@
 ---
 # qou-ozdk
 title: 'N5 [Higher-Order GPMT Ideal & H_12(q) Cabled (3^4) Singlet Bridge]: Formalize (z - z_D)^m Filtration & Bridge H_12(q) supset H_3(q)^4 to H_4(q) Alpha Cell'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-11-19T11:13:48Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T22:15:00Z
 parent: qou-8ffl
 ---
 
@@ -32,3 +32,6 @@ This bean was set to completed by local commits on `cat/cat-harness/beans` (e223
 - **Holder:** Sibling 4 (`b9bebe13`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`
 - **Branch:** `claude/drain-ozdk-xsmr-second-order-gpmt-cabled-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10188 (`SecondOrderGPMTCabledAlphaAndCarbon12.lean` — theorem-verified `h12_gpmt_vanishing_census` `7 + 53 + 17 + 0` at `n=12`, correcting `16 + 1` -> `17 + 0`, plus `n15_triple_zero_onset`) (`4ce2dfdcdea07254fbbf5431f413e93aa8a683de`).

@@ -1,7 +1,7 @@
 ---
 # qou-yslf
 title: 'GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean
     - mathlib-gap
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T22:15:00Z
 parent: qou-6qbv
 ---
 
@@ -59,3 +59,6 @@ Correction: the split-out beans are qou-gu23 (monodromy as voltages) and qou-0nr
 - **Holder:** Sibling 7 (`d24ec6e1`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`
 - **Branch:** `claude/drain-m3tr-yslf-equivariant-triangulation-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10187 (`EquivariantSurfaceAndBranchedPullback.lean` `(2,4,5)` Hurwitz pillowcase `S5` pullback) (`b60c4dd21aaf636ffd5a8859af8ddc34b7316619`).

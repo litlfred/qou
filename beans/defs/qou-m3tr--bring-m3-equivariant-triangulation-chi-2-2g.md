@@ -1,7 +1,7 @@
 ---
 # qou-m3tr
 title: 'Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - bring-foundations
     - lean
 created_at: 2026-11-18T19:26:09Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T22:15:00Z
 parent: qou-6qbv
 ---
 
@@ -161,3 +161,6 @@ PR #9726 adds `chi_le_neg_six_of_A5_map`, which uses the same map interface (`ex
 - **Holder:** Sibling 7 (`d24ec6e1`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`
 - **Branch:** `claude/drain-m3tr-yslf-equivariant-triangulation-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10187 (`EquivariantSurfaceAndBranchedPullback.lean` 1,341 lines; `qou-0nr6`/`gu23`/`qhcr` stay open) (`b60c4dd21aaf636ffd5a8859af8ddc34b7316619`).
