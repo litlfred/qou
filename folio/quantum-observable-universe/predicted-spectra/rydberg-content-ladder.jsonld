@@ -13,7 +13,7 @@
   ],
   "label": "prop:rydberg-content-ladder",
   "kind": "proposition",
-  "title": "The principal number squared as the Murphy-product exponent of a two-row diagram",
+  "title": "The principal number squared as the full-twist exponent of a two-row diagram",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-central-elements-qou",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",

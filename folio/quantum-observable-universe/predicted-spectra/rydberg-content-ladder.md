@@ -5,7 +5,7 @@ $$
   \qquad L_0 = 1,\quad L_{i+1} = \sigma_i L_i \sigma_i ,
 $$
 
-*acts on $\rho_{(a,b)}$ by the scalar $q^{2c}$, where $c = \sum_{\square} \mathrm{content}(\square)$ is the content sum of the diagram, and*
+*equals the full twist $\Delta^2$, and acts on $\rho_{(a,b)}$ by the scalar $q^{2c}$, where $c = \sum_{\square} \mathrm{content}(\square)$ is the content sum of the diagram, and*
 
 $$
   4c - k^2 + 4k + 1 \;=\; (a - b + 1)^2 .
@@ -14,6 +14,14 @@ $$
 *Writing $n = a - b + 1$ and $C = c - k^2/4 + k$, this is $4C + 1 = n^2$. Every $n \ge 1$ occurs, even $n$ included: the one-row diagram $(n-1)$ gives $4C + 1 = n^2$.*
 
 Each Murphy element $L_i$ acts diagonally on the seminormal basis, with entry $q^{2\,\mathrm{content}}$ at the cell that holds the value $i+1$ (the Jucys–Murphy eigenvalue theorem, proved in this library). Multiplying over $i$ visits every cell of the diagram once. The order of the visit depends on the tableau, but the total does not, so $\Theta_{\times}$ is the scalar $q^{2c}$ on the whole module.
+
+The product is the full twist. Write $\Delta_{m+1} = \Delta_m\,(\sigma_m \cdots \sigma_0)$ for the positive half twist. Far commutation alone gives the second factorisation $\Delta_{m+1} = (\sigma_0 \cdots \sigma_m)\,\Delta_m$. Hence
+
+$$
+  \Delta_{m+1}^2 \;=\; \Delta_m\,(\sigma_m \cdots \sigma_0)(\sigma_0 \cdots \sigma_m)\,\Delta_m \;=\; \Delta_m\, L_{m+1}\, \Delta_m \;=\; \Delta_m^2\, L_{m+1},
+$$
+
+since $L_{m+1}$ commutes with every $\sigma_i$ for $i < m$. By induction $\Delta_k^2 = L_0 L_1 \cdots L_k$.
 
 For the two-row diagram the first row has contents $0, 1, \ldots, a-1$ and the second row has contents $-1, 0, \ldots, b-2$. Hence
 

@@ -22,8 +22,9 @@ Ingredients, both already proved in this library:
 with `q`.  For a two-row diagram `(a, b)` it gives Pauli's `4C + 1 = (a − b + 1)²`
 (`QOU.Observations.RydbergContentLadder.four_contentSum_two_row`).
 
-**Scope.**  `Θ_×` is the product of Murphy elements.  In the braid group this product is the
-full twist `Δ²`; that braid-word identity is **not** proved in this file.
+**The Murphy product is the full twist.**  `fullTwist_eq_murphyProd` proves
+`Δ_k² = L_0 L_1 ⋯ L_k` in `H_{n+1}(q)`, with `Δ_k` the positive half-twist word, so
+`seminormalRep_fullTwist` states the result for the full twist itself.
 -/
 
 namespace QOU.SchurWeyl
@@ -81,6 +82,143 @@ theorem seminormalRep_murphyProd {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
 end SeminormalRep
 
 end QOU.SchurWeyl
+
+/-! ## The Murphy product is the full twist `Δ²`
+
+`Δ_m` is the positive half twist on the generators `σ_0, …, σ_{m-1}`, written as
+`Δ_{m+1} = Δ_m · (σ_m σ_{m-1} ⋯ σ_0)`.  Using only far commutation it also factors as
+`Δ_{m+1} = (σ_0 σ_1 ⋯ σ_m) · Δ_m` (`half_succ_left`).  Then
+`Δ_{m+1}² = Δ_m (σ_m ⋯ σ_0)(σ_0 ⋯ σ_m) Δ_m = Δ_m L_{m+1} Δ_m = Δ_m² L_{m+1}`,
+because `L_{m+1}` commutes with every `σ_i`, `i < m` (`qJM_comm_sigma_high`).  By induction
+`Δ_k² = L_0 L_1 ⋯ L_k`. -/
+
+namespace QOU.SchurWeyl.FullTwist
+
+open QOU.SchurWeyl Hecke
+
+variable (K : Type*) [CommRing K] (q qi : K) (n : ℕ)
+
+/-- The generator `σ_m`, or `1` when `m ≥ n` (no such generator). -/
+noncomputable def g (m : ℕ) : Hecke K q qi n := if h : m < n then σ K q qi n ⟨m, h⟩ else 1
+
+theorem g_of_lt {m : ℕ} (h : m < n) : g K q qi n m = σ K q qi n ⟨m, h⟩ := dif_pos h
+
+theorem g_comm_far {i j : ℕ} (h : i + 2 ≤ j) : Commute (g K q qi n j) (g K q qi n i) := by
+  unfold g
+  by_cases hj : j < n
+  · have hi : i < n := by omega
+    rw [dif_pos hj, dif_pos hi]
+    exact σ_commute K q qi n ⟨j, hj⟩ ⟨i, hi⟩ (by simpa using h)
+  · rw [dif_neg hj]; exact Commute.one_left _
+
+/-- `σ_0 σ_1 ⋯ σ_{m-1}`. -/
+noncomputable def up : ℕ → Hecke K q qi n
+  | 0 => 1
+  | (m + 1) => up m * g K q qi n m
+
+/-- `σ_{m-1} ⋯ σ_1 σ_0`. -/
+noncomputable def down : ℕ → Hecke K q qi n
+  | 0 => 1
+  | (m + 1) => g K q qi n m * down m
+
+/-- The positive half twist `Δ_m = (σ_0)(σ_1σ_0)⋯(σ_{m-1}⋯σ_0)`. -/
+noncomputable def half : ℕ → Hecke K q qi n
+  | 0 => 1
+  | (m + 1) => half m * down K q qi n (m + 1)
+
+/-- The full twist `Δ_m²`. -/
+noncomputable def fullTwist (m : ℕ) : Hecke K q qi n := half K q qi n m * half K q qi n m
+
+theorem g_comm_down {j : ℕ} : ∀ m : ℕ, m + 1 ≤ j → Commute (g K q qi n j) (down K q qi n m)
+  | 0, _ => Commute.one_right _
+  | (m + 1), h => by
+      rw [down]
+      exact (g_comm_far K q qi n (by omega)).mul_right (g_comm_down m (by omega))
+
+theorem g_comm_half {j : ℕ} : ∀ m : ℕ, m + 1 ≤ j → Commute (g K q qi n j) (half K q qi n m)
+  | 0, _ => Commute.one_right _
+  | (m + 1), h => by
+      rw [half]
+      exact (g_comm_half m (by omega)).mul_right (g_comm_down K q qi n (m + 1) (by omega))
+
+/-- **The second factorisation of the half twist**, from far commutation alone. -/
+theorem half_succ_left : ∀ m : ℕ,
+    half K q qi n (m + 1) = up K q qi n (m + 1) * half K q qi n m
+  | 0 => by simp [half, up, down]
+  | (m + 1) => by
+      have hc := (g_comm_half K q qi n (j := m + 1) m (by omega)).eq
+      show half K q qi n (m + 1) * (g K q qi n (m + 1) * down K q qi n (m + 1))
+        = (up K q qi n (m + 1) * g K q qi n (m + 1)) * (half K q qi n m * down K q qi n (m + 1))
+      rw [half_succ_left m]
+      calc up K q qi n (m + 1) * half K q qi n m * (g K q qi n (m + 1) * down K q qi n (m + 1))
+          = up K q qi n (m + 1) * (half K q qi n m * g K q qi n (m + 1)) * down K q qi n (m + 1) := by
+            simp only [mul_assoc]
+        _ = up K q qi n (m + 1) * (g K q qi n (m + 1) * half K q qi n m) * down K q qi n (m + 1) := by
+            rw [hc]
+        _ = up K q qi n (m + 1) * g K q qi n (m + 1) * (half K q qi n m * down K q qi n (m + 1)) := by
+            simp only [mul_assoc]
+
+/-- `(σ_{k-1} ⋯ σ_0)(σ_0 ⋯ σ_{k-1}) = L_k`. -/
+theorem down_mul_up : ∀ k : ℕ, k ≤ n → down K q qi n k * up K q qi n k = qJM K q qi n k
+  | 0, _ => by simp [down, up]
+  | (k + 1), hk => by
+      rw [down, up, qJM_succ K q qi n (by omega), ← down_mul_up k (by omega), g_of_lt K q qi n (by omega)]
+      simp only [mul_assoc]
+
+theorem qJM_comm_down {k : ℕ} (hk : k ≤ n) : ∀ m : ℕ, m + 1 ≤ k →
+    Commute (qJM K q qi n k) (down K q qi n m)
+  | 0, _ => Commute.one_right _
+  | (m + 1), h => by
+      rw [down]
+      refine Commute.mul_right ?_ (qJM_comm_down hk m (by omega))
+      rw [g_of_lt K q qi n (by omega)]
+      exact (qJM_comm_sigma_high K q qi n ⟨m, by omega⟩ (by simp; omega) k (by simp; omega)).symm
+
+theorem qJM_comm_half {k : ℕ} (hk : k ≤ n) : ∀ m : ℕ, m + 1 ≤ k →
+    Commute (qJM K q qi n k) (half K q qi n m)
+  | 0, _ => Commute.one_right _
+  | (m + 1), h => by
+      rw [half]
+      exact (qJM_comm_half hk m (by omega)).mul_right (qJM_comm_down K q qi n hk (m + 1) h)
+
+/-- **`Δ_{m+1}² = Δ_m² · L_{m+1}`.** -/
+theorem fullTwist_succ {m : ℕ} (hm : m + 1 ≤ n) :
+    fullTwist K q qi n (m + 1) = fullTwist K q qi n m * qJM K q qi n (m + 1) := by
+  unfold fullTwist
+  have hL := (qJM_comm_half K q qi n hm m (by omega)).eq
+  calc half K q qi n (m + 1) * half K q qi n (m + 1)
+      = half K q qi n m * (down K q qi n (m + 1) * up K q qi n (m + 1)) * half K q qi n m := by
+        conv_lhs => arg 2; rw [half_succ_left]
+        rw [half]; simp only [mul_assoc]
+    _ = half K q qi n m * (qJM K q qi n (m + 1) * half K q qi n m) := by
+        rw [down_mul_up K q qi n (m + 1) hm, mul_assoc]
+    _ = half K q qi n m * half K q qi n m * qJM K q qi n (m + 1) := by
+        rw [hL, mul_assoc]
+
+/-- **The full twist is the Murphy product**: `Δ_k² = L_0 L_1 ⋯ L_k` for `k ≤ n`. -/
+theorem fullTwist_eq_murphyProd : ∀ k : ℕ, k ≤ n → fullTwist K q qi n k = murphyProd K q qi n k
+  | 0, _ => by simp [fullTwist, half, murphyProd]
+  | (k + 1), hk => by
+      rw [fullTwist_succ K q qi n hk, fullTwist_eq_murphyProd k (by omega), murphyProd]
+
+end QOU.SchurWeyl.FullTwist
+
+namespace QOU.SchurWeyl.SeminormalRep
+
+open QOU.Mathlib (StandardYoungTableau)
+open TableauCells
+
+/-- **The full twist `Δ²` acts on every seminormal representation by `q^{2c(μ)}`.** -/
+theorem seminormalRep_fullTwist {μ : YoungDiagram} {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) :
+    seminormalRep q hq0 hq2 n hN (QOU.SchurWeyl.FullTwist.fullTwist K q q⁻¹ n n)
+      = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c))
+          • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
+  rw [QOU.SchurWeyl.FullTwist.fullTwist_eq_murphyProd K q q⁻¹ n n le_rfl]
+  exact seminormalRep_murphyProd q hq0 hq2 n hN
+
+end QOU.SchurWeyl.SeminormalRep
 
 /-! ## The two-row content sum -/
 

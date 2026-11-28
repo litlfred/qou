@@ -8,4 +8,4 @@ $$
 
 If $(q+q^{-1})^2 = 4$, then clearing denominators gives $(q^2-1)^2 = 0$, so $q^2 = 1$, and $q > 0$ forces $q = 1$.
 
-This rules out the naive $q$-deformed $\mathrm{SO}(4)$ reading of hydrogen, in which the Casimir of each factor is replaced by its quantum value. Since $[n]_q$ grows like $q^{n}$, that ladder decays geometrically for large $n$, like the transfer-matrix ladder. The square that the Rydberg ladder needs is the integer exponent of [the Murphy product](#prop:rydberg-content-ladder), which does not deform, and not the quantum dimension, which does.
+This rules out the naive $q$-deformed $\mathrm{SO}(4)$ reading of hydrogen, in which the Casimir of each factor is replaced by its quantum value. Since $[n]_q$ grows like $q^{n}$, that ladder decays geometrically for large $n$, like the transfer-matrix ladder. The square that the Rydberg ladder needs is the integer exponent of [the full twist](#prop:rydberg-content-ladder), which does not deform, and not the quantum dimension, which does.
