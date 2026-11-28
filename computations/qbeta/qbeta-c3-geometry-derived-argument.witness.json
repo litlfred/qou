@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T14:43:54.523175+00:00",
-  "commitSha": "a6e28adf8051481fee4e6a33043b1ce8c8fe5692",
+  "computedAt": "2026-11-28T15:08:21.435782+00:00",
+  "commitSha": "a346e0c6cf09788308343d3a598fa31ad69936bf",
   "assertions": [
     {
       "name": "real_boost_imV_nonzero_positive",
@@ -50,7 +50,7 @@
   "computation": "qbeta-c3-geometry-derived-argument",
   "scriptFile": "qbeta_c3_geometry_derived_argument_probe.py",
   "scriptHash": "f12838f639df",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptCommitSha": "a346e0c6cf09788308343d3a598fa31ad69936bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

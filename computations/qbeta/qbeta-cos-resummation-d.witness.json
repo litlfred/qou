@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T14:43:53.550638+00:00",
-  "commitSha": "a6e28adf8051481fee4e6a33043b1ce8c8fe5692",
+  "computedAt": "2026-11-28T15:08:20.915466+00:00",
+  "commitSha": "a346e0c6cf09788308343d3a598fa31ad69936bf",
   "assertions": [
     {
       "name": "reproduces_block_published_values",
@@ -66,7 +66,7 @@
   "computation": "qbeta-cos-resummation-d",
   "scriptFile": "qbeta_cos_resummation_d_probe.py",
   "scriptHash": "6b6c31101b06",
-  "scriptCommitSha": "264bab0162bac22656532766bdccb15f1cb67ccc",
+  "scriptCommitSha": "a346e0c6cf09788308343d3a598fa31ad69936bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
