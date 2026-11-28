@@ -74,8 +74,8 @@ ladder representation, not in a near-singular geometric term.
 
 ## Compute
 
-- Probe: [`computations/qbeta/qbeta_phib_2loop_bdictionary_probe.py`](../../computations/qbeta/qbeta_phib_2loop_bdictionary_probe.py) (exit 0, all three gates pass)
-- Witness: `computations/qbeta/qbeta-phib-2loop-bdictionary.witness.json`
+- Probe: [`computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py`](../../computations/qbeta/qbeta_phib_2loop_nz_saddle_a1_probe.py) (exit 0, all three gates pass; disambiguated from `computations/probes/qbeta_phib_2loop_bdictionary_probe.py` per bean `qou-zuln`)
+- Witness: `computations/qbeta/qbeta-phib-2loop-nz-saddle-a1.witness.json`
 
 ## Cross-references
 

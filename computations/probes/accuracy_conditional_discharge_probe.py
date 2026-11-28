@@ -450,7 +450,7 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
     t0_em = q0 * qbal_mp(9, q0) * qbal_mp(10, q0) + mp.mpf(2) / (mp.mpf(3) * mp.pi)
     alpha_inv_fb = mp.findroot(
         lambda a: a**3 - t0_em * (a**2) - hab_norm * a + (h**2) * hab_norm,
-        mp.mpf("137.0359991"),
+        t0_em,
     )
     alpha_fb = mp.mpf(1) / alpha_inv_fb
     alpha_fb_ppb = ((alpha_inv_fb - alpha_inv_exp) / alpha_inv_exp) * mp.mpf("1e9")
@@ -461,7 +461,7 @@ def evaluate_proton_pinned_observables(q0: mp.mpf, vol41: mp.mpf) -> dict[str, o
     c2_bloch_b3 = hab_norm * delta_b3 / (mp.mpf(8) * mp.pi)
     alpha_fc = mp.findroot(
         lambda a: (t0_em + hab_norm * a * (mp.mpf(1) - (h**2) * a) + c2_bloch_b3 * (a**2)) * a - mp.mpf(1),
-        mp.mpf("1") / mp.mpf("137.03599917"),
+        mp.mpf(1) / t0_em,
     )
     alpha_inv_fc = mp.mpf(1) / alpha_fc
     alpha_fc_ppb = ((alpha_inv_fc - alpha_inv_exp) / alpha_inv_exp) * mp.mpf("1e9")

@@ -18,17 +18,20 @@ Observables:
 """
 import json
 import pathlib
+import sys
 
 import mpmath as mp
 
 mp.mp.dps = 50
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path[:0] = [str(ROOT / "computations" / "substrate"), str(ROOT / "computations")]
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV  # noqa: E402
 
 W = json.loads((ROOT / "computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json").read_text())
 q = mp.mpf(W["q0Value"])
 r = mp.mpf(next(row["ratio"] for row in W["data"]["results"]["V^3"]["rows"] if row["bond"] == "V(2)^3"))
-ME = mp.mpf("0.51099895069")  # CAL-1
+ME = M_E_MEV  # CAL-1
 
 hbar = 1 - 1 / q
 y3 = (q**4 + 1) / (q**2 + 1) ** 2
@@ -48,7 +51,7 @@ EM = mp.mpf("-0.7571250743")
 
 # ---- comparison boundary: data enter only below ----
 DNP = mp.mpf("1.29333251")
-B2H = mp.mpf("2.224566")
+B2H = AME_B_DEUTERON_MEV_VALIDATION
 
 rows = []
 for name, U in units.items():

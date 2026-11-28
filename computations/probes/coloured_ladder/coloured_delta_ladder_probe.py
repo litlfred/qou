@@ -16,9 +16,13 @@ exponent (J = 3j) is -12j = -6(N-1) < 0. Lean: QOU/Observations/ColouredLadderTw
 Nothing is compared with a measured value.
 """
 import sys
+from pathlib import Path
 import numpy as np
 
-Q0 = 1.1099785827513808  # display only; the substrate value is q_parameter.Q_50_DIGIT_STR
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+
+Q0 = float(Q_50_DIGIT_STR)  # display only; read from q_parameter.Q_50_DIGIT_STR
 checks = []
 
 

@@ -8,7 +8,7 @@
    "np_total_with_EM_MeV": "0.1164115471",
    "deuteron_MeV": "0.006295589399",
    "factor_needed_np_total": "2.3473058",
-   "factor_needed_deuteron": "353.3531"
+   "factor_needed_deuteron": "353.35313"
   },
   {
    "unit": "E0_tw",
@@ -17,7 +17,7 @@
    "np_total_with_EM_MeV": "0.1250722426",
    "deuteron_MeV": "0.00635800714",
    "factor_needed_np_total": "2.3242619",
-   "factor_needed_deuteron": "349.88416"
+   "factor_needed_deuteron": "349.88419"
   },
   {
    "unit": "E_osc",
@@ -26,7 +26,7 @@
    "np_total_with_EM_MeV": "8.059200039",
    "deuteron_MeV": "0.06353936579",
    "factor_needed_np_total": "0.23257509",
-   "factor_needed_deuteron": "35.010831"
+   "factor_needed_deuteron": "35.010834"
   },
   {
    "unit": "E_mass",
@@ -35,7 +35,7 @@
    "np_total_with_EM_MeV": "10.10504992",
    "deuteron_MeV": "0.07828383156",
    "factor_needed_np_total": "0.18877044",
-   "factor_needed_deuteron": "28.416672"
+   "factor_needed_deuteron": "28.416675"
   },
   {
    "unit": "E_log",
@@ -47,5 +47,5 @@
    "factor_needed_deuteron": "1069.1858"
   }
  ],
- "unit_independent_ratio": "150.535603019"
+ "unit_independent_ratio": "150.535616553"
 }

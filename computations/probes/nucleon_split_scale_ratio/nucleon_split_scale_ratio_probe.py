@@ -18,7 +18,13 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 mp.dps = 50
 q = mpf(Q_50_DIGIT_STR)
 L = log(q)
-alpha = 1 / mpf("137.0359350940")  # alpha_em_inv_derived, as in nucleon-split-gibbs-coulomb
+h = q - 1 / q
+t0_em = q * ((q**9 - q**-9) / h) * ((q**10 - q**-10) / h) + mpf(2) / (mpf(3) * mp.pi)
+hab_norm = ((q**2 - q**-2) / h) / (mpf(8) * mp.pi) ** 2
+alpha = 1 / mp.findroot(
+    lambda a: a**3 - t0_em * a**2 - hab_norm * a + h**2 * hab_norm,
+    t0_em,
+)  # Form-B alpha_em_inv_derived from q0, as in nucleon-split-gibbs-coulomb
 Q = mpf(1) / 3
 ratio = 2 * L / (alpha * Q)  # |flavour / EM|, any energy map
 E0 = mpf("4.18598136329")
