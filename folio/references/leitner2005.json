@@ -1,12 +1,20 @@
 {
   "$schema": "folio-reference/v1",
   "id": "leitner2005",
+  "library": {
+    "docId": "leitner2005-thesis",
+    "dir": "library/leitner2005-thesis",
+    "stage": "candidates",
+    "pages": 73,
+    "sections": 22,
+    "handle": "10150/193802"
+  },
   "type": "thesis",
-  "title": "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
+  "title": "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
   "author": [
     {
       "family": "Leitner",
-      "given": "Frederick"
+      "given": "Frederick Carl"
     }
   ],
   "genre": "PhD thesis",
@@ -18,6 +26,6 @@
       ]
     ]
   },
-  "URL": "https://repository.arizona.edu/handle/10150/193802",
-  "note": "The owner identifies this thesis with arXiv:math/0602138 (leitner2006, held at library/arxiv-math-0602138v1/), uploaded 2026-11-21 as the thesis; cite leitner2006 for theorem numbers. Over a field of characteristic p, strongly filtered, strongly multiplicative Poisson structures on the splay of distribution algebras of commutative formal groups integrate to non-commutative formal groups. Until 2026-11-21 this note said strong multiplicativity preserves the comultiplication under lifting from characteristic p to characteristic 0; arXiv:math/0602138 contains no such lift. The thesis PDF itself is not held, so its text was not compared."
+  "URL": "http://hdl.handle.net/10150/193802",
+  "note": "Dissertation, Department of Mathematics, University of Arizona, 2005. Uploaded by the author on 2026-11-28 and ingested as library/leitner2005-thesis/ (the PDF is held in qou-private). The cover page says copyright is held by the author and reproduction needs the author's permission; the author's request to ingest and render it is that permission for this repository. Over a field of characteristic p, one-dimensional-factor (1-geometric) formal groups correspond to commutative products of one-dimensional formal groups with a skewed-Poisson structure (Theorem 1.0.1; Ch. 6); Dist(G) is a weak deformation of its commutative approximation and has a Gröbner-Shirshov presentation (Prop. 5.2.2). The folio leitner2005-formal-groups follows this text and its numbering. Until 2026-11-28 this entry carried the title 'Integration of Skewed-Poisson Structures on Non-commutative Formal Groups' and was identified with arXiv:math/0602138; that preprint is leitner2006, a separate work with its own numbering."
 }
