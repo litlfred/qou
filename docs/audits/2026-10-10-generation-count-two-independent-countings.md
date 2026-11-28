@@ -186,3 +186,28 @@ measured.
   a block claims or how strongly.
 - It **closes no bean.** `qou-xtcl` and `qou-x4qm` track open conjectures and
   stay open per AGENTS.md rule 13a.
+
+## Addendum 2026-11-28: the essential-curve filter on two-component leptons
+
+The owner ruling of 2026-11-28 makes the charged leptons two-component links
+(`e` = Hopf, `μ` = `T(2,4)`, `τ` = Whitehead), so the knot filter of
+`EssentialSeparatingLeptonCount.lean` (`n ∈ {3,5,7}`) no longer applies to
+them. `QOU/BringsSurface/EssentialSeparatingLinkCount.lean` (sorry-free, core
+Lean, standard axioms) extends it to Seifert surfaces `Σ_{h,2} ⊂ Σ₄`.
+
+| reading | condition on `Σ₄ ∖ ∂F` | admitted `h` at `g = 4` | ladder `e, μ, τ` (`h = 0,1,1`) |
+|---|---|---|---|
+| strict (multicurve; equals the knot filter when `r = 1`) | no disk, no annulus | `{1, 2}` | `e` excluded (Hopf band is an annulus), `μ`, `τ` pass |
+| weak | no disk | `{0, 1, 2, 3}` | all pass, at two genus levels |
+
+- The filter depends only on `(g, h, r)`, so it cannot separate `μ` from `τ`
+  (`filter_blind_mu_tau`).
+- Genus is derived twice and the two routes agree: from the homogeneous braid
+  words (Stallings 1978), and from the two-variable Alexander polynomials of
+  commit `a28cdee0d` (Torres 1953, Crowell 1959, Murasugi 1958).
+- The genus in both orientation classes is `e (0,0)`, `μ (1,0)`, `τ (1,1)`.
+  This separates the three links, but it is not a count that stops at three.
+
+**Candidate 5, counted as in the table above:** strict gives **2**. Weak gives
+no bound: it admits all three, but at two genus levels, and a genus bound does
+not bound crossing number. Neither reading gives 3. No criterion is adopted.
