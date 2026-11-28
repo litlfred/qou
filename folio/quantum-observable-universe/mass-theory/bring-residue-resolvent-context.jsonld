@@ -13,7 +13,7 @@
   ],
   "label": "rem:bring-residue-resolvent-context",
   "kind": "remark",
-  "title": "Scaffolded open math, Lean structure, and downstream consequence of the Bring-residue resolvent",
+  "title": "Algebraic setting and downstream consequences of the Bring-residue resolvent",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent"
   ],

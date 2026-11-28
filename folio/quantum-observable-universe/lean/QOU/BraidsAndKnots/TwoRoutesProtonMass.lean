@@ -31,8 +31,8 @@ noncomputable section
 /-- The deformation parameter h = q − q⁻¹. -/
 def h : ℝ := q - 1/q
 
-/-- The substrate Planck constant ℏ = (q−1)/q. -/
-def hbarQ : ℝ := (q - 1) / q
+/-- The substrate Planck constant `ℏ_q = 1 − q⁻¹` (`qou-6bla`). -/
+def hbarQ : ℝ := 1 - q⁻¹
 
 /-- Route 1: F_Bor = |tr_M(B₃)| × [3]_q!/q³.
     The substrate identity gives m_p/m_e = 2(m_μ/m_e)F_Bor − 12. -/
@@ -96,7 +96,7 @@ def lwProduction : ℝ := 0 -- m_p_N0 / (8G/ℏ²)
 
 /-- KEY IDENTITY: h = (q+1)·ℏ.
     This connects the two routes through the substrate structure. -/
-theorem h_eq_qp1_hbar : h q = (q + 1) * hbarQ q := by
+theorem h_eq_qp1_hbar (hq : q ≠ 0) : h q = (q + 1) * hbarQ q := by
   unfold h hbarQ
   field_simp
   ring

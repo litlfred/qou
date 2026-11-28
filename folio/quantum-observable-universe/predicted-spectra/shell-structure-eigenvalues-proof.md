@@ -53,6 +53,6 @@ $$
   e^{-n\epsilon}
 $$
 
-This ladder is **geometric**: $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) = \lambda_+^{-(n-1)}$. It is not the Rydberg ladder $1/n^2$. No geometric ladder $r^{\,n-1}$ equals $1/n^2$ for all $n \ge 1$ (`geometric_ne_rydberg`, `QOU/MassTheory/GammaGammaStageLadder.lean`). At the aether parameter the ratios for $n = 2, 3, 4$ are $0.901, 0.812, 0.731$, against $0.25, 0.111, 0.0625$. A derived $1/n^2$ ladder is open.
+This ladder is **geometric**: $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) = \lambda_+^{-(n-1)}$. It is not the Rydberg ladder $1/n^2$. No geometric ladder $r^{\,n-1}$ equals $1/n^2$ for all $n \ge 1$. At the :refterm[aether parameter]{#aether-parameter} the ratios for $n = 2, 3, 4$ are $0.901, 0.812, 0.731$, against $0.25, 0.111, 0.0625$. A derived $1/n^2$ ladder is open.
 
 The entire shell structure is encoded in the eigenvalues of $T_{\gamma e}(q)$, a $2 \times 2$ matrix with polynomial entries in $q$. $\square$

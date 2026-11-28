@@ -16,6 +16,7 @@ import BraidKnotOctonion.A5LeastHyperbolicChi
 import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.A5VoltageMapChi
 import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
+import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.CommutativeImageDegeneration
@@ -2309,3 +2310,8 @@ import QOU.Core.QIntegerConventionBridge
 import QOU.Nuclear.TetrahedralAlphaSimplexCoordination
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
+import MathlibExt.HbarQCanonical
+import HeckeTemperleyLieb.MalcevQuillenAndJucysMurphyDeformation
+import QOU.Nuclear.NucleusFlavourRankOneLedger
+import MathlibExt.StackGerbeCentralExtensionTheorem417
+import MathlibExt.MagnusChenAndAssociatorConjugation

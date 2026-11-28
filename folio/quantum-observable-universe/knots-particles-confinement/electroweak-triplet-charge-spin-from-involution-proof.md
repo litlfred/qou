@@ -1,6 +1,6 @@
 ## The provable half — bar-parity of the even-twist carriers
 
-The even-twist carrier $T(2,2k)$ occupies the two-dimensional sym/alt Hecke block with eigenvalues $(q^{2k}, q^{-2k})$. The spin involution acts on this block as the swap $\sigma(x,y) = (y,x)$. This is precisely the bar involution $q \mapsto q^{-1}$ sending $q^{2k} \leftrightarrow q^{-2k}$. Its projections split the carrier:
+The even-twist carrier $T(2,2k)$ occupies the two-dimensional sym/alt Hecke block with eigenvalues $(q^{2k}, q^{-2k})$. The spin involution acts on this two-dimensional summand as the swap $\sigma(x,y) = (y,x)$. This is precisely the bar involution $q \mapsto q^{-1}$ sending $q^{2k} \leftrightarrow q^{-2k}$. Its projections split the carrier:
 
 1. **bar-even part** $a_+ \in A_+$, $\sigma$-fixed, with neutral (Markov-trace) value $q^{2k} + q^{-2k}$.
 2. **bar-odd part** $a_- \in A_-$, $\sigma$-negated, traceless with nonzero skew value $q^{2k} - q^{-2k}$.

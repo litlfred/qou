@@ -13,7 +13,7 @@
   ],
   "label": "tbl:braid-fluid-table-data",
   "kind": "table",
-  "title": "Data table from rem:braid-fluid",
+  "title": "Categorical braiding and hydrodynamic vortex dictionary",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-braid-fluid"
   ],

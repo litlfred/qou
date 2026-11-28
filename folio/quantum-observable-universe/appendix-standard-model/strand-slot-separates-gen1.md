@@ -15,7 +15,7 @@ states $\bar u_L, \bar d_L, u_R, d_R$ as dual, meaning they sit in $5 \oplus \La
 **Proof.** Items 1 and 2 are a case check over the eight states. Item 3 is
 [the neutral-lepton proposition](#prop:neutral-lepton-fixes-charges) at $\alpha = \tfrac16$. $\square$
 
-**Scope.** The chirality analysis in `ChiralityIndependentOfCrossing` shows the crossing
+**Scope.** Because chirality is independent of the crossing sign, the crossing
 sign cannot separate the sector and leaves one further label open. This proposition
 takes that label to be the strand slot. The slot assignment is the Georgi–Glashow
 embedding and is an input; so are the matter content, one neutral lepton and Fermi
