@@ -13,7 +13,7 @@
   ],
   "label": "prf:x5-z5-automorphism",
   "kind": "proof",
-  "title": "Proof of x5 z5 automorphism",
+  "title": "Proof of $\\mathbb{Z}_5$ automorphism of the hyperelliptic quintic",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-x5-z5-automorphism"
   ],

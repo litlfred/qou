@@ -5,7 +5,7 @@ $\mathrm{HH}^k(H_n(R, q)) = 0$ for $k \geq 1$ at generic $q$, so only
 $\mathrm{HH}^0 = Z(H_n(R, q)) = \bigoplus_\lambda R \cdot e_\lambda$
 survives the GB-filtration spectral sequence.
 [Curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-stratifies $H_n(R, q)$ by the curvature rank of **words**; that
+stratifies $H_n(R, q)$ by the :refterm[curvature rank]{#curvature-rank} of **words**; that
 $e_\lambda$ carries a GB-depth $\mathrm{depth}(\lambda)$ indexed by the
 *partition* is a further identification, not stated there and assumed
 here.
@@ -18,7 +18,7 @@ those components, binned by depth, give the $\mathfrak{m}^{(k)}$
 functionals.
 
 **Mapping to the "six terms + Term 7" labelling.**
-*The seven named terms each map to a curvature-rank stratum or
+*The seven named terms each map to a :refterm[curvature-rank]{#curvature-rank} stratum or
 partial sum:*
 
 See [Table](#tbl:unified-curvature-rank-mass-formula-table-data).

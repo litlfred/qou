@@ -1,5 +1,5 @@
 1. **Algebraic stratification exists.** For each $S$, $\beta_S$ is
-   a well-defined element of the braid group $B_n$ (skein-smoothing
+   a well-defined element of the :refterm[braid group]{#braid-group} $B_n$ (skein-smoothing
    commutes with the braid-group structure). The image
    $\rho(\beta_S)$ in $H_n(R, q)$ is an explicit Laurent polynomial
    in the Hecke generators. *Direct from the definition of
@@ -37,8 +37,6 @@
    level appropriate for the partition data. **No convergence
    condition on $|q|$ is required for the algebraic-side statement.**
 
-$\square$
-
 ## Relation to the JSJ archimedean bridge
 
 The conjecture
@@ -58,4 +56,4 @@ In terms of the strict Archimedean wall:
 * The **interpretation** as a JSJ-piecewise sum is a τ-image
   conjecture, on the right side of τ.
 * No **proof** anywhere in the algebraic engine invokes JSJ /
-  hyperbolic-volume / Mostow / Thurston as a derivation input.
+  hyperbolic-volume / Mostow / Thurston as a derivation input. $\square$

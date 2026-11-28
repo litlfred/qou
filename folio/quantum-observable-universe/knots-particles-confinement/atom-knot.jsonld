@@ -24,6 +24,9 @@
     "block-decomposition",
     "categorical"
   ],
+  "defines": [
+    "atom-knot"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot",
   "text": "atom-knot.md",
   "leanSource": "atom-knot.lean",

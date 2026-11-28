@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be an $R$-linear rigid :refterm[monoidal category]{#monoidal-category}. A **fundamental object** is an object $V \in \mathbf{C}$ equipped with a volume form
+Let $\mathbf{C}$ be an $R$-linear rigid :refterm[monoidal category]{#monoidal-category}. A **:defterm[fundamental object]{#fundamental-object}** is an object $V \in \mathbf{C}$ equipped with a volume form
 $$
   \epsilon \colon V \otimes V \longrightarrow \mathbf{1}
 $$

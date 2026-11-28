@@ -606,6 +606,8 @@ export default chapter({
         "rivin-concavity-one-tetrahedron",
         "ideal-tetrahedron-relabelling-invariance",
         "ideal-tetrahedron-law-of-sines",
+        "state-integral-residue-holomorphic-blocks",
+        "huygens-abel-catalan-period-bridge",
         "birthday-axioms-underdetermine",
         "mass-volume-factorization",
         "reeb-bundle-complement-equals-volume",

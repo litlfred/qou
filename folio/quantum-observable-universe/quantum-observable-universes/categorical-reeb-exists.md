@@ -1,4 +1,4 @@
-For any quantum observable universe, there exists a unique categorical Reeb derivation $(\xi, \varTheta_A)$ on $A$ satisfying the vertical-generator constraint $\pi_V \circ d = \iota_\xi d\varTheta_A$ and the normalization constraint $\varTheta_A(\xi) = \mathrm{id}_{\mathbf{1}}$.
+For any :refterm[quantum observable universe]{#quantum-observable-universe}, there exists a unique :refterm[categorical Reeb derivation]{#categorical-reeb-derivation} $(\xi, \varTheta_A)$ on $A$ satisfying the vertical-generator constraint $\pi_V \circ d = \iota_\xi d\varTheta_A$ and the normalization constraint $\varTheta_A(\xi) = \mathrm{id}_{\mathbf{1}}$.
 
 ```tex
 \begin{equation}\label{eq:reeb-exists-diagram}

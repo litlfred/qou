@@ -35,6 +35,9 @@
     "connected-part",
     "jones-polynomial"
   ],
+  "defines": [
+    "virtual-subword"
+  ],
   "leanRef": "qou:QOU.VirtualSubword.IsVirtual",
   "text": "virtual-subword.md",
   "leanSource": "virtual-subword.lean",

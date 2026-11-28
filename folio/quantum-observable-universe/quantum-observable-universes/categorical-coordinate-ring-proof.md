@@ -46,7 +46,7 @@ root (universal property of polynomial-ring quotients).
 The two structural pieces — invertible scaling generator and
 square root of involution-eigenvalue — are exactly the data
 recorded by the affine-chart-origin remark
-([rem:affine-chart-origin-of-i-and-q](#rem:affine-chart-origin-of-i-and-q)).  $\square$
+([rem:affine-chart-origin-of-i-and-q](#rem:affine-chart-origin-of-i-and-q)).
 
 **Specialisations.**
 
@@ -65,4 +65,4 @@ informal categorical-coordinate principle precise.  The convention
 $q := \lambda_+$ ([rem:braiding-unit-circle-convention](#rem:braiding-unit-circle-convention))
 fixes which Laurent generator is named $q$; the sign of $i$ is
 fixed by the braiding orientation
-([rem:i-as-braiding-orientation](#rem:i-as-braiding-orientation)).
+([rem:i-as-braiding-orientation](#rem:i-as-braiding-orientation)). $\square$

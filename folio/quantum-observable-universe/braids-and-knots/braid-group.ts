@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:braid-group",
+  defines: ["braid-group"],
   examples: ["ex:braid-group-su2"],
   lean: { ref: "qou:QOU.BraidGroupData", validation: "not_checked" },
   title: "Braid group on three strands",

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:mass-identity",
+  defines: ["mass-identity"],
   examples: ["ex:mass-identity-su2"],
   // 2026-10-10: ref moved to the mass integrand Ψ (MassTraceIdentity). Before that:
   // was `qou:QOU.categoricalMass` — wrong declaration entirely. That name is

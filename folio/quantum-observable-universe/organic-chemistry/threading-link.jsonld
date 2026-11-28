@@ -27,6 +27,9 @@
     "non-local",
     "correlated"
   ],
+  "defines": [
+    "threading-link"
+  ],
   "leanRef": "qou:QOU.Organic.ThreadingLink",
   "text": "threading-link.md",
   "leanSource": "threading-link.lean",

@@ -2,7 +2,7 @@ The fibre functor $\tau \colon \mathbf{C} \to \mathbf{Arch}$, followed by
 the archimedean evaluation $\pi_\infty \colon \mathrm{Obj}(\mathbf{Arch}) \to \mathbb{R}$
 ([def:archimedean-realization-functor](#def:archimedean-realization-functor)),
 maps each algebraic structure on the categorical side to a concrete
-real-valued object at the aether parameter $q_0$. (Per the notation
+real-valued object at the :refterm[aether parameter]{#aether-parameter} $q_0$. (Per the notation
 register, $\tau$ is the functor; the archimedean realization
 $\pi_\infty \circ \tau$ is an evaluation into $\mathbb{R}$, not itself a
 functor between QOU categories.) The table below
@@ -35,7 +35,7 @@ physically deepest entries are:
 
 - **Row 2 (Hopf antipode).** The Hecke antipode $S(T_w) = T_{w^{-1}}$
   is the algebraic expression of *crossing reversal*. Under $\tau$,
-  this is the structural mechanism behind the proton/neutron mass
+  this is the structural mechanism behind the :refterm[proton]{#categorical-proton}/:refterm[neutron]{#categorical-neutron} mass
   split: the proton and neutron braids $\beta_p, \beta_n$ differ by
   crossing signs, and $S$ is the map between them. The
   $\tau$-image of $S$ is the real-valued gap
@@ -62,7 +62,7 @@ where the current pipeline accesses only the $N = 2$ slice. The
 polynomial coefficients are integers ($q$-independent), so they
 sit on the *correct axis* for structural derivations that the
 reframing in 
-identified: constants from aether, not $q$-dependent
+identified: constants from :refterm[aether]{#aether}, not $q$-dependent
 coincidences.
 
 **The HOMFLYPT specialisation family.** For a braid closure

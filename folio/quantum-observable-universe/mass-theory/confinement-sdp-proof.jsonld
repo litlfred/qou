@@ -13,7 +13,7 @@
   ],
   "label": "prf:confinement-sdp",
   "kind": "proof",
-  "title": "Proof of confinement sdp",
+  "title": "Proof of Confinement as semidefinite program with matrix Frobenius positivity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-sdp"
   ],

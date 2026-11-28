@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:frobenius-pairing",
+  defines: ["frobenius-pairing"],
   title: "Frobenius pairing",
   tags: ["category-theory", "frobenius", "hopf-algebra"],
   lean: { ref: "qou:QOU.FrobeniusPairing",

@@ -3,10 +3,10 @@
  "packages":
  [{"type": "path",
    "scope": "",
-   "name": "fred2005",
+   "name": "leitner2005",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
-   "dir": "folio/fred2005-formal-groups/lean",
+   "dir": "folio/leitner2005-formal-groups/lean",
    "configFile": "lakefile.toml"},
   {"type": "path",
    "scope": "",

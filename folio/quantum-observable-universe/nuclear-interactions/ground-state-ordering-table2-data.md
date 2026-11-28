@@ -1,6 +1,6 @@
 *Prescribed nucleon-chain sequences (`_ground_state_ordering` / interleaved tail-packed ansatz) contrasted with their actual $\Phi_q$ status from [the ground-state ordering refutation](#prop:ground-state-ordering).*
 
-| Nucleus | $Z$ | $N$ | $A$ | Legacy ansatz sequence | Ansatz rule | $\Phi_q$ status ([ground-state ordering](#prop:ground-state-ordering)) |
+| :refterm[Nucleus]{#stable-nucleus} | $Z$ | $N$ | $A$ | Legacy ansatz sequence | Ansatz rule | $\Phi_q$ status ([ground-state ordering](#prop:ground-state-ordering)) |
 |:---:|:---:|:---:|:---:|:---|:---|:---|
 | ${}^2$H | $1$ | $1$ | $2$ | $[1, 0]$ | Sorted ($A \leq 3$) | Exact tie on $\Phi_{\mathrm{nuc}}$; strict maximiser on $\Phi_1$ |
 | ${}^3$H | $1$ | $2$ | $3$ | $[1, 0, 0]$ | Sorted ($A \leq 3$) | True $\Phi_q$ minimiser ($1/3$ on both readouts) |

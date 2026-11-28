@@ -53,7 +53,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 >    coefficients in $\mathbb{Z}[q, q^{-1}]$.
 > 2. *Trace.* The Markov trace sends these six elements to
 >    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to
->    $$\mathrm{tr}_M(V^3) = \frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$
+>    $\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$.
 > 3. *Blocks.* The same rational function is
 >    $\sum_\lambda y_\lambda\chi_\lambda$ over
 >    $\lambda = (3), (2,1), (1^3)$, with

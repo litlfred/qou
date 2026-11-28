@@ -21,6 +21,9 @@
     "hecke-energy-scale",
     "withdrawn-identification"
   ],
+  "defines": [
+    "magic-shell-coupling-kappa"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.MagicShellCouplingKappa",
   "text": "magic-shell-coupling-kappa.md",
   "leanSource": "magic-shell-coupling-kappa.lean",

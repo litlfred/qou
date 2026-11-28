@@ -13,7 +13,7 @@
   ],
   "label": "prf:confined-knot-binding",
   "kind": "proof",
-  "title": "Proof of confined knot binding",
+  "title": "Proof of Confined knot binding mechanism: character ratio decomposition per jet level",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confined-knot-binding"
   ],

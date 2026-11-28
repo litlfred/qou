@@ -23,4 +23,4 @@ $$
   \frac{p(p-1) - n(n-1)}{2},
 $$
 
-where $\hbar_q = 1 - q_0^{-1}$ is the quantum Planck constant. For neutron-rich nuclei ($n > p$), $\ell_{\mathrm{net}} < 0$ and the local $q$ drops; for proton-rich nuclei, $\ell_{\mathrm{net}} > 0$ and $q$ rises.
+where $\hbar_q = 1 - q_0^{-1}$ is the :refterm[quantum Planck constant]{#quantum-planck-constant}. For neutron-rich nuclei ($n > p$), $\ell_{\mathrm{net}} < 0$ and the local $q$ drops; for proton-rich nuclei, $\ell_{\mathrm{net}} > 0$ and $q$ rises.

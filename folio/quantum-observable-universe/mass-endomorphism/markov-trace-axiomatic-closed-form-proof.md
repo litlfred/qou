@@ -6,7 +6,7 @@ $$
 
 Thus $a_{k+1} = h a_k + b_k$ and $b_{k+1} = a_k$, with initial conditions $a_0 = 0$ and $b_0 = 1$. See [Table 1](#tbl:markov-trace-axiomatic-closed-form-table1-data) for the direct enumeration.
 
-**Step 2: Expansion of the proton word.** Using the recurrence, one expands:
+**Step 2: Expansion of the :refterm[proton]{#categorical-proton} word.** Using the recurrence, one expands:
 
 $$
   \sigma_1^7 \sigma_2^4 \;=\; (a_7 \sigma_1 + b_7)(a_4 \sigma_2 + b_4)
@@ -26,7 +26,7 @@ $$
    \;=\; a_7 a_4 \cdot z^2 \;+\; a_7 b_4 \cdot z \;+\; b_7 a_4 \cdot z \;+\; b_7 b_4 \cdot 1.
 $$
 
-This methodology is fully axiomatic. It invokes only the Hecke quadratic relation, the Markov axioms, cyclicity, and the braid relations. One does not use representation theory, Hoefsmit-Wenzl seminormal construction, or character tables. $\square$
+This methodology is fully axiomatic. It invokes only the Hecke quadratic relation, the Markov axioms, cyclicity, and the braid relations. One does not use representation theory, Hoefsmit-Wenzl seminormal construction, or character tables.
 
 ## References
 
@@ -34,3 +34,5 @@ This methodology is fully axiomatic. It invokes only the Hecke quadratic relatio
 - [Kassel 1995] *Quantum Groups*, Springer GTM 155, Ch. III §3 (Markov trace via Frobenius integral).
 - [Wenzl 1988] *Hecke algebras of type $A_n$ and subfactors*, Inventiones Math. **92**, 349-383.
 - [Kauffman 1991] *Knots and Physics*, World Scientific, Ch. VI (skein-relation derivation).
+
+$\square$

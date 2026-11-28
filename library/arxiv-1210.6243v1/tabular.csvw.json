@@ -1,0 +1,235 @@
+{
+  "$schema": "folio-tabular-csvw/v1",
+  "doc_id": "arxiv-1210.6243v1",
+  "source": {
+    "file": "1210.6243v1.pdf",
+    "sha256": "3ff2f5358b25586e10469081d9b0a6e07671cced9d3f3a5074e55f5f6c749c74",
+    "bytes": 366905,
+    "pages": 8,
+    "text_source": "embedded",
+    "extractor": "pymupdf",
+    "mtime": "2026-11-15T11:07:51Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "math_source": "latex",
+    "note": "tables transcribed by hand from the paper's text, figure captions and figure labels; table 4 is a digitisation of figure 3e, not a table the paper prints. Moved here from the retired folio paper folio/bach2013-double-slit/ on 2026-11-28 (owner: 'this is not a leitner paper so just should be in library as extracted KG')."
+  },
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  },
+  "tables": [
+    {
+      "url": "tables/table-1-apparatus-and-geometry.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "parameter",
+            "titles": "parameter",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "value",
+            "titles": "value",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "unit",
+            "titles": "unit",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "where-printed",
+            "titles": "where printed",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "note",
+            "titles": "note",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 20,
+        "columns": 5,
+        "source": "measured"
+      },
+      "fac:label": "Apparatus and slit geometry",
+      "fac:caption": "Apparatus, slit and mask dimensions and run conditions as printed in sections 2 and 3 and the figure 1 and 2 captions. The paper states the mask height twice with different values (10 um in section 2, 20 um in the figure 1 caption); both rows are kept.",
+      "fac:pages": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "fac:extracted": {
+        "tool": "manual-transcription",
+        "by": {
+          "kind": "agent",
+          "id": "claude-code",
+          "model": "claude-opus-5-5",
+          "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+          "date": "2026-11-28"
+        },
+        "method": "values copied from the printed text; each row names where it is printed",
+        "at": "2026-11-28"
+      }
+    },
+    {
+      "url": "tables/table-2-fig2-mask-positions.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "panel",
+            "titles": "panel (top to bottom)",
+            "datatype": "integer",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "position",
+            "titles": "mask centre position (nm)",
+            "datatype": "integer",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "label",
+            "titles": "distribution label",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 13,
+        "columns": 3,
+        "source": "measured"
+      },
+      "fac:label": "Figure 2 mask positions",
+      "fac:caption": "Figure 2 (p. 7): the thirteen panels of the mask scan, top to bottom, with the mask-centre position printed on each and the P1, P12 and P2 labels the figure places on three of them.",
+      "fac:pages": [
+        7
+      ],
+      "fac:extracted": {
+        "tool": "manual-transcription",
+        "by": {
+          "kind": "agent",
+          "id": "claude-code",
+          "model": "claude-opus-5-5",
+          "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+          "date": "2026-11-28"
+        },
+        "method": "read off the figure's own text labels (vector-labels.json) and their order on the rendered page (figures/vfig-p007.png)",
+        "at": "2026-11-28"
+      }
+    },
+    {
+      "url": "tables/table-3-fig3-buildup.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "panel",
+            "titles": "panel",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "electrons",
+            "titles": "electrons detected",
+            "datatype": "integer",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "text",
+            "titles": "what the text says (sec. 3, p. 4)",
+            "datatype": "string",
+            "datatypeSource": "declared"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 5,
+        "columns": 3,
+        "source": "measured"
+      },
+      "fac:label": "Figure 3 build-up counts",
+      "fac:caption": "Figure 3 (p. 8): electron counts of the five build-up panels a-e, from the caption, with what section 3 says about each. The final build-up took about 2 hours.",
+      "fac:pages": [
+        4,
+        8
+      ],
+      "fac:extracted": {
+        "tool": "manual-transcription",
+        "by": {
+          "kind": "agent",
+          "id": "claude-code",
+          "model": "claude-opus-5-5",
+          "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+          "date": "2026-11-28"
+        },
+        "method": "counts copied from the figure 3 caption; descriptions from section 3",
+        "at": "2026-11-28"
+      }
+    },
+    {
+      "url": "tables/table-4-fig3e-profile-digitised.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "bin",
+            "titles": "bin",
+            "datatype": "integer",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "theta-sim",
+            "titles": "theta_sim (mrad)",
+            "datatype": "decimal",
+            "datatypeSource": "declared"
+          },
+          {
+            "name": "intensity",
+            "titles": "normalised intensity",
+            "datatype": "decimal",
+            "datatypeSource": "declared"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 150,
+        "columns": 3,
+        "source": "measured"
+      },
+      "fac:label": "Figure 3e profile, digitised",
+      "fac:caption": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis: the physical scattering angle is theta_sim / 5 (bean qou-4qxj; +-0.51168 mrad at the ends). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
+      "fac:pages": [
+        8
+      ],
+      "fac:extracted": {
+        "tool": "manual-transcription",
+        "by": {
+          "kind": "agent",
+          "id": "claude-code",
+          "model": "claude-opus-5-5",
+          "session": "https://claude.ai/code/session_01Qmmkt4sfKMqvLeonH3fniw",
+          "date": "2026-11-28"
+        },
+        "method": "copied from BACH_DATA in simulators/double_slit_simulator.html, which agrees bin for bin with BACH_FIG3E_150_BINS",
+        "at": "2026-11-28"
+      }
+    }
+  ]
+}

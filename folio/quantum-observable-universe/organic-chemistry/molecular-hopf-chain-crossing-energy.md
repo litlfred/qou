@@ -1,4 +1,4 @@
-**Crossing energy of the chain.**
+**:refterm[Crossing energy]{#crossing-energy} of the chain.**
 The total crossing energy is the sum over $N - 1$ bonds:
 
 $$

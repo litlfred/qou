@@ -26,6 +26,9 @@
     "complexity",
     "computational-horizon"
   ],
+  "defines": [
+    "polynomial-observable-subcategory"
+  ],
   "leanRef": "qou:QOU.PvsNPBoundary.polynomialObservableSubcategory",
   "text": "polynomial-observable-subcategory.md",
   "leanSource": "polynomial-observable-subcategory.lean",

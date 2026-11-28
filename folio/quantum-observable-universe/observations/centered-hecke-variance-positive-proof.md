@@ -50,7 +50,7 @@ $$
   \qquad \text{for all } q > 0,
 $$
 
-with equality on the left only at $q = 1$. At $q_0$ the value is $0.75270211325196540159$. $\square$
+with equality on the left only at $q = 1$. At $q_0$ the value is $0.75270211325196540159$.
 
 **Identification.** The closed form is not a new quantity. Since $[2]_q = (q^2+1)/q$ and $[4]_q = [2]_q(q^2+q^{-2})$,
 
@@ -60,4 +60,4 @@ $$
   \;=\; \frac{q^4+q^2+1}{(q^2+1)^2},
 $$
 
-so $\mathrm{Var}(\sigma_i) = y_{(3)} + y_{(2,1)} = \mu_+$ identically in $q$ — the centred second moment of a single Hecke generator is the isospin-triplet Wenzl weight.
+so $\mathrm{Var}(\sigma_i) = y_{(3)} + y_{(2,1)} = \mu_+$ identically in $q$ — the centred second moment of a single Hecke generator is the isospin-triplet Wenzl weight. $\square$

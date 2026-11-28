@@ -13,7 +13,7 @@
   ],
   "label": "prf:graded-markov-trace-from-gs-filtration",
   "kind": "proof",
-  "title": "Proof of graded markov trace from gs filtration",
+  "title": "Proof of Graded Markov trace as the induced trace on $J^\\ell / J^{\\ell+1}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration"
   ],

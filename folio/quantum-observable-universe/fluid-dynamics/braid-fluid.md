@@ -1,4 +1,4 @@
-The categorical [braid-group action](#prop:braid-action-tensor) possesses a direct hydrodynamic interpretation on the brane fluid.
+The categorical [braid-group action](#prop:braid-action-tensor) possesses a direct hydrodynamic interpretation on the :refterm[brane]{#brane} fluid.
 
 **Arnold's geodesic framework.**
 Vladimir Arnold \cite{arnold1966} demonstrated that the incompressible Euler equation on $(M, g)$ is the geodesic equation on the volume-preserving diffeomorphism group $\mathrm{SDiff}(M)$ equipped with the right-invariant $L^2$ metric: $\nabla_{\dot\phi}\dot\phi = 0$. The Eulerian velocity field $v = \dot\phi \circ \phi^{-1}$ solves $\partial_t v + \nabla_v v = -\nabla p$.
@@ -24,7 +24,7 @@ $$
   = q^{-2}
 $$
 
-relies entirely on the aether parameter. This ratio establishes the fluid-dynamical source mechanism for the [skein crossing asymmetry](#rem:skein-crossing-asymmetry).
+relies entirely on the :refterm[aether parameter]{#aether-parameter}. This ratio establishes the fluid-dynamical source mechanism for the [skein crossing asymmetry](#rem:skein-crossing-asymmetry).
 
 **Helicity as Markov trace.**
 The [Jones polynomial](#thm:jones-markov-trace) $J_L(q)$ operates as the **topological helicity** governing the vortex tangle. This categorical metric refines classical helicity $H = \int v \cdot \omega \, dV$, distinguishing topological states invisible to $H$ (separating the trefoil from the unknot). It is evaluated on the **closed** tangle: each vortex strand is closed by a return arc that adds no crossing, and the closure is a trace on the braid algebra, so it cannot see conjugation ([closure](#prop:closure-unseen-subword)).

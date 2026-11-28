@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-exponential-taylor",
   "kind": "proof",
-  "title": "Proof of q exponential taylor",
+  "title": "Proof of Taylor series of $\\exp_q$ (archimedean)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor"
   ],

@@ -1,4 +1,4 @@
-*For two partitions $\lambda_1, \lambda_2$ with shadow prices $y_{\lambda_1}(q), y_{\lambda_2}(q) \in R$, the **local shadow-price ordering** at $q$ is:*
+*For two partitions $\lambda_1, \lambda_2$ with shadow prices $y_{\lambda_1}(q), y_{\lambda_2}(q) \in R$, the **:defterm[local shadow-price ordering]{#local-shadow-ordering}** at $q$ is:*
 
 $$
   \lambda_1 \;\preceq_q\; \lambda_2

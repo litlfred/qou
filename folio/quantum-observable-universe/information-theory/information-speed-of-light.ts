@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:information-speed-of-light",
+  defines: ["information-speed-of-light"],
   title: "Speed of light as Lieb--Robinson velocity",
   tags: [
     "speed-of-light",

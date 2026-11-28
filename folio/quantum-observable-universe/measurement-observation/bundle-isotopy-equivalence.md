@@ -1,4 +1,4 @@
-Two bundle initial conditions are **isotopy equivalent** if they are related by a permutation of indices and an ambient isotopy within each fibre:
+Two :refterm[bundle initial conditions]{#bundle-initial-conditions} are **:defterm[isotopy equivalent]{#bundle-isotopy-equivalence}** if they are related by a permutation of indices and an ambient isotopy within each fibre:
 
 $$
   \{(p_i, H_i)\}_{i \in I} \sim \{(p_{\sigma(i)}, H_{\sigma(i)}')\}_{i \in I}

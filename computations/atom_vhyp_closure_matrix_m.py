@@ -38,7 +38,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).parent
-_ROOT = HERE.parents[1]
+_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                  if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parents[1])
 sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))

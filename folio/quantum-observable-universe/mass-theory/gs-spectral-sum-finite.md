@@ -4,8 +4,8 @@ $$
   \forall \ell \geq N \colon\quad \mathrm{Res}_{q \to \zeta_\ell}\bigl[\Phi_q \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr] \;=\; 0.
 $$
 
-**Categorical statement.** The confinement level $\ell(K, q_0)$ is finite and unique. If $T_w \in J^\ell(q_0)$ for $\ell > \ell(K, q_0)$, then $T_w \equiv 0$, contradicting genericity.
+**Categorical statement.** The :refterm[confinement level]{#confinement-level} $\ell(K, q_0)$ is finite and unique. If $T_w \in J^\ell(q_0)$ for $\ell > \ell(K, q_0)$, then $T_w \equiv 0$, contradicting genericity.
 
 **Conjectural status.** Proving the bound requires a precise definition of the confinement level $\ell(K, q_0)$ and establishing $\mathrm{tr}_{M, \ell} \equiv 0$ for $\ell > \ell(K, q_0)$.
 
-**Empirical witness.** Witness scripts truncate the sum at $\ell = 6$, observing zero contributions beyond it. Homologically, strata outside $J^{\ell(K, q_0)}$ map into the cemetery group, vanishing without term-by-term cancellation.
+**Empirical witness.** Witness scripts truncate the sum at $\ell = 6$, observing zero contributions beyond it. Homologically, strata outside $J^{\ell(K, q_0)}$ map into the :refterm[cemetery group]{#cemetery-group}, vanishing without term-by-term cancellation.

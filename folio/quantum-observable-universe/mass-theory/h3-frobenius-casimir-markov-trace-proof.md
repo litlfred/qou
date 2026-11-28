@@ -12,4 +12,4 @@ The proof is a finite computation in the six-dimensional left regular module, wi
 
 **Item 5.** $t(e_\lambda/(\dim_q(\lambda)t(e_\lambda)))=1/\dim_q\lambda$ for each $\lambda$.
 
-That the multiplication rule above defines $H_3$ with its standard basis (in particular, that it is associative) is the standard textbook fact, and uniqueness of the Ocneanu trace is cited from [Jones 1987]. $\blacksquare$
+That the multiplication rule above defines $H_3$ with its :refterm[standard basis]{#su2-basis} (in particular, that it is associative) is the standard textbook fact, and uniqueness of the Ocneanu trace is cited from [Jones 1987]. $\blacksquare$

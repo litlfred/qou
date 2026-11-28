@@ -25,6 +25,9 @@
     "algebraic-geometry",
     "brings-surface"
   ],
+  "defines": [
+    "brings-surface"
+  ],
   "leanRef": "qou:QOU.BringsSurface.BringsSurfaceRoot",
   "text": "brings-surface-def.md",
   "leanSource": "brings-surface-def.lean",

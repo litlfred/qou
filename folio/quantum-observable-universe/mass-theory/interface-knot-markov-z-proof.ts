@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:interface-knot-markov-z",
-  title: "Proof of interface knot markov z",
+  title: "Proof of Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly",
   uses: ["prop:interface-knot-markov-z"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): `conj:constit-factor-2q-minus-1`" },

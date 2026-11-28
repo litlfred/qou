@@ -50,7 +50,7 @@ and is not zero, so "everything reduces to zero" no longer holds.
 
 ## References
 
-- [fred2005, §3] — Gröbner–Shirshov basis for `Dist(G)`
+- [leitner2005, §3] — Gröbner–Shirshov basis for `Dist(G)`
 - Bokut & Chen, *Gröbner–Shirshov bases and their calculation*,
   Bull. Math. Sci. 4 (2014), 325–395.
 - Bergman, *The diamond lemma for ring theory*, Adv. Math. 29 (1978), 178–218.

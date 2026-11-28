@@ -13,7 +13,7 @@
   ],
   "label": "prf:gravity-spectral-prefactor",
   "kind": "proof",
-  "title": "Proof of gravity spectral prefactor",
+  "title": "Proof of Catalan's $G$ as the universal-residue prefactor of the unified mass formula",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gravity-spectral-prefactor"
   ],

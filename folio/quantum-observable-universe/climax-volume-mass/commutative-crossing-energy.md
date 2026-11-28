@@ -10,7 +10,7 @@ The categorical structure forces the ring extension $R[i]$ (the universal $R$-al
 
 See [Table 1](#tbl:commutative-crossing-energy-table1-data).
 
-**Deformation hierarchy.** The discrete Weyl group $\mathbb{Z}_2$ embeds into the continuous maximal torus, which itself is the $q = 1$ fibre of the quantum torus:
+**Deformation hierarchy.** The discrete Weyl group $\mathbb{Z}_2$ embeds into the continuous :refterm[maximal torus]{#maximal-torus}, which itself is the $q = 1$ fibre of the quantum torus:
 
 $$
   \mathbb{Z}_2  \;\hookrightarrow\;  \mathrm{U}(1)  \;\hookrightarrow\;

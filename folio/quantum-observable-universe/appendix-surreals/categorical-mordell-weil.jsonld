@@ -30,6 +30,9 @@
     "categorical",
     "fibre-functor"
   ],
+  "defines": [
+    "categorical-mordell-weil"
+  ],
   "leanRef": "qou:QOU.Observations.AppendixSurreals.CategoricalMordellWeil",
   "text": "categorical-mordell-weil.md",
   "leanSource": "categorical-mordell-weil.lean",

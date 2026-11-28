@@ -1,5 +1,5 @@
 The per-new-nucleon increment is invariant in 6 transitions
-($A : 2 \to 3$, $A : 3 \to 4$, etc.) for both proton and neutron
+($A : 2 \to 3$, $A : 3 \to 4$, etc.) for both :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron}
 additions, regardless of starting atom (witness §1). This linearity
 identifies the closed form by induction:
 
@@ -15,7 +15,7 @@ $\alpha((\sigma+\sigma^{-1})/2) = 1$ from the compound-shift theorem.
 This matches
 [Pole order at $q=0$ of the torus-knot character: $\alpha_{\mathrm{shift}}(T_{p,k}) = k(p-1)$ on $V_{(1^p)}$](#prop:alpha-shift-torus-knot)'s
 simplest interface case $\alpha = 1$ for the Hecke-symmetric
-average. $\square$
+average.
 
 ### Generator-decomposition reading of (18, 21)
 
@@ -72,4 +72,4 @@ $\chi^\lambda_q$.
 
 The cancellation count enumerates the $\sigma^2$-relation reductions
 ($\sigma^2 = h\sigma + 1$ in the Hecke quadratic) in the new
-nucleon's intrinsic $\sigma^{\pm 1}$-adjacencies plus its incoming interface contribution.
+nucleon's intrinsic $\sigma^{\pm 1}$-adjacencies plus its incoming interface contribution. $\square$

@@ -59,7 +59,7 @@ $$
 $$
 
 per partition.  Summing against the (sign-independent) Plancherel
-weight $w_\lambda(q = 1) = (f^\lambda)^2 / (3A)!$ yields the claim.  $\square$
+weight $w_\lambda(q = 1) = (f^\lambda)^2 / (3A)!$ yields the claim.
 
 **Conditional corollary (legacy disjoint-product convention).**
 *Suppose tritium and helium-3 are presented by the simplified
@@ -95,4 +95,4 @@ while ${}^3\mathrm{He}$ has $(pp{=}\sigma,\;pn{=}\bowtie_K)$ — the
 words differ in *interface type*, not just generator signs, so the
 sign-flip proposition does not apply directly.  The legacy
 disjoint-product computation
-artificially erases this isospin asymmetry.
+artificially erases this isospin asymmetry. $\square$

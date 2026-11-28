@@ -1,4 +1,4 @@
-| Nucleus | $t_{1/2}^{\mathrm{pred}}$ | $t_{1/2}^{\mathrm{obs}}$ | Ratio | Error |
+| :refterm[Nucleus]{#stable-nucleus} | $t_{1/2}^{\mathrm{pred}}$ | $t_{1/2}^{\mathrm{obs}}$ | Ratio | Error |
 |---------|:-:|:-:|:-:|:-:|
 | ${}^{3}\mathrm{H}$ | $12.28$ yr | $12.32 \pm 0.02$ yr | $0.997$ | $-0.3\%$ |
 | ${}^{14}\mathrm{C}$ | $5896$ yr | $5730 \pm 40$ yr | $1.029$ | $+2.9\%$ |

@@ -49,7 +49,6 @@ $p(u) = \sum_{m \leq m_{\max}} a_m(u)\,(u; u)_m$. For uniqueness,
 at the smallest $m$ where $a_m \neq a_m'$ the polynomial
 $a_m - a_m'$ would be divisible by $1 - u^{m+1}$, but
 $\deg(a_m - a_m') \leq m < m+1 = \deg(1 - u^{m+1})$ — contradiction.
-$\square$
 
 ## Computational verification
 
@@ -77,4 +76,4 @@ These finite Habiro expansions realise the atomic-braid Markov
 trace as the **finitely-supported** elements of the Habiro ring
 predicted by ([Habiro ring](#def:habiro-ring), item 1); the
 infinite-support case is reserved for the colored-Jones
-Volume-Conjecture limit ([Kashaev volume density](#rem:kashaev-volume-density)).
+Volume-Conjecture limit ([Kashaev volume density](#rem:kashaev-volume-density)). $\square$

@@ -1,4 +1,4 @@
-Let $p_k=\sum_j x_j^k$ be the power sums, so Bring's surface is $p_1=p_2=p_3=0$. For the color coordinate $x_2$ one has the polynomial identity
+Let $p_k=\sum_j x_j^k$ be the power sums, so :refterm[Bring's surface]{#brings-surface} is $p_1=p_2=p_3=0$. For the color coordinate $x_2$ one has the polynomial identity
 $$
   6\,h_3(x_2,x_0,x_1) = A\,p_1 + 3(x_0+x_1+x_2)\,p_2 + 2\,p_3,
 $$

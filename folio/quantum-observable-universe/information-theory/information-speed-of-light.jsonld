@@ -26,6 +26,9 @@
     "causal-structure",
     "q-connection"
   ],
+  "defines": [
+    "information-speed-of-light"
+  ],
   "leanRef": "qou:QOU.Information.speedOfLight",
   "text": "information-speed-of-light.md",
   "leanSource": "information-speed-of-light.lean",

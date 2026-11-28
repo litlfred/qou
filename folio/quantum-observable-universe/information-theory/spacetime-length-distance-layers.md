@@ -2,7 +2,7 @@ Seven notions of step size, clock period, distance, volume, and physical length 
 
 | Layer | Quantity | Defining expression | Base-ring tier | Role in model |
 |:-----:|----------|---------------------|----------------|---------------|
-| I | Aether grain & step share | $\hbar_q = 1 - q^{-1}$ | Tier 1: field $k$, $q \in k^\times \setminus \{1\}$ | Per-step Reeb share, $D_\nabla$ contact weight, fluid viscous floor ($2\nu_q$) |
+| I | :refterm[Aether]{#aether} grain & step share | $\hbar_q = 1 - q^{-1}$ | Tier 1: field $k$, $q \in k^\times \setminus \{1\}$ | Per-step Reeb share, $D_\nabla$ contact weight, fluid viscous floor ($2\nu_q$) |
 | I | Full-circuit tick & unit circuit | $t_P(q) = \hbar_q^{-1}$, $\;\hbar_q t_P(q) = 1$ | Tier 1: field $k$, $q \in k^\times \setminus \{1\}$ | Normalised Reeb period; internal $G_{\mathrm{Planck}} = 1$ |
 | I | Thomae--Jackson proper-time lattice | $\tau_j = \tau_0 q^{2j}$, $\;\sum_{j < N} q^{-j} < t_P(q)$ | Tier 1 sum; Tier 2 ceiling ($q > 1$) | Ultraviolet geometric sum bounded by $t_P(q)$; proportional to Borel/Reeb clocks under step atomicity |
 | IIa | Connes--Kantorovich--Rubinstein metric | $d_L(\varphi,\psi) = \sup_{L(a)\le 1} \lvert\varphi(a)-\psi(a)\rvert$ | Tier 2: ordered field $\mathbb{R}$ | State-space transport metric on faithful quotient $TL_n(q) = H_n(q)/\mathrm{rad}$ |

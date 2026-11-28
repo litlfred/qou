@@ -28,7 +28,7 @@ the $\tau$-trivial shadow. "No scalar serves the datum" is exactly "the bar-odd
 part is nonzero", which for the chiral $5_2$ it is ($=1$) and for the amphichiral
 $4_1$ it is not ($=0$).
 
-The grading is the $q\mapsto q^{-1}$ bar-involution that runs through the whole
+The grading is the $q\mapsto q^{-1}$ :refterm[bar-involution]{#bar-involution} that runs through the whole
 even/odd programme; the chirality-refined, set-valued count the exclusion forces is
 therefore the categorification of that involution's eigenspaces, not a generic
 cohomological-Hall computation. Milestone M2 supplies a *structural

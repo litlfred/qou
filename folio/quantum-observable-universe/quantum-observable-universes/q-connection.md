@@ -1,1 +1,1 @@
-In the archimedean realisation, the categorical $q$-connection specialises to $A_q = q^{-1}A + (1 - q^{-1})\iota_\xi A\varTheta$. At $q = 1$, it recovers the full instanton connection $A$. As $q \to \infty$, it reduces to the Reeb component $\iota_\xi A\varTheta$.
+In the archimedean realisation, the categorical $q$-connection specialises to $A_q = q^{-1}A + (1 - q^{-1})\iota_\xi A\varTheta$. At $q = 1$, it recovers the full :refterm[instanton]{#categorical-instanton} connection $A$. As $q \to \infty$, it reduces to the Reeb component $\iota_\xi A\varTheta$.

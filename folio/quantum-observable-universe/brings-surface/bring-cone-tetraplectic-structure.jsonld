@@ -28,6 +28,9 @@
     "young-diagram",
     "archimedean-universe"
   ],
+  "defines": [
+    "bring-cone-tetraplectic-structure"
+  ],
   "leanRef": "qou:QOU.Tetraplectic.BringCone",
   "sorryFree": true,
   "text": "bring-cone-tetraplectic-structure.md",
