@@ -48,61 +48,34 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (Write-Ahead Stall & Re-Entry Ledger)
+## LIVE RELAY SNAPSHOT (`2026-11-28T18:00:01Z` — QUOTA PAUSE HANDOVER @ `origin/main` `322b39eae692`)
 
-> **Last Refreshed:** `2026-11-28T17:02:20Z` by Merge Steward (`c6fa3383-522d-4518-b24a-87b874869190`) under Swarm Coordinator (`92bff8c9-777d-458a-a380-8dd5bf5cc0f3`).
-> **Owner Continuity Directive (`2026-11-28 11:44 EST`):** Zero state may live solely in chat. Any incoming replacement Coordinator or returning Coordinator after a stall MUST read `§A`–`§E` below BEFORE dispatching workers, modifying worktrees, or merging PRs.
+### §A. Quota / Continuity State
+- Subagents hit `RESOURCE_EXHAUSTED (429)` at `17:57Z` (quota resets `~20:01Z` / `15:01 EST`). `/` free disk restored to **`21 GiB`** (use refspec-scoped `git fetch origin main`, NEVER bare `git fetch origin`!).
+- Any incoming agent (or this session upon `20:02Z` timer resume) should run `python3 scripts/swarm-handover-snapshot.py --epic qou-s028` first.
 
-### §A. Live `origin/main` Tip, `beans` Baseline & 11-Gate / GHA Status
-- **`litlfred/qou` `origin/main` Tip:** `c8ef63caad3aaa1cdddd83e2abd4aefcbb665de4` (`78` QOU PRs + `4` Platform KG PRs = **`82` PRs merged cleanly in session**, `verify-merge-replay.py` `MISSING: 0`, zero `--delete-branch`, zero `.github/workflows` touches).
-- **Platform KG Tips:** `litlfred/cat-harness` `main` @ `c7a1616011ed3bf0a190927a6346a13b5b89f393` (`#1410`, `#1411`); `litlfred/folio-assistant-sci` `main` @ `8e98fc6817cd7860c0b06679b152dbd9c3871bf8` (`#223`, `#226`).
-- **12/12 Post-Merge Gates on `c8ef63caad3a` (ALL `rc=0` GREEN):**
-  - `cargo test --release --offline -p qou-values` & `-p qou-visualizer-core` (`rustc 1.96.1` in `~/.cargo/bin`): `rc=0`
-  - `qa-evidence-provenance-gate.py`: `rc=0` | `generate-accuracy-scorecard.py --check`: `rc=0`
-  - `transcendental-boundary-audit.py --check`: `outside boundary: 377 (baseline 377), new 0, gone 0` (**shrunk `378 -> 377`** in `#10069`!)
-  - `lean-kg-detangler.py --summary-only`: `  Task_Declare: unassigned_modules=0 | GW_Detangled: unassigned_edges=0, cut_edges=15, dir_sccs=1`
-  - `convention-c-value-audit.py`: `rc=0` | `codata_truncation_audit.py --baseline`: `rc=0`
-  - `gen-crate-tools.ts --check`: `✓ tool-defs/crates.json and 15 crate Tool folder(s) are current` | `bun run cat check:tools`: `rc=0`
-  - `check-references-bib.ts`: `rc=0` | `bib_ledger.py --parity`: `rc=0 (identical)` | `gen-block-jsonld.sh --check`: `rc=0`
-- **Recent GHA Runs on `main`:** `Site publish` (#46168050277 @ `c8ef63caad3a`: `pending/running`), `Paper PDF` (#46168049536 @ `c8ef63caad3a`: `in_progress/running`), `issue-policy` (#46167977956 @ `75d8d91c2eb2`: `completed/skipped`), `Paper PDF` (#46167899958 @ `75d8d91c2eb2`: `completed/cancelled`), `Site publish` (#46167900529 @ `75d8d91c2eb2`: `completed/cancelled`) (note: `Paper PDF` has been consistently `conclusion=success` since `#10009` fixed all 72 TeX errors; intermediate runs cancel automatically via concurrency group when newer merges land).
-- **Owner Rulings Active (`2026-11-28`):** **Proton pin ONLY** (`physical_proton`; muon pin ON HOLD — reject any newly added `"q0Anchor": "muon"` / `"q0_anchor": "muon"` witnesses); **`aether` terminology**; **NO `--delete-branch`**; **NO `.github/workflows` edits**; **NO `lake build`** without explicit owner authorization; single-thread env caps + `nice -n 15` everywhere.
+### §B. 6 Open Ready PRs Queued for Sequential Merge Steward Landing (`#never-self-merge` on author threads; Merge Steward reconciles `QOU.lean`)
+1. **`PR #10094`** (`afa4df848fcd` — `claude/drain-0pnj-9wbp-j540-stability-20261128`): closes `qou-0pnj`, `qou-9wbp`, `qou-j540` (+ note: check `codata_truncation_audit.py --baseline` on `nuclear_binding_triangulation_stokes_probe.py:55-58` from `#10090` if not yet landed).
+2. **`PR #10095`** (`23c82f9746b8` — `claude/expo-commring-polyjets-torsion-20261128`): 3 Milnor monograph blocks for `#10046`, `#10068`, `#10083` (`bean expo`).
+3. **`PR #10102`** (`adce9e731160` — `claude/drain-08a2-mathlib-gap-keystones-20261128`): closes `08a2` children `qou-fwah`, `qou-xc8t`, `qou-j4mn`, `qou-aezg` (`BraidSingularSetup.lean`).
+4. **`PR #10103`** (`a6527cab8ead` — `claude/drain-7fi2-12zf-s8ho-stability-20261128`): closes `qou-7fi2` (`CrowInstabilityDispersion`), `12zf` (`ShellClosureStability`), `s8ho`.
+5. **`PR #10108`** (`4852ba135aee` — `claude/qclt-qbessel-little-qjacobi-spherical-bridge-20261128`): closes `qou-qjbj` (`1D q-CLT <-> q-Bessel <-> Little q-Jacobi`).
+6. **`PR #10109`** (`dea3882f5d78` — `claude/braid-word-on-shell-and-magic-readout-20261128`): closes `qou-bwsh` (direct braid-word readout of electron on-shell, `(n,l,m_l,s)`, & `2..118` / `2..126` magic closures).
 
-### §B. Write-Ahead Worktree & Scratch Lease Table (All 11 `/Users/litlfred/space_cats/qou-wt/*` Worktrees + `/tmp` Lanes)
-| Worktree / Lane | Active Holder | Branch / Scope | Active Beans | Safety Notes |
-|---|---|---|---|---|
-| `qou-wt/merge-runner` | Merge Steward (`c6fa3383`) | detached `origin/main` (`c8ef63caad3a`) | `qou-s028` | Exclusive merge/QA runner; never run parallel git ops here |
-| `qou-wt/main-base` | `Sibling 6` | `claude/alpha-cluster-saturation-and-coulomb-peak-20261128` | `qou-acfc`, `qou-bvol` ($A\ge 5$) | $A\ge 5$ $\alpha$-cluster FCC saturation, 3-row $\Delta_\lambda$, $r_0^{\mathrm{FCC}}$ Coulomb peak |
-| `qou-wt/ws1-precision` | `Sibling 1` | `claude/drain-hypr-cj52-cj7c-20261128` | `hypr`, `cj52`, `cj7c` | Precision / algebraic drain tranche |
-| `qou-wt/ws2-bridge-hecke` | `Sibling 4` | `claude/nuclear-binding-triangulation-stokes-bvol-20261128` | `qou-bvol` ($A=2..4$) | $A=2..4$ oscillator scale `E_0` vs `E_osc` & $K_4$ `na-Stokes` $\|\Omega_2\|_F^2$ |
-| `qou-wt/ws3-l2-physics` | `Sibling 7` | `claude/drain-ijoi-physics-sorry-and-lyp3-20261128` | `qou-ijoi`, `qou-lyp3` | L2 physics `sorry` drain & `lyp3` |
-| `qou-wt/ws4-mathlib-infra` | `Sibling 13` | `claude/fix-nucleon-split-8pi-and-drain-enyo-d1td-20261128` | `qou-enyo`, `qou-d1td`, `qou-npdq` | **SHARED `.lake` DONOR — NEVER TOUCH `.lake/` OR RUN `git clean -fdx`!** |
-| `qou-wt/ws5-nov19-rebase` | `Sibling 3` (reassigned after `#10072`) | `claude/epic-continuity-and-stall-handover-20261128` | `qou-rlay` | Freed by `Sibling 11` (`#10072` merged); hosting Stall-Safe Continuity skill + `swarm-handover-snapshot.py` |
-| `qou-wt/ws6-exposition-pdf` | `Sibling 14` | exposition/PDF currency branch | `qou-m6dn`, `qou-m9o4` | Exposition & PDF polish |
-| `qou-wt/ws12-pr9180` | `Sibling 8` (transitioning after `#10069`) | `claude/denominator-free-commring-divided-power-euler-habiro-20261128` | `qou-dfrg` | `#10069` merged (`75d8d91c2eb2`); now hosting 5 denominator-free `[CommRing R]` formulations |
-| `qou-wt/ws15-p3-p5-p6` | `Sibling 9` | `claude/drain-cv7z-g4x1-c9n8-lyq2-gpc-downstream-20261128` | `qou-cv7z`, `qou-g4x1`, `qou-c9n8`, `qou-lyq2` | Downstream GPC & period filtration bridges (building on `#10055`) |
-| `qou-wt/ws16-stalled-prs` | `Sibling 10` | `claude/drain-j5ch-n4nr-gwte-conjecture-bridges-20261128` | `qou-j5ch`, `qou-n4nr`, `qou-gwte` | Conjecture bridge formalizations |
-| `/tmp` scratch lanes | `Sibling 2` / `Sibling 3` | detached / API / BranchStore scratch | `qou-4fqg`, `qou-3kkl`, `fwr11`, `6awe` | Zero-worktree-footprint lanes |
+### §C. 10 Staged Local Worktrees in `/Users/litlfred/space_cats/qou-wt/*` (90%-99% Complete — Verify Gates, Commit, Push, & Open PR!)
+1. **`ws8-thetak-gerbes`** (`claude/drain-8vt2-5c64-0xk8-thetak-gg-gerbes-20261128` @ `4565e22c61e`, `dirty=12`): `[critical] qou-8vt2` + `qou-5c64` + `qou-0xk8` — Commit 1 ALREADY committed & Lean/probes verified; commit stamped witnesses (Commit 2), push, and open Ready PR!
+2. **`main-base`** (`claude/graded-godel-completeness-and-ca-inner-outer-20261128`, `dirty=24`): `qou-ggdl` (`GradedGodelCompletenessAndInnerOuterCA.lean` + probe + monograph block + `computational-spacetime-observer.md` proton-pin scoping) — finish final QA gates, 2-step commit, push, open Ready PR!
+3. **`ws2-bridge-hecke`** (`claude/ontological-aether-transcription-counting-ring-20261128`, `dirty=9`): `qou-ontr` (`OntologicalTranscriptionAndCountingTower.lean` + probe + Ch 2 monograph block) — finish gates, 2-step commit, push, open Ready PR!
+4. **`ws3-l2-physics`** (`claude/close-last-qou-sorry-6qbv-20261128`, `dirty=4`): `qou-6qbv` (`quantum-observable-universe-exists.lean` — closes LAST `sorry` in `folio/`) — finish compile check, commit, push, open Ready PR!
+5. **`ws5-nov19-rebase`** (`claude/atomic-trace-factorization-and-ribbon-twist-hypercharge-20261128`, `dirty=6`): `qou-5zl1` + `[critical] qou-qvpl` (`AtomicBraidTraceFactorization.lean` + `FramedBraidRibbonTwistHypercharge.lean` + probe) — finish gates, 2-step commit, push, open Ready PR!
+6. **`ws6-exposition-pdf`** (`claude/complete-lean-libraries-annex-lanx-20261128`, `dirty=28`): `qou-lanx` (`appendix-formalisation-notes/` Lean Libraries Annex) — run `run-validate.ts` / `gen-block-jsonld.sh`, commit, push, open Ready PR!
+7. **`ws7-braid-readout`** (`claude/braid-word-orbital-seifert-and-spin-stats-20261128`, `dirty=8`): `qou-bwor` + `qou-bwst` (`TwoComponentSeifertOrbitalAndSpinStats.lean` + probe + Ch 13 monograph blocks resolving `#8822`) — finish compile/validate, 2-step commit, push, open Ready PR!
+8. **`ws15-p3-p5-p6`** (`claude/drinfeld-kohno-4t-braid-to-chord-jet-bgq9-20261128`, `dirty=4`): `[critical] qou-bgq9` (`DrinfeldKohnoBraidToChordJet.lean` + probe) — finish gates, 2-step commit, push, open Ready PR!
+9. **`ws1-precision`** (`claude/drain-hypr-cj52-cj7c-20261128`, `dirty=4`): `hypr`, `cj52`, `cj7c` (`QOperHeckeCommRingAndSkyscraper.lean`, `LocalInfinitesimalJetAndHaloRigidity.lean`, `HyperrealStandardPartAndLimitBridge.lean`) — rebase onto `origin/main`, commit, push, open Ready PR!
+10. **`ws16-stalled-prs`** (`claude/drain-jqjx-9b3p-3j5m-lp-stability-20261128`, `dirty=24`): `qou-jqjx`, `qou-9b3p`, `qou-3j5m` — note `toffoli-lp-stability` landed in `#10094`, reconcile cleanly onto `origin/main`, commit, push, open Ready PR!
 
-### §C. Active Research & Compute Frontier (Exact Remaining Premises & Next Directions)
-1. **`qou-vewd` ($v_{\mathrm{weak}}$ `Conditional -> Derived`):** `ElectroweakDressingFactor` discharged via $\mathcal{O}_q(\mathrm{SU}(2))$ Haar KMS variance in `#10053` (`a19f42b3970b`); narrowed strictly to single scale premise `BringZeroModeScaleIdentification`.
-2. **`qou-mkdv` ($m_{K^\pm}/m_{\pi^\pm}$ `Selected -> Derived`):** Infinite-family $V_4/V_3$ Schur exclusion + unique minimal-degree multiplicity-12 channel proved in `#10053` (`a19f42b3970b`); narrowed to `KaonPionStrongCoreChannelGate × KaonPionPlanckWorldlineUvGate`.
-3. **`qou-kptp` ($m_\tau/m_e$ & $m_\mu$ `Conditional -> Derived`):** Finite-$q$ untwisted $V_1^{\otimes 3}$ idempotent rank protection $\mathrm{Tr}(\Pi_{\mathrm{sym}}) = 4 D_3(q) = \mathrm{Tr}(\Pi_{\mathrm{mixed}})$ + Kirby $(-1)$-surgery Whitehead $5^2_1 \to 4_1$ Habiro bridge proved in `#10054` (`c21a8bdff5d2`, `+211.206 ppb` 85-dps audit); remaining follow-ups: `UntwistedYukawaProjectorBridge` + muon $4^2_1$ `-11.61 ppb` first-principles rederivation.
-4. **`qou-npdq` ($Q_\beta$, $m_n$, $\Delta m_{np}$ `Conditional`):** Unbounded-$k$ `C2` discharge ($\forall k \ge 1$) + exact `[CommRing R]` 6-strand $e^-\bar\nu$ trace $3q^{-4}-4(q-q^{-1})^2$ + Borromean reciprocal-Catalan `StagedCut` proved in `#10066` (`9f90c657b910`); remaining premise: `C1` 9-strand Gröbner–Shirshov reduction & $(8\pi)^2$ nucleon split closure (`Sibling 13` in `ws4-mathlib-infra`).
-5. **`qou-aemd` ($\alpha_{\mathrm{EM}}^{-1}$ `Conditional -> Derived`):** `ArchimedeanLimit` & `BlochSuslinRigidity` discharged + Apéry–Catalan $O(16^{-N})$ $\zeta(3)$ `StagedCut` + `2e-16`-width Form-B/C `LawvereCut`s + Form C `-0.0241 ppb / -0.157σ` 85-dps proton-pinned audit landed in `#10067` (`c1f8b11e987e`); remaining frontier: Phase-4 $\mu_1 = 1/(8\pi)$ per-loop Haar measure & connected 2-loop cumulant derivation.
-6. **`qou-bvol` + `qou-acfc` (Nuclear Binding $A=2..4$ & $A\ge 5$):** Active in `ws2-bridge-hecke` (`Sibling 4`: `E_0` keV vs `E_osc` MeV scale & $K_4$ `na-Stokes` $\|\Omega_2\|_F^2$) and `main-base` (`Sibling 6`: $A\ge 5$ $\alpha$-cluster FCC saturation, 3-row $\Delta_\lambda$, parameter-free $r_0^{\mathrm{FCC}}$ Coulomb iron-peak turnover).
-7. **`qou-dfrg` (Denominator-Free `[CommRing R]` Architecture):** Active in `ws12-pr9180` (`Sibling 8`): Hurwitz divided-power ring $\Gamma_\bullet(R)$, odd/even Euler & Picard–Fuchs operators, bar-symmetric Habiro $J(4_1) \in \mathbb{Z}[[u]]$, Cayley–Kummer Bernoulli twist, and universal $\mathbb{Z}$-algebra $\mathcal{A}_{\mathrm{QOU}}$.
-
-### §D. Live PR Triage Matrix
-- **Ready Queue (Authorized & Verified):** Currently **0 queued** after landing `#10068` (`780e415c0e5c`), `#10069` (`75d8d91c2eb2`), and `#10072` (`c8ef63caad3a`).
-- **Active External Sibling Drafts / PRs (DO NOT CLOBBER OR MERGE WITHOUT EXPLICIT COORDINATOR/OWNER AUTH):** `#10057`, `#10058`, `#10059`, `#10061`. Other non-fenced open PRs currently visible on GitHub: `#10078` (`claude/fix-nucleon-split-8pi-and-drain-enyo-d1td-20261128` @ `ec3430416a8a`, draft=false), `#10077` (`claude/drain-4fqg-3kkl-qrh-surreal-20261128` @ `0f0a08dbe3a5`, draft=false), `#10075` (`claude/meqow-volumes-2026-11-28` @ `30bfda77d799`, draft=true), `#10074` (`claude/drain-m6dn-m9o4-conjecture-bridges-20261128` @ `1cde56cab373`, draft=false), `#10073` (`claude/drain-cv7z-g4x1-c9n8-lyq2-gpc-downstream-20261128` @ `5e234db34b95`, draft=false), `#10070` (`claude/alpha-cluster-saturation-and-coulomb-peak-20261128` @ `16bf0df15a61`, draft=false), `#8142` (`fix/qou-wxhi-2002-q2oa-zuva-6gf9` @ `3b8d32e95bad`, draft=false).
-- **Owner-Fenced Historical PRs (REQUIRE EXPLICIT OWNER DECISION CARD — NEVER AUTO-MERGE OR CLOSE):** `#9400, #9383, #9217, #9176, #8735, #8734, #8692, #8154, #8150, #10010`. (Historical resolved cards today: `1A` merged `#9764`; `2A` merged `#10029` & closed `#9178`; `3A` merged `#9174`; `4A` closed `#9579, #9984, #9979` after landing `cat-harness#1410` & `folio-assistant-sci#223`.)
-
-### §E. 5-Step Cold-Start Takeover & Returning-Coordinator Re-Entry Protocol
-1. **Fetch Targeted Refs Only (Never Bare `git fetch`):** Fetch `+refs/heads/main:refs/remotes/origin/main` and `+refs/heads/cat/cat-harness/beans:refs/remotes/origin/cat/cat-harness/beans`; read this `LIVE RELAY SNAPSHOT` and `docs/coordination/owner-rulings.md` first.
-2. **Audit Worktree Leases Non-Destructively:** Run `for wt in /Users/litlfred/space_cats/qou-wt/*; do git -C "$wt" status -sb; done` and `ps aux | grep -E 'claude|python3|cargo|lean'` to distinguish **live running** workers from **stalled/idle** worktrees with uncommitted work. **NEVER** `git reset --hard` or `git clean` a sibling worktree, and **NEVER** touch `ws4-mathlib-infra/.lake/`.
-3. **Audit Open PRs & Comments:** Query `gh api 'repos/litlfred/qou/pulls?state=open&per_page=100'` and check issue comments for `ready: <40-hex-sha>` vs fenced/external PRs in `§D`.
-4. **Recover Stalled Workitems Cleanly:** If a sibling agent stalled mid-worktree with valid uncommitted edits, inspect `git -C <wt> diff`, commit onto its structured `claude/<theme>-<ymd>` branch (preserving proton-pin + `0 sorry` + `[CommRing R]` discipline), push, open/update PR, run review gates, and post `ready: <sha>`.
-5. **Write-Ahead Before Dispatching:** Before assigning any new tranche or reassigning a freed worktree, update `§B` & `§C` in `qou-s028` + create/update the child bean via `BranchStore` (`cat-harness-tools/scripts/branch-store.ts`) so the next takeover sees the lease immediately.
+### §D. Next Queued Research & Compute Bean (`todo`)
+- **`Bean qou-adbu`** (*Adiabatic Switching Boundary Errors, `[CommRing R]` Discrete Abel-Kato Super-Adiabatic Telescoping, Window Saturation `N >= 2(k+1)`, & Dynamical-vs-Berry Observational Uncertainty*): full mathematical spec recorded in `beans/defs/qou-adbu--adiabatic-boundary-errors-and-observational-uncertainty.md`; dispatch onto `ws12-pr9180` or `ws4-mathlib-infra` (both `dirty=0` right now!) as soon as quota resumes.
 <!-- END_LIVE_RELAY_SNAPSHOT -->
 
 ## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)
