@@ -258,6 +258,7 @@
     "casimir_phi_q_markov_probe",
     "casimir_q_factorial_probe",
     "casimir_q_zeta_probe",
+    "catalan_g_wedderburn_crosscheck_probe",
     "catalan_binding",
     "categorical_bypass_volmatch_demo",
     "categorical_q_decay_ba_low_isotopes",
