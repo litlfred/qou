@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:35:38Z
-updated_at: 2026-10-04T15:11:52Z
+updated_at: 2026-11-28T16:30:00Z
 parent: qou-5vkl
 ---
 
@@ -979,3 +979,9 @@ that, and nothing here needs it settled.
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
 
 In-progress in Round 100 PR litlfred/qou#8447.
+
+## 2026-11-28 applicability review (bean-hygiene drain) — verdict: NEEDS-OWNER, rescoped by two new rulings
+
+- Owner rulings 2026-11-28 (`docs/coordination/owner-rulings.md` on main `effc413854`): *"Work the proton pin only; the muon pin is on hold until rederivation"* and *"Move the producers to the proton pin; keep the muon pin one switch away."*
+- So the premise of this bean — that the muon anchor-defining witness `q-pinning-50-digit.witness.json` is the live value 85 producers should reach through `q_parameter` — is now narrower: the producers are to move to proton, and the muon pin only has to stay reachable behind one switch. Re-measure the 85 against that target before acting; a producer that reads the muon witness directly is now a migration item, not only an architecture smell.
+- Not closed (rule 13a does not bind here; the work is simply not done). Also listed under the qou-xip2 Q-Drain subtree, which owns it; no status change made here.
