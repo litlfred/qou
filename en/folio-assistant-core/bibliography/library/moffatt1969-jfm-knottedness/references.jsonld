@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/moffatt1969-jfm-knottedness",
+      "@id": "https://litlfred.github.io/qou/v0/references/moffatt1969-jfm-knottedness",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -23,8 +22,8 @@
         "MOFFATT, By H. K."
       ],
       "dcterms:issued": "D:20051108",
-      "dcterms:source": "library/moffatt1969-jfm-knottedness/manifest.jsonld",
-      "dcterms:hasVersion": "library/moffatt1969-jfm-knottedness"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/moffatt1969-jfm-knottedness/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/moffatt1969-jfm-knottedness"
     }
   ]
 }

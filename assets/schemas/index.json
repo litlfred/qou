@@ -114124,7 +114124,7 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           },
-          "doc": "Label of the provable block this proof establishes (reverse link of"
+          "doc": "Label of the provable block this proof establishes (reverse navigation link"
         },
         {
           "name": "lean",
@@ -139950,7 +139950,7 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           },
-          "doc": "Lean project this test applies to (e.g., \"QOU\", \"Fred2005\"). Null = repo-wide."
+          "doc": "Lean project this test applies to (e.g., \"QOU\", \"Leitner2005\"). Null = repo-wide."
         },
         {
           "name": "file",
@@ -140073,7 +140073,7 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           },
-          "doc": "Lean project(s) tested (e.g., [\"QOU\", \"Fred2005\"])."
+          "doc": "Lean project(s) tested (e.g., [\"QOU\", \"Leitner2005\"])."
         },
         {
           "name": "summary",

@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh",
+      "@id": "https://litlfred.github.io/qou/v0/references/fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -23,8 +22,8 @@
         "Fujii, Michihiko"
       ],
       "dcterms:issued": "D:20070928",
-      "dcterms:source": "library/fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh/manifest.jsonld",
-      "dcterms:hasVersion": "library/fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/fujii-2005-degeneration-of-hyperbolic-structures-figure-eigh"
     }
   ]
 }

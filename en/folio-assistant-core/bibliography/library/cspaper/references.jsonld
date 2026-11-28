@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/cspaper",
+      "@id": "https://litlfred.github.io/qou/v0/references/cspaper",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -22,8 +21,8 @@
       "dcterms:creator": [
         "Neumann, Walter D."
       ],
-      "dcterms:source": "library/cspaper/manifest.jsonld",
-      "dcterms:hasVersion": "library/cspaper"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/cspaper/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cspaper"
     }
   ]
 }

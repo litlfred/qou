@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,14 +12,14 @@
   },
   "@graph": [
     {
-      "@id": "references/proctor1988",
+      "@id": "https://litlfred.github.io/qou/v0/references/proctor1988",
       "@type": [
         "fabio:Work",
         "bibo:Document"
       ],
       "dcterms:title": "Odd symplectic groups",
-      "dcterms:source": "library/proctor1988/manifest.jsonld",
-      "dcterms:hasVersion": "library/proctor1988"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/proctor1988/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/proctor1988"
     }
   ]
 }

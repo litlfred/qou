@@ -441,7 +441,9 @@
       "id": "img-p006-1",
       "file": "images/img-p006-1.png",
       "page": 6,
-      "narratives": {},
+      "narratives": {
+        "en": "Figure 1 (p. 6), simplified setup. (a) An electron beam passes through a wall with two slits; a movable mask blocks the electrons so that only those through slit 1 (P1), slit 2 (P2) or both (P12) reach the backstop and detector. (b, c) Probability distributions, experimental in false-colour intensity, for a single slit (b) and the double slit (c). Insets 1 and 2: electron micrographs of the double slit and the mask. The slits are 50 nm wide by 4 um tall with a 150 nm support midway, separated by 280 nm; the caption gives the mask as 5 um wide by 20 um tall (section 2 says 10 um tall). Panel (a) is reprinted from the Feynman Lectures on Physics, vol. III."
+      },
       "state": "draft"
     },
     {
@@ -539,8 +541,1090 @@
       "id": "img-p008-1",
       "file": "images/img-p008-1.png",
       "page": 8,
-      "narratives": {},
+      "narratives": {
+        "en": "Figure 3 (p. 8), build-up of electron diffraction. Blobs mark the detected electrons. Intermediate build-up patterns of the central five orders of P12, magnified from figure 2, with 2, 7, 209, 1004 and 6235 electrons (a-e). In a-c the hits look random; a pattern can be discerned in d and is clearly visible in e. The final build-up took about 2 hours. Counts: tables/table-3-fig3-buildup.csv; a digitised profile of panel e: tables/table-4-fig3e-profile-digitised.csv."
+      },
       "state": "draft"
+    }
+  ],
+  "tables": [
+    {
+      "label": "Apparatus and slit geometry",
+      "caption": "Apparatus, slit and mask dimensions and run conditions as printed in sections 2 and 3 and the figure 1 and 2 captions. The paper states the mask height twice with different values (10 um in section 2, 20 um in the figure 1 caption); both rows are kept.",
+      "pages": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "columns": [
+        {
+          "titles": "parameter"
+        },
+        {
+          "titles": "value"
+        },
+        {
+          "titles": "unit"
+        },
+        {
+          "titles": "where printed"
+        },
+        {
+          "titles": "note"
+        }
+      ],
+      "rows": [
+        [
+          "electron beam energy",
+          "600",
+          "eV",
+          "sec. 2, p. 3",
+          "thermionic tungsten filament and electrostatic lenses"
+        ],
+        [
+          "collimation slit width",
+          "2",
+          "um",
+          "sec. 2, p. 3",
+          ""
+        ],
+        [
+          "collimation slit height",
+          "10",
+          "um",
+          "sec. 2, p. 3",
+          ""
+        ],
+        [
+          "collimation slit position",
+          "16.5",
+          "cm",
+          "sec. 2, p. 3",
+          "as printed: 'placed at 16.5 cm'"
+        ],
+        [
+          "double-slit distance from collimation slit",
+          "30.5",
+          "cm",
+          "sec. 2, p. 3",
+          ""
+        ],
+        [
+          "slit width",
+          "50",
+          "nm",
+          "sec. 2, p. 3; fig. 1 caption, p. 6; fig. 2 caption, p. 7",
+          ""
+        ],
+        [
+          "slit separation (centre to centre)",
+          "280",
+          "nm",
+          "sec. 2, p. 3; fig. 1 caption, p. 6; fig. 2 caption, p. 7",
+          ""
+        ],
+        [
+          "slit height",
+          "4",
+          "um",
+          "sec. 2, p. 3; fig. 1 caption, p. 6",
+          ""
+        ],
+        [
+          "slit support structure",
+          "150",
+          "nm",
+          "sec. 2, p. 3; fig. 1 caption, p. 6",
+          "midway along the slit's height"
+        ],
+        [
+          "mask width",
+          "5",
+          "um",
+          "sec. 2, p. 3; fig. 1 caption, p. 6; fig. 2 caption, p. 7",
+          ""
+        ],
+        [
+          "mask height",
+          "10",
+          "um",
+          "sec. 2, p. 3",
+          "the paper gives two values: 10 um in sec. 2, 20 um in the fig. 1 caption"
+        ],
+        [
+          "mask height",
+          "20",
+          "um",
+          "fig. 1 caption, p. 6",
+          "the paper gives two values: 10 um in sec. 2, 20 um in the fig. 1 caption"
+        ],
+        [
+          "mask distance from double-slit",
+          "230",
+          "um",
+          "sec. 2, p. 3",
+          ""
+        ],
+        [
+          "membrane thickness",
+          "100",
+          "nm",
+          "sec. 2, p. 3",
+          "silicon-nitride membrane windows, FIB-milled (30 keV Ga+, FEI Strata 200xp)"
+        ],
+        [
+          "gold coating",
+          "2",
+          "nm",
+          "sec. 2, p. 3",
+          "approximately"
+        ],
+        [
+          "mask edge distance from centre, mask centred",
+          "2500",
+          "nm",
+          "sec. 3, p. 4",
+          "would affect only diffraction orders greater than the 60th"
+        ],
+        [
+          "detection rate during build-up",
+          "1",
+          "Hz",
+          "sec. 3, p. 4",
+          "about"
+        ],
+        [
+          "mean distance between consecutive electrons",
+          "2.3e6",
+          "m",
+          "sec. 3, p. 4",
+          "at 1 Hz and 600 eV"
+        ],
+        [
+          "system length",
+          "1",
+          "m",
+          "sec. 3, p. 4",
+          "only one electron in the system at a time"
+        ],
+        [
+          "final build-up duration",
+          "2",
+          "h",
+          "sec. 3, p. 4",
+          "about"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-1-apparatus-and-geometry.csv"
+    },
+    {
+      "label": "Figure 2 mask positions",
+      "caption": "Figure 2 (p. 7): the thirteen panels of the mask scan, top to bottom, with the mask-centre position printed on each and the P1, P12 and P2 labels the figure places on three of them.",
+      "pages": [
+        7
+      ],
+      "columns": [
+        {
+          "titles": "panel (top to bottom)"
+        },
+        {
+          "titles": "mask centre position (nm)"
+        },
+        {
+          "titles": "distribution label"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "2760",
+          ""
+        ],
+        [
+          "2",
+          "2640",
+          ""
+        ],
+        [
+          "3",
+          "2540",
+          ""
+        ],
+        [
+          "4",
+          "2500",
+          "P1"
+        ],
+        [
+          "5",
+          "2240",
+          ""
+        ],
+        [
+          "6",
+          "1620",
+          ""
+        ],
+        [
+          "7",
+          "-140",
+          "P12"
+        ],
+        [
+          "8",
+          "-1440",
+          ""
+        ],
+        [
+          "9",
+          "-2320",
+          ""
+        ],
+        [
+          "10",
+          "-2500",
+          "P2"
+        ],
+        [
+          "11",
+          "-2540",
+          ""
+        ],
+        [
+          "12",
+          "-2580",
+          ""
+        ],
+        [
+          "13",
+          "-2680",
+          ""
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-2-fig2-mask-positions.csv"
+    },
+    {
+      "label": "Figure 3 build-up counts",
+      "caption": "Figure 3 (p. 8): electron counts of the five build-up panels a-e, from the caption, with what section 3 says about each. The final build-up took about 2 hours.",
+      "pages": [
+        4,
+        8
+      ],
+      "columns": [
+        {
+          "titles": "panel"
+        },
+        {
+          "titles": "electrons detected"
+        },
+        {
+          "titles": "what the text says (sec. 3, p. 4)"
+        }
+      ],
+      "rows": [
+        [
+          "a",
+          "2",
+          "hits appear completely random"
+        ],
+        [
+          "b",
+          "7",
+          "hits appear completely random"
+        ],
+        [
+          "c",
+          "209",
+          "hits appear completely random"
+        ],
+        [
+          "d",
+          "1004",
+          "a pattern can be discerned"
+        ],
+        [
+          "e",
+          "6235",
+          "the pattern is clearly visible"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-3-fig3-buildup.csv"
+    },
+    {
+      "label": "Figure 3e profile, digitised",
+      "caption": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis: the physical scattering angle is theta_sim / 5 (bean qou-4qxj; +-0.51168 mrad at the ends). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
+      "pages": [
+        8
+      ],
+      "columns": [
+        {
+          "titles": "bin"
+        },
+        {
+          "titles": "theta_sim (mrad)"
+        },
+        {
+          "titles": "normalised intensity"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "-2.5584",
+          "0.1781"
+        ],
+        [
+          "2",
+          "-2.5240",
+          "0.2756"
+        ],
+        [
+          "3",
+          "-2.4897",
+          "0.2851"
+        ],
+        [
+          "4",
+          "-2.4554",
+          "0.2822"
+        ],
+        [
+          "5",
+          "-2.4210",
+          "0.2711"
+        ],
+        [
+          "6",
+          "-2.3867",
+          "0.3044"
+        ],
+        [
+          "7",
+          "-2.3523",
+          "0.3149"
+        ],
+        [
+          "8",
+          "-2.3180",
+          "0.2994"
+        ],
+        [
+          "9",
+          "-2.2837",
+          "0.2844"
+        ],
+        [
+          "10",
+          "-2.2493",
+          "0.3470"
+        ],
+        [
+          "11",
+          "-2.2150",
+          "0.4921"
+        ],
+        [
+          "12",
+          "-2.1806",
+          "0.5803"
+        ],
+        [
+          "13",
+          "-2.1463",
+          "0.6441"
+        ],
+        [
+          "14",
+          "-2.1120",
+          "0.5930"
+        ],
+        [
+          "15",
+          "-2.0776",
+          "0.6273"
+        ],
+        [
+          "16",
+          "-2.0433",
+          "0.6457"
+        ],
+        [
+          "17",
+          "-2.0089",
+          "0.7225"
+        ],
+        [
+          "18",
+          "-1.9746",
+          "0.7156"
+        ],
+        [
+          "19",
+          "-1.9402",
+          "0.7194"
+        ],
+        [
+          "20",
+          "-1.9059",
+          "0.7298"
+        ],
+        [
+          "21",
+          "-1.8716",
+          "0.7552"
+        ],
+        [
+          "22",
+          "-1.8372",
+          "0.7663"
+        ],
+        [
+          "23",
+          "-1.8029",
+          "0.7971"
+        ],
+        [
+          "24",
+          "-1.7685",
+          "0.7559"
+        ],
+        [
+          "25",
+          "-1.7342",
+          "0.7317"
+        ],
+        [
+          "26",
+          "-1.6999",
+          "0.7060"
+        ],
+        [
+          "27",
+          "-1.6655",
+          "0.6575"
+        ],
+        [
+          "28",
+          "-1.6312",
+          "0.6152"
+        ],
+        [
+          "29",
+          "-1.5968",
+          "0.5384"
+        ],
+        [
+          "30",
+          "-1.5625",
+          "0.5000"
+        ],
+        [
+          "31",
+          "-1.5282",
+          "0.4565"
+        ],
+        [
+          "32",
+          "-1.4938",
+          "0.4298"
+        ],
+        [
+          "33",
+          "-1.4595",
+          "0.4492"
+        ],
+        [
+          "34",
+          "-1.4251",
+          "0.4302"
+        ],
+        [
+          "35",
+          "-1.3908",
+          "0.4079"
+        ],
+        [
+          "36",
+          "-1.3565",
+          "0.4324"
+        ],
+        [
+          "37",
+          "-1.3221",
+          "0.5000"
+        ],
+        [
+          "38",
+          "-1.2878",
+          "0.5749"
+        ],
+        [
+          "39",
+          "-1.2534",
+          "0.6552"
+        ],
+        [
+          "40",
+          "-1.2191",
+          "0.6870"
+        ],
+        [
+          "41",
+          "-1.1848",
+          "0.7171"
+        ],
+        [
+          "42",
+          "-1.1504",
+          "0.7629"
+        ],
+        [
+          "43",
+          "-1.1161",
+          "0.8537"
+        ],
+        [
+          "44",
+          "-1.0817",
+          "0.8997"
+        ],
+        [
+          "45",
+          "-1.0474",
+          "0.8886"
+        ],
+        [
+          "46",
+          "-1.0130",
+          "0.9060"
+        ],
+        [
+          "47",
+          "-0.9787",
+          "0.9667"
+        ],
+        [
+          "48",
+          "-0.9444",
+          "0.9952"
+        ],
+        [
+          "49",
+          "-0.9100",
+          "0.9492"
+        ],
+        [
+          "50",
+          "-0.8757",
+          "0.9489"
+        ],
+        [
+          "51",
+          "-0.8413",
+          "0.9575"
+        ],
+        [
+          "52",
+          "-0.8070",
+          "0.9495"
+        ],
+        [
+          "53",
+          "-0.7727",
+          "0.8838"
+        ],
+        [
+          "54",
+          "-0.7383",
+          "0.8006"
+        ],
+        [
+          "55",
+          "-0.7040",
+          "0.7787"
+        ],
+        [
+          "56",
+          "-0.6696",
+          "0.7521"
+        ],
+        [
+          "57",
+          "-0.6353",
+          "0.7063"
+        ],
+        [
+          "58",
+          "-0.6010",
+          "0.6648"
+        ],
+        [
+          "59",
+          "-0.5666",
+          "0.5492"
+        ],
+        [
+          "60",
+          "-0.5323",
+          "0.4962"
+        ],
+        [
+          "61",
+          "-0.4979",
+          "0.4876"
+        ],
+        [
+          "62",
+          "-0.4636",
+          "0.5206"
+        ],
+        [
+          "63",
+          "-0.4293",
+          "0.5254"
+        ],
+        [
+          "64",
+          "-0.3949",
+          "0.5213"
+        ],
+        [
+          "65",
+          "-0.3606",
+          "0.5600"
+        ],
+        [
+          "66",
+          "-0.3262",
+          "0.6295"
+        ],
+        [
+          "67",
+          "-0.2919",
+          "0.6527"
+        ],
+        [
+          "68",
+          "-0.2576",
+          "0.7054"
+        ],
+        [
+          "69",
+          "-0.2232",
+          "0.8073"
+        ],
+        [
+          "70",
+          "-0.1889",
+          "0.8997"
+        ],
+        [
+          "71",
+          "-0.1545",
+          "0.9390"
+        ],
+        [
+          "72",
+          "-0.1202",
+          "0.9029"
+        ],
+        [
+          "73",
+          "-0.0859",
+          "0.9790"
+        ],
+        [
+          "74",
+          "-0.0515",
+          "0.9632"
+        ],
+        [
+          "75",
+          "-0.0172",
+          "1.0000"
+        ],
+        [
+          "76",
+          "0.0172",
+          "0.9390"
+        ],
+        [
+          "77",
+          "0.0515",
+          "0.9708"
+        ],
+        [
+          "78",
+          "0.0859",
+          "0.9429"
+        ],
+        [
+          "79",
+          "0.1202",
+          "0.9070"
+        ],
+        [
+          "80",
+          "0.1545",
+          "0.8641"
+        ],
+        [
+          "81",
+          "0.1889",
+          "0.8060"
+        ],
+        [
+          "82",
+          "0.2232",
+          "0.6810"
+        ],
+        [
+          "83",
+          "0.2576",
+          "0.5895"
+        ],
+        [
+          "84",
+          "0.2919",
+          "0.5537"
+        ],
+        [
+          "85",
+          "0.3262",
+          "0.5660"
+        ],
+        [
+          "86",
+          "0.3606",
+          "0.5568"
+        ],
+        [
+          "87",
+          "0.3949",
+          "0.4594"
+        ],
+        [
+          "88",
+          "0.4293",
+          "0.4508"
+        ],
+        [
+          "89",
+          "0.4636",
+          "0.3883"
+        ],
+        [
+          "90",
+          "0.4979",
+          "0.4283"
+        ],
+        [
+          "91",
+          "0.5323",
+          "0.3914"
+        ],
+        [
+          "92",
+          "0.5666",
+          "0.4419"
+        ],
+        [
+          "93",
+          "0.6010",
+          "0.5175"
+        ],
+        [
+          "94",
+          "0.6353",
+          "0.5851"
+        ],
+        [
+          "95",
+          "0.6696",
+          "0.6451"
+        ],
+        [
+          "96",
+          "0.7040",
+          "0.6149"
+        ],
+        [
+          "97",
+          "0.7383",
+          "0.6089"
+        ],
+        [
+          "98",
+          "0.7727",
+          "0.6746"
+        ],
+        [
+          "99",
+          "0.8070",
+          "0.7857"
+        ],
+        [
+          "100",
+          "0.8413",
+          "0.8781"
+        ],
+        [
+          "101",
+          "0.8757",
+          "0.8940"
+        ],
+        [
+          "102",
+          "0.9100",
+          "0.8346"
+        ],
+        [
+          "103",
+          "0.9444",
+          "0.8594"
+        ],
+        [
+          "104",
+          "0.9787",
+          "0.8048"
+        ],
+        [
+          "105",
+          "1.0130",
+          "0.8333"
+        ],
+        [
+          "106",
+          "1.0474",
+          "0.8057"
+        ],
+        [
+          "107",
+          "1.0817",
+          "0.8165"
+        ],
+        [
+          "108",
+          "1.1161",
+          "0.8029"
+        ],
+        [
+          "109",
+          "1.1504",
+          "0.6698"
+        ],
+        [
+          "110",
+          "1.1848",
+          "0.5470"
+        ],
+        [
+          "111",
+          "1.2191",
+          "0.4197"
+        ],
+        [
+          "112",
+          "1.2534",
+          "0.3762"
+        ],
+        [
+          "113",
+          "1.2878",
+          "0.3632"
+        ],
+        [
+          "114",
+          "1.3221",
+          "0.3225"
+        ],
+        [
+          "115",
+          "1.3565",
+          "0.3162"
+        ],
+        [
+          "116",
+          "1.3908",
+          "0.2610"
+        ],
+        [
+          "117",
+          "1.4251",
+          "0.2368"
+        ],
+        [
+          "118",
+          "1.4595",
+          "0.2619"
+        ],
+        [
+          "119",
+          "1.4938",
+          "0.2733"
+        ],
+        [
+          "120",
+          "1.5282",
+          "0.3311"
+        ],
+        [
+          "121",
+          "1.5625",
+          "0.2946"
+        ],
+        [
+          "122",
+          "1.5968",
+          "0.3102"
+        ],
+        [
+          "123",
+          "1.6312",
+          "0.3400"
+        ],
+        [
+          "124",
+          "1.6655",
+          "0.4070"
+        ],
+        [
+          "125",
+          "1.6999",
+          "0.4635"
+        ],
+        [
+          "126",
+          "1.7342",
+          "0.5133"
+        ],
+        [
+          "127",
+          "1.7685",
+          "0.4860"
+        ],
+        [
+          "128",
+          "1.8029",
+          "0.4940"
+        ],
+        [
+          "129",
+          "1.8372",
+          "0.4327"
+        ],
+        [
+          "130",
+          "1.8716",
+          "0.4835"
+        ],
+        [
+          "131",
+          "1.9059",
+          "0.4762"
+        ],
+        [
+          "132",
+          "1.9402",
+          "0.4765"
+        ],
+        [
+          "133",
+          "1.9746",
+          "0.4387"
+        ],
+        [
+          "134",
+          "2.0089",
+          "0.3683"
+        ],
+        [
+          "135",
+          "2.0433",
+          "0.3511"
+        ],
+        [
+          "136",
+          "2.0776",
+          "0.3584"
+        ],
+        [
+          "137",
+          "2.1120",
+          "0.3924"
+        ],
+        [
+          "138",
+          "2.1463",
+          "0.3810"
+        ],
+        [
+          "139",
+          "2.1806",
+          "0.3451"
+        ],
+        [
+          "140",
+          "2.2150",
+          "0.3263"
+        ],
+        [
+          "141",
+          "2.2493",
+          "0.2917"
+        ],
+        [
+          "142",
+          "2.2837",
+          "0.2308"
+        ],
+        [
+          "143",
+          "2.3180",
+          "0.1756"
+        ],
+        [
+          "144",
+          "2.3523",
+          "0.1349"
+        ],
+        [
+          "145",
+          "2.3867",
+          "0.1394"
+        ],
+        [
+          "146",
+          "2.4210",
+          "0.1965"
+        ],
+        [
+          "147",
+          "2.4554",
+          "0.2381"
+        ],
+        [
+          "148",
+          "2.4897",
+          "0.2857"
+        ],
+        [
+          "149",
+          "2.5240",
+          "0.2727"
+        ],
+        [
+          "150",
+          "2.5584",
+          "0.1867"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-4-fig3e-profile-digitised.csv"
     }
   ],
   "coverage": [
@@ -563,7 +1647,8 @@
     },
     {
       "kind": "tables",
-      "state": "not-extracted"
+      "state": "found",
+      "count": 4
     },
     {
       "kind": "references",

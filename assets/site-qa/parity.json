@@ -2,58 +2,12 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: ar/, cat-harness-tools/, code/, content/, drafts/, es/, fr/, python-api/, ru/, rust-api/, schema-docs/, zh/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, fred2005-formal-groups/, lean/, qou/, simulators/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, cat-harness-tools/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, python-api/, qou/, rust-api/, schema-docs/, simulators/ (against the last clean publish)"
  ],
  "droppedByRuling": [],
  "current": {
   "pages": 63846,
-  "counts": {
-   "siteNav": 0,
-   "search": 55930,
-   "navbarRow": 55930,
-   "rail": 58581,
-   "translationMeta": 3217
-  },
-  "dirs": [
-   "accuracy",
-   "assets",
-   "attestation",
-   "bach2013-double-slit",
-   "beans",
-   "cat-harness",
-   "contributing",
-   "directory",
-   "en",
-   "folio-assistant-core",
-   "folio-assistant-sci",
-   "fred2005-formal-groups",
-   "id-lookup",
-   "lean",
-   "ns",
-   "papers",
-   "payload",
-   "process",
-   "qa",
-   "qou",
-   "quantum-observable-universe",
-   "simulators",
-   "skill",
-   "slices",
-   "speculative-open-problems",
-   "tools",
-   "unital-groebner-bases",
-   "v0",
-   "visualizer"
-  ],
-  "index": [
-   "search",
-   "navbarRow",
-   "rail",
-   "translationMeta"
-  ]
- },
- "candidate": {
-  "pages": 63852,
   "counts": {
    "siteNav": 0,
    "search": 55935,
@@ -77,7 +31,6 @@
    "id-lookup",
    "lean",
    "ns",
-   "papers",
    "payload",
    "process",
    "qa",
@@ -91,6 +44,53 @@
    "unital-groebner-bases",
    "v0",
    "visualizer"
+  ],
+  "index": [
+   "search",
+   "navbarRow",
+   "rail",
+   "translationMeta"
+  ]
+ },
+ "candidate": {
+  "pages": 65487,
+  "counts": {
+   "siteNav": 0,
+   "search": 56767,
+   "navbarRow": 56767,
+   "rail": 59398,
+   "translationMeta": 4049
+  },
+  "dirs": [
+   "ar",
+   "assets",
+   "attestation",
+   "beans",
+   "cat-harness",
+   "contributing",
+   "directory",
+   "en",
+   "es",
+   "folio-assistant-core",
+   "folio-assistant-sci",
+   "fr",
+   "id-lookup",
+   "leitner2005-formal-groups",
+   "ns",
+   "payload",
+   "process",
+   "qa",
+   "quantum-observable-universe",
+   "ru",
+   "skill",
+   "slices",
+   "speculative-open-problems",
+   "tools",
+   "translationSource",
+   "unital-groebner-bases",
+   "v0",
+   "visualizer",
+   "zh"
   ],
   "index": [
    "search",

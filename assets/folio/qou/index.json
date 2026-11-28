@@ -13,459 +13,254 @@
       "nodes": 2,
       "files": [
         {
-          "path": "bach2013-double-slit/bach2013-double-slit.ts",
-          "bytes": 1530,
-          "size": "1.5 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-apparatus.jsonld",
-          "bytes": 754,
-          "size": "754 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-apparatus.md",
-          "bytes": 716,
-          "size": "716 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-apparatus.qa.json",
-          "bytes": 40485,
-          "size": "39.5 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-apparatus.ts",
-          "bytes": 346,
-          "size": "346 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig1-setup.jsonld",
-          "bytes": 812,
-          "size": "812 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig1-setup.md",
-          "bytes": 775,
-          "size": "775 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig1-setup.qa.json",
-          "bytes": 33816,
-          "size": "33.0 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig1-setup.ts",
-          "bytes": 406,
-          "size": "406 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig2-mask.jsonld",
-          "bytes": 895,
-          "size": "895 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig2-mask.md",
-          "bytes": 699,
-          "size": "699 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig2-mask.qa.json",
-          "bytes": 33012,
-          "size": "32.2 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig2-mask.ts",
-          "bytes": 437,
-          "size": "437 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig3-buildup.jsonld",
-          "bytes": 948,
-          "size": "948 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig3-buildup.md",
-          "bytes": 799,
-          "size": "799 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig3-buildup.qa.json",
-          "bytes": 33581,
-          "size": "32.8 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-fig3-buildup.ts",
-          "bytes": 480,
-          "size": "480 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-intensity-profile.jsonld",
-          "bytes": 1182,
-          "size": "1.2 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-intensity-profile.md",
-          "bytes": 1128,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-intensity-profile.qa.json",
-          "bytes": 45230,
-          "size": "44.2 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-intensity-profile.ts",
-          "bytes": 674,
-          "size": "674 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-introduction.jsonld",
-          "bytes": 760,
-          "size": "760 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-introduction.md",
-          "bytes": 1430,
-          "size": "1.4 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-introduction.qa.json",
-          "bytes": 43436,
-          "size": "42.4 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-introduction.ts",
-          "bytes": 317,
-          "size": "317 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-mask-control.jsonld",
-          "bytes": 844,
-          "size": "844 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-mask-control.md",
-          "bytes": 952,
-          "size": "952 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-mask-control.qa.json",
-          "bytes": 42614,
-          "size": "41.6 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-mask-control.ts",
-          "bytes": 385,
-          "size": "385 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-single-electron-buildup.jsonld",
-          "bytes": 933,
-          "size": "933 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-single-electron-buildup.md",
-          "bytes": 1140,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-single-electron-buildup.qa.json",
-          "bytes": 43543,
-          "size": "42.5 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-single-electron-buildup.ts",
-          "bytes": 447,
-          "size": "447 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-slit-parameters.jsonld",
-          "bytes": 840,
-          "size": "840 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-slit-parameters.md",
-          "bytes": 655,
-          "size": "655 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-slit-parameters.qa.json",
-          "bytes": 41181,
-          "size": "40.2 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/bach-slit-parameters.ts",
-          "bytes": 375,
-          "size": "375 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/double-slit-experiment.ts",
-          "bytes": 982,
-          "size": "982 B"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/figures/fig1-setup-and-distributions.png",
-          "bytes": 483050,
-          "size": "471.7 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/figures/fig2-mask-movement.png",
-          "bytes": 368889,
-          "size": "360.2 KB"
-        },
-        {
-          "path": "bach2013-double-slit/double-slit-experiment/figures/fig3-electron-buildup.png",
-          "bytes": 668860,
-          "size": "653.2 KB"
-        },
-        {
           "path": "bun.lock",
           "bytes": 56776,
           "size": "55.4 KB"
         },
         {
           "path": "folio.ts",
-          "bytes": 3559,
-          "size": "3.5 KB"
+          "bytes": 3028,
+          "size": "3.0 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.jsonld",
-          "bytes": 802,
-          "size": "802 B"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.jsonld",
+          "bytes": 811,
+          "size": "811 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.lean",
-          "bytes": 660,
-          "size": "660 B"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.lean",
+          "bytes": 672,
+          "size": "672 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.md",
+          "path": "leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.md",
           "bytes": 598,
           "size": "598 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.qa.json",
-          "bytes": 102694,
-          "size": "100.3 KB"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.qa.json",
+          "bytes": 102895,
+          "size": "100.5 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.ts",
-          "bytes": 343,
-          "size": "343 B"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.ts",
+          "bytes": 349,
+          "size": "349 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/formal-groups-chapter.ts",
+          "path": "leitner2005-formal-groups/formal-groups-chapter/formal-groups-chapter.ts",
           "bytes": 1546,
           "size": "1.5 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.jsonld",
-          "bytes": 996,
-          "size": "996 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.lean",
-          "bytes": 1640,
-          "size": "1.6 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.md",
-          "bytes": 1047,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.qa.json",
-          "bytes": 106798,
-          "size": "104.3 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.ts",
-          "bytes": 851,
-          "size": "851 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.jsonld",
-          "bytes": 942,
-          "size": "942 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.lean",
-          "bytes": 514,
-          "size": "514 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.md",
-          "bytes": 1064,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.qa.json",
-          "bytes": 100389,
-          "size": "98.0 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.ts",
-          "bytes": 438,
-          "size": "438 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.jsonld",
-          "bytes": 942,
-          "size": "942 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.lean",
-          "bytes": 771,
-          "size": "771 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.md",
-          "bytes": 957,
-          "size": "957 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.qa.json",
-          "bytes": 97451,
-          "size": "95.2 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.ts",
-          "bytes": 435,
-          "size": "435 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.jsonld",
-          "bytes": 1112,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.lean",
-          "bytes": 1151,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.md",
-          "bytes": 1470,
-          "size": "1.4 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.qa.json",
-          "bytes": 111554,
-          "size": "108.9 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.ts",
-          "bytes": 1114,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.jsonld",
-          "bytes": 871,
-          "size": "871 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.lean",
-          "bytes": 755,
-          "size": "755 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.md",
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.jsonld",
           "bytes": 1008,
           "size": "1008 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.qa.json",
-          "bytes": 102492,
-          "size": "100.1 KB"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.lean",
+          "bytes": 1673,
+          "size": "1.6 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.ts",
-          "bytes": 376,
-          "size": "376 B"
-        },
-        {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.jsonld",
-          "bytes": 1041,
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.md",
+          "bytes": 1047,
           "size": "1.0 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.md",
-          "bytes": 3019,
-          "size": "2.9 KB"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.qa.json",
+          "bytes": 106807,
+          "size": "104.3 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.qa.json",
-          "bytes": 118158,
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis-exists.ts",
+          "bytes": 854,
+          "size": "854 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.jsonld",
+          "bytes": 948,
+          "size": "948 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.lean",
+          "bytes": 514,
+          "size": "514 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.md",
+          "bytes": 1064,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.qa.json",
+          "bytes": 100431,
+          "size": "98.1 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.ts",
+          "bytes": 438,
+          "size": "438 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.jsonld",
+          "bytes": 954,
+          "size": "954 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.lean",
+          "bytes": 783,
+          "size": "783 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.md",
+          "bytes": 957,
+          "size": "957 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.qa.json",
+          "bytes": 97553,
+          "size": "95.3 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.ts",
+          "bytes": 441,
+          "size": "441 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.jsonld",
+          "bytes": 1136,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.lean",
+          "bytes": 1172,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.md",
+          "bytes": 1470,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.qa.json",
+          "bytes": 111629,
+          "size": "109.0 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.ts",
+          "bytes": 1126,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.jsonld",
+          "bytes": 883,
+          "size": "883 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.lean",
+          "bytes": 767,
+          "size": "767 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.md",
+          "bytes": 1008,
+          "size": "1008 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.qa.json",
+          "bytes": 102606,
+          "size": "100.2 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.ts",
+          "bytes": 382,
+          "size": "382 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.jsonld",
+          "bytes": 1053,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.md",
+          "bytes": 3022,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.qa.json",
+          "bytes": 118164,
           "size": "115.4 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.ts",
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity-poisson-lie.ts",
           "bytes": 1059,
           "size": "1.0 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.jsonld",
-          "bytes": 897,
-          "size": "897 B"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.jsonld",
+          "bytes": 909,
+          "size": "909 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.lean",
-          "bytes": 812,
-          "size": "812 B"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.lean",
+          "bytes": 818,
+          "size": "818 B"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.md",
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.md",
           "bytes": 1104,
           "size": "1.1 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.qa.json",
-          "bytes": 206292,
-          "size": "201.5 KB"
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.qa.json",
+          "bytes": 206664,
+          "size": "201.8 KB"
         },
         {
-          "path": "fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.ts",
-          "bytes": 1410,
+          "path": "leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.ts",
+          "bytes": 1422,
           "size": "1.4 KB"
         },
         {
-          "path": "fred2005-formal-groups/fred2005-formal-groups.ts",
-          "bytes": 1516,
-          "size": "1.5 KB"
+          "path": "leitner2005-formal-groups/lean/Leitner2005.lean",
+          "bytes": 771,
+          "size": "771 B"
         },
         {
-          "path": "fred2005-formal-groups/lean/Fred2005.lean",
-          "bytes": 750,
-          "size": "750 B"
-        },
-        {
-          "path": "fred2005-formal-groups/lean/Fred2005/DistPresentation.lean",
-          "bytes": 40259,
+          "path": "leitner2005-formal-groups/lean/Leitner2005/DistPresentation.lean",
+          "bytes": 40265,
           "size": "39.3 KB"
         },
         {
-          "path": "fred2005-formal-groups/lean/Fred2005/FormalGroups.lean",
-          "bytes": 9890,
+          "path": "leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
+          "bytes": 9914,
           "size": "9.7 KB"
         },
         {
-          "path": "fred2005-formal-groups/lean/Fred2005/StrongMultiplicativity.lean",
-          "bytes": 5308,
+          "path": "leitner2005-formal-groups/lean/Leitner2005/StrongMultiplicativity.lean",
+          "bytes": 5314,
           "size": "5.2 KB"
         },
         {
-          "path": "fred2005-formal-groups/lean/lake-manifest.json",
-          "bytes": 3530,
-          "size": "3.4 KB"
+          "path": "leitner2005-formal-groups/lean/lake-manifest.json",
+          "bytes": 3533,
+          "size": "3.5 KB"
         },
         {
-          "path": "fred2005-formal-groups/lean/lakefile.toml",
-          "bytes": 911,
-          "size": "911 B"
+          "path": "leitner2005-formal-groups/lean/lakefile.toml",
+          "bytes": 923,
+          "size": "923 B"
         },
         {
-          "path": "fred2005-formal-groups/lean/lean-toolchain",
+          "path": "leitner2005-formal-groups/lean/lean-toolchain",
           "bytes": 25,
           "size": "25 B"
+        },
+        {
+          "path": "leitner2005-formal-groups/leitner2005-formal-groups.ts",
+          "bytes": 1519,
+          "size": "1.5 KB"
         },
         {
           "path": "package.json",
@@ -479,7 +274,7 @@
         },
         {
           "path": "pipeline/block-manifest-audit.ts",
-          "bytes": 16096,
+          "bytes": 16099,
           "size": "15.7 KB"
         },
         {
@@ -529,7 +324,7 @@
         },
         {
           "path": "pipeline/lean-vacuity-axiom-audit.ts",
-          "bytes": 174039,
+          "bytes": 174045,
           "size": "170.0 KB"
         },
         {
@@ -629,7 +424,7 @@
         },
         {
           "path": "pipeline/voice-leak-audit.ts",
-          "bytes": 19020,
+          "bytes": 19023,
           "size": "18.6 KB"
         },
         {
@@ -22479,7 +22274,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.md",
-          "bytes": 15718,
+          "bytes": 15715,
           "size": "15.3 KB"
         },
         {
@@ -22529,7 +22324,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-model-and-measurement.md",
-          "bytes": 3029,
+          "bytes": 3022,
           "size": "3.0 KB"
         },
         {
@@ -22544,7 +22339,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-particles-as-knots.md",
-          "bytes": 7410,
+          "bytes": 7372,
           "size": "7.2 KB"
         },
         {
@@ -22579,7 +22374,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-structure-to-numbers.md",
-          "bytes": 4431,
+          "bytes": 4425,
           "size": "4.3 KB"
         },
         {
@@ -22594,8 +22389,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-substrate-parameter.md",
-          "bytes": 1929,
-          "size": "1.9 KB"
+          "bytes": 2504,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-substrate-parameter.ts",
@@ -22624,7 +22419,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro.md",
-          "bytes": 9334,
+          "bytes": 9301,
           "size": "9.1 KB"
         },
         {
@@ -23064,7 +22859,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.md",
-          "bytes": 4283,
+          "bytes": 4279,
           "size": "4.2 KB"
         },
         {
@@ -32219,8 +32014,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RevisitClassCrossTerm.lean",
-          "bytes": 13404,
-          "size": "13.1 KB"
+          "bytes": 25937,
+          "size": "25.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/RowCap.lean",
@@ -34459,7 +34254,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/SplayPoisson.lean",
-          "bytes": 11272,
+          "bytes": 11275,
           "size": "11.0 KB"
         },
         {
@@ -35009,8 +34804,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 126826,
-          "size": "123.9 KB"
+          "bytes": 127463,
+          "size": "124.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/AJMinimality.lean",
@@ -35286,6 +35081,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ConfinementLevel.lean",
           "bytes": 7553,
           "size": "7.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ConfinementLevelFiltration.lean",
+          "bytes": 7428,
+          "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ConfinementNfStructureForcing.lean",
@@ -35693,6 +35493,11 @@
           "size": "9.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeTwoMassPositivity.lean",
+          "bytes": 4487,
+          "size": "4.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HeckeWeightSpaceSymmetry.lean",
           "bytes": 10841,
           "size": "10.6 KB"
@@ -35948,6 +35753,11 @@
           "size": "6.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LongTranspositionTrace.lean",
+          "bytes": 4734,
+          "size": "4.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LongestWordNotTwoPhoton.lean",
           "bytes": 8823,
           "size": "8.6 KB"
@@ -36031,6 +35841,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/MetallicPiecewise.lean",
           "bytes": 6461,
           "size": "6.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/MirrorTraceBar.lean",
+          "bytes": 6350,
+          "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/MmuR9V9Closure.lean",
@@ -36648,6 +36463,11 @@
           "size": "3.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/SpinSectorMassFormula.lean",
+          "bytes": 3473,
+          "size": "3.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/StateIntegralResidueHolomorphicBlocks.lean",
           "bytes": 20552,
           "size": "20.1 KB"
@@ -37011,6 +36831,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLatticeSpanFiniteQuotient.lean",
           "bytes": 5855,
           "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftingObstructionRoutes.lean",
+          "bytes": 22788,
+          "size": "22.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringMapChain.lean",
@@ -39894,7 +39719,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/Cartier.lean",
-          "bytes": 23715,
+          "bytes": 23724,
           "size": "23.2 KB"
         },
         {
@@ -39934,7 +39759,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/FormalGroupLaw.lean",
-          "bytes": 14757,
+          "bytes": 14763,
           "size": "14.4 KB"
         },
         {
@@ -39959,7 +39784,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/GmDistPrimitive.lean",
-          "bytes": 7643,
+          "bytes": 7646,
           "size": "7.5 KB"
         },
         {
@@ -39979,7 +39804,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/GmLogUniversal.lean",
-          "bytes": 9146,
+          "bytes": 9149,
           "size": "8.9 KB"
         },
         {
@@ -40059,7 +39884,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/MultiplicativeFormalGroup.lean",
-          "bytes": 3139,
+          "bytes": 3142,
           "size": "3.1 KB"
         },
         {
@@ -40079,7 +39904,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/PAdicQuantumGroups.lean",
-          "bytes": 7363,
+          "bytes": 7384,
           "size": "7.2 KB"
         },
         {
@@ -40773,6 +40598,11 @@
           "size": "17.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/BridgeADeligneTrivialCover.lean",
+          "bytes": 8020,
+          "size": "7.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BringSchwingerNormalizationDerivation.lean",
           "bytes": 15621,
           "size": "15.3 KB"
@@ -40874,8 +40704,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean",
-          "bytes": 7671,
-          "size": "7.5 KB"
+          "bytes": 8037,
+          "size": "7.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloorParity.lean",
@@ -44094,8 +43924,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/DecayLadderConventionDPositivity.lean",
-          "bytes": 11032,
-          "size": "10.8 KB"
+          "bytes": 12326,
+          "size": "12.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/DeformedSaddleCurve.lean",
@@ -44126,6 +43956,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/DilogTheory.lean",
           "bytes": 6113,
           "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/DilogarithmSaddleOscillatorScaleAndStokesK4.lean",
+          "bytes": 23851,
+          "size": "23.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/DiscriminantCurveInQ.lean",
@@ -48994,7 +48829,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/lakefile.toml",
-          "bytes": 4712,
+          "bytes": 4718,
           "size": "4.6 KB"
         },
         {
@@ -49019,7 +48854,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/scripts/gen_atomic_mass.py",
-          "bytes": 11868,
+          "bytes": 11883,
           "size": "11.6 KB"
         },
         {
@@ -50039,8 +49874,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.qa.json",
-          "bytes": 112347,
-          "size": "109.7 KB"
+          "bytes": 112434,
+          "size": "109.8 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/direct-limit-lusztig.ts",
@@ -50349,8 +50184,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet-proof.qa.json",
-          "bytes": 107618,
-          "size": "105.1 KB"
+          "bytes": 107705,
+          "size": "105.2 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet-proof.ts",
@@ -50369,8 +50204,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet.qa.json",
-          "bytes": 128564,
-          "size": "125.6 KB"
+          "bytes": 128702,
+          "size": "125.7 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet.ts",
@@ -50444,7 +50279,7 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-prolongation.lean",
-          "bytes": 3487,
+          "bytes": 3493,
           "size": "3.4 KB"
         },
         {
@@ -58104,13 +57939,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/corrected-markov-trace-proof.jsonld",
-          "bytes": 656,
-          "size": "656 B"
+          "bytes": 683,
+          "size": "683 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/corrected-markov-trace-proof.md",
-          "bytes": 1018,
-          "size": "1018 B"
+          "bytes": 1013,
+          "size": "1013 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/corrected-markov-trace-proof.qa.json",
@@ -58119,8 +57954,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/corrected-markov-trace-proof.ts",
-          "bytes": 199,
-          "size": "199 B"
+          "bytes": 226,
+          "size": "226 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/corrected-markov-trace.jsonld",
@@ -65469,8 +65304,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-ordering-corrected.md",
-          "bytes": 951,
-          "size": "951 B"
+          "bytes": 943,
+          "size": "943 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-ordering-corrected.qa.json",
@@ -69744,8 +69579,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.md",
-          "bytes": 5377,
-          "size": "5.3 KB"
+          "bytes": 5373,
+          "size": "5.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.qa.json",
@@ -74344,7 +74179,7 @@
         },
         {
           "path": "quantum-observable-universe/models-of-qous/skew-poisson-integration.qa.json",
-          "bytes": 444161,
+          "bytes": 444221,
           "size": "433.8 KB"
         },
         {
@@ -80699,8 +80534,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean",
-          "bytes": 22887,
-          "size": "22.4 KB"
+          "bytes": 28309,
+          "size": "27.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.md",
@@ -82894,8 +82729,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/double-slit-intro.jsonld",
-          "bytes": 747,
-          "size": "747 B"
+          "bytes": 680,
+          "size": "680 B"
         },
         {
           "path": "quantum-observable-universe/observations/double-slit-intro.md",
@@ -82909,8 +82744,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/double-slit-intro.ts",
-          "bytes": 265,
-          "size": "265 B"
+          "bytes": 216,
+          "size": "216 B"
         },
         {
           "path": "quantum-observable-universe/observations/double-slit-massive-pattern.jsonld",
@@ -102849,7 +102684,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/poisson-hkr-connection.qa.json",
-          "bytes": 107368,
+          "bytes": 107452,
           "size": "104.9 KB"
         },
         {
@@ -107678,11 +107513,6 @@
           "size": "983 B"
         },
         {
-          "path": "references/fred2005.json",
-          "bytes": 1100,
-          "size": "1.1 KB"
-        },
-        {
           "path": "references/fredenhagen-rehren-schroer1989.json",
           "bytes": 683,
           "size": "683 B"
@@ -109243,8 +109073,13 @@
           "size": "551 B"
         },
         {
+          "path": "references/leitner2005.json",
+          "bytes": 1111,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/leitner2006.json",
-          "bytes": 1119,
+          "bytes": 1125,
           "size": "1.1 KB"
         },
         {
@@ -111674,7 +111509,7 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 124443,
+          "bytes": 124449,
           "size": "121.5 KB"
         },
         {
@@ -112464,7 +112299,7 @@
         },
         {
           "path": "unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.lean",
-          "bytes": 3522,
+          "bytes": 3528,
           "size": "3.4 KB"
         },
         {
@@ -112649,7 +112484,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov.lean",
-          "bytes": 4168,
+          "bytes": 4174,
           "size": "4.1 KB"
         },
         {
@@ -112659,7 +112494,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/Basic.lean",
-          "bytes": 60971,
+          "bytes": 60974,
           "size": "59.5 KB"
         },
         {
@@ -112669,7 +112504,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/CompositionLemma.lean",
-          "bytes": 12167,
+          "bytes": 12170,
           "size": "11.9 KB"
         },
         {
@@ -112689,7 +112524,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/Flatness.lean",
-          "bytes": 7144,
+          "bytes": 7153,
           "size": "7.0 KB"
         },
         {
@@ -112724,7 +112559,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/JetOrder.lean",
-          "bytes": 25455,
+          "bytes": 25470,
           "size": "24.9 KB"
         },
         {
@@ -112754,7 +112589,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/NormalForms.lean",
-          "bytes": 30576,
+          "bytes": 30585,
           "size": "29.9 KB"
         },
         {
@@ -112799,7 +112634,7 @@
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/StrongMultiplicativity.lean",
-          "bytes": 8153,
+          "bytes": 8159,
           "size": "8.0 KB"
         },
         {

@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/woronowicz1987-twisted-su2",
+      "@id": "https://litlfred.github.io/qou/v0/references/woronowicz1987-twisted-su2",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -23,8 +22,8 @@
         "Calculus, Non-Commutative Differential"
       ],
       "dcterms:issued": "D:20051230",
-      "dcterms:source": "library/woronowicz1987-twisted-su2/manifest.jsonld",
-      "dcterms:hasVersion": "library/woronowicz1987-twisted-su2"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/woronowicz1987-twisted-su2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/woronowicz1987-twisted-su2"
     }
   ]
 }

@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/on-the-garoufalidis-kashaev-state-integral-invariant",
+      "@id": "https://litlfred.github.io/qou/v0/references/on-the-garoufalidis-kashaev-state-integral-invariant",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -23,8 +22,8 @@
         "Dusenbury, Amelia Palmer"
       ],
       "dcterms:issued": "D:20260206",
-      "dcterms:source": "library/on-the-garoufalidis-kashaev-state-integral-invariant/manifest.jsonld",
-      "dcterms:hasVersion": "library/on-the-garoufalidis-kashaev-state-integral-invariant"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/on-the-garoufalidis-kashaev-state-integral-invariant/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/on-the-garoufalidis-kashaev-state-integral-invariant"
     }
   ]
 }

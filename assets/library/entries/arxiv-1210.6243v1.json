@@ -58,6 +58,91 @@
       }
     },
     {
+      "id": "library/arxiv-1210.6243v1/blocks/prop-sec-001-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "prop-sec-001-01.md",
+      "narrative": null,
+      "content": "A 600 eV electron beam from a thermionic tungsten filament and electrostatic lenses was collimated by a slit 2 um wide and 10 um tall placed at 16.5 cm; the double slit was 30.5 cm from the collimation slit. The patterns were magnified by an electrostatic quadrupole lens, imaged on a microchannel plate and phosphor screen, and recorded with a CCD camera.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1210.6243v1/blocks/prop-sec-001-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "prop-sec-001-02.md",
+      "narrative": null,
+      "content": "The double slit consists of two 50 nm wide slits with a centre-to-centre separation of 280 nm, each 4 um tall with a 150 nm support midway along its height. The mask is 5 um wide by 10 um tall and was placed 230 um from the double slit, in a frame moved by a piezoelectric actuator. (The figure 1 caption gives the mask as 20 um tall.)",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1210.6243v1/blocks/prop-sec-002-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "prop-sec-002-01.md",
+      "narrative": null,
+      "content": "With one slit open, single-slit diffraction is observed (P1, P2). Because the mask and double slit are a finite distance apart, weak double-slit diffraction appears in the negative first order of P1 and in the positive first order of P2.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1210.6243v1/blocks/prop-sec-002-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "prop-sec-002-02.md",
+      "narrative": null,
+      "content": "With the mask centred on the double slit both slits are completely open and full double-slit diffraction P12 is observed; the mask edges are 2500 nm from the centre and would affect only diffraction orders above the 60th.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1210.6243v1/blocks/prop-sec-002-03",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "prop-sec-002-03.md",
+      "narrative": null,
+      "content": "Build-up patterns were recorded with the mask centred, at a detection rate of about 1 Hz; at this rate and energy the mean distance between consecutive electrons was 2.3 x 10^6 m, so only one electron was in the 1 m system at a time. The quadrupole lens was set to the central five diffraction orders.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
       "id": "library/arxiv-1210.6243v1/blocks/prose-sec-001",
       "types": [
         "folio-assistant-core:Prose",
@@ -96,6 +181,40 @@
       }
     },
     {
+      "id": "library/arxiv-1210.6243v1/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "Apparatus, slit and mask dimensions and run conditions as printed in sections 2 and 3 and the figure 1 and 2 captions. The paper states the mask height twice with different values (10 um in section 2, 20 um in the figure 1 caption); both rows are kept.",
+      "pageStart": 3,
+      "pageEnd": 7,
+      "target": "../tables/table-1-apparatus-and-geometry.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1210.6243v1/blocks/prop-sec-003-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 4,
+      "pageEnd": 8,
+      "target": "prop-sec-003-01.md",
+      "narrative": null,
+      "content": "In the build-up of figure 3, with 2, 7, 209, 1004 and 6235 electrons (a-e), the hits in a-c appear completely random, a pattern can be discerned in d, and it is clearly visible in e. The final build-up took about 2 hours.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
       "id": "library/arxiv-1210.6243v1/blocks/prose-sec-003",
       "types": [
         "folio-assistant-core:Prose",
@@ -115,6 +234,23 @@
       }
     },
     {
+      "id": "library/arxiv-1210.6243v1/blocks/table-003",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "Figure 3 (p. 8): electron counts of the five build-up panels a-e, from the caption, with what section 3 says about each. The final build-up took about 2 hours.",
+      "pageStart": 4,
+      "pageEnd": 8,
+      "target": "../tables/table-3-fig3-buildup.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
       "id": "library/arxiv-1210.6243v1/blocks/figure-img-p006-1",
       "types": [
         "folio-assistant-core:Figure",
@@ -125,8 +261,8 @@
       "pageStart": 6,
       "pageEnd": 6,
       "target": "../images/img-p006-1.png",
-      "narrative": "not-authored",
-      "content": null,
+      "narrative": "draft",
+      "content": "Figure 1 (p. 6), simplified setup. (a) An electron beam passes through a wall with two slits; a movable mask blocks the electrons so that only those through slit 1 (P1), slit 2 (P2) or both (P12) reach the backstop and detector. (b, c) Probability distributions, experimental in false-colour intensity, for a single slit (b) and the double slit (c). Insets 1 and 2: electron micrographs of the double slit and the mask. The slits are 50 nm wide by 4 um tall with a 150 nm support midway, separated by 280 nm; the caption gives the mask as 5 um wide by 20 um tall (section 2 says 10 um tall). Panel (a) is reprinted from the Feynman Lectures on Physics, vol. III.",
       "truncated": false,
       "provenance": "ingested",
       "summary": null
@@ -353,6 +489,23 @@
       "summary": null
     },
     {
+      "id": "library/arxiv-1210.6243v1/blocks/table-002",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "Figure 2 (p. 7): the thirteen panels of the mask scan, top to bottom, with the mask-centre position printed on each and the P1, P12 and P2 labels the figure places on three of them.",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../tables/table-2-fig2-mask-positions.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
       "id": "library/arxiv-1210.6243v1/blocks/figure-img-p008-1",
       "types": [
         "folio-assistant-core:Figure",
@@ -363,7 +516,24 @@
       "pageStart": 8,
       "pageEnd": 8,
       "target": "../images/img-p008-1.png",
-      "narrative": "not-authored",
+      "narrative": "draft",
+      "content": "Figure 3 (p. 8), build-up of electron diffraction. Blobs mark the detected electrons. Intermediate build-up patterns of the central five orders of P12, magnified from figure 2, with 2, 7, 209, 1004 and 6235 electrons (a-e). In a-c the hits look random; a pattern can be discerned in d and is clearly visible in e. The final build-up took about 2 hours. Counts: tables/table-3-fig3-buildup.csv; a digitised profile of panel e: tables/table-4-fig3e-profile-digitised.csv.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1210.6243v1/blocks/table-004",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis: the physical scattering angle is theta_sim / 5 (bean qou-4qxj; +-0.51168 mrad at the ends). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../tables/table-4-fig3e-profile-digitised.csv",
+      "narrative": null,
       "content": null,
       "truncated": false,
       "provenance": "ingested",

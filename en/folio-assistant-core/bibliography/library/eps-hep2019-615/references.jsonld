@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/eps-hep2019-615",
+      "@id": "https://litlfred.github.io/qou/v0/references/eps-hep2019-615",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -24,8 +23,8 @@
         "three"
       ],
       "dcterms:issued": "D:20191028",
-      "dcterms:source": "library/eps-hep2019-615/manifest.jsonld",
-      "dcterms:hasVersion": "library/eps-hep2019-615"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/eps-hep2019-615/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/eps-hep2019-615"
     }
   ]
 }

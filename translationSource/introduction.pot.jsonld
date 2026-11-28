@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/introduction.pot.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/introduction.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "introduction (introduction.pot, template)",
+      "description": "The gettext template of the strings introduction holds, extracted for the introduction.pot locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/introduction.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/lee-vanderveen-colored-jones-polynomials-without-tails",
+      "@id": "https://litlfred.github.io/qou/v0/references/lee-vanderveen-colored-jones-polynomials-without-tails",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -25,8 +24,8 @@
       ],
       "dcterms:issued": "D:20180612",
       "dcterms:abstract": "We exhibit an inﬁnite family of knots with the property that the ﬁrst coeﬃcient of the n-colored Jones polynomial grows linearly with n. This shows that the concept of stability and tail seen in the colored Jones polynomials of alternating knots does not generalize naively.",
-      "dcterms:source": "library/lee-vanderveen-colored-jones-polynomials-without-tails/manifest.jsonld",
-      "dcterms:hasVersion": "library/lee-vanderveen-colored-jones-polynomials-without-tails"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/lee-vanderveen-colored-jones-polynomials-without-tails/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/lee-vanderveen-colored-jones-polynomials-without-tails"
     }
   ]
 }

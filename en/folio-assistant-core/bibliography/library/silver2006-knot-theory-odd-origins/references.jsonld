@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/silver2006-knot-theory-odd-origins",
+      "@id": "https://litlfred.github.io/qou/v0/references/silver2006-knot-theory-odd-origins",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -23,8 +22,8 @@
         "Creating a knot seems simple, yet knot theory"
       ],
       "dcterms:issued": "D:20060119",
-      "dcterms:source": "library/silver2006-knot-theory-odd-origins/manifest.jsonld",
-      "dcterms:hasVersion": "library/silver2006-knot-theory-odd-origins"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/silver2006-knot-theory-odd-origins/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/silver2006-knot-theory-odd-origins"
     }
   ]
 }

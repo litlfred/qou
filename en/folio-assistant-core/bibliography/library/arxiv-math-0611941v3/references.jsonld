@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/arxiv-math-0611941v3",
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0611941v3",
       "@type": [
         "fabio:Work",
         "bibo:AcademicArticle"
@@ -25,8 +24,8 @@
       "dcterms:issued": "D:20210922",
       "dcterms:identifier": "https://arxiv.org/abs/math/0611941",
       "dcterms:abstract": "Let H be the one-parameter Hecke algebra associated to a ﬁnite Weyl group W, deﬁned over a ground ring in which “bad” primes for W are invertible. Using deep properties of the Kazhdan–Lusztig basis of H and Lusztig’s a-function, we show that H has a natural cellular structure in the sense of Graham and Lehrer. Thus, we obtain a general theory of “Specht modules” for Hecke algebras of ﬁnite type. Previously, a general cellular structure was only known to exist in types An and Bn.",
-      "dcterms:source": "library/arxiv-math-0611941v3/manifest.jsonld",
-      "dcterms:hasVersion": "library/arxiv-math-0611941v3"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611941v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611941v3"
     }
   ]
 }

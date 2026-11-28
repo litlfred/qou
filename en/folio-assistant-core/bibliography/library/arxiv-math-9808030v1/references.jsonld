@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/arxiv-math-9808030v1",
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9808030v1",
       "@type": [
         "fabio:Work",
         "bibo:AcademicArticle"
@@ -27,8 +26,8 @@
       "dcterms:issued": "D:20211127",
       "dcterms:identifier": "https://arxiv.org/abs/math/9808030",
       "dcterms:abstract": "Following the construction of the invariant integral and the scalar product for the quantum Euclidean group Eq(2), we obtained the full matrix elements of its unitary irreducible representations from SUq(2) by contraction and then derived the Planscherel measure. July 1998 1E–mail : hagi@fge1.gursey.gov.tr and duru@fge1.gursey.gov.tr 1",
-      "dcterms:source": "library/arxiv-math-9808030v1/manifest.jsonld",
-      "dcterms:hasVersion": "library/arxiv-math-9808030v1"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-9808030v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9808030v1"
     }
   ]
 }

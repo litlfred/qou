@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/navbar.pot.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/navbar.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "navbar (navbar.pot, template)",
+      "description": "The gettext template of the strings navbar holds, extracted for the navbar.pot locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/navbar.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="../../assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  
+
+  
+
+  <script src="../../assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Non-Commutative Formal Groups in Positive Characteristic | Quantum Observable Universe</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Non-Commutative Formal Groups in Positive Characteristic" />
+<meta property="og:locale" content="zh" />
+<meta name="description" content="Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories" />
+<meta name="twitter:description" property="og:description" content="Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories" />
+<link rel="canonical" href="https://litlfred.github.io/qou/zh/leitner2005-formal-groups/" />
+<meta property="og:url" content="https://litlfred.github.io/qou/zh/leitner2005-formal-groups/" />
+<meta property="og:site_name" content="Quantum Observable Universe" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Non-Commutative Formal Groups in Positive Characteristic" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Quantum Observable Universe — a framework for quantum physics via rigid monoidal categories","headline":"Non-Commutative Formal Groups in Positive Characteristic","url":"https://litlfred.github.io/qou/zh/leitner2005-formal-groups/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <script type="application/json" id="fa-site-scheme">{"scheme": "dark"}</script><!-- fa-first-paint:begin -->
+<script>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<style>html{background-color:#27262b}html[data-fa-scheme="light"]{background-color:#ffffff}</style>
+<!-- fa-first-paint:end --><meta name="fa-render-regions" content="1">
+<script>document.documentElement.setAttribute("data-fa-render","pending");</script><style>
+  .bpmn-figure {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    margin: 1em 0 0.4em;
+  }
+  .bpmn-figure img {
+    display: block;
+    width: 100%;
+    min-width: 1200px;
+    max-width: none;
+  }
+  .bpmn-source {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+</style><script type="application/json" id="fa-translation-meta">{
+  "lang": "zh",
+  "translationStatus": "",
+  "translationSource": "",
+  "supportedLocales": ["ar","zh","en","fr","ru","es"],
+  "availableLocales": null,
+  "translationQa":{
+    "key": "page.translation",
+    "slug": "zh-leitner2005-formal-groups-index.html",
+    "src": "../../assets/qa/zh-leitner2005-formal-groups-index.html/page.translation.json",
+    "index": "../../assets/qa/zh-leitner2005-formal-groups-index.html/qa-index.json",
+    "list": "../../assets/qa/translation-qa-pages.json"
+  },
+  "sweep":{
+    "absent": "qou publishes no translation QA sweep on this site",
+    "run": false,
+    "sweptAt": "",
+    "totalPages": 0,
+    "pagesWithTranslations": 0,
+    "complete": false
+  },
+  "statusSrc":"../../assets/translation-status/index.json",
+  "reviewSrc":"../../assets/translation-status/review.json"
+}</script><script type="application/json" id="fa-navbar-row" data-fa-row-src="harness-data"></script><script type="application/json" id="fa-site-links">{"kg":"https://litlfred.github.io/folio-assistant/qou/","jsonld":"https://litlfred.github.io/folio-assistant/qou/qou.jsonld","source":"https://github.com/litlfred/qou"}</script><meta name="fa-site-index-src" content="../../assets/harness/site.json">
+<meta name="fa-todo-src" content="../../assets/todos/index.json"><meta name="fa-todo-graph" content="../../todos.jsonld"><meta name="fa-zoom-src" content="../../assets/semantic-zoom.json"><meta name="fa-tiles" content="" data-fa-src="harness-data">
+<meta name="fa-glass-strip" content="[&quot;glass-todos&quot;,&quot;glass-settings&quot;]"><meta name="fa-baseurl" content="../.."><meta name="fa-staging" content=""><meta name="fa-search-index" content=""><meta name="fa-search-exclude" content="true">
+
+<meta name="fa-beans-src" content="../../assets/beans/index.json"><meta name="fa-processes-src" content="../../subgraph/index.jsonld"><meta name="fa-build-src" content="../../build.json"><link rel="stylesheet" href="../../assets/css/navbar-row.css?v=263225e79ed9">
+<link rel="stylesheet" href="../../assets/css/docs-ui.css?v=4c7265cca407"><link rel="stylesheet" href="../../assets/css/narrow-viewport.css?v=173ef819dbf2"><link rel="stylesheet" href="../../assets/css/themes.css?v=5c199f8420d3"><link rel="stylesheet" href="../../assets/css/uml.css?v=e677f91cbf66"><link rel="stylesheet" href="../../assets/css/avatars.css?v=996b3ffe2ab3"><script type="application/json" id="fa-declared-kinds">["attestations","beans","code","computation-witness","folio","fsh-guts","lake-cache","lean","library","mn-chi-cache","processes","qa","references","tools","trace-cache","translation-sources","typologies","wheel-cache","xbot-relaxation-ckpt"]</script><script src="../../assets/js/harness-data.js" defer></script><script src="../../assets/js/kg-render.js" defer></script><script src="../../assets/js/navbar-row.js?v=fb3cd5c0d28c" defer></script>
+<script src="../../assets/js/docs-ui.js?v=cae1ad7ba8e7" defer></script><script src="../../assets/js/edit-links.js?v=7b072444cbb5" defer></script><script src="../../assets/js/translation-review.js?v=3ab638979d22" defer></script><script src="../../assets/js/code-highlight.js?v=0f94772226c3" defer></script><style>
+  .folio-landing { position: relative; margin: 0 0 2rem; }
+
+  /* WHAT IS LEFT HERE, AND WHY IT IS SO LITTLE.
+     `landing.html` emits exactly one folio-landing class —
+     `folio-landing folio-landing--plain` — the no-stickies fallback, which
+     renders the description and no art. The art path moved to the sticky
+     board (`fa-sticky--backdrop` in docs-ui.css), which composites text into
+     the picture through a declared `textRegion` and a scrim.
+
+     So this block used to carry fourteen selectors of which ELEVEN matched
+     nothing: every rule reaching for `folio-landing__art`,
+     `folio-landing__text` or `folio-landing--no-region`. Measured before they
+     were cut — those three classes appear in no markup in this repository and
+     on none of the 331 published pages that were inlining the CSS for them.
+     CSS has no error for a selector that matches nothing, which is the same
+     silence that let `.fa-sticky--backdrop > .fa-sticky-art` ship wrong.
+
+     The reasoning did not go with them. The blend-direction argument for the
+     fade is now at `.fa-sticky--backdrop::before`, where a scrim replaces it;
+     the region, overflow and breakpoint-parity lessons were already
+     re-derived and better stated on `.fa-landing-sticky--fixed`. What is NOT
+     carried over is the `cqw` container-query sizing: the successor scales
+     through `--fa-text-scale` rather than container queries, so a note about
+     `container-type` not being its own query container would be advice about
+     a mechanism nothing here uses. Bean `alox`, issue #873. */
+  .folio-landing--plain {
+    position: static; width: auto; height: auto; color: inherit;
+  }
+  .folio-landing--plain p { font-size: inherit; font-weight: inherit; }
+</style><style id="fa-page-ground" data-instance="cat-harness">
+  /* Grumpy cyborg agents, the theme of cat-harness. */
+  :root { --fa-page-scrim: rgba(39, 38, 43, 0.85); --fa-text-scrim: rgba(39, 38, 43, 0.96); }
+  :root[data-fa-scheme="light"] { --fa-page-scrim: rgba(255, 255, 255, 0.85); --fa-text-scrim: rgba(255, 255, 255, 0.96); }
+  /* The root carries the art, so it covers the whole viewport however short
+     the page; the body is made see-through so the art is not painted over. */
+  html:root body { background-color: transparent; }
+  html body .main-content { background-color: var(--fa-text-scrim); border-radius: 6px; }
+  html:root {
+    background-image:
+      linear-gradient(var(--fa-page-scrim), var(--fa-page-scrim)),
+      url("../../assets/img/harness/landing-grumpy-cyborg-agents-laptop.webp");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  @media (max-width: 48rem) {
+    html:root {
+      background-image:
+        linear-gradient(var(--fa-page-scrim), var(--fa-page-scrim)),
+        url("../../assets/img/harness/landing-grumpy-cyborg-agents-card.webp");
+    }
+  }
+  @media (max-width: 30rem) {
+    html:root {
+      background-image:
+        linear-gradient(var(--fa-page-scrim), var(--fa-page-scrim)),
+        url("../../assets/img/harness/landing-grumpy-cyborg-agents-mobile.webp");
+    }
+  }
+  /* Print and forced colours get the plain page: art is decoration. */
+  @media print, (forced-colors: active) {
+    html:root { background-image: none; }
+  }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../.."></head>
+
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/zh/leitner2005-formal-groups/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#h-chap:formal-groups","label":"Non-commutative Formal Groups in Positive Characteristic","children":[{"href":"#h-sec:commutative-formal-group","label":"Formal groups and distribution algebras","depth":1},{"href":"#h-sec:skewed-poisson","label":"Poisson structures on splays","depth":1},{"href":"#h-sec:gs-deformation","label":"Gröbner presentation of the distribution algebra","depth":1},{"href":"#h-sec:integration-theorem","label":"Integration theorem","depth":1}],"fold":"4 sub-sections"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a>
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search Quantum Observable Universe" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search Quantum Observable Universe</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+<span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            
+<style>
+.fa-doc :target, .fa-doc [id] { scroll-margin-top: 4rem; }
+.fa-doc .katex-display { overflow-x: auto; overflow-y: hidden; }
+.fa-doc dfn.defterm { font-style: normal; font-weight: 600; }
+.fa-doc .cite { opacity: .72; }
+.fa-doc .fa-blk:empty { min-height: 3rem; }
+.fa-doc .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+.fa-doc .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+.fa-doc .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; opacity: .6; font-size: .9rem; }
+.fa-doc .fa-one-page { font-size: .85rem; opacity: .72; }
+.fa-doc .fa-downloads { font-size: .9rem; }
+.fa-doc .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.fa-doc .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+.fa-doc .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+.fa-doc .fa-contents li { margin: .1rem 0; }
+
+.fa-doc .pc-bar { position: static; background: none; }
+
+  .fa-doc table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  .fa-doc th, .fa-doc td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  .fa-doc thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  .fa-doc tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  .fa-doc table a { color: #0b5cad; }
+  .fa-doc table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+.fa-doc .fa-block-theorem, .fa-doc .fa-block-proposition, .fa-doc .fa-block-lemma, .fa-doc .fa-block-corollary, .fa-doc .fa-block-conjecture, .fa-doc .fa-block-claim, .fa-doc .fa-block-axiom, .fa-doc .fa-block-hypothesis, .fa-doc .fa-block-definition, .fa-doc .fa-block-proof, .fa-doc .fa-block-remark, .fa-doc .fa-block-example, .fa-doc .fa-block-notation, .fa-doc .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+.fa-doc .fa-block-theorem p, .fa-doc .fa-block-theorem li, .fa-doc .fa-block-proposition p, .fa-doc .fa-block-proposition li, .fa-doc .fa-block-lemma p, .fa-doc .fa-block-lemma li, .fa-doc .fa-block-corollary p, .fa-doc .fa-block-corollary li, .fa-doc .fa-block-conjecture p, .fa-doc .fa-block-conjecture li, .fa-doc .fa-block-claim p, .fa-doc .fa-block-claim li, .fa-doc .fa-block-axiom p, .fa-doc .fa-block-axiom li, .fa-doc .fa-block-hypothesis p, .fa-doc .fa-block-hypothesis li { font-style: italic; }
+.fa-doc .fa-block-theorem :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-proposition :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-lemma :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-corollary :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-conjecture :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-claim :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-axiom :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex), .fa-doc .fa-block-hypothesis :is(strong, .fa-doc .fa-block-kind, .fa-doc a, .fa-doc code, .fa-doc .katex) { font-style: normal; }
+.fa-doc .fa-block-theorem .fa-block-kind, .fa-doc .fa-block-proposition .fa-block-kind, .fa-doc .fa-block-lemma .fa-block-kind, .fa-doc .fa-block-corollary .fa-block-kind, .fa-doc .fa-block-conjecture .fa-block-kind, .fa-doc .fa-block-claim .fa-block-kind, .fa-doc .fa-block-axiom .fa-block-kind, .fa-doc .fa-block-hypothesis .fa-block-kind, .fa-doc .fa-block-definition .fa-block-kind, .fa-doc .fa-block-proof .fa-block-kind, .fa-doc .fa-block-remark .fa-block-kind, .fa-doc .fa-block-example .fa-block-kind, .fa-doc .fa-block-notation .fa-block-kind, .fa-doc .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+.fa-doc .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+.fa-doc .fa-block :is(h1, .fa-doc h2, .fa-doc h3, .fa-doc h4, .fa-doc h5, .fa-doc h6) { font-size: 1em; font-weight: 600; font-style: normal; margin: .8em 0 .2em; line-height: inherit; }
+.fa-doc .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+.fa-doc .fa-block pre { overflow-x: auto; max-width: 100%; }
+.fa-doc .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+.fa-doc .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; }
+.fa-doc .fa-tex .tex-ph { text-align: start; }
+.fa-doc .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+.fa-doc .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+.fa-doc .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+.fa-doc .fa-untranslated-mark, .fa-doc .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/leitner2005-formal-groups/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/leitner2005-formal-groups/index.html">
+<link rel="alternate" hreflang="es" href="../../es/leitner2005-formal-groups/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/leitner2005-formal-groups/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/leitner2005-formal-groups/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/leitner2005-formal-groups/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/leitner2005-formal-groups/index.html">
+<div class="fa-doc">
+<h1>
+  
+  
+    Non-Commutative Formal Groups in Positive Characteristic
+  
+  
+</h1>
+    
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/leitner2005-formal-groups/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/leitner2005-formal-groups/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/leitner2005-formal-groups/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/leitner2005-formal-groups/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/leitner2005-formal-groups/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/leitner2005-formal-groups/index.html" hreflang="zh" lang="zh" aria-current="page">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 8 of 8 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+
+<p><a id="chap:formal-groups"></a></p>
+<h2 id="h-chap:formal-groups">
+  
+  
+    <a href="#h-chap:formal-groups" class="anchor-heading" aria-labelledby="h-chap:formal-groups"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Non-commutative Formal Groups in Positive Characteristic
+  
+  
+</h2>
+    
+<p><a id="sec:commutative-formal-group"></a></p>
+<h3 id="h-sec:commutative-formal-group">
+  
+  
+    <a href="#h-sec:commutative-formal-group" class="anchor-heading" aria-labelledby="h-sec:commutative-formal-group"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Formal groups and distribution algebras
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:commutative-formal-group"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#definition" title="Every 定义 in this document">定义</a> <strong>Commutative formal group.</strong> An <code class="language-math math-inline">n</code>-dimensional <strong>formal group law</strong> over a commutative ring <code class="language-math math-inline">R</code> is
+an <code class="language-math math-inline">n</code>-tuple of power series <code class="language-math math-inline">F(X, Y) \in R[[X_1, \dots, X_n, Y_1, \dots, Y_n]]^n</code>
+with</p>
+<pre><code class="language-math math-display">  F(X, 0) = X, \qquad F(0, Y) = Y, \qquad F(F(X, Y), Z) = F(X, F(Y, Z)).</code></pre>
+<p>It is <strong>commutative</strong> if in addition <code class="language-math math-inline">F(X, Y) = F(Y, X)</code>.</p>
+<p>A formal group in the sense of <span class="cite" data-keys="leitner2006">[leitner2006]</span>, §2, is a group object in
+smooth formal varieties over <code class="language-math math-inline">R</code>; a choice of coordinates presents it as a
+formal group law. The paper works over a field <code class="language-math math-inline">k</code> of characteristic <code class="language-math math-inline">p > 0</code>.</p>
+<p>Reference: <span class="cite" data-keys="hazewinkel1978">[hazewinkel1978]</span>, Chapter I; <span class="cite" data-keys="leitner2006">[leitner2006]</span>, §2.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:non-commutative-formal-group"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#definition" title="Every 定义 in this document">定义</a> <strong>Non-commutative formal group and its distribution algebra.</strong> A <strong>non-commutative formal group</strong> is a formal group that is not
+required to be commutative: an <code class="language-math math-inline">n</code>-dimensional formal group law <code class="language-math math-inline">F</code> over
+<code class="language-math math-inline">R</code> with no condition <code class="language-math math-inline">F(X, Y) = F(Y, X)</code>. Every
+<a href="#def:commutative-formal-group">commutative formal group</a> is one.</p>
+<p>Its <strong>distribution algebra</strong> <code class="language-math math-inline">\mathrm{Dist}(G)</code> is the <code class="language-math math-inline">R</code>-module of
+distributions supported at the identity, the continuous dual of the
+coordinate ring <code class="language-math math-inline">R[[X_1, \dots, X_n]]</code>. Dualising <code class="language-math math-inline">F</code> gives the
+multiplication (convolution) on <code class="language-math math-inline">\mathrm{Dist}(G)</code>, and dualising the
+product of power series gives the comultiplication <code class="language-math math-inline">\Delta</code>, so
+<code class="language-math math-inline">\mathrm{Dist}(G)</code> is a bialgebra. It is commutative exactly when <code class="language-math math-inline">G</code> is.</p>
+<p>Over a field <code class="language-math math-inline">k</code> of characteristic <code class="language-math math-inline">p > 0</code>, with an ordered coordinate
+system <code class="language-math math-inline">x_1 &#x3C; \dots &#x3C; x_n</code>, <code class="language-math math-inline">\mathrm{Dist}(G)</code> has the <em>multiplicative
+basis</em> of ordered products of the divided powers <code class="language-math math-inline">\delta_{x_j}^{p^r}</code>
+(<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Lemma/Definition 2.2).</p>
+<p>Reference: <span class="cite" data-keys="leitner2006">[leitner2006]</span>, §2.</p>
+</div>
+<p><a id="sec:skewed-poisson"></a></p>
+<h3 id="h-sec:skewed-poisson">
+  
+  
+    <a href="#h-sec:skewed-poisson" class="anchor-heading" aria-labelledby="h-sec:skewed-poisson"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Poisson structures on splays
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:skewed-poisson-structure"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#definition" title="Every 定义 in this document">定义</a> <strong>Poisson structure on a splay.</strong> Let <code class="language-math math-inline">(A_i)_{i \in I}</code> be commutative algebras over a field <code class="language-math math-inline">k</code>. Their
+<strong>splay</strong> is the diagram of inclusions <code class="language-math math-inline">A_i \hookrightarrow T</code> into the
+coproduct <code class="language-math math-inline">T = \coprod_i A_i</code> in the category of algebras (the free
+product); <code class="language-math math-inline">T</code> is the <strong>splay algebra</strong> and the <code class="language-math math-inline">A_i</code> are its coordinate
+algebras.</p>
+<p>A <strong>Poisson structure</strong> on an algebra <code class="language-math math-inline">A</code> is a skew-symmetric
+bi-derivation <code class="language-math math-inline">\pi</code> satisfying the Jacobi identity. A <strong>Poisson structure
+on the splay</strong> (the paper's name; called here a skewed-Poisson structure)
+is a Poisson structure <code class="language-math math-inline">\pi</code> on <code class="language-math math-inline">T</code> with <strong>internal symmetry</strong>:</p>
+<pre><code class="language-math math-display">  \pi(A_i, A_i) = 0 \qquad \text{for every } i \in I.</code></pre>
+<p>If <code class="language-math math-inline">T = \bigcup_n T^{(n)}</code> is filtered, <code class="language-math math-inline">\pi</code> is <strong>strongly filtered</strong> when
+<code class="language-math math-inline">\pi(T^{(m)}, T^{(n)}) \subseteq T^{(m+n-1)}</code>.</p>
+<p>The canonical example is the commutator <code class="language-math math-inline">\pi_c(a, b) = ab - ba</code>
+(<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Example 1.2). In the application the <code class="language-math math-inline">A_i</code> are the
+distribution algebras <code class="language-math math-inline">\mathrm{Dist}(H_i)</code> of commutative formal groups.</p>
+<p>Reference: <span class="cite" data-keys="leitner2006">[leitner2006]</span>, Definition 1.1.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:strong-multiplicativity"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#definition" title="Every 定义 in this document">定义</a> <strong>Strong multiplicativity.</strong> Let <code class="language-math math-inline">T</code> be a splay with coordinate algebras <code class="language-math math-inline">A_i</code>, with a strongly
+filtered <a href="#def:skewed-poisson-structure">Poisson structure</a> <code class="language-math math-inline">\pi</code>, and let
+<code class="language-math math-inline">\cdot</code> denote the multiplication of <code class="language-math math-inline">S = \bigotimes_i A_i</code> (transported to
+<code class="language-math math-inline">T</code> through a choice of ordering <code class="language-math math-inline">&#x3C;</code> on <code class="language-math math-inline">I</code>). A map
+<code class="language-math math-inline">\Delta \colon T \to T \otimes T</code> is <strong>strongly multiplicative</strong> with respect
+to <code class="language-math math-inline">&#x3C;</code> if</p>
+<pre><code class="language-math math-display">  \Delta \circ \pi \;=\; (\cdot \otimes \pi \;+\; \pi \otimes \cdot \;+\; \pi \otimes \pi)
+  \circ (1 \otimes \tau \otimes 1) \circ \Delta,</code></pre>
+<p>where <code class="language-math math-inline">\tau</code> is the flip of tensor factors, <code class="language-math math-inline">\pi</code> is read as a map
+<code class="language-math math-inline">T \otimes T \to T</code>, and the rightmost <code class="language-math math-inline">\Delta</code> acts on <code class="language-math math-inline">T \otimes T</code> as
+<code class="language-math math-inline">\Delta \otimes \Delta</code>.</p>
+<p><strong>Consequence</strong> (<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Proposition 1.13). If each <code class="language-math math-inline">A_i</code> carries
+an algebra map <code class="language-math math-inline">\Delta_i \colon A_i \to A_i \otimes A_i</code> and the induced
+<code class="language-math math-inline">\Delta</code> on <code class="language-math math-inline">T</code> is strongly multiplicative, then <code class="language-math math-inline">\Delta</code> descends to an
+algebra map <code class="language-math math-inline">U \to U \otimes U</code> on the quotient
+<code class="language-math math-inline">U = T / (fg - gf - \pi(f, g))</code> of
+<a href="#thm:skew-poisson-integrates">the integration theorem</a>.</p>
+<p>Reference: <span class="cite" data-keys="leitner2006">[leitner2006]</span>, Definition 1.11 and Proposition 1.13.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:strong-multiplicativity-poisson-lie"></a>
+<span class="fa-block-kind">注</span> <strong>Strong multiplicativity, primitives and Poisson–Lie groups.</strong> This remark records four facts about <a href="#def:strong-multiplicativity">strong multiplicativity</a>: what it says on primitive elements, where the <code class="language-math math-inline">\pi \otimes \pi</code> term matters, how it relates to Poisson–Lie groups, and how it relates to Proposition 1.13 of <span class="cite" data-keys="leitner2006">[leitner2006]</span>.</p>
+<p><strong>Primitive elements.</strong> Suppose <code class="language-math math-inline">x, y \in T</code> are primitive, <code class="language-math math-inline">\Delta x = x \otimes 1 + 1 \otimes x</code> and likewise for <code class="language-math math-inline">y</code>. Applying <code class="language-math math-inline">1 \otimes \tau \otimes 1</code> to <code class="language-math math-inline">\Delta x \otimes \Delta y</code> gives four terms, which pair the tensor factors as <code class="language-math math-inline">(x, y)(1, 1)</code>, <code class="language-math math-inline">(x, 1)(1, y)</code>, <code class="language-math math-inline">(1, y)(x, 1)</code> and <code class="language-math math-inline">(1, 1)(x, y)</code>. A <a href="#def:skewed-poisson-structure">Poisson structure</a> is a biderivation, so <code class="language-math math-inline">\pi(a, 1) = \pi(1, a) = 0</code>. Every term therefore kills <code class="language-math math-inline">\pi \otimes \pi</code>, and only the first and last survive, giving</p>
+<pre><code class="language-math math-display">\Delta\,\pi(x, y) \;=\; \pi(x, y) \otimes 1 \;+\; 1 \otimes \pi(x, y).</code></pre>
+<p>So at a pair of primitive elements, strong multiplicativity says exactly that <code class="language-math math-inline">\pi(x, y)</code> is primitive. This is proved in Lean as <code>Leitner2005.StrongMult.strongMult_prim_iff</code>, for any bracket with <code class="language-math math-inline">\pi(a, 1) = \pi(1, a) = 0</code> on a not necessarily commutative algebra. For the tensor algebra of a Lie algebra <code class="language-math math-inline">\mathfrak{g}</code> with <code class="language-math math-inline">\Delta</code> induced by the diagonal of <code class="language-math math-inline">\mathfrak{g}</code>, the elements of <code class="language-math math-inline">\mathfrak{g}</code> are primitive, and <span class="cite" data-keys="leitner2006">[leitner2006]</span>, Remark 1.12.2, notes that the <code class="language-math math-inline">\pi \otimes \pi</code> term vanishes there.</p>
+<p><strong>Non-primitive elements.</strong> The <code class="language-math math-inline">\pi \otimes \pi</code> term matters on non-primitive basis elements. For example <code class="language-math math-inline">\Delta(x^2)</code> contains <code class="language-math math-inline">2\,x \otimes x</code>, so the right-hand side for <code class="language-math math-inline">\pi(x^2, z^2)</code> contains <code class="language-math math-inline">4\,\pi(x, z) \otimes \pi(x, z)</code>. In characteristic <code class="language-math math-inline">p</code> the coordinate algebras <code class="language-math math-inline">A_i</code> carry divided powers, and the condition has content there.</p>
+<p><strong>Poisson–Lie groups.</strong> Without the <code class="language-math math-inline">\pi \otimes \pi</code> term the condition reads <code class="language-math math-inline">\Delta \circ \pi = (\cdot \otimes \pi + \pi \otimes \cdot) \circ (1 \otimes \tau \otimes 1) \circ \Delta</code>. The operator on the right is the product Poisson bracket on <code class="language-math math-inline">S \otimes S</code>, <code class="language-math math-inline">\{a \otimes b, c \otimes d\} = ac \otimes \{b, d\} + \{a, c\} \otimes bd</code>. So the truncated condition says <code class="language-math math-inline">\Delta</code> is a map of Poisson algebras. For a group <code class="language-math math-inline">G</code> with coordinate algebra <code class="language-math math-inline">S</code>, that is the statement that multiplication <code class="language-math math-inline">G \times G \to G</code> is a Poisson map, which is the multiplicativity of a Poisson–Lie group <span class="cite" data-keys="luweinstein1990">[luweinstein1990]</span>. Strong multiplicativity adds the quadratic term <code class="language-math math-inline">\pi \otimes \pi</code>, which records the deformation of the product of <code class="language-math math-inline">S</code> to that of <code class="language-math math-inline">U</code>.</p>
+<p><strong>Relation to Proposition 1.13.</strong> Proposition 1.13 of <span class="cite" data-keys="leitner2006">[leitner2006]</span> proves one direction: if <code class="language-math math-inline">\Delta</code> is strongly multiplicative, it vanishes on the relations <code class="language-math math-inline">g_{y,x} = yx - xy - \pi(y, x)</code>, so it descends to an algebra map <code class="language-math math-inline">U \to U \otimes U</code>. Remark 1.12.2 of the same paper says that, for a Lie algebra, the condition can be viewed as exactly what is needed for <code class="language-math math-inline">\Delta</code> to descend. A proof of the converse would have to work in <code class="language-math math-inline">U \otimes U</code> rather than in <code class="language-math math-inline">T \otimes T</code>, using the normal forms of Theorem 1.9. It is not given there or here.</p>
+</div>
+<p><a id="sec:gs-deformation"></a></p>
+<h3 id="h-sec:gs-deformation">
+  
+  
+    <a href="#h-sec:gs-deformation" class="anchor-heading" aria-labelledby="h-sec:gs-deformation"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Gröbner presentation of the distribution algebra
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:grobner-shirshov-basis"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#definition" title="Every 定义 in this document">定义</a> <strong>Gröbner basis of the distribution algebra.</strong> Let <code class="language-math math-inline">G</code> be a <a href="#def:non-commutative-formal-group">formal group</a> over a field
+<code class="language-math math-inline">k</code> of characteristic <code class="language-math math-inline">p > 0</code> with an ordered coordinate system
+<code class="language-math math-inline">x_1 &#x3C; \dots &#x3C; x_n</code>. Let <code class="language-math math-inline">X = \{\delta_{x_j}^{p^r} : 1 \le j \le n,\ r \ge 0\}</code>
+be the divided-power generators, graded by <code class="language-math math-inline">\deg \delta_{x_j}^{p^r} = p^r</code>
+and ordered by <code class="language-math math-inline">\delta_{x_j}^{p^s} > \delta_{x_i}^{p^r}</code> when <code class="language-math math-inline">j > i</code>, or
+<code class="language-math math-inline">j = i</code> and <code class="language-math math-inline">s > r</code>. In the tensor algebra <code class="language-math math-inline">TX</code> put</p>
+<pre><code class="language-math math-display">  f_\eta = \eta^p - F(\eta), \qquad
+  g_{\eta, \zeta} = \eta\zeta - \zeta\eta - \tilde\pi(\eta, \zeta)
+  \qquad (\eta > \zeta \in X),</code></pre>
+<p>where <code class="language-math math-inline">F(\eta)</code> and <code class="language-math math-inline">\tilde\pi(\eta, \zeta)</code> are the expressions of <code class="language-math math-inline">\eta^p</code>
+and of the commutator <code class="language-math math-inline">\eta\zeta - \zeta\eta</code> in the multiplicative basis of
+<code class="language-math math-inline">\mathrm{Dist}(G)</code>. A <strong>Gröbner basis</strong> of an ideal for a monomial
+ordering is a generating set whose leading monomials generate the ideal
+of leading monomials; equivalently, the monomials avoiding them form a
+basis of the quotient.</p>
+<p>Reference: <span class="cite" data-keys="leitner2006">[leitner2006]</span>, Remark 2.3 and Proposition 2.4;
+<span class="cite" data-keys="leitnerpawloski2004">[leitnerpawloski2004]</span> for the unital setting.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+<p><a id="thm:grobner-shirshov-basis-exists"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#theorem" title="Every 定理 in this document">定理</a> <strong>Presentation of the distribution algebra.</strong> <strong>Proposition</strong> (<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Proposition 2.4). With the notation of
+the <a href="#def:grobner-shirshov-basis">Gröbner basis</a> definition, impose the
+graded lexicographic ordering on <code class="language-math math-inline">TX</code> and let
+<code class="language-math math-inline">I = (f_\eta \mid \eta \in X) + (g_{\eta,\zeta} \mid \eta > \zeta \in X)</code>. Then
+<code class="language-math math-inline">\{f_\eta, g_{\eta,\zeta}\}</code> is a Gröbner basis of <code class="language-math math-inline">I</code>, with leading monomials
+<code class="language-math math-inline">\eta^p</code> and <code class="language-math math-inline">\eta\zeta</code>, and</p>
+<pre><code class="language-math math-display">  \mathrm{Dist}(G) \;\cong\; TX / I</code></pre>
+<p>as algebras.</p>
+<p><strong>Theorem</strong> (PBW for splays; <span class="cite" data-keys="leitner2006">[leitner2006]</span>, Theorem 1.9). Let <code class="language-math math-inline">T</code> be a
+splay over <code class="language-math math-inline">k</code> whose coordinate algebras <code class="language-math math-inline">A_i</code> have presentations as in
+Lemma 1.5 of the paper, let <code class="language-math math-inline">\pi</code> be a strongly filtered
+<a href="#def:skewed-poisson-structure">Poisson structure</a> on <code class="language-math math-inline">T</code>, and let
+<code class="language-math math-inline">U = T / (fg - gf - \pi(f, g))</code>. Fixing a total order on <code class="language-math math-inline">I</code>, <code class="language-math math-inline">U</code> is
+isomorphic as a <code class="language-math math-inline">k</code>-module to <code class="language-math math-inline">\bigotimes_i A_i</code>.</p>
+<p>For a Lie algebra <code class="language-math math-inline">\mathfrak{g} = \bigoplus_i \mathfrak{h}_i</code> with abelian
+<code class="language-math math-inline">\mathfrak{h}_i</code>, Theorem 1.9 recovers the usual PBW theorem
+(<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Remark 1.10).</p>
+<p>Reference: <span class="cite" data-keys="leitner2006">[leitner2006]</span>, §§1–2.</p>
+</div>
+<p><a id="sec:integration-theorem"></a></p>
+<h3 id="h-sec:integration-theorem">
+  
+  
+    <a href="#h-sec:integration-theorem" class="anchor-heading" aria-labelledby="h-sec:integration-theorem"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Integration theorem
+  
+  
+</h3>
+    
+<div class="fa-block fa-block-theorem" markdown="1">
+<p><a id="thm:skew-poisson-integrates"></a>
+<a class="fa-block-kind" href="../../en/leitner2005-formal-groups/assets/#theorem" title="Every 定理 in this document">定理</a> <strong>Integration theorem.</strong> Let <code class="language-math math-inline">k</code> be a field of characteristic <code class="language-math math-inline">p > 0</code>. A formal group <code class="language-math math-inline">G</code> over <code class="language-math math-inline">k</code>
+is <strong>geometric</strong> if there are commutative formal subgroups <code class="language-math math-inline">H_i \subseteq G</code>,
+<code class="language-math math-inline">i \in I</code>, with <code class="language-math math-inline">G \cong \prod_i H_i</code> as formal varieties; its underlying
+commutative group is <code class="language-math math-inline">H = \prod_i H_i</code> (<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Definition 3.1).</p>
+<p><strong>Theorem</strong> (<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Theorem 3.7). Let <code class="language-math math-inline">\{H_i, H\}</code> be a
+commutative geometric formal group over <code class="language-math math-inline">k</code>, and let <code class="language-math math-inline">\pi</code> be a strongly
+filtered, <a href="#def:strong-multiplicativity">strongly multiplicative</a>
+<a href="#def:skewed-poisson-structure">Poisson structure</a> on the splay <code class="language-math math-inline">T</code> of the
+<code class="language-math math-inline">\mathrm{Dist}(H_i)</code>. Let <code class="language-math math-inline">J \subseteq T</code> be the ideal</p>
+<pre><code class="language-math math-display">  J = \bigl(fg - gf - \pi(f, g) \;\big|\; f, g \in T\bigr).</code></pre>
+<p>Then <code class="language-math math-inline">U = T / J</code> is the distribution algebra of a
+<a href="#def:non-commutative-formal-group">formal group</a> <code class="language-math math-inline">G</code>, and <code class="language-math math-inline">\{H_i, G\}</code> is a
+geometric formal group. A Poisson morphism of such splays induces a
+morphism of the resulting geometric formal groups.</p>
+<p>Conversely, a geometric formal group <code class="language-math math-inline">\{H_i, G\}</code> gives a strongly
+filtered, strongly multiplicative Poisson structure on the splay of the
+<code class="language-math math-inline">\mathrm{Dist}(H_i)</code> (<span class="cite" data-keys="leitner2006">[leitner2006]</span>, Lemma 3.5), independent of choices
+up to equivalence (Proposition 3.6). The commutator bracket <code class="language-math math-inline">\pi_c</code> returns
+<code class="language-math math-inline">U \cong T</code> unchanged.</p>
+<p>What is formalised: the construction <code class="language-math math-inline">U = T / J</code> and the identity
+<code class="language-math math-inline">[f, g]_U = \pi(f, g)</code> in <code class="language-math math-inline">U</code>. What is cited: that <code class="language-math math-inline">U</code> is
+<code class="language-math math-inline">\mathrm{Dist}(G)</code> of a formal group.</p>
+<p>Reference: <span class="cite" data-keys="leitner2006">[leitner2006]</span>, §3.</p>
+</div>
+
+</div>
+<!-- fa-doc:end -->
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+
+  <p class="text-small mb-0">Quantum Observable Universe — built with <a href="https://litlfred.github.io/folio-assistant/">folio-assistant</a>.</p><p class="text-small mb-0 fa-build-stamp">
+  deployed
+  <a href="https://github.com/litlfred/folio-assistant/actions"><code>dev</code></a></p>
+
+
+  
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+    
+  
+</body>
+</html>

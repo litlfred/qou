@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/cor-ma1",
+      "@id": "https://litlfred.github.io/qou/v0/references/cor-ma1",
       "@type": [
         "fabio:Work",
         "bibo:Document"
@@ -24,8 +23,8 @@
         "research"
       ],
       "dcterms:issued": "D:20260712",
-      "dcterms:source": "library/cor-ma1/manifest.jsonld",
-      "dcterms:hasVersion": "library/cor-ma1"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/cor-ma1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cor-ma1"
     }
   ]
 }

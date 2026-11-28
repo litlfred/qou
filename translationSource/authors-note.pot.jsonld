@@ -1,0 +1,16 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/authors-note.pot.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/authors-note.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "authors-note (authors-note.pot, template)",
+      "description": "The gettext template of the strings authors-note holds, extracted for the authors-note.pot locale: what can be translated.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/authors-note.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

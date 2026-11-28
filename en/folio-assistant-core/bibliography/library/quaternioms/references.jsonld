@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/quaternioms",
+      "@id": "https://litlfred.github.io/qou/v0/references/quaternioms",
       "@type": [
         "fabio:Work",
         "bibo:AcademicArticle"
@@ -25,8 +24,8 @@
       "dcterms:issued": "D:20251201",
       "bibo:doi": "10.3390/quantum7040055",
       "dcterms:identifier": "https://doi.org/10.3390/quantum7040055",
-      "dcterms:source": "library/quaternioms/manifest.jsonld",
-      "dcterms:hasVersion": "library/quaternioms"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/quaternioms/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/quaternioms"
     }
   ]
 }

@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,14 +12,14 @@
   },
   "@graph": [
     {
-      "@id": "references/turaev1988",
+      "@id": "https://litlfred.github.io/qou/v0/references/turaev1988",
       "@type": [
         "fabio:Work",
         "bibo:Document"
       ],
       "dcterms:title": "The Yang-Baxter equation and invariants of links",
-      "dcterms:source": "library/turaev1988/manifest.jsonld",
-      "dcterms:hasVersion": "library/turaev1988"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/turaev1988/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/turaev1988"
     }
   ]
 }

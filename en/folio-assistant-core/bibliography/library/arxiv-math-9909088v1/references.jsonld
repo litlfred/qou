@@ -1,6 +1,5 @@
 {
   "@context": {
-    "@base": "https://litlfred.github.io/folio/",
     "dcterms": "http://purl.org/dc/terms/",
     "bibo": "http://purl.org/ontology/bibo/",
     "fabio": "http://purl.org/spar/fabio/",
@@ -13,7 +12,7 @@
   },
   "@graph": [
     {
-      "@id": "references/arxiv-math-9909088v1",
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9909088v1",
       "@type": [
         "fabio:Work",
         "bibo:AcademicArticle"
@@ -26,8 +25,8 @@
       "dcterms:issued": "D:20180820",
       "dcterms:identifier": "https://arxiv.org/abs/math/9909088",
       "dcterms:abstract": "For an irreducible subvariety Z in an algebraic group G we deﬁne an integer gdeg(Z) ≥0 as the degree, in a certain sense, of the Gauss map of Z. It can be regarded as a substitution for the intersection index of the conormal bundle to Z with the zero section of T ∗G, even though G may not be compact. For G a semiabelian variety (in particular, an algebraic torus (C∗)n), we prove a Riemann- Roch type formula for constructible sheaves on G which involves our substitutions for the intersection indicies. As a corollary, we get that a perverse sheaf on such a G has nonnegative Euler characteristic, generalizing a theorem of Loeser-Sabbah.",
-      "dcterms:source": "library/arxiv-math-9909088v1/manifest.jsonld",
-      "dcterms:hasVersion": "library/arxiv-math-9909088v1"
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-9909088v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9909088v1"
     }
   ]
 }
