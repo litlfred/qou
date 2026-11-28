@@ -832,7 +832,7 @@ variable {ι K : Type*} [Field K]
 `QOU.Observations.InhomogeneousLeptonLoopResolvent.InhomogeneousLoopResolvent` (`#9213`):
 `W₃(X; q) = W_alg(X; q) + ℏ_q⁻³ Vol(X) · (1 + c_tors(X) ℏ_q + c₂(X) ℏ_q²)`. -/
 def singPartGen3 (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
-  (hbar q ^ 3)⁻¹ * R.vol X * (1 + R.cTors X * hbar q + R.cTwo X * hbar q ^ 2)
+  (hbarQ q ^ 3)⁻¹ * R.vol X * (1 + R.cTors X * hbarQ q + R.cTwo X * hbarQ q ^ 2)
 
 /-- Full generation-3 inhomogeneous loop functional `W₃(X; q) = W_alg(X; q) + singPartGen3`. -/
 def evalGen3 (R : InhomogeneousLoopResolvent ι K) (X : ι) (q : K) : K :=
@@ -850,10 +850,10 @@ theorem evalGen3_eq_wAlg_of_vol_zero (R : InhomogeneousLoopResolvent ι K) {X : 
 `ℏ_q³ W₃(X; q) - Vol(X) = ℏ_q · (Vol(X) c_tors(X) + ℏ_q (Vol(X) c₂(X) + ℏ_q W_alg(X; q)))`. -/
 theorem hbar_cube_mul_evalGen3_sub_vol (R : InhomogeneousLoopResolvent ι K) (X : ι)
     {q : K} (hq1 : q ≠ 1) :
-    hbar q ^ 3 * evalGen3 R X q - R.vol X =
-      hbar q * (R.vol X * R.cTors X + hbar q * (R.vol X * R.cTwo X + hbar q * R.wAlg X q)) := by
-  have hh : hbar q ≠ 0 := hbar_ne_zero q hq1
-  have hh3 : hbar q ^ 3 ≠ 0 := pow_ne_zero 3 hh
+    hbarQ q ^ 3 * evalGen3 R X q - R.vol X =
+      hbarQ q * (R.vol X * R.cTors X + hbarQ q * (R.vol X * R.cTwo X + hbarQ q * R.wAlg X q)) := by
+  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
+  have hh3 : hbarQ q ^ 3 ≠ 0 := pow_ne_zero 3 hh
   unfold evalGen3 singPartGen3
   field_simp
   ring
@@ -863,12 +863,12 @@ Relative to an undressed `CAL-2` muon saddle `(ℏ_q²)⁻¹ Vol(4₁)`, the gen
 branch splits identically as `(Vol(K_τ) / Vol(4₁)) · ℏ_q⁻¹ · (1 + c_tors ℏ_q + c₂ ℏ_q²)`. -/
 theorem tau_to_muon_saddle_ratio (R : InhomogeneousLoopResolvent ι K) (tau : ι)
     {vol41 q : K} (hq1 : q ≠ 1) (hv41 : vol41 ≠ 0) :
-    singPartGen3 R tau q / ((hbar q ^ 2)⁻¹ * vol41) =
-      (R.vol tau / vol41) * (hbar q)⁻¹ *
-        (1 + R.cTors tau * hbar q + R.cTwo tau * hbar q ^ 2) := by
-  have hh : hbar q ≠ 0 := hbar_ne_zero q hq1
-  have hh2 : hbar q ^ 2 ≠ 0 := pow_ne_zero 2 hh
-  have hh3 : hbar q ^ 3 ≠ 0 := pow_ne_zero 3 hh
+    singPartGen3 R tau q / ((hbarQ q ^ 2)⁻¹ * vol41) =
+      (R.vol tau / vol41) * (hbarQ q)⁻¹ *
+        (1 + R.cTors tau * hbarQ q + R.cTwo tau * hbarQ q ^ 2) := by
+  have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
+  have hh2 : hbarQ q ^ 2 ≠ 0 := pow_ne_zero 2 hh
+  have hh3 : hbarQ q ^ 3 ≠ 0 := pow_ne_zero 3 hh
   unfold singPartGen3
   field_simp
 
@@ -920,15 +920,15 @@ electron-normalized ratio `W₃(τ; q) / W(e; q)` recovers `Vol(τ)` up to an ex
 remainder determined by `c_tors(τ)`, `c₂(τ)`, and `W_alg(τ; q)`. -/
 theorem conditional_tau_electron_ratio_hbar_cube_decomp {ι : Type*}
     [ctx : TauHyperbolicThreeBraidCarrierHypothesis ι K] {q : K} (hq : 1 < q) :
-    hbar q ^ 3 *
+    hbarQ q ^ 3 *
         (evalGen3 ctx.resolvent ctx.tauCarrier q /
           ctx.resolvent.eval ctx.electron q) -
       ctx.resolvent.vol ctx.tauCarrier =
-      hbar q *
+      hbarQ q *
         (ctx.resolvent.vol ctx.tauCarrier * ctx.resolvent.cTors ctx.tauCarrier +
-          hbar q *
+          hbarQ q *
             (ctx.resolvent.vol ctx.tauCarrier * ctx.resolvent.cTwo ctx.tauCarrier +
-              hbar q * ctx.resolvent.wAlg ctx.tauCarrier q)) := by
+              hbarQ q * ctx.resolvent.wAlg ctx.tauCarrier q)) := by
   have heval_e : ctx.resolvent.eval ctx.electron q = 1 := by
     rw [ctx.resolvent.eval_eq_wAlg_of_vol_zero ctx.vol_electron_zero q,
       ctx.wAlg_electron_unit q hq]

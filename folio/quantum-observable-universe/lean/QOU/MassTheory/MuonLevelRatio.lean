@@ -48,7 +48,7 @@ open Finset
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbar (q : F) : F := 1 - q⁻¹
+def hbarQ (q : F) : F := 1 - q⁻¹
 
 /-- The q-integer `[k]_u = Σ_{i<k} uⁱ` (same as `LevelWeightOrder.qInt`). -/
 def qIntGeo (u : F) (k : ℕ) : F := ∑ i ∈ range k, u ^ i
@@ -68,7 +68,7 @@ def massMu (q : F) : F := (q ^ 2 + 1) * (q ^ 8 + q ^ 4 - q ^ 2 + 1) / q ^ 12
 def ringRatio (q : F) : F := (q ^ 8 + q ^ 4 - q ^ 2 + 1) / (q ^ 6 * (q ^ 4 + 1))
 
 /-- The level-`n`, mode-`k` candidate `ρ_{n,k} = R / (ℏ_q [k]_u)^(2n)`. -/
-def levelRatio (n k : ℕ) (q : F) : F := ringRatio q / (hbar q * qIntGeo q⁻¹ k) ^ (2 * n)
+def levelRatio (n k : ℕ) (q : F) : F := ringRatio q / (hbarQ q * qIntGeo q⁻¹ k) ^ (2 * n)
 
 theorem ringRatio_eq {q : F} (hq : 0 < q) : massMu q / massE q = ringRatio q := by
   have h2 : q ^ 2 + 1 ≠ 0 := by positivity
@@ -112,14 +112,14 @@ theorem one_le_qInt {u : F} (hu : 0 ≤ u) {k : ℕ} (hk : 1 ≤ k) : 1 ≤ qInt
   have : 0 ≤ ∑ i ∈ range j, u ^ (i + 1) := sum_nonneg fun i _ => pow_nonneg hu _
   linarith
 
-theorem hbar_pos {q : F} (hq : 1 < q) : 0 < hbar q := by
-  unfold hbar
+theorem hbar_pos {q : F} (hq : 1 < q) : 0 < hbarQ q := by
+  unfold hbarQ
   have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   linarith
 
 /-- **Upper bound.** For `q > 1` and mode `k ≥ 1`: `ℏ_q^(2n) · ρ_{n,k}(q) ≤ 1`. -/
 theorem level_ratio_le (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {q : F} (hq : 1 < q) :
-    hbar q ^ (2 * n) * levelRatio n k q ≤ 1 := by
+    hbarQ q ^ (2 * n) * levelRatio n k q ≤ 1 := by
   have hh := hbar_pos hq
   have hu : 0 ≤ q⁻¹ := inv_nonneg.mpr (le_of_lt (lt_trans one_pos hq))
   have hK := one_le_qInt hu hk
@@ -129,9 +129,9 @@ theorem level_ratio_le (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {q : F} (hq : 1 < q) :
   have hR0 := ringRatio_pos hq.le
   unfold levelRatio
   rw [mul_pow]
-  have hhn : 0 < hbar q ^ (2 * n) := pow_pos hh _
+  have hhn : 0 < hbarQ q ^ (2 * n) := pow_pos hh _
   have hkn : 0 < qIntGeo q⁻¹ k ^ (2 * n) := pow_pos hKp _
-  rw [show hbar q ^ (2 * n) * (ringRatio q / (hbar q ^ (2 * n) * qIntGeo q⁻¹ k ^ (2 * n)))
+  rw [show hbarQ q ^ (2 * n) * (ringRatio q / (hbarQ q ^ (2 * n) * qIntGeo q⁻¹ k ^ (2 * n)))
       = ringRatio q / qIntGeo q⁻¹ k ^ (2 * n) by field_simp]
   rw [div_le_one hkn]
   linarith
@@ -139,7 +139,7 @@ theorem level_ratio_le (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {q : F} (hq : 1 < q) :
 /-- **Level one cannot give CAL-2.** For any `V > 1`, any mode `k ≥ 1` and any `q > 1`,
 `ρ_{1,k}(q) ≠ V / ℏ_q²`. (Apply with `V = Vol(4₁)`.) -/
 theorem level_one_ne_cal2 {V : F} (hV : 1 < V) {k : ℕ} (hk : 1 ≤ k) {q : F} (hq : 1 < q) :
-    levelRatio 1 k q ≠ V / hbar q ^ 2 := by
+    levelRatio 1 k q ≠ V / hbarQ q ^ 2 := by
   intro h
   have hle := level_ratio_le 1 hk hq
   have hh := (hbar_pos hq).ne'

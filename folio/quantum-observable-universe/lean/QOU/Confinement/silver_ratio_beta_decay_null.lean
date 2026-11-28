@@ -205,21 +205,20 @@ theorem crossing_energy_one_not_on_unit_circle (q : ℝ) (hq : 0 < q)
 
 /-! ### The substrate deformation parameter and the large-$q$ limit -/
 
-/-- $\hbar_q = 1 - q^{-1}$, the quantity the mass formula divides by. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - 1 / q
+/-- $\hbar_q = 1 - q^{-1}$, the quantity the mass formula divides by (`qou-6bla`). -/
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
 /-- The mass formula's volume term $\mathrm{Vol}/\hbar_q^2$. -/
 noncomputable def volTerm (V q : ℝ) : ℝ := V / (hbarQ q) ^ 2
 
 /-- **$\hbar_q$ vanishes exactly at $q = 1$**, the $\mathfrak{E}_\times = 0$
 null root, so the volume term's denominator is zero there. -/
-theorem hbarQ_eq_zero_iff (q : ℝ) (hq : q ≠ 0) : hbarQ q = 0 ↔ q = 1 := by
+theorem hbarQ_eq_zero_iff (q : ℝ) (_hq : q ≠ 0) : hbarQ q = 0 ↔ q = 1 := by
   unfold hbarQ
   constructor
   · intro h
-    have h1 : (1 : ℝ) / q = 1 := by linarith
-    have h2 : (1 : ℝ) = q := (div_eq_one_iff_eq hq).mp h1
-    linarith
+    have h1 : q⁻¹ = 1 := by linarith
+    exact inv_eq_one.mp h1
   · intro h; subst h; norm_num
 
 /-- $\hbar_q \to 1$ as $q \to \infty$. -/
@@ -227,9 +226,7 @@ theorem tendsto_hbarQ_atTop :
     Filter.Tendsto hbarQ Filter.atTop (nhds (1 : ℝ)) := by
   have h : Filter.Tendsto (fun q : ℝ => 1 - q⁻¹) Filter.atTop (nhds (1 - 0)) :=
     Filter.Tendsto.sub tendsto_const_nhds tendsto_inv_atTop_zero
-  have hfun : hbarQ = fun q : ℝ => 1 - q⁻¹ := by
-    funext q; simp [hbarQ, one_div]
-  rw [hfun]; simpa using h
+  simpa [hbarQ] using h
 
 /-- **The large-$q$ limit returns the bare hyperbolic volume.**
 $\mathrm{Vol}/\hbar_q^2 \to \mathrm{Vol}$ as $q \to \infty$. This is a limit
