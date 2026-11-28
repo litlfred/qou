@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
     "papers/quantum-observable-universe/blocks/def-categorical-action"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-observation-energy"
+  ],
   "tags": [
     "observation",
     "energy",
