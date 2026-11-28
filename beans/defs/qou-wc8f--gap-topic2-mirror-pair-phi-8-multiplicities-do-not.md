@@ -1,13 +1,13 @@
 ---
 # qou-wc8f
 title: 'GAP: topic2 mirror-pair Phi_8 multiplicities do not reproduce on main, and the fresh values violate the documented scaling law'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:21:18Z
-updated_at: 2026-11-28T18:46:25Z
+updated_at: 2026-11-28T19:02:07Z
 parent: qou-trd0
 ---
 
@@ -122,3 +122,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8407, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — re-run on main (session_01Qmmkt91SEt3Ws59KCeuxmR): already settled
+The producer reproduces its committed witness exactly (mult 4,8,9,12,13,16,17,21,25; M_first_Phi_8=7, Phi_8^2=15 on all 9 rows); only environment metadata differs. The producer never changed: 2ddf315f98 (2026-08-25, owner ruling R3) regenerated the upstream habiro-coefficients witnesses into the D-frame. Diagnosed in 1a559f2408, settled in afcb8aec61: the fresh column is correct and the A-1/A-2 law is C-frame; the D-frame form is 2A-2 odd / 2A-3 even. Witness refreshed with assertions in ed4ffbe424. Nothing left.

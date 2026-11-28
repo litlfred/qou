@@ -1,13 +1,13 @@
 ---
 # qou-tfv2
 title: 'GAP: ground_state_ordering_argmin_sweep fails its own cross-check at 28% on main'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T11:05:30Z
-updated_at: 2026-11-28T18:46:25Z
+updated_at: 2026-11-28T19:02:07Z
 parent: qou-trd0
 ---
 
@@ -63,3 +63,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8407, closed o
 
 ## 2026-11-28T18:55Z — claimed (Stability drain, thread 'Work unclaimed beans in the Stability epic')
 Claimed by session https://claude.ai/code/session_01Qmmkt91SEt3Ws59KCeuxmR while the Stability manager is stalled. No open PR cited this bean at claim time.
+
+
+## 2026-11-28 — re-measured (session_01Qmmkt91SEt3Ws59KCeuxmR); code side fixed, witness refresh needs the owner
+Fixed on main: the cross-check passes, worst rel 2.355e-55. Cause: before a24fdac8a1 ('excise C in the symbolic Hecke core', 2026-08-24 11:04Z), computations/substrate/hecke_core_symbolic.py still used convention C for z, which sets the TR_M_SYM weights [1,z,z,z^2,z^2,z^3] read by _phi1_from_ordering_sym; the probe's closed form had already moved to D (ground_state_ordering_argmin_sweep.py:93). At a24fdac8a1~1 the probe reproduces this bean's table exactly (worst 0.283831 FAIL); at a24fdac8a1, 9934a13 and main it passes. This bean was filed 96 s after that commit, against the tree just before it. Its 'not the convention' conclusion was wrong: the weights depend on word length, not one flat power of z.
+Still open: computations/ground-state-ordering-argmin-sweep.witness.json holds the old C-frame values (pn -0.92940 vs -0.67696 fresh), has no provenance stamp, and was run with max_A=16 (default 14). A fresh run moves every phi value and the A>=4 argmin/argmax tallies. Not committed; refreshing it is the owner's call. Claim released.
