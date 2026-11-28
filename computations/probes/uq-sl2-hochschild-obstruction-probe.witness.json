@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:13:11.776927+00:00",
-  "commitSha": "e0f750bade22763287d295bb305f1bf9b526087f",
+  "computedAt": "2026-11-28T16:26:46.547115+00:00",
+  "commitSha": "6033873acffdf2c2aa13e2dbe673ccd3ce8be51b",
   "assertions": [
     {
       "name": "proton_pin_algebraic_lock_residual",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 4,
   "computation": "uq-sl2-hochschild-obstruction-probe",
   "scriptFile": "uq_sl2_hochschild_obstruction_probe.py",
   "scriptHash": "5a142fa6523b",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "6033873acffdf2c2aa13e2dbe673ccd3ce8be51b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
