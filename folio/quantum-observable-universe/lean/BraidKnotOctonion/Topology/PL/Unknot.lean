@@ -112,27 +112,92 @@ section normed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Deleting a collinear vertex is a Δ-equivalence** (one-component version): if `c` lies on
-the closing edge of `M` and `M.subdivideLast c` is simple, then so is `M`, and the two knots are
-Δ-equivalent. -/
-theorem PolygonalLink.deltaEquiv_single_dropCollinear (M : Polygon E) (c : E)
-    (hQ : (M.subdivideLast c).IsSimple) (hc : c ∈ segment ℝ (M.v (Fin.last M.n)) (M.v 0)) :
+/-- **Deleting a vertex is a Δ-equivalence** (one-component version): if the triangle cut off
+by the new vertex `c` meets the polygon only in its two edges through `c`, then `M` is simple and
+the two knots are Δ-equivalent. -/
+theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon E) (c : E)
+    (hQ : (M.subdivideLast c).IsSimple)
+    (hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ (M.subdivideLast c).carrier ⊆
+      segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) :
     ∃ hM : M.IsSimple, DeltaEquiv (PolygonalLink.single _ hQ) (PolygonalLink.single M hM) := by
   set L := PolygonalLink.single (M.subdivideLast c) hQ
-  have hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
+  have hT' : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
       segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0) := by
-    rw [convexHull_triple_of_mem_segment hc]
-    exact fun z hz => segment_subset_union_of_mem hc hz.1
+    have : L.carrier = (M.subdivideLast c).carrier := by
+      simp [L, PolygonalLink.carrier, PolygonalLink.single, Set.iUnion_const]
+    rw [this]; exact hT
   have h0 : L.comp (0 : Fin 1) = M.subdivideLast c := rfl
-  set L' := L.dropLast (0 : Fin 1) M c h0 hT
+  set L' := L.dropLast (0 : Fin 1) M c h0 hT'
   have hk : L'.k = 1 := rfl
   have hm : L'.comp (Fin.cast hk.symm 0) = M := by
     simp [L', PolygonalLink.dropLast]
   refine ⟨hm ▸ L'.simple _, ?_⟩
-  have := L.deltaEquiv_dropLast (0 : Fin 1) M c h0 hT
+  have := L.deltaEquiv_dropLast (0 : Fin 1) M c h0 hT'
   change DeltaEquiv L L' at this
   rw [L'.eq_single hk] at this
   convert this using 2
+
+/-- **Deleting a collinear vertex is a Δ-equivalence** (one-component version). -/
+theorem PolygonalLink.deltaEquiv_single_dropCollinear (M : Polygon E) (c : E)
+    (hQ : (M.subdivideLast c).IsSimple) (hc : c ∈ segment ℝ (M.v (Fin.last M.n)) (M.v 0)) :
+    ∃ hM : M.IsSimple, DeltaEquiv (PolygonalLink.single _ hQ) (PolygonalLink.single M hM) := by
+  refine PolygonalLink.deltaEquiv_single_dropLast M c hQ ?_
+  rw [convexHull_triple_of_mem_segment hc]
+  exact fun z hz => segment_subset_union_of_mem hc hz.1
+
+/-- **Re-indexing a knot is a Δ-equivalence.** -/
+theorem PolygonalLink.deltaEquiv_single_rotateBy (P : Polygon E) (hP : P.IsSimple) (r : ℕ) :
+    DeltaEquiv (PolygonalLink.single P hP)
+      (PolygonalLink.single (P.rotateBy r) (P.isSimple_rotateBy hP r)) :=
+  Relation.EqvGen.rel _ _ (Move.relabel _ _ (Equiv.refl _) (fun _ => r) fun _ => rfl)
+
+/-- **Deleting a chain of collinear vertices.** If the vertices `f 0, …, f (k - 1)` appended to
+the list `l` each lie on the segment from the previous vertex to the first vertex `l[0]`, they
+can be removed one by one. -/
+theorem PolygonalLink.deltaEquiv_single_dropChain (l : List E) (hl : 3 ≤ l.length) (f : ℕ → E)
+    (hf : ∀ j, f j ∈ segment ℝ (if j = 0 then l[l.length - 1]'(by omega) else f (j - 1))
+      (l[0]'(by omega))) :
+    ∀ (k : ℕ) (hs : (Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j)
+      (by simp; omega)).IsSimple), ∃ h : (Polygon.ofList l hl).IsSimple,
+        DeltaEquiv (PolygonalLink.single _ hs) (PolygonalLink.single _ h) := by
+  intro k
+  induction k with
+  | zero =>
+    intro hs
+    have e : l ++ List.ofFn (fun j : Fin 0 => f j) = l := by simp
+    refine ⟨(Polygon.ofList_congr _ e) ▸ hs, ?_⟩
+    rw [PolygonalLink.single_congr (Polygon.ofList_congr _ e) hs]
+    exact Relation.EqvGen.refl _
+  | succ k ih =>
+    intro hs
+    have hlen : 3 ≤ (l ++ List.ofFn fun j : Fin k => f j).length := by simp; omega
+    set M := Polygon.ofList (l ++ List.ofFn fun j : Fin k => f j) hlen
+    have e : M.subdivideLast (f k) = Polygon.ofList (l ++ List.ofFn fun j : Fin (k + 1) => f j)
+        (by simp; omega) := by
+      have el : (l ++ List.ofFn fun j : Fin k => f j) ++ [f k] =
+          l ++ List.ofFn fun j : Fin (k + 1) => f j := by
+        rw [List.ofFn_succ', List.concat_eq_append, List.append_assoc]; simp
+      rw [Polygon.ofList_subdivideLast]
+      exact Polygon.ofList_congr _ el
+    have hQ : (M.subdivideLast (f k)).IsSimple := e ▸ hs
+    have hc : f k ∈ segment ℝ (M.v (Fin.last M.n)) (M.v 0) := by
+      have h1 : M.v 0 = l[0]'(by omega) := by
+        simp only [M, Polygon.ofList_v, Fin.val_zero]
+        exact List.getElem_append_left _
+      have h2 : M.v (Fin.last M.n) = if k = 0 then l[l.length - 1]'(by omega) else f (k - 1) := by
+        simp only [M, Polygon.ofList_v, Fin.val_last, Polygon.ofList_n]
+        split_ifs with hk
+        · subst hk
+          simp only [List.ofFn_zero, List.append_nil]
+        · rw [List.getElem_append_right (by simp; omega)]
+          simp only [List.getElem_ofFn, List.length_append, List.length_ofFn]
+          congr 1; omega
+      rw [h1, h2]; exact hf k
+    obtain ⟨hM, hd⟩ := PolygonalLink.deltaEquiv_single_dropCollinear M (f k) hQ hc
+    obtain ⟨h, hd'⟩ := ih hM
+    refine ⟨h, ?_⟩
+    rw [← PolygonalLink.single_congr e hQ hs]
+    exact Relation.EqvGen.trans _ _ _ hd hd'
 
 end normed
 
@@ -243,5 +308,68 @@ theorem tri_deltaEquiv_unknot {A B C : R3} (hd : 0 < det01 (B - A) (C - A))
   rw [PolygonalLink.single_congr e0 (hsim 0) hs,
     PolygonalLink.single_congr e1' (hsim 1) (stdTriangle_isSimple 0)] at hp
   exact hp
+
+/-- **An axis-parallel rectangle in the plane `z = 0` is the unknot.** Its corner `D` is cut off
+(the triangle `C A D` meets the other two edges only at `A` and `C`), leaving a triangle. -/
+theorem rect_deltaEquiv_unknot {x0 x1 y0 y1 : ℝ} (hx : x0 < x1) (hy : y0 < y1)
+    (hs : (Polygon.ofList [![x1, y0, 0], ![x1, y1, 0], ![x0, y1, 0], ![x0, y0, 0]]
+      (by simp)).IsSimple) :
+    DeltaEquiv (PolygonalLink.single _ hs) unknot := by
+  set A : R3 := ![x1, y0, 0]
+  set B : R3 := ![x1, y1, 0]
+  set C : R3 := ![x0, y1, 0]
+  set D : R3 := ![x0, y0, 0]
+  have et : tri A B C = Polygon.ofList [A, B, C] (by simp) :=
+    Polygon.ext' rfl fun i => by fin_cases i <;> rfl
+  have e : (tri A B C).subdivideLast D = Polygon.ofList [A, B, C, D] (by simp) := by
+    rw [et, Polygon.ofList_subdivideLast]; rfl
+  have hQ : ((tri A B C).subdivideLast D).IsSimple := e ▸ hs
+  have hlast : (tri A B C).v (Fin.last (tri A B C).n) = C := rfl
+  have hfirst : (tri A B C).v 0 = A := rfl
+  have hT : convexHull ℝ {(tri A B C).v (Fin.last (tri A B C).n), (tri A B C).v 0, D} ∩
+      ((tri A B C).subdivideLast D).carrier ⊆
+      segment ℝ ((tri A B C).v (Fin.last (tri A B C).n)) D ∪
+        segment ℝ D ((tri A B C).v 0) := by
+    rw [hlast, hfirst, e, Polygon.carrier_ofList]
+    rintro z ⟨hzH, hzC⟩
+    set P := (x1 - x0) * (y1 - y0)
+    have hlin : IsLinearMap ℝ fun z : R3 => (y1 - y0) * z 0 + (x1 - x0) * z 1 :=
+      ⟨fun a b => by simp only [Pi.add_apply]; ring,
+        fun c a => by simp only [Pi.smul_apply, smul_eq_mul]; ring⟩
+    have hbound : (y1 - y0) * z 0 + (x1 - x0) * z 1 ≤ P + (y1 - y0) * x0 + (x1 - x0) * y0 := by
+      have hsub : convexHull ℝ {C, A, D} ⊆
+          {z : R3 | (y1 - y0) * z 0 + (x1 - x0) * z 1 ≤ P + (y1 - y0) * x0 + (x1 - x0) * y0} := by
+        refine convexHull_min ?_ (convex_halfSpace_le hlin _)
+        intro p hp
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+        rcases hp with rfl | rfl | rfl <;>
+          simp [A, C, D, P] <;> nlinarith
+      exact hsub hzH
+    have hpos : 0 < P := mul_pos (by linarith) (by linarith)
+    simp only [List.length_cons, List.length_nil, Nat.reduceAdd, Nat.add_one_sub_one,
+      List.getElem_cons_succ, List.getElem_cons_zero, pathCarrier_cons_cons,
+      pathCarrier_single, Set.union_empty, Set.mem_union] at hzC
+    rcases hzC with ((hz | hz | hz) | hz)
+    · right
+      rw [segment_eq_image'] at hz
+      obtain ⟨θ, ⟨h0, h1⟩, rfl⟩ := hz
+      simp [A, B] at hbound
+      have : θ = 0 := by nlinarith
+      subst this
+      simpa using right_mem_segment ℝ D A
+    · left
+      rw [segment_eq_image'] at hz
+      obtain ⟨θ, ⟨h0, h1⟩, rfl⟩ := hz
+      simp [B, C] at hbound
+      have : θ = 1 := by nlinarith
+      subst this
+      simpa using left_mem_segment ℝ C D
+    · left; exact hz
+    · right; exact hz
+  obtain ⟨hM, hd⟩ := PolygonalLink.deltaEquiv_single_dropLast (tri A B C) D hQ hT
+  rw [← PolygonalLink.single_congr e hQ hs]
+  refine Relation.EqvGen.trans _ _ _ hd (tri_deltaEquiv_unknot ?_ ?_ hM)
+  · simp [det01, A, B, C]; nlinarith
+  · simp [A, B, C]; linarith
 
 end QOU.MathlibExt.PL
