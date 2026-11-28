@@ -202,4 +202,104 @@ theorem geometric_ne_rydberg : ¬ ∃ r : ℝ, ∀ n : ℕ, 1 ≤ n →
   rw [h2] at h3
   norm_num at h3
 
+/-! ### 8. Closed-form onsets -/
+
+/-- The figure-eight `4₁ = Th(3,2)` is confined iff `h⁴ + 2h² ≥ 1`, i.e. `h² ≥ √2 − 1`. -/
+theorem fourOne_feasible_iff {q b : ℝ} (hq1 : 1 < q) (hbr : HoefsmitRoot q b)
+    (y : H3Block → ℝ) (hy : 0 < y .std) :
+    FrobeniusFeasible (hoefsmitH3 q b) y (vertexPow 2) ↔ 1 ≤ (hOf q ^ 2) ^ 2 + 2 * hOf q ^ 2 := by
+  have hq : 0 < q := by linarith
+  obtain ⟨_, t2, _, _, _⟩ := hoefsmitVtx_traces hq1 hbr
+  rw [hoefsmitH3_vertexPow_iff hq y 2, t2]
+  exact ⟨fun h => by have := h hy; linarith, fun h _ => by linarith⟩
+
+theorem sq_add_two_mul_ge_one_iff {x : ℝ} (hx : 0 ≤ x) :
+    1 ≤ x ^ 2 + 2 * x ↔ Real.sqrt 2 - 1 ≤ x := by
+  have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have hs := Real.sqrt_nonneg 2
+  constructor
+  · intro h; nlinarith [sq_nonneg (x + 1 - Real.sqrt 2), sq_nonneg (x + 1 + Real.sqrt 2)]
+  · intro h; nlinarith
+
+theorem sq_add_two_mul_le_two_iff {x : ℝ} (hx : 0 ≤ x) :
+    x ^ 2 + 2 * x ≤ 2 ↔ x ≤ Real.sqrt 3 - 1 := by
+  have h3 := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  have hs := Real.sqrt_nonneg 3
+  constructor
+  · intro h; nlinarith [sq_nonneg (x + 1 - Real.sqrt 3)]
+  · intro h; nlinarith
+
+/-- The general onset: for `k = 3m + 2`, at `θ = 2π/3 + π/(6k)` the power `V^k` sits on the
+boundary of reading 3, so its onset is `h² = −1 − 2 cos(2π/3 + π/(6k))`. -/
+theorem onset_closed_form {q b : ℝ} (hq1 : 1 < q) (hbr : HoefsmitRoot q b) (m : ℕ)
+    (hx : hOf q ^ 2 = -1 - 2 * Real.cos (2 * Real.pi / 3 + Real.pi / (6 * (3 * m + 2 : ℕ))))
+    (y : H3Block → ℝ) (hy : 0 < y .std) :
+    FrobeniusFeasible (hoefsmitH3 q b) y (vertexPow (3 * m + 2)) := by
+  set δ : ℝ := Real.pi / (6 * (3 * m + 2 : ℕ))
+  have hθ : 2 * Real.cos (2 * Real.pi / 3 + δ) = -1 - hOf q ^ 2 := by rw [hx]; ring
+  rw [vertexPow_feasible_iff_cos hq1 hbr hθ y hy]
+  have hk : ((3 * m + 2 : ℕ) : ℝ) * δ = Real.pi / 6 := by
+    have : ((3 * m + 2 : ℕ) : ℝ) ≠ 0 := by positivity
+    simp only [δ]; field_simp
+  rw [knot_boundary_at_onset hk]
+
+/-- At `k = 2` the closed form is `√2 − 1`: `−1 − 2 cos(3π/4) = √2 − 1`. -/
+theorem onset_two_eq : -1 - 2 * Real.cos (2 * Real.pi / 3 + Real.pi / (6 * 2)) =
+    Real.sqrt 2 - 1 := by
+  have : 2 * Real.pi / 3 + Real.pi / (6 * 2) = Real.pi - Real.pi / 4 := by ring
+  rw [this, Real.cos_pi_sub, Real.cos_pi_div_four]
+  ring
+
+/-! ### 9. Pair edges (polynomial part)
+
+The (5,1) and (4,2) characters of the bonded pair `(3,3,m)` in `H₆` were recovered exactly as
+polynomials in `x = h²` (probe `nucleon_pair_edge_exact_probe.py`):
+`χ_(5,1)(3,3,2) = −(1+x)²(2x² + 6x − 5)` and `χ_(4,2)(3,3,1) = −(1+x)²(x² + 4x − 1)`.
+The lemmas below give the exact edges of those polynomials; the `H₆` characters themselves are
+not formalised here. -/
+
+theorem pair_two_edge {x : ℝ} (hx : 0 ≤ x) :
+    0 ≤ -(1 + x) ^ 2 * (2 * x ^ 2 + 6 * x - 5) ↔ x ≤ (Real.sqrt 19 - 3) / 2 := by
+  have h19 := Real.sq_sqrt (show (0 : ℝ) ≤ 19 by norm_num)
+  have hs := Real.sqrt_nonneg 19
+  have hp : 0 < (1 + x) ^ 2 := by positivity
+  have key : 0 ≤ -(1 + x) ^ 2 * (2 * x ^ 2 + 6 * x - 5) ↔ 2 * x ^ 2 + 6 * x - 5 ≤ 0 := by
+    constructor
+    · intro h; by_contra hc; push_neg at hc; nlinarith [mul_pos hp hc]
+    · intro h; nlinarith [mul_nonpos_iff.mpr (Or.inl ⟨hp.le, h⟩)]
+  rw [key]
+  constructor
+  · intro h; nlinarith [sq_nonneg (2 * x + 3 - Real.sqrt 19)]
+  · intro h; nlinarith
+
+theorem pair_one_edge {x : ℝ} (hx : 0 ≤ x) :
+    0 ≤ -(1 + x) ^ 2 * (x ^ 2 + 4 * x - 1) ↔ x ≤ Real.sqrt 5 - 2 := by
+  have h5 := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hs := Real.sqrt_nonneg 5
+  have hp : 0 < (1 + x) ^ 2 := by positivity
+  have key : 0 ≤ -(1 + x) ^ 2 * (x ^ 2 + 4 * x - 1) ↔ x ^ 2 + 4 * x - 1 ≤ 0 := by
+    constructor
+    · intro h; by_contra hc; push_neg at hc; nlinarith [mul_pos hp hc]
+    · intro h; nlinarith [mul_nonpos_iff.mpr (Or.inl ⟨hp.le, h⟩)]
+  rw [key]
+  constructor
+  · intro h; nlinarith [sq_nonneg (x + 2 - Real.sqrt 5)]
+  · intro h; nlinarith
+
+/-- The ordering of the closed-form edges: `√5 − 2 < √2 − 1 < (√19 − 3)/2 < √3 − 1 < 1`. -/
+theorem edges_ordered :
+    Real.sqrt 5 - 2 < Real.sqrt 2 - 1 ∧ Real.sqrt 2 - 1 < (Real.sqrt 19 - 3) / 2 ∧
+      (Real.sqrt 19 - 3) / 2 < Real.sqrt 3 - 1 ∧ Real.sqrt 3 - 1 < 1 := by
+  have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  have h3 := Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  have h5 := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have h19 := Real.sq_sqrt (show (0 : ℝ) ≤ 19 by norm_num)
+  have s2 := Real.sqrt_nonneg 2
+  have s3 := Real.sqrt_nonneg 3
+  have s5 := Real.sqrt_nonneg 5
+  have s19 := Real.sqrt_nonneg 19
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg (Real.sqrt 2 - Real.sqrt 5),
+    sq_nonneg (Real.sqrt 19 - 2 * Real.sqrt 2), sq_nonneg (Real.sqrt 19 - 2 * Real.sqrt 3),
+    mul_pos (by norm_num : (0:ℝ) < 1) (by norm_num : (0:ℝ) < 1)]
+
 end QOU.Mass.GammaGammaStageLadder
