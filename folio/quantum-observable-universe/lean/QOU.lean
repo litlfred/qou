@@ -2235,3 +2235,6 @@ import MathlibExt.DividedPowerHurwitzRing
 import QOU.Core.DenominatorFreeCommRingFormulations
 import QOU.InformationTheory.QGameOfLife
 import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
+import QOU.Confinement.lp_dual_stability
+import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
+import QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge
