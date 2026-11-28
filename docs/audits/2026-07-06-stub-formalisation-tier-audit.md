@@ -80,6 +80,8 @@ Each Tier-2 row is tracked as a bean (see the `stub-deaxiom` epic `6awe`).
 
 ## De-axiomatisation results — FINAL (2026-07-06)
 
+> **Umbrella CI closure (2026-11-28, bean `6awe`):** All 29/29 modules in this audit (all 10 de-axiomatised Tier-2 carriers and all 19 Tier-1 genuine theorem modules) are now imported in `folio/quantum-observable-universe/lean/QOU.lean` (`0 sorry`, `0` self-assuming candidates, `0` vacuity defects), eliminating the 25-module orphan gap so CI type-checks every carrier continuously.
+
 **10 / 10 Tier-2 carriers de-axiomatised.** The last wall,
 `CategoricalMassMarkov` (bean `2g2u`), was closed by **cross-wire** — the
 carrier's two free fields are now *derived* from the real `HeckeMassElement`:

@@ -7,10 +7,17 @@
 # to main) and in an agent session (when Actions billing blocks CI, an agent
 # runs this after its merge, or after any commit it wants published).
 #
-# Writes exactly three files on gh-pages, and nothing else in that tree:
+# Writes these files on gh-pages, and nothing else in that tree:
 #   papers/<slug>/<slug>.pdf       the PDF the root README's "full PDF" link serves
 #   papers/<slug>/<slug>.json      {commit, date, pages, bytes, errors, ...}
 #   papers/<slug>/<slug>.flat.tex  flattened source: the baseline for branch diffs
+#   papers/<slug>/chapters/<dir>.pdf  one PDF per chapter, appendix, glossary and
+#                                  index of definitions, cut from the same PDF by
+#                                  the platform's split-pdf-by-chapter.py (the
+#                                  README's per-chapter PDF column; qou site audit
+#                                  gap 3, 2026-11-28), with pdf-split-manifest.json
+#                                  beside them. A split that cannot run is said and
+#                                  skipped: it never stops the paper PDF.
 #
 # Written with scripts/lib/gh-pages-put.sh (git plumbing, no checkout of the
 # ~17k-file tree, fast-forward-only push).
@@ -86,13 +93,40 @@ PY
 FLAT="$(dirname "$PDF")/main-flat.tex"
 ( cd "$(dirname "$PDF")" && latexpand --expand-bbl main.bbl main.tex > main-flat.tex )
 
+# The per-chapter PDFs, cut from this PDF by its outline (the platform's
+# split-pdf-by-chapter.py, cat-harness-tools#2528: it reads this folio's
+# folio/<paper>/ manifest). An older pinned platform cannot read folio/, so it
+# is skipped and said, as is a split that fails; the paper PDF publishes either way.
+CHAPTERS=()
+SPLIT_DIR="$(dirname "$PDF")/chapters-pdf"
+. "$ROOT/scripts/lib/platform-root.sh"
+PLAT=$(qou_platform_root "$ROOT") || PLAT="$ROOT/folio-assistant"
+SPLIT="$PLAT/cat-harness-tools/scripts/split-pdf-by-chapter.py"
+if [ ! -f "$SPLIT" ] || ! grep -q -- '--include-appendices' "$SPLIT"; then
+  echo "::warning::per-chapter PDFs skipped: the mounted platform's split-pdf-by-chapter.py cannot read folio/ (re-pin cat-harness-tools past #2528)"
+elif ! python3 -I -c 'import pypdf' 2>/dev/null; then
+  echo "::warning::per-chapter PDFs skipped: pypdf is not installed"
+else
+  rm -rf "$SPLIT_DIR"
+  if python3 -I "$SPLIT" --pdf "$PDF" --paper "$PAPER" --repo "$ROOT" --out-dir "$SPLIT_DIR" \
+       --include-appendices --extra glossary=Glossary --extra "index-of-definitions=Index of Definitions"; then
+    for f in "$SPLIT_DIR"/*.pdf "$SPLIT_DIR"/pdf-split-manifest.json; do
+      [ -f "$f" ] && CHAPTERS+=("papers/$PAPER/chapters/$(basename "$f")=$f")
+    done
+    echo "    per-chapter PDFs: $(( ${#CHAPTERS[@]} - 1 )) file(s) -> papers/$PAPER/chapters/"
+  else
+    echo "::warning::per-chapter PDFs skipped: split-pdf-by-chapter.py failed on $PAPER (see above)"
+  fi
+fi
+
 echo "==> gh-pages: papers/$PAPER/ (${pages} pp, $bytes bytes, from $SHORT)"
 args=(-m "paper PDF: $PAPER at $SHORT (${pages} pages)
 
 Built by scripts/publish-paper-pdf.sh from $SHA."
   "papers/$PAPER/$PAPER.pdf=$PDF"
   "papers/$PAPER/$PAPER.json=$META"
-  "papers/$PAPER/$PAPER.flat.tex=$FLAT")
+  "papers/$PAPER/$PAPER.flat.tex=$FLAT"
+  ${CHAPTERS[@]+"${CHAPTERS[@]}"})
 $PUSH || args=(--no-push "${args[@]}")
 res=$(bash "$ROOT/scripts/lib/gh-pages-put.sh" "${args[@]}")
 echo "    gh-pages commit: $res"

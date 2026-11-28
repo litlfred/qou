@@ -7,6 +7,10 @@ export default proof({
   tags: ["chebyshev", "yekutieli", "hecke-algebra", "ideal"],
   uses: [
     "prop:genus-filtration-ideal",
+    "lem:genus-from-hecke-completeness",
+    "rem:torus-evaluation-block-rank",
+    "lem:chebyshev-degree-genus",
+    "lem:genus-ideal-characterisation",
     "lem:yekutieli-leading-coefficient",
   ],
 });

@@ -17666,13 +17666,13 @@
     "qou-pso0": {
      "status": "in-progress",
      "pr": null,
-     "title": "Verify math claim: GS normal-form on Dist(G) [fred2005] => flatness of specialisation",
+     "title": "Verify math claim: GS normal-form on Dist(G) [leitner2005] => flatness of specialisation",
      "infra": false
     },
     "qou-ulfe": {
      "status": "in-progress",
      "pr": null,
-     "title": "Vacuity pass on Fred2005/FormalGroups.lean (pre-existing)",
+     "title": "Vacuity pass on Leitner2005/FormalGroups.lean (pre-existing)",
      "infra": false
     },
     "qou-znz5": {

@@ -48,7 +48,7 @@ LEAN_EXPECTED = {"definition", "theorem", "lemma", "proposition", "corollary"}
 LEAN_PACKAGES = {  # lean.ref prefix -> Lake package root (folio-assistant schemas/lean-packages.ts)
     "qou": "folio/quantum-observable-universe/lean",
     "ugb": "folio/unital-groebner-bases/lean",
-    "fred2005": "folio/fred2005-formal-groups/lean",
+    "leitner2005": "folio/leitner2005-formal-groups/lean",
 }
 
 # Criterion groups, in display order. First match wins.

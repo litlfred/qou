@@ -29,7 +29,7 @@ namespace BorrowedNameKernel
 
 /-- Corpus modules, as opposed to Mathlib/core. -/
 def isCorpus (m : Name) : Bool :=
-  (`QOU).isPrefixOf m || (`UGB).isPrefixOf m || (`Fred2005).isPrefixOf m
+  (`QOU).isPrefixOf m || (`UGB).isPrefixOf m || (`Leitner2005).isPrefixOf m
 
 /-- Module a declaration was compiled in (`none` for the current module). -/
 def modOf (env : Environment) (c : Name) : Option Name := do
@@ -126,7 +126,7 @@ def valueOnlyProjects (env : Environment) (self : Name) (v : Expr) : Bool :=
     predicate's false-positive class -- a proof that reads one class field and
     then does real work through Mathlib is indistinguishable from a bare
     projection, because nothing in `Row` counts Mathlib at all (`isCorpus` is
-    QOU/UGB/Fred2005, so `valueForeign` excludes it too).
+    QOU/UGB/Leitner2005, so `valueForeign` excludes it too).
 
     This list is the plumbing half, so the remainder can be counted. -/
 def isPackaging (c : Name) : Bool :=

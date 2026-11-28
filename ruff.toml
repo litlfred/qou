@@ -1,0 +1,12 @@
+# qou ruff configuration (lint baseline 2026-11-28, bean qou-p52r).
+#
+# The must-pass set shared by every repository on the platform: syntax errors
+# (E9), broken comparisons (F63), misplaced statements (F7), undefined names
+# (F82), unused imports (F401) and star imports (F403). qou does not pass it
+# yet: scripts/lint-gates.sh reports the counts and ratchets them against
+# scripts/lint-baseline.json, and the post-merge QA sweep runs it. Triage the
+# F821 undefined names first, then F401.
+#
+# Do not widen this selection to reformat or restyle files nobody touched.
+[lint]
+select = ["E9", "F63", "F7", "F82", "F401", "F403"]
