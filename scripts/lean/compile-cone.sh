@@ -5,7 +5,7 @@
 # cannot be built in isolation -- its cone has to come first. This walks
 # imports depth-first, compiles the leaves, then the module.
 #
-# Only QOU/UGB/Fred2005 imports are followed; Mathlib comes from the restored
+# Only QOU/UGB/Leitner2005 imports are followed; Mathlib comes from the restored
 # lake-cache and is never rebuilt (a `lake build` here would EVICT that cache
 # -- see AGENTS.md and bean qou-r13s).
 #
@@ -33,7 +33,7 @@ compile() {
   [[ -f "$src" ]]   || { echo "  no source: $m" >&2; return 1; }
   # deps first
   while read -r dep; do
-    case "$dep" in QOU*|UGB*|Fred2005*) compile "$dep" ;; esac
+    case "$dep" in QOU*|UGB*|Leitner2005*) compile "$dep" ;; esac
   done < <(grep -oP '^import \K\S+' "$src")
   mkdir -p "$(dirname "$olean")"
   if timeout "${CONE_TIMEOUT:-300}" lean "$src" -o "$olean" >/dev/null 2>&1; then

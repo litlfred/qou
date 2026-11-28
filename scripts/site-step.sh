@@ -29,8 +29,8 @@
 #   beans      (site) the work plan, /beans/ (cat-harness-tools beans-board.ts).
 #   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
-#              (owner, 2026-11-24, "separate qou, UGB and Fred2005 into own
-#              lean sub-KGs"): /lean/qou/, /lean/ugb/, /lean/fred2005/, and
+#              (owner, 2026-11-24, "separate qou, UGB and Leitner2005 into own
+#              lean sub-KGs"): /lean/qou/, /lean/ugb/, /lean/leitner2005/, and
 #              /lean/ a page listing them. Each is folio-assistant-sci
 #              lean-kg-publish --from-kg over the Lean store mounted at lean/
 #              (qou.json `lean-docs`), so the site never builds Lean. With
@@ -52,7 +52,7 @@ PLAT=$(qou_platform_root "$ROOT") || { echo "site-step: no platform (mount the l
 TOOLS="$PLAT/cat-harness-tools/scripts"
 mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
-LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases fred2005:fred2005-formal-groups"
+LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
 
 # Stage the Lean sub-KGs under $1/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.

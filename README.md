@@ -123,11 +123,11 @@ and shows `—` for a chapter that has not been published.
 
 ### Integration of Skewed-Poisson Structures on Non-commutative Formal Groups
 
-[`folio/fred2005-formal-groups/`](folio/fred2005-formal-groups/)
+[`folio/leitner2005-formal-groups/`](folio/leitner2005-formal-groups/)
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Formal Groups and the Lifting Theorem | [`formal-groups-chapter/`](folio/fred2005-formal-groups/formal-groups-chapter/) | — |
+| 0 | Formal Groups and the Lifting Theorem | [`formal-groups-chapter/`](folio/leitner2005-formal-groups/formal-groups-chapter/) | — |
 
 ### QOU Visualizer
 
@@ -370,7 +370,7 @@ by Lean modulo a single, named, axiomatised input.
 
 | Module | Source |
 |--------|--------|
-| `Fred2005.FormalGroups` | `FormalGroups.lean` |
+| `Leitner2005.FormalGroups` | `FormalGroups.lean` |
 
 <!-- folio:lean-modules:end -->
 
@@ -468,7 +468,7 @@ SVGs and JSON inline.
 > removed: neither `blueprint/` nor `docs/` exists on `gh-pages`, so both
 > links were dead in either column.  The Lean docs are published at
 > `lean/` (index `lean/index.html`), which is what the row above points at. They
-> were rebuilt 2026-10-11 with doc-gen4, pruned to the QOU, UGB and Fred2005
+> were rebuilt 2026-10-11 with doc-gen4, pruned to the QOU, UGB and Leitner2005
 > modules and wrapped in the harness navbar; until then they sat at `lean/docs/`
 > and covered only 27 of those modules.
 >

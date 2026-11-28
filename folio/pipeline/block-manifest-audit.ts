@@ -93,7 +93,7 @@
  * was bounded to one chapter. That miss is why `--diff` now warns on an
  * unlisted block and not only an unloadable one.
  *
- * `fred2005-formal-groups`, `bach2013-double-slit` and `visualizer` are clean
+ * `leitner2005-formal-groups`, `bach2013-double-slit` and `visualizer` are clean
  * on both levels. `unital-groebner-bases` carries a whole second generation of
  * itself — 2 of its 3 chapter directories
  * (`introduction`, `buchberger-and-pbw`, 8 blocks) are absent from the paper

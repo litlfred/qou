@@ -240,7 +240,7 @@ surface the duplicates in step 6) saves a full review cycle.
 
 ## 4. 100% Lean — build + resolutions
 
-- Run **`lake build QOU UGB Fred2005`** from the repo root. Name the three
+- Run **`lake build QOU UGB Leitner2005`** from the repo root. Name the three
   library targets; do **not** run a bare `lake build` there.
 
   A bare `lake build` at the root **builds nothing and exits 0**
@@ -264,7 +264,7 @@ surface the duplicates in step 6) saves a full review cycle.
   The root workspace has its *own* `.lake/packages/mathlib`, separate from each
   paper's. A sandbox that has been building per-paper (`cd content/<paper>/lean
   && lake build`) has a warm cache in the **paper's** checkout and a cold one at
-  the root, so the first `lake build QOU UGB Fred2005` there starts compiling
+  the root, so the first `lake build QOU UGB Leitner2005` there starts compiling
   Mathlib **from source** — observed going through
   `Mathlib/Algebra/Order/AbsoluteValue/Basic.lean` and friends, which is hours,
   not minutes, and silently: the output looks like ordinary build progress.
@@ -285,7 +285,7 @@ surface the duplicates in step 6) saves a full review cycle.
   | root `mathlib` oleans | **6990** | — | **334** |
   | oleans written | — | 536 | — |
   | …under `mathlib`/`aesop`/`batteries` | — | **520** | — |
-  | …under `QOU`/`UGB`/`Fred2005` | — | **0** | — |
+  | …under `QOU`/`UGB`/`Leitner2005` | — | **0** | — |
 
   Oleans restored by `tar` carry no `.trace` files, so **Lake treats them as
   stale, rebuilds them from source, and evicts them as it goes** (AGENTS.md
@@ -391,7 +391,7 @@ surface the duplicates in step 6) saves a full review cycle.
     *this* container's olean tree. A container restored from an older cache has
     a larger closure and needs its own run. Two sessions measured the same
     dependency as stale and as current, and both were right.
-  * **Sibling packages (UGB, Fred2005) are not swept** by either script.
+  * **Sibling packages (UGB, Leitner2005) are not swept** by either script.
 
   Bean `qou-56qy`.
 
@@ -407,7 +407,7 @@ surface the duplicates in step 6) saves a full review cycle.
   ```bash
   (cd folio/quantum-observable-universe/lean && lake build)
   (cd folio/unital-groebner-bases/lean      && lake build)
-  (cd folio/fred2005-formal-groups/lean     && lake build)
+  (cd folio/leitner2005-formal-groups/lean     && lake build)
   ```
 
   What is *not* acceptable is the bare root `lake build`, which compiles nothing

@@ -34,7 +34,7 @@ auto-derived at runtime.
 | Old | New |
 |-----|-----|
 | `bach2013-double-slit/ch0-*` | `bach2013-double-slit/<slug>/` |
-| `fred2005-formal-groups/ch0-*` | `fred2005-formal-groups/<slug>/` |
+| `leitner2005-formal-groups/ch0-*` | `leitner2005-formal-groups/<slug>/` |
 | `unital-groebner-bases/ch0-*, ch1-*, ch2-*` | `unital-groebner-bases/<slug>/` |
 | `visualizer/ch0-*` | `visualizer/<slug>/` |
 

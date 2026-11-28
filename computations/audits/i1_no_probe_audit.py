@@ -74,7 +74,7 @@ WITNESS_DIR = HERE.parent
 LEAN_PKG_ROOTS = {
     "qou": CONTENT_ROOT / "quantum-observable-universe" / "lean",
     "ugb": CONTENT_ROOT / "unital-groebner-bases" / "lean",
-    "fred2005": CONTENT_ROOT / "fred2005-formal-groups" / "lean",
+    "leitner2005": CONTENT_ROOT / "leitner2005-formal-groups" / "lean",
 }
 
 PROVABLE_KINDS = ("theorem", "proposition", "lemma", "corollary")

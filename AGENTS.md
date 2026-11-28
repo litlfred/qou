@@ -4511,12 +4511,12 @@ The repo uses a **single root Lake workspace** (`/lakefile.toml`,
 |---------|-----------------|----------------|
 | `qou` | `folio/quantum-observable-universe/lean/` | `QOU` |
 | `ugb` | `folio/unital-groebner-bases/lean/` | `UGB` |
-| `fred2005` | `folio/fred2005-formal-groups/lean/` | `Fred2005` |
+| `leitner2005` | `folio/leitner2005-formal-groups/lean/` | `Leitner2005` |
 
 **Preferred build commands** (always run from repo root):
 
 ```bash
-lake build QOU UGB Fred2005   # build every paper package
+lake build QOU UGB Leitner2005   # build every paper package
 lake build QOU                # single paper library
 lake exe cache get            # fetch Mathlib cache for the workspace
 ```
@@ -4571,7 +4571,7 @@ lean: { ref: "qou:QOU.Torsion.lifting_exists" }
 lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 ```
 
-- **Package prefix** must be one of `qou`, `ugb`, `fred2005` — see
+- **Package prefix** must be one of `qou`, `ugb`, `leitner2005` — see
   `folio-assistant/schemas/lean-packages.ts` for the registry and
   `parseLeanRef()` helper.
 - The legacy `decl:` / `file:` shape is **removed**.  Validation fails
@@ -5931,7 +5931,7 @@ lake exe cache get && lake build
 # Or build a single paper package
 lake build QOU        # quantum-observable-universe
 lake build UGB        # unital-groebner-bases
-lake build Fred2005   # fred2005-formal-groups
+lake build Leitner2005   # leitner2005-formal-groups
 ```
 
 ### Local Mathlib cache
@@ -6025,9 +6025,9 @@ git fetch --depth=1 origin "$BR" \
 # used, because the real limit is a per-session quota near 38G.
 
 # 🟩 RESEEDED 2026-11-21, head `7c61a1ba876` (bean qou-56qy): an incremental
-# `lake build QOU UGB Fred2005` at main 9428c3511c, 7464 jobs green. 24 parts,
+# `lake build QOU UGB Leitner2005` at main 9428c3511c, 7464 jobs green. 24 parts,
 # 2.1 GB, 61436 tar entries: 7478 oleans / 7479 traces (mathlib 3697, QOU 3466,
-# UGB 35, Fred2005 2). Paper paths are stored as `folio/...`, so the
+# UGB 35, Leitner2005 2). Paper paths are stored as `folio/...`, so the
 # content->folio transform below is a no-op on this seed. Checked: a clean
 # restore plus scripts/lake-restore-package-git.sh, then `lake build`, rebuilds
 # 0 modules. The figures below (a792c46d01b, 2026-09-06) are history.
@@ -6035,7 +6035,7 @@ git fetch --depth=1 origin "$BR" \
 # 🛑 MEASURE the traces; do NOT assume them either way. This block used to state
 # flatly that "a RESTORED tree has oleans but NO .trace files". That WAS true and
 # is now FALSE for this branch: `lake-cache/qou-v4-24-0` was RESEEDED AGAIN
-# 2026-09-06 from a full `lake build QOU UGB Fred2005`, then GAP-FILLED the same
+# 2026-09-06 from a full `lake build QOU UGB Leitner2005`, then GAP-FILLED the same
 # day. Measured on the branch head `a792c46d01b` (part19 of a 20-part seed
 # stamped "fresh f897ebc"; parts 00-19 are 19x94371840 + 28770096 B = 1.70 GiB):
 # **6492 oleans / 6492 PAIRED traces = 100.0% coverage**, 32461 tar entries,
@@ -6090,9 +6090,9 @@ git fetch --depth=1 origin "$BR" \
 # real build and risks the cache). Keep preferring lean-direct.
 #
 # The eviction, measured 2026-08-15 (bean qou-r13s) running `lake build QOU UGB
-# Fred2005` at the root against an UNTRACED restore: root mathlib oleans
+# Leitner2005` at the root against an UNTRACED restore: root mathlib oleans
 # 6990 -> 334, and of the 536 oleans written in ten minutes, 520 were
-# mathlib/aesop/batteries and ZERO were QOU/UGB/Fred2005. It is silent — the
+# mathlib/aesop/batteries and ZERO were QOU/UGB/Leitner2005. It is silent — the
 # output reads as ordinary build progress. Verify with lean-direct instead
 # (2.4 s vs 50 minutes of nothing); guard any build step with:
 #     [ -f "$ROOT/.lake/RESTORED-NO-TRACES" ] && echo "restored — do NOT lake build"
@@ -6277,7 +6277,7 @@ re-restore the cache branch before `lean`-direct. Full recipe + recovery:
 > computed against *this* container's olean tree, so a result is
 > **container-scoped**: two sessions measured the same dependency as stale and
 > as current, and both were right. And neither script sweeps the **UGB** or
-> **Fred2005** packages.
+> **Leitner2005** packages.
 >
 > **A source-change count is the wrong population.** Six of those 74 have no
 > olean at all — a *new* file inherits its dependencies' staleness without ever
@@ -6436,7 +6436,7 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 | `lakefile.toml`, `lean-toolchain` | **Root Lake workspace** — aggregates every paper package; `lake build` here builds all |
 | `folio/quantum-observable-universe/lean/` | `qou` Lake package (lib: `QOU`) |
 | `folio/unital-groebner-bases/lean/` | `ugb` Lake package (lib: `UGB`) |
-| `folio/fred2005-formal-groups/lean/` | `fred2005` Lake package (lib: `Fred2005`) |
+| `folio/leitner2005-formal-groups/lean/` | `leitner2005` Lake package (lib: `Leitner2005`) |
 | `folio-assistant/schemas/lean-packages.ts` | Registry mapping `lean.ref` URI prefixes → Lake packages |
 | `blueprint/src/` | LeanBlueprint source (content.tex, preamble.tex, web.tex, print.tex) |
 | `home_page/` | Jekyll landing page for GitHub Pages |
