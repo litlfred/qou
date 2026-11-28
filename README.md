@@ -113,13 +113,20 @@ and shows `—` for a chapter that has not been published.
 | 1 | Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings | [`unital-groebner-bases-chapter/`](folio/unital-groebner-bases/unital-groebner-bases-chapter/) | — |
 | 2 | Buchberger's Theorem and the PBW Corollary | [`buchberger-and-pbw/`](folio/unital-groebner-bases/buchberger-and-pbw/) | — |
 
-### Integration of Skewed-Poisson Structures on Non-commutative Formal Groups
+### Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic
 
 [`folio/leitner2005-formal-groups/`](folio/leitner2005-formal-groups/)
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Formal Groups and the Lifting Theorem | [`formal-groups-chapter/`](folio/leitner2005-formal-groups/formal-groups-chapter/) | — |
+| 0 | Introduction | [`introduction/`](folio/leitner2005-formal-groups/introduction/) | — |
+| 1 | Deformation Theory | [`deformation-theory/`](folio/leitner2005-formal-groups/deformation-theory/) | — |
+| 2 | Gröbner–Shirshov Bases | [`groebner-shirshov-bases/`](folio/leitner2005-formal-groups/groebner-shirshov-bases/) | — |
+| 3 | Formal Groups | [`formal-groups/`](folio/leitner2005-formal-groups/formal-groups/) | — |
+| 4 | Deformations and $\mathbb{G}_a^n$ | [`deformations-and-ga/`](folio/leitner2005-formal-groups/deformations-and-ga/) | — |
+| 5 | Commutative Approximation | [`commutative-approximation/`](folio/leitner2005-formal-groups/commutative-approximation/) | — |
+| 6 | Concluding Remarks | [`concluding-remarks/`](folio/leitner2005-formal-groups/concluding-remarks/) | — |
+| 7 | Errata | [`errata/`](folio/leitner2005-formal-groups/errata/) | — |
 
 ### QOU Visualizer
 
