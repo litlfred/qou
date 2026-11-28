@@ -2195,3 +2195,4 @@ import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge
 import BraidKnotOctonion.FourOneQZeilbergerBarParity
 import QOU.MassTheory.RingEnergyDlogJetPairCancellation
 import QOU.Transcendental.MassTheory.DilogPartBAECapstone
+import QOU.Core.CatalanConstantTermPeriodResidues
