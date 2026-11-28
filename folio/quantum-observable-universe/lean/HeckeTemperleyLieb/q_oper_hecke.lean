@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Ring.Int.Defs
 
 /-!
 # QOU.QGeometricLanglands.q_oper_hecke — conjecture carrier (content-bearing, no instance)
@@ -14,10 +14,12 @@ irreducible $q$-Hecke eigensheaf). **No instance is provided anywhere in this
 file.** Downstream theorems take `[q_oper_hecke]` or
 `[QOperEigensheafEigenvalueCorrespondence ...]` as an explicit hypothesis.
 
-Mathlib carries no geometric-Langlands / $q$-$\mathcal{D}$-module
-machinery, so $q$-opers and eigensheaves are abstracted as class
-parameters and the irreducibility and eigenvalue matching relations
-are the asserted content.
+## Base ring (§7c) — zero `Real.*`
+
+All fields (`QOper`, `Eigensheaf : Type`, `operEigenvalue`, `sheafEigenvalue : _ → ℕ → ℤ`)
+live over pure types, `ℕ`, and `ℤ` (`0` `Real.*` imports). See
+`QOU.InformationTheory.QGLPolyJetAndBringGaugeBridges` for a constructive non-vacuous
+`QOperEigensheafEigenvalueCorrespondence` instance on `MathlibExt.CategoricalPolyJets.PolyJetCat ℚ`.
 -/
 
 namespace QOU.QGeometricLanglands
