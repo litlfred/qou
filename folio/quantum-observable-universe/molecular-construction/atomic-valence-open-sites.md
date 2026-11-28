@@ -4,4 +4,4 @@ $$
   v(Z) = \min\bigl(Z_{\mathrm{val}},\; 2n_{\mathrm{val}}^2 - Z_{\mathrm{val}}\bigr).
 $$
 
-A **lone pair** is an electron pair whose $\Phi_1$ contribution is lower when bound to a single nucleus than when shared.
+A **lone pair** is an :refterm[electron]{#electron-knot} pair whose $\Phi_1$ contribution is lower when bound to a single :refterm[nucleus]{#stable-nucleus} than when shared.

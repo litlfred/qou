@@ -1,4 +1,4 @@
-The Borromean braid $\mathcal{B}_3 = (\sigma_0 \sigma_1^{-1})^3$ is shown to be a local, rather than global, minimum of the categorical action.
+The Borromean braid $\mathcal{B}_3 = (\sigma_0 \sigma_1^{-1})^3$ is shown to be a local, rather than global, minimum of the :refterm[categorical action]{#categorical-action}.
 
 ## Global minimum
 
