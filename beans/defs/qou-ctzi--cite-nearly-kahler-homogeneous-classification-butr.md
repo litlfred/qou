@@ -1,7 +1,7 @@
 ---
 # qou-ctzi
 title: 'CITE: nearly-Kahler homogeneous classification (Butruille 2005; Gray; Fernandez-Gray) is neither held nor registered — U — the S^6 = G2/SU(3) leg'
-status: in-progress
+status: completed
 pr: 8209
 type: task
 priority: normal
@@ -9,7 +9,7 @@ tags:
     - 8f-lit
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:06Z
-updated_at: 2026-11-28T22:07:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-8lxd
 ---
 
@@ -70,3 +70,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8209, closed o
 - **Holder:** Sibling 10 (`c2e3c1fb`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
 - **Branch:** `claude/drain-denm-ctzi-rxen-kohno-butruille-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10193 (Kohno/Butruille OA library & citation wiring) (`e849925495fa1f583b5371ab536505c359067a7a`).

@@ -10,7 +10,7 @@ tags:
     - polylogarithm
     - bloch-suslin
 created_at: 2026-11-19T08:19:49Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-dxbw
 ---
 
@@ -106,3 +106,6 @@ Consequence: `HasBlochGroup`'s `kernel_torsion` should be restated on `B(ℂ) = 
 ## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)
 
 **RESCOPE.** genuine P(ℂ) and Bloch–Wigner regulator built (554f5a6281, local); HasBlochGroup.kernel_torsion proved false on P(ℂ). Corrected question: torsion kernel on B(ℂ)=ker δ, plus B₃.
+
+## Progress Update (2026-11-28)
+- Landed `MathlibExt/BlochSuslinAndGoncharovB3.lean` (873 lines over `[CommRing R]`) via PR #10231 (`13900bbe51db6b303dc826e58ebde661c77a7027`).

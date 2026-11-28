@@ -1,13 +1,13 @@
 ---
 # qou-jy04
 title: 'Phase 3 route 1: Stein + Kerov-CLT reduction Cov(f,Σ3)~E[f]Cov(ln f,Σ3)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:21:37Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-m6dn
 ---
 
@@ -33,3 +33,8 @@ No physics premise in this bean is affected by the rulings in docs/coordination/
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES. Stein + Kerov-CLT reduction; pure combinatorics, no premise touched.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws12-pr9180 (`a508bf94`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
+- **Branch:** `claude/drain-uabo-close-and-ik5e-jy04-jack-stein-20261128`

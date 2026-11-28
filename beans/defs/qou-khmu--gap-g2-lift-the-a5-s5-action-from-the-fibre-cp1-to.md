@@ -1,7 +1,7 @@
 ---
 # qou-khmu
 title: 'GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - research
     - open-derivation
 created_at: 2026-11-21T07:30:00Z
-updated_at: 2026-11-28T22:15:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-6qbv
 ---
 Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.
@@ -44,3 +44,6 @@ A lift of the A₅ action from the fibre P(V) ≅ ℂP¹ to a base curve is the 
 - **Holder:** Sibling 7 (`d24ec6e1`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`
 - **Branch:** `claude/drain-khmu-icosahedral-branched-covers-20261128`
+
+## Progress Update (2026-11-28)
+- Landed `QOU/BringsSurface/IcosahedralBranchedCoversG2.lean` (901 lines, `0 sorry`, `0 Real.*`) via PR #10203; GAP G2 remains open per AGENTS.md §13a (`2e59200c899f5b5af67f046f4d763dbe6c45cd63`).

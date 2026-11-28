@@ -1,13 +1,13 @@
 ---
 # qou-x09d
 title: 'GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - 8f-decide
 created_at: 2026-11-27T20:00:00Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-x08k
 ---
 
@@ -30,3 +30,6 @@ Open (keep this bean open until the math closes):
 - **Holder:** Sibling 1 (`487a37fa`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`
 - **Branch:** `claude/drain-x09d-exterior-pivotal-wedge-duality-20261128`
+
+## Progress Update (2026-11-28)
+- Landed `ExteriorPivotalWedgeDuality.lean` via PR #10196 (`2ad9df42f6fa89d95145eac132153fad04e5b7dd`).

@@ -1,13 +1,13 @@
 ---
 # qou-6bla
 title: One notation per object — consolidate the ℏ_q spelling family; the q-integer split is the literature carve-out
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:38:14Z
-updated_at: 2026-11-28T22:15:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-lv2z
 ---
 
@@ -78,3 +78,6 @@ Was in-progress with no bean update since 2026-08-30 and no main commit naming i
 - **Holder:** Sibling 2 (`96be6f9a`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase`
 - **Branch:** `claude/drain-6bla-hbarq-consolidation-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10210 (`MathlibExt/HbarQCanonical.lean` + 38-file `hbarQ = 1 - q^-1` consolidation) (`7faea5a42bf5c60ea60fc95ab6c4527860e867ad`).

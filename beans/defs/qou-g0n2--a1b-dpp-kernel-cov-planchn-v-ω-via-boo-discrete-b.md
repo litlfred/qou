@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T16:37:35Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-m6dn
 ---
 
@@ -38,3 +38,6 @@ No physics premise in this bean is affected by the rulings in docs/coordination/
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES. BOO discrete-Bessel kernel for Cov(N_v, omega3); pure Plancherel, no anchor or word. Untouched by 2026-11-15..22 rulings.
+
+## Progress Update (2026-11-28)
+- Landed `[CommRing R]` `P(X) = X(X-1)R(X)` covariance factorization in `HookSquareContentAndMayaPolynomial.lean` via PR #10221 (`3adf2e55d0ba3ac7492dff1b0604bebc08ad93da`).

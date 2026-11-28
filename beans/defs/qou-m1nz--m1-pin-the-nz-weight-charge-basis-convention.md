@@ -1,7 +1,7 @@
 ---
 # qou-m1nz
 title: Route C M1 BLOCKER — pin the Neumann-Zagier weight / charge-basis convention so the certified 3d-index reproduces the GGM eq-(61) Stokes tower
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-11T10:30:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T23:31:27Z
 parent: b9cj
 ---
 
@@ -54,3 +54,8 @@ They agree through q¹³: 1, −8, −9, 18, 46, 90, 62, 10, −170, −424, −
 The earlier "substrate-point agreement vs coefficient disagreement" tension is probably the same cycle mix-up. That is not checked here. Route C M2 (qou-m3ad / gz37) is unblocked on the 4₁ side. Recommend `completed` once #9739 merges (owner card).
 
 **Credit, added the same day:** `qou-m3ad` Part 7 (2026-09-07) already used the convention e = meridian, m = longitude, and reproduced GGM (102) for 5₂ with it (`aomega_m3_rotated_index_three_knots_probe.py`). That finding was never carried back to this bean. #9739 adds the 4₁ case against the printed eq (61), and an independent Stokes-side computation from W₋₁(q), through q¹³.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws2-bridge-hecke (`b9bebe13`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws2-bridge-hecke`
+- **Branch:** `claude/drain-m1nz-figure-eight-rotated-3d-index-pin-20261128`

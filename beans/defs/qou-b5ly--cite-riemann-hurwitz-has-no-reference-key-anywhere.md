@@ -1,13 +1,13 @@
 ---
 # qou-b5ly
 title: 'CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:49Z
-updated_at: 2026-11-28T22:07:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-1qhv
 ---
 
@@ -71,3 +71,6 @@ The cite-intake work above landed on main. The verdict was done-partial, so the 
 - **Holder:** Sibling 11 (`e98f8bcc`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
 - **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10190 (eightfold/RH/GB citation drain) (`612c9ba0da87aec44a35415df95545bd35476c1e`).

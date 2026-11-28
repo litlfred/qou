@@ -1,13 +1,13 @@
 ---
 # qou-vbjg
 title: 'One-voice remediation: 386 blocks fail voice-branch-jargon'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T12:00:00Z
-updated_at: 2026-10-04T15:14:59Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -387,3 +387,6 @@ Follow-ups that outlived this bean, all recorded and none silently dropped:
   path passes silently — several dead links surfaced by hand during this work;
 * `substrate wall`, 108 uses and defined nowhere. Manuscript voice, not branch
   jargon, so out of scope here — but underdefined.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PRs #10202 (`f48c14debca4`), #10216 (`83e921758426`), #10219 (`37ccea5c443b`), and #10222 (`13167720879c`) — closed repo-wide across all 3,907 monograph blocks (0 commentary, 0 L1-L5 leaks, 0 raw labels, `link-defined-terms` 138 -> 6) (`13167720879c99b89b5d1c8358ce11cdbb70d163`).

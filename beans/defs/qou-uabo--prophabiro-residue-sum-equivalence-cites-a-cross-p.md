@@ -1,14 +1,14 @@
 ---
 # qou-uabo
 title: prop:habiro-residue-sum-equivalence cites a cross-pipeline witness that does not exist
-status: todo
+status: in-progress
 pr: 8250
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T23:12:20Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-avtq
 ---
 
@@ -202,3 +202,11 @@ Lean-direct check: exit 0. Axioms are standard only.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8250, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-15: "qou-uabo resolved: the block quotes the path its own producer calls non-canonical"). The work may be partly or fully done. Read the bean before you close it.
+
+## Progress Update (2026-11-28)
+- Landed 3-path 105/85-dps Convention-D `markov_pipeline_cross_validator.py` via PR #10225 (`86a920386fd2aea4adffaf8d1c49356325ade324`).
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws12-pr9180 (`a508bf94`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
+- **Branch:** `claude/drain-uabo-close-and-ik5e-jy04-jack-stein-20261128`

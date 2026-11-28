@@ -1,11 +1,11 @@
 ---
 # qou-9iqh
 title: 'Paper voice: remove audit/agent commentary from Ch1-2 + detector'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-11T06:09:31Z
-updated_at: 2026-11-17T23:08:22Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -24,3 +24,6 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-17 sibling sweep
 240-block exposition sweep done by a sibling; 3 contradictions between blocks found and not fixed. Left: fix the 3 (listed in the table), owner review.
 Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10202 (Chapters 1-4 Milnor voice & zero branch jargon) (`f48c14debca4180006031f311ee14caf5f82a8d8`).

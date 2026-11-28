@@ -1,13 +1,13 @@
 ---
 # qou-pbjv
 title: 'Infra: Hecke algebra H_n(q) as braided monoidal category in Lean (n≥3) — τ-functor F1/F2 source'
-status: in-progress
+status: completed
 type: feature
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T23:53:03Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-o9ge
 ---
 
@@ -27,3 +27,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed o
 - **Holder:** Sibling 9 (`62596b78`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6`
 - **Branch:** `claude/drain-pbjv-hecke-braided-monoidal-category-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10226 (`HeckeTemperleyLieb/HeckeBraidedMonoidalCategory.lean` 3,245 lines `BraidedCategory (HeckeCat R q)` + Jimbo `U_q(gl_d)` functor) (`eeec4fd3adf05eb8b98f468f26303af07d17124e`).

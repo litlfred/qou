@@ -1,13 +1,13 @@
 ---
 # qou-960k
 title: Quantum Teichmuller is held in 35 library dirs and used in ZERO content blocks
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:54Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -53,3 +53,8 @@ correcting is the opposite over-read, which the bean's framing invites.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8434, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws17-oa-exp-tangent (`5dae88fc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws17-oa-exp-tangent`
+- **Branch:** `claude/drain-960k-quantum-teichmuller-higher-rank-gluing-20261128`

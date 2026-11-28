@@ -1,13 +1,13 @@
 ---
 # qou-jl8h
 title: 'Triage batch: QOU-core arXiv orphans (~40)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T15:38:27Z
-updated_at: 2026-10-04T15:25:10Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-1qhv
 ---
 
@@ -25,3 +25,6 @@ Still open: a relevance verdict (core / supporting / tangential / not-relevant) 
 ## 2026-11-22: relevance verdicts for the 188 uncited arXiv papers
 
 All 188 read from abstracts and given a verdict: core 18 (17 works; ENO math/0203060 is held twice, v10 and v11, neither marked duplicate), supporting 83, tangential 72, not-relevant 15. Table: /mnt/project-files/library-triage/uncited-arxiv-verdicts.md. Next: reference entries for the core papers (needs owner OK for the PR).
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10229 (knot-energy & Habiro citation/library wiring) (`4a0813be74512d3830090fa536b3df320628ea75`).

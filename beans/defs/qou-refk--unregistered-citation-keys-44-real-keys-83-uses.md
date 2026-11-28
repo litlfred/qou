@@ -1,13 +1,13 @@
 ---
 # qou-refk
 title: 'UNREGISTERED CITATION KEYS: 46 real bibliography keys cited with no references.ts entry'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T09:00:00Z
-updated_at: 2026-10-04T15:25:18Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -113,3 +113,6 @@ Do NOT bulk-register from memory. That is exactly how the wrong NZ DOI got in.
 written here cannot be verified in-session; the three already added carry
 explicit "not independently verified" notes for that reason. Either verify
 against a reachable source or carry the caveat.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10201 (`check-citation-keys.py --strict` driven 70 -> 0 across all 11,280 sites) (`c8098e80d022952c7c4890fb633afa0a52aa61fc`).

@@ -1,7 +1,7 @@
 ---
 # qou-ltwg
 title: 'M4 [Mathlib4 Infra]: General-n Iwahori–Hecke H_n(q), Hoefsmit/Murphy Bases, Ocneanu Markov Trace & Macdonald/Plancherel'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - hecke-algebra
     - representation-theory
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-20T15:45:46Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-dxbw
 ---
 
@@ -94,3 +94,11 @@ parent: qou-dxbw
 Earlier this session I described "a genuine Markov trace on H_∞(q) at q≠1" as open. That was
 wrong: HeckeColimitMarkovTrace (convention D) and WenzlMarkovTraceInstance (every level r)
 already had it. What was open was arbitrary z; closed in PR #8689 (see qou-uer7).
+
+## Progress Update (2026-11-28)
+- Landed `HeckeTemperleyLieb/GeneralNJucysMurphyAndBernsteinCenter.lean` (1,183 lines) via PR #10227 (`e5479cc614cc`) (`e5479cc614cc1895385a616a16a0c757c6c7847b`).
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws16-stalled-prs (`292fbece`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws16-stalled-prs`
+- **Branch:** `claude/drain-ltwg-general-n-ocneanu-markov-trace-20261128`

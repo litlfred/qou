@@ -2,7 +2,7 @@
 # qou-oaex
 $schema: bean/1.0.0
 title: 'Agy: fetch and ingest six-pillar exp / tangent / Magnus / KZ / q-exponential / Hasse-Schmidt / Malcev / Jucys-Murphy open-access sources'
-status: in-progress
+status: completed
 type: task
 priority: high
 owner: Antigravity
@@ -13,7 +13,7 @@ tags:
     - open-access
     - stability
 created_at: 2026-11-28T22:02:00Z
-updated_at: 2026-11-28T22:07:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-s028
 ---
 
@@ -50,3 +50,6 @@ parent: qou-s028
    - [ ] Isaev–Ogievetsky (`math-ph/0010019`, 2001/2005)
    - [ ] Ram (`q-alg/9511023`)
    - [ ] Murphy (1992, 1995)
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PRs #10199 (`034ed61a753c`), #10211 (`e59ec7846865`), #10215 (`7389a436b1a`), #10220 (`6e0070874031`), #10227 (`e5479cc614cc`), and #10230 (`658fed9440b4`) — all 6 pillars ingested, proved over `[CommRing R]`/`[Ring A]`, and synthesized in Ch 5 (`658fed9440b4107daac4a2758f3f2f4562b552bf`).

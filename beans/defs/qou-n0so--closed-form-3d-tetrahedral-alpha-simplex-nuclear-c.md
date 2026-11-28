@@ -1,11 +1,11 @@
 ---
 # qou-n0so
 title: Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination & Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-11-19T06:42:39Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-v2om
 ---
 
@@ -51,3 +51,6 @@ Nuclide |  Z |   N |   A | B_AME (MeV) | E_C (MeV) | B_old (MeV) | B_old nn-shar
 - **Holder:** Sibling 8 (`a508bf94`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
 - **Branch:** `claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10194 (3D tetrahedral alpha-simplex & retire cluster) (`36590738ae39be069d7fcc2b77ca6437c19fe95d`).

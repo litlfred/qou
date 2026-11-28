@@ -1,13 +1,13 @@
 ---
 # qou-tk1r
 title: Cite [deturck-gluck2008] at content/schema/references.ts
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:34:11Z
-updated_at: 2026-11-21T12:54:01Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-1qhv
 ---
 
@@ -29,3 +29,6 @@ Status stays in-progress until PR #8818 merges.
 ## 2026-11-21 — PR #8818 merged
 
 The cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10205 (Volkov 2005 & Ruijsenaars 1997 wired at `FaddeevPhiFullUniqueness.lean`) (`221f27296d7b303da28a5b787ae758e61e91b4bd`).

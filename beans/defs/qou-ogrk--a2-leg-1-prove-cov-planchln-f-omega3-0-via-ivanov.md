@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:30:08Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-m6dn
 ---
 
@@ -63,3 +63,6 @@ Plus: moment signs alone cannot give it (main, YoungDiagramKernelA2MomentSkeleto
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES. Pure Plancherel combinatorics (Cov(ln f, omega3)); no ruling of 2026-11-15..22 touches a premise. Live sufficient leg of qou-x631.
+
+## Progress Update (2026-11-28)
+- Landed `HeckeTemperleyLieb/HookSquareContentAndMayaPolynomial.lean` (1,264 lines) via PR #10221 (`3adf2e55d0ba3ac7492dff1b0604bebc08ad93da`).

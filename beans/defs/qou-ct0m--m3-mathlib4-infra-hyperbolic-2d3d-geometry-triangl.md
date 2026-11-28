@@ -1,7 +1,7 @@
 ---
 # qou-ct0m
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - hyperbolic-geometry
     - 3-manifolds
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-19T08:19:50Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-dxbw
 ---
 
@@ -63,3 +63,8 @@ parent: qou-dxbw
 ## Standalone `axiom` / `opaque` Declarations in `M3_HYPERBOLIC_UNIFORMIZATION_3MANIFOLDS` (Sample up to 15)
 
 - `opaque QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.Hyperbolic3Manifold` (`mass-theory/gb-depth-period-correspondence.lean:130`)
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws3-l2-physics (`d24ec6e1`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws3-l2-physics`
+- **Branch:** `claude/drain-ct0m-hurwitz-84-triangle-groups-20261128`

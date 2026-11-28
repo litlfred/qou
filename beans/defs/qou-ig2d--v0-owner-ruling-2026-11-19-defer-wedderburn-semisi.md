@@ -1,7 +1,7 @@
 ---
 # qou-ig2d
 title: 'V0 [Owner Ruling 2026-11-19]: Defer Wedderburn Semisimplicity Past QOU to Ch 5 (SemisimpleBlockData) & Move def:frobenius-hopf-substrate to Ch 1'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -9,7 +9,7 @@ tags:
     - quantum-universe-axioms
     - part-1-foundations
 created_at: 2026-11-19T08:46:33Z
-updated_at: 2026-11-20T19:10:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-d4kh
 ---
 
@@ -55,3 +55,8 @@ The owner chose option A for the Chapter 1 premature-q question: the 10 L4 prema
 - `quantum-universes/su2-characters-and-quantum-dimension.md:11` (`SU_q`), `:14` and `:19` (`[n+1]_q`), `:17` (`[2]_q`)
 
 When V0 lands, keep a single glyph for the register symbol `dim_q = tr(id)` (no second symbol). Then run `voice-leak-ratchet.ts --shrink`. The ratchet baseline already carries these 10, so V0 may lower them but never raise them.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws5-nov19-rebase (`96be6f9a`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws5-nov19-rebase`
+- **Branch:** `claude/drain-ig2d-defer-wedderburn-semisimple-block-data-20261128`

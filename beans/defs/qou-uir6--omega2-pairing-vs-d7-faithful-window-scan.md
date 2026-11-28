@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-10-12T19:30:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-x631
 ---
 **Recreated 2026-10-12** (stream 4 of #7735, session_01PmZzY27QHceKGXwNivRt64). The original bean,
@@ -76,3 +76,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8353, closed o
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-x631`: old parent `qou-za3q` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+## Progress Update (2026-11-28)
+- Landed `diagnostic_frame` across 3 `deltalambda` sign producers + 85-dps `magnus_omega2_markov_window_scan_probe.py` via PR #10225 (`86a920386fd2aea4adffaf8d1c49356325ade324`).

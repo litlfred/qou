@@ -1,13 +1,13 @@
 ---
 # qou-b6ti
 title: 'Library: DeTurck-Gluck (0406276v1) sectionised to 4510 chars of 40 pages — the paper defining the EM-linking kernel is ungreppable'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T08:20:08Z
-updated_at: 2026-10-04T15:21:15Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -245,3 +245,6 @@ newer platform rejected a bogus figure-caption mark. `arxiv-hep-th-0006111v2`
    ~2 % is the title/author/abstract block, which the same fix recovers
    (858-6,278 chars measured on three healthy controls). A 600-document diff
    and its own reviewable decision.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10205 (DeTurck-Gluck `0406276v1`/`0510388v1` verified & wired) (`221f27296d7b303da28a5b787ae758e61e91b4bd`).

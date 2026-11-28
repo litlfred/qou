@@ -1,14 +1,14 @@
 ---
 # qou-a92u
 title: Cite [garoufalidis-gu-marino2021] at qou:QOU.QBeta.FiveTwoDTSpectrumSplit
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:35:31Z
-updated_at: 2026-11-28T22:07:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -31,3 +31,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8480, closed o
 - **Holder:** Sibling 3 (`aff53963`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
 - **Branch:** `claude/drain-0u2a-8nmk-a92u-47p1-qzdm-locators-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10191 (exact citation locator batch) (`a201f17d0d97258abaa25fef4c027efe4fc30a79`).

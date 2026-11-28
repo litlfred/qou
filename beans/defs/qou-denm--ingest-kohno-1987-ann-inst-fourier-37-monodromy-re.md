@@ -1,13 +1,13 @@
 ---
 # qou-denm
 title: Ingest Kohno 1987 (Ann. Inst. Fourier 37, monodromy representations of braid groups and Yang–Baxter) and Drinfeld 1985 (Soviet Math. Dokl.) into library/ — both cited by conj:hecke-monodromy-step-two and KZPullbackHypothesis.lean, neither held
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T10:16:41Z
-updated_at: 2026-11-28T22:07:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -87,3 +87,6 @@ cited-only regardless of egress.
 - **Holder:** Sibling 10 (`c2e3c1fb`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
 - **Branch:** `claude/drain-denm-ctzi-rxen-kohno-butruille-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10193 (Kohno/Butruille OA library & citation wiring) (`e849925495fa1f583b5371ab536505c359067a7a`).

@@ -1,13 +1,13 @@
 ---
 # rtep
 title: Bwse full closure — RT ribbon-functor+Kirby calculus AND BW=Hecke MTC identification
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: b9cj
 ---
 
@@ -33,4 +33,7 @@ Former title (before 2026-10-04, when this became a story under a programme epic
 
 **Verdict: APPLIES.** Umbrella for rtrb/rttg/rtkb/hkmt/bwhk; rtrb now done.
 
-
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws15-p3-p5-p6 (`62596b78`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6`
+- **Branch:** `claude/drain-rttg-framed-tangle-ribbon-functor-20261128`

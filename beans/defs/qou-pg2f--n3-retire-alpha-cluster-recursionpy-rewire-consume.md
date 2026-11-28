@@ -1,11 +1,11 @@
 ---
 # qou-pg2f
 title: 'N3 [Retire alpha_cluster_recursion.py & Rewire Consumers]: Excise Non-Lean 64 m_e G + Vol(7^2_1) Cluster Recursion & Wire Lean-Backed Simplicial/H_4 Compute'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-11-19T09:36:33Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-8ffl
 ---
 
@@ -23,3 +23,6 @@ Parent Epic: `qou-8ffl`. Coordinates with `qou-yd54` and depends on `N1` + `N2`.
 - **Holder:** Sibling 8 (`a508bf94`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws12-pr9180`
 - **Branch:** `claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10194 (3D tetrahedral alpha-simplex & retire cluster) (`36590738ae39be069d7fcc2b77ca6437c19fe95d`).

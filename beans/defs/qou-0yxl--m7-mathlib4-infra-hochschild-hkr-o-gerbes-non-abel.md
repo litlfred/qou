@@ -1,7 +1,7 @@
 ---
 # qou-0yxl
 title: 'M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-19T08:19:50Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-dxbw
 ---
 
@@ -77,3 +77,11 @@ parent: qou-dxbw
 - `opaque QOU.BraidKnot.S5bbGeometricIndex.WenzlWeights` (`lean/QOU/BraidKnot/S5bbGeometricIndex.lean:26`)
 - `opaque QOU.BraidsKnots.AtomicKnot` (`lean/QOU/BraidsKnots/LinearJSJVolume.lean:13`)
 - `opaque QOU.BraidsKnots.Vol` (`lean/QOU/BraidsKnots/LinearJSJVolume.lean:21`)
+
+## Progress Update (2026-11-28)
+- Landed `MathlibExt/MagnusChenAndAssociatorConjugation.lean` (1,399 lines) via PR #10220 (`6e0070874031`) (`6e007087403154ee30d0799178fb530be3d32fca`).
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws8-thetak-gerbes (`8b8d6ac5`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes`
+- **Branch:** `claude/drain-0yxl-hochschild-complex-hkr-morita-20261128`

@@ -1,13 +1,13 @@
 ---
 # qou-ghy5
 title: '68 dangling citation keys in .lean -- Ref: and .ts cites[] — neither path is checked'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:54:24Z
-updated_at: 2026-10-04T15:11:48Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-mub3
 ---
 
@@ -422,3 +422,6 @@ fix in `folio-assistant` and outside this repo's scope.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10201 (`check-citation-keys.py --strict` driven 70 -> 0 across all 11,280 sites) (`c8098e80d022952c7c4890fb633afa0a52aa61fc`).

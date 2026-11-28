@@ -7,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T04:30:00Z
-updated_at: 2026-10-04T15:10:44Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-hqo3
 ---
 
@@ -454,3 +454,6 @@ rediscover that "1 cycle" was a snapshot rather than a property.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-08-10 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## Progress Update (2026-11-28)
+- Landed `+240` direct `uses[]` edges (`STILL LOST: 525 -> 190`, `0` cycles, `0` forward refs) via PR #10233 (`505619b45889a2a380c9c770e41834537beca13c`).

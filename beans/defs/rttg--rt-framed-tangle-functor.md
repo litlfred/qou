@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-11-22T22:05:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-o9ge
 ---
 
@@ -73,3 +73,8 @@ Was in-progress with no bean update since 2026-08-02 and no main commit naming i
 **Verdict: APPLIES.** Scaffold (`KeystoneFramedTangleScaffold.lean`) is on main; the RT functor itself is multi-month Mathlib work.
 
 The 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws15-p3-p5-p6 (`62596b78`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws15-p3-p5-p6`
+- **Branch:** `claude/drain-rttg-framed-tangle-ribbon-functor-20261128`

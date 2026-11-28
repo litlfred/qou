@@ -1,13 +1,13 @@
 ---
 # qou-frso
 title: 'Framing spin-orbit: the 2l+1 shape is derived, the scale is not'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-v2om
 ---
 
@@ -101,3 +101,8 @@ was mine.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8181, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T23:31:27Z)
+- **Holder:** ws7-braid-readout (`e98f8bcc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
+- **Branch:** `claude/drain-frso-mgq3-ribbon-spin-orbit-window-20261128`

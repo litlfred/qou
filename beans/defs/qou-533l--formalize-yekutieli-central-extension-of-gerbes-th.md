@@ -1,11 +1,11 @@
 ---
 # qou-533l
 title: Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered)
-status: in-progress
+status: completed
 type: feature
 priority: high
 created_at: 2026-10-12T19:14:51Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T23:31:27Z
 parent: qou-vo9t
 ---
 
@@ -51,3 +51,6 @@ Carl chose "Both: conditional now, build 4.17" (card in thread "Build the brane-
 - **Holder:** Sibling 14 (`8b8d6ac5`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws8-thetak-gerbes`
 - **Branch:** `claude/drain-533l-yekutieli-gerbe-central-ext-thm417-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10197 (`MathlibExt/StackGerbeCentralExtensionTheorem417.lean` Tiers T1-T4 complete; T5 moot per `qou-lx8f`) (`a109ad4618dfef85201a3a835116b1937ce42717`).
