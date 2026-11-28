@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T20:52:54.484187+00:00",
-  "commitSha": "303ccca7fbf2c43323c1db5fc0a278737221fc13",
+  "computedAt": "2026-11-28T20:53:22.318134+00:00",
+  "commitSha": "4a1f23ef6f07166e1c215566e7af65aa49f06d83",
   "assertions": [
     {
       "name": "radical_annihilates_G_D_80dps",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 67,
+  "durationMs": 63,
   "computation": "nucleon-lp-convention-probe",
   "scriptFile": "nucleon-lp-convention-probe.py",
   "scriptHash": "bf8293471c19",
-  "scriptCommitSha": "62cc0b24599e52dc5e1916a7d6ad6d543963b77b",
+  "scriptCommitSha": "4a1f23ef6f07166e1c215566e7af65aa49f06d83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
