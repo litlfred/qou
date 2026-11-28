@@ -37,7 +37,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
-sys.path.insert(0, str(HERE.parents[1] / "tools" / "qou-substrate" / "python"))
+_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parents[1])
+sys.path.insert(0, str(_QOU_ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
