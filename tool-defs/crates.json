@@ -115,6 +115,13 @@
           "requiredFeatures": []
         },
         {
+          "name": "gap1b-hoefsmit-mpfr",
+          "path": "src/bin/gap1b_hoefsmit_mpfr.rs",
+          "requiredFeatures": [
+            "mpfr"
+          ]
+        },
+        {
           "name": "gp-cross-validate",
           "path": "src/bin/gp_cross_validate.rs",
           "requiredFeatures": [
