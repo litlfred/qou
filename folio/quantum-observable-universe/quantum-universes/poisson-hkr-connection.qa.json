@@ -35,7 +35,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "voice-status-leak": [
@@ -310,7 +310,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "voice-title-scholarly": [
@@ -410,7 +410,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "voice-author-notes-pollution": [
@@ -1415,7 +1415,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-false-claim": [
@@ -1460,7 +1460,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-vacuous": [
@@ -1505,7 +1505,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-circular": [
@@ -1550,7 +1550,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-overclaim": [
@@ -1595,7 +1595,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-hidden-dof": [
@@ -1640,7 +1640,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-non-sequitur": [
@@ -1685,7 +1685,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1730,7 +1730,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-citation-misuse": [
@@ -1821,7 +1821,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-empirical-fragility": [
@@ -1866,7 +1866,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-physical-implausibility": [
@@ -1911,7 +1911,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-reproducibility": [
@@ -1956,7 +1956,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "da-referee-verdict": [
@@ -2001,7 +2001,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "milnor-amalgamated-flow": [],
@@ -2170,7 +2170,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "milnor-brevity": [
@@ -2200,7 +2200,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "uses-editorial-hygiene": [
@@ -2375,7 +2375,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -2427,7 +2427,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-em-dash": [
@@ -2479,7 +2479,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "minor",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-triples": [
@@ -2531,7 +2531,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "minor",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-closing-aphorism": [
@@ -2583,7 +2583,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-meta-commentary": [
@@ -2635,7 +2635,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-thesis-restatement": [
@@ -2687,7 +2687,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-performed-warmth": [
@@ -2739,7 +2739,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "minor",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-superlative": [
@@ -2791,7 +2791,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "minor",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "trap-nonspeakable": [
@@ -2843,7 +2843,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "minor",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites fred2005 -> leitner2006. No instance of this criterion."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Two sentences changed: the internal Poisson object is now only compared with the Poisson structure of the integration theorem ('whether it is a specialisation ... is not shown'), and the Z_p-lift claim is replaced by 'over F_p itself; it does not lift to Z_p'. cites leitner2005 -> leitner2006. No instance of this criterion."
       }
     ],
     "wall-base-ring-minimal": [
