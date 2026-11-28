@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:y-lambda-closed-form-wenzl-bridge",
-  title: "Proof of y lambda closed form wenzl bridge",
+  title: "Proof of Closed form for Jones-Markov $y_\\lambda$ via Wenzl Schur-element bridge ($Q = q^2$, $z_{\\mathrm{GL}} = q z$)",
   uses: ["prop:y-lambda-closed-form-wenzl-bridge"],
   authorNotes: [
     {
