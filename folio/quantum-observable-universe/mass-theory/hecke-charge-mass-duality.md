@@ -1,7 +1,7 @@
-The mass integrand
+The :refterm[mass integrand]{#mass-identity}
 $\alpha_\varrho = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$
 splits along two orthogonal directions in the Hecke algebra, corresponding
-to the two Markov moves of the braid group.
+to the two Markov moves of the :refterm[braid group]{#braid-group}.
 
 | Restriction | Markov move | $H_n(R, q)$ element | Physical invariant |
 |---|---|---|---|
@@ -13,7 +13,7 @@ The Frobenius pairing $\langle a, b \rangle_F = \int_A \mu(a \otimes b)$
 mediates the duality: it pairs $\mu$ (horizontal) with $\int_A$ (vertical).
 
 **Horizontal restriction (conjugation, within a fibre).**
-Restricting to a single level of the brane tower — crossings within
+Restricting to a single level of the :refterm[brane]{#brane} tower — crossings within
 $V^{\otimes n}$ with no tower propagation — the Hecke element
 $\rho(\beta) \in H_n(R, q)$ encodes the crossing structure directly.
 The crossing energy

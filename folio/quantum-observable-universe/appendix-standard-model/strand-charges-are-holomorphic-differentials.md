@@ -1,4 +1,4 @@
-**Proposition.** *Let $S_5$ act on charge vectors $y \in \mathbb{Q}^5$ with $\sum_i y_i = 0$ by permuting the five strands. This is the standard representation $[4,1]$, with character $\chi_{[4,1]}(g) = \#\{i : g(i) = i\} - 1$. The space of holomorphic differentials on Bring's surface, $H^0(B, K) = [2,1,1,1]$, has character*
+**Proposition.** *Let $S_5$ act on charge vectors $y \in \mathbb{Q}^5$ with $\sum_i y_i = 0$ by permuting the five strands. This is the standard representation $[4,1]$, with character $\chi_{[4,1]}(g) = \#\{i : g(i) = i\} - 1$. The space of holomorphic differentials on :refterm[Bring's surface]{#brings-surface}, $H^0(B, K) = [2,1,1,1]$, has character*
 
 $$
 \chi_{H^0(K)}(g) = \operatorname{sgn}(g)\,\bigl(\#\{i : g(i) = i\} - 1\bigr)

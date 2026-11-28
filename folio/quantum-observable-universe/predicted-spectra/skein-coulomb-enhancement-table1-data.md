@@ -1,4 +1,4 @@
-| Nucleus | $Z_d$ | $\langle F_q \rangle$ | Effect on $\Gamma_\beta$ |
+| :refterm[Nucleus]{#stable-nucleus} | $Z_d$ | $\langle F_q \rangle$ | Effect on $\Gamma_\beta$ |
 |---------|-------|----------------------|--------------------------|
 | ${}^{3}\mathrm{H}$ | 2 | $1.4$ | $+40\%$ |
 | ${}^{14}\mathrm{C}$ | 7 | $1.5$ | $+50\%$ |

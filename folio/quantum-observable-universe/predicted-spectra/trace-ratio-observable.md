@@ -11,6 +11,6 @@ $$
   \right|^2
 $$
 
-*where $\hat{V}_i = z \cdot a_i + b_i$ is the Markov-traced generator volume at $\sigma_i$. The product runs only over generators $i \leq p$ (those affected by the conversion of nucleon $p$ from neutron to proton). Generators $i > p$ cancel exactly between parent and daughter.*
+*where $\hat{V}_i = z \cdot a_i + b_i$ is the Markov-traced generator volume at $\sigma_i$. The product runs only over generators $i \leq p$ (those affected by the conversion of nucleon $p$ from :refterm[neutron]{#categorical-neutron} to :refterm[proton]{#categorical-proton}). Generators $i > p$ cancel exactly between parent and daughter.*
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realization is specialized here.
+**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realization is specialized here.

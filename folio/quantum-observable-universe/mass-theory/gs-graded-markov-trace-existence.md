@@ -11,4 +11,4 @@ $$
 
 **Conjectural status.** The claim is rigorous over any commutative ring $R$ where $\mathrm{tr}_M$ and $J^\bullet(q)$ exist. Proving it requires a precise definition of the confinement level, constructing $\mathrm{gr}^\ell H_n(R, q)$, and proving that $\mathrm{tr}_M$ preserves the filtration.
 
-**Empirical witness.** The formal derivation emits exact algebraic values for the proton, neutron, and deuteron atoms. These agree with the Habiro-side values to a relative tolerance of $10^{-9}$.
+**Empirical witness.** The formal derivation emits exact algebraic values for the :refterm[proton]{#categorical-proton}, :refterm[neutron]{#categorical-neutron}, and deuteron atoms. These agree with the Habiro-side values to a relative tolerance of $10^{-9}$.

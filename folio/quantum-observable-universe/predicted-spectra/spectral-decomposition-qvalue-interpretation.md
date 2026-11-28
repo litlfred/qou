@@ -1,4 +1,4 @@
-The torus knots embeddable on $\Sigma_4$ form a **complete, self-dual basis** for the regular representation of the Iwahori--Hecke algebra $H_n(q)$. The $Q$-value of beta decay is the spectral decomposition of the decay operator in this basis. The decomposition is **exact and finite**. It terminates at degree $2$ because the embeddability bound on $\Sigma_4$ kills all higher jets.
+The torus knots embeddable on $\Sigma_4$ form a **complete, self-dual basis** for the regular representation of the Iwahori--Hecke algebra $H_n(q)$. The $Q$-value of :refterm[beta decay]{#beta-decay-skein} is the spectral decomposition of the decay operator in this basis. The decomposition is **exact and finite**. It terminates at degree $2$ because the embeddability bound on $\Sigma_4$ kills all higher jets.
 
 ### The six embeddable torus knots on $\Sigma_4$
 

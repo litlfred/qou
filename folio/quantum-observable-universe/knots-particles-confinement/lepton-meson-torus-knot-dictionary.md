@@ -1,6 +1,6 @@
-*The lepton generations are indexed by odd crossing counts $n = 3, 5, 7$. The first-generation lepton, the electron, is the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link; it has $n = 3$ crossings. A quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter; its index $n$ is the crossing count of its lepton partner, a generation label. One establishes the following correspondence:*
+*The lepton generations are indexed by odd crossing counts $n = 3, 5, 7$. The first-generation lepton, the :refterm[electron]{#electron-knot}, is the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link; it has $n = 3$ crossings. A quark is an unknot strand of $\mathcal{B}_3$ carrying one crossing letter; its index $n$ is the crossing count of its lepton partner, a generation label. One establishes the following correspondence:*
 
-| Generation | $n$ | Lepton | Quark flavor ($H_3$) | Meson ($q\bar{q}$), sum of partner labels |
+| Generation | $n$ | Lepton | Quark flavor ($H_3$) | :refterm[Meson]{#categorical-meson} ($q\bar{q}$), sum of partner labels |
 |---|---|---|---|---|
 | 1st | 3 | $\mathfrak{e}$ (electron) | $u, d$ | $\pi$ (pion), $3 + 3 = 6$ |
 | 2nd | 5 | $\mu$ (muon) | $\mathfrak{c}, s$ (charm, strange) | $K$ (kaon), $3 + 5 = 8$ |

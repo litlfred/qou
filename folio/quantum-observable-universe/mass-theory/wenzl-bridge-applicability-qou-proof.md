@@ -1,7 +1,7 @@
 *Proof.*
 
 *Step 1 (Schur--Weyl setup).*  Self-duality of $A$ and rigidity of
-$\mathbf{C}$ give a braided monoidal action of the braid group $B_n$
+$\mathbf{C}$ give a braided monoidal action of the :refterm[braid group]{#braid-group} $B_n$
 on $V^{\otimes n}$.  Tannaka--Krein reconstruction realises
 $\mathbf{C} \simeq \mathbf{Rep}(H)$, so the centraliser of the
 diagonal $H$-action on $V^{\otimes n}$ is the Hecke algebra of type
@@ -55,7 +55,7 @@ $$
 $$
 
 The trace is *forced*, not assumed: every step is dictated by the
-QOU aether axioms plus the Chlouveraki HDR uniqueness theorem.
+QOU :refterm[aether]{#aether} axioms plus the Chlouveraki HDR uniqueness theorem.
 
 ## Satisfaction of the hypotheses by the QOU aether
 

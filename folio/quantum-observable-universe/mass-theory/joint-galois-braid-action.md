@@ -6,7 +6,7 @@ on it by symmetry:*
  depth axis, permuting Goncharov period classes
  $\mathcal{P}_n / \mathcal{P}_{n-1}$ under $\tau_{\mathrm{arch}}$
  (Kontsevich–Zagier 2001, Goncharov 2001);*
-- *the **braid group** $B_{n_K}$ acts on the knot axis, permuting
+- *the **:refterm[braid group]{#braid-group}** $B_{n_K}$ acts on the knot axis, permuting
  Wedderburn cells $e_{\lambda_K}$ via the standard
  representation on $H_{n_K}(q)$.*
 

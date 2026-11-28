@@ -54,4 +54,4 @@ $$
 Both mesons carry identical $L_\pm$ ($L_+ + L_-$) and $e^-$ content, differing only in the single-generator excitation.
 
 **Particle content.**
-The dominant $L_+$ term (coefficient $\approx 1.044$) establishes the binding. The $e^-$ component ($\approx 0.218$) encodes the residual lepton channel. In contrast, the bare quark--antiquark pair ($T_{01} \cdot T_{10}$) yields $\mathrm{net} = +1.418$ and contains a neutrino $\nu$ component in place of the Hopf links. The Hopf link binding actively replaces the neutrino channel and increases the net amplitude by $\approx 0.097$.
+The dominant $L_+$ term (coefficient $\approx 1.044$) establishes the binding. The $e^-$ component ($\approx 0.218$) encodes the residual lepton channel. In contrast, the bare quark--antiquark pair ($T_{01} \cdot T_{10}$) yields $\mathrm{net} = +1.418$ and contains a :refterm[neutrino]{#neutrino-knot} $\nu$ component in place of the Hopf links. The Hopf link binding actively replaces the neutrino channel and increases the net amplitude by $\approx 0.097$.

@@ -1,4 +1,4 @@
-| Nucleus | $\mathcal{Q}_{\mathrm{bare}}$ | $T_{k^*}$ | $F(T_{k^*}, N)$ | $Q^{\mathrm{pred}}$ | $Q^{\mathrm{exp}}$ | Error |
+| :refterm[Nucleus]{#stable-nucleus} | $\mathcal{Q}_{\mathrm{bare}}$ | $T_{k^*}$ | $F(T_{k^*}, N)$ | $Q^{\mathrm{pred}}$ | $Q^{\mathrm{exp}}$ | Error |
 |---------|:-:|:-:|:-:|:-:|:-:|:-:|
 | ${}^{3}\mathrm{H}$ | $0.01739$ | $T_{2,3}$ | $1$ | $0.01739$ | $0.01861 \pm 0.00001$ | $-6.5\%$ |
 | ${}^{14}\mathrm{C}$ | $0.14936$ | $T_{2,5}$ | $1$ | $0.14936$ | $0.15648 \pm 0.00004$ | $-4.6\%$ |

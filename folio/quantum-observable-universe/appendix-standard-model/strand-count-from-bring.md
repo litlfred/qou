@@ -1,5 +1,5 @@
 **Proposition (conditional).** If the relabellings of $n$ strands are in bijection with the
-symmetry group $S_5$ of Bring's surface, then $n = 5$. If moreover three strands are
+symmetry group $S_5$ of :refterm[Bring's surface]{#brings-surface}, then $n = 5$. If moreover three strands are
 colour, the other two are isospin. The count $5$ is odd, as
 [`prop:odd-strands-force-chirality`](odd-strands-force-chirality.md) requires.
 

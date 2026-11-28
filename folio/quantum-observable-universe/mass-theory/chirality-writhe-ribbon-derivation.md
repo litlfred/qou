@@ -1,4 +1,4 @@
-*For a braid $\beta$ with integer writhe $w(\beta)$, the chirality factor derived from the Kauffman ribbon-twist evaluation limits strictly to:*
+*For a braid $\beta$ with integer writhe $w(\beta)$, the :refterm[chirality factor]{#frobenius-self-pairing-chirality} derived from the Kauffman ribbon-twist evaluation limits strictly to:*
 
 $$
   a_K(\beta)
