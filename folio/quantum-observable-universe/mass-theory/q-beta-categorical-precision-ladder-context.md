@@ -67,16 +67,16 @@ $q_0$-independent by definition. It is not **proved**: the $N{=}2$ factor is re-
 rather than derived. And it is Taylor-exact *for that series* — the
 normalised series (cosine factor inside) has $\tilde c_2 = c_2 - 1/8 = -9/8$; $c_k$ for $k \geq 3$ are at present **structural
 near-matches** — their empirical value swings with the $q_0$ anchor
-(e.g. $c_3$: $-2.010$ at the muon-pin $q_0$, $-2.069$ at the $m_p$-pin
+(e.g. $c_3$: $-2.0202$ at the on-hold muon-ratio $q_0$, $-2.0693$ at the proton-pinned
 $q_0$), so they are not yet Taylor-exact derivations. A near-match that
 beats the experimental target is a genuine result *and* not a
 derivation. The permanent
 upgrade is to identify the $\mathfrak{Q}_\beta$ **Habiro element** whose Taylor
 coefficients *are* the $c_k$.
 
-## canonical precision ladder
+## Numerical precision ladder (auxiliary $z_{\mathrm{aux}}$ expansion)
 
-Verified at $q_0$ via the canonical formalism at 50 dps:
+Evaluated at 50 dps in the auxiliary phase-parameter expansion $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ (with the muon-ratio $q_0$ pin in Tables 2–3 and the proton-pinned $q_0$ in the $N=4 \to 5$ comparison below; at the canonical Markov parameter $z = q^3/(q^2+1)$, no corresponding $c_k$ ladder has yet been derived):
 
 See [Table 2](#tbl:q-beta-categorical-precision-ladder-table2-data).
 

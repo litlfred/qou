@@ -122,6 +122,23 @@ def _fmt_fixed(val: mpf, places: int, signed: bool = False) -> str:
     return body
 
 
+def _fmt_mev_11sig(val: mpf, key: str = "") -> str:
+    """Format a dimensional MeV quantity at <= 11 significant digits (bean qou-zufe).
+
+    CODATA-2022 m_e = 0.51099895069(16) MeV carries 11 significant digits
+    (sigma(m_e)/m_e = 3.13e-10, ~9.50 effective decimal digits), capping every
+    m_e-calibrated MeV prediction in the framework at 11 significant digits.
+    """
+    if key == "m_e_MeV":
+        return _fmt_fixed(val, 11)
+    aval = abs(val)
+    if aval >= mpf(1):
+        int_digits = len(str(int(mp.floor(aval))))
+        places = min(9, max(0, 11 - int_digits))
+        return _fmt_fixed(val, places)
+    return _fmt_fixed(val, 9)
+
+
 def _fmt_sci(val: mpf, sig: int = 3, signed: bool = False) -> str:
     if val == 0:
         return "0"
@@ -520,8 +537,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             b100 = "Yes (`0.20x`)" if po_by_obs[po_key].get("beats_100x_experimental") is True else "No"
         else:
             b100 = "Yes" if abs(pred - exp) <= sexp / HUNDRED else "No"
+        is_mev = o.get("units") == "MeV"
+        pred_s = _fmt_mev_11sig(pred, key) if is_mev else _fmt_fixed(pred, 9)
+        exp_s = _fmt_mev_11sig(exp, key) if is_mev else _fmt_fixed(exp, 9)
         return (
-            f"| {label} | `{_fmt_fixed(pred, 9)}{unit}` | `{_fmt_fixed(exp, 9)} ± {_fmt_sci(sexp, 2)}{unit}` | "
+            f"| {label} | `{pred_s}{unit}` | `{exp_s} ± {_fmt_sci(sexp, 2)}{unit}` | "
             f"`{_fmt_sci(spred, 3)}{unit}` | `{_fmt_rel_human(rel_frac)}` | `{_fmt_ppq(rel_frac)}` | "
             f"`{_fmt_fixed(pull, 2)}σ` | {b100} | {status_txt} |"
         )
@@ -1243,6 +1263,12 @@ def dashboard_manifest() -> str:
     )
 
 
+_MEV_OVERPREC_RE = re.compile(
+    r"(?<![0-9A-Za-z_.])([0-9]+\.[0-9]+)(?:\([0-9]+\))?\s*"
+    r"(?:±\s*[0-9.eE+-]+\s*)?(?:\\,|\s|~)*(?:\\text\{|\\mathrm\{)?(MeV|GeV|keV|eV)\b"
+)
+
+
 def check_hygiene(text: str, label: str = "ACCURACY.md") -> list[str]:
     errs: list[str] = []
     for name, pat in FORBIDDEN_PATTERNS:
@@ -1250,6 +1276,15 @@ def check_hygiene(text: str, label: str = "ACCURACY.md") -> list[str]:
         if m:
             line_no = text[: m.start()].count("\n") + 1
             errs.append(f"{label}:{line_no}: forbidden {name} token `{m.group(0)}`")
+    for m in _MEV_OVERPREC_RE.finditer(text):
+        num_s, unit_s = m.group(1), m.group(2)
+        sig_digits = len(num_s.replace(".", "").lstrip("0"))
+        if sig_digits > 11:
+            line_no = text[: m.start()].count("\n") + 1
+            errs.append(
+                f"{label}:{line_no}: dimensional `{num_s} {unit_s}` quotes {sig_digits} "
+                f"significant digits (> 11 CODATA m_e precision ceiling; bean qou-zufe)"
+            )
     return errs
 
 
@@ -1566,6 +1601,13 @@ def run_selftest() -> int:
         (td / ACCURACY_REL).write_text(bad_render, encoding="utf-8")
         if run_check(td) == 0:
             print("SELFTEST FAIL: forbidden convention token was not caught", file=sys.stderr)
+            return 1
+        # 3b. >11 sig-digit dimensional MeV claim must fail (bean qou-zufe)
+        tmpl_dst.write_text(tmpl_orig + "\n<!-- `105.658397811 MeV` -->\n", encoding="utf-8")
+        bad_mev_render, _ = render_scorecard(td)
+        (td / ACCURACY_REL).write_text(bad_mev_render, encoding="utf-8")
+        if run_check(td) == 0:
+            print("SELFTEST FAIL: >11 sig-digit MeV claim was not caught", file=sys.stderr)
             return 1
         tmpl_dst.write_text(tmpl_orig, encoding="utf-8")
         (td / ACCURACY_REL).write_text(rendered, encoding="utf-8")

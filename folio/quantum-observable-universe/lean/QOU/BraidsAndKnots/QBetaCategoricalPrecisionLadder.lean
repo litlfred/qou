@@ -20,9 +20,11 @@ Each rung's coefficient is BUILT from substrate-only data:
   - b: Hoefsmit off-diagonal coupling on V_(2,1) (Hecke seminormal form)
   - 2 = -J_Hopf(q=1): classical-limit Jones polynomial of the Hopf link
 
-**DISCIPLINE (2026-05-30, supersedes earlier "derived" framing).** Only
-the N=2 rung (c_2 = -1) is Taylor-EXACT and wired to production
-(`per_observable_100x_status.py`, Q_N2 = 1279 ppb honest floor). The
+**DISCIPLINE (2026-05-30, updated for C→D scope per bean `qou-zzwm`).** Only
+the N=2 rung (c_2 = -1) is Taylor-EXACT within the historical convention-C
+(`z_aux = √q/(q+1)`) ladder (`qbeta-ck-cache.witness.json`, `Q_N2 = 1279 ppb`);
+live `per_observable_100x_status.py` scores the ruled canonical
+`z_D = q³/(q²+1)` zero-rung base (`qou-cds1`). The
 N≥3 rungs (c_3 = J_Hopf, c_4, c_5, …) are STRUCTURAL NEAR-MATCHES at
 canonical q₀ (c_3 = J_Hopf is 3.35% off the empirical Taylor coefficient
 -2.0693), NOT Taylor-exact derivations — see
