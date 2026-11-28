@@ -111,8 +111,9 @@ $H_3(q)$ ([pair production](#prop:gamma-gamma-generates-particles)).
 The embeddability bound on the genus-four surface keeps the operator
 content at exactly that six-dimensional algebra, so the list of
 elementary interactions is finite.
-[Table](#tbl:intro-gg-hadron-highlights) summarises the resulting
-two-photon hadron and nuclear-junction invariants evaluated at $q_0$,
+[Table](#tbl:intro-gg-hadron-highlights) follows the chain from two
+photons to the proton, the neutron and the two-nucleon bond, with the
+number each gives at $q_0$,
 and [Table](#tbl:intro-eightfold-status) records which Eightfold Way and
 first-generation multiplet statements are proved over generic
 commutative rings and which rest on assumed or open inputs.
