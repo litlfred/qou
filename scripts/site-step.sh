@@ -46,8 +46,35 @@
 #              .md -> its anchor, an image or simulator copied in, any other
 #              repository file -> GitHub at this commit (site-extras.py --relink).
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
+#   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
+#              branch into test/results/ (qa-store fetch --ref main), so the
+#              QA pages report the published results instead of "QA: not
+#              published ... was not fetched" (owner, 2026-11-28: "no QA??????").
+#              Never overwrites a committed file; a miss is said, not fatal.
 set -euo pipefail
-STEP=${1:?step}; DIR=${2:?site or source dir}
+STEP=${1:?step}
+if [ "$STEP" = qa-fetch ]; then
+  ROOT=$(git rev-parse --show-toplevel); cd "$ROOT"
+  . scripts/lib/platform-root.sh
+  PLAT=$(qou_platform_root "$ROOT") || { echo "::warning::site-step qa-fetch: no platform mounted; QA pages will say not published"; exit 0; }
+  TMP=$(mktemp -d)
+  if bun "$PLAT/cat-harness-tools/scripts/qa-store.ts" fetch --ref main --into "$TMP"; then
+    # The entries name the instance (qou/test/results/**) or not (test/results/**).
+    src="$TMP/qou/test/results"; [ -d "$src" ] || src="$TMP/test/results"
+    if [ -d "$src" ]; then
+      mkdir -p test/results
+      cp -rn "$src/." test/results/ 2>/dev/null || true
+      echo "== site-step qa-fetch: $(find "$src" -type f | wc -l) QA result file(s) from qa-reports into test/results/ (committed files kept)"
+    else
+      echo "::warning::site-step qa-fetch: the qa-reports entry holds no test/results/; QA pages will say not published"
+    fi
+  else
+    echo "::warning::site-step qa-fetch: qa-store fetch --ref main did not hit; QA pages will say not published"
+  fi
+  rm -rf "$TMP"
+  exit 0
+fi
+DIR=${2:?site or source dir}
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 . scripts/lib/platform-root.sh

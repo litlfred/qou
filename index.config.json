@@ -28,7 +28,9 @@
       },
       "site": {
         "build": {
-          "pre": [],
+          "pre": [
+            "site:qa-fetch"
+          ],
           "sourceSteps": [
             "site:document",
             "site:landing"
