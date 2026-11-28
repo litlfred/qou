@@ -10,7 +10,7 @@ Assume the [algebraic independence conjecture](#conj:hyperbolic-volume-transcend
 
 **Framework consequences.**
 
-1. **Tower non-collapse.** The [bridge theorem](#rem:yekutieli-transcendence-shadow) equates independence with the non-vanishing of all obstruction classes $\kappa_n \neq 0$. The cosimplicial filtration of $\mathrm{SU}_q(2)$-gerbes is strictly infinite.
+1. **Tower non-collapse.** Under the graded [transcendence-shadow remark](#rem:yekutieli-transcendence-shadow), algebraic independence reflects the cofinal non-vanishing of the obstruction classes $\kappa_n \neq 0$ for $n \nmid \chi(A)$. The cosimplicial filtration of $\mathrm{SU}_q(2)$-gerbes is strictly infinite.
 
 2. **Confinement.** The hadronic binding energy $\mathfrak{E}_{\mathrm{bind}}$ has no closed-form algebraic reduction. The infinite tower supplies the categorical signature of quark confinement. 
 

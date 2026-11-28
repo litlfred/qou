@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Core.GradedVolumeTowerFiltration
 import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
@@ -337,5 +338,36 @@ theorem gradewise_three_term_closure_propagates {c₁ c₂ c₃ : ℝ} (hc₁ : 
   have hd := gradewise_three_term_determines_level hrel n
   rw [hB, hC, mul_zero, mul_zero, add_zero, neg_zero] at hd
   exact (mul_eq_zero.mp hd).resolve_left hc₁
+
+/-! ## §5  Graded `PowerSeries ℝ` tower lift and Kummer cofinality (`qou-zynz`, `qou-lx8f`) -/
+
+/-- **Graded Volume-Tower Decomposition (`qou-zynz` repair of plain `VolumeTowerDecomposition`):**
+Packages an archimedean `VolumeTowerDecomposition` together with its canonical `PowerSeries ℝ`
+graded lift `series = towerPowerSeries levelContribution`, exposing gradewise coefficients and
+`jetFiltration ℝ` depth alongside the classical `HasSum` specialization. -/
+structure GradedVolumeTowerDecomposition extends VolumeTowerDecomposition where
+  /-- Formal `PowerSeries ℝ` graded lift of the tower level sequence. -/
+  gradedSeries : PowerSeries ℝ
+  /-- Exact coefficient compatibility between the graded series and `levelContribution`. -/
+  coeff_eq : gradedSeries =
+    QOU.Core.GradedVolumeTowerFiltration.towerPowerSeries toVolumeTowerDecomposition.levelContribution
+
+/-- Canonical `PowerSeries ℝ` graded lift of any `VolumeTowerDecomposition`. -/
+noncomputable def VolumeTowerDecomposition.toGraded
+    (vtd : VolumeTowerDecomposition) : GradedVolumeTowerDecomposition where
+  toVolumeTowerDecomposition := vtd
+  gradedSeries := QOU.Core.GradedVolumeTowerFiltration.towerPowerSeries vtd.levelContribution
+  coeff_eq := rfl
+
+/-- **Cofinal Kummer Non-Vanishing (`n ∤ m`, `m ≥ 2`) Excludes Finite-Height Closure (`qou-zynz`):**
+Even after the `qou-lx8f` restriction (`κ_n ≠ 0` only for `n ∤ χ`, e.g. `m = 6 = |χ(𝒳₅)|`),
+any `CSEvaluationFaithful` witness whose obstruction class is non-empty on `{n | ¬ (m ∣ n)}`
+cannot close above any finite height `H`. -/
+theorem csFaithful_nondividing_not_closedAbove
+    (csf : CSEvaluationFaithful) {m : ℕ} (hm : 2 ≤ m)
+    (hkummer : ∀ n : ℕ, ¬ (m ∣ n) → Nonempty (csf.ylc.obstructionClass n)) :
+    ¬ ∃ H : ℕ, QOU.Core.GradedVolumeTowerFiltration.ClosedAbove csf.vtd.levelContribution H :=
+  QOU.Core.GradedVolumeTowerFiltration.cofinal_obstruction_not_closedAbove hm
+    (fun n hnd => csf.faithful n (hkummer n hnd))
 
 end QOU.Archimedean.TowerHeight
