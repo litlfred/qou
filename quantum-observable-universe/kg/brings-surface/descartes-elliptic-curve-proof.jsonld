@@ -13,7 +13,7 @@
   ],
   "label": "prf:descartes-elliptic-curve",
   "kind": "proof",
-  "title": "Proof of descartes elliptic curve",
+  "title": "Proof of The Descartes elliptic curve $\\mathcal{E}_q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
   ],

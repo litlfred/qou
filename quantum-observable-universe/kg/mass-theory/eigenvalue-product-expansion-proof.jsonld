@@ -13,7 +13,7 @@
   ],
   "label": "prf:eigenvalue-product-expansion",
   "kind": "proof",
-  "title": "Proof of eigenvalue product expansion",
+  "title": "Proof of Eigenvalue product expansion of the nuclear braid Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-eigenvalue-product-expansion"
   ],

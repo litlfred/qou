@@ -13,7 +13,7 @@
   ],
   "label": "prf:categorical-jet-prolongation",
   "kind": "proof",
-  "title": "Proof of categorical jet prolongation",
+  "title": "Proof of Jet object splitting and the failure of Hopf inheritance",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-jet-prolongation"
   ],

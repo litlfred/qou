@@ -13,7 +13,7 @@
   ],
   "label": "prf:ordering-jet-compatibility",
   "kind": "proof",
-  "title": "Proof of ordering jet compatibility",
+  "title": "Proof of the admissible ordering extends through the jet tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
   ],

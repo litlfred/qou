@@ -13,7 +13,7 @@
   ],
   "label": "prf:topological-mass-formula-algebraic",
   "kind": "proof",
-  "title": "Proof of topological mass formula algebraic",
+  "title": "Proof of Topological mass formula (algebraic, $\\mathbb{Q}(q)$-side)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-topological-mass-formula-algebraic"
   ],

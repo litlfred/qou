@@ -13,7 +13,7 @@
   ],
   "label": "prf:degree-two-baryon-weight",
   "kind": "proof",
-  "title": "Proof of degree two baryon weight",
+  "title": "Proof of Degree-2 weight $\\beta_2 = -2[3]_q$ from baryon quantum number",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-degree-two-baryon-weight"
   ],

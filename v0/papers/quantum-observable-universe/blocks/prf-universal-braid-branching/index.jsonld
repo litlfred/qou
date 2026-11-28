@@ -13,7 +13,7 @@
   ],
   "label": "prf:universal-braid-branching",
   "kind": "proof",
-  "title": "Proof of universal braid branching",
+  "title": "Proof of Universal braid character formula via Young's lattice branching",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-universal-braid-branching"
   ],

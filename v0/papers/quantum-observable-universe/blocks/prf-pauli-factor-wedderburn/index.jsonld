@@ -13,7 +13,7 @@
   ],
   "label": "prf:pauli-factor-wedderburn",
   "kind": "proof",
-  "title": "Proof of pauli factor wedderburn",
+  "title": "Proof of Pauli factor $F_{\\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pauli-factor-wedderburn"
   ],

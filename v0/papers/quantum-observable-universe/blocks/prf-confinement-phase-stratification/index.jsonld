@@ -13,7 +13,7 @@
   ],
   "label": "prf:confinement-phase-stratification",
   "kind": "proof",
-  "title": "Proof of confinement phase stratification",
+  "title": "Proof of the confinement locus is open, and the active support is constant on a strictly complementary phase",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-phase-stratification"
   ],

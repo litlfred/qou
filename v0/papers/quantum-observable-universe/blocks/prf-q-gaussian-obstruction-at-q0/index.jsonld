@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-gaussian-obstruction-at-q0",
   "kind": "proof",
-  "title": "Proof of q gaussian obstruction at q0",
+  "title": "Proof of Bożejko–Speicher $q$-Gaussian obstruction at the aether $q_0 > 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-obstruction-at-q0"
   ],

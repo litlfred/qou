@@ -13,7 +13,7 @@
   ],
   "label": "prf:knot-operator-selection",
   "kind": "proof",
-  "title": "Proof of knot operator selection",
+  "title": "Proof of Knot operator selection via Frobenius dual",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-operator-selection"
   ],

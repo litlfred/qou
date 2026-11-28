@@ -13,7 +13,7 @@
   ],
   "label": "prf:surreal-rate-calculus",
   "kind": "proof",
-  "title": "Proof of surreal rate calculus",
+  "title": "Proof of Surreal rate calculus for the classical-limit scaling laws",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-surreal-rate-calculus"
   ],

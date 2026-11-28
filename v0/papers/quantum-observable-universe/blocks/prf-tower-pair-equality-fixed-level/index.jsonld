@@ -13,7 +13,7 @@
   ],
   "label": "prf:tower-pair-equality-fixed-level",
   "kind": "proof",
-  "title": "Proof of tower pair equality fixed level",
+  "title": "Proof of Pair-contribution equality at a fixed jet level",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-tower-pair-equality-fixed-level"
   ],

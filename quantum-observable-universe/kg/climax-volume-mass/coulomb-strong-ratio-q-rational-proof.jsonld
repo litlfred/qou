@@ -13,7 +13,7 @@
   ],
   "label": "prf:coulomb-strong-ratio-q-rational",
   "kind": "proof",
-  "title": "Proof of coulomb strong ratio q rational",
+  "title": "Proof of Coulomb/strong ratio $\\tanh(\\ln q)$ is the q-rational $(q^2-1)/(q^2+1)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-coulomb-strong-ratio-q-rational"
   ],

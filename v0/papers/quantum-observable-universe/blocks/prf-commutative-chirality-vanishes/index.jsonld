@@ -13,7 +13,7 @@
   ],
   "label": "prf:commutative-chirality-vanishes",
   "kind": "proof",
-  "title": "Proof of commutative chirality vanishes",
+  "title": "Proof of Chirality term vanishes in the commutative QOU limit",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-commutative-chirality-vanishes"
   ],

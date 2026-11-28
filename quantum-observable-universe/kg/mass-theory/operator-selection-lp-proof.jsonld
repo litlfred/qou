@@ -13,7 +13,7 @@
   ],
   "label": "prf:operator-selection-lp",
   "kind": "proof",
-  "title": "Proof of operator selection lp",
+  "title": "Proof of Knot operator selection as linear program with LP duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],

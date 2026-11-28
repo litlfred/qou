@@ -13,7 +13,7 @@
   ],
   "label": "prf:trm-hopf-sigma1-sq-closed-form",
   "kind": "proof",
-  "title": "Proof of trm hopf sigma1 sq closed form",
+  "title": "Proof of Closed form for the canonical Markov trace of $\\sigma_1^2$ (positive Hopf braid)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-trm-hopf-sigma1-sq-closed-form"
   ],

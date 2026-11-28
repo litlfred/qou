@@ -13,7 +13,7 @@
   ],
   "label": "prf:bn-mtc-action",
   "kind": "proof",
-  "title": "Proof of bn mtc action",
+  "title": "Proof of Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bn-mtc-action"
   ],

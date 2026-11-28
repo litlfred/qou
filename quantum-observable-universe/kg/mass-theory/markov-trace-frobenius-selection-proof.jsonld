@@ -13,7 +13,7 @@
   ],
   "label": "prf:markov-trace-frobenius-selection",
   "kind": "proof",
-  "title": "Proof of markov trace frobenius selection",
+  "title": "Proof of Markov-trace selection on $H_n(R, q)$ — the row cap, not non-degeneracy",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection"
   ],

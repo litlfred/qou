@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "6bbc99e9a50ea61a0386ed5f771e12fbdb49a488a83c3462c2dd3edda44b3666",
+    "sha256": "6b377c8f6968748101180842647d0df0487196e9e13361ebb08c093aed583a69",
     "entries": 3972,
     "bytes": 6590137
   },
@@ -22,7 +22,7 @@
       "bytes": 6467942,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 19980440
+        "bytes": 19976444
       }
     },
     {

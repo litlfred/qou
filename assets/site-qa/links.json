@@ -968,6 +968,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -1403,12 +1407,8 @@
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
   },
   {
-   "page": "en/leitner2005-formal-groups/assets/index.html",
-   "href": "../export/leitner2005-formal-groups-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/leitner2005-formal-groups/index.html",
-   "href": "export/leitner2005-formal-groups-public-comment-latest.pdf"
+   "page": "ar/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "en/quantum-observable-universe/assets/index.html",
@@ -1425,22 +1425,6 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/assets/index.html",
-   "href": "../export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/assets/index.html",
-   "href": "../export/unital-groebner-bases-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/unital-groebner-bases/index.html",
-   "href": "export/unital-groebner-bases-public-comment-latest.pdf"
   },
   {
    "page": "en/visualizer/assets/index.html",
@@ -2416,6 +2400,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -2849,6 +2837,10 @@
   {
    "page": "es/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
+  },
+  {
+   "page": "es/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
@@ -3816,6 +3808,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -4251,20 +4247,12 @@
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
   },
   {
-   "page": "index.html",
-   "href": "en/leitner2005-formal-groups/export/leitner2005-formal-groups-public-comment-latest.pdf"
+   "page": "fr/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "index.html",
    "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/speculative-open-problems/export/speculative-open-problems-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf"
   },
   {
    "page": "index.html",
@@ -5236,6 +5224,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -5669,6 +5661,10 @@
   {
    "page": "ru/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
+  },
+  {
+   "page": "ru/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
@@ -6636,6 +6632,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.html",
+   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.html",
    "href": "../../en/quantum-observable-universe/f-bor-borromean-observable.md"
   },
   {
@@ -7069,6 +7069,10 @@
   {
    "page": "zh/quantum-observable-universe/index.html",
    "href": "../../en/stochastic-mechanics/bar-involution-table4-data.md"
+  },
+  {
+   "page": "zh/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [

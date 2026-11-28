@@ -13,7 +13,7 @@
   ],
   "label": "prf:qbeta-canonical-markov-weights-explicit-instance",
   "kind": "proof",
-  "title": "Proof of qbeta canonical markov weights explicit instance",
+  "title": "Proof of Explicit $\\sqrt q$-bearing instance of $\\mathbf{CanonicalMarkovWeightsH3}$ (class is inhabitable)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qbeta-canonical-markov-weights-explicit-instance"
   ],

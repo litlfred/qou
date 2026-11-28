@@ -13,7 +13,7 @@
   ],
   "label": "prf:cyclotomic-trilog-imaginary-closed-form",
   "kind": "proof",
-  "title": "Proof of cyclotomic trilog imaginary closed form",
+  "title": "Proof of Trilogarithm imaginary part at $\\zeta_n$: closed form $(n - 1)(n - 2)\\pi^3 / (3 n^3)$ for every root of unity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-trilog-imaginary-closed-form"
   ],

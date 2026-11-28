@@ -13,7 +13,7 @@
   ],
   "label": "prf:shell-structure-eigenvalues",
   "kind": "proof",
-  "title": "Proof of shell structure eigenvalues",
+  "title": "Proof of Orbital shells from eigenvalues of the photon-electron transfer matrix",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues"
   ],

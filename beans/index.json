@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1760,
+      "count": 1751,
       "unit": "open beans"
     }
   },
@@ -35024,14 +35024,14 @@
     {
       "id": "qou-d9wf",
       "title": "chi_via_rust_lossless documents ~4 s for 5Li and is still running at 10 min — the cost model is off by >150x, with no progress output",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-07T13:29:22Z",
-      "updatedAt": "2026-11-28T18:46:25Z",
+      "updatedAt": "2026-11-28T19:00:56Z",
       "preview": "## The claim, and the measurement\n\n`computations/chi_via_rust_lossless.py` documents its own cost in its module\ndocstring:\n\n> The canonical Rust `pyhecke_native.chi_q_via_gp` returns the exact Laurent\n> character per λ in ~20 ms **independent of dim V_λ**, so a whole nucleus is\n> seconds:\n>\n>     ⁴He H₁₂ (77 λ) ≈ 2 s · ⁵Li H₁₅ (176 λ) ≈ 4 s · ⁶Li H₁₈ (385 λ) ≈ 8 s\n\nMeasured 2026-09-07, `--fresh 5L",
       "file": "beans/defs/qou-d9wf--chi-via-rust-lossless-documents-4-s-for-5li-and-is.md"
     },
@@ -55215,14 +55215,14 @@
     {
       "id": "qou-n7mj",
       "title": "3 live probes import probe_staircase_ew_k3_categorical from _deprecated/",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T14:15:16Z",
-      "updatedAt": "2026-11-28T18:46:24Z",
+      "updatedAt": "2026-11-28T19:07:50Z",
       "preview": "## What was found\n\nSurfaced as an `exit1` in the `qou-eea0` pass-2 regeneration run (PR #4928):\n\n```\nFile \"computations/probes/q_hecke_seminormal_character_closure_probe.py\"\n    from probe_staircase_ew_k3_categorical import build_hoefsmit_mpfr\nModuleNotFoundError: No module named 'probe_staircase_ew_k3_categorical'\n```\n\nThe module exists — at **`_deprecated/probes/probe_staircase_ew_k3_categorical",
       "file": "beans/defs/qou-n7mj--3-live-probes-import-probe-staircase-ew-k3-categor.md"
     },
@@ -65741,14 +65741,14 @@
     {
       "id": "qou-rug0",
       "title": "Fixed-.parent-count path resolution is wrong in the vendored layout — audit the remaining shims",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T10:32:58Z",
-      "updatedAt": "2026-11-28T18:46:24Z",
+      "updatedAt": "2026-11-28T19:08:18Z",
       "preview": "`_precision.py`, `q_parameter.py` and `witness_base.py` all carried the same\nbroken snippet for locating the substrate checkout — a fixed `.parent` count that\nwas wrong in **both** layouts the file lives in. Those four copies are fixed\n(upward search). But the wider corpus has the same *shape* at many different\ndepths, and those have not been audited.\n\n## The bug class\n\nA module computes a repo-re",
       "file": "beans/defs/qou-rug0--fixed-parent-count-path-resolution-is-wrong-in-the.md"
     },
@@ -67595,14 +67595,14 @@
     {
       "id": "qou-soj6",
       "title": "GAP: braid_encoding_audit has ZERO assertions and reports allPassed=true",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T15:12:00Z",
-      "updatedAt": "2026-11-28T18:46:24Z",
+      "updatedAt": "2026-11-28T19:07:24Z",
       "preview": "`computations/audits/braid_encoding_audit.py` runs to **exit 0** and writes a\nwitness with **zero assertions** and **`allPassed: true`** — measured on both the\ncommitted witness and a fresh run. **It cannot fail.** Whatever it audits, it\nreports nothing about, and any consumer reading `allPassed` gets a green light.\n\nThis is pre-existing and not caused by the missing input — the committed witness\n",
       "file": "beans/defs/qou-soj6--gap-braid-encoding-audit-has-zero-assertions-and-r.md"
     },
@@ -69393,14 +69393,14 @@
     {
       "id": "qou-tfv2",
       "title": "GAP: ground_state_ordering_argmin_sweep fails its own cross-check at 28% on main",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T11:05:30Z",
-      "updatedAt": "2026-11-28T18:46:25Z",
+      "updatedAt": "2026-11-28T19:02:07Z",
       "preview": "Found at BASELINE while converting `hecke_core_symbolic` to convention D\n(`qou-cds1`, PR #5622). **Not caused by that conversion** — the run below is on\nan unmodified tree, before any edit.\n\n## The failure\n\n    python3 computations/probes/ground_state_ordering_argmin_sweep.py\n    -> exit 1, \"CROSS-CHECK FAILED — aborting.\"\n\nIts own closed-form-vs-corpus check, worst relative difference **0.283831*",
       "file": "beans/defs/qou-tfv2--gap-ground-state-ordering-argmin-sweep-fails-its-o.md"
     },
@@ -71651,14 +71651,14 @@
     {
       "id": "qou-ughx",
       "title": "GAP: 9 Q0_FLIP witnesses have no scriptFile — the anchor migration cannot recompute them",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-28T20:09:36Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T19:19:45Z",
       "preview": "- **Round 95 PR (`litlfred/qou#8505`)**: Formalized `AnchorScriptlessWitnessLedger`, `canonicalAnchorScriptlessWitnessLedger`, `anchor_scriptless_polarization`, and `anchor_scriptless_diff_sq` in `QOU.Foundations.CyclicShiftExploratoryWitnessAuditInteriorMaximumConeObstructionAnchorScriptlessWitnessPartitionSlugDriftDuplicateReconciliationDualCrystalProgressLogging` with 80-dps witness (`HEAD = 42",
       "file": "beans/defs/qou-ughx--gap-9-q0-flip-witnesses-have-no-scriptfile-the-anc.md"
     },
@@ -72721,14 +72721,14 @@
     {
       "id": "qou-uz7q",
       "title": "alpha_5_lp_dual_crystal exceeds a 7-min budget and lacks the required progress logging — but editing it drifts scriptHash for zero payload change",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T08:55:10Z",
-      "updatedAt": "2026-11-28T18:46:25Z",
+      "updatedAt": "2026-11-28T19:00:56Z",
       "preview": "Surfaced by the #5519 staleness sweep. `computations/alpha/alpha_5_lp_dual_crystal.py`\nis TIMEOUT at a 420 s per-producer budget — twice, at 300 s and at 420 s.\n\n## Genuinely long, not hung\nStatic read: the dominant structure is `for sub in combinations(eigs, ell)`\n(line 133) over the cells of partitions with `height == 6` (line 183) — a\ncombinatorial enumeration, so a long wall time is expected r",
       "file": "beans/defs/qou-uz7q--alpha-5-lp-dual-crystal-exceeds-a-7-min-budget-and.md"
     },
@@ -75477,14 +75477,14 @@
     {
       "id": "qou-wc8f",
       "title": "GAP: topic2 mirror-pair Phi_8 multiplicities do not reproduce on main, and the fresh values violate the documented scaling law",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T14:21:18Z",
-      "updatedAt": "2026-11-28T18:46:25Z",
+      "updatedAt": "2026-11-28T19:02:07Z",
       "preview": "Found while draining `qou-srvu` slice C. Not drained — deliberately LEFT, and\nthe witness reverted to its `main` state, because refreshing it would land\nnumbers that contradict a documented, corpus-recorded regularity.\n\n## The measurement\n\nRe-running `computations/topic2_mirror_pair_phi8_boundary_scan.py` on current\n`main` (`bce13f8046`), with **zero source changes**, does not reproduce its own\nco",
       "file": "beans/defs/qou-wc8f--gap-topic2-mirror-pair-phi-8-multiplicities-do-not.md"
     },
@@ -76483,14 +76483,14 @@
     {
       "id": "qou-wu80",
       "title": "BUG: 22 producers reference nonexistent folio-assistant/computations path (miga residue)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "bug",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-07T09:00:39Z",
-      "updatedAt": "2026-11-28T18:46:23Z",
+      "updatedAt": "2026-11-28T19:07:50Z",
       "preview": "Found while sweeping producers for float64 re-padding (PR #4653).\n\n  repo_root = Path(__file__).resolve().parent.parent.parent   # = PARENT of the repo\n  fn = repo_root / \"folio-assistant\" / \"computations\" / \"atom-chi-rust-t.witness.json\"\n\nTwo faults: the parent depth is one too many, and the folio-assistant segment is\nstale. Verified NOT a setup problem -- the litlfred/folio-assistant repo carrie",
       "file": "beans/defs/qou-wu80--bug-22-producers-reference-nonexistent-folio-assis.md"
     },
@@ -81631,14 +81631,14 @@
     {
       "id": "qou-z8x9",
       "title": "script-QA sweeper audits ZERO qou producers — its only root is folio-assistant/computations, which holds no .py",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-26T09:19:22Z",
-      "updatedAt": "2026-11-28T18:50:31Z",
+      "updatedAt": "2026-11-28T19:19:32Z",
       "preview": "Found while wiring qou-3xk6. `computations/hecke/hecke_characters.py` changed, so\nits `script-qa` sidecar went hash-stale (`2acdad5c6887` -> `834fe83b2cdc`) and\nthe QA-is-agent-owned rule says refresh it before commit. It cannot be\nrefreshed: the sweeper audits nothing in this repo.\n\n    folio-assistant/content/pipeline/script-walker.ts\n\n    export const SCRIPT_ROOTS: ScriptRoot[] = [\n      { dir:",
       "file": "beans/defs/qou-z8x9--script-qa-sweeper-audits-zero-qou-producers-its-on.md"
     },
@@ -82025,14 +82025,14 @@
     {
       "id": "qou-zfex",
       "title": "wave3 triage: 7 producer failures — 3 Phase-6 migration stragglers + 4 timeouts",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T23:31:03Z",
-      "updatedAt": "2026-11-28T18:50:31Z",
+      "updatedAt": "2026-11-28T19:19:32Z",
       "preview": "Branch: claude/anchor-followups-2026-08-08. Wave 3 report:\nscratchpad/f64regen3.json (76 of 101 producers run, 1.47 h wall).\n\n## The 7 failures, triaged\n\nTHREE were Phase-6 migration stragglers — same root cause class, all now fixed\nand verified exit 0:\n\n1. `multiterm_cost_deuteron_psd_gate_probe.py` — `ModuleNotFoundError:\n   _precision`. It does `sys.path.insert(HERE)` but `_precision` moved to\n",
       "file": "beans/defs/qou-zfex--wave3-triage-7-producer-failures-3-phase-6-migrati.md"
     },
@@ -88423,18 +88423,18 @@
         "status": "in-progress",
         "epics": 14,
         "total": 538,
-        "closed": 248,
-        "open": 290,
-        "inProgress": 175,
-        "todo": 113,
+        "closed": 257,
+        "open": 281,
+        "inProgress": 165,
+        "todo": 114,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.46096654275092935
+        "share": 0.47769516728624534
       }
     ],
     "orphanOpen": 42,
-    "openTotal": 1760,
-    "coveredOpen": 1712,
+    "openTotal": 1751,
+    "coveredOpen": 1703,
     "duplicateIds": 0
   }
 }
