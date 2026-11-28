@@ -96,11 +96,13 @@ $n = 3$ the splitting is
 $\mathbb{C}[S_3] \cong \mathbb{C} \oplus \mathbb{C} \oplus M_2(\mathbb{C})$,
 of total dimension six; the deformation keeps this shape.
 
-The photon stands apart. It is not a knot but a blend of the four
-simplest operations,
+The photon stands apart. It is not a knot but an element of the
+three-strand Hecke algebra $H_3(R, q)$, a blend of the four simplest
+operations ([photon](#def:photon)):
 
 $$
-  \gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1},
+  \gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \;\in\; H_3(R, q),
+  \qquad (\varphi_0, \varphi_1, \varphi_{01}) \in R^3,
 $$
 
 the identity together with the elementary crossings $\sigma_0$,
