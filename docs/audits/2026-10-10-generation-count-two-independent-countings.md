@@ -211,3 +211,30 @@ Lean, standard axioms) extends it to Seifert surfaces `Σ_{h,2} ⊂ Σ₄`.
 **Candidate 5, counted as in the table above:** strict gives **2**. Weak gives
 no bound: it admits all three, but at two genus levels, and a genus bound does
 not bound crossing number. Neither reading gives 3. No criterion is adopted.
+
+## Addendum 2026-11-28 (b): an orientation-annulus index, candidate 6
+
+`QOU/BringsSurface/LinkAnnulusGenerationIndex.lean` (sorry-free, core Lean)
+defines `gen(L)`, the number of relative orientations in which a two-component
+link does **not** bound an annulus. That is the annulus clause of candidate 5's
+strict reading, counted over both orientations, without the upper genus bound.
+
+- `gen` takes only the values `0, 1, 2` (`genIndex_le_two`). The bound is the
+  number of relative orientations plus one, and `r = 2` is forced because an odd
+  3-braid closes to two components. It is an invariant of the unoriented link
+  and of its mirror.
+- Classification (cited: Epstein, Stallings, Thurston, Rolfsen): on non-split
+  prime 3-braid closures, `gen = 0` only for the Hopf link, `gen = 1` exactly for
+  `T(2,2k)` with `|k| ≥ 2`, and `gen = 2` otherwise, including every hyperbolic
+  closure.
+- The least-crossing member of each class is `e`, `μ`, `τ`
+  (`ladder_genIndex_injective`). `T(2,6)` repeats `μ`'s class
+  (`torus_genIndex`). A SnapPy run over odd words of length `≤ 7` found no prime
+  non-hyperbolic closure other than `T(2,2k)`.
+
+**Candidate 6 counts 3.** Caveats: the index was proposed after the ladder was
+known. `Σ₄` does not enter it. It is **not** connected to the Prym count
+`3 = g − 1`: this three is `2 + 1`. Two alternatives fail and are recorded in the
+same file: the linking number mod 3 is two-valued once orientation is
+forgotten, and the image in `PSL(2,5)` makes `e` and `τ` collide (orders
+`2, 3, 2`). No criterion is adopted.
