@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.MurphyProductTwist
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
@@ -19,8 +20,9 @@ included, with no identification chosen to match).
    Since `n := a - b + 1` is the dimension of the `sl₂` irrep `V_{(a-b)/2}`,
    this is Pauli's `4C + 1 = n²` with `C = j(j+1)` read off the Hecke side:
    the content sum is the exponent of the full-twist eigenvalue on the Specht
-   module `S^λ` of `H_k(q)` (that eigenvalue statement is the next build-out;
-   here only its integer exponent is proved).  The exponent is an integer, so it
+   module `S^λ` of `H_k(q)`: the Murphy product `L_0 ⋯ L_{k-1}` acts there by the scalar
+   `q^{2c(λ)}` (`murphyProd_twoRow_pauli`, built on Ram's Thm 4.1 as proved in
+   `HeckeTemperleyLieb.QJucysMurphyEigen`).  The exponent is an integer, so it
    is **independent of `q`**: no deformation of `n²`.
 2. *Every `n ≥ 1` occurs*, even `n` included: `λ = (n - 1, 0)` gives `n²`.
    (Route R3, `n = 2k + 1`, reached odd `n` only.)
@@ -125,5 +127,22 @@ theorem qdim_ladder_ne_rydberg (q : K) (hq : 0 < q) (hq1 : q ≠ 1) :
   rcases mul_eq_zero.mp h4 with h5 | h5
   · exact hq1 (by linarith)
   · linarith
+
+/-- **The Hecke side of Pauli's `4C + 1 = n²`.**  For the two-row diagram `(a, b)` with
+`a + b = n + 1` cells, the Murphy product `L_0 ⋯ L_n ∈ H_{n+1}(q)` acts on the seminormal
+representation by the scalar `q^{2 c}`, and its integer exponent `c` satisfies
+`4c − k² + 4k + 1 = (a − b + 1)²`, `k = a + b`.  No identification is chosen: `n = a − b + 1`
+is the dimension of the `sl₂` irrep, and every `n ≥ 1` occurs. -/
+theorem murphyProd_twoRow_pauli {F : Type*} [Field F] (q : F) (hq0 : q ≠ 0)
+    (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (a b n : ℕ) (hab : b ≤ a)
+    (hN : (YoungDiagram.ofRowLens [a, b] (by simpa using hab)).cells.card = n + 1) :
+    QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n hN
+        (QOU.SchurWeyl.murphyProd F q q⁻¹ n n)
+      = (q ^ (2 * contentSum a b)) • (1 : Matrix _ _ F)
+    ∧ 4 * contentSum a b - ((a : ℤ) + b) ^ 2 + 4 * ((a : ℤ) + b) + 1 = ((a : ℤ) - b + 1) ^ 2 := by
+  refine ⟨?_, four_contentSum_two_row a b⟩
+  rw [QOU.SchurWeyl.SeminormalRep.seminormalRep_murphyProd q hq0 hq2 n hN]
+  congr 3
+  exact QOU.SchurWeyl.MurphyTwoRow.twoRow_content_sum a b
 
 end QOU.Observations.RydbergContentLadder
