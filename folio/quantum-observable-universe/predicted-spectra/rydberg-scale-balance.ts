@@ -18,7 +18,7 @@ export default proposition({
     {
       kind: "note",
       date: "2026-11-28",
-      body: "Thread 'Derive the hydrogen 1/n2 ladder', bean qou-ezhl, owner route 'Runge–Lenz, Fock as fallback'. Lean: `selfSquare_LdotM_zero`, `selfSquare_LsqMsq`, `scaleEnergy_ge`, `scaleEnergy_at_min`, `rydberg_of_scale_balance`, `fock_coulomb_eigenvalue` in `QOU.Observations.RydbergContentLadder`. Literature: Kibler–Négadi (1991, arXiv quant-ph/0408151) and Castro–Kullock (arXiv 1211.6578) postulate the Pauli relation and substitute q-Casimirs; neither derives it.",
+      body: "Thread 'Derive the hydrogen 1/n2 ladder', bean qou-ezhl, owner route 'Runge–Lenz, Fock as fallback'. Lean: `selfSquare_LdotM_zero`, `selfSquare_LsqMsq`, `scaleEnergy_ge`, `scaleEnergy_at_min`, `rydberg_of_scale_balance`, `fock_coulomb_eigenvalue` in `QOU.Observations.RydbergContentLadder`. Literature (refs kibler1991, castro2015; full text not yet ingested, network blocked): Kibler–Négadi keep the Pauli relation as a starting point and substitute q-Casimir eigenvalues, E_j = E_0/(4[j][j+1]+1). Castro–Kullock also start from the undeformed Casimir identity but argue that substituting the deformed Casimir is physically inconsistent; their spectrum depends on j and m. Neither derives the Pauli relation.",
     },
     {
       kind: "caveat",
