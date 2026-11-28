@@ -8841,7 +8841,7 @@ Let $K$ be a field, $q \in K^\times$, $h = q - q^{-1}$, and let $\mathrm{tr}$ be
 
 Every Markov trace on the Hecke tower restricts to such a trace on $H_1(q)$. For the Markov parameter $z = q^{3}/(q^{2}+1)$, evaluating at $q = 2$ gives $\mathrm{tr}(\tilde\sigma^{3}) =\allowbreak{} -357/250 \neq\allowbreak{} 0$.
 
-So the odd centred moments of the Hecke generators under the Jones–Markov trace do \textbf{not} all vanish, and the generators do \textbf{not} satisfy the pair-partition hypothesis of Blitvić's non-commutative central limit theorem [\texttt{blitvic2012}], which requires every odd moment to vanish.
+So the odd centred moments of the Hecke generators under the Jones–Markov trace do \textbf{not} all vanish, and the generators do \textbf{not} satisfy the pair-partition hypothesis of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2, eqs. (12)–(13) at $t = 1$ in \cite{blitvic2012-clt}), which requires every odd moment to vanish.
 \end{proposition}
 
 \phantomsection\label{rem:hecke-blitvic-pair-partition-mechanism}\begin{proof}[{Proof: the third centred moment of a Hecke generator}]
@@ -8877,7 +8877,7 @@ so
   \mathrm{tr}(\tilde\sigma^{3}) = \tfrac{13}{4}\cdot\tfrac{8}{5} + \tfrac{3}{2} - 3\cdot\tfrac{3}{2}\cdot\tfrac{64}{25} - \tfrac{24}{5} + 2\cdot\tfrac{512}{125} = -\tfrac{357}{250}.
 \]
 
-Blitvić's hypothesis requires every odd centred moment to vanish, so it fails.
+Theorem 2, eq. (12) of \cite{blitvic2012-clt} (with even pair-partition moments given by eq. (13) at $t = 1$) requires every odd centred moment to vanish, so Blitvić's hypothesis fails.
 
 \textbf{Where the earlier argument went wrong.} It applied the Markov property to a factor $\tilde\sigma_i$ inside a word in which the same index $i$ occurs again. The Markov property $\mathrm{tr}(x\sigma_n) =\allowbreak{} z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, that is, when $\sigma_n$ does not occur in $x$. It does not apply when the index is repeated. $\square$
 \end{proof}
@@ -78383,7 +78383,7 @@ This appendix serves as raw material for future work rather than a completed ext
 \label{sec:lean-dag-trust-boundary}
 \sectionannot{sec:lean-dag-trust-boundary}
 \phantomsection\label{prose:formalisation-coverage}
-Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. \textbf{769 of 775 (99.2\%) provable claims} (theorems, lemmas, propositions, corollaries) carry \textbf{full Lean proofs}; the remainder bear the \texttt{sorry} marker against an explicit bibliographic reference. The paper poses \textbf{104 primary open conjectures} of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which \textbf{74 (71.2\%) are class-axiomatised in Lean} using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at \href{https://github.com/litlfred/qou}{https://github.com/litlfred/qou}.
+Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. \textbf{777 of 782 (99.4\%) provable claims} (theorems, lemmas, propositions, corollaries) carry \textbf{full Lean proofs}; the remainder bear the \texttt{sorry} marker against an explicit bibliographic reference. The paper poses \textbf{104 primary open conjectures} of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which \textbf{74 (71.2\%) are class-axiomatised in Lean} using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at \href{https://github.com/litlfred/qou}{https://github.com/litlfred/qou}.
 
 \paragraph{Four-tier knowledge-graph directed acyclic graph}
 
@@ -82017,6 +82017,12 @@ Christian Blanchet, Nathan Habegger, Gregor Masbaum, and Pierre Vogel.
 S.~Blanes, F.~Casas, J.~A. Oteo, and J.~Ros.
 \newblock {The Magnus expansion and some of its applications}.
 \newblock {\em Physics Reports}, 470:151--238, 2009.
+
+\bibitem{blitvic2012-clt}
+Natasha Blitvić.
+\newblock {Two-parameter non-commutative Central Limit Theorem}.
+\newblock {\em Annales de l'Institut Henri Poincar{\'{e}}, Probabilit{\'{e}}s
+  et Statistiques}, 50(4):1456--1473, 2014.
 
 \bibitem{bloch-horowitz1958}
 Claude Bloch and Jules Horowitz.
