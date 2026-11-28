@@ -35,6 +35,20 @@ produce are rational functions of $q$ with rational coefficients
 ([derivation chain](#prose:pre-archimedean-derivation-chain)) — and
 only at the very end is a particular value $q_0$ substituted. The observed
 universe is then one member of a family of mathematically consistent
-universes, picked out by measurement rather than by the axioms. Which
-member, and how it is picked out, is the subject of the calibration
+universes, picked out by measurement rather than by the axioms. The
+measurement is the proton-to-electron mass ratio. The **proton pin**
+fixes $q_0 \approx 1.10997858$ as the root of
+
+$$
+  \frac{m_{\mathfrak{p}}}{m_e}
+  = \frac{2\,\mathrm{Vol}(4_1)}{\hbar_q^{2}}\,F_{\mathrm{Bor}}(q) - 12,
+$$
+
+where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
+figure-eight knot complement and $F_{\mathrm{Bor}}$ is the Borromean
+observable of the proton's braid word
+([Borromean observable](#def:f-bor-borromean-observable)). The older
+relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is kept as a
+labelled alternative calibration, not a derivation
+([calibration inputs](#rem:calibration-inputs)). The calibration is
 discussed below.
