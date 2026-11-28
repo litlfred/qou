@@ -1,0 +1,54 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "tonomura1989",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 502,
+      "entry": {
+        "id": "tonomura1989",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1119/1.16104"
+        },
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T16:07:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-4-7"
+        },
+        "note": "Verified via Crossref & OpenAlex APIs (DOI 10.1119/1.16104, Am. J. Phys. 57(2), 117-120, 1989).",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "High-contrast single-electron interference buildup demonstration using a field-emission electron microscope and electrostatic biprism.",
+          "keyResults": [
+            {
+              "locator": "pp. 117-120",
+              "statement": "Demonstrates single-electron statistical buildup of high-visibility biprism fringes.",
+              "useForFolio": "Comparison-boundary benchmark cited in sec:bach-intro-prose and sim:double-slit-analytical.",
+              "targets": [
+                "sec:bach-intro-prose",
+                "sim:double-slit-analytical"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Cited in folio content blocks / Lean formalization."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-4-7"
+          },
+          "assessed_at": "2026-11-28T16:07:00Z"
+        }
+      }
+    }
+  ]
+}

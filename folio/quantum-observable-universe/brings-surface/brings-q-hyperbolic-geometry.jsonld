@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/prop-jackson-q-bessel-contiguity-recurrence"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-jackson-q-bessel-contiguity-recurrence",
+  "cites": [
+    "references/jackson1905"
+  ],
   "tags": [
     "brings-curve",
     "q-bessel",
