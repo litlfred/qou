@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1784,
+      "count": 1783,
       "unit": "open beans"
     }
   },
@@ -65798,7 +65798,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T13:01:37Z",
+      "updatedAt": "2026-11-28T14:11:39Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -70970,14 +70970,14 @@
     {
       "id": "qou-u9o1",
       "title": "GAP: general JM commutativity and general prod L_i = Delta^2 (adjacent case is the blocker)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T22:13:51Z",
-      "updatedAt": "2026-11-17T06:22:00Z",
+      "updatedAt": "2026-11-28T14:11:39Z",
       "preview": "## Where this stands after PR (HeckeJucysMurphyElements.lean)\n\nThe `JucysMurphySpectrum` assumption in `KeystoneJucysMurphyTwist.lean` bundles TWO\nindependent facts. They are now separated, and only one has a demonstrated route.\n\n### STRUCTURAL half — route demonstrated, not finished\n\n`HeckeGenerators` is the type-A presentation (braid + Hecke relations). Assuming it\nis \"let A be a Hecke algebra\" ",
       "file": "beans/defs/qou-u9o1--gap-general-jm-commutativity-and-general-prod-l-i.md"
     },
@@ -88205,13 +88205,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 123,
-        "open": 248,
-        "inProgress": 177,
+        "closed": 124,
+        "open": 247,
+        "inProgress": 176,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.33153638814016173
+        "share": 0.33423180592991913
       },
       {
         "id": "qou-vkmt",
@@ -88545,8 +88545,8 @@
       }
     ],
     "orphanOpen": 138,
-    "openTotal": 1784,
-    "coveredOpen": 1638,
+    "openTotal": 1783,
+    "coveredOpen": 1637,
     "duplicateIds": 0
   }
 }

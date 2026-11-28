@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/b745052dfe52bd67c1fd897e24fbb04c95b913b3",
-  "sourceCommitSha": "b745052dfe52bd67c1fd897e24fbb04c95b913b3",
-  "sourceTree": "cb82e416719bae205256b0448d17961da7ab29c1",
-  "sourceCommitAt": "2026-11-28T14:00:48+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/90884432225e17a4191dfa3df9f8bb80d88fb652",
+  "sourceCommitSha": "90884432225e17a4191dfa3df9f8bb80d88fb652",
+  "sourceTree": "4718b8fca10bfb505247befdaedbc0fc0daa9213",
+  "sourceCommitAt": "2026-11-28T15:04:48+01:00",
   "sourceTreeDirty": false,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -12237,7 +12237,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 11267,
+      "fileCount": 11268,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -12253,7 +12253,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code"
       ],
       "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
-      "fileCount": 279,
+      "fileCount": 281,
       "inSubgraph": "https://litlfred.github.io/qou/directory/crates"
     },
     {
@@ -13355,7 +13355,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "crate-gs-basis",
       "title": "Rust crate gs-basis (crates/gs-basis)",
-      "description": "General-purpose non-commutative Gröbner–Shirshov bases, free associative algebras, and specialized Iwahori–Hecke and Temperley–Lieb normal-form engines. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Generated from `crates/gs-basis/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
+      "description": "General-purpose non-commutative Gröbner–Shirshov bases, dyadic Laurent rings, free associative algebras, and specialized Iwahori–Hecke and Temperley–Lieb normal-form and layer-peeling engines. (Workspace member in root `Cargo.toml`. Version 0.1.0, edition 2021, license MIT. Binaries (1): `gs-peel`. Generated from `crates/gs-basis/Cargo.toml` by `scripts/gen-crate-tools.ts`.)",
       "install": {
         "none": true
       },
