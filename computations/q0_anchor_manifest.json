@@ -1478,6 +1478,7 @@
     "s5so3_wlambda_borromean_lift_probe",
     "saddle_offset_zero_location_probe",
     "saturated_fraction_is_not_monotonic_probe",
+    "scorecard_vewd_mk_mpi_audit_probe",
     "sdp_o3_falsifier_probe",
     "sdp_o3prime_weight_positivity_probe",
     "sdp_offset_quotient_reposing_probe",
