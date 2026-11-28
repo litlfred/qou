@@ -425,6 +425,8 @@ import BraidKnotOctonion.PLScaling
 import BraidKnotOctonion.PLMoiseAssembly
 import BraidKnotOctonion.PLSlice
 import BraidKnotOctonion.PLTies
+import BraidKnotOctonion.PLConical
+import BraidKnotOctonion.PLDoublePoint
 import BraidKnotOctonion.PLCone
 import BraidKnotOctonion.PLDerived
 import BraidKnotOctonion.PLConeMap
