@@ -18,7 +18,7 @@ platform for browsing, reviewing, and exploring the work.
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
 | **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) |
-| **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/lean/) |
+| **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
 | **Status and accuracy** | [Authors' Note: a work in progress](folio/quantum-observable-universe/authors-note/authors-note-status.md) |
