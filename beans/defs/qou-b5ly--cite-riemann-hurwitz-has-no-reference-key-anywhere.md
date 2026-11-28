@@ -1,13 +1,13 @@
 ---
 # qou-b5ly
 title: 'CITE: Riemann-Hurwitz has no reference key anywhere in references.ts — M — brings-is-qou-verification.md:15 (no cites at all), CoveringDegreeRamification.lean:88-91'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:49Z
-updated_at: 2026-11-21T12:54:01Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-1qhv
 ---
 
@@ -66,3 +66,8 @@ Status stays in-progress until PR #8818 merges.
 ## 2026-11-21 — PR #8818 merged
 
 The cite-intake work above landed on main. The verdict was done-partial, so the residual named in the note stays open: status set to todo.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)
+- **Holder:** Sibling 11 (`e98f8bcc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
+- **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`

@@ -1,13 +1,13 @@
 ---
 # qou-qzdm
 title: Cite [kronheimer2004] at qou:QOU.MassTheory.qou_proton_MeV
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:41Z
-updated_at: 2026-10-04T15:17:42Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-mub3
 ---
 
@@ -17,3 +17,8 @@ Source: `kronheimer2004` (bib key; PDF not committed to this repo)
 Relevance: **undetermined** — agent assessment, not yet adjudicated.
 
 Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)
+- **Holder:** Sibling 3 (`aff53963`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
+- **Branch:** `claude/drain-0u2a-8nmk-a92u-47p1-qzdm-locators-20261128`

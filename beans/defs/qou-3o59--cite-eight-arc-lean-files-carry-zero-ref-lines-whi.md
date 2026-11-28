@@ -1,13 +1,13 @@
 ---
 # qou-3o59
 title: 'CITE: eight arc Lean files carry zero -- Ref: lines while deferring premises to literature — C — the sorry-free cited-not-proved surface falls through the AGENTS.md §1 gate'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:07:37Z
-updated_at: 2026-10-04T15:17:54Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-mub3
 ---
 
@@ -67,3 +67,8 @@ not be caught by its `sorries` arm anyway.
    The JSON schema already has a `prose_occurrences` field.
 
 Found by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.md`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)
+- **Holder:** Sibling 11 (`e98f8bcc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
+- **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`

@@ -1,7 +1,7 @@
 ---
 # qou-agth
 title: 'Antigravity: download Thurston GT3M (full notes, at least Ch. 4 and 7) and ingest into library/'
-status: in-progress
+status: completed
 type: task
 priority: high
 owner: Antigravity
@@ -11,7 +11,7 @@ parent: qou-1qhv
 blocking:
     - qou-2hc7
 created_at: 2026-11-22T11:00:00Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T22:07:00Z
 ---
 
 Owner request 2026-11-22 (thread "cite-intake"): put the Thurston download as a
@@ -54,3 +54,6 @@ cannot be checked against the held excerpt. The `thurston1978` entry in
 - **Holder:** Sibling 10 (`c2e3c1fb`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
 - **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10180 (full 379-page Thurston GT3M + McPhail-Snyder + Boyer-Galicki + Sparks) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`).

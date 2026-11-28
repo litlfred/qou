@@ -1,13 +1,13 @@
 ---
 # qou-aucv
 title: 'CITE: hyperbolic-triangle area = angle defect (B1) is docstring-asserted with no source — M — EmCouplingBringZeroMode.lean:88-89, em-coupling-bring-zero-mode.md:20'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:06:49Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-mub3
 ---
 
@@ -62,3 +62,8 @@ Found by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8480, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)
+- **Holder:** Sibling 11 (`e98f8bcc`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`
+- **Branch:** `claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`

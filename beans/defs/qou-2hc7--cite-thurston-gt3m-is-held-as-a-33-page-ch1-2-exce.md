@@ -1,13 +1,13 @@
 ---
 # qou-2hc7
 title: 'CITE: Thurston GT3M is held as a 33-page Ch.1-2 excerpt — M — 113 citers, several at Ch.4 / §4.5 gluing equations'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:02:44Z
-updated_at: 2026-11-28T21:39:30Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-1qhv
 ---
 
@@ -82,3 +82,6 @@ The cite-intake work above landed on main. The verdict was done-partial, so the 
 - **Holder:** Sibling 10 (`c2e3c1fb`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
 - **Branch:** `claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10180 (Thurston GT3M Ch 4/7 locator fixes) (`5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e`).

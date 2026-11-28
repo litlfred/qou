@@ -1,14 +1,14 @@
 ---
 # qou-0u2a
 title: Cite [dimofte-garoufalidis-2013] at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLatti…
-status: todo
+status: in-progress
 pr: 8305
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-mub3
 ---
 
@@ -32,3 +32,8 @@ Raised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-v
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8305, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)
+- **Holder:** Sibling 3 (`aff53963`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
+- **Branch:** `claude/drain-0u2a-8nmk-a92u-47p1-qzdm-locators-20261128`

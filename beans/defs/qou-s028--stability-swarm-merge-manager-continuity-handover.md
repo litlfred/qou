@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T22:00:00Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,36 +48,39 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-11-28T22:00:00Z` — `#125` `#10176` (`mlgp`) & `#126` `#10177` (`cb98`/`2u6r`) + 6/6 OA INGEST LANDED @ `origin/main` `a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94`)
+## LIVE RELAY SNAPSHOT (`2026-11-28T22:07:00Z` — `#127` `#10178` (`g71v`) & `#128` `#10180` (`agth`/`2hc7`/`iryu`) LANDED @ `origin/main` `5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e` + 12 ACTIVE LANES)
 
-### §A. Continuity & Mainline QA State (`126` Session Merges: `119` `litlfred/qou` + `7` Platform KG PRs)
-- **`origin/main` Tip:** `a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94` (landed `#126` PR `#10177` closing `qou-cb98` & `qou-2u6r`, `#125` PR `#10176` closing `mlgp`, all **6/6 Agy OA Literature Ingest PRs** `#10169..#10175` `835` library docs, `#118` PR `#10167` all-5-PDFs `errors=0`, and `#117` PR `#10164` **`0` real `sorry` across all `5457` `.lean` files**!).
-- **15/15 Post-Merge QA Gates + `lean-sorry-count=0/5457` GREEN on `a2150ad0bce3`:** `lean-callout-check=0`, `internal-ref-check=0`, `link-defined-terms=132/138`, `proof-of-reciprocity-audit=0 defects`, `qa-evidence-provenance-gate=PASS`, `generate-accuracy-scorecard=PASS`, `transcendental-boundary-audit=outside boundary: 377 (baseline 377), new 0, gone 0`, `lean-kg-detangler=unassigned_modules 0 / cut_edges 15 / dir_sccs 1`, `convention-c-value-audit=PASS`, `codata-truncation-audit=218 baselined / 0 NEW`, `gen-crate-tools=PASS`, `cat check:tools=PASS`, `check-references-bib=PASS`, `bib-ledger-parity=identical`, `gen-block-jsonld=PASS`.
+### §A. Continuity & Mainline QA State (`128` Session Merges: `121` `litlfred/qou` + `7` Platform KG PRs)
+- **`origin/main` Tip:** `5313edcaa39eb3394daee1e9a9b0e8c6a42c2d0e` (landed `#128` PR `#10180` closing `qou-agth`+`qou-2hc7`+`qou-iryu` — full 379-page Thurston GT3M + McPhail-Snyder `2509.02365v3` + Boyer–Galicki 1999 + Sparks 2011 + 6 CR/contact/Sasakian references, `838` library docs — and `#127` PR `#10178` closing `qou-g71v` — all 81 `murakami-murakami2001` citers audited — on top of `#126` `#10177` `cb98/2u6r`, `#125` `#10176` `mlgp`, all **6/6 Agy OA Ingest PRs** `#10169..#10175`, `#118` PR `#10167` all-5-PDFs `errors=0`, and `#117` PR `#10164` **`0` real `sorry` across the full Lean corpus**!).
+- **15/15 Post-Merge QA Gates + `check:l1-complete` + `library/INDEX.md` Parity + `lean-sorry-count=0` GREEN on `5313edcaa39e`:** `lean-callout-check=0`, `internal-ref-check=0`, `link-defined-terms=132/138`, `proof-of-reciprocity-audit=0 defects`, `qa-evidence-provenance-gate=PASS`, `generate-accuracy-scorecard=PASS`, `transcendental-boundary-audit=377/377 (new 0)`, `lean-kg-detangler=unassigned_modules 0 / cut_edges 15 / dir_sccs 1`, `convention-c-value-audit=PASS`, `codata-truncation-audit=218 baselined / 0 NEW`, `gen-crate-tools=PASS`, `cat check:tools=PASS`, `check-references-bib=PASS`, `bib-ledger-parity=identical`, `gen-block-jsonld=PASS`.
 - **Disk & Fetch Guard:** `/` has `~20 GiB` free; ALWAYS use refspec-scoped fetch (`git fetch origin +refs/heads/main:refs/remotes/origin/main ...`), NEVER bare `git fetch origin`.
 
 ### §B. Open Ready PR Queue for Merge Steward (`c6fa3383` in `merge-runner`)
-- **0 queued Ready PRs** — standing by to sequentially reconcile and merge incoming PRs from the 10 active Drain-Queue lanes as each receives Coordinator `ready: <40-hex-sha>` authorization.
+- **0 queued Ready PRs** — standing by to sequentially reconcile and merge incoming PRs from the **12 active sibling lanes** (`11` Drain-Queue + `1` 6-Pillar OA Literature Ingest `qou-oaex`) as each receives Coordinator `ready: <40-hex-sha>` authorization.
 
-### §C. 10 Active Drain-Queue Sibling Leases & Freed Worktrees (`/Users/litlfred/space_cats/qou-wt/*`)
-- **10 Active Drain-Queue Lanes (`status: in-progress`):**
-  1. `main-base`: `Sibling 3` (`aff53963`) on **`qou-g71v`** (`claude/drain-g71v-murakami-locators-20261128`).
+### §C. 12 Active Sibling Leases & Protected Donor Worktrees (`/Users/litlfred/space_cats/qou-wt/*`)
+- **11 Active Drain-Queue Lanes (`status: in-progress`):**
+  1. `main-base`: `Sibling 3` (`aff53963`) on **`qou-0u2a + qou-8nmk + qou-a92u + qou-47p1 + qou-qzdm`** (`claude/drain-0u2a-8nmk-a92u-47p1-qzdm-locators-20261128`).
   2. `ws1-precision`: `Sibling 1` (`487a37fa`) on **`[high] qou-x09d`** (`claude/drain-x09d-exterior-pivotal-wedge-duality-20261128`).
-  3. `ws2-bridge-hecke` (`PROTECTED:.lake-donor`): `Sibling 4` (`b9bebe13`) on **`qou-ozdk` + `qou-xsmr`** (`claude/drain-ozdk-xsmr-second-order-gpmt-cabled-20261128`).
-  4. `ws3-l2-physics`: `Sibling 7` (`d24ec6e1`) on **`qou-m3tr` + `qou-yslf`** (`claude/drain-m3tr-yslf-equivariant-triangulation-20261128`).
+  3. `ws2-bridge-hecke` (`PROTECTED:.lake-donor`): `Sibling 4` (`b9bebe13`) on **`qou-ozdk + qou-xsmr`** (`claude/drain-ozdk-xsmr-second-order-gpmt-cabled-20261128`).
+  4. `ws3-l2-physics`: `Sibling 7` (`d24ec6e1`) on **`qou-m3tr + qou-yslf`** (`claude/drain-m3tr-yslf-equivariant-triangulation-20261128`).
   5. `ws5-nov19-rebase`: `Sibling 2` (`96be6f9a`) on **`qou-qint`** (`claude/drain-qint-balanced-vs-geometric-20261128`).
-  6. `ws6-exposition-pdf`: `Sibling 10` (`c2e3c1fb`) on **`qou-agth` + `qou-2hc7` + `qou-iryu`** (`claude/drain-agth-2hc7-iryu-thurston-sasakian-20261128`).
-  7. `ws8-thetak-gerbes`: `Sibling 14` (`8b8d6ac5`) on **`qou-533l`** (`claude/drain-533l-yekutieli-gerbe-central-ext-thm417-20261128`).
-  8. `ws12-pr9180`: `Sibling 8` (`a508bf94`) on **`qou-n0so` + `qou-pg2f`** (`claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`).
-  9. `ws15-p3-p5-p6` (`PROTECTED:.lake-donor`): `Sibling 9` (`62596b78`) on **`qou-pbjv`** (`claude/drain-pbjv-hecke-braided-monoidal-category-20261128`).
-  10. `ws16-stalled-prs`: `Sibling 6` (`292fbece`) on **`qou-bvxd`** (`claude/drain-bvxd-cech-chern-colimit-bundles-20261128`).
-- **Freed / Standby Worktrees:** `ws4-mathlib-infra` (`PROTECTED:.lake-donor`), `ws7-braid-readout` (`#10177` landed, `PROTECTED:.lake-donor`).
+  6. `ws6-exposition-pdf`: `Sibling 10` (`c2e3c1fb`) on **`qou-denm + qou-ctzi + qou-rxen`** (`claude/drain-denm-ctzi-rxen-kohno-butruille-20261128`).
+  7. `ws7-braid-readout` (`PROTECTED:.lake-donor`): `Sibling 11` (`e98f8bcc`) on **`qou-3o59 + qou-aucv + qou-b5ly`** (`claude/drain-3o59-aucv-b5ly-eightfold-rh-gb-cites-20261128`).
+  8. `ws8-thetak-gerbes`: `Sibling 14` (`8b8d6ac5`) on **`qou-533l`** (`claude/drain-533l-yekutieli-gerbe-central-ext-thm417-20261128`).
+  9. `ws12-pr9180`: `Sibling 8` (`a508bf94`) on **`qou-n0so + qou-pg2f`** (`claude/drain-n0so-pg2f-tetrahedral-simplex-retire-cluster-20261128`).
+  10. `ws15-p3-p5-p6` (`PROTECTED:.lake-donor`): `Sibling 9` (`62596b78`) on **`qou-pbjv`** (`claude/drain-pbjv-hecke-braided-monoidal-category-20261128`).
+  11. `ws16-stalled-prs`: `Sibling 6` (`292fbece`) on **`qou-bvxd`** (`claude/drain-bvxd-cech-chern-colimit-bundles-20261128`).
+- **1 Active 6-Pillar OA Literature Ingest Lane (`status: in-progress`):**
+  12. `ws17-oa-exp-tangent`: **`[high] qou-oaex`** (`claude/library-ingest-oaex-exp-tangent-six-pillars-20261128` — Magnus/Chen, Drinfeld–Kohno/KZ, universal R-matrix `exp_q`, Hasse–Schmidt derivations, Mal'cev/Quillen, Jucys–Murphy).
+- **Protected `.lake` Donor Standby Worktree:** `ws4-mathlib-infra` (**PROTECTED `.lake` donor — NEVER clean**).
 
 ### §D. External Sibling Drafts & Owner-Fenced PRs (STRICT HANDS-OFF)
 - **External sibling drafts (do not touch unless Coordinator authorizes `ready: <40-hex-sha>`):** `#10057, #10058, #10059, #10061, #10107, #10110, #10112, #10115, #10117, #10120, #10129, #10137, #10141, #10142`.
 - **Owner-fenced historical PRs (never auto-merge or close):** `#9400, #9383, #9217, #9176, #8735, #8734, #8692, #8154, #8150, #10010`.
 
 ### §E. Bidirectional Re-Entry & 2026-11-28 Owner Rulings
-1. Run `python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sha a2150ad0bce3` first on wake/takeover.
+1. Run `python3 scripts/swarm-handover-snapshot.py --epic qou-s028 --since-sha 5313edcaa39e` first on wake/takeover.
 2. Enforce `2026-11-28` owner rulings on every merge: **proton pin ONLY** (`physical_proton`; reject any new `"q0Anchor": "muon"` / `"q0_anchor": "muon"` witnesses), **`aether` terminology**, **`MEQOU` title**, `lean-callout-check.py --check` (`0`), `internal-ref-check.py --check` (`0`), and `link-defined-terms.py --count <= 138`.
 <!-- END_LIVE_RELAY_SNAPSHOT -->
 

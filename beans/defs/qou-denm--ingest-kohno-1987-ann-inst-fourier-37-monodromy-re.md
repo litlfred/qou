@@ -1,13 +1,13 @@
 ---
 # qou-denm
 title: Ingest Kohno 1987 (Ann. Inst. Fourier 37, monodromy representations of braid groups and Yang–Baxter) and Drinfeld 1985 (Soviet Math. Dokl.) into library/ — both cited by conj:hecke-monodromy-step-two and KZPullbackHypothesis.lean, neither held
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T10:16:41Z
-updated_at: 2026-10-10T18:11:06Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-mub3
 ---
 
@@ -82,3 +82,8 @@ cited-only regardless of egress.
 - The Drinfeld half of Drinfeld–Kohno is **Drinfeld, *Quasi-Hopf algebras*, Leningrad Math. J. 1 (1990) 1419–1457**, not the 1985 Doklady note. `drinfeld1990` added to references.ts on PR #7632 and used at the categorical-mass-markov-proof cite; `drinfeld1985` (PLACEHOLDER) left in place for the 8 Lean docstrings that cite it — retargeting them is a separate change.
 - Owner (2026-10-10): Kassel *Quantum Groups* (GTM 155, which contains a textbook proof) is not open access. Kohno 1987 (open, NUMDAM) stays the one obtainable source; still blocked by egress here, so it needs an owner upload.
 - Status stays `todo`.
+
+## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T22:07:00Z)
+- **Holder:** Sibling 10 (`c2e3c1fb`)
+- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws6-exposition-pdf`
+- **Branch:** `claude/drain-denm-ctzi-rxen-kohno-butruille-20261128`

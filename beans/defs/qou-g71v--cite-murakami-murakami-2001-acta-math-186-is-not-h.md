@@ -1,13 +1,13 @@
 ---
 # qou-g71v
 title: 'CITE: Murakami-Murakami 2001 (Acta Math. 186) is not held — U — 63 citers, the volume conjecture''s founding statement'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:03:28Z
-updated_at: 2026-11-28T21:55:00Z
+updated_at: 2026-11-28T22:07:00Z
 parent: qou-1qhv
 ---
 
@@ -59,3 +59,6 @@ Found by the citation-gap sweep, `docs/audits/2026-09-04-citation-gap-inventory.
 - **Holder:** Sibling 3 (`aff53963`)
 - **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`
 - **Branch:** `claude/drain-g71v-murakami-locators-20261128`
+
+## Merge Resolution (2026-11-28)
+- Closed on `origin/main` via PR #10178 (all 81 `murakami-murakami2001` citers audited + `murakami2000yokota` link) (`b203f2017db09cf8e3952aae6512ab5139bf6ad0`).
