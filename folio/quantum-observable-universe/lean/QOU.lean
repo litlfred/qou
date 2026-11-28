@@ -2168,6 +2168,8 @@ import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
+import QOU.MassTheory.PhysicsProofGapsClosure
+import QOU.Observations.NVTowerDepthNinetyBridge
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.BringTessellationNonAbelianStokes
@@ -2229,7 +2231,13 @@ import QOU.FluidDynamics.kelvin_dispersion_derivation
 import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.Core.HyperbolicVolumeAndPeriodConjectureBridge
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
--- 6awe umbrella registration: all 10 de-axiomatised Tier-2 carriers + 15 remaining Tier-1 modules (0 sorry)
+import MathlibExt.DividedPowerHurwitzRing
+import QOU.Core.DenominatorFreeCommRingFormulations
+import QOU.InformationTheory.QGameOfLife
+import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
+import QOU.Confinement.lp_dual_stability
+import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
+import QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge
 import QOU.BraidsAndKnots.SkeinResolutionObstruction
 import QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
