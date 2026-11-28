@@ -2180,3 +2180,4 @@ import HeckeTemperleyLieb.SchurElementQFactorialProduct
 import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.YoungDiagramCellsBridges
 import QOU.Core.HookLengthAndContentCompleteBridges
+import QOU.Nuclear.QBetaCosResummationAndBoostD

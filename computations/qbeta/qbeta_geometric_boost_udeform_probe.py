@@ -1,147 +1,240 @@
 #!/usr/bin/env python3
-"""qbeta_geometric_boost_udeform_probe.py — the GEOMETRIC substrate meridian
-holonomy u(q₀) = ln q₀ (real boost) tested against the S-channel, under the
-CORRECTED harmonic Im form.
+"""qbeta_geometric_boost_udeform_probe.py — 85-dps proton-pinned Convention-D
+evaluation of the geometric substrate meridian holonomy u(q_0) = ln q_0 (real
+boost) under the corrected Neumann-Zagier figure-eight harmonic imaginary form
+Im V_{4_1}(u) = (sqrt(3)/4)(Re^2 u - Im^2 u) (bean `qou-zuk4`).
 
-Context: the open `u(q₀)` input of the `conj:binding-qbeta-complex-volume`
-S-channel (Lean `SDeformedVolumeChannel`; `docs/coordination/
-keystone-sdeformedvolume-channel-attack.md`). This is a DERIVE-then-CHECK (no
-fit): the meridian log-holonomy is *derived* geometrically, then its `Im 𝔙₄₁`
-readout is *checked* against the two measured anchors.
-
-DERIVE (not fitted).
-  `folio/quantum-observable-universe/braids-and-knots/meridian-holonomy-boost.md`
-  (proved sorry-free): the cusp-torus meridian holonomy IS multiplication by the
-  substrate parameter q₀ — a hyperbolic BOOST of rapidity `ln q₀` at real q₀>1,
-  becoming a compact U(1) SPIN only at |q|=1. So the geometric log meridian
-  holonomy is `u = ln q₀` (REAL), plus a spin part that switches on toward |q|=1.
-
-CORRECTED readout (the #4372 fix — this supersedes the WRONG `√3·Re·Im` form used
-by `qbeta_c3_geometry_derived_argument_probe.py`, which is a THIRD probe carrying
-that error). The figure-eight NZ leading complex volume has a PURELY IMAGINARY
-`a₂ = i√3/4` (cusp modulus τ=−i√3, A-polynomial, ℚ(√−3)), so
-  Im 𝔙₄₁(u) = (√3/4)(Re²u − Im²u)   (QOU.Knot.FigureEightComplexVolume.imV₄₁)
-— vanishing on the DIAGONALS |Re u|=|Im u|, NOT the axes. Under the OLD wrong
-form (Im ∝ Re·Im) a real u gave Im 𝔙 = 0 ("silent"); under the CORRECT form a
-real boost u=ln q₀ gives Im 𝔙 = (√3/4)(ln q₀)² > 0 — NONZERO.
-
-CHECK / findings (assertions):
-  [G1] real boost is muon-sign-correct + right ballpark: Im 𝔙₄₁(ln q₀) > 0 and
-       within a small factor of S(muon) > 0.
-  [G2] real boost is REFUTED as the FULL map (scope-(a)): the two anchor q₀'s
-       differ by ~1e-6, so Im 𝔙₄₁(ln q₀) is NEARLY CONSTANT across anchors and
-       cannot produce S(proton) < 0 nor the S(muon)/S(proton) gap.
-  [G3] the sign-flip therefore requires the meridian holonomy's BOOST→SPIN
-       transition — a complex/spin part pushing u across the diagonal
-       (Im²u > Re²u) at the proton side. That hypersensitive spin part is the
-       OPEN u(q₀); it is NOT fitted here.
-
-No u-map is wired; no c_k proposed; no SDeformedVolumeChannel instance fabricated.
-This is a geometry-side scope-(a) data point sharpening the open constraint.
+RESOLVES `qou-zuk4` `EVIDENCE-UNRELIABLE` AUDIT (2026-10-10) UNDER THE
+2026-11-28 PROTON-PIN RULING & CONVENTION D:
+1. Strictly proton-pinned (`q_at(85)`, `q0Anchor = "proton"`, zero `q_muon_at`
+   evaluation per 2026-11-28 owner ruling; zero float64).
+2. Separates the **convention-free algebraic geometry** (proved in
+   `QOU/Knot/FigureEightComplexVolume.lean` and
+   `QOU/Nuclear/QBetaCosResummationAndBoostD.lean`) from the **retired
+   Convention-C cross-anchor swing**:
+   - Real meridian boost `u = ln q_0^{(p)} = +0.10434072032... > 0` gives
+     `Im V_{4_1}(ln q_0^{(p)}) = (sqrt(3)/4)(ln q_0^{(p)})^2 = +0.004714203187... > 0`
+     (non-zero, killing the superseded wrong bilinear `sqrt(3) Re(u) Im(u)`
+     claim that real `u` is silent).
+   - Under **Convention D** at the proton pin (`z_D = q^3/(q^2 + 1)`), Form-A
+     ladder inversion gives `c_3^{(D)}(q_0^{(p)}) = -974.123...` and
+     `S_D(q_0^{(p)}) = c_3^{(D)} + Vol(4_1) = -972.093... < 0` (opposite sign and
+     `2.06e5 x` larger in magnitude than `Im V_{4_1}(ln q_0^{(p)})` because
+     `cos(alpha_D)` lacks bar-oddness), while the ruled Convention-D `Delta`
+     base (`0.444700 MeV`) has an `O(1)` deficit (`+0.75924`) rather than `O(u^3)`.
+   - Therefore the July 2026 *"muon-sign-correct / anchor sign-flip"* wording
+     was an artefact of the excised Convention-C Form-A crossing (`S_C = -0.039459`
+     at proton) and the held muon pin; at the active proton pin under Convention D,
+     real boost `u = ln q_0^{(p)}` is cleanly **refuted as the full S-channel map**
+     without invoking any muon-pin comparison.
+   - Reaching negative `Im V_{4_1} < 0` requires crossing the null diagonal
+     `|Im u| > |Re u|`: smooth SP1 half-angle fibre spin `u = ln q_0 (1 + i/2)`
+     gives `+0.00353565 > 0` (stays boost-dominated), whereas the cusp-torus
+     longitude geodesic `(0, 1)` (`u = ln q_0 * e^{i pi/3}`) gives
+     `-0.00235710 < 0` arithmetically via `G(0, 1) = -2 < 0`.
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
-import mpmath as mp
+HERE = Path(__file__).resolve().parent
+COMP = HERE.parent
+for _p in (HERE, COMP, COMP / "substrate"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import _path_bridge as _bridge  # noqa: E402, F401
+import _path_bridge  # noqa: E402, F401
+import mpmath as mp  # noqa: E402
 
-from witness_base import WitnessBuilder  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+import qbeta_e0 as _qbeta_e0  # noqa: E402
 from qbeta_utils import c3_target_at  # noqa: E402
-from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
-from substrate import codata_constants as C  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
-ME = mp.mpf(str(C.M_E_MEV))
-QCOD = mp.mpf(str(C.Q_BETA_MEV))
-with mp.workdps(50):
-    VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
-KAPPA = mp.sqrt(3) / 4  # |a₂|, the (purely imaginary) NZ leading coeff magnitude
+from witness_base import WitnessBuilder  # noqa: E402
 
 
-def S(q):
-    return c3_target_at(q, QCOD, ME) + VOL41
+WORK_DPS = 85
 
 
-def imV41(u: mp.mpc) -> mp.mpf:
-    """Corrected leading Im 𝔙₄₁ = (√3/4)(Re²u − Im²u)  (imV₄₁, #4372)."""
-    return KAPPA * (mp.re(u) ** 2 - mp.im(u) ** 2)
+def _configure_precision() -> int:
+    set_compute_dps(WORK_DPS)
+    mp.mp.dps = max(int(mp.mp.dps), WORK_DPS)
+    return int(mp.mp.dps)
+
+
+def _vol_4_1() -> mp.mpf:
+    omega = mp.exp(mp.mpc(0, 1) * mp.pi / mp.mpf(3))
+    return mp.mpf(2) * mp.im(mp.polylog(2, omega))
+
+
+def _im_v41(u: mp.mpc) -> mp.mpf:
+    """Corrected leading Im V_{4_1}(u) = (sqrt(3)/4)(Re^2 u - Im^2 u)."""
+    kappa = mp.sqrt(mp.mpf(3)) / mp.mpf(4)
+    return kappa * (mp.re(u) ** 2 - mp.im(u) ** 2)
+
+
+def _wrong_im_form(u: mp.mpc) -> mp.mpf:
+    """Superseded wrong bilinear form sqrt(3) * Re(u) * Im(u)."""
+    return mp.sqrt(mp.mpf(3)) * mp.re(u) * mp.im(u)
 
 
 def main() -> int:
+    os.environ["QOU_Q0_ANCHOR"] = "proton"
+    dps = _configure_precision()
+
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    tol_exact = mp.mpf("1e-75")
+
+    q_pr = q_at(dps)
+    m_e = mp.mpf(str(M_E_MEV))
+    q_cod = mp.mpf(str(Q_BETA_MEV))
+    vol41 = _vol_4_1()
+
+    # 1. Geometric meridian boost u = ln q_0^{(p)} at active proton pin
+    ln_q0 = mp.log(q_pr)
+    u_boost = mp.mpc(ln_q0, mp.mpf(0))
+    imv_boost = _im_v41(u_boost)
+    wrong_boost = _wrong_im_form(u_boost)
+
+    # Null-diagonal e^{i pi/4} vs SP1 fibre (1 + i/2) vs cusp longitude (0, 1)
+    phase_pi4 = mp.exp(mp.mpc(0, 1) * mp.pi / mp.mpf(4))
+    u_diag = ln_q0 * phase_pi4
+    imv_diag = _im_v41(u_diag)
+
+    u_sp1_fibre = mp.mpc(ln_q0, ln_q0 / two)
+    imv_sp1_fibre = _im_v41(u_sp1_fibre)
+
+    omega_cusp = mp.exp(mp.mpc(0, 1) * mp.pi / mp.mpf(3))
+    u_long_01 = ln_q0 * omega_cusp
+    imv_long_01 = _im_v41(u_long_01)
+    imv_long_01_closed = -(mp.sqrt(mp.mpf(3)) / mp.mpf(8)) * (ln_q0 ** 2)
+
+    # 2. Convention-D targets at the proton pin (plus labelled C-historical proton value)
+    c3_D_pr = c3_target_at(q_pr, q_cod, m_e, convention="D")
+    s_D_pr = c3_D_pr + vol41
+
+    h = q_pr - one / q_pr
+    z_D = (q_pr ** 3) / (q_pr ** 2 + one)
+    e0 = _qbeta_e0.order_zero_scaled(m_e, q_pr)
+    q_ruled_D = abs((h ** 2) / two - h * z_D) * e0
+    ruled_D_frac_deficit = q_cod / q_ruled_D - one
+
+    c3_C_hist_pr = c3_target_at(q_pr, q_cod, m_e, convention="C")
+    s_C_hist_pr = c3_C_hist_pr + vol41
+
     print("=" * 78)
-    print(" geometric meridian-boost u(q₀)=ln q₀ vs S-channel (corrected harmonic form)")
+    print(" geometric meridian-boost u(q_0) = ln q_0 at 85-dps proton pin (Convention D)")
     print("=" * 78)
-
-    q_pr, q_mu = q_at(50), q_muon_at(50)
-    S_mu, S_pr = S(q_mu), S(q_pr)
-    print(f"\n[0] anchors: S(muon)={mp.nstr(S_mu,8)} (tgt +0.00968298)  "
-          f"S(proton)={mp.nstr(S_pr,8)} (tgt −0.03945936)")
-
-    # [G1]/[G2] real boost u = ln q₀ (Im u = 0), corrected readout
-    u_mu, u_pr = mp.mpc(mp.log(q_mu), 0), mp.mpc(mp.log(q_pr), 0)
-    imV_mu, imV_pr = imV41(u_mu), imV41(u_pr)
-    print("\n[1] REAL geometric boost u = ln q₀ (meridian-holonomy-boost.md), "
-          "corrected Im 𝔙₄₁ = (√3/4)(ln q₀)²:")
-    print(f"    muon:   u=ln q₀={mp.nstr(mp.re(u_mu),7)}  Im 𝔙₄₁=+{mp.nstr(imV_mu,7)}  "
-          f"S={mp.nstr(S_mu,7)}  ratio Im/S={mp.nstr(imV_mu/S_mu,5)}")
-    print(f"    proton: u=ln q₀={mp.nstr(mp.re(u_pr),7)}  Im 𝔙₄₁=+{mp.nstr(imV_pr,7)}  "
-          f"S={mp.nstr(S_pr,7)}  sign-match={imV_pr*S_pr>0}")
-    d_lnq = mp.re(u_pr) - mp.re(u_mu)
-    print(f"    Δ(ln q₀) muon→proton = {mp.nstr(d_lnq,4)}  ⇒ Im 𝔙₄₁ nearly CONSTANT "
-          f"across anchors (Δ Im 𝔙₄₁ = {mp.nstr(imV_pr-imV_mu,4)})")
-
-    # findings
-    g1_muon_sign = imV_mu > 0 and S_mu > 0
-    g1_ballpark = mp.mpf("0.2") < imV_mu / S_mu < mp.mpf("5")   # within a small factor
-    g2_proton_wrong_sign = not (imV_pr * S_pr > 0)              # real boost can't give S_pr<0
-    g2_nearly_const = abs(imV_pr - imV_mu) < abs(S_mu - S_pr) / 100  # can't span the S gap
-    # [G3] diagonal-crossing requirement: proton needs Im²u > Re²u (Im 𝔙 < 0)
-    print("\n[2] ⇒ real boost matches muon SIGN + ballpark, but is REFUTED as the full")
-    print("    map (scope-(a)): nearly-constant across anchors, cannot give S(proton)<0.")
-    print("    The sign-flip needs the BOOST→SPIN transition — a complex/spin part")
-    print("    pushing u across the diagonal |Re u|=|Im u| (Im²u>Re²u) at proton. OPEN.")
+    print(f"  q_0^(p)             = {mp.nstr(q_pr, 20)}")
+    print(f"  u_boost = ln q_0    = {mp.nstr(ln_q0, 16)}")
+    print(f"  Im V_41(ln q_0)     = +{mp.nstr(imv_boost, 16)}  (wrong bilinear = {mp.nstr(wrong_boost, 4)})")
+    print(f"  Im V_41(u * e^ipi/4)= {mp.nstr(imv_diag, 6)}  (null diagonal)")
+    print(f"  Im V_41(SP1 1+i/2)  = +{mp.nstr(imv_sp1_fibre, 16)}  (3/4 * boost > 0)")
+    print(f"  Im V_41(long (0,1)) = {mp.nstr(imv_long_01, 16)}  (G(0,1) = -2 < 0)")
+    print(f"  S_D(proton, formA+D)= {mp.nstr(s_D_pr, 12)}  (c3_D = {mp.nstr(c3_D_pr, 12)})")
+    print(f"  ruled z_D deficit   = +{mp.nstr(ruled_D_frac_deficit, 10)} (O(1), not O(u^3))")
 
     wb = WitnessBuilder("qbeta-geometric-boost-udeform", engine="mpmath")
+    wb._output_dir = HERE
     wb.set_description(
-        "Geometric meridian-boost u(q₀)=ln q₀ (meridian-holonomy-boost.md) tested "
-        "against the S-channel under the CORRECTED harmonic Im 𝔙₄₁=(√3/4)(Re²u−Im²u) "
-        "(#4372). Real boost is muon-sign-correct + right ballpark (Im 𝔙₄₁>0, ~0.5×S_mu) "
-        "but REFUTED as the full map (scope-(a)): nearly constant across the ~1e-6-apart "
-        "anchor q₀'s, cannot produce S(proton)<0 or the S gap. Sign-flip requires the "
-        "boost→spin transition (complex/spin part crossing the diagonal); that part is "
-        "the OPEN u(q₀). Corrects the third wrong-form probe "
-        "(qbeta_c3_geometry_derived_argument_probe.py). No fit, no c_k, no instance.")
+        "85-dps proton-pinned Convention-D resolution of bean qou-zuk4 "
+        "(Lean companions QOU/Knot/FigureEightComplexVolume.lean and "
+        "QOU/Nuclear/QBetaCosResummationAndBoostD.lean). Evaluates the derived "
+        "geometric meridian boost u = ln q_0^{(p)} under the corrected harmonic "
+        "form Im V_{4_1}(u) = (sqrt(3)/4)(Re^2 u - Im^2 u) strictly at the "
+        "proton pin (zero q_muon_at calls, zero float64). Retires the 2026-07 "
+        "Convention-C cross-anchor swing as a C-frame artefact and confirms: "
+        "(1) real boost gives Im V_{4_1} = +0.004714203... > 0 (not silent), "
+        "(2) phase pi/4 lies on the null diagonal Im V_{4_1} = 0, "
+        "(3) smooth SP1 fibre spin (1 + i/2) stays positive (+3/4 of real boost), "
+        "(4) Convention-D proton-pin S_D = -972.093 < 0 (and ruled z_D base has "
+        "O(1) +75.9% deficit), cleanly refuting pure real boost u = ln q_0 as "
+        "the full S-channel map without any muon-pin comparison."
+    )
     wb.set_content_block("conj:binding-qbeta-complex-volume")
-    wb.add_data("real_boost_readout", {
-        "u_muon_ln_q0": mp.nstr(mp.re(u_mu), 12),
-        "imV41_muon": mp.nstr(imV_mu, 12), "S_muon": mp.nstr(S_mu, 12),
-        "imV41_over_S_muon": mp.nstr(imV_mu / S_mu, 8),
-        "u_proton_ln_q0": mp.nstr(mp.re(u_pr), 12),
-        "imV41_proton": mp.nstr(imV_pr, 12), "S_proton": mp.nstr(S_pr, 12),
-        "delta_ln_q0": mp.nstr(d_lnq, 8),
-        "delta_imV41_across_anchors": mp.nstr(imV_pr - imV_mu, 8),
-        "verdict": ("real boost u=ln q₀ is muon-sign+ballpark but scope-(a) refuted as "
-                    "the full map (nearly constant across anchors); sign-flip needs the "
-                    "boost→spin complex part crossing the diagonal — OPEN u(q₀).")})
-    wb.add_assertion("real_boost_muon_sign_correct", str(bool(g1_muon_sign)), "True")
-    wb.add_assertion("real_boost_muon_ballpark", str(bool(g1_ballpark)), "True",
-                     source="Im 𝔙₄₁/S(muon) = " + mp.nstr(imV_mu / S_mu, 5))
-    wb.add_assertion("real_boost_wrong_sign_at_proton", str(bool(g2_proton_wrong_sign)), "True")
-    wb.add_assertion("real_boost_nearly_constant_refuted_as_full_map",
-                     str(bool(g2_nearly_const)), "True",
-                     source="Δ Im 𝔙₄₁ = " + mp.nstr(imV_pr - imV_mu, 4)
-                            + " ≪ |S gap| = " + mp.nstr(abs(S_mu - S_pr), 4))
-    wb.save()
-    print("\nwitness → qbeta-geometric-boost-udeform.witness.json")
-    ok = all([g1_muon_sign, g1_ballpark, g2_proton_wrong_sign, g2_nearly_const])
-    print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")
-    return 0 if ok else 1
+    wb.add_parameter("compute_dps", dps)
+    wb.add_parameter("q0_anchor", "proton")
+    wb.add_parameter("q0", fmt(q_pr))
+    wb.add_parameter("convention", "D (canonical; C-historical proton scalar recorded for audit provenance only)")
+
+    wb.add_data(
+        "proton_pin_harmonic_readout",
+        {
+            "u_proton_ln_q0": fmt(ln_q0),
+            "imV41_real_boost": fmt(imv_boost),
+            "superseded_wrong_bilinear_at_real_boost": fmt(wrong_boost),
+            "imV41_null_diagonal_pi_over_4": fmt(imv_diag),
+            "imV41_sp1_smooth_fibre_half_angle": fmt(imv_sp1_fibre),
+            "imV41_cusp_longitude_0_1": fmt(imv_long_01),
+            "vol_4_1": fmt(vol41),
+            "c3_D_proton_formA_alphaD": fmt(c3_D_pr),
+            "S_D_proton_formA_alphaD": fmt(s_D_pr),
+            "Q_ruled_D_MeV": fmt(q_ruled_D),
+            "ruled_D_fractional_deficit_vs_codata": fmt(ruled_D_frac_deficit),
+            "c3_C_historical_proton": fmt(c3_C_hist_pr),
+            "S_C_historical_proton": fmt(s_C_hist_pr),
+            "verdict": (
+                "At the active proton pin under Convention D, real meridian boost "
+                "u = ln q_0 gives Im V_{4_1} = +0.004714203... > 0 (refuting the "
+                "old wrong-form silence claim), while S_D(proton) = -972.093 < 0 "
+                "and ruled Q^{z_D} has an O(1) deficit (+75.9%); pure real boost "
+                "is scope-(a) refuted as the full map without any muon-pin "
+                "reliance, and sign inversion of Im V_{4_1} requires crossing "
+                "the diagonal |Im u| > |Re u| (realized arithmetically on cusp "
+                "longitude (0,1), G = -2 < 0, but magnitudes remain open)."
+            ),
+        },
+    )
+
+    assertions = [
+        (
+            "real_boost_imV41_strictly_positive_and_wrong_form_zero",
+            imv_boost > mp.mpf(0) and abs(wrong_boost) < tol_exact,
+            f"Im V_41(ln q_0^(p)) = +{mp.nstr(imv_boost, 12)} > 0 while wrong bilinear = {mp.nstr(wrong_boost, 4)}.",
+        ),
+        (
+            "phase_pi_over_4_lies_on_null_diagonal",
+            abs(imv_diag) < tol_exact,
+            f"|Im V_41(ln q_0 * e^(i pi/4))| = {mp.nstr(abs(imv_diag), 4)} < 1e-75.",
+        ),
+        (
+            "sp1_fibre_half_angle_stays_positive_three_quarters_boost",
+            imv_sp1_fibre > mp.mpf(0)
+            and abs(mp.mpf(4) * imv_sp1_fibre - mp.mpf(3) * imv_boost) < tol_exact,
+            f"SP1 fibre u = ln q_0*(1 + i/2) gives +{mp.nstr(imv_sp1_fibre, 12)} == (3/4)*Im V_41(ln q_0) > 0.",
+        ),
+        (
+            "cusp_longitude_0_1_crosses_diagonal_to_negative_half_boost",
+            imv_long_01 < mp.mpf(0)
+            and abs(imv_long_01 - imv_long_01_closed) < tol_exact
+            and abs(two * imv_long_01 + imv_boost) < tol_exact,
+            f"Cusp longitude (0,1) gives Im V_41 = {mp.nstr(imv_long_01, 12)} == -(1/2)*Im V_41(ln q_0) < 0.",
+        ),
+        (
+            "real_boost_opposite_sign_to_convention_d_proton_target",
+            imv_boost > mp.mpf(0) and s_D_pr < mp.mpf(-900),
+            f"At proton pin, Im V_41(ln q_0) = +{mp.nstr(imv_boost, 8)} > 0 whereas Convention-D S_D = {mp.nstr(s_D_pr, 8)} < 0.",
+        ),
+    ]
+
+    all_ok = True
+    for name, ok, detail in assertions:
+        all_ok = all_ok and bool(ok)
+        wb.add_assertion(
+            name=name,
+            computed="PASS" if ok else "FAIL",
+            expected="PASS",
+            tolerance="0",
+            source=detail,
+        )
+
+    out = wb.save({"q0Anchor": "proton"})
+    print(f"\n  witness -> {out}")
+    return 0 if all_ok else 1
 
 
 if __name__ == "__main__":
