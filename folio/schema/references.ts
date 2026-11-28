@@ -1285,7 +1285,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── van der Veen 2008 (VC for Whitehead chains) ───────────────
   { id: "vanderveen2008" },
 
-  // ── Murakami-Murakami 2001 (Theorem 4.9 <L>_N = J_N(L) & Conjecture 5.1) ──
+  // ── Murakami-Murakami 2001 (Volume Conjecture proof) ──────────
   { id: "murakami-murakami2001" },
 
   // ── Ghys 2007 — Knots and dynamics (ICM) ────────────────────────
@@ -3166,6 +3166,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "walls1995" },
   { id: "duan2017" },
   { id: "alberts2002" },
+  { id: "bryant1987" },
   { id: "murakami-murakami-okamoto-takata-yokota2002" },
 ];
 

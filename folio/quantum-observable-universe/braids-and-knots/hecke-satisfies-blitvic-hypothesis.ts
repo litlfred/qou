@@ -9,7 +9,7 @@ export default proposition({
     "rem:non-commutative-probability-dictionary",
     "thm:jones-markov-trace",
   ],
-  cites: ["blitvic2012", "wenzl1988"],
+  cites: ["blitvic2012-clt", "wenzl1988"],
   tags: [
     "q-clt",
     "blitvic",
