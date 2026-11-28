@@ -13,7 +13,7 @@
   ],
   "label": "rem:isospin-singlet-binds-more-two-nucleon-reading",
   "kind": "remark",
-  "title": "Which two-nucleon channel the singlet ordering selects",
+  "title": "Two-nucleon channel selection under isospin-singlet ordering",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more",
     "papers/quantum-observable-universe/blocks/def-mass-identity"

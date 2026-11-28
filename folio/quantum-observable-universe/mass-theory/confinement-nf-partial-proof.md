@@ -1,7 +1,7 @@
 # Partial formal proof of confinement-NF-structure-forcing
 
 **Proposition (partial proof, conditional on
-[Finite LP strong-duality + complementary-slackness hypothesis class (§3b-cond)](lp-duality-hypothesis-class.md)).**
+[Finite LP strong-duality and complementary-slackness hypothesis class](lp-duality-hypothesis-class.md)).**
 *The three claims of [Confinement → NF-structure forcing](#conj:confinement-nf-structure-forcing)
 decompose as follows.*
 

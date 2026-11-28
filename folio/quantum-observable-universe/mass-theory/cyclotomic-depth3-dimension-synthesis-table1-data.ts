@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:cyclotomic-depth3-dimension-synthesis-table1-data", title: "Table 1 from conj:cyclotomic-depth3-dimension-synthesis", uses: ["conj:cyclotomic-depth3-dimension-synthesis"], tags: ["extracted-table"] });
+export default table({ label: "tbl:cyclotomic-depth3-dimension-synthesis-table1-data", title: "PSLQ independence certification of depth-3 cyclotomic periods at primes $K = 5, 7$", uses: ["conj:cyclotomic-depth3-dimension-synthesis"], tags: ["extracted-table"] });

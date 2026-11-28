@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:y-lambda-closed-form-wenzl-bridge-table3-data",
-  title: "Data table 3 from prop:y-lambda-closed-form-wenzl-bridge",
+  title: "Partition counts $p(n)$ and symbolic evaluation times for Wenzl hook-content weights",
   uses: ["prop:y-lambda-closed-form-wenzl-bridge"],
   tags: ["extracted-table"],
 });

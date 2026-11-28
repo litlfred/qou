@@ -13,7 +13,7 @@
   ],
   "label": "tbl:curvature-rank-gb-stratification-table-data",
   "kind": "table",
-  "title": "Data table from conj:curvature-rank-gb-stratification",
+  "title": "Gröbner–Shirshov filtration length $\\ell$, curvature-rank strata, and geometric holonomy readings",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-curvature-rank-gb-stratification"
   ],

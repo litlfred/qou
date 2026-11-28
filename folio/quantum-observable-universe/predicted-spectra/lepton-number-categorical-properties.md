@@ -34,8 +34,7 @@ $L_+ = L_-$. Imposing the grading therefore annihilates every smoothing:
 it would make lepton number identically $0$, which is the one value it
 cannot take.
 
-This is a scope-(b) exclusion of *one construction*, with its invariant
-cited (the defining disjointness of homogeneous components); it does not
+This is an exact structural exclusion of *one construction* (by the defining disjointness of homogeneous components); it does not
 touch lepton number itself, the Skein module, or the $Y = B - L$ route.
 
 **What this leaves, and where $L$ does live.**
@@ -64,7 +63,7 @@ $$
 $$
 reproduces every row of the table below, hadrons included. It is a
 **candidate**, not a derivation: $\mathrm{sign}$ is a choice of function, the
-quark braid word is still absent from the corpus, and chirality ($u_L$ vs
+quark braid word is still not yet specified, and chirality ($u_L$ vs
 $u_R$) is not yet represented.
 
 **And it is refuted, under both readings of the gauge freedom.**
@@ -87,8 +86,7 @@ established above for the unframed knot type,
 reappearing once the canonical representative is pinned.
 
 So the "carrier is the braid word, not the knot type" escape is unavailable at
-minimal level, where the braid word is determined by the knot type. **Scope-(a)**:
-$L = \mathrm{sign}(w)$ is refuted; lepton number itself and the $Y = B - L$
+minimal level, where the braid word is determined by the knot type. Thus $L = \mathrm{sign}(w)$ is refuted; lepton number itself and the $Y = B - L$
 route are untouched, and what the refutation locates is that $L$ must come from
 data the writhe does not carry --- the framing or the smoothing history, not the
 crossing sum.
@@ -105,7 +103,7 @@ crossing sum.
 The charged lepton carries $L = \pm 1$. The neutrino carries $L = \mp 1$. Each pair sums to zero.
 
 **The $\chi = -6$ constraint.**
-In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#brings-surface}. The :refterm[torus knot generators]{#torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the backup model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the argument read the smoothing $L_0^{-}$ as decomposing into exactly these single-component closures. **This selection does not hold for the ruled electron.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. Scope-(a): this is a statement about this argument, not about lepton number, whose conservation clauses above do not use it.
+In the Descartes universe, the Euler characteristic $\chi_{\mathrm{eu}}(M_0) = -6$ constrains :refterm[Bring's surface]{#brings-surface}. The :refterm[torus knot generators]{#torus-knot-generators} $T(2, n)$ with odd $n \leq 7$ exhaust the fermion spectrum. In the backup model the electron ($T_{2,3}$) and neutrino ($K_{0_1} = T_{2,1}$) are the lowest torus knots in this sequence, and the argument read the smoothing $L_0^{-}$ as decomposing into exactly these single-component closures. **This selection does not hold for the ruled electron.** The closure of $\sigma_0\sigma_1\sigma_0$ is the Hopf link, which has two components and is not a $T(2,n)$ with odd $n$. So the $\chi = -6$ constraint, as stated, does not select the electron. This concerns only the genus-exhaustion argument above, not about lepton number, whose conservation clauses above do not use it.
 
 **Structural origin of lepton-number conservation.**
 In the Standard Model, lepton number conservation is an accidental symmetry. Here, it is a structural invariant. The Skein relation is the unique operation that changes crossing type. It always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons. The smoothing is a topological operation on a single crossing. Each smoothing is binary.
