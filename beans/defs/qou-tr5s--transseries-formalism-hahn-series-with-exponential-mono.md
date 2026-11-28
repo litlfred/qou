@@ -35,3 +35,29 @@ Owner request 2026-11-28T19:51Z, thread "Assess alien calculus for open gaps", v
 ## Scope
 
 Formal algebra only outside the boundary. No empirical value in any proof. Closes no derivation gap by itself; it is infrastructure for the constructive turn.
+
+## 2026-11-28T20:50Z — stage 1 done (claude/stokes-q-series-4-1-2026-11-28, e7677ac6b9d, PR #10142)
+
+`QOU/Observations/TransseriesDepthOne.lean`: `Trans V R := HahnSeries (V ×ₗ ℤ) R`,
+monomial `mono a n c` = c·e^{-a/h}hⁿ. Sorry-free (propext, Classical.choice,
+Quot.sound): `mono_mul`, `exp_lt_powers`, `abs_instanton_lt`,
+`pos_iff_leadingCoeff`, `pos_add_iff_of_orderTop_lt`, `leadingCoeff_mul`.
+TRAP: the restored olean cache lacks Mathlib.RingTheory.HahnSeries.Lex,
+Algebra.Order.Archimedean.Class and Algebra.Order.Monoid.Prod; compile them with
+`lean -o` from the mathlib package dir (scripts/lean-build-mathlib-gap-cone.py
+looks in the wrong .lake for this file's path).
+
+## Stage 3 added (owner 2026-11-28: "Do a_i oscillating? Can we characterize in qou?")
+
+Oscillation and its character-variety source, as finite checks only:
+- Lean, finite: for k ≤ 9 the GZ Kashaev coefficients c_k = A_k/(B_k k!)
+  (A301732/A301733, already in GaroufalidisZagierTorsionDenominators.lean) are
+  positive rationals, so the k-th term of Φ(h) is a positive rational times
+  (72√−3)^{−k}: the phase rotates by −π/2 per order, i.e. the sign pattern of
+  the real series in h is period 4. Decidable, no float.
+- Cited behind QOU/Transcendental/ (not proved): the large-order law
+  c_k ~ (3/2πi)·Γ(k)·(2v/72√3)^{−k}, the Borel singularity at the conjugate
+  volume being the complex-conjugate point of the 4₁ character variety.
+- Transseries side: the two instanton sectors e^{∓v/h} as monomials of
+  Trans with actions ±v in V; the oscillation is the statement that the
+  leading singularity sits off the real Borel axis.
