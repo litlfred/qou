@@ -1268,6 +1268,7 @@
     "qbeta_h_frame_rungs_probe",
     "qbeta_h_vs_u_frame_stability_probe",
     "qbeta_habiro_citation_and_termination_probe",
+    "qbeta_mn_dnp_haar_schwinger_probe",
     "qbeta_habiro_cyclotomic_probe",
     "qbeta_habiro_evaluation_dichotomy_and_test_power",
     "qbeta_habiro_f_from_shape_collapse",
