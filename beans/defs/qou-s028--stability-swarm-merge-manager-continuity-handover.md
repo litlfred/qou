@@ -7,7 +7,7 @@ priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2026-11-28T21:20:00Z
+updated_at: 2026-11-28T21:23:30Z
 parent: qou-5vkl
 blocked_by:
     - qou-10v9
@@ -48,7 +48,7 @@ blocked_by:
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->
-## LIVE RELAY SNAPSHOT (`2026-11-28T21:20:00Z` — POST-REENTRY MERGE WAVE `#101`–`#116` LANDED @ `origin/main` `07896cd286382442d5304e47ba1bcb976647d97d`)
+## LIVE RELAY SNAPSHOT (`2026-11-28T21:23:30Z` — POST-REENTRY MERGE WAVE `#101`–`#116` LANDED @ `origin/main` `07896cd286382442d5304e47ba1bcb976647d97d`)
 
 ### §A. Continuity & Mainline QA State (`116` Session Merges: `109` `litlfred/qou` + `7` Platform KG PRs)
 - **`origin/main` Tip:** `07896cd286382442d5304e47ba1bcb976647d97d` (landed `#116` PR `#10160` `qou-bwor` & `qou-bwst` on top of `#115` `#10159` `qou-adbu`, `#114` `#10158` `qou-bgq9`, `#113` `#10154` `jqjx/9b3p/3j5m`, `#112` `#10151` `qou-lanx`, `#111` `#10152` `hypr/cj52/cj7c`, `#110` `#10149` `qou-ontr`, `#109` `#10148` `qou-ggdl`, `#108` `#10147` `5zl1/qvpl`, `#107` `#10145` `8vt2/5c64/0xk8`, and `#101`–`#106` `#10094/#10095/#10102/#10103/#10108/#10109`).
@@ -59,9 +59,10 @@ blocked_by:
 - **0 queued Ready PRs** — all 16 post-pause authorized PRs (`#10094`..`#10160`) are merged, patch-id replay-verified (`rc=0`), and closed on `origin/cat/cat-harness/beans` with zero branches deleted.
 
 ### §C. Active Sibling Leases & Freed Worktrees (`/Users/litlfred/space_cats/qou-wt/*`)
-- **Active in-flight sibling lane:**
+- **Active in-flight sibling lanes:**
   - `ws3-l2-physics`: `Sibling 7` on `qou-6qbv` (Lean `True`-carrier de-vacuification).
-- **Freed / Standby worktrees ready for next Coordinator dispatch:** `main-base`, `ws1-precision`, `ws2-bridge-hecke` (`PROTECTED:.lake-donor`), `ws4-mathlib-infra` (`PROTECTED:.lake-donor`), `ws5-nov19-rebase`, `ws6-exposition-pdf` (`#10151` landed), `ws7-braid-readout` (`#10160` landed, `PROTECTED:.lake-donor`), `ws8-thetak-gerbes` (`#10145` landed), `ws12-pr9180` (`#10159` landed), `ws15-p3-p5-p6` (`#10158` landed), `ws16-stalled-prs` (`#10154` landed).
+  - `ws6-exposition-pdf`: `Sibling 10` (`c2e3c1fb`) on **`qou-pdff`** (`claude/fix-paper-pdf-latexmk-qou-and-visualizer-20261128`: fix `Paper PDF` `latexmk` errors `20 -> 0` on `quantum-observable-universe` and `1 -> 0` on `visualizer`).
+- **Freed / Standby worktrees ready for next Coordinator dispatch:** `main-base`, `ws1-precision`, `ws2-bridge-hecke` (`PROTECTED:.lake-donor`), `ws4-mathlib-infra` (`PROTECTED:.lake-donor`), `ws5-nov19-rebase`, `ws7-braid-readout` (`#10160` landed, `PROTECTED:.lake-donor`), `ws8-thetak-gerbes` (`#10145` landed), `ws12-pr9180` (`#10159` landed), `ws15-p3-p5-p6` (`#10158` landed), `ws16-stalled-prs` (`#10154` landed).
 
 ### §D. External Sibling Drafts & Owner-Fenced PRs (STRICT HANDS-OFF)
 - **External sibling drafts (do not touch unless Coordinator authorizes `ready: <40-hex-sha>`):** `#10057, #10058, #10059, #10061, #10107, #10110, #10112, #10115, #10117, #10120, #10129, #10137, #10141, #10142`.
