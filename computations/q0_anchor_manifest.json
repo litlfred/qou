@@ -1611,6 +1611,7 @@
     "twist_involution_epsilon_probe",
     "twist_split_sign_probe",
     "twisted_torsion_gap_exploration_probe",
+    "two_component_seifert_orbital_spin_stats_probe",
     "two_nucleon_binding_law_comparison_probe",
     "two_nucleon_bond_response_arity_probe",
     "two_nucleon_pattern_is_unreachable_probe",
