@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "epstein1966",
+  "type": "article-journal",
+  "title": "Curves on 2-manifolds and isotopies",
+  "author": [
+    {
+      "family": "Epstein",
+      "given": "D. B. A."
+    }
+  ],
+  "container-title": "Acta Mathematica",
+  "volume": "115",
+  "page": "83-107",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02392203",
+  "URL": "https://projecteuclid.org/journals/acta-mathematica/volume-115/issue-none/Curves-on-2-manifolds-and-isotopies/10.1007/BF02392203.full",
+  "note": "Verified 2026-11-28 against Crossref (DOI 10.1007/BF02392203, Acta Math. 115 (1966) 83-107; note DOI 10.1007/BF02392204 is Epstein's 2-page follow-up 'Curves on 2-manifolds: A counterexample', pp. 109-110). Project Euclid PDF download is Imperva anti-bot gated and SpringerLink/OpenAlex report closed access; owner upload needed for full-text library intake (bean qou-oagn)."
+}

@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "dimofte-gaiotto-gukov2014",
+  "library": {
+    "docId": "arxiv-1108.4389v1",
+    "dir": "library/arxiv-1108.4389v1",
+    "pdf": "library/arxiv-1108.4389v1/1108.4389v1.pdf",
+    "stage": "candidates",
+    "pages": 58,
+    "sections": 28,
+    "arxiv": "1108.4389v1"
+  },
   "type": "article-journal",
   "title": "Gauge Theories Labelled by Three-Manifolds",
   "author": [
@@ -30,5 +39,5 @@
   "page": "367-419",
   "DOI": "10.1007/s00220-013-1863-2",
   "URL": "https://doi.org/10.1007/s00220-013-1863-2",
-  "note": "Cited in q-geometric-langlands/mirror-3d-3d-correspondence for the DGG 3d-3d construction. arXiv:1108.4389. DOI verified via Springer/ADS this session."
+  "note": "PDF library/arxiv-1108.4389v1/ — Cited in q-geometric-langlands/mirror-3d-3d-correspondence for the DGG 3d-3d construction. arXiv:1108.4389v1. DOI verified via Springer/ADS."
 }
