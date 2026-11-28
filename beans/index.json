@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1766,
+      "count": 1758,
       "unit": "open beans"
     }
   },
@@ -1908,14 +1908,14 @@
     {
       "id": "7gfc",
       "title": "H_3A per-partition FR test over Borromean atom words [BLOCKED in sandbox: clarabel fork 403 even with git-CLI fetch + --no-default-features (patch resolved at metadata time); needs stub-crate recipe per pyhecke-native/README or an unrestricted env]",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-02T15:21:56Z",
-      "updatedAt": "2026-10-04T15:20:39Z",
+      "updatedAt": "2026-11-28T15:48:15Z",
       "preview": "- **Round 93 PR (`litlfred/qou#8497`)**: Formalized `PerPartitionAtomWordLedger`, `canonicalPerPartitionAtomWordLedger`, `per_partition_trinomial_square`, and `per_partition_hook_diff_sq` in `QOU.Foundations.InertCheckerVerdictAuditPerPartitionAtomWordGateNoFitChiralitySeparationNormalFormHypothesisBridgeSeventySevenPartitionCompletion` with 80-dps witness (`HEAD = 25e6a2cd52af041cf68fa20d385161f4",
       "file": "beans/defs/7gfc--h-3a-per-partition-fr-test-over-borromean-atom-wor.md"
     },
@@ -2188,14 +2188,14 @@
     {
       "id": "8we6",
       "title": "u-rung tie decision: genuine c4 rungs — H4 Hoefsmit build for c4^even + c4^odd beyond CAL-anchor (Casoratian W3 sign test)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-frzo",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-02T12:03:38Z",
-      "updatedAt": "2026-10-04T15:14:17Z",
+      "updatedAt": "2026-11-28T15:48:15Z",
       "preview": "## 2026-07-02 — re-scoped after sibling 1jrh execution (supersedes original scope)\n\nOriginal scope (\"test Q_beta c_k vs binding ladder share ONE bar-even AW\nmultiplier at u = b*hbar_q^2\") was EXECUTED by the sibling 1jrh session to its\nmeasurable limit: c2^even = -8.00641 and c3^even = +86.66116 measured EXACTLY\n(qbeta_c3even_exact_sseries_probe.py, ℚ[√3] closed forms); Casoratian\nW2 ≈ +102.67 > 0",
       "file": "beans/defs/8we6--u-rung-holomorphic-tie-test-q-beta-c-k-c2-1-proved.md"
     },
@@ -2454,7 +2454,7 @@
     {
       "id": "aciw",
       "title": "Q_β P-C15 survivor: 4_1 order-2 qZeilberger operator clears bar-parity gate as fibre kernel R(q,ξ) candidate; gated next = H4 Hoefsmit c4^even build (8we6)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-avtq",
@@ -2463,7 +2463,7 @@
         "qou-cds1"
       ],
       "createdAt": "2026-07-03T19:12:19Z",
-      "updatedAt": "2026-11-27T14:18:12Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "Probe P-C15 (2026-07-03, main @ 746a5091): the 4_1 order-2 colored-Jones\nqZeilberger operator (aj_figure_eight_certificate.py, exact N=1..12) is a\ncandidate for the Q_β fibre kernel R(q,ξ). Its Casoratian ratio\nW_{N+1}/W_N = a0/a2 = (q^3 x^3 − q^3 x^2 − x + 1)/(q^3 x^3 − q^2 x − q x^2 + 1)\nis EXACTLY bar-self-reciprocal (twist=1) under q→1/q, x→1/x, and its q→1\nclassical shadow = 1 > 0 (consistent",
       "file": "beans/defs/aciw--q-β-p-c15-survivor-4-1-order-2-qzeilberger-operat.md"
     },
@@ -2750,14 +2750,14 @@
     {
       "id": "b3pe",
       "title": "qou/lean/Archimedean — track 3 intentional research-grade TODO markers (0 actionable sorries; §3b excluded) [re-scoped from 87]",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5p7n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-22T02:25:51Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "resweep 2026-06-22: honest counter = 4 actionable (claimed 87) via scripts/count-actionable-placeholders.ts.\n\nresweep 2026-06-23 (#2637): honest actionable = 4 (claimed 87): SnapPyAxioms 2, EmCouplingBringZeroMode 1, BorromeanVolumeCatalan 1. See docs/audits/2026-06-23-placeholder-bean-resweep.md.\n\ndrain 2026-06-23 (#2651): actionable uncited-sorry 1 -> 0 — cited the BringZeroModeBlochClass conjec",
       "file": "beans/defs/b3pe--resolve-87-placeholderstodos-in-qouleanarchimedean.md"
     },
@@ -3284,14 +3284,14 @@
     {
       "id": "c370",
       "title": "Finish pre-existing structural cleanup — deferred items (blocked by active PRs / author judgment)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-29T20:02:32Z",
-      "updatedAt": "2026-10-04T15:19:10Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "## Context\nFollow-up to the atomic-content drain (PRs #2982, #3117) + first pre-existing\nfix (PR #3133: 3 missing definition .lean siblings) + this PR\n(sec:enveloping-algebras cross-chapter block-label dedup).\n\nRemaining pre-existing structural items, each DEFERRED with its blocker:\n\n1. **q-Bessel proof cluster** — `proof:jackson-q-bessel-contiguity`,\n   `proof:q-bessel-c-k-recurrence-cfinite`, `p",
       "file": "beans/defs/c370--finish-pre-existing-structural-cleanup-deferred-it.md"
     },
@@ -17046,7 +17046,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-21T07:30:00Z",
-      "updatedAt": "2026-11-23T20:54:09Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The owner ruling of 2026-11-21 says time- or resource-limited work goes to a bean for Antigravity.\n\n**Target.** `QOU.RiemannSurface.ChartStep.isCyclic_stabilizer_of_chart` (PR from branch `claude/bring-chart-step-2026-11-21`) proves that point stabilisers of a finite holomorphic action are cyclic. It assumes one hypothesis, `hloc`: no g ",
       "file": "beans/defs/qou-4xht--gap-antigravity-identity-theorem-on-a-connected-ri.md"
     },
@@ -28013,7 +28013,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 7`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `\\alpha_{\\mathrm{EM}}` and `R_\\infty`. Discharge `BlochSuslinUniqueness` and `ArchimedeanLimit` on Form B via `BlochRigidity.eq_mul_of_fiveTerm` + `CatalanConstantTermPeriodResidues` and narrow Form C `AlphaEmTwoLoopBlochSchwi",
       "file": "beans/defs/qou-aemd--accuracy-conditional-to-derived-alpha-em-bloch-formb.md"
     },
@@ -37583,7 +37583,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-31T20:00:58Z",
-      "updatedAt": "2026-11-23T20:54:10Z",
+      "updatedAt": "2026-11-28T16:08:39Z",
       "preview": "## Round 64 Progress (`lane-e667`)\n- Formalized `qou-7xt3`, `qou-ck0g`, `qou-em1j`, `qou-kbjc`, `qou-w0zn` in `QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp ",
       "file": "beans/defs/qou-em1j--twwf-n3-poincaré-poly-ws-n-qℓw-n-q-the-t-w-gram.md"
     },
@@ -44055,14 +44055,14 @@
     {
       "id": "qou-hu1f",
       "title": "The full-tower ruling has not been applied to the mass/binding surface, where H_3 is the whole object",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T20:54:56Z",
-      "updatedAt": "2026-11-15T17:10:00Z",
+      "updatedAt": "2026-11-28T15:48:15Z",
       "preview": "Audit: [`2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md`](../docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md)\n\n## The gap\n\nThe owner ruled on 2026-09-03 that derivations must be carried on the **full\ntower** (both senses: all `n`, all orders in `q`).\n[`2026-09-03-sm-26-term-status.md` §10] applies that ruling to the\n**standard-model** surface only. It says nothing about ",
       "file": "beans/defs/qou-hu1f--the-full-tower-ruling-has-not-been-applied-to-the.md"
     },
@@ -49181,7 +49181,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-24T16:34:38Z",
-      "updatedAt": "2026-11-23T20:54:10Z",
+      "updatedAt": "2026-11-28T16:08:39Z",
       "preview": "## Round 64 Progress (`lane-e667`)\n- Formalized `qou-7xt3`, `qou-ck0g`, `qou-em1j`, `qou-kbjc`, `qou-w0zn` in `QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp ",
       "file": "beans/defs/qou-kbjc--b5a-q-binomial-gaussian-coefficients-pascalsymmetr.md"
     },
@@ -51731,6 +51731,20 @@
       "updatedAt": "2026-11-20T08:32:31Z",
       "preview": "Owner decision 2026-08-24: **no deliberate sweep — but beaned so it is not\nlost if it does not drain on its own.**\n\n## What this is\n\nNine witnesses carry one or more of the six LP-dual field names\n(`y0_star`, `y_star`, `active_set`, `primal_obj`, `dual_obj`,\n`duality_gap`) with the value empty — `None`, `[]`, `{}` or `\"\"`. The names\nare published; nothing is behind them. AGENTS.md makes the dual b",
       "file": "beans/defs/qou-lpio--null-dual-witnesses-9-carry-lp-dual-field-names-wi.md"
+    },
+    {
+      "id": "qou-lpsc",
+      "title": "Sweep pre-2026-11-28 stale mu/tau knot prose across 8 chapters + Annex A/C (proton-pin & lepton two-colour currency)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T15:48:15Z",
+      "updatedAt": "2026-11-28T15:48:15Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 10`): Sweep pre-`2026-11-28` stale `\\mu/\\tau` knot-assignment prose across 8 chapters + Annex A/C so manuscript exposition matches the `2026-11-28` owner rulings (proton pin `physical_proton` only, muon pin on hold until rederivation, two-colour lepton sector, `aether` terminology).",
+      "file": "beans/defs/qou-lpsc--sweep-stale-muon-tau-knot-prose-across-8-chapters-annex-ac.md"
     },
     {
       "id": "qou-lq6k",
@@ -56094,7 +56108,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 13`): First-class `ACCURACY.md` `Conditional` gap-closure bean for `Q_beta`, `m_n`, and `\\Delta m_{np}`. Discharge `C1-C3` and test 2-scale `\\mathcal{O}_q(\\mathrm{SU}(2))` Haar KMS + Schwinger/residue closure of the `-0.4569 MeV` proton-neutron split; strictly proton-pinned (`physical_proton`) and anti",
       "file": "beans/defs/qou-npdq--accuracy-conditional-qbeta-mn-dnp-oqsu2-schwinger.md"
     },
@@ -57459,6 +57473,20 @@
       "updatedAt": "2026-07-19T03:59:53Z",
       "preview": "## Fresh-look gap-feed (2026-07-19, see qou-do3a)\nHitchin connection monodromy = CS/WZW mapping-class-group rep = the framework's Hecke braiding; relates flat sections across Stokes sectors. Speculative for mass/binding; candidate handle on the ħ↔2πi/N resummation wall (Q_β two-faces).\n\n## RE-POINT (2026-07-19) — Hitchin monodromy ↔ τ = tr B frontier (NOT just Q_β)\n\nSharper than the original \"spec",
       "file": "beans/defs/qou-oduj--laszlo-pauly-sorger-hitchin-connection-monodromy-m.md"
+    },
+    {
+      "id": "qou-oeis",
+      "title": "Online Sequence/Knot/Number-Theory Database Skill & BPMN Process (OEIS, KnotInfo/LinkInfo, LMFDB, SnapPy/Regina, PSLQ) + GaroufalidisZagierTorsionDenominators.lean",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 3`): Author the Online Sequence/Knot/Number-Theory Database Skill & BPMN Process (`OEIS`, `KnotInfo/LinkInfo`, `LMFDB`, `SnapPy/Regina`, `PSLQ`) across `cat-harness`, `folio-assistant-sci`, and `qou`, plus formalize `GaroufalidisZagierTorsionDenominators.lean` (`A301732`/`A301733` `24^k` von Staudt-Cla",
+      "file": "beans/defs/qou-oeis--online-sequence-knot-nt-db-skill-bpmn-and-24k-torsion.md"
     },
     {
       "id": "qou-of4i",
@@ -65868,7 +65896,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -73617,6 +73645,20 @@
       "updatedAt": "2026-07-20T05:02:11Z",
       "preview": "",
       "file": "beans/defs/qou-vim1--door-iv-owner-insight-ggm-as-22-matrix-sub-block-o.md"
+    },
+    {
+      "id": "qou-visr",
+      "title": "Rust+WASM QOU Double-Slit & Evolving Particle-Network Visualizers + reusable crate API (qou-visualizer-core, qou-visualizer-wasm, folio/visualizer/)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-s028",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 11`): Build Rust+WASM QOU Double-Slit and Evolving Particle-Network Visualizers with a clean reusable crate API (`crates/qou-visualizer-core`, `crates/qou-visualizer-wasm`, `folio/visualizer/`), clean up `simulations/*.py`, and register verified interferometry references in `references.bib`/`library/`.",
+      "file": "beans/defs/qou-visr--rust-wasm-double-slit-particle-network-visualizers-crate.md"
     },
     {
       "id": "qou-vjqq",
@@ -82027,14 +82069,14 @@
     {
       "id": "qou-zlra",
       "title": "Is graded binding +c_k or -c_k? The sign convention the type-two result hangs on",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T12:02:10Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "Opened 2026-09-04 from `qou-oooq`. Small, cheap, and everything in the type-two\nresult hangs on it.\n\n## The problem\n\n`the_asymmetry_term_lives_at_vassiliev_type_two_probe` reads binding as\n`-alpha c_2/c_0`. With that sign the asymmetry PENALISES `|N-Z|` and the\nvolume-like term is positive — both correct.\n\nWith the opposite sign every conclusion inverts: symmetric nuclei become the\nLEAST bound and",
       "file": "beans/defs/qou-zlra--is-graded-binding-c-k-or-c-k-the-sign-convention-t.md"
     },
@@ -82223,14 +82265,14 @@
     {
       "id": "qou-znz5",
       "title": "Sorry: FormalGroups confluence (GS basis)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-1o8n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-04T01:49:54Z",
-      "updatedAt": "2026-11-18T10:37:00Z",
+      "updatedAt": "2026-11-28T15:48:15Z",
       "preview": "fred2005-formal-groups/FormalGroups.lean: q-Serre normal-form basis existence on Dist(G). Needs full GS construction from dissertation [fred2005] Prop 3.8.\n\n- Round 79 (`lane-e667`): Formalized `qou-ix9e`, `qou-lncp`, `qou-ulfe`, `qou-znz5`, `qou-pso0` in `QOU.Foundations.MonicRewritingRuleOrientationOverlapCriticalPairResolutionFormalGroupLawDistributionConfluenceSpecializationFlatness` with 80-d",
       "file": "beans/defs/qou-znz5--sorry-formalgroups-confluence-gs-basis.md"
     },
@@ -82649,14 +82691,14 @@
     {
       "id": "qou-ztod",
       "title": "FIBRE-A: bridge CyclicFaddeevPhi at N=4 to the zeta4 analytic model -- the two sorry-free zeta4 artifacts do not touch",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-avtq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-19T14:21:19Z",
-      "updatedAt": "2026-11-16T19:56:51Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "FINDING: grep -rl CyclicFaddeevPhi over the whole QOU tree returns its OWN FILE AND NOTHING ELSE. Two sorry-free zeta4 objects exist and do not touch: (1) QOU/Mass/ComplexVolumeZeta4Partner.lean -- analytic model vModel z = cosh z + i sinh z over C, with the zeta4 orbit, vanishing trivial/sign isotypes, and IsZeta4Faithful as a PROVED falsifier; (2) QOU/QBeta/FaddeevPhiFibreBranch.lean -- algebrai",
       "file": "beans/defs/qou-ztod--fibre-a-bridge-cyclicfaddeevphi-at-n4-to-the-zeta4.md"
     },
@@ -82763,14 +82805,14 @@
     {
       "id": "qou-zuuz",
       "title": "dilog Part-B a.e. residual: Borel-Cantelli resonance-window route (Mathlib HAS BorelCantelli, LACKS Weyl equidistribution) -- 4 bricks: W_m measure bound, summable schedule, BC a.e., glue to boundary seed",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-r9ih",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-31T20:39:12Z",
-      "updatedAt": "2026-11-22T22:50:00Z",
+      "updatedAt": "2026-11-28T16:05:00Z",
       "preview": "## Progress Update (2026-11-16T22:11:55Z)\n- Implemented machine-checked Lean 4 theorem in `folio/quantum-observable-universe/lean/QOU/QBeta/DilogPartBJointAndOhtsukiSaddleBrick.lean` and 80-dps `mpmath` / exact rational witness `computations/probes/dilog-part-b-joint-and-ohtsuki-saddle-brick.witness.json`.\n- Opened PR https://github.com/litlfred/qou/pull/8220 (`4fed1eb1d2c9f99be67799649865fd4f3ddd",
       "file": "beans/defs/qou-zuuz--dilog-part-b-ae-residual-borel-cantelli-resonance.md"
     },
@@ -82917,14 +82959,14 @@
     {
       "id": "qou-zwz6",
       "title": "Route 2: U_q(su2) lattice gauge Hamiltonian on the 4-valent Bring graph at real q (generalise Levin-Wen)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-qrrb",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T16:27:59Z",
-      "updatedAt": "2026-11-25T16:28:31Z",
+      "updatedAt": "2026-11-28T15:48:15Z",
       "preview": "Statement: combinatorial quantisation (Alekseev-Grosse-Schomerus, Buffenoir-Roche) gives a Hamiltonian lattice gauge theory for U_q(su2) at generic q. Is it well defined on the Bring {5,4} graph at real q0, and what is its ground space? Source: levin2005 §4.2 pp. 6-8 (the hypotheses that fail: finite labels, trivalent). AGS and BR not ingested. Scope: infinite label set, so trace-class / normalisa",
       "file": "beans/defs/qou-zwz6--route-2-u-qsu2-lattice-gauge-hamiltonian-on-the-4.md"
     },
@@ -87696,12 +87738,6 @@
     {
       "kind": "blocked-without-expiry",
       "bean": "qou-cds1",
-      "blocks": "aciw",
-      "detail": "blocks `aciw` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-cds1",
       "blocks": "cjo1",
       "detail": "blocks `cjo1` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
     },
@@ -88283,13 +88319,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 131,
-        "open": 240,
-        "inProgress": 169,
+        "closed": 132,
+        "open": 239,
+        "inProgress": 168,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.353099730458221
+        "share": 0.3557951482479784
       },
       {
         "id": "qou-vkmt",
@@ -88357,14 +88393,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 439,
-        "closed": 188,
-        "open": 251,
-        "inProgress": 138,
+        "total": 442,
+        "closed": 190,
+        "open": 252,
+        "inProgress": 139,
         "todo": 113,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.428246013667426
+        "share": 0.4298642533936652
       },
       {
         "id": "suwr",
@@ -88388,13 +88424,13 @@
         "status": "in-progress",
         "epics": 12,
         "total": 790,
-        "closed": 258,
-        "open": 532,
-        "inProgress": 270,
-        "todo": 262,
+        "closed": 262,
+        "open": 528,
+        "inProgress": 268,
+        "todo": 260,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3265822784810127
+        "share": 0.33164556962025316
       },
       {
         "id": "szkf",
@@ -88568,13 +88604,13 @@
         "status": "in-progress",
         "epics": 17,
         "total": 393,
-        "closed": 93,
-        "open": 300,
-        "inProgress": 179,
+        "closed": 96,
+        "open": 297,
+        "inProgress": 176,
         "todo": 120,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.2366412213740458
+        "share": 0.24427480916030533
       },
       {
         "id": "qou-u8fj",
@@ -88622,9 +88658,9 @@
         "share": null
       }
     ],
-    "orphanOpen": 138,
-    "openTotal": 1766,
-    "coveredOpen": 1620,
+    "orphanOpen": 137,
+    "openTotal": 1758,
+    "coveredOpen": 1613,
     "duplicateIds": 0
   }
 }
