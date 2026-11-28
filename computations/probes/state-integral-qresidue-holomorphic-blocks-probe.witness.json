@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:21:44.933350+00:00",
-  "commitSha": "8808852200c687503530934438ccb1c4b68bcfe9",
+  "computedAt": "2026-11-28T16:26:29.201594+00:00",
+  "commitSha": "031ba351eb1f9161f4c9dc4d0ecb2bd3f96388c1",
   "assertions": [
     {
       "name": "vol41_binary_split_matches_clausen_within_certified_bound",
@@ -45,7 +45,7 @@
   "computation": "state-integral-qresidue-holomorphic-blocks-probe",
   "scriptFile": "state_integral_qresidue_holomorphic_blocks_probe.py",
   "scriptHash": "582864ee87c5",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "031ba351eb1f9161f4c9dc4d0ecb2bd3f96388c1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
