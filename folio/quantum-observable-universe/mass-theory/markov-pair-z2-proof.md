@@ -37,7 +37,6 @@ $$
 
 Combining the two peels:
 $\mathrm{tr}_M(\sigma_i\sigma_j) = z \cdot z = z^2$.
-$\square$
 
 ## Independence of adjacency
 
@@ -76,4 +75,4 @@ full nuclear Gröbner--Shirshov reduction machinery. It
 underwrites the all-pairs set $\mathcal{P}_n = \{(i,j) : i < j\}$
 in the jet-tower mass decomposition
 ([jet-tower remark](#rem:mass-endomorphism-jet-tower)) without
-adjacency restriction.
+adjacency restriction. $\square$

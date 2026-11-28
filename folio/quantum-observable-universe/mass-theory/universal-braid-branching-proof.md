@@ -72,8 +72,7 @@ The **ultimate precision floor** is set by the aether parameter
 uncertainty $\delta q \approx 1.4 \times 10^{-9}$ (from CODATA
 $m_\mu/m_e$), giving $\delta M/M \sim 10^{-7}\%$, reached at
 $k \approx 13$.
-$\square$
 
 *Formal asymptotic content. The per-level q-deformed Wedderburn
 weight has $\ordw(\text{per-level weight}) = -2\,\ordw([2]_q)$ in the surreal
-valuation.*
+valuation.* $\square$

@@ -44,8 +44,6 @@ $$
   \bigr\rVert.
 $$
 
-$\square$
-
 The splitting and support hypotheses do not yield equality.  Commutation
 of the disc integrals modulo the central band $\mathcal{O}_M^{\times}$ of
 the gerbe does not make the norm additive: the group
@@ -54,4 +52,4 @@ $\mathrm{ofAdd}(1)$ and $\mathrm{ofAdd}(-1)$ have norms summing to $2$
 while their product $\mathrm{ofAdd}(0)$ has norm $0$.  Equality would
 require a further structural input, for instance that the disc integrals
 lie on a common ray on which the norm is additive.  No such input is
-established, and the equality remains open.
+established, and the equality remains open. $\square$

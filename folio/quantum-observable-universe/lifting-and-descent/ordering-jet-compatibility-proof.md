@@ -36,7 +36,7 @@ whether computed in $B_n$ or in $B_m$ for any $m \geq n$ —
 the embedding $\ell_n$ preserves leading monomials.  The
 Gröbner--Shirshov reduction algorithm applied to $a$ in $A_n$
 terminates by (3); the same reduction is valid in
-$\mathcal{A}_\infty$.  $\square$
+$\mathcal{A}_\infty$.
 
 **Consequence for time.**  The braiding-induced ordering $\prec_c$ on
 $A_0$ propagates through the entire jet tower.  At every
@@ -44,4 +44,4 @@ brane level, "forward time" (Gröbner--Shirshov reduction, braiding)
 and "backward time" (anti-involution, unbraiding) are
 well-defined and compatible with the algebraic structure.
 The arrow of time is inherited from the initial ordering;
-it does not need to be re-imposed at each level.
+it does not need to be re-imposed at each level. $\square$

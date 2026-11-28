@@ -4,7 +4,7 @@ The product $T_v T_u$ expands in the standard basis of $H_n(q)$ with coefficient
 
 *Part 2.* $\mathbb{Z}[q^{\pm1}] \subset \widehat{\mathbb{Z}[q]}$ because $q$ is a unit there. Sequential division by $(1 - q^{m+1})$ produces the coefficients $a_m$ ([atomic Habiro expansion](#cor:habiro-expansion-atomic), Step 2) \cite{habiro2004}.
 
-*Part 3.* Evaluation at a root of unity is a ring homomorphism on $\widehat{\mathbb{Z}[q]}$. If $z$ lay in $\widehat{\mathbb{Z}[q]}$, applying evaluation at $q = i$ to $(1+q^{2})z = q^{3}$ would give $0 = -i$. $\square$
+*Part 3.* Evaluation at a root of unity is a ring homomorphism on $\widehat{\mathbb{Z}[q]}$. If $z$ lay in $\widehat{\mathbb{Z}[q]}$, applying evaluation at $q = i$ to $(1+q^{2})z = q^{3}$ would give $0 = -i$.
 
 ## Inadequacy of the previous wording
 
@@ -33,4 +33,4 @@ correct Habiro-ring statement; the residue spectral sum
 retained as the **symbolic feeding lemma** that produces the
 cyclotomic coefficients $a_m$ from the Wedderburn-stratum residues
 $r_n^{(j)}$, but is no longer claimed to define a global
-$\mathbb{C}$-meromorphic function.
+$\mathbb{C}$-meromorphic function. $\square$

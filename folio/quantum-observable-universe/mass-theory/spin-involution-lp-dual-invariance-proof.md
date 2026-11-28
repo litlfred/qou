@@ -135,7 +135,7 @@ $\sigma_i \mapsto \sigma_{i+k}$, and the Markov trace is invariant
 under that shift (it is determined by the Markov property, which the
 shift respects). Hence the traces agree. The antipode $S$ plays no
 role, and could not: it sends $\sigma_i$ to $\sigma_i^{-1}$, not to
-another positive generator. $\square$
+another positive generator.
 
 **Empirical confirmation (Markov-trace level).**
 [The pair-knot Markov-trace computation](../../../computations/canonical evaluation-phiq-pair-knot-markov-trace.witness.json)
@@ -171,4 +171,4 @@ activates $\sigma_{nn}$, doubly magic ${}^{4}$He activates both) — see
 [brane-tower-z-habiro §"Pair-knot magic-shell canonical evaluation"](#conj:brane-tower-z-habiro).
 This is the operator-level signature of $Z=2$/$N=2$ closed-shell
 structure in the aether algebra; the spin-involution corollary
-gives the structural symmetry that pins it down.
+gives the structural symmetry that pins it down. $\square$

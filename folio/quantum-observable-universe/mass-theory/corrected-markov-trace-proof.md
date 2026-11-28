@@ -17,8 +17,7 @@ word and does not occur in $x$.
    $\mathrm{tr}_M(\sigma_0^2) = hz + 1$.
 
 Therefore $\mathrm{tr}_M(\sigma_0 \sigma_1 \sigma_0) = z(hz + 1) = hz^2 + z$.
-$\square$
 
 The value $z^3$ is obtained by peeling the outer $\sigma_0$ with the
 Markov property. That step is invalid, because $\sigma_0$ is not the
-largest generator of $\sigma_0\sigma_1\sigma_0$.
+largest generator of $\sigma_0\sigma_1\sigma_0$. $\square$

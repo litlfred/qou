@@ -100,8 +100,6 @@ The three legacy mechanisms specialise:
   $u_\lambda^* = 0$ at every $(Z, N)$ — the vanishing is upstream of the
   scaling function, so no $S_\lambda$ restores it.
 
-$\square$
-
 **Algorithm summary** (one block, no special cases, $A = 1$ onward):
 
 ```
@@ -144,4 +142,4 @@ extending $K_{\max}$ above $6$ adds further partitions, with
 shadow prices and $q$-hooks computed by the same formulas.
 
 *Formal asymptotic content. The Féray–Méliot rate $O(1/\sqrt{A})$
-has $\ordw(\text{accumulator}) = -\tfrac{1}{2}\,\ordw(A)$ in the surreal valuation.*
+has $\ordw(\text{accumulator}) = -\tfrac{1}{2}\,\ordw(A)$ in the surreal valuation.* $\square$
