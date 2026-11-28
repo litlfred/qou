@@ -22,11 +22,9 @@
     "clippy:warning": 448,
     "eslint:error": 55,
     "eslint:warning": 0,
-    "internal-refs": 0,
     "lean-axiom": 45,
     "lean-bp:QOU": 933,
     "lean-bp:community": 15,
-    "lean-callouts": 0,
     "lean-lint:CompactQuantumMetrics": 18,
     "lean-lint:MathlibExt": 164,
     "lean-lint:ToricConicOpt": 9,
@@ -40,6 +38,6 @@
     "ruff:F82": 201,
     "rustfmt:files": 109,
     "shellcheck:error": 2,
-    "term-links:unlinked": 2942
+    "term-links:unlinked": 1263
   }
 }

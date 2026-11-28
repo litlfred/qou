@@ -2,21 +2,21 @@ The figure-8 knot $4_1$ is the smallest hyperbolic knot
 [`thurston1978`] and serves as the cleanest illustration of the
 dual existence forced by
 [Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
-*algebraic / motivic in the aether, transcendental in the
+*algebraic / motivic in the :refterm[aether]{#aether}, transcendental in the
 laboratory*.
 
-**Embedding in Bring's surface.** The figure-8 knot embeds smoothly
+**Embedding in :refterm[Bring's surface]{#brings-surface}.** The figure-8 knot embeds smoothly
 into Bring's surface (genus $4$) as the amphichiral mass mechanism.
 Its braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$ realises
 on $4$ strands and the braid closure reproduces $4_1$ inside the
 genus-$4$ handlebody. The amphichirality
 $4_1 \cong 4_1^{\,\text{mirror}}$ — equivalently, invariance under
-the bar involution $q \mapsto q^{-1}$ — is what selects the
+the :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$ — is what selects the
 figure-8 as a *mass* invariant rather than a chirality invariant.
 
 **Pre-archimedean (aether) representation.**
 On the algebraic side, $4_1$ has a rigorous motivic
-representation via its Hecke normal form. The
+representation via its :refterm[Hecke normal form]{#hecke-normal-form}. The
 [algebraic quantum volume](#def:algebraic-quantum-volume) of $4_1$
 is a finite product of Laurent polynomials,
 

@@ -1,4 +1,4 @@
-Each nucleon—proton $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ or neutron $\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$—is a knot (a single-component link closure of the Borromean braid). Knots carry half-integral spin; links carry integral spin.
+Each nucleon—:refterm[proton]{#categorical-proton} $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ or :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$—is a knot (a single-component link closure of the Borromean braid). Knots carry half-integral spin; links carry integral spin.
 
 The nuclear link $\mathcal{N}(Z, N)$ is a satellite of $A$ Borromean knots joined by Hopf links. In $\mathrm{SU}_q(2)$ representation theory, the tensor product of $A$ spin-$\tfrac{1}{2}$ representations decomposes as:
 
@@ -12,7 +12,7 @@ Here, $J_{\min} = 0$ for even $A$ and $J_{\min} = \tfrac{1}{2}$ for odd $A$. Eve
 
 Explicitly, the $q$-Clebsch--Gordan decomposition $V_{1/2} \otimes V_J = V_{J+1/2} \oplus V_{J-1/2}$ (for $J \geq 1/2$) adds $\tfrac{1}{2}$ at each step. After $A$ tensor factors, the spin parity equals $A/2 \bmod 1$.
 
-**The braid group perspective.**
+**The :refterm[braid group]{#braid-group} perspective.**
 In the braid group $B_A$, the writhe $w(\beta)$ of the standard nuclear braid representative has parity:
 
 $$

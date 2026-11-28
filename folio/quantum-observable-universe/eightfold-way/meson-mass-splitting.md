@@ -1,4 +1,4 @@
-*The $q$-deformation lifts the mass degeneracy of the meson octet.
+*The $q$-deformation lifts the mass degeneracy of the :refterm[meson]{#categorical-meson} octet.
 The eight states share the same hexagonal weight pattern but their
 masses split through the quantum dimension and crossing-energy
 formulas of the Hecke algebra.*
@@ -6,7 +6,7 @@ formulas of the Hecke algebra.*
 The meson octet decomposition ($\mathbf{3} \otimes \bar{\mathbf{3}} =
 \mathbf{8} \oplus \mathbf{1}$) determines *which* states exist.
 The mass splitting of these states is a separate, $q$-dependent
-phenomenon governed by the Markov trace and the crossing energy.
+phenomenon governed by the Markov trace and the :refterm[crossing energy]{#crossing-energy}.
 
 **$q$-independent structure.**
 The weight lattice and the state assignments (which meson sits at

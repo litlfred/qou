@@ -1,4 +1,4 @@
-The precision-ladder coefficient $c_3$ splits under the bar involution
+The precision-ladder coefficient $c_3$ splits under the :refterm[bar involution]{#bar-involution}
 $q \mapsto q^{-1}$ into a bar-even part (exactly measured) and a bar-odd part,
 the latter being the open channel. Its carrier is the bar-odd part of the net
 decay-width Laurent polynomial $\Delta_{\mathrm{net}} = \Delta(\mathfrak{n}) - \Delta(\mathfrak{p})$
@@ -23,7 +23,7 @@ $$
 
 $C$ is irreducible over $\mathbb{Q}$ (its only possible rational roots $\pm 1, \pm 2$
 are all nonzero), so its root generates a genuine **degree-3 field**
-(discriminant $-152 = -2^3 \cdot 19$, Galois group $S_3$). Every aether
+(discriminant $-152 = -2^3 \cdot 19$, Galois group $S_3$). Every :refterm[aether]{#aether}
 *quadratic* anchor sits at a rational trace value — golden $\varphi \mapsto y = 3$,
 silver $1 + \sqrt{2} \mapsto y = 6$, classical $q = 1 \mapsto y = 2$ — and $C$ is
 nonzero at each. A degree-$\le 2$ number can never be a root of an irreducible
@@ -37,7 +37,7 @@ the origin of the cubic:
 | knot sector | crossings | $\Delta^{\mathrm{odd}}_{\mathrm{sector}}$ |
 |---|---|---|
 | virtual ($\sigma_0, \sigma_1$) | 1 | $0$ |
-| electron ($\sigma_0\sigma_1\sigma_0$) | 3 | $0$ |
+| :refterm[electron]{#electron-knot} ($\sigma_0\sigma_1\sigma_0$) | 3 | $0$ |
 | unknot ($\mathbf{1}$) | 0 | $\frac{h}{4} \cdot (2y^2 - 7y + 4) = \frac{h}{4} \cdot C_{\mathrm{unknot}}(y)$ |
 | $L_\pm$ ($\sigma_0\sigma_1 + \sigma_1\sigma_0$) | 2 | $\frac{h}{4} \cdot (y^3 - 6y^2 + 10y - 6) = \frac{h}{4} \cdot C_{\mathrm{Hopf}}(y)$ |
 

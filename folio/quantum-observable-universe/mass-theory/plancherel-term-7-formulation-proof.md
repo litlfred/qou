@@ -6,8 +6,8 @@ $\mathrm{depth}(\lambda)$ — **assumed, not established; see the gap note
 below** — so binning
 $\sum_\lambda w_\lambda(q) \cdot
 \log|\int_{A_\lambda} \rho(\beta_\mathcal{K}) \cdot \mathcal{T}|$ by
-$\mathrm{depth}(\lambda)$ is the canonical curvature-rank
-decomposition of the (logarithmic) Frobenius pairing.  The threshold
+$\mathrm{depth}(\lambda)$ is the canonical :refterm[curvature-rank]{#curvature-rank}
+decomposition of the (logarithmic) :refterm[Frobenius pairing]{#frobenius-pairing}.  The threshold
 $k \geq 4$ is determined by which strata of $Z(H_n(R, q))$ still carry
 a distinguished knot ideal — empirically $k_* = 4$.
 
@@ -72,7 +72,7 @@ the Coulomb-subtracted binding computation.
 
 > **Open step (centre grading versus word filtration).** The step above reads a grading of the **centre** by
 > *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
-> curvature rank of **words**. That identification is not stated in the cited
+> :refterm[curvature rank]{#curvature-rank} of **words**. That identification is not stated in the cited
 > proposition, and the three readings of $J^\bullet$ present in the corpus are
 > each excluded: the ideal-power reading is provably $\bot$ above degree $0$
 >; the Coxeter-length reading

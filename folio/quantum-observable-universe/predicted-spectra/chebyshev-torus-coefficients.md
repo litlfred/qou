@@ -1,6 +1,6 @@
 The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$.
 Its **:defterm[crossing coefficients]{#chebyshev-torus-coefficients}** $(c_n, d_n)$ in the $2 \times 2$
-transfer matrix satisfy the **Chebyshev recurrence**:
+:refterm[transfer matrix]{#transfer-matrix-operator} satisfy the **Chebyshev recurrence**:
 
 $$
   \boxed{

@@ -1,17 +1,17 @@
-A particle mass is derived from the categorical action of a quantum observable universe. The algorithm behind each step follows. Every intermediate quantity belongs to $\mathbb{Q}(q)$. No analytic limits or empirical constants enter until the final Archimedean specialisation.
+A particle mass is derived from the :refterm[categorical action]{#categorical-action} of a :refterm[quantum observable universe]{#quantum-observable-universe}. The algorithm behind each step follows. Every intermediate quantity belongs to $\mathbb{Q}(q)$. No analytic limits or empirical constants enter until the final Archimedean specialisation.
 
-Three weak-sector inputs calibrate the framework: the electron mass $m_e$ fixes the unit, the neutron beta-sector bar-skew channel fixes $q_0$, and the pion mass fixes the orthogonal meson scale. All other observables—nucleon masses, binding energies, decay Q-values—are derived algebraically at $q_0$.
+Three weak-sector inputs calibrate the framework: the :refterm[electron]{#electron-knot} mass $m_e$ fixes the unit, the :refterm[neutron]{#categorical-neutron} beta-sector bar-skew channel fixes $q_0$, and the pion mass fixes the orthogonal :refterm[meson]{#categorical-meson} scale. All other observables—nucleon masses, binding energies, decay Q-values—are derived algebraically at $q_0$.
 
 Steps 1–8 construct the categorical trace inside the Iwahori–Hecke algebra. Steps 9–11 extract physical values.
 
 **Step 1: The categorical action**
-A quantum observable universe provides a braided category $\mathbf{C}$ acting on a state bundle. This categorical action yields a braid group representation $\rho_n$ where the $R$-matrix generates the strand crossings. This representation drives all subsequent computations.
+A quantum observable universe provides a braided category $\mathbf{C}$ acting on a state bundle. This categorical action yields a :refterm[braid group]{#braid-group} representation $\rho_n$ where the $R$-matrix generates the strand crossings. This representation drives all subsequent computations.
 
 **Step 2: Holonomy to Hecke relation**
 Yekutieli's surface integration maps the braided category to an Iwahori–Hecke algebra $H_n(q)$. The $R$-matrix parallel transport ensures flatness, yielding the Hecke quadratic relation $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$. The eigenvalue split into $\cosh(\ln q)$ and $\sinh(\ln q)$ separates binding from decay.
 
 **Step 3: Knots and the unique trace**
-Every hadron corresponds to a knot closure. Jones’s uniqueness theorem guarantees a single Markov trace $\mathrm{tr}_M$ captures the knot invariant unambiguously. Mass, binding, and decay are evaluations of this one algebraic functional.
+Every :refterm[hadron]{#hadron} corresponds to a knot closure. Jones’s uniqueness theorem guarantees a single Markov trace $\mathrm{tr}_M$ captures the knot invariant unambiguously. Mass, binding, and decay are evaluations of this one algebraic functional.
 
 **Step 4: Operator selection**
 The genus-four state space admits exactly six independent crossing operators. The $H_3(q)$ basis in Gröbner–Shirshov normal form supplies them. The Wedderburn summands indexing the mass formula mirror the curve's automorphism Prym decomposition.

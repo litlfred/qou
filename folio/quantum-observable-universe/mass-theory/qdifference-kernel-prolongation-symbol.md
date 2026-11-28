@@ -43,7 +43,7 @@ Two consequences follow:
 2. **It closes the binding program.** Given $R$, the recurrence of
    [The binding generating function's q-difference equation gives a depth-d recurrence](#prop:binding-genfun-qdifference)
    determines every body term from the deuteron base case (fixing the
-   $\rho\cdot A$ growth law), which is precisely the per-term mass identity. Feeding it into
+   $\rho\cdot A$ growth law), which is precisely the per-term :refterm[mass identity]{#mass-identity}. Feeding it into
    [Binding closure, conditional on the per-term mass identity](#thm:binding-closure-conditional)
    discharges its one conditional input, promoting
    [Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$](#conj:binding-manybody-eq-jet-filtration)
@@ -152,7 +152,7 @@ local monodromy, not fitted numerically.
 > $2,\dots,n_0+1$ alive. The
 > distinction matters, because the Door-v alternation of the carrier
 > $\mathcal{G}$ cannot hold at every level — while $2-q^{m+1}>0$ no solution flips at two
-> consecutive pairs, so at the aether value
+> consecutive pairs, so at the :refterm[aether]{#aether} value
 > the alternation is absent for $m \le 5$ and persistent only from
 > $m \approx 11$ on. The conclusion above therefore stands for sums only
 > *above* that window; at the low body orders a mixed-shift $D_q$ built from

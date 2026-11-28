@@ -1,4 +1,4 @@
-Let $G$ be a group, standing for the braid group $B_n$ or its image in the Hecke algebra $H_n(q)$, and let $R$ be a ring of values. A function $f \colon G \to R$ is an **observable** if $f(xy) = f(yx)$ for all $x, y \in G$. Words $a, b$ are **conjugate**, $a \approx b$, if $b = y a y^{-1}$ for some $y$, and **equal in normal form**, $a \equiv b$, if they reduce to the same Gröbner–Shirshov normal form.
+Let $G$ be a group, standing for the :refterm[braid group]{#braid-group} $B_n$ or its image in the Hecke algebra $H_n(q)$, and let $R$ be a ring of values. A function $f \colon G \to R$ is an **observable** if $f(xy) = f(yx)$ for all $x, y \in G$. Words $a, b$ are **conjugate**, $a \approx b$, if $b = y a y^{-1}$ for some $y$, and **equal in normal form**, $a \equiv b$, if they reduce to the same Gröbner–Shirshov normal form.
 
 Fix a set $\mathcal{O}$ of observables. A subword $x$ placed between $u$ and $v$ is **:defterm[virtual]{#virtual-subword}** for $\mathcal{O}$ if
 

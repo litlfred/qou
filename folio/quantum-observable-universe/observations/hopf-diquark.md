@@ -1,4 +1,4 @@
-A **:defterm[Hopf diquark]{#hopf-diquark}** is a pair of quarks $(\mathfrak{q}_i^a, \mathfrak{q}_j^b)$ in distinct color tubes $a \neq b$ of Bring's surface, joined by the Hopf link $\mathcal{L}_H$:
+A **:defterm[Hopf diquark]{#hopf-diquark}** is a pair of quarks $(\mathfrak{q}_i^a, \mathfrak{q}_j^b)$ in distinct color tubes $a \neq b$ of :refterm[Bring's surface]{#brings-surface}, joined by the Hopf link $\mathcal{L}_H$:
 
 $$
   D_{ij}^{[ab]}
