@@ -1,0 +1,50 @@
+nearly Kahler structure on S° x $3 ~ SU(2) x SU(2). Thus, we need only to
+consider this more general situation. This was done in section 2. Oo
+
+Now, theorem [iJis a consequence of lemma[5.JJand propositions 2.5) B.3)
+and corollary [4.3}
+
+References
+
+[1] B. Alexandrov, G. Grantcharov, S. Ivanov, Curvature properties of twistor
+spaces of quaternionic Kahler manifolds, J. Geom. 62, 1-12 (1998)
+
+[2] M.F. Atiyah, N.J. Hitchin, ILM. Singer, Self-duality in four-dimensional
+Riemannian geometry, Proc. Roy. Soc. London Ser. A 362, 425-461
+(1978)
+
+[3] B. Alexandrov, On weak holonomy, Math. Scand. 96, 169-189 (2005)
+
+[4] C. Bar, Real Killing spinors and holonomy, Commun. Math. Phys. 154,
+509-521 (1993)
+
+[5] H. Baum, Th. Friedrich, R. Grunewald, I. Kath, Twistors and Killing
+Spinors on Riemannian Manifolds, Teubner—Verlag Stuttgart /Leipzig
+(1991)
+
+[6] F. Belgun, A. Moroianu, Nearly-Kahler 6-manifolds with reduced holon-
+omy, Ann. Global Anal. Geom 19, 307-319 (2001)
+
+[7| M. Berger, Sur Les Groupes d’holonomie des variétés 4 connexion affine et
+des variétés riemanniennes, Bull. Soc. Math. France 83, 279-330 (1955)
+
+[8] J.-B. Butruille, Classification des variétés approximativement kéhleriennes
+homogénes, Ann. Global Anal. Geom. 27, 201-225 (2005)
+
+[9] J.-B. Butruille, Variétés de Gray et géométries spéciales en dimension 6,
+thése de doctorat, Ecole Polytechnique, Palaiseau (2005)
+
+[10] J.-B. Butruille, Twistors and 3-symmetric spaces, \math.DG/0604394
+
+[11] F. E. Burstall, J. H. Rawnsley, Twistor theory for Riemannian symmetric
+spaces with applications to harmonic maps of Riemann surfaces, Lect.
+Notes in Math. 1424, Springer-Verlag, Berlin, Heidelberg (1990)
+
+[12] R. L. Bryant, Metrics with special holonomy, Ann. Math. 126, 525-576
+(1987)
+
+[13] S. Chiossi, S. Salamon, The intrinsic torsion of SU(3) and G2 structures,
+in Differential Geometry, Valencia 2001, World Sci. Publishing, River
+Edge, NJ, 2002, 115-133
+
+23
