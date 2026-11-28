@@ -27,7 +27,7 @@
     "primitive-elements",
     "skewed-poisson"
   ],
-  "leanRef": "leitner2005:Leitner2005.StrongMult.strongMult_prim_iff",
+  "leanRef": "leitner2005:FormalGroup.StrongMult.strongMult_prim_iff",
   "text": "sg-conditions.md",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@
     "comultiplication",
     "descent"
   ],
-  "leanRef": "leitner2005:Leitner2005.StrongMult.IsStronglyMultiplicative",
+  "leanRef": "leitner2005:FormalGroup.StrongMult.IsStronglyMultiplicative",
   "text": "strong-multiplicativity-descends.md",
   "provenance": "authored"
 }

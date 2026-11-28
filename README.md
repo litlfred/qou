@@ -369,7 +369,16 @@ by Lean modulo a single, named, axiomatised input.
 
 | Module | Source |
 |--------|--------|
-| `Leitner2005.FormalGroups` | `FormalGroups.lean` |
+| `Leitner2005.Algebra.Lie.SkewedPoisson` | `Algebra/Lie/SkewedPoisson.lean` |
+| `Leitner2005.RingTheory.FormalGroup.DistPowCoeff` | `RingTheory/FormalGroup/DistPowCoeff.lean` |
+| `Leitner2005.RingTheory.FormalGroup.DualNumberLaws` | `RingTheory/FormalGroup/DualNumberLaws.lean` |
+| `Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity` | `RingTheory/FormalGroup/StrongMultiplicativity.lean` |
+| `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` | `RingTheory/GroebnerShirshov/LiePBW.lean` |
+| `Leitner2005.Thesis.Basic` | `Thesis/Basic.lean` |
+| `Leitner2005.Thesis.DistPresentation` | `Thesis/DistPresentation.lean` |
+| `Leitner2005.Thesis.FormalGroups` | `Thesis/FormalGroups.lean` |
+| `Leitner2005.Thesis.Items` | `Thesis/Items.lean` |
+| `Leitner2005.Thesis.Pending` | `Thesis/Pending.lean` |
 
 <!-- folio:lean-modules:end -->
 
