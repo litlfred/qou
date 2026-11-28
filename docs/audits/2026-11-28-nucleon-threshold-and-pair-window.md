@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-28
 - **Thread:** "Model JWST little red dots as aeon relics". Owner chose "Exclusion then helium ratio" on 2026-11-28 and added: *"be honest on what works and what doesn't.... don't force an issue, but explore improved models. at bang with lots of photonic information intensity, q will be super extreme and take a while to relax so rate of change is low"*.
-- **Lean:** [`QOU/MassTheory/GammaGammaNucleonThreshold.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaNucleonThreshold.lean), sorry-free; `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`.
+- **Lean:** [`QOU/MassTheory/GammaGammaNucleonThreshold.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaNucleonThreshold.lean) and [`QOU/MassTheory/GammaGammaStageLadder.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaStageLadder.lean), both sorry-free; `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`.
 - **Probe:** [`computations/probes/nucleon_pair_window_q_scan_probe.py`](../../computations/probes/nucleon_pair_window_q_scan_probe.py). mpmath at 50 digits; no witness file. The run log (1 min 24 s) is in the project files at `lrd-aeon-2026-11-28/window.log`.
 - **Builds on:** reading 3 (`FrobeniusFeasible`, PR #10153's endpoint rule) and the collision landscape of `ToricConicOpt/CollisionBarrier.lean` (branch `claude/collision-barrier-2026-11-28`).
 
@@ -19,6 +19,17 @@ Notation: `V = σ₀σ₁⁻¹`, `h = q − q⁻¹`, `x = h²`, `χ_k = χ_(2,1)
 1. **Trace recurrence.** For any 2×2 matrix with `M² = t·M − 1`: `tr M^(k+2) = t·tr M^(k+1) − tr M^k` (`trace_pow_add_two`). With `t = −1 − x` this gives `χ_k = 2 T_k(−(1+x)/2)`, a Chebyshev polynomial. The probe checks this closed form against the Hoefsmit blocks at every scanned q (`chebyshev_closed_form_matches: true`, 21 of 21).
 2. **Nucleon threshold** (`borromean_feasible_iff`). For every `q > 1` and every weight with `y_(2,1) > 0`, `β_Bor = V³` is feasible if and only if `x² + 2x ≤ 2`, that is `h² ≤ √3 − 1`. This gives `q_N = 1.51546371216421353…`. Above `q_N` the three-strand nucleon is not a confined endpoint. The proof factors `χ₃ = (1 + x)(2 − 2x − x²)`.
 3. **Large-q regime** (`vertexPow_feasible_iff_even`, `borromean_not_feasible_of_big`). If `h² ≥ 1`, that is `q ≥ φ = 1.6180339887…`, then `V^k` is feasible if and only if `k` is even. No odd power is confined there, so the nucleon is not. The proof shows that `(−1)^k χ_k ≥ 2` for all `k` once `t ≤ −2`.
+
+4. **Stage ladder** (`GammaGammaStageLadder.lean`, owner: *"try lean prove all assertions"*).
+   - `h_eq_zero_iff`, `hoefsmitVtx_cube_ne_one`: `h = 0 ⇔ q = 1`, and on the Hoefsmit block `V³ ≠ 1`.
+   - `vtxPerm_pow_eq_one_iff`, `vtxPerm_pow_cycleType`: the permutation of `V` to the `k` is the identity iff `3 ∣ k`, and a single 3-cycle otherwise. So `Th(3,k)` has 3 components or 1.
+   - `trace_pow_eq_two_cos`, `vertexPow_feasible_iff_cos`: if `2cos θ = −1 − h²` then `χ_k = 2cos kθ`, and reading 3 for `V^k` is `cos kθ ≥ 0`.
+   - `knot_unconfined_before_onset`, `knot_boundary_at_onset`, `knot_confined_of_mem`: with `θ = 2π/3 + δ` and `k ≡ 2 (mod 3)`, `V^k` is unconfined for `0 ≤ kδ < π/6`, on the boundary at `kδ = π/6`, and confined on `[π/6, 7π/6]`.
+   - `exists_confined_knot`: for every `δ ∈ (0, π/3]` some `k ≡ 2 (mod 3)` is confined. With item 3 (even powers at `q ≥ φ`), no `q > 1` confines only nucleon powers.
+   - `exists_singular_photon_iff`, `disc_ge_four_iff`: `ℝ[V]` has a singular real photon `1 + φV` iff `t² ≥ 4`, that is `h² ≥ 1`.
+   - `geometric_ne_rydberg`: no ladder `r^(n−1)` equals `1/n²` for all `n ≥ 1` (route R1 of the hydrogen survey).
+
+   Not proved: the pair edge `q_D` (measured, no closed form) and the numerical onset values in §4b, which solve `δ(q) = π/(6k)` in mpmath.
 
 This corrects one statement relayed into this thread earlier today: "no q-dependent confinement threshold on the canonical form". That was true on `(1, 23/20]`, the only interval checked. On `q > 1` there is an exact threshold at `h² = √3 − 1`.
 
@@ -37,7 +48,7 @@ This corrects one statement relayed into this thread earlier today: "no q-depend
 
 Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contains the exact value. The pair edge is `q_D ∈ [1.4937453857085074, 1.4937453857085529]` for m ≤ 40. No closed form for `q_D` was found.
 
-- **Clean period-3 band.** The confined set is exactly `{0, 3, 6, 9, 12}` up to `k = 12` for `1 < q ≤ 1.15`. It breaks between 1.15 and 1.16, where `k = 11` becomes confined. The edge depends on the word length: `χ_k = 2cos kθ` with `θ = 2π/3 + δ(q)` and `δ > 0` for every `q > 1`, so some `k ≢ 0 (mod 3)` is confined for every `q > 1`. The corpus already records the first break at `k = 23` at the proton pin (`GammaGammaSelectionAllK` docstring). The clean band therefore shrinks to `q → 1⁺` as the word length grows. Stated as "no q > 1 excludes every non-nucleon power", this follows from the cosine form, but it is not formalised here.
+- **Clean period-3 band.** The confined set is exactly `{0, 3, 6, 9, 12}` up to `k = 12` for `1 < q ≤ 1.15`. It breaks between 1.15 and 1.16, where `k = 11` becomes confined. The edge depends on the word length: `χ_k = 2cos kθ` with `θ = 2π/3 + δ(q)` and `δ > 0` for every `q > 1`, so some `k ≢ 0 (mod 3)` is confined for every `q > 1`. The corpus already records the first break at `k = 23` at the proton pin (`GammaGammaSelectionAllK` docstring). The clean band therefore shrinks to `q → 1⁺` as the word length grows. "No q > 1 excludes every non-nucleon power" is now proved (`exists_confined_knot` with `vertexPow_feasible_iff_even`).
 - **Two-nucleon window.** On `q_D < q ≤ q_N` (about 1.4937 to 1.5155), single nucleons `V³` are confined and no bonded nucleon pair `(3,3,m)`, m ≤ 40, is. This is the only q-band found where a single nucleon passes and a nucleon pair fails.
 
 ## 4. What works and what does not
@@ -67,7 +78,7 @@ Bisected edges: `q_N ∈ [1.5154637121640917, 1.5154637121642736]`, which contai
    So every extra confined word in the window is a **one-component knot**, not a multi-nucleon assembly. The corpus ties `4₁` to the muon only through the CAL-2 calibration (`figure-eight-muon-anchor-reading`) and to the pion rotation (`pion-half-figure-eight`), not through a derivation. `10₁₂₃` and the longer Turk's-head knots have no identification. The window therefore admits nucleons plus some single-component knotted species, and no bonded nucleons. Whether those knots count as matter in the "hydrogen only" sense is open.
 2. **Confined is not formed.** The collision height counts crossings, and every bond adds `4m` whatever q is. No height in the corpus gives a bonded pair a binding advantage over two free nucleons. The height cannot say whether fusion happens, so it cannot give a helium-to-hydrogen ratio. Option B (the derived helium fraction) needs an energy functional with binding. The fusion-resonances thread confirms this (report `/mnt/project-files/fusion-resonance-2026-11-28/report.md` §5). Every rate needs the open energy map (bean `qou-91w7`), and S-factors and reaction rates are not derived, so a derived primordial helium fraction is not reachable yet. That thread does find that nothing in the model bans ⁴He: it is the bottom of every A = 4 landscape, and the chain does not stall at A = 5 or 8 for structural reasons.
 3. **No time.** No `q(t)` is derived. "Slow relaxation" lengthens step 3 only qualitatively, and the window is narrow in q (width about 0.022).
-4. **Direction of q.** The corpus places the aeon boundary at `q → 1⁺` and the aether at `q₀ ≈ 1.10998`. The owner's picture has q extreme at the bang and relaxing down. If the bang is instead `q → 1⁺` and q rises to `q₀`, the window is never crossed: pairs are confined throughout. The two readings give opposite answers, and this needs an owner ruling.
+4. **Direction of q: settled by owner ruling, 2026-11-28.** The bang is `q → ∞` and heat death is `q → 1⁺`, aligned to conformal cyclic cosmology (row in `docs/coordination/owner-rulings.md`). Under it the window is crossed early and in the order listed under *Works*. The superseded reading (bang at `q → 1⁺`) is kept in §4a for the record.
 5. **Many-body.** The A = 3 relaxation is degenerate (collisions thread: 27 unconfined local minima of the Lagrangian height). The A = 4 (alpha) level was not computed across q. The H₁₂ character caches exist only at the proton pin.
 6. **Not distinctive.** "Free nucleons before bound pairs" is qualitatively the deuterium bottleneck of standard Big Bang nucleosynthesis. Hydrogen dominance by itself does not separate this model from the standard one.
 
@@ -92,15 +103,17 @@ This edge is the same `q = φ` as `vertexPow_feasible_iff_even`. The field prope
 - **If the bang is the pure-photon point `q = 1`**, then q rises toward `q₀ ≈ 1.10998` and, toward heat death, `q → ∞`. Near the bang the confined set is the clean period-3 one, and bonded pairs are confined, so there is **no hydrogen-only window near the bang**. The window `(q_D, q_N]` is crossed in the **future**, in the order *bonded pairs unconfined (q > q_D), then nucleons unconfined (q > q_N), then even powers only (q ≥ φ)*. That is a late "melt", not a primordial hydrogen epoch. Under this reading the route does not explain hydrogen-dominated LRD gas, except through a local excursion of `q_local` upward to about 1.5, and no mechanism for that is derived.
 - **If the bang is extreme q relaxing down** (the owner's first picture), the start is in the boost regime `q ≥ φ`, where photons have zero divisors and the γγ product is far from the vacuum. That conflicts with "pure photon, no γγ production yet" on the reading above.
 
-So, on this reading of "no γγ production", the pure-photon criterion favours `q → 1⁺`, which is the corpus direction, and that removes the primordial hydrogen-only window. Other readings of "pure photon" (for example, no confined non-trivial word at all) were not tested.
+An earlier version of this section concluded that the pure-photon criterion favours a bang at `q → 1⁺`. That leaned on `conj:bigbang-heatdeath`, the one block in the corpus with that direction; three others (`models-of-qous/cosmological-limits`, `observations/cosmological-chirality-flip`, `observations/electron-immortality`) put the bang at `q → ∞`.
+
+**Revised under the 2026-11-28 ruling (bang `q → ∞`, heat death `q → 1⁺`).** The pure-photon point `q = 1` is the **end** of an aeon, not its start. There `V³` is the vacuum, braids reduce to permutations and the state is massless, which is what CCC needs at the end of an aeon. The bang is the boost regime `q ≥ φ`, which is not a pure-photon state, so the owner's *"starting from pure photon"* holds only if one aeon's `q = 1` end is identified with the next aeon's `q = ∞` start. The involution `q ↦ q/(q−1)` would do that. It is speculative, and nothing derives it. Read this way, q falls from `∞`, crosses `φ` (nucleons become possible), then `q_N`, then `q_D` (pairs), then `q₀`, and reaches the massless `q = 1` at heat death. The window `(q_D, q_N]` is a primordial nucleon-only epoch. It still admits the knotted species of §4 item 1, and its dwell time is not derived.
 
 ## 4b. The stage ladder in q from the pure-photon point (owner: "goes in stages.. quark gluon condensate, etc")
 
-Write `θ(q) = arccos(−(1+h²)/2) = 2π/3 + δ(q)`, with `δ` increasing from `0` at `q = 1`. Since `χ_k = 2cos kθ`, the first time a power `k ≡ 2 (mod 3)` becomes confined is exactly `k·δ(q) = π/6`. Nucleons `V³` leave at `3δ = π/2`, which is the proved `q_N`. Each onset below solves `δ(q) = π/(6k)` in mpmath. The onset formula is elementary from the cosine form, but it is not formalised. The rows marked "measured" come from the probe.
+Write `θ(q) = arccos(−(1+h²)/2) = 2π/3 + δ(q)`, with `δ` increasing from `0` at `q = 1`. Since `χ_k = 2cos kθ`, the first time a power `k ≡ 2 (mod 3)` becomes confined is exactly `k·δ(q) = π/6`. Nucleons `V³` leave at `3δ = π/2`, which is the proved `q_N`. Each onset below solves `δ(q) = π/(6k)` in mpmath. The onset at `kδ = π/6` is proved (`knot_boundary_at_onset`, `knot_unconfined_before_onset`); the numerical q values are mpmath solutions of `δ(q) = π/(6k)`. The rows marked "measured" come from the probe.
 
 | q | stage | status |
 |---|---|---|
-| 1 | pure photon: `V³ = 1`, the γγ product is the vacuum | proved (`vtx_three_sub_one`) |
+| 1 | heat death (owner ruling 2026-11-28): `V³ = 1`, the γγ product is the vacuum, massless | proved (`vtx_three_sub_one`, `h_eq_zero_iff`) |
 | 1⁺ | nucleon defect `h²` switches on; every confined power of length `k` below `π/(6δ)` is a nucleon multiple | from the cosine form |
 | 1.0487 / 1.0695 / 1.0921 | one-component knots of length 100 / 50 / 29 first confined | onset formula |
 | 1.1038 | length 23 first confined | onset formula; matches the corpus's `k = 23` break at the pin |
@@ -109,9 +122,9 @@ Write `θ(q) = arccos(−(1+h²)/2) = 2π/3 + δ(q)`, with `δ` increasing from 
 | 1.4937 | bonded nucleon pairs `(3,3,m ≤ 40)` stop being confined | measured |
 | 1.51546 | nucleons `V³` stop being confined | proved |
 | 1.61803 (φ) | photon algebra gains zero divisors; only even powers confined | proved |
-| ∞ | heat death (corpus reading) | corpus |
+| ∞ | Big Bang (owner ruling 2026-11-28) | ruling |
 
-So, rising from `q = 1`, the confined spectrum gains single-component knots **from the longest to the shortest**, while nucleons and bonded pairs stay confined until `q ≈ 1.49`.
+Read in the ruled time direction (q falling from `∞` toward `1`), the table runs bottom to top. Only even powers are confined above `φ`. Nucleons appear at `q_N` and bonded pairs at `q_D`. Below that, the single-component knots leave **from the shortest to the longest**: `4₁` at 1.3723, length 5 at 1.2312, and so on. As `q → 1⁺`, only nucleon multiples remain confined up to any fixed length, and at `q = 1` everything is the massless vacuum.
 
 **What is not derived.** No stage in this ladder is identified with a quark–gluon condensate. The confinement test acts on finished words, and quarks (unknot strands) carry no q-dependent criterion of their own here. Under convention D, `y_(1³) = 0` identically, so no third Wedderburn channel switches on. One could read the near-`q = 1` regime, where arbitrarily long knotted words are confined and the nucleon defect `h²` is small, as a candidate "condensate" stage. That is an interpretation, not a result, and nothing here tests it.
 
@@ -123,5 +136,4 @@ Little red dots appear at `z ≈ 4–9` (about 0.5–1.5 Gyr after the bang), wi
 
 - Identify or exclude the non-nucleon confined words `V², V⁵, V⁷, V¹⁰` in the window. This is cheap, and it is the first thing that decides whether the window means "hydrogen only".
 - An energy functional with binding for bonded states. Without it, B (helium ratio) cannot start.
-- An owner ruling on the direction of q at the bang (§4 item 4).
 - The A = 4 confinement scan across q, which needs H₁₂ characters off the pin. This is long compute.
