@@ -50,7 +50,7 @@ export const meqowVolumes: MeqowVolume[] = [
   {
     number: "0",
     title: "Prolegomena",
-    chapters: ["introduction", "authors-note"],
+    chapters: ["introduction"],
     // Owner, 2026-11-28 18:52Z. Dense mathematics is kept to one column with a
     // brief explanation of the notation, and every formula is cross-linked to
     // its home in a later volume.
