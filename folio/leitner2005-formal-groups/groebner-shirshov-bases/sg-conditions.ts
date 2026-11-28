@@ -1,0 +1,13 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:sg-conditions",
+  title: "Remark 3.2.5 ($\\pi_<$ on $S\\mathfrak{g}$)",
+  lean: { ref: "leitner2005:Leitner2005.StrongMult.strongMult_prim_iff", validation: "not_checked" },
+  authorNotes: [
+    { kind: "note", date: "2026-11-28", body: "Lean: the generator computation of 3.2.5.3 is the content of `Leitner2005.StrongMult.strongMult_prim_iff` and `prim_of_isStronglyMultiplicative` (`Leitner2005/StrongMultiplicativity.lean`): on primitive $x, y$ the strong-multiplicativity equation at $(x,y)$ says exactly that $\\pi(x,y)$ is primitive. Those declarations existed before this edition; they were not re-checked here (no Lean toolchain in this session)." },
+  ],
+  tags: ["strong-multiplicativity", "primitive-elements", "skewed-poisson"],
+  uses: ["def:first-order-conditions", "skewed-bracket-formula", "prop:skewed-biderivation"],
+  cites: ["leitner2005"],
+});
