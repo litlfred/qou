@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:classical-limit-functor",
+  defines: ["classical-limit-functor"],
   title: "The classical limit functor $q \\to 1$",
   lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor",
     validation: "not_checked",

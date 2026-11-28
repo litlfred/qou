@@ -1,4 +1,4 @@
-*Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be the Descartes universe at aether parameter $q = q_0$. At baryon densities $\rho > \rho_c$, the ground state of strange quark matter undergoes a topological phase transition:*
+*Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be the Descartes universe at :refterm[aether parameter]{#aether-parameter} $q = q_0$. At baryon densities $\rho > \rho_c$, the ground state of strange quark matter undergoes a topological phase transition:*
 
 *1. The Borromean linking $\mathcal{B}_3$ of each baryon is disrupted.*
 *2. Quarks recombine into [Hopf diquark](#def:hopf-diquark) Cooper pairs $D_{[ij]}^{[ab]}$ in the color-antitriplet channel.*
@@ -18,14 +18,14 @@ The transition features:
 | $\bar{\mu}(123)$ | $1$ | $0$ |
 | Vol(complement) | $7.32772$ | $0$ (torus link) |
 | Stable diquarks | No | Yes (condensate) |
-| Mass source | Borromean volume | Crossing energy |
+| Mass source | Borromean volume | :refterm[Crossing energy]{#crossing-energy} |
 
 Continuous interpolation between $\bar{\mu} = 1$ and $\bar{\mu} = 0$ is impossible. The Milnor invariant is a concordance invariant and jumps discontinuously. This forces a first-order topological phase transition.
 
 **Color-tube overlap.**
-The three color tubes of Bring's surface ([color tube coordinates](#def:color-tube-coordinates)) possess a transverse scale set by the resolvent separation $|w_k - w_l| \sim |c_r|$. At low density, color tubes of adjacent baryons remain isolated. At density $\rho$, inter-baryon spacing scales as $\rho^{-1/3}$.
+The three color tubes of :refterm[Bring's surface]{#brings-surface} ([color tube coordinates](#def:color-tube-coordinates)) possess a transverse scale set by the resolvent separation $|w_k - w_l| \sim |c_r|$. At low density, color tubes of adjacent baryons remain isolated. At density $\rho$, inter-baryon spacing scales as $\rho^{-1/3}$.
 
-When $\rho^{-1/3} \lesssim |c_r|$, adjacent color tubes overlap. A quark in color tube $a$ of baryon $1$ forms a Hopf link with a quark in color tube $b$ of baryon $2$, yielding a [Hopf diquark](#def:hopf-diquark). This inter-baryon Hopf linking disrupts the intra-baryon Borromean structure. Once a quark Hopf-links externally, its internal Borromean triple breaks.
+When $\rho^{-1/3} \lesssim |c_r|$, adjacent color tubes overlap. A quark in :refterm[color tube]{#color-tube-fibers} $a$ of baryon $1$ forms a Hopf link with a quark in color tube $b$ of baryon $2$, yielding a [Hopf diquark](#def:hopf-diquark). This inter-baryon Hopf linking disrupts the intra-baryon Borromean structure. Once a quark Hopf-links externally, its internal Borromean triple breaks.
 
 The cascade proceeds as follows:
 1. Color tubes overlap at $\rho \sim \rho_c$.
@@ -57,7 +57,7 @@ $$
    \approx  2.011 \quad\text{Skein units}.
 $$
 
-This is the strong-channel energy of a single Hopf-link pair. Converting to physical units via the proton mass scale $m_p \approx 938$ MeV and the Borromean volume ratio gives:
+This is the strong-channel energy of a single Hopf-link pair. Converting to physical units via the :refterm[proton]{#categorical-proton} mass scale $m_p \approx 938$ MeV and the Borromean volume ratio gives:
 
 $$
   \Delta_{\mathrm{CFL}}^{\mathrm{phys}}
@@ -72,7 +72,7 @@ $$
 
 This estimate falls **below** perturbative QCD predictions of $\Delta_{\mathrm{CFL}} \sim 10\text{--}100$ MeV at high density, by a factor of roughly $4$ to $40$. It is a single-pair estimate; multi-diquark coherence effects would raise it, and whether they close a gap of this size is not established here.
 
-**Phase sequence in neutron stars.**
+**Phase sequence in :refterm[neutron]{#categorical-neutron} stars.**
 The [strangelet crossing energy](#prop:strangelet-crossing-energy) and [energy crossover](#prop:borromean-hopf-energy-crossover) establish a layered structure in neutron stars:
 
 | Layer | Density | Topology | Phase |
@@ -87,5 +87,5 @@ The topological invariants $\bar{\mu}(123)$ and $\mathrm{lk}(i,j)$ cannot simult
 **Falsifiability.**
 The conjecture provides three predictions.
 1. **Neutron star mass-radius relation.** The CFL core possesses a stiffer equation of state than nuclear matter. The zero-volume contribution to mass results in lower density at a given pressure. This induces a kink in the $M(R)$ relation at $\rho_c$.
-2. **Cooling rate.** The CFL gap $\Delta_{\mathrm{CFL}} \approx 2.5$ MeV suppresses neutrino emission below $T \sim \Delta_{\mathrm{CFL}} / k_B \sim 3 \times 10^{10}$ K. Stars with CFL cores cool more slowly at intermediate ages.
+2. **Cooling rate.** The CFL gap $\Delta_{\mathrm{CFL}} \approx 2.5$ MeV suppresses :refterm[neutrino]{#neutrino-knot} emission below $T \sim \Delta_{\mathrm{CFL}} / k_B \sim 3 \times 10^{10}$ K. Stars with CFL cores cool more slowly at intermediate ages.
 3. **Gravitational wave signature.** The first-order transition at $\rho_c$ introduces a density discontinuity. This shifts the $f$-mode oscillation spectrum of neutron stars. This signature is accessible to LIGO/Virgo.

@@ -4,7 +4,7 @@ $$
   F(X,z)= X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1),
 $$
 
-$F(X,z)=F(z,X)$ is checked term by term. This involution $\iota\colon(X,z)\mapsto(z,X)$ is a *T-duality*. In homogeneous coordinates it is the swap $[X:z:w]\mapsto[z:X:w]$, an automorphism of the color curve $\mathcal{E}_{\mathrm{col}}=\{h_3(X,z,w)=0\}$ of [color elliptic](#prop:color-elliptic). It exchanges the two projections of $\mathcal{E}_{\mathrm{col}}$: the color fibre over $z$, the three roots of $F(\,\cdot\,,z)$, goes to the fibre over $z$ of the projection to the $X$-line. The internal and external degrees of freedom of Bring's surface are thus algebraically indistinguishable.
+$F(X,z)=F(z,X)$ is checked term by term. This involution $\iota\colon(X,z)\mapsto(z,X)$ is a *T-duality*. In homogeneous coordinates it is the swap $[X:z:w]\mapsto[z:X:w]$, an automorphism of the color curve $\mathcal{E}_{\mathrm{col}}=\{h_3(X,z,w)=0\}$ of [color elliptic](#prop:color-elliptic). It exchanges the two projections of $\mathcal{E}_{\mathrm{col}}$: the color fibre over $z$, the three roots of $F(\,\cdot\,,z)$, goes to the fibre over $z$ of the projection to the $X$-line. The internal and external degrees of freedom of :refterm[Bring's surface]{#brings-surface} are thus algebraically indistinguishable.
 
 **Quotient space.**
 Passing to the symmetric coordinates $u=X+z$, $v=Xz$, the curve becomes

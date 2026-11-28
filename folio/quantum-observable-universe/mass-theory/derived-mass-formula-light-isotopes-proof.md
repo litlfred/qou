@@ -4,7 +4,7 @@ The Wedderburn 3-term correction is the paper's
 [Wedderburn mass formula](#thm:wedderburn-mass-formula) with $\alpha = m_e \cdot 8G$ from
 [binding scale](#conj:binding-scale-catalan).
 The functionals $\Phi_1, \Phi_2, \Phi_3$ are evaluated using only
-inter-nucleon generators of the atomic braid: this convention isolates
+inter-nucleon generators of the :refterm[atomic braid]{#atomic-braid}: this convention isolates
 inter-nucleon interactions, and ensures free nucleons ($A = 1$)
 contribute exactly zero to $\Phi$ (preserving the constituent baseline
 inputs and the proton-neutron mass splitting exactly).
@@ -28,7 +28,7 @@ unfitted extension to $^6$Li and $^7$Li — is **predictive**, not
 calibrated.
 
 The systematic binding under-prediction is the formula's principal
-limitation. Closed-form patches that improve specific isotopes (D, T,
+limitation. Closed-form patches that improve specific :refterm[isotopes]{#isotope-knot} (D, T,
 $^3$He, $^4$He) to within 7% can be constructed from $H_q((2,1))$ and
 $[3]_q^2$ candidates,
 but each such patch involves a discrete choice between several

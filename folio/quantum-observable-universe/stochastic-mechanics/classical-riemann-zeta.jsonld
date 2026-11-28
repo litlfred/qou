@@ -26,6 +26,9 @@
     "classical-limit",
     "euler-product"
   ],
+  "defines": [
+    "classical-riemann-zeta"
+  ],
   "leanRef": "qou:QOU.Core.AlgebraicSubstrate.ClassicalRiemannZeta",
   "text": "classical-riemann-zeta.md",
   "leanSource": "classical-riemann-zeta.lean",

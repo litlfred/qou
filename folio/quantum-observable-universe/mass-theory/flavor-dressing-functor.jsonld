@@ -21,6 +21,9 @@
     "categorical-functor",
     "substrate-derived"
   ],
+  "defines": [
+    "flavor-dressing-functor"
+  ],
   "leanRef": "qou:QOU.EightfoldWay.FlavorDressingFunctor",
   "text": "flavor-dressing-functor.md",
   "leanSource": "flavor-dressing-functor.lean",

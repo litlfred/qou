@@ -1,4 +1,4 @@
-Normal form in $H_3(q)$ of the $\gamma\gamma$ product, with the photon $\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$ ([photon](#def:photon)), evaluated at the proton $q_0$. The basis words are $L_+ = \sigma_0\sigma_1$, $L_- = \sigma_1\sigma_0$ and $e^- = \sigma_0\sigma_1\sigma_0$.
+Normal form in $H_3(q)$ of the $\gamma\gamma$ product, with the photon $\gamma(\varphi) = \mathbf{1} + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$ ([photon](#def:photon)), evaluated at the :refterm[proton]{#categorical-proton} $q_0$. The basis words are $L_+ = \sigma_0\sigma_1$, $L_- = \sigma_1\sigma_0$ and $e^- = \sigma_0\sigma_1\sigma_0$.
 
 | Basis | $\gamma(\varphi)^2$, illustrative weights | $\gamma_+\gamma_-$, eigenvalue pair | Role |
 |:---:|---:|---:|:---|

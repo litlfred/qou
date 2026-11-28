@@ -22,6 +22,9 @@
     "instanton",
     "self-dual"
   ],
+  "defines": [
+    "categorical-instanton"
+  ],
   "leanRef": "qou:QOU.CategoricalInstanton",
   "text": "categorical-instanton.md",
   "leanSource": "categorical-instanton.lean",

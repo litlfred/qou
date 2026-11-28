@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:yekutieli-triple",
+  defines: ["yekutieli-triple"],
   // Was `qou:QOU.YekutieliTripleMapping` — no such declaration exists anywhere
   // in the Lean tree (0 matches). It did NOT fail loudly: `parseLeanRef` reads
   // the module as `QOU`, so it resolved to `lean/QOU.lean` — the 954-line root

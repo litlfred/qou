@@ -17,7 +17,7 @@ export default folio({
       // as text and cannot follow an import; an import made the README fall back
       // to the directory name (S3, bean qou-4rhu). It read "Quantum Observable
       // Universe" until 2026-10-05, the same drift identity.ts was made to end.
-      title: "Mechanics and Elements of Quantum Observable Worlds",
+      title: "The Mechanics and Elements of Quantum Observable Universes",
       description:
         "A framework for quantum physics via rigid monoidal categories, " +
         "higher-form symmetries, and observable algebras.",

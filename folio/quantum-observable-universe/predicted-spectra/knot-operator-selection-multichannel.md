@@ -1,4 +1,4 @@
-The Lagrangian endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ of the categorical action decomposes over the irreducible representations of $H_n(q)$. This decomposition and the Frobenius self-duality $A \cong A^\vee$ determine the specific knot operators that mediate any interaction and their corresponding weights.
+The Lagrangian endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ of the :refterm[categorical action]{#categorical-action} decomposes over the irreducible representations of $H_n(q)$. This decomposition and the Frobenius self-duality $A \cong A^\vee$ determine the specific knot operators that mediate any interaction and their corresponding weights.
 
 ## Multi-channel interpretation
 

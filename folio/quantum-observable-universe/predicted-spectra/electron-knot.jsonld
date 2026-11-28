@@ -25,6 +25,9 @@
     "braid-word",
     "fermion"
   ],
+  "defines": [
+    "electron-knot"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.Electron",
   "text": "electron-knot.md",
   "leanSource": "electron-knot.lean",

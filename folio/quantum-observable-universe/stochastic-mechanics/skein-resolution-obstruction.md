@@ -1,6 +1,6 @@
 The Skein resolution obstruction provides a fourth evaluation of the universal obstruction class. Its existence as a single class rests on the [Wigner axiom](#conj:wigner-axiom): the classical-limit obstruction space is one-dimensional, $HH^2 \cong k$, spanned by a class $w(A)$ whose archimedean image is the Euler class of the base, so that its integral over the base curve is $\chi_{\mathrm{eu}}(M_0)$. Everything in this block is conditional on that axiom. It measures whether the degree-$0$ link polynomial $P_L(q)$ can be extracted from the resolution tree in polynomial depth.
 
-Let $L = \hat{\beta}$ be a link with $c$ crossings, and let $\mathcal{R}(L)$ be its Skein resolution tree. The **Skein resolution obstruction** is the restriction of the universal class to the resolution tree:
+Let $L = \hat{\beta}$ be a link with $c$ crossings, and let $\mathcal{R}(L)$ be its Skein resolution tree. The **:defterm[Skein resolution obstruction]{#skein-resolution-obstruction}** is the restriction of the universal class to the resolution tree:
 $$
   \kappa_c^{\mathrm{comp}}(L, q)
   \;=\; 
@@ -8,7 +8,7 @@ $$
    \;\in\; 
   H^2(\mathcal{R}, \mathbb{G}_m).
 $$
-This class is proportional to the spectral, collision, and elliptic restrictions. Under the axiom a single integer, $\chi_{\mathrm{eu}}(M_0) = -6$, controls whether these computational problems persist through the classical limit.
+This class is proportional to the spectral, collision, and elliptic restrictions. Under the axiom a single integer, $\chi_{\mathrm{eu}}(M_0) = -6$, controls whether these computational problems persist through the :refterm[classical limit]{#classical-limit-functor}.
 
 The Kummer filtration gives:
 $$

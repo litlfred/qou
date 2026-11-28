@@ -23,6 +23,9 @@
     "kappa",
     "determinant"
   ],
+  "defines": [
+    "cs-gram-determinant-ratio"
+  ],
   "leanRef": "qou:QOU.MassTheory.Archimedean.csGramDetRatio",
   "text": "cs-gram-determinant-ratio.md",
   "leanSource": "cs-gram-determinant-ratio.lean",

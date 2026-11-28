@@ -16,6 +16,7 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:bring-cone-tetraplectic-structure",
+  defines: ["bring-cone-tetraplectic-structure"],
   title:
     "Tetraplectic structure on the affine cone $C(\\mathcal{B})$ over Bring's curve",
   // WITHOUT an explicit `lean`, `definition()` MINTS one from the label —

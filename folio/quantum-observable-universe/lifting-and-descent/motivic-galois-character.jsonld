@@ -29,6 +29,9 @@
     "cyclotomic-place",
     "axiom"
   ],
+  "defines": [
+    "motivic-galois-character"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.MotivicGaloisCharacter",
   "text": "motivic-galois-character.md",
   "leanSource": "motivic-galois-character.lean",

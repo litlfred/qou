@@ -4,7 +4,7 @@ The sensitivity $\partial \ln \Gamma_\beta / \partial \ln q \approx 48$ makes be
 A local shift $\Delta q$ changes the decay rate by $\Delta \Gamma_\beta / \Gamma_\beta \approx 48 \cdot \Delta q / q_0$.
 
 **Environments where $q$ is shifted.**
-1. **Neutron star crusts**: Extreme fields force $q \gg q_0$.
+1. **:refterm[Neutron]{#categorical-neutron} star crusts**: Extreme fields force $q \gg q_0$.
 2. **Heavy-ion collision fireballs**: Concentrated gauge-field curvature elevates $q$.
 3. **Strong laboratory magnetic fields**: Shifts are $\sim 10^{-8}$, within reach of next-generation experiments.
 4. **Gravitational field gradients**: Schwarzschild curvature induces $\Delta q / q_0 \sim 10^{-9}$ per metre of altitude.

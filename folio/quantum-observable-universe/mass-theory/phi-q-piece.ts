@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:phi-q-piece",
+  defines: ["phi-q-piece"],
   title: "Φ$_q$-piece sub-link $K_S$ of a braid closure",
   lean: {
     ref: "qou:MathlibExt.PhiQPiece.subLink",

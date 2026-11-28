@@ -3,7 +3,7 @@ Serre relation and root system: one is a binomial coefficient that deforms
 into the Gaussian integer $[2]_q = q + q^{-1}$ under Drinfeld–Jimbo
 quantization, whereas the other is the diagonal Cartan entry $a_{ii} = 2$
 that remains constant for all $q$.  Separating these two roles clarifies
-what the aether parameter $q_0$ deforms in the eightfold-way
+what the :refterm[aether parameter]{#aether-parameter} $q_0$ deforms in the eightfold-way
 classification and what remains rigid.
 
 **The two $2$s.**
@@ -73,13 +73,13 @@ proved:
 **What $q$ does deform.**
 
 - The braiding: the $R$-matrix of $\mathcal{U}_q(\mathfrak{sl}_3)$
-  depends on $q$ and governs the braid group action on tensor products.
+  depends on $q$ and governs the :refterm[braid group]{#braid-group} action on tensor products.
 - The quantum dimensions: $\dim_q(V_\lambda) = \prod_{\alpha > 0}
   [\langle \lambda + \rho, \alpha^\vee \rangle]_q /
   [\langle \rho, \alpha^\vee \rangle]_q$.
 - The Markov trace: $\tau_q(\beta)$ on $H_n(q)$ varies with $q$,
   producing $q$-dependent link invariants (Jones polynomial, HOMFLY-PT).
-- The crossing energy: $\mathfrak{E}_\times(q) =
+- The :refterm[crossing energy]{#crossing-energy}: $\mathfrak{E}_\times(q) =
   \tfrac{1}{2}(q - q^{-1})$, which governs mass splittings in the
   framework.
 

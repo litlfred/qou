@@ -1,4 +1,4 @@
-Baryon number conservation prevents adding a quark to a meson to form a proton. A meson consists of a quark--antiquark pair ($q\bar{q}$) and carries baryon number $B = 0$. A single quark carries $B = 1/3$. Their sum $q\bar{q} + q$ yields $B = 1/3$. A baryon requires $B = 1$. Baryon number conservation prevents the antiquark from spontaneously converting into a quark.
+Baryon number conservation prevents adding a quark to a :refterm[meson]{#categorical-meson} to form a :refterm[proton]{#categorical-proton}. A meson consists of a quark--antiquark pair ($q\bar{q}$) and carries baryon number $B = 0$. A single quark carries $B = 1/3$. Their sum $q\bar{q} + q$ yields $B = 1/3$. A baryon requires $B = 1$. Baryon number conservation prevents the antiquark from spontaneously converting into a quark.
 
 ## Meson instability at $q_0$
 

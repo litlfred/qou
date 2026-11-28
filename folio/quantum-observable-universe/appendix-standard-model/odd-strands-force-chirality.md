@@ -17,15 +17,9 @@ not a separate input.
 
 **Proof.** $|S^c| = n - |S|$, which gives 1. Item 2 follows from 1, and 3 from 2 together
 with the test state $S = \varnothing$, whose conjugate has $n$ strands. For 4, reindex the
-sum by $S \mapsto S^c$ using 3 and $y_{S^c} = -y_S$.
+sum by $S \mapsto S^c$ using 3 and $y_{S^c} = -y_S$. The argument holds for every $n$ and over any commutative ring.
 
 **What stays open.** Why matter is the even part rather than the odd part (the chirality
 sign), and why $n = 5$ rather than another odd number. A single charge such as the
 electric charge can still have a symmetric spectrum on chiral matter; chirality here is a
 statement about states, not about one charge.
-
-## Lean structure
-
-`QOU.StandardModel.OddStrands`: `even_card_compl_iff`, `evenPart_dichotomy`,
-`evenPart_image_compl_eq_iff`, `evenPart_vectorlike_of_even`,
-`evenPart_odd_moment_zero`. Sorry-free, any $n$, any commutative ring.

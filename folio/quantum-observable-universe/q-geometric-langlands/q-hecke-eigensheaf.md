@@ -1,4 +1,4 @@
-A $q$-$\mathcal{D}$-module $\mathcal{M}$ on $\mathrm{Bun}_{G_q}(X)$ is a **$q$-Hecke eigensheaf** with eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$ if it admits functorial isomorphisms
+A $q$-$\mathcal{D}$-module $\mathcal{M}$ on $\mathrm{Bun}_{G_q}(X)$ is a **:defterm[$q$-Hecke eigensheaf]{#q-hecke-eigensheaf}** with eigenvalue $\mathcal{L}_q \in \mathrm{LocSys}_{\check{G}_q}(X)$ if it admits functorial isomorphisms
 
 $$
   \mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M})

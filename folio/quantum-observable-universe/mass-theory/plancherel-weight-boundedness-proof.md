@@ -16,7 +16,7 @@ is a non-negative ratio bounded by the total sum, proving (1).
 
 **Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula).** The bound below concerns the defined strata sum only; it does not use, and does not establish, the conjectured decomposition of the mass into those strata.
 
-**Consequence for the curvature-rank functionals.**
+**Consequence for the :refterm[curvature-rank]{#curvature-rank} functionals.**
 *The strata-sum
 $\mathfrak{m}^{(k)}_{q,\mathcal{K}}(\mathcal{T})
 = \sum_{\lambda \in \Lambda_k}

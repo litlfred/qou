@@ -1,5 +1,5 @@
-Under $Z = N$ even-even, every neutron crossing is matched
-by a proton crossing of opposite sign, and the Wigner pairing
+Under $Z = N$ even-even, every :refterm[neutron]{#categorical-neutron} crossing is matched
+by a :refterm[proton]{#categorical-proton} crossing of opposite sign, and the Wigner pairing
 ([Wigner $np$ pairing](#prop:wigner-np-pairing)) annihilates all
 non-trivial $\lambda$-block contributions.  The only surviving
 projection is onto the trivial irrep $e_{(n)}$, on which

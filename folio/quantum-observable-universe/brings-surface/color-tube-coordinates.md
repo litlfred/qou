@@ -1,4 +1,4 @@
-Let $z = x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ be the spacetime ratio ([braid group action](#rem:braid-group-action)(i)) and let $w_k$, $k \in \{0,\dots,4\}$, be the Lagrange resolvents of Bring's surface ([Lagrange resolvent transform](#prop:lagrange-resolvent-transform)). The **color tube coordinates** are the shifted spectral coordinates
+Let $z = x_0/x_1 \in \mathbb{P}^1(\mathbb{C})$ be the spacetime ratio ([braid group action](#rem:braid-group-action)(i)) and let $w_k$, $k \in \{0,\dots,4\}$, be the Lagrange resolvents of :refterm[Bring's surface]{#brings-surface} ([Lagrange resolvent transform](#prop:lagrange-resolvent-transform)). The **:defterm[color tube coordinates]{#color-tube-coordinates}** are the shifted spectral coordinates
 
 ```tex
 \begin{equation}\label{eq:color-tube-coords}

@@ -1,5 +1,5 @@
 **Definition.**
-*The **$(q, z)$-bicompletion** is the inverse limit*
+*The **:defterm[$(q, z)$-bicompletion]{#qz-bicompletion}** is the inverse limit*
 
 $$
   \widehat{\mathbb{Z}[q^{\pm 1}, z]}_{q,z} := \varprojlim_{(m, n)} \mathbb{Z}[q^{\pm 1}, z] \big/ \bigl(I_{m,n}\bigr),

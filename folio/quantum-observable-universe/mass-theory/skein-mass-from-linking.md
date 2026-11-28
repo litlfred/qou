@@ -1,5 +1,5 @@
 *Evaluating the mass functional $\mathfrak{m}$ on the terminal Skein
-resolution of a hadron $H$ gives*
+resolution of a :refterm[hadron]{#hadron} $H$ gives*
 
 $$
   \mathfrak{m}(H)

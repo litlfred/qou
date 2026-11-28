@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:electron-knot",
+  defines: ["electron-knot"],
   title: "Electron",
   tags: ["electron", "lepton", "hopf-link", "braid-word", "fermion"],
   lean: { ref: "qou:QOU.MassTheory.Archimedean.Electron",

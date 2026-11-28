@@ -28,15 +28,15 @@ the quantum Schur lemma.
 By [jet prolongation](#prop:jet-prolongation), each first-order jet space
 $J^1(A_n)$ is a split infinitesimal algebra extension of $A_n$ inside the
 tangent prolongation $T(A_n)$ (rather than a Frobenius--Hopf bialgebra),
-generating the brane tower $\{A_n\}$.  Each transition
+generating the :refterm[brane]{#brane} tower $\{A_n\}$.  Each transition
 $A_n \hookrightarrow A_{n+1}$ gives a central extension of gerbes banded by
 the centre $\mathcal{B} = Z(\mathrm{Aut}(A_n))$.  The obstruction class
 $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ exists by the standard gerbe
-classification theorem, verifying the Quantum lifting condition
+classification theorem, verifying the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}
 ([quantum lifting](#prop:yekutieli-lifting)).
 
 *Item (4).*
-The categorical Euler characteristic equals $-6$ on Bring's surface
+The categorical Euler characteristic equals $-6$ on :refterm[Bring's surface]{#brings-surface}
 by ([Bring Euler-characteristic computation](#lem:brings-euler-characteristic)).
 
 *Item (5).*

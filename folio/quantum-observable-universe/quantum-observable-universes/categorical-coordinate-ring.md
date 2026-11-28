@@ -1,4 +1,4 @@
-Let $R$ be the categorical ground ring and $\mathbb{P}(V)$ the projective line object. The **categorical-coordinate ring** of the chart-transition data of the deformation family $(\mathbb{P}_q(V))_{q \in R^\times}$ is
+Let $R$ be the categorical ground ring and $\mathbb{P}(V)$ the :refterm[projective line object]{#projective-line-object}. The **categorical-coordinate ring** of the chart-transition data of the deformation family $(\mathbb{P}_q(V))_{q \in R^\times}$ is
 
 $$
   R[i, q^{\pm 1}] = R[q, q^{-1}][i] / (i^2 + 1).

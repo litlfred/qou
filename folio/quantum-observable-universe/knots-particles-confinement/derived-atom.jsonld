@@ -27,6 +27,9 @@
     "normal-form",
     "general"
   ],
+  "defines": [
+    "derived-atom"
+  ],
   "leanRef": "qou:QOU.Confinement.DerivedAtom",
   "text": "derived-atom.md",
   "leanSource": "derived-atom.lean",

@@ -25,6 +25,9 @@
     "regularization",
     "open-construction"
   ],
+  "defines": [
+    "z-habiro-ring"
+  ],
   "leanRef": "qou:QOU.HabiroRing.ZHabiroElement",
   "text": "z-habiro-ring.md",
   "leanSource": "z-habiro-ring.lean",

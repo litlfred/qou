@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:poisson-object",
+  defines: ["poisson-object"],
   title: "Internal Poisson object",
   lean: { ref: "qou:QOU.PoissonObject",
     validation: "not_checked",

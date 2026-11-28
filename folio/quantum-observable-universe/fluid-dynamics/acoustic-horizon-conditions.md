@@ -1,6 +1,6 @@
 The [acoustic metric](#rem:madelung-fluid) $g_{\mathrm{ac}}$ manifests horizons wherever the flow speed matches the local sound speed: $|v| = c_s$.
 
-*Acoustic metric.* Perturbations $\delta\psi$ in the brane fluid propagate along the acoustic geometry
+*Acoustic metric.* Perturbations $\delta\psi$ in the :refterm[brane]{#brane} fluid propagate along the acoustic geometry
 
 $$
   g_{\mathrm{ac}}
@@ -12,7 +12,7 @@ $$
   \end{pmatrix},
 $$
 
-where $c_s^2 = \partial p / \partial\rho\big|_{Q_q}$ sets the local sound speed, natively tracking the quantum pressure.
+where $c_s^2 = \partial p / \partial\rho\big|_{Q_q}$ sets the local sound speed, natively tracking the :refterm[quantum pressure]{#quantum-pressure}.
 
 *Sound speed in the brane fluid.* Extracting the equation of state $p = p(\rho, q)$ from the [q-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) dictates the sound speed:
 
@@ -24,7 +24,7 @@ $$
   \cdot \sqrt{\rho}\Bigr).
 $$
 
-Here $c_q = 1/(q-1)$ identifies the aether [speed of light](#def:aether-parameter). The trailing term supplies the quantum correction. At low density ($\rho \to 0$), the quantum pressure diverges, sending $c_s \to \infty$. At high density, the quantum correction collapses, leaving $c_s \to c_q$.
+Here $c_q = 1/(q-1)$ identifies the :refterm[aether]{#aether} [speed of light](#def:aether-parameter). The trailing term supplies the quantum correction. At low density ($\rho \to 0$), the quantum pressure diverges, sending $c_s \to \infty$. At high density, the quantum correction collapses, leaving $c_s \to c_q$.
 
 *Horizon formation conditions.* An acoustic horizon forms exactly on a surface $\Sigma$ satisfying $|v| = c_s$. Three structural conditions must hold simultaneously:
 

@@ -11,11 +11,11 @@ This meets Sakharov's conditions:
 2. The deformation magnitude $r = \lvert q\rvert$ supplies CP violation. **Not the phase:** the framework's matter-antimatter discriminant is $\delta_{\mathrm{CP}} = (r^2-1)/(r^2+1)$ for every $\theta$, so $\theta$ is absent from it — see [CP violation evidence](#sec:cp-violation-evidence). In this regime that strengthens the condition rather than weakening it: as $q \to \infty$ the discriminant tends to $1$, its maximum, whereas the phase-based reading would have needed an imperfect projection to leave a residual $\theta_{\mathrm{res}}$.
 3. The Big Bang provides non-equilibrium.
 
-Condition 2 being satisfied *maximally* does not close baryogenesis; it sharpens what remains. The framework's asymmetry at the aether anchor already exceeds the observed baryon-to-photon ratio by $\approx 1.7\times10^{8}$, so the open object is a suppression, not a further source of asymmetry (again [CP violation evidence](#sec:cp-violation-evidence)).
+Condition 2 being satisfied *maximally* does not close baryogenesis; it sharpens what remains. The framework's asymmetry at the :refterm[aether]{#aether} anchor already exceeds the observed baryon-to-photon ratio by $\approx 1.7\times10^{8}$, so the open object is a suppression, not a further source of asymmetry (again [CP violation evidence](#sec:cp-violation-evidence)).
 
 **At heat death ($q \to 1$).**
 
-The Hopf algebra becomes cocommutative. The [quantum Planck constant](#def:aether-parameter) vanishes. The Descartes color tubes collapse to a single $\mathrm{U}(1)$ phase tube ([prop:u1-equivariant-reduction](#prop:u1-equivariant-reduction)). The crossing-energy asymmetry $q - q^{-1} \to 0$ disappears. The electron and muon survive as indistinguishable topological excitations ([rem:symmetry-preserving-leptons](#rem:symmetry-preserving-leptons)).
+The Hopf algebra becomes cocommutative. The [quantum Planck constant](#def:aether-parameter) vanishes. The Descartes color tubes collapse to a single $\mathrm{U}(1)$ phase tube ([prop:u1-equivariant-reduction](#prop:u1-equivariant-reduction)). The crossing-energy asymmetry $q - q^{-1} \to 0$ disappears. The :refterm[electron]{#electron-knot} and muon survive as indistinguishable topological excitations ([rem:symmetry-preserving-leptons](#rem:symmetry-preserving-leptons)).
 
 **Categorical picture (conjectural).**
 
@@ -25,7 +25,7 @@ This requires a category of QOU degenerations $\mathbf{QOU}_{\mathrm{deg}}$ with
 - The **terminal object** is [Bring's surface](#thm:descartes) ($q = 1$).
 - The **observable era** is the full subcategory with $1 < q < \infty$.
 
-**The aeon boundary.**
+**The :refterm[aeon boundary]{#aeon-boundary}.**
 
 The $1 < q < \infty$ regime enforces chirality conservation:
 

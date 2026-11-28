@@ -1,4 +1,4 @@
-*The operator that adds the $(A{+}1)$-th nucleon to a nucleus of mass number $A$ has a definite knot type:*
+*The operator that adds the $(A{+}1)$-th nucleon to a :refterm[nucleus]{#stable-nucleus} of mass number $A$ has a definite knot type:*
 
 | Transition | Operator | Dominant NF | Knot type |
 |:----------:|:--------:|:-----------:|:---------:|
@@ -10,7 +10,7 @@
 
 The p-n factors are written $\sigma - h/2$, the $\delta = 0$ convention; the
 canonical colour-tube-weighted form is $\sigma - h(1/2 - \delta/4)$, with
-$\delta$ the aether flavour split of
+$\delta$ the :refterm[aether]{#aether} flavour split of
 [the aether flavor split conjecture](#conj:flavor-split-aether-mass). **The Dominant NF
 and Knot type columns are unaffected.** Recomputing the $H_3$ normal form of all
 five operators under both conventions returns the same dominant basis element in

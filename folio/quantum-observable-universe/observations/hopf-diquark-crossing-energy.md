@@ -1,4 +1,4 @@
-**Crossing energy.**
+**:refterm[Crossing energy]{#crossing-energy}.**
 The Hopf link $\mathcal{L}_H = T_{2,2}$ has braid word $\sigma_1^2$ with $2$ crossings. For a diquark composed of quarks with crossing orientations $\epsilon_i, \epsilon_j \in \{+1, -1\}$, the Hopf crossing energy is:
 
 $$

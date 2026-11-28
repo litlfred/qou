@@ -28,6 +28,9 @@
     "knot",
     "categorical"
   ],
+  "defines": [
+    "categorical-proton"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalProton",
   "text": "categorical-proton.md",
   "leanSource": "categorical-proton.lean",

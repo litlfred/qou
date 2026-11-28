@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:molecular-hopf-ring",
+  defines: ["molecular-hopf-ring"],
   title: "Molecular Hopf ring (closed)",
   tags: [
     "molecular",

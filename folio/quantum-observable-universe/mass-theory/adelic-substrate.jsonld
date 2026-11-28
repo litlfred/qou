@@ -23,6 +23,9 @@
     "global",
     "non-archimedean"
   ],
+  "defines": [
+    "adelic-base-ring"
+  ],
   "leanRef": "qou:QOU.BringsSurface.AdelicBaseRing",
   "text": "adelic-substrate.md",
   "leanSource": "adelic-substrate.lean",

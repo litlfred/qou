@@ -1,4 +1,4 @@
-The full sublimation criterion structurally relies on the Hecke representation structure, avoiding mere crossing parity. The determining variable strictly equals the **valence electron count** $\ell_v$ relative to the shell capacity $\ell_{\max}$.
+The full sublimation criterion structurally relies on the Hecke representation structure, avoiding mere crossing parity. The determining variable strictly equals the **valence :refterm[electron]{#electron-knot} count** $\ell_v$ relative to the :refterm[shell capacity]{#electron-shell-braid-capacity} $\ell_{\max}$.
 
 **Test against observed sublimation at 1 atm.**
 See [Table](#tbl:crossing-parity-test-table-data).

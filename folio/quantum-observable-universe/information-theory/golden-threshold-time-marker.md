@@ -1,7 +1,7 @@
 The Planck step $t_P(q) = q/(q-1)$ ([discrete Planck step](#rem:discrete-planck-step)) evaluates to a distinctive value at the golden threshold. This marks the chiral instability of the fibre.
 
 **The golden threshold.**
-The golden ratio degeneration ([golden ratio degeneration](#rem:golden-ratio-degeneration)) occurs at $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$. At this parameter, the Planck time evaluates to:
+The golden ratio degeneration ([golden ratio degeneration](#rem:golden-ratio-degeneration)) occurs at $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$. At this parameter, the :refterm[Planck time]{#planck-time} evaluates to:
 
 $$
   t_P(q_{\mathrm{gold}})

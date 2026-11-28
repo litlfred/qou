@@ -24,6 +24,9 @@
     "reeb",
     "contact"
   ],
+  "defines": [
+    "contact-affine-chart"
+  ],
   "leanRef": "qou:QOU.ContactAffineChart",
   "text": "contact-affine-chart.md",
   "leanSource": "contact-affine-chart.lean",

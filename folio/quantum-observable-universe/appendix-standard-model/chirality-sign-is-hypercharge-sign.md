@@ -15,16 +15,9 @@ $Y_0 = (-2,-2,-2,3,3)$:
 So the chirality sign is the sign of hypercharge relative to the matter part. It is a
 weak-sector datum, as expected: the strong and electromagnetic sectors are vector-like.
 
-**Proof.** Item 1 is `qWeight5_neg` summed over $S$, then reindexing by $s$ and the
+**Proof.** Item 1 is the single-strand identity $Q(-\alpha)_i = -Q(\alpha)_{s(i)}$ summed over $S$, then reindexing by $s$ and the
 complement bijection of [`prop:even-strand-generation`](even-strand-generation.md).
 Item 2: adding or removing a neutral strand does not change the charge, and toggling one
 strand flips parity. Item 3 is a count over the thirty-two subsets.
 
 **What stays open.** The value of the single remaining sign.
-
-## Lean structure
-
-`QOU.EightfoldWay.ChiralitySignIsHyperchargeSign`: `stateCharge_neg_alpha`,
-`even_neg_alpha_eq_odd`, `stateCharge_toggle`, `electric_spectrum_even_eq_odd`,
-`hyper_eq`, `hypercharge_count_even`, `hypercharge_count_odd`,
-`no_hypercharge_bijection`. Sorry-free.

@@ -29,6 +29,9 @@
     "deformation-theory",
     "q-to-1"
   ],
+  "defines": [
+    "classical-limit-obstruction"
+  ],
   "leanRef": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction",
   "text": "classical-limit-obstruction.md",
   "leanSource": "classical-limit-obstruction.lean",
