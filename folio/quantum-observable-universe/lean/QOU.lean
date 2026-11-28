@@ -2294,3 +2294,6 @@ import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.StandardModel.FramedBraidRibbonTwistHypercharge
 import QOU.InformationTheory.GradedGodelCompletenessAndInnerOuterCA
 import QOU.Core.OntologicalTranscriptionAndCountingTower
+import QOU.Observations.LocalInfinitesimalJetAndHaloRigidity
+import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
+import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
