@@ -1,6 +1,6 @@
-The group $K_0(\mathbf{C})$ is the *split* Grothendieck group, the one appropriate to an additive category with no exact structure imposed; when $\mathbf{C}$ is semisimple every short exact sequence splits and the two notions agree.
+The group $K_0(\mathbf{C})$ is the *split* :refterm[Grothendieck group]{#grothendieck-group}, the one appropriate to an additive category with no exact structure imposed; when $\mathbf{C}$ is semisimple every short exact sequence splits and the two notions agree.
 
-**The block presentation.** Axiom 4 of a quantum universe, Wedderburn semisimplicity, provides a finite set $\widehat{A}$ of blocks and a simple object $V_\lambda$ for each block $\lambda$, such that every object is a finite direct sum of the $V_\lambda$ ([simple objects](#rem:simple-objects-V)). Hence
+**The block presentation.** Axiom 4 of a :refterm[quantum universe]{#quantum-universe}, Wedderburn semisimplicity, provides a finite set $\widehat{A}$ of blocks and a simple object $V_\lambda$ for each block $\lambda$, such that every object is a finite direct sum of the $V_\lambda$ ([simple objects](#rem:simple-objects-V)). Hence
 
 $$
   K_0(\mathbf{C}) \;=\; \bigoplus_{\lambda \in \widehat{A}} \mathbb{Z}\,[V_\lambda] \;\cong\; \mathbb{Z}^{\widehat{A}},

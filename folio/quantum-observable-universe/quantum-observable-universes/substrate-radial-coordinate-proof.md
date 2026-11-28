@@ -3,7 +3,7 @@ Within the contact affine chart $U_\xi$
 affine coordinate of a state.
 
 1. **Deep-quantum origin** ($Z \to 0$): as $q \to \infty$ (collapsing
-   instanton), the state becomes purely vertical
+   :refterm[instanton]{#categorical-instanton}), the state becomes purely vertical
    ($\alpha_H \to 0$). The affine coordinate vanishes, locating the
    primordial fermion at the origin of the chart.
 

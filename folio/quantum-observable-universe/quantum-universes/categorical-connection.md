@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum universe over $R$ with differential forms $\Omega^k(A)$ ([higher forms](#def:higher-forms)).
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} over $R$ with differential forms $\Omega^k(A)$ ([higher forms](#def:higher-forms)).
 
 A **:defterm[categorical connection]{#categorical-connection}** on $A$ is a morphism $\nabla \colon A \to A \otimes \Omega^1(A)$ in $\mathbf{C}$ satisfying the Leibniz rule $\nabla(\mu(a \otimes b)) = \nabla(a) \cdot b + a \cdot \nabla(b)$. The rule is expressed by the commutativity of the *Leibniz triangle*:
 

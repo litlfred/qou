@@ -1,4 +1,4 @@
-In the archimedean realisation $A = \mathcal{O}(G)$, a categorical point
+In the archimedean realisation $A = \mathcal{O}(G)$, a :refterm[categorical point]{#categorical-point}
 $p \colon \mathbf{1} \to A$ is a character $\mathrm{ev}_g \colon f \mapsto f(g)$
 for some $g \in G$; equivalently, a point of the group $G$.  For a
 manifold $M$ with $A = C^{\infty}(M)$, a point $p$ corresponds to

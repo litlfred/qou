@@ -315,6 +315,17 @@ print(f"lean-axiom\t{a}\ttracked .lean, `axiom` declarations")
 PY
 }
 
+# ---------------------------------------------------------------- term links
+# Defined terms whose first prose use in a block is not wrapped in :refterm
+# (owner, 2026-11-28: "make it QA check"). scripts/link-defined-terms.py --apply
+# fixes them; this row only lets the count fall.
+run_term_links() {
+  local n
+  n=$(python3 "$ROOT/scripts/link-defined-terms.py" --count 2>"$WORK/term-links.err") \
+    || { skip term-links:unlinked "link-defined-terms.py failed: $(head -1 "$WORK/term-links.err")"; return; }
+  put term-links:unlinked "$n" "first uses of defined terms not wrapped in :refterm"
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -324,6 +335,7 @@ want eslint     && run_eslint
 want lean-lint  && run_lean_lint
 want lean-bp    && run_lean_bp
 want lean-sorry && run_lean_sorry
+want term-links && run_term_links
 
 # ---------------------------------------------------------------- compare
 python3 - "$RESULTS" "$BASELINE" "$WRITE_BASELINE" "${JSON_OUT:-}" <<'PY'

@@ -1,4 +1,4 @@
-The local archimedean realisation functor $\tau_\infty \colon \widehat{\mathbb{Z}[q]} \to \mathbb{C}[\![q-1]\!]$ acts on the Habiro-ring volume. The global archimedean realization functor $\mathcal{R}_{\mathrm{top}} \colon \widehat{\mathcal{M}} \to \mathbb{R}$ evaluates the motivic volume class. 
+The local archimedean realisation functor $\tau_\infty \colon \widehat{\mathbb{Z}[q]} \to \mathbb{C}[\![q-1]\!]$ acts on the Habiro-ring volume. The global :refterm[archimedean realization functor]{#archimedean-realization-functor} $\mathcal{R}_{\mathrm{top}} \colon \widehat{\mathcal{M}} \to \mathbb{R}$ evaluates the motivic volume class. 
 
 Conjecturally, for every QOU braid $\beta$, the archimedean value of the Habiro-ring volume and the topological realization of the motivic volume coincide with the hyperbolic volume:
 

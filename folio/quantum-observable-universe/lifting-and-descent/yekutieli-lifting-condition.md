@@ -11,7 +11,7 @@ $$
 $$
 and $x$ admits a lift if and only if $\kappa(x) = 0$.
 
-This is the categorical form of the gerbe central-extension obstruction of Yekutieli \cite{yekutieli2010}; one adopts the name *Quantum Lifting Condition* to emphasise its role in specialising the categorical aether.
+This is the categorical form of the gerbe central-extension obstruction of Yekutieli \cite{yekutieli2010}; one adopts the name *Quantum Lifting Condition* to emphasise its role in specialising the categorical :refterm[aether]{#aether}.
 
 **Proposition (Lean: `QOU.YekutieliLiftingCondition.ofCentralExtensions`, `QOU.CentralExtension.obstructionClass_eq_one_iff`).** Let $1 \to A_n \to E_n \to G_n \to 1$ ($n \in \mathbb{N}$) be central extensions of groups, $A_n$ commutative, and let $\varphi_n \colon H_n \to G_n$ be homomorphisms. Put $\kappa(\varphi_n) \in H^2(H_n, A_n)$ (trivial action) for the class of the obstruction cocycle of $\varphi_n$. Then $\varphi_n$ lifts to a homomorphism $H_n \to E_n$ if and only if $\kappa(\varphi_n) = 0$. Hence the data $\bigl(\prod_n H^2(H_n, A_n),\ n \mapsto \kappa(\varphi_n)\bigr)$ satisfy the Quantum Lifting Condition, with both directions proved rather than assumed.
 

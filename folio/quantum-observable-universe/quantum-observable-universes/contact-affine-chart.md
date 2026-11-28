@@ -1,4 +1,4 @@
-Let $\mathbb{P}(V)$ be the projective line object. Using the Reeb decomposition, every form splits as $\alpha = \alpha_H + \varTheta \wedge \iota_\xi \alpha$. The **:defterm[contact affine chart]{#contact-affine-chart}** $U_\xi \subset \mathbb{P}(V)$ is the open dense subset where the Reeb component is non-vanishing:
+Let $\mathbb{P}(V)$ be the :refterm[projective line object]{#projective-line-object}. Using the Reeb decomposition, every form splits as $\alpha = \alpha_H + \varTheta \wedge \iota_\xi \alpha$. The **:defterm[contact affine chart]{#contact-affine-chart}** $U_\xi \subset \mathbb{P}(V)$ is the open dense subset where the Reeb component is non-vanishing:
 
 $$
   U_\xi =  \bigl\{ [\alpha] \in \mathbb{P}(V)
