@@ -1,13 +1,13 @@
 ---
 # qou-zx9y
 title: 'A5: formalize the Ghat_bot frame assembly — 17,534 pairs measured, 0 proved'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-10T07:03:50Z
-updated_at: 2026-11-22T21:40:00Z
+updated_at: 2026-11-28T16:42:58Z
 parent: qou-3e6w
 ---
 
@@ -73,3 +73,5 @@ The open debt named above (the Ghat_bot per-row assembly: one-body slope + rows 
 
 ## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)
 Verdict: APPLIES as mathematics (REV_n / M_n combinatorics, proton-pinned eps_m, no z, no word, no colour; hok7's 2026-09 discipline check already verified this cone). Its priority follows the NEEDS-OWNER verdict on qou-3e6w: the arc's stated purpose (q-Borel gate for qou-v2om) is stale because that resummation is already a scope-(a) negative. Open; not closed.
+
+- **2026-11-28 (completed)**: Landed on `origin/main` via PR `#10063` (`9c5c5e6f92fc` -> `fa5511b0aa85d1c0af7af20936ca71067d7f1322`): `UqSl2HochschildComplex.lean` + 85-dps probe (`b9gl`), simultaneous multi-row `Ghat_bot` + `_TAIL_C` geometric tail bound (`qou-zx9y`), and all 5 second-year `ex:*-su2` running examples + `quantum-universe-su2.lean` (`qou-zq1r`).
