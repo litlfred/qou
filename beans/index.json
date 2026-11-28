@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1758,
+      "count": 1748,
       "unit": "open beans"
     }
   },
@@ -2470,14 +2470,14 @@
     {
       "id": "adhb",
       "title": "Data-integrity: He3 R5 witness multi-term-cost re-run (regen winner diverged)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-26T03:39:52Z",
-      "updatedAt": "2026-10-04T15:18:35Z",
+      "updatedAt": "2026-11-28T16:32:47Z",
       "preview": "## 2026-06-30 — \"wire Term-5 into R5\" is a FIT; DO NOT do it. Stays research-grade.\n\nA no-fit provenance check (gating a proposed Term-5 wiring) returned **FITTED**:\n`Term 5 = a_K·B_bulk`, and `B_bulk` (`bw_chirality_isotopes.py:100-109`) is the literal\nBethe–Weizsäcker liquid-drop formula whose coefficients (λ_V,λ_S,a_asym,δ_P) are q-integer\nproducts **matched to the historically AME-fitted BW va",
       "file": "beans/defs/adhb--data-integrity-he3-r5-witness-multi-term-cost-re-r.md"
     },
@@ -2736,14 +2736,14 @@
     {
       "id": "b0vf",
       "title": "Data-integrity: chi-helium-4-h12-at-q0-50dps.witness.json only 17/77 complete (22%) — needs He4 H12 chi producer re-run",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-28T06:38:41Z",
-      "updatedAt": "2026-10-04T15:18:35Z",
+      "updatedAt": "2026-11-28T16:32:47Z",
       "preview": "## Environment block (2026-06-28) — pyhecke_native unbuildable in-sandbox\n\nThe producer `computations/chi_4he_via_rust_lossless.py` needs `pyhecke_native.chi_q_via_gp` (Rust)\nfor the H₁₂ χ evaluation. Building `tools/pyhecke-native` here FAILS: its `clarabel` Cargo dep is\npinned to `github.com/litlfred/Clarabel.rs` — a repo OUTSIDE this session's `litlfred/qou` GitHub\nscope — so the agent proxy re",
       "file": "beans/defs/b0vf--data-integrity-chi-helium-4-h12-at-q0-50dpswitness.md"
     },
@@ -2836,14 +2836,14 @@
     {
       "id": "b9gl",
       "title": "Wire thm:qou-obstruction-reduction: needs genuine HH^2(U_q,Ad)=1 compute; Lean is self-assuming",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-6qbv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-06T04:31:27Z",
-      "updatedAt": "2026-11-18T12:11:25Z",
+      "updatedAt": "2026-11-28T16:42:58Z",
       "preview": "Blocked: needs a real quantum-group Hochschild-cohomology derivation HH^2(U_q(su2),Ad)=1 (Van den Bergh duality + Drinfeld rigidity). Do not fabricate a probe from the self-referential Table 1/2 dimension counts. Lean is a self-assuming class projection to fix separately.\n\n\n## Round 70 Update (2026-11-18T12:11:25Z)\n- Addressed in PR `litlfred/qou#8466` (HEAD `57eaba11f749480e8b98e9c5a6020b79b2d5a5",
       "file": "beans/defs/b9gl--wire-thmqou-obstruction-reduction-needs-genuine-hh.md"
     },
@@ -14118,7 +14118,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-10T07:01:20Z",
-      "updatedAt": "2026-11-27T14:18:16Z",
+      "updatedAt": "2026-11-28T17:00:00Z",
       "preview": "Arc-level container created 2026-10-10 on owner instruction (\"reorganize this Arc within\nthe bean reorg\").  Before this, the arc had **no epic** and was split across two levels\nof the 2026-10-04 reorg:\n\n| bean | was | what it is |\n|---|---|---|\n| `qou-hok7` | `parent: qou-v2om` (EPIC: low-isotope binding defect) | the arc's whole ledger, 1,967 lines, ~20 session appendices |\n| `qou-0ie7` | `parent",
       "file": "beans/defs/qou-3e6w--epic-rev-n-asymptotics-the-upper-bound-on-m-n-the.md"
     },
@@ -28523,7 +28523,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T17:35:38Z",
-      "updatedAt": "2026-10-04T15:11:52Z",
+      "updatedAt": "2026-11-28T16:30:00Z",
       "preview": "## What\n\n85 producers resolve q0 by reading the ANCHOR-DEFINING witness directly:\n\n    Q_PIN = _pb.witness_path(\"q-pinning-50-digit.witness.json\", HERE)\n    q = mp.mpf(record_upstream(Q_PIN, ...)[\"derived_50_digit\"][\"q\"])\n\n`derived_50_digit.q` is what `witness._q0_value_for_anchor(\"muon\")` returns --\nit IS the muon anchor's definition. So these producers compute at muon\nregardless of what `q_param",
       "file": "beans/defs/qou-aj91--architecture-85-producers-read-the-anchor-defining.md"
     },
@@ -40200,7 +40200,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-10T07:03:49Z",
-      "updatedAt": "2026-11-22T21:40:00Z",
+      "updatedAt": "2026-11-28T17:00:00Z",
       "preview": "Parent epic `qou-3e6w`.  **This is the arc's headline problem**, and it has been untouched by every\ntranche since 2026-09-13 — each of which says so explicitly in `qou-hok7`.  Split out on\n2026-10-10 so it stops being a closing caveat on other people's work.\n\n## The claim to prove\n\n`REV_n = O(√n)` — equivalently, `M_n ≤ e_∞·√(2n) + o(√n)`, with `e_∞` the certified constant of\n#7335/#7349.  `REV_n`",
       "file": "beans/defs/qou-fxym--a3-headline-prove-rev-n-osqrt-n-the-beta-bound-is.md"
     },
@@ -49923,14 +49923,14 @@
     {
       "id": "qou-kptp",
       "title": "ACCURACY Conditional -> Derived (m_tau/m_e & m_mu): discharge KoideTopologicalProtectionHypothesis & test Whitehead 5^2_1 -> 4_1 (-1)-Dehn surgery mass bridge",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T15:38:39Z",
+      "updatedAt": "2026-11-28T16:19:42Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 8`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `m_tau/m_e` and `m_mu`. Discharge `KoideTopologicalProtectionHypothesis` via `q -> 1` RG/residue invariance and test the Whitehead `5^2_1 -> 4_1` `(-1)`-Dehn surgery mass bridge (keeping active witnesses strictly proton-pinned",
       "file": "beans/defs/qou-kptp--accuracy-conditional-to-derived-koide-whitehead-521.md"
     },
@@ -51735,15 +51735,15 @@
     {
       "id": "qou-lpsc",
       "title": "Sweep pre-2026-11-28 stale mu/tau knot prose across 8 chapters + Annex A/C (proton-pin & lepton two-colour currency)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:48:15Z",
-      "updatedAt": "2026-11-28T15:48:15Z",
-      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 10`): Sweep pre-`2026-11-28` stale `\\mu/\\tau` knot-assignment prose across 8 chapters + Annex A/C so manuscript exposition matches the `2026-11-28` owner rulings (proton pin `physical_proton` only, muon pin on hold until rederivation, two-colour lepton sector, `aether` terminology).",
+      "updatedAt": "2026-11-28T16:10:17Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 10`): Sweep pre-`2026-11-28` stale `\\mu/\\tau` knot-assignment prose across 8 chapters + Annex A/C so manuscript exposition matches the `2026-11-28` owner rulings (proton pin `physical_proton` only, muon pin on hold until rederivation, two-colour lepton sector, `aether` terminology).\n\n- **2026-11-28 (me",
       "file": "beans/defs/qou-lpsc--sweep-stale-muon-tau-knot-prose-across-8-chapters-annex-ac.md"
     },
     {
@@ -53754,8 +53754,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T15:38:39Z",
-      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Selected -> Derived` gap-closure bean for `m_K / m_pi`. Derive the `(3,4)` fusion pair and electromagnetic dressing factor from first principles without scan selection; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).",
+      "updatedAt": "2026-11-28T16:19:42Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Selected -> Derived` gap-closure bean for `m_K / m_pi`. Derive the `(3,4)` fusion pair and electromagnetic dressing factor from first principles without scan selection; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).\n\n- **2026-11-28 (merge-ste",
       "file": "beans/defs/qou-mkdv--accuracy-selected-to-derived-mk-mpi-fusion-em.md"
     },
     {
@@ -56108,7 +56108,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T16:42:58Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 13`): First-class `ACCURACY.md` `Conditional` gap-closure bean for `Q_beta`, `m_n`, and `\\Delta m_{np}`. Discharge `C1-C3` and test 2-scale `\\mathcal{O}_q(\\mathrm{SU}(2))` Haar KMS + Schwinger/residue closure of the `-0.4569 MeV` proton-neutron split; strictly proton-pinned (`physical_proton`) and anti",
       "file": "beans/defs/qou-npdq--accuracy-conditional-qbeta-mn-dnp-oqsu2-schwinger.md"
     },
@@ -57477,14 +57477,14 @@
     {
       "id": "qou-oeis",
       "title": "Online Sequence/Knot/Number-Theory Database Skill & BPMN Process (OEIS, KnotInfo/LinkInfo, LMFDB, SnapPy/Regina, PSLQ) + GaroufalidisZagierTorsionDenominators.lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T16:05:00Z",
-      "updatedAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T16:42:58Z",
       "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 3`): Author the Online Sequence/Knot/Number-Theory Database Skill & BPMN Process (`OEIS`, `KnotInfo/LinkInfo`, `LMFDB`, `SnapPy/Regina`, `PSLQ`) across `cat-harness`, `folio-assistant-sci`, and `qou`, plus formalize `GaroufalidisZagierTorsionDenominators.lean` (`A301732`/`A301733` `24^k` von Staudt-Cla",
       "file": "beans/defs/qou-oeis--online-sequence-knot-nt-db-skill-bpmn-and-24k-torsion.md"
     },
@@ -65896,7 +65896,7 @@
         "qou-ziag"
       ],
       "createdAt": "2026-11-24T08:06:16Z",
-      "updatedAt": "2026-11-28T16:05:00Z",
+      "updatedAt": "2026-11-28T16:42:58Z",
       "preview": "## 0. Swarm Work-Item Contract — `'Stability'` Epic Swarm (`qou-s028`)\n\nA **Swarm** is a first-class work item (`type: epic` in `beans`) with explicit **Acceptance Criteria / End State**, **Structured Work-Item Queues**, **On-Demand + Optional Periodic Human-Consumable Status Reporting**, and **Live Cold-Start Handover Notes**.\n\n### Defined End-State / Exit Criteria for the `'Stability'` Swarm\n- [",
       "file": "beans/defs/qou-s028--stability-swarm-merge-manager-continuity-handover.md"
     },
@@ -67369,7 +67369,7 @@
     {
       "id": "qou-sogb",
       "title": "r5-full-canonical-knot-solver: regenerate 637-f64 witness once R5/SDP & gamma-gamma atom-word premise settles (cause=import-cone)",
-      "status": "todo",
+      "status": "completed",
       "type": "bug",
       "priority": "high",
       "parent": "qou-5vkl",
@@ -67378,7 +67378,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-09-13T12:41:19Z",
-      "updatedAt": "2026-11-27T14:18:46Z",
+      "updatedAt": "2026-11-28T16:32:47Z",
       "preview": "Found 2026-09-13 while screening `r5-full-canonical-knot-solver.witness.json`\n(637 baseline fields) as a raw-float64 drain target. It is not a drain — it is a\ncounterexample to the check AGENTS.md tells every idle pass to run.\n\n## The finding\n\n    committed witness scriptHash : 667a84ec1d91\n    live producer sha256[:12]    : 667a84ec1d91          <- MATCH\n    committed computedAt         : 2026-08",
       "file": "beans/defs/qou-sogb--r5-full-canonical-knot-solver-scripthash-matches-a.md"
     },
@@ -73362,8 +73362,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-28T15:38:39Z",
-      "updatedAt": "2026-11-28T15:38:39Z",
-      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `v_weak`. Discharge `ElectroweakDressingFactor` via `OqSU2` Haar KMS variance (`#10022`) and audit `BringZeroModeScaleIdentification`; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).",
+      "updatedAt": "2026-11-28T16:19:42Z",
+      "preview": "2026-11-28 (Antigravity coordinator `92bff8c9-777d-458a-a380-8dd5bf5cc0f3`, assigned to `Sibling 1`): First-class `ACCURACY.md` `Conditional -> Derived` gap-closure bean for `v_weak`. Discharge `ElectroweakDressingFactor` via `OqSU2` Haar KMS variance (`#10022`) and audit `BringZeroModeScaleIdentification`; strictly proton-pinned (`physical_proton`) and anti-fit (`CAL-1/2/3` only).\n\n- **2026-11-28",
       "file": "beans/defs/qou-vewd--accuracy-conditional-to-derived-v-weak-oqsu2-haar.md"
     },
     {
@@ -82449,14 +82449,14 @@
     {
       "id": "qou-zq1r",
       "title": "Running-example placement audit across QU/QOU/lifting chapters",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-mub3",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T18:29:18Z",
-      "updatedAt": "2026-10-04T15:24:15Z",
+      "updatedAt": "2026-11-28T16:42:58Z",
       "preview": "Where the SU(2) example starts and where a new definition lacks its ex:*-su2 sibling.\n\n\n2026-09-15 FINDING for the running-example audit: ex:quantum-universe-su2 carries lean.ref \"qou:QOU.Examples.su2QuantumUniverse\" and NO declaration of that name exists anywhere under content/ (grep over *.lean and *.ts: zero hits outside the manifest itself). The validator does not flag it because example block",
       "file": "beans/defs/qou-zq1r--running-example-placement-audit-across-quqouliftin.md"
     },
@@ -82861,14 +82861,14 @@
     {
       "id": "qou-zvi7",
       "title": "qou-nmuz: four deltalambda consumers re-run on the borromean 5Li/6Li chi caches (#7160 follow-up)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-08T08:04:05Z",
-      "updatedAt": "2026-10-04T15:13:39Z",
+      "updatedAt": "2026-11-28T16:32:47Z",
       "preview": "## Why this bean has this ID\n\nThe dispatch named bean `qou-nmuz` and said the file exists on `main`. It does\nnot (`beans show qou-nmuz` → not found; `grep -rl nmuz .beans/` → only the\nparent `qou-vyvt` body). `beans create` mints its own ID, so the work is tracked\nhere as `qou-zvi7` with the intended ID in the title. Branch\n`claude/deltalambda-consumers-borromean-rerun-2026-09-08`.\n\n## The task\n\nP",
       "file": "beans/defs/qou-zvi7--qou-nmuz-four-deltalambda-consumers-re-run-on-the.md"
     },
@@ -83001,14 +83001,14 @@
     {
       "id": "qou-zx9y",
       "title": "A5: formalize the Ghat_bot frame assembly — 17,534 pairs measured, 0 proved",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-3e6w",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-10T07:03:50Z",
-      "updatedAt": "2026-11-22T21:40:00Z",
+      "updatedAt": "2026-11-28T16:42:58Z",
       "preview": "Parent epic `qou-3e6w`.  The arc's Lean debt, split out 2026-10-10.\n\n## What is already Lean (sorry-free, on `main`)\n\n| file | role |\n|---|---|\n| `folio/quantum-observable-universe/lean/QOU/BraidKnot/SearchCoercivity.lean` | `sub_le_mul_of_antitone_step` — the **discrete** step bound `delta(m) = eps(m) − eps(m+1)`, proved by induction, no derivative and no `Real.log`.  This is why a clean coercivi",
       "file": "beans/defs/qou-zx9y--a5-formalize-the-ghat-bot-frame-assembly-17534-pai.md"
     },
@@ -88103,6 +88103,12 @@
     },
     {
       "kind": "blocker-closed",
+      "bean": "qou-sogb",
+      "blocks": "qou-s028",
+      "detail": "is completed but still blocks `qou-s028`, which is in-progress"
+    },
+    {
+      "kind": "blocker-closed",
       "bean": "qou-tw5j",
       "blocks": "qou-xip2",
       "detail": "is completed but still blocks `qou-xip2`, which is in-progress"
@@ -88229,13 +88235,13 @@
         "status": "todo",
         "epics": 6,
         "total": 451,
-        "closed": 312,
-        "open": 139,
+        "closed": 313,
+        "open": 138,
         "inProgress": 11,
-        "todo": 128,
+        "todo": 127,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6917960088691796
+        "share": 0.6940133037694013
       },
       {
         "id": "qou-a46k",
@@ -88319,13 +88325,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 371,
-        "closed": 132,
-        "open": 239,
-        "inProgress": 168,
+        "closed": 133,
+        "open": 238,
+        "inProgress": 167,
         "todo": 71,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3557951482479784
+        "share": 0.3584905660377358
       },
       {
         "id": "qou-vkmt",
@@ -88394,13 +88400,13 @@
         "status": "in-progress",
         "epics": 9,
         "total": 442,
-        "closed": 190,
-        "open": 252,
-        "inProgress": 139,
-        "todo": 113,
+        "closed": 197,
+        "open": 245,
+        "inProgress": 134,
+        "todo": 111,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4298642533936652
+        "share": 0.4457013574660634
       },
       {
         "id": "suwr",
@@ -88424,13 +88430,13 @@
         "status": "in-progress",
         "epics": 12,
         "total": 790,
-        "closed": 262,
-        "open": 528,
-        "inProgress": 268,
+        "closed": 263,
+        "open": 527,
+        "inProgress": 267,
         "todo": 260,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.33164556962025316
+        "share": 0.3329113924050633
       },
       {
         "id": "szkf",
@@ -88659,8 +88665,8 @@
       }
     ],
     "orphanOpen": 137,
-    "openTotal": 1758,
-    "coveredOpen": 1613,
+    "openTotal": 1748,
+    "coveredOpen": 1603,
     "duplicateIds": 0
   }
 }
