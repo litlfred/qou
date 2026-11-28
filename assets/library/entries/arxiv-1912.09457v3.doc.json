@@ -265,7 +265,7 @@
           "heading": false
         },
         {
-          "term": "category mathcal",
+          "term": "mathcal subseteq",
           "heading": false
         }
       ],
@@ -771,12 +771,12 @@
       "heading": false
     },
     {
-      "term": "maximal mathfrak",
-      "heading": false
-    },
-    {
       "term": "quantum tilting",
       "heading": true
+    },
+    {
+      "term": "maximal mathfrak",
+      "heading": false
     },
     {
       "term": "define tilting",

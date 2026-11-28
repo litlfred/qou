@@ -208,11 +208,11 @@
           "heading": false
         },
         {
-          "term": "deformations gerbe",
+          "term": "opn desc",
           "heading": false
         },
         {
-          "term": "opn desc",
+          "term": "deformations gerbe",
           "heading": false
         },
         {
@@ -352,11 +352,11 @@
           "heading": false
         },
         {
-          "term": "opn geo",
+          "term": "groupoid opn",
           "heading": false
         },
         {
-          "term": "groupoid opn",
+          "term": "opn geo",
           "heading": false
         },
         {
@@ -392,12 +392,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "crossed groupoids",
-          "heading": true
-        },
-        {
           "term": "gerbe opn",
           "heading": false
+        },
+        {
+          "term": "crossed groupoids",
+          "heading": true
         },
         {
           "term": "bsym opn",

@@ -317,11 +317,11 @@
           "heading": false
         },
         {
-          "term": "dimensional tft",
+          "term": "bordism category",
           "heading": false
         },
         {
-          "term": "bordism category",
+          "term": "dimensional tft",
           "heading": false
         }
       ],
@@ -894,7 +894,7 @@
           "heading": false
         },
         {
-          "term": "oriented prime",
+          "term": "mathcal operatorname",
           "heading": false
         }
       ],
@@ -1025,12 +1025,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "presentations",
-          "heading": true
-        },
-        {
           "term": "binary relations",
           "heading": false
+        },
+        {
+          "term": "presentations",
+          "heading": true
         },
         {
           "term": "least congruence",
@@ -1085,11 +1085,11 @@
           "heading": false
         },
         {
-          "term": "ordinary nerve",
+          "term": "simplicial categories",
           "heading": false
         },
         {
-          "term": "simplicial categories",
+          "term": "ordinary nerve",
           "heading": false
         },
         {

@@ -899,8 +899,8 @@
           "heading": false
         },
         {
-          "term": "inference",
-          "heading": true
+          "term": "monte carlo",
+          "heading": false
         }
       ],
       "extract": "In the following we perform inference for the two epidemiological parameters $\\beta$ and $\\gamma$ on a set of simulated data from the model where we apply the iterated filtering algorithm presented in Section [\\[iterated_filtering\\]](#iterated_filtering){reference-type=\"ref\" reference=\"iterated_filtering\"}.\\ **Data** We consider a closed population with $\\mathcal{N}=10\\ 000$ individuals of whom one is initially",
@@ -947,7 +947,7 @@
           "heading": false
         },
         {
-          "term": "model",
+          "term": "carried out",
           "heading": false
         }
       ],

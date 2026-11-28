@@ -1669,7 +1669,7 @@
           "heading": false
         },
         {
-          "term": "z-w",
+          "term": "partial chi",
           "heading": false
         }
       ],
@@ -2275,12 +2275,12 @@
           "heading": false
         },
         {
-          "term": "weighted",
-          "heading": true
-        },
-        {
           "term": "mathrm",
           "heading": false
+        },
+        {
+          "term": "weighted",
+          "heading": true
         }
       ],
       "extract": "We recall that $\\mathrm{PA}^2_{2,m}$ is the weighted bianalytic Bergman space on the domain $\\Omega$ in ${\\mathbb C}$, supplied with the weight $\\mathrm{e}^{-2mQ}$. The associated reproducing kernel is written $K_{2,m}$. ::: cor []{#cor-8.2 label=\"cor-8.2\"} Suppose that $z_0\\in\\Omega$ is such that ${\\mathbb D}(z_0,\\delta)\\Subset\\Omega$ for some positive $\\delta$. Suppose moreover that $Q$ is $C^{1,1}$-smooth and",
@@ -2441,11 +2441,11 @@
           "heading": false
         },
         {
-          "term": "hörmander estimates",
+          "term": "omega mathrm",
           "heading": false
         },
         {
-          "term": "omega mathrm",
+          "term": "hörmander estimates",
           "heading": false
         },
         {

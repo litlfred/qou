@@ -679,7 +679,7 @@
           "heading": false
         },
         {
-          "term": "ﬁbration",
+          "term": "weyl groups",
           "heading": false
         }
       ],
@@ -719,12 +719,12 @@
           "heading": false
         },
         {
-          "term": "harmonic",
-          "heading": true
-        },
-        {
           "term": "euy",
           "heading": false
+        },
+        {
+          "term": "harmonic",
+          "heading": true
         },
         {
           "term": "eωλ",
@@ -895,11 +895,11 @@
           "heading": false
         },
         {
-          "term": "fundamental cycle",
+          "term": "dimboν",
           "heading": false
         },
         {
-          "term": "dimboν",
+          "term": "fundamental cycle",
           "heading": false
         },
         {

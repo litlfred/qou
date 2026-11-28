@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-unit-particle-state",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
   ],
+  "cites": [
+    "references/geiges2008"
+  ],
   "tags": [
     "legendrian",
     "knot",

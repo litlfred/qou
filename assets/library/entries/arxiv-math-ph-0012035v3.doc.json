@@ -851,11 +851,11 @@
           "heading": false
         },
         {
-          "term": "label hol",
+          "term": "bar frac",
           "heading": false
         },
         {
-          "term": "bar frac",
+          "term": "label hol",
           "heading": false
         },
         {
@@ -1006,11 +1006,11 @@
           "heading": false
         },
         {
-          "term": "stokes theorem",
+          "term": "sbf",
           "heading": false
         },
         {
-          "term": "sbf",
+          "term": "stokes theorem",
           "heading": false
         },
         {
@@ -1094,11 +1094,11 @@
           "heading": true
         },
         {
-          "term": "region alpha",
+          "term": "wilson loops",
           "heading": false
         },
         {
-          "term": "wilson loops",
+          "term": "region alpha",
           "heading": false
         },
         {

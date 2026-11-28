@@ -366,8 +366,8 @@
           "heading": false
         },
         {
-          "term": "special cases",
-          "heading": true
+          "term": "end align",
+          "heading": false
         }
       ],
       "extract": "\\label{s:special} In this section, we will explain how our Murnaghan--Nakayama rule recovers the existing formulae as special cases. Three special cases of Corollary \\ref{t:m-n2} will be considered case by case, which correspond to the complex reflection group of type $G(m, 1, n)$, the Iwahori--Hecke algebra in type $A$ and type $B$ respectively. \\subsection{Complex reflection group of type $G(m, 1, n)$} As pointed",
@@ -454,15 +454,15 @@
           "heading": false
         },
         {
-          "term": "bla vdash",
-          "heading": false
-        },
-        {
           "term": "begin align",
           "heading": false
         },
         {
           "term": "align summed",
+          "heading": false
+        },
+        {
+          "term": "bla vdash",
           "heading": false
         }
       ],
@@ -498,11 +498,11 @@
           "heading": false
         },
         {
-          "term": "eta bla",
+          "term": "sum btau",
           "heading": false
         },
         {
-          "term": "sum btau",
+          "term": "eta bla",
           "heading": false
         },
         {
@@ -634,11 +634,11 @@
           "heading": false
         },
         {
-          "term": "return none",
+          "term": "def normalize",
           "heading": false
         },
         {
-          "term": "def normalize",
+          "term": "return none",
           "heading": false
         },
         {

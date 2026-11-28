@@ -4442,6 +4442,31 @@
     "URL": "https://doi.org/10.1007/BF01212349"
   },
   {
+    "id": "beardon1983",
+    "type": "book",
+    "title": "The Geometry of Discrete Groups",
+    "author": [
+      {
+        "family": "Beardon",
+        "given": "Alan F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "DOI": "10.1007/978-1-4612-1146-4",
+    "URL": "https://doi.org/10.1007/978-1-4612-1146-4",
+    "publisher-place": "New York",
+    "collection-title": "Graduate Texts in Mathematics",
+    "collection-number": "91",
+    "note": "Graduate Texts in Mathematics 91; metadata verified via CrossRef (DOI 10.1007/978-1-4612-1146-4). Cited for Theorem 7.13.1 (the hyperbolic area of a geodesic triangle in H^2 equals its angle defect pi - alpha - beta - gamma) and Theorem 10.4.3 (hyperbolic Gauss-Bonnet area -2*pi*chi = 4*pi*(g - 1) of a compact Riemann surface of genus g >= 2)."
+  },
+  {
     "id": "beasleywitten2005",
     "type": "article-journal",
     "title": "Non-abelian localization for Chern-Simons theory",
@@ -6558,6 +6583,33 @@
     "note": "arXiv:1002.4860 [math.GT]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-1002.4860v2/. Rated core in the 2026-11-22 relevance triage of uncited library papers. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
   },
   {
+    "id": "blair2010",
+    "type": "book",
+    "title": "Riemannian Geometry of Contact and Symplectic Manifolds",
+    "author": [
+      {
+        "family": "Blair",
+        "given": "David E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "publisher": "Birkhäuser",
+    "volume": "203",
+    "DOI": "10.1007/978-0-8176-4959-3",
+    "ISBN": "978-0-8176-4959-3",
+    "URL": "https://doi.org/10.1007/978-0-8176-4959-3",
+    "collection-title": "Progress in Mathematics",
+    "edition": "2",
+    "publisher-place": "Boston",
+    "note": "Crossref-verified (DOI 10.1007/978-0-8176-4959-3). Ch. 3 covers contact forms on M^{2n+1}, the rank-2n contact distribution ker alpha, the Reeb vector field, and compatible almost-complex structures."
+  },
+  {
     "id": "blais2021",
     "type": "article-journal",
     "title": "Circuit quantum electrodynamics",
@@ -7741,6 +7793,82 @@
     "publisher-place": "Cambridge"
   },
   {
+    "id": "arxiv-hep-th-9810250v1",
+    "type": "article-journal",
+    "title": "3-Sasakian Manifolds",
+    "author": [
+      {
+        "family": "Boyer",
+        "given": "Charles P."
+      },
+      {
+        "family": "Galicki",
+        "given": "Krzysztof"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/hep-th/9810250",
+    "note": "arXiv:hep-th/9810250"
+  },
+  {
+    "id": "boyer-galicki1999",
+    "type": "article-journal",
+    "title": "3-Sasakian Manifolds",
+    "author": [
+      {
+        "family": "Boyer",
+        "given": "Charles P."
+      },
+      {
+        "family": "Galicki",
+        "given": "Krzysztof"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Surveys in Differential Geometry",
+    "volume": "6",
+    "page": "123-284",
+    "URL": "https://arxiv.org/abs/hep-th/9810250",
+    "note": "arXiv:hep-th/9810250v1, ingested at library/arxiv-hep-th-9810250v1/ (59 pp., 34 sections, 148 candidates)."
+  },
+  {
+    "id": "boyer-galicki2008",
+    "type": "book",
+    "title": "Sasakian Geometry",
+    "author": [
+      {
+        "family": "Boyer",
+        "given": "Charles P."
+      },
+      {
+        "family": "Galicki",
+        "given": "Krzysztof"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "publisher": "Oxford University Press",
+    "DOI": "10.1093/acprof:oso/9780198564959.001.0001",
+    "ISBN": "978-0-19-856495-9",
+    "URL": "https://doi.org/10.1093/acprof:oso/9780198564959.001.0001",
+    "collection-title": "Oxford Mathematical Monographs",
+    "publisher-place": "Oxford",
+    "note": "Crossref-verified (DOI 10.1093/acprof:oso/9780198564959.001.0001). Monograph on Sasakian, Sasaki-Einstein, and 3-Sasakian 5- and 7-manifolds."
+  },
+  {
     "id": "boyle2020",
     "type": "article-journal",
     "title": "The standard model, the exceptional Jordan algebra, and triality",
@@ -8545,6 +8673,32 @@
     },
     "URL": "https://arxiv.org/abs/1712.08953",
     "note": "arXiv:1712.08953 [math.RT]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-1712.08953v1/. Cited by key [brundan2017] in 13 QOU/OrientedSkein Lean docstrings, which had no reference entry until now. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
+  },
+  {
+    "id": "bryant1987",
+    "type": "article-journal",
+    "title": "Metrics with Exceptional Holonomy",
+    "author": [
+      {
+        "family": "Bryant",
+        "given": "Robert L."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "126",
+    "issue": "3",
+    "page": "525-576",
+    "DOI": "10.2307/1971360",
+    "URL": "https://doi.org/10.2307/1971360",
+    "series": "2",
+    "note": "Standard reference (§2, Theorem 1) for G_2 as the 14-dimensional compact stabiliser in GL(7,R) of a generic (definite) 3-form on R^7 with open 35-dimensional orbit; metadata verified via CrossRef (DOI 10.2307/1971360)."
   },
   {
     "id": "bryson-freedman-he-wang1993",
@@ -14130,6 +14284,36 @@
     "note": "PDF library/arxiv-1610.05082v3/ — registered 2026-08-30 from the cluster-expansion upload drop. Proves that spins in the d-dimensional Ising model carry a weighted-dependency-graph structure, and derives central limit theorems for pattern counts in a growing box. Its working object is the CUMULANT, bounded through the dependency structure. DUPLICATE WARNING: the same drop also carried library/ising/, a LATER revision of this same work (four 2017 cites against two here; 21 sections against 15); the two are adjudicated in docs/audits/library-duplicate-ledger.json, which says read library/ising/ for the text and cite this stem. Two grep hits across the two directories are ONE source."
   },
   {
+    "id": "dragomir-tomassini2006",
+    "type": "book",
+    "title": "Differential Geometry and Analysis on CR Manifolds",
+    "author": [
+      {
+        "family": "Dragomir",
+        "given": "Sorin"
+      },
+      {
+        "family": "Tomassini",
+        "given": "Giuseppe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "publisher": "Birkhäuser",
+    "volume": "246",
+    "DOI": "10.1007/0-8176-4483-0",
+    "ISBN": "978-0-8176-4388-1",
+    "URL": "https://doi.org/10.1007/0-8176-4483-0",
+    "collection-title": "Progress in Mathematics",
+    "publisher-place": "Boston",
+    "note": "Crossref-verified (DOI 10.1007/0-8176-4483-0). Covers hypersurface-type CR manifolds, pseudohermitian structures, the Levi form, and the Tanaka-Webster connection and curvature."
+  },
+  {
     "id": "arxiv-2208.13448v2",
     "type": "article-journal",
     "title": "ON THE COMPUTATION OF THE DIFFERENCE GALOIS GROUPS OF ORDER THREE EQUATIONS",
@@ -15613,6 +15797,43 @@
     "note": "Classifies indecomposable semisimple module categories over $\\mathrm{Rep}(\\mathrm{SL}_q(2))$ at generic $q$ by graphs; the rank-one module categories are the fibre functors, matching Bichon's $B(E)$ classification. Cited alongside bichon2003 for the same eightfold front-2 result. Added 2026-09-03. Verified 2026-11-24 against the Project Euclid / International Press publisher record and zbMATH 1053.17010 (qou-zx95): Mathematical Research Letters 11(1) (2004), pp. 103-114, DOI 10.4310/MRL.2004.v11.n1.a10; arXiv preprint math/0302130 (v1, 2003-02-11)."
   },
   {
+    "id": "egno2015",
+    "type": "book",
+    "title": "Tensor Categories",
+    "author": [
+      {
+        "family": "Etingof",
+        "given": "Pavel"
+      },
+      {
+        "family": "Gelaki",
+        "given": "Shlomo"
+      },
+      {
+        "family": "Nikshych",
+        "given": "Dmitri"
+      },
+      {
+        "family": "Ostrik",
+        "given": "Victor"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "publisher": "American Mathematical Society",
+    "DOI": "10.1090/surv/205",
+    "URL": "https://doi.org/10.1090/surv/205",
+    "publisher-place": "Providence, RI",
+    "collection-title": "Mathematical Surveys and Monographs",
+    "collection-number": "205",
+    "note": "AMS Mathematical Surveys and Monographs 205; metadata verified via CrossRef (DOI 10.1090/surv/205). Cited for §2.10 (dual objects and non-degenerate pairings in rigid monoidal categories)."
+  },
+  {
     "id": "arxiv-math-0203003v2",
     "type": "article-journal",
     "title": "arXiv:math/0203003v2 [math.QA] 24 Apr 2002",
@@ -16990,6 +17211,31 @@
     },
     "URL": "https://arxiv.org/abs/0811.1338",
     "note": "arXiv:0811.1338"
+  },
+  {
+    "id": "forster1981",
+    "type": "book",
+    "title": "Lectures on Riemann Surfaces",
+    "author": [
+      {
+        "family": "Forster",
+        "given": "Otto"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "DOI": "10.1007/978-1-4612-5961-9",
+    "URL": "https://doi.org/10.1007/978-1-4612-5961-9",
+    "publisher-place": "New York",
+    "collection-title": "Graduate Texts in Mathematics",
+    "collection-number": "81",
+    "note": "Graduate Texts in Mathematics 81; metadata verified via CrossRef (DOI 10.1007/978-1-4612-5961-9). Cited for Theorem 17.14 (the Riemann-Hurwitz formula 2g - 2 = n*(2g' - 2) + b for a non-constant holomorphic map of compact Riemann surfaces)."
   },
   {
     "id": "fortierbourque2023",
@@ -20082,6 +20328,32 @@
     "note": "arXiv:0711.4229v2 [math.QA] (25 Sep 2013). Journal reference not on page 1 and not added. Ingested 2026-11-18 as library/arxiv-0711.4229v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "geiges2008",
+    "type": "book",
+    "title": "An Introduction to Contact Topology",
+    "author": [
+      {
+        "family": "Geiges",
+        "given": "Hansjörg"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "volume": "109",
+    "DOI": "10.1017/CBO9780511611438",
+    "ISBN": "978-0-521-86585-2",
+    "URL": "https://doi.org/10.1017/CBO9780511611438",
+    "collection-title": "Cambridge Studies in Advanced Mathematics",
+    "publisher-place": "Cambridge",
+    "note": "Crossref-verified (DOI 10.1017/CBO9780511611438). Ch. 2 covers Darboux's theorem, contact volume forms, and unitary structure on contact distributions; Ch. 3 covers Legendrian knots in contact 3-manifolds."
+  },
+  {
     "id": "gn2",
     "type": "document",
     "title": "SOME RESULTS ABOUT THE KAUFFMAN BRACKET SKEIN MODULE OF THE TWIST KNOT EXTERIOR",
@@ -20194,24 +20466,6 @@
     "issue": "5",
     "page": "2195-2199",
     "DOI": "10.1103/PhysRev.175.2195"
-  },
-  {
-    "id": "thurston",
-    "type": "document",
-    "title": "The Geometry and Topology of Three-Manifolds",
-    "author": [
-      {
-        "family": "Geometry",
-        "given": "The"
-      },
-      {
-        "family": "Three-Manifolds",
-        "given": "Topology of"
-      }
-    ],
-    "issued": {
-      "raw": "D:20170329"
-    }
   },
   {
     "id": "arxiv-2301.02038v1",
@@ -32252,6 +32506,20 @@
     "note": "PDF library/bn/ — the held copy is the preprint dated 25 April 2009 on its own title page; no journal line is printed on it, so no container-title is recorded here. Unitary representations of the braid group arising from the Hodge theory of cyclic branched coverings of P^1, with their relation to complex reflection groups. Distinct from mcmullen1998, already registered."
   },
   {
+    "id": "arxiv-2509.02365v3",
+    "type": "article-journal",
+    "title": "A quantization of the SL 2 ( C ) Chern-Simons invariant of tangle exteriors",
+    "author": [
+      {
+        "family": "McPhail-Snyder",
+        "given": "Calvin"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2509.02365",
+    "abstract": "We deﬁne a sequence of invariants Zψ N of tangles with ﬂat sl2 connections (i.e. hyperbolic structures) on their complements. These can be interpreted as a geometric twist of the Kashaev invariant or as a quantization of the SL2(C) Chern-Simons invariant. To support the second interpretation we give a new description Iψ of the Chern-Simons invariant of a tangle exterior. Zψ N directly recovers Iψ when N = 1. We build Zψ N using modules over unrestricted quantum sl2 at a root of unity and the holonomy R-matrices previously constructed by the author and Reshetikhin (arXiv:2509.02354). Unlike most previous constructions of geometric quantum invariants Zψ N is deﬁned without any phase ambiguity. It is natural to conjecture that Zψ N is related to the quantization of Chern-Simons theory with complex, noncompact gauge group SL2(C) and we discuss how to interpret our results in this context.",
+    "note": "arXiv:2509.02365"
+  },
+  {
     "id": "arxiv-2404.19155v2",
     "type": "article-journal",
     "title": "Octahedral coordinates from the Wirtinger presentation",
@@ -32319,7 +32587,8 @@
     },
     "publisher": "arXiv",
     "URL": "https://arxiv.org/abs/2509.02365",
-    "number": "2509.02365"
+    "number": "2509.02365",
+    "note": "arXiv:2509.02365v3, ingested at library/arxiv-2509.02365v3/."
   },
   {
     "id": "mcphail-snyder-reshetikhin2025",
@@ -34179,8 +34448,8 @@
         ]
       ]
     },
-    "URL": "https://arxiv.org/abs/math/0008027",
-    "note": "arXiv:math/0008027 [math.GT]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-math-0008027v1/. Rated core in the 2026-11-22 relevance triage of uncited library papers. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
+    "URL": "https://arxiv.org/abs/math/0008027v1",
+    "note": "arXiv:math/0008027v1 [math.GT]. Preprint; no journal reference or DOI added. Held in full at library/arxiv-math-0008027v1/ (21 pp., 7 sections; library block wired 2026-11-28 during qou-g71v audit). Expositions Yokota's ideal-triangulation saddle-point derivation of hyperbolic volume from Kashaev's invariant."
   },
   {
     "id": "murakami-murakami2001",
@@ -34210,6 +34479,47 @@
     "DOI": "10.1007/BF02392716",
     "URL": "https://arxiv.org/abs/math/9905075v2",
     "note": "Acta Math. 186 (2001), no. 1, 85-104; arXiv:math/9905075v2 (ingested as library/arxiv-math-9905075v2, 18 pp., 5 sections, 14 extracted candidates; PDF not committed under arXiv assumed-1991-2003 licence). Proves Theorem 4.9 identifying Kashaev's quantum-dilogarithm invariant <L>_N with the normalized N-colored Jones polynomial J_N(L) at the primitive N-th root of unity and formulates the Simplicial Volume Conjecture (Conjecture 5.1). Verified via Crossref & arXiv APIs (2026-11-28)."
+  },
+  {
+    "id": "murakami-murakami-okamoto-takata-yokota2002",
+    "type": "article-journal",
+    "title": "Kashaev's Conjecture and the Chern-Simons Invariants of Knots and Links",
+    "author": [
+      {
+        "family": "Murakami",
+        "given": "Hitoshi"
+      },
+      {
+        "family": "Murakami",
+        "given": "Jun"
+      },
+      {
+        "family": "Okamoto",
+        "given": "Miyuki"
+      },
+      {
+        "family": "Takata",
+        "given": "Toshie"
+      },
+      {
+        "family": "Yokota",
+        "given": "Yoshiyuki"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Experimental Mathematics",
+    "volume": "11",
+    "issue": "3",
+    "page": "427-435",
+    "DOI": "10.1080/10586458.2002.10504485",
+    "URL": "https://arxiv.org/abs/math/0108087",
+    "note": "Experiment. Math. 11 (2002), no. 3, 427-435; arXiv:math/0108087. Formulates the Complexified Volume Conjecture 2*pi * lim_{N->inf} log J_N(K; exp(2*pi*i/N)) / N = Vol(K) + i*CS(K) (cited as [49] in murakami2008-acta-vietnam Conjecture 2.2), complementing the real-modulus Conjecture 5.1 of murakami-murakami2001. Verified via Crossref API & library/0803219 (2026-11-28)."
   },
   {
     "id": "murakami2004",
@@ -41512,6 +41822,47 @@
     "note": "arXiv:2605.09605"
   },
   {
+    "id": "arxiv-1004.2461v2",
+    "type": "article-journal",
+    "title": "Sasaki-Einstein Manifolds",
+    "author": [
+      {
+        "family": "Sparks",
+        "given": "James"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/1004.2461",
+    "note": "arXiv:1004.2461"
+  },
+  {
+    "id": "sparks2011",
+    "type": "article-journal",
+    "title": "Sasaki-Einstein Manifolds",
+    "author": [
+      {
+        "family": "Sparks",
+        "given": "James"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Surveys in Differential Geometry",
+    "volume": "16",
+    "issue": "1",
+    "page": "265-324",
+    "DOI": "10.4310/SDG.2011.v16.n1.a6",
+    "URL": "https://arxiv.org/abs/1004.2461",
+    "note": "arXiv:1004.2461v2, ingested at library/arxiv-1004.2461v2/ (58 pp., 9 sections, 67 candidates); Crossref-verified DOI 10.4310/SDG.2011.v16.n1.a6."
+  },
+  {
     "id": "arxiv-1811.05376v4",
     "type": "article-journal",
     "title": "Resurgence Analysis of Quantum Invariants of Seifert Fibered Homology Spheres",
@@ -43338,6 +43689,20 @@
     "note": "arXiv:alg-geom/9408004"
   },
   {
+    "id": "thurston",
+    "type": "document",
+    "title": "The Geometry and Topology of Three-Manifolds",
+    "author": [
+      {
+        "family": "Thurston",
+        "given": "William P."
+      }
+    ],
+    "issued": {
+      "raw": "D:20180927"
+    }
+  },
+  {
     "id": "thurston1978",
     "type": "book",
     "title": "The Geometry and Topology of Three-Manifolds",
@@ -43355,8 +43720,8 @@
       ]
     },
     "publisher": "Princeton University lecture notes",
-    "URL": "https://www.msri.org/publications/books/gt3m/",
-    "note": "Original lecture notes establishing the ideal-tetrahedron PDF library/thurston/ — the extractor had taken the byline as the title, so a title match could not find this entry.decomposition of hyperbolic 3-manifolds and the Bloch-Wigner volume formula $V = \\sum D(z_i)$ used in the crossing-graded expansion of the categorical mass endomorphism."
+    "URL": "https://library.slmath.org/books/gt3m/",
+    "note": "Electronic edition v1.1 (MSRI/SLMath, March 2002) of the 1978-1980 Princeton University lecture notes (Chapters 1-9, 11, 13, and index; Chapter 7 by J. W. Milnor), ingested in full at library/thurston/ (379 pp., 128 sections, 294 candidates). Establishes hyperbolic Dehn surgery, ideal-tetrahedron gluing consistency conditions (Ch. 4, §§4.1-4.5), the two-tetrahedra hyperbolic structure on the figure-eight knot complement (§3.1, §4.3), and the Lobachevsky/Bloch-Wigner ideal-simplex volume formula (Ch. 7)."
   },
   {
     "id": "arxiv-2604.05244v1",

@@ -257,11 +257,11 @@
           "heading": false
         },
         {
-          "term": "loop invariants",
+          "term": "klv",
           "heading": false
         },
         {
-          "term": "klv",
+          "term": "loop invariants",
           "heading": false
         },
         {
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "det mathbf",
+          "term": "mathbf lambda",
           "heading": false
         },
         {
-          "term": "mathbf lambda",
+          "term": "det mathbf",
           "heading": false
         },
         {
@@ -799,11 +799,11 @@
       "heading": false
     },
     {
-      "term": "mathbf square",
+      "term": "alpha mathbf",
       "heading": false
     },
     {
-      "term": "alpha mathbf",
+      "term": "mathbf square",
       "heading": false
     },
     {

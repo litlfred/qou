@@ -1165,11 +1165,11 @@
           "heading": false
         },
         {
-          "term": "matrix factorizations",
+          "term": "aux sec",
           "heading": false
         },
         {
-          "term": "aux sec",
+          "term": "matrix factorizations",
           "heading": false
         },
         {
@@ -2419,11 +2419,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "mfsc",
           "heading": false
         },
         {
-          "term": "mfsc",
+          "term": "equivariant matrix",
           "heading": false
         }
       ],
@@ -3132,11 +3132,11 @@
           "heading": false
         },
         {
-          "term": "regular",
+          "term": "lhs",
           "heading": false
         },
         {
-          "term": "lhs",
+          "term": "regular",
           "heading": false
         },
         {
@@ -3216,11 +3216,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ideal",
+          "term": "realize",
           "heading": false
         },
         {
-          "term": "realize",
+          "term": "ideal",
           "heading": false
         },
         {
@@ -3756,11 +3756,11 @@
           "heading": true
         },
         {
-          "term": "hilb free",
+          "term": "kbn",
           "heading": false
         },
         {
-          "term": "kbn",
+          "term": "hilb free",
           "heading": false
         },
         {
@@ -4079,7 +4079,7 @@
           "heading": false
         },
         {
-          "term": "link homology",
+          "term": "matrix factorizations",
           "heading": false
         }
       ],

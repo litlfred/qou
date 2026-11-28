@@ -528,11 +528,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifold",
+          "term": "jvv",
           "heading": false
         },
         {
-          "term": "jvv",
+          "term": "lagrangian submanifold",
           "heading": false
         },
         {
@@ -852,15 +852,15 @@
           "heading": false
         },
         {
+          "term": "jreg",
+          "heading": false
+        },
+        {
           "term": "symplectic ﬁbration",
           "heading": false
         },
         {
           "term": "parametrized moduli",
-          "heading": false
-        },
-        {
-          "term": "jreg",
           "heading": false
         },
         {
@@ -892,11 +892,11 @@
           "heading": false
         },
         {
-          "term": "horizontal section",
+          "term": "kτl",
           "heading": false
         },
         {
-          "term": "kτl",
+          "term": "horizontal section",
           "heading": false
         },
         {
@@ -978,10 +978,6 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "symplectic ﬁbration",
-      "heading": false
-    },
-    {
       "term": "exact symplectic",
       "heading": true
     },
@@ -990,15 +986,19 @@
       "heading": false
     },
     {
-      "term": "lefschetz ﬁbration",
+      "term": "symplectic ﬁbration",
       "heading": false
     },
     {
-      "term": "symplectic parallel",
+      "term": "exact lefschetz",
       "heading": false
     },
     {
       "term": "lagrangian boundary",
+      "heading": false
+    },
+    {
+      "term": "symplectic parallel",
       "heading": false
     },
     {

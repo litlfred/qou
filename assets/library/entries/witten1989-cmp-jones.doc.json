@@ -165,11 +165,11 @@
           "heading": false
         },
         {
-          "term": "gromov theories",
+          "term": "field theories",
           "heading": false
         },
         {
-          "term": "field theories",
+          "term": "gromov theories",
           "heading": false
         },
         {
@@ -240,7 +240,7 @@
           "heading": false
         },
         {
-          "term": "chern-simons invariant",
+          "term": "abelian gauge",
           "heading": false
         }
       ],
@@ -336,7 +336,7 @@
           "heading": false
         },
         {
-          "term": "wilson lines",
+          "term": "conformal field",
           "heading": false
         }
       ],
@@ -380,11 +380,11 @@
           "heading": false
         },
         {
-          "term": "complicated piece",
+          "term": "ffl",
           "heading": false
         },
         {
-          "term": "ffl",
+          "term": "complicated piece",
           "heading": false
         }
       ],
@@ -448,11 +448,11 @@
           "heading": false
         },
         {
-          "term": "solid torus",
+          "term": "verlinde basis",
           "heading": false
         },
         {
-          "term": "verlinde basis",
+          "term": "solid torus",
           "heading": false
         },
         {
@@ -652,7 +652,7 @@
           "heading": false
         },
         {
-          "term": "massive gauge",
+          "term": "templeton",
           "heading": false
         }
       ],

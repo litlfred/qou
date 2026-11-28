@@ -882,11 +882,11 @@
           "heading": false
         },
         {
-          "term": "geometric model",
+          "term": "becomes scale",
           "heading": false
         },
         {
-          "term": "becomes scale",
+          "term": "geometric model",
           "heading": false
         }
       ],
@@ -1146,6 +1146,10 @@
           "heading": false
         },
         {
+          "term": "ϕij",
+          "heading": false
+        },
+        {
           "term": "x2y",
           "heading": false
         },
@@ -1163,10 +1167,6 @@
         },
         {
           "term": "linear system",
-          "heading": false
-        },
-        {
-          "term": "weierstrass",
           "heading": false
         }
       ],
@@ -1766,7 +1766,7 @@
           "heading": false
         },
         {
-          "term": "spectral curves",
+          "term": "yang-mills theory",
           "heading": false
         }
       ],

@@ -741,12 +741,12 @@
           "heading": false
         },
         {
-          "term": "join",
-          "heading": true
-        },
-        {
           "term": "dedekind zeta",
           "heading": false
+        },
+        {
+          "term": "join",
+          "heading": true
         },
         {
           "term": "census volumes",
@@ -933,12 +933,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "whitehead",
-          "heading": true
-        },
-        {
           "term": "simplest hyperbolic",
           "heading": false
+        },
+        {
+          "term": "whitehead",
+          "heading": true
         },
         {
           "term": "link",
@@ -1153,11 +1153,11 @@
           "heading": true
         },
         {
-          "term": "cubical octahedral",
+          "term": "dodecahedral icosahedral",
           "heading": false
         },
         {
-          "term": "dodecahedral icosahedral",
+          "term": "cubical octahedral",
           "heading": false
         },
         {
@@ -1464,11 +1464,11 @@
           "heading": false
         },
         {
-          "term": "dedekind-zeta invariant",
+          "term": "rational dedekind-zeta",
           "heading": false
         },
         {
-          "term": "rational dedekind-zeta",
+          "term": "dedekind-zeta invariant",
           "heading": false
         },
         {

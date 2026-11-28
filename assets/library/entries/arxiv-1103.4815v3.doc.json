@@ -620,7 +620,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "smooth gamma",
+          "term": "gamma big",
           "heading": false
         },
         {
@@ -628,7 +628,7 @@
           "heading": false
         },
         {
-          "term": "gamma big",
+          "term": "smooth gamma",
           "heading": false
         },
         {
@@ -700,11 +700,11 @@
           "heading": false
         },
         {
-          "term": "bundle gerbe",
+          "term": "grb gamma",
           "heading": false
         },
         {
-          "term": "grb gamma",
+          "term": "bundle gerbe",
           "heading": false
         },
         {
@@ -896,11 +896,11 @@
           "heading": false
         },
         {
-          "term": "surjective submersion",
+          "term": "submersion functor",
           "heading": false
         },
         {
-          "term": "submersion functor",
+          "term": "surjective submersion",
           "heading": false
         }
       ],
@@ -932,11 +932,11 @@
           "heading": false
         },
         {
-          "term": "cong zwoabun",
+          "term": "grb gamma",
           "heading": false
         },
         {
-          "term": "grb gamma",
+          "term": "cong zwoabun",
           "heading": false
         },
         {
@@ -1281,11 +1281,11 @@
       "heading": false
     },
     {
-      "term": "gamma bundle",
+      "term": "smooth gamma",
       "heading": false
     },
     {
-      "term": "smooth gamma",
+      "term": "gamma bundle",
       "heading": false
     },
     {

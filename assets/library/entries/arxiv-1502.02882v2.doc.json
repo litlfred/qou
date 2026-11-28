@@ -322,11 +322,11 @@
           "heading": false
         },
         {
-          "term": "admits pivotal",
+          "term": "fusion categories",
           "heading": false
         },
         {
-          "term": "fusion categories",
+          "term": "admits pivotal",
           "heading": false
         },
         {
@@ -781,12 +781,12 @@
           "heading": false
         },
         {
-          "term": "double dual",
-          "heading": true
-        },
-        {
           "term": "defn omega",
           "heading": false
+        },
+        {
+          "term": "double dual",
+          "heading": true
         },
         {
           "term": "monoidal endofunctor",
@@ -813,11 +813,11 @@
           "heading": false
         },
         {
-          "term": "pivotal",
-          "heading": true
+          "term": "pivotal indicators",
+          "heading": false
         },
         {
-          "term": "pivotal indicators",
+          "term": "piv",
           "heading": false
         }
       ],
@@ -901,11 +901,11 @@
           "heading": false
         },
         {
-          "term": "pivotal structure",
+          "term": "fusion category",
           "heading": false
         },
         {
-          "term": "fusion category",
+          "term": "pivotal structure",
           "heading": false
         },
         {
@@ -1303,11 +1303,11 @@
       "heading": false
     },
     {
-      "term": "text pivotal",
+      "term": "label fusion",
       "heading": false
     },
     {
-      "term": "label fusion",
+      "term": "text pivotal",
       "heading": false
     },
     {
@@ -1315,12 +1315,12 @@
       "heading": false
     },
     {
-      "term": "pivotal structure",
-      "heading": false
-    },
-    {
       "term": "fusion categories",
       "heading": true
+    },
+    {
+      "term": "pivotal structure",
+      "heading": false
     }
   ],
   "pageLabels": [

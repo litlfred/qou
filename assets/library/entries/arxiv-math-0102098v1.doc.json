@@ -335,7 +335,7 @@
           "heading": true
         },
         {
-          "term": "centre",
+          "term": "ram",
           "heading": false
         }
       ],
@@ -539,11 +539,11 @@
           "heading": false
         },
         {
-          "term": "skein",
+          "term": "c1c",
           "heading": false
         },
         {
-          "term": "c1c",
+          "term": "skein",
           "heading": false
         },
         {
@@ -639,11 +639,11 @@
           "heading": false
         },
         {
-          "term": "braid groups",
+          "term": "theory ramiﬁcations",
           "heading": false
         },
         {
-          "term": "theory ramiﬁcations",
+          "term": "braid groups",
           "heading": false
         }
       ],

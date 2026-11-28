@@ -377,6 +377,10 @@
           "heading": false
         },
         {
+          "term": "half-inﬁnite space",
+          "heading": false
+        },
+        {
           "term": "limit theorems",
           "heading": false
         },
@@ -394,10 +398,6 @@
         },
         {
           "term": "article",
-          "heading": false
-        },
-        {
-          "term": "inﬁnite",
           "heading": false
         }
       ],
@@ -480,11 +480,11 @@
           "heading": true
         },
         {
-          "term": "directed",
+          "term": "quad text",
           "heading": false
         },
         {
-          "term": "quad text",
+          "term": "directed",
           "heading": false
         },
         {
@@ -496,11 +496,11 @@
           "heading": false
         },
         {
-          "term": "corner",
+          "term": "normalized free",
           "heading": false
         },
         {
-          "term": "normalized free",
+          "term": "corner",
           "heading": false
         },
         {
@@ -1288,12 +1288,12 @@
       "heading": false
     },
     {
-      "term": "one-point kpz",
-      "heading": false
-    },
-    {
       "term": "kpz limit",
       "heading": true
+    },
+    {
+      "term": "one-point kpz",
+      "heading": false
     },
     {
       "term": "periodic kpz",

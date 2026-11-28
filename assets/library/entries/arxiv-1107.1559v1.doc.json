@@ -231,11 +231,11 @@
           "heading": false
         },
         {
-          "term": "lambda right",
+          "term": "gell mann",
           "heading": false
         },
         {
-          "term": "gell mann",
+          "term": "lambda right",
           "heading": false
         },
         {
@@ -291,11 +291,11 @@
           "heading": false
         },
         {
-          "term": "isotopic spin",
+          "term": "frac left",
           "heading": false
         },
         {
-          "term": "frac left",
+          "term": "isotopic spin",
           "heading": false
         },
         {
@@ -425,10 +425,6 @@
       "heading": false
     },
     {
-      "term": "left right",
-      "heading": false
-    },
-    {
       "term": "right frac",
       "heading": false
     },
@@ -458,6 +454,10 @@
     },
     {
       "term": "psi left",
+      "heading": false
+    },
+    {
+      "term": "dagger nonumber",
       "heading": false
     }
   ],

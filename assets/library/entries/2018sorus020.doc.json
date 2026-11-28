@@ -1396,12 +1396,12 @@
           "heading": true
         },
         {
-          "term": "incompressible",
-          "heading": true
-        },
-        {
           "term": "character varieties",
           "heading": false
+        },
+        {
+          "term": "incompressible",
+          "heading": true
         }
       ],
       "extract": "Culler-Shalen theory, group acting on trees and incompressible surfaces In this section we partially describe the so-called Culler-Shalen theory. In seminal articles [CS83, CS84], Marc Culler and Peter Shalen managed to use both tree- theoretical techniques introduced by Hyman Bass and Jean-Pierre Serre in [SB77] and character varieties to study the topology of 3-manifolds. In Subsections 1,2,3 we describe the",
@@ -1496,11 +1496,11 @@
           "heading": true
         },
         {
-          "term": "g1g",
+          "term": "stabilizes vertex",
           "heading": false
         },
         {
-          "term": "stabilizes vertex",
+          "term": "g1g",
           "heading": false
         },
         {
@@ -1688,11 +1688,11 @@
           "heading": false
         },
         {
-          "term": "incompressible",
+          "term": "tree",
           "heading": false
         },
         {
-          "term": "tree",
+          "term": "incompressible",
           "heading": false
         },
         {
@@ -2211,11 +2211,11 @@
           "heading": false
         },
         {
-          "term": "ideal points",
+          "term": "por",
           "heading": false
         },
         {
-          "term": "por",
+          "term": "ideal points",
           "heading": false
         },
         {
@@ -2391,11 +2391,11 @@
           "heading": true
         },
         {
-          "term": "abelian",
+          "term": "shalen",
           "heading": false
         },
         {
-          "term": "shalen",
+          "term": "abelian",
           "heading": false
         },
         {
@@ -2989,12 +2989,12 @@
       "heading": true
     },
     {
-      "term": "reidemeister torsion",
-      "heading": true
-    },
-    {
       "term": "torsion ov-module",
       "heading": false
+    },
+    {
+      "term": "reidemeister torsion",
+      "heading": true
     },
     {
       "term": "deﬁne tor",

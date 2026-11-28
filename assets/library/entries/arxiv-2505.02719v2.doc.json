@@ -487,7 +487,7 @@
           "heading": false
         },
         {
-          "term": "pure bending",
+          "term": "total energies",
           "heading": false
         }
       ],
@@ -530,11 +530,11 @@
           "heading": false
         },
         {
-          "term": "norm widetilde",
+          "term": "ceq infty",
           "heading": false
         },
         {
-          "term": "ceq infty",
+          "term": "norm widetilde",
           "heading": false
         },
         {
@@ -1134,11 +1134,11 @@
           "heading": false
         },
         {
-          "term": "squared seminorm",
+          "term": "bilipschitz constants",
           "heading": false
         },
         {
-          "term": "bilipschitz constants",
+          "term": "squared seminorm",
           "heading": false
         },
         {
@@ -1312,7 +1312,7 @@
       "heading": false
     },
     {
-      "term": "ceq reg",
+      "term": "cdot ceq",
       "heading": false
     }
   ],

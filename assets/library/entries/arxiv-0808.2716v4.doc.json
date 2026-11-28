@@ -436,11 +436,11 @@
           "heading": false
         },
         {
-          "term": "horoball neighborhoods",
+          "term": "cusp metrics",
           "heading": false
         },
         {
-          "term": "cusp metrics",
+          "term": "horoball neighborhoods",
           "heading": false
         },
         {
@@ -628,11 +628,11 @@
           "heading": false
         },
         {
-          "term": "cusp area",
+          "term": "volume3braids",
           "heading": false
         },
         {
-          "term": "volume3braids",
+          "term": "cusp area",
           "heading": false
         },
         {
@@ -1040,12 +1040,12 @@
           "heading": false
         },
         {
-          "term": "horosphere",
-          "heading": true
-        },
-        {
           "term": "cos eta",
           "heading": false
+        },
+        {
+          "term": "horosphere",
+          "heading": true
         },
         {
           "term": "horosize",
@@ -1112,7 +1112,7 @@
           "heading": false
         },
         {
-          "term": "horoball",
+          "term": "geq sqrt",
           "heading": false
         }
       ],
@@ -1164,11 +1164,11 @@
           "heading": false
         },
         {
-          "term": "disjoint horospheres",
+          "term": "ptorus-area",
           "heading": false
         },
         {
-          "term": "ptorus-area",
+          "term": "disjoint horospheres",
           "heading": false
         },
         {
@@ -1180,11 +1180,11 @@
           "heading": false
         },
         {
-          "term": "horoball neighborhood",
+          "term": "cusp neighborhood",
           "heading": false
         },
         {
-          "term": "cusp neighborhood",
+          "term": "horoball neighborhood",
           "heading": false
         },
         {
@@ -1272,11 +1272,11 @@
           "heading": false
         },
         {
-          "term": "bridge link",
+          "term": "disjoint-disks",
           "heading": false
         },
         {
-          "term": "disjoint-disks",
+          "term": "bridge link",
           "heading": false
         },
         {
@@ -1682,16 +1682,16 @@
       "heading": false
     },
     {
-      "term": "cusp metrics",
-      "heading": false
-    },
-    {
       "term": "cusp shapes",
       "heading": true
     },
     {
       "term": "ford domain",
       "heading": true
+    },
+    {
+      "term": "cusp metrics",
+      "heading": false
     },
     {
       "term": "hyperbolic bridge",

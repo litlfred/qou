@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "pwz",
           "heading": false
         },
         {
-          "term": "pwz",
+          "term": "colored jones",
           "heading": false
         },
         {
@@ -701,6 +701,10 @@
           "heading": false
         },
         {
+          "term": "g-colored jones",
+          "heading": false
+        },
+        {
           "term": "hilbert dimension",
           "heading": false
         },
@@ -723,10 +727,6 @@
         {
           "term": "rank",
           "heading": true
-        },
-        {
-          "term": "discrete function",
-          "heading": false
         }
       ],
       "extract": "The purpose of this section is to formulate a generalization of the characteristic and deformation varieties of a knot to higher rank groups. Consider a simple simply connected compact Lie group G with Lie algebra g and complexiﬁed group G \u0000 . Let Λ ∼= \u0002 r denote its weight lattice, which is a free abelian group of rank r, the rank of G, and let Λ+ ∼= \u0001 r denote the cone of positive dominant weights. One can deﬁne",

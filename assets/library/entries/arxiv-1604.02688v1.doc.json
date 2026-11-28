@@ -614,11 +614,11 @@
           "heading": true
         },
         {
-          "term": "cusp equations",
+          "term": "eqns sum",
           "heading": false
         },
         {
-          "term": "eqns sum",
+          "term": "cusp equations",
           "heading": false
         },
         {
@@ -626,11 +626,11 @@
           "heading": false
         },
         {
-          "term": "edges opposite",
+          "term": "label log",
           "heading": false
         },
         {
-          "term": "label log",
+          "term": "edges opposite",
           "heading": false
         },
         {
@@ -1374,11 +1374,11 @@
           "heading": false
         },
         {
-          "term": "non-peripheral normal",
+          "term": "torus tilde",
           "heading": false
         },
         {
-          "term": "torus tilde",
+          "term": "non-peripheral normal",
           "heading": false
         },
         {
@@ -1749,7 +1749,7 @@
           "heading": false
         },
         {
-          "term": "tetrahedra",
+          "term": "resp",
           "heading": false
         }
       ],

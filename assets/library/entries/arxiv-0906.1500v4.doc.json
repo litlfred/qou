@@ -1186,12 +1186,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "whitehead link",
-          "heading": true
-        },
-        {
           "term": "polytors otad",
           "heading": false
+        },
+        {
+          "term": "whitehead link",
+          "heading": true
         },
         {
           "term": "otad varphi",
@@ -1506,7 +1506,7 @@
           "heading": false
         },
         {
-          "term": "naturality",
+          "term": "acyclic",
           "heading": false
         }
       ],

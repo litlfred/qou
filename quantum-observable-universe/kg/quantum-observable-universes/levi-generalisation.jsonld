@@ -19,6 +19,9 @@
     "papers/quantum-observable-universe/blocks/rem-c-aether-via-levi"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-harmonic-form",
+  "cites": [
+    "references/dragomir-tomassini2006"
+  ],
   "tags": [
     "cr-geometry",
     "levi-form"

@@ -1616,11 +1616,11 @@
           "heading": false
         },
         {
-          "term": "afp",
+          "term": "deg ell",
           "heading": false
         },
         {
-          "term": "deg ell",
+          "term": "afp",
           "heading": false
         },
         {
@@ -1868,12 +1868,12 @@
           "heading": false
         },
         {
-          "term": "measure",
-          "heading": true
-        },
-        {
           "term": "mathbb dif",
           "heading": false
+        },
+        {
+          "term": "measure",
+          "heading": true
         },
         {
           "term": "carleman",
@@ -2467,11 +2467,11 @@
           "heading": false
         },
         {
-          "term": "piotr sniady",
+          "term": "random young",
           "heading": false
         },
         {
-          "term": "random young",
+          "term": "piotr sniady",
           "heading": false
         }
       ],

@@ -720,11 +720,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite subsets",
+          "term": "non-negative activity",
           "heading": false
         },
         {
-          "term": "non-negative activity",
+          "term": "ﬁnite subsets",
           "heading": false
         },
         {
@@ -840,12 +840,12 @@
           "heading": false
         },
         {
-          "term": "lebesgue measure",
-          "heading": false
-        },
-        {
           "term": "hard-core",
           "heading": true
+        },
+        {
+          "term": "lebesgue measure",
+          "heading": false
         },
         {
           "term": "snippet",
@@ -904,12 +904,12 @@
           "heading": false
         },
         {
-          "term": "hard spheres",
-          "heading": true
-        },
-        {
           "term": "one-dimensional tonks",
           "heading": false
+        },
+        {
+          "term": "hard spheres",
+          "heading": true
         },
         {
           "term": "cluster expansions",
@@ -952,11 +952,11 @@
           "heading": false
         },
         {
-          "term": "cluster expansions",
+          "term": "kolesnikov",
           "heading": false
         },
         {
-          "term": "kolesnikov",
+          "term": "cluster expansions",
           "heading": false
         },
         {

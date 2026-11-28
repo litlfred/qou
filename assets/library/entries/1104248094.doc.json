@@ -412,11 +412,11 @@
           "heading": false
         },
         {
-          "term": "cyclic homology",
+          "term": "poisson lie",
           "heading": false
         },
         {
-          "term": "poisson lie",
+          "term": "cyclic homology",
           "heading": false
         },
         {
@@ -668,7 +668,7 @@
           "heading": false
         },
         {
-          "term": "g-weyl group",
+          "term": "right a-module",
           "heading": false
         }
       ],

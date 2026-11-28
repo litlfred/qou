@@ -213,15 +213,15 @@
           "heading": false
         },
         {
-          "term": "cross-product times",
-          "heading": false
-        },
-        {
           "term": "overline langle",
           "heading": false
         },
         {
           "term": "mathbb acted",
+          "heading": false
+        },
+        {
+          "term": "cross-product times",
           "heading": false
         },
         {
@@ -361,11 +361,11 @@
           "heading": false
         },
         {
-          "term": "projective line",
+          "term": "end array",
           "heading": false
         },
         {
-          "term": "end array",
+          "term": "projective line",
           "heading": false
         },
         {

@@ -1478,7 +1478,7 @@
           "heading": false
         },
         {
-          "term": "norm cite",
+          "term": "mcmullen cite",
           "heading": false
         },
         {
@@ -1917,11 +1917,11 @@
           "heading": false
         },
         {
-          "term": "branched covers",
+          "term": "theta dots",
           "heading": false
         },
         {
-          "term": "theta dots",
+          "term": "branched covers",
           "heading": false
         },
         {
@@ -1937,12 +1937,12 @@
           "heading": false
         },
         {
-          "term": "homology",
-          "heading": true
-        },
-        {
           "term": "int theta",
           "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": true
         }
       ],
       "extract": "\\label{section:cycliccovers} Let $K\\subset S^3$ be a knot. We denote by $H\\mathrel{\\mathop:}=H_1(S^3\\setminus \\nu K;\\mathbb{Z}[t^{\\pm 1}])$ its Alexander module. Given $n\\in \\mathbb{N}$ we denote by $L_n$ the $n$--fold cyclic branched cover of $K$. Recall that we have a canonical isomorphism $H/(t^n-1)\\cong H_1(L_n)$. Put differently, the Alexander module determines the homology of the branched covers. In the same",
@@ -2376,11 +2376,11 @@
           "heading": false
         },
         {
-          "term": "alexander polynomials",
+          "term": "enumerate item",
           "heading": false
         },
         {
-          "term": "enumerate item",
+          "term": "alexander polynomials",
           "heading": false
         },
         {
@@ -2490,16 +2490,16 @@
       "heading": false
     },
     {
-      "term": "twisted reidemeister",
-      "heading": true
-    },
-    {
       "term": "order alexander",
       "heading": true
     },
     {
       "term": "non--commutative alexander",
       "heading": false
+    },
+    {
+      "term": "alexander invariants",
+      "heading": true
     }
   ],
   "pageLabels": [

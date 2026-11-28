@@ -648,11 +648,11 @@
           "heading": false
         },
         {
-          "term": "regge region",
+          "term": "compton scattering",
           "heading": false
         },
         {
-          "term": "compton scattering",
+          "term": "regge region",
           "heading": false
         },
         {
@@ -1129,11 +1129,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "transverse cross",
+          "term": "longitudinal cross",
           "heading": false
         },
         {
-          "term": "longitudinal cross",
+          "term": "transverse cross",
           "heading": false
         },
         {
@@ -1197,11 +1197,11 @@
           "heading": false
         },
         {
-          "term": "χpt",
+          "term": "chiral limit",
           "heading": false
         },
         {
-          "term": "chiral limit",
+          "term": "χpt",
           "heading": false
         },
         {
@@ -1241,11 +1241,11 @@
           "heading": false
         },
         {
-          "term": "ﬁgure",
+          "term": "diﬀerence",
           "heading": false
         },
         {
-          "term": "diﬀerence",
+          "term": "ﬁgure",
           "heading": false
         },
         {
@@ -2404,12 +2404,12 @@
       "heading": true
     },
     {
-      "term": "inelastic region",
-      "heading": false
-    },
-    {
       "term": "cross sections",
       "heading": true
+    },
+    {
+      "term": "inelastic region",
+      "heading": false
     },
     {
       "term": "compton amplitude",

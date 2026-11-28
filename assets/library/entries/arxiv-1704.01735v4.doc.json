@@ -434,12 +434,12 @@
           "heading": false
         },
         {
-          "term": "pezzo surface",
-          "heading": false
-        },
-        {
           "term": "octavic",
           "heading": true
+        },
+        {
+          "term": "pezzo surface",
+          "heading": false
         },
         {
           "term": "sextic curve",

@@ -365,15 +365,15 @@
           "heading": false
         },
         {
-          "term": "p-2n",
-          "heading": false
-        },
-        {
           "term": "begin bmatrix",
           "heading": false
         },
         {
-          "term": "bmatrix end",
+          "term": "p-2n",
+          "heading": false
+        },
+        {
+          "term": "geq frac",
           "heading": false
         }
       ],

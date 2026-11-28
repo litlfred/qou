@@ -515,11 +515,11 @@
           "heading": false
         },
         {
-          "term": "difference equation",
+          "term": "linear difference",
           "heading": false
         },
         {
-          "term": "linear difference",
+          "term": "difference equation",
           "heading": false
         },
         {
@@ -778,12 +778,12 @@
           "heading": false
         },
         {
-          "term": "convex hull",
-          "heading": false
-        },
-        {
           "term": "algorithm",
           "heading": true
+        },
+        {
+          "term": "convex hull",
+          "heading": false
         }
       ],
       "extract": "\\label{sub.algorithm} In this section we review an algorithm to obtain a fundamental matrix solution to a $q$-holonomic module given by Dreyfus~\\cite{Dreyfus:building} using the $q$-Borel and the $q$-Laplace transform. Let us describe the main steps here. \\noindent $\\bullet$ Choose a cyclic vector to present a $q$-holonomic module in the form of a linear $q$-difference equation \\be \\label{qdiffeqn} \\sum_{j=0}^r a_j",
@@ -970,11 +970,11 @@
           "heading": false
         },
         {
-          "term": "cyclic vector",
+          "term": "ref lem",
           "heading": false
         },
         {
-          "term": "ref lem",
+          "term": "cyclic vector",
           "heading": false
         }
       ],
@@ -1320,7 +1320,7 @@
           "heading": false
         },
         {
-          "term": "cut",
+          "term": "concludes",
           "heading": false
         }
       ],
@@ -1576,11 +1576,11 @@
           "heading": false
         },
         {
-          "term": "lap bor",
+          "term": "ell frac",
           "heading": false
         },
         {
-          "term": "ell frac",
+          "term": "lap bor",
           "heading": false
         },
         {

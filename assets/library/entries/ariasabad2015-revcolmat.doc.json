@@ -703,11 +703,11 @@
           "heading": false
         },
         {
-          "term": "cyclic group",
+          "term": "aut",
           "heading": false
         },
         {
-          "term": "aut",
+          "term": "cyclic group",
           "heading": false
         },
         {
@@ -935,11 +935,11 @@
           "heading": false
         },
         {
-          "term": "bcn",
+          "term": "basis elements",
           "heading": false
         },
         {
-          "term": "basis elements",
+          "term": "bcn",
           "heading": false
         }
       ],

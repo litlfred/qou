@@ -343,11 +343,11 @@
           "heading": false
         },
         {
-          "term": "model incorporating",
+          "term": "ferreira",
           "heading": false
         },
         {
-          "term": "ferreira",
+          "term": "model incorporating",
           "heading": false
         }
       ],
@@ -858,11 +858,11 @@
           "heading": true
         },
         {
-          "term": "top-right panel",
+          "term": "minimum permissible",
           "heading": false
         },
         {
-          "term": "minimum permissible",
+          "term": "top-right panel",
           "heading": false
         },
         {
@@ -882,7 +882,7 @@
           "heading": false
         },
         {
-          "term": "permissible value",
+          "term": "radial profiles",
           "heading": false
         }
       ],
@@ -1110,19 +1110,19 @@
           "heading": false
         },
         {
-          "term": "hep-th",
-          "heading": false
-        },
-        {
           "term": "arodz",
           "heading": false
         },
         {
-          "term": "compact q-balls",
+          "term": "hep-th",
           "heading": false
         },
         {
           "term": "klimas",
+          "heading": false
+        },
+        {
+          "term": "compact q-balls",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "compact q-balls",
+      "term": "compacton solutions",
       "heading": true
     },
     {
-      "term": "compacton solutions",
+      "term": "compact q-balls",
       "heading": true
     },
     {

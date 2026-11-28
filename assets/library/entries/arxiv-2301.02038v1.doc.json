@@ -239,11 +239,11 @@
           "heading": false
         },
         {
-          "term": "horizontal cohomology",
+          "term": "pdes",
           "heading": false
         },
         {
-          "term": "pdes",
+          "term": "horizontal cohomology",
           "heading": false
         },
         {
@@ -613,11 +613,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sym bullet",
+          "term": "mathfrak big",
           "heading": false
         },
         {
-          "term": "mathfrak big",
+          "term": "sym bullet",
           "heading": false
         },
         {
@@ -713,10 +713,6 @@
           "heading": true
         },
         {
-          "term": "secondary dos",
-          "heading": false
-        },
-        {
           "term": "graded dos",
           "heading": false
         },
@@ -738,6 +734,10 @@
         },
         {
           "term": "manifold mathscr",
+          "heading": false
+        },
+        {
+          "term": "omega bullet",
           "heading": false
         }
       ],
@@ -862,11 +862,11 @@
       "heading": false
     },
     {
-      "term": "submanifold mathscr",
+      "term": "mathscr gamma",
       "heading": false
     },
     {
-      "term": "mathscr gamma",
+      "term": "submanifold mathscr",
       "heading": false
     }
   ],

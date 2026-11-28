@@ -20,6 +20,10 @@
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-weight-decomposition",
+  "cites": [
+    "references/dragomir-tomassini2006",
+    "references/boyer-galicki1999"
+  ],
   "tags": [
     "calabi-yau",
     "k3",

@@ -297,12 +297,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sisj sjsi",
-          "heading": false
-        },
-        {
           "term": "braids",
           "heading": true
+        },
+        {
+          "term": "sisj sjsi",
+          "heading": false
         },
         {
           "term": "artin braid",
@@ -619,7 +619,7 @@
           "heading": false
         },
         {
-          "term": "quaternion multiplication",
+          "term": "majorana representation",
           "heading": false
         }
       ],
@@ -725,11 +725,11 @@
       "heading": false
     },
     {
-      "term": "braiding theorem",
+      "term": "topological quantum",
       "heading": false
     },
     {
-      "term": "topological quantum",
+      "term": "braiding theorem",
       "heading": false
     }
   ],

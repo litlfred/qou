@@ -1346,7 +1346,7 @@
           "heading": false
         },
         {
-          "term": "phase diﬀerence",
+          "term": "koch",
           "heading": false
         }
       ],
@@ -1477,12 +1477,12 @@
           "heading": false
         },
         {
-          "term": "ˆhjc",
-          "heading": false
-        },
-        {
           "term": "spectrum",
           "heading": true
+        },
+        {
+          "term": "ˆhjc",
+          "heading": false
         },
         {
           "term": "energy levels",
@@ -4321,11 +4321,11 @@
           "heading": false
         },
         {
-          "term": "transmission line",
+          "term": "ztml",
           "heading": false
         },
         {
-          "term": "ztml",
+          "term": "transmission line",
           "heading": false
         },
         {

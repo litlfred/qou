@@ -1209,7 +1209,7 @@
           "heading": false
         },
         {
-          "term": "some neighborhood",
+          "term": "speicher",
           "heading": false
         }
       ],
@@ -1292,11 +1292,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "faktoryzacja",
+          "term": "bullet rho",
           "heading": false
         },
         {
-          "term": "bullet rho",
+          "term": "faktoryzacja",
           "heading": false
         },
         {
@@ -1780,11 +1780,11 @@
           "heading": false
         },
         {
-          "term": "bullet cdots",
+          "term": "setminus sigma",
           "heading": false
         },
         {
-          "term": "setminus sigma",
+          "term": "bullet cdots",
           "heading": false
         },
         {
@@ -1852,11 +1852,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "kumulantyklas",
+          "term": "hole rho",
           "heading": false
         },
         {
-          "term": "hole rho",
+          "term": "kumulantyklas",
           "heading": false
         },
         {
@@ -2064,15 +2064,15 @@
       "heading": false
     },
     {
-      "term": "young diagrams",
-      "heading": true
-    },
-    {
       "term": "geq dots",
       "heading": false
     },
     {
       "term": "free cumulants",
+      "heading": true
+    },
+    {
+      "term": "young diagrams",
       "heading": true
     }
   ],

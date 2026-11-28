@@ -265,11 +265,11 @@
           "heading": false
         },
         {
-          "term": "parallel transport",
+          "term": "non-abelian diﬀerential",
           "heading": false
         },
         {
-          "term": "non-abelian diﬀerential",
+          "term": "parallel transport",
           "heading": false
         },
         {
@@ -831,11 +831,11 @@
           "heading": false
         },
         {
-          "term": "equation erf",
+          "term": "mathfrak mathrm",
           "heading": false
         },
         {
-          "term": "mathfrak mathrm",
+          "term": "equation erf",
           "heading": false
         }
       ],
@@ -867,11 +867,11 @@
           "heading": false
         },
         {
-          "term": "mathrm triv",
+          "term": "alpha holo",
           "heading": false
         },
         {
-          "term": "alpha holo",
+          "term": "mathrm triv",
           "heading": false
         },
         {
@@ -931,7 +931,7 @@
           "heading": false
         },
         {
-          "term": "product bibundle",
+          "term": "mathrm aut",
           "heading": false
         }
       ],
@@ -1283,11 +1283,11 @@
       "heading": false
     },
     {
-      "term": "triv alpha",
+      "term": "tra end",
       "heading": false
     },
     {
-      "term": "tra end",
+      "term": "triv alpha",
       "heading": false
     }
   ],

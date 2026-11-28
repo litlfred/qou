@@ -118,11 +118,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "studying links",
+          "term": "braids iii",
           "heading": true
         },
         {
-          "term": "braids iii",
+          "term": "studying links",
           "heading": true
         },
         {
@@ -214,10 +214,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "leaf",
-          "heading": false
-        },
-        {
           "term": "digon",
           "heading": false
         },
@@ -226,15 +222,19 @@
           "heading": false
         },
         {
+          "term": "leaf",
+          "heading": false
+        },
+        {
           "term": "isotope",
           "heading": false
         },
         {
-          "term": "foliation",
+          "term": "instant",
           "heading": false
         },
         {
-          "term": "instant",
+          "term": "foliation",
           "heading": false
         },
         {
@@ -506,15 +506,15 @@
           "heading": false
         },
         {
-          "term": "closed curve",
-          "heading": false
-        },
-        {
           "term": "disc",
           "heading": false
         },
         {
-          "term": "surgery",
+          "term": "closed curve",
+          "heading": false
+        },
+        {
+          "term": "name",
           "heading": false
         }
       ],
@@ -758,7 +758,7 @@
           "heading": false
         },
         {
-          "term": "leaf",
+          "term": "across",
           "heading": false
         }
       ],
@@ -1038,11 +1038,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "foliation",
+          "term": "closed curve",
           "heading": false
         },
         {
-          "term": "closed curve",
+          "term": "foliation",
           "heading": false
         },
         {
@@ -1122,11 +1122,11 @@
           "heading": false
         },
         {
-          "term": "admissible",
+          "term": "word",
           "heading": false
         },
         {
-          "term": "word",
+          "term": "admissible",
           "heading": false
         }
       ],
@@ -1973,11 +1973,11 @@
           "heading": false
         },
         {
-          "term": "digons",
+          "term": "block",
           "heading": false
         },
         {
-          "term": "block",
+          "term": "digons",
           "heading": false
         },
         {
@@ -2414,11 +2414,11 @@
       "heading": false
     },
     {
-      "term": "non-standard foliation",
+      "term": "digon-crossing arcs",
       "heading": false
     },
     {
-      "term": "digon-crossing arcs",
+      "term": "joan birman",
       "heading": false
     },
     {
@@ -2426,11 +2426,11 @@
       "heading": false
     },
     {
-      "term": "joining arcs",
+      "term": "non-standard foliation",
       "heading": false
     },
     {
-      "term": "joan birman",
+      "term": "joining arcs",
       "heading": false
     },
     {

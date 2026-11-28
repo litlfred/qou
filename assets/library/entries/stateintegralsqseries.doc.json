@@ -635,15 +635,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "b2m",
-          "heading": false
-        },
-        {
           "term": "b2w",
           "heading": false
         },
         {
           "term": "resw",
+          "heading": false
+        },
+        {
+          "term": "πiw",
           "heading": false
         }
       ],

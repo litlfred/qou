@@ -1399,12 +1399,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mehlig",
-          "heading": true
-        },
-        {
           "term": "euler-maclaurin summation",
           "heading": false
+        },
+        {
+          "term": "mehlig",
+          "heading": true
         },
         {
           "term": "chalker",

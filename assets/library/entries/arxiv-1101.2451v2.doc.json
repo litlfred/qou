@@ -715,11 +715,11 @@
           "heading": false
         },
         {
-          "term": "incompressible ﬂuid",
+          "term": "dxidxi",
           "heading": false
         },
         {
-          "term": "dxidxi",
+          "term": "incompressible ﬂuid",
           "heading": false
         },
         {
@@ -855,15 +855,15 @@
       "heading": false
     },
     {
+      "term": "hydrodynamic expansion",
+      "heading": true
+    },
+    {
       "term": "einstein geometry",
       "heading": true
     },
     {
       "term": "einstein tensor",
-      "heading": true
-    },
-    {
-      "term": "hydrodynamic expansion",
       "heading": true
     },
     {

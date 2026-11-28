@@ -944,11 +944,11 @@
           "heading": false
         },
         {
-          "term": "exterior calculus",
+          "term": "navier-stokes equations",
           "heading": false
         },
         {
-          "term": "navier-stokes equations",
+          "term": "exterior calculus",
           "heading": false
         },
         {
@@ -980,12 +980,12 @@
           "heading": true
         },
         {
-          "term": "incompressible ﬂow",
-          "heading": false
-        },
-        {
           "term": "boundary contribution",
           "heading": true
+        },
+        {
+          "term": "incompressible ﬂow",
+          "heading": false
         },
         {
           "term": "unstructured staggered",
@@ -1066,7 +1066,7 @@
       "heading": false
     },
     {
-      "term": "discrete primal",
+      "term": "mesh size",
       "heading": false
     }
   ],

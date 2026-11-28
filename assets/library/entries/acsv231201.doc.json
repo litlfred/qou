@@ -1811,11 +1811,11 @@
           "heading": false
         },
         {
-          "term": "labeled class",
+          "term": "exponential generating",
           "heading": false
         },
         {
-          "term": "exponential generating",
+          "term": "labeled class",
           "heading": false
         },
         {
@@ -2283,7 +2283,7 @@
           "heading": false
         },
         {
-          "term": "line segment",
+          "term": "imaginary line",
           "heading": false
         }
       ],
@@ -2346,7 +2346,7 @@
           "heading": false
         },
         {
-          "term": "compact neighborhood",
+          "term": "strict minimum",
           "heading": false
         }
       ],
@@ -2862,12 +2862,12 @@
           "heading": false
         },
         {
-          "term": "later chapters",
-          "heading": false
-        },
-        {
           "term": "overview",
           "heading": true
+        },
+        {
+          "term": "later chapters",
+          "heading": false
         },
         {
           "term": "current chapter",
@@ -3046,11 +3046,11 @@
           "heading": false
         },
         {
-          "term": "cone points",
+          "term": "arrangement points",
           "heading": false
         },
         {
-          "term": "arrangement points",
+          "term": "cone points",
           "heading": false
         },
         {
@@ -3202,11 +3202,11 @@
           "heading": false
         },
         {
-          "term": "divis ible",
+          "term": "polynomial ideals",
           "heading": false
         },
         {
-          "term": "polynomial ideals",
+          "term": "divis ible",
           "heading": false
         }
       ],
@@ -4342,11 +4342,11 @@
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "group members",
           "heading": false
         },
         {
-          "term": "group members",
+          "term": "random walk",
           "heading": false
         }
       ],
@@ -4978,11 +4978,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cotangent vectors",
+          "term": "tpm",
           "heading": false
         },
         {
-          "term": "tpm",
+          "term": "cotangent vectors",
           "heading": false
         },
         {
@@ -5182,11 +5182,11 @@
           "heading": false
         },
         {
-          "term": "exact homology",
+          "term": "cellular chain",
           "heading": false
         },
         {
-          "term": "cellular chain",
+          "term": "exact homology",
           "heading": false
         },
         {
@@ -5246,7 +5246,7 @@
           "heading": false
         },
         {
-          "term": "p-form",
+          "term": "cochain complex",
           "heading": false
         }
       ],
@@ -5462,12 +5462,12 @@
           "heading": false
         },
         {
-          "term": "homology",
-          "heading": true
-        },
-        {
           "term": "morse function",
           "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": true
         },
         {
           "term": "attachment map",

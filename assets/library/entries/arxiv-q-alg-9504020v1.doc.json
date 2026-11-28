@@ -100,11 +100,11 @@
           "heading": false
         },
         {
-          "term": "link invariant",
+          "term": "quantum dilogarithm",
           "heading": false
         },
         {
-          "term": "quantum dilogarithm",
+          "term": "petersburg",
           "heading": false
         }
       ],
@@ -183,11 +183,11 @@
           "heading": false
         },
         {
-          "term": "symmetry group",
+          "term": "omega",
           "heading": false
         },
         {
-          "term": "omega",
+          "term": "symmetry group",
           "heading": false
         },
         {
@@ -263,11 +263,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "triangulated tangle",
+          "term": "partial tot",
           "heading": false
         },
         {
-          "term": "partial tot",
+          "term": "triangulated tangle",
           "heading": false
         },
         {
@@ -381,7 +381,7 @@
       "heading": false
     },
     {
-      "term": "two-strand tangle",
+      "term": "langle rangle",
       "heading": false
     },
     {
@@ -389,11 +389,11 @@
       "heading": false
     },
     {
-      "term": "langle rangle",
+      "term": "two-strand tangle",
       "heading": false
     },
     {
-      "term": "link invariant",
+      "term": "ybe",
       "heading": false
     }
   ],

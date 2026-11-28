@@ -272,12 +272,12 @@
           "heading": true
         },
         {
-          "term": "n-point functions",
-          "heading": false
-        },
-        {
           "term": "field theory",
           "heading": true
+        },
+        {
+          "term": "n-point functions",
+          "heading": false
         },
         {
           "term": "primary field",

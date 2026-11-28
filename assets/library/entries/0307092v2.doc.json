@@ -269,11 +269,11 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
+          "term": "walter neumann",
           "heading": false
         },
         {
-          "term": "walter neumann",
+          "term": "extended bloch",
           "heading": false
         }
       ],
@@ -400,7 +400,7 @@
           "heading": true
         },
         {
-          "term": "combinatorial ﬂattening",
+          "term": "combinatorial ﬂattenings",
           "heading": false
         },
         {
@@ -456,11 +456,11 @@
           "heading": false
         },
         {
-          "term": "simplex",
+          "term": "star",
           "heading": false
         },
         {
-          "term": "star",
+          "term": "simplex",
           "heading": false
         }
       ],
@@ -728,11 +728,11 @@
           "heading": false
         },
         {
-          "term": "extended bloch",
+          "term": "ﬁve term",
           "heading": false
         },
         {
-          "term": "ﬁve term",
+          "term": "extended bloch",
           "heading": false
         },
         {
@@ -828,7 +828,7 @@
           "heading": false
         },
         {
-          "term": "simons class",
+          "term": "parities",
           "heading": false
         }
       ],
@@ -1190,11 +1190,11 @@
       "heading": false
     },
     {
-      "term": "log-parameter ﬂattening",
+      "term": "chern simons",
       "heading": false
     },
     {
-      "term": "chern simons",
+      "term": "log-parameter ﬂattening",
       "heading": false
     },
     {
@@ -1206,12 +1206,12 @@
       "heading": true
     },
     {
-      "term": "ﬂattened simplices",
-      "heading": false
-    },
-    {
       "term": "hyperbolic simplices",
       "heading": true
+    },
+    {
+      "term": "ﬂattened simplices",
+      "heading": false
     },
     {
       "term": "simplices around",

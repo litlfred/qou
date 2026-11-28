@@ -1306,6 +1306,17 @@ DO  - 10.1007/BF01212349
 UR  - https://doi.org/10.1007/BF01212349
 ER  - 
 
+TY  - BOOK
+ID  - beardon1983
+AU  - Beardon, Alan F.
+TI  - The Geometry of Discrete Groups
+PY  - 1983
+DA  - 1983
+PB  - Springer
+DO  - 10.1007/978-1-4612-1146-4
+UR  - https://doi.org/10.1007/978-1-4612-1146-4
+ER  - 
+
 TY  - JOUR
 ID  - beasleywitten2005
 AU  - Beasley, Chris
@@ -2085,6 +2096,19 @@ DA  - 2010
 UR  - https://arxiv.org/abs/1002.4860
 ER  - 
 
+TY  - BOOK
+ID  - blair2010
+AU  - Blair, David E.
+TI  - Riemannian Geometry of Contact and Symplectic Manifolds
+PY  - 2010
+DA  - 2010
+PB  - Birkhäuser
+VL  - 203
+DO  - 10.1007/978-0-8176-4959-3
+SN  - 978-0-8176-4959-3
+UR  - https://doi.org/10.1007/978-0-8176-4959-3
+ER  - 
+
 TY  - JOUR
 ID  - blais2021
 AU  - Blais, Alexandre
@@ -2457,6 +2481,33 @@ SN  - 978-0-521-83378-3
 ER  - 
 
 TY  - JOUR
+ID  - boyer-galicki1999
+AU  - Boyer, Charles P.
+AU  - Galicki, Krzysztof
+TI  - 3-Sasakian Manifolds
+T2  - Surveys in Differential Geometry
+PY  - 1999
+DA  - 1999
+VL  - 6
+SP  - 123
+EP  - 284
+UR  - https://arxiv.org/abs/hep-th/9810250
+ER  - 
+
+TY  - BOOK
+ID  - boyer-galicki2008
+AU  - Boyer, Charles P.
+AU  - Galicki, Krzysztof
+TI  - Sasakian Geometry
+PY  - 2008
+DA  - 2008
+PB  - Oxford University Press
+DO  - 10.1093/acprof:oso/9780198564959.001.0001
+SN  - 978-0-19-856495-9
+UR  - https://doi.org/10.1093/acprof:oso/9780198564959.001.0001
+ER  - 
+
+TY  - JOUR
 ID  - boyle2020
 AU  - Boyle, Latham
 TI  - The standard model, the exceptional Jordan algebra, and triality
@@ -2712,6 +2763,21 @@ TI  - Representations of the oriented skein category
 PY  - 2017
 DA  - 2017
 UR  - https://arxiv.org/abs/1712.08953
+ER  - 
+
+TY  - JOUR
+ID  - bryant1987
+AU  - Bryant, Robert L.
+TI  - Metrics with Exceptional Holonomy
+T2  - Annals of Mathematics
+PY  - 1987
+DA  - 1987
+VL  - 126
+IS  - 3
+SP  - 525
+EP  - 576
+DO  - 10.2307/1971360
+UR  - https://doi.org/10.2307/1971360
 ER  - 
 
 TY  - JOUR
@@ -4507,6 +4573,20 @@ DA  - 2016
 UR  - https://arxiv.org/abs/1610.05082
 ER  - 
 
+TY  - BOOK
+ID  - dragomir-tomassini2006
+AU  - Dragomir, Sorin
+AU  - Tomassini, Giuseppe
+TI  - Differential Geometry and Analysis on CR Manifolds
+PY  - 2006
+DA  - 2006
+PB  - Birkhäuser
+VL  - 246
+DO  - 10.1007/0-8176-4483-0
+SN  - 978-0-8176-4388-1
+UR  - https://doi.org/10.1007/0-8176-4483-0
+ER  - 
+
 TY  - JOUR
 ID  - drinfeld1985
 AU  - Drinfeld, V. G.
@@ -5108,6 +5188,20 @@ DO  - 10.4310/MRL.2004.v11.n1.a10
 UR  - https://arxiv.org/abs/math/0302130
 ER  - 
 
+TY  - BOOK
+ID  - egno2015
+AU  - Etingof, Pavel
+AU  - Gelaki, Shlomo
+AU  - Nikshych, Dmitri
+AU  - Ostrik, Victor
+TI  - Tensor Categories
+PY  - 2015
+DA  - 2015
+PB  - American Mathematical Society
+DO  - 10.1090/surv/205
+UR  - https://doi.org/10.1090/surv/205
+ER  - 
+
 TY  - JOUR
 ID  - etnyre-ghrist2000
 AU  - Etnyre, John
@@ -5550,6 +5644,17 @@ IS  - 4
 SP  - 357
 EP  - 404
 DO  - 10.1023/A:1022412010826
+ER  - 
+
+TY  - BOOK
+ID  - forster1981
+AU  - Forster, Otto
+TI  - Lectures on Riemann Surfaces
+PY  - 1981
+DA  - 1981
+PB  - Springer
+DO  - 10.1007/978-1-4612-5961-9
+UR  - https://doi.org/10.1007/978-1-4612-5961-9
 ER  - 
 
 TY  - JOUR
@@ -6560,6 +6665,19 @@ TI  - Modified quantum dimensions and re-normalized link invariants
 PY  - 2013
 DA  - 2013
 UR  - https://arxiv.org/abs/0711.4229
+ER  - 
+
+TY  - BOOK
+ID  - geiges2008
+AU  - Geiges, Hansjörg
+TI  - An Introduction to Contact Topology
+PY  - 2008
+DA  - 2008
+PB  - Cambridge University Press
+VL  - 109
+DO  - 10.1017/CBO9780511611438
+SN  - 978-0-521-86585-2
+UR  - https://doi.org/10.1017/CBO9780511611438
 ER  - 
 
 TY  - JOUR
@@ -11438,7 +11556,7 @@ AU  - Murakami, Hitoshi
 TI  - Kashaev's invariant and the volume of a hyperbolic knot after Y. Yokota
 PY  - 2000
 DA  - 2000
-UR  - https://arxiv.org/abs/math/0008027
+UR  - https://arxiv.org/abs/math/0008027v1
 ER  - 
 
 TY  - JOUR
@@ -11455,6 +11573,25 @@ SP  - 85
 EP  - 104
 DO  - 10.1007/BF02392716
 UR  - https://arxiv.org/abs/math/9905075v2
+ER  - 
+
+TY  - JOUR
+ID  - murakami-murakami-okamoto-takata-yokota2002
+AU  - Murakami, Hitoshi
+AU  - Murakami, Jun
+AU  - Okamoto, Miyuki
+AU  - Takata, Toshie
+AU  - Yokota, Yoshiyuki
+TI  - Kashaev's Conjecture and the Chern-Simons Invariants of Knots and Links
+T2  - Experimental Mathematics
+PY  - 2002
+DA  - 2002
+VL  - 11
+IS  - 3
+SP  - 427
+EP  - 435
+DO  - 10.1080/10586458.2002.10504485
+UR  - https://arxiv.org/abs/math/0108087
 ER  - 
 
 TY  - JOUR
@@ -13849,6 +13986,21 @@ UR  - https://arxiv.org/abs/1108.5286
 ER  - 
 
 TY  - JOUR
+ID  - sparks2011
+AU  - Sparks, James
+TI  - Sasaki-Einstein Manifolds
+T2  - Surveys in Differential Geometry
+PY  - 2011
+DA  - 2011
+VL  - 16
+IS  - 1
+SP  - 265
+EP  - 324
+DO  - 10.4310/SDG.2011.v16.n1.a6
+UR  - https://arxiv.org/abs/1004.2461
+ER  - 
+
+TY  - JOUR
 ID  - springer1976
 AU  - Springer, T. A.
 TI  - Trigonometric Sums, Green Functions of Finite Groups and Representations of Weyl Groups
@@ -14388,7 +14540,7 @@ TI  - The Geometry and Topology of Three-Manifolds
 PY  - 1978
 DA  - 1978
 PB  - Princeton University lecture notes
-UR  - https://www.msri.org/publications/books/gt3m/
+UR  - https://library.slmath.org/books/gt3m/
 ER  - 
 
 TY  - CPAPER

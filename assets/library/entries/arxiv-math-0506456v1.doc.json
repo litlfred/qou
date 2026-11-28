@@ -299,11 +299,11 @@
           "heading": false
         },
         {
-          "term": "lambda-l",
+          "term": "begin eqnarray",
           "heading": false
         },
         {
-          "term": "begin eqnarray",
+          "term": "lambda-l",
           "heading": false
         }
       ],
@@ -399,11 +399,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "zeta sinh",
+          "term": "frac zeta",
           "heading": false
         },
         {
-          "term": "frac zeta",
+          "term": "zeta sinh",
           "heading": false
         },
         {

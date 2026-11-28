@@ -622,11 +622,11 @@
           "heading": false
         },
         {
-          "term": "braided tensor",
+          "term": "fusion categories",
           "heading": false
         },
         {
-          "term": "fusion categories",
+          "term": "braided tensor",
           "heading": false
         }
       ],
@@ -646,11 +646,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tensor categories",
+          "term": "tensor functors",
           "heading": true
         },
         {
-          "term": "tensor functors",
+          "term": "tensor categories",
           "heading": true
         },
         {
@@ -906,7 +906,7 @@
           "heading": false
         },
         {
-          "term": "coboundary weak",
+          "term": "coboundary associator",
           "heading": false
         },
         {
@@ -1054,11 +1054,11 @@
           "heading": false
         },
         {
-          "term": "quasi bialgebra",
+          "term": "weak quasi-bialgebra",
           "heading": false
         },
         {
-          "term": "weak quasi-bialgebra",
+          "term": "quasi bialgebra",
           "heading": false
         }
       ],
@@ -2014,11 +2014,11 @@
           "heading": false
         },
         {
-          "term": "maximal non-negligible",
+          "term": "pvλ",
           "heading": false
         },
         {
-          "term": "pvλ",
+          "term": "maximal non-negligible",
           "heading": false
         }
       ],

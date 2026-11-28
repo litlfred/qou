@@ -276,11 +276,11 @@
           "heading": false
         },
         {
-          "term": "xix dxd",
+          "term": "tensor category",
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "xix dxd",
           "heading": false
         },
         {
@@ -639,15 +639,15 @@
       "heading": false
     },
     {
-      "term": "principal graph",
-      "heading": true
-    },
-    {
       "term": "irreducible bimodules",
       "heading": false
     },
     {
       "term": "lim ind",
+      "heading": true
+    },
+    {
+      "term": "principal graph",
       "heading": true
     },
     {

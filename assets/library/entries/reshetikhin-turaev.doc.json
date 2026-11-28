@@ -369,11 +369,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "strict monoidal",
+          "term": "monoidal categories",
           "heading": false
         },
         {
-          "term": "monoidal categories",
+          "term": "strict monoidal",
           "heading": false
         },
         {

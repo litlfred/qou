@@ -586,11 +586,11 @@
           "heading": false
         },
         {
-          "term": "holonomy around",
+          "term": "theta",
           "heading": false
         },
         {
-          "term": "theta",
+          "term": "holonomy around",
           "heading": false
         }
       ],
@@ -1211,12 +1211,12 @@
           "heading": false
         },
         {
-          "term": "torsion",
-          "heading": true
-        },
-        {
           "term": "ssk",
           "heading": false
+        },
+        {
+          "term": "torsion",
+          "heading": true
         }
       ],
       "extract": "[]{#sub.derivation.torsion label=\"sub.derivation.torsion\"} To illustrate how the formal Gaussian integration works, let us derive the $k$-twisted torsion or \"1-loop invariant\" $\\tau_{\\gamma,k}$ of [\\[eq.tau\\]](#eq.tau){reference-type=\"eqref\" reference=\"eq.tau\"}, starting from [\\[SSk\\]](#SSk){reference-type=\"eqref\" reference=\"SSk\"}. Let us set $\\zeta=e^{\\frac{2\\pi i}{k}}$ and $\\theta_i = z_i^{1/k} = e^{Z_i^*/k}$ as",

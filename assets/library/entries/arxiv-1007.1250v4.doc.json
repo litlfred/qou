@@ -271,8 +271,8 @@
           "heading": false
         },
         {
-          "term": "polyhedra",
-          "heading": true
+          "term": "bsym cdot",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:pws} \\numberwithin{equation}{subsection} \\subsection{Conventions} In this paper we work over the field $\\mbb{R}$ of real numbers. We denote by $\\mbf{A}^{n} = \\mbf{A}^{n}(\\R)$ the real $n$-dimensional affine space, with the usual smooth (i.e.\\ $\\mrm{C}^{\\infty}$ differentiable) manifold structure, and the standard euclidean metric. The symbol $\\otimes$ stands for $\\otimes_{\\R}$. The coordinate functions on",
@@ -599,11 +599,11 @@
           "heading": false
         },
         {
-          "term": "cubical balloon",
+          "term": "partial mbf",
           "heading": false
         },
         {
-          "term": "partial mbf",
+          "term": "cubical balloon",
           "heading": false
         },
         {
@@ -691,11 +691,11 @@
           "heading": false
         },
         {
-          "term": "twisted deformation",
+          "term": "yekutieli",
           "heading": false
         },
         {
-          "term": "yekutieli",
+          "term": "twisted deformation",
           "heading": false
         },
         {
@@ -777,11 +777,11 @@
       "heading": false
     },
     {
-      "term": "norm opn",
+      "term": "circ opn",
       "heading": false
     },
     {
-      "term": "circ opn",
+      "term": "norm opn",
       "heading": false
     }
   ],

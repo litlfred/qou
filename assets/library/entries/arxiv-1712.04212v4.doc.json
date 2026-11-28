@@ -144,11 +144,11 @@
           "heading": false
         },
         {
-          "term": "inscribed radius",
+          "term": "concentration phenomena",
           "heading": false
         },
         {
-          "term": "concentration phenomena",
+          "term": "inscribed radius",
           "heading": false
         },
         {
@@ -518,15 +518,15 @@
       "heading": false
     },
     {
-      "term": "observable inscribed",
-      "heading": false
-    },
-    {
       "term": "eta leq",
       "heading": false
     },
     {
       "term": "kappa leq",
+      "heading": false
+    },
+    {
+      "term": "observable inscribed",
       "heading": false
     },
     {
@@ -538,7 +538,7 @@
       "heading": false
     },
     {
-      "term": "partial inscribed",
+      "term": "eta begin",
       "heading": false
     },
     {
@@ -546,7 +546,7 @@
       "heading": false
     },
     {
-      "term": "eta begin",
+      "term": "partial inscribed",
       "heading": false
     },
     {

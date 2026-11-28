@@ -246,12 +246,12 @@
           "heading": false
         },
         {
-          "term": "straightening",
-          "heading": true
-        },
-        {
           "term": "ensuremath mathbb",
           "heading": false
+        },
+        {
+          "term": "straightening",
+          "heading": true
         },
         {
           "term": "ensuremath overline",

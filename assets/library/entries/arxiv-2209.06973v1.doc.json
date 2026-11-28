@@ -250,11 +250,11 @@
           "heading": false
         },
         {
-          "term": "edge coloring",
+          "term": "edge-colorings",
           "heading": false
         },
         {
-          "term": "edge-colorings",
+          "term": "edge coloring",
           "heading": false
         },
         {
@@ -438,15 +438,15 @@
           "heading": false
         },
         {
-          "term": "state-sum contribution",
-          "heading": false
-        },
-        {
           "term": "chord graph",
           "heading": false
         },
         {
           "term": "frac varepsilon",
+          "heading": false
+        },
+        {
+          "term": "state-sum contribution",
           "heading": false
         },
         {
@@ -542,11 +542,11 @@
           "heading": false
         },
         {
-          "term": "red colors",
+          "term": "overcrossing arc",
           "heading": false
         },
         {
-          "term": "overcrossing arc",
+          "term": "red colors",
           "heading": false
         },
         {
@@ -728,10 +728,6 @@
       "heading": false
     },
     {
-      "term": "arc colorings",
-      "heading": false
-    },
-    {
       "term": "corresponding overcrossing",
       "heading": false
     },
@@ -740,11 +736,15 @@
       "heading": false
     },
     {
-      "term": "arc colors",
+      "term": "arc colorings",
       "heading": false
     },
     {
       "term": "arc sigma",
+      "heading": false
+    },
+    {
+      "term": "arc colors",
       "heading": false
     },
     {
@@ -756,7 +756,7 @@
       "heading": false
     },
     {
-      "term": "vertex ell",
+      "term": "ell braid",
       "heading": false
     }
   ],

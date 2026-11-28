@@ -969,7 +969,7 @@
           "heading": true
         },
         {
-          "term": "tensor category",
+          "term": "begin tikzpicture",
           "heading": false
         }
       ],
@@ -1285,11 +1285,11 @@
           "heading": false
         },
         {
-          "term": "coev",
+          "term": "epf begin",
           "heading": false
         },
         {
-          "term": "epf begin",
+          "term": "coev",
           "heading": false
         }
       ],
@@ -1392,11 +1392,11 @@
           "heading": false
         },
         {
-          "term": "vect",
+          "term": "tensor category",
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "vect",
           "heading": false
         },
         {

@@ -1036,11 +1036,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic behaviour",
+          "term": "subtraction function",
           "heading": false
         },
         {
-          "term": "subtraction function",
+          "term": "asymptotic behaviour",
           "heading": false
         },
         {
@@ -1340,11 +1340,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic behaviour",
+          "term": "dashed red",
           "heading": false
         },
         {
-          "term": "dashed red",
+          "term": "asymptotic behaviour",
           "heading": false
         },
         {
@@ -1403,12 +1403,12 @@
           "heading": false
         },
         {
-          "term": "mass diﬀerence",
-          "heading": false
-        },
-        {
           "term": "form factors",
           "heading": true
+        },
+        {
+          "term": "mass diﬀerence",
+          "heading": false
         }
       ],
       "extract": "The elastic contribution to the e.m. part of the mass diﬀerence is determined by the form factors. In early work, the experimental information about these was ad- equately described by the dipole formulae (see e.g. ap- pendix A of [11]). They yield 0.63 MeV for the pro- ton and −0.13 MeV for the neutron, so that the elastic contribution to the self-energy diﬀerence amounts to mel = 0.76 MeV [4]. In the meantime, the",
@@ -1663,11 +1663,11 @@
           "heading": false
         },
         {
-          "term": "experi mental",
+          "term": "sinel",
           "heading": false
         },
         {
-          "term": "sinel",
+          "term": "experi mental",
           "heading": false
         }
       ],

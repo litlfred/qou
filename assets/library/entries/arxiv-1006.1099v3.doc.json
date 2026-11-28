@@ -1524,11 +1524,11 @@
           "heading": false
         },
         {
-          "term": "lefschetz ﬁbration",
+          "term": "minimal maslov",
           "heading": false
         },
         {
-          "term": "minimal maslov",
+          "term": "lefschetz ﬁbration",
           "heading": false
         },
         {
@@ -1608,12 +1608,12 @@
           "heading": false
         },
         {
-          "term": "maps homb",
-          "heading": false
-        },
-        {
           "term": "idempotents",
           "heading": true
+        },
+        {
+          "term": "maps homb",
+          "heading": false
         },
         {
           "term": "homh",
@@ -1660,11 +1660,11 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifold",
+          "term": "lagrangian torus",
           "heading": false
         },
         {
-          "term": "lagrangian torus",
+          "term": "lagrangian submanifold",
           "heading": false
         },
         {
@@ -1712,11 +1712,11 @@
           "heading": false
         },
         {
-          "term": "disk bundle",
+          "term": "symplectic disk",
           "heading": false
         },
         {
-          "term": "symplectic disk",
+          "term": "disk bundle",
           "heading": false
         },
         {
@@ -1819,11 +1819,11 @@
           "heading": false
         },
         {
-          "term": "lefschetz ﬁbration",
+          "term": "matching path",
           "heading": false
         },
         {
-          "term": "matching path",
+          "term": "lefschetz ﬁbration",
           "heading": false
         },
         {
@@ -1919,11 +1919,11 @@
           "heading": false
         },
         {
-          "term": "z2g orbits",
+          "term": "floer products",
           "heading": false
         },
         {
-          "term": "floer products",
+          "term": "z2g orbits",
           "heading": false
         },
         {
@@ -2015,6 +2015,10 @@
           "heading": false
         },
         {
+          "term": "v2g",
+          "heading": false
+        },
+        {
           "term": "x1x2x",
           "heading": false
         },
@@ -2028,10 +2032,6 @@
         },
         {
           "term": "ιdw",
-          "heading": false
-        },
-        {
-          "term": "quantum cohomology",
           "heading": false
         }
       ],

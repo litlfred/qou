@@ -532,11 +532,11 @@
           "heading": false
         },
         {
-          "term": "rho geo",
+          "term": "rho widehat",
           "heading": false
         },
         {
-          "term": "rho widehat",
+          "term": "rho geo",
           "heading": false
         },
         {
@@ -584,11 +584,11 @@
           "heading": false
         },
         {
-          "term": "decorated representations",
+          "term": "extended bloch",
           "heading": false
         },
         {
-          "term": "extended bloch",
+          "term": "decorated representations",
           "heading": false
         },
         {
@@ -712,7 +712,7 @@
           "heading": false
         },
         {
-          "term": "csintegral",
+          "term": "begin equation",
           "heading": false
         }
       ],
@@ -1124,11 +1124,11 @@
           "heading": false
         },
         {
-          "term": "proposition lbl",
+          "term": "equation lbl",
           "heading": false
         },
         {
-          "term": "equation lbl",
+          "term": "proposition lbl",
           "heading": false
         },
         {
@@ -1500,12 +1500,12 @@
           "heading": false
         },
         {
-          "term": "decoration",
-          "heading": false
-        },
-        {
           "term": "theorem",
           "heading": true
+        },
+        {
+          "term": "decoration",
+          "heading": false
         }
       ],
       "extract": "\u000e Conj be the com- position of the map in (9.26) with the forgetful map ignoring the decoration. Let c ∈Pn(K). By Proposition 6.12, λ(c) is in bB(C) and by Proposition 7.8, λ(c) only depends on ρ(c). Commutativity of diagram (1.10) follows from Remark 8.4, and the fact that ρ is surjective if K is suﬃciently ﬁne follows from Proposition 5.4. This concludes the proof of Theorem 1.3. The ﬁrst part of Theorem 1.8 is",
@@ -1768,11 +1768,11 @@
           "heading": false
         },
         {
-          "term": "cheeger-chern-simons class",
+          "term": "college park",
           "heading": false
         },
         {
-          "term": "college park",
+          "term": "cheeger-chern-simons class",
           "heading": false
         },
         {

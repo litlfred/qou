@@ -217,11 +217,11 @@
           "heading": false
         },
         {
-          "term": "kleinian group",
+          "term": "ﬁeld generated",
           "heading": false
         },
         {
-          "term": "ﬁeld generated",
+          "term": "kleinian group",
           "heading": false
         },
         {
@@ -233,7 +233,7 @@
           "heading": false
         },
         {
-          "term": "arithmetic",
+          "term": "parabolic ﬁxed",
           "heading": false
         }
       ],
@@ -373,11 +373,11 @@
           "heading": true
         },
         {
-          "term": "group commensurable",
+          "term": "ﬁnite covolume",
           "heading": false
         },
         {
-          "term": "ﬁnite covolume",
+          "term": "group commensurable",
           "heading": false
         }
       ],
@@ -421,11 +421,11 @@
           "heading": false
         },
         {
-          "term": "cable link",
+          "term": "orientation preserving",
           "heading": false
         },
         {
-          "term": "orientation preserving",
+          "term": "cable link",
           "heading": false
         }
       ],
@@ -601,12 +601,12 @@
           "heading": false
         },
         {
-          "term": "dodecahedral",
-          "heading": true
-        },
-        {
           "term": "hidden symmetries",
           "heading": false
+        },
+        {
+          "term": "dodecahedral",
+          "heading": true
         },
         {
           "term": "rigid cusp",
@@ -665,7 +665,7 @@
           "heading": false
         },
         {
-          "term": "bass theorem",
+          "term": "non-commensurable",
           "heading": false
         }
       ],
@@ -701,11 +701,11 @@
           "heading": false
         },
         {
-          "term": "kleinian groups",
+          "term": "hyperbolic orbifolds",
           "heading": false
         },
         {
-          "term": "hyperbolic orbifolds",
+          "term": "kleinian groups",
           "heading": false
         },
         {
@@ -773,7 +773,7 @@
       "heading": false
     },
     {
-      "term": "reversing commensurability",
+      "term": "cusped arithmetic",
       "heading": false
     },
     {

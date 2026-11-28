@@ -710,11 +710,11 @@
           "heading": false
         },
         {
-          "term": "adjoint action",
+          "term": "flavor index",
           "heading": false
         },
         {
-          "term": "flavor index",
+          "term": "adjoint action",
           "heading": false
         },
         {
@@ -918,12 +918,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "riemannian",
-          "heading": true
-        },
-        {
           "term": "γab",
           "heading": false
+        },
+        {
+          "term": "riemannian",
+          "heading": true
         },
         {
           "term": "vierbein",
@@ -1530,11 +1530,11 @@
           "heading": false
         },
         {
-          "term": "rkr",
+          "term": "cµνρσ d4x",
           "heading": false
         },
         {
-          "term": "cµνρσ d4x",
+          "term": "rkr",
           "heading": false
         },
         {

@@ -785,11 +785,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lst star",
+          "term": "operatorname lst",
           "heading": false
         },
         {
-          "term": "operatorname lst",
+          "term": "lst star",
           "heading": false
         },
         {
@@ -1257,15 +1257,15 @@
           "heading": false
         },
         {
-          "term": "incompressible",
-          "heading": true
-        },
-        {
           "term": "normal arc",
           "heading": false
         },
         {
-          "term": "canonical quadrilateral",
+          "term": "incompressible",
+          "heading": true
+        },
+        {
+          "term": "normal discs",
           "heading": false
         }
       ],

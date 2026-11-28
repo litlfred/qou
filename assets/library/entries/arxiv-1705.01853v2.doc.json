@@ -274,11 +274,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "line operators",
+          "term": "ref su3lines",
           "heading": false
         },
         {
-          "term": "ref su3lines",
+          "term": "line operators",
           "heading": false
         },
         {
@@ -434,11 +434,11 @@
           "heading": false
         },
         {
-          "term": "gauge field",
+          "term": "para",
           "heading": false
         },
         {
-          "term": "para",
+          "term": "gauge field",
           "heading": false
         }
       ],
@@ -618,7 +618,7 @@
           "heading": false
         },
         {
-          "term": "standard model",
+          "term": "gamma",
           "heading": false
         }
       ],
@@ -708,15 +708,15 @@
       "heading": false
     },
     {
-      "term": "line operators",
-      "heading": true
-    },
-    {
-      "term": "electric line",
+      "term": "magnetic operators",
       "heading": false
     },
     {
       "term": "rightarrow theta",
+      "heading": false
+    },
+    {
+      "term": "electric line",
       "heading": false
     },
     {
@@ -732,11 +732,11 @@
       "heading": false
     },
     {
-      "term": "wilson line",
+      "term": "magnetic charge",
       "heading": false
     },
     {
-      "term": "magnetic charge",
+      "term": "wilson line",
       "heading": false
     },
     {
@@ -744,7 +744,7 @@
       "heading": false
     },
     {
-      "term": "hooft line",
+      "term": "tilde gamma",
       "heading": false
     }
   ],

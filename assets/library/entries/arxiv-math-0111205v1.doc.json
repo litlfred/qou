@@ -1325,15 +1325,15 @@
       "heading": false
     },
     {
-      "term": "tangle step",
-      "heading": false
-    },
-    {
       "term": "obj step",
       "heading": false
     },
     {
       "term": "boxtimes otimes",
+      "heading": false
+    },
+    {
+      "term": "tangle step",
       "heading": false
     },
     {

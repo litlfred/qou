@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "essential wandering",
+          "term": "vertical a-segments",
           "heading": false
         },
         {
-          "term": "vertical a-segments",
+          "term": "essential wandering",
           "heading": false
         },
         {
@@ -564,11 +564,11 @@
           "heading": false
         },
         {
-          "term": "times wandering",
+          "term": "braid word",
           "heading": false
         },
         {
-          "term": "braid word",
+          "term": "times wandering",
           "heading": false
         },
         {
@@ -654,12 +654,12 @@
       "heading": false
     },
     {
-      "term": "wandering circles",
-      "heading": false
-    },
-    {
       "term": "a-adequate closed",
       "heading": true
+    },
+    {
+      "term": "wandering circles",
+      "heading": false
     },
     {
       "term": "beta sigma",
@@ -667,10 +667,6 @@
     },
     {
       "term": "unbroken syllables",
-      "heading": false
-    },
-    {
-      "term": "non-essential wandering",
       "heading": false
     },
     {
@@ -683,6 +679,10 @@
     },
     {
       "term": "all-a circles",
+      "heading": false
+    },
+    {
+      "term": "non-essential wandering",
       "heading": false
     }
   ],

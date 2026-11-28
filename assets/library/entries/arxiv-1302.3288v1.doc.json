@@ -353,11 +353,11 @@
           "heading": false
         },
         {
-          "term": "electronic spin",
+          "term": "ongoing issues",
           "heading": false
         },
         {
-          "term": "ongoing issues",
+          "term": "electronic spin",
           "heading": false
         },
         {
@@ -457,11 +457,11 @@
           "heading": false
         },
         {
-          "term": "strain ﬁelds",
+          "term": "individual centres",
           "heading": false
         },
         {
-          "term": "individual centres",
+          "term": "strain ﬁelds",
           "heading": false
         },
         {
@@ -657,11 +657,11 @@
           "heading": false
         },
         {
-          "term": "electronic g-factor",
+          "term": "unpaired spin",
           "heading": false
         },
         {
-          "term": "unpaired spin",
+          "term": "electronic g-factor",
           "heading": false
         }
       ],
@@ -881,11 +881,11 @@
           "heading": false
         },
         {
-          "term": "centre electronic",
+          "term": "dft",
           "heading": false
         },
         {
-          "term": "dft",
+          "term": "centre electronic",
           "heading": false
         },
         {
@@ -1100,7 +1100,7 @@
           "heading": false
         },
         {
-          "term": "zpl width",
+          "term": "energy zpl",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "optical band",
+          "term": "infrared emission",
           "heading": false
         },
         {
-          "term": "emission band",
+          "term": "optical band",
           "heading": false
         },
         {
@@ -1500,11 +1500,11 @@
       "heading": true
     },
     {
-      "term": "optical band",
+      "term": "state optical",
       "heading": true
     },
     {
-      "term": "state optical",
+      "term": "optical band",
       "heading": true
     },
     {

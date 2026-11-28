@@ -520,11 +520,11 @@
           "heading": false
         },
         {
-          "term": "network embedded",
+          "term": "braided network",
           "heading": false
         },
         {
-          "term": "braided network",
+          "term": "network embedded",
           "heading": false
         },
         {
@@ -568,11 +568,11 @@
           "heading": false
         },
         {
-          "term": "elementary cobordisms",
+          "term": "partial times",
           "heading": false
         },
         {
-          "term": "partial times",
+          "term": "elementary cobordisms",
           "heading": false
         },
         {
@@ -748,12 +748,12 @@
           "heading": true
         },
         {
-          "term": "handle attachment",
-          "heading": false
-        },
-        {
           "term": "matter",
           "heading": true
+        },
+        {
+          "term": "handle attachment",
+          "heading": false
         },
         {
           "term": "braided matter",

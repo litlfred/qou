@@ -808,7 +808,7 @@
           "heading": false
         },
         {
-          "term": "diﬀeomor phism",
+          "term": "szab",
           "heading": false
         }
       ],
@@ -848,11 +848,11 @@
           "heading": false
         },
         {
-          "term": "every virtual",
+          "term": "m-string satellites",
           "heading": false
         },
         {
-          "term": "m-string satellites",
+          "term": "every virtual",
           "heading": false
         },
         {
@@ -1003,12 +1003,12 @@
           "heading": false
         },
         {
-          "term": "links",
-          "heading": true
-        },
-        {
           "term": "signature changes",
           "heading": false
+        },
+        {
+          "term": "links",
+          "heading": true
         },
         {
           "term": "alternating knot",
@@ -1315,11 +1315,11 @@
           "heading": false
         },
         {
-          "term": "reeb orbits",
+          "term": "contact homology",
           "heading": false
         },
         {
-          "term": "contact homology",
+          "term": "closed contact",
           "heading": false
         }
       ],
@@ -1399,8 +1399,8 @@
           "heading": true
         },
         {
-          "term": "mapping class",
-          "heading": false
+          "term": "sections",
+          "heading": true
         }
       ],
       "extract": "Refik Inanc Baykur Surface bundles and Lefschetz ﬁbrations over surfaces constitute a rich source of examples of smooth, symplectic, and complex manifolds. Their sections and multisections carry interesting information on the smooth structure of the un- derlying four-manifold. In this talk we will discuss several problems and recent results on surface bundles, Lefschetz ﬁbrations, and their (multi)sections, which we",
@@ -1551,6 +1551,10 @@
           "heading": true
         },
         {
+          "term": "non-k ahlerian",
+          "heading": false
+        },
+        {
           "term": "kato surfaces",
           "heading": false
         },
@@ -1569,10 +1573,6 @@
         {
           "term": "mst",
           "heading": false
-        },
-        {
-          "term": "curves",
-          "heading": true
         }
       ],
       "extract": "Curves on class VII surfaces. A gauge theoretical approach for proving existence of a cycle Andrei Teleman Let M be a 4-manifold with b1 = 1 and b+ = 0 (negative deﬁnite intersection form). Suppose for simplicity π1(M, x0) = Z, and put b := b2(M). Donaldson’s ﬁrst theorem: qM is standard, so H2 has a basis (ei)1≤i≤b with eiej = −δij. We put I0 := {1, . . . , b}, for I ⊂I0 put ¯I := I0 \\ I, eI := . i∈I eI. The",

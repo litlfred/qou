@@ -211,11 +211,11 @@
           "heading": false
         },
         {
-          "term": "exterior diﬀerential",
+          "term": "idn",
           "heading": false
         },
         {
-          "term": "idn",
+          "term": "exterior diﬀerential",
           "heading": false
         }
       ],
@@ -345,11 +345,11 @@
           "heading": false
         },
         {
-          "term": "ast rho",
+          "term": "ast mathcal",
           "heading": false
         },
         {
-          "term": "ast mathcal",
+          "term": "ast rho",
           "heading": false
         },
         {
@@ -633,11 +633,11 @@
           "heading": false
         },
         {
-          "term": "ast rho",
+          "term": "ast mathcal",
           "heading": false
         },
         {
-          "term": "ast mathcal",
+          "term": "ast rho",
           "heading": false
         },
         {

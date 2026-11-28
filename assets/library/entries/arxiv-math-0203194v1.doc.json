@@ -1664,11 +1664,11 @@
           "heading": true
         },
         {
-          "term": "triangle groups",
+          "term": "almost self-contained",
           "heading": false
         },
         {
-          "term": "almost self-contained",
+          "term": "triangle groups",
           "heading": false
         },
         {
@@ -1748,11 +1748,11 @@
           "heading": false
         },
         {
-          "term": "open neighborhoods",
+          "term": "path gamma",
           "heading": false
         },
         {
-          "term": "path gamma",
+          "term": "open neighborhoods",
           "heading": false
         },
         {
@@ -3861,11 +3861,11 @@
           "heading": false
         },
         {
-          "term": "shimura curve",
+          "term": "cite varshavsky",
           "heading": false
         },
         {
-          "term": "cite varshavsky",
+          "term": "shimura curve",
           "heading": false
         },
         {
@@ -4037,12 +4037,12 @@
           "heading": false
         },
         {
-          "term": "topological fundamental",
-          "heading": true
-        },
-        {
           "term": "cite ecfnas",
           "heading": false
+        },
+        {
+          "term": "topological fundamental",
+          "heading": true
         },
         {
           "term": "mathrm sing",
@@ -4141,11 +4141,11 @@
           "heading": false
         },
         {
-          "term": "top ovl",
+          "term": "ovl gamma",
           "heading": false
         },
         {
-          "term": "ovl gamma",
+          "term": "top ovl",
           "heading": false
         },
         {
@@ -4853,11 +4853,11 @@
           "heading": false
         },
         {
-          "term": "mathrm orb",
+          "term": "frac tau",
           "heading": false
         },
         {
-          "term": "frac tau",
+          "term": "mathrm orb",
           "heading": false
         },
         {
@@ -4941,12 +4941,12 @@
           "heading": false
         },
         {
-          "term": "orbifold fundamental",
-          "heading": true
-        },
-        {
           "term": "widetilde ovl",
           "heading": false
+        },
+        {
+          "term": "orbifold fundamental",
+          "heading": true
         },
         {
           "term": "ovl mathcal",
@@ -5865,11 +5865,11 @@
           "heading": false
         },
         {
-          "term": "torsion-free uniform",
+          "term": "tate curve",
           "heading": false
         },
         {
-          "term": "tate curve",
+          "term": "torsion-free uniform",
           "heading": false
         },
         {

@@ -530,7 +530,7 @@
           "heading": false
         },
         {
-          "term": "lagrangian submanifolds",
+          "term": "vee text",
           "heading": false
         }
       ],
@@ -617,15 +617,15 @@
           "heading": false
         },
         {
-          "term": "torus fibers",
-          "heading": false
-        },
-        {
           "term": "integral affine",
           "heading": false
         },
         {
-          "term": "lambda cap",
+          "term": "torus fibers",
+          "heading": false
+        },
+        {
+          "term": "frac lambda",
           "heading": false
         }
       ],
@@ -897,11 +897,11 @@
           "heading": false
         },
         {
-          "term": "boundary intersection",
+          "term": "along ell",
           "heading": false
         },
         {
-          "term": "along ell",
+          "term": "boundary intersection",
           "heading": false
         }
       ],
@@ -1117,11 +1117,11 @@
           "heading": false
         },
         {
-          "term": "non-negative curvature",
+          "term": "omega theta",
           "heading": false
         },
         {
-          "term": "omega theta",
+          "term": "non-negative curvature",
           "heading": false
         }
       ],
@@ -1205,11 +1205,11 @@
           "heading": false
         },
         {
-          "term": "vertical subspaces",
+          "term": "linearized operator",
           "heading": false
         },
         {
-          "term": "linearized operator",
+          "term": "vertical subspaces",
           "heading": false
         },
         {
@@ -1353,7 +1353,7 @@
           "heading": false
         },
         {
-          "term": "simple disks",
+          "term": "tropical-our-case label",
           "heading": false
         }
       ],
@@ -1457,12 +1457,12 @@
           "heading": false
         },
         {
-          "term": "lagrangian",
-          "heading": true
-        },
-        {
           "term": "toric blowups",
           "heading": false
+        },
+        {
+          "term": "lagrangian",
+          "heading": true
         },
         {
           "term": "times ell",
@@ -1473,11 +1473,11 @@
           "heading": false
         },
         {
-          "term": "del pezzo",
+          "term": "choose ell",
           "heading": false
         },
         {
-          "term": "choose ell",
+          "term": "del pezzo",
           "heading": false
         },
         {
@@ -1717,11 +1717,11 @@
           "heading": false
         },
         {
-          "term": "pseudo-holomorphic triangles",
+          "term": "naive inclusion",
           "heading": false
         },
         {
-          "term": "naive inclusion",
+          "term": "pseudo-holomorphic triangles",
           "heading": false
         }
       ],
@@ -1765,11 +1765,11 @@
           "heading": false
         },
         {
-          "term": "kentaro hori",
+          "term": "ludmil katzarkov",
           "heading": false
         },
         {
-          "term": "ludmil katzarkov",
+          "term": "kentaro hori",
           "heading": false
         }
       ],

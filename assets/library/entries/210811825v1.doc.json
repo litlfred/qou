@@ -301,11 +301,11 @@
           "heading": false
         },
         {
-          "term": "klein quartic",
+          "term": "freefem code",
           "heading": false
         },
         {
-          "term": "freefem code",
+          "term": "klein quartic",
           "heading": false
         },
         {
@@ -831,12 +831,12 @@
           "heading": false
         },
         {
-          "term": "eigenspace",
-          "heading": true
-        },
-        {
           "term": "dirichlet boundary",
           "heading": false
+        },
+        {
+          "term": "eigenspace",
+          "heading": true
         },
         {
           "term": "nodal domains",
@@ -847,7 +847,7 @@
           "heading": false
         },
         {
-          "term": "nodal line",
+          "term": "ﬁrst dirichlet",
           "heading": false
         }
       ],
@@ -1210,11 +1210,11 @@
           "heading": false
         },
         {
-          "term": "cos real",
+          "term": "cxt cos",
           "heading": false
         },
         {
-          "term": "cxt cos",
+          "term": "cos real",
           "heading": false
         },
         {

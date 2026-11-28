@@ -398,11 +398,11 @@
           "heading": false
         },
         {
-          "term": "triply-graded homology",
+          "term": "label mirsym",
           "heading": false
         },
         {
-          "term": "label mirsym",
+          "term": "triply-graded homology",
           "heading": false
         }
       ],
@@ -732,7 +732,7 @@
       "heading": false
     },
     {
-      "term": "lambda colored",
+      "term": "triply-graded theory",
       "heading": false
     }
   ],

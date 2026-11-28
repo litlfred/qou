@@ -869,11 +869,11 @@
           "heading": false
         },
         {
-          "term": "generic vanishing",
+          "term": "tannaka groups",
           "heading": false
         },
         {
-          "term": "tannaka groups",
+          "term": "generic vanishing",
           "heading": false
         },
         {
@@ -1072,12 +1072,12 @@
           "heading": true
         },
         {
-          "term": "relative generic",
-          "heading": true
-        },
-        {
           "term": "perverse sheaf",
           "heading": false
+        },
+        {
+          "term": "relative generic",
+          "heading": true
         },
         {
           "term": "dim supp",
@@ -2144,11 +2144,11 @@
           "heading": true
         },
         {
-          "term": "perverse intersection",
+          "term": "complex ppav",
           "heading": false
         },
         {
-          "term": "complex ppav",
+          "term": "perverse intersection",
           "heading": false
         },
         {
@@ -2372,12 +2372,12 @@
           "heading": true
         },
         {
-          "term": "zariski-open dense",
-          "heading": false
-        },
-        {
           "term": "variations",
           "heading": true
+        },
+        {
+          "term": "zariski-open dense",
+          "heading": false
         },
         {
           "term": "general ppav",
@@ -2392,11 +2392,11 @@
           "heading": false
         },
         {
-          "term": "pure hodge",
+          "term": "polarized variation",
           "heading": false
         },
         {
-          "term": "polarized variation",
+          "term": "pure hodge",
           "heading": false
         }
       ],
@@ -2728,11 +2728,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat morphism",
+          "term": "some zariski-open",
           "heading": false
         },
         {
-          "term": "some zariski-open",
+          "term": "ﬂat morphism",
           "heading": false
         }
       ],
@@ -2912,11 +2912,11 @@
           "heading": false
         },
         {
-          "term": "dense subset",
+          "term": "cup product",
           "heading": false
         },
         {
-          "term": "cup product",
+          "term": "dense subset",
           "heading": false
         },
         {

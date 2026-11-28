@@ -176,15 +176,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "octahedral decomposition",
-          "heading": false
-        },
-        {
           "term": "kashaev invariant",
           "heading": false
         },
         {
-          "term": "takata invariant",
+          "term": "octahedral decomposition",
           "heading": false
         },
         {
@@ -205,6 +201,10 @@
         },
         {
           "term": "collapsing",
+          "heading": false
+        },
+        {
+          "term": "jones polynomial",
           "heading": false
         }
       ],
@@ -392,11 +392,11 @@
           "heading": false
         },
         {
-          "term": "corners among",
+          "term": "essential open",
           "heading": false
         },
         {
-          "term": "essential open",
+          "term": "corners among",
           "heading": false
         }
       ],
@@ -416,12 +416,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "planar",
-          "heading": true
-        },
-        {
           "term": "mathrel leadsto",
           "heading": false
+        },
+        {
+          "term": "planar",
+          "heading": true
         },
         {
           "term": "planar projection",
@@ -440,8 +440,8 @@
           "heading": false
         },
         {
-          "term": "octahedral",
-          "heading": false
+          "term": "ideal",
+          "heading": true
         }
       ],
       "extract": "[]{#sec.octa label=\"sec.octa\"} In this section we recall a well-known connection between planar projections of (hyperbolic) knots and their ideal triangulations. The history of the subject predates quantum topology, and the sought algorithm takes as input a planar projection $D$ of a knot $K$, produces as an intermediate stage an octahedral cell decomposition of its complement minus two points, and eventually",
@@ -704,11 +704,11 @@
           "heading": false
         },
         {
-          "term": "glued",
+          "term": "head",
           "heading": false
         },
         {
-          "term": "head",
+          "term": "glued",
           "heading": false
         }
       ],
@@ -860,7 +860,7 @@
       "heading": false
     },
     {
-      "term": "crossing lying",
+      "term": "figure reference-type",
       "heading": false
     }
   ],

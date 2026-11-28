@@ -458,6 +458,10 @@
           "heading": true
         },
         {
+          "term": "nαi",
+          "heading": false
+        },
+        {
           "term": "iαi",
           "heading": false
         },
@@ -467,10 +471,6 @@
         },
         {
           "term": "qnba",
-          "heading": false
-        },
-        {
-          "term": "αiα",
           "heading": false
         }
       ],

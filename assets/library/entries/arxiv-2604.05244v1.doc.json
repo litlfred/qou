@@ -893,12 +893,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "cusp",
-          "heading": true
-        },
-        {
           "term": "populated sideband",
           "heading": false
+        },
+        {
+          "term": "cusp",
+          "heading": true
         },
         {
           "term": "largest populated",

@@ -70,11 +70,11 @@
           "heading": false
         },
         {
-          "term": "constant curvature",
+          "term": "euclidean geometry",
           "heading": false
         },
         {
-          "term": "euclidean geometry",
+          "term": "constant curvature",
           "heading": false
         },
         {
@@ -129,7 +129,7 @@
           "heading": false
         },
         {
-          "term": "mani folds",
+          "term": "peripheral subgroup",
           "heading": false
         }
       ],
@@ -169,12 +169,12 @@
           "heading": false
         },
         {
-          "term": "humbert",
-          "heading": true
-        },
-        {
           "term": "école norm",
           "heading": false
+        },
+        {
+          "term": "humbert",
+          "heading": true
         },
         {
           "term": "les groupes",
@@ -215,11 +215,11 @@
       "heading": true
     },
     {
-      "term": "gieseking manifold",
+      "term": "dimensional non-euclidean",
       "heading": false
     },
     {
-      "term": "dimensional non-euclidean",
+      "term": "gieseking manifold",
       "heading": false
     },
     {
@@ -227,19 +227,19 @@
       "heading": true
     },
     {
-      "term": "dihedral angles",
-      "heading": false
-    },
-    {
       "term": "group psl2z",
       "heading": false
     },
     {
-      "term": "maximal volume",
+      "term": "dihedral angles",
       "heading": false
     },
     {
       "term": "finite volume",
+      "heading": false
+    },
+    {
+      "term": "maximal volume",
       "heading": false
     }
   ],

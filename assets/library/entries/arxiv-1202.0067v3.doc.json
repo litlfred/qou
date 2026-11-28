@@ -533,7 +533,7 @@
           "heading": false
         },
         {
-          "term": "bead moves",
+          "term": "let lambda",
           "heading": false
         }
       ],
@@ -934,11 +934,11 @@
       "heading": true
     },
     {
-      "term": "border strip",
+      "term": "skew-partition lambda",
       "heading": false
     },
     {
-      "term": "skew-partition lambda",
+      "term": "border strip",
       "heading": false
     },
     {

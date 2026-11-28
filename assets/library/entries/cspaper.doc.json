@@ -130,6 +130,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "mod iπ2z",
+          "heading": false
+        },
+        {
           "term": "sol",
           "heading": false
         },
@@ -155,10 +159,6 @@
         },
         {
           "term": "ideal triangulation",
-          "heading": false
-        },
-        {
-          "term": "hyperbolic dehn",
           "heading": false
         }
       ],
@@ -286,11 +286,11 @@
           "heading": false
         },
         {
-          "term": "alternating path",
+          "term": "simplicial cycle",
           "heading": false
         },
         {
-          "term": "simplicial cycle",
+          "term": "alternating path",
           "heading": false
         },
         {

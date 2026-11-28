@@ -420,11 +420,11 @@
           "heading": false
         },
         {
-          "term": "edge gluing",
+          "term": "node",
           "heading": false
         },
         {
-          "term": "node",
+          "term": "edge gluing",
           "heading": false
         }
       ],
@@ -651,11 +651,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hsqrt big",
+          "term": "hbar mathbf",
           "heading": false
         },
         {
-          "term": "hbar mathbf",
+          "term": "hsqrt big",
           "heading": false
         },
         {
@@ -974,11 +974,11 @@
           "heading": false
         },
         {
-          "term": "jørgen ellegaard",
+          "term": "doron zeilberger",
           "heading": false
         },
         {
-          "term": "doron zeilberger",
+          "term": "jørgen ellegaard",
           "heading": false
         }
       ],

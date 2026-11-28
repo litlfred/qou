@@ -511,11 +511,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "tame",
+          "term": "enumeration",
           "heading": true
         },
         {
-          "term": "enumeration",
+          "term": "tame",
           "heading": true
         },
         {
@@ -794,11 +794,11 @@
       "heading": true
     },
     {
-      "term": "hol formalization",
+      "term": "cite obua",
       "heading": false
     },
     {
-      "term": "cite obua",
+      "term": "hol formalization",
       "heading": false
     },
     {

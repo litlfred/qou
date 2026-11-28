@@ -343,11 +343,11 @@
           "heading": false
         },
         {
-          "term": "line",
+          "term": "right-hand side",
           "heading": false
         },
         {
-          "term": "right-hand side",
+          "term": "line",
           "heading": false
         },
         {
@@ -631,15 +631,15 @@
       "heading": false
     },
     {
+      "term": "jones polynomial",
+      "heading": false
+    },
+    {
       "term": "congruent modulo",
       "heading": false
     },
     {
       "term": "axis congruent",
-      "heading": false
-    },
-    {
-      "term": "jones polynomial",
       "heading": false
     }
   ],

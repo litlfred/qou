@@ -384,11 +384,11 @@
           "heading": true
         },
         {
-          "term": "operatorname vect",
+          "term": "boldsymbol operatorname",
           "heading": false
         },
         {
-          "term": "boldsymbol operatorname",
+          "term": "operatorname vect",
           "heading": false
         },
         {

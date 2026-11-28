@@ -202,12 +202,12 @@
           "heading": false
         },
         {
-          "term": "torsion pairs",
-          "heading": true
-        },
-        {
           "term": "sigma mathop",
           "heading": false
+        },
+        {
+          "term": "torsion pairs",
+          "heading": true
         },
         {
           "term": "xymatrix mathop",
@@ -306,11 +306,11 @@
           "heading": false
         },
         {
-          "term": "cong ensuremath",
+          "term": "ensuremath mathbb",
           "heading": false
         },
         {
-          "term": "ensuremath mathbb",
+          "term": "cong ensuremath",
           "heading": false
         }
       ],
@@ -508,11 +508,11 @@
       "heading": false
     },
     {
-      "term": "category operatorname",
+      "term": "rho operatorname",
       "heading": false
     },
     {
-      "term": "rho operatorname",
+      "term": "category operatorname",
       "heading": false
     },
     {

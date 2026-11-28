@@ -366,11 +366,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantum dilogarithms",
+          "term": "quantum sla",
           "heading": false
         },
         {
-          "term": "quantum sla",
+          "term": "quantum dilogarithms",
           "heading": false
         },
         {
@@ -998,11 +998,11 @@
           "heading": false
         },
         {
-          "term": "chi coloring",
+          "term": "hat chi",
           "heading": false
         },
         {
-          "term": "hat chi",
+          "term": "chi coloring",
           "heading": false
         },
         {
@@ -1014,11 +1014,11 @@
           "heading": false
         },
         {
-          "term": "admissible chi",
+          "term": "chi otimes",
           "heading": false
         },
         {
-          "term": "chi otimes",
+          "term": "admissible chi",
           "heading": false
         },
         {
@@ -1206,7 +1206,7 @@
           "heading": false
         },
         {
-          "term": "frac qlf",
+          "term": "frac mathcal",
           "heading": false
         },
         {
@@ -1314,6 +1314,10 @@
           "heading": false
         },
         {
+          "term": "ωnζ",
+          "heading": false
+        },
+        {
           "term": "e2πiζ",
           "heading": false
         },
@@ -1336,10 +1340,6 @@
         {
           "term": "cyclic quantum",
           "heading": false
-        },
-        {
-          "term": "sinh",
-          "heading": false
         }
       ],
       "extract": "dilogarithm is defined by (A.1) Φb(z) := exp Z R+iϵ exp(−2izw) 4 sinh(wb) sinh(w/b) dw w for | Im z| < | Im cb|, where (A.2) cb := i 2 \u0000b + b−1\u0001 . Φb extends to a meromorphic function on C with an essential singularity at infinity. We consider the case where b = √ N and the normalization (A.3) φ(ζ) = φN(ζ) := Φ√ N \u0012 i ζ √ N −c√ N + i √ N \u0013 34 CALVIN MCPHAIL-SNYDER AND NICOLAI RESHETIKHIN One reason for this is to",
@@ -1358,15 +1358,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "q-pochhammer",
+          "term": "ωnα",
           "heading": false
         },
         {
-          "term": "mod",
+          "term": "ωnγ",
           "heading": false
         },
         {
-          "term": "braiding",
+          "term": "ωnβ",
           "heading": false
         }
       ],
@@ -1390,6 +1390,10 @@
           "heading": true
         },
         {
+          "term": "bvn",
+          "heading": false
+        },
+        {
           "term": "nkλ",
           "heading": false
         },
@@ -1407,10 +1411,6 @@
         },
         {
           "term": "applying lemma",
-          "heading": false
-        },
-        {
-          "term": "determinant",
           "heading": false
         }
       ],

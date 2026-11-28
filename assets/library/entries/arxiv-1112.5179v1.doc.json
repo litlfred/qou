@@ -534,12 +534,12 @@
           "heading": false
         },
         {
-          "term": "action",
-          "heading": true
-        },
-        {
           "term": "project onto",
           "heading": false
+        },
+        {
+          "term": "action",
+          "heading": true
         }
       ],
       "extract": "The Sp(2N, Z) action In [22], an Sp(2N, Z) action on 3d SCFT’s with N U(1) ﬂavor symmetries was introduced.5 The index (2.5) in the charge basis transforms very transparently under this action. Namely, 4This is a possibly more reﬁned version of the requirement of positive monopole operator dimensions used to discuss the IR behavior of N = 4 gauge theories [47]. 5We refer the reader to [22], as well as [19], for",
@@ -662,11 +662,11 @@
           "heading": false
         },
         {
-          "term": "class mathcal",
+          "term": "theory mathcal",
           "heading": false
         },
         {
-          "term": "theory mathcal",
+          "term": "class mathcal",
           "heading": false
         },
         {
@@ -1346,12 +1346,12 @@
           "heading": false
         },
         {
-          "term": "index",
-          "heading": true
-        },
-        {
           "term": "four-dimensional gauge",
           "heading": false
+        },
+        {
+          "term": "index",
+          "heading": true
         },
         {
           "term": "orthogonal line",
@@ -1446,11 +1446,11 @@
           "heading": false
         },
         {
-          "term": "boundary theory",
+          "term": "chiral fields",
           "heading": false
         },
         {
-          "term": "chiral fields",
+          "term": "boundary theory",
           "heading": false
         }
       ],
@@ -1866,7 +1866,7 @@
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "field theories",
           "heading": false
         }
       ],

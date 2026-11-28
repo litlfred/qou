@@ -355,11 +355,11 @@
           "heading": false
         },
         {
-          "term": "left-right model",
+          "term": "left-right gauge",
           "heading": false
         },
         {
-          "term": "left-right gauge",
+          "term": "left-right model",
           "heading": false
         },
         {
@@ -375,11 +375,11 @@
           "heading": false
         },
         {
-          "term": "doi",
+          "term": "physrevd",
           "heading": false
         },
         {
-          "term": "physrevd",
+          "term": "doi",
           "heading": false
         }
       ],
@@ -433,11 +433,11 @@
       "heading": false
     },
     {
-      "term": "gauge sector",
+      "term": "additional generations",
       "heading": false
     },
     {
-      "term": "additional generations",
+      "term": "gauge sector",
       "heading": false
     },
     {

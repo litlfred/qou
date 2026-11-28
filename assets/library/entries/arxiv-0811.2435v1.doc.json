@@ -1260,7 +1260,7 @@
           "heading": false
         },
         {
-          "term": "oriented trees",
+          "term": "int gamma",
           "heading": false
         }
       ],
@@ -1352,11 +1352,11 @@
           "heading": false
         },
         {
-          "term": "irregular",
+          "term": "exp",
           "heading": false
         },
         {
-          "term": "exp",
+          "term": "irregular",
           "heading": false
         }
       ],
@@ -2852,7 +2852,7 @@
       "heading": false
     },
     {
-      "term": "cal times",
+      "term": "cal otimes",
       "heading": false
     }
   ],

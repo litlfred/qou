@@ -1070,12 +1070,12 @@
           "heading": true
         },
         {
-          "term": "adjoint kernels",
-          "heading": true
-        },
-        {
           "term": "height raisebox",
           "heading": false
+        },
+        {
+          "term": "adjoint kernels",
+          "heading": true
         },
         {
           "term": "ensuremath left",

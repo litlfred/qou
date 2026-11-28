@@ -1029,11 +1029,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnes holomorphic",
+          "term": "resurgent functions",
           "heading": false
         },
         {
-          "term": "resurgent functions",
+          "term": "deﬁnes holomorphic",
           "heading": false
         },
         {
@@ -1904,11 +1904,11 @@
           "heading": false
         },
         {
-          "term": "singularity",
+          "term": "arg",
           "heading": false
         },
         {
-          "term": "arg",
+          "term": "singularity",
           "heading": false
         },
         {
@@ -2358,12 +2358,12 @@
           "heading": false
         },
         {
-          "term": "singular points",
-          "heading": false
-        },
-        {
           "term": "parametric",
           "heading": true
+        },
+        {
+          "term": "singular points",
+          "heading": false
         }
       ],
       "extract": "One can suggest another approach to the proof of (87). Equation (88) admits a formal solution ˜xε(t) = X n≥0 ε2nxn(t), (90) where the ﬁrst term is the separatrix solution x0 of the limit ﬂow, and where the subsequent functions can be computed inductively. The formal solution is unique if one imposes the con- dition xn(0) = 0 for each n ≥1. One ﬁnds that each function xn(t) tends to 0 when t tends to +∞or to −∞. The",

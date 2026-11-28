@@ -227,11 +227,11 @@
           "heading": false
         },
         {
-          "term": "rel",
+          "term": "dovetail",
           "heading": false
         },
         {
-          "term": "dovetail",
+          "term": "rel",
           "heading": false
         }
       ],
@@ -407,7 +407,7 @@
           "heading": false
         },
         {
-          "term": "one-manifold",
+          "term": "outermost",
           "heading": false
         }
       ],

@@ -338,12 +338,12 @@
           "heading": false
         },
         {
-          "term": "interpretation",
-          "heading": true
-        },
-        {
           "term": "proba",
           "heading": false
+        },
+        {
+          "term": "interpretation",
+          "heading": true
         },
         {
           "term": "mod-gaussian",
@@ -494,8 +494,8 @@
           "heading": false
         },
         {
-          "term": "log esper",
-          "heading": false
+          "term": "ising",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:ising} In this section, $(\\sigma(i))_{i \\in \\lle 1,n\\rre}$ is a random configuration of spins under the Ising measure \\eqref{eq:isingmeasure}, and $M_n=\\sum_{i=1}^n \\sigma(i)$ is its magnetization. The mod-Gaussian convergence of $M_n$ after appropriate rescaling can be obtained by two different methods: the \\emph{transfer matrix method}, which yields an explicit formula for $\\esper[\\E^{zM_n}]$; and the",
@@ -814,19 +814,19 @@
           "heading": false
         },
         {
-          "term": "mod-gaussian convergence",
-          "heading": false
-        },
-        {
           "term": "mathrm mod-gaussian",
           "heading": false
         },
         {
-          "term": "int theta",
+          "term": "mod-gaussian convergence",
           "heading": false
         },
         {
           "term": "residues psi",
+          "heading": false
+        },
+        {
+          "term": "int theta",
           "heading": false
         }
       ],

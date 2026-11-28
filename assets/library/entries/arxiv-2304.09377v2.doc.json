@@ -578,11 +578,11 @@
           "heading": false
         },
         {
-          "term": "andersen kashaev",
+          "term": "radial asymptotics",
           "heading": false
         },
         {
-          "term": "radial asymptotics",
+          "term": "andersen kashaev",
           "heading": false
         },
         {
@@ -698,19 +698,19 @@
           "heading": false
         },
         {
-          "term": "real axis",
-          "heading": false
-        },
-        {
           "term": "growth rates",
           "heading": false
         },
         {
-          "term": "imaginary axis",
+          "term": "real axis",
           "heading": false
         },
         {
           "term": "power series",
+          "heading": false
+        },
+        {
+          "term": "imaginary axis",
           "heading": false
         }
       ],
@@ -1643,11 +1643,11 @@
       "heading": false
     },
     {
-      "term": "quantum knot",
+      "term": "asymptotic series",
       "heading": false
     },
     {
-      "term": "asymptotic series",
+      "term": "quantum knot",
       "heading": false
     },
     {

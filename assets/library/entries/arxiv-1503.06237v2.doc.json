@@ -767,7 +767,7 @@
           "heading": false
         },
         {
-          "term": "residual region",
+          "term": "n-index perfect",
           "heading": false
         }
       ],
@@ -1023,11 +1023,11 @@
           "heading": false
         },
         {
-          "term": "bulk geodesic",
+          "term": "bulk operators",
           "heading": false
         },
         {
-          "term": "bulk operators",
+          "term": "bulk geodesic",
           "heading": false
         },
         {
@@ -1119,15 +1119,15 @@
           "heading": false
         },
         {
-          "term": "encoding isometry",
-          "heading": false
-        },
-        {
           "term": "stabilizer generators",
           "heading": false
         },
         {
-          "term": "ﬁve hexagons",
+          "term": "encoding isometry",
+          "heading": false
+        },
+        {
+          "term": "stabilizer state",
           "heading": false
         }
       ],
@@ -1203,11 +1203,11 @@
           "heading": false
         },
         {
-          "term": "assign bulk",
+          "term": "pentagon code",
           "heading": false
         },
         {
-          "term": "pentagon code",
+          "term": "assign bulk",
           "heading": false
         },
         {
@@ -1251,11 +1251,11 @@
           "heading": false
         },
         {
-          "term": "ads cft",
+          "term": "entanglement wedge",
           "heading": false
         },
         {
-          "term": "entanglement wedge",
+          "term": "ads cft",
           "heading": false
         },
         {
@@ -1634,19 +1634,19 @@
           "heading": false
         },
         {
-          "term": "hexagon code",
-          "heading": false
-        },
-        {
           "term": "greedy algorithm",
           "heading": false
         },
         {
-          "term": "holographic hexagon",
+          "term": "hexagon code",
           "heading": false
         },
         {
           "term": "recovery model",
+          "heading": false
+        },
+        {
+          "term": "holographic hexagon",
           "heading": false
         },
         {

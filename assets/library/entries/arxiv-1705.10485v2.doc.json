@@ -848,11 +848,11 @@
           "heading": false
         },
         {
-          "term": "mathrm kol",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "mathrm kol",
           "heading": false
         }
       ],
@@ -1326,11 +1326,11 @@
           "heading": false
         },
         {
-          "term": "vertices",
+          "term": "edge",
           "heading": false
         },
         {
-          "term": "edge",
+          "term": "vertices",
           "heading": false
         }
       ],

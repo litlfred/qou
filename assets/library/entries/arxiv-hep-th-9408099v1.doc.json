@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "ﬁeld theories",
+          "term": "phase transitions",
           "heading": false
         },
         {
-          "term": "phase transitions",
+          "term": "ﬁeld theories",
           "heading": false
         },
         {
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "corrected",
+          "term": "gauge",
           "heading": false
         },
         {
-          "term": "gauge",
+          "term": "corrected",
           "heading": false
         }
       ],
@@ -1203,6 +1203,10 @@
           "heading": false
         },
         {
+          "term": "e2m µ2λ",
+          "heading": false
+        },
+        {
           "term": "half-lattice points",
           "heading": false
         },
@@ -1212,10 +1216,6 @@
         },
         {
           "term": "elementary hypermultiplet",
-          "heading": false
-        },
-        {
-          "term": "scaling limits",
           "heading": false
         },
         {
@@ -1523,11 +1523,11 @@
           "heading": false
         },
         {
-          "term": "hep-th",
+          "term": "olive",
           "heading": false
         },
         {
-          "term": "olive",
+          "term": "hep-th",
           "heading": false
         },
         {

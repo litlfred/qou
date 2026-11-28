@@ -19,10 +19,9 @@
       ],
       "dcterms:title": "The Geometry and Topology of Three-Manifolds",
       "dcterms:creator": [
-        "Geometry, The",
-        "Three-Manifolds, Topology of"
+        "Thurston, William P."
       ],
-      "dcterms:issued": "D:20170329",
+      "dcterms:issued": "D:20180927",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/thurston/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/thurston"
     }

@@ -535,12 +535,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ahatf-def",
-          "heading": false
-        },
-        {
           "term": "cancellation",
           "heading": true
+        },
+        {
+          "term": "ahatf-def",
+          "heading": false
         },
         {
           "term": "hbar epsilon",
@@ -687,11 +687,11 @@
           "heading": false
         },
         {
-          "term": "functions upsilon",
+          "term": "pmatrix cal",
           "heading": false
         },
         {
-          "term": "pmatrix cal",
+          "term": "functions upsilon",
           "heading": false
         },
         {
@@ -971,12 +971,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "subcases",
-          "heading": true
-        },
-        {
           "term": "πip",
           "heading": false
+        },
+        {
+          "term": "subcases",
+          "heading": true
         },
         {
           "term": "factorization",

@@ -422,10 +422,6 @@
           "heading": false
         },
         {
-          "term": "cgp invariant",
-          "heading": false
-        },
-        {
           "term": "so-called textit",
           "heading": false
         },
@@ -439,6 +435,10 @@
         },
         {
           "term": "modular categories",
+          "heading": false
+        },
+        {
+          "term": "cgp invariant",
           "heading": false
         }
       ],
@@ -626,11 +626,11 @@
           "heading": false
         },
         {
-          "term": "pic hopf",
+          "term": "prop coend",
           "heading": false
         },
         {
-          "term": "prop coend",
+          "term": "pic hopf",
           "heading": false
         }
       ],
@@ -806,10 +806,6 @@
           "heading": false
         },
         {
-          "term": "patureau-mirand",
-          "heading": false
-        },
-        {
           "term": "renzi",
           "heading": false
         },
@@ -818,11 +814,15 @@
           "heading": false
         },
         {
-          "term": "geer",
+          "term": "modular categories",
           "heading": false
         },
         {
-          "term": "modular categories",
+          "term": "patureau-mirand",
+          "heading": false
+        },
+        {
+          "term": "geer",
           "heading": false
         }
       ],

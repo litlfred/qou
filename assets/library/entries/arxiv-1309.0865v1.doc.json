@@ -1068,7 +1068,7 @@
           "heading": false
         },
         {
-          "term": "light leaf",
+          "term": "light leaves",
           "heading": false
         }
       ],
@@ -1804,7 +1804,7 @@
           "heading": false
         },
         {
-          "term": "extraneous colors",
+          "term": "begin eqnarray",
           "heading": false
         }
       ],
@@ -2452,7 +2452,7 @@
           "heading": true
         },
         {
-          "term": "rex moves",
+          "term": "rex move",
           "heading": false
         },
         {
@@ -2504,11 +2504,11 @@
           "heading": false
         },
         {
-          "term": "subsequences",
+          "term": "morphism phi",
           "heading": false
         },
         {
-          "term": "morphism phi",
+          "term": "subsequences",
           "heading": false
         },
         {

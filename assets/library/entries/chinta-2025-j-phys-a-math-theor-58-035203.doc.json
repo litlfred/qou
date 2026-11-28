@@ -214,12 +214,12 @@
           "heading": false
         },
         {
-          "term": "discrete",
-          "heading": true
-        },
-        {
           "term": "genève",
           "heading": false
+        },
+        {
+          "term": "discrete",
+          "heading": true
         }
       ],
       "extract": "Gautam Chinta1,5,6, Jay Jorgenson1,6, Anders Karlsson2,3,7,∗and Lejla Smajlovi´c4 1 Department of Mathematics The City College of New York Convent Avenue at 138th Street, New York, NY 10031 United States of America 2 Section de mathématiques Université de Genève, Case Postale 64, 1211 Genève 4, Switzerland 3 Matematiska institutionen Uppsala universitet Box 256, 751 05 Uppsala, Sweden 4 Department of Mathematics",
@@ -661,11 +661,11 @@
           "heading": false
         },
         {
-          "term": "cjk",
+          "term": "probability density",
           "heading": false
         },
         {
-          "term": "probability density",
+          "term": "cjk",
           "heading": false
         }
       ],
@@ -713,7 +713,7 @@
           "heading": false
         },
         {
-          "term": "discrete gaussian",
+          "term": "london math",
           "heading": false
         }
       ],

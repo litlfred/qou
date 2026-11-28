@@ -25,11 +25,11 @@
           "heading": false
         },
         {
-          "term": "rational maps",
+          "term": "julia",
           "heading": false
         },
         {
-          "term": "julia",
+          "term": "rational maps",
           "heading": false
         },
         {
@@ -84,15 +84,15 @@
           "heading": false
         },
         {
-          "term": "smale",
-          "heading": false
-        },
-        {
           "term": "rational maps",
           "heading": false
         },
         {
           "term": "rat",
+          "heading": false
+        },
+        {
+          "term": "smale",
           "heading": false
         },
         {
@@ -241,11 +241,11 @@
           "heading": false
         },
         {
-          "term": "every braid",
+          "term": "julia",
           "heading": false
         },
         {
-          "term": "julia",
+          "term": "every braid",
           "heading": false
         },
         {
@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "periodic cycles",
+          "term": "monodromy group",
           "heading": false
         },
         {
-          "term": "monodromy group",
+          "term": "periodic cycles",
           "heading": false
         },
         {
@@ -551,7 +551,7 @@
           "heading": false
         },
         {
-          "term": "foliation",
+          "term": "pseudo-anosov",
           "heading": false
         }
       ],

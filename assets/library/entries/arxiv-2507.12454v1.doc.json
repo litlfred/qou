@@ -200,11 +200,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "markov cubic",
+          "term": "mathbb setminus",
           "heading": false
         },
         {
-          "term": "mathbb setminus",
+          "term": "markov cubic",
           "heading": false
         },
         {
@@ -272,11 +272,11 @@
           "heading": true
         },
         {
-          "term": "genus",
+          "term": "cdots",
           "heading": false
         },
         {
-          "term": "cdots",
+          "term": "genus",
           "heading": false
         }
       ],
@@ -585,11 +585,11 @@
       "heading": false
     },
     {
-      "term": "mathrm exp",
+      "term": "mathbb setminus",
       "heading": false
     },
     {
-      "term": "mathbb setminus",
+      "term": "mathrm exp",
       "heading": false
     },
     {

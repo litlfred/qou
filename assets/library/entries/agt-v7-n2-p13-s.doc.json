@@ -767,11 +767,11 @@
           "heading": false
         },
         {
-          "term": "isometry class",
+          "term": "boundary holonomies",
           "heading": false
         },
         {
-          "term": "boundary holonomies",
+          "term": "isometry class",
           "heading": false
         }
       ],
@@ -834,7 +834,7 @@
           "heading": false
         },
         {
-          "term": "disjoint union",
+          "term": "zlf",
           "heading": false
         }
       ],
@@ -1334,7 +1334,7 @@
           "heading": false
         },
         {
-          "term": "quantum hyperbolic",
+          "term": "defhyp",
           "heading": false
         }
       ],

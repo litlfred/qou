@@ -1691,11 +1691,11 @@
           "heading": true
         },
         {
-          "term": "outgoing",
+          "term": "schwartz kernel",
           "heading": false
         },
         {
-          "term": "schwartz kernel",
+          "term": "outgoing",
           "heading": false
         }
       ],
@@ -2275,11 +2275,11 @@
           "heading": false
         },
         {
-          "term": "incoming",
+          "term": "stationary phase",
           "heading": false
         },
         {
-          "term": "stationary phase",
+          "term": "incoming",
           "heading": false
         }
       ],
@@ -3566,11 +3566,11 @@
           "heading": false
         },
         {
-          "term": "geodesic ﬂow",
+          "term": "meromorphic continuation",
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "geodesic ﬂow",
           "heading": false
         }
       ],
@@ -3901,11 +3901,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic trapping",
+          "term": "resolvent estimates",
           "heading": false
         },
         {
-          "term": "resolvent estimates",
+          "term": "hyperbolic trapping",
           "heading": false
         },
         {
@@ -4189,11 +4189,11 @@
           "heading": false
         },
         {
-          "term": "analytic continuation",
+          "term": "wave front",
           "heading": false
         },
         {
-          "term": "wave front",
+          "term": "analytic continuation",
           "heading": false
         },
         {
@@ -4448,11 +4448,11 @@
           "heading": false
         },
         {
-          "term": "dual space",
+          "term": "bounded linear",
           "heading": false
         },
         {
-          "term": "bounded linear",
+          "term": "dual space",
           "heading": false
         },
         {

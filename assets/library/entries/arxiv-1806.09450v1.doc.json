@@ -238,12 +238,12 @@
           "heading": false
         },
         {
-          "term": "lie",
-          "heading": true
-        },
-        {
           "term": "baez",
           "heading": false
+        },
+        {
+          "term": "lie",
+          "heading": true
         },
         {
           "term": "survey",
@@ -472,12 +472,12 @@
       "heading": false
     },
     {
-      "term": "exceptional lie",
-      "heading": true
-    },
-    {
       "term": "mathbb otimes",
       "heading": false
+    },
+    {
+      "term": "exceptional lie",
+      "heading": true
     },
     {
       "term": "mathbb nonumber",

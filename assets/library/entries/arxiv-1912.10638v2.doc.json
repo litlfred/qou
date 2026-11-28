@@ -285,7 +285,7 @@
           "heading": false
         },
         {
-          "term": "operatorname vol",
+          "term": "unity frac",
           "heading": false
         }
       ],
@@ -653,12 +653,12 @@
       "heading": false
     },
     {
-      "term": "whitehead link",
-      "heading": true
-    },
-    {
       "term": "mathbb backslash",
       "heading": false
+    },
+    {
+      "term": "whitehead link",
+      "heading": true
     },
     {
       "term": "frac right",
@@ -689,11 +689,11 @@
       "heading": false
     },
     {
-      "term": "belt colored",
+      "term": "frac end",
       "heading": false
     },
     {
-      "term": "frac end",
+      "term": "belt colored",
       "heading": false
     }
   ],

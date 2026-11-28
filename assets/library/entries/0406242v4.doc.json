@@ -671,7 +671,7 @@
           "heading": false
         },
         {
-          "term": "tetrahedra",
+          "term": "pioneered",
           "heading": false
         }
       ],
@@ -1207,11 +1207,11 @@
           "heading": false
         },
         {
-          "term": "ﬁrst crossing",
+          "term": "folding",
           "heading": false
         },
         {
-          "term": "folding",
+          "term": "ﬁrst crossing",
           "heading": false
         }
       ],
@@ -1351,12 +1351,12 @@
           "heading": false
         },
         {
-          "term": "volume",
-          "heading": true
-        },
-        {
           "term": "fan",
           "heading": false
+        },
+        {
+          "term": "volume",
+          "heading": true
         }
       ],
       "extract": "Flat tetrahedra never maximize volume The proof that the maximum of V occurs in the interior of P closely tracks Section 7– Section 9 of Gu´eritaud’s paper. We begin by ruling out many types of degeneracies on ∂¯P. Lemma A.4 Let (w1, . . . , wc−1) be the point of ¯P at which the volume functional V attains its maximum. Then (wi) has the following properties: (1) For each i, if one of xi, yi, zi is 0, then two are 0,",
@@ -1507,11 +1507,11 @@
           "heading": true
         },
         {
-          "term": "two-bridge link",
+          "term": "ford domains",
           "heading": false
         },
         {
-          "term": "ford domains",
+          "term": "two-bridge link",
           "heading": false
         },
         {

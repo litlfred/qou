@@ -1,0 +1,177 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1004.2461v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1004.2461v2  [math.DG]  24 May 2010\nSasaki-Einstein Manifolds\nJames Sparks\nA Sasaki-Einstein manifold is a Riemannian manifold (S, g) that is both\nSasakian and Einstein.\nSasakian geometry is the odd-dimensional cousin of K¨ahler geometry.\nIndeed, just as K¨ahler geometry is the natural intersection of complex, sym-\nplectic, and Riemannian geometry, so Sasakian geometry is the natural in-\ntersection of CR, contact, and Riemannian geometry.\nPerhaps the most\nstraightforward deﬁnition is the following: a Riemannian manifold (S, g)\nis Sasakian if and only if its metric cone\nC(S) = R>0 × S, ¯g",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sasakian geometry",
+      "pageStart": 3,
+      "pageEnd": 16,
+      "target": "../sections/sec-000-1-sasakian-geometry.md",
+      "narrative": null,
+      "content": "Einstein manifolds; section 3 describes the construction of quasi-regular\nSasaki-Einstein structures, focusing in particular on links of weighted homo-\ngeneous hypersurface singularities; in section 4 we describe what is known\nabout explicit constructions of Sasaki-Einstein manifolds; section 5 covers\ntoric Sasakian geometry and the classiﬁcation of toric Sasaki-Einstein man-\nifolds; section 6 describes obstructions; and section 7 concludes with some\nopen problems.\nAcknowledgements. I would like to thank Charles Boyer for comments\non the ﬁrst version of this article.\n1. Sasakian geometry\n1.1.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Regular Sasaki-Einstein manifolds",
+      "pageStart": 16,
+      "pageEnd": 22,
+      "target": "../sections/sec-001-2-regular-sasaki-einstein-manifolds.md",
+      "narrative": null,
+      "content": "2.1. Fano K¨ahler-Einstein manifolds. Theorem 1.5, together with\nProposition 1.9, implies that any regular Sasaki-Einstein manifold is the\ntotal space of a principal U(1) bundle over a K¨ahler-Einstein manifold (Z, h).\nOn the other hand, Theorem 1.6 implies that the converse is also true. In\nfact this construction of Einstein metrics on the total spaces of principal\nU(1) bundles over K¨ahler-Einstein manifolds is in the very early paper of\nKobayashi [62].\nTheorem 2.1. A complete regular Sasaki-Einstein manifold (S, g) of dimen-\nsion (2n −1) is the total space of a principal U(1) bundle over a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quasi-regular Sasaki-Einstein manifolds and hypersurface singularities",
+      "pageStart": 22,
+      "pageEnd": 30,
+      "target": "../sections/sec-002-3-quasi-regular-sasaki-einstein-manifolds-and-hy.md",
+      "narrative": null,
+      "content": "singularities\n3.1. Fano K¨ahler-Einstein orbifolds. Recall that a quasi-regular\nSasakian manifold is a Sasakian manifold whose Reeb foliation has com-\npact leaves, but such that the corresponding U(1) action is only locally free,\nrather than free. As in the previous section, Theorem 1.5 and Proposition\n1.9 imply that the leaf space of a quasi-regular Sasaki-Einstein manifold is a\ncompact K¨ahler-Einstein orbifold (Z, h). The main tool in this section will\nbe the converse result obtained using the inversion Theorem 1.6:\nTheorem 3.1. Let (Z, h, ωZ) be a compact simply-connected (πorb\n1\n(Z) triv-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Explicit constructions",
+      "pageStart": 30,
+      "pageEnd": 38,
+      "target": "../sections/sec-003-4-explicit-constructions.md",
+      "narrative": null,
+      "content": "4.1. Cohomogeneity one Sasaki-Einstein 5-manifolds. In the last\nsection we saw that quasi-regular Sasaki-Einstein structures exist in abun-\ndance, in every odd dimension. It is important to stress that these are exis-\ntence results, based on suﬃcient algebro-geometric conditions for solving the\nMonge-Amp`ere equation (2.4) on the orbifold leaf space of a quasi-regular\nSasakian manifold that is transverse Fano.\nIndeed, the isometry groups\nof the Sasaki-Einstein manifolds produced via this method in Theorem 3.9\nSASAKI-EINSTEIN MANIFOLDS\n31\nare as small as possible, and this lack of symmetry sugg",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Toric Sasaki-Einstein manifolds",
+      "pageStart": 38,
+      "pageEnd": 45,
+      "target": "../sections/sec-004-5-toric-sasaki-einstein-manifolds.md",
+      "narrative": null,
+      "content": "number b2(S) = 1.\n5. Toric Sasaki-Einstein manifolds\n5.1. Toric Sasakian geometry. We begin with the following:\nDeﬁnition 5.1. A Sasakian manifold (S, g) is said to be toric if there is\nan eﬀective, holomorphic and Hamiltonian action of the torus Tn on the\ncorresponding K¨ahler cone (C(S), ¯g, ω, J) with Reeb vector ﬁeld ξ ∈tn =\nLie algebra of Tn.\nHere we have used the same symbol for an element of the Lie algebra\ntn and the corresponding vector ﬁeld on C(S) induced by the group action.\nThe abuse of notation should not cause confusion as the meaning should\nalways be clear. The Hamiltonian prop",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Obstructions",
+      "pageStart": 45,
+      "pageEnd": 52,
+      "target": "../sections/sec-005-6-obstructions.md",
+      "narrative": null,
+      "content": "6. Obstructions\n6.1. The transverse Futaki invariant. A toric Sasaki-Einstein met-\nric has a Reeb vector ﬁeld ξ which is a critical point of the function I in\nProposition 5.6. The derivative of I is of course a linear map on a space\nof holomorphic vector ﬁelds, and its vanishing is a necessary (and in the\ntoric case also suﬃcient) condition for existence of a Sasaki-Einstein met-\nric, or equivalently a transverse K¨ahler-Einstein metric for the foliation Fξ.\nGiven the discussion in section 2.4 it is then not surprising that the deriva-\ntive of the function I is essentially a transverse Futaki",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Outlook",
+      "pageStart": 52,
+      "pageEnd": 54,
+      "target": "../sections/sec-006-7-outlook.md",
+      "narrative": null,
+      "content": "We conclude with some brief comments on open problems in Sasaki-\nEinstein geometry.\nClearly, one could describe many more.\nWe list the\nproblems in decreasing order of importance (and diﬃculty).\nIn general, the existence of a K¨ahler-Einstein metric on a Fano manifold\nis expected to be equivalent to an appropriate notion of stability, in the\nsense of geometric invariant theory. We discussed this brieﬂy in section 2.4\nand described K-stability. The relation between the Futaki invariant and\nsuch notions of stability is well-understood. Very recently, in the preprint\n[90] the Lichnerowicz obstruct",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1004.2461v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 54,
+      "pageEnd": 58,
+      "target": "../sections/sec-007-references.md",
+      "narrative": null,
+      "content": "[1] M. Abreu, K¨ahler geometry of toric manifolds in symplectic coordinates, Symplectic\nand contact topology: interactions and perspectives (Toronto, ON/Montreal, QC,\n2001), 1–24, Fields Inst. Commun. 35, Amer. Math. Soc., Providence, RI (2003).\n[2] V. Apostolov, D. M. J. Calderbank, P. Gauduchon, Hamiltonian 2-forms in Kahler\ngeometry, I General Theory, J. Diﬀ. Geom. 73 (2006) 359–412.\n[3] C. Araujo, K¨ahler-Einstein metrics for some quasi-smooth log del Pezzo surfaces,\nTrans. Amer. Math. Soc. 354 (2002), no. 11, 4303–4312.\n[4] T. Aubin, ´Equations du type Monge-Amp`ere sur les vari´et´es k¨a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

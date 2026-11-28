@@ -326,11 +326,11 @@
           "heading": false
         },
         {
-          "term": "cite opd-sp",
+          "term": "forall alpha",
           "heading": false
         },
         {
-          "term": "forall alpha",
+          "term": "cite opd-sp",
           "heading": false
         },
         {
@@ -378,7 +378,7 @@
           "heading": false
         },
         {
-          "term": "inconvenience",
+          "term": "otimes",
           "heading": false
         }
       ],
@@ -736,11 +736,11 @@
       "heading": false
     },
     {
-      "term": "tempered characters",
+      "term": "begin thm",
       "heading": false
     },
     {
-      "term": "begin thm",
+      "term": "tempered characters",
       "heading": false
     },
     {

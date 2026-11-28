@@ -400,11 +400,11 @@
           "heading": false
         },
         {
-          "term": "quasi-periodic functions",
+          "term": "arxiv",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "quasi-periodic functions",
           "heading": false
         },
         {
@@ -436,8 +436,8 @@
           "heading": false
         },
         {
-          "term": "octahedral",
-          "heading": false
+          "term": "preliminaries",
+          "heading": true
         }
       ],
       "extract": "4 [McP22] C. McPhail-Snyder, Hyperbolic struc- tures on link complements, octahedral decomposi- tions, and quantum sl2. arXiv 4 Our invariant is deﬁned in terms of the octa- hedral decomposition associated to D. This is a semi-ideal triangulation with two non-ideal vertices. The extra degrees of freedom are re- lated to the choice of location of these vertices. Acknowledgements I would like to thank Francis Bonahon,",
@@ -460,11 +460,11 @@
           "heading": false
         },
         {
-          "term": "shadow coloring",
+          "term": "decorated slg",
           "heading": false
         },
         {
-          "term": "decorated slg",
+          "term": "shadow coloring",
           "heading": false
         },
         {
@@ -480,11 +480,11 @@
           "heading": false
         },
         {
-          "term": "right eigenspace",
+          "term": "end tikzpicture",
           "heading": false
         },
         {
-          "term": "end tikzpicture",
+          "term": "right eigenspace",
           "heading": false
         }
       ],
@@ -512,11 +512,11 @@
           "heading": true
         },
         {
-          "term": "pinched",
+          "term": "representation rho",
           "heading": false
         },
         {
-          "term": "representation rho",
+          "term": "pinched",
           "heading": false
         },
         {
@@ -524,11 +524,11 @@
           "heading": false
         },
         {
-          "term": "decorated representation",
+          "term": "epsilon operatorname",
           "heading": false
         },
         {
-          "term": "epsilon operatorname",
+          "term": "decorated representation",
           "heading": false
         },
         {
@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "quasi-periodicity",
+          "term": "unit circle",
           "heading": false
         },
         {
-          "term": "unit circle",
+          "term": "quasi-periodicity",
           "heading": false
         },
         {
@@ -932,11 +932,11 @@
           "heading": false
         },
         {
-          "term": "hyuk kim",
+          "term": "quantum teichmüller",
           "heading": false
         },
         {
-          "term": "quantum teichmüller",
+          "term": "hyuk kim",
           "heading": false
         }
       ],
@@ -958,11 +958,11 @@
       "heading": false
     },
     {
-      "term": "shadow coloring",
+      "term": "slg chern-simons",
       "heading": false
     },
     {
-      "term": "slg chern-simons",
+      "term": "shadow coloring",
       "heading": false
     },
     {
@@ -970,11 +970,11 @@
       "heading": false
     },
     {
-      "term": "decorated slg",
+      "term": "sum qinv",
       "heading": false
     },
     {
-      "term": "sum qinv",
+      "term": "decorated slg",
       "heading": false
     },
     {
@@ -994,12 +994,12 @@
       "heading": false
     },
     {
-      "term": "chern-simons invariants",
+      "term": "operatorname left",
       "heading": false
     },
     {
-      "term": "operatorname left",
-      "heading": false
+      "term": "state integrals",
+      "heading": true
     }
   ],
   "pageLabels": [

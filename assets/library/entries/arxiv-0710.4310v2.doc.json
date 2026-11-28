@@ -562,12 +562,12 @@
           "heading": false
         },
         {
-          "term": "curvature",
-          "heading": true
-        },
-        {
           "term": "covariant derivative",
           "heading": false
+        },
+        {
+          "term": "curvature",
+          "heading": true
         },
         {
           "term": "bianchi identity",
@@ -622,12 +622,12 @@
           "heading": false
         },
         {
-          "term": "parallel transport",
-          "heading": true
-        },
-        {
           "term": "frac right",
           "heading": false
+        },
+        {
+          "term": "parallel transport",
+          "heading": true
         },
         {
           "term": "frac left",
@@ -977,11 +977,11 @@
           "heading": true
         },
         {
-          "term": "thin",
+          "term": "exact sequence",
           "heading": false
         },
         {
-          "term": "exact sequence",
+          "term": "thin",
           "heading": false
         },
         {
@@ -1032,7 +1032,7 @@
           "heading": false
         },
         {
-          "term": "curvature form",
+          "term": "connection form",
           "heading": false
         },
         {
@@ -1040,11 +1040,11 @@
           "heading": false
         },
         {
-          "term": "principal bundle",
+          "term": "curvature form",
           "heading": false
         },
         {
-          "term": "lie group",
+          "term": "principal bundle",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "curvature form",
+          "term": "horizontal",
           "heading": false
         },
         {
-          "term": "horizontal",
+          "term": "curvature form",
           "heading": false
         }
       ],
@@ -1327,11 +1327,11 @@
           "heading": false
         },
         {
-          "term": "thin fundamental",
+          "term": "map colon",
           "heading": false
         },
         {
-          "term": "map colon",
+          "term": "thin fundamental",
           "heading": false
         },
         {
@@ -1787,12 +1787,12 @@
           "heading": false
         },
         {
-          "term": "embedded",
-          "heading": true
-        },
-        {
           "term": "aligned frac",
           "heading": false
+        },
+        {
+          "term": "embedded",
+          "heading": true
         },
         {
           "term": "wilson sphere",
@@ -1823,11 +1823,11 @@
           "heading": false
         },
         {
-          "term": "dual handle",
+          "term": "exists handle",
           "heading": false
         },
         {
-          "term": "exists handle",
+          "term": "dual handle",
           "heading": false
         },
         {

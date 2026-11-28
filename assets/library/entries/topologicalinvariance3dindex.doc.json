@@ -575,7 +575,7 @@
           "heading": false
         },
         {
-          "term": "ideal tetrahedra",
+          "term": "itot",
           "heading": false
         }
       ],
@@ -1034,11 +1034,11 @@
           "heading": true
         },
         {
-          "term": "isotopy",
+          "term": "index",
           "heading": true
         },
         {
-          "term": "index",
+          "term": "isotopy",
           "heading": true
         },
         {
@@ -1082,12 +1082,12 @@
           "heading": false
         },
         {
-          "term": "move",
-          "heading": true
-        },
-        {
           "term": "henry segerman",
           "heading": false
+        },
+        {
+          "term": "move",
+          "heading": true
         },
         {
           "term": "index",
@@ -1133,11 +1133,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic polyhedra",
+          "term": "epstein penner",
           "heading": false
         },
         {
-          "term": "epstein penner",
+          "term": "hyperbolic polyhedra",
           "heading": false
         },
         {
@@ -1181,11 +1181,11 @@
           "heading": true
         },
         {
-          "term": "convex hull",
+          "term": "almost triangulation",
           "heading": false
         },
         {
-          "term": "almost triangulation",
+          "term": "convex hull",
           "heading": false
         },
         {
@@ -1508,12 +1508,12 @@
           "heading": false
         },
         {
-          "term": "ideal tetrahedra",
-          "heading": false
-        },
-        {
           "term": "pretzel",
           "heading": true
+        },
+        {
+          "term": "ideal tetrahedra",
+          "heading": false
         }
       ],
       "extract": "is the 12 crossing knot 12n242 in the census. The default SnapPy triangulation T of the 12n242 complement uses 3 ideal tetrahedra. The Epstein-Penner decomposition TEP uses 3 ideal tetrahedra. However, the two triangulations T and TEP are combinatorially di\u001berent; for instance have edge-valencies 5, 6, 7 and 5, 5, 8 respectively. Nevertheless, both triangulations 48 STAVROS GAROUFALIDIS, CRAIG D. HODGSON, J. HYAM",
@@ -1644,11 +1644,11 @@
           "heading": false
         },
         {
-          "term": "equatorial vertices",
+          "term": "efficient triangulations",
           "heading": false
         },
         {
-          "term": "efficient triangulations",
+          "term": "equatorial vertices",
           "heading": false
         },
         {
@@ -1744,12 +1744,12 @@
       "heading": true
     },
     {
-      "term": "tetrahedron index",
-      "heading": true
-    },
-    {
       "term": "efficient triangulations",
       "heading": false
+    },
+    {
+      "term": "tetrahedron index",
+      "heading": true
     },
     {
       "term": "hyam rubinstein",

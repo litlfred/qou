@@ -342,12 +342,12 @@
           "heading": false
         },
         {
-          "term": "evaluation",
-          "heading": true
-        },
-        {
           "term": "functor text",
           "heading": false
+        },
+        {
+          "term": "evaluation",
+          "heading": true
         },
         {
           "term": "rep text",

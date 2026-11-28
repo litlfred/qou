@@ -471,11 +471,11 @@
           "heading": false
         },
         {
-          "term": "cell label",
+          "term": "eps caption",
           "heading": false
         },
         {
-          "term": "eps caption",
+          "term": "cell label",
           "heading": false
         }
       ],
@@ -670,11 +670,11 @@
           "heading": true
         },
         {
-          "term": "embedded disks",
+          "term": "bigoplus hom",
           "heading": false
         },
         {
-          "term": "bigoplus hom",
+          "term": "embedded disks",
           "heading": false
         },
         {
@@ -773,11 +773,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "otimes psi",
+          "term": "qquad psi",
           "heading": false
         },
         {
-          "term": "qquad psi",
+          "term": "otimes psi",
           "heading": false
         },
         {
@@ -841,11 +841,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "victor ostrik",
+          "term": "stony brook",
           "heading": false
         },
         {
-          "term": "stony brook",
+          "term": "victor ostrik",
           "heading": false
         },
         {
@@ -857,11 +857,11 @@
           "heading": false
         },
         {
-          "term": "doi",
+          "term": "fusion categories",
           "heading": false
         },
         {
-          "term": "fusion categories",
+          "term": "doi",
           "heading": false
         },
         {
@@ -887,11 +887,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "del end",
+      "term": "eps xxto",
       "heading": false
     },
     {
-      "term": "eps xxto",
+      "term": "del end",
       "heading": false
     },
     {
@@ -903,7 +903,7 @@
       "heading": false
     },
     {
-      "term": "moves ocite",
+      "term": "dots otimes",
       "heading": false
     },
     {
@@ -911,7 +911,7 @@
       "heading": false
     },
     {
-      "term": "dots otimes",
+      "term": "moves ocite",
       "heading": false
     },
     {

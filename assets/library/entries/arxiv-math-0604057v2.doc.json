@@ -432,6 +432,10 @@
           "heading": false
         },
         {
+          "term": "dcs",
+          "heading": false
+        },
+        {
           "term": "zero locus",
           "heading": false
         },
@@ -441,10 +445,6 @@
         },
         {
           "term": "ﬁrst chern",
-          "heading": false
-        },
-        {
-          "term": "line bundle",
           "heading": false
         }
       ],
@@ -488,11 +488,11 @@
           "heading": false
         },
         {
-          "term": "log",
+          "term": "resp",
           "heading": false
         },
         {
-          "term": "resp",
+          "term": "log",
           "heading": false
         }
       ],
@@ -560,12 +560,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hyperbolic",
-          "heading": false
-        },
-        {
           "term": "variety",
           "heading": true
+        },
+        {
+          "term": "hyperbolic",
+          "heading": false
         },
         {
           "term": "rho",
@@ -736,15 +736,15 @@
           "heading": false
         },
         {
-          "term": "boyer",
-          "heading": false
-        },
-        {
           "term": "elsevier press",
           "heading": false
         },
         {
           "term": "oklahoma state",
+          "heading": false
+        },
+        {
+          "term": "boyer",
           "heading": false
         },
         {
@@ -822,7 +822,7 @@
       "heading": false
     },
     {
-      "term": "knot complement",
+      "term": "ccgls proposition",
       "heading": false
     }
   ],

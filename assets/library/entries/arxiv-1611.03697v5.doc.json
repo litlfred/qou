@@ -1727,11 +1727,11 @@
           "heading": true
         },
         {
-          "term": "uncoupled bps",
+          "term": "psi gamma",
           "heading": false
         },
         {
-          "term": "psi gamma",
+          "term": "uncoupled bps",
           "heading": false
         },
         {
@@ -1771,11 +1771,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ǫij",
+          "term": "homz",
           "heading": false
         },
         {
-          "term": "homz",
+          "term": "ǫij",
           "heading": false
         },
         {
@@ -1911,7 +1911,7 @@
           "heading": false
         },
         {
-          "term": "log",
+          "term": "end equation",
           "heading": false
         }
       ],
@@ -2019,12 +2019,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bps structures",
-          "heading": false
-        },
-        {
           "term": "gromov-witten",
           "heading": true
+        },
+        {
+          "term": "bps structures",
+          "heading": false
         },
         {
           "term": "tocome",
@@ -2770,7 +2770,7 @@
           "heading": false
         },
         {
-          "term": "delta map",
+          "term": "subset delta",
           "heading": false
         },
         {

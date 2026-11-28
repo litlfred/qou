@@ -965,12 +965,12 @@
           "heading": true
         },
         {
-          "term": "construction",
-          "heading": true
-        },
-        {
           "term": "enforces",
           "heading": false
+        },
+        {
+          "term": "construction",
+          "heading": true
         },
         {
           "term": "pontryagin",
@@ -2080,12 +2080,12 @@
           "heading": false
         },
         {
-          "term": "holonomy data",
-          "heading": false
-        },
-        {
           "term": "boundary",
           "heading": true
+        },
+        {
+          "term": "holonomy data",
+          "heading": false
         },
         {
           "term": "meridional",
@@ -2749,8 +2749,8 @@
       "heading": true
     },
     {
-      "term": "angle deformation",
-      "heading": false
+      "term": "quantum dilogarithm",
+      "heading": true
     }
   ],
   "pageLabels": [

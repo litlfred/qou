@@ -610,12 +610,12 @@
       "heading": false
     },
     {
-      "term": "continuous kernel",
-      "heading": false
-    },
-    {
       "term": "hilbert schmidt",
       "heading": true
+    },
+    {
+      "term": "continuous kernel",
+      "heading": false
     },
     {
       "term": "integral operator",

@@ -358,12 +358,12 @@
           "heading": false
         },
         {
-          "term": "branched",
-          "heading": false
-        },
-        {
           "term": "basis",
           "heading": true
+        },
+        {
+          "term": "branched",
+          "heading": false
         },
         {
           "term": "curve",

@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "link homotopy",
+          "term": "sdiff",
           "heading": false
         },
         {
-          "term": "sdiff",
+          "term": "link homotopy",
           "heading": false
         },
         {
@@ -398,8 +398,8 @@
           "heading": false
         },
         {
-          "term": "ergodic",
-          "heading": true
+          "term": "wedge beta",
+          "heading": false
         }
       ],
       "extract": "[]{#sec:ergodic label=\"sec:ergodic\"} The following statement is often seen in literature [@Cantarella-DeTurck-Gluck01; @Cantarella-DeTurck-Gluck-Teytel00]: > *Helicity measures the extent to which vector fields twist and coil around each other.* A beauty of Arnold's ergodic approach to the helicity $\\mathsf{H}_{12}(B)$ is that it makes this statement precise, by interpreting $\\mathsf{H}_{12}(B)$ as an average",
@@ -490,11 +490,11 @@
           "heading": false
         },
         {
-          "term": "mathcal bigl",
+          "term": "alpha omega",
           "heading": false
         },
         {
-          "term": "alpha omega",
+          "term": "mathcal bigl",
           "heading": false
         }
       ],

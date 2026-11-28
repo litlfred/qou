@@ -196,11 +196,11 @@
           "heading": false
         },
         {
-          "term": "loop",
+          "term": "dim",
           "heading": false
         },
         {
-          "term": "dim",
+          "term": "loop",
           "heading": false
         },
         {
@@ -236,11 +236,11 @@
           "heading": false
         },
         {
-          "term": "trivial connection",
+          "term": "knot formula",
           "heading": false
         },
         {
-          "term": "knot formula",
+          "term": "trivial connection",
           "heading": false
         },
         {
@@ -748,11 +748,11 @@
           "heading": false
         },
         {
-          "term": "sign",
+          "term": "µjαj",
           "heading": false
         },
         {
-          "term": "µjαj",
+          "term": "sign",
           "heading": false
         },
         {
@@ -848,11 +848,11 @@
           "heading": false
         },
         {
-          "term": "seifert",
+          "term": "sinn",
           "heading": false
         },
         {
-          "term": "sinn",
+          "term": "seifert",
           "heading": false
         }
       ],
@@ -1008,7 +1008,7 @@
           "heading": false
         },
         {
-          "term": "n-loop",
+          "term": "rhs",
           "heading": false
         }
       ],
@@ -1076,11 +1076,11 @@
           "heading": false
         },
         {
-          "term": "walker",
+          "term": "math",
           "heading": false
         },
         {
-          "term": "math",
+          "term": "walker",
           "heading": false
         },
         {

@@ -397,7 +397,7 @@
           "heading": false
         },
         {
-          "term": "tangle",
+          "term": "knots",
           "heading": false
         }
       ],
@@ -1838,11 +1838,11 @@
           "heading": false
         },
         {
-          "term": "double crossing",
+          "term": "finite type",
           "heading": false
         },
         {
-          "term": "finite type",
+          "term": "double crossing",
           "heading": false
         }
       ],
@@ -2191,7 +2191,7 @@
           "heading": false
         },
         {
-          "term": "a-valued",
+          "term": "habiro",
           "heading": false
         }
       ],
@@ -2488,11 +2488,11 @@
           "heading": false
         },
         {
-          "term": "vassiliev invariant",
+          "term": "kontsevich theorem",
           "heading": false
         },
         {
-          "term": "kontsevich theorem",
+          "term": "vassiliev invariant",
           "heading": false
         },
         {
@@ -2833,11 +2833,11 @@
           "heading": false
         },
         {
-          "term": "jal",
+          "term": "v1g",
           "heading": false
         },
         {
-          "term": "dti",
+          "term": "jal",
           "heading": false
         }
       ],
@@ -2933,11 +2933,11 @@
           "heading": false
         },
         {
-          "term": "taubes",
+          "term": "kontsevich",
           "heading": false
         },
         {
-          "term": "kontsevich",
+          "term": "taubes",
           "heading": false
         }
       ],
@@ -2980,11 +2980,11 @@
           "heading": false
         },
         {
-          "term": "loop degree",
+          "term": "loop expansion",
           "heading": false
         },
         {
-          "term": "loop expansion",
+          "term": "loop degree",
           "heading": false
         },
         {
@@ -4926,11 +4926,11 @@
           "heading": false
         },
         {
-          "term": "manifold",
+          "term": "max",
           "heading": false
         },
         {
-          "term": "max",
+          "term": "manifold",
           "heading": false
         },
         {
@@ -5602,11 +5602,11 @@
           "heading": false
         },
         {
-          "term": "quantum invariant",
+          "term": "introductory",
           "heading": false
         },
         {
-          "term": "introductory",
+          "term": "quantum invariant",
           "heading": false
         },
         {
@@ -5737,6 +5737,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "hqft",
+          "heading": false
+        },
+        {
           "term": "target space",
           "heading": false
         },
@@ -5758,10 +5762,6 @@
         },
         {
           "term": "geometric construction",
-          "heading": false
-        },
-        {
-          "term": "turaev",
           "heading": false
         }
       ],
@@ -5804,11 +5804,11 @@
           "heading": false
         },
         {
-          "term": "genus",
+          "term": "problem",
           "heading": false
         },
         {
-          "term": "problem",
+          "term": "genus",
           "heading": false
         },
         {
@@ -5855,11 +5855,11 @@
           "heading": false
         },
         {
-          "term": "dehn",
+          "term": "classification",
           "heading": false
         },
         {
-          "term": "classification",
+          "term": "dehn",
           "heading": false
         },
         {
@@ -5961,11 +5961,11 @@
           "heading": false
         },
         {
-          "term": "closed",
+          "term": "item",
           "heading": false
         },
         {
-          "term": "item",
+          "term": "closed",
           "heading": false
         }
       ],
@@ -6063,11 +6063,11 @@
           "heading": false
         },
         {
-          "term": "lift",
+          "term": "relate",
           "heading": false
         },
         {
-          "term": "relate",
+          "term": "lift",
           "heading": false
         }
       ],
@@ -6521,7 +6521,7 @@
           "heading": false
         },
         {
-          "term": "state-sum",
+          "term": "ier",
           "heading": false
         }
       ],
@@ -6548,11 +6548,11 @@
           "heading": false
         },
         {
-          "term": "state-sum invariant",
+          "term": "cat egory",
           "heading": false
         },
         {
-          "term": "cat egory",
+          "term": "state-sum invariant",
           "heading": false
         },
         {
@@ -6623,7 +6623,7 @@
           "heading": false
         },
         {
-          "term": "degenerate braiding",
+          "term": "sato",
           "heading": false
         }
       ],
@@ -6705,11 +6705,11 @@
           "heading": false
         },
         {
-          "term": "rational homology",
+          "term": "acwi",
           "heading": false
         },
         {
-          "term": "acwi",
+          "term": "rational homology",
           "heading": false
         },
         {
@@ -7174,11 +7174,11 @@
           "heading": false
         },
         {
-          "term": "spin closed",
+          "term": "linking pairings",
           "heading": false
         },
         {
-          "term": "linking pairings",
+          "term": "spin closed",
           "heading": false
         },
         {
@@ -7330,11 +7330,11 @@
           "heading": false
         },
         {
-          "term": "spin structures",
+          "term": "integral rational",
           "heading": false
         },
         {
-          "term": "integral rational",
+          "term": "spin structures",
           "heading": false
         },
         {
@@ -7444,7 +7444,7 @@
           "heading": false
         },
         {
-          "term": "bes",
+          "term": "pseudo",
           "heading": false
         }
       ],
@@ -7547,7 +7547,7 @@
           "heading": false
         },
         {
-          "term": "colorings",
+          "term": "przytycki",
           "heading": false
         }
       ],
@@ -7739,11 +7739,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic volume",
+          "term": "s1-bundle",
           "heading": false
         },
         {
-          "term": "knot diagrams",
+          "term": "hyperbolic volume",
           "heading": false
         }
       ],
@@ -8179,11 +8179,11 @@
           "heading": false
         },
         {
-          "term": "baseilhac",
+          "term": "bar-natan",
           "heading": false
         },
         {
-          "term": "bar-natan",
+          "term": "baseilhac",
           "heading": false
         },
         {
@@ -8293,11 +8293,11 @@
           "heading": false
         },
         {
-          "term": "saito",
+          "term": "duzhin",
           "heading": false
         },
         {
-          "term": "duzhin",
+          "term": "saito",
           "heading": false
         },
         {
@@ -8548,11 +8548,11 @@
           "heading": false
         },
         {
-          "term": "quandles",
+          "term": "knot theory",
           "heading": false
         },
         {
-          "term": "knot theory",
+          "term": "quandles",
           "heading": false
         },
         {
@@ -9493,11 +9493,11 @@
           "heading": false
         },
         {
-          "term": "shadow",
+          "term": "amenable",
           "heading": false
         },
         {
-          "term": "amenable",
+          "term": "shadow",
           "heading": false
         },
         {
@@ -9593,19 +9593,19 @@
       "heading": false
     },
     {
-      "term": "manifold invariants",
-      "heading": false
-    },
-    {
       "term": "type invariants",
       "heading": false
     },
     {
-      "term": "lmo invariants",
+      "term": "manifold invariants",
       "heading": false
     },
     {
       "term": "casson invariants",
+      "heading": false
+    },
+    {
+      "term": "lmo invariants",
       "heading": false
     }
   ],

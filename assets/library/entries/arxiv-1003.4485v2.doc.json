@@ -311,19 +311,19 @@
           "heading": false
         },
         {
-          "term": "functor hol",
-          "heading": false
-        },
-        {
           "term": "path groupoid",
           "heading": false
         },
         {
-          "term": "smooth path",
+          "term": "functor hol",
           "heading": false
         },
         {
           "term": "xymatrix bullet",
+          "heading": false
+        },
+        {
+          "term": "smooth path",
           "heading": false
         },
         {

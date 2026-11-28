@@ -671,6 +671,10 @@
           "heading": false
         },
         {
+          "term": "virasoro generators",
+          "heading": false
+        },
+        {
           "term": "koo-saleur generators",
           "heading": false
         },
@@ -692,10 +696,6 @@
         },
         {
           "term": "scaling states",
-          "heading": false
-        },
-        {
-          "term": "conjectured conformal",
           "heading": false
         }
       ],
@@ -1753,7 +1753,7 @@
           "heading": false
         },
         {
-          "term": "full norms",
+          "term": "saleur",
           "heading": false
         }
       ],
@@ -1889,11 +1889,11 @@
           "heading": false
         },
         {
-          "term": "absolute value",
+          "term": "ground state",
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "absolute value",
           "heading": false
         },
         {
@@ -2768,6 +2768,10 @@
           "heading": false
         },
         {
+          "term": "v1u",
+          "heading": false
+        },
+        {
           "term": "twisted boson",
           "heading": false
         },
@@ -2789,10 +2793,6 @@
         },
         {
           "term": "table",
-          "heading": false
-        },
-        {
-          "term": "indecomposable",
           "heading": false
         }
       ],

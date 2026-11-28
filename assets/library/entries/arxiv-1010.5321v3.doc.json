@@ -369,11 +369,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "half-space",
+          "term": "poincare",
           "heading": true
         },
         {
-          "term": "poincare",
+          "term": "half-space",
           "heading": true
         },
         {
@@ -812,11 +812,11 @@
           "heading": false
         },
         {
-          "term": "dihedral angles",
+          "term": "int limits",
           "heading": false
         },
         {
-          "term": "int limits",
+          "term": "dihedral angles",
           "heading": false
         },
         {

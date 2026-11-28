@@ -921,7 +921,7 @@
           "heading": false
         },
         {
-          "term": "parallelizable",
+          "term": "syndromes",
           "heading": false
         }
       ],
@@ -945,12 +945,12 @@
           "heading": false
         },
         {
-          "term": "quaternionic",
-          "heading": true
-        },
-        {
           "term": "k-quaternionic qubit",
           "heading": false
+        },
+        {
+          "term": "quaternionic",
+          "heading": true
         },
         {
           "term": "right h-modules",
@@ -1708,12 +1708,12 @@
           "heading": false
         },
         {
-          "term": "hypercomplex",
-          "heading": true
-        },
-        {
           "term": "variational quantum",
           "heading": false
+        },
+        {
+          "term": "hypercomplex",
+          "heading": true
         }
       ],
       "extract": "Quantum Machine Learning (QML) is a rapidly developing ﬁeld that seeks to leverage quantum principles and hardware to enhance machine learning algorithms. The introduc- tion of hypercomplex numbers offers a new avenue for QML, potentially leading to more expressive models, more compact data representations, and improved performance for certain types of data or tasks. Quaternionic Quantum Neural Networks (QNNs) The",
@@ -1903,11 +1903,11 @@
           "heading": false
         },
         {
-          "term": "quaternionic quantum",
+          "term": "mitigation strategies",
           "heading": false
         },
         {
-          "term": "mitigation strategies",
+          "term": "quaternionic quantum",
           "heading": false
         },
         {
@@ -2367,7 +2367,7 @@
           "heading": false
         },
         {
-          "term": "quaternionic quantum",
+          "term": "rev",
           "heading": false
         }
       ],
@@ -2409,11 +2409,11 @@
       "heading": true
     },
     {
-      "term": "quaternionic rotations",
+      "term": "octonionic gates",
       "heading": false
     },
     {
-      "term": "octonionic gates",
+      "term": "quaternionic rotations",
       "heading": false
     },
     {

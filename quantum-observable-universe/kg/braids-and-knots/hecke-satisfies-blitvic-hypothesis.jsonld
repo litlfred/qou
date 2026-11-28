@@ -22,7 +22,7 @@
     "papers/quantum-observable-universe/blocks/prf-hecke-satisfies-blitvic-hypothesis"
   ],
   "cites": [
-    "references/blitvic2012",
+    "references/blitvic2012-clt",
     "references/wenzl1988"
   ],
   "tags": [

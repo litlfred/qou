@@ -526,7 +526,7 @@
           "heading": false
         },
         {
-          "term": "character formula",
+          "term": "sec",
           "heading": false
         }
       ],
@@ -1092,11 +1092,11 @@
           "heading": false
         },
         {
-          "term": "mathrm orbits",
+          "term": "equiv-cumulants",
           "heading": false
         },
         {
-          "term": "equiv-cumulants",
+          "term": "mathrm orbits",
           "heading": false
         },
         {
@@ -1172,11 +1172,11 @@
           "heading": false
         },
         {
-          "term": "technicalities",
+          "term": "permutations",
           "heading": false
         },
         {
-          "term": "permutations",
+          "term": "technicalities",
           "heading": false
         }
       ],

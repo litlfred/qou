@@ -538,7 +538,7 @@
           "heading": false
         },
         {
-          "term": "geodesics",
+          "term": "tangent2a",
           "heading": false
         }
       ],
@@ -630,12 +630,12 @@
           "heading": false
         },
         {
-          "term": "riemannian metric",
-          "heading": false
-        },
-        {
           "term": "lie",
           "heading": true
+        },
+        {
+          "term": "riemannian metric",
+          "heading": false
         },
         {
           "term": "lie group",
@@ -922,11 +922,11 @@
           "heading": false
         },
         {
-          "term": "geodesic llbracket",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "geodesic llbracket",
           "heading": false
         },
         {
@@ -1054,15 +1054,15 @@
           "heading": true
         },
         {
-          "term": "projection coordinates",
-          "heading": true
-        },
-        {
           "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "stiefel coordinates",
+          "term": "projection coordinates",
+          "heading": true
+        },
+        {
+          "term": "mathrm diag",
           "heading": false
         },
         {
@@ -1070,7 +1070,7 @@
           "heading": false
         },
         {
-          "term": "mathrm diag",
+          "term": "stiefel coordinates",
           "heading": false
         },
         {
@@ -1370,11 +1370,11 @@
           "heading": false
         },
         {
-          "term": "num",
+          "term": "flag",
           "heading": false
         },
         {
-          "term": "flag",
+          "term": "num",
           "heading": false
         }
       ],

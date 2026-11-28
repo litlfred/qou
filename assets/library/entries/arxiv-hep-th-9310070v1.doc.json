@@ -119,15 +119,15 @@
           "heading": false
         },
         {
+          "term": "operators",
+          "heading": false
+        },
+        {
           "term": "exp",
           "heading": false
         },
         {
           "term": "quantized",
-          "heading": false
-        },
-        {
-          "term": "operators",
           "heading": false
         },
         {
@@ -391,7 +391,7 @@
       "heading": false
     },
     {
-      "term": "dilogarithm identity",
+      "term": "rogers identity",
       "heading": false
     },
     {

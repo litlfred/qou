@@ -540,11 +540,11 @@
           "heading": false
         },
         {
-          "term": "hopf algebras",
+          "term": "unit-preserving",
           "heading": false
         },
         {
-          "term": "unit-preserving",
+          "term": "hopf algebras",
           "heading": false
         },
         {
@@ -1283,12 +1283,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantum groupoids",
-          "heading": true
-        },
-        {
           "term": "bar theta",
           "heading": false
+        },
+        {
+          "term": "quantum groupoids",
+          "heading": true
         },
         {
           "term": "otimes theta",
@@ -1299,12 +1299,12 @@
           "heading": false
         },
         {
-          "term": "twisting",
-          "heading": true
-        },
-        {
           "term": "otimes mbox",
           "heading": false
+        },
+        {
+          "term": "twisting",
+          "heading": true
         },
         {
           "term": "theta delta",
@@ -1775,11 +1775,11 @@
           "heading": false
         },
         {
-          "term": "hopf algebras",
+          "term": "preprint math",
           "heading": false
         },
         {
-          "term": "preprint math",
+          "term": "hopf algebras",
           "heading": false
         },
         {

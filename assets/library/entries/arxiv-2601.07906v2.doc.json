@@ -592,12 +592,12 @@
           "heading": false
         },
         {
-          "term": "crossing symmetry",
-          "heading": true
-        },
-        {
           "term": "controls",
           "heading": false
+        },
+        {
+          "term": "crossing symmetry",
+          "heading": true
         },
         {
           "term": "color rgb",
@@ -1276,11 +1276,11 @@
           "heading": false
         },
         {
-          "term": "dyck surface",
+          "term": "thick",
           "heading": false
         },
         {
-          "term": "thick",
+          "term": "dyck surface",
           "heading": false
         },
         {
@@ -1676,11 +1676,11 @@
           "heading": false
         },
         {
-          "term": "group orbit",
+          "term": "graph",
           "heading": false
         },
         {
-          "term": "graph",
+          "term": "group orbit",
           "heading": false
         }
       ],

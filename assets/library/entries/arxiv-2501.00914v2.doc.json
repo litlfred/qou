@@ -609,12 +609,12 @@
           "heading": false
         },
         {
-          "term": "foliations hat",
-          "heading": false
-        },
-        {
           "term": "fibered knots",
           "heading": true
+        },
+        {
+          "term": "foliations hat",
+          "heading": false
         },
         {
           "term": "setminus hat",

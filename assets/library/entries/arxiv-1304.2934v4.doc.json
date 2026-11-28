@@ -1460,11 +1460,11 @@
           "heading": false
         },
         {
-          "term": "legendre-fenchel transform",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "legendre-fenchel transform",
           "heading": false
         },
         {
@@ -1756,12 +1756,12 @@
           "heading": false
         },
         {
-          "term": "upper bound",
-          "heading": true
-        },
-        {
           "term": "frac psi",
           "heading": false
+        },
+        {
+          "term": "upper bound",
+          "heading": true
         },
         {
           "term": "infty big",
@@ -3116,7 +3116,7 @@
       "heading": false
     },
     {
-      "term": "infty proba",
+      "term": "frac eta",
       "heading": false
     }
   ],

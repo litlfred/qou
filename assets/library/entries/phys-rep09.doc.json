@@ -1075,11 +1075,11 @@
           "heading": false
         },
         {
-          "term": "lie group",
+          "term": "lie bracket",
           "heading": false
         },
         {
-          "term": "lie bracket",
+          "term": "lie group",
           "heading": false
         },
         {
@@ -1143,11 +1143,11 @@
           "heading": false
         },
         {
-          "term": "matrix exponential",
+          "term": "adg",
           "heading": false
         },
         {
-          "term": "adg",
+          "term": "matrix exponential",
           "heading": false
         },
         {
@@ -2621,11 +2621,11 @@
           "heading": false
         },
         {
-          "term": "rectangular step",
+          "term": "transition probabilities",
           "heading": false
         },
         {
-          "term": "transition probabilities",
+          "term": "rectangular step",
           "heading": false
         },
         {
@@ -2868,11 +2868,11 @@
           "heading": false
         },
         {
-          "term": "commutators",
+          "term": "integration method",
           "heading": false
         },
         {
-          "term": "integration method",
+          "term": "commutators",
           "heading": false
         }
       ],

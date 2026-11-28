@@ -281,11 +281,11 @@
           "heading": false
         },
         {
-          "term": "projective planes",
+          "term": "projective polyhedron",
           "heading": false
         },
         {
-          "term": "projective polyhedron",
+          "term": "projective planes",
           "heading": false
         },
         {
@@ -293,11 +293,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic planes",
+          "term": "projective line",
           "heading": false
         },
         {
-          "term": "projective line",
+          "term": "hyperbolic planes",
           "heading": false
         },
         {
@@ -393,11 +393,11 @@
           "heading": false
         },
         {
-          "term": "gauss-bonnet formula",
+          "term": "ideal vertex",
           "heading": false
         },
         {
-          "term": "ideal vertex",
+          "term": "gauss-bonnet formula",
           "heading": false
         }
       ],
@@ -541,7 +541,7 @@
           "heading": false
         },
         {
-          "term": "dihedral angle",
+          "term": "limit edge",
           "heading": false
         }
       ],
@@ -577,11 +577,11 @@
           "heading": false
         },
         {
-          "term": "dihedral angle",
+          "term": "dual graph",
           "heading": false
         },
         {
-          "term": "dual graph",
+          "term": "dihedral angle",
           "heading": false
         },
         {

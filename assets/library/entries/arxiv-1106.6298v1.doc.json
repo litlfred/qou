@@ -452,11 +452,11 @@
           "heading": false
         },
         {
-          "term": "homology sphere",
+          "term": "rto",
           "heading": false
         },
         {
-          "term": "rto",
+          "term": "homology sphere",
           "heading": false
         }
       ],
@@ -783,11 +783,11 @@
           "heading": false
         },
         {
-          "term": "unity",
+          "term": "evaluation",
           "heading": false
         },
         {
-          "term": "evaluation",
+          "term": "unity",
           "heading": false
         }
       ],
@@ -907,12 +907,12 @@
           "heading": true
         },
         {
-          "term": "unified invariant",
-          "heading": false
-        },
-        {
           "term": "diagonalization",
           "heading": true
+        },
+        {
+          "term": "unified invariant",
+          "heading": false
         },
         {
           "term": "homology sphere",
@@ -1283,11 +1283,11 @@
           "heading": false
         },
         {
-          "term": "rational homology",
+          "term": "beliakova",
           "heading": false
         },
         {
-          "term": "beliakova",
+          "term": "rational homology",
           "heading": false
         },
         {

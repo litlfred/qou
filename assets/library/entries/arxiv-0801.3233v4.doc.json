@@ -162,7 +162,7 @@
           "heading": false
         },
         {
-          "term": "defor",
+          "term": "poisson",
           "heading": false
         }
       ],
@@ -397,11 +397,11 @@
           "heading": false
         },
         {
-          "term": "covering bsym",
+          "term": "bsym sigma",
           "heading": false
         },
         {
-          "term": "bsym sigma",
+          "term": "covering bsym",
           "heading": false
         },
         {

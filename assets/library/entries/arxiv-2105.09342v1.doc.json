@@ -306,15 +306,15 @@
           "heading": false
         },
         {
-          "term": "automodel diagrams",
-          "heading": false
-        },
-        {
           "term": "automodel equation",
           "heading": false
         },
         {
           "term": "deformed plancherel",
+          "heading": false
+        },
+        {
+          "term": "plancherel measure",
           "heading": false
         }
       ],
@@ -398,7 +398,7 @@
           "heading": false
         },
         {
-          "term": "discontinuity",
+          "term": "contour",
           "heading": false
         }
       ],
@@ -550,11 +550,11 @@
           "heading": false
         },
         {
-          "term": "ket vec",
+          "term": "ket tau",
           "heading": false
         },
         {
-          "term": "ket tau",
+          "term": "ket vec",
           "heading": false
         },
         {
@@ -908,12 +908,12 @@
       "heading": false
     },
     {
-      "term": "automodel class",
-      "heading": true
-    },
-    {
       "term": "plancherel measure",
       "heading": false
+    },
+    {
+      "term": "automodel class",
+      "heading": true
     },
     {
       "term": "growth process",

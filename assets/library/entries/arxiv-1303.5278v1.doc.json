@@ -563,11 +563,11 @@
           "heading": false
         },
         {
-          "term": "mathrm tot",
+          "term": "mathcal mathrm",
           "heading": false
         },
         {
-          "term": "mathcal mathrm",
+          "term": "mathrm tot",
           "heading": false
         },
         {
@@ -982,11 +982,11 @@
           "heading": false
         },
         {
-          "term": "n-r equations",
+          "term": "neq epsilon",
           "heading": false
         },
         {
-          "term": "neq epsilon",
+          "term": "n-r equations",
           "heading": false
         },
         {
@@ -1560,12 +1560,12 @@
           "heading": true
         },
         {
-          "term": "knot complement",
-          "heading": true
-        },
-        {
           "term": "qquad mathbf",
           "heading": false
+        },
+        {
+          "term": "knot complement",
+          "heading": true
         },
         {
           "term": "mathbf left",
@@ -1708,11 +1708,11 @@
           "heading": false
         },
         {
-          "term": "equatorial vertices",
+          "term": "efficient triangulations",
           "heading": false
         },
         {
-          "term": "efficient triangulations",
+          "term": "equatorial vertices",
           "heading": false
         },
         {

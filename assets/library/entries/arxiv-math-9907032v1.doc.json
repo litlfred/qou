@@ -289,11 +289,11 @@
           "heading": false
         },
         {
-          "term": "ideal polyhedra",
+          "term": "dihsec",
           "heading": false
         },
         {
-          "term": "dihsec",
+          "term": "ideal polyhedra",
           "heading": false
         }
       ],
@@ -332,12 +332,12 @@
           "heading": false
         },
         {
-          "term": "similarity",
-          "heading": true
-        },
-        {
           "term": "cone angles",
           "heading": false
+        },
+        {
+          "term": "similarity",
+          "heading": true
         },
         {
           "term": "angle delta",
@@ -684,11 +684,11 @@
           "heading": false
         },
         {
-          "term": "euclidean plane",
+          "term": "random walk",
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "euclidean plane",
           "heading": false
         },
         {
@@ -910,11 +910,11 @@
       "heading": false
     },
     {
-      "term": "cone angles",
+      "term": "triangulation mathcal",
       "heading": false
     },
     {
-      "term": "triangulation mathcal",
+      "term": "cone angles",
       "heading": false
     },
     {

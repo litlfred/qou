@@ -584,19 +584,19 @@
           "heading": false
         },
         {
-          "term": "chart displaying",
-          "heading": false
-        },
-        {
           "term": "parity",
           "heading": true
         },
         {
-          "term": "nuclear chart",
+          "term": "chart displaying",
           "heading": false
         },
         {
           "term": "ensdf",
+          "heading": false
+        },
+        {
+          "term": "nuclear chart",
           "heading": false
         },
         {
@@ -648,11 +648,11 @@
           "heading": false
         },
         {
-          "term": "delayed",
+          "term": "excited states",
           "heading": false
         },
         {
-          "term": "excited states",
+          "term": "delayed",
           "heading": false
         },
         {
@@ -1352,7 +1352,7 @@
           "heading": false
         },
         {
-          "term": "average",
+          "term": "nim",
           "heading": false
         }
       ],
@@ -2244,11 +2244,11 @@
           "heading": false
         },
         {
-          "term": "cdm",
+          "term": "kev level",
           "heading": false
         },
         {
-          "term": "kev level",
+          "term": "cdm",
           "heading": false
         },
         {

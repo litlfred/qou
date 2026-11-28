@@ -386,11 +386,11 @@
           "heading": false
         },
         {
-          "term": "special arc",
+          "term": "red transition",
           "heading": false
         },
         {
-          "term": "red transition",
+          "term": "special arc",
           "heading": false
         },
         {
@@ -1132,11 +1132,11 @@
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "advances math",
           "heading": false
         },
         {
-          "term": "advances math",
+          "term": "colored jones",
           "heading": false
         },
         {
@@ -1223,7 +1223,7 @@
       "heading": false
     },
     {
-      "term": "red arcs",
+      "term": "remark lbl",
       "heading": false
     }
   ],

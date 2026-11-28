@@ -647,11 +647,11 @@
           "heading": false
         },
         {
-          "term": "g-k exp",
+          "term": "wilsonloops",
           "heading": false
         },
         {
-          "term": "wilsonloops",
+          "term": "g-k exp",
           "heading": false
         }
       ],
@@ -771,11 +771,11 @@
           "heading": true
         },
         {
-          "term": "chiral yang-mills",
+          "term": "hurwitz theory",
           "heading": true
         },
         {
-          "term": "hurwitz theory",
+          "term": "chiral yang-mills",
           "heading": true
         },
         {
@@ -955,12 +955,12 @@
           "heading": false
         },
         {
-          "term": "string coupling",
-          "heading": false
-        },
-        {
           "term": "stringy",
           "heading": true
+        },
+        {
+          "term": "string coupling",
+          "heading": false
         },
         {
           "term": "hat alpha",
@@ -1423,11 +1423,11 @@
           "heading": false
         },
         {
-          "term": "connected hurwitz",
+          "term": "hurwitz theory",
           "heading": false
         },
         {
-          "term": "hurwitz theory",
+          "term": "connected hurwitz",
           "heading": false
         },
         {

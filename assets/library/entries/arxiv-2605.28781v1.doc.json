@@ -975,11 +975,11 @@
           "heading": false
         },
         {
-          "term": "operatorname pic",
+          "term": "geq mathopen",
           "heading": false
         },
         {
-          "term": "geq mathopen",
+          "term": "operatorname pic",
           "heading": false
         },
         {
@@ -1101,7 +1101,7 @@
       "heading": false
     },
     {
-      "term": "sum-product theorem",
+      "term": "leq textrm",
       "heading": false
     }
   ],

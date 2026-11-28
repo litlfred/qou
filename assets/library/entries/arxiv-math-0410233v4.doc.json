@@ -634,11 +634,11 @@
           "heading": false
         },
         {
-          "term": "infinitesimal isometries",
+          "term": "tube radius",
           "heading": false
         },
         {
-          "term": "tube radius",
+          "term": "infinitesimal isometries",
           "heading": false
         },
         {
@@ -845,11 +845,11 @@
           "heading": false
         },
         {
-          "term": "cusp torus",
+          "term": "hat beta",
           "heading": false
         },
         {
-          "term": "hat beta",
+          "term": "cusp torus",
           "heading": false
         }
       ],
@@ -905,11 +905,11 @@
           "heading": false
         },
         {
-          "term": "cone angle",
+          "term": "cone deformation",
           "heading": false
         },
         {
-          "term": "cone deformation",
+          "term": "cone angle",
           "heading": false
         },
         {
@@ -917,11 +917,11 @@
           "heading": false
         },
         {
-          "term": "singular locus",
+          "term": "vnonempty",
           "heading": false
         },
         {
-          "term": "vnonempty",
+          "term": "singular locus",
           "heading": false
         },
         {
@@ -1049,11 +1049,11 @@
           "heading": false
         },
         {
-          "term": "horoball neighborhood",
+          "term": "cone deformation",
           "heading": false
         },
         {
-          "term": "cone deformation",
+          "term": "horoball neighborhood",
           "heading": false
         },
         {
@@ -1213,11 +1213,11 @@
           "heading": false
         },
         {
-          "term": "tube radius",
+          "term": "normalized height",
           "heading": false
         },
         {
-          "term": "normalized height",
+          "term": "tube radius",
           "heading": false
         },
         {
@@ -1257,12 +1257,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rectangles tiling",
-          "heading": false
-        },
-        {
           "term": "bridge",
           "heading": true
+        },
+        {
+          "term": "rectangles tiling",
+          "heading": false
         },
         {
           "term": "circle tangency",
@@ -1270,10 +1270,6 @@
         },
         {
           "term": "circle packing",
-          "heading": false
-        },
-        {
-          "term": "tangencies",
           "heading": false
         },
         {
@@ -1286,6 +1282,10 @@
         },
         {
           "term": "circles tangent",
+          "heading": false
+        },
+        {
+          "term": "tangencies",
           "heading": false
         }
       ],
@@ -1375,12 +1375,12 @@
       "heading": false
     },
     {
-      "term": "cusp shapes",
-      "heading": true
-    },
-    {
       "term": "ref eqn",
       "heading": false
+    },
+    {
+      "term": "cusp shapes",
+      "heading": true
     },
     {
       "term": "ref thm",
@@ -1395,7 +1395,7 @@
       "heading": false
     },
     {
-      "term": "cusp until",
+      "term": "normalized height",
       "heading": false
     }
   ],

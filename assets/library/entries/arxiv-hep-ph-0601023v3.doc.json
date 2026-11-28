@@ -1887,12 +1887,12 @@
           "heading": true
         },
         {
-          "term": "upper bound",
-          "heading": true
-        },
-        {
           "term": "alpha gut",
           "heading": false
+        },
+        {
+          "term": "upper bound",
+          "heading": true
         },
         {
           "term": "gut scale",
@@ -2127,11 +2127,11 @@
           "heading": false
         },
         {
-          "term": "nonumber eeqn",
+          "term": "beqn label",
           "heading": false
         },
         {
-          "term": "beqn label",
+          "term": "nonumber eeqn",
           "heading": false
         },
         {
@@ -2191,15 +2191,15 @@
           "heading": false
         },
         {
+          "term": "cite hall",
+          "heading": false
+        },
+        {
           "term": "beqn",
           "heading": false
         },
         {
           "term": "eeqn",
-          "heading": false
-        },
-        {
-          "term": "cite hall",
           "heading": false
         }
       ],
@@ -3022,7 +3022,7 @@
           "heading": true
         },
         {
-          "term": "charge assignments",
+          "term": "y-b",
           "heading": false
         }
       ],
@@ -3537,11 +3537,11 @@
           "heading": false
         },
         {
-          "term": "dagger eeqn",
+          "term": "beqn tilde",
           "heading": false
         },
         {
-          "term": "beqn tilde",
+          "term": "dagger eeqn",
           "heading": false
         },
         {
@@ -3745,11 +3745,11 @@
           "heading": false
         },
         {
-          "term": "supergravity guts",
+          "term": "fileviez erez",
           "heading": false
         },
         {
-          "term": "fileviez erez",
+          "term": "supergravity guts",
           "heading": false
         },
         {

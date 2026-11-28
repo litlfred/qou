@@ -404,11 +404,11 @@
           "heading": false
         },
         {
-          "term": "matrix dilogarithms",
+          "term": "u1v",
           "heading": false
         },
         {
-          "term": "u1v",
+          "term": "matrix dilogarithms",
           "heading": false
         },
         {
@@ -428,7 +428,7 @@
           "heading": false
         },
         {
-          "term": "bcn",
+          "term": "ﬂat charged",
           "heading": false
         }
       ],
@@ -560,11 +560,11 @@
           "heading": false
         },
         {
-          "term": "distinguished ﬂat",
+          "term": "qhg isomorphisms",
           "heading": false
         },
         {
-          "term": "qhg isomorphisms",
+          "term": "distinguished ﬂat",
           "heading": false
         },
         {
@@ -1323,7 +1323,7 @@
           "heading": false
         },
         {
-          "term": "surface diﬀeomorphisms",
+          "term": "notes series",
           "heading": false
         }
       ],
@@ -1393,12 +1393,12 @@
       "heading": false
     },
     {
-      "term": "riccardo benedetti",
-      "heading": false
-    },
-    {
       "term": "qhg triangulated",
       "heading": true
+    },
+    {
+      "term": "riccardo benedetti",
+      "heading": false
     },
     {
       "term": "ﬂat charged",

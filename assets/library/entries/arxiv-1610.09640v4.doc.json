@@ -1616,7 +1616,7 @@
           "heading": false
         },
         {
-          "term": "complex concentrated",
+          "term": "evm",
           "heading": false
         }
       ],
@@ -1700,11 +1700,11 @@
           "heading": false
         },
         {
-          "term": "dualizing complex",
+          "term": "triangulated functors",
           "heading": false
         },
         {
-          "term": "triangulated functors",
+          "term": "dualizing complex",
           "heading": false
         },
         {
@@ -2378,11 +2378,11 @@
           "heading": false
         },
         {
-          "term": "abelian category",
+          "term": "additive subcategory",
           "heading": false
         },
         {
-          "term": "additive subcategory",
+          "term": "abelian category",
           "heading": false
         },
         {
@@ -2442,7 +2442,7 @@
           "heading": false
         },
         {
-          "term": "epimorphism",
+          "term": "yekutieli apr",
           "heading": false
         }
       ],
@@ -2578,11 +2578,11 @@
           "heading": false
         },
         {
-          "term": "injective module",
+          "term": "enough injectives",
           "heading": false
         },
         {
-          "term": "enough injectives",
+          "term": "injective module",
           "heading": false
         },
         {
@@ -3441,7 +3441,7 @@
           "heading": false
         },
         {
-          "term": "saturated full",
+          "term": "idl",
           "heading": false
         }
       ],
@@ -3821,11 +3821,11 @@
           "heading": false
         },
         {
-          "term": "distinguished triangles",
+          "term": "triangulated subcategory",
           "heading": false
         },
         {
-          "term": "triangulated subcategory",
+          "term": "distinguished triangles",
           "heading": false
         },
         {
@@ -5016,11 +5016,11 @@
           "heading": false
         },
         {
-          "term": "rings",
+          "term": "coinduction",
           "heading": false
         },
         {
-          "term": "coinduction",
+          "term": "rings",
           "heading": false
         }
       ],
@@ -5800,12 +5800,12 @@
           "heading": true
         },
         {
-          "term": "tilting a-module",
-          "heading": false
-        },
-        {
           "term": "morita theory",
           "heading": true
+        },
+        {
+          "term": "tilting a-module",
+          "heading": false
         },
         {
           "term": "functor rhoma",
@@ -5820,11 +5820,11 @@
           "heading": false
         },
         {
-          "term": "enough k-ﬂat",
+          "term": "k-ﬂat objects",
           "heading": false
         },
         {
-          "term": "k-ﬂat objects",
+          "term": "enough k-ﬂat",
           "heading": false
         }
       ],
@@ -6512,11 +6512,11 @@
           "heading": false
         },
         {
-          "term": "copointed object",
+          "term": "functor rhoma",
           "heading": false
         },
         {
-          "term": "functor rhoma",
+          "term": "copointed object",
           "heading": false
         },
         {

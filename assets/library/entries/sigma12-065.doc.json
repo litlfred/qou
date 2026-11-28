@@ -430,12 +430,12 @@
           "heading": true
         },
         {
-          "term": "desingularises",
-          "heading": false
-        },
-        {
           "term": "hulek",
           "heading": true
+        },
+        {
+          "term": "desingularises",
+          "heading": false
         },
         {
           "term": "craig",
@@ -864,11 +864,11 @@
           "heading": false
         },
         {
-          "term": "unique invariant",
+          "term": "diag",
           "heading": false
         },
         {
-          "term": "diag",
+          "term": "unique invariant",
           "heading": false
         },
         {
@@ -982,12 +982,12 @@
       "heading": true
     },
     {
-      "term": "genus riemann",
-      "heading": false
-    },
-    {
       "term": "craig representation",
       "heading": true
+    },
+    {
+      "term": "genus riemann",
+      "heading": false
     }
   ],
   "pageLabels": [

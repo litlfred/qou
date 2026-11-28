@@ -293,7 +293,7 @@
           "heading": false
         },
         {
-          "term": "braid group",
+          "term": "lawrence krammer",
           "heading": false
         }
       ],
@@ -329,11 +329,11 @@
           "heading": false
         },
         {
-          "term": "branched covering",
+          "term": "modc",
           "heading": false
         },
         {
-          "term": "modc",
+          "term": "branched covering",
           "heading": false
         },
         {
@@ -917,12 +917,12 @@
       "heading": true
     },
     {
-      "term": "complex teichm",
-      "heading": false
-    },
-    {
       "term": "period map",
       "heading": true
+    },
+    {
+      "term": "complex teichm",
+      "heading": false
     },
     {
       "term": "uller curves",

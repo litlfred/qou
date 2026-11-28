@@ -316,11 +316,11 @@
           "heading": false
         },
         {
-          "term": "parabolic decoration",
+          "term": "edge equations",
           "heading": false
         },
         {
-          "term": "edge equations",
+          "term": "parabolic decoration",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "holonomy representation",
+          "term": "primitive sixth",
           "heading": false
         },
         {
-          "term": "primitive sixth",
+          "term": "holonomy representation",
           "heading": false
         },
         {
@@ -610,19 +610,19 @@
       "heading": false
     },
     {
-      "term": "unipotent holonomy",
-      "heading": false
-    },
-    {
-      "term": "boundary holonomy",
-      "heading": false
-    },
-    {
       "term": "aﬃne ﬂags",
       "heading": false
     },
     {
+      "term": "unipotent holonomy",
+      "heading": false
+    },
+    {
       "term": "zji zij",
+      "heading": false
+    },
+    {
+      "term": "boundary holonomy",
       "heading": false
     },
     {

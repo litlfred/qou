@@ -1020,11 +1020,11 @@
           "heading": true
         },
         {
-          "term": "ext cal",
+          "term": "bar gamma",
           "heading": false
         },
         {
-          "term": "bar gamma",
+          "term": "ext cal",
           "heading": false
         },
         {
@@ -2684,12 +2684,12 @@
           "heading": false
         },
         {
-          "term": "dashed lines",
-          "heading": false
-        },
-        {
           "term": "form factor",
           "heading": true
+        },
+        {
+          "term": "dashed lines",
+          "heading": false
         },
         {
           "term": "solid lines",

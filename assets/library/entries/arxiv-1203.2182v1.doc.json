@@ -770,8 +770,8 @@
           "heading": false
         },
         {
-          "term": "curves",
-          "heading": true
+          "term": "bergman kernel",
+          "heading": false
         }
       ],
       "extract": "The above structure -- and its \"refinement\" that we are going to construct -- is not limited to applications in knot theory. Similar mathematical structure appears in matrix models [@BIPZ; @Dijkgraaf:1990rs; @Fukuma:1990jw], in four-dimensional ${\\mathcal{N}}=2$ supersymmetric gauge theories [@SW-I; @Nekrasov; @NS; @Braverman:2004cr], and in topological string theory [@ADKMV; @DHSV; @DHS; @ACDKV]. In all of these",
@@ -870,15 +870,15 @@
           "heading": false
         },
         {
+          "term": "frac hbar",
+          "heading": false
+        },
+        {
           "term": "vclimit",
           "heading": false
         },
         {
           "term": "xuyv",
-          "heading": false
-        },
-        {
-          "term": "frac hbar",
           "heading": false
         },
         {
@@ -1066,11 +1066,11 @@
           "heading": false
         },
         {
-          "term": "gamma anti-sym",
+          "term": "lambda ell",
           "heading": false
         },
         {
-          "term": "lambda ell",
+          "term": "gamma anti-sym",
           "heading": false
         },
         {
@@ -1106,11 +1106,11 @@
           "heading": false
         },
         {
-          "term": "grading conventions",
+          "term": "homology cal",
           "heading": false
         },
         {
-          "term": "homology cal",
+          "term": "grading conventions",
           "heading": false
         },
         {
@@ -1290,11 +1290,11 @@
           "heading": false
         },
         {
-          "term": "trefoil-aqt",
+          "term": "aligned alpha",
           "heading": false
         },
         {
-          "term": "aligned alpha",
+          "term": "trefoil-aqt",
           "heading": false
         },
         {
@@ -1386,11 +1386,11 @@
           "heading": false
         },
         {
-          "term": "aaaa",
+          "term": "text ref",
           "heading": false
         },
         {
-          "term": "text ref",
+          "term": "aaaa",
           "heading": false
         },
         {
@@ -1710,11 +1710,11 @@
           "heading": true
         },
         {
-          "term": "bps text",
+          "term": "toric calabi-yau",
           "heading": false
         },
         {
-          "term": "toric calabi-yau",
+          "term": "bps text",
           "heading": false
         },
         {

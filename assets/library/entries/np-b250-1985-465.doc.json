@@ -839,11 +839,11 @@
           "heading": false
         },
         {
-          "term": "euclidean action",
+          "term": "lzl",
           "heading": false
         },
         {
-          "term": "lzl",
+          "term": "euclidean action",
           "heading": false
         }
       ],
@@ -1091,7 +1091,7 @@
           "heading": false
         },
         {
-          "term": "green functions",
+          "term": "leading order",
           "heading": false
         }
       ],

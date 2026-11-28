@@ -442,11 +442,11 @@
           "heading": false
         },
         {
-          "term": "mathbb subset",
+          "term": "tilde mathbb",
           "heading": false
         },
         {
-          "term": "tilde mathbb",
+          "term": "mathbb subset",
           "heading": false
         },
         {
@@ -833,11 +833,11 @@
           "heading": false
         },
         {
-          "term": "dimensional spacetime",
+          "term": "nilpotents omega",
           "heading": false
         },
         {
-          "term": "nilpotents omega",
+          "term": "dimensional spacetime",
           "heading": false
         }
       ],

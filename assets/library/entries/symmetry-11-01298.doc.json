@@ -346,11 +346,11 @@
           "heading": false
         },
         {
-          "term": "knot complements",
+          "term": "spacetime",
           "heading": false
         },
         {
-          "term": "spacetime",
+          "term": "knot complements",
           "heading": false
         },
         {
@@ -598,15 +598,15 @@
           "heading": true
         },
         {
-          "term": "ricci-ﬂat metric",
-          "heading": false
-        },
-        {
           "term": "smoothness structure",
           "heading": false
         },
         {
           "term": "neutrino mass",
+          "heading": false
+        },
+        {
+          "term": "topological transition",
           "heading": false
         }
       ],
@@ -710,11 +710,11 @@
           "heading": true
         },
         {
-          "term": "spinor bundle",
+          "term": "branched covering",
           "heading": false
         },
         {
-          "term": "branched covering",
+          "term": "spinor bundle",
           "heading": false
         },
         {
@@ -922,11 +922,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dehn twist",
+          "term": "electric charge",
           "heading": true
         },
         {
-          "term": "electric charge",
+          "term": "dehn twist",
           "heading": true
         },
         {

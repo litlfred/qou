@@ -940,11 +940,11 @@
           "heading": false
         },
         {
-          "term": "neq det",
+          "term": "outcome ref",
           "heading": false
         },
         {
-          "term": "outcome ref",
+          "term": "neq det",
           "heading": false
         },
         {
@@ -1726,12 +1726,12 @@
       "heading": false
     },
     {
-      "term": "circuit diameter",
-      "heading": true
-    },
-    {
       "term": "hat kappa",
       "heading": false
+    },
+    {
+      "term": "circuit diameter",
+      "heading": true
     }
   ],
   "pageLabels": [

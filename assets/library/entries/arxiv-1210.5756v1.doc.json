@@ -264,11 +264,11 @@
           "heading": false
         },
         {
-          "term": "unit balls",
+          "term": "truncated voronoi",
           "heading": false
         },
         {
-          "term": "truncated voronoi",
+          "term": "unit balls",
           "heading": false
         },
         {
@@ -280,7 +280,7 @@
           "heading": false
         },
         {
-          "term": "packing assigned",
+          "term": "uij",
           "heading": false
         }
       ],
@@ -471,11 +471,11 @@
           "heading": false
         },
         {
-          "term": "hexagon lemma",
+          "term": "side lengths",
           "heading": false
         },
         {
-          "term": "side lengths",
+          "term": "hexagon lemma",
           "heading": false
         }
       ],
@@ -583,11 +583,11 @@
           "heading": false
         },
         {
-          "term": "spherical caps",
+          "term": "indirect assumption",
           "heading": false
         },
         {
-          "term": "indirect assumption",
+          "term": "spherical caps",
           "heading": false
         },
         {

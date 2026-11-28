@@ -657,11 +657,11 @@
       "heading": false
     },
     {
-      "term": "nabla log",
+      "term": "nabla mathcal",
       "heading": false
     },
     {
-      "term": "nabla mathcal",
+      "term": "nabla log",
       "heading": false
     },
     {
@@ -693,11 +693,11 @@
       "heading": false
     },
     {
-      "term": "concentration inequalities",
+      "term": "preceq beta",
       "heading": false
     },
     {
-      "term": "preceq beta",
+      "term": "concentration inequalities",
       "heading": false
     }
   ],

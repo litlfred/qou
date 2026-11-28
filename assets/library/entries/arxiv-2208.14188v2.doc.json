@@ -418,12 +418,12 @@
           "heading": true
         },
         {
-          "term": "stokes ray",
-          "heading": false
-        },
-        {
           "term": "resurgent structure",
           "heading": true
+        },
+        {
+          "term": "stokes ray",
+          "heading": false
         },
         {
           "term": "stokes discontinuity",

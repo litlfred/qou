@@ -1002,11 +1002,11 @@
           "heading": false
         },
         {
-          "term": "surface diﬀeomorphisms",
+          "term": "seifert manifolds",
           "heading": false
         },
         {
-          "term": "seifert manifolds",
+          "term": "surface diﬀeomorphisms",
           "heading": false
         },
         {
@@ -1196,15 +1196,15 @@
           "heading": false
         },
         {
-          "term": "riemannian manifold",
-          "heading": false
-        },
-        {
           "term": "teo subsection",
           "heading": false
         },
         {
-          "term": "complete riemannian",
+          "term": "riemannian manifold",
+          "heading": false
+        },
+        {
+          "term": "begin teo",
           "heading": false
         },
         {
@@ -1248,11 +1248,11 @@
           "heading": false
         },
         {
-          "term": "borel compact",
+          "term": "finite borel",
           "heading": false
         },
         {
-          "term": "finite borel",
+          "term": "borel compact",
           "heading": false
         },
         {
@@ -1328,11 +1328,11 @@
           "heading": false
         },
         {
-          "term": "myers steenrod",
+          "term": "group iso",
           "heading": false
         },
         {
-          "term": "group iso",
+          "term": "myers steenrod",
           "heading": false
         },
         {
@@ -1340,7 +1340,7 @@
           "heading": false
         },
         {
-          "term": "riemannian structure",
+          "term": "begin prop",
           "heading": false
         },
         {
@@ -1348,11 +1348,11 @@
           "heading": false
         },
         {
-          "term": "begin prop",
+          "term": "riemannian structure",
           "heading": false
         },
         {
-          "term": "riemannian manifold",
+          "term": "end prop",
           "heading": false
         }
       ],
@@ -1384,12 +1384,12 @@
           "heading": false
         },
         {
-          "term": "homology",
-          "heading": true
-        },
-        {
           "term": "emph algebraic",
           "heading": false
+        },
+        {
+          "term": "homology",
+          "heading": true
         },
         {
           "term": "lefschetz duality",
@@ -1524,7 +1524,7 @@
           "heading": false
         },
         {
-          "term": "rangle cosh",
+          "term": "rangle langle",
           "heading": false
         }
       ],
@@ -1572,7 +1572,7 @@
           "heading": false
         },
         {
-          "term": "horospheres centred",
+          "term": "geodesic gamma",
           "heading": false
         }
       ],
@@ -1648,15 +1648,15 @@
           "heading": false
         },
         {
-          "term": "sectional curvature",
-          "heading": false
-        },
-        {
           "term": "tanh frac",
           "heading": false
         },
         {
           "term": "varphi colon",
+          "heading": false
+        },
+        {
+          "term": "sectional curvature",
           "heading": false
         },
         {
@@ -1744,11 +1744,11 @@
           "heading": false
         },
         {
-          "term": "subgroup gamma",
+          "term": "gamma big",
           "heading": false
         },
         {
-          "term": "gamma big",
+          "term": "subgroup gamma",
           "heading": false
         }
       ],
@@ -1940,7 +1940,7 @@
           "heading": false
         },
         {
-          "term": "geodesic stratum",
+          "term": "gamma iso",
           "heading": false
         }
       ],
@@ -1972,11 +1972,11 @@
           "heading": false
         },
         {
-          "term": "orbifold triangle",
+          "term": "orbifold farey",
           "heading": false
         },
         {
-          "term": "orbifold farey",
+          "term": "orbifold triangle",
           "heading": false
         },
         {
@@ -2168,11 +2168,11 @@
           "heading": false
         },
         {
-          "term": "finite-volume hyperbolic",
+          "term": "varphi rangle",
           "heading": false
         },
         {
-          "term": "varphi rangle",
+          "term": "finite-volume hyperbolic",
           "heading": false
         }
       ],
@@ -2316,11 +2316,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "every pseudo-isometry",
+          "term": "quasi-isometry colon",
           "heading": false
         },
         {
-          "term": "quasi-isometry colon",
+          "term": "every pseudo-isometry",
           "heading": false
         },
         {
@@ -2388,11 +2388,11 @@
           "heading": false
         },
         {
-          "term": "connected orientable",
+          "term": "matz",
           "heading": false
         },
         {
-          "term": "matz",
+          "term": "connected orientable",
           "heading": false
         }
       ],
@@ -2476,11 +2476,11 @@
           "heading": false
         },
         {
-          "term": "bigon criterion",
+          "term": "bar eta",
           "heading": false
         },
         {
-          "term": "bar eta",
+          "term": "bigon criterion",
           "heading": false
         },
         {
@@ -2524,19 +2524,19 @@
           "heading": true
         },
         {
-          "term": "smale theorem",
-          "heading": false
-        },
-        {
-          "term": "label smale",
-          "heading": false
-        },
-        {
           "term": "begin teo",
           "heading": false
         },
         {
           "term": "end teo",
+          "heading": false
+        },
+        {
+          "term": "smale theorem",
+          "heading": false
+        },
+        {
+          "term": "label smale",
           "heading": false
         }
       ],
@@ -2556,11 +2556,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dehn twists",
+          "term": "generate mcg",
           "heading": false
         },
         {
-          "term": "generate mcg",
+          "term": "dehn twists",
           "heading": false
         },
         {
@@ -2580,11 +2580,11 @@
           "heading": false
         },
         {
-          "term": "subsection dehn",
+          "term": "beta iftoggle",
           "heading": false
         },
         {
-          "term": "beta iftoggle",
+          "term": "subsection dehn",
           "heading": false
         }
       ],
@@ -2612,11 +2612,11 @@
           "heading": true
         },
         {
-          "term": "non-equivalent",
+          "term": "earthquakes",
           "heading": false
         },
         {
-          "term": "earthquakes",
+          "term": "non-equivalent",
           "heading": false
         }
       ],
@@ -2708,11 +2708,11 @@
           "heading": false
         },
         {
-          "term": "earthquake action",
+          "term": "longrightarrow matr",
           "heading": false
         },
         {
-          "term": "longrightarrow matr",
+          "term": "earthquake action",
           "heading": false
         }
       ],
@@ -2980,10 +2980,6 @@
           "heading": false
         },
         {
-          "term": "lamination lambda",
-          "heading": false
-        },
-        {
           "term": "matp calm",
           "heading": false
         },
@@ -2992,7 +2988,11 @@
           "heading": false
         },
         {
-          "term": "weighted train",
+          "term": "lamination lambda",
+          "heading": false
+        },
+        {
+          "term": "matp calc",
           "heading": false
         }
       ],
@@ -3028,10 +3028,6 @@
           "heading": false
         },
         {
-          "term": "geodesic lamination",
-          "heading": false
-        },
-        {
           "term": "diffeomorphism varphi",
           "heading": false
         },
@@ -3041,6 +3037,10 @@
         },
         {
           "term": "varphi acts",
+          "heading": false
+        },
+        {
+          "term": "geodesic lamination",
           "heading": false
         }
       ],
@@ -3363,7 +3363,7 @@
           "heading": false
         },
         {
-          "term": "singular leaves",
+          "term": "singular circles",
           "heading": false
         }
       ],
@@ -3679,11 +3679,11 @@
           "heading": false
         },
         {
-          "term": "seifert surface",
+          "term": "drilled iftoggle",
           "heading": false
         },
         {
-          "term": "drilled iftoggle",
+          "term": "seifert surface",
           "heading": false
         }
       ],
@@ -3771,15 +3771,15 @@
           "heading": false
         },
         {
-          "term": "incompressible tori",
-          "heading": false
-        },
-        {
           "term": "essential tori",
           "heading": false
         },
         {
-          "term": "torus decomposition",
+          "term": "incompressible tori",
+          "heading": false
+        },
+        {
+          "term": "ref jsj",
           "heading": false
         }
       ],
@@ -4003,7 +4003,7 @@
           "heading": false
         },
         {
-          "term": "sectional curvatures",
+          "term": "math times",
           "heading": false
         }
       ],
@@ -4191,11 +4191,11 @@
           "heading": false
         },
         {
-          "term": "perelman proof",
+          "term": "times matr",
           "heading": false
         },
         {
-          "term": "times matr",
+          "term": "perelman proof",
           "heading": false
         }
       ],
@@ -4271,11 +4271,11 @@
           "heading": false
         },
         {
-          "term": "tan alpha",
+          "term": "cos sin",
           "heading": false
         },
         {
-          "term": "cos sin",
+          "term": "tan alpha",
           "heading": false
         },
         {
@@ -4359,11 +4359,11 @@
           "heading": false
         },
         {
-          "term": "psi colon",
+          "term": "colon math",
           "heading": false
         },
         {
-          "term": "colon math",
+          "term": "psi colon",
           "heading": false
         },
         {
@@ -4487,12 +4487,12 @@
           "heading": true
         },
         {
-          "term": "closed hyperbolic",
-          "heading": true
-        },
-        {
           "term": "tilde calt",
           "heading": false
+        },
+        {
+          "term": "closed hyperbolic",
+          "heading": true
         },
         {
           "term": "widetilde matc",
@@ -4763,11 +4763,11 @@
           "heading": false
         },
         {
-          "term": "ricci ﬂow",
+          "term": "acta math",
           "heading": false
         },
         {
-          "term": "acta math",
+          "term": "ricci ﬂow",
           "heading": false
         },
         {
@@ -4815,11 +4815,11 @@
           "heading": false
         },
         {
-          "term": "irreducible three-manifold",
+          "term": "riemannian manifold",
           "heading": false
         },
         {
-          "term": "riemannian manifold",
+          "term": "irreducible three-manifold",
           "heading": false
         },
         {
@@ -4893,11 +4893,11 @@
       "heading": false
     },
     {
-      "term": "matr geqslant",
+      "term": "math matr",
       "heading": false
     },
     {
-      "term": "math matr",
+      "term": "matr geqslant",
       "heading": false
     },
     {

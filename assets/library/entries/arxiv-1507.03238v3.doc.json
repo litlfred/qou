@@ -1371,11 +1371,11 @@
           "heading": false
         },
         {
-          "term": "degenerate faces",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "degenerate faces",
           "heading": false
         },
         {
@@ -1451,11 +1451,11 @@
           "heading": true
         },
         {
-          "term": "decoration",
+          "term": "reducible representation",
           "heading": false
         },
         {
-          "term": "reducible representation",
+          "term": "decoration",
           "heading": false
         }
       ],
@@ -1483,7 +1483,7 @@
           "heading": true
         },
         {
-          "term": "transitive",
+          "term": "variety",
           "heading": true
         }
       ],
@@ -2152,23 +2152,23 @@
       "heading": false
     },
     {
-      "term": "reduced ptolemy",
-      "heading": true
-    },
-    {
       "term": "variety mathcal",
       "heading": false
+    },
+    {
+      "term": "reduced ptolemy",
+      "heading": true
     },
     {
       "term": "independent ptolemy",
       "heading": false
     },
     {
-      "term": "invariant ptolemy",
-      "heading": true
+      "term": "mathcal overline",
+      "heading": false
     },
     {
-      "term": "ptolemy varieties",
+      "term": "invariant ptolemy",
       "heading": true
     }
   ],

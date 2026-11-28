@@ -195,11 +195,11 @@
           "heading": false
         },
         {
-          "term": "local gromov",
+          "term": "critical knots",
           "heading": false
         },
         {
-          "term": "critical knots",
+          "term": "local gromov",
           "heading": false
         },
         {
@@ -321,12 +321,12 @@
           "heading": false
         },
         {
-          "term": "path-connected",
-          "heading": false
-        },
-        {
           "term": "localized",
           "heading": true
+        },
+        {
+          "term": "path-connected",
+          "heading": false
         },
         {
           "term": "fundamental groups",
@@ -932,11 +932,11 @@
       "heading": false
     },
     {
-      "term": "distortion delta",
+      "term": "setminus frac",
       "heading": false
     },
     {
-      "term": "setminus frac",
+      "term": "distortion delta",
       "heading": false
     },
     {

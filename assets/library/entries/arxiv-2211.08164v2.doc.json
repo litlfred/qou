@@ -270,11 +270,11 @@
           "heading": false
         },
         {
-          "term": "fixed points",
+          "term": "mathscr",
           "heading": false
         },
         {
-          "term": "mathscr",
+          "term": "fixed points",
           "heading": false
         },
         {
@@ -481,11 +481,11 @@
           "heading": false
         },
         {
-          "term": "non-singular",
+          "term": "irreducible algebraic",
           "heading": false
         },
         {
-          "term": "irreducible algebraic",
+          "term": "non-singular",
           "heading": false
         }
       ],

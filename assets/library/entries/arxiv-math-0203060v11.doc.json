@@ -704,11 +704,11 @@
           "heading": false
         },
         {
-          "term": "weak hopf",
+          "term": "multi-fusion categories",
           "heading": false
         },
         {
-          "term": "multi-fusion categories",
+          "term": "weak hopf",
           "heading": false
         },
         {
@@ -2283,11 +2283,11 @@
           "heading": false
         },
         {
-          "term": "subdivi",
+          "term": "freeness label",
           "heading": false
         },
         {
-          "term": "freeness label",
+          "term": "subdivi",
           "heading": false
         }
       ],
@@ -2331,11 +2331,11 @@
           "heading": false
         },
         {
-          "term": "global dimension",
+          "term": "squar",
           "heading": false
         },
         {
-          "term": "squar",
+          "term": "fusion category",
           "heading": false
         }
       ],
@@ -2419,16 +2419,16 @@
           "heading": false
         },
         {
-          "term": "integer",
-          "heading": true
-        },
-        {
           "term": "fusion category",
           "heading": false
         },
         {
           "term": "let mathcal",
           "heading": false
+        },
+        {
+          "term": "integer",
+          "heading": true
         }
       ],
       "extract": "::: proposition []{#intFP label=\"intFP\"} Let ${\\mathcal C}$ be a fusion category, such that $\\Delta:={\\rm FPdim}({\\mathcal C})$ is an integer. Then ${\\mathcal C}$ is pseudo-unitary. In particular, the category of representations of a semisimple finite dimensional quasi-Hopf algebra is pseudo-unitary. ::: ::: proof *Proof.* Let $D$ be the global dimension of ${\\mathcal C}$. Let $D_1=D,D_2,...,D_N$ be all the",
@@ -2819,11 +2819,11 @@
           "heading": false
         },
         {
-          "term": "unique lifting",
+          "term": "brsym",
           "heading": false
         },
         {
-          "term": "brsym",
+          "term": "unique lifting",
           "heading": false
         },
         {
@@ -3077,12 +3077,12 @@
       "heading": false
     },
     {
-      "term": "weak hopf",
-      "heading": true
-    },
-    {
       "term": "mathcal module",
       "heading": false
+    },
+    {
+      "term": "weak hopf",
+      "heading": true
     }
   ],
   "pageLabels": [

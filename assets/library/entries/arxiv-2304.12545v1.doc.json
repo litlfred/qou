@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "complete hyperbolic",
+          "term": "eqref edge",
           "heading": false
         },
         {
-          "term": "eqref edge",
+          "term": "complete hyperbolic",
           "heading": false
         },
         {
@@ -309,12 +309,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "quantization",
-          "heading": true
-        },
-        {
           "term": "cite kashaev",
           "heading": false
+        },
+        {
+          "term": "quantization",
+          "heading": true
         },
         {
           "term": "kinematical kernel",
@@ -325,11 +325,11 @@
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "ptolemy variables",
           "heading": false
         },
         {
-          "term": "ptolemy variables",
+          "term": "ideal triangulation",
           "heading": false
         },
         {

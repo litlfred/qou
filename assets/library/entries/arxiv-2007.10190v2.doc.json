@@ -325,12 +325,12 @@
           "heading": false
         },
         {
-          "term": "chern-simons theory",
-          "heading": true
-        },
-        {
           "term": "end pmatrix",
           "heading": false
+        },
+        {
+          "term": "chern-simons theory",
+          "heading": true
         },
         {
           "term": "complex chern-simons",

@@ -137,7 +137,7 @@
           "heading": false
         },
         {
-          "term": "calabi",
+          "term": "mckay",
           "heading": false
         }
       ],
@@ -508,11 +508,11 @@
           "heading": false
         },
         {
-          "term": "calabi yau",
+          "term": "gromov witten",
           "heading": false
         },
         {
-          "term": "gromov witten",
+          "term": "calabi yau",
           "heading": false
         },
         {
@@ -614,16 +614,16 @@
       "heading": false
     },
     {
-      "term": "calabi yau",
-      "heading": true
-    },
-    {
       "term": "floer theory",
       "heading": false
     },
     {
       "term": "birational geometry",
       "heading": false
+    },
+    {
+      "term": "calabi yau",
+      "heading": true
     },
     {
       "term": "birational isomorphism",

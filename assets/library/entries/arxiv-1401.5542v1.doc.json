@@ -759,19 +759,19 @@
           "heading": true
         },
         {
-          "term": "decoration",
-          "heading": false
-        },
-        {
-          "term": "cusps",
-          "heading": false
-        },
-        {
           "term": "dectoptolemy",
           "heading": false
         },
         {
           "term": "intrinsicdiagonalaction",
+          "heading": false
+        },
+        {
+          "term": "decoration",
+          "heading": false
+        },
+        {
+          "term": "cusps",
           "heading": false
         }
       ],
@@ -1173,11 +1173,11 @@
           "heading": false
         },
         {
-          "term": "decorated",
+          "term": "dinate",
           "heading": false
         },
         {
-          "term": "dinate",
+          "term": "coor",
           "heading": false
         }
       ],

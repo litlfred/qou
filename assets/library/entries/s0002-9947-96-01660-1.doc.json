@@ -96,11 +96,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite group",
+          "term": "adjective",
           "heading": false
         },
         {
-          "term": "adjective",
+          "term": "ﬁnite group",
           "heading": false
         }
       ],
@@ -726,7 +726,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bistellar moves",
+          "term": "bistellar move",
           "heading": false
         },
         {
@@ -1317,11 +1317,11 @@
       "heading": false
     },
     {
-      "term": "simplicial invariants",
+      "term": "called spherical",
       "heading": false
     },
     {
-      "term": "called spherical",
+      "term": "simplicial invariants",
       "heading": false
     },
     {
@@ -1329,11 +1329,11 @@
       "heading": false
     },
     {
-      "term": "simplicial map",
+      "term": "spherical subcategory",
       "heading": false
     },
     {
-      "term": "spherical subcategory",
+      "term": "simplicial map",
       "heading": false
     }
   ],

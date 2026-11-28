@@ -3223,6 +3223,21 @@
       "dcterms:identifier": "https://doi.org/10.1007/BF01212349"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/beardon1983",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "The Geometry of Discrete Groups",
+      "dcterms:creator": [
+        "Beardon, Alan F."
+      ],
+      "dcterms:issued": "1983",
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-1-4612-1146-4",
+      "dcterms:identifier": "https://doi.org/10.1007/978-1-4612-1146-4"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/beasleywitten2005",
       "@type": [
         "fabio:Work",
@@ -4665,6 +4680,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/1002.4860"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/blair2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Riemannian Geometry of Contact and Symplectic Manifolds",
+      "dcterms:creator": [
+        "Blair, David E."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:publisher": "Birkhäuser",
+      "bibo:volume": "203",
+      "bibo:doi": "10.1007/978-0-8176-4959-3",
+      "bibo:isbn": "978-0-8176-4959-3",
+      "dcterms:identifier": "https://doi.org/10.1007/978-0-8176-4959-3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/blais2021",
       "@type": [
         "fabio:Work",
@@ -5451,6 +5483,56 @@
       "bibo:isbn": "978-0-521-83378-3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9810250v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "3-Sasakian Manifolds",
+      "dcterms:creator": [
+        "Boyer, Charles P.",
+        "Galicki, Krzysztof"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9810250",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-9810250v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-th-9810250v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/boyer-galicki1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "3-Sasakian Manifolds",
+      "dcterms:creator": [
+        "Boyer, Charles P.",
+        "Galicki, Krzysztof"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Surveys in Differential Geometry",
+      "bibo:volume": "6",
+      "bibo:pages": "123-284",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9810250"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/boyer-galicki2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Sasakian Geometry",
+      "dcterms:creator": [
+        "Boyer, Charles P.",
+        "Galicki, Krzysztof"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:publisher": "Oxford University Press",
+      "bibo:doi": "10.1093/acprof:oso/9780198564959.001.0001",
+      "bibo:isbn": "978-0-19-856495-9",
+      "dcterms:identifier": "https://doi.org/10.1093/acprof:oso/9780198564959.001.0001"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/boyle2020",
       "@type": [
         "fabio:Work",
@@ -6030,6 +6112,24 @@
       ],
       "dcterms:issued": "2017",
       "dcterms:identifier": "https://arxiv.org/abs/1712.08953"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bryant1987",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Metrics with Exceptional Holonomy",
+      "dcterms:creator": [
+        "Bryant, Robert L."
+      ],
+      "dcterms:issued": "1987",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "126",
+      "bibo:issue": "3",
+      "bibo:pages": "525-576",
+      "bibo:doi": "10.2307/1971360",
+      "dcterms:identifier": "https://doi.org/10.2307/1971360"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bryson-freedman-he-wang1993",
@@ -9886,6 +9986,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1610.05082"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dragomir-tomassini2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Differential Geometry and Analysis on CR Manifolds",
+      "dcterms:creator": [
+        "Dragomir, Sorin",
+        "Tomassini, Giuseppe"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:publisher": "Birkhäuser",
+      "bibo:volume": "246",
+      "bibo:doi": "10.1007/0-8176-4483-0",
+      "bibo:isbn": "978-0-8176-4388-1",
+      "dcterms:identifier": "https://doi.org/10.1007/0-8176-4483-0"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2208.13448v2",
       "@type": [
         "fabio:Work",
@@ -10886,6 +11004,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0302130"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/egno2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Tensor Categories",
+      "dcterms:creator": [
+        "Etingof, Pavel",
+        "Gelaki, Shlomo",
+        "Nikshych, Dmitri",
+        "Ostrik, Victor"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:publisher": "American Mathematical Society",
+      "bibo:doi": "10.1090/surv/205",
+      "dcterms:identifier": "https://doi.org/10.1090/surv/205"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0203003v2",
       "@type": [
         "fabio:Work",
@@ -11869,6 +12005,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/0811.1338",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0811.1338v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0811.1338v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/forster1981",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Lectures on Riemann Surfaces",
+      "dcterms:creator": [
+        "Forster, Otto"
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:publisher": "Springer",
+      "bibo:doi": "10.1007/978-1-4612-5961-9",
+      "dcterms:identifier": "https://doi.org/10.1007/978-1-4612-5961-9"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fortierbourque2023",
@@ -14014,6 +14165,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/0711.4229"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/geiges2008",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "An Introduction to Contact Topology",
+      "dcterms:creator": [
+        "Geiges, Hansjörg"
+      ],
+      "dcterms:issued": "2008",
+      "dcterms:publisher": "Cambridge University Press",
+      "bibo:volume": "109",
+      "bibo:doi": "10.1017/CBO9780511611438",
+      "bibo:isbn": "978-0-521-86585-2",
+      "dcterms:identifier": "https://doi.org/10.1017/CBO9780511611438"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gn2",
       "@type": [
         "fabio:Work",
@@ -14093,21 +14261,6 @@
       "bibo:issue": "5",
       "bibo:pages": "2195-2199",
       "bibo:doi": "10.1103/PhysRev.175.2195"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/thurston",
-      "@type": [
-        "fabio:Work",
-        "bibo:Document"
-      ],
-      "dcterms:title": "The Geometry and Topology of Three-Manifolds",
-      "dcterms:creator": [
-        "Geometry, The",
-        "Three-Manifolds, Topology of"
-      ],
-      "dcterms:issued": "D:20170329",
-      "dcterms:source": "https://litlfred.github.io/qou/v0/library/thurston/manifest.jsonld",
-      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/thurston"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2301.02038v1",
@@ -22724,6 +22877,21 @@
       "dcterms:issued": "2009-04-25"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2509.02365v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A quantization of the SL 2 ( C ) Chern-Simons invariant of tangle exteriors",
+      "dcterms:creator": [
+        "McPhail-Snyder, Calvin"
+      ],
+      "dcterms:identifier": "https://arxiv.org/abs/2509.02365",
+      "dcterms:abstract": "We deﬁne a sequence of invariants Zψ N of tangles with ﬂat sl2 connections (i.e. hyperbolic structures) on their complements. These can be interpreted as a geometric twist of the Kashaev invariant or as a quantization of the SL2(C) Chern-Simons invariant. To support the second interpretation we give a new description Iψ of the Chern-Simons invariant of a tangle exterior. Zψ N directly recovers Iψ when N = 1. We build Zψ N using modules over unrestricted quantum sl2 at a root of unity and the holonomy R-matrices previously constructed by the author and Reshetikhin (arXiv:2509.02354). Unlike most previous constructions of geometric quantum invariants Zψ N is deﬁned without any phase ambiguity. It is natural to conjecture that Zψ N is related to the quantization of Chern-Simons theory with complex, noncompact gauge group SL2(C) and we discuss how to interpret our results in this context.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2509.02365v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2509.02365v3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2404.19155v2",
       "@type": [
         "fabio:Work",
@@ -24184,7 +24352,7 @@
         "Murakami, Hitoshi"
       ],
       "dcterms:issued": "2000",
-      "dcterms:identifier": "https://arxiv.org/abs/math/0008027"
+      "dcterms:identifier": "https://arxiv.org/abs/math/0008027v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/murakami-murakami2001",
@@ -24204,6 +24372,28 @@
       "bibo:pages": "85-104",
       "bibo:doi": "10.1007/BF02392716",
       "dcterms:identifier": "https://arxiv.org/abs/math/9905075v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/murakami-murakami-okamoto-takata-yokota2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Kashaev's Conjecture and the Chern-Simons Invariants of Knots and Links",
+      "dcterms:creator": [
+        "Murakami, Hitoshi",
+        "Murakami, Jun",
+        "Okamoto, Miyuki",
+        "Takata, Toshie",
+        "Yokota, Yoshiyuki"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Experimental Mathematics",
+      "bibo:volume": "11",
+      "bibo:issue": "3",
+      "bibo:pages": "427-435",
+      "bibo:doi": "10.1080/10586458.2002.10504485",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0108087"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/murakami2004",
@@ -29651,6 +29841,39 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2605.09605v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1004.2461v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Sasaki-Einstein Manifolds",
+      "dcterms:creator": [
+        "Sparks, James"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/1004.2461",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1004.2461v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1004.2461v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/sparks2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Sasaki-Einstein Manifolds",
+      "dcterms:creator": [
+        "Sparks, James"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Surveys in Differential Geometry",
+      "bibo:volume": "16",
+      "bibo:issue": "1",
+      "bibo:pages": "265-324",
+      "bibo:doi": "10.4310/SDG.2011.v16.n1.a6",
+      "dcterms:identifier": "https://arxiv.org/abs/1004.2461"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1811.05376v4",
       "@type": [
         "fabio:Work",
@@ -31091,6 +31314,20 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-alg-geom-9408004v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/thurston",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The Geometry and Topology of Three-Manifolds",
+      "dcterms:creator": [
+        "Thurston, William P."
+      ],
+      "dcterms:issued": "D:20180927",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/thurston/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/thurston"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/thurston1978",
       "@type": [
         "fabio:Work",
@@ -31102,7 +31339,7 @@
       ],
       "dcterms:issued": "1978",
       "dcterms:publisher": "Princeton University lecture notes",
-      "dcterms:identifier": "https://www.msri.org/publications/books/gt3m/"
+      "dcterms:identifier": "https://library.slmath.org/books/gt3m/"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2604.05244v1",

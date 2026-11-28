@@ -1529,11 +1529,11 @@
           "heading": false
         },
         {
-          "term": "flag hilbert",
+          "term": "mathrm point",
           "heading": false
         },
         {
-          "term": "mathrm point",
+          "term": "flag hilbert",
           "heading": false
         }
       ],
@@ -2536,7 +2536,7 @@
           "heading": false
         },
         {
-          "term": "mathrm hom",
+          "term": "hom mathcal",
           "heading": false
         },
         {
@@ -2800,12 +2800,12 @@
           "heading": false
         },
         {
-          "term": "invertible",
-          "heading": true
-        },
-        {
           "term": "hom mathcal",
           "heading": false
+        },
+        {
+          "term": "invertible",
+          "heading": true
         },
         {
           "term": "def invertible",
@@ -3572,12 +3572,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "charts",
-          "heading": true
-        },
-        {
           "term": "blacksquare square",
           "heading": false
+        },
+        {
+          "term": "charts",
+          "heading": true
         },
         {
           "term": "weight blacksquare",

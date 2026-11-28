@@ -595,12 +595,12 @@
           "heading": false
         },
         {
-          "term": "hyperbolic",
-          "heading": true
-        },
-        {
           "term": "dilations",
           "heading": false
+        },
+        {
+          "term": "hyperbolic",
+          "heading": true
         },
         {
           "term": "orthonormal frame",
@@ -654,11 +654,11 @@
           "heading": false
         },
         {
-          "term": "kleinian group",
+          "term": "convex hull",
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "kleinian group",
           "heading": false
         },
         {
@@ -786,11 +786,11 @@
           "heading": false
         },
         {
-          "term": "quasi-isometric embedding",
+          "term": "fellow traveller",
           "heading": false
         },
         {
-          "term": "fellow traveller",
+          "term": "quasi-isometric embedding",
           "heading": false
         },
         {
@@ -913,7 +913,7 @@
           "heading": false
         },
         {
-          "term": "schottky group",
+          "term": "dkm",
           "heading": false
         }
       ],
@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "orientation-preserving homeomorphism",
+          "term": "fellow traveller",
           "heading": false
         },
         {
-          "term": "fellow traveller",
+          "term": "orientation-preserving homeomorphism",
           "heading": false
         }
       ],
@@ -1137,15 +1137,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "γ-invariant measurable",
-          "heading": false
-        },
-        {
           "term": "compressible boundary",
           "heading": false
         },
         {
-          "term": "incompressible boundary",
+          "term": "γ-invariant measurable",
           "heading": false
         },
         {
@@ -1153,11 +1149,15 @@
           "heading": false
         },
         {
-          "term": "define γ-invariant",
+          "term": "incompressible boundary",
           "heading": false
         },
         {
           "term": "compressing disks",
+          "heading": false
+        },
+        {
+          "term": "define γ-invariant",
           "heading": false
         },
         {
@@ -1329,11 +1329,11 @@
           "heading": true
         },
         {
-          "term": "incompressible boundary",
+          "term": "compact manifold",
           "heading": false
         },
         {
-          "term": "compact manifold",
+          "term": "incompressible boundary",
           "heading": false
         },
         {
@@ -1413,6 +1413,10 @@
           "heading": false
         },
         {
+          "term": "superharmonic functions",
+          "heading": false
+        },
+        {
           "term": "tame hyperbolic",
           "heading": false
         },
@@ -1422,10 +1426,6 @@
         },
         {
           "term": "hyperbolic manifolds",
-          "heading": false
-        },
-        {
-          "term": "grad",
           "heading": false
         }
       ],
@@ -1713,11 +1713,11 @@
           "heading": false
         },
         {
-          "term": "lamination theorem",
+          "term": "cnρ",
           "heading": false
         },
         {
-          "term": "cnρ",
+          "term": "lamination theorem",
           "heading": false
         },
         {
@@ -1815,15 +1815,15 @@
       "heading": true
     },
     {
-      "term": "geodesic lamination",
-      "heading": false
-    },
-    {
       "term": "cocompact kleinian",
       "heading": false
     },
     {
       "term": "closed hyperbolic",
+      "heading": false
+    },
+    {
+      "term": "geodesic lamination",
       "heading": false
     },
     {

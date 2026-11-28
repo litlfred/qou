@@ -258,7 +258,7 @@
           "heading": false
         },
         {
-          "term": "diagonal entries",
+          "term": "n-m",
           "heading": false
         }
       ],
@@ -290,11 +290,11 @@
           "heading": false
         },
         {
-          "term": "compact lie",
+          "term": "dominant weight",
           "heading": false
         },
         {
-          "term": "dominant weight",
+          "term": "compact lie",
           "heading": false
         },
         {
@@ -326,11 +326,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "defn spherical",
+          "term": "gras",
           "heading": false
         },
         {
-          "term": "gras",
+          "term": "defn spherical",
           "heading": false
         },
         {
@@ -744,11 +744,11 @@
       "heading": false
     },
     {
-      "term": "grassmannian designs",
+      "term": "leq frac",
       "heading": false
     },
     {
-      "term": "leq frac",
+      "term": "grassmannian designs",
       "heading": false
     },
     {

@@ -1667,11 +1667,11 @@
           "heading": true
         },
         {
-          "term": "résurgente",
+          "term": "est",
           "heading": false
         },
         {
-          "term": "est",
+          "term": "résurgente",
           "heading": false
         },
         {
@@ -2290,12 +2290,12 @@
           "heading": false
         },
         {
-          "term": "stellaires au-dessus",
-          "heading": false
-        },
-        {
           "term": "niveau",
           "heading": true
+        },
+        {
+          "term": "stellaires au-dessus",
+          "heading": false
         },
         {
           "term": "les coupures",

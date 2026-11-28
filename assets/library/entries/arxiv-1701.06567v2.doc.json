@@ -937,11 +937,11 @@
           "heading": false
         },
         {
-          "term": "cigar",
+          "term": "mathbb times",
           "heading": false
         },
         {
-          "term": "mathbb times",
+          "term": "cigar",
           "heading": false
         },
         {
@@ -1897,12 +1897,12 @@
           "heading": false
         },
         {
-          "term": "links",
-          "heading": true
-        },
-        {
           "term": "m2-branes",
           "heading": false
+        },
+        {
+          "term": "links",
+          "heading": true
         },
         {
           "term": "qquad mathbb",

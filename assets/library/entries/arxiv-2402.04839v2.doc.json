@@ -399,11 +399,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "cusped hyperbolic",
           "heading": false
         },
         {
-          "term": "cusped hyperbolic",
+          "term": "hyperbolic knot",
           "heading": false
         }
       ],
@@ -583,11 +583,11 @@
           "heading": false
         },
         {
-          "term": "seifert fibered",
+          "term": "rightarrow infty",
           "heading": false
         },
         {
-          "term": "rightarrow infty",
+          "term": "seifert fibered",
           "heading": false
         }
       ],
@@ -651,11 +651,11 @@
           "heading": false
         },
         {
-          "term": "link bar",
+          "term": "leq volh",
           "heading": false
         },
         {
-          "term": "leq volh",
+          "term": "link bar",
           "heading": false
         },
         {
@@ -771,11 +771,11 @@
           "heading": true
         },
         {
-          "term": "non-hyperbolic manifolds",
+          "term": "exceptional fillings",
           "heading": false
         },
         {
-          "term": "exceptional fillings",
+          "term": "non-hyperbolic manifolds",
           "heading": false
         },
         {
@@ -1047,11 +1047,11 @@
           "heading": false
         },
         {
-          "term": "dehn filling",
+          "term": "filling slopes",
           "heading": false
         },
         {
-          "term": "filling slopes",
+          "term": "dehn filling",
           "heading": false
         },
         {

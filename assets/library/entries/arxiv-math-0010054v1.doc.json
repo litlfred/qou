@@ -432,15 +432,15 @@
           "heading": false
         },
         {
-          "term": "giles",
-          "heading": false
-        },
-        {
           "term": "three-forms",
           "heading": false
         },
         {
           "term": "diﬀeomorphism-invariant",
+          "heading": false
+        },
+        {
+          "term": "giles",
           "heading": false
         }
       ],
@@ -480,7 +480,7 @@
           "heading": false
         },
         {
-          "term": "complex structures",
+          "term": "complex structure",
           "heading": false
         },
         {
@@ -508,11 +508,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "g2-manifolds",
+          "term": "self-interacting",
           "heading": false
         },
         {
-          "term": "self-interacting",
+          "term": "g2-manifolds",
           "heading": false
         },
         {
@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "orbit",
+          "term": "square root",
           "heading": false
         },
         {
-          "term": "square root",
+          "term": "orbit",
           "heading": false
         },
         {
@@ -866,11 +866,11 @@
           "heading": false
         },
         {
-          "term": "ˆωis",
+          "term": "nonlinear map",
           "heading": false
         },
         {
-          "term": "nonlinear map",
+          "term": "ˆωis",
           "heading": false
         }
       ],
@@ -889,6 +889,10 @@
       "words": 361,
       "summary": null,
       "keywords": [
+        {
+          "term": "lagrangian",
+          "heading": true
+        },
         {
           "term": "lagrangian submanifold",
           "heading": false
@@ -911,10 +915,6 @@
         },
         {
           "term": "λ3w",
-          "heading": false
-        },
-        {
-          "term": "six dimensions",
           "heading": false
         }
       ],
@@ -1499,19 +1499,19 @@
           "heading": false
         },
         {
-          "term": "tian",
-          "heading": false
-        },
-        {
           "term": "complex structures",
           "heading": false
         },
         {
-          "term": "comm",
+          "term": "tian",
           "heading": false
         },
         {
           "term": "math",
+          "heading": false
+        },
+        {
+          "term": "comm",
           "heading": false
         }
       ],
@@ -1569,11 +1569,11 @@
       "heading": false
     },
     {
-      "term": "ahler metric",
+      "term": "vector space",
       "heading": false
     },
     {
-      "term": "vector space",
+      "term": "closed forms",
       "heading": false
     }
   ],

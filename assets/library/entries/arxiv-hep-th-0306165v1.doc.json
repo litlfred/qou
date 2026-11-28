@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic manifolds",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "hyperbolic manifolds",
           "heading": false
         },
         {
@@ -1077,11 +1077,11 @@
           "heading": false
         },
         {
-          "term": "joined along",
+          "term": "partition function",
           "heading": false
         },
         {
-          "term": "partition function",
+          "term": "joined along",
           "heading": false
         },
         {
@@ -1405,11 +1405,11 @@
           "heading": false
         },
         {
-          "term": "colored jones",
+          "term": "jones polynomial",
           "heading": false
         },
         {
-          "term": "jones polynomial",
+          "term": "colored jones",
           "heading": false
         },
         {
@@ -1457,11 +1457,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat connection",
+          "term": "scs",
           "heading": false
         },
         {
-          "term": "scs",
+          "term": "ﬂat connection",
           "heading": false
         },
         {
@@ -1791,7 +1791,7 @@
       "heading": false
     },
     {
-      "term": "torus knot",
+      "term": "jones polynomial",
       "heading": true
     }
   ],

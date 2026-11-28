@@ -984,11 +984,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "weyl groups",
+          "term": "extra-large coxeter",
           "heading": false
         },
         {
-          "term": "extra-large coxeter",
+          "term": "weyl groups",
           "heading": false
         },
         {
@@ -1526,11 +1526,11 @@
           "heading": false
         },
         {
-          "term": "p-s cdot",
+          "term": "otimes end",
           "heading": false
         },
         {
-          "term": "otimes end",
+          "term": "p-s cdot",
           "heading": false
         },
         {
@@ -1857,11 +1857,11 @@
           "heading": false
         },
         {
-          "term": "line mathbb",
+          "term": "otimes mathrm",
           "heading": false
         },
         {
-          "term": "otimes mathrm",
+          "term": "line mathbb",
           "heading": false
         },
         {

@@ -389,11 +389,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "mina",
+          "term": "curl",
           "heading": false
         },
         {
-          "term": "curl",
+          "term": "mina",
           "heading": false
         },
         {

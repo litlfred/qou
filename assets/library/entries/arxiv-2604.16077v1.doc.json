@@ -666,11 +666,11 @@
           "heading": false
         },
         {
-          "term": "textstyle coth",
+          "term": "vert sigma",
           "heading": false
         },
         {
-          "term": "vert sigma",
+          "term": "textstyle coth",
           "heading": false
         },
         {
@@ -1101,11 +1101,11 @@
           "heading": false
         },
         {
-          "term": "simple poles",
+          "term": "formula eqref",
           "heading": false
         },
         {
-          "term": "formula eqref",
+          "term": "simple poles",
           "heading": false
         }
       ],
@@ -1149,11 +1149,11 @@
           "heading": false
         },
         {
-          "term": "ref asyinvteo",
+          "term": "equations eqref",
           "heading": false
         },
         {
-          "term": "equations eqref",
+          "term": "ref asyinvteo",
           "heading": false
         }
       ],

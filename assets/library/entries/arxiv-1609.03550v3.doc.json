@@ -658,10 +658,6 @@
           "heading": false
         },
         {
-          "term": "resonances",
-          "heading": true
-        },
-        {
           "term": "scattering resonances",
           "heading": false
         },
@@ -683,6 +679,10 @@
         },
         {
           "term": "resolvent",
+          "heading": false
+        },
+        {
+          "term": "supp",
           "heading": false
         }
       ],
@@ -1002,15 +1002,15 @@
           "heading": false
         },
         {
-          "term": "hyperbolic metrics",
-          "heading": false
-        },
-        {
           "term": "scattering resonances",
           "heading": false
         },
         {
           "term": "bolley camus",
+          "heading": false
+        },
+        {
+          "term": "hyperbolic metrics",
           "heading": false
         },
         {
@@ -1210,7 +1210,7 @@
           "heading": false
         },
         {
-          "term": "ﬂows",
+          "term": "eckmann",
           "heading": false
         }
       ],

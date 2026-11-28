@@ -257,6 +257,10 @@
           "heading": false
         },
         {
+          "term": "top-to-bottom mirror",
+          "heading": false
+        },
+        {
           "term": "array ccc",
           "heading": false
         },
@@ -270,10 +274,6 @@
         },
         {
           "term": "beta reproduces",
-          "heading": false
-        },
-        {
-          "term": "charged fermions",
           "heading": false
         }
       ],
@@ -309,11 +309,11 @@
           "heading": false
         },
         {
-          "term": "triplet",
+          "term": "mass",
           "heading": false
         },
         {
-          "term": "mass",
+          "term": "triplet",
           "heading": false
         },
         {

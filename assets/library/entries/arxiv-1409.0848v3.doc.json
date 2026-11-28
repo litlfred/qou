@@ -474,11 +474,11 @@
           "heading": false
         },
         {
-          "term": "simeq disk",
+          "term": "infty operad",
           "heading": false
         },
         {
-          "term": "infty operad",
+          "term": "simeq disk",
           "heading": false
         },
         {
@@ -1098,15 +1098,15 @@
           "heading": false
         },
         {
-          "term": "alg disk",
-          "heading": false
-        },
-        {
           "term": "n-d longrightarrow",
           "heading": false
         },
         {
           "term": "int n-d",
+          "heading": false
+        },
+        {
+          "term": "alg disk",
           "heading": false
         },
         {
@@ -1158,11 +1158,11 @@
           "heading": false
         },
         {
-          "term": "homotopy invariant",
+          "term": "american mathematical",
           "heading": false
         },
         {
-          "term": "american mathematical",
+          "term": "homotopy invariant",
           "heading": false
         }
       ],

@@ -682,7 +682,7 @@
           "heading": false
         },
         {
-          "term": "vertices",
+          "term": "permutations",
           "heading": false
         }
       ],
@@ -1535,11 +1535,11 @@
           "heading": false
         },
         {
-          "term": "simplicial complex",
+          "term": "marked point",
           "heading": false
         },
         {
-          "term": "marked point",
+          "term": "simplicial complex",
           "heading": false
         },
         {
@@ -2451,11 +2451,11 @@
           "heading": false
         },
         {
-          "term": "connected",
+          "term": "external",
           "heading": false
         },
         {
-          "term": "external",
+          "term": "connected",
           "heading": false
         },
         {
@@ -2596,11 +2596,11 @@
           "heading": false
         },
         {
-          "term": "circle",
+          "term": "zero maps",
           "heading": false
         },
         {
-          "term": "zero maps",
+          "term": "circle",
           "heading": false
         },
         {
@@ -2966,11 +2966,11 @@
           "heading": false
         },
         {
-          "term": "circle",
+          "term": "formula holds",
           "heading": false
         },
         {
-          "term": "formula holds",
+          "term": "circle",
           "heading": false
         },
         {

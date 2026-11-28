@@ -186,11 +186,11 @@
           "heading": false
         },
         {
-          "term": "region",
+          "term": "verified",
           "heading": false
         },
         {
-          "term": "verified",
+          "term": "region",
           "heading": false
         },
         {
@@ -657,15 +657,15 @@
           "heading": false
         },
         {
-          "term": "right action",
-          "heading": false
-        },
-        {
           "term": "iny",
           "heading": false
         },
         {
           "term": "inx",
+          "heading": false
+        },
+        {
+          "term": "right action",
           "heading": false
         },
         {
@@ -781,7 +781,7 @@
           "heading": false
         },
         {
-          "term": "invariant scalar",
+          "term": "a-b",
           "heading": false
         }
       ],

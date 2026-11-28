@@ -699,7 +699,7 @@
           "heading": false
         },
         {
-          "term": "length",
+          "term": "variable",
           "heading": false
         }
       ],
@@ -887,11 +887,11 @@
           "heading": false
         },
         {
-          "term": "pm-r",
+          "term": "axj",
           "heading": false
         },
         {
-          "term": "t-p",
+          "term": "pm-r",
           "heading": false
         }
       ],
@@ -2231,11 +2231,11 @@
           "heading": false
         },
         {
-          "term": "half",
+          "term": "determinant",
           "heading": false
         },
         {
-          "term": "determinant",
+          "term": "half",
           "heading": false
         },
         {
@@ -2653,11 +2653,11 @@
       "heading": false
     },
     {
-      "term": "sat",
+      "term": "matrices analytic",
       "heading": false
     },
     {
-      "term": "matrices analytic",
+      "term": "sat",
       "heading": false
     },
     {

@@ -353,6 +353,10 @@
           "heading": true
         },
         {
+          "term": "jones polynomial",
+          "heading": false
+        },
+        {
           "term": "jones normalization",
           "heading": false
         },
@@ -374,10 +378,6 @@
         },
         {
           "term": "weights",
-          "heading": false
-        },
-        {
-          "term": "exact sequence",
           "heading": false
         }
       ],
@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "bab",
+          "term": "m1m2m1m",
           "heading": false
         },
         {
-          "term": "m1m2m1m",
+          "term": "bab",
           "heading": false
         },
         {

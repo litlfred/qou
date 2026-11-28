@@ -392,11 +392,11 @@
           "heading": false
         },
         {
-          "term": "knot admits",
+          "term": "bridge knot",
           "heading": false
         },
         {
-          "term": "bridge knot",
+          "term": "knot admits",
           "heading": false
         },
         {
@@ -503,11 +503,11 @@
           "heading": false
         },
         {
-          "term": "two--bridge knot",
+          "term": "end pmatrix",
           "heading": false
         },
         {
-          "term": "end pmatrix",
+          "term": "two--bridge knot",
           "heading": false
         },
         {
@@ -762,11 +762,11 @@
           "heading": false
         },
         {
-          "term": "regular characters",
+          "term": "representation rho",
           "heading": false
         },
         {
-          "term": "representation rho",
+          "term": "regular characters",
           "heading": false
         },
         {
@@ -938,11 +938,11 @@
           "heading": false
         },
         {
-          "term": "align trace",
+          "term": "frac sigma",
           "heading": false
         },
         {
-          "term": "frac sigma",
+          "term": "align trace",
           "heading": false
         },
         {
@@ -986,19 +986,19 @@
           "heading": false
         },
         {
-          "term": "reidemeister torsion",
-          "heading": false
-        },
-        {
           "term": "sqrt lambda",
           "heading": false
         },
         {
-          "term": "riley polynomial",
+          "term": "reidemeister torsion",
           "heading": false
         },
         {
           "term": "begin align",
+          "heading": false
+        },
+        {
+          "term": "riley polynomial",
           "heading": false
         },
         {
@@ -1086,11 +1086,11 @@
           "heading": false
         },
         {
-          "term": "whitehead link",
+          "term": "circ rho",
           "heading": false
         },
         {
-          "term": "circ rho",
+          "term": "whitehead link",
           "heading": false
         },
         {
@@ -1295,23 +1295,23 @@
       "heading": false
     },
     {
-      "term": "torsion twist",
-      "heading": true
-    },
-    {
       "term": "rho right",
       "heading": false
+    },
+    {
+      "term": "torsion twist",
+      "heading": true
     },
     {
       "term": "representation rho",
       "heading": false
     },
     {
-      "term": "torsion mathrm",
+      "term": "rho twisted",
       "heading": false
     },
     {
-      "term": "rho twisted",
+      "term": "torsion mathrm",
       "heading": false
     },
     {
@@ -1323,11 +1323,11 @@
       "heading": true
     },
     {
-      "term": "cite riley",
+      "term": "colon rho",
       "heading": false
     },
     {
-      "term": "colon rho",
+      "term": "cite riley",
       "heading": false
     }
   ],

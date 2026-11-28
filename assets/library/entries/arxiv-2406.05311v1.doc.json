@@ -930,11 +930,11 @@
           "heading": false
         },
         {
-          "term": "postnikov cyclic",
+          "term": "scriptstyle bullet",
           "heading": false
         },
         {
-          "term": "scriptstyle bullet",
+          "term": "postnikov cyclic",
           "heading": false
         },
         {
@@ -1500,11 +1500,11 @@
       "heading": false
     },
     {
-      "term": "equiv mathbf",
+      "term": "operators mathbf",
       "heading": false
     },
     {
-      "term": "operators mathbf",
+      "term": "equiv mathbf",
       "heading": false
     }
   ],

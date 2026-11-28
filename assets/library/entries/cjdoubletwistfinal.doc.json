@@ -904,11 +904,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lovejoy",
+          "term": "uniﬁed witten-reshetikhin-turaev",
           "heading": false
         },
         {
-          "term": "uniﬁed witten-reshetikhin-turaev",
+          "term": "lovejoy",
           "heading": false
         },
         {
@@ -977,12 +977,12 @@
       "heading": false
     },
     {
-      "term": "twist knots",
-      "heading": true
-    },
-    {
       "term": "n4j",
       "heading": false
+    },
+    {
+      "term": "twist knots",
+      "heading": true
     },
     {
       "term": "double twist",

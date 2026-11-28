@@ -651,11 +651,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "inadmissible ﬂype",
+          "term": "ﬂype templates",
           "heading": false
         },
         {
-          "term": "ﬂype templates",
+          "term": "inadmissible ﬂype",
           "heading": false
         },
         {
@@ -979,11 +979,11 @@
           "heading": false
         },
         {
-          "term": "preferred longitude",
+          "term": "closed braid",
           "heading": false
         },
         {
-          "term": "closed braid",
+          "term": "preferred longitude",
           "heading": false
         }
       ],
@@ -1391,7 +1391,7 @@
           "heading": false
         },
         {
-          "term": "immersed annulus",
+          "term": "closed braid",
           "heading": false
         }
       ],
@@ -1467,7 +1467,7 @@
           "heading": false
         },
         {
-          "term": "induced foliation",
+          "term": "singular leaves",
           "heading": false
         },
         {
@@ -1475,7 +1475,7 @@
           "heading": false
         },
         {
-          "term": "singular leaves",
+          "term": "induced foliation",
           "heading": false
         },
         {
@@ -1531,11 +1531,11 @@
           "heading": false
         },
         {
-          "term": "ﬁbers",
+          "term": "little signs",
           "heading": false
         },
         {
-          "term": "little signs",
+          "term": "sign choices",
           "heading": false
         }
       ],
@@ -1615,11 +1615,11 @@
           "heading": false
         },
         {
-          "term": "foliation",
+          "term": "microﬂype",
           "heading": false
         },
         {
-          "term": "microﬂype",
+          "term": "foliation",
           "heading": false
         },
         {
@@ -1679,7 +1679,7 @@
           "heading": false
         },
         {
-          "term": "inessential arcs",
+          "term": "exchange moves",
           "heading": false
         }
       ],
@@ -1995,11 +1995,11 @@
           "heading": false
         },
         {
-          "term": "root foliation",
+          "term": "block-strand tree",
           "heading": false
         },
         {
-          "term": "block-strand tree",
+          "term": "inessential arcs",
           "heading": false
         }
       ],
@@ -2194,11 +2194,11 @@
           "heading": false
         },
         {
-          "term": "inessential arc",
+          "term": "amalgamating blocks",
           "heading": false
         },
         {
-          "term": "amalgamating blocks",
+          "term": "inessential arc",
           "heading": false
         },
         {
@@ -2276,12 +2276,12 @@
       "heading": true
     },
     {
-      "term": "braid foliation",
-      "heading": true
-    },
-    {
       "term": "mtws clasp",
       "heading": false
+    },
+    {
+      "term": "braid foliation",
+      "heading": true
     },
     {
       "term": "arc clasp",
@@ -2296,15 +2296,11 @@
       "heading": false
     },
     {
-      "term": "exchange foliation",
+      "term": "braid ﬂype",
       "heading": true
     },
     {
       "term": "braid isotopy",
-      "heading": true
-    },
-    {
-      "term": "braid ﬂype",
       "heading": true
     },
     {
@@ -2313,6 +2309,10 @@
     },
     {
       "term": "move braid",
+      "heading": true
+    },
+    {
+      "term": "exchange foliation",
       "heading": true
     },
     {

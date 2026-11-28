@@ -844,7 +844,7 @@
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "bring curve",
           "heading": false
         }
       ],
@@ -876,7 +876,7 @@
           "heading": false
         },
         {
-          "term": "rangle cong",
+          "term": "cong mathcal",
           "heading": false
         },
         {
@@ -920,12 +920,12 @@
           "heading": false
         },
         {
-          "term": "curve mathcal",
-          "heading": false
-        },
-        {
           "term": "transposition",
           "heading": true
+        },
+        {
+          "term": "curve mathcal",
+          "heading": false
         },
         {
           "term": "elliptic curve",
@@ -1310,11 +1310,11 @@
       "heading": false
     },
     {
-      "term": "klein curve",
+      "term": "modular curve",
       "heading": false
     },
     {
-      "term": "modular curve",
+      "term": "klein curve",
       "heading": false
     },
     {

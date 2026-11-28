@@ -495,12 +495,12 @@
           "heading": false
         },
         {
-          "term": "representations",
-          "heading": true
-        },
-        {
           "term": "fsl",
           "heading": false
+        },
+        {
+          "term": "representations",
+          "heading": true
         },
         {
           "term": "tilde",
@@ -931,7 +931,7 @@
           "heading": false
         },
         {
-          "term": "b-6j",
+          "term": "three-punctured",
           "heading": false
         }
       ],

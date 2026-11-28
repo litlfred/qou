@@ -418,11 +418,11 @@
           "heading": false
         },
         {
-          "term": "regular isotopy",
+          "term": "copairing",
           "heading": false
         },
         {
-          "term": "copairing",
+          "term": "regular isotopy",
           "heading": false
         },
         {
@@ -514,11 +514,11 @@
           "heading": true
         },
         {
-          "term": "eis",
+          "term": "otimes longrightarrow",
           "heading": false
         },
         {
-          "term": "otimes longrightarrow",
+          "term": "eis",
           "heading": false
         },
         {
@@ -673,11 +673,11 @@
           "heading": false
         },
         {
-          "term": "quandle quantum",
+          "term": "tilde hbar",
           "heading": false
         },
         {
-          "term": "tilde hbar",
+          "term": "quandle quantum",
           "heading": false
         },
         {
@@ -813,11 +813,11 @@
           "heading": true
         },
         {
-          "term": "higher deform",
+          "term": "otimes phi",
           "heading": false
         },
         {
-          "term": "otimes phi",
+          "term": "higher deform",
           "heading": false
         },
         {

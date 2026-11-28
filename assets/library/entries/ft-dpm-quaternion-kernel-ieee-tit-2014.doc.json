@@ -944,7 +944,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnite",
+          "term": "matrix-valued",
           "heading": false
         }
       ],
@@ -1140,11 +1140,11 @@
           "heading": false
         },
         {
-          "term": "ixi",
+          "term": "kxk",
           "heading": false
         },
         {
-          "term": "kxk",
+          "term": "ixi",
           "heading": false
         }
       ],
@@ -1212,6 +1212,10 @@
           "heading": false
         },
         {
+          "term": "φxi",
+          "heading": false
+        },
+        {
           "term": "krr",
           "heading": false
         },
@@ -1225,10 +1229,6 @@
         },
         {
           "term": "training",
-          "heading": false
-        },
-        {
-          "term": "matlab",
           "heading": false
         }
       ],
@@ -1276,7 +1276,7 @@
           "heading": false
         },
         {
-          "term": "support vectors",
+          "term": "real kernel",
           "heading": false
         }
       ],

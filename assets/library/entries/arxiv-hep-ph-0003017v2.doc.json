@@ -986,12 +986,12 @@
           "heading": true
         },
         {
-          "term": "znum",
-          "heading": false
-        },
-        {
           "term": "sigma",
           "heading": true
+        },
+        {
+          "term": "znum",
+          "heading": false
         },
         {
           "term": "sigma dagger",
@@ -2463,12 +2463,12 @@
           "heading": false
         },
         {
-          "term": "models",
-          "heading": true
-        },
-        {
           "term": "girko",
           "heading": false
+        },
+        {
+          "term": "models",
+          "heading": true
         },
         {
           "term": "ginibre",
@@ -2603,11 +2603,11 @@
           "heading": false
         },
         {
-          "term": "uncorrelated eigenvalues",
+          "term": "chiral symmetry",
           "heading": false
         },
         {
-          "term": "chiral symmetry",
+          "term": "uncorrelated eigenvalues",
           "heading": false
         },
         {

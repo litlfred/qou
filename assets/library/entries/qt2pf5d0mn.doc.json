@@ -722,11 +722,11 @@
           "heading": false
         },
         {
-          "term": "extended coloring",
+          "term": "construct g-bsfc",
           "heading": false
         },
         {
-          "term": "construct g-bsfc",
+          "term": "extended coloring",
           "heading": false
         }
       ],
@@ -869,12 +869,12 @@
           "heading": false
         },
         {
-          "term": "sub simplex",
-          "heading": false
-        },
-        {
           "term": "ordering",
           "heading": true
+        },
+        {
+          "term": "sub simplex",
+          "heading": false
         },
         {
           "term": "invariance",
@@ -1057,11 +1057,11 @@
           "heading": true
         },
         {
-          "term": "state-sum invariants",
+          "term": "modular categories",
           "heading": false
         },
         {
-          "term": "modular categories",
+          "term": "state-sum invariants",
           "heading": false
         },
         {
@@ -1069,15 +1069,15 @@
           "heading": false
         },
         {
-          "term": "spherical categories",
-          "heading": false
-        },
-        {
           "term": "mathematical society",
           "heading": false
         },
         {
-          "term": "quantum invariants",
+          "term": "spherical categories",
+          "heading": false
+        },
+        {
+          "term": "tensor categories",
           "heading": false
         }
       ],

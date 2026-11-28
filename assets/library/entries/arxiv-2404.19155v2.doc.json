@@ -175,7 +175,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "slg colorings",
+          "term": "slg coloring",
           "heading": false
         },
         {
@@ -323,19 +323,19 @@
           "heading": false
         },
         {
-          "term": "octahedral coloring",
-          "heading": false
-        },
-        {
           "term": "evec mathrm",
           "heading": false
         },
         {
-          "term": "non-pinched octahedral",
+          "term": "octahedral coloring",
           "heading": false
         },
         {
           "term": "evec frac",
+          "heading": false
+        },
+        {
+          "term": "non-pinched octahedral",
           "heading": false
         },
         {
@@ -441,11 +441,15 @@
       "heading": false
     },
     {
+      "term": "evec mathrm",
+      "heading": false
+    },
+    {
       "term": "non-pinched octahedral",
       "heading": false
     },
     {
-      "term": "shadow coloring",
+      "term": "shadow slg",
       "heading": false
     },
     {
@@ -453,11 +457,7 @@
       "heading": false
     },
     {
-      "term": "pinched octahedral",
-      "heading": false
-    },
-    {
-      "term": "octahedral coordinates",
+      "term": "evec end",
       "heading": false
     }
   ],

@@ -227,11 +227,11 @@
           "heading": false
         },
         {
-          "term": "spanning",
+          "term": "lipschitz",
           "heading": false
         },
         {
-          "term": "lipschitz",
+          "term": "spanning",
           "heading": false
         },
         {
@@ -323,11 +323,11 @@
           "heading": false
         },
         {
-          "term": "determinantal measures",
+          "term": "lipschitz functions",
           "heading": false
         },
         {
-          "term": "lipschitz functions",
+          "term": "determinantal measures",
           "heading": false
         },
         {
@@ -848,11 +848,11 @@
       "heading": false
     },
     {
-      "term": "random spanning",
+      "term": "lipschitz function",
       "heading": false
     },
     {
-      "term": "lipschitz function",
+      "term": "random spanning",
       "heading": false
     },
     {

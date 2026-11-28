@@ -271,11 +271,11 @@
           "heading": true
         },
         {
-          "term": "border strip",
+          "term": "cdots vdots",
           "heading": false
         },
         {
-          "term": "cdots vdots",
+          "term": "border strip",
           "heading": false
         },
         {
@@ -319,7 +319,7 @@
           "heading": false
         },
         {
-          "term": "limits geq",
+          "term": "tau geq",
           "heading": false
         },
         {
@@ -339,7 +339,7 @@
           "heading": false
         },
         {
-          "term": "sum limits",
+          "term": "tau sum",
           "heading": false
         },
         {

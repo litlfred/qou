@@ -397,15 +397,15 @@
           "heading": false
         },
         {
-          "term": "projective invariants",
-          "heading": false
-        },
-        {
           "term": "centro affine",
           "heading": false
         },
         {
           "term": "girth",
+          "heading": false
+        },
+        {
+          "term": "projective invariants",
           "heading": false
         },
         {
@@ -643,11 +643,11 @@
           "heading": false
         },
         {
-          "term": "projective co-nomadic",
+          "term": "finsler structure",
           "heading": false
         },
         {
-          "term": "finsler structure",
+          "term": "projective co-nomadic",
           "heading": false
         },
         {

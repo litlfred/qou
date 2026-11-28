@@ -250,7 +250,7 @@
           "heading": false
         },
         {
-          "term": "compute",
+          "term": "integer",
           "heading": false
         }
       ],
@@ -729,11 +729,11 @@
           "heading": false
         },
         {
-          "term": "oriented link",
+          "term": "additivity theorem",
           "heading": false
         },
         {
-          "term": "additivity theorem",
+          "term": "oriented link",
           "heading": false
         },
         {
@@ -1324,11 +1324,11 @@
           "heading": false
         },
         {
-          "term": "signature",
+          "term": "trace",
           "heading": false
         },
         {
-          "term": "trace",
+          "term": "signature",
           "heading": false
         },
         {
@@ -1532,11 +1532,11 @@
           "heading": false
         },
         {
-          "term": "identiﬁcation",
+          "term": "bounded",
           "heading": false
         },
         {
-          "term": "bounded",
+          "term": "identiﬁcation",
           "heading": false
         }
       ],

@@ -581,11 +581,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic",
+          "term": "shapes",
           "heading": false
         },
         {
-          "term": "shapes",
+          "term": "hyperbolic",
           "heading": false
         }
       ],
@@ -632,11 +632,11 @@
           "heading": false
         },
         {
-          "term": "gluing equations",
+          "term": "character variety",
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "gluing equations",
           "heading": false
         }
       ],
@@ -1351,12 +1351,12 @@
           "heading": false
         },
         {
-          "term": "torsion",
-          "heading": true
-        },
-        {
           "term": "indep",
           "heading": false
+        },
+        {
+          "term": "torsion",
+          "heading": true
         },
         {
           "term": "triang",
@@ -1707,11 +1707,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "regular ideal",
+          "term": "ideal triangulations",
           "heading": true
         },
         {
-          "term": "ideal triangulations",
+          "term": "regular ideal",
           "heading": true
         },
         {
@@ -1963,11 +1963,11 @@
           "heading": false
         },
         {
-          "term": "ﬂattening",
+          "term": "character variety",
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "ﬂattening",
           "heading": false
         },
         {

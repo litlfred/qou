@@ -242,11 +242,11 @@
           "heading": false
         },
         {
-          "term": "idv",
+          "term": "re-normalized link",
           "heading": false
         },
         {
-          "term": "re-normalized link",
+          "term": "idv",
           "heading": false
         },
         {
@@ -382,11 +382,11 @@
           "heading": false
         },
         {
-          "term": "re-normalized link",
+          "term": "simple g-module",
           "heading": false
         },
         {
-          "term": "simple g-module",
+          "term": "re-normalized link",
           "heading": false
         },
         {
@@ -426,10 +426,6 @@
           "heading": false
         },
         {
-          "term": "geer",
-          "heading": false
-        },
-        {
           "term": "kashaev link",
           "heading": false
         },
@@ -439,6 +435,10 @@
         },
         {
           "term": "quantum invariants",
+          "heading": false
+        },
+        {
+          "term": "geer",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "c-colored ribbon",
+      "term": "ambidextrous objects",
       "heading": false
     },
     {
-      "term": "ambidextrous objects",
+      "term": "c-colored ribbon",
       "heading": false
     },
     {
@@ -492,12 +492,12 @@
       "heading": false
     },
     {
-      "term": "nathan geer",
-      "heading": false
-    },
-    {
       "term": "ribbon graphs",
       "heading": true
+    },
+    {
+      "term": "nathan geer",
+      "heading": false
     },
     {
       "term": "ribbon functor",

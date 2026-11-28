@@ -624,11 +624,11 @@
           "heading": false
         },
         {
-          "term": "universal r-matrix",
+          "term": "universal cylinder",
           "heading": false
         },
         {
-          "term": "universal cylinder",
+          "term": "universal r-matrix",
           "heading": false
         },
         {
@@ -1151,11 +1151,11 @@
           "heading": false
         },
         {
-          "term": "tensor pair",
+          "term": "braided tensor",
           "heading": false
         },
         {
-          "term": "braided tensor",
+          "term": "tensor pair",
           "heading": false
         }
       ],
@@ -1767,7 +1767,7 @@
           "heading": false
         },
         {
-          "term": "satisﬁes",
+          "term": "k-matrix",
           "heading": false
         }
       ],
@@ -2026,11 +2026,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite case",
+          "term": "kol",
           "heading": false
         },
         {
-          "term": "kol",
+          "term": "ﬁnite case",
           "heading": false
         }
       ],
@@ -2246,11 +2246,11 @@
           "heading": false
         },
         {
-          "term": "quantum groups",
+          "term": "symmetric pairs",
           "heading": false
         },
         {
-          "term": "symmetric pairs",
+          "term": "quantum groups",
           "heading": false
         }
       ],

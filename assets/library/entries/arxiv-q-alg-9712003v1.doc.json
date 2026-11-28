@@ -229,7 +229,7 @@
           "heading": false
         },
         {
-          "term": "stitches",
+          "term": "boundary-ﬁxing",
           "heading": false
         }
       ],
@@ -509,11 +509,11 @@
           "heading": false
         },
         {
-          "term": "unoriented strand",
+          "term": "rank spiders",
           "heading": false
         },
         {
-          "term": "rank spiders",
+          "term": "unoriented strand",
           "heading": false
         },
         {
@@ -789,7 +789,7 @@
           "heading": false
         },
         {
-          "term": "following cut",
+          "term": "partial ordering",
           "heading": false
         }
       ],

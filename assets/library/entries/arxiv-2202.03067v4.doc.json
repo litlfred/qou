@@ -950,12 +950,12 @@
           "heading": false
         },
         {
-          "term": "ﬂip map",
-          "heading": false
-        },
-        {
           "term": "noncommutative",
           "heading": true
+        },
+        {
+          "term": "ﬂip map",
+          "heading": false
         },
         {
           "term": "leibniz compatible",
@@ -1146,11 +1146,11 @@
           "heading": false
         },
         {
-          "term": "jet bundle",
+          "term": "qbe",
           "heading": false
         },
         {
-          "term": "qbe",
+          "term": "jet bundle",
           "heading": false
         },
         {

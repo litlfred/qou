@@ -423,6 +423,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "complex-parameter",
+          "heading": false
+        },
+        {
           "term": "diﬀerential equation",
           "heading": false
         },
@@ -448,10 +452,6 @@
         },
         {
           "term": "solutions",
-          "heading": false
-        },
-        {
-          "term": "cos",
           "heading": false
         }
       ],
@@ -773,11 +773,11 @@
       "heading": false
     },
     {
-      "term": "non-linear diﬀerential",
+      "term": "sine kernel",
       "heading": false
     },
     {
-      "term": "sine kernel",
+      "term": "non-linear diﬀerential",
       "heading": false
     },
     {

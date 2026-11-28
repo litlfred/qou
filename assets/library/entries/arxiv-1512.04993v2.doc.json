@@ -1734,11 +1734,11 @@
           "heading": false
         },
         {
-          "term": "transverse directions",
+          "term": "horizon",
           "heading": false
         },
         {
-          "term": "horizon",
+          "term": "transverse directions",
           "heading": false
         },
         {
@@ -2261,11 +2261,11 @@
           "heading": false
         },
         {
-          "term": "black hole",
+          "term": "semiclassical spacetime",
           "heading": false
         },
         {
-          "term": "semiclassical spacetime",
+          "term": "black hole",
           "heading": false
         },
         {
@@ -2609,11 +2609,11 @@
       "heading": true
     },
     {
-      "term": "complexity growth",
+      "term": "eternal black",
       "heading": true
     },
     {
-      "term": "eternal black",
+      "term": "complexity growth",
       "heading": true
     },
     {

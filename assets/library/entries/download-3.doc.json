@@ -463,15 +463,15 @@
           "heading": false
         },
         {
+          "term": "put",
+          "heading": false
+        },
+        {
           "term": "cover",
           "heading": false
         },
         {
           "term": "bundle",
-          "heading": false
-        },
-        {
-          "term": "put",
           "heading": false
         },
         {
@@ -1087,11 +1087,11 @@
       "heading": true
     },
     {
-      "term": "cyclic cohomology",
+      "term": "pseudo differential",
       "heading": false
     },
     {
-      "term": "pseudo differential",
+      "term": "cyclic cohomology",
       "heading": false
     }
   ],

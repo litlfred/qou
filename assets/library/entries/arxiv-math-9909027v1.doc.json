@@ -516,11 +516,11 @@
           "heading": false
         },
         {
-          "term": "annular tangle",
+          "term": "planar subalgebra",
           "heading": false
         },
         {
-          "term": "planar subalgebra",
+          "term": "annular tangle",
           "heading": false
         },
         {
@@ -683,11 +683,11 @@
           "heading": true
         },
         {
-          "term": "tangle",
+          "term": "reduction process",
           "heading": false
         },
         {
-          "term": "reduction process",
+          "term": "tangle",
           "heading": false
         }
       ],
@@ -1057,11 +1057,11 @@
       "heading": false
     },
     {
-      "term": "planar isotopy",
+      "term": "planar networks",
       "heading": false
     },
     {
-      "term": "planar networks",
+      "term": "planar isotopy",
       "heading": false
     },
     {

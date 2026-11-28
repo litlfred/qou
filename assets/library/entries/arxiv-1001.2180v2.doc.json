@@ -1009,11 +1009,11 @@
           "heading": false
         },
         {
-          "term": "disjoint product",
+          "term": "bound cumulants",
           "heading": false
         },
         {
-          "term": "bound cumulants",
+          "term": "disjoint product",
           "heading": false
         }
       ],
@@ -1053,11 +1053,11 @@
           "heading": false
         },
         {
-          "term": "sigmaq fct",
+          "term": "widetilde rho",
           "heading": false
         },
         {
-          "term": "widetilde rho",
+          "term": "sigmaq fct",
           "heading": false
         },
         {
@@ -1533,12 +1533,12 @@
           "heading": false
         },
         {
-          "term": "asymptotic shape",
-          "heading": true
-        },
-        {
           "term": "alpha rho",
           "heading": false
+        },
+        {
+          "term": "asymptotic shape",
+          "heading": true
         },
         {
           "term": "lambda alpha",
@@ -1625,11 +1625,11 @@
           "heading": false
         },
         {
-          "term": "symmetric groups",
+          "term": "kerov",
           "heading": false
         },
         {
-          "term": "kerov",
+          "term": "symmetric groups",
           "heading": false
         }
       ],

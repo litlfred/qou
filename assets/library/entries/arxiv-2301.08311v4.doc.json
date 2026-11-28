@@ -253,19 +253,19 @@
           "heading": false
         },
         {
-          "term": "reeb dynamics",
-          "heading": false
-        },
-        {
           "term": "hofer energy",
           "heading": false
         },
         {
-          "term": "reeb field",
+          "term": "reeb dynamics",
           "heading": false
         },
         {
           "term": "broken strip",
+          "heading": false
+        },
+        {
+          "term": "holomorphic strips",
           "heading": false
         }
       ],
@@ -333,7 +333,7 @@
       "summary": null,
       "keywords": [
         {
-          "term": "neck piece",
+          "term": "broken discs",
           "heading": false
         },
         {
@@ -341,7 +341,7 @@
           "heading": false
         },
         {
-          "term": "broken discs",
+          "term": "neck piece",
           "heading": false
         },
         {
@@ -401,15 +401,15 @@
           "heading": false
         },
         {
+          "term": "broken strip",
+          "heading": false
+        },
+        {
           "term": "divisor cpn",
           "heading": false
         },
         {
           "term": "reeb orbits",
-          "heading": false
-        },
-        {
-          "term": "broken strip",
           "heading": false
         }
       ],
@@ -449,11 +449,11 @@
           "heading": false
         },
         {
-          "term": "index strips",
+          "term": "floer coboundary",
           "heading": false
         },
         {
-          "term": "floer coboundary",
+          "term": "index strips",
           "heading": false
         },
         {
@@ -493,15 +493,15 @@
           "heading": false
         },
         {
-          "term": "dietmar salamon",
-          "heading": false
-        },
-        {
           "term": "arxiv preprint",
           "heading": false
         },
         {
           "term": "floer cohomology",
+          "heading": false
+        },
+        {
+          "term": "dietmar salamon",
           "heading": false
         },
         {
@@ -567,7 +567,7 @@
       "heading": false
     },
     {
-      "term": "reeb orbits",
+      "term": "intersection floer",
       "heading": false
     }
   ],

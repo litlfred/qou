@@ -1467,15 +1467,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hat tau",
-          "heading": false
-        },
-        {
           "term": "psi tau",
           "heading": false
         },
         {
-          "term": "hat rangle",
+          "term": "hat tau",
+          "heading": false
+        },
+        {
+          "term": "psi rangle",
           "heading": false
         },
         {
@@ -2874,11 +2874,11 @@
           "heading": false
         },
         {
-          "term": "url https",
+          "term": "url aps",
           "heading": false
         },
         {
-          "term": "url aps",
+          "term": "url https",
           "heading": false
         },
         {
@@ -2922,11 +2922,11 @@
           "heading": false
         },
         {
-          "term": "evar",
+          "term": "variational monte",
           "heading": false
         },
         {
-          "term": "variational monte",
+          "term": "evar",
           "heading": false
         },
         {
@@ -3780,11 +3780,11 @@
       "heading": false
     },
     {
-      "term": "pimc ground",
+      "term": "rangle mathcal",
       "heading": false
     },
     {
-      "term": "rangle mathcal",
+      "term": "pimc ground",
       "heading": false
     },
     {

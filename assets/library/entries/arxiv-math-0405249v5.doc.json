@@ -971,11 +971,11 @@
           "heading": false
         },
         {
-          "term": "mathrm odd",
+          "term": "leq oplus",
           "heading": false
         },
         {
-          "term": "leq oplus",
+          "term": "mathrm odd",
           "heading": false
         },
         {
@@ -1285,11 +1285,11 @@
       "heading": false
     },
     {
-      "term": "twisted cocycle",
+      "term": "sigma lambda",
       "heading": false
     },
     {
-      "term": "sigma lambda",
+      "term": "twisted cocycle",
       "heading": false
     },
     {

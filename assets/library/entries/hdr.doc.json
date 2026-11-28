@@ -466,11 +466,11 @@
           "heading": true
         },
         {
-          "term": "canonical symmetrising",
+          "term": "symmetrising form",
           "heading": false
         },
         {
-          "term": "symmetrising form",
+          "term": "canonical symmetrising",
           "heading": false
         },
         {
@@ -526,6 +526,10 @@
           "heading": false
         },
         {
+          "term": "decomposition",
+          "heading": true
+        },
+        {
           "term": "decomposition map",
           "heading": false
         },
@@ -535,10 +539,6 @@
         },
         {
           "term": "modular reduction",
-          "heading": false
-        },
-        {
-          "term": "simple modules",
           "heading": false
         }
       ],
@@ -810,11 +810,11 @@
           "heading": false
         },
         {
-          "term": "hyperplane",
+          "term": "non-zero entries",
           "heading": false
         },
         {
-          "term": "non-zero entries",
+          "term": "hyperplane",
           "heading": false
         }
       ],
@@ -854,11 +854,11 @@
           "heading": false
         },
         {
-          "term": "reﬂection groups",
+          "term": "ariki koike",
           "heading": false
         },
         {
-          "term": "ariki koike",
+          "term": "reﬂection groups",
           "heading": false
         },
         {

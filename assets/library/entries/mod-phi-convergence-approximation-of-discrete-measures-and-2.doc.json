@@ -431,12 +431,12 @@
           "heading": false
         },
         {
-          "term": "divisible",
-          "heading": true
-        },
-        {
           "term": "khintchine exponent",
           "heading": false
+        },
+        {
+          "term": "divisible",
+          "heading": true
         },
         {
           "term": "divisible law",
@@ -1557,12 +1557,12 @@
       "heading": true
     },
     {
-      "term": "signed measures",
-      "heading": false
-    },
-    {
       "term": "random variables",
       "heading": true
+    },
+    {
+      "term": "signed measures",
+      "heading": false
     },
     {
       "term": "divisible random",

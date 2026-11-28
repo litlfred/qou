@@ -456,7 +456,7 @@
           "heading": false
         },
         {
-          "term": "three-dimensional",
+          "term": "mirror",
           "heading": false
         }
       ],
@@ -507,7 +507,7 @@
           "heading": false
         },
         {
-          "term": "semi-infinite tubular",
+          "term": "cal field",
           "heading": false
         }
       ],
@@ -679,11 +679,11 @@
           "heading": false
         },
         {
-          "term": "shear coordinates",
+          "term": "equatorial edges",
           "heading": false
         },
         {
-          "term": "equatorial edges",
+          "term": "shear coordinates",
           "heading": false
         },
         {
@@ -795,7 +795,7 @@
           "heading": false
         },
         {
-          "term": "geodesic boundaries",
+          "term": "space mathcal",
           "heading": false
         }
       ],
@@ -1234,11 +1234,11 @@
           "heading": false
         },
         {
-          "term": "geodesic boundary",
+          "term": "abelian gauge",
           "heading": false
         },
         {
-          "term": "abelian gauge",
+          "term": "geodesic boundary",
           "heading": false
         },
         {
@@ -1270,16 +1270,12 @@
           "heading": false
         },
         {
-          "term": "oct width",
-          "heading": false
-        },
-        {
           "term": "phi tilde",
           "heading": false
         },
         {
-          "term": "octahedron",
-          "heading": true
+          "term": "oct width",
+          "heading": false
         },
         {
           "term": "five chirals",
@@ -1288,6 +1284,10 @@
         {
           "term": "times phi",
           "heading": false
+        },
+        {
+          "term": "octahedron",
+          "heading": true
         },
         {
           "term": "mirrorr",
@@ -1314,11 +1314,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "uidef",
+          "term": "widetilde mathcal",
           "heading": false
         },
         {
-          "term": "widetilde mathcal",
+          "term": "uidef",
           "heading": false
         },
         {
@@ -1374,11 +1374,11 @@
           "heading": false
         },
         {
-          "term": "aone",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "aone",
           "heading": false
         },
         {
@@ -1578,11 +1578,11 @@
           "heading": false
         },
         {
-          "term": "ellipsoid partition",
+          "term": "widetilde mathcal",
           "heading": false
         },
         {
-          "term": "widetilde mathcal",
+          "term": "ellipsoid partition",
           "heading": false
         }
       ],
@@ -1622,11 +1622,11 @@
           "heading": false
         },
         {
-          "term": "bai",
+          "term": "gauge theory",
           "heading": false
         },
         {
-          "term": "gauge theory",
+          "term": "bai",
           "heading": false
         },
         {

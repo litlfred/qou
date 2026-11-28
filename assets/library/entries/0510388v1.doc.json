@@ -1793,11 +1793,11 @@
           "heading": true
         },
         {
-          "term": "exterior derivative",
+          "term": "pyxv",
           "heading": false
         },
         {
-          "term": "pyxv",
+          "term": "exterior derivative",
           "heading": false
         }
       ],
@@ -1873,12 +1873,12 @@
           "heading": true
         },
         {
-          "term": "y1y",
-          "heading": false
-        },
-        {
           "term": "lhs",
           "heading": true
+        },
+        {
+          "term": "y1y",
+          "heading": false
         },
         {
           "term": "pyxv",
@@ -2375,11 +2375,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic cosine",
+          "term": "length-minimizing",
           "heading": false
         },
         {
-          "term": "length-minimizing",
+          "term": "hyperbolic cosine",
           "heading": false
         },
         {
@@ -2863,15 +2863,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sinh",
-          "heading": false
-        },
-        {
           "term": "e2α",
           "heading": false
         },
         {
           "term": "csch",
+          "heading": false
+        },
+        {
+          "term": "sinh",
           "heading": false
         },
         {
@@ -3018,7 +3018,7 @@
           "heading": false
         },
         {
-          "term": "unit tangent",
+          "term": "vector field",
           "heading": false
         }
       ],

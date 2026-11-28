@@ -527,11 +527,11 @@
           "heading": false
         },
         {
-          "term": "orb",
+          "term": "regina",
           "heading": false
         },
         {
-          "term": "regina",
+          "term": "orb",
           "heading": false
         },
         {
@@ -690,11 +690,11 @@
       "heading": false
     },
     {
-      "term": "avoids gimbal",
+      "term": "gimbal matrices",
       "heading": false
     },
     {
-      "term": "gimbal matrices",
+      "term": "avoids gimbal",
       "heading": false
     },
     {
