@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T17:46:05.435331+00:00",
-  "commitSha": "2b39e21243d33ffb817e1c2e8acbb8dfa5bde7e2",
+  "computedAt": "2026-11-28T20:46:39.918275+00:00",
+  "commitSha": "7035850d1fbcacee1ffaaa9bf1eb707e1d785141",
   "assertions": [
     {
       "name": "outer_observer_and_reverse_schedule_exact_across_ca_shells_3_to_8",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 161,
+  "durationMs": 116,
   "computation": "graded-godel-ca-inner-outer-probe",
   "scriptFile": "graded_godel_ca_inner_outer_probe.py",
   "scriptHash": "2eb235383af0",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "7035850d1fbcacee1ffaaa9bf1eb707e1d785141",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
