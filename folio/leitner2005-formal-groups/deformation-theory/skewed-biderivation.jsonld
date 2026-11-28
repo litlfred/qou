@@ -27,6 +27,7 @@
     "bi-derivation",
     "skewed-poisson"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.prop_2_2_3_left",
   "text": "skewed-biderivation.md",
   "provenance": "authored"
 }
