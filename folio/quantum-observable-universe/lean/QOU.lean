@@ -15,6 +15,7 @@ import BraidKnotOctonion.GenusFourFromEquivariantMap
 import BraidKnotOctonion.A5LeastHyperbolicChi
 import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.A5VoltageMapChi
+import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.CommutativeImageDegeneration
@@ -2303,3 +2304,4 @@ import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
+import QOU.Core.QIntegerConventionBridge
