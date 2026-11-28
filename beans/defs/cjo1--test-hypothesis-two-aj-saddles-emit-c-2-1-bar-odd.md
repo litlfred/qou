@@ -1,13 +1,13 @@
 ---
 # cjo1
 title: 'Test hypothesis: two AJ saddles emit c_2=-1 (bar-odd) and c_2=-8 (bar-even) [may not match — honest]'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-30T20:35:58Z
-updated_at: 2026-11-15T17:33:11Z
+updated_at: 2026-11-28T17:02:20Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -46,3 +46,5 @@ Evidence: Scoping-only bean: no probe was run, deliberately. Both targets are co
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+- **2026-11-28 (completed)**: Landed PR `#10069` (`e06f47b120e2` -> `75d8d91c2eb23e8eb954847693373ffd4fcd5362`), recording the `cjo1` honest negative and upgrading `cj8c`, `cj1f2`, `cj463` to `[CommRing R]` / `PolyJetCat R`, shrinking `transcendental-boundary-baseline.json` `378 -> 377`.
