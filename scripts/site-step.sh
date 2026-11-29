@@ -105,6 +105,9 @@ lean_subkgs() {
   fi
   grep -q -- '--from-kg' "$kg" || { echo "site-step: $kg has no --from-kg (re-pin folio-assistant-sci)" >&2; exit 2; }
   grep -q -- '--paper-base' "$kg" || { echo "site-step: $kg has no --paper-base (re-pin folio-assistant-sci)" >&2; exit 2; }
+  # Cited-result links into the library paper pages, once the pinned publisher knows the flag.
+  local lib=()
+  grep -q -- '--library-base' "$kg" && lib=(--library-base ../../cat-harness/library/qou/)
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
@@ -117,7 +120,7 @@ lean_subkgs() {
       sib+=(--sibling "$(python3 -I scripts/site-extras.py --lean-roots "folio/${other#*:}/lean/lakefile.toml" | tr , '\n' | sed "s#^#$o/#" | paste -sd,)")
     done
     bun run "$kg" --from-kg lean --site "$dest" --route "en/lean/$pkg" --modules "$roots" "${sib[@]}" \
-      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ --no-rail | grep -v 'NOT railed' || true
+      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ "${lib[@]}" --no-rail | grep -v 'NOT railed' || true
     [ -f "$dest/en/lean/$pkg/data/index.json" ] || { echo "site-step: the $pkg sub-KG was not written" >&2; exit 1; }
   done
 }
