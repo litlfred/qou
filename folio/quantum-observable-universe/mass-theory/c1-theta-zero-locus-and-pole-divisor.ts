@@ -54,7 +54,7 @@ export default proposition({
         "`MeromorphicOn`, maximum modulus on fundamental annuli), with the real " +
         "modulus $P > 1$ (`p = P^2`, $q = P^4 \\in (1, 5)$) supplying convergence " +
         "of $\\theta_P$ and the conjugate-pair window for $(t_1, t_2)$.",
-      see: "folio/quantum-observable-universe/lean/QOU/Nuclear/C1ConnectionAnalyticDischarge.lean",
+      see: "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean",
     },
     {
       kind: "status",
@@ -65,14 +65,14 @@ export default proposition({
         "in this proposition are now derived in Lean (`[propext, Classical.choice, " +
         "Quot.sound]`):\n\n" +
         "1. **Tier-A multiplicative elliptic rigidity** " +
-        "(`MathlibExt/MultiplicativeEllipticLiouville.lean`): " +
+        "(`QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville.lean`): " +
         "`const_of_differentiableOn_compl_zero_mul_periodic`, " +
         "`const_of_differentiableOn_puncturedBall_mul_periodic`, and " +
         "`eq_const_mul_of_same_theta_multiplier_puncturedBall` (contour-residue " +
         "vanishing via `dslope` + removable quotient + maximum modulus on " +
         "compact interior fundamental annuli).\n" +
         "2. **Analytic solutions & non-vanishing Casoratians** " +
-        "(`QOU/Nuclear/C1ConnectionAnalyticDischarge.lean`): holomorphy of " +
+        "(`QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean`): holomorphy of " +
         "`zeroSideSeries` on `ball 0 1`, entirety of `infSideSeries` on `ℂ`, " +
         "non-resonance of both recursion denominators for `1 < P^4 < 5`, exact " +
         "`SatisfiesRamifiedC1At` solutions `c1ZeroSol` / `c1InfSol`, non-vanishing " +
@@ -90,7 +90,7 @@ export default proposition({
         "**Consumer status unchanged (`qou-c1wr`).** Nothing downstream consumes " +
         "the pole divisor or `χ` closed form; only the theta growth and pure " +
         "isoclinicity feed `conj:qdifference-kernel-prolongation-symbol`.",
-      see: "folio/quantum-observable-universe/lean/QOU/Nuclear/C1ConnectionAnalyticDischarge.lean",
+      see: "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean",
     },
   ],
   tags: [

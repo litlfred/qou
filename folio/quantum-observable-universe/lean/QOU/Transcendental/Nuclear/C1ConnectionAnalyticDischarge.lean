@@ -1,7 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.Basic
-import MathlibExt.MultiplicativeEllipticLiouville
+import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
 import QOU.Nuclear.C1ThetaZeroLocus
 import QOU.Nuclear.C1SeriesConvergence
 import QOU.Nuclear.C1ConnectionAlgebraicIdentities
