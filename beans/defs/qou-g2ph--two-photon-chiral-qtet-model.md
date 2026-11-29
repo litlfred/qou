@@ -115,3 +115,48 @@ The owner's design: the ball grows by one prism shell per tick (R_k = q^k R_0), 
   - "m=1 allows only a connected sum; m=2 makes prime knots" needs a defined medial-knot convolution operator, and none exists yet.
   - The Sp_8 claim at m = 5 is unchecked.
 - **Furey and Gresnigt.** That 6j symbols are the associator of a fusion category is standard [C]. Gresnigt (Phys. Lett. B 783, 2018) maps framed 3-braids to Furey's ideals [C, citation to verify]. "Z[ω]/(2+ω) ≅ F_7 relates to the Fano plane" is numerology [S]: both facts are true, but no map has been given.
+
+## STATUS 20:55Z: overall state of the model (read this first)
+
+### Solved, in Lean on main or in PR
+- **Geometry of one q-ball (Architecture 1).**
+  - The ball grows by prism shells, which fit with no new vertices (#10449, #10450).
+  - Interior cells take 1->4 centroid splits, which are Kron-exact (#10438) and decouple cell by cell (#10450).
+  - Cell count is 60(2·4^k − 1) on Bring (#10450).
+  - The face-midpoint splits leak in 2D (−2/21, #10442) and in 3D (−289/1386, #10449), so they are excluded.
+  - Exactness needs the w/4 compensation. A geometric schedule keeps every edge positive (`budget`, #10453).
+- **Chirality of the ball.**
+  - Faces have no orientation until glued, and glued faces cancel only mirror against chiral (#10435).
+  - Three labels force 3 | deg(v) (#10445).
+  - Four values {1,q,q²,q³} give all 60 Bring faces min->mid->max, and five do it on the icosahedron (#10450). So mirror forcing holds on both towers.
+  - The disphenoid (1,q,q²) is a chiral seed cell (#10445). Its metric window is q < √φ (#10453).
+- **Interaction count.** Only χ and the number of shared facets survive the Pachner moves (#10444). Interior refinement is gauge.
+- **Scalar (Kirchhoff) transfer.**
+  - Exact values: 60/217, 100/413, 19/92 and 1/6 on the icosahedron (#10449, #10453); 0.15955 for a type-matched Bring pair (#10450).
+  - It depends on the shared vertex set, not on m (`disk_patch_vertices`), and falls as that set grows (`cond_mono`, #10453).
+  - It is blind to handedness (`symmetric_glue`).
+- **Chiral transfer.**
+  - It lives only in the twist: T00(q) − T00(1/q) > 0 (#10443).
+  - The chiral-odd part has rank 2, on c = 2 and 4 only (#10445).
+  - The 6j matrix F is an involution (#10439, #10442).
+  - The crossing eigenvalues are +q⁻⁴, −q⁻², +q²; their squares are θ_c/θ₂², and λ₂ alternates in sign (#10453).
+- **Loops.** Gluing across m facets adds m − 1 cycles to the dual graph (#10453).
+- **Capped snub = GC(2,1).** Its 72 vertices (12 of degree 5, 60 of degree 6), 140 triangles and chiral icosahedral symmetry give T = 7. The T = 7 options are only (2,1) and its mirror (1,2), by Coxeter's classification of icosahedral 5/6 triangulations (1971). [C, by citation; no computation]
+
+### Open
+1. **Knot operations: the main gap.** No operator yet takes a knot or braid state on ball L and one on ball R to a state on the glued complex. Undefined so far:
+   - a "medial knot" on the boundary triangulation;
+   - the facet convolution operator C_P;
+   - the map from bond-rule chain words to triangulations.
+
+   So claims of the form "1 facet gives a connected sum, 2 facets give prime knots" are [S] and untested.
+2. **(e), ILP vs face positivity.** Shown: an admissible face does not force a non-negative word character. Open: the converse, which needs the map in item 1.
+3. **Positivity of the full transfer.** T00 is positive and chiral-odd. Unknown whether the full 3×3 twisted transfer is positive or sign-indefinite on the Bring tower.
+4. **Continuum limit.** The Kron-exact tower is not shape-regular (needle cells), and the shape-regular one leaks. It is unknown whether any refinement is both exact and convergent to a q-sphere, so the "approximates a q-sphere" claim is unproved.
+5. **Rayleigh in the electrical sense.** `cond_mono` is stated for the Dirichlet infimum; the Dirichlet principle (infimum = 1/R) is cited, not proved.
+6. **Sp_8 at m = 5, and the Furey/Gresnigt links:** [S]/[C]; to check.
+
+### Next steps (recommended order)
+- **K:** define the medial-knot state on a triangulated sphere: the darts σ0, σ1 of #10425, with edge states. Then define facet gluing as dart splicing. Prove by decide what 1 and 2 shared facets do to two unknots.
+- **T:** compute the full twisted transfer on the coned icosahedron, with per-edge channels, and test its sign.
+- **C:** search for a refinement that is Kron-exact and has bounded aspect ratio, or prove that none exists.
