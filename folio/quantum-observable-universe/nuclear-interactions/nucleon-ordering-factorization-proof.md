@@ -12,7 +12,7 @@ The product of scalars commutes, so $S(\pi)$ and $A(\pi)$ are
 permutation-invariant.
 
 **(ii)** On the standard representation, the crossing acts by
-the $2 \times 2$ transfer matrix
+the $2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator}
 $T^{\mathrm{std}}(c, d) = \bigl(\begin{smallmatrix}
 c(q - q^{-1}) + d & c \\ c & d
 \end{smallmatrix}\bigr)$.

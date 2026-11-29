@@ -10,7 +10,7 @@ $$
 \end{aligned}
 $$
 using the quadratic relation in the second line. This is exactly
-$(\alpha,\beta)_{d\,::\,\mathrm{ds}}$. $\qquad\blacksquare$
+$(\alpha,\beta)_{d\,::\,\mathrm{ds}}$.
 
 This is the Cayley–Hamilton reduction for the rank-one quadratic that
 every Hecke generator satisfies: since $\sigma_i$ annihilates
@@ -20,4 +20,4 @@ recursion is purely ring-theoretic, holding over any commutative base ring
 $R$ with no archimedean or invertibility hypothesis. (The closed eigenvalue
 form $\alpha = (E_1 - E_2)/(q + q^{-1})$, $E_1 = \prod_j (q + d_j)$,
 $E_2 = \prod_j (-q^{-1} + d_j)$ used for canonical speed is a corollary that
-does require $q + q^{-1}$ to be invertible.)
+does require $q + q^{-1}$ to be invertible.) $\blacksquare$

@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Shell-transition threshold at $N = 3$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-shell-transition-knot"
+    "papers/quantum-observable-universe/blocks/conj-shell-transition-knot",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-shell-transition-knot",
   "tags": [

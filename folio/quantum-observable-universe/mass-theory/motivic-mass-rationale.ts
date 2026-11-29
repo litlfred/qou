@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:motivic-mass-rationale",
-  title: "Why a motivic measure: singular intermediate states and the archimedean realization",
+  title: "Motivic mass measure across singular intermediate states and archimedean realization",
   interprets: "def:motivic-mass-measure",
   tags: ["motivic", "mass", "lefschetz", "arc-space"],
   uses: [

@@ -29,7 +29,7 @@
     "induction",
     "combinatorial-lemma"
   ],
-  "leanRef": "qou:BraidKnotOctonion.PieceACornerRemoval.corner_removal",
+  "leanRef": "qou:QOU.BraidKnot.PieceACornerRemoval.corner_removal",
   "text": "piece-a-corner-removal-obligation.md",
   "provenance": "authored"
 }

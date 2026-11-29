@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-interactions-table3-data",
   "kind": "table",
-  "title": "Table 3 from tm-interactions",
+  "title": "Summary of elementary $\\Delta$ interaction operators",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-interactions"
   ],

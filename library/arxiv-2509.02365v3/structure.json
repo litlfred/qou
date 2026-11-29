@@ -1,0 +1,2114 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2509.02365v3",
+ "source": {
+  "file": "2509.02365v3.pdf",
+  "sha256": "a6ec49b1d8cc3b2e558db5543ec2d4f28b8bb94c26a92620d6e092f8c35f0903",
+  "bytes": 1222990,
+  "pages": 75,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:38Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2509.02365",
+   "version": "3",
+   "primary_class": "math.GT",
+   "stamp_date": "2025"
+  },
+  "doi": null,
+  "title": "A quantization of the SL 2 ( C ) Chern-Simons invariant of tangle exteriors",
+  "authors_raw": "Calvin McPhail-Snyder",
+  "title_lines": [
+   "A quantization of the SL2(C) Chern-Simons invariant of tangle exteriors"
+  ],
+  "abstract": "We deﬁne a sequence of invariants Zψ N of tangles with ﬂat sl2 connections (i.e. hyperbolic structures) on their complements. These can be interpreted as a geometric twist of the Kashaev invariant or as a quantization of the SL2(C) Chern-Simons invariant. To support the second interpretation we give a new description Iψ of the Chern-Simons invariant of a tangle exterior. Zψ N directly recovers Iψ when N = 1. We build Zψ N using modules over unrestricted quantum sl2 at a root of unity and the holonomy R-matrices previously constructed by the author and Reshetikhin (arXiv:2509.02354). Unlike most previous constructions of geometric quantum invariants Zψ N is deﬁned without any phase ambiguity. It is natural to conjecture that Zψ N is related to the quantization of Chern-Simons theory with complex, noncompact gauge group SL2(C) and we discuss how to interpret our results in this context.",
+  "docinfo": {
+   "Title": "A quantization of the SL_2(ℂ) Chern-Simons invariant of tangle exteriors",
+   "Author": "Calvin McPhail-Snyder",
+   "Producer": "pikepdf 8.15.1",
+   "Creator": "arXiv GenPDF (tex2pdf:a6404ea)"
+  },
+  "title_raw": "A quantization of the SL2(C) Chern-Simons invariant of tangle exteriors",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "A quantization of the SL_2(ℂ) Chern-Simons invariant of tangle exteriors",
+   "heading": "A quantization of the SL 2 ( C ) Chern-Simons invariant of tangle exteriors",
+   "outline": "Introduction",
+   "text": "A quantization of the SL2(C) Chern-Simons invariant of tangle exteriors",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "The classical SL₂(ℂ) Chern-Simons invariant",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "The quantum invariant",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Volume conjectures",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Overview of the construction",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Results",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Related constructions",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "Quantum hyperbolic invariants",
+   "page": 9,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "Skein algebras of surfaces",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 3,
+   "title": "Kashaev-Reshetikhin invariants",
+   "page": 10,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Tangles, octahedral decompositions, and coordinates for representations",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Conventions on tangles and diagrams",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Decorated representations",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Shadow-colored diagrams and octahedral decompositions",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Equivalence of tangles via diagrams",
+   "page": 17,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Longitude eigenvalues",
+   "page": 20,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 1,
+   "title": "Invariants from models of T",
+   "page": 22,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "The tangle category",
+   "page": 22,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Pivotal categories",
+   "page": 24,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "Invariants from models",
+   "page": 25,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "24"
+  },
+  {
+   "level": 2,
+   "title": "Link invariants",
+   "page": 27,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 2,
+   "title": "Shadow cocycles",
+   "page": 29,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "28"
+  },
+  {
+   "level": 1,
+   "title": "The Chern-Simons invariant Iψ of a tangle",
+   "page": 31,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "Points",
+   "page": 31,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "Crossings",
+   "page": 32,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "31"
+  },
+  {
+   "level": 2,
+   "title": "Recovering the standard Chern-Simons invariant",
+   "page": 34,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "33"
+  },
+  {
+   "level": 2,
+   "title": "Iψ is a tangle invariant",
+   "page": 35,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "34"
+  },
+  {
+   "level": 1,
+   "title": "The quantum invariant 𝒵ψ",
+   "page": 36,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "35"
+  },
+  {
+   "level": 2,
+   "title": "The quantum group and the Weyl algebra",
+   "page": 37,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "Points",
+   "page": 38,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 2,
+   "title": "Crossings",
+   "page": 40,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Recovering the classical Chern-Simons invariant Iψ",
+   "page": 43,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 2,
+   "title": "Tangle and link invariants",
+   "page": 44,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "43"
+  },
+  {
+   "level": 1,
+   "title": "State-sum description of the invariant and examples",
+   "page": 46,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "45"
+  },
+  {
+   "level": 2,
+   "title": "State-sum description",
+   "page": 46,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "45"
+  },
+  {
+   "level": 2,
+   "title": "Example: the figure-eight knot",
+   "page": 48,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "Example: Hopf links",
+   "page": 52,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "51"
+  },
+  {
+   "level": 1,
+   "title": "The pinched limit",
+   "page": 55,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "54"
+  },
+  {
+   "level": 2,
+   "title": "The braiding at a pinched crossing",
+   "page": 55,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "54"
+  },
+  {
+   "level": 2,
+   "title": "Recovering the Kashaev–Akutsu-Deguchi-Ohtsuki invariants",
+   "page": 58,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 1,
+   "title": "Mirror images and the Reidemeister torsion",
+   "page": 60,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "59"
+  },
+  {
+   "level": 1,
+   "title": "𝒵ψ is a model",
+   "page": 62,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "Absolute simplicity of modules",
+   "page": 63,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "62"
+  },
+  {
+   "level": 2,
+   "title": "The R₂ moves",
+   "page": 64,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "The sideways R₂ moves",
+   "page": 65,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  },
+  {
+   "level": 2,
+   "title": "The R₃ move",
+   "page": 66,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 2,
+   "title": "The R₁ᶠʳ move",
+   "page": 68,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 1,
+   "title": "Dilogarithms",
+   "page": 68,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Standard region and segment labels near a crossing (of either sign). In this tangle region W is below segment 1 and region N",
+   "page": 11,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Here region j′ is below region j across segment i",
+   "page": 11,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Positive (left) and negative (right) crossings with our standard segment labeling",
+   "page": 12,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "11"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "A side view of the ideal octahedron at a positive crossing. The dashed edges indicate identiﬁcations of P± with P ′",
+   "page": 14,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Rule for shadow colorings",
+   "page": 14,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Segment and region parameters",
+   "page": 15,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "14"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "We call replacing an appropriate number of parallel unlinked strands with one of the diagrams above (or vice-versa) a colored Reidemeister move",
+   "page": 18,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Graphical description of gauge transformations. The thick strands represent bundles of incoming and outgoing segments (possibly empty) with arbitrary colorings",
+   "page": 19,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "18"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Stabilizations of a diagram D. The thick strands represent collections of incoming and outgoing segments",
+   "page": 19,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "18"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "Signs for the contributions of the segment parameters to the squared longtidue",
+   "page": 20,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "Braidings that are not oriented left-to-right are determined by rotation (via planar isotopy) and the pivotal structure",
+   "page": 26,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "25"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "A cut presentation of the ﬁgure eight knot with labeled arcs",
+   "page": 49,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "48"
+  },
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Approximate values of the quantum invariant for (lifts of) the boundary-parabolic PSL2(C) representations ρ1, ρ2 of the 41 knot exterior at the log-meridian µ = (N −1)/2. Here ρ1 is the",
+   "page": 51,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "50"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "Two commuting matrices g1, g2 ∈SL2(C) give a representation of the Hopf link exterior. Fixing the decoration of the open component there are two choices of decoration of the closed component. (Here v, w are eigenvectors of g1 and g2.) We call the corresponding decorated representations ρ and ˜ρ",
+   "page": 52,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "51"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "2",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "4",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "5",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "7",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "8",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "9",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "10",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "11",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "13",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "16",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "19",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "21",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "23",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "24",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "26",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "28",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "30",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "31",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "33",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "34",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "35",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "36",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "37",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "39",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "42",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "43",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "45",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "47",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "51",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "54",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "57",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "59",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "62",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "63",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "64",
+   "source": "printed",
+   "confidence": 1.0,
+   "evidence": [
+    "printed",
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": "73",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 75,
+   "label": "74",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 2920,
+   "n_words": 453,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1361,
+   "n_words": 234,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-the-classical-sl₂ℂ-chern-simons-invariant",
+   "number": null,
+   "title": "The classical SL₂(ℂ) Chern-Simons invariant",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 5628,
+   "n_words": 996,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-the-quantum-invariant",
+   "number": null,
+   "title": "The quantum invariant",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 3851,
+   "n_words": 665,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-volume-conjectures",
+   "number": null,
+   "title": "Volume conjectures",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1902,
+   "n_words": 316,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-004-overview-of-the-construction",
+   "number": null,
+   "title": "Overview of the construction",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 6685,
+   "n_words": 1051,
+   "label_start": "5",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-005-results",
+   "number": null,
+   "title": "Results",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 5141,
+   "n_words": 891,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-006-related-constructions",
+   "number": null,
+   "title": "Related constructions",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 126,
+   "n_words": 22,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-quantum-hyperbolic-invariants",
+   "number": null,
+   "title": "Quantum hyperbolic invariants",
+   "level": 3,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2791,
+   "n_words": 437,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-008-skein-algebras-of-surfaces",
+   "number": null,
+   "title": "Skein algebras of surfaces",
+   "level": 3,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 1390,
+   "n_words": 237,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-009-kashaev-reshetikhin-invariants",
+   "number": null,
+   "title": "Kashaev-Reshetikhin invariants",
+   "level": 3,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 1647,
+   "n_words": 262,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-010-tangles-octahedral-decompositions-and-coordinate",
+   "number": null,
+   "title": "Tangles, octahedral decompositions, and coordinates for representations",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 3030,
+   "n_words": 522,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-011-conventions-on-tangles-and-diagrams",
+   "number": null,
+   "title": "Conventions on tangles and diagrams",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 2298,
+   "n_words": 442,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-012-decorated-representations",
+   "number": null,
+   "title": "Decorated representations",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 14,
+   "n_chars": 4085,
+   "n_words": 723,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-013-shadow-colored-diagrams-and-octahedral-decomposi",
+   "number": null,
+   "title": "Shadow-colored diagrams and octahedral decompositions",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 17,
+   "n_chars": 11203,
+   "n_words": 2002,
+   "label_start": "13",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-014-equivalence-of-tangles-via-diagrams",
+   "number": null,
+   "title": "Equivalence of tangles via diagrams",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 20,
+   "n_chars": 6407,
+   "n_words": 1148,
+   "label_start": "16",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-015-longitude-eigenvalues",
+   "number": null,
+   "title": "Longitude eigenvalues",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 3428,
+   "n_words": 659,
+   "label_start": "19",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-016-invariants-from-models-of-t",
+   "number": null,
+   "title": "Invariants from models of T",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 22,
+   "n_chars": 1829,
+   "n_words": 301,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-017-the-tangle-category",
+   "number": null,
+   "title": "The tangle category",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 24,
+   "n_chars": 4069,
+   "n_words": 697,
+   "label_start": "21",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-018-pivotal-categories",
+   "number": null,
+   "title": "Pivotal categories",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 25,
+   "n_chars": 1194,
+   "n_words": 252,
+   "label_start": "23",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-019-invariants-from-models",
+   "number": null,
+   "title": "Invariants from models",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 27,
+   "n_chars": 5271,
+   "n_words": 1020,
+   "label_start": "24",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-020-link-invariants",
+   "number": null,
+   "title": "Link invariants",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 29,
+   "n_chars": 3028,
+   "n_words": 605,
+   "label_start": "26",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-021-shadow-cocycles",
+   "number": null,
+   "title": "Shadow cocycles",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 31,
+   "n_chars": 3679,
+   "n_words": 734,
+   "label_start": "28",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-022-the-chern-simons-invariant-iψ-of-a-tangle",
+   "number": null,
+   "title": "The Chern-Simons invariant Iψ of a tangle",
+   "level": 1,
+   "page_start": 31,
+   "page_end": 31,
+   "n_chars": 815,
+   "n_words": 141,
+   "label_start": "30",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-023-points",
+   "number": null,
+   "title": "Points",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 32,
+   "n_chars": 1467,
+   "n_words": 307,
+   "label_start": "30",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-024-crossings",
+   "number": null,
+   "title": "Crossings",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 34,
+   "n_chars": 4387,
+   "n_words": 837,
+   "label_start": "31",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-025-recovering-the-standard-chern-simons-invariant",
+   "number": null,
+   "title": "Recovering the standard Chern-Simons invariant",
+   "level": 2,
+   "page_start": 34,
+   "page_end": 35,
+   "n_chars": 5919,
+   "n_words": 1145,
+   "label_start": "33",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-026-iψ-is-a-tangle-invariant",
+   "number": null,
+   "title": "Iψ is a tangle invariant",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 36,
+   "n_chars": 339,
+   "n_words": 67,
+   "label_start": "34",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-027-the-quantum-invariant-𝒵ψ",
+   "number": null,
+   "title": "The quantum invariant 𝒵ψ",
+   "level": 1,
+   "page_start": 36,
+   "page_end": 37,
+   "n_chars": 4379,
+   "n_words": 788,
+   "label_start": "35",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-028-the-quantum-group-and-the-weyl-algebra",
+   "number": null,
+   "title": "The quantum group and the Weyl algebra",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 2222,
+   "n_words": 431,
+   "label_start": "36",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-029-points",
+   "number": null,
+   "title": "Points",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 40,
+   "n_chars": 4885,
+   "n_words": 1075,
+   "label_start": "37",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-030-crossings",
+   "number": null,
+   "title": "Crossings",
+   "level": 2,
+   "page_start": 40,
+   "page_end": 43,
+   "n_chars": 10231,
+   "n_words": 1874,
+   "label_start": "39",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-031-recovering-the-classical-chern-simons-invariant",
+   "number": null,
+   "title": "Recovering the classical Chern-Simons invariant Iψ",
+   "level": 2,
+   "page_start": 43,
+   "page_end": 44,
+   "n_chars": 1122,
+   "n_words": 231,
+   "label_start": "42",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-032-tangle-and-link-invariants",
+   "number": null,
+   "title": "Tangle and link invariants",
+   "level": 2,
+   "page_start": 44,
+   "page_end": 46,
+   "n_chars": 4184,
+   "n_words": 824,
+   "label_start": "43",
+   "label_end": "45"
+  },
+  {
+   "id": "sec-033-state-sum-description-of-the-invariant-and-examp",
+   "number": null,
+   "title": "State-sum description of the invariant and examples",
+   "level": 1,
+   "page_start": 46,
+   "page_end": 48,
+   "n_chars": 5478,
+   "n_words": 1076,
+   "label_start": "45",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-034-example-the-figure-eight-knot",
+   "number": null,
+   "title": "Example: the figure-eight knot",
+   "level": 2,
+   "page_start": 48,
+   "page_end": 52,
+   "n_chars": 8036,
+   "n_words": 1533,
+   "label_start": "47",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-035-example-hopf-links",
+   "number": null,
+   "title": "Example: Hopf links",
+   "level": 2,
+   "page_start": 52,
+   "page_end": 55,
+   "n_chars": 3808,
+   "n_words": 755,
+   "label_start": "51",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-036-the-pinched-limit",
+   "number": null,
+   "title": "The pinched limit",
+   "level": 1,
+   "page_start": 55,
+   "page_end": 55,
+   "n_chars": 1633,
+   "n_words": 280,
+   "label_start": "54",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-037-the-braiding-at-a-pinched-crossing",
+   "number": null,
+   "title": "The braiding at a pinched crossing",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 58,
+   "n_chars": 5146,
+   "n_words": 954,
+   "label_start": "54",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-038-recovering-the-kashaevakutsu-deguchi-ohtsuki-inv",
+   "number": null,
+   "title": "Recovering the Kashaev–Akutsu-Deguchi-Ohtsuki invariants",
+   "level": 2,
+   "page_start": 58,
+   "page_end": 60,
+   "n_chars": 3689,
+   "n_words": 688,
+   "label_start": "57",
+   "label_end": "59"
+  },
+  {
+   "id": "sec-039-mirror-images-and-the-reidemeister-torsion",
+   "number": null,
+   "title": "Mirror images and the Reidemeister torsion",
+   "level": 1,
+   "page_start": 60,
+   "page_end": 62,
+   "n_chars": 4048,
+   "n_words": 849,
+   "label_start": "59",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-040-𝒵ψ-is-a-model",
+   "number": null,
+   "title": "𝒵ψ is a model",
+   "level": 1,
+   "page_start": 62,
+   "page_end": 63,
+   "n_chars": 1351,
+   "n_words": 280,
+   "label_start": "61",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-041-absolute-simplicity-of-modules",
+   "number": null,
+   "title": "Absolute simplicity of modules",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 64,
+   "n_chars": 2981,
+   "n_words": 658,
+   "label_start": "62",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-042-the-r₂-moves",
+   "number": null,
+   "title": "The R₂ moves",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 65,
+   "n_chars": 1755,
+   "n_words": 357,
+   "label_start": "63",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-043-the-sideways-r₂-moves",
+   "number": null,
+   "title": "The sideways R₂ moves",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 66,
+   "n_chars": 1089,
+   "n_words": 224,
+   "label_start": "64",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-044-the-r₃-move",
+   "number": null,
+   "title": "The R₃ move",
+   "level": 2,
+   "page_start": 66,
+   "page_end": 68,
+   "n_chars": 3983,
+   "n_words": 800,
+   "label_start": "65",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-045-dilogarithms",
+   "number": null,
+   "title": "Dilogarithms",
+   "level": 1,
+   "page_start": 68,
+   "page_end": 68,
+   "n_chars": 2,
+   "n_words": 1,
+   "label_start": "67",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-046-the-r₁ᶠʳ-move",
+   "number": null,
+   "title": "The R₁ᶠʳ move",
+   "level": 2,
+   "page_start": 68,
+   "page_end": 75,
+   "n_chars": 19149,
+   "n_words": 2927,
+   "label_start": "67",
+   "label_end": "74"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 48,
+  "toc_inferred_entries": 0,
+  "figure_entries": 14,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 2,
+    "items": [
+     "Contents",
+     "Zψ N is a model"
+    ]
+   },
+   "found_not_listed": {
+    "count": 0,
+    "items": []
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 48,
+  "chars_total": 185061,
+  "furniture_lines_stripped": 0,
+  "pages_read_in_print_order": [
+   14
+  ]
+ }
+}

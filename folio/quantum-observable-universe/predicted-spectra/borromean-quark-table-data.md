@@ -1,6 +1,6 @@
 | $n$ | Name | Type | Comp. | Genus | Physical role |
 |----:|------|------|------:|------:|---------------|
-| 2 | Hopf link | Link | 2 | 0 | Gluon (color binding); also the closure of the electron word $\sigma_0\sigma_1\sigma_0$ |
+| 2 | Hopf link | Link | 2 | 0 | Gluon (color binding); also the closure of the :refterm[electron]{#electron-knot} word $\sigma_0\sigma_1\sigma_0$ |
 | 3 | Trefoil | Knot | 1 | 1 | Electron in the backup model (gen. 1) |
 | 4 | Solomon's | Link | 2 | 1 | $W$ boson? |
 | 5 | Cinquefoil | Knot | 1 | 2 | Muon? (word not ruled) |

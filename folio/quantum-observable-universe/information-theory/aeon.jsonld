@@ -16,7 +16,8 @@
   "title": "Aeon",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-observable-subcategory",
-    "papers/quantum-observable-universe/blocks/def-jet-horizon"
+    "papers/quantum-observable-universe/blocks/def-jet-horizon",
+    "papers/quantum-observable-universe/blocks/def-big-bang-state"
   ],
   "tags": [
     "aeon",
@@ -24,6 +25,9 @@
     "affine-chart",
     "light-cone",
     "cyclic-cosmology"
+  ],
+  "defines": [
+    "aeon"
   ],
   "leanRef": "qou:QOU.Aeon",
   "text": "aeon.md",

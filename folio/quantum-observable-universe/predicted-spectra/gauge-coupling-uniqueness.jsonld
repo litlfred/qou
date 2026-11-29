@@ -24,7 +24,7 @@
     "central-idempotent",
     "no-other-alpha"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.gauge_coupling_uniqueness",
+  "leanRef": "qou:QOU.Archimedean.gauge_coupling_uniqueness",
   "text": "gauge-coupling-uniqueness.md",
   "leanSource": "gauge-coupling-uniqueness.lean",
   "provenance": "authored"

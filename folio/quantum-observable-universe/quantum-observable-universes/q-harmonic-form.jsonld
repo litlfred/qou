@@ -21,6 +21,9 @@
     "particle",
     "harmonic"
   ],
+  "defines": [
+    "q-harmonic-form"
+  ],
   "leanRef": "qou:QOU.QHarmonicForm",
   "text": "q-harmonic-form.md",
   "leanSource": "q-harmonic-form.lean",

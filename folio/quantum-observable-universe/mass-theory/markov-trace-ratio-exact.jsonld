@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Ratios of Markov traces are normalization-independent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
+    "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "cites": [
     "references/jones1987"

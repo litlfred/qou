@@ -21,6 +21,9 @@
     "braid-group",
     "group-theory"
   ],
+  "defines": [
+    "braid-group"
+  ],
   "leanRef": "qou:QOU.BraidGroupData",
   "text": "braid-group.md",
   "leanSource": "braid-group.lean",

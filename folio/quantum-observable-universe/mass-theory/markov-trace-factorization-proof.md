@@ -37,7 +37,7 @@ This works because:
    independent of $\sigma_i$.
 
 Applying this recursively from $i = A-2$ down to $i = 0$ gives
-the product formula.  $\square$
+the product formula.
 
 **The ratio = 1.000000 in the computational verification is
 exact by construction** — the product formula and the direct
@@ -48,7 +48,7 @@ $z = \sqrt q/(q+1)$ rather than the canonical Markov parameter $z = q^3/(q^2+1)$
 $z(q_0) \approx 0.61269$). The ratio column is independent of the choice of
 $z$, because the factorization is an algebraic identity in $z$.
 
-| Nucleus | $A$ | $\binom{A}{2}$ | $\prod_i \hat{V}_i$ | Direct trace | Ratio |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\binom{A}{2}$ | $\prod_i \hat{V}_i$ | Direct trace | Ratio |
 |---------|-----|:-:|------|------|:-----:|
 | ${}^{2}\mathrm{H}$ | 2 | 1 | $0.49932008$ | $0.49932008$ | $1$ |
 | ${}^{3}\mathrm{H}$ | 3 | 3 | $0.65630083$ | $0.65630083$ | $1$ |
@@ -57,4 +57,4 @@ $z$, because the factorization is an algebraic identity in $z$.
 | ${}^{6}\mathrm{Li}$ | 6 | 15 | $1.07955763$ | $1.07955763$ | $1$ |
 
 For heavy nuclei ($A > 6$), only the product formula is
-tractable — the direct computation exceeds $10^5$ terms.
+tractable — the direct computation exceeds $10^5$ terms. $\square$

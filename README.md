@@ -18,7 +18,7 @@ platform for browsing, reviewing, and exploring the work.
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
 | **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) |
-| **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/lean/) |
+| **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
 | **Status and accuracy** | [Authors' Note: a work in progress](folio/quantum-observable-universe/authors-note/authors-note-status.md) |
@@ -60,7 +60,7 @@ and shows `—` for a chapter that has not been published.
 
 <!-- folio:toc:begin -->
 
-### On the Mechanics of Quantum Observables
+### The Mechanics and Elements of Quantum Observable Universes
 
 [`folio/quantum-observable-universe/`](folio/quantum-observable-universe/) · [full PDF](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf)
 
@@ -151,7 +151,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| On the Mechanics of Quantum Observables | Provable claims | 750 | 740 | **739 sorry-free (98.5%)** |
+| The Mechanics and Elements of Quantum Observable Universes | Provable claims | 750 | 740 | **739 sorry-free (98.5%)** |
 | | Conjectures (open) | 182 | 177 | **168 class-axiomatised (92.3%)** |
 | | Definitions | 265 | 265 | — |
 | Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings | Provable claims | 10 | 10 | **10 sorry-free (100%)** |
@@ -173,7 +173,7 @@ by Lean modulo a single, named, axiomatised input.
 
 <!-- folio:lean-modules:begin -->
 
-**On the Mechanics of Quantum Observables**
+**The Mechanics and Elements of Quantum Observable Universes**
 
 | Module | Source |
 |--------|--------|

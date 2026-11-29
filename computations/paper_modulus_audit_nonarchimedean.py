@@ -45,7 +45,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
+_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), HERE.parent.parent)
+sys.path.insert(0, str(_QOU_ROOT / "tools" / "qou-substrate" / "python"))
 
 from witness_base import WitnessBuilder  # noqa: E402
 

@@ -5,7 +5,7 @@ $$
   \tag{S}
 $$
 
-in the Iwahori--Hecke algebra $H_n(q)$ is **antisymmetric** under the bar involution
+in the Iwahori--Hecke algebra $H_n(q)$ is **antisymmetric** under the :refterm[bar involution]{#bar-involution}
 
 $$
   \overline{\,\cdot\,} \colon

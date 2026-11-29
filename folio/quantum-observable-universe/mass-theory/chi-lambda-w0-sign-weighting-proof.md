@@ -82,7 +82,7 @@ sign-character extraction).
 
 The sign agreement at $k = 5, 6$ is therefore the **leading
 manifestation of the long-element character extraction** in the
-$c_k$ chain. $\square$
+$c_k$ chain.
 
 ## Open: magnitude closure
 
@@ -104,4 +104,4 @@ Candidate refinements:
    the Wenzl-bridge inductive ascent.
 
 These extensions are flagged for follow-up under the
-[closed-form resummation of the categorical stratum prefactors $\alpha_k$](#conj:alpha-k-categorical-closure) proposal.
+[closed-form resummation of the categorical stratum prefactors $\alpha_k$](#conj:alpha-k-categorical-closure) proposal. $\square$

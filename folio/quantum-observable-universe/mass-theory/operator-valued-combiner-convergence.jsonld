@@ -31,7 +31,7 @@
     "conditional-class",
     "section-3b-cond"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.OperatorValuedCombiner.WenzlAOperator.operator_valued_combiner_convergence",
+  "leanRef": "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator.operator_valued_combiner_convergence",
   "text": "operator-valued-combiner-convergence.md",
   "provenance": "authored"
 }

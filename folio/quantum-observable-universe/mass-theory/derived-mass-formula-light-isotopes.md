@@ -23,7 +23,7 @@ $$
  partition $(2,2) \vdash 4$ and the same $1/A$ normalisation, with
  $n_{pp} = Z(Z{-}1)/2$ and $n_{nn} = N(N{-}1)/2$);*
 
-*reproduces the atomic masses of all isotopes from $\mathfrak{p}$
+*reproduces the atomic masses of all :refterm[isotopes]{#isotope-knot} from $\mathfrak{p}$
 through $^7$Li to sub-percent accuracy.*
 
 The categorical scorecard, the proton-neutron mass splitting, and the

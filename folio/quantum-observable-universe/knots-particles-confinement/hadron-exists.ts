@@ -20,6 +20,7 @@ export default proposition({
     },
   ],
   label: "prop:hadron-exists",
+  uses: ["def:hadron", "def:crossing-energy"],
   title: "Existence of hadrons",
   lean: { ref: "qou:QOU.Hadron.exists",
     validation: "not_checked",

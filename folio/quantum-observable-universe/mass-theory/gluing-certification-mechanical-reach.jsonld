@@ -30,7 +30,7 @@
     "codegen",
     "certificates"
   ],
-  "leanRef": "qou:BraidKnotOctonion.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
+  "leanRef": "qou:QOU.Knot.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
   "text": "gluing-certification-mechanical-reach.md",
   "provenance": "authored"
 }

@@ -15,13 +15,13 @@ $$
 *where $(u;\,u)_m = \prod_{k=1}^{m}(1-u^{k})$ is the $q$-Pochhammer symbol.
 It is an exact, finite rational evaluation, not a truncated series.*
 
-*For the neutron–proton difference the expansion is applied to the
+*For the :refterm[neutron]{#categorical-neutron}–:refterm[proton]{#categorical-proton} difference the expansion is applied to the
 numerator of $\mathrm{tr}_M(\beta_n) - \mathrm{tr}_M(\beta_p)$ over a common
 denominator. Subtracting the two coefficient lists directly is not valid at
 $z = q^3/(q^2+1)$, because the denominators differ: $d_p = 4u^{18}(u^4+1)^2$ and
 $d_n = 4u^{18}$.*
 
-*Under the archimedean evaluation $u \mapsto u_0$ at the aether
+*Under the archimedean evaluation $u \mapsto u_0$ at the :refterm[aether]{#aether}
 square-root, each $(u_0;\,u_0)_m$ with $m \ll 1/(u_0 - 1) \approx 19$
 contributes a factor that shrinks like $\sim \hbar_q^m$, where $\hbar_q$ is the universal aether
 Planck quantum (categorical; the exact algebraic values at the aether $q_0$ are not

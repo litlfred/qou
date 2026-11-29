@@ -1,4 +1,4 @@
-*Let $M_N = (m_{\mathfrak{p}} + m_{\mathfrak{n}})/2$ and $\mu_{\text{avg}} = (\mu_{\mathfrak{u}} + \mu_{\mathfrak{d}})/2$. The nucleon mass split is given by the aether flavor-split formula:*
+*Let $M_N = (m_{\mathfrak{p}} + m_{\mathfrak{n}})/2$ and $\mu_{\text{avg}} = (\mu_{\mathfrak{u}} + \mu_{\mathfrak{d}})/2$. The nucleon mass split is given by the :refterm[aether]{#aether} flavor-split formula:*
 
 $$
   \frac{m_{\mathfrak{n}} - m_{\mathfrak{p}}}{M_N}

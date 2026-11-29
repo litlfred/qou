@@ -1,4 +1,4 @@
-| Transition | $\Delta E$ | Photon $\lambda$ | Series |
+| Transition | $\Delta E$ | :refterm[Photon]{#photon} $\lambda$ | Series |
 |------------|-----------|-----------------|--------|
 | $1 \to 2$ | $10.2$ eV | $121.6$ nm | Lyman-$\alpha$ |
 | $1 \to 3$ | $12.1$ eV | $102.6$ nm | Lyman-$\beta$ |

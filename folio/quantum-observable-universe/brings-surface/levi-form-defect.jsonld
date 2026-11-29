@@ -23,7 +23,10 @@
     "matter",
     "defect"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.LeviFormDefect",
+  "defines": [
+    "levi-form-defect"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.LeviFormDefect",
   "text": "levi-form-defect.md",
   "leanSource": "levi-form-defect.lean",
   "provenance": "authored"

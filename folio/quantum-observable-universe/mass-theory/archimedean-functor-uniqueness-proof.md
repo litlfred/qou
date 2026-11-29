@@ -2,8 +2,8 @@
 
 Three ingredients close the conditional statement.
 
-1. **Pentagon-coherence on the aether.** The 5-term pentagon
-   identity is built into the cosimplicial / Yekutieli triple
+1. **Pentagon-coherence on the :refterm[aether]{#aether}.** The 5-term pentagon
+   identity is built into the cosimplicial / :refterm[Yekutieli triple]{#yekutieli-triple}
    structure of the QOU aether
    ([cosimplicial crossed groupoid](#prop:cosimplicial-crossed-groupoid)).
    The motivic class assembled by the mass-formula state sum lives

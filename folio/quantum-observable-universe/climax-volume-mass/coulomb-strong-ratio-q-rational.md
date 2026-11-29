@@ -4,7 +4,7 @@ $$
   \tanh(\ln q) \;=\; \frac{q - q^{-1}}{q + q^{-1}} \;=\; \frac{q^2 - 1}{q^2 + 1}.
 $$
 
-*On a positive braid closure the antisymmetric-to-symmetric ratio of [the Coulomb charge](#def:coulomb-charge) equals the q-rational expression $(q_0^2 - 1)/(q_0^2 + 1)$ at the aether anchor. The analytic and the algebraic forms are a single object.*
+*On a positive braid closure the antisymmetric-to-symmetric ratio of [the Coulomb charge](#def:coulomb-charge) equals the q-rational expression $(q_0^2 - 1)/(q_0^2 + 1)$ at the :refterm[aether]{#aether} anchor. The analytic and the algebraic forms are a single object.*
 
 ## Significance
 

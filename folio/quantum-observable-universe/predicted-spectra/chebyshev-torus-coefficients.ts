@@ -5,6 +5,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:chebyshev-torus-coefficients",
+  defines: ["chebyshev-torus-coefficients"],
   title: "Chebyshev crossing coefficients of $T_{2,n}$",
   tags: [
     "torus-knot",
@@ -14,7 +15,7 @@ export default definition({
     "recurrence",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.chebyshevTorusCoefficients",
+    ref: "qou:QOU.Archimedean.chebyshevTorusCoefficients",
     validation: "not_checked",
   },
 });

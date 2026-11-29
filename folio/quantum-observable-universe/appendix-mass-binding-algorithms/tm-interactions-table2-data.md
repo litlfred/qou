@@ -1,4 +1,4 @@
-These entries are the amplitudes of the $2\times 2$ Toffoli transfer matrix $\mathbf{M}(q)$, resolved by parity channel: index $6$ labels the even sector and index $7$ the odd sector. The diagonal amplitudes $P_{6,6}$ and $P_{7,7}$ are the **no-flip** (parity-preserving) amplitudes in the even and odd channels; the off-diagonal $P_{7,6}$ is the **target-flip** amplitude and $P_{6,7}$ its reverse, evaluated at the Markov trace weight $z = q^3/(q^2+1)$ throughout.
+These entries are the amplitudes of the $2\times 2$ Toffoli :refterm[transfer matrix]{#transfer-matrix-operator} $\mathbf{M}(q)$, resolved by parity channel: index $6$ labels the even sector and index $7$ the odd sector. The diagonal amplitudes $P_{6,6}$ and $P_{7,7}$ are the **no-flip** (parity-preserving) amplitudes in the even and odd channels; the off-diagonal $P_{7,6}$ is the **target-flip** amplitude and $P_{6,7}$ its reverse, evaluated at the Markov trace weight $z = q^3/(q^2+1)$ throughout.
 
 | Entry | Formula |
 |:-----:|---------|

@@ -1,4 +1,4 @@
-The categorical Laplace and categorical Fourier transforms are two real forms of a single complex spectral pairing against the $q$-exponential grouplike $\exp_q \in G(\mathcal{H}_q)$:
+The :refterm[categorical Laplace]{#categorical-laplace} and :refterm[categorical Fourier]{#categorical-fourier} transforms are two real forms of a single complex spectral pairing against the $q$-exponential grouplike $\exp_q \in G(\mathcal{H}_q)$:
 
 $$
   \mathcal{F}[f](\xi) \;=\; \mathcal{L}[f](i\xi).

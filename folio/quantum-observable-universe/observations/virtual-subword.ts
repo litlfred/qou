@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:virtual-subword",
+  defines: ["virtual-subword"],
   title: "Virtual subword, entanglement across a cut, and connected parts",
   lean: { ref: "qou:QOU.VirtualSubword.IsVirtual", validation: "not_checked" },
   uses: [

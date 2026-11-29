@@ -5,6 +5,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:q-energy",
+  defines: ["q-energy"],
   title:
     "$q$-Deformed Energy",
   tags: [
@@ -17,7 +18,7 @@ export default definition({
     "mass-energy",
     "kinematic",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.QEnergy",
+  lean: { ref: "qou:QOU.Archimedean.QEnergy",
     validation: "not_checked",
   },
   uses: ["def:categorical-hamiltonian", "def:q-angular-momentum"],

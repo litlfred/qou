@@ -2,12 +2,12 @@ Closed sub-links govern shell closure, determining both chemical reactivity and 
 
 **Visual conventions.**
 
-- **Solid trefoil** (filled): left trefoil $T_{2,3}$ (proton).
-- **Outline trefoil** (unfilled): electron. The electron is the word $\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link; the figure draws its backup reading, the right trefoil $T_{2,3}^{\sigma}$.
-- **Circle**: unknot $K_{0_1}$ (neutron).
+- **Solid trefoil** (filled): left trefoil $T_{2,3}$ (:refterm[proton]{#categorical-proton}).
+- **Outline trefoil** (unfilled): :refterm[electron]{#electron-knot}. The electron is the word $\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link; the figure draws its backup reading, the right trefoil $T_{2,3}^{\sigma}$.
+- **Circle**: unknot $K_{0_1}$ (:refterm[neutron]{#categorical-neutron}).
 - **Dashed circle**: mirror unknot $T_{1,0}^{\sigma}$ (antineutrino, see [antineutrino knot](#def:antineutrino-knot)).
 - **Interlocked circles**: Hopf link $\mathcal{L}_H$ (the $\oplus$ binding operation).
-- **$\alpha$**: alpha particle $2\mathfrak{p} \oplus 2\mathfrak{n}$ (helium-4 nucleus).
+- **$\alpha$**: alpha particle $2\mathfrak{p} \oplus 2\mathfrak{n}$ (helium-4 :refterm[nucleus]{#stable-nucleus}).
 - **Bracket-star $[\cdots]^*$**: closed sub-Hopf link (splits from remaining components).
 - **Green border**: closed $1s$ sub-link (2 electrons).
 - **Blue border**: closed $2s$ sub-link (2 electrons).
@@ -31,7 +31,7 @@ $e$ is the electron, the closure of $\sigma_0\sigma_1\sigma_0$ (the Hopf link; b
 
 **Transfer matrix data.**
 
-The nuclear link is encoded by transfer matrices ([transfer matrix operator](#def:transfer-matrix-operator)) with pair-dependent crossing coefficients. For light atoms:
+The nuclear link is encoded by transfer matrices ([transfer matrix operator](#def:transfer-matrix-operator)) with pair-dependent :refterm[crossing coefficients]{#chebyshev-torus-coefficients}. For light atoms:
 
 | Atom | $A$ | $\binom{A}{2}$ steps | Pair types | $\deg P \leq$ |
 |------|:---:|:---:|------------|:---:|

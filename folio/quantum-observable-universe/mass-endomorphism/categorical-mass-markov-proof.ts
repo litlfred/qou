@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:categorical-mass-markov",
-  title: "Proof of categorical mass markov",
+  title: "Proof of Categorical mass as Markov trace",
   uses: ["prop:categorical-mass-markov", "def:mass-identity"],
   computation: {
     engine: "sympy",

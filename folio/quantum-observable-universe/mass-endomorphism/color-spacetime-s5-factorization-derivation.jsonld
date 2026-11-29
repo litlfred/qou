@@ -13,7 +13,7 @@
   ],
   "label": "rem:color-spacetime-s5-factorization-derivation",
   "kind": "remark",
-  "title": "Single trace object, discreteness of the winding phase, and the Lean formalisation",
+  "title": "Single-trace $S_5$ factorization and discreteness of the winding phase",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-spacetime-s5-factorization"
   ],

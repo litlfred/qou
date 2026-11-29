@@ -14,6 +14,9 @@
   "label": "rem:bound-state-frobenius-self-dual-channel",
   "kind": "remark",
   "title": "Bound-state Wedderburn channels $(3,1) \\leftrightarrow (2,1,1)$ are Frobenius-self-dual transpose pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-delta-q-decoration"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-force-carrier-intertwining-correspondence",
   "tags": [
     "frobenius-self-dual",

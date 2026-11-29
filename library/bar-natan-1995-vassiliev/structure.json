@@ -1,0 +1,1653 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "bar-natan-1995-vassiliev",
+ "source": {
+  "file": "bar-natan-1995-vassiliev.pdf",
+  "sha256": "16c9299481b99ed1b25e9e9f7d07e40829c9e172fe9e0a07ecf3d60436649fd8",
+  "bytes": 585335,
+  "pages": 52,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:12:37Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "On the Vassiliev knot invariants",
+  "authors_raw": "DROR BAR-NATAN",
+  "title_lines": [
+   "ON THE VASSILIEV KNOT INVARIANTS"
+  ],
+  "abstract": "The theory of knot invariants of \ufb01nite type (Vassiliev invariants) is described. These invariants turn out to be at least as powerful as the Jones polynomial and its numer- ous generalizations coming from various quantum groups, and it is conjectured that these invariants are precisely as powerful as those polynomials. As invariants of \ufb01nite type are much easier to de\ufb01ne and manipulate than the quantum group invariants, it is likely that in attempting to classify knots, invariants of \ufb01nite type will play a more fundamental role than the various knot polynomials.",
+  "docinfo": {
+   "Title": "OnVassiliev.dvi",
+   "Producer": "GPL Ghostscript 8.70",
+   "Creator": "dvips(k) 5.95a Copyright 2005 Radical Eye Software",
+   "CreationDate": "D:20130607121318-04'00'"
+  },
+  "title_raw": "On the Vassiliev knot invariants",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "metadata": "OnVassiliev.dvi",
+   "heading": "ON THE VASSILIEV KNOT INVARIANTS Contents Introduction A sketchy introduction to the introduction Acknowledgement Weight systems and invariants of \ufb01nite type There are many invariants of \ufb01nite type The algebra A of diagrams The primitive elements of A How big are A , W and P ? Odds and ends Summary",
+   "text": "On the Vassiliev knot invariants",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "A sketchy introduction to the introduction",
+   "page": 2,
+   "source": "inferred",
+   "number": "1.1",
+   "confidence": 0.55,
+   "evidence": [
+    "contents",
+    "number"
+   ],
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgement",
+   "page": 3,
+   "source": "inferred",
+   "number": "1.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Weight systems and invariants of \ufb01nite type",
+   "page": 3,
+   "source": "inferred",
+   "number": "1.3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "There are many invariants of \ufb01nite type",
+   "page": 5,
+   "source": "inferred",
+   "number": "1.4",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "The algebra A of diagrams",
+   "page": 6,
+   "source": "inferred",
+   "number": "1.5",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "The primitive elements of A",
+   "page": 8,
+   "source": "inferred",
+   "number": "1.6",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "How big are A, W and P?",
+   "page": 9,
+   "source": "inferred",
+   "number": "1.7",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Odds and ends",
+   "page": 10,
+   "source": "inferred",
+   "number": "1.8",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Summary of spaces and maps",
+   "page": 10,
+   "source": "inferred",
+   "number": "1.9",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "The basic constructions",
+   "page": 10,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "The classical knot polynomials",
+   "page": 10,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Constructing a weight system from a Vassiliev knot invariant",
+   "page": 11,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Framed links",
+   "page": 12,
+   "source": "inferred",
+   "number": "2.3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Constructing invariant tensors from Lie algebraic information",
+   "page": 13,
+   "source": "inferred",
+   "number": "2.4",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "The algebra A of diagrams",
+   "page": 15,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "Kontsevich\u2019s Knizhnik-Zamolodchikov construction",
+   "page": 21,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Connections, curvature, and holonomy",
+   "page": 21,
+   "source": "inferred",
+   "number": "4.1",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "The formal Knizhnik-Zamolodchikov connection",
+   "page": 22,
+   "source": "inferred",
+   "number": "4.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "Kontsevich\u2019s integral invariants",
+   "page": 23,
+   "source": "inferred",
+   "number": "4.3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "23"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The diagrams S, E, W, and N. (The dotted arcs represent parts of the diagrams that are not shown in the \ufb01gure. These parts are assumed to be the same in all four diagrams)",
+   "page": 5,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "A Chinese Character Diagram (CCD) together with the conventional way of drawing it, as outlined in the text",
+   "page": 6,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "The diagrams S, T, and U, and the STU relation",
+   "page": 7,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "A Chinese Character (CC) of degree 8. As in the case of CCDs, all trivalent vertices are oriented counterclockwise and all apparent vertices of valency higher than 3 are not vertices at all. This CC has four connected components",
+   "page": 8,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "A marked surface with two boundary components",
+   "page": 9,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "The knot corresponding to a diagram having an isolated chord. The ends of the isolated chord are mapped to the point P",
+   "page": 12,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "The graph SW and the two ways of getting from it to NE. Notice that z\u2032 is perpendicular to the plane and therefore appears as a single dot",
+   "page": 12,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "The consistency proof",
+   "page": 15,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "15"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "IHX follows from STU",
+   "page": 16,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "Grouping by arcs",
+   "page": 17,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "Grouping by vertices",
+   "page": 17,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "Computing \u2206",
+   "page": 19,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "m = 4: a knot K with a pairing P and the corresponding chord diagram DP. Notice that DP = 0 in Ar",
+   "page": 24,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "24"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "Two versions of the same degree 2 marked diagram",
+   "page": 35,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "35"
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "A marked diagram and its thickening. In this case, the resulting marked surface is a torus with one boundary component, marked by two arrows of the same orientation",
+   "page": 36,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "36"
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "Thickening full lines. A shows how to thicken dashed-full vertices, in B the resulting surface is a punctured sphere with three holes while in C it is a punctured torus. In all cases a dotted line represents an \u2018open end\u2019 of the surface",
+   "page": 38,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "38"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2372,
+   "n_words": 395,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 15,
+   "n_words": 2,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-11-a-sketchy-introduction-to-the-introduction",
+   "number": "1.1",
+   "title": "A sketchy introduction to the introduction",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 3071,
+   "n_words": 523,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-12-acknowledgement",
+   "number": "1.2",
+   "title": "Acknowledgement",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 483,
+   "n_words": 84,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-13-weight-systems-and-invariants-of-\ufb01nite-type",
+   "number": "1.3",
+   "title": "Weight systems and invariants of \ufb01nite type",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 4388,
+   "n_words": 812,
+   "label_start": "3",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-004-14-there-are-many-invariants-of-\ufb01nite-type",
+   "number": "1.4",
+   "title": "There are many invariants of \ufb01nite type",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 1765,
+   "n_words": 290,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-005-15-the-algebra-a-of-diagrams",
+   "number": "1.5",
+   "title": "The algebra A of diagrams",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 3424,
+   "n_words": 628,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-006-16-the-primitive-elements-of-a",
+   "number": "1.6",
+   "title": "The primitive elements of A",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2071,
+   "n_words": 368,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-007-17-how-big-are-a-w-and-p",
+   "number": "1.7",
+   "title": "How big are A, W and P?",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2507,
+   "n_words": 429,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-008-18-odds-and-ends",
+   "number": "1.8",
+   "title": "Odds and ends",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 199,
+   "n_words": 32,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-009-19-summary-of-spaces-and-maps",
+   "number": "1.9",
+   "title": "Summary of spaces and maps",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 871,
+   "n_words": 155,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-010-2-the-basic-constructions",
+   "number": "2",
+   "title": "The basic constructions",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-011-21-the-classical-knot-polynomials",
+   "number": "2.1",
+   "title": "The classical knot polynomials",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 2010,
+   "n_words": 377,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-012-22-constructing-a-weight-system-from-a-vassiliev",
+   "number": "2.2",
+   "title": "Constructing a weight system from a Vassiliev knot invariant",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 2456,
+   "n_words": 507,
+   "label_start": "11",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-013-23-framed-links",
+   "number": "2.3",
+   "title": "Framed links",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 731,
+   "n_words": 134,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-014-24-constructing-invariant-tensors-from-lie-algeb",
+   "number": "2.4",
+   "title": "Constructing invariant tensors from Lie algebraic information",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 5341,
+   "n_words": 986,
+   "label_start": "13",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-015-3-the-algebra-a-of-diagrams",
+   "number": "3",
+   "title": "The algebra A of diagrams",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 21,
+   "n_chars": 10686,
+   "n_words": 2119,
+   "label_start": "15",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-016-4-kontsevichs-knizhnik-zamolodchikov-constructio",
+   "number": "4",
+   "title": "Kontsevich\u2019s Knizhnik-Zamolodchikov construction",
+   "level": 1,
+   "page_start": 21,
+   "page_end": 21,
+   "n_chars": 1016,
+   "n_words": 172,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-017-41-connections-curvature-and-holonomy",
+   "number": "4.1",
+   "title": "Connections, curvature, and holonomy",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 22,
+   "n_chars": 2165,
+   "n_words": 395,
+   "label_start": "21",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-018-42-the-formal-knizhnik-zamolodchikov-connection",
+   "number": "4.2",
+   "title": "The formal Knizhnik-Zamolodchikov connection",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 23,
+   "n_chars": 2319,
+   "n_words": 460,
+   "label_start": "22",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-019-kontsevichs-integral-invariants-page-23",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 23)",
+   "level": 3,
+   "page_start": 23,
+   "page_end": 23,
+   "n_chars": 2208,
+   "n_words": 431,
+   "label_start": "23",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-020-kontsevichs-integral-invariants-page-24",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 24)",
+   "level": 3,
+   "page_start": 24,
+   "page_end": 24,
+   "n_chars": 1699,
+   "n_words": 368,
+   "label_start": "24",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-021-kontsevichs-integral-invariants-page-25",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 25)",
+   "level": 3,
+   "page_start": 25,
+   "page_end": 25,
+   "n_chars": 2333,
+   "n_words": 452,
+   "label_start": "25",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-022-kontsevichs-integral-invariants-page-26",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 26)",
+   "level": 3,
+   "page_start": 26,
+   "page_end": 26,
+   "n_chars": 1499,
+   "n_words": 305,
+   "label_start": "26",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-023-kontsevichs-integral-invariants-page-27",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 27)",
+   "level": 3,
+   "page_start": 27,
+   "page_end": 27,
+   "n_chars": 2751,
+   "n_words": 548,
+   "label_start": "27",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-024-kontsevichs-integral-invariants-page-28",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 28)",
+   "level": 3,
+   "page_start": 28,
+   "page_end": 28,
+   "n_chars": 2649,
+   "n_words": 469,
+   "label_start": "28",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-025-kontsevichs-integral-invariants-page-29",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 29)",
+   "level": 3,
+   "page_start": 29,
+   "page_end": 29,
+   "n_chars": 3192,
+   "n_words": 624,
+   "label_start": "29",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-026-kontsevichs-integral-invariants-page-30",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 30)",
+   "level": 3,
+   "page_start": 30,
+   "page_end": 30,
+   "n_chars": 2352,
+   "n_words": 499,
+   "label_start": "30",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-027-kontsevichs-integral-invariants-page-31",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 31)",
+   "level": 3,
+   "page_start": 31,
+   "page_end": 31,
+   "n_chars": 1616,
+   "n_words": 359,
+   "label_start": "31",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-028-kontsevichs-integral-invariants-page-32",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 32)",
+   "level": 3,
+   "page_start": 32,
+   "page_end": 32,
+   "n_chars": 2057,
+   "n_words": 468,
+   "label_start": "32",
+   "label_end": "32"
+  },
+  {
+   "id": "sec-029-kontsevichs-integral-invariants-page-33",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 33)",
+   "level": 3,
+   "page_start": 33,
+   "page_end": 33,
+   "n_chars": 1982,
+   "n_words": 409,
+   "label_start": "33",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-030-kontsevichs-integral-invariants-page-34",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 34)",
+   "level": 3,
+   "page_start": 34,
+   "page_end": 34,
+   "n_chars": 2483,
+   "n_words": 510,
+   "label_start": "34",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-031-kontsevichs-integral-invariants-page-35",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 35)",
+   "level": 3,
+   "page_start": 35,
+   "page_end": 35,
+   "n_chars": 1404,
+   "n_words": 285,
+   "label_start": "35",
+   "label_end": "35"
+  },
+  {
+   "id": "sec-032-kontsevichs-integral-invariants-page-36",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 36)",
+   "level": 3,
+   "page_start": 36,
+   "page_end": 36,
+   "n_chars": 2117,
+   "n_words": 403,
+   "label_start": "36",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-033-kontsevichs-integral-invariants-page-37",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 37)",
+   "level": 3,
+   "page_start": 37,
+   "page_end": 37,
+   "n_chars": 2609,
+   "n_words": 483,
+   "label_start": "37",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-034-kontsevichs-integral-invariants-page-38",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 38)",
+   "level": 3,
+   "page_start": 38,
+   "page_end": 38,
+   "n_chars": 1905,
+   "n_words": 388,
+   "label_start": "38",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-035-kontsevichs-integral-invariants-page-39",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 39)",
+   "level": 3,
+   "page_start": 39,
+   "page_end": 39,
+   "n_chars": 1818,
+   "n_words": 355,
+   "label_start": "39",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-036-kontsevichs-integral-invariants-page-40",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 40)",
+   "level": 3,
+   "page_start": 40,
+   "page_end": 40,
+   "n_chars": 2678,
+   "n_words": 517,
+   "label_start": "40",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-037-kontsevichs-integral-invariants-page-41",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 41)",
+   "level": 3,
+   "page_start": 41,
+   "page_end": 41,
+   "n_chars": 1956,
+   "n_words": 357,
+   "label_start": "41",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-038-kontsevichs-integral-invariants-page-42",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 42)",
+   "level": 3,
+   "page_start": 42,
+   "page_end": 42,
+   "n_chars": 2208,
+   "n_words": 416,
+   "label_start": "42",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-039-kontsevichs-integral-invariants-page-43",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 43)",
+   "level": 3,
+   "page_start": 43,
+   "page_end": 43,
+   "n_chars": 3115,
+   "n_words": 555,
+   "label_start": "43",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-040-kontsevichs-integral-invariants-page-44",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 44)",
+   "level": 3,
+   "page_start": 44,
+   "page_end": 44,
+   "n_chars": 1966,
+   "n_words": 400,
+   "label_start": "44",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-041-kontsevichs-integral-invariants-page-45",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 45)",
+   "level": 3,
+   "page_start": 45,
+   "page_end": 45,
+   "n_chars": 2506,
+   "n_words": 480,
+   "label_start": "45",
+   "label_end": "45"
+  },
+  {
+   "id": "sec-042-kontsevichs-integral-invariants-page-46",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 46)",
+   "level": 3,
+   "page_start": 46,
+   "page_end": 46,
+   "n_chars": 2833,
+   "n_words": 605,
+   "label_start": "46",
+   "label_end": "46"
+  },
+  {
+   "id": "sec-043-kontsevichs-integral-invariants-page-47",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 47)",
+   "level": 3,
+   "page_start": 47,
+   "page_end": 47,
+   "n_chars": 2695,
+   "n_words": 586,
+   "label_start": "47",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-044-kontsevichs-integral-invariants-page-48",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 48)",
+   "level": 3,
+   "page_start": 48,
+   "page_end": 48,
+   "n_chars": 2527,
+   "n_words": 491,
+   "label_start": "48",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-045-kontsevichs-integral-invariants-page-49",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 49)",
+   "level": 3,
+   "page_start": 49,
+   "page_end": 49,
+   "n_chars": 2478,
+   "n_words": 448,
+   "label_start": "49",
+   "label_end": "49"
+  },
+  {
+   "id": "sec-046-kontsevichs-integral-invariants-page-50",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 50)",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 3124,
+   "n_words": 556,
+   "label_start": "50",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-047-kontsevichs-integral-invariants-page-51",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 51)",
+   "level": 3,
+   "page_start": 51,
+   "page_end": 51,
+   "n_chars": 3701,
+   "n_words": 562,
+   "label_start": "51",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-048-kontsevichs-integral-invariants-page-52",
+   "number": null,
+   "title": "Kontsevich\u2019s integral invariants (page 52)",
+   "level": 3,
+   "page_start": 52,
+   "page_end": 52,
+   "n_chars": 1057,
+   "n_words": 152,
+   "label_start": "52",
+   "label_end": "52"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 20,
+  "toc_inferred_entries": 20,
+  "toc_inferred_mean_confidence": 0.81,
+  "toc_inferred_empty_share": 0.1,
+  "toc_inferred_method": "contents",
+  "figure_entries": 16,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 1,
+    "items": [
+     "A sketchy introduction to the introduction"
+    ]
+   },
+   "found_not_listed": {
+    "count": 1,
+    "items": [
+     "5.3 Proof of part (2) of theorem 9."
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 50,
+  "chars_total": 117408,
+  "furniture_lines_stripped": 0,
+  "oversized_split": [
+   {
+    "title": "Kontsevich\u2019s integral invariants",
+    "page_start": 23,
+    "page_end": 52,
+    "words": 13299,
+    "by": "pages",
+    "into": 30
+   }
+  ]
+ }
+}

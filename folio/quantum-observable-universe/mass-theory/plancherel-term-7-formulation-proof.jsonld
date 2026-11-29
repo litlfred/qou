@@ -13,7 +13,7 @@
   ],
   "label": "prf:plancherel-term-7-formulation",
   "kind": "proof",
-  "title": "Proof of plancherel term 7 formulation",
+  "title": "Proof of Universal residue at curvature-rank $k \\geq 4$ (Molien-weighted log functional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation"
   ],

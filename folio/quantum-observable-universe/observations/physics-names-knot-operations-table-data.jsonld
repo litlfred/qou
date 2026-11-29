@@ -13,7 +13,7 @@
   ],
   "label": "tbl:physics-names-knot-operations-table-data",
   "kind": "table",
-  "title": "Data table from rem:physics-names-knot-operations",
+  "title": "Correspondence between particle-physics observables, categorical braid operations, and $q_0$-dependence",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-physics-names-knot-operations"
   ],

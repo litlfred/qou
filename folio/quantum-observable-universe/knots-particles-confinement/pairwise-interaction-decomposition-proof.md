@@ -4,7 +4,7 @@ Part 2 follows from part 1 together with naturality of the braiding. Apply part 
 
 Part 3 rests on the locality of an elementary crossing. Read the word through its action on strand positions, so that $c_i$ acts as the transposition $s_i$ exchanging the adjacent positions $i$ and $i+1$, and say a pair $\{a, b\}$ with $a < b$ has *crossed* under a permutation $\sigma$ when $\sigma(b) < \sigma(a)$. Suppose $a < b$ have crossed under $s_i \sigma$ but not under $\sigma$. Writing $u = \sigma(a)$ and $v = \sigma(b)$, this says $u < v$ while $s_i(v) < s_i(u)$. Since $s_i$ exchanges only the adjacent positions $i$ and $i+1$ and fixes the order of every other pair, the only possibility is $u = i$ and $v = i+1$. As $\sigma$ is a bijection, at most one pair $\{a, b\}$ satisfies this. Hence one elementary crossing adds at most one pair to the crossed set.
 
-The empty word crosses no pair, so induction on the length of $w$ gives $|P(w)| \le \ell$. If $P(w)$ is all of the $\binom{n}{2}$ pairs then $\binom{n}{2} \le \ell$. $\square$
+The empty word crosses no pair, so induction on the length of $w$ gives $|P(w)| \le \ell$. If $P(w)$ is all of the $\binom{n}{2}$ pairs then $\binom{n}{2} \le \ell$.
 
 ## Logical dependencies of the three parts
 
@@ -26,4 +26,4 @@ both and is the only part whose argument is not classical.
 
 Neither part 1 nor part 2 is derivable from the remaining quantum-universe
 axioms, nor from the observability conditions; the hexagon identities enter
-only as part of the braided structure.
+only as part of the braided structure. $\square$

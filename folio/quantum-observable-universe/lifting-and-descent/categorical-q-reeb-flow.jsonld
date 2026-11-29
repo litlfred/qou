@@ -22,6 +22,9 @@
     "q-deformation",
     "category-theory"
   ],
+  "defines": [
+    "categorical-q-reeb-flow"
+  ],
   "leanRef": "qou:QOU.CategoricalQReebFlow",
   "text": "categorical-q-reeb-flow.md",
   "leanSource": "categorical-q-reeb-flow.lean",

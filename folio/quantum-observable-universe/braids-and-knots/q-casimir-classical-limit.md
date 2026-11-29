@@ -1,4 +1,4 @@
-The generic $q$-Casimir eigenvalue $[j]_q\,[j+1]_q$ is defined over an abstract coefficient field. Its **classical limit** is the archimedean specialisation to $\mathbb{R}$ at $q \to 1$.
+The generic $q$-Casimir eigenvalue $[j]_q\,[j+1]_q$ is defined over an abstract coefficient field. Its **:refterm[classical limit]{#classical-limit-functor}** is the archimedean specialisation to $\mathbb{R}$ at $q \to 1$.
 
 As $q \to 1$ in $\mathbb{R}$, the symmetric $q$-number converges to its undeformed value:
 $$

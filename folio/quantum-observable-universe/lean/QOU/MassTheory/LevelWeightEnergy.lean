@@ -38,7 +38,7 @@ variable {k F : Type*} [CommRing k] [Field F] [Algebra k F]
 def energy (D : Derivation k F F) (q m : F) : F := -(q * D m / m)
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbar (q : F) : F := 1 - q⁻¹
+def hbarQ (q : F) : F := 1 - q⁻¹
 
 /-- **`U` is additive on products** of nonzero factors. -/
 theorem energy_mul (D : Derivation k F F) (q : F) {m n : F} (hm : m ≠ 0) (hn : n ≠ 0) :
@@ -48,8 +48,8 @@ theorem energy_mul (D : Derivation k F F) (q : F) {m n : F} (hm : m ≠ 0) (hn :
   field_simp
   ring
 
-theorem hbar_ne_zero {q : F} (_hq0 : q ≠ 0) (hq1 : q ≠ 1) : hbar q ≠ 0 := by
-  unfold hbar
+theorem hbar_ne_zero {q : F} (_hq0 : q ≠ 0) (hq1 : q ≠ 1) : hbarQ q ≠ 0 := by
+  unfold hbarQ
   intro h
   apply hq1
   have h' : q⁻¹ = 1 := (sub_eq_zero.mp h).symm
@@ -57,9 +57,9 @@ theorem hbar_ne_zero {q : F} (_hq0 : q ≠ 0) (hq1 : q ≠ 1) : hbar q ≠ 0 := 
 
 /-- **`U(ℏ_q) = −1/(q − 1)`.** -/
 theorem energy_hbar (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    energy D q (hbar q) = -1 / (q - 1) := by
+    energy D q (hbarQ q) = -1 / (q - 1) := by
   have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  unfold energy hbar
+  unfold energy hbarQ
   rw [map_sub, Derivation.map_one_eq_zero, Derivation.leibniz_inv, hD, smul_eq_mul]
   field_simp
   ring
@@ -75,7 +75,7 @@ theorem energy_zpow (D : Derivation k F F) (q : F) {a : F} (ha : a ≠ 0) (n : �
 /-- **A level factor shifts the energy by a pole:** `U(ℏ_q^k · m) = U(m) − k/(q − 1)`. -/
 theorem energy_hbar_zpow_mul (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : q ≠ 0)
     (hq1 : q ≠ 1) {m : F} (hm : m ≠ 0) (j : ℤ) :
-    energy D q (hbar q ^ j * m) = energy D q m - j / (q - 1) := by
+    energy D q (hbarQ q ^ j * m) = energy D q m - j / (q - 1) := by
   have hh := hbar_ne_zero hq0 hq1
   rw [energy_mul D q (zpow_ne_zero j hh) hm, energy_zpow D q hh, energy_hbar D hD hq0 hq1]
   ring
@@ -83,7 +83,7 @@ theorem energy_hbar_zpow_mul (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 
 /-- **Level `n` with weight `ℏ_q^(−2n)`:** `U = U(m) + 2n/(q − 1)`. Pole coefficient `+2n`. -/
 theorem energy_level_mul (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : q ≠ 0)
     (hq1 : q ≠ 1) {m : F} (hm : m ≠ 0) (n : ℕ) :
-    energy D q (hbar q ^ (-2 * (n : ℤ)) * m) = energy D q m + 2 * n / (q - 1) := by
+    energy D q (hbarQ q ^ (-2 * (n : ℤ)) * m) = energy D q m + 2 * n / (q - 1) := by
   rw [energy_hbar_zpow_mul D hD hq0 hq1 hm]
   push_cast
   ring
@@ -92,7 +92,7 @@ theorem energy_level_mul (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : q 
 `−2n`, the opposite sign. -/
 theorem energy_tower_level_mul (D : Derivation k F F) {q : F} (hD : D q = 1) (hq0 : q ≠ 0)
     (hq1 : q ≠ 1) {m : F} (hm : m ≠ 0) (n : ℕ) :
-    energy D q (hbar q ^ (2 * (n : ℤ)) * m) = energy D q m - 2 * n / (q - 1) := by
+    energy D q (hbarQ q ^ (2 * (n : ℤ)) * m) = energy D q m - 2 * n / (q - 1) := by
   rw [energy_hbar_zpow_mul D hD hq0 hq1 hm]
   push_cast
   ring

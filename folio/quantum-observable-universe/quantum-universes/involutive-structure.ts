@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:involutive-structure",
+  defines: ["involutive-structure"],
   title: "Involutive structure ($\\ast$-structure)",
   lean: { ref: "qou:QOU.InvolutiveStructure",
     validation: "not_checked",

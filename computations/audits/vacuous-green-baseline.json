@@ -20,7 +20,6 @@
     "computations/atomic-tr-m-helium4.witness.json",
     "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "computations/atomic-tr-m-mpfr-50dps.witness.json",
-    "computations/audits/braid-encoding-audit.witness.json",
     "computations/audits/canonical-script-input-audit.witness.json",
     "computations/audits/per-knot-density-compute-vs-paper-audit.witness.json",
     "computations/audits/term5-aK-audit.witness.json",

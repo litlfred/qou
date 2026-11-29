@@ -13,7 +13,7 @@
   ],
   "label": "prf:hecke-1d-irrep-closed-form-character",
   "kind": "proof",
-  "title": "Proof of hecke 1d irrep closed form character",
+  "title": "Proof of Universal closed form for 1-d Hecke irrep characters",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character"
   ],

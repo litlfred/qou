@@ -26,7 +26,7 @@
     "groebner",
     "time"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.degLex_wellFounded",
+  "leanRef": "qou:QOU.Torsion.degLex_wellFounded",
   "text": "ordering-jet-compatibility.md",
   "leanSource": "ordering-jet-compatibility.lean",
   "provenance": "authored"

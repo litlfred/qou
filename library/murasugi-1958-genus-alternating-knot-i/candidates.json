@@ -1,0 +1,40 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "murasugi-1958-genus-alternating-knot-i",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "793a7ea6d5a15440bf7ad0c65594f4cfabfa68443025cd44e2b4690710565a75",
+  "file": "murasugi-1958-genus-alternating-knot-i.pdf"
+ },
+ "provenance": {
+  "title": "On the genus of the alternating knot, I",
+  "authors": "By Kunio MURASUGI",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "lemma": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "3.1",
+   "name": null,
+   "statement": "If two corners of B are both undotted,",
+   "section_file": "sections/page-005.md",
+   "section_title": "Page 5",
+   "pages": "5-5",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

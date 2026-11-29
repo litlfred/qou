@@ -8,6 +8,7 @@ export default remark({
   uses: [
     "cor:gauge-coupling-uniqueness",
     "prop:confinement-categorical",
+    "prop:em-coupling-projection",
   ],
   tags: [
     "interpretation",

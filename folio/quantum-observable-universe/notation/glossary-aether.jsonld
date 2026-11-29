@@ -27,8 +27,7 @@
     "terminology"
   ],
   "defines": [
-    "aether",
-    "aether-parameter"
+    "aether"
   ],
   "text": "glossary-aether.md",
   "provenance": "authored"

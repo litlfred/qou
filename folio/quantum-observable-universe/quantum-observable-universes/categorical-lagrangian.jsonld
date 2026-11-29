@@ -15,12 +15,16 @@
   "kind": "definition",
   "title": "Categorical Lagrangian",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"
   ],
   "tags": [
     "lagrangian",
     "dirac",
     "endomorphism"
+  ],
+  "defines": [
+    "categorical-lagrangian"
   ],
   "leanRef": "qou:QOU.CategoricalLagrangian",
   "text": "categorical-lagrangian.md",

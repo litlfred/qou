@@ -1,4 +1,4 @@
-The idea that matter is made of knots is older than the electron. In
+The idea that matter is made of knots is older than the :refterm[electron]{#electron-knot}. In
 1858 Helmholtz proved that in an ideal fluid a vortex line is carried
 along by the flow and the strength of a vortex tube does not change in
 time \cite{helmholtz1858}. A closed vortex ring therefore cannot be
@@ -65,7 +65,7 @@ The braid lineage continued through division algebras. Gresnigt used
 the Clifford braiding theorem of Kauffman and Lomonaco
 \cite{kauffman-lomonaco-2016} to show that the complex numbers and the
 quaternions carry representations of exactly the two braid groups of
-the Bilson-Thompson model, the braid group $B_2$ of the twists and the
+the Bilson-Thompson model, the :refterm[braid group]{#braid-group} $B_2$ of the twists and the
 circular braid group $B_3^c$ of the ribbons \cite{gresnigt2017}. He then
 identified the framed braids with the basis states of the minimal left
 ideals of the complex octonions, which, following Furey
@@ -78,7 +78,7 @@ $B_3 \to PSL(2,\mathbb{Z})$, and observed that the model captures only
 that unbroken sector \cite{chester-arsiwalla-kauffman-2025}. In these
 programmes the braid acts through a group, and a deformation parameter,
 where one appears, sits beside the braiding rather than in it: in
-Gresnigt's review the quantum group $SU_q(3)$ is a flavour symmetry with
+Gresnigt's review the :refterm[quantum group]{#quantum-su2} $SU_q(3)$ is a flavour symmetry with
 $q$ a root of unity \cite{gresnigt2017}, and in Finkelstein's model $q$
 deforms the symmetry of the knot. Here every generator of $H_n(q)$
 satisfies $\sigma_i - \sigma_i^{-1} = (q - q^{-1})\mathbf{1}$ with $q$
@@ -88,7 +88,7 @@ words rather than a single braid, as the four-term
 
 This chapter keeps the combinatorial half of that lineage and drops the
 mechanical half. The vortex atom tried to derive the stability of matter
-from the dynamics of a medium. Here a knot or link type is the label of
+from the dynamics of a medium. Here a knot or :refterm[link type]{#link-type} is the label of
 an algebraic object, a closed braid together with its word in the
 Iwahori–Hecke algebra, and the question of stability becomes a question
 about what is invariant under the braid and Markov moves. Naming a

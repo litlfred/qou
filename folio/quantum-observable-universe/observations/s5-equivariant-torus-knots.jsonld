@@ -24,7 +24,7 @@
     "equivariant",
     "leptons"
   ],
-  "leanRef": "qou:QOU.TorusKnot.s5_equivariant_classification",
+  "leanRef": "qou:QOU.s5_equivariant_classification",
   "text": "s5-equivariant-torus-knots.md",
   "leanSource": "s5-equivariant-torus-knots.lean",
   "provenance": "authored"

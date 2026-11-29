@@ -24,6 +24,9 @@
     "boundary",
     "q-anomaly"
   ],
+  "defines": [
+    "quantum-pressure"
+  ],
   "leanRef": "qou:QOU.Information.boundaryPressure",
   "text": "quantum-pressure.md",
   "leanSource": "quantum-pressure.lean",

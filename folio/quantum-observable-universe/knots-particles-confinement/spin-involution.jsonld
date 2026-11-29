@@ -24,7 +24,10 @@
     "spin-grading",
     "hopf-antipode"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.SpinInvolution",
+  "defines": [
+    "spin-involution"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.SpinInvolution",
   "text": "spin-involution.md",
   "leanSource": "spin-involution.lean",
   "provenance": "authored"

@@ -13,8 +13,8 @@ $Q = I_3 + Y/2$.
 
 **Derived quantity: isospin $I_3$.**
 The writhe-to-isospin map $w \mapsto I_3$ is derived in the framework
-without fitted parameters.  Over the nucleon doublet, the proton braid
-$\mathfrak{p}$ and neutron braid $\mathfrak{n}$ carry writhes whose
+without fitted parameters.  Over the nucleon doublet, the :refterm[proton]{#categorical-proton} braid
+$\mathfrak{p}$ and :refterm[neutron]{#categorical-neutron} braid $\mathfrak{n}$ carry writhes whose
 difference reproduces $\Delta I_3 = 1$ scale-free.  This identifies $I_3$
 as the *writhe coordinate* on the $A_2$ weight lattice.  These writhes are those of
 the inter-nucleon arc, $w(\mathfrak{p}) = +1$ and $w(\mathfrak{n}) = -1$.
@@ -100,10 +100,10 @@ is multiset counting. The following are proved:
 So each flavour is filtered independently by one equation, and $4 = 1
 \times 2 \times 2 \times 1$ counts the multisets of three twists from
 $\{-1,0,+1\}$ with the required totals $3Q = (2, -1, 0, -3)$. The $u$-quark
-twist $\{0,1,1\}$ and the electron twist $\{-1,-1,-1\}$ are the two totals
+twist $\{0,1,1\}$ and the :refterm[electron]{#electron-knot} twist $\{-1,-1,-1\}$ are the two totals
 admitting a single multiset --- a fact about writing $2$ and $-3$ as a sum
 of three elements of $\{-1,0,+1\}$, not about the framework; the $d$-quark
-and neutrino each admit two. Passing the battery is therefore equivalent to
+and :refterm[neutrino]{#neutrino-knot} each admit two. Passing the battery is therefore equivalent to
 choosing $t$ with $\sum_i t_i = 3Q$, which is always possible.
 
 The open content is unchanged and is the whole question: whether the twist
@@ -124,7 +124,7 @@ the plain content-sum reading, not an exclusion of the ribbon route: other
 normalisations remain untested.
 
 **What the hypercharge must supply for a Coulomb term.**
-On the nucleon doublet lepton number vanishes, so the Gell-Mann--Nishijima
+On the nucleon doublet :refterm[lepton number]{#lepton-number-categorical} vanishes, so the Gell-Mann--Nishijima
 hypercharge equals the baryon number, $Y = B = 1$ for both proton and
 neutron. Per strand this is $B = \tfrac{1}{3}$, and the strand charge
 $Q = T_3 + B/2$ gives $u \mapsto \tfrac{2}{3}$, $d \mapsto -\tfrac{1}{3}$

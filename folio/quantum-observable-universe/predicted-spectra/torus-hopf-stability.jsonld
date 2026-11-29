@@ -14,6 +14,9 @@
   "label": "prop:torus-hopf-stability",
   "kind": "proposition",
   "title": "Torus knot composites on Bring's surface are stable hadrons",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-skein-crossing-asymmetry"
+  ],
   "tags": [
     "stability",
     "torus-knot",
@@ -21,7 +24,7 @@
     "euler-characteristic",
     "crossing-energy"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.torus_hopf_stability",
+  "leanRef": "qou:QOU.Archimedean.torus_hopf_stability",
   "text": "torus-hopf-stability.md",
   "leanSource": "torus-hopf-stability.lean",
   "provenance": "authored"

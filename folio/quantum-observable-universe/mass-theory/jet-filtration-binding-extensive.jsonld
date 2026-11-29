@@ -22,7 +22,7 @@
     "reeb",
     "body-order"
   ],
-  "leanRef": "qou:QOU.MassTheory.JetFiltrationExtensive.jetBinding_mono",
+  "leanRef": "qou:QOU.Mass.jetBinding_mono",
   "text": "jet-filtration-binding-extensive.md",
   "provenance": "authored"
 }

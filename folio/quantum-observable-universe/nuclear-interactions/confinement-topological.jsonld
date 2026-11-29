@@ -25,7 +25,7 @@
     "negative-eigenvalue",
     "borromean"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.gram_indefinite_witness",
+  "leanRef": "qou:QOU.Interactions.gram_indefinite_witness",
   "text": "confinement-topological.md",
   "provenance": "authored"
 }

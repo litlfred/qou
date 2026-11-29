@@ -33,7 +33,7 @@ here: $\sigma_1^2$ involves only the first generator, and the Markov
 trace is compatible with the tower inclusions
 $H_2(q) \subset H_n(q)$, so its trace in $H_n$ for any $n \geq 2$
 coincides with the trace in $H_2$ — no stabilisation factor enters
-because no new crossing is adjoined. ∎
+because no new crossing is adjoined.
 
 ## Taylor expansion at $q = 1 + \varepsilon$
 
@@ -59,4 +59,4 @@ $$
 So the series is a damped oscillation of period $8$ in $k$, with radius of
 convergence $\sqrt 2$, rather than a binomial series. Its coefficients:
 
-See [Table 1](#tbl:trm-hopf-sigma1-sq-closed-form-table1-data).
+See [Table 1](#tbl:trm-hopf-sigma1-sq-closed-form-table1-data). ∎

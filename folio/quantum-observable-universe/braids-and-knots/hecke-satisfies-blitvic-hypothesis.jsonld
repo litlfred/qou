@@ -22,7 +22,7 @@
     "papers/quantum-observable-universe/blocks/prf-hecke-satisfies-blitvic-hypothesis"
   ],
   "cites": [
-    "references/blitvic2012",
+    "references/blitvic2012-clt",
     "references/wenzl1988"
   ],
   "tags": [
@@ -33,7 +33,7 @@
     "established",
     "negative-result"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.hecke_satisfies_blitvic_hypothesis.markovTrace_centred_cube_ne_zero",
+  "leanRef": "qou:QOU.Observations.markovTrace_centred_cube_ne_zero",
   "text": "hecke-satisfies-blitvic-hypothesis.md",
   "provenance": "authored"
 }

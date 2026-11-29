@@ -13,7 +13,7 @@
   ],
   "label": "tbl:neutron-prediction-comparison-table-data",
   "kind": "table",
-  "title": "Data table from prop:neutron-prediction-comparison",
+  "title": "Distribution of neutron-number discrepancies $|\\Delta n|$ along the valley of stability ($Z \\le 103$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-neutron-prediction-comparison"
   ],

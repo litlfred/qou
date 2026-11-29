@@ -26,7 +26,7 @@
     "zero-mode",
     "rigid-dual"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.PairingGaugeFluctuation.coevaluation_contractionAction_massless",
+  "leanRef": "qou:QOU.Variational.coevaluation_contractionAction_massless",
   "text": "pairing-gauge-fluctuation-massless.md",
   "provenance": "authored"
 }

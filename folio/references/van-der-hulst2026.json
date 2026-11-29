@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "van-der-hulst2026",
+  "library": {
+    "docId": "arxiv-2603.12136v1",
+    "dir": "library/arxiv-2603.12136v1",
+    "pdf": "library/arxiv-2603.12136v1/2603.12136v1.pdf",
+    "stage": "candidates",
+    "pages": 70,
+    "sections": 24,
+    "arxiv": "2603.12136v1"
+  },
+  "type": "article",
+  "title": "Folding Mixed-Integer Linear Programs and Reflection Symmetries",
+  "author": [
+    {
+      "family": "van der Hulst",
+      "given": "Rolf"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2603.12136",
+  "note": "arXiv:2603.12136 [math.OC]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2603.12136v1/. Rated supporting in the bean qou-jl8h library relevance triage (folding symmetric LPs and MILPs (symmetry reduction for the operator-selection LP))."
+}
