@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T19:10:35Z
+updated_at: 2026-11-29T19:35:04Z
 parent: qou-e1uf
 ---
 
@@ -57,3 +57,6 @@ STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin
 ## Update 2026-11-29 (FMN replaced, weaker rate)
 - QCltEsseen*.lean: fully proved Kolmogorov bound, no cited hypothesis: d_Kol ≤ 59·C0^{1/3} = c·n^{−1/6} for lawS (δ ≥ 2) and δ = 2cos(π/k). Constants nontrivial only for n ≳ 10^19.
 - Open: sharp n^{−1/2} rate (needs Esseen 1/|t| smoothing, ~600–900 lines); C1 tangent-number conjecture; Tendsto lemma.
+
+## Update 2026-11-29 (sharp rate proved)
+- QCltEsseenSharp*.lean: Esseen smoothing inequality; d_Kol ≤ 15·C0 = O(n^{−1/2}) for lawS, Jones δ ≥ 2 and 2cos(π/k), no cited hypothesis. In FMN normalisation constant 120e³ ≈ 2410 vs FMN 76.36; FMNCorollary30 itself still cited (gap is in charFun estimate radius 2eDA, and local-MGF hypothesis).
