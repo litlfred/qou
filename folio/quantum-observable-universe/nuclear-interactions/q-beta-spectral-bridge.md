@@ -1,6 +1,6 @@
 **Conditional on Borromean quark conjecture.**
 
-*Let $\mathcal{B}_n$ be the canonical free-neutron braid word with single wrap $A = 1$. Let $q = q_0$ be the :refterm[aether parameter]{#aether-parameter} and $h := q - q^{-1}$. Define the Markov–Jones parameter as:*
+*Let $\mathcal{B}_n$ be the canonical free-neutron braid word with single wrap $A = 1$. Let $q = q_0$ be the :refterm[aether deformation parameter]{#aether-parameter} and $h := q - q^{-1}$. Define the Markov–Jones parameter as:*
 $$
   z \;:=\; \frac{q^{3}}{q^{2}+1} \;=\; \frac{q^{2}}{[2]_q}.
 $$

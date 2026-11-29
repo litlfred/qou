@@ -8,6 +8,6 @@ $$
 
 The Frobenius eigenvalues of $\mathcal{B}$ build $L(E, s)$, whereas $\zeta(s)$ enters only through $H^0$, which carries no Frobenius eigenvalue other than $1$. Local critical-line alignment at each prime therefore concerns the $L$-series $L(E, s)$—whose own global Riemann hypothesis in $1/2 < \mathrm{Re}(s) < 3/2$ remains open—and supplies no constraint on the non-trivial zeros of $\zeta(s)$.
 
-2. **Finite-field cardinality versus the aether parameter.** In the local curve zeta function over $\mathbb{F}_p$, the parameter is a prime cardinality, not a continuous real deformation parameter $q > 1$; there is no continuous limit $p \to 1$.
+2. **Finite-field cardinality versus the aether deformation parameter.** In the local curve zeta function over $\mathbb{F}_p$, the parameter is a prime cardinality, not a continuous real deformation parameter $q > 1$; there is no continuous limit $p \to 1$.
 
 3. **Unconstructed spectral operators and generic surreal monomials.** No Reeb operator $\xi_q$ whose spectrum equals the non-trivial zeros of $\zeta(s)$ is constructed. Similarly, the surreal inequality $\delta^2\varepsilon^{-1} > \varepsilon^3$ holds for every standard real $\delta > 0$ without using any property of $\zeta(s)$, so it would apply verbatim to functions such as the Davenport--Heilbronn Dirichlet series that satisfy a functional equation and Euler-type symmetries fails while possessing zeros off the critical line.

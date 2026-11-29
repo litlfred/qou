@@ -18,4 +18,4 @@ Lightweight, pure-Rust (`#![forbid(unsafe_code)]`, zero C-FFI, `wasm32`-compatib
 
 4. **Deterministic $Z = 0\ldots 118$ `T3` + Hopf Atomic-Chart Generator (`atomic_chart`)**
    - Exact $O(A)$ Class-1 proper 3-edge-coloured inter-nucleon bond graph constructor matching `QOU/MassTheory/NucleusBondValence.lean` ($M_{\mathrm{T3}}(A) = \min(\binom{A}{2}, 3\lfloor A/2 \rfloor)$ for $A \ge 3$ and $1$ at $A = 2$), intra-nucleon $V^3$ placements on $3A$ quark strands, and $Z$-electron Madelung `2n²` Hopf shell placements, serializable to JSON via `AtomicDatum`.
-   - Anchor note: numerical evaluations built downstream of `qou-gg-core` pin the aether parameter $q_0$ strictly at the physical proton anchor (muon pin on hold per 2026-11-28 owner ruling).
+   - Anchor note: numerical evaluations built downstream of `qou-gg-core` pin the aether deformation parameter $q_0$ strictly at the physical proton anchor (muon pin on hold per 2026-11-28 owner ruling).

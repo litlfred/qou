@@ -32,7 +32,7 @@ $\hbar_q = 1 - 1/q$ is the :refterm[quantum Planck constant]{#quantum-planck-con
 The argument has three parts.
 
 **Part 1: the rigid dualizing complex mediates duality.**
-The Frobenius--Hopf algebra $A$ at the :refterm[aether parameter]{#aether-parameter} $q$
+The Frobenius--Hopf algebra $A$ at the :refterm[aether deformation parameter]{#aether-parameter} $q$
 carries a rigid dualizing complex $\omega_A^\bullet$
 (Van den Bergh's definition, as in \cite[Def. 3.1]{yekutieli-zhang1999-auslander-dualizing}), which satisfies the rigidifying
 isomorphism

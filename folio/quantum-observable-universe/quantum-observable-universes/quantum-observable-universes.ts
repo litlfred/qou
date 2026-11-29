@@ -152,7 +152,7 @@ export default chapter({
 
     // ── Substrate parameter ───────────────────────────────────────────
     section({
-      title: "Aether parameter and deformation",
+      title: "Aether deformation parameter",
       label: "sec:aether-parameter",
       renamedFrom: ["sec:substrate-parameter"],
       blocks: [

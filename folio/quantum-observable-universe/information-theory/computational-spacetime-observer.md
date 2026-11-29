@@ -31,9 +31,9 @@ Read this dictionary as a proposed correspondence: the computational time-step f
 The relationship between time, algebraic distance, and computational cost is carried by the first two coordinates of [Bring's surface](#def:brings-surface). Bring's surface has $2$ complex dimensions; under the action of the natural involution these supply the $4$ real dimensions interpreted as physical spacetime. The first two coordinates of Bring's surface map into the computational spacetime metric.
 
 **Relative distance as computational cost.**
-On this reading, physical distance is relative computational time: the separation between two events is the number of discrete lattice applications of the $R$-matrix (dependent on the local aether parameter $q$) required to connect their state spaces. While this computational distance is relative to the observer, it remains consistent across observers: the algebraic consistency of the state space (the Yang--Baxter equations on the $R$-matrix) makes the computational distance agree across observers, so macroscopic symmetries such as Lorentz covariance would emerge as information-theoretic agreement. This recovery of Lorentz covariance is an interpretive expectation, not a derivation.
+On this reading, physical distance is relative computational time: the separation between two events is the number of discrete lattice applications of the $R$-matrix (dependent on the local aether deformation parameter $q$) required to connect their state spaces. While this computational distance is relative to the observer, it remains consistent across observers: the algebraic consistency of the state space (the Yang--Baxter equations on the $R$-matrix) makes the computational distance agree across observers, so macroscopic symmetries such as Lorentz covariance would emerge as information-theoretic agreement. This recovery of Lorentz covariance is an interpretive expectation, not a derivation.
 
-## The aether parameter and the mass ratio
+## The aether deformation parameter and the mass ratio
 
 In the trace-based mass channel, composite and elementary masses are governed by Markov-trace invariants of their braid and link representations against the scaling energy $\mathfrak{E}_0$,
 
@@ -41,7 +41,7 @@ $$
   \mathfrak{m}(K) \;\approx\; \mathrm{tr}_M(K, q) \cdot \mathfrak{E}_0 .
 $$
 
-In dimensionless ratios between states, the overall energy unit cancels, tying the aether parameter $q$ directly to observable mass ratios ([epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)). In the active calibration, $q_0$ is locked primarily by the proton-to-electron mass ratio through the Borromean binding identity
+In dimensionless ratios between states, the overall energy unit cancels, tying the aether deformation parameter $q$ directly to observable mass ratios ([epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)). In the active calibration, $q_0$ is locked primarily by the proton-to-electron mass ratio through the Borromean binding identity
 
 $$
   2\,\frac{\mathrm{Vol}(4_1)}{\hbar_q^2}\,F_{\mathrm{Bor}}(q) - 12 \;=\; \frac{\mathfrak{m}_{\mathfrak{p}}}{\mathfrak{m}_e} ,

@@ -21,6 +21,6 @@ Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. 
 
 See [Table 4](#tbl:knot-particle-dictionary-table4-data).
 
-**Precision data.** All torus knots and torus links have zero hyperbolic volume ($\mathrm{Vol} = 0$), whereas the Whitehead link closure $5^2_1$ of the three-strand tau word carries $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$. The figure-eight knot ($4_1$) is the amphichiral scalar knot driving the Higgs period coupling, with $\mathrm{Vol}(4_1) \approx 2.0299$. Jones polynomial values at the proton-pinned :refterm[aether parameter]{#aether-parameter} $q = q_0 \approx 1.1099785827513808$ (with the muon-ratio pin held in reserve) are listed for the building-block knots.
+**Precision data.** All torus knots and torus links have zero hyperbolic volume ($\mathrm{Vol} = 0$), whereas the Whitehead link closure $5^2_1$ of the three-strand tau word carries $\mathrm{Vol}(5^2_1) = 4G \approx 3.6639$. The figure-eight knot ($4_1$) is the amphichiral scalar knot driving the Higgs period coupling, with $\mathrm{Vol}(4_1) \approx 2.0299$. Jones polynomial values at the proton-pinned :refterm[aether deformation parameter]{#aether-parameter} $q = q_0 \approx 1.1099785827513808$ (with the muon-ratio pin held in reserve) are listed for the building-block knots.
 
 In a :refterm[bundle initial condition]{#bundle-initial-conditions} $\mathcal{S}_0$, each entry $(p_i, K_i)$ is one row of this dictionary placed at a specific point on $\mathbb{P}(V)$.

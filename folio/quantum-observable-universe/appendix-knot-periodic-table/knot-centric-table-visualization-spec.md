@@ -12,7 +12,7 @@ The visualization should be an interactive HTML page
 groups fall into three physical layers the static table cannot expose
 side by side — the nuclear Borromean composition of each element, the
 shell structure of its electrons (the level words $e_n$), and the way both respond to
-the :refterm[aether parameter]{#aether-parameter} $q$ — so the specification below unfolds from
+the :refterm[aether deformation parameter]{#aether-parameter} $q$ — so the specification below unfolds from
 layout and tiles through the nuclear and :refterm[electron]{#electron-knot} panels to the $q$
 control that ties them together:
 
@@ -42,7 +42,7 @@ control that ties them together:
 5. **Controls**:
    - Toggle between standard and knot-centric layouts
    - Filter by stability pair, magic-receptive status, $k_\alpha$
-   - $q$ slider to show how the table changes with aether
+   - $q$ slider to show how the table changes with aether deformation
      parameter (at $q = 1$: all rows equal width,
      no magic shells; at $q = q_0$: observed table)
 

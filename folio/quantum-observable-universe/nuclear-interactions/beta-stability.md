@@ -2,7 +2,7 @@ The stable :refterm[neutron]{#categorical-neutron} number $n^*(p)$ for each elem
 
 > **Scope of the liquid-drop coefficient identification.** The coefficient assignments $a_C = (q - q^{-1})[6]_q\,\mathfrak{m}_{\mathfrak{e}}$ and $a_A = 3[2]_q[7]_q\,\mathfrak{m}_{\mathfrak{e}}$ are assigned rather than derived here, and the functional form $A/(2 + a_C A^{2/3}/(2a_A))$ is imported from the semi-empirical mass formula rather than derived from the Skein binding Lagrangian. The expression is therefore a conjectural identification rather than a derived theorem.
 
-*Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether parameter]{#aether-parameter} $q$. For a multi-nucleon Hopf link $L = Z\mathfrak{p} \oplus N\mathfrak{n}$ with $A = Z + N$, the beta-stable configuration satisfies $\partial \mathcal{L}_{\mathrm{bind}} / \partial n = 0$. This gives the beta-stability line:*
+*Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[aether deformation parameter]{#aether-parameter} $q$. For a multi-nucleon Hopf link $L = Z\mathfrak{p} \oplus N\mathfrak{n}$ with $A = Z + N$, the beta-stable configuration satisfies $\partial \mathcal{L}_{\mathrm{bind}} / \partial n = 0$. This gives the beta-stability line:*
 
 $$
   p^*(A)

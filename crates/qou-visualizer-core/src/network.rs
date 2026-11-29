@@ -84,7 +84,7 @@ pub struct ParticleNode {
     pub pos: [f64; 3],
     pub vel: [f64; 3],
     pub anchor_pos: Option<[f64; 3]>,
-    /// Instantaneous local aether parameter `q_i(x) in [1.0, q0_core]`.
+    /// Instantaneous local aether deformation parameter `q_i(x) in [1.0, q0_core]`.
     pub q_local: f64,
     pub accumulated_phase_rad: f64,
 }

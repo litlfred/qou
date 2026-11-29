@@ -35,8 +35,8 @@
 | [def:adelic-base-ring](#def:adelic-base-ring) | Adelic base ring $\mathbb{A}$ | Ch 12 | `qou:QOU.BringsSurface.AdelicBaseRing` |
 | [def:aeon](#def:aeon) | Aeon | Ch 21 | `qou:QOU.Aeon` |
 | [def:aeon-adjacency](#def:aeon-adjacency) | Aeon adjacency | Ch 21 | `qou:QOU.aeonAdjacent` |
-| [def:aether-parameter](#def:aether-parameter) | Aether parameter | Ch 3 | `qou:QOU.AetherParameter` |
-| [def:aether-parameter-planck](#def:aether-parameter-planck) | Aether parameter and quantum Planck constant | Ch 3 | `qou:QOU.Core.AlgebraicSubstrate.AetherParameterPlanck` |
+| [def:aether-parameter](#def:aether-parameter) | Aether deformation parameter | Ch 3 | `qou:QOU.AetherParameter` |
+| [def:aether-parameter-planck](#def:aether-parameter-planck) | Aether deformation parameter and quantum Planck constant | Ch 3 | `qou:QOU.Core.AlgebraicSubstrate.AetherParameterPlanck` |
 | [def:algebraic-primality](#def:algebraic-primality) | Algebraic primality of a strand count | Ch 13 | `qou:QOU.Confinement.AlgebraicPrimality.IsAlgebraicallyPrime` |
 | [def:algebraic-quantum-volume](#def:algebraic-quantum-volume) | Algebraic quantum volume $\mathrm{Vol}_q(K)$ | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume` |
 | [def:antineutrino-knot](#def:antineutrino-knot) | Antineutrino as mirror unknot $T_{1,0}^{\sigma}$ | Ch 15 | `qou:QOU.MassTheory.Archimedean.Antineutrino` |
@@ -244,7 +244,7 @@
 | [def:q-reeb-flow-on-color-coords](#def:q-reeb-flow-on-color-coords) | The $q$-Reeb flow in color-sector coordinates | Ch 12 | `qou:QOU.Core.QReebFlowOnColorCoords` |
 | [def:q-von-mangoldt-function](#def:q-von-mangoldt-function) | The $q$-von Mangoldt function | Ch 23 | `qou:QOU.BringsSurface.QVonMangoldtFunction` |
 | [def:aether-line-bundle](#def:aether-line-bundle) | The aether line bundle and the $\mathbb{G}_m$-family of differentials | Ch 19 | `qou:QOU.FluidDynamics.SubstrateLineBundle` |
-| [def:q-from-epsilon](#def:q-from-epsilon) | The aether parameter $q$ as $1 + \varepsilon$ | Ch 20 | `qou:QOU.BringsSurface.QFromEpsilon` |
+| [def:q-from-epsilon](#def:q-from-epsilon) | The aether deformation parameter $q$ as $1 + \varepsilon$ | Ch 20 | `qou:QOU.BringsSurface.QFromEpsilon` |
 | [def:chern-character](#def:chern-character) | The Chern character of a quantum universe | Ch 2 | `qou:QOU.Core.GrothendieckChern.chernCharacter` |
 | [def:classical-limit-functor](#def:classical-limit-functor) | The classical limit functor $q \to 1$ | Ch 20 | `qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor` |
 | [def:classical-limit-obstruction](#def:classical-limit-obstruction) | The classical limit obstruction of a quantum universe | Ch 20 | `qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction` |
@@ -260,7 +260,7 @@
 | [def:linking-operations](#def:linking-operations) | The two geometric linking operations | Ch 8 | `qou:QOU.LiftingDescent.Torsion.LinkingOperation` |
 | [def:unit-particle-state](#def:unit-particle-state) | The unit particle state $\mathrm{Li}_q(z)$ | Ch 7 | `qou:QOU.Core.AlgebraicSubstrate.UnitParticleState` |
 | [def:threading-link](#def:threading-link) | Threading link $T(2,N)$ | Ch 18 | `qou:QOU.Organic.ThreadingLink` |
-| [def:three-calibration-discipline](#def:three-calibration-discipline) | Three-calibration discipline ($m_e$, $m_\mu/m_e$, $m_\pi$) and the calibrated aether parameter $q_0$ | Ch 16 | `qou:QOU.Observations.CalibrationTriple` |
+| [def:three-calibration-discipline](#def:three-calibration-discipline) | Three-calibration discipline ($m_e$, $m_\mu/m_e$, $m_\pi$) and the calibrated aether deformation parameter $q_0$ | Ch 16 | `qou:QOU.Observations.CalibrationTriple` |
 | [def:torus-knot-top-channel-decoration](#def:torus-knot-top-channel-decoration) | Top-channel decoration $\delta^{\mathrm{top}}_q(T_{m,p}) = q^{w} - q^{-w}$ of a torus knot | Ch 12 | `qou:QOU.TorusKnotTopChannel.topChannelDecoration` |
 | [def:torsion-knot-flow](#def:torsion-knot-flow) | Torsion-driven knot flow | Ch 22 | `qou:QOU.ParticleState` |
 | [def:transfer-matrix-operator](#def:transfer-matrix-operator) | Transfer Matrix Operator for Nuclear Braid Interactions | Ch 12 | `qou:QOU.MassTheory.TransferMatrixOperator` |
@@ -298,7 +298,7 @@
 | [thm:groebner-shirshov-energy](#thm:groebner-shirshov-energy) | Energy as a Gröbner--Shirshov invariant of the nuclear braid | Ch 13 | `qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy` |
 | [thm:markov-trace-factorization](#thm:markov-trace-factorization) | Exact factorization of the nuclear Markov trace | Ch 12 | `qou:QOU.BraidsAndKnots.Hecke.markov_trace_product` |
 | [thm:jones-markov-trace](#thm:jones-markov-trace) | Existence and non-degeneracy of the Markov trace (Jones, 1987) | Ch 6 | `qou:QOU.Braiding.jonesMarkov_H3_conventionD` |
-| [thm:aether-parameter-exists](#thm:aether-parameter-exists) | Existence of the aether parameter | Ch 3 | `qou:QOU.ArchimedeanAetherField.ofReebDecomposition` |
+| [thm:aether-parameter-exists](#thm:aether-parameter-exists) | Existence of the aether deformation parameter | Ch 3 | `qou:QOU.ArchimedeanAetherField.ofReebDecomposition` |
 | [thm:categorical-reeb-exists](#thm:categorical-reeb-exists) | Existence of the categorical Reeb derivation | Ch 3 | `qou:QOU.categorical_reeb_exists` |
 | [thm:weight-decomposition-exists](#thm:weight-decomposition-exists) | Existence of the weight decomposition | Ch 3 | `qou:QOU.WeightDecomposition.ofMaximalTorus` |
 | [thm:ew-triplet-far-commuting-minimal](#thm:ew-triplet-far-commuting-minimal) | Far-commuting minimality: three even-twist torus-link generators fit minimally in $B_6$ at $(1,3,5)$, enumerating $\{T(2,4),T(2,6),T(2,8)\}$ | Ch 8 | `qou:QOU.ParticleInteractions.electroweak_triplet_far_commuting_minimal` |
@@ -339,7 +339,7 @@
 | [thm:flavor-mass-splitting-bound](#thm:flavor-mass-splitting-bound) | Two-sided aether bound on the dressed-quark splitting | Ch 12 | `qou:QOU.Confinement.FlavorDressing.flavor_mass_splitting_bound` |
 | [thm:em-spectral-completeness](#thm:em-spectral-completeness) | Two-strand spectral completeness over a commutative ring $R$ | Ch 12 | `qou:QOU.MassTheory.Archimedean.em_spectral_completeness` |
 | [thm:knot-mass-formula-unified](#thm:knot-mass-formula-unified) | Unified mass formula: tower + Frobenius co-Casimir correction | Ch 12 | `qou:BraidKnotOctonion.knot_mass_unified` |
-| [thm:aether-parameter-unique](#thm:aether-parameter-unique) | Uniqueness of the aether parameter | Ch 3 | `qou:QOU.AetherParameter.unique` |
+| [thm:aether-parameter-unique](#thm:aether-parameter-unique) | Uniqueness of the aether deformation parameter | Ch 3 | `qou:QOU.AetherParameter.unique` |
 | [thm:frobenius-codim-universal](#thm:frobenius-codim-universal) | Universal Frobenius co-dimension trace: $\tau(C_{\dim_q}) = \sum_\lambda 1/\dim_q(\lambda)$ | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.frobenius_codim_universal` |
 
 ## Propositions
@@ -394,7 +394,7 @@
 | [prop:em-coupling-bring-zero-mode](#prop:em-coupling-bring-zero-mode) | Additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional) | Ch 15 | `qou:QOU.MassTheory.Archimedean.bring_zero_mode_additive_form` |
 | [prop:q-momentum-properties](#prop:q-momentum-properties) | Additivity, Markov invariance, and parity of $q$-momentum | Ch 11 | `qou:QOU.MassTheory.Archimedean.qMomentumP_additive` |
 | [prop:qou-is-ccc](#prop:qou-is-ccc) | Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology | Ch 21 | `qou:QOU.InformationTheory.JetHorizon.qou_is_ccc` |
-| [prop:aether-radial-coordinate](#prop:aether-radial-coordinate) | Aether parameter as the radial coordinate | Ch 3 | `qou:QOU.Core.aether_radial_coordinate` |
+| [prop:aether-radial-coordinate](#prop:aether-radial-coordinate) | Aether deformation parameter as the radial coordinate | Ch 3 | `qou:QOU.Core.aether_radial_coordinate` |
 | [prop:bar-t-duality-aether](#prop:bar-t-duality-aether) | Aether-level bar T-duality: $\mathcal{E}_q \leftrightarrow \mathcal{E}_{1/q}$ | Ch 15 | `qou:QOU.MassTheory.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate` |
 | [prop:flavor-dressed-mass-from-aether-split](#prop:flavor-dressed-mass-from-aether-split) | Aether-pure derivation of the dressed-quark mass splitting | Ch 12 | `qou:QOU.Confinement.FlavorDressing.dressed_mass_from_substrate_split` |
 | [prop:alpha-em-categorical-trace-ratio](#prop:alpha-em-categorical-trace-ratio) | Algebraic identity: $\alpha_{EM} = h^2 / [q \cdot \delta^{\mathrm{top}}_q(T_{2,9}) \cdot \delta^{\mathrm{top}}_q(T_{3,5})]$ | Ch 15 | `qou:QOU.MassTheory.ArchimedeanUniverse.alpha_em_categorical_trace_ratio` |
@@ -543,7 +543,7 @@
 | [prop:discrete-vortex-spectrum](#prop:discrete-vortex-spectrum) | Discrete vortex mode spectrum | Ch 19 | `qou:QOU.FluidDynamics.discrete_vortex_spectrum` |
 | [prop:magic-A-binding-formula](#prop:magic-A-binding-formula) | Doubly-magic light-nucleus binding formula: $\mathfrak{B}(^A_Z\mathfrak{X}) = \rho_F \cdot \mathfrak{m}_e \cdot A \cdot 8G$ | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.magic_A_binding_formula` |
 | [prop:strands-are-bring-elliptic-quotients](#prop:strands-are-bring-elliptic-quotients) | Each strand is an elliptic quotient of Bring's surface | Standard Model Parameter and Categorical Gauge Ledger | `qou:QOU.StandardModel.StrandQuotients.alt0_invariants` |
-| [prop:hadron-q-self-correction](#prop:hadron-q-self-correction) | Effective aether parameter: hadron self-deformation of $q$ | Ch 15 | `qou:QOU.MassTheory.Archimedean.hadron_q_self_correction` |
+| [prop:hadron-q-self-correction](#prop:hadron-q-self-correction) | Effective aether deformation parameter: hadron self-deformation of $q$ | Ch 15 | `qou:QOU.MassTheory.Archimedean.hadron_q_self_correction` |
 | [prop:descent-eigenspaces](#prop:descent-eigenspaces) | Eigenspaces of the descent involution | Ch 5 | `qou:QOU.LiftingDescent.Torsion.EigenspaceDecomposition` |
 | [prop:eigenvalue-product-expansion](#prop:eigenvalue-product-expansion) | Eigenvalue product expansion of the nuclear braid Markov trace | Ch 12 | `qou:QOU.BraidsAndKnots.eigenvalue_product_expansion` |
 | [prop:unit-modulus-eigenvalue](#prop:unit-modulus-eigenvalue) | Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace | Ch 12 | `qou:BraidKnotOctonion.UnitModulusEigenvalue.borromean_trace_standard` |
@@ -677,7 +677,7 @@
 | [prop:borromean-photon-factorisations](#prop:borromean-photon-factorisations) | Linking neutrality selects the photon factorisation of the Borromean core | Ch 7 | `qou:QOU.StandardModel.PhotonNeutralSelection.neutral_selects_corpus` |
 | [prop:lr-coefficient-hecke](#prop:lr-coefficient-hecke) | Littlewood-Richardson coefficient $c^\lambda_{\mu\nu}$ for Iwahori-Hecke branching | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.LRCoefficientHecke` |
 | [prop:confinement-local-constancy](#prop:confinement-local-constancy) | Local constancy of confinement level off $\mathcal{B}$ | Ch 11 | `qou:QOU.BraidsAndKnots.BraidKnot.ConfinementLocalConstancy` |
-| [prop:local-aether-q](#prop:local-aether-q) | Local Value of the Aether Parameter | Ch 16 | `qou:QOU.Experimental.LocalAetherQ` |
+| [prop:local-aether-q](#prop:local-aether-q) | Local Value of the Aether Deformation Parameter | Ch 16 | `qou:QOU.Experimental.LocalAetherQ` |
 | [prop:chi-lambda-w0-sign-weighting](#prop:chi-lambda-w0-sign-weighting) | Long-element $\chi_\lambda(w_0)$ sign-character weighting of the $c_k$ chain at $H_3$ | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.chi_lambda_w0_sign_weighting` |
 | [prop:co-lp-dual-binding](#prop:co-lp-dual-binding) | LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple) | Ch 17 | `qou:QOU.Observations.co_lp_dual_binding` |
 | [prop:h2-lp-dual-binding](#prop:h2-lp-dual-binding) | LP dual gives optimal $H_2$ binding | Ch 17 | `qou:QOU.Observations.h2_lp_dual_binding` |
@@ -736,7 +736,7 @@
 | [prop:bring-orbifold-signatures](#prop:bring-orbifold-signatures) | Orbifold signatures of the symmetry quotients of Bring's surface | Ch 7 | `qou:QOU.Brings.OrbifoldSignatures.cone_orders_derived` |
 | [prop:shell-structure-eigenvalues](#prop:shell-structure-eigenvalues) | Orbital shells from eigenvalues of the photon-electron transfer matrix | Ch 15 | `qou:QOU.MassTheory.shell_structure_eigenvalues` |
 | [prop:jvw-tractable-orders](#prop:jvw-tractable-orders) | Orders of the Jones-tractable points | Ch 21 | `qou:QOU.Information.JonesTractable.jvw_orders` |
-| [prop:aether-consistency-window](#prop:aether-consistency-window) | Overdetermination of the aether parameter | Ch 16 | `qou:QOU.Observations.aether_consistency_window` |
+| [prop:aether-consistency-window](#prop:aether-consistency-window) | Overdetermination of the aether deformation parameter | Ch 16 | `qou:QOU.Observations.aether_consistency_window` |
 | [prop:pair-graph-regime-trichotomy](#prop:pair-graph-regime-trichotomy) | Pair-graph regimes of $A$: $2\bigl(\binom A2-(3A-6)\bigr)=(A-3)(A-4)$ splits $A\ge2$ into $\{2\}$, $\{3,4\}$, $\{\ge5\}$ | Ch 12 | `qou:QOU.MassCore.PairGraphRegime.regime_trichotomy` |
 | [prop:coxeter-parabolic-transversal](#prop:coxeter-parabolic-transversal) | Parabolic transversals and the Hecke presentation laws at every rank | Ch 6 | `qou:HeckeTemperleyLieb.CoxeterParabolicTransversal.braid_at_pair` |
 | [prop:parallel-fibre-noninteraction](#prop:parallel-fibre-noninteraction) | Parallel placement of one-dimensional channels forms a commutative monoid | Ch 21 | `qou:QOU.InformationTheory.OneDimChannel.ParallelNonInteraction.parallel_noninteraction` |
@@ -1082,7 +1082,7 @@
 | [conj:n-v-bring-action](#conj:n-v-bring-action) | $S_5$ action on $H_n(q)$ at the electroweak slice | Ch 16 | `qou:QOU.Observations.NVBringAction` |
 | [conj:mirror-3d-3d-correspondence](#conj:mirror-3d-3d-correspondence) | 3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\mathcal{N}{=}2$ gauge theories | Ch 23 | `qou:QOU.BraidsAndKnots.Mirror3d3dCorrespondence` |
 | [conj:q-zero-stokes-region-identification](#conj:q-zero-stokes-region-identification) | Aether $q_0$ identification via Stokes region of the generating function (over $\mathbb{Z}[q, q^{-1}]$) | Ch 13 | `qou:QOU.BraidsAndKnots.BraidKnot.QZeroStokesRegionIdentification.QZeroStokesIdentification` |
-| [conj:local-infinitesimal-field](#conj:local-infinitesimal-field) | Aether parameter as a local infinitesimal field $\varepsilon(x)$ | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | `qou:QOU.Observations.LocalInfinitesimalField` |
+| [conj:local-infinitesimal-field](#conj:local-infinitesimal-field) | Aether deformation parameter as a local infinitesimal field $\varepsilon(x)$ | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | `qou:QOU.Observations.LocalInfinitesimalField` |
 | [conj:hyperbolic-volume-transcendence](#conj:hyperbolic-volume-transcendence) | Algebraic independence of QOU hyperbolic volumes | Ch 12 | `qou:QOU.MassTheory.HyperbolicVolumeIndependence` |
 | [conj:diophantine-birthday](#conj:diophantine-birthday) | Algebraic vs transcendental numbers are separated by birthday trajectory | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | `qou:QOU.Observations.DiophantineBirthday` |
 | [conj:algebraic-geometric-dilog-equivalence](#conj:algebraic-geometric-dilog-equivalence) | Algebraic-geometric dilogarithm equivalence: $\Phi_n(x; q)$ poles map to ideal-tetrahedron cusps | Ch 12 | `qou:QOU.QPochhammer.algebraic_geometric_equivalence` |
@@ -1319,7 +1319,7 @@
 | [ex:q-reeb-vector-field](#ex:q-reeb-vector-field) | $q$-Deformed Reeb vector field | Ch 3 | `qou:QOU.qReebVectorField` |
 | [ex:q-momentum-building-block-values](#ex:q-momentum-building-block-values) | $q$-Momentum of the building-block knots | Ch 11 | — |
 | [ex:q-torsion-leaf](#ex:q-torsion-leaf) | $q$-Torsion leaf | Ch 3 | `qou:QOU.QTorsionLeaf` |
-| [ex:aether-parameter-su2](#ex:aether-parameter-su2) | Aether parameter for $\mathrm{SU}(2)$ | Ch 3 | — |
+| [ex:aether-parameter-su2](#ex:aether-parameter-su2) | Aether deformation parameter for $\mathrm{SU}(2)$ | Ch 3 | — |
 | [ex:ale](#ex:ale) | ALE links | Ch 4 | — |
 | [ex:threading-link-alexander](#ex:threading-link-alexander) | Alexander and reduced Alexander polynomial of the threading link $T(2,N)$ | Ch 18 | — |
 | [ex:brane-tower-levels](#ex:brane-tower-levels) | Archimedean realisation of the brane tower | Ch 5 | — |
@@ -1327,7 +1327,7 @@
 | [ex:c-quantum-universe](#ex:c-quantum-universe) | Archimedean realisation: quantum universe | Ch 3 | `qou:QOU.CRManifoldData` |
 | [ex:benzene-ring](#ex:benzene-ring) | Benzene as a molecular Hopf ring $\mathrm{C}_6$ | Ch 18 | — |
 | [ex:benzene-symmetric-projector](#ex:benzene-symmetric-projector) | Benzene as the assembly projector $e_{(2,2,2),(6)}$ | Ch 17 | — |
-| [ex:birthday-grading-aether](#ex:birthday-grading-aether) | Birthday of the aether parameters $c_q$, $\hbar_q$, $d_H(q)$ at $q = 1 + \varepsilon$ | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | — |
+| [ex:birthday-grading-aether](#ex:birthday-grading-aether) | Birthday of the aether deformation parameters $c_q$, $\hbar_q$, $d_H(q)$ at $q = 1 + \varepsilon$ | Surreal and Non-Archimedean Aether Lift and Continuum Boundary | — |
 | [ex:braid-group-su2](#ex:braid-group-su2) | Braid group action on $\mathbb{C}^2 \otimes \mathbb{C}^2$ | Ch 6 | — |
 | [ex:brane-boundary-su2](#ex:brane-boundary-su2) | Brane boundary for $\mathrm{SU}(2)$ | Ch 5 | — |
 | [ex:recursive-brane-tower-su2](#ex:recursive-brane-tower-su2) | Brane tower for $\mathrm{SU}(2)$ | Ch 5 | — |

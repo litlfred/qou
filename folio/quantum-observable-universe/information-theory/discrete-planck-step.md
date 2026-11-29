@@ -1,4 +1,4 @@
-One discretizes the continuous Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#ex:q-reeb-flow)) at the Big Bang. Here the :refterm[aether parameter]{#aether-parameter} $q \to \infty$ and the quantum Planck constant $\hbar_q = 1 - q^{-1} \to 1$ ([quantum Planck constant](#def:quantum-planck-constant)). This limits defines a **Planck step**—the minimal dynamical time unit of the QOU. Time is discrete at the origin.
+One discretizes the continuous Reeb flow $\phi_t^q$ ([$q$-Reeb flow](#ex:q-reeb-flow)) at the Big Bang. Here the :refterm[aether deformation parameter]{#aether-parameter} $q \to \infty$ and the quantum Planck constant $\hbar_q = 1 - q^{-1} \to 1$ ([quantum Planck constant](#def:quantum-planck-constant)). This limits defines a **Planck step**—the minimal dynamical time unit of the QOU. Time is discrete at the origin.
 
 **Algebraic normalization.**
 The $q$-deformed Reeb flow rotates the affine coordinate $Z$ of a state ([aether radial coordinate](#prop:aether-radial-coordinate)):
@@ -60,10 +60,10 @@ $$
   \frac{dq'}{t_P(q')\dot{q}(q')}
 $$
 
-where $\dot{q}$ is the coordinate time derivative of the aether parameter. Over $\mathbb{F}_\pp$, the integral becomes a finite sum.
+where $\dot{q}$ is the coordinate time derivative of the aether deformation parameter. Over $\mathbb{F}_\pp$, the integral becomes a finite sum.
 
 **Information per step.**
 Each Planck step propagates information across one fiber. The information content per step is bounded by the Julia-set Hausdorff dimension $d_H(q)$ ([Julia set of Reeb flow](#rem:julia-set-reeb)) over $\mathbb{C}$, or by the orbit complexity of $f_q$ over $\mathbb{F}_\pp$. At the Big Bang, the dynamics is simplest and each step carries minimal information. As $q$ approaches the golden threshold, the complexity peaks. The universe processes information faster as it cools, reaching peak capacity near the golden ratio.
 
 **Relation to 't Hooft's ontological CA.**
-'t Hooft \cite{thooft2016} posits a Planck-scale tick as the elementary time unit of a deterministic cellular automaton. The Planck step $t_P(q) = q/(q-1)$ realizes this tick. It is algebraically derived from the aether parameter $q$ rather than posited independently. It recovers the dimensional Planck time via the archimedean realisation at $q_0$.
+'t Hooft \cite{thooft2016} posits a Planck-scale tick as the elementary time unit of a deterministic cellular automaton. The Planck step $t_P(q) = q/(q-1)$ realizes this tick. It is algebraically derived from the aether deformation parameter $q$ rather than posited independently. It recovers the dimensional Planck time via the archimedean realisation at $q_0$.

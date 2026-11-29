@@ -1,7 +1,7 @@
 This visualization frames the valley of stability as a Diophantine approximation problem.
 
 **Controls:**
-- **$q$ slider:** Varies the :refterm[aether parameter]{#aether-parameter} from $1.0$ (classical, no Coulomb) to $2.0$ (deep quantum). Default: the :refterm[aether]{#aether} $q$.
+- **$q$ slider:** Varies the :refterm[aether deformation parameter]{#aether-parameter} from $1.0$ (classical, no Coulomb) to $2.0$ (deep quantum). Default: the :refterm[aether]{#aether} $q$.
 - **View:** Toggles between the $(p, n)$-plane and the $(A, n/p)$-plane.
 
 **Display:**

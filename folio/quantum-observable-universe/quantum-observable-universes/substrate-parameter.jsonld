@@ -13,7 +13,7 @@
   ],
   "label": "def:aether-parameter",
   "kind": "definition",
-  "title": "Aether parameter",
+  "title": "Aether deformation parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
