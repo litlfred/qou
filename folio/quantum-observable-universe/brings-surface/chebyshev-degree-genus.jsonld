@@ -22,7 +22,7 @@
     "torus-knot",
     "hecke-recurrence"
   ],
-  "leanRef": "qou:QOU.MassTheory.chebyshev_degree_genus",
+  "leanRef": "qou:QOU.Archimedean.chebyshev_degree_genus_in_u",
   "text": "chebyshev-degree-genus.md",
   "provenance": "authored"
 }

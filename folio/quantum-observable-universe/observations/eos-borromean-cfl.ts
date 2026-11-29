@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `eos_borromean_cfl` is a definition of a proposition stating the energy-density and pressure formulas over an assumed context, not a theorem; neither the formulas nor the speed-of-sound and pressure-ratio consequences are derived." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:eos-borromean-cfl",

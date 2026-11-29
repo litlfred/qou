@@ -17,5 +17,11 @@ export default corollary({
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-dilogarithm-0.svg", blockIndex: 0, hash: "9dfe6018a432" },
   ],
-
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration quantum_dilogarithm returns $\\mathrm{tr}_{\\mathrm{trans}}(\\varrho, p) = \\Phi_q(z)$ as a field of its context; the evaluation of the transient trace as the quantum dilogarithm is not formalised.",
+    },
+  ],
 });

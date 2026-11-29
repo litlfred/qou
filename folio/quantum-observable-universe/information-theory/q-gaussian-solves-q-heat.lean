@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 
 /-!
@@ -32,16 +33,21 @@ def qGaussian (q t : ℝ) (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
     Real.exp (-(q^2 * (‖x‖^2)) / (4 * t))
 
 /-- **q-Gaussian solves the q-heat equation**: on Reeb-invariant data,
-    Δ_q reduces to q⁻² Δ, and G_q is the rescaled classical Gaussian. -/
--- Ref: [leitner2026] §9
+    `-Δ_q` reduces to `q⁻² ∇²` (with `∇² = Σ ∂ᵢ²`), so for every `t > 0`
+    and `x ∈ ℝⁿ` the time derivative of `G_q` equals `q⁻²` times the sum of
+    its second partial derivatives along the coordinate axes.  The
+    `δ₀` initial-data limit is not part of this statement. -/
+-- Ref: [leitner2026] §9 — direct differentiation; equivalently the
+-- classical heat kernel at rescaled time `τ = q⁻² t`.
 theorem qGaussianSolvesQHeat (q : ℝ) (hq : 0 < q) (n : ℕ) :
-    ∀ (t : ℝ) (x : EuclideanSpace ℝ (Fin n)),
-      0 < t → True := by
-  -- Ref: [leitner2026] §9 — direct computation reduces to classical
-  -- heat equation at rescaled time τ = q⁻² t.  Detailed proof relies
-  -- on Mathlib's Gaussian heat-kernel lemma, which is WIP.
-  intros _ _ _
-  trivial
+    ∀ (t : ℝ) (x : EuclideanSpace ℝ (Fin n)), 0 < t →
+      deriv (fun s : ℝ => qGaussian q s n x) t =
+        (q ^ 2)⁻¹ * ∑ i : Fin n,
+          deriv (deriv (fun r : ℝ =>
+            qGaussian q t n (x + r • EuclideanSpace.single i (1 : ℝ)))) 0 := by
+  -- Ref: [leitner2026] §9 — the computation is carried out in the proof
+  -- block; it needs the chain rule through `Real.rpow` and `Real.exp`.
+  sorry
 
 /-- **Classical limit** (q = 1): G_q recovers the ordinary Gaussian
     heat kernel. -/

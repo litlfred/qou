@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration y_lambda_closed_form_wenzl_bridge compares two expressions that are both defined as the Wenzl Schur ratio and checks the substitution $X = q^4$; that this ratio is the central coefficient $y_\\lambda$ of the Jones–Markov trace is not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:y-lambda-closed-form-wenzl-bridge",

@@ -23,6 +23,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration operator_selection_lp derives optimality of $x^*$ by weak duality from assumed feasibility of $x^*$ and an assumed zero duality gap; the existence of a minimiser and of the dual certificate for the Hecke program are not formalised.",
+    },
+    {
+      kind: "caveat",
       date: "2026-08-24",
       body:
         "**The program is degenerate and does not select an operator.** The NF " +

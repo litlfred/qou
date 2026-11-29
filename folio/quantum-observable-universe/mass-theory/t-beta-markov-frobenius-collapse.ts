@@ -27,4 +27,11 @@ export default proposition({
     "min-norm",
     "categorical-collapse",
   ],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration t_beta_collapse proves $S^2 \\leq \\tau(XX^\\dagger)$ for every $X$ with $\\tau(X) = S$, with equality exactly at $X = S \\cdot 1$, for a positive-definite twisted trace; the case of the degenerate trace at $z = q^3/(q^2+1)$, where the minimiser is unique only up to the radical, is not formalised.",
+    },
+  ],
 });

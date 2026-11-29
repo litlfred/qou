@@ -38,6 +38,11 @@ export default proposition({
   ],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration CKRecursion is a structure holding a depth and a kernel; the existence of a depth-$d$ recursion for the $c_k$ from the $q$-difference equation of $F$ is not formalised.",
+    },
+    {
       kind: "status",
       body: "**Scaffolding.** The Lean structure + applyRecursion method form a\nworking recursion engine; the compute scaffold demonstrates two toy\nkernels (depth-1 geometric, depth-2 underdetermined-from-seeds-alone).\nThe categorical $F(q)$ construction remains the open keystone for the\n$1\\,\\mathrm{ppQ}$ target.",
     },

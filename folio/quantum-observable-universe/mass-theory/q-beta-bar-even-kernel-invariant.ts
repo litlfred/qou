@@ -31,6 +31,7 @@ export default proposition({
     "formalize-first",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration bar_even_quadratic_term_in_t_squared proves the ring identity $1 - b^2\\hbar^4 = 1 - (b\\hbar^2)^2$; the equivalence between bar-evenness of $R(u)$ and an integer-power Taylor representation in $u$ is not formalised." },
     {
       kind: "status",
       body:

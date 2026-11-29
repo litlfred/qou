@@ -13,6 +13,7 @@ export default proposition({
   cites: ["jackson1905"],
   tags: ["q-bessel", "su-q-1-1", "contiguity-recurrence", "fibre-level"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qbessel_first_kind_coeff_closed_form proves the first-kind uniqueness clause; the forward recurrences and the second-kind clause are proved separately as jacksonFirstCoeff_recurrence, jacksonSecondCoeff_recurrence and qbessel_second_kind_coeff_closed_form in the same file." },
     {
       kind: "note",
       date: "2026-06-30",
