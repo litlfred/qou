@@ -477,6 +477,7 @@
     "emitted_particle_tracker",
     "energy_scale_unit_ratio_probe",
     "entanglement_orders",
+    "ep_canonical_b3_hecke_obstruction_probe",
     "eps_ratio_convention_asymmetry_probe",
     "eps_ratio_target_precision_probe",
     "eps_series_radius_at_q0_probe",
