@@ -40,7 +40,7 @@ series as `exp(aX)`, `−log(1 − hX)`, `exp K` and `exp(aX + a²X²/2)`.
 
 set_option autoImplicit false
 
-namespace MathlibExt.DividedPowersExpLog
+namespace DividedPowers
 
 open PowerSeries Nat
 
@@ -109,13 +109,13 @@ theorem derivative_exp {a : A} (ha : a ∈ I) : d⁄dX A (hI.exp a) = C a * hI.e
 /-- The divided-power logarithm `Σ_{n ≥ 1} (n−1)! γ_n(h) Xⁿ`, i.e. `−log(1 − hX)`.
 All coefficients lie in `A`. -/
 noncomputable def pdLog (h : A) : PowerSeries A :=
-  mk fun n => match n with
+  PowerSeries.mk fun n => match n with
     | 0 => 0
     | k + 1 => (k ! : A) * hI.dpow (k + 1) h
 
 /-- `d/dX pdLog(h) = Σ h^{m+1} Xᵐ`. -/
 theorem derivative_pdLog {h : A} (hh : h ∈ I) :
-    d⁄dX A (pdLog hI h) = mk fun m => h ^ (m + 1) := by
+    d⁄dX A (pdLog hI h) = PowerSeries.mk fun m => h ^ (m + 1) := by
   ext m
   rw [coeff_derivative, coeff_mk, ← hI.factorial_mul_dpow_eq_pow hh]
   simp only [pdLog, coeff_mk, Nat.factorial_succ]
@@ -123,7 +123,7 @@ theorem derivative_pdLog {h : A} (hh : h ∈ I) :
 
 /-- `(1 − hX) · Σ h^{m+1} Xᵐ = h`. -/
 theorem one_sub_mul_geom (h : A) :
-    (1 - C h * X) * (mk fun m => h ^ (m + 1)) = C h := by
+    (1 - C h * X) * (PowerSeries.mk fun m => h ^ (m + 1)) = C h := by
   ext n
   rw [sub_mul, one_mul, mul_assoc, map_sub, coeff_C_mul, coeff_mk, coeff_C]
   cases n with
@@ -143,7 +143,7 @@ convolution, with integer binomial coefficients; nothing is divided by `n!`. -/
 
 /-- The divided-power series `Σ bₙ γₙ(a) Xⁿ`, i.e. `Σ bₙ (aX)ⁿ/n!` written without `1/n!`. -/
 noncomputable def dpSeries (b : ℕ → A) (a : A) : PowerSeries A :=
-  mk fun n => b n * hI.dpow n a
+  PowerSeries.mk fun n => b n * hI.dpow n a
 
 /-- Binomial convolution `(b ⋆ c)ₙ = Σ_{i+j=n} C(n,i) bᵢ cⱼ`. -/
 def binConv (b c : ℕ → A) (n : ℕ) : A :=
@@ -173,7 +173,7 @@ theorem derivative_dpSeries {a : A} (ha : a ∈ I) (b : ℕ → A) :
 /-- Over a `ℚ`-algebra the divided-power series is the exponential generating function:
 `Σ bₙ γₙ(a) Xⁿ = Σ bₙ aⁿ/n! Xⁿ`. -/
 theorem dpSeries_eq_egf [Algebra ℚ A] {a : A} (ha : a ∈ I) (b : ℕ → A) :
-    dpSeries hI b a = mk fun n => b n * a ^ n * algebraMap ℚ A (1 / n !) := by
+    dpSeries hI b a = PowerSeries.mk fun n => b n * a ^ n * algebraMap ℚ A (1 / n !) := by
   ext n
   simp only [dpSeries, coeff_mk]
   have hf : (n ! : A) * algebraMap ℚ A (1 / n !) = 1 := by
@@ -266,4 +266,4 @@ theorem todd_mul_oneSubExpNeg {a : A} (ha : a ∈ I) (b : ℕ → A)
   · subst h; rw [hI.dpow_one ha]; ring
   · ring
 
-end MathlibExt.DividedPowersExpLog
+end DividedPowers
