@@ -1,3 +1,10 @@
+> **WITHDRAWN 2026-11-29 ~10:45Z — out of scope.** This route was framed as bracketing or
+> locating q₀ by model-internal walls. That is barred by the 2026-08-02 owner ruling kept on
+> 2026-11-29 ("No agent may pursue deriving q₀ from the substrate, in any form, ever"; AGENTS.md
+> §Precision goals). The runs were stopped and nothing below is a q₀ candidate. The wall
+> values measured (N=3..6) are recorded only as properties of the q-line, with no reading
+> against q₀. In-scope priority: the measurement equation m_p/m_e = f(q) and m_μ/m_e with q symbolic.
+
 # R8 — confinement chamber walls in q (pre-registration, 2026-11-29 ~10:55Z)
 
 Object: for the minimal chain word W_N = V^3 ... V^3 · B^1 ... B^1 (N windows k=3, N-1 bonds m=1),
