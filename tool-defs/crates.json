@@ -56,6 +56,11 @@
       "libCrateTypes": [],
       "bins": [
         {
+          "name": "chi-word-exact",
+          "path": "src/bin/chi_word_exact.rs",
+          "requiredFeatures": []
+        },
+        {
           "name": "clarabel-certify",
           "path": "src/bin/clarabel_certify.rs",
           "requiredFeatures": [

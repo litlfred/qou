@@ -313,3 +313,8 @@ required-features = ["mpfr"]
 name = "gap1b-hoefsmit-mpfr"
 path = "src/bin/gap1b_hoefsmit_mpfr.rs"
 required-features = ["mpfr"]
+
+# Exact χ^λ of signed braid words at rational q, all λ ⊢ n (JSON stdin/stdout).
+[[bin]]
+name = "chi-word-exact"
+path = "src/bin/chi_word_exact.rs"
