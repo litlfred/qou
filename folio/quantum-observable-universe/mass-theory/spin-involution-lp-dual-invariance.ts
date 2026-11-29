@@ -89,6 +89,7 @@ export default proposition({
     "generic-framework",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration SpinInvolutionLPDualInvariance is a structure carrying the spin involution and trace properties, with the pairing isometry and cost invariance as lemmas; the invariance of the optimal LP dual variable under β ↦ σ(β)* is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-21",

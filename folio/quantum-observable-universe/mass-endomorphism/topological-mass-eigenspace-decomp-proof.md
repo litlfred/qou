@@ -31,9 +31,8 @@ $$
   \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2
 $$
 
-for every section $\alpha$.  Applying this to the mass integrand and
-using the additivity of the nonabelian multiplicative integral over
-orthogonal direct sums:
+for every section $\alpha$.  By the factorisation hypothesis of the
+lemma, the multiplicative integral splits over the two summands:
 
 ```tex
 \begin{equation}\label{eq:mi-decomp}

@@ -787,6 +787,10 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "negadi1992" },
 
+  { id: "kibler1991" },
+
+  { id: "castro2015" },
+
   { id: "raychev1998" },
 
   // ── BEC vortex experiments ──────────────────────────────────────
@@ -1352,6 +1356,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Féray-Méliot 2012 (q-Plancherel CLT) ──────────────────────
   { id: "feray-meliot2012" },
+  { id: "feray-meliot-nikeghbali2019" },
 
   // ── Satuła et al. 1997 (Wigner energy in nuclei) ──────────────
   { id: "satula1997" },
@@ -2043,6 +2048,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "zhao2008-mpl-roots-of-unity" },
 
   { id: "zhao2010-standard-relations" },
+
+  // ── Gröbner–Shirshov / Rota–Baxter, quasi-shuffle, double shuffle, motivic MZV, symbol
+  //    (metadata-only registration 2026-11-29; full text not reachable from the sandbox) ──
+  { id: "bokut-chen-qiu2010" },
+  { id: "guo-keigher2000" },
+  { id: "hoffman2000" },
+  { id: "racinet2002" },
+  { id: "ihara-kaneko-zagier2006" },
+  { id: "furusho2011" },
+  { id: "brown2012-mtm-over-z" },
+  { id: "goncharov-spradlin-vergu-volovich2010" },
 
   // ── Bugeaud 2011 (RSZ's [14]: NON-INTEGRAL slopes — the case §3.3 excludes) ──
   { id: "bugeaud2011" },
@@ -3045,6 +3061,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "earman1989" },
   { id: "fefferman1976" },
   { id: "lee1986" },
+  { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
@@ -3150,6 +3167,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
+  { id: "zhao2004" },
+  { id: "nakata2001" },
+  { id: "mazziotti2004" },
+  { id: "lasserre2001" },
+  { id: "laurent2003" },
+  { id: "sherali-adams1990" },
   // The bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (the
   // unital-groebner-bases paper), restored 2026-11-28.
   { id: "adamsloustaunau1994" },
@@ -3376,6 +3399,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cui2016thesis" },
   { id: "blatt-vorderobermeier2019" },
   { id: "silliman1963" },
+
+  // ── Quantum Berry–Esseen and concentration for lattice states (cited results, 2026-11-29) ──
+  { id: "brandao-cramer2015" },
+  { id: "anshu2016" },
+  { id: "kuwahara-saito2020" },
 
   // ── Literary epigraphs (enter no proof) ──────────────────────
   { id: "rucker2012" },

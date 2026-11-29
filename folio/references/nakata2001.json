@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nakata2001",
+  "type": "article-journal",
+  "title": "Variational calculations of fermion second-order reduced density matrices by semidefinite programming algorithm",
+  "author": [
+    {
+      "family": "Nakata",
+      "given": "Maho"
+    },
+    {
+      "family": "Nakatsuji",
+      "given": "Hiroshi"
+    },
+    {
+      "family": "Ehara",
+      "given": "Masahiro"
+    },
+    {
+      "family": "Fukuda",
+      "given": "Mitsuhiro"
+    },
+    {
+      "family": "Nakata",
+      "given": "Kazuhide"
+    },
+    {
+      "family": "Fujisawa",
+      "given": "Katsuki"
+    }
+  ],
+  "container-title": "The Journal of Chemical Physics",
+  "volume": 114,
+  "issue": 19,
+  "page": "8282-8292",
+  "issued": {
+    "date-parts": [
+      [
+        2001,
+        5,
+        15
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.1360199",
+  "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
+}

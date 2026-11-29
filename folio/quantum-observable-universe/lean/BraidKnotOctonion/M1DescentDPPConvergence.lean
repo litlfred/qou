@@ -32,8 +32,9 @@ The cited results (see `folio/schema/references.ts`, all in `library/`):
 * **[borodin-okounkov-olshanski2000]** — the descent set is a determinantal point process with the
   discrete Bessel kernel; the content statistics are its linear statistics. Bulk sine-kernel limit
   (Thm 3, rate-free); Toeplitz structure (Rem 1.6).
-* **[johansson2001]** — Lemma 3.9: explicit super-exponential Bessel tail bound past the edge (the
-  Olver-free *tail* half, `tail_bulk_split.py`); Lemma 3.8: de-Poissonization with explicit `C/N²`.
+* **[johansson2001]** — Lemma 3.9: explicit Airy-scale Bessel edge bound, exponential /
+  stretched-exponential in `ξ` (the Olver-free *tail* half, `tail_bulk_split.py`); stated over
+  real Bessel and Airy definitions in `JohanssonBesselEdge.JohanssonLemma39`; Lemma 3.8: de-Poissonization with explicit `C/N²`.
 * **[gorbunov2024]** — Berry–Esseen *rate* for linear statistics of the Bessel-kernel DPP
   (Kac–Akhiezer + Borodin–Okounkov Toeplitz): the machinery for the *bulk* rate, i.e. what upgrades
   the qualitative `Tendsto` below to an explicit crossover `N₀`. That `N₀`, with the exact table for

@@ -29,6 +29,9 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:jucys-murphy-central-elements-qou",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration jm_esymm_central takes the centrality of e_ℓ(J_1, …, J_n) from a field of HeckeJMSpectrum; the commutation of the J_k and the centrality of their symmetric polynomials are not derived from the Hecke relations of H_n(q)." },
+  ],
   title:
     "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   lean: {

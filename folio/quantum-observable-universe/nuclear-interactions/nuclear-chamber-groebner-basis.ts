@@ -36,6 +36,7 @@ export default proposition({
     "hoyle-state",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `gPhys_strict_cost_decrease_of_chamber` proves that each of the eleven binomials strictly decreases the cluster cost inside the physical chamber; the Graver, circuit, universal Gröbner and Gröbner-fan counts ($28$, $17$, $27$, $73$) and the reducedness of the eleven-element basis are not formalised by it." },
     {
       kind: "note",
       date: "2026-11-23",

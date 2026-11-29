@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "furusho2011",
+  "type": "article-journal",
+  "title": "Double shuffle relation for associators",
+  "author": [
+    {
+      "family": "Furusho",
+      "given": "Hidekazu"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "174",
+  "issue": "1",
+  "page": "341-360",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.4007/annals.2011.174.1.9",
+  "URL": "https://arxiv.org/abs/0808.0319",
+  "note": "Journal, volume, issue, pages and DOI checked on the Annals of Mathematics page; arXiv:0808.0319. Proves that Drinfeld's pentagon equation implies the generalised (regularised) double shuffle relation, giving an embedding GRT_1 into Racinet's DMR_0; the gamma factorisation formula follows. Companion of the held furusho2010 (pentagon implies hexagon). Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}

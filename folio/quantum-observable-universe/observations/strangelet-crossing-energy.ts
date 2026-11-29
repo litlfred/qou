@@ -18,6 +18,7 @@ export default proposition({
     "witten",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration strangelet_crossing_energy proves the neutrality and crossing-energy claims by projecting fields of the hypothesis class StrangeletCrossingEnergyConjecture, so it assumes them; the computation from the canonical $n = 3$ word is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-08-29",

@@ -1,4 +1,4 @@
-**Obligations.**
+**Proof sketch.** The decomposition would follow from the three statements below, none of which is proved; the result is therefore conjectural, and only the upper bound of [the upper-bound proposition](#prop:topological-mass-upper-bound) is established.
 
 1. **Holonomy–trace identification.** Show that
  $\bigl\lVert\mathrm{Hol}_{\nabla_A}(\varrho_0;\mathfrak{G})\bigr\rVert = \bigl\lVert\mathrm{tr}_{\mathrm{desc}}(\varrho_0)\bigr\rVert$

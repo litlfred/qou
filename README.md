@@ -265,7 +265,6 @@ by Lean modulo a single, named, axiomatised input.
 | `QOU.QuaternionicSpectralResolvents` | `QuaternionicSpectralResolvents.lean` |
 | `QOU.RepresentationTheory` | `RepresentationTheory.lean` |
 | `QOU.Resurgence` | `Resurgence.lean` |
-| `QOU.scratch_matrix` | `scratch_matrix.lean` |
 | `QOU.SelectionRules` | `SelectionRules.lean` |
 | `QOU.Shared` | `Shared.lean` |
 | `QOU.SkeinResolutionObstruction` | `SkeinResolutionObstruction.lean` |
@@ -534,7 +533,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `tools/hecke-engine-{wasm,node,r,jvm,c}/` | Multi-language bindings of `hecke-engine` |
 | `schemas/witness-schema/` | `witness-schema` PyPI + npm — cross-language `*.witness.json` schemas |
 | `blueprint/src/` | LeanBlueprint source (dependency graph) |
-| `deploy/` | Remote MCP deployment (Docker Compose, Caddy, auth) |
+| `deploy/` | Only the two owner-protected OAuth whitelists; the Hetzner deployment was retired 2026-11-29 to `fsh-guts/deprecated/hetzner-deploy/` |
 | `.github/workflows/` | CI/CD: Lean build, publish, blueprint, deploy |
 | `.claude/skills/` | AI skill definitions (local + synced packages) |
 | `scripts/` | Build, setup, and utility scripts |

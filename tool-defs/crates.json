@@ -56,6 +56,11 @@
       "libCrateTypes": [],
       "bins": [
         {
+          "name": "chi-word-exact",
+          "path": "src/bin/chi_word_exact.rs",
+          "requiredFeatures": []
+        },
+        {
           "name": "clarabel-certify",
           "path": "src/bin/clarabel_certify.rs",
           "requiredFeatures": [
@@ -279,6 +284,13 @@
         {
           "name": "tl-cable-qstar",
           "path": "src/bin/tl_cable_qstar.rs",
+          "requiredFeatures": [
+            "mpfr"
+          ]
+        },
+        {
+          "name": "two_row_tower_trace",
+          "path": "src/bin/two_row_tower_trace.rs",
           "requiredFeatures": [
             "mpfr"
           ]

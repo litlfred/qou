@@ -42,7 +42,8 @@ Base ring (§7c): generic `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` th
 with explicit `ℝ` archimedean specialisation in `§3`. Zero empirical literals.
 
 -- Ref: [hoefsmit1974] Ch. 2 (H_9 seminormal character evaluation)
--- Ref: [ram1991] Thm. 4.14 (Wenzl-Ocneanu principal specialisation weights)
+-- Ref: [ram1991] Thm. 4.14 (Frobenius formula for the H_f characters; the Markov weights
+--      themselves are Wenzl–Ocneanu, [wenzl1988], not this theorem)
 -- Ref: [leitner2026] bean qou-cds5; docs/audits/2026-08-08-binding-channel-convention-exposure.md
 -/
 

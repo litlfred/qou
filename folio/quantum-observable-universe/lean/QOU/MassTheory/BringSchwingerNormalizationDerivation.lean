@@ -140,11 +140,13 @@ section HabiroSkeinHierarchyAndBarInvolution
 variable {K : Type*} [Field K]
 
 /-- Asymmetric Iwahori–Hecke deformation parameter `ℏ_q = 1 - q⁻¹`
-(used in `em-coupling-fixed-point.lean` and `ElectroweakBringSchwingerBridge.ewHbarQ`). -/
+(used in `ElectroweakBringSchwingerBridge.ewHbarQ`; `em-coupling-fixed-point.lean` used it until
+2026-11-29 and now uses `q - q⁻¹`). -/
 def hbarQ (q : K) : K := 1 - q⁻¹
 
 /-- Balanced Hecke skein parameter `h = q - q⁻¹` from the quadratic relation `σ² = (q - q⁻¹)σ + 1`
-(used in `EmCouplingBringZeroMode.lean` and `FormLadderAnchorDominance.lean`). -/
+(used in `EmCouplingBringZeroMode.lean`, `FormLadderAnchorDominance.lean` and
+`em-coupling-fixed-point.lean`). -/
 def hHecke (q : K) : K := q - q⁻¹
 
 /-- Habiro's symmetric cyclotomic norm `δ_{\mathrm{Hab}}² = (q + q⁻¹) - 2 = -(1 - q)(1 - q⁻¹)`

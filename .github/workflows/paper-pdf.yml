@@ -83,11 +83,15 @@ jobs:
           fi
           ROOT=$PWD; . scripts/lib/paper-env.sh
           failed=""
+          # Every paper is staged, then all are published in ONE gh-pages
+          # commit: a push per paper kept gh-pages moving for ten minutes and
+          # the site publish lost its push race to it (2026-11-29).
+          STAGE=$(mktemp -d)
           for f in folio/*/*.ts; do
             slug=$(basename "$(dirname "$f")")
             [ "$f" = "folio/$slug/$slug.ts" ] || continue
             echo "::group::paper $slug"
-            if bash scripts/publish-paper-pdf.sh --paper "$slug"; then
+            if bash scripts/publish-paper-pdf.sh --paper "$slug" --stage "$STAGE"; then
               echo "::endgroup::"
             else
               echo "::endgroup::"
@@ -95,6 +99,14 @@ jobs:
               failed="$failed $slug"
             fi
           done
+          pairs=()
+          while IFS= read -r rel; do pairs+=("$rel=$STAGE/$rel"); done < <(cd "$STAGE" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
+          if [ ${#pairs[@]} -gt 0 ]; then
+            res=$(bash scripts/lib/gh-pages-put.sh -m "paper PDFs at $(git rev-parse --short HEAD)
+
+          Built by paper-pdf.yml from $(git rev-parse HEAD)." "${pairs[@]}")
+            echo "gh-pages commit: $res (${#pairs[@]} files)"
+          fi
           echo "not published:${failed:- none}"
           case " $failed " in *" $DEFAULT_PAPER "*) echo "::error::the default paper $DEFAULT_PAPER did not publish"; exit 1 ;; esac
 

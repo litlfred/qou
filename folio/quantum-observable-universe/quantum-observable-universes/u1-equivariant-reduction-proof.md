@@ -14,7 +14,10 @@ coordinate $\varphi \in S^1$.
 **Scope of the claim.**  The statement does *not* say the geometric
 fibre $\mathcal{S}_p$ itself collapses --- it remains
 $\mathbb{P}^1(\mathbb{C}) \cong S^2$.  What collapses is the
-$\mathrm{U}(1)$-invariant observable algebra, which reduces to
-functions on $S^1$ modulo the two polar fixed points.  The physical
-interpretation of this $S^1$ as the single $\mathrm{U}(1)$ phase
+observable algebra: the $\mathrm{U}(1)$-invariant observables reduce to
+functions on the orbit space $[0, \pi]$, and the equivariant observables
+of non-zero weight reduce, over the interior $(0, \pi)$, to sections of
+the free $\mathrm{U}(1)$-bundle whose fibre is the phase circle $S^1$
+(these vanish at the two polar fixed points).  The physical
+interpretation of this phase circle as the single $\mathrm{U}(1)$ phase
 tube is taken up in the chapter on nuclear interactions and binding. $\square$

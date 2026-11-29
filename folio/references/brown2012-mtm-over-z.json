@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brown2012-mtm-over-z",
+  "type": "article-journal",
+  "title": "Mixed Tate motives over Z",
+  "author": [
+    {
+      "family": "Brown",
+      "given": "Francis"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "175",
+  "issue": "2",
+  "page": "949-976",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.4007/annals.2012.175.2.10",
+  "URL": "https://arxiv.org/abs/1102.1312",
+  "note": "Journal, volume, issue, pages and DOI checked on the Annals of Mathematics page; arXiv:1102.1312. Thm 1.1: the motivic MZVs ζ^m(n_1,…,n_r) with all n_i ∈ {2,3} form a basis of the motivic MZVs (Hoffman's conjecture); consequently the motivic fundamental group of P^1 minus {0,1,∞} generates MT(Z). The coaction Δ of eq. (1.5) (Goncharov's formula) is the decomposition tool. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+}

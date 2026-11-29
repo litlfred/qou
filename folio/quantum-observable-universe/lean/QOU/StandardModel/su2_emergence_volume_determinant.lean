@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
-# QOU.su2_emergence_volume_determinant — gauge-group containment `G ⊆ SL(2)`
+# QOU.StandardModel.su2_emergence_volume_determinant — gauge-group containment `G ⊆ SL(2)`
 
 **Lemma** ([`lem:su2-emergence-volume-determinant`](../../../quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.md)).
 
@@ -42,7 +42,7 @@ membership, not the determinant equation itself).
 
 open Matrix
 
-namespace QOU
+namespace QOU.StandardModel
 
 /-- **`g ∈ SL(2)` from the volume constraint — archimedean realisation**
     ([`lem:su2-emergence-volume-determinant`]).
@@ -95,4 +95,4 @@ theorem su2_emergence_combined
   rw [Matrix.mem_specialUnitaryGroup_iff]
   exact ⟨Matrix.mem_unitaryGroup_iff.mpr h_dag, h_det⟩
 
-end QOU
+end QOU.StandardModel

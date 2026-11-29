@@ -14,6 +14,7 @@ export default corollary({
     "yekutieli2015",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration MassIdentityC is a structure recording archimedean mass data, a CR-compatible cycle and a non-negative integrand as fields; the identification of the categorical mass with Yekutieli's nonabelian multiplicative integral is not formalised." },
     {
       kind: "status",
       date: "2026-09-06",

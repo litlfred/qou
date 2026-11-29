@@ -1,12 +1,14 @@
+**Proof sketch.** The crossing number $c(T_{3,5}) = 10$ and the braid index $3$ are proved below from the standard results on torus knots; the numbered claims 1--3 are not, since they rest on the identification of the process $\gamma\gamma \to \nu\nu^{\sigma}$ with $T_{3,5}$, on the correspondence of one crossing with one Planck step, and on the informal arguments (iii) and (iv), none of which is derived.
+
 **Irreducibility of $c(T_{3,5}) = 10$.**
 
-The crossing number of a torus knot $T_{m,n}$ with $\gcd(m,n) = 1$ and $2 \leq m < n$ is:
+The crossing number of a torus knot $T_{m,n}$ with $\gcd(m,n) = 1$ and $2 \leq m < n$ is \cite{murasugi1996}:
 
 $$
   c(T_{m,n}) =  \min\bigl((m-1)n, (n-1)m\bigr).
 $$
 
-For $T_{3,5}$: $\min(2 \cdot 5, 4 \cdot 3) = \min(10, 12) = 10$. The $B_3$ representation $(\sigma_0\sigma_1)^5$ achieves this minimum. The braid index of $T_{3,5}$ is $\min(3, 5) = 3$ (Morton–Williams inequality). This confirms that $B_3$ provides the minimum strand count.
+For $T_{3,5}$: $\min(2 \cdot 5, 4 \cdot 3) = \min(10, 12) = 10$. The $B_3$ representation $(\sigma_0\sigma_1)^5$ achieves this minimum. The braid index of $T_{3,5}$ is $\min(3, 5) = 3$, by the Morton--Franks--Williams inequality \cite{morton1986,franks1987}. This confirms that $B_3$ provides the minimum strand count.
 
 **Irreducibility below 10 crossings:**
 

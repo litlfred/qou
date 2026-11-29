@@ -29,6 +29,11 @@ export default proposition({
     "restartable-witness",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration unified_iterative_correction proves that the step increments telescope to $\\Delta_{22}\\,w_{22}\\,(L_A - 2)$ for the single partition $(2,2)$; the per-partition formula $B_\\lambda(Z, N)$ for general $\\lambda$ and the vanishing of $u_\\lambda$ on one-dimensional blocks are not formalised.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Both are recorded in `QOU.MassTheory.UICFunctionalSelection`." },
     {
       kind: "refined-framing",

@@ -18,6 +18,7 @@ export default lemma({
     "unknot",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration linearVol_eq_zero_of_mem_span proves that a linear functional vanishing on a set vanishes on its span, which gives the clause that no linear map on H_n(q) extends the volume; the vanishing of the hyperbolic volume of the closures of 1 and σ_i^{±1} is not formalised." },
     {
       kind: "caveat",
       date: "2026-11-16",

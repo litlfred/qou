@@ -1,3 +1,5 @@
+**Proof sketch.** The expansion of $d_q^2$ into three terms and the vanishing of the outer two are proved below, as is the statement on $\xi$-invariant horizontal forms; the identity $d\circ\pi_V d + \pi_V d \circ d = \omega_V \wedge_q [\xi, \cdot\,]$ for the middle term is not derived, and the equivalence $d_q^2\alpha = 0 \iff (q = 1 \text{ or } [\xi,\alpha] = 0)$ further requires injectivity of $\omega_V \wedge_q (\cdot)$, which is not shown.
+
 Write $a = q^{-1}$ and $b = 1 - q^{-1}$, so $d_q = ad + b\pi_V d$.  Then
 
 ```tex
@@ -36,4 +38,14 @@ and $\pi_H + \pi_V = \mathrm{id}$, the middle term simplifies to
 $d(\pi_V d\alpha) + \pi_V d(d\alpha) = \omega_V \wedge_q [\xi, \alpha]$
 where $\omega_V = d(\pi_V(d1_A)) \in \Omega^2(A)$ is the curvature
 of the weight projection --- a canonical $2$-form measuring the
-failure of the horizontal distribution to be integrable.  $\square$
+failure of the horizontal distribution to be integrable.
+
+*$\xi$-invariant horizontal forms.*  In the Reeb decomposition the
+vertical projection is $\pi_V = \varTheta_A \wedge \iota_\xi$, since
+$\varTheta_A(\xi) = 1$ and $\iota_\xi$ vanishes on horizontal forms.  Let
+$\alpha$ be horizontal, $\iota_\xi\alpha = 0$, and $\xi$-invariant,
+$\mathcal{L}_\xi\alpha = 0$.  Cartan's formula gives
+$\iota_\xi d\alpha = \mathcal{L}_\xi\alpha - d\iota_\xi\alpha = 0$, so
+$\pi_V d\alpha = 0$ and $d_q\alpha = q^{-1}d\alpha$.  The form $d\alpha$ is
+again horizontal and, since $\mathcal{L}_\xi$ commutes with $d$,
+$\xi$-invariant; hence $d_q^2\alpha = q^{-2}d^2\alpha = 0$.  $\square$
