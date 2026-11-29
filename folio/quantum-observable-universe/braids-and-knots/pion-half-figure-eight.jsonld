@@ -28,7 +28,7 @@
     "eigenvalue-phase",
     "lepton-meson-bridge"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.pion_eq_half_figure_eight_phase",
+  "leanRef": "qou:QOU.BraidsAndKnots.pion_half_figure_eight_traces",
   "text": "pion-half-figure-eight.md",
   "leanSource": "pion-half-figure-eight.lean",
   "provenance": "authored"

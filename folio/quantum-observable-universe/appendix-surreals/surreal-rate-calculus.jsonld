@@ -30,7 +30,7 @@
     "classical-limit",
     "millennium-problem"
   ],
-  "leanRef": "qou:QOU.BringsSurface.SurrealRateCalculus",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_rate_calculus_conditional",
   "text": "surreal-rate-calculus.md",
   "provenance": "authored"
 }
