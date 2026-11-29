@@ -1,8 +1,8 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "pl-knot-topology",
-  "commit": "8e46ebb1036f0ac8d794f24bed156bea3ec5c9ed",
-  "commitDate": "2026-11-29T16:42:04+01:00",
+  "commit": "22c9561a971fba780e561176162a5f9fa31f6e41",
+  "commitDate": "2026-11-29T16:43:29+01:00",
   "pages": 9,
   "bytes": 484100,
   "latexErrors": 0,
