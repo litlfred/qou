@@ -411,4 +411,88 @@ theorem gap_le_direct_repair {n : Type*} [Fintype n] [DecidableEq n]
 
 end Assembled
 
+/-! ## (D) The full test as a minimum, so that `hmin` is a theorem
+
+The full three-particle test is a linear program over mixtures of states: weights
+`w : ι → ℝ`, nonnegative, summing to one, whose matrix `∑ w i • ρ i` is PSD. Its value
+`gFull` is the infimum of the cost `∑ w i * c i` over that set. With nonnegative costs
+the infimum is bounded below, and any feasible mixture costs at least `gFull`. This
+discharges the hypothesis `hmin` used above: a PSD repair of the chain mixture by a state
+`s₀` is itself a feasible mixture. -/
+
+section FullTest
+
+variable {ι n : Type*} [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n]
+
+/-- A mixture `w` is feasible for the full test with state matrices `ρ`. -/
+def Feasible (ρ : ι → Matrix n n ℝ) (w : ι → ℝ) : Prop :=
+  (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ (∑ i, w i • ρ i).PosSemidef
+
+/-- The cost of a mixture. -/
+def mixCost (c : ι → ℝ) (w : ι → ℝ) : ℝ := ∑ i, w i * c i
+
+/-- The value of the full test: the infimum of the cost over feasible mixtures. -/
+noncomputable def gFull (ρ : ι → Matrix n n ℝ) (c : ι → ℝ) : ℝ :=
+  sInf (mixCost c '' {w | Feasible ρ w})
+
+omit [DecidableEq ι] [DecidableEq n] in
+theorem gFull_le {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i)
+    {w : ι → ℝ} (hw : Feasible ρ w) : gFull ρ c ≤ mixCost c w := by
+  refine csInf_le ⟨0, ?_⟩ ⟨w, hw, rfl⟩
+  rintro _ ⟨v, hv, rfl⟩
+  exact Finset.sum_nonneg fun i _ => mul_nonneg (hv.1 i) (hc i)
+
+/-- **`hmin` holds for the full test.** If `w_ch` is a probability vector and the repair
+`(1-ε) X + ε ρ(s₀)` of its matrix `X = ∑ w_ch i • ρ i` is PSD, then the full value is at
+most `(1-ε) cost(w_ch) + ε c(s₀)`. -/
+theorem gFull_le_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i)
+    {wch : ι → ℝ} (hnn : ∀ i, 0 ≤ wch i) (hsum : ∑ i, wch i = 1) (s₀ : ι)
+    {ε : ℝ} (he0 : 0 ≤ ε) (he1 : ε ≤ 1)
+    (hpsd : ((1 - ε) • (∑ i, wch i • ρ i) + ε • ρ s₀).PosSemidef) :
+    gFull ρ c ≤ (1 - ε) * mixCost c wch + ε * c s₀ := by
+  set w : ι → ℝ := fun i => (1 - ε) * wch i + ε * (Pi.single s₀ (1 : ℝ) : ι → ℝ) i with hw
+  have hfeas : Feasible ρ w := by
+    refine ⟨fun i => ?_, ?_, ?_⟩
+    · have : 0 ≤ (Pi.single s₀ (1 : ℝ) : ι → ℝ) i := by
+        by_cases h : i = s₀
+        · subst h; simp
+        · simp [h]
+      have := mul_nonneg (sub_nonneg.mpr he1) (hnn i)
+      have := mul_nonneg he0 ‹0 ≤ (Pi.single s₀ (1 : ℝ) : ι → ℝ) i›
+      simp only [hw]; linarith
+    · simp only [hw, Finset.sum_add_distrib, ← Finset.mul_sum, hsum,
+        Finset.sum_pi_single', Finset.mem_univ, if_true]
+      ring
+    · convert hpsd using 1
+      simp only [hw, add_smul, Finset.sum_add_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      congr 2
+      rw [Finset.sum_eq_single s₀]
+      · simp
+      · intro b _ hb; simp [Pi.single_apply, hb]
+      · simp
+  have h := gFull_le hc hfeas
+  have hcost : mixCost c w = (1 - ε) * mixCost c wch + ε * c s₀ := by
+    simp only [mixCost, hw, add_mul, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
+    congr 2
+    rw [Finset.sum_eq_single s₀]
+    · simp
+    · intro b _ hb; simp [Pi.single_apply, hb]
+    · simp
+  linarith
+
+/-- **Direct repair bound, with `hmin` proved.** Same conclusion as
+`gap_le_direct_repair`, where `g*` is now the value `gFull` of the full test, the chain
+mixture `w_ch` has cost `g_chain ≥ 18.919`, and `s₀` has cost `34`. The only remaining
+named input is the numerical PSD certificate `hpass`. -/
+theorem gFull_gap_le_direct_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i)
+    {wch : ι → ℝ} (hnn : ∀ i, 0 ≤ wch i) (hsum : ∑ i, wch i = 1) (s₀ : ι)
+    (hc₀ : c s₀ = 34) (hg : 18.919 ≤ mixCost c wch)
+    (hpass : ((1 - (0.4241 : ℝ)) • (∑ i, wch i • ρ i) + (0.4241 : ℝ) • ρ s₀).PosSemidef) :
+    gFull ρ c - mixCost c wch ≤ 6.396 := by
+  have := gFull_le_repair hc hnn hsum s₀ (by norm_num) (by norm_num) hpass
+  rw [hc₀] at this
+  linarith
+
+end FullTest
+
 end QOU.Confinement.PimsnerPopaGap
