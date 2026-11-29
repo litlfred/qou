@@ -580,6 +580,15 @@ GATES=(
   # errors) rather than repository facts. Green on arrival (0 live across 3,900+
   # folio/**/*.qa.json sidecars; bean qou-zkia).
   "QA evidence provenance|scripts/qa-evidence-provenance-gate.py|--strict|yes|yes"
+
+  # ADVISORY. Provenance DELETION by a producer re-run: a changed witness that
+  # lost scriptFile / commitSha / engine / auditOnly present at HEAD or at the
+  # merge-base. The provenance audits above count over witnesses that HAVE the
+  # fields, so a deletion shrinks their denominator instead of failing; the
+  # in-writer guard is bypassed by producers that json.dump directly. Keys on
+  # the file, so it is free when no witness changed. Bean qou-4un2. Advisory
+  # under the 2026-11-27 no-red-gates ruling.
+  "witness provenance drop|scripts/witness-provenance-drop-check.py||yes|no"
 )
 
 if [ "${1:-}" = "--list" ]; then
