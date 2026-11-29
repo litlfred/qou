@@ -21,7 +21,6 @@ $$
 $$
 
 normalised so $\mathrm{tr}_M(1) = \sum_\lambda y_\lambda d_\lambda = 1$.
-$\square$
 
 ## Specialisation at $z = q^3/(q^2+1)$
 
@@ -51,4 +50,4 @@ The two legs are the principal-specialisation route above and the $q$-integer
 closed form; they agree **identically**, not to a numerical tolerance, and
 $\sum_\lambda y_\lambda d_\lambda = 1$ holds exactly at each $n$.
 
-No independent numerical cross-check of the bridge at $z = q^3/(q^2+1)$ is recorded here.
+No independent numerical cross-check of the bridge at $z = q^3/(q^2+1)$ is recorded here. $\square$

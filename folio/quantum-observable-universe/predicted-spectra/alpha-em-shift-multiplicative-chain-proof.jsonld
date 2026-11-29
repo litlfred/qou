@@ -13,7 +13,7 @@
   ],
   "label": "prf:alpha-em-shift-multiplicative-chain",
   "kind": "proof",
-  "title": "Proof of alpha em shift multiplicative chain",
+  "title": "Proof of Multiplicative-chain index identity",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-alpha-em-shift-multiplicative-chain"
   ],

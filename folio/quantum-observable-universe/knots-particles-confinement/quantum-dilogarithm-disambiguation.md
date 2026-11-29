@@ -2,7 +2,7 @@
 
 | Name | Symbol | Closed form | Behaviour near $z = 1$ |
 |---|---|---|---|
-| **Quantum dilogarithm product** | $\Phi_q(z)$ | $\prod_{k=1}^{\infty} (1 - q^{-k}z)^{-1}$ | Unbounded ($\Phi_q(0.989) \approx 6.7 \cdot 10^5$ at $q_0$) |
+| **:defterm[Quantum dilogarithm product]{#quantum-dilogarithm-disambiguation}** | $\Phi_q(z)$ | $\prod_{k=1}^{\infty} (1 - q^{-k}z)^{-1}$ | Unbounded ($\Phi_q(0.989) \approx 6.7 \cdot 10^5$ at $q_0$) |
 | **Symmetric q-dilogarithm (Kashaev limit)** | $\mathrm{Li}_2^q(z)$ | $\sum_{n \geq 1} \dfrac{z^n}{n \cdot [n]_q}$ | Bounded; $-\mathrm{Li}_2^q(-z) \in [0.1, 0.82]$ for $z \in (0,1)$ at $q_0$ |
 
 *The historical paper-level identity:*

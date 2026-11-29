@@ -1,7 +1,7 @@
 One anchors the critical temperatures using the $S^3$-boundary action $\mathfrak{S}_q^{(\partial)}$. For a molecular liquid, this boundary action explicitly embodies a braid realization: it rigorously represents the hydrogen-bond network cohesion. This cohesion is strictly gated by the discrete $\mathrm{sp}^3 \leftrightarrow \mathrm{pure}\text{-}p$ flip dictating the bond angle.
 
 **The hydrogen bond as an $h^2$-suppressed crossing.** 
-A covalent $X$–$H$ bond constitutes a $\sigma$-crossing (the shared trefoil). A hydrogen bond $X\!-\!H\cdots Y$ acts as the weak inter-molecular crossing between the donor $\sigma$ and the acceptor lone pair. It sits suppressed by the square of the aether $q$-deformation parameter $h = q_0 - q_0^{-1}$:
+A covalent $X$–$H$ bond constitutes a $\sigma$-crossing (the shared trefoil). A hydrogen bond $X\!-\!H\cdots Y$ acts as the weak inter-molecular crossing between the donor $\sigma$ and the acceptor lone pair. It sits suppressed by the square of the :refterm[aether]{#aether} $q$-deformation parameter $h = q_0 - q_0^{-1}$:
 $$
   E_{\mathrm{HB}} = h^2 E_{\mathrm{cov}}, \qquad h^2 \approx {{ qou.computations.hbond-categorical-action.data.h_squared_hbond_ratio | precision: 4 }}.
 $$

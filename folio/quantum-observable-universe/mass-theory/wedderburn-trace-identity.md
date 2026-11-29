@@ -13,5 +13,5 @@ $$
 *Equivalently $\mathrm{tr}_M(\mathbf{1}) = \sum_\lambda y_\lambda\,\chi^\lambda(\mathbf{1}) = \sum_\lambda y_\lambda d_\lambda = 1$: the Markov trace of the identity is unit, so the weights $y_\lambda$ partition the total Markov weight among the irreducibles.*
 
 The normalization's role in the descent decomposition of mass, the
-scale-versus-weight distinction, and the classical limit are collected in
+scale-versus-weight distinction, and the :refterm[classical limit]{#classical-limit-functor} are collected in
 [the Wedderburn trace-identity context](#rem:wedderburn-trace-identity-context).

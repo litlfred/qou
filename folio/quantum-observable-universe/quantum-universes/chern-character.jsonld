@@ -36,7 +36,7 @@
   "defines": [
     "chern-character"
   ],
-  "leanRef": "qou:QOU.Core.GrothendieckChern.chernCharacter",
+  "leanRef": "qou:QOU.GrothendieckChern.chernCharacter",
   "text": "chern-character.md",
   "provenance": "authored"
 }

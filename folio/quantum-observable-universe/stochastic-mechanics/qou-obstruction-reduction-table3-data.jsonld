@@ -13,7 +13,7 @@
   ],
   "label": "tbl:qou-obstruction-reduction-table3-data",
   "kind": "table",
-  "title": "Table 3 from thm:qou-obstruction-reduction",
+  "title": "Kummer-level reductions of the $\\chi = -6$ Euler obstruction",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
   ],

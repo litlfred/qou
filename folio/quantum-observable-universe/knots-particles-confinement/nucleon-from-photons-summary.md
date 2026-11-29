@@ -17,11 +17,11 @@ $$
 | $\gamma\gamma$ collision | 2 photons | $q\bar{q}$ pair | $0$ | $0$ | $0$ |
 | Quark selection | 3 pairs | 3 quarks + 3 antiquarks | $\pm 1$ | $0$ | $\pm 1$ |
 | $\mathcal{B}_3$ confinement | 3 quarks | nucleon | $+1$ | $0$ | $0,+1$ |
-| Hopf link $\oplus e^-$ | nucleon + electron | atom | $+1$ | $+1$ | $0$ |
+| Hopf link $\oplus e^-$ | nucleon + :refterm[electron]{#electron-knot} | atom | $+1$ | $+1$ | $0$ |
 
-Baryon number, lepton number, and electric charge remain conserved at every step.
+Baryon number, :refterm[lepton number]{#lepton-number-categorical}, and electric charge remain conserved at every step.
 
 1. **Confinement is derived**: Minimum action selects $\mathcal{B}_3$ among operators matching the physical nucleon net.
-2. **Beta decay channel**: The $e^-$ coefficient in the confined nucleon normal form defines the categorical beta decay channel.
+2. **:refterm[Beta decay]{#beta-decay-skein} channel**: The $e^-$ coefficient in the confined nucleon normal form defines the categorical beta decay channel.
 3. **Confinement universality**: The nucleon normal form depends solely on $q_0$ and quark flavors.
 4. **Shell closure**: Shell configuration deficits dictate stability.

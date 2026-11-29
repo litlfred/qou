@@ -15,7 +15,8 @@
   "kind": "conjecture",
   "title": "Big Bang and heat-death functors as evaluations at named surreal endpoints",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
+    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart",
+    "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus"
   ],
   "cites": [
     "references/conway1976"
@@ -31,7 +32,7 @@
     "open-problem",
     "speculative"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.BigBangHeatDeath",
+  "leanRef": "qou:QOU.AppendixSurreals.BigBangHeatDeath",
   "text": "bigbang-heatdeath.md",
   "provenance": "authored"
 }

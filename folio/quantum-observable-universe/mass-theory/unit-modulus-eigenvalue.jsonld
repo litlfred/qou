@@ -26,7 +26,7 @@
     "wedderburn",
     "standard-rep"
   ],
-  "leanRef": "qou:BraidKnotOctonion.UnitModulusEigenvalue.borromean_trace_standard",
+  "leanRef": "qou:QOU.BraidsAndKnots.borromean_trace_standard",
   "text": "unit-modulus-eigenvalue.md",
   "provenance": "authored"
 }

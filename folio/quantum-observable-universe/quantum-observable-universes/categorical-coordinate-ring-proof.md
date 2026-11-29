@@ -22,7 +22,7 @@ $\langle q \rangle$ — forcing the *semi*direct (not direct) product.
 Equivalent reading: $q$ and $q^{-1}$ are the two eigenvalues of the
 braiding ($\lambda_+ = q$, $\lambda_- = -q^{-1}$), and the chart-swap
 is exactly the involution exchanging them
-([rem:braiding-unit-circle-convention](#rem:braiding-unit-circle-convention)).
+([the unit-circle convention for the braiding eigenvalue](#rem:braiding-unit-circle-convention)).
 
 The same semidirect persists in the commutative limit: in
 $R[i, q^{\pm 1}]$ the chart-swap acts on the $i$-generator by
@@ -34,7 +34,7 @@ $$
 since the Galois action $\mathrm{Gal}(R[i]/R) = \mathbb{Z}_2$ on
 $\pm i$ coincides with the chart-swap $\mathbb{Z}_2$ (one
 $\mathbb{Z}_2$, three faces — chart-swap, Galois, braiding orientation
-— per [rem:i-as-braiding-orientation](#rem:i-as-braiding-orientation)).
+— see [the imaginary unit $i$ as braiding-orientation datum](#rem:i-as-braiding-orientation)).
 
 Universality: any $R$-algebra $S$ satisfying (1) and (2) admits a
 unique $R$-algebra homomorphism $R[q, q^{-1}] \to S$ sending the
@@ -44,9 +44,8 @@ $R[q, q^{-1}][i]/(i^2 + 1) \to S$ sending $i$ to the chosen square
 root (universal property of polynomial-ring quotients).
 
 The two structural pieces — invertible scaling generator and
-square root of involution-eigenvalue — are exactly the data
-recorded by the affine-chart-origin remark
-([rem:affine-chart-origin-of-i-and-q](#rem:affine-chart-origin-of-i-and-q)).  $\square$
+square root of involution-eigenvalue — are the data
+recorded in [affine-chart origin of the categorical coordinates $i$ and $q$](#rem:affine-chart-origin-of-i-and-q).
 
 **Specialisations.**
 
@@ -57,12 +56,11 @@ recorded by the affine-chart-origin remark
 | $q \mapsto e^{2\pi i/N}$, $R = \mathbb{C}$ | $\mathbb{C}$ | Root-of-unity (anyonic) limit |
 | Universal $R = \mathbb{Z}$ | $\mathbb{Z}[i, q, q^{-1}]$ | Lusztig integral form with $i$ |
 
-**Relation to existing structure.**  The proposition is a
-*structural* statement: it does not add new categorical content
-beyond ([rem:affine-chart-origin-of-i-and-q](#rem:affine-chart-origin-of-i-and-q))
+**Relation to existing structure.**  The proposition does not add new categorical content
+beyond [affine-chart origin of the categorical coordinates $i$ and $q$](#rem:affine-chart-origin-of-i-and-q),
 but pins down the universal $R$-algebra extension that makes the
-informal categorical-coordinate principle precise.  The convention
-$q := \lambda_+$ ([rem:braiding-unit-circle-convention](#rem:braiding-unit-circle-convention))
+categorical-coordinate construction precise.  The convention
+$q := \lambda_+$ ([the unit-circle convention for the braiding eigenvalue](#rem:braiding-unit-circle-convention))
 fixes which Laurent generator is named $q$; the sign of $i$ is
 fixed by the braiding orientation
-([rem:i-as-braiding-orientation](#rem:i-as-braiding-orientation)).
+([the imaginary unit $i$ as braiding-orientation datum](#rem:i-as-braiding-orientation)). $\square$

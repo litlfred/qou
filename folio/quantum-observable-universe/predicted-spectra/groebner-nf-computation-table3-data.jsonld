@@ -13,7 +13,7 @@
   ],
   "label": "tbl:groebner-nf-computation-table3-data",
   "kind": "table",
-  "title": "Table 3 from rem:groebner-nf-computation",
+  "title": "Pauli-suppression factors $F_{\\mathrm{Pauli}}^{(A)}$ across light nuclei and doubly magic closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-groebner-nf-computation"
   ],

@@ -14,12 +14,18 @@
   "label": "def:confined-particle",
   "kind": "definition",
   "title": "Confined particle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-confinement-level"
+  ],
   "tags": [
     "confinement",
     "particle",
     "markov-class",
     "groebner-shirshov",
     "naming"
+  ],
+  "defines": [
+    "confined-particle"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.ConfinedParticle",
   "text": "confined-particle.md",

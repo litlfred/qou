@@ -24,7 +24,7 @@
     "linear-chain",
     "multiplicity"
   ],
-  "leanRef": "qou:QOU.MassTheory.LinearChainBondCount.linear_chain_cluster_measure",
+  "leanRef": "qou:QOU.Mass.linear_chain_cluster_measure",
   "text": "linear-chain-bond-count.md",
   "provenance": "authored"
 }

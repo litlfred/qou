@@ -15,7 +15,11 @@
   "kind": "proposition",
   "title": "Surreal rate calculus for the classical-limit scaling laws",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze"
+    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
+    "papers/quantum-observable-universe/blocks/rem-conway-normal-form",
+    "papers/quantum-observable-universe/blocks/rem-calculus-up-to-epsilon",
+    "papers/quantum-observable-universe/blocks/def-q-from-epsilon",
+    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse"
   ],
   "tags": [
     "surreal",

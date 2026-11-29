@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-comparison-table-table3-data",
   "kind": "table",
-  "title": "Table 3 from rem:mass-comparison-table",
+  "title": "Unbound constituent-nucleon sums versus observed light-nuclear masses and binding energies",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
   ],

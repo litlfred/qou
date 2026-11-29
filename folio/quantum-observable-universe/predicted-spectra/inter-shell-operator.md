@@ -1,4 +1,4 @@
-Let shell $\ell$ contain $n_s$ nucleons and be closed. The **inter-shell operator** of shell $\ell$ is
+Let shell $\ell$ contain $n_s$ nucleons and be closed. The **:defterm[inter-shell operator]{#inter-shell-operator}** of shell $\ell$ is
 
 $$
   \Phi_{\mathrm{shell}}^{(\ell)} \colon H_A(q) \to H_{A+1}(q),

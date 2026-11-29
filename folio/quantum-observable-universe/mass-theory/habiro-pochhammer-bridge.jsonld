@@ -29,7 +29,7 @@
     "normalization-bridge",
     "1ppQ"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HabiroPochhammerBridge",
+  "leanRef": "qou:QOU.BraidKnot.HabiroPochhammerBridge",
   "text": "habiro-pochhammer-bridge.md",
   "leanSource": "habiro-pochhammer-bridge.lean",
   "provenance": "authored"

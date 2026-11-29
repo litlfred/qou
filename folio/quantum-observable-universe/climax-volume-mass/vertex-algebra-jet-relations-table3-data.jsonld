@@ -13,7 +13,7 @@
   ],
   "label": "tbl:vertex-algebra-jet-relations-table3-data",
   "kind": "table",
-  "title": "Data table 3 from prop:vertex-algebra-jet-relations",
+  "title": "Level-$n$ horizontal differential, $q$-curvature obstruction, and trace normalisation relations",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-jet-relations"
   ],

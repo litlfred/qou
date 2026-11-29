@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:mass-comparison-table-table2-data",
-  title: "Table 2 from rem:mass-comparison-table",
+  title: "Leading-order baryon mass outputs compared with CODATA values",
   uses: ["rem:mass-comparison-table"],
   tags: ["extracted-table"],
   computation: {

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:schrodinger-color-falsifiability-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:schrodinger-color-falsifiability",
+  "title": "Empirical decision intervals on the curvature parameter $\\eta$ for $q$-chromaticity falsifiability",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-schrodinger-color-falsifiability"
   ],

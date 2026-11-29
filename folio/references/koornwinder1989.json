@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koornwinder1989",
+  "type": "article-journal",
+  "title": "Representations of the twisted $SU(2)$ quantum group and some $q$-hypergeometric orthogonal polynomials",
+  "author": [
+    {
+      "family": "Koornwinder",
+      "given": "Tom H."
+    }
+  ],
+  "container-title": "Indagationes Mathematicae (Proceedings)",
+  "volume": "92",
+  "issue": "1",
+  "page": "97-117",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "DOI": "10.1016/S1385-7258(89)80020-4",
+  "URL": "https://doi.org/10.1016/S1385-7258(89)80020-4"
+}

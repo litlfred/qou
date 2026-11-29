@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:derived-atom",
+  defines: ["derived-atom"],
   title: "Derived atom $\\mathcal{A}(Z, N)$ from pair production",
   lean: {
     ref: "qou:QOU.Confinement.DerivedAtom",

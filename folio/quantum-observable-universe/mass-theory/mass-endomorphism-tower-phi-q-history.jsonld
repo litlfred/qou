@@ -13,7 +13,7 @@
   ],
   "label": "rem:mass-endomorphism-tower-phi-q-history",
   "kind": "remark",
-  "title": "Why $\\mathrm{Li}_2^q$ replaced the Faddeev $\\Phi_q$ form in the mass tower",
+  "title": "Replacement of the Faddeev $\\Phi_q$ form by $\\mathrm{Li}_2^q$ in the mass tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:habiro-expansion-atomic",
   "kind": "proof",
-  "title": "Proof of habiro expansion atomic",
+  "title": "Proof of Atomic-braid Habiro expansion: integrality and termination",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-habiro-expansion-atomic"
   ],

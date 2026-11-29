@@ -1,6 +1,6 @@
 Metallic character strengthens as the residual sub-link $R$ shrinks and the shell number $n$ grows. Francium ($p = 87$) extremises both conditions.
 
-**Francium's electron cloud.**
+**Francium's :refterm[electron]{#electron-knot} cloud.**
 Francium partitions its $87$ electrons as:
 
 $$
@@ -15,7 +15,7 @@ $$
 The inner $86$ electrons form the radon core. These six fully closed sub-Hopf links interlock every electron. The $87$th electron sits alone in shell $n = 7$. This single loose electron weakly Hopf-links to the core.
 
 **Extremality of francium.**
-Francium minimises the outermost crossing energy in two ways:
+Francium minimises the outermost :refterm[crossing energy]{#crossing-energy} in two ways:
 
 1. **Minimal residual**: $|R| = 1$. The lone electron lacks an interlocking partner. It occupies an open linking site without compensating closure. Elements with $|R| \geq 2$ exhibit partial interlocking among residual electrons. This raises detachment energy.
 2. **Maximal shell depth**: $n = 7$. The crossing energy scales as $\mathfrak{E}_{\mathrm{cross}} \propto 1/n^2$. The $n = 7$ electron is the most weakly bound alkali electron.

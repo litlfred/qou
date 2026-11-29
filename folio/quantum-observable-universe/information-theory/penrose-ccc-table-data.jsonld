@@ -13,7 +13,7 @@
   ],
   "label": "tbl:penrose-ccc-table-data",
   "kind": "table",
-  "title": "Data table from rem:penrose-ccc",
+  "title": "Correspondence between conformal cyclic cosmology and jet-horizon quotients",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-penrose-ccc"
   ],

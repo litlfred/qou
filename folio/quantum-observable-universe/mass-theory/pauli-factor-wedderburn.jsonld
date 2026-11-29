@@ -26,7 +26,7 @@
     "trace-ratio",
     "fermion-statistics"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.pauli_factor_wedderburn",
+  "leanRef": "qou:QOU.BraidKnot.pauli_factor_wedderburn",
   "text": "pauli-factor-wedderburn.md",
   "leanSource": "pauli-factor-wedderburn.lean",
   "provenance": "authored"

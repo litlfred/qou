@@ -23,7 +23,10 @@
     "substrate",
     "vacuum"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.FrobeniusHopfAether",
+  "defines": [
+    "frobenius-hopf-aether"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.FrobeniusHopfAether",
   "text": "frobenius-hopf-substrate.md",
   "leanSource": "frobenius-hopf-substrate.lean",
   "provenance": "authored"

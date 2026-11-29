@@ -29,7 +29,7 @@
     "archimedean",
     "beta-decay"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.ArchimedeanRemainderExponentialDecay",
+  "leanRef": "qou:QOU.Interactions.ArchimedeanRemainderExponentialDecay",
   "text": "archimedean-remainder-exponential-decay.md",
   "leanSource": "archimedean-remainder-exponential-decay.lean",
   "provenance": "authored"

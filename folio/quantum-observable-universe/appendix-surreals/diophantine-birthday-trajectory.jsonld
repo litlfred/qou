@@ -29,7 +29,7 @@
     "gonshor",
     "dyadic-approximation"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.liouvilleWith_separates",
+  "leanRef": "qou:QOU.AppendixSurreals.liouvilleWith_separates",
   "text": "diophantine-birthday-trajectory.md",
   "provenance": "authored"
 }

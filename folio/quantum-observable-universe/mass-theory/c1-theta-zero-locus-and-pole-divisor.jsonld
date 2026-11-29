@@ -24,7 +24,7 @@
     "c1",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.C1Poles.qThetaC_eq_zero_iff",
+  "leanRef": "qou:QOU.QBeta.C1Poles.qThetaC_eq_zero_iff",
   "text": "c1-theta-zero-locus-and-pole-divisor.md",
   "provenance": "authored"
 }

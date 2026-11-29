@@ -13,7 +13,7 @@
   ],
   "label": "rem:hecke-algebra-type-scaffold",
   "kind": "remark",
-  "title": "Iwahori-Hecke algebra $H_n(R, q)$: the Lean type and its defining relations",
+  "title": "Algebraic carrier and defining relations of the Iwahori–Hecke algebra $H_n(R, q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-h3-hecke-idempotents"
   ],

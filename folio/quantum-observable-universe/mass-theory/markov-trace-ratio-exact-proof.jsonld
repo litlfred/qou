@@ -13,7 +13,7 @@
   ],
   "label": "prf:markov-trace-ratio-exact",
   "kind": "proof",
-  "title": "Proof of markov trace ratio exact",
+  "title": "Proof of Ratios of Markov traces are normalization-independent",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-ratio-exact"
   ],

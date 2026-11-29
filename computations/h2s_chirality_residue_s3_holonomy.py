@@ -36,9 +36,11 @@ from pathlib import Path
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
+_QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                      if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])
 for _p in (str(_HERE),
-           str(_HERE.parents[1] / "tools" / "pyhecke" / "python"),
-           str(_HERE.parents[1] / "tools" / "qou-substrate" / "python")):
+           str(_QOU_ROOT / "tools" / "pyhecke" / "python"),
+           str(_QOU_ROOT / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401

@@ -5,13 +5,12 @@ for every $\lambda$.  Substituting in
 $a_\mathcal{K} = \sum_\lambda w_\lambda \cdot
 \chi_\lambda(\beta_\mathcal{K})\,\chi_\lambda(\beta_\mathcal{K}^*) / \chi_\lambda(\mathbf{1})^2$
 yields the displayed expression.
-$\square$
 
 **Worked example ($\mathcal{K} = 4_1$ in $B_3$).** Take the
 figure-eight braid
 $\beta_{4_1} = \sigma_1\,\sigma_2^{-1}\,\sigma_1\,\sigma_2^{-1}$.
 Direct computation of the Hoefsmit characters on the three
-partitions $\lambda \vdash 3$ at the aether $q_0$ gives:
+partitions $\lambda \vdash 3$ at the :refterm[aether]{#aether} $q_0$ gives:
 
 | $\lambda$ | $\chi_\lambda(\beta_{4_1})$ | $\chi_\lambda(\beta_{4_1}^*)$ | match? |
 |-----------|---:|---:|---|
@@ -32,5 +31,5 @@ $$
 
 This is the alternating-block projection used in the
 ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$ formulas — not a fitted
-ansatz.
+ansatz. $\square$
 

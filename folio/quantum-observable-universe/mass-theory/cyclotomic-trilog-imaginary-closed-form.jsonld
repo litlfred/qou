@@ -31,7 +31,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:BraidKnotOctonion.CyclotomicTrilogImaginary.imLi3_zeta_hasSum",
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicTrilogImaginary.imLi3_zeta_hasSum",
   "text": "cyclotomic-trilog-imaginary-closed-form.md",
   "provenance": "authored"
 }

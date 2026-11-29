@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-hodge-star",
+  defines: ["categorical-hodge-star"],
   title: "Categorical Hodge star",
   lean: { ref: "qou:QOU.CatHodgeInvolution",
     validation: "not_checked",

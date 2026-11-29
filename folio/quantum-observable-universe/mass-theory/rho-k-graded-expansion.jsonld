@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Graded expansion of the categorical density $\\rho_K = \\rho_K^{\\mathrm{LO}} + \\rho_K^{\\text{single-gen}} + \\rho_K^{\\text{pair-gen}} + \\dots$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf"
+    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf",
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
   "cites": [
     "references/wenzl1988"
@@ -28,7 +29,7 @@
     "brane-tower",
     "wedderburn-coupling"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.rhoKGradedExpansion",
+  "leanRef": "qou:QOU.BraidKnot.GradedRhoKExpansion.rhoKGradedExpansion",
   "text": "rho-k-graded-expansion.md",
   "leanSource": "rho-k-graded-expansion.lean",
   "provenance": "authored"

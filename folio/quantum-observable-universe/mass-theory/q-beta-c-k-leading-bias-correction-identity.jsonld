@@ -30,7 +30,7 @@
     "bias-correction",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg",
+  "leanRef": "qou:QOU.QBeta.CkLeadingBiasCorrection.bias_correction_recovers_alg",
   "text": "q-beta-c-k-leading-bias-correction-identity.md",
   "leanSource": "q-beta-c-k-leading-bias-correction-identity.lean",
   "provenance": "authored"

@@ -30,7 +30,7 @@ The trace-level split follows because $\tau$ is exact: it preserves the
 idempotent splitting $\hat{\tau}_n$, and the Markov trace is linear.
 This step is a theorem once the element splits. It does not give the
 norm-level decomposition of the mass, which is
-[conj:topological-mass](#conj:topological-mass).
+[the topological decomposition of mass](#conj:topological-mass).
 
 In the archimedean realisation, the conjectured closed form is
 ([topological mass formula](#conj:topological-mass-formula)):

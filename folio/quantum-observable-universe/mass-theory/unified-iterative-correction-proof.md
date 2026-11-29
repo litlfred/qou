@@ -1,4 +1,4 @@
-By [prop:mass-coefficient-shadow-price](#prop:mass-coefficient-shadow-price),
+By [Frobenius shadow-price mass coefficients](#prop:mass-coefficient-shadow-price),
 the BW coefficient of partition $\lambda$ is the LP-dual variable
 $u_\lambda^* = C_\lambda \cdot S_\lambda(Z, N, A)$.  The
 categorical scale $C_\lambda = m_e \cdot H_q(\lambda)$ (the
@@ -9,7 +9,7 @@ realised at each step as $\ln|\mathrm{tr}\,\mathbf{M}_\lambda^{(0..A)}| -
 \ln d_\lambda$ via the Young seminormal representation.
 
 For $\lambda = (2,2) \vdash 4$ this recovers the dedicated Wigner
-identity ([prop:wigner-np-pairing](#prop:wigner-np-pairing)):
+identity ([the Wigner $np$-pairing identity](#prop:wigner-np-pairing)):
 $H_q((2,2)) = [3]_q \cdot [2]_q^2$; for $\lambda = (2,1) \vdash 3$
 it reproduces the volume / surface / Coulomb decomposition
 through their image under the Wedderburn embedding — a step this
@@ -65,7 +65,7 @@ By the [Markov-trace normalization](#prop:wedderburn-trace-identity)
 (the per-level budget is the Hecke-level scale $[k]_q!$, $k$ fixed), the dual
 shadow prices satisfy a single budget constraint per Hecke
 level; by Frobenius reciprocity
-([prop:mass-coefficient-shadow-price](#prop:mass-coefficient-shadow-price),
+([Frobenius shadow-price mass coefficients](#prop:mass-coefficient-shadow-price),
 branching corollary), shadow prices at level $k+1$ are
 determined by those at level $k$.  Telescoping per-step log-trace
 differences across $k = 1, \ldots, A$ yields the closed-form
@@ -91,7 +91,7 @@ The three legacy mechanisms specialise:
   $-\Delta_W \cdot T(T+1)/A$):* the $k = 4$ self-conjugate
   shadow price $\lambda = (2,2)$, which
   vanishes on isolated $pn$ crossings (extremal cancellation,
-  [prop:confined-knot-binding](#prop:confined-knot-binding))
+  [the confined-knot character-ratio binding mechanism](#prop:confined-knot-binding))
   but is nonzero on collective $pn$ patterns.  At $z = q^3/(q^2+1)$
   no self-conjugate partition beyond $k = 4$ can contribute:
   self-conjugacy forces $\ell(\lambda) = \lambda_1$, so the row cap
@@ -99,8 +99,6 @@ The three legacy mechanisms specialise:
   block with $\tilde w_\lambda = 0$ has $C_\lambda = 0$ and hence
   $u_\lambda^* = 0$ at every $(Z, N)$ — the vanishing is upstream of the
   scaling function, so no $S_\lambda$ restores it.
-
-$\square$
 
 **Algorithm summary** (one block, no special cases, $A = 1$ onward):
 
@@ -144,4 +142,4 @@ extending $K_{\max}$ above $6$ adds further partitions, with
 shadow prices and $q$-hooks computed by the same formulas.
 
 *Formal asymptotic content. The Féray–Méliot rate $O(1/\sqrt{A})$
-has $\ordw(\text{accumulator}) = -\tfrac{1}{2}\,\ordw(A)$ in the surreal valuation.*
+has $\ordw(\text{accumulator}) = -\tfrac{1}{2}\,\ordw(A)$ in the surreal valuation.* $\square$

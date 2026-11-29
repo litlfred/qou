@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-beta-bar-even-kernel-invariant",
   "kind": "proof",
-  "title": "Proof of q beta bar even kernel invariant",
+  "title": "Proof of $\\mathfrak{Q}_\\beta$ precision-ladder $\\bar{}$-even discriminant",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-invariant"
   ],

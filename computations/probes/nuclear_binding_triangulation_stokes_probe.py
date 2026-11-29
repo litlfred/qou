@@ -51,13 +51,21 @@ FX_ONE = 1 << FX_BITS
 FX_HALF = 1 << (FX_BITS - 1)
 set_compute_dps(WORK_DPS)
 
+from substrate.codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV as _REGISTRY_M_E_MEV,
+)
+
 AME2020_MEV = {
-    "2H": mp.mpf("2.224566"),
-    "3H": mp.mpf("8.481796"),
-    "3He": mp.mpf("7.718041"),
-    "4He": mp.mpf("28.295662"),
+    "2H": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
+    "3H": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
+    "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
+    "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
 }
-M_E_MEV = mp.mpf("0.51099895069")
+M_E_MEV = mp.mpf(str(_REGISTRY_M_E_MEV))
 
 GG_CLI_CANDIDATES = (
     Path("/tmp/qou-shared-cargo-target/release/qou-gg-cli"),
@@ -1178,6 +1186,11 @@ def evaluate_section_d_gg_census_and_quotient_lp(
             "duality_gap_clarabel": res_item["duality_gap_str"],
             "kkt_primal_residual": res_item["kkt_primal_residual_str"],
             "kkt_dual_residual": res_item["kkt_dual_residual_str"],
+            # Declares which partition weight the `y_lambda` column holds
+            # (y_lambda_conflation_audit check D): the weight this file builds
+            # in `TwoRowSpechtEvaluator`, y_(n-r,r) = [n-2r+1]_q / [2]_q^n.
+            "weight_family": "markov_two_row_qint_over_q2int_pow_n",
+            "weight_formula": "y_(n-r,r)(q0) = [n-2r+1]_q / [2]_q^n, [m]_q = (q^m - q^-m)/(q - q^-1), [2]_q = q + q^-1",
             "two_row_channels": [
                 {
                     "shape": ch["shape"],

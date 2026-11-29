@@ -22,6 +22,9 @@
     "statistical-mechanics",
     "planck-constant"
   ],
+  "defines": [
+    "boltzmann-constant"
+  ],
   "leanRef": "qou:QOU.Information.thermalEnergy",
   "text": "boltzmann-constant.md",
   "leanSource": "boltzmann-constant.lean",

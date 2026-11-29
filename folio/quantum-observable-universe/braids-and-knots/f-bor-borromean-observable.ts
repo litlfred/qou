@@ -41,6 +41,7 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:f-bor-borromean-observable",
+  defines: ["f-bor-borromean-observable"],
   title:
     "Borromean categorical observable",
   lean: { ref: "qou:QOU.BraidsAndKnots.F_Bor" },

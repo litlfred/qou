@@ -1,4 +1,4 @@
-Under the classical limit functor $\mathcal{L}$, the following degenerations occur simultaneously:
+Under the :refterm[classical limit functor]{#classical-limit-functor} $\mathcal{L}$, the following degenerations occur simultaneously:
 
 1. **Planck constant**: $\hbar_q = 1 - q^{-1} \to 0$.
 2. **$q$-differential**: $d_q \to d$.

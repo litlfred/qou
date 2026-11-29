@@ -28,7 +28,7 @@
     "phase-3",
     "open-conjecture"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.LeptonTowerHnPlus1.lepton_xi",
+  "leanRef": "qou:QOU.BraidKnot.LeptonTowerHnPlus1.lepton_xi",
   "text": "conj-lepton-tower-h-n-plus-1-branching.md",
   "leanSource": "conj-lepton-tower-h-n-plus-1-branching.lean",
   "provenance": "authored"

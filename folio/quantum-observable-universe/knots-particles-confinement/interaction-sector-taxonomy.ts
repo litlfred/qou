@@ -2,8 +2,9 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:interaction-sector-taxonomy",
+  defines: ["interaction-sector-taxonomy"],
   title: "Interaction-sector taxonomy",
-  lean: { ref: "qou:QOU.Confinement.Interactions.SectorTaxonomy.Sector" },
+  lean: { ref: "qou:QOU.QBeta.PairReadoutTensorReduction.Sector" },
   uses: [
     "conj:binding-qbeta-complex-volume",
     "def:fusion-process",

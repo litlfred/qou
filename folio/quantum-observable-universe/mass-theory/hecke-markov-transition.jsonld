@@ -14,6 +14,9 @@
   "label": "prop:hecke-markov-transition",
   "kind": "proposition",
   "title": "Hecke generator as stochastic transition operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+  ],
   "cites": [
     "references/diaconis-ram2000",
     "references/bufetov2020"

@@ -1,4 +1,4 @@
-An **embeddable knot operator** is a knot operator $K$ together with an embedding of its braid into the ambient $3$-manifold, carrying an **overlap weight** $w \in (0, 1]$ determined by the embedding direction relative to the bond axis. Its **binding contribution** is
+An **:defterm[embeddable knot operator]{#embeddable-knot-operator}** is a knot operator $K$ together with an embedding of its braid into the ambient $3$-manifold, carrying an **overlap weight** $w \in (0, 1]$ determined by the embedding direction relative to the bond axis. Its **binding contribution** is
 
 $$
   \mathfrak{E}_{\mathrm{bind}}(K) = \mathfrak{E}_0(K)\, w ,

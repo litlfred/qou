@@ -93,7 +93,7 @@ $$
 
 Finally, the Weitzenböck identity for 1-forms gives
 $\Delta_\nabla^q = \nabla^*\nabla + \mathrm{Ric}_\nabla^q$. On the
-self-dual instanton background, $\mathrm{Ric}_\nabla^q$ also reduces
+self-dual :refterm[instanton]{#categorical-instanton} background, $\mathrm{Ric}_\nabla^q$ also reduces
 to the same scalar curvature term, so
 
 $$

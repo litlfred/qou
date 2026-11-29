@@ -1,0 +1,52 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1106.3614v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1106.3614v1",
+  "contains": [
+    "library/arxiv-1106.3614v1/sections/sec-front-matter",
+    "library/arxiv-1106.3614v1/sections/sec-000",
+    "library/arxiv-1106.3614v1/sections/sec-001",
+    "library/arxiv-1106.3614v1/sections/sec-002",
+    "library/arxiv-1106.3614v1/sections/sec-003",
+    "library/arxiv-1106.3614v1/sections/sec-004",
+    "library/arxiv-1106.3614v1/sections/sec-005",
+    "library/arxiv-1106.3614v1/sections/sec-006",
+    "library/arxiv-1106.3614v1/sections/sec-007",
+    "library/arxiv-1106.3614v1/sections/sec-008",
+    "library/arxiv-1106.3614v1/sections/sec-009",
+    "library/arxiv-1106.3614v1/sections/sec-010",
+    "library/arxiv-1106.3614v1/sections/sec-011",
+    "library/arxiv-1106.3614v1/sections/sec-012",
+    "library/arxiv-1106.3614v1/sections/sec-013",
+    "library/arxiv-1106.3614v1/sections/sec-014",
+    "library/arxiv-1106.3614v1/sections/sec-015"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Laser cooling of a nanomechanical oscillator into its quantum ground state — 17 sections: Front matter; Acknowledgements; A Classical Derivation of Transduc\n\n**Laser cooling of a nanomechanical oscillator into its quantum ground state**\n\n*Krause,1 Simon Gröblacher,1, 2 Markus Aspelmeyer,2 and Oskar Painter1, ∗*\n\n18 pp, 17 sections.\n\n**Outline.** Front matter; Acknowledgements; A Classical Derivation of Transduced Signal; 1 Resolved Sideband Limit; 2 Quantum Mechanical Derivation of Observed Sp; a Simplified Result under RWA (2/16m2 1) and W; 3 Optomechanical Damping; C Device Parameters; D Experimental Setup; E Calibration for Mechanical Mode Thermometry; F EIT Measurements; G Analyzing the Mechanical Mode Spectra; H Measurement of Phonon Number and Error Analy; I Estimating the Temperature Shift from Thermo; J Temperature-Dependent modifications to the i; K Photon-number dependent modifications to the; L Shot Noise Considerations",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-1106.3614v1",
+    "source_file": "1106.3614v1.pdf",
+    "source_sha256": "89ec13e4235ae02109c2e2d739c488159d1ad28ba01566b779bfe8bd4fd35ce7",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

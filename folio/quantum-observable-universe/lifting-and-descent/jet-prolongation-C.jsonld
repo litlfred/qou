@@ -25,7 +25,7 @@
     "archimedean",
     "jet-bundle"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.jet_prolongation_C",
+  "leanRef": "qou:QOU.Torsion.jet_prolongation_C",
   "text": "jet-prolongation-C.md",
   "leanSource": "jet-prolongation-C.lean",
   "provenance": "authored"

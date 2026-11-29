@@ -1,7 +1,7 @@
-*The covalent channel eigenvalue ratio $\lambda_+/\lambda_- = q/q^{-1} = q^2$ determines the **effective bond length** in the braid framework. The ratio $q^2 \approx 1.231$ measures how much the shared electron prefers one proton over the other:*
+*The covalent channel eigenvalue ratio $\lambda_+/\lambda_- = q/q^{-1} = q^2$ determines the **effective bond length** in the braid framework. The ratio $q^2 \approx 1.231$ measures how much the shared :refterm[electron]{#electron-knot} prefers one :refterm[proton]{#categorical-proton} over the other:*
 
 - *$q^2 = 1$: perfectly symmetric sharing (equal eigenvalues), zero bond length (atoms coincide).*
-- *$q^2 \to \infty$: electron fully localised on one proton, no covalent bond.*
+- *$q^2 \to \infty$: electron fully localised on one proton, no :refterm[covalent bond]{#covalent-bond-types}.*
 - *$q^2 \approx 1.231$: moderate asymmetry, yielding an equilibrium distance where the attractive $\Phi_1$ reduction balances the repulsive proton-proton penalty.*
 
 *The equilibrium bond length is set by the competition between:*

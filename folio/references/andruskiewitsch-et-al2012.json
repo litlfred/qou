@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "andruskiewitsch-et-al2012",
+  "library": {
+    "docId": "arxiv-1204.5807v1",
+    "dir": "library/arxiv-1204.5807v1",
+    "pdf": "library/arxiv-1204.5807v1/1204.5807v1.pdf",
+    "stage": "candidates",
+    "pages": 27,
+    "sections": 21,
+    "arxiv": "1204.5807v1"
+  },
+  "type": "article",
+  "title": "From Hopf algebras to tensor categories",
+  "author": [
+    {
+      "family": "Andruskiewitsch",
+      "given": "Nicolas"
+    },
+    {
+      "family": "Angiono",
+      "given": "Ivan"
+    },
+    {
+      "family": "Iglesias",
+      "given": "Agustin Garcia"
+    },
+    {
+      "family": "Torrecillas",
+      "given": "Blas"
+    },
+    {
+      "family": "Vay",
+      "given": "Cristian"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1204.5807",
+  "note": "arXiv:1204.5807 [math.QA]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1204.5807v1/. Rated supporting in the bean qou-jl8h library relevance triage (survey of spherical Hopf algebras and fusion subcategories)."
+}

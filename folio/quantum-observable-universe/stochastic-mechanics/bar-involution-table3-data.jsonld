@@ -13,7 +13,7 @@
   ],
   "label": "tbl:bar-involution-table3-data",
   "kind": "table",
-  "title": "Data table 3 from def:bar-involution",
+  "title": "Bar-skew skein parameters and crossing differences",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],

@@ -43,7 +43,7 @@ $\mathrm{tr}_M(\sigma_{i_1}\cdots\sigma_{i_\ell}) = z^{\ell}$, the base
 case being $\mathrm{tr}_M(1) = 1$.
 If a generator repeats, the remaining word is no longer in
 $H_{m-1}(q)$ and the Markov property does not apply; the step fails
-(for $\sigma_1\sigma_2\sigma_1$ one gets $h z^2 + z \neq z^3$).  $\square$
+(for $\sigma_1\sigma_2\sigma_1$ one gets $h z^2 + z \neq z^3$).
 
 ## Limiting behaviour
 
@@ -54,5 +54,5 @@ the symmetric channel survives, recovering the totally asymmetric
 simple exclusion process (TASEP).  For the aether value
 $q = q_0$, the per-step Shannon entropy
 $H = -p_+\ln p_+ - p_-\ln p_-$ is close to the maximum $\ln 2$;
-the canonical evaluation is given in Chapter 7
-([physical observations](#chap:observations)).
+the canonical evaluation is given in
+[Physical Observations](#chap:observations). $\square$

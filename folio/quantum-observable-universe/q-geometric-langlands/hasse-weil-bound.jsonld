@@ -29,7 +29,7 @@
     "castelnuovo-severi",
     "riemann-hypothesis-finite-field"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.hasse_weil_bound",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.hasse_weil_bound",
   "text": "hasse-weil-bound.md",
   "leanSource": "hasse-weil-bound.lean",
   "provenance": "authored"

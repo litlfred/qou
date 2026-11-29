@@ -2,12 +2,13 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-pochhammer-partial-product",
+  defines: ["q-pochhammer-partial-product"],
   title: "$q$-Pochhammer partial product $\\Phi_n(x; q)$",
   lean: {
     ref: "qou:QOU.QPochhammer.partialProduct",
     validation: "not_checked",
   },
-  uses: ["conj:quantum-dilogarithm-stratified"],
+  uses: ["conj:quantum-dilogarithm-stratified", "cor:quantum-dilogarithm", "def:hecke-normal-form"],
   cites: ["faddeev1994", "kashaev1997"],
   tags: [
     "q-pochhammer",

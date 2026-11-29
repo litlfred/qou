@@ -13,7 +13,7 @@
   ],
   "label": "prf:categorical-mass-markov",
   "kind": "proof",
-  "title": "Proof of categorical mass markov",
+  "title": "Proof of Categorical mass as Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
     "papers/quantum-observable-universe/blocks/def-mass-identity"

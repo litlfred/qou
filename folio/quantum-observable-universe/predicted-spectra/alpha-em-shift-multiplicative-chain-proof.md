@@ -30,7 +30,6 @@ $$
   \;=\; q \cdot [9]_q \cdot [10]_q
   \;=\; q \cdot \bigl[\alpha_{\mathrm{shift}}(T_{2,9})\bigr]_q
               \cdot \bigl[\alpha_{\mathrm{shift}}(T_{3,5})\bigr]_q.
-  \qquad \square
 $$
 
 ### Numerical verification
@@ -41,6 +40,6 @@ $$
   |\,\text{chain} - \text{bare}\,| \;=\; 0
 $$
 
-identically to mpmath precision, with both equalling $\alpha_{EM}^{-1}(q_0) \approx 136.823$. The gap $|\,\text{chain} - \text{CODATA}\,| \approx 0.213$ is the $\mathcal{O}(10^{-3})$ precision gap inherited from [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](#prop:em-coupling-projection). This refactoring leaves it unchanged. Closing this gap requires [Conjectured categorical derivation of $E_h = m_e c_q^2 \alpha_{EM}^2$](#conj:e-hartree-categorical-derivation) and higher-order $C_5$-invariant corrections.
+identically to mpmath precision, with both equalling $\alpha_{EM}^{-1}(q_0) \approx 136.823$. The gap $|\,\text{chain} - \text{CODATA}\,| \approx 0.213$ is the $\mathcal{O}(10^{-3})$ precision gap inherited from [Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings](#prop:em-coupling-projection). This algebraic substitution leaves it unchanged. Closing this gap requires [Conjectured categorical derivation of $E_h = m_e c_q^2 \alpha_{EM}^2$](#conj:e-hartree-categorical-derivation) and higher-order $C_5$-invariant corrections.
 
-All $3$ assertions in the witness pass.
+All $3$ assertions in the witness pass. $\square$

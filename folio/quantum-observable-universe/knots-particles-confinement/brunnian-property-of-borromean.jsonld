@@ -33,7 +33,7 @@
     "conditional-on-class",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.Brunnian.borromean_brunnian",
+  "leanRef": "qou:QOU.KnotTheory.Brunnian.borromean_brunnian",
   "text": "brunnian-property-of-borromean.md",
   "provenance": "authored"
 }

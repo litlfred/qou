@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bajnok-boldis-le-plat2025",
+  "library": {
+    "docId": "arxiv-2509.20302v1",
+    "dir": "library/arxiv-2509.20302v1",
+    "pdf": "library/arxiv-2509.20302v1/2509.20302v1.pdf",
+    "stage": "candidates",
+    "pages": 7,
+    "sections": 9,
+    "arxiv": "2509.20302v1"
+  },
+  "type": "article",
+  "title": "Universality in the resurgence of generalized Tracy-Widom distributions",
+  "author": [
+    {
+      "family": "Bajnok",
+      "given": "Zoltan"
+    },
+    {
+      "family": "Boldis",
+      "given": "Bercel"
+    },
+    {
+      "family": "le Plat",
+      "given": "Dennis"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2509.20302",
+  "note": "arXiv:2509.20302 [hep-th]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2509.20302v1/. Rated supporting in the bean qou-jl8h library relevance triage (resurgence of generalised Tracy-Widom distributions (resurgence methods))."
+}

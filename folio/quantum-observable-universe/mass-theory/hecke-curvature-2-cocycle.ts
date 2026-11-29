@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:hecke-curvature-2-cocycle",
+  defines: ["hecke-curvature-2-cocycle"],
   title: "Hecke curvature 2-cocycle $F$",
   lean: {
     ref: "qou:QOU.WedderburnMass.heckeResidue",

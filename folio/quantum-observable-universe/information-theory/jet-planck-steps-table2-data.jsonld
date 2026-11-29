@@ -13,7 +13,7 @@
   ],
   "label": "tbl:jet-planck-steps-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:jet-planck-steps",
+  "title": "Emergence of particle generations, chirality, and linking invariants by jet order",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-jet-planck-steps"
   ],

@@ -1,7 +1,7 @@
 | Classical probability | QOU non-commutative analogue |
 |---|---|
 | Sample space $(\Omega, \mathcal{F}, P)$ | $(H_\infty(q), \mathrm{tr}_M)$ — type II$_1$ factor with faithful trace |
-| Random variable $X \colon \Omega \to \mathbb{R}$ | Braid transfer matrix $\sigma_i \in H_\infty(q)$ |
+| Random variable $X \colon \Omega \to \mathbb{R}$ | Braid :refterm[transfer matrix]{#transfer-matrix-operator} $\sigma_i \in H_\infty(q)$ |
 | Expectation $\mathbb{E}[X] = \int X\, dP$ | $\mathrm{tr}_M(\sigma_i)$ |
 | Moment $\mathbb{E}[X^k]$ | $\mathrm{tr}_M(\sigma_i^k)$ |
 | Joint moment $\mathbb{E}[X_1 X_2 \cdots X_k]$ | $\mathrm{tr}_M(\sigma_{i_1} \sigma_{i_2} \cdots \sigma_{i_k}) = J_K(q)$ — Jones polynomial of the closed braid $K$ |

@@ -13,7 +13,7 @@
   ],
   "label": "prf:shell-closure-stability",
   "kind": "proof",
-  "title": "Proof of shell closure stability",
+  "title": "Proof of Shell closure stability: categorical shell closures are local terminal objects",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-stability"
   ],

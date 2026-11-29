@@ -7,7 +7,7 @@ export default proposition({
   lean: { ref: "qou:QOU.ParticleInteractions.confinement_sdp",
     validation: "not_checked",
   },
-  uses: ["prop:confinement-lp"],
+  uses: ["prop:confinement-lp", "rem:hecke-algebra-from-braiding"],
   tags: [
     "semidefinite-programming",
     "confinement",

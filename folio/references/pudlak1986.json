@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pudlak1986",
+  "type": "chapter",
+  "title": "On the length of proofs of finitistic consistency statements in first order theories",
+  "author": [
+    {
+      "family": "Pudlák",
+      "given": "Pavel"
+    }
+  ],
+  "container-title": "Logic Colloquium '84",
+  "collection-title": "Studies in Logic and the Foundations of Mathematics",
+  "volume": "120",
+  "page": "165-196",
+  "publisher": "North-Holland",
+  "publisher-place": "Amsterdam",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.1016/S0049-237X(08)70462-2",
+  "URL": "https://doi.org/10.1016/S0049-237X(08)70462-2",
+  "note": "In Logic Colloquium '84 (Studies in Logic and the Foundations of Mathematics, vol. 120), North-Holland, 1986, pp. 165-196. Establishes polynomial-length proofs and stratified reflection properties for finitistic consistency statements Con(n), corresponding to order-(N+1) certification of order-N consistency in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref & OpenAlex APIs (2026-11-28)."
+}

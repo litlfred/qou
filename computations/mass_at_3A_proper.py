@@ -1486,7 +1486,7 @@ if __name__ == "__main__":
     print("=" * 116)
     print("H_{3A} WEDDERBURN-CHARACTER BINDING — task-1 fix")
     print(f"q₀ = {Q0_PROTON}")
-    print(f"E_0 = {args.E0:.4f} MeV  (free-neutron β-decay Q, "
+    print(f"E_0 = {float(args.E0):.4f} MeV  (free-neutron β-decay Q, "
           f"hecke_core.E_0_CALIBRATION_MEV)")
     print(f"No ALPHA · Catalan anywhere.")
     print("=" * 116)
@@ -1512,10 +1512,10 @@ if __name__ == "__main__":
         M_total = A * float(M_P_MEV_VALIDATION)
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} {r['n_partitions']:>6} "
-              f"{abs(r['tr_M_atom']):>14.6e} "
-              f"{abs(r['tr_M_free']):>14.6e} "
-              f"{r['B_MeV']:>+10.4f} {B_AME:>9.3f} "
-              f"{dm:>8.4f}% {dt:>7.2f}s")
+              f"{float(abs(r['tr_M_atom'])):>14.6e} "
+              f"{float(abs(r['tr_M_free'])):>14.6e} "
+              f"{float(r['B_MeV']):>+10.4f} {float(B_AME):>9.3f} "
+              f"{float(dm):>8.4f}% {dt:>7.2f}s")
         results_mk.append({**r, "atom": name, "B_AME_MeV": B_AME,
                             "delta_m_over_m_pct": dm, "time_sec": dt})
 
@@ -1539,21 +1539,21 @@ if __name__ == "__main__":
         M_total = A * float(M_P_MEV_VALIDATION)
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} "
-              f"{r['m_atom_tower_H3A']:>12.3e} "
-              f"{r['m_free_tower_H3A']:>12.3e} "
-              f"{r['B_MeV']:>+10.4f} {B_AME:>9.3f} "
-              f"{dm:>8.4f}% {dt:>7.2f}s")
+              f"{float(r['m_atom_tower_H3A']):>12.3e} "
+              f"{float(r['m_free_tower_H3A']):>12.3e} "
+              f"{float(r['B_MeV']):>+10.4f} {float(B_AME):>9.3f} "
+              f"{float(dm):>8.4f}% {dt:>7.2f}s")
         results_tw.append({**r, "atom": name, "B_AME_MeV": B_AME,
                             "delta_m_over_m_pct": dm, "time_sec": dt})
 
     if results_mk:
         dms = [r["delta_m_over_m_pct"] for r in results_mk]
-        print(f"\nMarkov   |Δm/m|% summary:  min={min(dms):.4f}%, "
-              f"max={max(dms):.4f}%, mean={sum(dms)/len(dms):.4f}%")
+        print(f"\nMarkov   |Δm/m|% summary:  min={float(min(dms)):.4f}%, "
+              f"max={float(max(dms)):.4f}%, mean={float(sum(dms)/len(dms)):.4f}%")
     if results_tw:
         dms_t = [r["delta_m_over_m_pct"] for r in results_tw]
-        print(f"Tower    |Δm/m|% summary:  min={min(dms_t):.4f}%, "
-              f"max={max(dms_t):.4f}%, mean={sum(dms_t)/len(dms_t):.4f}%")
+        print(f"Tower    |Δm/m|% summary:  min={float(min(dms_t)):.4f}%, "
+              f"max={float(max(dms_t)):.4f}%, mean={float(sum(dms_t)/len(dms_t)):.4f}%")
 
     witness = {
         "computation": "mass-at-3A-proper",

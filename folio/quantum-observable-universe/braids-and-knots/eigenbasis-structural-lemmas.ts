@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:confinement-categorical",
   label: "rem:eigenbasis-structural-lemmas",
-  title: "Content/twist eigenbasis: structural lemmas behind the Wedderburn characters (Lean)",
+  title: "Content–twist eigenbasis: parity, conjugation duality, and framing rationality of Wedderburn characters",
   tags: ["hecke-character", "ribbon-eigenvalue", "eigenbasis", "confinement"],
   uses: ["prop:confinement-categorical"],
   authorNotes: [

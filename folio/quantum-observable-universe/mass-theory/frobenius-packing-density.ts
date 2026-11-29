@@ -13,5 +13,5 @@ export default remark({
     "cpt-saturation",
     "chirality",
   ],
-  uses: [],
+  uses: ["rem:kashaev-volume-density"],
 });

@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "$q$-Dilogarithm (iterated primitive, categorical)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-logarithm"
+    "papers/quantum-observable-universe/blocks/def-q-logarithm",
+    "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction"
   ],
   "tags": [
     "hopf-algebra",
@@ -23,6 +24,9 @@
     "pentagon-identity",
     "associator",
     "q-series"
+  ],
+  "defines": [
+    "q-dilogarithm"
   ],
   "leanRef": "qou:QOU.QDilogarithm",
   "text": "q-dilogarithm.md",

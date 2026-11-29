@@ -37,6 +37,6 @@ an element of $\mathbb{Z}[c]/(\Psi_N)$. For example $\langle 4_1 \rangle_5 = 48 
 | 15 | 4 | 4 | 18 | 5855 |
 | 16 | 4 | 3 | 18 | 8883 |
 
-For $\deg \Psi_N = 1$ the value is rational and nothing needs deciding. The floors give the chain $\langle 4_1 \rangle_3 < \langle 4_1 \rangle_4 < \dots < \langle 4_1 \rangle_{16}$, a comparison between elements of different fields $\mathbb{Q}(\zeta_N)^+$ made through integer separators. Every entry is a sorry-free Lean theorem over an arbitrary ordered field.
+For $\deg \Psi_N = 1$ the value is rational and nothing needs deciding. The floors give the chain $\langle 4_1 \rangle_3 < \langle 4_1 \rangle_4 < \dots < \langle 4_1 \rangle_{16}$, a comparison between elements of different fields $\mathbb{Q}(\zeta_N)^+$ made through integer separators. Every entry holds unconditionally over an arbitrary ordered field.
 
 **Scope.** These are finite-$N$ statements. The limit $N \to \infty$, where $\frac{2\pi}{N}\log\langle 4_1\rangle_N$ is conjectured to tend to the hyperbolic volume, is not decided this way; it stays a locatedness claim on the single non-constructive hypothesis of the Lawvere cut framework.

@@ -13,7 +13,7 @@
   ],
   "label": "prf:lepton-meson-torus-knot-dictionary",
   "kind": "proof",
-  "title": "Proof of lepton meson torus knot dictionary",
+  "title": "Proof of Generation dictionary: leptons vs mesons at $H_3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lepton-meson-torus-knot-dictionary"
   ],

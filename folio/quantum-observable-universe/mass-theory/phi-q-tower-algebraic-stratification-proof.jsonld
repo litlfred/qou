@@ -13,7 +13,7 @@
   ],
   "label": "prf:phi-q-tower-algebraic-stratification",
   "kind": "proof",
-  "title": "Proof of phi q tower algebraic stratification",
+  "title": "Proof of Algebraic stratification of the Φ$_q$ tower in $H_n(R, q)$ (no 3-manifold language)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-phi-q-tower-algebraic-stratification"
   ],

@@ -21,7 +21,7 @@
     "references/kassel1995",
     "references/jimbo1986"
   ],
-  "leanRef": "qou:BraidKnotOctonion.SlNFramingColourFactor.forced_framing_eq_inv",
+  "leanRef": "qou:QOU.Braiding.SlNFraming.forced_framing_eq_inv",
   "text": "sl-n-color-framing.md",
   "provenance": "authored"
 }

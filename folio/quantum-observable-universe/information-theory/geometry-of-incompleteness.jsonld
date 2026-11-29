@@ -27,7 +27,7 @@
     "degree-zero",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.InformationTheory.GeometryOfIncompleteness.geometry_of_incompleteness",
+  "leanRef": "qou:QOU.Information.geometry_of_incompleteness",
   "text": "geometry-of-incompleteness.md",
   "provenance": "authored"
 }

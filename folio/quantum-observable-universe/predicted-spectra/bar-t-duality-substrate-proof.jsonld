@@ -13,7 +13,7 @@
   ],
   "label": "prf:bar-t-duality-aether",
   "kind": "proof",
-  "title": "Proof of bar t duality aether",
+  "title": "Proof of Aether-level bar T-duality: $\\mathcal{E}_q \\leftrightarrow \\mathcal{E}_{1/q}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether"
   ],

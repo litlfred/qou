@@ -13,7 +13,7 @@
   ],
   "label": "tbl:qou-infra-discharges-goncharov-zeta5-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:qou-infra-discharges-goncharov-zeta5",
+  "title": "Scope of the $\\mathbb{Q}(\\zeta_5)$ depth-$3$ period conjecture versus general Beilinson--Goncharov",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-qou-infra-discharges-goncharov-zeta5"
   ],

@@ -27,6 +27,9 @@
     "algebra",
     "brane-tower"
   ],
+  "defines": [
+    "direct-limit-algebra"
+  ],
   "leanRef": "qou:QOU.DirectLimitAlgebra",
   "text": "direct-limit-algebra.md",
   "leanSource": "direct-limit-algebra.lean",

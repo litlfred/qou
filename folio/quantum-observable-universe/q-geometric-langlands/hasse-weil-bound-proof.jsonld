@@ -13,7 +13,7 @@
   ],
   "label": "prf:hasse-weil-bound",
   "kind": "proof",
-  "title": "Proof of hasse weil bound",
+  "title": "Proof of Hasse--Weil bound for the fundamental eigenvalues",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound"
   ],

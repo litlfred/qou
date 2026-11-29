@@ -23,6 +23,9 @@
     "sub-braid",
     "hecke-algebra"
   ],
+  "defines": [
+    "lp-confined"
+  ],
   "leanRef": "qou:QOU.ParticleInteractions.LPConfined",
   "text": "lp-confined.md",
   "leanSource": "lp-confined.lean",

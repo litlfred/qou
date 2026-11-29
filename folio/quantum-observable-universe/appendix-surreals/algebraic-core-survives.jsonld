@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "The algebraic core of QOU lifts to any real-closed field",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline"
+    "papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [

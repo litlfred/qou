@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:c5-involution-leibniz-decomposition",
-  title: "Proof of c5 involution leibniz decomposition",
+  title: "Proof of Decomposition quantity $c_5^{\\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$",
   uses: ["prop:c5-involution-leibniz-decomposition"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, item 4a): Lean tactic:\n\n```lean\nfield_simp; ring_nf; linarith [Real.mul_self_sqrt (by norm_num : (2:ℝ) ≥ 0)]\n```" },

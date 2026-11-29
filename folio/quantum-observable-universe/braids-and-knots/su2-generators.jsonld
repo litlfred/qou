@@ -22,6 +22,9 @@
     "binary-dihedral",
     "dic3"
   ],
+  "defines": [
+    "su2-generators"
+  ],
   "leanRef": "qou:QOU.StandardModel.Su2Generators",
   "text": "su2-generators.md",
   "leanSource": "su2-generators.lean",
