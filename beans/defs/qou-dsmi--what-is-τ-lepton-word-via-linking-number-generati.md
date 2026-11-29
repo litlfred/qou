@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-11-29T14:30:48Z
+updated_at: 2026-11-29T14:37:00Z
 parent: qou-8lxd
 ---
 
@@ -44,3 +44,7 @@ T1 passes both K5 and K7 on G1 (charge class), G2 (prime non-split closure) and 
 
 ## 2026-11-29 Report E: K5 and K7 are one Markov class
 K5 and K7 are the same oriented link T(2,6) and the same Markov class (scope b). They differ only in the sign s of one stabilising letter. So under the ruled Markov-invariant mass (def:mass-identity), they are one particle, with mass (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸. They can only differ if particles are words rather than links (E(i), which reopens the 2026-11-28 ruling). Rule J is not transitive. The EW triplet carriers coincide with the μ and τ links, and every consumer reads only k. Report: /mnt/project-files/lepton-ratio-2026-11-29/tau-options/report-E.md. Owner card pending.
+
+
+## 2026-11-29 ruling (owner tapped 'Yes, rule it and apply edits')
+τ = the T(2,6) Markov class, one particle: σ₀⁶σ₁⁻¹ and σ₀⁵σ₁σ₀ are stabilisations of σ₀⁶ ∈ B₂; mass M = (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸. Applied on PR #10328 commit 29512c3b092: rem:lepton-word-gauge-ledger (A), scope note on antiparticle item 3 (D, scoped not deleted since Lean-proved), EW triplet scope note (E(ii)), Higgs field/boson wording. Still open: neutrino flavour (F); the identification remains a conjecture, so this bean stays open.
