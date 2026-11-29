@@ -1064,8 +1064,8 @@ import QOU.Nuclear.FiveTwoCyclotomicBloch
 import MathlibExt.FiveTwoLevelSevenLadder
 import MathlibExt.FiveTwoRogersExtend
 import MathlibExt.FiveTwoFiveTermArguments
-import MathlibExt.FiveTwoRogersReflection
-import MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 import QOU.Nuclear.DilogTheory
 import QOU.Transcendental.MassTheory.BlochRigidity.Reflection
 import QOU.Transcendental.Nuclear.DilogTheoryArchimedean

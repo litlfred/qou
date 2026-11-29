@@ -206,14 +206,6 @@
     "MathlibExt/FibrationExactness.lean": [
       "analysis"
     ],
-    "MathlibExt/FiveTwoAbelFiveTerm.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/FiveTwoRogersReflection.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "MathlibExt/FiveTwoSaddleSumRule.lean": [
       "transcendental-function"
     ],
