@@ -278,3 +278,9 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **Mechanism (probe, 60 dps, not float error).** The atom NF is a product of A(A−1)/2 pairwise crossings. Its [2,1] component grows fastest: χ_[3]/χ_[2,1] is 0.06 at Ne-20 and 1e-12 at Ca-40. An element dominated by one 2×2 block has Gram rows tr_M(b_i x) ≈ w_[2,1] tr(ρ(b_i) ρ(x)), which test the matrix entries of ρ(x), not its trace. These are of mixed sign (Ca-40: L₋ row −1.0, σ₀ −0.37, σ₁ −0.43 in units of the largest row). The block cone checks only χ_[2,1], which is large and positive, so it passes.
 - **Reading.** For A ≥ 9 the Gram test is a test of the [2,1] matrix shape, not of positivity. That is a reason (L-level, from the Wedderburn decomposition) why the two cones diverge more as A grows.
 - **Next.** B: Lean global symmetrizer.
+
+## Progress 22:55Z: global symmetrizer proved in Lean (#10470 merged). Item E's positive direction is closed
+- **GlobalSymmetrizer.lean** (sorry-free, standard axioms). g(T) = ∏_{i<j} φ(c_j(T) − c_i(T)), φ(d) = 1 + a(d)a(−d) for d < −1, else 1. `gsym_swap`: s_k permutes contents by (k k+1), so only the pair (k, k+1) changes and its difference flips. `gsym_symmetrizes`: diag g · genMat_k = genMat_kᵀ · diag g for all k, all shapes. `gsym_pos`: g > 0 for q > 1. `seminormal_word_pos'`: χ_λ(w w†) > 0 in every seminormal block, unconditionally.
+- The Hoefsmit–Ram citation in rem:waist-pairing-bridge is replaced by the construction.
+- **Central-idempotent identity (to add to the remark on OK).** tr_M(p_λ x) = w_λ χ_λ(x): the 2-row block cone is the Gram-row test in the basis of central idempotents. L₋ = σ₁σ₀ has χ_[2,1] = −1 (the forwarded claim; check before use), which is why that row fails first for [2,1]-dominated atoms.
+- **Still open.** The converse of E (ILP → face map). The geometric half of the fill-in no-go. Known post-merge QA: base-ring-audit counts one [Field K] binder (genMat is over a field).
