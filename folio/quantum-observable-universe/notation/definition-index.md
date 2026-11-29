@@ -1217,7 +1217,7 @@
 | [conj:qdifference-kernel-prolongation-symbol](#conj:qdifference-kernel-prolongation-symbol) | The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module | Ch 11 |
 | [conj:shell-space-is-self-square](#conj:shell-space-is-self-square) | The shell state space is the self-square of the angular object | Ch 16 |
 | [conj:q-harmonic-flow](#conj:q-harmonic-flow) | The aether field $q(p)$ evolves by the $q$-harmonic-map heat flow $\partial_t q = -\Delta_q q$ | Ch 2 |
-| [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment) | The three calibrations are the three cohomological data of H¹(Bring) | Ch 11 |
+| [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment) | CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring) | Ch 11 |
 | [conj:defect-legendrian-knot](#conj:defect-legendrian-knot) | The unit defect as a Legendrian knot | Ch 6 |
 | [conj:wigner-axiom](#conj:wigner-axiom) | The Wigner axiom: a one-dimensional classical-limit obstruction | Ch 19 |
 | [conj:t-from-trace-cyclicity](#conj:t-from-trace-cyclicity) | Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) | Ch 12 |
