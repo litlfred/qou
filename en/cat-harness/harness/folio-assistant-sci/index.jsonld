@@ -26,13 +26,20 @@
     },
     "keywords": [
       "paper"
-    ]
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
+      "@type": "Dataset",
+      "name": "folio-assistant-sci knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
   },
   "isPartOf": {
     "@id": "https://litlfred.github.io/qou/",
     "name": "Quantum Observable Universe"
   },
   "significantLink": [
+    "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
     "https://litlfred.github.io/folio-assistant/folio-assistant-sci/",
     "https://github.com/litlfred/folio-assistant-sci/tree/31cb0cb90d844aec70316dffd775af949a0ad7fe",
     "https://github.com/litlfred/folio-assistant-sci/blob/31cb0cb90d844aec70316dffd775af949a0ad7fe/README.md",

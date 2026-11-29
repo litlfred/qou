@@ -18,15 +18,22 @@
       {
         "@id": "https://litlfred.github.io/folio-assistant-sci/"
       }
-    ]
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/qou/qou.jsonld",
+      "@type": "Dataset",
+      "name": "Quantum Observable Universe knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
   },
   "isPartOf": {
     "@id": "https://litlfred.github.io/qou/",
     "name": "Quantum Observable Universe"
   },
   "significantLink": [
-    "https://github.com/litlfred/qou/tree/28a0eed228227e5581c777174a431552f76d51a5",
-    "https://github.com/litlfred/qou/blob/28a0eed228227e5581c777174a431552f76d51a5/README.md",
-    "https://github.com/litlfred/qou/blob/28a0eed228227e5581c777174a431552f76d51a5/AGENTS.md"
+    "https://litlfred.github.io/qou/qou.jsonld",
+    "https://github.com/litlfred/qou/tree/e056aa0d2ddb5e69a3f32928047bc987fdeb1bca",
+    "https://github.com/litlfred/qou/blob/e056aa0d2ddb5e69a3f32928047bc987fdeb1bca/README.md",
+    "https://github.com/litlfred/qou/blob/e056aa0d2ddb5e69a3f32928047bc987fdeb1bca/AGENTS.md"
   ]
 }

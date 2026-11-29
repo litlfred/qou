@@ -26,13 +26,20 @@
     },
     "keywords": [
       "docs"
-    ]
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
+      "@type": "Dataset",
+      "name": "C@T Harness knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
   },
   "isPartOf": {
     "@id": "https://litlfred.github.io/qou/",
     "name": "Quantum Observable Universe"
   },
   "significantLink": [
+    "https://litlfred.github.io/folio-assistant/cat-harness/cat-harness.jsonld",
     "https://litlfred.github.io/folio-assistant/#harness-cat-harness",
     "https://github.com/litlfred/cat-harness/tree/04c352cf0899c27b299be5d249eb18bb30c9769b",
     "https://github.com/litlfred/cat-harness/blob/04c352cf0899c27b299be5d249eb18bb30c9769b/README.md",
