@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "quantum flat",
           "@language": "en"
+        },
+        {
+          "@value": "المسطَّح الكمومي",
+          "@language": "ar"
+        },
+        {
+          "@value": "plano cuántico",
+          "@language": "es"
+        },
+        {
+          "@value": "plat quantique",
+          "@language": "fr"
+        },
+        {
+          "@value": "квантовая плоскость",
+          "@language": "ru"
+        },
+        {
+          "@value": "量子平坦",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "Let $B \\in \\Omega^2(A) \\otimes \\mathrm{Ad}(A)$ be the $2$-form datum of the inner-automorphism $2$-group $\\mathrm{INN}(G_q)$. The connection $\\nabla$ is quantum flat when its curvature equals the $2$-form datum: $F_\\nabla = B$.",
           "@language": "en"
+        },
+        {
+          "@value": "ليكن $B \\in \\Omega^2(A) \\otimes \\mathrm{Ad}(A)$ معطى الشكل من الدرجة $2$ للزمرة الثنائية $2$ للتماثلات الداخلية $\\mathrm{INN}(G_q)$. يكون الاتصال $\\nabla$ مسطَّحًا كموميًا حين يساوي انحناؤه معطى الشكل من الدرجة $2$: $F_\\nabla = B$.",
+          "@language": "ar"
+        },
+        {
+          "@value": "Sea $B \\in \\Omega^2(A) \\otimes \\mathrm{Ad}(A)$ el dato de $2$-forma del $2$-grupo de automorfismos interiores $\\mathrm{INN}(G_q)$. La conexión $\\nabla$ es cuánticamente plana cuando su curvatura es igual al dato de $2$-forma: $F_\\nabla = B$.",
+          "@language": "es"
+        },
+        {
+          "@value": "Soit $B \\in \\Omega^2(A) \\otimes \\mathrm{Ad}(A)$ la donnée de $2$-forme du $2$-groupe des automorphismes intérieurs $\\mathrm{INN}(G_q)$. La connexion $\\nabla$ est quantiquement plate lorsque sa courbure est égale à la donnée de $2$-forme : $F_\\nabla = B$.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Пусть $B \\in \\Omega^2(A) \\otimes \\mathrm{Ad}(A)$ — данные $2$-формы $2$-группы внутренних автоморфизмов $\\mathrm{INN}(G_q)$. Связность $\\nabla$ квантово плоская, если её кривизна равна данным $2$-формы: $F_\\nabla = B$.",
+          "@language": "ru"
+        },
+        {
+          "@value": "设 $B \\in \\Omega^2(A) \\otimes \\mathrm{Ad}(A)$ 为内自同构 $2$-群 $\\mathrm{INN}(G_q)$ 的 $2$-形式数据。当联络 $\\nabla$ 的曲率等于该 $2$-形式数据，即 $F_\\nabla = B$ 时，称其为量子平坦的。",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-zh"
         }
       ],
       "skos:notation": "quantum-flatness",
       "skos:scopeNote": "Defined at def:quantum-flatness (definition) in \"Quantum Observable Universes\", section \"Elaboration: categorical context\"; Lean: qou:QOU.Core.QuantumObservableUniverse.IsQuantumFlat.",
       "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/quantum-flatness.md#def:quantum-flatness"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "المسطَّح الكمومي",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "plano cuántico",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "plat quantique",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "квантовая плоскость",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "量子平坦",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">quantum flat</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">Let $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ be the $2$-form datum of the inner-automorphism $2$-group $\mathrm{INN}(G_q)$. The connection $\nabla$ is quantum flat when its curvature equals the $2$-form datum: $F_\nabla = B$.</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">quantum flat</span> <small>(en)</small></li><li><span lang="ar">المسطَّح الكمومي</span> <small>(ar)</small></li><li><span lang="es">plano cuántico</span> <small>(es)</small></li><li><span lang="fr">plat quantique</span> <small>(fr)</small></li><li><span lang="ru">квантовая плоскость</span> <small>(ru)</small></li><li><span lang="zh">量子平坦</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">Let $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ be the $2$-form datum of the inner-automorphism $2$-group $\mathrm{INN}(G_q)$. The connection $\nabla$ is quantum flat when its curvature equals the $2$-form datum: $F_\nabla = B$.</span> <small>(en)</small></li><li><span lang="ar">ليكن $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ معطى الشكل من الدرجة $2$ للزمرة الثنائية $2$ للتماثلات الداخلية $\mathrm{INN}(G_q)$. يكون الاتصال $\nabla$ مسطَّحًا كموميًا حين يساوي انحناؤه معطى الشكل من الدرجة $2$: $F_\nabla = B$.</span> <small>(ar)</small></li><li><span lang="es">Sea $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ el dato de $2$-forma del $2$-grupo de automorfismos interiores $\mathrm{INN}(G_q)$. La conexión $\nabla$ es cuánticamente plana cuando su curvatura es igual al dato de $2$-forma: $F_\nabla = B$.</span> <small>(es)</small></li><li><span lang="fr">Soit $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ la donnée de $2$-forme du $2$-groupe des automorphismes intérieurs $\mathrm{INN}(G_q)$. La connexion $\nabla$ est quantiquement plate lorsque sa courbure est égale à la donnée de $2$-forme : $F_\nabla = B$.</span> <small>(fr)</small></li><li><span lang="ru">Пусть $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ — данные $2$-формы $2$-группы внутренних автоморфизмов $\mathrm{INN}(G_q)$. Связность $\nabla$ квантово плоская, если её кривизна равна данным $2$-формы: $F_\nabla = B$.</span> <small>(ru)</small></li><li><span lang="zh">设 $B \in \Omega^2(A) \otimes \mathrm{Ad}(A)$ 为内自同构 $2$-群 $\mathrm{INN}(G_q)$ 的 $2$-形式数据。当联络 $\nabla$ 的曲率等于该 $2$-形式数据，即 $F_\nabla = B$ 时，称其为量子平坦的。</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>quantum-flatness</dd>
 <dt>Scope note</dt><dd>Defined at def:quantum-flatness (definition) in &quot;Quantum Observable Universes&quot;, section &quot;Elaboration: categorical context&quot;; Lean: qou:QOU.Core.QuantumObservableUniverse.IsQuantumFlat.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/quantum-observable-universes/quantum-flatness.md#def:quantum-flatness</dd>
 </dl>
-
+<section id="label-ar">
+<h2>المسطَّح الكمومي</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">المسطَّح الكمومي</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>plano cuántico</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">plano cuántico</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>plat quantique</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">plat quantique</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>квантовая плоскость</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">квантовая плоскость</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>量子平坦</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-flatness#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">量子平坦</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

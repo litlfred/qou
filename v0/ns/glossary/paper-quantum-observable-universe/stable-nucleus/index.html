@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "nucleus",
           "@language": "en"
+        },
+        {
+          "@value": "نواة",
+          "@language": "ar"
+        },
+        {
+          "@value": "núcleo",
+          "@language": "es"
+        },
+        {
+          "@value": "noyau",
+          "@language": "fr"
+        },
+        {
+          "@value": "ядро",
+          "@language": "ru"
+        },
+        {
+          "@value": "原子核",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "Let $\\mathfrak{p}$ and $\\mathfrak{n}$ be the categorical proton and neutron ([categorical proton](#def:categorical-proton), [categorical neutron](#def:categorical-neutron)). The **nucleus** with $Z$ protons and $N$ neutrons ($Z$ the **atomic number**) is the iterated Hopf link",
           "@language": "en"
+        },
+        {
+          "@value": "ليكن $\\mathfrak{p}$ و$\\mathfrak{n}$ البروتون والنيوترون الفئويين ([البروتون الفئوي](#def:categorical-proton)، [النيوترون الفئوي](#def:categorical-neutron)). **النواة** ذات $Z$ بروتونًا و$N$ نيوترونًا ($Z$ هو **العدد الذري**) هي وصلة هوبف المكرَّرة",
+          "@language": "ar"
+        },
+        {
+          "@value": "Sean $\\mathfrak{p}$ y $\\mathfrak{n}$ el protón y el neutrón categóricos ([protón categórico](#def:categorical-proton), [neutrón categórico](#def:categorical-neutron)). El **núcleo** con $Z$ protones y $N$ neutrones ($Z$ el **número atómico**) es el enlace de Hopf iterado",
+          "@language": "es"
+        },
+        {
+          "@value": "Soient $\\mathfrak{p}$ et $\\mathfrak{n}$ le proton et le neutron catégoriels ([proton catégoriel](#def:categorical-proton), [neutron catégoriel](#def:categorical-neutron)). Le **noyau** à $Z$ protons et $N$ neutrons ($Z$ étant le **numéro atomique**) est l'entrelacs de Hopf itéré",
+          "@language": "fr"
+        },
+        {
+          "@value": "Пусть $\\mathfrak{p}$ и $\\mathfrak{n}$ — категорные протон и нейтрон ([категорный протон](#def:categorical-proton), [категорный нейтрон](#def:categorical-neutron)). **Ядро** с $Z$ протонами и $N$ нейтронами ($Z$ — **атомный номер**) — это итерированное зацепление Хопфа",
+          "@language": "ru"
+        },
+        {
+          "@value": "设 $\\mathfrak{p}$ 和 $\\mathfrak{n}$ 为范畴质子与范畴中子（[范畴质子](#def:categorical-proton)，[范畴中子](#def:categorical-neutron)）。含 $Z$ 个质子和 $N$ 个中子（$Z$ 为**原子序数**）的**原子核**是迭代 Hopf 链环",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-zh"
         }
       ],
       "skos:notation": "stable-nucleus",
       "skos:scopeNote": "Defined at def:stable-nucleus (definition) in \"Predicted Particle Spectra\", section \"Stable nucleus and torus knots\"; Lean: qou:QOU.LiftingDescent.Torsion.StableNucleus.",
       "dcterms:source": "folio/quantum-observable-universe/predicted-spectra/stable-nucleus.md#def:stable-nucleus"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "نواة",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "núcleo",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "noyau",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "ядро",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "原子核",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">nucleus</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">Let $\mathfrak{p}$ and $\mathfrak{n}$ be the categorical proton and neutron ([categorical proton](#def:categorical-proton), [categorical neutron](#def:categorical-neutron)). The **nucleus** with $Z$ protons and $N$ neutrons ($Z$ the **atomic number**) is the iterated Hopf link</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">nucleus</span> <small>(en)</small></li><li><span lang="ar">نواة</span> <small>(ar)</small></li><li><span lang="es">núcleo</span> <small>(es)</small></li><li><span lang="fr">noyau</span> <small>(fr)</small></li><li><span lang="ru">ядро</span> <small>(ru)</small></li><li><span lang="zh">原子核</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">Let $\mathfrak{p}$ and $\mathfrak{n}$ be the categorical proton and neutron ([categorical proton](#def:categorical-proton), [categorical neutron](#def:categorical-neutron)). The **nucleus** with $Z$ protons and $N$ neutrons ($Z$ the **atomic number**) is the iterated Hopf link</span> <small>(en)</small></li><li><span lang="ar">ليكن $\mathfrak{p}$ و$\mathfrak{n}$ البروتون والنيوترون الفئويين ([البروتون الفئوي](#def:categorical-proton)، [النيوترون الفئوي](#def:categorical-neutron)). **النواة** ذات $Z$ بروتونًا و$N$ نيوترونًا ($Z$ هو **العدد الذري**) هي وصلة هوبف المكرَّرة</span> <small>(ar)</small></li><li><span lang="es">Sean $\mathfrak{p}$ y $\mathfrak{n}$ el protón y el neutrón categóricos ([protón categórico](#def:categorical-proton), [neutrón categórico](#def:categorical-neutron)). El **núcleo** con $Z$ protones y $N$ neutrones ($Z$ el **número atómico**) es el enlace de Hopf iterado</span> <small>(es)</small></li><li><span lang="fr">Soient $\mathfrak{p}$ et $\mathfrak{n}$ le proton et le neutron catégoriels ([proton catégoriel](#def:categorical-proton), [neutron catégoriel](#def:categorical-neutron)). Le **noyau** à $Z$ protons et $N$ neutrons ($Z$ étant le **numéro atomique**) est l'entrelacs de Hopf itéré</span> <small>(fr)</small></li><li><span lang="ru">Пусть $\mathfrak{p}$ и $\mathfrak{n}$ — категорные протон и нейтрон ([категорный протон](#def:categorical-proton), [категорный нейтрон](#def:categorical-neutron)). **Ядро** с $Z$ протонами и $N$ нейтронами ($Z$ — **атомный номер**) — это итерированное зацепление Хопфа</span> <small>(ru)</small></li><li><span lang="zh">设 $\mathfrak{p}$ 和 $\mathfrak{n}$ 为范畴质子与范畴中子（[范畴质子](#def:categorical-proton)，[范畴中子](#def:categorical-neutron)）。含 $Z$ 个质子和 $N$ 个中子（$Z$ 为**原子序数**）的**原子核**是迭代 Hopf 链环</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>stable-nucleus</dd>
 <dt>Scope note</dt><dd>Defined at def:stable-nucleus (definition) in &quot;Predicted Particle Spectra&quot;, section &quot;Stable nucleus and torus knots&quot;; Lean: qou:QOU.LiftingDescent.Torsion.StableNucleus.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/predicted-spectra/stable-nucleus.md#def:stable-nucleus</dd>
 </dl>
-
+<section id="label-ar">
+<h2>نواة</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">نواة</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>núcleo</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">núcleo</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>noyau</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">noyau</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>ядро</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">ядро</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>原子核</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/stable-nucleus#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">原子核</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

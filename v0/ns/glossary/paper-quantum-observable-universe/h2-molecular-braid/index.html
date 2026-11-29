@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "hydrogen molecule",
           "@language": "en"
+        },
+        {
+          "@value": "جزيء الهيدروجين",
+          "@language": "ar"
+        },
+        {
+          "@value": "molécula de hidrógeno",
+          "@language": "es"
+        },
+        {
+          "@value": "molécule d'hydrogène",
+          "@language": "fr"
+        },
+        {
+          "@value": "молекула водорода",
+          "@language": "ru"
+        },
+        {
+          "@value": "氢分子",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "The **hydrogen molecule** $H_2$ is the molecular braid of two hydrogen atoms sharing one electron pair.",
           "@language": "en"
+        },
+        {
+          "@value": "**جزيء الهيدروجين** $H_2$ هو الضفيرة الجزيئية لذرتي هيدروجين تشتركان في زوج إلكترونات واحد.",
+          "@language": "ar"
+        },
+        {
+          "@value": "La **molécula de hidrógeno** $H_2$ es la trenza molecular de dos átomos de hidrógeno que comparten un par de electrones.",
+          "@language": "es"
+        },
+        {
+          "@value": "La **molécule d'hydrogène** $H_2$ est la tresse moléculaire de deux atomes d'hydrogène partageant une paire d'électrons.",
+          "@language": "fr"
+        },
+        {
+          "@value": "**Молекула водорода** $H_2$ — это молекулярная коса двух атомов водорода с одной общей электронной парой.",
+          "@language": "ru"
+        },
+        {
+          "@value": "**氢分子** $H_2$ 是两个氢原子共享一对电子构成的分子辫。",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-zh"
         }
       ],
       "skos:notation": "h2-molecular-braid",
       "skos:scopeNote": "Defined at def:h2-molecular-braid (definition) in \"Molecular Construction from Nucleon Braids\", section \"Hydrogen molecule $H_2$: the covalent bond prototype\"; Lean: qou:QOU.Molecular.H2Braid.",
       "dcterms:source": "folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.md#def:h2-molecular-braid"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "جزيء الهيدروجين",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "molécula de hidrógeno",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "molécule d'hydrogène",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "молекула водорода",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "氢分子",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">hydrogen molecule</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">The **hydrogen molecule** $H_2$ is the molecular braid of two hydrogen atoms sharing one electron pair.</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">hydrogen molecule</span> <small>(en)</small></li><li><span lang="ar">جزيء الهيدروجين</span> <small>(ar)</small></li><li><span lang="es">molécula de hidrógeno</span> <small>(es)</small></li><li><span lang="fr">molécule d'hydrogène</span> <small>(fr)</small></li><li><span lang="ru">молекула водорода</span> <small>(ru)</small></li><li><span lang="zh">氢分子</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">The **hydrogen molecule** $H_2$ is the molecular braid of two hydrogen atoms sharing one electron pair.</span> <small>(en)</small></li><li><span lang="ar">**جزيء الهيدروجين** $H_2$ هو الضفيرة الجزيئية لذرتي هيدروجين تشتركان في زوج إلكترونات واحد.</span> <small>(ar)</small></li><li><span lang="es">La **molécula de hidrógeno** $H_2$ es la trenza molecular de dos átomos de hidrógeno que comparten un par de electrones.</span> <small>(es)</small></li><li><span lang="fr">La **molécule d'hydrogène** $H_2$ est la tresse moléculaire de deux atomes d'hydrogène partageant une paire d'électrons.</span> <small>(fr)</small></li><li><span lang="ru">**Молекула водорода** $H_2$ — это молекулярная коса двух атомов водорода с одной общей электронной парой.</span> <small>(ru)</small></li><li><span lang="zh">**氢分子** $H_2$ 是两个氢原子共享一对电子构成的分子辫。</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>h2-molecular-braid</dd>
 <dt>Scope note</dt><dd>Defined at def:h2-molecular-braid (definition) in &quot;Molecular Construction from Nucleon Braids&quot;, section &quot;Hydrogen molecule $H_2$: the covalent bond prototype&quot;; Lean: qou:QOU.Molecular.H2Braid.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.md#def:h2-molecular-braid</dd>
 </dl>
-
+<section id="label-ar">
+<h2>جزيء الهيدروجين</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">جزيء الهيدروجين</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>molécula de hidrógeno</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">molécula de hidrógeno</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>molécule d'hydrogène</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">molécule d'hydrogène</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>молекула водорода</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">молекула водорода</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>氢分子</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/h2-molecular-braid#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">氢分子</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

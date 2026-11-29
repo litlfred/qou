@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "NS-regular",
           "@language": "en"
+        },
+        {
+          "@value": "منتظم وفق NS",
+          "@language": "ar"
+        },
+        {
+          "@value": "NS-regular",
+          "@language": "es"
+        },
+        {
+          "@value": "NS-régulier",
+          "@language": "fr"
+        },
+        {
+          "@value": "NS-регулярный",
+          "@language": "ru"
+        },
+        {
+          "@value": "NS-正则的",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "- **NS-regular** if $\\mathrm{NS}(A) = 0$ (equivalently $\\chi(A) = 0$); - **NS-singular** if $\\mathrm{NS}(A) \\neq 0$ (equivalently $\\chi(A) \\neq 0$).",
           "@language": "en"
+        },
+        {
+          "@value": "- **منتظم وفق NS** إذا كان $\\mathrm{NS}(A) = 0$ (أي على نحو مكافئ $\\chi(A) = 0$)؛ - **شاذ وفق NS** إذا كان $\\mathrm{NS}(A) \\neq 0$ (أي على نحو مكافئ $\\chi(A) \\neq 0$).",
+          "@language": "ar"
+        },
+        {
+          "@value": "- **NS-regular** si $\\mathrm{NS}(A) = 0$ (equivalentemente $\\chi(A) = 0$); - **NS-singular** si $\\mathrm{NS}(A) \\neq 0$ (equivalentemente $\\chi(A) \\neq 0$).",
+          "@language": "es"
+        },
+        {
+          "@value": "- **NS-régulier** si $\\mathrm{NS}(A) = 0$ (de manière équivalente $\\chi(A) = 0$) ; - **NS-singulier** si $\\mathrm{NS}(A) \\neq 0$ (de manière équivalente $\\chi(A) \\neq 0$).",
+          "@language": "fr"
+        },
+        {
+          "@value": "- **NS-регулярным**, если $\\mathrm{NS}(A) = 0$ (что равносильно $\\chi(A) = 0$); - **NS-сингулярным**, если $\\mathrm{NS}(A) \\neq 0$ (что равносильно $\\chi(A) \\neq 0$).",
+          "@language": "ru"
+        },
+        {
+          "@value": "- 若 $\\mathrm{NS}(A) = 0$（等价地 $\\chi(A) = 0$），则称 **NS-正则的**； - 若 $\\mathrm{NS}(A) \\neq 0$（等价地 $\\chi(A) \\neq 0$），则称 **NS-奇异的**。",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-zh"
         }
       ],
       "skos:notation": "ns-regular-qou",
       "skos:scopeNote": "Defined at def:ns-regular-qou (definition) in \"Fluid Dynamics of the Brane\", section \"NS obstruction: statement and observability\"; Lean: qou:QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability.",
       "dcterms:source": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.md#def:ns-regular-qou"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "منتظم وفق NS",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "NS-regular",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "NS-régulier",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "NS-регулярный",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "NS-正则的",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">NS-regular</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">- **NS-regular** if $\mathrm{NS}(A) = 0$ (equivalently $\chi(A) = 0$); - **NS-singular** if $\mathrm{NS}(A) \neq 0$ (equivalently $\chi(A) \neq 0$).</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">NS-regular</span> <small>(en)</small></li><li><span lang="ar">منتظم وفق NS</span> <small>(ar)</small></li><li><span lang="es">NS-regular</span> <small>(es)</small></li><li><span lang="fr">NS-régulier</span> <small>(fr)</small></li><li><span lang="ru">NS-регулярный</span> <small>(ru)</small></li><li><span lang="zh">NS-正则的</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">- **NS-regular** if $\mathrm{NS}(A) = 0$ (equivalently $\chi(A) = 0$); - **NS-singular** if $\mathrm{NS}(A) \neq 0$ (equivalently $\chi(A) \neq 0$).</span> <small>(en)</small></li><li><span lang="ar">- **منتظم وفق NS** إذا كان $\mathrm{NS}(A) = 0$ (أي على نحو مكافئ $\chi(A) = 0$)؛ - **شاذ وفق NS** إذا كان $\mathrm{NS}(A) \neq 0$ (أي على نحو مكافئ $\chi(A) \neq 0$).</span> <small>(ar)</small></li><li><span lang="es">- **NS-regular** si $\mathrm{NS}(A) = 0$ (equivalentemente $\chi(A) = 0$); - **NS-singular** si $\mathrm{NS}(A) \neq 0$ (equivalentemente $\chi(A) \neq 0$).</span> <small>(es)</small></li><li><span lang="fr">- **NS-régulier** si $\mathrm{NS}(A) = 0$ (de manière équivalente $\chi(A) = 0$) ; - **NS-singulier** si $\mathrm{NS}(A) \neq 0$ (de manière équivalente $\chi(A) \neq 0$).</span> <small>(fr)</small></li><li><span lang="ru">- **NS-регулярным**, если $\mathrm{NS}(A) = 0$ (что равносильно $\chi(A) = 0$); - **NS-сингулярным**, если $\mathrm{NS}(A) \neq 0$ (что равносильно $\chi(A) \neq 0$).</span> <small>(ru)</small></li><li><span lang="zh">- 若 $\mathrm{NS}(A) = 0$（等价地 $\chi(A) = 0$），则称 **NS-正则的**； - 若 $\mathrm{NS}(A) \neq 0$（等价地 $\chi(A) \neq 0$），则称 **NS-奇异的**。</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>ns-regular-qou</dd>
 <dt>Scope note</dt><dd>Defined at def:ns-regular-qou (definition) in &quot;Fluid Dynamics of the Brane&quot;, section &quot;NS obstruction: statement and observability&quot;; Lean: qou:QOU.FluidDynamics.GaugeFieldFluidDynamics.BoundaryObservability.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.md#def:ns-regular-qou</dd>
 </dl>
-
+<section id="label-ar">
+<h2>منتظم وفق NS</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">منتظم وفق NS</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>NS-regular</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">NS-regular</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>NS-régulier</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">NS-régulier</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>NS-регулярный</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">NS-регулярный</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>NS-正则的</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/ns-regular-qou#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">NS-正则的</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

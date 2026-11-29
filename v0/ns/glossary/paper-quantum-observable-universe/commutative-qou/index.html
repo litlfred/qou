@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "strictly commutative",
           "@language": "en"
+        },
+        {
+          "@value": "تبديلي تمامًا",
+          "@language": "ar"
+        },
+        {
+          "@value": "estrictamente conmutativo",
+          "@language": "es"
+        },
+        {
+          "@value": "strictement commutatif",
+          "@language": "fr"
+        },
+        {
+          "@value": "строго коммутативный",
+          "@language": "ru"
+        },
+        {
+          "@value": "严格交换的",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "A quantum observable universe is **strictly commutative** if its multiplication and comultiplication are respectively commutative and cocommutative.",
           "@language": "en"
+        },
+        {
+          "@value": "يكون الكون الكمومي المرصود **تبديليًا تمامًا** إذا كان ضربه وضربه المرافق تبديليًا ومرافق-تبديلي على الترتيب.",
+          "@language": "ar"
+        },
+        {
+          "@value": "Un universo observable cuántico es **estrictamente conmutativo** si su multiplicación y su comultiplicación son respectivamente conmutativa y coconmutativa.",
+          "@language": "es"
+        },
+        {
+          "@value": "Un univers observable quantique est **strictement commutatif** si sa multiplication et sa comultiplication sont respectivement commutative et cocommutative.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Квантовая наблюдаемая вселенная **строго коммутативна**, если её умножение и коумножение соответственно коммутативно и кокоммутативно.",
+          "@language": "ru"
+        },
+        {
+          "@value": "若量子可观测宇宙的乘法与余乘法分别是交换的和余交换的，则称它是**严格交换的**。",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-zh"
         }
       ],
       "skos:notation": "commutative-qou",
       "skos:scopeNote": "Defined at def:commutative-qou (definition) in \"Quantum Observable Universes\", section \"Aether parameter and deformation\"; Lean: qou:QOU.CommutativeQOU.",
       "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/commutative-qou.md#def:commutative-qou"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "تبديلي تمامًا",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "estrictamente conmutativo",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "strictement commutatif",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "строго коммутативный",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "严格交换的",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">strictly commutative</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">A quantum observable universe is **strictly commutative** if its multiplication and comultiplication are respectively commutative and cocommutative.</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">strictly commutative</span> <small>(en)</small></li><li><span lang="ar">تبديلي تمامًا</span> <small>(ar)</small></li><li><span lang="es">estrictamente conmutativo</span> <small>(es)</small></li><li><span lang="fr">strictement commutatif</span> <small>(fr)</small></li><li><span lang="ru">строго коммутативный</span> <small>(ru)</small></li><li><span lang="zh">严格交换的</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">A quantum observable universe is **strictly commutative** if its multiplication and comultiplication are respectively commutative and cocommutative.</span> <small>(en)</small></li><li><span lang="ar">يكون الكون الكمومي المرصود **تبديليًا تمامًا** إذا كان ضربه وضربه المرافق تبديليًا ومرافق-تبديلي على الترتيب.</span> <small>(ar)</small></li><li><span lang="es">Un universo observable cuántico es **estrictamente conmutativo** si su multiplicación y su comultiplicación son respectivamente conmutativa y coconmutativa.</span> <small>(es)</small></li><li><span lang="fr">Un univers observable quantique est **strictement commutatif** si sa multiplication et sa comultiplication sont respectivement commutative et cocommutative.</span> <small>(fr)</small></li><li><span lang="ru">Квантовая наблюдаемая вселенная **строго коммутативна**, если её умножение и коумножение соответственно коммутативно и кокоммутативно.</span> <small>(ru)</small></li><li><span lang="zh">若量子可观测宇宙的乘法与余乘法分别是交换的和余交换的，则称它是**严格交换的**。</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>commutative-qou</dd>
 <dt>Scope note</dt><dd>Defined at def:commutative-qou (definition) in &quot;Quantum Observable Universes&quot;, section &quot;Aether parameter and deformation&quot;; Lean: qou:QOU.CommutativeQOU.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/quantum-observable-universes/commutative-qou.md#def:commutative-qou</dd>
 </dl>
-
+<section id="label-ar">
+<h2>تبديلي تمامًا</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">تبديلي تمامًا</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>estrictamente conmutativo</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">estrictamente conmutativo</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>strictement commutatif</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">strictement commutatif</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>строго коммутативный</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">строго коммутативный</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>严格交换的</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/commutative-qou#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">严格交换的</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

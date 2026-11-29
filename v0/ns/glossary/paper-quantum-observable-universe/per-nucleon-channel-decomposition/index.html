@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "per-nucleon channel decomposition",
           "@language": "en"
+        },
+        {
+          "@value": "تفكيك القنوات لكل نوكليون",
+          "@language": "ar"
+        },
+        {
+          "@value": "descomposición en canales por nucleón",
+          "@language": "es"
+        },
+        {
+          "@value": "décomposition en canaux par nucléon",
+          "@language": "fr"
+        },
+        {
+          "@value": "разложение по каналам на нуклон",
+          "@language": "ru"
+        },
+        {
+          "@value": "逐核子通道分解",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "*The per-nucleon channel decomposition of the typed Garside element for a nucleus of mass number $A$ is the factorization*",
           "@language": "en"
+        },
+        {
+          "@value": "*إن تفكيك القنوات لكل نوكليون لعنصر غارسايد المُنمَّط لنواة عددها الكتلي $A$ هو التحليل إلى عوامل*",
+          "@language": "ar"
+        },
+        {
+          "@value": "*La descomposición en canales por nucleón del elemento de Garside tipado para un núcleo de número másico $A$ es la factorización*",
+          "@language": "es"
+        },
+        {
+          "@value": "*La décomposition en canaux par nucléon de l'élément de Garside typé pour un noyau de nombre de masse $A$ est la factorisation*",
+          "@language": "fr"
+        },
+        {
+          "@value": "*Разложение по каналам на нуклон типизированного элемента Гарсайда для ядра с массовым числом $A$ — это факторизация*",
+          "@language": "ru"
+        },
+        {
+          "@value": "*质量数为 $A$ 的原子核的带类型 Garside 元的逐核子通道分解是因子分解*",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-zh"
         }
       ],
       "skos:notation": "per-nucleon-channel-decomposition",
       "skos:scopeNote": "Defined at def:per-nucleon-channel-decomposition (definition) in \"Nuclear Interactions and Binding\", section \"Branching $Q$-Value Factorisation\"; Lean: qou:QOU.Confinement.PerNucleonChannelDecomposition.",
       "dcterms:source": "folio/quantum-observable-universe/nuclear-interactions/per-nucleon-channel-decomposition.md#def:per-nucleon-channel-decomposition"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "تفكيك القنوات لكل نوكليون",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "descomposición en canales por nucleón",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "décomposition en canaux par nucléon",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "разложение по каналам на нуклон",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "逐核子通道分解",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">per-nucleon channel decomposition</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">*The per-nucleon channel decomposition of the typed Garside element for a nucleus of mass number $A$ is the factorization*</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">per-nucleon channel decomposition</span> <small>(en)</small></li><li><span lang="ar">تفكيك القنوات لكل نوكليون</span> <small>(ar)</small></li><li><span lang="es">descomposición en canales por nucleón</span> <small>(es)</small></li><li><span lang="fr">décomposition en canaux par nucléon</span> <small>(fr)</small></li><li><span lang="ru">разложение по каналам на нуклон</span> <small>(ru)</small></li><li><span lang="zh">逐核子通道分解</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">*The per-nucleon channel decomposition of the typed Garside element for a nucleus of mass number $A$ is the factorization*</span> <small>(en)</small></li><li><span lang="ar">*إن تفكيك القنوات لكل نوكليون لعنصر غارسايد المُنمَّط لنواة عددها الكتلي $A$ هو التحليل إلى عوامل*</span> <small>(ar)</small></li><li><span lang="es">*La descomposición en canales por nucleón del elemento de Garside tipado para un núcleo de número másico $A$ es la factorización*</span> <small>(es)</small></li><li><span lang="fr">*La décomposition en canaux par nucléon de l'élément de Garside typé pour un noyau de nombre de masse $A$ est la factorisation*</span> <small>(fr)</small></li><li><span lang="ru">*Разложение по каналам на нуклон типизированного элемента Гарсайда для ядра с массовым числом $A$ — это факторизация*</span> <small>(ru)</small></li><li><span lang="zh">*质量数为 $A$ 的原子核的带类型 Garside 元的逐核子通道分解是因子分解*</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>per-nucleon-channel-decomposition</dd>
 <dt>Scope note</dt><dd>Defined at def:per-nucleon-channel-decomposition (definition) in &quot;Nuclear Interactions and Binding&quot;, section &quot;Branching $Q$-Value Factorisation&quot;; Lean: qou:QOU.Confinement.PerNucleonChannelDecomposition.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/nuclear-interactions/per-nucleon-channel-decomposition.md#def:per-nucleon-channel-decomposition</dd>
 </dl>
-
+<section id="label-ar">
+<h2>تفكيك القنوات لكل نوكليون</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">تفكيك القنوات لكل نوكليون</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>descomposición en canales por nucleón</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">descomposición en canales por nucleón</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>décomposition en canaux par nucléon</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">décomposition en canaux par nucléon</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>разложение по каналам на нуклон</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">разложение по каналам на нуклон</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>逐核子通道分解</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/per-nucleon-channel-decomposition#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">逐核子通道分解</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

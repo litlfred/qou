@@ -16174,7 +16174,7 @@
       "post": {
         "operationId": "produce-markov-markov-pipeline-cross-validator",
         "summary": "Produce markov-pipeline-cross-validation.witness.json",
-        "description": "Run the computation `computations/markov/markov_pipeline_cross_validator.py`, which writes `computations/markov/markov-pipeline-cross-validation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/markov/markov_pipeline_cross_validator.py`, which writes `computations/markov/markov-pipeline-cross-validation.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence.ts`, `folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -17836,6 +17836,102 @@
         ]
       }
     },
+    "/tools/produce-probes-adiabatic-boundary-observational-uncertainty-probe": {
+      "post": {
+        "operationId": "produce-probes-adiabatic-boundary-observational-uncertainty-probe",
+        "summary": "Produce adiabatic-boundary-observational-uncertainty-probe.witness.json",
+        "description": "Run the computation `computations/probes/adiabatic_boundary_observational_uncertainty_probe.py`, which writes `computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/measurement-observation/adiabatic-boundary-observational-uncertainty.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-adiabatic-boundary-observational-uncertainty-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "adiabatic-boundary-observational-uncertainty-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-adiabatic-boundary-observational-uncertainty-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/adiabatic_boundary_observational_uncertainty_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe": {
+      "post": {
+        "operationId": "produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe",
+        "summary": "Produce all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json",
+        "description": "Run the computation `computations/probes/all_orders_kashaev_saddle_and_knot_cuts_probe.py`, which writes `computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "all-orders-kashaev-saddle-and-knot-cuts-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-all-orders-kashaev-saddle-and-knot-cuts-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/all_orders_kashaev_saddle_and_knot_cuts_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
     "/tools/produce-probes-alpha-decay-n126-and-derived-qalpha-alpha-decay-n126-qalpha-probe": {
       "post": {
         "operationId": "produce-probes-alpha-decay-n126-and-derived-qalpha-alpha-decay-n126-qalpha-probe",
@@ -18117,6 +18213,54 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-categorical-hamiltonian-legendre-recoil-probe.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/probes/categorical_hamiltonian_legendre_recoil_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-probes-categorical-polyjets-qbessel-qjacobi-probe": {
+      "post": {
+        "operationId": "produce-probes-categorical-polyjets-qbessel-qjacobi-probe",
+        "summary": "Produce categorical-polyjets-qbessel-qjacobi-probe.witness.json",
+        "description": "Run the computation `computations/probes/categorical_polyjets_qbessel_qjacobi_probe.py`, which writes `computations/probes/categorical-polyjets-qbessel-qjacobi-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-categorical-polyjets-qbessel-qjacobi-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "categorical-polyjets-qbessel-qjacobi-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/categorical-polyjets-qbessel-qjacobi-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-categorical-polyjets-qbessel-qjacobi-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/categorical_polyjets_qbessel_qjacobi_probe.py"
         },
         "x-install": {
           "none": true
@@ -18768,6 +18912,54 @@
         ]
       }
     },
+    "/tools/produce-probes-garoufalidis-zagier-torsion-denominators-probe": {
+      "post": {
+        "operationId": "produce-probes-garoufalidis-zagier-torsion-denominators-probe",
+        "summary": "Produce garoufalidis_zagier_torsion_denominators_probe.witness.json",
+        "description": "Run the computation `computations/probes/garoufalidis_zagier_torsion_denominators_probe.py`, which writes `computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/garoufalidis-zagier-torsion-denominators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-garoufalidis-zagier-torsion-denominators-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "garoufalidis_zagier_torsion_denominators_probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-garoufalidis-zagier-torsion-denominators-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/garoufalidis_zagier_torsion_denominators_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
     "/tools/produce-probes-gauge-coupling-uniqueness-probe": {
       "post": {
         "operationId": "produce-probes-gauge-coupling-uniqueness-probe",
@@ -18801,6 +18993,54 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-gauge-coupling-uniqueness-probe.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/probes/gauge_coupling_uniqueness_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-probes-graded-godel-ca-inner-outer-probe": {
+      "post": {
+        "operationId": "produce-probes-graded-godel-ca-inner-outer-probe",
+        "summary": "Produce graded-godel-ca-inner-outer-probe.witness.json",
+        "description": "Run the computation `computations/probes/graded_godel_ca_inner_outer_probe.py`, which writes `computations/probes/graded-godel-ca-inner-outer-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/information-theory/graded-observational-completeness.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-graded-godel-ca-inner-outer-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "graded-godel-ca-inner-outer-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/graded-godel-ca-inner-outer-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-graded-godel-ca-inner-outer-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/graded_godel_ca_inner_outer_probe.py"
         },
         "x-install": {
           "none": true
@@ -19156,6 +19396,54 @@
         ]
       }
     },
+    "/tools/produce-probes-huygens-tautochrone-abel-catalan-probe": {
+      "post": {
+        "operationId": "produce-probes-huygens-tautochrone-abel-catalan-probe",
+        "summary": "Produce huygens-tautochrone-abel-catalan-probe.witness.json",
+        "description": "Run the computation `computations/probes/huygens_tautochrone_abel_catalan_probe.py`, which writes `computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-huygens-tautochrone-abel-catalan-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "huygens-tautochrone-abel-catalan-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-huygens-tautochrone-abel-catalan-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/huygens_tautochrone_abel_catalan_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
     "/tools/produce-probes-jucys-murphy-central-elements-qou-probe": {
       "post": {
         "operationId": "produce-probes-jucys-murphy-central-elements-qou-probe",
@@ -19189,6 +19477,54 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-jucys-murphy-central-elements-qou-probe.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/probes/jucys_murphy_central_elements_qou_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-probes-kashaev-weil-height-and-staged-cut-probe": {
+      "post": {
+        "operationId": "produce-probes-kashaev-weil-height-and-staged-cut-probe",
+        "summary": "Produce kashaev-weil-height-and-staged-cut-probe.witness.json",
+        "description": "Run the computation `computations/probes/kashaev_weil_height_and_staged_cut_probe.py`, which writes `computations/probes/kashaev-weil-height-and-staged-cut-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-kashaev-weil-height-and-staged-cut-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kashaev-weil-height-and-staged-cut-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/kashaev-weil-height-and-staged-cut-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-kashaev-weil-height-and-staged-cut-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/kashaev_weil_height_and_staged_cut_probe.py"
         },
         "x-install": {
           "none": true
@@ -19433,6 +19769,54 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-lp-bootstrap-dual-gaps-lp-bootstrap-dual-gaps-probe.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/probes/lp_bootstrap_dual_gaps/lp_bootstrap_dual_gaps_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-probes-ontological-transcription-counting-tower-probe": {
+      "post": {
+        "operationId": "produce-probes-ontological-transcription-counting-tower-probe",
+        "summary": "Produce ontological-transcription-counting-tower-probe.witness.json",
+        "description": "Run the computation `computations/probes/ontological_transcription_counting_tower_probe.py`, which writes `computations/probes/ontological-transcription-counting-tower-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-ontological-transcription-counting-tower-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ontological-transcription-counting-tower-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/ontological-transcription-counting-tower-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-ontological-transcription-counting-tower-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/ontological_transcription_counting_tower_probe.py"
         },
         "x-install": {
           "none": true
@@ -20136,6 +20520,54 @@
         ]
       }
     },
+    "/tools/produce-probes-state-integral-qresidue-holomorphic-blocks-probe": {
+      "post": {
+        "operationId": "produce-probes-state-integral-qresidue-holomorphic-blocks-probe",
+        "summary": "Produce state-integral-qresidue-holomorphic-blocks-probe.witness.json",
+        "description": "Run the computation `computations/probes/state_integral_qresidue_holomorphic_blocks_probe.py`, which writes `computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-state-integral-qresidue-holomorphic-blocks-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state-integral-qresidue-holomorphic-blocks-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-state-integral-qresidue-holomorphic-blocks-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/state_integral_qresidue_holomorphic_blocks_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
     "/tools/produce-probes-symbolic-character-table-probe": {
       "post": {
         "operationId": "produce-probes-symbolic-character-table-probe",
@@ -20217,6 +20649,54 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-three-parameters-wedderburn-probe.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/probes/three_parameters_wedderburn_probe.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-probes-two-component-seifert-orbital-spin-stats-probe": {
+      "post": {
+        "operationId": "produce-probes-two-component-seifert-orbital-spin-stats-probe",
+        "summary": "Produce two-component-seifert-orbital-spin-stats-probe.witness.json",
+        "description": "Run the computation `computations/probes/two_component_seifert_orbital_spin_stats_probe.py`, which writes `computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-probes-two-component-seifert-orbital-spin-stats-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "two-component-seifert-orbital-spin-stats-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-probes-two-component-seifert-orbital-spin-stats-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/probes/two_component_seifert_orbital_spin_stats_probe.py"
         },
         "x-install": {
           "none": true
@@ -22169,6 +22649,54 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-symbolic-chain-alpha-b.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/qbeta/qbeta_symbolic_chain_alpha_b.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "compute-integration-watcher"
+        ]
+      }
+    },
+    "/tools/produce-qns-crow-efolds-probe": {
+      "post": {
+        "operationId": "produce-qns-crow-efolds-probe",
+        "summary": "Produce qns-crow-efolds-probe.witness.json",
+        "description": "Run the computation `computations/qns_crow_efolds_probe.py`, which writes `computations/qns-crow-efolds-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/fluid-dynamics/crow-approach-amplification.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "tags": [
+          "compute-integration-watcher"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "qou/produce-qns-crow-efolds-probe/"
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "qns-crow-efolds-probe": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`computations/qns-crow-efolds-probe.witness.json`, a computation-witness node."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qns-crow-efolds-probe.jsonld",
+        "x-invoke": {
+          "shell": "python3 -u computations/qns_crow_efolds_probe.py"
         },
         "x-install": {
           "none": true

@@ -3513,6 +3513,22 @@ EP  - 795
 ER  - 
 
 TY  - JOUR
+ID  - castro2015
+AU  - Castro, P. G.
+AU  - Kullock, R.
+TI  - Physics of the $so_q(4)$ hydrogen atom
+T2  - Theoretical and Mathematical Physics
+PY  - 2015
+DA  - 2015
+VL  - 185
+IS  - 2
+SP  - 1678
+EP  - 1684
+DO  - 10.1007/s11232-015-0372-1
+UR  - https://arxiv.org/abs/1211.6578
+ER  - 
+
+TY  - JOUR
 ID  - cederwallpreitschopf1995
 AU  - Cederwall, Martin
 AU  - Preitschopf, Christian
@@ -10670,6 +10686,22 @@ SP  - 309
 EP  - 347
 DO  - 10.1090/S1088-4165-09-00346-X
 UR  - https://doi.org/10.1090/S1088-4165-09-00346-X
+ER  - 
+
+TY  - JOUR
+ID  - kibler1991
+AU  - Kibler, M.
+AU  - Négadi, T.
+TI  - On the $q$-analogue of the hydrogen atom
+T2  - Journal of Physics A: Mathematical and General
+PY  - 1991
+DA  - 1991
+VL  - 24
+IS  - 22
+SP  - 5283
+EP  - 5289
+DO  - 10.1088/0305-4470/24/22/012
+UR  - https://arxiv.org/abs/quant-ph/0408151
 ER  - 
 
 TY  - JOUR

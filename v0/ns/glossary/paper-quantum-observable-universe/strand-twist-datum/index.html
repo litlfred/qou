@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "per-strand framing datum",
           "@language": "en"
+        },
+        {
+          "@value": "بيانات التأطير لكل خيط",
+          "@language": "ar"
+        },
+        {
+          "@value": "dato de enmarcado por hebra",
+          "@language": "es"
+        },
+        {
+          "@value": "donnée de framing par brin",
+          "@language": "fr"
+        },
+        {
+          "@value": "данные оснащения нити",
+          "@language": "ru"
+        },
+        {
+          "@value": "逐股标架数据",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "Let $\\beta$ be an $n$-strand state of the gauge-action groupoid. A per-strand framing datum on $\\beta$ is a function",
           "@language": "en"
+        },
+        {
+          "@value": "لتكن $\\beta$ حالة ذات $n$ خيطًا من زمرانية فعل المعايرة. معطى التأطير لكل خيط على $\\beta$ هو دالة",
+          "@language": "ar"
+        },
+        {
+          "@value": "Sea $\\beta$ un estado de $n$ hebras del grupoide de acción de gauge. Un dato de enmarcado por hebra sobre $\\beta$ es una función",
+          "@language": "es"
+        },
+        {
+          "@value": "Soit $\\beta$ un état à $n$ brins du groupoïde d'action de jauge. Une donnée de framing par brin sur $\\beta$ est une fonction",
+          "@language": "fr"
+        },
+        {
+          "@value": "Пусть $\\beta$ — $n$-нитевое состояние калибровочного группоида действия. Данные оснащения нити на $\\beta$ — это функция",
+          "@language": "ru"
+        },
+        {
+          "@value": "设 $\\beta$ 为规范作用广群的一个 $n$ 股态。$\\beta$ 上的逐股标架数据是一个函数",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-zh"
         }
       ],
       "skos:notation": "strand-twist-datum",
       "skos:scopeNote": "Defined at def:strand-twist-datum (definition) in \"Standard Model Parameter and Categorical Gauge Ledger\", section \"Archimedean truncation and colour--orbital gates\"; Lean: qou:QOU.StandardModel.TwistDatum.",
       "dcterms:source": "folio/quantum-observable-universe/appendix-standard-model/strand-twist-datum.md#def:strand-twist-datum"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "بيانات التأطير لكل خيط",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "dato de enmarcado por hebra",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "donnée de framing par brin",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "данные оснащения нити",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "逐股标架数据",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">per-strand framing datum</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">Let $\beta$ be an $n$-strand state of the gauge-action groupoid. A per-strand framing datum on $\beta$ is a function</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">per-strand framing datum</span> <small>(en)</small></li><li><span lang="ar">بيانات التأطير لكل خيط</span> <small>(ar)</small></li><li><span lang="es">dato de enmarcado por hebra</span> <small>(es)</small></li><li><span lang="fr">donnée de framing par brin</span> <small>(fr)</small></li><li><span lang="ru">данные оснащения нити</span> <small>(ru)</small></li><li><span lang="zh">逐股标架数据</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">Let $\beta$ be an $n$-strand state of the gauge-action groupoid. A per-strand framing datum on $\beta$ is a function</span> <small>(en)</small></li><li><span lang="ar">لتكن $\beta$ حالة ذات $n$ خيطًا من زمرانية فعل المعايرة. معطى التأطير لكل خيط على $\beta$ هو دالة</span> <small>(ar)</small></li><li><span lang="es">Sea $\beta$ un estado de $n$ hebras del grupoide de acción de gauge. Un dato de enmarcado por hebra sobre $\beta$ es una función</span> <small>(es)</small></li><li><span lang="fr">Soit $\beta$ un état à $n$ brins du groupoïde d'action de jauge. Une donnée de framing par brin sur $\beta$ est une fonction</span> <small>(fr)</small></li><li><span lang="ru">Пусть $\beta$ — $n$-нитевое состояние калибровочного группоида действия. Данные оснащения нити на $\beta$ — это функция</span> <small>(ru)</small></li><li><span lang="zh">设 $\beta$ 为规范作用广群的一个 $n$ 股态。$\beta$ 上的逐股标架数据是一个函数</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>strand-twist-datum</dd>
 <dt>Scope note</dt><dd>Defined at def:strand-twist-datum (definition) in &quot;Standard Model Parameter and Categorical Gauge Ledger&quot;, section &quot;Archimedean truncation and colour--orbital gates&quot;; Lean: qou:QOU.StandardModel.TwistDatum.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/appendix-standard-model/strand-twist-datum.md#def:strand-twist-datum</dd>
 </dl>
-
+<section id="label-ar">
+<h2>بيانات التأطير لكل خيط</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">بيانات التأطير لكل خيط</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>dato de enmarcado por hebra</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">dato de enmarcado por hebra</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>donnée de framing par brin</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">donnée de framing par brin</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>данные оснащения нити</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">данные оснащения нити</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>逐股标架数据</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/strand-twist-datum#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">逐股标架数据</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

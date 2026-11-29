@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "$q$-deformed Lie bracket",
           "@language": "en"
+        },
+        {
+          "@value": "قوس لي المشوَّه بـ $q$",
+          "@language": "ar"
+        },
+        {
+          "@value": "corchete de Lie $q$-deformado",
+          "@language": "es"
+        },
+        {
+          "@value": "crochet de Lie $q$-déformé",
+          "@language": "fr"
+        },
+        {
+          "@value": "$q$-деформированная скобка Ли",
+          "@language": "ru"
+        },
+        {
+          "@value": "$q$-形变 Lie 括号",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. The **$q$-deformed Lie bracket** on derivations of $A$ is",
           "@language": "en"
+        },
+        {
+          "@value": "لتكن $(\\mathbf{C}, A, \\tau)$ كونًا كموميًا مرصودًا. **قوس لي المشوَّه بـ $q$** على اشتقاقات $A$ هو",
+          "@language": "ar"
+        },
+        {
+          "@value": "Sea $(\\mathbf{C}, A, \\tau)$ un universo observable cuántico. El **corchete de Lie $q$-deformado** sobre las derivaciones de $A$ es",
+          "@language": "es"
+        },
+        {
+          "@value": "Soit $(\\mathbf{C}, A, \\tau)$ un univers observable quantique. Le **crochet de Lie $q$-déformé** sur les dérivations de $A$ est",
+          "@language": "fr"
+        },
+        {
+          "@value": "Пусть $(\\mathbf{C}, A, \\tau)$ — квантовая наблюдаемая вселенная. **$q$-деформированная скобка Ли** на дифференцированиях $A$ есть",
+          "@language": "ru"
+        },
+        {
+          "@value": "设 $(\\mathbf{C}, A, \\tau)$ 为量子可观测宇宙。$A$ 的导子上的 **$q$-形变 Lie 括号**为",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-zh"
         }
       ],
       "skos:notation": "categorical-q-lie-bracket",
       "skos:scopeNote": "Defined at def:categorical-q-lie-bracket (definition) in \"Quantum Observable Universes\", section \"Non-vanishing of $d_q^2$ and jet prolongation\"; Lean: qou:QOU.CategoricalQLieBracket.",
       "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-lie-bracket.md#def:categorical-q-lie-bracket"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "قوس لي المشوَّه بـ $q$",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "corchete de Lie $q$-deformado",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "crochet de Lie $q$-déformé",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$q$-деформированная скобка Ли",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$q$-形变 Lie 括号",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">$q$-deformed Lie bracket</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **$q$-deformed Lie bracket** on derivations of $A$ is</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">$q$-deformed Lie bracket</span> <small>(en)</small></li><li><span lang="ar">قوس لي المشوَّه بـ $q$</span> <small>(ar)</small></li><li><span lang="es">corchete de Lie $q$-deformado</span> <small>(es)</small></li><li><span lang="fr">crochet de Lie $q$-déformé</span> <small>(fr)</small></li><li><span lang="ru">$q$-деформированная скобка Ли</span> <small>(ru)</small></li><li><span lang="zh">$q$-形变 Lie 括号</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **$q$-deformed Lie bracket** on derivations of $A$ is</span> <small>(en)</small></li><li><span lang="ar">لتكن $(\mathbf{C}, A, \tau)$ كونًا كموميًا مرصودًا. **قوس لي المشوَّه بـ $q$** على اشتقاقات $A$ هو</span> <small>(ar)</small></li><li><span lang="es">Sea $(\mathbf{C}, A, \tau)$ un universo observable cuántico. El **corchete de Lie $q$-deformado** sobre las derivaciones de $A$ es</span> <small>(es)</small></li><li><span lang="fr">Soit $(\mathbf{C}, A, \tau)$ un univers observable quantique. Le **crochet de Lie $q$-déformé** sur les dérivations de $A$ est</span> <small>(fr)</small></li><li><span lang="ru">Пусть $(\mathbf{C}, A, \tau)$ — квантовая наблюдаемая вселенная. **$q$-деформированная скобка Ли** на дифференцированиях $A$ есть</span> <small>(ru)</small></li><li><span lang="zh">设 $(\mathbf{C}, A, \tau)$ 为量子可观测宇宙。$A$ 的导子上的 **$q$-形变 Lie 括号**为</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>categorical-q-lie-bracket</dd>
 <dt>Scope note</dt><dd>Defined at def:categorical-q-lie-bracket (definition) in &quot;Quantum Observable Universes&quot;, section &quot;Non-vanishing of $d_q^2$ and jet prolongation&quot;; Lean: qou:QOU.CategoricalQLieBracket.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/quantum-observable-universes/categorical-q-lie-bracket.md#def:categorical-q-lie-bracket</dd>
 </dl>
-
+<section id="label-ar">
+<h2>قوس لي المشوَّه بـ $q$</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">قوس لي المشوَّه بـ $q$</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>corchete de Lie $q$-deformado</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">corchete de Lie $q$-deformado</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>crochet de Lie $q$-déformé</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">crochet de Lie $q$-déformé</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>$q$-деформированная скобка Ли</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">$q$-деформированная скобка Ли</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>$q$-形变 Lie 括号</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-q-lie-bracket#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">$q$-形变 Lie 括号</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

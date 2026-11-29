@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "$(q, z)$-bicompletion",
           "@language": "en"
+        },
+        {
+          "@value": "$(q, z)$-الإتمام الثنائي",
+          "@language": "ar"
+        },
+        {
+          "@value": "$(q, z)$-bicompleción",
+          "@language": "es"
+        },
+        {
+          "@value": "$(q, z)$-bicomplétion",
+          "@language": "fr"
+        },
+        {
+          "@value": "$(q, z)$-бипополнение",
+          "@language": "ru"
+        },
+        {
+          "@value": "$(q, z)$-双完备化",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "**Definition.** *The **$(q, z)$-bicompletion** is the inverse limit*",
           "@language": "en"
+        },
+        {
+          "@value": "**تعريف.** ***$(q, z)$-الإتمام الثنائي** هو النهاية العكسية*",
+          "@language": "ar"
+        },
+        {
+          "@value": "**Definición.** *La **$(q, z)$-bicompleción** es el límite inverso*",
+          "@language": "es"
+        },
+        {
+          "@value": "**Définition.** *La **$(q, z)$-bicomplétion** est la limite projective*",
+          "@language": "fr"
+        },
+        {
+          "@value": "**Определение.** ***$(q, z)$-бипополнение** — это обратный предел*",
+          "@language": "ru"
+        },
+        {
+          "@value": "**定义。** ***$(q, z)$-双完备化**是逆极限*",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-zh"
         }
       ],
       "skos:notation": "qz-bicompletion",
       "skos:scopeNote": "Defined at def:qz-bicompletion (definition) in \"Mass Analysis\", section \"Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm\"; Lean: qou:QOU.HabiroRing.QZBicompletionElement.",
       "dcterms:source": "folio/quantum-observable-universe/mass-theory/qz-bicompletion.md#def:qz-bicompletion"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$(q, z)$-الإتمام الثنائي",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$(q, z)$-bicompleción",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$(q, z)$-bicomplétion",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$(q, z)$-бипополнение",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "$(q, z)$-双完备化",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">$(q, z)$-bicompletion</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">**Definition.** *The **$(q, z)$-bicompletion** is the inverse limit*</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">$(q, z)$-bicompletion</span> <small>(en)</small></li><li><span lang="ar">$(q, z)$-الإتمام الثنائي</span> <small>(ar)</small></li><li><span lang="es">$(q, z)$-bicompleción</span> <small>(es)</small></li><li><span lang="fr">$(q, z)$-bicomplétion</span> <small>(fr)</small></li><li><span lang="ru">$(q, z)$-бипополнение</span> <small>(ru)</small></li><li><span lang="zh">$(q, z)$-双完备化</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">**Definition.** *The **$(q, z)$-bicompletion** is the inverse limit*</span> <small>(en)</small></li><li><span lang="ar">**تعريف.** ***$(q, z)$-الإتمام الثنائي** هو النهاية العكسية*</span> <small>(ar)</small></li><li><span lang="es">**Definición.** *La **$(q, z)$-bicompleción** es el límite inverso*</span> <small>(es)</small></li><li><span lang="fr">**Définition.** *La **$(q, z)$-bicomplétion** est la limite projective*</span> <small>(fr)</small></li><li><span lang="ru">**Определение.** ***$(q, z)$-бипополнение** — это обратный предел*</span> <small>(ru)</small></li><li><span lang="zh">**定义。** ***$(q, z)$-双完备化**是逆极限*</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>qz-bicompletion</dd>
 <dt>Scope note</dt><dd>Defined at def:qz-bicompletion (definition) in &quot;Mass Analysis&quot;, section &quot;Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm&quot;; Lean: qou:QOU.HabiroRing.QZBicompletionElement.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/mass-theory/qz-bicompletion.md#def:qz-bicompletion</dd>
 </dl>
-
+<section id="label-ar">
+<h2>$(q, z)$-الإتمام الثنائي</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">$(q, z)$-الإتمام الثنائي</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>$(q, z)$-bicompleción</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">$(q, z)$-bicompleción</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>$(q, z)$-bicomplétion</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">$(q, z)$-bicomplétion</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>$(q, z)$-бипополнение</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">$(q, z)$-бипополнение</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>$(q, z)$-双完备化</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qz-bicompletion#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">$(q, z)$-双完备化</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

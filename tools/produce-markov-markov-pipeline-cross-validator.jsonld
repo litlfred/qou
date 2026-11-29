@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-markov-markov-pipeline-cross-validator",
       "title": "Produce markov-pipeline-cross-validation.witness.json",
-      "description": "Run the computation `computations/markov/markov_pipeline_cross_validator.py`, which writes `computations/markov/markov-pipeline-cross-validation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/markov/markov_pipeline_cross_validator.py`, which writes `computations/markov/markov-pipeline-cross-validation.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence.ts`, `folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -4489,6 +4489,25 @@
       "bibo:pages": "793-795"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/castro2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Physics of the $so_q(4)$ hydrogen atom",
+      "dcterms:creator": [
+        "Castro, P. G.",
+        "Kullock, R."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Theoretical and Mathematical Physics",
+      "bibo:volume": "185",
+      "bibo:issue": "2",
+      "bibo:pages": "1678-1684",
+      "bibo:doi": "10.1007/s11232-015-0372-1",
+      "dcterms:identifier": "https://arxiv.org/abs/1211.6578"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/cederwallpreitschopf1995",
       "@type": [
         "fabio:Work",
@@ -13621,6 +13640,25 @@
       "bibo:pages": "309-347",
       "bibo:doi": "10.1090/S1088-4165-09-00346-X",
       "dcterms:identifier": "https://doi.org/10.1090/S1088-4165-09-00346-X"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kibler1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On the $q$-analogue of the hydrogen atom",
+      "dcterms:creator": [
+        "Kibler, M.",
+        "Négadi, T."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and General",
+      "bibo:volume": "24",
+      "bibo:issue": "22",
+      "bibo:pages": "5283-5289",
+      "bibo:doi": "10.1088/0305-4470/24/22/012",
+      "dcterms:identifier": "https://arxiv.org/abs/quant-ph/0408151"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kievsky-girlanda2022",

@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "adelic base ring",
           "@language": "en"
+        },
+        {
+          "@value": "حلقة أساس أديلية",
+          "@language": "ar"
+        },
+        {
+          "@value": "anillo base adélico",
+          "@language": "es"
+        },
+        {
+          "@value": "anneau de base adélique",
+          "@language": "fr"
+        },
+        {
+          "@value": "аделическое базовое кольцо",
+          "@language": "ru"
+        },
+        {
+          "@value": "阿代尔基环",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "*The **adelic base ring** of the QOU framework is the ring of adeles of $\\mathbb{Q}$,*",
           "@language": "en"
+        },
+        {
+          "@value": "*إن **حلقة الأساس الأديلية** لإطار QOU هي حلقة الأديلات لـ $\\mathbb{Q}$،*",
+          "@language": "ar"
+        },
+        {
+          "@value": "*El **anillo base adélico** del marco QOU es el anillo de adeles de $\\mathbb{Q}$,*",
+          "@language": "es"
+        },
+        {
+          "@value": "*L'**anneau de base adélique** du cadre QOU est l'anneau des adèles de $\\mathbb{Q}$,*",
+          "@language": "fr"
+        },
+        {
+          "@value": "***Аделическое базовое кольцо** схемы QOU — это кольцо аделей поля $\\mathbb{Q}$,*",
+          "@language": "ru"
+        },
+        {
+          "@value": "*QOU 框架的**阿代尔基环**是 $\\mathbb{Q}$ 的阿代尔环，*",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-zh"
         }
       ],
       "skos:notation": "adelic-base-ring",
       "skos:scopeNote": "Defined at def:adelic-base-ring (definition) in \"Mass Analysis\", section \"Bi-filtration and the adelic base ring\"; Lean: qou:QOU.BringsSurface.AdelicBaseRing.",
       "dcterms:source": "folio/quantum-observable-universe/mass-theory/adelic-substrate.md#def:adelic-base-ring"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "حلقة أساس أديلية",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "anillo base adélico",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "anneau de base adélique",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "аделическое базовое кольцо",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "阿代尔基环",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">adelic base ring</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">*The **adelic base ring** of the QOU framework is the ring of adeles of $\mathbb{Q}$,*</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">adelic base ring</span> <small>(en)</small></li><li><span lang="ar">حلقة أساس أديلية</span> <small>(ar)</small></li><li><span lang="es">anillo base adélico</span> <small>(es)</small></li><li><span lang="fr">anneau de base adélique</span> <small>(fr)</small></li><li><span lang="ru">аделическое базовое кольцо</span> <small>(ru)</small></li><li><span lang="zh">阿代尔基环</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">*The **adelic base ring** of the QOU framework is the ring of adeles of $\mathbb{Q}$,*</span> <small>(en)</small></li><li><span lang="ar">*إن **حلقة الأساس الأديلية** لإطار QOU هي حلقة الأديلات لـ $\mathbb{Q}$،*</span> <small>(ar)</small></li><li><span lang="es">*El **anillo base adélico** del marco QOU es el anillo de adeles de $\mathbb{Q}$,*</span> <small>(es)</small></li><li><span lang="fr">*L'**anneau de base adélique** du cadre QOU est l'anneau des adèles de $\mathbb{Q}$,*</span> <small>(fr)</small></li><li><span lang="ru">***Аделическое базовое кольцо** схемы QOU — это кольцо аделей поля $\mathbb{Q}$,*</span> <small>(ru)</small></li><li><span lang="zh">*QOU 框架的**阿代尔基环**是 $\mathbb{Q}$ 的阿代尔环，*</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>adelic-base-ring</dd>
 <dt>Scope note</dt><dd>Defined at def:adelic-base-ring (definition) in &quot;Mass Analysis&quot;, section &quot;Bi-filtration and the adelic base ring&quot;; Lean: qou:QOU.BringsSurface.AdelicBaseRing.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/mass-theory/adelic-substrate.md#def:adelic-base-ring</dd>
 </dl>
-
+<section id="label-ar">
+<h2>حلقة أساس أديلية</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">حلقة أساس أديلية</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>anillo base adélico</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">anillo base adélico</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>anneau de base adélique</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">anneau de base adélique</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>аделическое базовое кольцо</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">аделическое базовое кольцо</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>阿代尔基环</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">阿代尔基环</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

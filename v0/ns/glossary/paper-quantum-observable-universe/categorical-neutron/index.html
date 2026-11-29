@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "neutron",
           "@language": "en"
+        },
+        {
+          "@value": "نيوترون",
+          "@language": "ar"
+        },
+        {
+          "@value": "neutrón",
+          "@language": "es"
+        },
+        {
+          "@value": "neutron",
+          "@language": "fr"
+        },
+        {
+          "@value": "нейтрон",
+          "@language": "ru"
+        },
+        {
+          "@value": "中子",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "The **neutron** is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\\mathcal{B}_3$.",
           "@language": "en"
+        },
+        {
+          "@value": "**النيوترون** هو الباريون المميَّز بتجزئة التقاطعات $1 + 2$: كوارك علوي واحد وكواركان سفليان مضمَّنة في الضفيرة البوروميّة $\\mathcal{B}_3$.",
+          "@language": "ar"
+        },
+        {
+          "@value": "El **neutrón** es el barión caracterizado por la partición de cruces $1 + 2$: un quark arriba y dos quarks abajo incrustados en la trenza borromea $\\mathcal{B}_3$.",
+          "@language": "es"
+        },
+        {
+          "@value": "Le **neutron** est le baryon caractérisé par la partition de croisements $1 + 2$ : un quark up et deux quarks down plongés dans la tresse borroméenne $\\mathcal{B}_3$.",
+          "@language": "fr"
+        },
+        {
+          "@value": "**Нейтрон** — это барион, характеризуемый разбиением пересечений $1 + 2$: один u-кварк и два d-кварка, вложенные в борромееву косу $\\mathcal{B}_3$.",
+          "@language": "ru"
+        },
+        {
+          "@value": "**中子**是以 $1 + 2$ 交叉划分为特征的重子：一个上夸克和两个下夸克嵌入于 Borromean 辫 $\\mathcal{B}_3$ 之中。",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-zh"
         }
       ],
       "skos:notation": "categorical-neutron",
       "skos:scopeNote": "Defined at def:categorical-neutron (definition) in \"Knots, Particles, and Confinement\", section \"Categorical neutron and meson\"; Lean: qou:QOU.LiftingDescent.Torsion.CategoricalNeutron.",
       "dcterms:source": "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.md#def:categorical-neutron"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "نيوترون",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "neutrón",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "neutron",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "нейтрон",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "中子",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">neutron</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">The **neutron** is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\mathcal{B}_3$.</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">neutron</span> <small>(en)</small></li><li><span lang="ar">نيوترون</span> <small>(ar)</small></li><li><span lang="es">neutrón</span> <small>(es)</small></li><li><span lang="fr">neutron</span> <small>(fr)</small></li><li><span lang="ru">нейтрон</span> <small>(ru)</small></li><li><span lang="zh">中子</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">The **neutron** is the baryon characterized by the $1 + 2$ crossing partition: one up quark and two down quarks embedded in the Borromean braid $\mathcal{B}_3$.</span> <small>(en)</small></li><li><span lang="ar">**النيوترون** هو الباريون المميَّز بتجزئة التقاطعات $1 + 2$: كوارك علوي واحد وكواركان سفليان مضمَّنة في الضفيرة البوروميّة $\mathcal{B}_3$.</span> <small>(ar)</small></li><li><span lang="es">El **neutrón** es el barión caracterizado por la partición de cruces $1 + 2$: un quark arriba y dos quarks abajo incrustados en la trenza borromea $\mathcal{B}_3$.</span> <small>(es)</small></li><li><span lang="fr">Le **neutron** est le baryon caractérisé par la partition de croisements $1 + 2$ : un quark up et deux quarks down plongés dans la tresse borroméenne $\mathcal{B}_3$.</span> <small>(fr)</small></li><li><span lang="ru">**Нейтрон** — это барион, характеризуемый разбиением пересечений $1 + 2$: один u-кварк и два d-кварка, вложенные в борромееву косу $\mathcal{B}_3$.</span> <small>(ru)</small></li><li><span lang="zh">**中子**是以 $1 + 2$ 交叉划分为特征的重子：一个上夸克和两个下夸克嵌入于 Borromean 辫 $\mathcal{B}_3$ 之中。</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>categorical-neutron</dd>
 <dt>Scope note</dt><dd>Defined at def:categorical-neutron (definition) in &quot;Knots, Particles, and Confinement&quot;, section &quot;Categorical neutron and meson&quot;; Lean: qou:QOU.LiftingDescent.Torsion.CategoricalNeutron.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.md#def:categorical-neutron</dd>
 </dl>
-
+<section id="label-ar">
+<h2>نيوترون</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">نيوترون</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>neutrón</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">neutrón</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>neutron</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">neutron</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>нейтрон</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">нейтрон</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>中子</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-neutron#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">中子</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

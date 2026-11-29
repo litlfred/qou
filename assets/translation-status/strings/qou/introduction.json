@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "a10fdb8b47d8346f",
-  "es": "a12cb38b65b38196",
-  "fr": "5065b7911df89394",
-  "ru": "eb776754ae31adab",
-  "zh": "71d0c50d5f7633fc"
+  "ar": "eac567e8cc222655",
+  "es": "c15644f984b64e47",
+  "fr": "69026217ed7bb8ad",
+  "ru": "03921e44df1c39c1",
+  "zh": "51a027b3041c9c9e"
  },
  "strings": [
   {
@@ -1651,38 +1651,38 @@
    }
   },
   {
-   "msgid": "1. Braid to algebra. Replacing each $\\sigma_1^{-1}$ by $\\sigma_1 - h$    and reducing with $\\sigma_i^2 = h\\sigma_i + 1$ leaves a combination of    the six basis elements $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ of $H_3(q)$ with    coefficients in $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. The Markov trace sends these six elements to    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to    $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. Blocks. The same rational function is    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ over    $\\lambda = (3), (2,1), (1^3)$, with    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ and $y_{(1^3)} = 0$. The sign    block carries no weight: this is the trace radical of $H_3(q)$    (<a0>Gram degeneracy</a0>) seen in one    line. 4. Number. Substituting $q_0$ gives $0.998562\\ldots$. This is the    rational function through which the proton-to-electron ratio pins    $q_0$ (<a1>which pin the numbers use</a1>).",
-   "hash": "216e274e46623eeb",
+   "msgid": "1. Braid to algebra. Replacing each $\\sigma_1^{-1}$ by $\\sigma_1 - h$    and reducing with $\\sigma_i^2 = h\\sigma_i + 1$ leaves a combination of    the six basis elements $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ of $H_3(q)$ with    coefficients in $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. The Markov trace sends these six elements to    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to    $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. Blocks. The same rational function is    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ over    $\\lambda = (3), (2,1), (1^3)$, with    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ and $y_{(1^3)} = 0$. The sign    block carries no weight: this is the trace radical of $H_3(q)$    (<a0>Gram degeneracy</a0>) seen in one    line. 4. Number. Substituting $q_0$ gives $0.998562\\ldots$. This is the    rational function through which the proton-to-electron ratio pins    $q_0$ (<a1>which pin the numbers use</a1>).",
+   "hash": "cd20ea11d5662665",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md"
    ],
    "locales": {
     "ar": {
-     "text": "1. من الضفيرة إلى الجبر. باستبدال كل $\\sigma_1^{-1}$ بـ $\\sigma_1 - h$    والاختزال باستخدام $\\sigma_i^2 = h\\sigma_i + 1$ يتبقّى تركيب من    عناصر القاعدة الستة $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ لـ $H_3(q)$ بمعاملات    في $\\mathbb{Z}[q, q^{-1}]$. 2. الأثر. يرسل أثر ماركوف هذه العناصر الستة إلى    $1, z, z, z^2, z^2, z(hz+1)$، ويؤول المجموع إلى    $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. الكتل. الدالة الكسرية نفسها هي    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ على    $\\lambda = (3), (2,1), (1^3)$، مع    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$،    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ و$y_{(1^3)} = 0$. فكتلة الإشارة    لا تحمل أي وزن: وهذا هو جذر الأثر لـ $H_3(q)$    (<a0>تحلّل غرام</a0>) مرئيًا في سطر    واحد. 4. العدد. بالتعويض بـ $q_0$ نحصل على $0.998562\\ldots$. وهذه هي    الدالة الكسرية التي تثبِّت عبرها نسبةُ البروتون إلى الإلكترون    $q_0$ (<a1>أي تثبيت تستخدمه الأرقام</a1>).",
+     "text": "1. من الضفيرة إلى الجبر. باستبدال كل $\\sigma_1^{-1}$ بـ $\\sigma_1 - h$    والاختزال باستخدام $\\sigma_i^2 = h\\sigma_i + 1$ يتبقّى تركيب من    عناصر القاعدة الستة $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ لـ $H_3(q)$ بمعاملات    في $\\mathbb{Z}[q, q^{-1}]$. 2. الأثر. يرسل أثر ماركوف هذه العناصر الستة إلى    $1, z, z, z^2, z^2, z(hz+1)$، ويؤول المجموع إلى    $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. الكتل. الدالة الكسرية نفسها هي    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ على    $\\lambda = (3), (2,1), (1^3)$، مع    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$،    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ و$y_{(1^3)} = 0$. فكتلة الإشارة    لا تحمل أي وزن: وهذا هو جذر الأثر لـ $H_3(q)$    (<a0>تحلّل غرام</a0>) مرئيًا في سطر    واحد. 4. العدد. بالتعويض بـ $q_0$ نحصل على $0.998562\\ldots$. وهذه هي    الدالة الكسرية التي تثبِّت عبرها نسبةُ البروتون إلى الإلكترون    $q_0$ (<a1>أي تثبيت تستخدمه الأرقام</a1>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "1. De la trenza al álgebra. Sustituir cada $\\sigma_1^{-1}$ por $\\sigma_1 - h$    y reducir con $\\sigma_i^2 = h\\sigma_i + 1$ deja una combinación de    los seis elementos de la base $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ de $H_3(q)$ con    coeficientes en $\\mathbb{Z}[q, q^{-1}]$. 2. Traza. La traza de Markov envía estos seis elementos a    $1, z, z, z^2, z^2, z(hz+1)$, y la suma se reduce a    $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. Bloques. La misma función racional es    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ sobre    $\\lambda = (3), (2,1), (1^3)$, con    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ y $y_{(1^3)} = 0$. El bloque    del signo no tiene peso: es el radical de la traza de $H_3(q)$    (<a0>degeneración de Gram</a0>) visto en una    línea. 4. Número. Sustituir $q_0$ da $0.998562\\ldots$. Esta es la    función racional a través de la cual el cociente protón-electrón ancla    $q_0$ (<a1>qué anclaje usan las cifras</a1>).",
+     "text": "1. De la trenza al álgebra. Sustituir cada $\\sigma_1^{-1}$ por $\\sigma_1 - h$    y reducir con $\\sigma_i^2 = h\\sigma_i + 1$ deja una combinación de    los seis elementos de la base $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ de $H_3(q)$ con    coeficientes en $\\mathbb{Z}[q, q^{-1}]$. 2. Traza. La traza de Markov envía estos seis elementos a    $1, z, z, z^2, z^2, z(hz+1)$, y la suma se reduce a    $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. Bloques. La misma función racional es    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ sobre    $\\lambda = (3), (2,1), (1^3)$, con    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ y $y_{(1^3)} = 0$. El bloque    del signo no tiene peso: es el radical de la traza de $H_3(q)$    (<a0>degeneración de Gram</a0>) visto en una    línea. 4. Número. Sustituir $q_0$ da $0.998562\\ldots$. Esta es la    función racional a través de la cual el cociente protón-electrón ancla    $q_0$ (<a1>qué anclaje usan las cifras</a1>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "1. De la tresse à l'algèbre. En remplaçant chaque $\\sigma_1^{-1}$ par $\\sigma_1 - h$ et en réduisant au moyen de $\\sigma_i^2 = h\\sigma_i + 1$, on obtient une combinaison des six éléments de base $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ de $H_3(q)$, à coefficients dans $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. La trace de Markov envoie ces six éléments sur $1, z, z, z^2, z^2, z(hz+1)$, et la somme se réduit à $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. Blocs. La même fonction rationnelle est $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ sur $\\lambda = (3), (2,1), (1^3)$, avec $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$, $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ et $y_{(1^3)} = 0$. Le bloc du signe ne porte aucun poids : c'est le radical de la trace de $H_3(q)$ (<a0>dégénérescence de Gram</a0>), vu en une ligne. 4. Nombre. La substitution de $q_0$ donne $0.998562\\ldots$. C'est la fonction rationnelle par laquelle le rapport des masses du proton et de l'électron ancre $q_0$ (<a1>quel ancrage les nombres utilisent</a1>).",
+     "text": "1. De la tresse à l'algèbre. En remplaçant chaque $\\sigma_1^{-1}$ par $\\sigma_1 - h$ et en réduisant au moyen de $\\sigma_i^2 = h\\sigma_i + 1$, on obtient une combinaison des six éléments de base $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ de $H_3(q)$, à coefficients dans $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. La trace de Markov envoie ces six éléments sur $1, z, z, z^2, z^2, z(hz+1)$, et la somme se réduit à $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. Blocs. La même fonction rationnelle est $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ sur $\\lambda = (3), (2,1), (1^3)$, avec $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$, $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ et $y_{(1^3)} = 0$. Le bloc du signe ne porte aucun poids : c'est le radical de la trace de $H_3(q)$ (<a0>dégénérescence de Gram</a0>), vu en une ligne. 4. Nombre. La substitution de $q_0$ donne $0.998562\\ldots$. C'est la fonction rationnelle par laquelle le rapport des masses du proton et de l'électron ancre $q_0$ (<a1>quel ancrage les nombres utilisent</a1>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "1. От косы к алгебре. Замена каждого $\\sigma_1^{-1}$ на $\\sigma_1 - h$    и редукция с помощью $\\sigma_i^2 = h\\sigma_i + 1$ оставляют комбинацию    шести базисных элементов $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ алгебры $H_3(q)$ с    коэффициентами в $\\mathbb{Z}[q, q^{-1}]$. 2. След. След Маркова переводит эти шесть элементов в    $1, z, z, z^2, z^2, z(hz+1)$, и сумма сворачивается в    $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. Блоки. Та же рациональная функция есть    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ по    $\\lambda = (3), (2,1), (1^3)$, где    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ и $y_{(1^3)} = 0$. Знаковый    блок не несёт веса: это радикал следа $H_3(q)$    (<a0>вырождение Грама</a0>), видимый в одной    строке. 4. Число. Подстановка $q_0$ даёт $0.998562\\ldots$. Это    та рациональная функция, через которую отношение масс протона и электрона фиксирует    $q_0$ (<a1>какую привязку используют числа</a1>).",
+     "text": "1. От косы к алгебре. Замена каждого $\\sigma_1^{-1}$ на $\\sigma_1 - h$    и редукция с помощью $\\sigma_i^2 = h\\sigma_i + 1$ оставляют комбинацию    шести базисных элементов $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ алгебры $H_3(q)$ с    коэффициентами в $\\mathbb{Z}[q, q^{-1}]$. 2. След. След Маркова переводит эти шесть элементов в    $1, z, z, z^2, z^2, z(hz+1)$, и сумма сворачивается в    $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. Блоки. Та же рациональная функция есть    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ по    $\\lambda = (3), (2,1), (1^3)$, где    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ и $y_{(1^3)} = 0$. Знаковый    блок не несёт веса: это радикал следа $H_3(q)$    (<a0>вырождение Грама</a0>), видимый в одной    строке. 4. Число. Подстановка $q_0$ даёт $0.998562\\ldots$. Это    та рациональная функция, через которую отношение масс протона и электрона фиксирует    $q_0$ (<a1>какую привязку используют числа</a1>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "1. 从辫到代数。将每个 $\\sigma_1^{-1}$ 替换为 $\\sigma_1 - h$，并利用 $\\sigma_i^2 = h\\sigma_i + 1$ 约化，所得为 $H_3(q)$ 的六个基元 $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ 的一个组合，系数属于 $\\mathbb{Z}[q, q^{-1}]$。 2. 迹。马尔可夫迹将这六个元素分别映为 $1, z, z, z^2, z^2, z(hz+1)$，求和后化简为 $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. 块。同一个有理函数也等于在 $\\lambda = (3), (2,1), (1^3)$ 上的 $\\sum_\\lambda y_\\lambda\\chi_\\lambda$，其中 $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$、$y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$，且 $y_{(1^3)} = 0$。符号块不带任何权重：这正是 $H_3(q)$ 的迹根（<a0>格拉姆退化</a0>）在一行之中的体现。 4. 数值。代入 $q_0$ 得 $0.998562\\ldots$。正是通过这一有理函数，质子与电子之比锚定了 $q_0$（<a1>数值所用的锚定</a1>）。",
+     "text": "1. 从辫到代数。将每个 $\\sigma_1^{-1}$ 替换为 $\\sigma_1 - h$，并利用 $\\sigma_i^2 = h\\sigma_i + 1$ 约化，所得为 $H_3(q)$ 的六个基元 $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ 的一个组合，系数属于 $\\mathbb{Z}[q, q^{-1}]$。 2. 迹。马尔可夫迹将这六个元素分别映为 $1, z, z, z^2, z^2, z(hz+1)$，求和后化简为 $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$。 3. 块。同一个有理函数也等于在 $\\lambda = (3), (2,1), (1^3)$ 上的 $\\sum_\\lambda y_\\lambda\\chi_\\lambda$，其中 $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$、$y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$，且 $y_{(1^3)} = 0$。符号块不带任何权重：这正是 $H_3(q)$ 的迹根（<a0>格拉姆退化</a0>）在一行之中的体现。 4. 数值。代入 $q_0$ 得 $0.998562\\ldots$。正是通过这一有理函数，质子与电子之比锚定了 $q_0$（<a1>数值所用的锚定</a1>）。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -1807,6 +1807,45 @@
    }
   },
   {
+   "msgid": "and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The first summand of $\\mathcal{L}_q$ is bosonic: the Frobenius–Hopf structure forces the square $\\mathcal{D}_\\nabla^{2}$ to split into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). The second summand, the coupling of the matter state $\\psi$, supplies the third. The action is the sum of the three:",
+   "hash": "9ca9dfc712b6d79f",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وكل فعل فئوي ينشأ على هذا النحو، بوصفه أثر تشاكل ذاتي لاغرانجي واحد. والحدّ الأول من $\\mathcal{L}_q$ بوزوني: إذ تفرض بنية فروبينيوس–هوبف على المربّع $\\mathcal{D}_\\nabla^{2}$ أن يتفكّك إلى حدّي انحناء، الانحناء المكاني (ريتشي) والانحناء المعياري الداخلي (يانغ–ميلز). والحدّ الثاني، اقتران حالة المادة $\\psi$، يقدّم الثالث. والفعل هو مجموع الثلاثة:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "y toda acción categórica surge de este modo, como la traza de un único endomorfismo lagrangiano. El primer sumando de $\\mathcal{L}_q$ es bosónico: la estructura de Frobenius–Hopf obliga a que el cuadrado $\\mathcal{D}_\\nabla^{2}$ se descomponga en dos términos de curvatura, la curvatura espacial (Ricci) y la curvatura de gauge interna (Yang–Mills). El segundo sumando, el acoplamiento del estado de materia $\\psi$, aporta el tercero. La acción es la suma de los tres:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "et toute action catégorique s'obtient de cette manière, comme la trace d'un unique endomorphisme lagrangien. Le premier terme de $\\mathcal{L}_q$ est bosonique : la structure de Frobenius–Hopf contraint le carré $\\mathcal{D}_\\nabla^{2}$ à se décomposer en deux termes de courbure, la courbure spatiale (Ricci) et la courbure de jauge interne (Yang–Mills). Le second terme, le couplage de l'état de matière $\\psi$, fournit le troisième. L'action est la somme des trois :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "и всякое категорное действие возникает именно так — как след единственного лагранжева эндоморфизма. Первое слагаемое $\\mathcal{L}_q$ бозонное: структура Фробениуса–Хопфа вынуждает квадрат $\\mathcal{D}_\\nabla^{2}$ распадаться на два члена кривизны — пространственную кривизну (Риччи) и внутреннюю калибровочную кривизну (Янга–Миллса). Второе слагаемое — взаимодействие с состоянием материи $\\psi$ — даёт третий. Действие есть сумма этих трёх:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "并且每一个范畴作用量都以这种方式产生，即作为单个拉格朗日自同态的迹。$\\mathcal{L}_q$ 的第一个求和项是玻色性的：弗罗贝尼乌斯–霍普夫结构迫使平方 $\\mathcal{D}_\\nabla^{2}$ 分解为两个曲率项，即空间曲率（里奇）与内部规范曲率（杨–米尔斯）。第二个求和项，即物质态 $\\psi$ 的耦合，提供第三项。作用量是这三者之和：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "and the parameter $q$ that labels the family is the aether parameter (<a0>definition</a0>). On $\\mathrm{SU}(2)$, with left-invariant forms $\\omega_1,\\omega_2,\\omega_3$ and the Hopf fibre $S^1 \\to S^3 \\to S^2$ generated by the vector field $\\xi$ dual to $\\omega_3$, the projection $\\pi_V$ keeps only the fibre component: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>Reeb vector on $\\mathrm{SU}(2)$</a1>). At $q = 1$ the operator $d_q$ is the ordinary derivative and the classical calculus returns. Away from $q = 1$ every construction in the paper acquires a $q$-dependence, and a single small quantity,",
    "hash": "895c87b83252878e",
    "sources": [
@@ -1917,6 +1956,45 @@
     },
     "zh": {
      "text": "假定输入或未决义务（假定 / 未决）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac operator to a state $\\psi \\colon \\mathbf{1} \\to A$ gives the <a0>categorical Lagrangian</a0>, an endomorphism of $A$:",
+   "hash": "93157bd9b1df7ec5",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يؤول هذا إلى المشتقة المتغايرة المعتادة عند $q = 1$. وباقتران مؤثر ديراك بحالة $\\psi \\colon \\mathbf{1} \\to A$ نحصل على <a0>اللاغرانجي الفئوي</a0>، وهو تشاكل ذاتي لـ $A$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En $q = 1$ se reduce a la derivada covariante ordinaria. Acoplar el operador de Dirac a un estado $\\psi \\colon \\mathbf{1} \\to A$ da el <a0>lagrangiano categórico</a0>, un endomorfismo de $A$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "En $q = 1$, il se réduit à la dérivée covariante usuelle. Le couplage de l'opérateur de Dirac à un état $\\psi \\colon \\mathbf{1} \\to A$ donne le <a0>lagrangien catégorique</a0>, un endomorphisme de $A$ :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "При $q = 1$ он сводится к обычной ковариантной производной. Связывание оператора Дирака с состоянием $\\psi \\colon \\mathbf{1} \\to A$ даёт <a0>категорный лагранжиан</a0> — эндоморфизм $A$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "它在 $q = 1$ 时化为通常的协变导数。将狄拉克算子与一个态 $\\psi \\colon \\mathbf{1} \\to A$ 耦合，便得到<a0>范畴拉格朗日量</a0>，它是 $A$ 的一个自同态：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -3406,38 +3484,38 @@
    }
   },
   {
-   "msgid": "Heisenberg wrote that \"what we observe is not nature in itself but nature exposed to our method of questioning\" \\cite{heisenberg1958}. So the question is not what the universe is but what its mechanics do — how its processes compose and transform. Wigner found the effectiveness of mathematics in describing nature \"unreasonable\", a \"wonderful gift which we neither understand nor deserve\" \\cite{wigner1960}. The approach of this paper is to take that unreasonableness not as a mystery to be explained but as a principle to be axiomatised: the paper posits that the observable universe is the mathematical structure its own observations force, so that the fit between mathematics and the world is built in rather than discovered.",
-   "hash": "6655e8424c447cf5",
+   "msgid": "Heisenberg wrote that \"what we observe is not nature in itself but nature exposed to our method of questioning\" \\cite{heisenberg1958}. So the question is not what the universe is but what its mechanics do — how its processes compose and transform. Wigner found the effectiveness of mathematics in describing nature \"unreasonable\", a \"wonderful gift which we neither understand nor deserve\" \\cite{wigner1960}. This paper takes that unreasonableness not as a mystery to be explained but as a principle to be axiomatised: it posits that the observable universe is the mathematical structure its own observations force, so that the fit between mathematics and the world is built in rather than discovered.",
+   "hash": "13a0aa79c78890b4",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro.md"
    ],
    "locales": {
     "ar": {
-     "text": "كتب هايزنبرغ أن «ما نرصده ليس الطبيعة في ذاتها، بل الطبيعة معرَّضةً لطريقتنا في التساؤل» \\cite{heisenberg1958}. فالسؤال إذن ليس ما هو الكون، بل ما تفعله ميكانيكاه — كيف تتركّب عملياته وتتحوّل. ووجد فيغنر أن فعالية الرياضيات في وصف الطبيعة «غير معقولة»، وأنها «هبة رائعة لا نفهمها ولا نستحقها» \\cite{wigner1960}. ونهج هذه الورقة هو أن تأخذ تلك اللامعقولية لا بوصفها لغزًا يُفسَّر، بل مبدأً يُصاغ في مسلّمات: فالورقة تفترض أن الكون القابل للرصد هو البنية الرياضية التي تفرضها أرصاده هو، بحيث يكون التلاؤم بين الرياضيات والعالم مبنيًا فيها لا مكتشَفًا.",
+     "text": "كتب هايزنبرغ أن «ما نرصده ليس الطبيعة في ذاتها، بل الطبيعة معرَّضةً لطريقتنا في التساؤل» \\cite{heisenberg1958}. فالسؤال إذن ليس ما هو الكون، بل ما تفعله ميكانيكاه — كيف تتركّب عملياته وتتحوّل. ووجد فيغنر أن فعالية الرياضيات في وصف الطبيعة «غير معقولة»، وأنها «هبة رائعة لا نفهمها ولا نستحقها» \\cite{wigner1960}. وتأخذ هذه الورقة تلك اللامعقولية لا بوصفها لغزًا يُفسَّر، بل مبدأً يُصاغ في مسلّمات: فهي تفترض أن الكون القابل للرصد هو البنية الرياضية التي تفرضها أرصاده هو، بحيث يكون التلاؤم بين الرياضيات والعالم مبنيًا فيها لا مكتشَفًا.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Heisenberg escribió que «lo que observamos no es la naturaleza en sí, sino la naturaleza expuesta a nuestro método de interrogación» \\cite{heisenberg1958}. La pregunta, pues, no es qué es el universo, sino qué hace su mecánica: cómo se componen y se transforman sus procesos. Wigner consideró «irrazonable» la eficacia de las matemáticas para describir la naturaleza, un «don maravilloso que ni comprendemos ni merecemos» \\cite{wigner1960}. El enfoque de este artículo consiste en tomar esa irrazonabilidad no como un misterio que explicar, sino como un principio que axiomatizar: el artículo postula que el universo observable es la estructura matemática que sus propias observaciones imponen, de modo que la adecuación entre las matemáticas y el mundo está incorporada de partida, en lugar de descubrirse.",
+     "text": "Heisenberg escribió que «lo que observamos no es la naturaleza en sí, sino la naturaleza expuesta a nuestro método de interrogación» \\cite{heisenberg1958}. La pregunta, pues, no es qué es el universo, sino qué hace su mecánica: cómo se componen y se transforman sus procesos. Wigner consideró «irrazonable» la eficacia de las matemáticas para describir la naturaleza, un «don maravilloso que ni comprendemos ni merecemos» \\cite{wigner1960}. Este artículo toma esa irrazonabilidad no como un misterio que explicar, sino como un principio que axiomatizar: postula que el universo observable es la estructura matemática que sus propias observaciones imponen, de modo que la adecuación entre las matemáticas y el mundo está incorporada de partida, en lugar de descubrirse.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Heisenberg a écrit que « ce que nous observons n'est pas la nature elle-même, mais la nature exposée à notre méthode d'investigation » \\cite{heisenberg1958}. La question n'est donc pas ce qu'est l'univers, mais ce que fait sa mécanique — comment ses processus se composent et se transforment. Wigner jugeait « déraisonnable » l'efficacité des mathématiques dans la description de la nature, un « don merveilleux que nous ne comprenons ni ne méritons » \\cite{wigner1960}. La démarche de cet article consiste à prendre ce caractère déraisonnable non comme un mystère à expliquer, mais comme un principe à axiomatiser : l'article pose que l'univers observable est la structure mathématique qu'imposent ses propres observations, de sorte que l'accord entre les mathématiques et le monde est inscrit dans la construction plutôt que découvert.",
+     "text": "Heisenberg a écrit que « ce que nous observons n'est pas la nature elle-même, mais la nature exposée à notre méthode d'investigation » \\cite{heisenberg1958}. La question n'est donc pas ce qu'est l'univers, mais ce que fait sa mécanique — comment ses processus se composent et se transforment. Wigner jugeait « déraisonnable » l'efficacité des mathématiques dans la description de la nature, un « don merveilleux que nous ne comprenons ni ne méritons » \\cite{wigner1960}. Cet article prend ce caractère déraisonnable non comme un mystère à expliquer, mais comme un principe à axiomatiser : il pose que l'univers observable est la structure mathématique qu'imposent ses propres observations, de sorte que l'accord entre les mathématiques et le monde est inscrit dans la construction plutôt que découvert.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Гейзенберг писал, что «то, что мы наблюдаем, — это не сама природа, а природа, подвергнутая нашему способу постановки вопросов» \\cite{heisenberg1958}. Поэтому вопрос не в том, что такое вселенная, а в том, что делает её механика — как её процессы компонуются и преобразуются. Вигнер находил эффективность математики в описании природы «непостижимой», «чудесным даром, которого мы не понимаем и не заслуживаем» \\cite{wigner1960}. Подход этой статьи состоит в том, чтобы принять эту непостижимость не как загадку, требующую объяснения, а как принцип, подлежащий аксиоматизации: статья постулирует, что наблюдаемая вселенная есть та математическая структура, которую вынуждают её собственные наблюдения, так что соответствие между математикой и миром заложено изначально, а не открыто.",
+     "text": "Гейзенберг писал, что «то, что мы наблюдаем, — это не сама природа, а природа, подвергнутая нашему способу постановки вопросов» \\cite{heisenberg1958}. Поэтому вопрос не в том, что такое вселенная, а в том, что делает её механика — как её процессы компонуются и преобразуются. Вигнер находил эффективность математики в описании природы «непостижимой», «чудесным даром, которого мы не понимаем и не заслуживаем» \\cite{wigner1960}. Эта статья принимает эту непостижимость не как загадку, требующую объяснения, а как принцип, подлежащий аксиоматизации: она постулирует, что наблюдаемая вселенная есть та математическая структура, которую вынуждают её собственные наблюдения, так что соответствие между математикой и миром заложено изначально, а не открыто.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "海森堡写道：“我们所观测到的并非自然本身，而是暴露于我们提问方式之下的自然”\\cite{heisenberg1958}。因此问题不在于宇宙是什么，而在于其力学做了什么——它的过程如何复合与变换。维格纳认为数学在描述自然方面的有效性是“不合理的”，是一份“我们既不理解也不配拥有的奇妙礼物”\\cite{wigner1960}。本文的进路是：不把这种不合理性当作有待解释的谜团，而是当作有待公理化的原理——本文设定，可观测宇宙就是其自身的观测所迫使出的那个数学结构，从而数学与世界之间的契合是内建的，而非被发现的。",
+     "text": "海森堡写道：“我们所观测到的并非自然本身，而是暴露于我们提问方式之下的自然”\\cite{heisenberg1958}。因此问题不在于宇宙是什么，而在于其力学做了什么——它的过程如何复合与变换。维格纳认为数学在描述自然方面的有效性是“不合理的”，是一份“我们既不理解也不配拥有的奇妙礼物”\\cite{wigner1960}。本文不把这种不合理性当作有待解释的谜团，而是当作有待公理化的原理：它设定，可观测宇宙就是其自身的观测所迫使出的那个数学结构，从而数学与世界之间的契合是内建的，而非被发现的。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -3523,38 +3601,38 @@
    }
   },
   {
-   "msgid": "In this language, a Lagrangian forms a categorical trace. Every <a0>categorical action</a0> equals the trace of a single Lagrangian endomorphism $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ dictating the dynamics:",
-   "hash": "30a33daf563f9dcf",
+   "msgid": "In this language the dynamics is carried by a single endomorphism of $A$, and the action is its trace. The dynamics enters through the categorical Dirac operator, which blends the connection $\\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\\xi$):",
+   "hash": "ec40567d2877485d",
    "sources": [
     "folio/quantum-observable-universe/introduction/chapter-overview.md"
    ],
    "locales": {
     "ar": {
-     "text": "في هذه اللغة، يشكّل اللاغرانجي أثرًا فئويًا. فكل <a0>فعل فئوي</a0> يساوي أثر تشاكل ذاتي لاغرانجي واحد $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ يملي الديناميكا:",
+     "text": "في هذه اللغة تحمل الديناميكا تشاكلٌ ذاتي واحد لـ $A$، والفعل هو أثره. وتدخل الديناميكا عبر مؤثر ديراك الفئوي، الذي يمزج الاتصال $\\nabla$ بإسقاطه على التدفق الزمني الداخلي (اشتقاق ريب $\\xi$):",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "En este lenguaje, un lagrangiano constituye una traza categórica. Toda <a0>acción categórica</a0> es igual a la traza de un único endomorfismo lagrangiano $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ que dicta la dinámica:",
+     "text": "En este lenguaje la dinámica la lleva un único endomorfismo de $A$, y la acción es su traza. La dinámica entra a través del operador de Dirac categórico, que combina la conexión $\\nabla$ con su proyección sobre el flujo temporal interno (la derivación de Reeb $\\xi$):",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Dans ce langage, un lagrangien est une trace catégorique. Toute <a0>action catégorique</a0> est égale à la trace d'un unique endomorphisme lagrangien $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ qui dicte la dynamique :",
+     "text": "Dans ce langage, la dynamique est portée par un unique endomorphisme de $A$, et l'action en est la trace. La dynamique intervient par l'opérateur de Dirac catégorique, qui combine la connexion $\\nabla$ avec sa projection sur le flot temporel interne (la dérivation de Reeb $\\xi$) :",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "На этом языке лагранжиан образует категорный след. Всякое <a0>категорное действие</a0> равно следу единственного лагранжева эндоморфизма $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, определяющего динамику:",
+     "text": "На этом языке динамика задаётся единственным эндоморфизмом $A$, а действие есть его след. Динамика входит через категорный оператор Дирака, который сочетает связность $\\nabla$ с её проекцией на внутренний поток времени (дифференцирование Риба $\\xi$):",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "在这一语言中，拉格朗日量构成一个范畴迹。每一个<a0>范畴作用量</a0>都等于支配动力学的单个拉格朗日自同态 $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ 的迹：",
+     "text": "在这一语言中，动力学由 $A$ 的单个自同态承载，而作用量就是它的迹。动力学通过范畴狄拉克算子进入，它将联络 $\\nabla$ 与其在内部时间流（里布导子 $\\xi$）上的投影融合在一起：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -3991,38 +4069,38 @@
    }
   },
   {
-   "msgid": "One assumption is deliberately left out: that the constants of nature are constant. A physical theory usually takes its constants as fixed numbers, measured once and then held still. If they are allowed to vary — not arbitrarily, but in a controlled, algebraic way — how does that change the mechanics, or more precisely the mechanics of observation? That is the question the paper asks, and the <a0>aether parameter</a0> below is the form it takes.",
-   "hash": "244e8a14e7f62e53",
+   "msgid": "One assumption is deliberately left out: that the constants of nature are constant. A physical theory usually takes its constants as fixed numbers, measured once and then held still. If they are allowed to vary, not arbitrarily but in a controlled, algebraic way, how does that change the mechanics of observation? That is the question the paper asks, and the <a0>aether parameter</a0> below is the form it takes.",
+   "hash": "3e3d6f4e6223f5b6",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro.md"
    ],
    "locales": {
     "ar": {
-     "text": "ثمة افتراض واحد يُستبعَد عمدًا: أن ثوابت الطبيعة ثابتة. فالنظرية الفيزيائية تأخذ عادةً ثوابتها أعدادًا مثبَّتة، تُقاس مرة ثم تُترَك ساكنة. فإذا سُمح لها بأن تتغير — لا اعتباطيًا، بل بطريقة جبرية مضبوطة — فكيف يغيّر ذلك الميكانيكا، أو بعبارة أدق ميكانيكا الرصد؟ ذلك هو السؤال الذي تطرحه الورقة، و<a0>وسيط الأثير</a0> أدناه هو الصورة التي يتخذها.",
+     "text": "ثمة افتراض واحد يُستبعَد عمدًا: أن ثوابت الطبيعة ثابتة. فالنظرية الفيزيائية تأخذ عادةً ثوابتها أعدادًا مثبَّتة، تُقاس مرة ثم تُترَك ساكنة. فإذا سُمح لها بأن تتغير، لا اعتباطيًا بل بطريقة جبرية مضبوطة، فكيف يغيّر ذلك ميكانيكا الرصد؟ ذلك هو السؤال الذي تطرحه الورقة، و<a0>وسيط الأثير</a0> أدناه هو الصورة التي يتخذها.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Se deja fuera deliberadamente una hipótesis: que las constantes de la naturaleza sean constantes. Una teoría física suele tomar sus constantes como números fijos, medidos una vez y luego mantenidos inmóviles. Si se les permite variar —no de forma arbitraria, sino de una manera controlada y algebraica—, ¿cómo cambia eso la mecánica, o más exactamente la mecánica de la observación? Esa es la pregunta que plantea el artículo, y el <a0>parámetro del éter</a0> que se presenta a continuación es la forma que adopta.",
+     "text": "Se deja fuera deliberadamente una hipótesis: que las constantes de la naturaleza sean constantes. Una teoría física suele tomar sus constantes como números fijos, medidos una vez y luego mantenidos inmóviles. Si se les permite variar, no de forma arbitraria sino de una manera controlada y algebraica, ¿cómo cambia eso la mecánica de la observación? Esa es la pregunta que plantea el artículo, y el <a0>parámetro del éter</a0> que se presenta a continuación es la forma que adopta.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Une hypothèse est délibérément écartée : que les constantes de la nature soient constantes. Une théorie physique prend d'ordinaire ses constantes pour des nombres fixes, mesurés une fois puis tenus immobiles. Si on leur permet de varier — non pas arbitrairement, mais d'une manière contrôlée et algébrique —, en quoi cela modifie-t-il la mécanique, ou plus précisément la mécanique de l'observation ? Telle est la question que pose l'article, et le <a0>paramètre d'éther</a0> introduit ci-dessous en est la forme.",
+     "text": "Une hypothèse est délibérément écartée : que les constantes de la nature soient constantes. Une théorie physique prend d'ordinaire ses constantes pour des nombres fixes, mesurés une fois puis tenus immobiles. Si on leur permet de varier, non pas arbitrairement mais d'une manière contrôlée et algébrique, en quoi cela modifie-t-il la mécanique de l'observation ? Telle est la question que pose l'article, et le <a0>paramètre d'éther</a0> introduit ci-dessous en est la forme.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Одно допущение намеренно опущено: что постоянные природы постоянны. Физическая теория обычно принимает свои постоянные за фиксированные числа, однажды измеренные и затем неизменные. Если позволить им меняться — не произвольно, а контролируемым, алгебраическим образом, — как это изменит механику, а точнее, механику наблюдения? Именно этот вопрос ставит статья, и вводимый ниже <a0>параметр эфира</a0> — та форма, которую он принимает.",
+     "text": "Одно допущение намеренно опущено: что постоянные природы постоянны. Физическая теория обычно принимает свои постоянные за фиксированные числа, однажды измеренные и затем неизменные. Если позволить им меняться не произвольно, а контролируемым, алгебраическим образом, как это изменит механику наблюдения? Именно этот вопрос ставит статья, и вводимый ниже <a0>параметр эфира</a0> — та форма, которую он принимает.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "有一个假设被刻意舍去：自然常数是恒定的。一个物理理论通常将其常数取为固定的数，测量一次之后便保持不变。如果允许它们变化——不是任意地，而是以一种受控的、代数的方式——这会如何改变力学，或者更确切地说，如何改变观测的力学？这正是本文所提出的问题，而下文的<a0>以太参数</a0>就是它所采取的形式。",
+     "text": "有一个假设被刻意舍去：自然常数是恒定的。一个物理理论通常将其常数取为固定的数，测量一次之后便保持不变。如果允许它们变化，不是任意地，而是以一种受控的、代数的方式，这会如何改变观测的力学？这正是本文所提出的问题，而下文的<a0>以太参数</a0>就是它所采取的形式。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -4888,38 +4966,38 @@
    }
   },
   {
-   "msgid": "Some observations run deeper. Observers measure, record, and compare, and the comparisons are consistent: there is a pairing between what is observed and the instruments used. Smooth change is the rule across scales, so linear approximation describes the world from planetary orbits to particle scattering, with integration and differentiation as its native operations. Things occupy space, and that space can be measured — the universe has volume. There is the experience of choice: an observer decides what to measure and when, and the decision shapes what is recorded. Whether that experience reflects something in the structure of the world, or only ignorance of it, is a question rather than a premise; the paper returns to it when observation is treated as a process inside the structure (<a0>Measurement and Observation</a0>). Even the capacity for computation — to reason, count, and calculate — seems woven into the fabric rather than added on.",
-   "hash": "1643dd3fd0b28f3b",
+   "msgid": "Some observations run deeper. Observers measure, record, and compare, and the comparisons are consistent: there is a pairing between what is observed and the instruments used. Smooth change is the rule across scales, so linear approximation describes the world from planetary orbits to particle scattering, with integration and differentiation as its native operations. Things occupy space, and that space can be measured: the universe has volume. There is the experience of choice: an observer decides what to measure and when, and the decision shapes what is recorded. Whether that experience reflects something in the structure of the world, or only ignorance of it, is a question rather than a premise; the paper returns to it when observation is treated as a process inside the structure (<a0>Measurement and Observation</a0>). Even the capacity for computation, to reason, count and calculate, seems woven into the fabric rather than added on.",
+   "hash": "6bad4951a38e99de",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro.md"
    ],
    "locales": {
     "ar": {
-     "text": "وبعض الأرصاد أعمق غورًا. فالراصدون يقيسون ويسجّلون ويقارنون، ومقارناتهم متّسقة: ثمة اقتران بين ما يُرصَد وبين الأدوات المستخدمة. والتغيّر السلس هو القاعدة عبر المقاييس، ولذا يصف التقريبُ الخطي العالمَ من مدارات الكواكب إلى تشتت الجسيمات، والتكامل والتفاضل عمليتاه الأصيلتان. والأشياء تشغل حيّزًا، وذلك الحيّز قابل للقياس — فللكون حجم. وثمة تجربة الاختيار: إذ يقرّر الراصد ماذا يقيس ومتى، والقرار يشكّل ما يُسجَّل. وهل تعكس تلك التجربة شيئًا في بنية العالم، أم مجرد الجهل بها، هو سؤال لا مقدمة؛ وتعود إليه الورقة حين يُعامَل الرصد بوصفه عمليةً داخل البنية (<a0>القياس والرصد</a0>). بل إن القدرة على الحوسبة نفسها — على الاستدلال والعدّ والحساب — تبدو منسوجة في النسيج لا مضافةً إليه.",
+     "text": "وبعض الأرصاد أعمق غورًا. فالراصدون يقيسون ويسجّلون ويقارنون، ومقارناتهم متّسقة: ثمة اقتران بين ما يُرصَد وبين الأدوات المستخدمة. والتغيّر السلس هو القاعدة عبر المقاييس، ولذا يصف التقريبُ الخطي العالمَ من مدارات الكواكب إلى تشتت الجسيمات، والتكامل والتفاضل عمليتاه الأصيلتان. والأشياء تشغل حيّزًا، وذلك الحيّز قابل للقياس: فللكون حجم. وثمة تجربة الاختيار: إذ يقرّر الراصد ماذا يقيس ومتى، والقرار يشكّل ما يُسجَّل. وهل تعكس تلك التجربة شيئًا في بنية العالم، أم مجرد الجهل بها، هو سؤال لا مقدمة؛ وتعود إليه الورقة حين يُعامَل الرصد بوصفه عمليةً داخل البنية (<a0>القياس والرصد</a0>). بل إن القدرة على الحوسبة نفسها، على الاستدلال والعدّ والحساب، تبدو منسوجة في النسيج لا مضافةً إليه.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Algunas observaciones calan más hondo. Los observadores miden, registran y comparan, y las comparaciones son coherentes: existe un emparejamiento entre lo observado y los instrumentos empleados. El cambio suave es la regla en todas las escalas, de modo que la aproximación lineal describe el mundo desde las órbitas planetarias hasta la dispersión de partículas, con la integración y la diferenciación como operaciones propias. Las cosas ocupan espacio, y ese espacio puede medirse: el universo tiene volumen. Existe la experiencia de la elección: un observador decide qué medir y cuándo, y la decisión determina lo que se registra. Si esa experiencia refleja algo de la estructura del mundo, o solo la ignorancia que se tiene de ella, es una pregunta y no una premisa; el artículo vuelve sobre ella cuando la observación se trata como un proceso interno a la estructura (<a0>Medición y observación</a0>). Incluso la capacidad de cómputo —razonar, contar y calcular— parece entretejida en el tejido mismo, y no añadida a él.",
+     "text": "Algunas observaciones calan más hondo. Los observadores miden, registran y comparan, y las comparaciones son coherentes: existe un emparejamiento entre lo observado y los instrumentos empleados. El cambio suave es la regla en todas las escalas, de modo que la aproximación lineal describe el mundo desde las órbitas planetarias hasta la dispersión de partículas, con la integración y la diferenciación como operaciones propias. Las cosas ocupan espacio, y ese espacio puede medirse: el universo tiene volumen. Existe la experiencia de la elección: un observador decide qué medir y cuándo, y la decisión determina lo que se registra. Si esa experiencia refleja algo de la estructura del mundo, o solo la ignorancia que se tiene de ella, es una pregunta y no una premisa; el artículo vuelve sobre ella cuando la observación se trata como un proceso interno a la estructura (<a0>Medición y observación</a0>). Incluso la capacidad de cómputo, de razonar, contar y calcular, parece entretejida en el tejido mismo, y no añadida a él.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Certaines observations vont plus loin. Les observateurs mesurent, enregistrent et comparent, et les comparaisons sont cohérentes : il existe un accouplement entre ce qui est observé et les instruments utilisés. Le changement régulier est la règle à toutes les échelles, si bien que l'approximation linéaire décrit le monde, des orbites planétaires à la diffusion des particules, avec l'intégration et la différentiation pour opérations natives. Les choses occupent de l'espace, et cet espace peut être mesuré — l'univers a un volume. Il y a l'expérience du choix : un observateur décide quoi mesurer et quand, et cette décision façonne ce qui est enregistré. Que cette expérience reflète quelque chose de la structure du monde, ou seulement notre ignorance de celle-ci, est une question plutôt qu'une prémisse ; l'article y revient lorsque l'observation est traitée comme un processus interne à la structure (<a0>Mesure et observation</a0>). Même la capacité de calcul — raisonner, compter et calculer — semble tissée dans l'étoffe du monde plutôt qu'ajoutée après coup.",
+     "text": "Certaines observations vont plus loin. Les observateurs mesurent, enregistrent et comparent, et les comparaisons sont cohérentes : il existe un accouplement entre ce qui est observé et les instruments utilisés. Le changement régulier est la règle à toutes les échelles, si bien que l'approximation linéaire décrit le monde, des orbites planétaires à la diffusion des particules, avec l'intégration et la différentiation pour opérations natives. Les choses occupent de l'espace, et cet espace peut être mesuré : l'univers a un volume. Il y a l'expérience du choix : un observateur décide quoi mesurer et quand, et cette décision façonne ce qui est enregistré. Que cette expérience reflète quelque chose de la structure du monde, ou seulement l'ignorance que l'on en a, est une question plutôt qu'une prémisse ; l'article y revient lorsque l'observation est traitée comme un processus interne à la structure (<a0>Mesure et observation</a0>). Même la capacité de calcul, celle de raisonner, de compter et de calculer, semble tissée dans l'étoffe du monde plutôt qu'ajoutée après coup.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Некоторые наблюдения уходят глубже. Наблюдатели измеряют, записывают и сравнивают, и сравнения согласованы: существует спаривание между наблюдаемым и используемыми приборами. Плавное изменение — правило на всех масштабах, так что линейное приближение описывает мир от планетных орбит до рассеяния частиц, а интегрирование и дифференцирование служат его естественными операциями. Вещи занимают пространство, и это пространство можно измерить — у вселенной есть объём. Существует опыт выбора: наблюдатель решает, что и когда измерять, и это решение определяет то, что будет записано. Отражает ли этот опыт нечто в структуре мира или лишь незнание о ней — это вопрос, а не посылка; статья возвращается к нему, когда наблюдение рассматривается как процесс внутри структуры (<a0>Измерение и наблюдение</a0>). Даже способность к вычислению — рассуждать, считать и вычислять — кажется вплетённой в саму ткань мира, а не добавленной извне.",
+     "text": "Некоторые наблюдения уходят глубже. Наблюдатели измеряют, записывают и сравнивают, и сравнения согласованы: существует спаривание между наблюдаемым и используемыми приборами. Плавное изменение — правило на всех масштабах, так что линейное приближение описывает мир от планетных орбит до рассеяния частиц, а интегрирование и дифференцирование служат его естественными операциями. Вещи занимают пространство, и это пространство можно измерить: у вселенной есть объём. Существует опыт выбора: наблюдатель решает, что и когда измерять, и это решение определяет то, что будет записано. Отражает ли этот опыт нечто в структуре мира или лишь незнание о ней — это вопрос, а не посылка; статья возвращается к нему, когда наблюдение рассматривается как процесс внутри структуры (<a0>Измерение и наблюдение</a0>). Даже способность к вычислению, то есть рассуждать, считать и вычислять, кажется вплетённой в саму ткань мира, а не добавленной извне.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "有些观测更为深刻。观测者进行测量、记录与比较，而这些比较是一致的：在所观测之物与所用仪器之间存在一种配对。光滑变化是跨越各个尺度的常规，因此线性近似能描述从行星轨道到粒子散射的世界，而积分与微分是其固有的运算。事物占据空间，而这一空间可以被测量——宇宙具有体积。还有选择的经验：观测者决定测量什么以及何时测量，而这一决定塑造了所记录的内容。这种经验究竟反映了世界结构中的某种东西，抑或仅仅反映了对它的无知，这是一个问题而非前提；当观测被当作结构内部的一个过程来处理时，本文将回到这一问题（<a0>测量与观测</a0>）。甚至计算的能力——推理、计数与演算的能力——似乎也是编织在这一结构之中，而非外加其上的。",
+     "text": "有些观测更为深刻。观测者进行测量、记录与比较，而这些比较是一致的：在所观测之物与所用仪器之间存在一种配对。光滑变化是跨越各个尺度的常规，因此线性近似能描述从行星轨道到粒子散射的世界，而积分与微分是其固有的运算。事物占据空间，而这一空间可以被测量：宇宙具有体积。还有选择的经验：观测者决定测量什么以及何时测量，而这一决定塑造了所记录的内容。这种经验究竟反映了世界结构中的某种东西，抑或仅仅反映了对它的无知，这是一个问题而非前提；当观测被当作结构内部的一个过程来处理时，本文将回到这一问题（<a0>测量与观测</a0>）。甚至计算的能力，即推理、计数与演算的能力，似乎也是编织在这一结构之中，而非外加其上的。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5239,38 +5317,77 @@
    }
   },
   {
-   "msgid": "The categorical language then recovers, as internal pieces of the structure, the concepts that describe a universe's mechanics. The Lagrangian is a trace and the action is an integral (<a0>categorical action</a0>); curvature, the gauge field, and the matter current are specific processes in the category; the Dirac operator is a connection twisted by the system's own internal time-flow (<a1>categorical Dirac operator</a1>). Each is a construction the axioms allow, not an entry borrowed from the classical dictionary.",
-   "hash": "7af15a260f73e340",
+   "msgid": "The approach is relational in the sense Gottfried Wilhelm Leibniz set out in his 1715--1716 correspondence with Samuel Clarke \\cite{leibniz-clarke1717,earman1989}: sequential composition ($\\circ$) records the chronological order of successions, the monoidal product and braiding ($\\otimes, \\sigma$) record the order of coexistences, and the Principle of the Identity of Indiscernibles equates processes that agree on every closed trace pairing. On the $n$-strand Iwahori--Hecke braid algebra $H_n(q)$ equipped with the Jones--Markov trace $\\tau_q$ at parameter $z = q^3/(q^2 + 1)$, the trace radical $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ vanishes for $n \\le 2$ and is nonzero for every $n \\ge 3$, where three-strand antisymmetrisation annihilates all trace pairings and blocks any finite spectral distance on $H_n(q)$ (<a0>Gram degeneracy</a0>). Quotienting by that null ideal in the algebraic sense of Israel M. Gelfand, Mark A. Naimark, and Irving E. Segal \\cite{gelfand-naimark1943,segal1947} yields, for nonzero $q \\in \\mathbb{C}$ with $q^k \\neq 1$ ($k \\ge 1$), the planar Temperley--Lieb algebra $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>Temperley--Lieb trace-radical quotient</a1>), on whose faithful state space Marc A. Rieffel's compact quantum metric seminorms \\cite{rieffel1999} induce a finite Kantorovich--Rubinstein transport metric (<a2>Rieffel quotient faithfulness</a2>). Unlike the classical relational mechanics of Julian B. Barbour and Bruno Bertotti \\cite{barbour-bertotti1982}, which quotients a pre-existing Euclidean configuration space $\\mathbb{R}^{3N}$ by rigid motions, and unlike Carlo Rovelli's relational quantum mechanics \\cite{rovelli1996}, which indexes Hilbert-space state vectors to pairs of observers while leaving the spacetime metric external, a quantum observable universe posits no spatial manifold at the outset and enforces inter-observer consistency through the shared fibre functor $\\tau$. Downstream, this relational chain yields strictly pseudoconvex contact Cauchy--Riemann three-manifolds whose canonical circle bundle carries Charles L. Fefferman's kinematic $(3, 1)$ Lorentzian metric, while dynamical Einstein field equations on that four-manifold remain conjectural (<a3>Lorentzian circle-bundle lift</a3>, <a4>Gravity and Spacetime Emergence</a4>).",
+   "hash": "10061e1be0e8f82d",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro.md"
    ],
    "locales": {
     "ar": {
-     "text": "ثم تستعيد اللغة الفئوية، بوصفها قطعًا داخلية من البنية، المفاهيمَ التي تصف ميكانيكا الكون. فاللاغرانجي أثر والفعل تكامل (<a0>الفعل الفئوي</a0>)؛ والانحناء، والحقل المعياري، وتيار المادة عملياتٌ بعينها في الفئة؛ ومؤثر ديراك اتصالٌ ملتوٍ بالتدفق الزمني الداخلي للنظام نفسه (<a1>مؤثر ديراك الفئوي</a1>). وكلٌّ منها إنشاءٌ تسمح به المسلّمات، لا مدخلٌ مستعار من القاموس الكلاسيكي.",
+     "text": "النهج علائقي بالمعنى الذي عرضه غوتفريد فيلهلم لايبنتس في مراسلاته مع صموئيل كلارك في 1715--1716 \\cite{leibniz-clarke1717,earman1989}: فالتركيب المتتابع ($\\circ$) يسجّل الترتيب الزمني للتعاقبات، والجداء أحادي الشكل والضفر ($\\otimes, \\sigma$) يسجّلان ترتيب التعايشات، ومبدأ هوية اللامتمايزات يساوي بين العمليات التي تتفق في كل اقتران أثري مغلق. وعلى جبر الضفائر لإيواهوري--هيكه ذي $n$ خيطًا $H_n(q)$ المزوَّد بأثر جونز--ماركوف $\\tau_q$ عند الوسيط $z = q^3/(q^2 + 1)$، ينعدم جذر الأثر $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ من أجل $n \\le 2$ ويكون غير صفري من أجل كل $n \\ge 3$، حيث يُعدِم التناظرُ المضاد ثلاثي الخيوط جميعَ الاقترانات الأثرية ويحول دون أي مسافة طيفية منتهية على $H_n(q)$ (<a0>تحلّل غرام</a0>). وبأخذ خارج القسمة على ذلك المثالي الصفري بالمعنى الجبري لإسرائيل م. غلفاند ومارك أ. نايمارك وإرفينغ إ. سيغال \\cite{gelfand-naimark1943,segal1947} نحصل، من أجل $q \\in \\mathbb{C}$ غير صفري مع $q^k \\neq 1$ ($k \\ge 1$)، على جبر تمبرلي--ليب المستوي $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>خارج قسمة تمبرلي--ليب على جذر الأثر</a1>)، الذي تستحث على فضاء حالاته الأمين أنصافُ النظيمات المترية الكمومية المتراصة لمارك أ. ريفل \\cite{rieffel1999} مترًا نقليًا منتهيًا من نوع كانتوروفيتش--روبنشتاين (<a2>أمانة خارج القسمة وفق ريفل</a2>). وخلافًا للميكانيكا العلائقية الكلاسيكية لجوليان ب. باربور وبرونو بيرتوتي \\cite{barbour-bertotti1982}، التي تأخذ خارج قسمة فضاء تشكيلات إقليدي قائم مسبقًا $\\mathbb{R}^{3N}$ على الحركات الصلبة، وخلافًا للميكانيكا الكمومية العلائقية لكارلو روفيلي \\cite{rovelli1996}، التي تفهرس متجهات حالات فضاء هلبرت بأزواج من الراصدين مع ترك المتر الزمكاني خارجيًا، فإن الكون الكمومي القابل للرصد لا يفترض أي متعدد شعب مكاني في البدء، ويفرض الاتساق بين الراصدين عبر دالّي الألياف المشترك $\\tau$. وفي المراحل اللاحقة، تُفضي هذه السلسلة العلائقية إلى متعددات شعب ثلاثية الأبعاد من نوع كوشي--ريمان التماسية المحدّبة زائفًا تحدّبًا صارمًا، تحمل حزمةُ الدائرة القانونية عليها المترَ اللورنتزي الحركي $(3, 1)$ لتشارلز ل. فيفرمان، بينما تبقى معادلات حقل أينشتاين الديناميكية على ذلك المتعدد الرباعي الأبعاد حدسية (<a3>الرفع اللورنتزي لحزمة الدائرة</a3>، <a4>الجاذبية وانبثاق الزمكان</a4>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El lenguaje categórico recupera entonces, como piezas internas de la estructura, los conceptos que describen la mecánica de un universo. El lagrangiano es una traza y la acción es una integral (<a0>acción categórica</a0>); la curvatura, el campo de gauge y la corriente de materia son procesos específicos de la categoría; el operador de Dirac es una conexión retorcida por el propio flujo temporal interno del sistema (<a1>operador de Dirac categórico</a1>). Cada uno es una construcción que los axiomas permiten, no una entrada tomada en préstamo del diccionario clásico.",
+     "text": "El enfoque es relacional en el sentido que Gottfried Wilhelm Leibniz expuso en su correspondencia de 1715--1716 con Samuel Clarke \\cite{leibniz-clarke1717,earman1989}: la composición secuencial ($\\circ$) registra el orden cronológico de las sucesiones, el producto monoidal y el trenzado ($\\otimes, \\sigma$) registran el orden de las coexistencias, y el principio de identidad de los indiscernibles identifica los procesos que coinciden en todo emparejamiento de traza cerrada. Sobre el álgebra de trenzas de Iwahori--Hecke de $n$ hebras $H_n(q)$, dotada de la traza de Jones--Markov $\\tau_q$ en el parámetro $z = q^3/(q^2 + 1)$, el radical de la traza $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ se anula para $n \\le 2$ y es no nulo para todo $n \\ge 3$, donde la antisimetrización de tres hebras aniquila todos los emparejamientos de traza e impide cualquier distancia espectral finita sobre $H_n(q)$ (<a0>degeneración de Gram</a0>). El cociente por ese ideal nulo, en el sentido algebraico de Israel M. Gelfand, Mark A. Naimark e Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, da, para $q \\in \\mathbb{C}$ no nulo con $q^k \\neq 1$ ($k \\ge 1$), el álgebra planar de Temperley--Lieb $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>cociente de Temperley--Lieb por el radical de la traza</a1>), sobre cuyo espacio de estados fiel las seminormas métricas cuánticas compactas de Marc A. Rieffel \\cite{rieffel1999} inducen una métrica de transporte de Kantorovich--Rubinstein finita (<a2>fidelidad del cociente de Rieffel</a2>). A diferencia de la mecánica relacional clásica de Julian B. Barbour y Bruno Bertotti \\cite{barbour-bertotti1982}, que toma el cociente de un espacio de configuraciones euclídeo preexistente $\\mathbb{R}^{3N}$ por los movimientos rígidos, y a diferencia de la mecánica cuántica relacional de Carlo Rovelli \\cite{rovelli1996}, que indexa los vectores de estado del espacio de Hilbert por pares de observadores dejando externa la métrica del espacio-tiempo, un universo cuántico observable no postula de partida ninguna variedad espacial e impone la coherencia entre observadores a través del funtor fibra compartido $\\tau$. Más adelante, esta cadena relacional da lugar a 3-variedades de Cauchy--Riemann de contacto estrictamente pseudoconvexas cuyo fibrado canónico en circunferencias porta la métrica lorentziana cinemática $(3, 1)$ de Charles L. Fefferman, mientras que las ecuaciones de campo dinámicas de Einstein sobre esa 4-variedad siguen siendo conjeturales (<a3>levantamiento lorentziano al fibrado en circunferencias</a3>, <a4>Gravedad y emergencia del espacio-tiempo</a4>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le langage catégorique retrouve alors, comme pièces internes de la structure, les concepts qui décrivent la mécanique d'un univers. Le lagrangien est une trace et l'action est une intégrale (<a0>action catégorique</a0>) ; la courbure, le champ de jauge et le courant de matière sont des processus déterminés de la catégorie ; l'opérateur de Dirac est une connexion tordue par le flot temporel interne propre au système (<a1>opérateur de Dirac catégorique</a1>). Chacun est une construction que les axiomes autorisent, et non une entrée empruntée au dictionnaire classique.",
+     "text": "Cette démarche est relationnelle au sens que Gottfried Wilhelm Leibniz a exposé dans sa correspondance de 1715--1716 avec Samuel Clarke \\cite{leibniz-clarke1717,earman1989} : la composition séquentielle ($\\circ$) enregistre l'ordre chronologique des successions, le produit monoïdal et le tressage ($\\otimes, \\sigma$) enregistrent l'ordre des coexistences, et le principe de l'identité des indiscernables identifie les processus qui coïncident sur tout accouplement de trace fermé. Sur l'algèbre de tresses d'Iwahori--Hecke à $n$ brins $H_n(q)$, munie de la trace de Jones--Markov $\\tau_q$ au paramètre $z = q^3/(q^2 + 1)$, le radical de la trace $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ s'annule pour $n \\le 2$ et est non nul pour tout $n \\ge 3$, cas où l'antisymétrisation à trois brins annule tous les accouplements de trace et interdit toute distance spectrale finie sur $H_n(q)$ (<a0>dégénérescence de Gram</a0>). Le quotient par cet idéal nul, au sens algébrique d'Israel M. Gelfand, Mark A. Naimark et Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, donne, pour $q \\in \\mathbb{C}$ non nul avec $q^k \\neq 1$ ($k \\ge 1$), l'algèbre planaire de Temperley--Lieb $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>quotient de Temperley--Lieb par le radical de la trace</a1>), sur l'espace d'états fidèle de laquelle les semi-normes de métrique quantique compacte de Marc A. Rieffel \\cite{rieffel1999} induisent une métrique de transport de Kantorovitch--Rubinstein finie (<a2>fidélité du quotient de Rieffel</a2>). Contrairement à la mécanique relationnelle classique de Julian B. Barbour et Bruno Bertotti \\cite{barbour-bertotti1982}, qui quotiente un espace de configuration euclidien préexistant $\\mathbb{R}^{3N}$ par les mouvements rigides, et contrairement à la mécanique quantique relationnelle de Carlo Rovelli \\cite{rovelli1996}, qui indexe les vecteurs d'état d'un espace de Hilbert par des paires d'observateurs tout en laissant la métrique d'espace-temps extérieure, un univers quantique observable ne pose aucune variété spatiale au départ et assure la cohérence entre observateurs au moyen du foncteur fibre partagé $\\tau$. En aval, cette chaîne relationnelle fournit des variétés de Cauchy--Riemann de contact de dimension trois, strictement pseudoconvexes, dont le fibré en cercles canonique porte la métrique lorentzienne cinématique $(3, 1)$ de Charles L. Fefferman, tandis que les équations dynamiques du champ d'Einstein sur cette variété de dimension quatre restent conjecturales (<a3>relèvement lorentzien au fibré en cercles</a3>, <a4>Gravitation et émergence de l'espace-temps</a4>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Затем категорный язык восстанавливает — как внутренние части структуры — понятия, описывающие механику вселенной. Лагранжиан — это след, а действие — интеграл (<a0>категорное действие</a0>); кривизна, калибровочное поле и ток материи — конкретные процессы в категории; оператор Дирака — связность, скрученная собственным внутренним потоком времени системы (<a1>категорный оператор Дирака</a1>). Каждое из этих понятий — конструкция, допускаемая аксиомами, а не статья, заимствованная из классического словаря.",
+     "text": "Этот подход реляционен в том смысле, который Готфрид Вильгельм Лейбниц изложил в своей переписке 1715--1716 годов с Сэмюэлом Кларком \\cite{leibniz-clarke1717,earman1989}: последовательная композиция ($\\circ$) фиксирует хронологический порядок последовательностей, моноидальное произведение и сплетение ($\\otimes, \\sigma$) фиксируют порядок сосуществований, а принцип тождества неразличимых отождествляет процессы, совпадающие на каждом замкнутом спаривании следа. На $n$-нитевой алгебре кос Ивахори--Гекке $H_n(q)$, снабжённой следом Джонса--Маркова $\\tau_q$ при параметре $z = q^3/(q^2 + 1)$, радикал следа $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ равен нулю при $n \\le 2$ и отличен от нуля при всех $n \\ge 3$, где трёхнитевая антисимметризация аннулирует все спаривания следа и препятствует любому конечному спектральному расстоянию на $H_n(q)$ (<a0>вырождение Грама</a0>). Факторизация по этому нулевому идеалу в алгебраическом смысле Израиля М. Гельфанда, Марка А. Наймарка и Ирвинга Э. Сигала \\cite{gelfand-naimark1943,segal1947} даёт для ненулевых $q \\in \\mathbb{C}$ с $q^k \\neq 1$ ($k \\ge 1$) планарную алгебру Темперли--Либа $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>фактор Темперли--Либа по радикалу следа</a1>), на точном пространстве состояний которой компактные квантовые метрические полунормы Марка А. Риффела \\cite{rieffel1999} индуцируют конечную транспортную метрику Канторовича--Рубинштейна (<a2>точность фактора Риффела</a2>). В отличие от классической реляционной механики Джулиана Б. Барбура и Бруно Бертотти \\cite{barbour-bertotti1982}, которая факторизует заранее заданное евклидово конфигурационное пространство $\\mathbb{R}^{3N}$ по жёстким движениям, и в отличие от реляционной квантовой механики Карло Ровелли \\cite{rovelli1996}, которая соотносит векторы состояний гильбертова пространства с парами наблюдателей, оставляя метрику пространства-времени внешней, квантовая наблюдаемая вселенная не постулирует изначально никакого пространственного многообразия и обеспечивает согласованность между наблюдателями через общий функтор слоя $\\tau$. Далее эта реляционная цепочка приводит к строго псевдовыпуклым контактным трёхмерным многообразиям Коши--Римана, каноническое расслоение на окружности над которыми несёт кинематическую лоренцеву метрику Чарльза Л. Феффермана сигнатуры $(3, 1)$, тогда как динамические уравнения поля Эйнштейна на этом четырёхмерном многообразии остаются гипотетическими (<a3>лоренцев подъём в расслоение на окружности</a3>, <a4>Гравитация и возникновение пространства-времени</a4>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "随后，范畴语言将描述一个宇宙力学的那些概念作为结构的内部组成部分复现出来。拉格朗日量是一个迹，作用量是一个积分（<a0>范畴作用量</a0>）；曲率、规范场与物质流是范畴中的特定过程；狄拉克算子是由系统自身内部时间流扭曲的联络（<a1>范畴狄拉克算子</a1>）。每一者都是公理所允许的构造，而非从经典词典中借来的条目。",
+     "text": "这一进路是关系性的，其意义正如戈特弗里德·威廉·莱布尼茨在 1715--1716 年与塞缪尔·克拉克的通信中所阐明的\\cite{leibniz-clarke1717,earman1989}：顺序复合（$\\circ$）记录相继者的时间次序，幺半积与辫结（$\\otimes, \\sigma$）记录共存者的次序，而不可分辨者同一性原理将在每一个闭合迹配对上都一致的过程等同起来。在配备了参数 $z = q^3/(q^2 + 1)$ 处的琼斯–马尔可夫迹 $\\tau_q$ 的 $n$ 股岩堀–赫克辫代数 $H_n(q)$ 上，迹根 $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ 对 $n \\le 2$ 为零，而对每一个 $n \\ge 3$ 非零；此时三股反对称化湮灭所有迹配对，并阻止 $H_n(q)$ 上任何有限的谱距离（<a0>格拉姆退化</a0>）。在伊斯拉埃尔·M. 盖尔范德、马克·A. 奈马克与欧文·E. 西格尔的代数意义上\\cite{gelfand-naimark1943,segal1947}对这一零理想取商，对于满足 $q^k \\neq 1$（$k \\ge 1$）的非零 $q \\in \\mathbb{C}$，得到平面的坦珀利–利布代数 $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$（<a1>坦珀利–利布迹根商</a1>），在其忠实态空间上，马克·A. 里费尔的紧量子度量半范数\\cite{rieffel1999}诱导出一个有限的康托罗维奇–鲁宾斯坦运输度量（<a2>里费尔商的忠实性</a2>）。朱利安·B. 巴伯与布鲁诺·贝尔托蒂的经典关系力学\\cite{barbour-bertotti1982}以刚体运动对一个预先存在的欧几里得位形空间 $\\mathbb{R}^{3N}$ 取商；卡洛·罗韦利的关系量子力学\\cite{rovelli1996}将希尔伯特空间态矢量与观测者对相关联，而让时空度规保持为外在的。与二者不同，量子可观测宇宙在一开始并不设定任何空间流形，而是通过共享的纤维函子 $\\tau$ 来保证观测者之间的一致性。在下游，这一关系链产生严格伪凸的接触柯西–黎曼三维流形，其典范圆丛承载查尔斯·L. 费弗曼的运动学 $(3, 1)$ 洛伦兹度规，而该四维流形上的动力学爱因斯坦场方程仍属猜想（<a3>洛伦兹圆丛提升</a3>，<a4>引力与时空的涌现</a4>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The categorical language then recovers, as internal pieces of the structure, the concepts that describe a universe's mechanics. The Dirac operator is a connection twisted by the system's own internal time-flow (<a0>categorical Dirac operator</a0>); the Lagrangian is an endomorphism built from it, and the action is the trace of that endomorphism, the categorical integral (<a1>categorical action</a1>); curvature, the gauge field and the matter current are specific processes in the category. Each is a construction the axioms allow, not an entry borrowed from the classical dictionary.",
+   "hash": "951fc0e299dfe447",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثم تستعيد اللغة الفئوية، بوصفها قطعًا داخلية من البنية، المفاهيمَ التي تصف ميكانيكا الكون. فمؤثر ديراك اتصالٌ ملتوٍ بالتدفق الزمني الداخلي للنظام نفسه (<a0>مؤثر ديراك الفئوي</a0>)؛ واللاغرانجي تشاكل ذاتي مبني منه، والفعل أثر ذلك التشاكل الذاتي، أي التكامل الفئوي (<a1>الفعل الفئوي</a1>)؛ والانحناء، والحقل المعياري، وتيار المادة عملياتٌ بعينها في الفئة. وكلٌّ منها إنشاءٌ تسمح به المسلّمات، لا مدخلٌ مستعار من القاموس الكلاسيكي.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El lenguaje categórico recupera entonces, como piezas internas de la estructura, los conceptos que describen la mecánica de un universo. El operador de Dirac es una conexión retorcida por el propio flujo temporal interno del sistema (<a0>operador de Dirac categórico</a0>); el lagrangiano es un endomorfismo construido a partir de él, y la acción es la traza de ese endomorfismo, la integral categórica (<a1>acción categórica</a1>); la curvatura, el campo de gauge y la corriente de materia son procesos específicos de la categoría. Cada uno es una construcción que los axiomas permiten, no una entrada tomada en préstamo del diccionario clásico.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le langage catégorique retrouve alors, comme pièces internes de la structure, les concepts qui décrivent la mécanique d'un univers. L'opérateur de Dirac est une connexion tordue par le flot temporel interne propre au système (<a0>opérateur de Dirac catégorique</a0>) ; le lagrangien est un endomorphisme construit à partir de celui-ci, et l'action est la trace de cet endomorphisme, l'intégrale catégorique (<a1>action catégorique</a1>) ; la courbure, le champ de jauge et le courant de matière sont des processus déterminés de la catégorie. Chacun est une construction que les axiomes autorisent, et non une entrée empruntée au dictionnaire classique.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Затем категорный язык восстанавливает — как внутренние части структуры — понятия, описывающие механику вселенной. Оператор Дирака — связность, скрученная собственным внутренним потоком времени системы (<a0>категорный оператор Дирака</a0>); лагранжиан — построенный из него эндоморфизм, а действие — след этого эндоморфизма, категорный интеграл (<a1>категорное действие</a1>); кривизна, калибровочное поле и ток материи — конкретные процессы в категории. Каждое из этих понятий — конструкция, допускаемая аксиомами, а не статья, заимствованная из классического словаря.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "随后，范畴语言将描述一个宇宙力学的那些概念作为结构的内部组成部分复现出来。狄拉克算子是由系统自身内部时间流扭曲的联络（<a0>范畴狄拉克算子</a0>）；拉格朗日量是由它构造出的一个自同态，而作用量是该自同态的迹，即范畴积分（<a1>范畴作用量</a1>）；曲率、规范场与物质流是范畴中的特定过程。每一者都是公理所允许的构造，而非从经典词典中借来的条目。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5349,45 +5466,6 @@
     },
     "zh": {
      "text": "带电 π 介子质量 $m_{\\pi^\\pm}$ 确定剩下的一个正交类，即介子标度。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The dynamics enters through the categorical Dirac operator, blending the connection $\\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\\xi$):",
-   "hash": "edfb9dac58ea69e9",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/chapter-overview.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تدخل الديناميكا عبر مؤثر ديراك الفئوي، الذي يمزج الاتصال $\\nabla$ بإسقاطه على التدفق الزمني الداخلي (اشتقاق ريب $\\xi$):",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "La dinámica entra a través del operador de Dirac categórico, que combina la conexión $\\nabla$ con su proyección sobre el flujo temporal interno (la derivación de Reeb $\\xi$):",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "La dynamique intervient par l'opérateur de Dirac catégorique, qui combine la connexion $\\nabla$ avec sa projection sur le flot temporel interne (la dérivation de Reeb $\\xi$) :",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Динамика входит через категорный оператор Дирака, который сочетает связность $\\nabla$ с её проекцией на внутренний поток времени (дифференцирование Риба $\\xi$):",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "动力学通过范畴狄拉克算子进入，它将联络 $\\nabla$ 与其在内部时间流（里布导子 $\\xi$）上的投影融合在一起：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5902,38 +5980,38 @@
    }
   },
   {
-   "msgid": "the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ fixes the aether parameter $q_0 \\approx 1.10997858$, the modulus (the figure-eight muon-ratio relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is held on hold pending rederivation on the two-component lepton link ladder, so $m_\\mu/m_e$ is scored as a forward comparison at $q_0$; <a0>which pin the numbers use</a0>);",
-   "hash": "ea181c9ccb2c047f",
+   "msgid": "the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ fixes the aether parameter $q_0 \\approx 1.10997858$, the modulus, through the proton pin above; the older muon relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is kept as a labelled calibration, not a derivation, and $m_\\mu/m_e$ is scored as a forward comparison at $q_0$ (<a0>which pin the numbers use</a0>);",
+   "hash": "b0b466b39d8bc8ce",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md"
    ],
    "locales": {
     "ar": {
-     "text": "نسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$ تثبِّت وسيط الأثير $q_0 \\approx 1.10997858$، أي المعامل (علاقة نسبة الميون عبر عقدة الرقم ثمانية $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ معلَّقة بانتظار إعادة الاشتقاق على سلَّم الوصلات اللبتونية ذات المركّبتين، ولذا تُقيَّم $m_\\mu/m_e$ بوصفها مقارنة استشرافية عند $q_0$؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)؛",
+     "text": "نسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$ تثبِّت وسيط الأثير $q_0 \\approx 1.10997858$، أي المقياس، عبر تثبيت البروتون المذكور أعلاه؛ وتُبقى علاقة الميون الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ معايرةً موسومةً بوصفها كذلك، لا اشتقاقًا، وتُقيَّم $m_\\mu/m_e$ بوصفها مقارنة استشرافية عند $q_0$ (<a0>أي تثبيت تستخدمه الأرقام</a0>)؛",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "el cociente de masas protón-electrón $m_{\\mathfrak{p}}/m_e$ fija el parámetro del éter $q_0 \\approx 1.10997858$, el módulo (la relación del cociente del muon mediante el nudo en forma de ocho $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ queda en suspenso a la espera de una nueva derivación en la escalera de enlaces leptónicos de dos componentes, de modo que $m_\\mu/m_e$ se evalúa como comparación prospectiva en $q_0$; <a0>qué anclaje usan las cifras</a0>);",
+     "text": "el cociente de masas protón-electrón $m_{\\mathfrak{p}}/m_e$ fija el parámetro del éter $q_0 \\approx 1.10997858$, el módulo, mediante el anclaje del protón descrito más arriba; la relación anterior del muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ se conserva como calibración etiquetada, no como derivación, y $m_\\mu/m_e$ se evalúa como comparación prospectiva en $q_0$ (<a0>qué anclaje usan las cifras</a0>);",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$ fixe le paramètre d'éther $q_0 \\approx 1.10997858$, c'est-à-dire le module (la relation du nœud de huit pour le rapport du muon, $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$, est mise en suspens en attendant d'être redérivée sur l'échelle des entrelacs leptoniques à deux composantes, de sorte que $m_\\mu/m_e$ est évalué comme comparaison prospective en $q_0$ ; <a0>quel ancrage les nombres utilisent</a0>) ;",
+     "text": "le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$ fixe le paramètre d'éther $q_0 \\approx 1.10997858$, c'est-à-dire le module, au moyen de l'ancrage sur le proton décrit ci-dessus ; l'ancienne relation du muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ est conservée comme étalonnage explicitement signalé comme tel, et non comme dérivation, et $m_\\mu/m_e$ est évalué comme comparaison prospective en $q_0$ (<a0>quel ancrage les nombres utilisent</a0>) ;",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "отношение масс протона и электрона $m_{\\mathfrak{p}}/m_e$ фиксирует параметр эфира $q_0 \\approx 1.10997858$ — модуль (соотношение для отношения масс мюона и электрона через узел «восьмёрка» $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ отложено до повторного вывода на лестнице двухкомпонентных лептонных зацеплений, поэтому $m_\\mu/m_e$ оценивается как прямое сравнение при $q_0$; <a0>какую привязку используют числа</a0>);",
+     "text": "отношение масс протона и электрона $m_{\\mathfrak{p}}/m_e$ фиксирует параметр эфира $q_0 \\approx 1.10997858$ — модуль — через описанную выше протонную привязку; прежнее мюонное соотношение $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ сохранено как помеченная калибровка, а не вывод, и $m_\\mu/m_e$ оценивается как прямое сравнение при $q_0$ (<a0>какую привязку используют числа</a0>);",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "质子与电子质量之比 $m_{\\mathfrak{p}}/m_e$ 确定以太参数 $q_0 \\approx 1.10997858$，即模（八字结 μ 子比值关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ 暂被搁置，以待在双分支轻子链环阶梯上重新推导，因此 $m_\\mu/m_e$ 作为在 $q_0$ 处的前向比较来评分；<a0>数值所用的锚定</a0>）；",
+     "text": "质子与电子质量之比 $m_{\\mathfrak{p}}/m_e$ 通过上述质子锚定确定以太参数 $q_0 \\approx 1.10997858$，即模；较早的 μ 子关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ 作为带标注的标定保留，而非一种推导，$m_\\mu/m_e$ 则作为在 $q_0$ 处的前向比较来评分（<a0>数值所用的锚定</a0>）；",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6019,38 +6097,38 @@
    }
   },
   {
-   "msgid": "The starting point is a collection of observations about how an observer interacts with the world. Colours are seen, and three of them mix to produce white. An observer moves around, rotates, and looks from different angles, yet the things measured do not depend on where the observer stands or which way it faces. Time flows in one direction, and observers are carried along with it. Three-fold structure recurs throughout nature — three colours, three generations of matter, three-fold chirality — too insistently to be coincidence; it asks for explanation rather than stipulation. Multiple observers share the same world; they do not each illuminate a private universe but navigate a common landscape.",
-   "hash": "0817777edab94abe",
+   "msgid": "The starting point is a collection of observations about how an observer interacts with the world. Colours are seen, and three of them mix to produce white. An observer moves around, rotates, and looks from different angles, yet the things measured do not depend on where the observer stands or which way it faces. Time flows in one direction, and observers are carried along with it. Three-fold structure recurs throughout nature (three colours, three generations of matter, three-fold chirality) too insistently to be coincidence; it asks for explanation rather than stipulation. Many observers share one world: they do not each illuminate a private universe but navigate a common landscape.",
+   "hash": "a3d19e33482808b4",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro.md"
    ],
    "locales": {
     "ar": {
-     "text": "نقطة الانطلاق مجموعة من الأرصاد عن كيفية تفاعل الراصد مع العالم. فالألوان تُرى، وثلاثة منها تمتزج لتنتج الأبيض. ويتحرك الراصد ويدور وينظر من زوايا مختلفة، ومع ذلك لا تعتمد الأشياء المقيسة على موضع وقوف الراصد أو الجهة التي يواجهها. والزمن يجري في اتجاه واحد، والراصدون محمولون معه. والبنية الثلاثية تتكرر في أرجاء الطبيعة — ثلاثة ألوان، وثلاثة أجيال من المادة، ويدوانية ثلاثية — بإلحاح يمنع أن تكون مصادفة؛ فهي تستدعي تفسيرًا لا اشتراطًا. والراصدون المتعددون يتقاسمون العالم نفسه؛ فلا يضيء كلٌّ منهم كونًا خاصًا، بل يجوبون مشهدًا مشتركًا.",
+     "text": "نقطة الانطلاق مجموعة من الأرصاد عن كيفية تفاعل الراصد مع العالم. فالألوان تُرى، وثلاثة منها تمتزج لتنتج الأبيض. ويتحرك الراصد ويدور وينظر من زوايا مختلفة، ومع ذلك لا تعتمد الأشياء المقيسة على موضع وقوف الراصد أو الجهة التي يواجهها. والزمن يجري في اتجاه واحد، والراصدون محمولون معه. والبنية الثلاثية تتكرر في أرجاء الطبيعة (ثلاثة ألوان، وثلاثة أجيال من المادة، ويدوانية ثلاثية) بإلحاح يمنع أن تكون مصادفة؛ فهي تستدعي تفسيرًا لا اشتراطًا. وراصدون كثيرون يتقاسمون عالمًا واحدًا: فلا يضيء كلٌّ منهم كونًا خاصًا، بل يجوبون مشهدًا مشتركًا.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El punto de partida es un conjunto de observaciones sobre cómo interactúa un observador con el mundo. Se ven colores, y tres de ellos se mezclan para producir el blanco. Un observador se desplaza, gira y mira desde distintos ángulos y, sin embargo, lo que mide no depende de dónde se sitúe ni de hacia dónde mire. El tiempo fluye en una dirección, y los observadores son arrastrados con él. La estructura triple reaparece en toda la naturaleza —tres colores, tres generaciones de materia, quiralidad triple— con demasiada insistencia para ser una coincidencia; reclama una explicación más que una estipulación. Múltiples observadores comparten el mismo mundo; no iluminan cada uno un universo privado, sino que recorren un paisaje común.",
+     "text": "El punto de partida es un conjunto de observaciones sobre cómo interactúa un observador con el mundo. Se ven colores, y tres de ellos se mezclan para producir el blanco. Un observador se desplaza, gira y mira desde distintos ángulos y, sin embargo, lo que mide no depende de dónde se sitúe ni de hacia dónde mire. El tiempo fluye en una dirección, y los observadores son arrastrados con él. La estructura triple reaparece en toda la naturaleza (tres colores, tres generaciones de materia, quiralidad triple) con demasiada insistencia para ser una coincidencia; reclama una explicación más que una estipulación. Muchos observadores comparten un único mundo: no iluminan cada uno un universo privado, sino que recorren un paisaje común.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le point de départ est un ensemble d'observations sur la manière dont un observateur interagit avec le monde. On voit des couleurs, et trois d'entre elles se mélangent pour produire le blanc. Un observateur se déplace, tourne sur lui-même et regarde sous différents angles, et pourtant ce qu'il mesure ne dépend ni de l'endroit où il se tient ni de la direction dans laquelle il regarde. Le temps s'écoule dans une seule direction, et les observateurs sont emportés avec lui. Une structure ternaire revient partout dans la nature — trois couleurs, trois générations de matière, une chiralité d'ordre trois — avec trop d'insistance pour être une coïncidence ; elle appelle une explication plutôt qu'une stipulation. Plusieurs observateurs partagent le même monde ; ils n'éclairent pas chacun un univers privé, mais parcourent un paysage commun.",
+     "text": "Le point de départ est un ensemble d'observations sur la manière dont un observateur interagit avec le monde. On voit des couleurs, et trois d'entre elles se mélangent pour produire le blanc. Un observateur se déplace, tourne sur lui-même et regarde sous différents angles, et pourtant ce qui est mesuré ne dépend ni de l'endroit où il se tient ni de la direction dans laquelle il est tourné. Le temps s'écoule dans une seule direction, et les observateurs sont emportés avec lui. Une structure ternaire revient partout dans la nature (trois couleurs, trois générations de matière, une chiralité d'ordre trois) avec trop d'insistance pour être une coïncidence ; elle appelle une explication plutôt qu'une stipulation. Plusieurs observateurs partagent un même monde : ils n'éclairent pas chacun un univers privé, mais parcourent un paysage commun.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Отправная точка — набор наблюдений о том, как наблюдатель взаимодействует с миром. Мы видим цвета, и три из них при смешении дают белый. Наблюдатель перемещается, поворачивается и смотрит под разными углами, и всё же измеряемое не зависит от того, где он стоит и куда обращён. Время течёт в одном направлении, и наблюдатели увлекаются им. Трёхкратная структура повторяется в природе повсюду — три цвета, три поколения материи, трёхкратная киральность — слишком настойчиво, чтобы быть совпадением; она требует объяснения, а не постулирования. Множество наблюдателей разделяют один и тот же мир; каждый из них не освещает свою частную вселенную, а ориентируется в общем ландшафте.",
+     "text": "Отправная точка — набор наблюдений о том, как наблюдатель взаимодействует с миром. Мы видим цвета, и три из них при смешении дают белый. Наблюдатель перемещается, поворачивается и смотрит под разными углами, и всё же измеряемое не зависит от того, где он стоит и куда обращён. Время течёт в одном направлении, и наблюдатели увлекаются им. Трёхкратная структура повторяется в природе повсюду (три цвета, три поколения материи, трёхкратная киральность) слишком настойчиво, чтобы быть совпадением; она требует объяснения, а не постулирования. Многие наблюдатели разделяют один мир: каждый из них не освещает свою частную вселенную, а ориентируется в общем ландшафте.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "出发点是关于观测者如何与世界相互作用的一组观测。我们看见颜色，其中三种混合产生白色。观测者四处移动、旋转并从不同角度观看，然而所测之物并不依赖于观测者站在何处或面朝何方。时间朝一个方向流动，观测者随之而行。三重结构在自然中反复出现——三种颜色、三代物质、三重手征性——其执着程度不像是巧合；它要求的是解释而非规定。多个观测者共享同一个世界；他们并非各自照亮一个私人的宇宙，而是在一片共同的地景中行进。",
+     "text": "出发点是关于观测者如何与世界相互作用的一组观测。我们看见颜色，其中三种混合产生白色。观测者四处移动、旋转并从不同角度观看，然而所测之物并不依赖于观测者站在何处或面朝何方。时间朝一个方向流动，观测者随之而行。三重结构在自然中反复出现（三种颜色、三代物质、三重手征性），其执着程度不像是巧合；它要求的是解释而非规定。众多观测者共享同一个世界：他们并非各自照亮一个私人的宇宙，而是在一片共同的地景中行进。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6136,116 +6214,38 @@
    }
   },
   {
-   "msgid": "This changes the shape of the question the paper asks. The constants of a physical theory are usually taken as given. Here the categorical computations are carried out for every $q$ at once — the traces they produce are rational functions of $q$ with rational coefficients (<a0>derivation chain</a0>) — and only at the very end is a particular value $q_0$ substituted. The observed universe is then one member of a family of mathematically consistent universes, picked out by measurement rather than by the axioms. Which member, and how it is picked out, is the subject of the calibration discussed below.",
-   "hash": "f73e2944edef6c31",
+   "msgid": "This changes the shape of the question the paper asks. The constants of a physical theory are usually taken as given. Here the categorical computations are carried out for every $q$ at once — the traces they produce are rational functions of $q$ with rational coefficients (<a0>derivation chain</a0>) — and only at the very end is a particular value $q_0$ substituted. The observed universe is then one member of a family of mathematically consistent universes, picked out by measurement rather than by the axioms. The measurement is the proton-to-electron mass ratio. The proton pin fixes $q_0 \\approx 1.10997858$ as the root of",
+   "hash": "ddc8a7e486df99c1",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md"
    ],
    "locales": {
     "ar": {
-     "text": "وهذا يغيّر شكل السؤال الذي تطرحه الورقة. فثوابت النظرية الفيزيائية تؤخذ عادةً معطاة. أما هنا فتُجرى الحسابات الفئوية لكل قيم $q$ في آن واحد — والآثار التي تنتجها دوال كسرية في $q$ بمعاملات كسرية (<a0>سلسلة الاشتقاق</a0>) — ولا يُعوَّض بقيمة بعينها $q_0$ إلا في النهاية تمامًا. فيكون الكون المرصود حينئذ فردًا من عائلة من الأكوان المتّسقة رياضيًا، يُنتقى بالقياس لا بالمسلّمات. وأيّ فرد هو، وكيف يُنتقى، هو موضوع المعايرة التي تُناقَش أدناه.",
+     "text": "وهذا يغيّر شكل السؤال الذي تطرحه الورقة. فثوابت النظرية الفيزيائية تؤخذ عادةً معطاة. أما هنا فتُجرى الحسابات الفئوية لكل قيم $q$ في آن واحد — والآثار التي تنتجها دوال كسرية في $q$ بمعاملات كسرية (<a0>سلسلة الاشتقاق</a0>) — ولا يُعوَّض بقيمة بعينها $q_0$ إلا في النهاية تمامًا. فيكون الكون المرصود حينئذ فردًا من عائلة من الأكوان المتّسقة رياضيًا، يُنتقى بالقياس لا بالمسلّمات. والقياس هو نسبة كتلة البروتون إلى كتلة الإلكترون. ويثبِّت تثبيتُ البروتون $q_0 \\approx 1.10997858$ بوصفها جذر",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Esto cambia la forma de la pregunta que plantea el artículo. Las constantes de una teoría física suelen tomarse como dadas. Aquí los cálculos categóricos se llevan a cabo para todo $q$ a la vez —las trazas que producen son funciones racionales de $q$ con coeficientes racionales (<a0>cadena de derivación</a0>)— y solo al final se sustituye un valor concreto $q_0$. El universo observado es entonces un miembro de una familia de universos matemáticamente coherentes, singularizado por la medición y no por los axiomas. Qué miembro, y cómo se singulariza, es el objeto de la calibración que se discute más adelante.",
+     "text": "Esto cambia la forma de la pregunta que plantea el artículo. Las constantes de una teoría física suelen tomarse como dadas. Aquí los cálculos categóricos se llevan a cabo para todo $q$ a la vez —las trazas que producen son funciones racionales de $q$ con coeficientes racionales (<a0>cadena de derivación</a0>)— y solo al final se sustituye un valor concreto $q_0$. El universo observado es entonces un miembro de una familia de universos matemáticamente coherentes, singularizado por la medición y no por los axiomas. La medición es el cociente de masas protón-electrón. El anclaje del protón fija $q_0 \\approx 1.10997858$ como la raíz de",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Cela change la forme de la question que pose l'article. Les constantes d'une théorie physique sont d'ordinaire considérées comme données. Ici, les calculs catégoriques sont menés pour tout $q$ à la fois — les traces qu'ils produisent sont des fonctions rationnelles de $q$ à coefficients rationnels (<a0>chaîne de dérivation</a0>) — et ce n'est qu'à la toute fin qu'une valeur particulière $q_0$ est substituée. L'univers observé est alors un membre d'une famille d'univers mathématiquement cohérents, désigné par la mesure plutôt que par les axiomes. Quel membre, et comment il est désigné, tel est l'objet de l'étalonnage examiné plus loin.",
+     "text": "Cela change la forme de la question que pose l'article. Les constantes d'une théorie physique sont d'ordinaire considérées comme données. Ici, les calculs catégoriques sont menés pour tout $q$ à la fois — les traces qu'ils produisent sont des fonctions rationnelles de $q$ à coefficients rationnels (<a0>chaîne de dérivation</a0>) — et ce n'est qu'à la toute fin qu'une valeur particulière $q_0$ est substituée. L'univers observé est alors un membre d'une famille d'univers mathématiquement cohérents, désigné par la mesure plutôt que par les axiomes. Cette mesure est le rapport des masses du proton et de l'électron. L'ancrage sur le proton fixe $q_0 \\approx 1.10997858$ comme racine de",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Это меняет форму вопроса, который ставит статья. Постоянные физической теории обычно считаются заданными. Здесь же категорные вычисления выполняются сразу для всех $q$ — получаемые следы являются рациональными функциями от $q$ с рациональными коэффициентами (<a0>цепочка вывода</a0>), — и лишь в самом конце подставляется конкретное значение $q_0$. Наблюдаемая вселенная оказывается тогда одним членом семейства математически непротиворечивых вселенных, выделенным измерением, а не аксиомами. Какой это член и как он выделяется — предмет обсуждаемой ниже калибровки.",
+     "text": "Это меняет форму вопроса, который ставит статья. Постоянные физической теории обычно считаются заданными. Здесь же категорные вычисления выполняются сразу для всех $q$ — получаемые следы являются рациональными функциями от $q$ с рациональными коэффициентами (<a0>цепочка вывода</a0>), — и лишь в самом конце подставляется конкретное значение $q_0$. Наблюдаемая вселенная оказывается тогда одним членом семейства математически непротиворечивых вселенных, выделенным измерением, а не аксиомами. Этим измерением служит отношение масс протона и электрона. Протонная привязка фиксирует $q_0 \\approx 1.10997858$ как корень уравнения",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "这改变了本文所提问题的形态。物理理论中的常数通常被视为给定的。在这里，范畴计算对所有 $q$ 同时进行——它们产生的迹是关于 $q$ 的有理系数有理函数（<a0>推导链</a0>）——只在最后才代入一个特定的值 $q_0$。于是，所观测到的宇宙是一族数学上自洽的宇宙中的一员，它是由测量而非由公理挑选出来的。是哪一个成员、又是如何被挑选出来的，正是下文所讨论的标定的主题。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "This reduces to the standard covariant derivative at $q = 1$. Coupling the Dirac operator to a state $\\psi \\colon \\mathbf{1} \\to A$ gives the Lagrangian endomorphism of a QOU, the <a0>categorical Lagrangian</a0>",
-   "hash": "bd4445a9d6e64431",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/chapter-overview.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "يؤول هذا إلى المشتقة المتغايرة المعيارية عند $q = 1$. وباقتران مؤثر ديراك بحالة $\\psi \\colon \\mathbf{1} \\to A$ نحصل على التشاكل الذاتي اللاغرانجي لـ QOU، أي <a0>اللاغرانجي الفئوي</a0>",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Esto se reduce a la derivada covariante estándar en $q = 1$. Acoplar el operador de Dirac a un estado $\\psi \\colon \\mathbf{1} \\to A$ da el endomorfismo lagrangiano de un QOU, el <a0>lagrangiano categórico</a0>",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Ceci se réduit à la dérivée covariante usuelle en $q = 1$. Le couplage de l'opérateur de Dirac à un état $\\psi \\colon \\mathbf{1} \\to A$ donne l'endomorphisme lagrangien d'un QOU, le <a0>lagrangien catégorique</a0>",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "При $q = 1$ это сводится к стандартной ковариантной производной. Сопряжение оператора Дирака с состоянием $\\psi \\colon \\mathbf{1} \\to A$ даёт лагранжев эндоморфизм КНВ — <a0>категорный лагранжиан</a0>",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "它在 $q = 1$ 时化为标准的协变导数。将狄拉克算子与一个态 $\\psi \\colon \\mathbf{1} \\to A$ 耦合，便得到 QOU 的拉格朗日自同态，即<a0>范畴拉格朗日量</a0>",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "This starting point is relational in the sense Gottfried Wilhelm Leibniz set out in his 1715--1716 correspondence with Samuel Clarke \\cite{leibniz-clarke1717,earman1989}: sequential composition ($\\circ$) records the chronological order of successions, the monoidal product and braiding ($\\otimes, \\sigma$) record the order of coexistences, and the Principle of the Identity of Indiscernibles equates processes that agree on every closed trace pairing. On the $n$-strand Iwahori--Hecke braid algebra $H_n(q)$ equipped with the Jones--Markov trace $\\tau_q$ at parameter $z = q^3/(q^2 + 1)$, the trace radical $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ vanishes for $n \\le 2$ and is nonzero for every $n \\ge 3$, where three-strand antisymmetrisation annihilates all trace pairings and blocks any finite spectral distance on $H_n(q)$ (<a0>Gram degeneracy</a0>). Quotienting by that null ideal in the algebraic sense of Israel M. Gelfand, Mark A. Naimark, and Irving E. Segal \\cite{gelfand-naimark1943,segal1947} yields, for nonzero $q \\in \\mathbb{C}$ with $q^k \\neq 1$ ($k \\ge 1$), the planar Temperley--Lieb algebra $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>Temperley--Lieb trace-radical quotient</a1>), on whose faithful state space Marc A. Rieffel's compact quantum metric seminorms \\cite{rieffel1999} induce a finite Kantorovich--Rubinstein transport metric (<a2>Rieffel quotient faithfulness</a2>). Unlike the classical relational mechanics of Julian B. Barbour and Bruno Bertotti \\cite{barbour-bertotti1982}, which quotients a pre-existing Euclidean configuration space $\\mathbb{R}^{3N}$ by rigid motions, and unlike Carlo Rovelli's relational quantum mechanics \\cite{rovelli1996}, which indexes Hilbert-space state vectors to pairs of observers while leaving the spacetime metric external, a quantum observable universe posits no spatial manifold at the outset and enforces inter-observer consistency through the shared fibre functor $\\tau$. Downstream, this relational chain yields strictly pseudoconvex contact Cauchy--Riemann three-manifolds whose canonical circle bundle carries Charles L. Fefferman's kinematic $(3, 1)$ Lorentzian metric, while dynamical Einstein field equations on that four-manifold remain conjectural (<a3>Lorentzian circle-bundle lift</a3>, <a4>Gravity and Spacetime Emergence</a4>).",
-   "hash": "2b15e77118929076",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "نقطة الانطلاق هذه علائقية بالمعنى الذي عرضه غوتفريد فيلهلم لايبنتس في مراسلاته مع صموئيل كلارك في 1715--1716 \\cite{leibniz-clarke1717,earman1989}: فالتركيب المتتابع ($\\circ$) يسجّل الترتيب الزمني للتعاقبات، والجداء أحادي الشكل والضفر ($\\otimes, \\sigma$) يسجّلان ترتيب التعايشات، ومبدأ هوية اللامتمايزات يساوي بين العمليات التي تتفق في كل اقتران أثري مغلق. وعلى جبر الضفائر لإيواهوري--هيكه ذي $n$ خيطًا $H_n(q)$ المزوَّد بأثر جونز--ماركوف $\\tau_q$ عند الوسيط $z = q^3/(q^2 + 1)$، ينعدم جذر الأثر $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ من أجل $n \\le 2$ ويكون غير صفري من أجل كل $n \\ge 3$، حيث يُعدِم التناظرُ المضاد ثلاثي الخيوط جميعَ الاقترانات الأثرية ويحول دون أي مسافة طيفية منتهية على $H_n(q)$ (<a0>تحلّل غرام</a0>). وبأخذ خارج القسمة على ذلك المثالي الصفري بالمعنى الجبري لإسرائيل م. غلفاند ومارك أ. نايمارك وإرفينغ إ. سيغال \\cite{gelfand-naimark1943,segal1947} نحصل، من أجل $q \\in \\mathbb{C}$ غير صفري مع $q^k \\neq 1$ ($k \\ge 1$)، على جبر تمبرلي--ليب المستوي $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>خارج قسمة تمبرلي--ليب على جذر الأثر</a1>)، الذي تستحث على فضاء حالاته الأمين أنصافُ النظيمات المترية الكمومية المتراصة لمارك أ. ريفل \\cite{rieffel1999} مترًا نقليًا منتهيًا من نوع كانتوروفيتش--روبنشتاين (<a2>أمانة خارج القسمة وفق ريفل</a2>). وخلافًا للميكانيكا العلائقية الكلاسيكية لجوليان ب. باربور وبرونو بيرتوتي \\cite{barbour-bertotti1982}، التي تأخذ خارج قسمة فضاء تشكيلات إقليدي قائم مسبقًا $\\mathbb{R}^{3N}$ على الحركات الصلبة، وخلافًا للميكانيكا الكمومية العلائقية لكارلو روفيلي \\cite{rovelli1996}، التي تفهرس متجهات حالات فضاء هلبرت بأزواج من الراصدين مع ترك المتر الزمكاني خارجيًا، فإن الكون الكمومي القابل للرصد لا يفترض أي متعدد شعب مكاني في البدء، ويفرض الاتساق بين الراصدين عبر دالّي الألياف المشترك $\\tau$. وفي المراحل اللاحقة، تُفضي هذه السلسلة العلائقية إلى متعددات شعب ثلاثية الأبعاد من نوع كوشي--ريمان التماسية المحدّبة زائفًا تحدّبًا صارمًا، تحمل حزمةُ الدائرة القانونية عليها المترَ اللورنتزي الحركي $(3, 1)$ لتشارلز ل. فيفرمان، بينما تبقى معادلات حقل أينشتاين الديناميكية على ذلك المتعدد الرباعي الأبعاد حدسية (<a3>الرفع اللورنتزي لحزمة الدائرة</a3>، <a4>الجاذبية وانبثاق الزمكان</a4>).",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Este punto de partida es relacional en el sentido que Gottfried Wilhelm Leibniz expuso en su correspondencia de 1715--1716 con Samuel Clarke \\cite{leibniz-clarke1717,earman1989}: la composición secuencial ($\\circ$) registra el orden cronológico de las sucesiones, el producto monoidal y el trenzado ($\\otimes, \\sigma$) registran el orden de las coexistencias, y el principio de identidad de los indiscernibles identifica los procesos que coinciden en todo emparejamiento de traza cerrada. Sobre el álgebra de trenzas de Iwahori--Hecke de $n$ hebras $H_n(q)$, dotada de la traza de Jones--Markov $\\tau_q$ en el parámetro $z = q^3/(q^2 + 1)$, el radical de la traza $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ se anula para $n \\le 2$ y es no nulo para todo $n \\ge 3$, donde la antisimetrización de tres hebras aniquila todos los emparejamientos de traza e impide cualquier distancia espectral finita sobre $H_n(q)$ (<a0>degeneración de Gram</a0>). El cociente por ese ideal nulo, en el sentido algebraico de Israel M. Gelfand, Mark A. Naimark e Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, da, para $q \\in \\mathbb{C}$ no nulo con $q^k \\neq 1$ ($k \\ge 1$), el álgebra planar de Temperley--Lieb $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>cociente de Temperley--Lieb por el radical de la traza</a1>), sobre cuyo espacio de estados fiel las seminormas métricas cuánticas compactas de Marc A. Rieffel \\cite{rieffel1999} inducen una métrica de transporte de Kantorovich--Rubinstein finita (<a2>fidelidad del cociente de Rieffel</a2>). A diferencia de la mecánica relacional clásica de Julian B. Barbour y Bruno Bertotti \\cite{barbour-bertotti1982}, que toma el cociente de un espacio de configuraciones euclídeo preexistente $\\mathbb{R}^{3N}$ por los movimientos rígidos, y a diferencia de la mecánica cuántica relacional de Carlo Rovelli \\cite{rovelli1996}, que indexa los vectores de estado del espacio de Hilbert por pares de observadores dejando externa la métrica del espacio-tiempo, un universo cuántico observable no postula de partida ninguna variedad espacial e impone la coherencia entre observadores a través del funtor fibra compartido $\\tau$. Más adelante, esta cadena relacional da lugar a 3-variedades de Cauchy--Riemann de contacto estrictamente pseudoconvexas cuyo fibrado canónico en circunferencias porta la métrica lorentziana cinemática $(3, 1)$ de Charles L. Fefferman, mientras que las ecuaciones de campo dinámicas de Einstein sobre esa 4-variedad siguen siendo conjeturales (<a3>levantamiento lorentziano al fibrado en circunferencias</a3>, <a4>Gravedad y emergencia del espacio-tiempo</a4>).",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Ce point de départ est relationnel au sens que Gottfried Wilhelm Leibniz a exposé dans sa correspondance de 1715–1716 avec Samuel Clarke \\cite{leibniz-clarke1717,earman1989} : la composition séquentielle ($\\circ$) enregistre l'ordre chronologique des successions, le produit monoïdal et le tressage ($\\otimes, \\sigma$) enregistrent l'ordre des coexistences, et le principe de l'identité des indiscernables identifie les processus qui coïncident sur tout accouplement de trace fermé. Sur l'algèbre de tresses d'Iwahori–Hecke à $n$ brins $H_n(q)$, munie de la trace de Jones–Markov $\\tau_q$ au paramètre $z = q^3/(q^2 + 1)$, le radical de la trace $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ s'annule pour $n \\le 2$ et est non nul pour tout $n \\ge 3$, cas où l'antisymétrisation à trois brins annule tous les accouplements de trace et interdit toute distance spectrale finie sur $H_n(q)$ (<a0>dégénérescence de Gram</a0>). Le quotient par cet idéal nul, au sens algébrique d'Israel M. Gelfand, Mark A. Naimark et Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, donne, pour $q \\in \\mathbb{C}$ non nul avec $q^k \\neq 1$ ($k \\ge 1$), l'algèbre planaire de Temperley–Lieb $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>quotient de Temperley–Lieb par le radical de la trace</a1>), sur l'espace d'états fidèle de laquelle les semi-normes de métrique quantique compacte de Marc A. Rieffel \\cite{rieffel1999} induisent une métrique de transport de Kantorovitch–Rubinstein finie (<a2>fidélité du quotient de Rieffel</a2>). Contrairement à la mécanique relationnelle classique de Julian B. Barbour et Bruno Bertotti \\cite{barbour-bertotti1982}, qui quotiente un espace de configuration euclidien préexistant $\\mathbb{R}^{3N}$ par les mouvements rigides, et contrairement à la mécanique quantique relationnelle de Carlo Rovelli \\cite{rovelli1996}, qui indexe les vecteurs d'état d'un espace de Hilbert par des paires d'observateurs tout en laissant la métrique d'espace-temps extérieure, un univers quantique observable ne pose aucune variété spatiale au départ et assure la cohérence entre observateurs au moyen du foncteur fibre partagé $\\tau$. En aval, cette chaîne relationnelle fournit des variétés de Cauchy–Riemann de contact de dimension trois, strictement pseudoconvexes, dont le fibré en cercles canonique porte la métrique lorentzienne cinématique $(3, 1)$ de Charles L. Fefferman, tandis que les équations dynamiques du champ d'Einstein sur cette variété de dimension quatre restent conjecturales (<a3>relèvement lorentzien au fibré en cercles</a3>, <a4>Gravitation et émergence de l'espace-temps</a4>).",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Эта отправная точка реляционна в том смысле, который Готфрид Вильгельм Лейбниц изложил в своей переписке 1715--1716 годов с Сэмюэлом Кларком \\cite{leibniz-clarke1717,earman1989}: последовательная композиция ($\\circ$) фиксирует хронологический порядок последовательностей, моноидальное произведение и сплетение ($\\otimes, \\sigma$) фиксируют порядок сосуществований, а принцип тождества неразличимых отождествляет процессы, совпадающие на каждом замкнутом спаривании следа. На $n$-нитевой алгебре кос Ивахори--Гекке $H_n(q)$, снабжённой следом Джонса--Маркова $\\tau_q$ при параметре $z = q^3/(q^2 + 1)$, радикал следа $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ равен нулю при $n \\le 2$ и отличен от нуля при всех $n \\ge 3$, где трёхнитевая антисимметризация аннулирует все спаривания следа и препятствует любому конечному спектральному расстоянию на $H_n(q)$ (<a0>вырождение Грама</a0>). Факторизация по этому нулевому идеалу в алгебраическом смысле Израиля М. Гельфанда, Марка А. Наймарка и Ирвинга Э. Сигала \\cite{gelfand-naimark1943,segal1947} даёт для ненулевых $q \\in \\mathbb{C}$ с $q^k \\neq 1$ ($k \\ge 1$) планарную алгебру Темперли--Либа $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>фактор Темперли--Либа по радикалу следа</a1>), на точном пространстве состояний которой компактные квантовые метрические полунормы Марка А. Риффела \\cite{rieffel1999} индуцируют конечную транспортную метрику Канторовича--Рубинштейна (<a2>точность фактора Риффела</a2>). В отличие от классической реляционной механики Джулиана Б. Барбура и Бруно Бертотти \\cite{barbour-bertotti1982}, которая факторизует заранее заданное евклидово конфигурационное пространство $\\mathbb{R}^{3N}$ по жёстким движениям, и в отличие от реляционной квантовой механики Карло Ровелли \\cite{rovelli1996}, которая соотносит векторы состояний гильбертова пространства с парами наблюдателей, оставляя метрику пространства-времени внешней, квантовая наблюдаемая вселенная не постулирует изначально никакого пространственного многообразия и обеспечивает согласованность между наблюдателями через общий функтор слоя $\\tau$. Далее эта реляционная цепочка приводит к строго псевдовыпуклым контактным трёхмерным многообразиям Коши--Римана, каноническое расслоение на окружности над которыми несёт кинематическую лоренцеву метрику Чарльза Л. Феффермана сигнатуры $(3, 1)$, тогда как динамические уравнения поля Эйнштейна на этом четырёхмерном многообразии остаются гипотетическими (<a3>лоренцев подъём в расслоение на окружности</a3>, <a4>Гравитация и возникновение пространства-времени</a4>).",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "这一出发点是关系性的，其意义正如戈特弗里德·威廉·莱布尼茨在 1715--1716 年与塞缪尔·克拉克的通信中所阐明的\\cite{leibniz-clarke1717,earman1989}：顺序复合（$\\circ$）记录相继者的时间次序，幺半积与辫结（$\\otimes, \\sigma$）记录共存者的次序，而不可分辨者同一性原理将在每一个闭合迹配对上都一致的过程等同起来。在配备了参数 $z = q^3/(q^2 + 1)$ 处的琼斯–马尔可夫迹 $\\tau_q$ 的 $n$ 股岩堀–赫克辫代数 $H_n(q)$ 上，迹根 $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ 对 $n \\le 2$ 为零，而对每一个 $n \\ge 3$ 非零；此时三股反对称化湮灭所有迹配对，并阻止 $H_n(q)$ 上任何有限的谱距离（<a0>格拉姆退化</a0>）。在伊斯拉埃尔·M. 盖尔范德、马克·A. 奈马克与欧文·E. 西格尔的代数意义上\\cite{gelfand-naimark1943,segal1947}对这一零理想取商，对于满足 $q^k \\neq 1$（$k \\ge 1$）的非零 $q \\in \\mathbb{C}$，得到平面的坦珀利–利布代数 $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$（<a1>坦珀利–利布迹根商</a1>），在其忠实态空间上，马克·A. 里费尔的紧量子度量半范数\\cite{rieffel1999}诱导出一个有限的康托罗维奇–鲁宾斯坦运输度量（<a2>里费尔商的忠实性</a2>）。朱利安·B. 巴伯与布鲁诺·贝尔托蒂的经典关系力学\\cite{barbour-bertotti1982}以刚体运动对一个预先存在的欧几里得位形空间 $\\mathbb{R}^{3N}$ 取商；卡洛·罗韦利的关系量子力学\\cite{rovelli1996}将希尔伯特空间态矢量与观测者对相关联，而让时空度规保持为外在的。与二者不同，量子可观测宇宙在一开始并不设定任何空间流形，而是通过共享的纤维函子 $\\tau$ 来保证观测者之间的一致性。在下游，这一关系链产生严格伪凸的接触柯西–黎曼三维流形，其典范圆丛承载查尔斯·L. 费弗曼的运动学 $(3, 1)$ 洛伦兹度规，而该四维流形上的动力学爱因斯坦场方程仍属猜想（<a3>洛伦兹圆丛提升</a3>，<a4>引力与时空的涌现</a4>）。",
+     "text": "这改变了本文所提问题的形态。物理理论中的常数通常被视为给定的。在这里，范畴计算对所有 $q$ 同时进行——它们产生的迹是关于 $q$ 的有理系数有理函数（<a0>推导链</a0>）——只在最后才代入一个特定的值 $q_0$。于是，所观测到的宇宙是一族数学上自洽的宇宙中的一员，它是由测量而非由公理挑选出来的。这一测量就是质子与电子的质量之比。质子锚定将 $q_0 \\approx 1.10997858$ 确定为下式的根：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6530,38 +6530,38 @@
    }
   },
   {
-   "msgid": "Two later programmes share the categorical setting without the knots. In algebraic quantum field theory in four spacetime dimensions, Sergio Doplicher, Rudolf Haag, and John E. Roberts showed that the local superselection sectors form a symmetric tensor category in which the braid group factors through the symmetric group \\cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E. Roberts reconstructed a compact gauge group from that category \\cite{doplicher-roberts1989}; braided sector statistics arise in two and three spacetime dimensions in the frameworks of Klaus Fredenhagen, Karl-Henning Rehren, and Bert Schroer \\cite{fredenhagen-rehren-schroer1989} and of Jürg Fröhlich and Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. In categorical quantum mechanics, Samson Abramsky and Bob Coecke \\cite{abramsky-coecke2004} and Peter Selinger \\cite{selinger2007} formulated finite-dimensional quantum processes inside $\\dagger$-compact closed categories, within which Bob Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special $\\dagger$-Frobenius algebras correspond to orthonormal bases \\cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses as external parameters. This paper differs in working inside a braided category with $\\sigma_i^2 \\neq 1$ and testing whether dimensionless invariants can be read off closed braids through a Markov trace. Four scope boundaries fix what is and is not claimed: every Frobenius object used in the construction has finite rank; the proton-to-electron ratio $m_{\\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes the evaluation point $q_0$, not as a derived output (the figure-eight muon-ratio relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is held on hold pending rederivation on the two-component lepton link ladder; <a0>which pin the numbers use</a0>); the overall magnitude of nuclear binding energies is open; and a derivation of the fermion generation count from Bring's curve is not established. How far the derived ratios agree with experiment within those boundaries is the subject of the comparison chapters.",
-   "hash": "4510b1ed65119267",
+   "msgid": "Two later programmes share the categorical setting without the knots. In algebraic quantum field theory in four spacetime dimensions, Sergio Doplicher, Rudolf Haag, and John E. Roberts showed that the local superselection sectors form a symmetric tensor category in which the braid group factors through the symmetric group \\cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E. Roberts reconstructed a compact gauge group from that category \\cite{doplicher-roberts1989}; braided sector statistics arise in two and three spacetime dimensions in the frameworks of Klaus Fredenhagen, Karl-Henning Rehren, and Bert Schroer \\cite{fredenhagen-rehren-schroer1989} and of Jürg Fröhlich and Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. In categorical quantum mechanics, Samson Abramsky and Bob Coecke \\cite{abramsky-coecke2004} and Peter Selinger \\cite{selinger2007} formulated finite-dimensional quantum processes inside $\\dagger$-compact closed categories, within which Bob Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special $\\dagger$-Frobenius algebras correspond to orthonormal bases \\cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses as external parameters. This paper differs in working inside a braided category with $\\sigma_i^2 \\neq 1$ and testing whether dimensionless invariants can be read off closed braids through a Markov trace. Four scope boundaries fix what is and is not claimed: every Frobenius object used in the construction has finite rank; the proton-to-electron ratio $m_{\\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes the evaluation point $q_0$, not as a derived output (the older muon relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is kept as a labelled calibration, not a derivation; <a0>which pin the numbers use</a0>); the overall magnitude of nuclear binding energies is open; and a derivation of the fermion generation count from Bring's curve is not established. How far the derived ratios agree with experiment within those boundaries is the subject of the comparison chapters.",
+   "hash": "0c643f11791a82aa",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md"
    ],
    "locales": {
     "ar": {
-     "text": "ثمة برنامجان لاحقان يشتركان في السياق الفئوي دون العقد. ففي نظرية الحقل الكمومي الجبرية في أربعة أبعاد زمكانية، بيّن سيرجيو دوبليكر ورودولف هاغ وجون إ. روبرتس أن قطاعات الانتقاء الفائق المحلية تشكّل فئة موترية متناظرة تتحلّل فيها زمرة الضفائر عبر الزمرة التناظرية \\cite{doplicher-haag-roberts1971}، وأعاد سيرجيو دوبليكر وجون إ. روبرتس بناء زمرة معيارية متراصة من تلك الفئة \\cite{doplicher-roberts1989}؛ وتنشأ إحصاءات القطاعات المضفورة في بُعدين وثلاثة أبعاد زمكانية في أطر كلاوس فريدنهاغن وكارل-هينينغ ريهرن وبيرت شرور \\cite{fredenhagen-rehren-schroer1989} وفي إطار يورغ فروليش وفابريتسيو غابياني \\cite{frohlich-gabbiani1990}. وفي الميكانيكا الكمومية الفئوية، صاغ سامسون أبرامسكي وبوب كوكه \\cite{abramsky-coecke2004} وبيتر سيلينغر \\cite{selinger2007} العملياتِ الكمومية منتهية الأبعاد داخل فئات $\\dagger$-متراصة مغلقة، وفي إطارها برهن بوب كوكه ودوشكو بافلوفيتش وجيمي فيكاري أن جبور $\\dagger$-فروبينيوس الخاصة الإبدالية تقابل القواعد المتعامدة المنظَّمة \\cite{coecke-pavlovic-vicary2013}. وكلا البرنامجين يأخذ كتل الجسيمات وسائطَ خارجية. وتختلف هذه الورقة في أنها تعمل داخل فئة مضفورة مع $\\sigma_i^2 \\neq 1$ وتختبر ما إذا كان يمكن قراءة لا متغيرات لابُعدية من الضفائر المغلقة عبر أثر ماركوف. وأربعة حدود للنطاق تثبّت ما يُدَّعى وما لا يُدَّعى: كل كائن فروبينيوس مستخدم في البناء ذو رتبة منتهية؛ ونسبة البروتون إلى الإلكترون $m_{\\mathfrak{p}}/m_e$ تؤدي دور مثبِّت المعايرة الفعّال الذي يثبِّت نقطة التقييم $q_0$، لا دور مُخرَج مشتق (علاقة نسبة الميون عبر عقدة الرقم ثمانية $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ معلَّقة بانتظار إعادة الاشتقاق على سلَّم الوصلات اللبتونية ذات المركّبتين؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)؛ والمقدار الإجمالي لطاقات الربط النووية مفتوح؛ واشتقاق عدد أجيال الفرميونات من منحنى برينغ غير مُرسى. وإلى أي حد تتفق النسب المشتقة مع التجربة ضمن تلك الحدود هو موضوع فصول المقارنة.",
+     "text": "ثمة برنامجان لاحقان يشتركان في السياق الفئوي دون العقد. ففي نظرية الحقل الكمومي الجبرية في أربعة أبعاد زمكانية، بيّن سيرجيو دوبليكر ورودولف هاغ وجون إ. روبرتس أن قطاعات الانتقاء الفائق المحلية تشكّل فئة موترية متناظرة تتحلّل فيها زمرة الضفائر عبر الزمرة التناظرية \\cite{doplicher-haag-roberts1971}، وأعاد سيرجيو دوبليكر وجون إ. روبرتس بناء زمرة معيارية متراصة من تلك الفئة \\cite{doplicher-roberts1989}؛ وتنشأ إحصاءات القطاعات المضفورة في بُعدين وثلاثة أبعاد زمكانية في أطر كلاوس فريدنهاغن وكارل-هينينغ ريهرن وبيرت شرور \\cite{fredenhagen-rehren-schroer1989} وفي إطار يورغ فروليش وفابريتسيو غابياني \\cite{frohlich-gabbiani1990}. وفي الميكانيكا الكمومية الفئوية، صاغ سامسون أبرامسكي وبوب كوكه \\cite{abramsky-coecke2004} وبيتر سيلينغر \\cite{selinger2007} العملياتِ الكمومية منتهية الأبعاد داخل فئات $\\dagger$-متراصة مغلقة، وفي إطارها برهن بوب كوكه ودوشكو بافلوفيتش وجيمي فيكاري أن جبور $\\dagger$-فروبينيوس الخاصة الإبدالية تقابل القواعد المتعامدة المنظَّمة \\cite{coecke-pavlovic-vicary2013}. وكلا البرنامجين يأخذ كتل الجسيمات وسائطَ خارجية. وتختلف هذه الورقة في أنها تعمل داخل فئة مضفورة مع $\\sigma_i^2 \\neq 1$ وتختبر ما إذا كان يمكن قراءة لا متغيرات لابُعدية من الضفائر المغلقة عبر أثر ماركوف. وأربعة حدود للنطاق تثبّت ما يُدَّعى وما لا يُدَّعى: كل كائن فروبينيوس مستخدم في البناء ذو رتبة منتهية؛ ونسبة البروتون إلى الإلكترون $m_{\\mathfrak{p}}/m_e$ تؤدي دور مثبِّت المعايرة الفعّال الذي يثبِّت نقطة التقييم $q_0$، لا دور مُخرَج مشتق (وتُبقى علاقة الميون الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ معايرةً موسومةً بوصفها كذلك، لا اشتقاقًا؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)؛ والمقدار الإجمالي لطاقات الربط النووية مفتوح؛ واشتقاق عدد أجيال الفرميونات من منحنى برينغ غير مُرسى. وإلى أي حد تتفق النسب المشتقة مع التجربة ضمن تلك الحدود هو موضوع فصول المقارنة.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Dos programas posteriores comparten el marco categórico sin los nudos. En la teoría cuántica de campos algebraica en cuatro dimensiones espacio-temporales, Sergio Doplicher, Rudolf Haag y John E. Roberts demostraron que los sectores locales de superselección forman una categoría tensorial simétrica en la que el grupo de trenzas se factoriza a través del grupo simétrico \\cite{doplicher-haag-roberts1971}, y Sergio Doplicher y John E. Roberts reconstruyeron un grupo de gauge compacto a partir de esa categoría \\cite{doplicher-roberts1989}; las estadísticas de sectores trenzadas surgen en dos y tres dimensiones espacio-temporales en los marcos de Klaus Fredenhagen, Karl-Henning Rehren y Bert Schroer \\cite{fredenhagen-rehren-schroer1989} y de Jürg Fröhlich y Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. En la mecánica cuántica categórica, Samson Abramsky y Bob Coecke \\cite{abramsky-coecke2004} y Peter Selinger \\cite{selinger2007} formularon los procesos cuánticos de dimensión finita dentro de categorías $\\dagger$-compactas cerradas, en las que Bob Coecke, Dusko Pavlovic y Jamie Vicary demostraron que las $\\dagger$-álgebras de Frobenius especiales conmutativas se corresponden con bases ortonormales \\cite{coecke-pavlovic-vicary2013}. Ambos programas toman las masas de las partículas como parámetros externos. Este artículo se distingue por trabajar dentro de una categoría trenzada con $\\sigma_i^2 \\neq 1$ y por examinar si pueden leerse invariantes adimensionales en trenzas cerradas a través de una traza de Markov. Cuatro límites de alcance fijan lo que se afirma y lo que no: todo objeto de Frobenius empleado en la construcción tiene rango finito; el cociente protón-electrón $m_{\\mathfrak{p}}/m_e$ sirve como anclaje de calibración activo que fija el punto de evaluación $q_0$, no como resultado derivado (la relación del cociente del muon mediante el nudo en forma de ocho $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ queda en suspenso a la espera de una nueva derivación en la escalera de enlaces leptónicos de dos componentes; <a0>qué anclaje usan las cifras</a0>); la magnitud global de las energías de enlace nucleares está abierta; y no está establecida una derivación del número de generaciones de fermiones a partir de la curva de Bring. Hasta qué punto los cocientes derivados concuerdan con el experimento dentro de esos límites es el objeto de los capítulos de comparación.",
+     "text": "Dos programas posteriores comparten el marco categórico sin los nudos. En la teoría cuántica de campos algebraica en cuatro dimensiones espacio-temporales, Sergio Doplicher, Rudolf Haag y John E. Roberts demostraron que los sectores locales de superselección forman una categoría tensorial simétrica en la que el grupo de trenzas se factoriza a través del grupo simétrico \\cite{doplicher-haag-roberts1971}, y Sergio Doplicher y John E. Roberts reconstruyeron un grupo de gauge compacto a partir de esa categoría \\cite{doplicher-roberts1989}; las estadísticas de sectores trenzadas surgen en dos y tres dimensiones espacio-temporales en los marcos de Klaus Fredenhagen, Karl-Henning Rehren y Bert Schroer \\cite{fredenhagen-rehren-schroer1989} y de Jürg Fröhlich y Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. En la mecánica cuántica categórica, Samson Abramsky y Bob Coecke \\cite{abramsky-coecke2004} y Peter Selinger \\cite{selinger2007} formularon los procesos cuánticos de dimensión finita dentro de categorías $\\dagger$-compactas cerradas, en las que Bob Coecke, Dusko Pavlovic y Jamie Vicary demostraron que las $\\dagger$-álgebras de Frobenius especiales conmutativas se corresponden con bases ortonormales \\cite{coecke-pavlovic-vicary2013}. Ambos programas toman las masas de las partículas como parámetros externos. Este artículo se distingue por trabajar dentro de una categoría trenzada con $\\sigma_i^2 \\neq 1$ y por examinar si pueden leerse invariantes adimensionales en trenzas cerradas a través de una traza de Markov. Cuatro límites de alcance fijan lo que se afirma y lo que no: todo objeto de Frobenius empleado en la construcción tiene rango finito; el cociente protón-electrón $m_{\\mathfrak{p}}/m_e$ sirve como anclaje de calibración activo que fija el punto de evaluación $q_0$, no como resultado derivado (la relación anterior del muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ se conserva como calibración etiquetada, no como derivación; <a0>qué anclaje usan las cifras</a0>); la magnitud global de las energías de enlace nucleares está abierta; y no está establecida una derivación del número de generaciones de fermiones a partir de la curva de Bring. Hasta qué punto los cocientes derivados concuerdan con el experimento dentro de esos límites es el objeto de los capítulos de comparación.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Deux programmes ultérieurs partagent le cadre catégorique sans les nœuds. En théorie quantique algébrique des champs en quatre dimensions d'espace-temps, Sergio Doplicher, Rudolf Haag et John E. Roberts ont montré que les secteurs de supersélection locaux forment une catégorie tensorielle symétrique dans laquelle le groupe des tresses se factorise par le groupe symétrique \\cite{doplicher-haag-roberts1971}, et Sergio Doplicher et John E. Roberts ont reconstruit un groupe de jauge compact à partir de cette catégorie \\cite{doplicher-roberts1989} ; des statistiques de secteurs tressées apparaissent en deux et trois dimensions d'espace-temps dans les cadres de Klaus Fredenhagen, Karl-Henning Rehren et Bert Schroer \\cite{fredenhagen-rehren-schroer1989} et de Jürg Fröhlich et Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. En mécanique quantique catégorique, Samson Abramsky et Bob Coecke \\cite{abramsky-coecke2004} ainsi que Peter Selinger \\cite{selinger2007} ont formulé les processus quantiques de dimension finie au sein de catégories $\\dagger$-compactes fermées, dans lesquelles Bob Coecke, Dusko Pavlovic et Jamie Vicary ont démontré que les $\\dagger$-algèbres de Frobenius spéciales commutatives correspondent aux bases orthonormées \\cite{coecke-pavlovic-vicary2013}. Les deux programmes prennent les masses des particules comme paramètres extérieurs. Cet article s'en distingue en travaillant dans une catégorie tressée avec $\\sigma_i^2 \\neq 1$ et en examinant si des invariants sans dimension peuvent être lus sur des tresses fermées au moyen d'une trace de Markov. Quatre limites de portée fixent ce qui est revendiqué et ce qui ne l'est pas : tout objet de Frobenius utilisé dans la construction est de rang fini ; le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$ sert d'ancrage d'étalonnage actif qui fixe le point d'évaluation $q_0$, et non de résultat dérivé (la relation du nœud de huit pour le rapport du muon, $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$, est mise en suspens en attendant d'être redérivée sur l'échelle des entrelacs leptoniques à deux composantes ; <a0>quel ancrage les nombres utilisent</a0>) ; l'ordre de grandeur global des énergies de liaison nucléaires est ouvert ; et une dérivation du nombre de générations de fermions à partir de la courbe de Bring n'est pas établie. La mesure dans laquelle les rapports dérivés s'accordent avec l'expérience à l'intérieur de ces limites fait l'objet des chapitres de comparaison.",
+     "text": "Deux programmes ultérieurs partagent le cadre catégorique sans les nœuds. En théorie quantique algébrique des champs en quatre dimensions d'espace-temps, Sergio Doplicher, Rudolf Haag et John E. Roberts ont montré que les secteurs de supersélection locaux forment une catégorie tensorielle symétrique dans laquelle le groupe des tresses se factorise par le groupe symétrique \\cite{doplicher-haag-roberts1971}, et Sergio Doplicher et John E. Roberts ont reconstruit un groupe de jauge compact à partir de cette catégorie \\cite{doplicher-roberts1989} ; des statistiques de secteurs tressées apparaissent en deux et trois dimensions d'espace-temps dans les cadres de Klaus Fredenhagen, Karl-Henning Rehren et Bert Schroer \\cite{fredenhagen-rehren-schroer1989} et de Jürg Fröhlich et Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. En mécanique quantique catégorique, Samson Abramsky et Bob Coecke \\cite{abramsky-coecke2004} ainsi que Peter Selinger \\cite{selinger2007} ont formulé les processus quantiques de dimension finie au sein de catégories $\\dagger$-compactes fermées, dans lesquelles Bob Coecke, Dusko Pavlovic et Jamie Vicary ont démontré que les $\\dagger$-algèbres de Frobenius spéciales commutatives correspondent aux bases orthonormées \\cite{coecke-pavlovic-vicary2013}. Les deux programmes prennent les masses des particules comme paramètres extérieurs. Cet article s'en distingue en travaillant dans une catégorie tressée avec $\\sigma_i^2 \\neq 1$ et en examinant si des invariants sans dimension peuvent être lus sur des tresses fermées au moyen d'une trace de Markov. Quatre limites de portée fixent ce qui est revendiqué et ce qui ne l'est pas : tout objet de Frobenius utilisé dans la construction est de rang fini ; le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$ sert d'ancrage d'étalonnage actif qui fixe le point d'évaluation $q_0$, et non de résultat dérivé (l'ancienne relation du muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ est conservée comme étalonnage explicitement signalé comme tel, et non comme dérivation ; <a0>quel ancrage les nombres utilisent</a0>) ; l'amplitude globale des énergies de liaison nucléaires est une question ouverte ; et une dérivation du nombre de générations de fermions à partir de la courbe de Bring n'est pas établie. La mesure dans laquelle les rapports dérivés s'accordent avec l'expérience à l'intérieur de ces limites fait l'objet des chapitres de comparaison.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Две более поздние программы разделяют категорную постановку, но без узлов. В алгебраической квантовой теории поля в четырёхмерном пространстве-времени Серджо Доплихер, Рудольф Хааг и Джон Э. Робертс показали, что локальные суперотборные секторы образуют симметрическую тензорную категорию, в которой группа кос пропускается через симметрическую группу \\cite{doplicher-haag-roberts1971}, а Серджо Доплихер и Джон Э. Робертс восстановили по этой категории компактную калибровочную группу \\cite{doplicher-roberts1989}; сплетённая статистика секторов возникает в двух- и трёхмерном пространстве-времени в подходах Клауса Фреденхагена, Карла-Хеннинга Ререна и Берта Шроера \\cite{fredenhagen-rehren-schroer1989} и Юрга Фрёлиха и Фабрицио Габбиани \\cite{frohlich-gabbiani1990}. В категорной квантовой механике Самсон Абрамский и Боб Куке \\cite{abramsky-coecke2004} и Питер Селинджер \\cite{selinger2007} сформулировали конечномерные квантовые процессы внутри $\\dagger$-компактно замкнутых категорий, в рамках которых Боб Куке, Душко Павлович и Джейми Викари доказали, что коммутативные специальные $\\dagger$-алгебры Фробениуса соответствуют ортонормированным базисам \\cite{coecke-pavlovic-vicary2013}. Обе программы рассматривают массы частиц как внешние параметры. Данная статья отличается тем, что работает внутри сплетённой категории с $\\sigma_i^2 \\neq 1$ и проверяет, можно ли считывать безразмерные инварианты с замкнутых кос через след Маркова. Четыре границы применимости фиксируют, что утверждается и что нет: каждый объект Фробениуса, используемый в построении, имеет конечный ранг; отношение масс протона и электрона $m_{\\mathfrak{p}}/m_e$ служит действующей калибровочной привязкой, фиксирующей точку вычисления $q_0$, а не выведенным результатом (соотношение для отношения масс мюона и электрона через узел «восьмёрка» $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ отложено до повторного вывода на лестнице двухкомпонентных лептонных зацеплений; <a0>какую привязку используют числа</a0>); общая величина ядерных энергий связи остаётся открытой; а вывод числа поколений фермионов из кривой Бринга не установлен. Насколько выведенные отношения согласуются с экспериментом в этих границах — предмет глав, посвящённых сравнению.",
+     "text": "Две более поздние программы разделяют категорную постановку, но без узлов. В алгебраической квантовой теории поля в четырёхмерном пространстве-времени Серджо Доплихер, Рудольф Хааг и Джон Э. Робертс показали, что локальные суперотборные секторы образуют симметрическую тензорную категорию, в которой группа кос пропускается через симметрическую группу \\cite{doplicher-haag-roberts1971}, а Серджо Доплихер и Джон Э. Робертс восстановили по этой категории компактную калибровочную группу \\cite{doplicher-roberts1989}; сплетённая статистика секторов возникает в двух- и трёхмерном пространстве-времени в подходах Клауса Фреденхагена, Карла-Хеннинга Ререна и Берта Шроера \\cite{fredenhagen-rehren-schroer1989} и Юрга Фрёлиха и Фабрицио Габбиани \\cite{frohlich-gabbiani1990}. В категорной квантовой механике Самсон Абрамский и Боб Куке \\cite{abramsky-coecke2004} и Питер Селинджер \\cite{selinger2007} сформулировали конечномерные квантовые процессы внутри $\\dagger$-компактно замкнутых категорий, в рамках которых Боб Куке, Душко Павлович и Джейми Викари доказали, что коммутативные специальные $\\dagger$-алгебры Фробениуса соответствуют ортонормированным базисам \\cite{coecke-pavlovic-vicary2013}. Обе программы рассматривают массы частиц как внешние параметры. Данная статья отличается тем, что работает внутри сплетённой категории с $\\sigma_i^2 \\neq 1$ и проверяет, можно ли считывать безразмерные инварианты с замкнутых кос через след Маркова. Четыре границы применимости фиксируют, что утверждается и что нет: каждый объект Фробениуса, используемый в построении, имеет конечный ранг; отношение масс протона и электрона $m_{\\mathfrak{p}}/m_e$ служит действующей калибровочной привязкой, фиксирующей точку вычисления $q_0$, а не выведенным результатом (прежнее мюонное соотношение $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ сохранено как помеченная калибровка, а не вывод; <a0>какую привязку используют числа</a0>); общая величина ядерных энергий связи остаётся открытой; а вывод числа поколений фермионов из кривой Бринга не установлен. Насколько выведенные отношения согласуются с экспериментом в этих границах — предмет глав, посвящённых сравнению.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "后来的两个研究纲领共享这一范畴背景，但不涉及纽结。在四维时空的代数量子场论中，塞尔焦·多普利谢尔、鲁道夫·哈格与约翰·E. 罗伯茨证明了局部超选择扇区构成一个对称张量范畴，其中辫群通过对称群分解\\cite{doplicher-haag-roberts1971}，而塞尔焦·多普利谢尔与约翰·E. 罗伯茨由该范畴重构出一个紧规范群\\cite{doplicher-roberts1989}；在二维与三维时空中，辫化的扇区统计出现于克劳斯·弗雷登哈根、卡尔-亨宁·雷伦与贝尔特·施罗尔的框架\\cite{fredenhagen-rehren-schroer1989}以及于尔格·弗勒利希与法布里齐奥·加比亚尼的框架\\cite{frohlich-gabbiani1990}中。在范畴量子力学中，萨姆森·阿布拉姆斯基与鲍勃·库克\\cite{abramsky-coecke2004}以及彼得·塞林格\\cite{selinger2007}在 $\\dagger$-紧闭范畴内表述了有限维量子过程，在此框架内，鲍勃·库克、杜斯科·帕夫洛维奇与杰米·维卡里证明了交换特殊 $\\dagger$-弗罗贝尼乌斯代数与标准正交基相对应\\cite{coecke-pavlovic-vicary2013}。这两个纲领都将粒子质量视为外部参数。本文的不同之处在于，它在一个满足 $\\sigma_i^2 \\neq 1$ 的辫范畴内工作，并检验无量纲不变量能否通过马尔可夫迹从闭辫上读出。四条范围界线确定了本文主张什么、不主张什么：构造中所用的每一个弗罗贝尼乌斯对象都具有有限秩；质子与电子之比 $m_{\\mathfrak{p}}/m_e$ 作为确定取值点 $q_0$ 的现行标定锚定，而非一个导出的输出（八字结 μ 子比值关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ 暂被搁置，以待在双分支轻子链环阶梯上重新推导；<a0>数值所用的锚定</a0>）；核结合能的总体量级尚属未决；从布林曲线导出费米子代数的推导尚未确立。在这些界线之内，导出的比值与实验符合到何种程度，是各比较章节的主题。",
+     "text": "后来的两个研究纲领共享这一范畴背景，但不涉及纽结。在四维时空的代数量子场论中，塞尔焦·多普利谢尔、鲁道夫·哈格与约翰·E. 罗伯茨证明了局部超选择扇区构成一个对称张量范畴，其中辫群通过对称群分解\\cite{doplicher-haag-roberts1971}，而塞尔焦·多普利谢尔与约翰·E. 罗伯茨由该范畴重构出一个紧规范群\\cite{doplicher-roberts1989}；在二维与三维时空中，辫化的扇区统计出现于克劳斯·弗雷登哈根、卡尔-亨宁·雷伦与贝尔特·施罗尔的框架\\cite{fredenhagen-rehren-schroer1989}以及于尔格·弗勒利希与法布里齐奥·加比亚尼的框架\\cite{frohlich-gabbiani1990}中。在范畴量子力学中，萨姆森·阿布拉姆斯基与鲍勃·库克\\cite{abramsky-coecke2004}以及彼得·塞林格\\cite{selinger2007}在 $\\dagger$-紧闭范畴内表述了有限维量子过程，在此框架内，鲍勃·库克、杜斯科·帕夫洛维奇与杰米·维卡里证明了交换特殊 $\\dagger$-弗罗贝尼乌斯代数与标准正交基相对应\\cite{coecke-pavlovic-vicary2013}。这两个纲领都将粒子质量视为外部参数。本文的不同之处在于，它在一个满足 $\\sigma_i^2 \\neq 1$ 的辫范畴内工作，并检验无量纲不变量能否通过马尔可夫迹从闭辫上读出。四条范围界线确定了本文主张什么、不主张什么：构造中所用的每一个弗罗贝尼乌斯对象都具有有限秩；质子与电子之比 $m_{\\mathfrak{p}}/m_e$ 作为确定取值点 $q_0$ 的现行标定锚定，而非一个导出的输出（较早的 μ 子关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ 作为带标注的标定保留，而非一种推导；<a0>数值所用的锚定</a0>）；核结合能的总体大小尚属未决；从布林曲线导出费米子代的数目的推导尚未确立。在这些界线之内，导出的比值与实验符合到何种程度，是各比较章节的主题。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6842,38 +6842,77 @@
    }
   },
   {
-   "msgid": "where $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ is the adjoint section. It exists and is unique once $\\nabla$, $\\psi$, $q$ and $\\xi$ are chosen. Its first summand is bosonic: the square $\\mathcal{D}_\\nabla^{2}$ decomposes—forced by the Frobenius–Hopf structure—into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). Its second summand, the coupling of the matter state $\\psi$, supplies the third. The categorical action $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ sums these three components:",
-   "hash": "5076de1406c23e67",
+   "msgid": "where $\\mathrm{Vol}(4_1)$ is the hyperbolic volume of the figure-eight knot complement and $F_{\\mathrm{Bor}}$ is the Borromean observable of the proton's braid word (<a0>Borromean observable</a0>). The older relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ is kept as a labelled alternative calibration, not a derivation (<a1>calibration inputs</a1>). The calibration is discussed below.",
+   "hash": "5851e9583435733c",
    "sources": [
-    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+    "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md"
    ],
    "locales": {
     "ar": {
-     "text": "حيث $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ هو المقطع المرافق. وهو موجود ووحيد متى اختيرت $\\nabla$ و$\\psi$ و$q$ و$\\xi$. وحدّه الأول بوزوني: فالمربّع $\\mathcal{D}_\\nabla^{2}$ يتفكّك — بما تفرضه بنية فروبينيوس–هوبف — إلى حدّي انحناء، الانحناء المكاني (ريتشي) والانحناء المعياري الداخلي (يانغ–ميلز). وحدّه الثاني، اقتران حالة المادة $\\psi$، يقدّم الثالث. والفعل الفئوي $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ يجمع هذه المركّبات الثلاث:",
+     "text": "حيث $\\mathrm{Vol}(4_1)$ هو الحجم الزائدي لمتمِّم عقدة الرقم ثمانية، و$F_{\\mathrm{Bor}}$ هو المرصود البوروميّ لكلمة ضفيرة البروتون (<a0>المرصود البوروميّ</a0>). وتُبقى العلاقة الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ معايرةً بديلةً موسومةً بوصفها كذلك، لا اشتقاقًا (<a1>مدخلات المعايرة</a1>). وتُناقَش المعايرة أدناه.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "donde $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ es la sección adjunta. Existe y es única una vez elegidos $\\nabla$, $\\psi$, $q$ y $\\xi$. Su primer sumando es bosónico: el cuadrado $\\mathcal{D}_\\nabla^{2}$ se descompone —forzado por la estructura de Frobenius–Hopf— en dos términos de curvatura, la curvatura espacial (Ricci) y la curvatura de gauge interna (Yang–Mills). Su segundo sumando, el acoplamiento del estado de materia $\\psi$, aporta el tercero. La acción categórica $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ suma estas tres componentes:",
+     "text": "donde $\\mathrm{Vol}(4_1)$ es el volumen hiperbólico del complemento del nudo en forma de ocho y $F_{\\mathrm{Bor}}$ es el observable borromeo de la palabra de trenza del protón (<a0>observable borromeo</a0>). La relación anterior $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ se conserva como calibración alternativa etiquetada, no como derivación (<a1>entradas de calibración</a1>). La calibración se discute más adelante.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "où $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ est la section adjointe. Elle existe et est unique dès que $\\nabla$, $\\psi$, $q$ et $\\xi$ sont choisis. Son premier terme est bosonique : le carré $\\mathcal{D}_\\nabla^{2}$ se décompose — sous la contrainte de la structure de Frobenius–Hopf — en deux termes de courbure, la courbure spatiale (Ricci) et la courbure de jauge interne (Yang–Mills). Son second terme, le couplage de l'état de matière $\\psi$, fournit la troisième composante. L'action catégorique $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ additionne ces trois composantes :",
+     "text": "où $\\mathrm{Vol}(4_1)$ est le volume hyperbolique du complémentaire du nœud de huit et $F_{\\mathrm{Bor}}$ est l'observable borroméenne du mot de tresse du proton (<a0>observable borroméenne</a0>). L'ancienne relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ est conservée comme étalonnage alternatif explicitement signalé comme tel, et non comme dérivation (<a1>données d'étalonnage</a1>). L'étalonnage est examiné plus loin.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "где $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ — сопряжённое сечение. Он существует и единствен, как только выбраны $\\nabla$, $\\psi$, $q$ и $\\xi$. Его первое слагаемое бозонное: квадрат $\\mathcal{D}_\\nabla^{2}$ разлагается — что вынуждено структурой Фробениуса–Хопфа — на два члена кривизны: пространственную кривизну (Риччи) и внутреннюю калибровочную кривизну (Янга–Миллса). Второе слагаемое — взаимодействие с состоянием материи $\\psi$ — даёт третий. Категорное действие $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ суммирует эти три компонента:",
+     "text": "где $\\mathrm{Vol}(4_1)$ — гиперболический объём дополнения узла «восьмёрка», а $F_{\\mathrm{Bor}}$ — борромеева наблюдаемая косового слова протона (<a0>борромеева наблюдаемая</a0>). Прежнее соотношение $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ сохранено как помеченная альтернативная калибровка, а не вывод (<a1>калибровочные входные данные</a1>). Калибровка обсуждается ниже.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "其中 $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ 为伴随截面。一旦选定 $\\nabla$、$\\psi$、$q$ 与 $\\xi$，它便存在且唯一。其第一个求和项是玻色性的：平方 $\\mathcal{D}_\\nabla^{2}$ 在弗罗贝尼乌斯–霍普夫结构的迫使下分解为两个曲率项，即空间曲率（里奇）与内部规范曲率（杨–米尔斯）。其第二个求和项，即物质态 $\\psi$ 的耦合，提供第三项。范畴作用量 $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ 将这三个分量相加：",
+     "text": "其中 $\\mathrm{Vol}(4_1)$ 是八字结补空间的双曲体积，$F_{\\mathrm{Bor}}$ 是质子辫字的博罗梅安可观测量（<a0>博罗梅安可观测量</a0>）。较早的关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ 作为带标注的另一种标定保留，而非一种推导（<a1>标定输入</a1>）。标定将在下文讨论。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "where $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ is the adjoint section. The Lagrangian exists and is unique once $\\nabla$, $\\psi$, $q$ and $\\xi$ are chosen. The <a0>categorical action</a0> is its trace,",
+   "hash": "2002acb47f02c7e5",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حيث $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ هو المقطع المرافق. واللاغرانجي موجود ووحيد متى اختيرت $\\nabla$ و$\\psi$ و$q$ و$\\xi$. و<a0>الفعل الفئوي</a0> هو أثره،",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "donde $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ es la sección adjunta. El lagrangiano existe y es único una vez elegidos $\\nabla$, $\\psi$, $q$ y $\\xi$. La <a0>acción categórica</a0> es su traza,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "où $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ est la section adjointe. Le lagrangien existe et est unique dès que $\\nabla$, $\\psi$, $q$ et $\\xi$ sont choisis. L'<a0>action catégorique</a0> en est la trace,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "где $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ — сопряжённое сечение. Лагранжиан существует и единствен, как только выбраны $\\nabla$, $\\psi$, $q$ и $\\xi$. <a0>Категорное действие</a0> есть его след,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "其中 $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ 为伴随截面。一旦选定 $\\nabla$、$\\psi$、$q$ 与 $\\xi$，拉格朗日量便存在且唯一。<a0>范畴作用量</a0>是它的迹，",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

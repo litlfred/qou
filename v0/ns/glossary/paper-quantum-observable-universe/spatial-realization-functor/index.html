@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "spatial realization",
           "@language": "en"
+        },
+        {
+          "@value": "التحقق المكاني",
+          "@language": "ar"
+        },
+        {
+          "@value": "realización espacial",
+          "@language": "es"
+        },
+        {
+          "@value": "réalisation spatiale",
+          "@language": "fr"
+        },
+        {
+          "@value": "пространственная реализация",
+          "@language": "ru"
+        },
+        {
+          "@value": "空间实现",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. The **spatial realization** of $A$ is the space",
           "@language": "en"
+        },
+        {
+          "@value": "لتكن $(\\mathbf{C}, A, \\tau)$ كونًا كموميًا مرصودًا. **التحقق المكاني** لـ $A$ هو الفضاء",
+          "@language": "ar"
+        },
+        {
+          "@value": "Sea $(\\mathbf{C}, A, \\tau)$ un universo observable cuántico. La **realización espacial** de $A$ es el espacio",
+          "@language": "es"
+        },
+        {
+          "@value": "Soit $(\\mathbf{C}, A, \\tau)$ un univers observable quantique. La **réalisation spatiale** de $A$ est l'espace",
+          "@language": "fr"
+        },
+        {
+          "@value": "Пусть $(\\mathbf{C}, A, \\tau)$ — квантовая наблюдаемая вселенная. **Пространственная реализация** $A$ — это пространство",
+          "@language": "ru"
+        },
+        {
+          "@value": "设 $(\\mathbf{C}, A, \\tau)$ 为量子可观测宇宙。$A$ 的**空间实现**是空间",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-zh"
         }
       ],
       "skos:notation": "spatial-realization-functor",
       "skos:scopeNote": "Defined at def:spatial-realization-functor (definition) in \"Models of QOUs\", section \"Categorical-differential bridge\"; Lean: qou:QOU.SpatialRealizationFunctor.",
       "dcterms:source": "folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md#def:spatial-realization-functor"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "التحقق المكاني",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "realización espacial",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "réalisation spatiale",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "пространственная реализация",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "空间实现",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">spatial realization</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **spatial realization** of $A$ is the space</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">spatial realization</span> <small>(en)</small></li><li><span lang="ar">التحقق المكاني</span> <small>(ar)</small></li><li><span lang="es">realización espacial</span> <small>(es)</small></li><li><span lang="fr">réalisation spatiale</span> <small>(fr)</small></li><li><span lang="ru">пространственная реализация</span> <small>(ru)</small></li><li><span lang="zh">空间实现</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe. The **spatial realization** of $A$ is the space</span> <small>(en)</small></li><li><span lang="ar">لتكن $(\mathbf{C}, A, \tau)$ كونًا كموميًا مرصودًا. **التحقق المكاني** لـ $A$ هو الفضاء</span> <small>(ar)</small></li><li><span lang="es">Sea $(\mathbf{C}, A, \tau)$ un universo observable cuántico. La **realización espacial** de $A$ es el espacio</span> <small>(es)</small></li><li><span lang="fr">Soit $(\mathbf{C}, A, \tau)$ un univers observable quantique. La **réalisation spatiale** de $A$ est l'espace</span> <small>(fr)</small></li><li><span lang="ru">Пусть $(\mathbf{C}, A, \tau)$ — квантовая наблюдаемая вселенная. **Пространственная реализация** $A$ — это пространство</span> <small>(ru)</small></li><li><span lang="zh">设 $(\mathbf{C}, A, \tau)$ 为量子可观测宇宙。$A$ 的**空间实现**是空间</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>spatial-realization-functor</dd>
 <dt>Scope note</dt><dd>Defined at def:spatial-realization-functor (definition) in &quot;Models of QOUs&quot;, section &quot;Categorical-differential bridge&quot;; Lean: qou:QOU.SpatialRealizationFunctor.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/models-of-qous/spatial-realization-functor.md#def:spatial-realization-functor</dd>
 </dl>
-
+<section id="label-ar">
+<h2>التحقق المكاني</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">التحقق المكاني</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>realización espacial</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">realización espacial</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>réalisation spatiale</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">réalisation spatiale</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>пространственная реализация</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">пространственная реализация</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>空间实现</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/spatial-realization-functor#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">空间实现</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

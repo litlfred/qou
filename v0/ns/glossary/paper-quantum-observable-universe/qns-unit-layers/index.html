@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "Physical layer.",
           "@language": "en"
+        },
+        {
+          "@value": "الطبقة الفيزيائية.",
+          "@language": "ar"
+        },
+        {
+          "@value": "Capa física.",
+          "@language": "es"
+        },
+        {
+          "@value": "Couche physique.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Физический слой.",
+          "@language": "ru"
+        },
+        {
+          "@value": "物理层。",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "**Physical layer.** Coordinates $(X, T) = (c_q\\,x,\\; c_q\\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\\mathrm{phys}} = (q-1)\\,k_{\\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes",
           "@language": "en"
+        },
+        {
+          "@value": "**الطبقة الفيزيائية.** الإحداثيات $(X, T) = (c_q\\,x,\\; c_q\\,t)$ مع بقاء السرعة دون إعادة قياس — وهي إعادة قياس بمقياس مشتق قائم، لا تُدخل أي درجة حرية جديدة. تحت هذا التطبيق يكون $k_{\\mathrm{phys}} = (q-1)\\,k_{\\mathrm{sub}}$ (يصبح السلّم شبكة متصلة بتباعد $q-1$)، وتتحوّل الإنستروفيات بالعامل $(q-1)^2$، وتصبح اللزوجة",
+          "@language": "ar"
+        },
+        {
+          "@value": "**Capa física.** Coordenadas $(X, T) = (c_q\\,x,\\; c_q\\,t)$ con la velocidad sin reescalar: un reescalado por una escala derivada ya existente, que no introduce ningún grado de libertad nuevo. Bajo esta aplicación $k_{\\mathrm{phys}} = (q-1)\\,k_{\\mathrm{sub}}$ (la escalera se convierte en una malla continua de paso $q-1$), las enstrofías se convierten por $(q-1)^2$ y la viscosidad pasa a ser",
+          "@language": "es"
+        },
+        {
+          "@value": "**Couche physique.** Coordonnées $(X, T) = (c_q\\,x,\\; c_q\\,t)$ avec la vitesse non remise à l'échelle — une remise à l'échelle par une échelle dérivée existante, qui n'introduit aucun nouveau degré de liberté. Sous cette application, $k_{\\mathrm{phys}} = (q-1)\\,k_{\\mathrm{sub}}$ (l'échelle devient une grille continue de pas $q-1$), les enstrophies se convertissent par $(q-1)^2$, et la viscosité devient",
+          "@language": "fr"
+        },
+        {
+          "@value": "**Физический слой.** Координаты $(X, T) = (c_q\\,x,\\; c_q\\,t)$ при неперемасштабированной скорости — перемасштабирование на уже имеющийся производный масштаб, не вводящее новой степени свободы. При этом отображении $k_{\\mathrm{phys}} = (q-1)\\,k_{\\mathrm{sub}}$ (лестница становится континуальной сеткой с шагом $q-1$), энстрофии пересчитываются множителем $(q-1)^2$, а вязкость становится равной",
+          "@language": "ru"
+        },
+        {
+          "@value": "**物理层。** 坐标 $(X, T) = (c_q\\,x,\\; c_q\\,t)$，速度不作重标——这是用一个已导出的尺度所作的重标，不引入新的自由度。在此映射下 $k_{\\mathrm{phys}} = (q-1)\\,k_{\\mathrm{sub}}$（阶梯变为间距为 $q-1$ 的连续网格），拟能按 $(q-1)^2$ 换算，黏度变为",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-zh"
         }
       ],
       "skos:notation": "qns-unit-layers",
       "skos:scopeNote": "Defined at def:qns-unit-layers (definition) in \"Fluid Dynamics of the Brane\", section \"Approaches and open problems\"; Lean: qou:QOU.FluidDynamics.qns_unit_layers.",
       "dcterms:source": "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.md#def:qns-unit-layers"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "الطبقة الفيزيائية.",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "Capa física.",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "Couche physique.",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "Физический слой.",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "物理层。",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">Physical layer.</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">**Physical layer.** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">Physical layer.</span> <small>(en)</small></li><li><span lang="ar">الطبقة الفيزيائية.</span> <small>(ar)</small></li><li><span lang="es">Capa física.</span> <small>(es)</small></li><li><span lang="fr">Couche physique.</span> <small>(fr)</small></li><li><span lang="ru">Физический слой.</span> <small>(ru)</small></li><li><span lang="zh">物理层。</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">**Physical layer.** Coordinates $(X, T) = (c_q\,x,\; c_q\,t)$ with velocity unrescaled — a rescaling by an existing derived scale, introducing no new degree of freedom. Under this map $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (the ladder becomes a continuum grid of spacing $q-1$), enstrophies convert by $(q-1)^2$, and the viscosity becomes</span> <small>(en)</small></li><li><span lang="ar">**الطبقة الفيزيائية.** الإحداثيات $(X, T) = (c_q\,x,\; c_q\,t)$ مع بقاء السرعة دون إعادة قياس — وهي إعادة قياس بمقياس مشتق قائم، لا تُدخل أي درجة حرية جديدة. تحت هذا التطبيق يكون $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (يصبح السلّم شبكة متصلة بتباعد $q-1$)، وتتحوّل الإنستروفيات بالعامل $(q-1)^2$، وتصبح اللزوجة</span> <small>(ar)</small></li><li><span lang="es">**Capa física.** Coordenadas $(X, T) = (c_q\,x,\; c_q\,t)$ con la velocidad sin reescalar: un reescalado por una escala derivada ya existente, que no introduce ningún grado de libertad nuevo. Bajo esta aplicación $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (la escalera se convierte en una malla continua de paso $q-1$), las enstrofías se convierten por $(q-1)^2$ y la viscosidad pasa a ser</span> <small>(es)</small></li><li><span lang="fr">**Couche physique.** Coordonnées $(X, T) = (c_q\,x,\; c_q\,t)$ avec la vitesse non remise à l'échelle — une remise à l'échelle par une échelle dérivée existante, qui n'introduit aucun nouveau degré de liberté. Sous cette application, $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (l'échelle devient une grille continue de pas $q-1$), les enstrophies se convertissent par $(q-1)^2$, et la viscosité devient</span> <small>(fr)</small></li><li><span lang="ru">**Физический слой.** Координаты $(X, T) = (c_q\,x,\; c_q\,t)$ при неперемасштабированной скорости — перемасштабирование на уже имеющийся производный масштаб, не вводящее новой степени свободы. При этом отображении $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$ (лестница становится континуальной сеткой с шагом $q-1$), энстрофии пересчитываются множителем $(q-1)^2$, а вязкость становится равной</span> <small>(ru)</small></li><li><span lang="zh">**物理层。** 坐标 $(X, T) = (c_q\,x,\; c_q\,t)$，速度不作重标——这是用一个已导出的尺度所作的重标，不引入新的自由度。在此映射下 $k_{\mathrm{phys}} = (q-1)\,k_{\mathrm{sub}}$（阶梯变为间距为 $q-1$ 的连续网格），拟能按 $(q-1)^2$ 换算，黏度变为</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>qns-unit-layers</dd>
 <dt>Scope note</dt><dd>Defined at def:qns-unit-layers (definition) in &quot;Fluid Dynamics of the Brane&quot;, section &quot;Approaches and open problems&quot;; Lean: qou:QOU.FluidDynamics.qns_unit_layers.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.md#def:qns-unit-layers</dd>
 </dl>
-
+<section id="label-ar">
+<h2>الطبقة الفيزيائية.</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">الطبقة الفيزيائية.</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>Capa física.</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">Capa física.</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>Couche physique.</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">Couche physique.</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>Физический слой.</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">Физический слой.</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>物理层。</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/qns-unit-layers#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">物理层。</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>

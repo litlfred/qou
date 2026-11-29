@@ -13,6 +13,8 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skosxl": "http://www.w3.org/2008/05/skos-xl#",
+    "fa": "https://litlfred.github.io/folio-assistant-core/v0/ns/",
     "_generated": {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/generatedNote",
       "@type": "@json"
@@ -29,17 +31,119 @@
         {
           "@value": "categorical transfer matrix",
           "@language": "en"
+        },
+        {
+          "@value": "مصفوفة النقل الفئوية",
+          "@language": "ar"
+        },
+        {
+          "@value": "matriz de transferencia categórica",
+          "@language": "es"
+        },
+        {
+          "@value": "matrice de transfert catégorique",
+          "@language": "fr"
+        },
+        {
+          "@value": "категорная трансфер-матрица",
+          "@language": "ru"
+        },
+        {
+          "@value": "范畴转移矩阵",
+          "@language": "zh"
         }
       ],
       "skos:definition": [
         {
           "@value": "A **categorical transfer matrix** for $\\mathfrak{H}_p$ is the equivalence class",
           "@language": "en"
+        },
+        {
+          "@value": "إن **مصفوفة النقل الفئوية** لـ $\\mathfrak{H}_p$ هي صنف التكافؤ",
+          "@language": "ar"
+        },
+        {
+          "@value": "Una **matriz de transferencia categórica** para $\\mathfrak{H}_p$ es la clase de equivalencia",
+          "@language": "es"
+        },
+        {
+          "@value": "Une **matrice de transfert catégorique** pour $\\mathfrak{H}_p$ est la classe d'équivalence",
+          "@language": "fr"
+        },
+        {
+          "@value": "**Категорная трансфер-матрица** для $\\mathfrak{H}_p$ — это класс эквивалентности",
+          "@language": "ru"
+        },
+        {
+          "@value": "$\\mathfrak{H}_p$ 的**范畴转移矩阵**是等价类",
+          "@language": "zh"
+        }
+      ],
+      "skosxl:prefLabel": [
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ar"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-es"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-fr"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ru"
+        },
+        {
+          "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-zh"
         }
       ],
       "skos:notation": "categorical-transfer-matrix",
       "skos:scopeNote": "Defined at def:categorical-transfer-matrix (definition) in \"Mass Analysis\", section \"Transfer Matrix and Topological Mass\"; Lean: qou:QOU.CategoricalTransferMatrix.",
       "dcterms:source": "folio/quantum-observable-universe/mass-theory/categorical-transfer-matrix.md#def:categorical-transfer-matrix"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ar",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "مصفوفة النقل الفئوية",
+        "@language": "ar"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-es",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "matriz de transferencia categórica",
+        "@language": "es"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-fr",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "matrice de transfert catégorique",
+        "@language": "fr"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ru",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "категорная трансфер-матрица",
+        "@language": "ru"
+      },
+      "fa:translationStatus": "unofficial"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-zh",
+      "@type": "skosxl:Label",
+      "skosxl:literalForm": {
+        "@value": "范畴转移矩阵",
+        "@language": "zh"
+      },
+      "fa:translationStatus": "unofficial"
     }
   ]
 }
@@ -52,12 +156,57 @@
 <p class="type"><code>skos:Concept</code></p>
 <dl>
 <dt>In scheme</dt><dd><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe</code></a></dd>
-<dt>Label</dt><dd><span lang="en">categorical transfer matrix</span> <small>(en)</small></dd>
-<dt>Definition</dt><dd><span lang="en">A **categorical transfer matrix** for $\mathfrak{H}_p$ is the equivalence class</span> <small>(en)</small></dd>
+<dt>Label</dt><dd><ul><li><span lang="en">categorical transfer matrix</span> <small>(en)</small></li><li><span lang="ar">مصفوفة النقل الفئوية</span> <small>(ar)</small></li><li><span lang="es">matriz de transferencia categórica</span> <small>(es)</small></li><li><span lang="fr">matrice de transfert catégorique</span> <small>(fr)</small></li><li><span lang="ru">категорная трансфер-матрица</span> <small>(ru)</small></li><li><span lang="zh">范畴转移矩阵</span> <small>(zh)</small></li></ul></dd>
+<dt>Definition</dt><dd><ul><li><span lang="en">A **categorical transfer matrix** for $\mathfrak{H}_p$ is the equivalence class</span> <small>(en)</small></li><li><span lang="ar">إن **مصفوفة النقل الفئوية** لـ $\mathfrak{H}_p$ هي صنف التكافؤ</span> <small>(ar)</small></li><li><span lang="es">Una **matriz de transferencia categórica** para $\mathfrak{H}_p$ es la clase de equivalencia</span> <small>(es)</small></li><li><span lang="fr">Une **matrice de transfert catégorique** pour $\mathfrak{H}_p$ est la classe d'équivalence</span> <small>(fr)</small></li><li><span lang="ru">**Категорная трансфер-матрица** для $\mathfrak{H}_p$ — это класс эквивалентности</span> <small>(ru)</small></li><li><span lang="zh">$\mathfrak{H}_p$ 的**范畴转移矩阵**是等价类</span> <small>(zh)</small></li></ul></dd>
+<dt>Label resources</dt><dd><ul><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ar"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ar</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-es"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-es</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-fr"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-fr</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ru"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ru</code></a></li><li><a href="../../../../../v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-zh"><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-zh</code></a></li></ul></dd>
 <dt>Code</dt><dd>categorical-transfer-matrix</dd>
 <dt>Scope note</dt><dd>Defined at def:categorical-transfer-matrix (definition) in &quot;Mass Analysis&quot;, section &quot;Transfer Matrix and Topological Mass&quot;; Lean: qou:QOU.CategoricalTransferMatrix.</dd>
 <dt>Source</dt><dd>folio/quantum-observable-universe/mass-theory/categorical-transfer-matrix.md#def:categorical-transfer-matrix</dd>
 </dl>
-
+<section id="label-ar">
+<h2>مصفوفة النقل الفئوية</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ar</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ar">مصفوفة النقل الفئوية</span> <small>(ar)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-es">
+<h2>matriz de transferencia categórica</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-es</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="es">matriz de transferencia categórica</span> <small>(es)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-fr">
+<h2>matrice de transfert catégorique</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-fr</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="fr">matrice de transfert catégorique</span> <small>(fr)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-ru">
+<h2>категорная трансфер-матрица</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-ru</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="ru">категорная трансфер-матрица</span> <small>(ru)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
+<section id="label-zh">
+<h2>范畴转移矩阵</h2>
+<p><code>https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/categorical-transfer-matrix#label-zh</code></p>
+<p class="type"><code>skosxl:Label</code></p>
+<dl>
+<dt>Label</dt><dd><span lang="zh">范畴转移矩阵</span> <small>(zh)</small></dd>
+<dt>Translation status</dt><dd>unofficial</dd>
+</dl>
+</section>
 </body>
 </html>
