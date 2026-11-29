@@ -7,7 +7,7 @@ priority: high
 tags:
     - narrative-proof
 created_at: 2026-11-29T14:51:08Z
-updated_at: 2026-11-29T15:41:11Z
+updated_at: 2026-11-29T15:56:09Z
 ---
 
 305 of 804 provables (theorem/lemma/proposition/corollary) have no narrative Markdown proof. Detected by the platform rule provable-narrative-proof (litlfred/folio-assistant-sci#252, warning level). Inventory: /mnt/project-files/narrative-proofs-2026-11-29/report.md and gaps.tsv. Rule: no empirical or numerical claim may enter a proof; a provable whose only support is a comparison with measurement is reclassified, not given a proof. A Lean proof does not stand in for the narrative one. Requested by litlfred 2026-11-29.
@@ -36,3 +36,8 @@ Voice-fix swarm finished; all 8 batches recorded in /mnt/project-files/narrative
 Dispatch lines: Do bean qou-yt3w on branch claude/narrative-proof-mathfix-2026-11-29 of repo litlfred/qou. (4 agents, math-1..4)
 Next: batch 2 (111 non-proofs), batch 3 (statement + Lean mismatches). Excluded routes: no .lean edits in batch 1/2; no empirical values in proofs.
 Lease: qou-yt3w held by this session until 2026-11-29 19:45Z.
+
+
+## Checkpoint 2026-11-29 16:00Z: owner chose to run batches 2 and 3 now (card).
+Dispatch: Do bean qou-919i on branch claude/narrative-proof-nonproofs-2026-11-29 of repo litlfred/qou. / Do bean qou-7oyv on branch claude/narrative-proof-lean-align-2026-11-29 of repo litlfred/qou.
+Excluded: lake build (evicts cache), Lean in batch 2, proof .md in batch 3. Lease: both held by session_01Qmmkt7CWw3hexY4H7eEsjK to 22:00Z.
