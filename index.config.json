@@ -109,7 +109,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "e1aba1af024f2623259930655ee2b06ab0d43895",
+          "ref": "70ff65affd099538f2cec2cbd3d2d2bbdaa4e107",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -131,7 +131,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "e1aba1af024f2623259930655ee2b06ab0d43895",
+              "ref": "70ff65affd099538f2cec2cbd3d2d2bbdaa4e107",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
@@ -143,7 +143,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "6897cebfb100af1c8d39a97d3cdcc68fd5e2841d",
+          "ref": "04c352cf0899c27b299be5d249eb18bb30c9769b",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -159,7 +159,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "6897cebfb100af1c8d39a97d3cdcc68fd5e2841d",
+              "ref": "04c352cf0899c27b299be5d249eb18bb30c9769b",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
@@ -171,7 +171,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "33561a29f258331d87247656fd4266b3f2ac1ba7",
+          "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -190,7 +190,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "33561a29f258331d87247656fd4266b3f2ac1ba7",
+              "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
