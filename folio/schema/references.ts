@@ -3167,6 +3167,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
+  { id: "zhao2004" },
+  { id: "nakata2001" },
+  { id: "mazziotti2004" },
+  { id: "lasserre2001" },
+  { id: "laurent2003" },
+  { id: "sherali-adams1990" },
   // The bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (the
   // unital-groebner-bases paper), restored 2026-11-28.
   { id: "adamsloustaunau1994" },
