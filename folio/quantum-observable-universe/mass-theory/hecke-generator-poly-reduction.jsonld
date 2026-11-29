@@ -24,7 +24,7 @@
     "cayley-hamilton",
     "binding"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.HeckeGenPolyReduction.hecke_gen_poly_reduction",
+  "leanRef": "qou:QOU.Braiding.hecke_gen_poly_reduction",
   "text": "hecke-generator-poly-reduction.md",
   "provenance": "authored"
 }

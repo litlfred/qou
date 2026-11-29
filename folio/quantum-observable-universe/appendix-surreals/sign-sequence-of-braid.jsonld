@@ -33,7 +33,7 @@
   "defines": [
     "sign-sequence-of-braid"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.signSequenceOfBraid",
+  "leanRef": "qou:QOU.AppendixSurreals.signSequenceOfBraid",
   "text": "sign-sequence-of-braid.md",
   "provenance": "authored"
 }

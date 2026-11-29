@@ -12,11 +12,11 @@ $1 \le |S \cap C| \le 2$. Then:
 3. these four charges are distinct, so any assignment of slots to the eight
    first-generation quark states that reproduces their charges, with the dual flag as
    sign, is the Georgi–Glashow assignment of
-   [`prop:strand-slot-separates-gen1`](strand-slot-separates-gen1.md).
+   [the first-generation strand-slot proposition](strand-slot-separates-gen1.md).
 
 So the slot is the shape of an even subset, and the Georgi–Glashow embedding
 \cite{baez-huerta2010} is no longer an input once matter is the even part
-([`prop:even-strand-generation`](even-strand-generation.md)). The degree-$4$ shape
+([the even-strand generation proposition](even-strand-generation.md)). The degree-$4$ shape
 $\{c\}^c$ carries the $\bar 5$ charge $-y_c$ by complementation; the $\bar 5$ is not
 put in separately.
 

@@ -28,7 +28,7 @@
   "defines": [
     "lepton-number-categorical"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.LeptonNumber",
+  "leanRef": "qou:QOU.Archimedean.LeptonNumber",
   "text": "lepton-number-categorical.md",
   "leanSource": "lepton-number-categorical.lean",
   "provenance": "authored"

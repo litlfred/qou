@@ -5,7 +5,7 @@ export default definition({
   defines: ["positron-knot"],
   title: "Positron",
   tags: ["positron", "antiparticle", "hopf-link", "braid-word", "lepton"],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.Positron",
+  lean: { ref: "qou:QOU.Archimedean.Positron",
     validation: "not_checked",
   },
   uses: ["rem:chirality-trefoil-electron-positron"],

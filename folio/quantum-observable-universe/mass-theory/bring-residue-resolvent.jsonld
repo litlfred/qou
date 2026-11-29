@@ -25,7 +25,7 @@
     "bring",
     "residue"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.bring_residue_equation",
+  "leanRef": "qou:QOU.BraidKnot.bring_residue_equation",
   "text": "bring-residue-resolvent.md",
   "leanSource": "bring-residue-resolvent.lean",
   "provenance": "authored"

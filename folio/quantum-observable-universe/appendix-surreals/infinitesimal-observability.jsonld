@@ -29,7 +29,7 @@
     "axiom-relaxation",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.InfinitesimalObservability",
+  "leanRef": "qou:QOU.AppendixSurreals.InfinitesimalObservability",
   "text": "infinitesimal-observability.md",
   "provenance": "authored"
 }

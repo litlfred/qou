@@ -40,7 +40,7 @@
     "rep-theory-prediction",
     "1ppb-roadmap"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.tau_M_asymptotic_rep_theory",
+  "leanRef": "qou:QOU.BraidKnot.tau_M_asymptotic_rep_theory",
   "text": "tau-M-asymptotic-rep-theory.md",
   "leanSource": "tau-M-asymptotic-rep-theory.lean",
   "provenance": "authored"

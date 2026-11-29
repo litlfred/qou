@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gresnigt2019sedenions",
+  "library": {
+    "docId": "eps-hep2019-615",
+    "dir": "library/eps-hep2019-615",
+    "pdf": "library/eps-hep2019-615/EPS-HEP2019_615.pdf",
+    "stage": "candidates",
+    "pages": 6,
+    "sections": 6
+  },
+  "type": "paper-conference",
+  "title": "Sedenions, the Clifford algebra Cl(8), and three fermion generations",
+  "author": [
+    {
+      "family": "Gresnigt",
+      "given": "Niels G."
+    }
+  ],
+  "container-title": "Proceedings of European Physical Society Conference on High Energy Physics — PoS(EPS-HEP2019)",
+  "page": "615",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.22323/1.364.0615",
+  "URL": "https://doi.org/10.22323/1.364.0615",
+  "note": "Verified DOI 10.22323/1.364.0615. Held at library/eps-hep2019-615/. Rated supporting in bean qou-xjfp non-arXiv library triage (division-algebra and Clifford-algebra three-generation fermion lineage)."
+}

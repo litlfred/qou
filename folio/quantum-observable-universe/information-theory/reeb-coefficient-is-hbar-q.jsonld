@@ -23,7 +23,7 @@
     "hbar-q",
     "information-theory"
   ],
-  "leanRef": "qou:QOU.Nuclear.GramSignature.reeb_coefficient_eq_hbar_q",
+  "leanRef": "qou:QOU.QBeta.GramSignature.reeb_coefficient_eq_hbar_q",
   "text": "reeb-coefficient-is-hbar-q.md",
   "provenance": "authored"
 }

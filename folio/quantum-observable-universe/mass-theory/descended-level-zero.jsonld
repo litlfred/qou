@@ -15,7 +15,9 @@
   "kind": "proposition",
   "title": "Descended mass contribution lives at level 0 only",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prf-topological-mass"
+    "papers/quantum-observable-universe/blocks/prf-topological-mass",
+    "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],
   "cites": [
     "references/leitner2026"

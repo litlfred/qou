@@ -13,7 +13,7 @@ export default definition({
     "borromean",
     "typed-crossing",
   ],
-  lean: { ref: "qou:QOU.Braiding.NucleonHeckeElement",
+  lean: { ref: "qou:NucleonHeckeElement",
     validation: "not_checked",
   },
   uses: ["def:typed-crossing-operator"],

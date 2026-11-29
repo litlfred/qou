@@ -27,7 +27,7 @@
     "noncomputable-opaque",
     "audit-flag-13a"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.GBResidueSpectralSum.spectral_decomposition",
+  "leanRef": "qou:QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition",
   "text": "gs-spectral-decomposition-existence.md",
   "provenance": "authored"
 }

@@ -1,123 +1,85 @@
-Let $T_q \in H_3(q)$ be the $q$-Toffoli element, realized as the $3$-strand braid word with traced volume matrix $M(q)$. Let $G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}$ be the Gram matrix of the normal-form basis. Express the $q$-Toffoli in normal-form coordinates as $T_q = \sum_{i=1}^{6} t_i(q) \, b_i$. Then:
+Let $T_q \in H_3(q)$ be the $q$-Toffoli element on a three-strand nuclear braid, with crossing parameter $\hbar_\times = q - q^{-1}$ and canonical Markov parameter $z = q^3/(q^2+1)$. Let $G = (\mathrm{tr}_M(b_i \cdot b_j))_{i,j}$ be the six-channel Gram matrix in the normal-form basis $\{b_i\}_{i=1}^6 = \{1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0\}$, and write $T_q = \sum_{i=1}^{6} t_i(q)\,b_i$. Then:
 
-1. **(Stability region.)** With Markov parameter $z = q^3/(q^2+1)$, the amplitudes the Toffoli construction produces are
+1. **(Amplitude signs and zeros.)** With $z = q^3/(q^2+1)$, the four Toffoli transition and diagonal amplitudes ([Toffoli transfer matrix](#prop:toffoli-transfer-matrix)) are
+
 $$
-  P_{6,6} = \frac{(q^4+1)(q^4+q^2+2)}{4q(q^2+1)^2},
+  P_{6,6}(q) = \frac{(q^4+1)(q^4+q^2+2)}{4q(q^2+1)^2},
   \qquad
-  P_{7,7} = \frac{q^3(q^4+1)}{(q^2+1)^2},
+  P_{7,7}(q) = \frac{q^3(q^4+1)}{(q^2+1)^2},
 $$
+
 $$
-  P_{7,6} = -\frac{(q-1)(q+1)(q^6+q^4+2q^2+1)}{2q(q^2+1)^2},
+  P_{7,6}(q) = -\frac{(q-1)(q+1)(q^6+q^4+2q^2+1)}{2q(q^2+1)^2},
   \qquad
-  P_{6,7} = \frac{(q-1)(q+1)(2q^6+q^4+q^2+1)}{2q(q^2+1)^2}.
+  P_{6,7}(q) = \frac{(q-1)(q+1)(2q^6+q^4+q^2+1)}{2q(q^2+1)^2}.
 $$
-The two diagonal amplitudes are strictly positive on $q > 0$; each off-diagonal amplitude has exactly one zero there, at $q = 1$, since its sextic factor is positive for every real $q$. Thus the Toffoli amplitude family has **one** operator zero on $(0,\infty)$, at $q = 1$, and $P_{7,6} < 0$ for every $q > 1$ — including the :refterm[aether]{#aether} value.
 
-2. **(The operator threshold.)** The derived family has a single threshold on $(0,\infty)$:
-See [Table 1](#tbl:toffoli-lp-stability-table1-data).
-At $q = 1$ both off-diagonal amplitudes vanish through their common factor $(q-1)$: the classical reversible Toffoli has trivial off-diagonal amplitude. Neither diagonal amplitude vanishes anywhere on $q > 0$, and neither off-diagonal sextic factor has a positive real root, so $q = 1$ is the sole positive threshold.
+Both diagonal amplitudes are strictly positive for all $q > 0$. Because both sextic factors are strictly positive on $\mathbb{R}$, each off-diagonal amplitude vanishes on $(0,\infty)$ solely at $q = 1$, with $P_{7,6}(q) < 0 < P_{6,7}(q)$ throughout $q > 1$ — including the :refterm[aether]{#aether} value — and antisymmetry defect $P_{7,6}(q) + P_{6,7}(q) = q(q-1)^2(q+1)^2/(2(q^2+1)) > 0$ everywhere away from the :refterm[classical limit]{#classical-limit-functor} $q = 1$.
 
-3. **(Dual shadow prices.)** For $q > 1$, the LP dual admits bounded shadow prices $y_i^*(q)$ satisfying:
+2. **(Operator threshold.)** On $(0,\infty)$ the amplitude family has a single zero at $q = 1$, summarized in [Table 1](#tbl:toffoli-lp-stability-table1-data), where $(q - 1)$ annihilates both off-diagonal channels and $P_{7,7}(1) = 1/2$.
+
+3. **(Radical-quotient conditioning.)** Because the three-row Ocneanu weight vanishes ($y_{(1^3)} = 0$) at $z = q^3/(q^2+1)$, the six-dimensional bilinear Gram matrix $G(q)$ has a one-dimensional radical $\ker G(q) = \mathrm{span}\{(1, -q^{-1}, -q^{-1}, q^{-2}, q^{-2}, -q^{-3})\}$, negative eigenvalue $\lambda_{\min}(G(q_0)) \approx -0.752702$, and infinite full-space condition number. Passing to the five-dimensional Temperley--Lieb quotient $H_3(q)/\ker G(q)$ — the same radical quotient entering Term 4 of the six-term :refterm[mass identity]{#mass-identity} — yields the finite quotient condition number
+
 $$
-  |y_i^*(q)| \leq \kappa(\mathrm{G}(q)) \cdot \|t(q)\|,
+  \kappa_{\mathrm{quot}}(\mathrm{G}(q))
+  \;=\;
+  \frac{\lambda_{\max}(G(q))}{\min_{\lambda \neq 0} |\lambda(G(q))|}
+  \;=\;
+  \frac{(q^2+1)(q^8+q^6+2q^4+q^2+1)}{q^4+q^2+1}
+  \;\approx\; 5.620204 \quad (q = q_0),
 $$
-where $\kappa(\mathrm{G}(q)) = \lambda_{\max}(G)/|\lambda_{\min}(G)|$. **Open boundary (Gram radical).** Because $y_{(1^3)} = 0$ at $z = q^3/(q^2+1)$, the Markov–Gram form on $H_3(q)$ is **singular**, so $\lambda_{\max}/|\lambda_{\min}|$ in the ordinary sense is infinite on the full six-dimensional normal-form span; formulating a finite shadow-price bound requires passing to the quotient by the radical, as in Term 4 of the six-term :refterm[mass identity]{#mass-identity}.
 
-4. **(Physical-aether stability — the positivity reduction does not hold as stated.)** At $q_0 \approx 1.110$ (with $z = q^3/(q^2+1)$):
-$$
-  P_{7,7}(q_0) \,\approx\, 0.6912,
-  \qquad
-  P_{7,6}(q_0) \,\approx\, -0.1438.
-$$
-The diagonal is strictly positive; the target-flip amplitude is **negative**, and is negative throughout $q > 1$.
+while the Gram pairing $G\vec{t}(q)$ is invariant under translations along $\ker G(q)$ ([LP-dual stability](#prop:lp-dual-stability)).
 
-The stability argument recorded in the proof block runs through the positivity of *both* amplitudes, so it does not close on the derived family. What that costs is bounded by which step it enters: the proof reduces feasibility of $G\vec t(q) \geq 0$ to the positivity of $P_{7,7}(q)\,W_{\mathrm{std}}(q)$ *"with the appropriate sign from $P_{7,6}(q)$"*, and that qualifying clause is asserted without derivation — nothing in the corpus says what the sign is or why. The first factor survives: $P_{7,7}(q_0)\,W_{\mathrm{std}}(q_0) \approx 0.4624 > 0$.
+4. **(Direct LP-cone positivity and degree-2 amplitude relation.)** Constructing $T_q$ directly from the :refterm[crossing coefficients]{#chebyshev-torus-coefficients} $C_{ij} = c_j\sigma_i + d_j$ reduced by $\sigma_i^2 = \hbar_\times\sigma_i + 1$ gives, for the all-proton ordering $(1,1,1)$,
 
-**The stated condition has now been measured directly, and it holds.** Rather than settle the reduction, one can construct $T_q$ and evaluate $G\vec t(q_0) \geq 0$ itself. The element is implicit in the :refterm[crossing coefficients]{#chebyshev-torus-coefficients} — $C_{ij} = c_j\sigma_i + d_j$ is an algebra element, and the chain recursion is $(a\sigma+b)(c\sigma+d)$ reduced by $\sigma^2 = \hbar_\times\sigma + 1$ — so for the all-proton ordering
 $$
   T_q \;=\; \sigma_1 \;+\; \hbar_\times\,\sigma_0\sigma_1,
-  \qquad \hbar_\times = q - q^{-1}.
-$$
-Against the $H_3(q)$ Markov–Gram matrix, every component of $G\vec t(q_0)$ is strictly positive, for all eight strand-type orderings. So the aether satisfies the LP condition this proposition states.
-
-**Two qualifications, both of which bound what that is worth.** First, the Gram is entrywise non-negative, and $\vec t$ is too for the all-proton ordering, so *for that ordering* positivity is forced by shape with no cancellation possible — 2 of the 8 orderings are trivial in this sense and 6 are not. Second, and more consequential: $\vec t$ acquires a negative component exactly when $\hbar_\times < 0$, i.e. on $0 < q < 1$ — the *opposite* side of $q = 1$ from where $P_{7,6}$ is negative. The amplitude sign and the cone condition disagree about which regime is the admissible one, so the reduction above does not merely mix index spaces.
-
-**That sign inversion is now proved to be an identity, and it excludes the reduction as written.** Since $\hbar_\times = (q-1)(q+1)/q$, the flip amplitude factors as
-$$
-  P_{7,6}(q) \;=\; -\,\hbar_\times\,\cdot\,\frac{S(q)}{2(q^2+1)^2},
-  \qquad S(q) = q^6+q^4+2q^2+1,
-$$
-and $S$ has no real root while $(q^2+1)^2 > 0$, so the cofactor is strictly positive on all of $\mathbb{R}$. The flip amplitude is therefore $-\hbar_\times$ times something positive, while the cone coordinate is $+\hbar_\times$ — giving $P_{7,6}(q)\,\hbar_\times(q) \leq 0$ for every $q > 0$. This is proved, with an independent symbolic cross-check.
-
-This is a **scope-(b) exclusion**, and the invariant is the factorisation above: no reduction in which the cone condition *inherits* the flip amplitude's sign can hold at any $q > 0$, because the two carry exactly opposite signs of the same factor. It does **not** exclude a reduction carrying a *negative* proportionality — one in which the cone condition follows $-P_{7,6}$ — and that is the natural remaining candidate.
-
-No claim of LP-instability is made, and none is available: the condition as stated is satisfied. The downstream statement that $\{q\text{-Toffoli}, H\}$ generates universal reversible computation on the Reeb bundles inherits that opening.
-
-**Every sign and zero claim above is proved.** Nothing in this arc rests on evaluation at a single anchor:
-
-| claim |
-|---|
-| $P_{7,7} > 0$ on $q > 0$, no positive root |
-| $P_{6,6} > 0$ on $q > 0$ |
-| $P_{7,6}$'s only positive zero is $q = 1$ |
-| $P_{7,6} < 0$ on $q > 1$, the aether side |
-| $P_{7,6} > 0$ on $0 < q < 1$ |
-| $P_{6,7} + P_{7,6} = q(q-1)^2(q+1)^2/2(q^2+1)$ |
-| the flip channel is **not** antisymmetric |
-| $W_{\mathrm{std}} > 0$ and $P_{7,7}W_{\mathrm{std}} > 0$ |
-| $\mathrm{sign}\,P_{7,6} = -\mathrm{sign}\,\hbar_\times$ |
-
-The antisymmetry defect is exact and vanishes only at $q = 1$, so "reversing the crossing negates it" fails everywhere except the :refterm[classical limit]{#classical-limit-functor}.
-
-**The reduction is refuted by a zero-set argument.** The proof reduces the cone condition to $P_{7,7}W_{\mathrm{std}}$ *"with the appropriate sign from"* $P_{7,6}$. A product vanishes exactly where a factor does, so such a reduction forces the cone condition's zero set into the union of the factors'. With the symbolic Gram — validated against the numerical Gram matrix at five values of $q$ — the cone condition is a **single** constraint, the one indexed by the longest word $\sigma_0\sigma_1\sigma_0$:
-
-$$
-  (G\vec t)_5 \;=\; \frac{q^{10}+q^{6}-q^{4}+q^{2}-1}{(q^2+1)^2}
+  \qquad \vec{t}(q) = (0, 0, 1, \hbar_\times, 0, 0).
 $$
 
-| quantity | zeros on $q > 0$ |
-|---|---|
-| the cone constraint $(G\vec t)_5$ | one, at $q_c \approx 0.8944802929$ |
-| $P_{7,7}W_{\mathrm{std}} = (q^7+q^3)/(q^4+4q^2+1)$ | **none** — strictly positive |
-| $P_{7,6}$ | one, at $q = 1$ |
+At $q_0 \approx 1.1100$, all six components of $G\vec{t}(q_0)$ (and of the Hecke $*$-Gram vector $S\vec{t}(q_0)$) are strictly positive across **all eight** strand-type orderings $k \in \{0,\dots,7\}$, with $\min_i (G\vec{t}_{(1,1,1)}(q_0))_i \approx +0.519882$ and $\min_{k,i} (G\vec{t}_k(q_0))_i \approx +0.162915$ ([Table 2](#tbl:toffoli-lp-stability-table2-data)).
 
-Since $q_c \neq 1$, the cone's zero is accounted for by neither factor, so no reduction of the stated form holds. The numerator is irreducible over $\mathbb{Q}$ and has exactly one positive real root, matching the bisected threshold to $1.14\times10^{-46}$. Proved without the intermediate value theorem and without $q_c$'s value: across $[1/2, 9/10]$ the cone constraint changes sign while both claimed factors stay strictly positive at each endpoint.
+On the all-proton ordering, five of the six components of $G\vec{t}(q)$ are strictly positive for all $q > 0$, and feasibility of $G\vec{t}(q) \geq 0$ reduces to the single longest-word channel $b_6 = \sigma_0\sigma_1\sigma_0$:
 
-**Why the reduction had to fail: the relation exists, but at degree 2.** The eight amplitudes generate the whole field $\mathbb{Q}(q)$ — four of them reconstruct $q$ itself, via $M_{33}/M_{44} = q^4$ and $P_{7,7}/M_{00} = q^6$ — so asking whether the cone condition is *some* rational expression in them has no content. Restricting the form does. Over the common denominator $q^6(q^2+1)^4$ the ambient space of numerators is $21$-dimensional, and the degree-$2$ span of the amplitudes has rank $15$: a proper subspace of **codimension $6$**, which a generic rational function does not meet. The cone constraint is in it, and four amplitudes already suffice:
+$$
+  (G\vec{t})_5(q) \;=\; \frac{q^{10}+q^{6}-q^{4}+q^{2}-1}{(q^2+1)^2}.
+$$
+
+Substituting $u = q^2$ gives the strictly increasing quintic $u^5 + u^3 - u^2 + u - 1$ on $[0,\infty)$, which is negative at $q = 1/2$, positive at $q = 9/10$, and has a unique positive root at $q_c \approx 0.8944802929 < 1$. In particular, $(G\vec{t})_5(q) > 0$ for every $q \geq 9/10$, including $q = 1$ and $q_0$.
+
+Comparing zero sets and sign factors separates $(G\vec{t})_5(q)$ from any monomial product of $P_{7,7}(q) W_{\mathrm{std}}(q)$ with $P_{7,6}(q)$:
+- Since $\hbar_\times = (q-1)(q+1)/q$, the forward flip amplitude factors as
+
+$$
+  P_{7,6}(q) \;=\; -\,\hbar_\times \cdot \frac{q^6+q^4+2q^2+1}{2(q^2+1)^2},
+$$
+
+  so $P_{7,6}(q)\,\hbar_\times \leq 0$ for all $q > 0$: on $q > 1$ the normal-form coordinate $\hbar_\times > 0$ is positive while $P_{7,6}(q) < 0$ is negative, and on $0 < q < 1$ their signs reverse.
+- Across $[1/2, 9/10]$, $(G\vec{t})_5(q)$ changes sign at $q_c$, whereas $P_{7,7}(q)W_{\mathrm{std}}(q) = (q^7+q^3)/(q^4+4q^2+1)$ and $P_{7,6}(q)$ remain strictly positive throughout $[1/2, 9/10]$ (with $P_{7,6}$ vanishing only at $q = 1 \neq q_c$). Thus $(G\vec{t})_5$ is not a monomial times a sign in the amplitudes.
+
+Instead, $(G\vec{t})_5$ lies in the **degree-2 polynomial subring** generated by the diagonal amplitudes $M_{00}(q) = (q^4+1)/(q^3(q^2+1)^2)$, $M_{33}(q) = q(q^2+1)/4$, $M_{44}(q) = (q^2+1)/(4q^3)$, and $P_{7,7}(q)$ (a codimension-6 subspace of the 21-dimensional numerator space over $q^6(q^2+1)^4$):
 
 ```tex
 \[
 \begin{aligned}
   (G\vec t)_5 \;={}& -\tfrac{4}{9}
   \;+\; \tfrac{5}{36}M_{00}^2 \;-\; \tfrac{20}{3}M_{00}M_{33} \;-\; \tfrac{10}{9}M_{00}M_{44} \;+\; \tfrac{5}{18}M_{00}P_{7,7} \\
-  &\;-\; \tfrac{28}{9}M_{33}^2 \;+\; \tfrac{20}{3}M_{33}M_{44} \;+\; \tfrac{38}{9}M_{33}P_{7,7} \;+\; \tfrac{20}{9}M_{44}^2 \;+\; \tfrac{5}{36}P_{7,7}^2
+  &\;-\; \tfrac{28}{9}M_{33}^2 \;+\; \tfrac{20}{3}M_{33}M_{44} \;+\; \tfrac{38}{9}M_{33}P_{7,7} \;+\; \tfrac{20}{9}M_{44}^2 \;+\; \tfrac{5}{36}P_{7,7}^2 .
 \end{aligned}
 \]
 ```
 
-This identity is proved, together with the transfer of sign from the numerator to the constraint. Only $+$ and $\times$ appear: no division by an amplitude, hence no reconstruction of $q$. The *cross* terms are load-bearing — the span of the amplitudes and their squares alone has rank $14$ and does **not** contain the constraint.
-
-This sharpens the refutation rather than softening it. A monomial vanishes exactly where a factor does; a degree-$2$ polynomial can vanish where none of its terms does, and that is precisely the mechanism producing the root at $q_c$. So the published reduction was the right kind of relation in the wrong class: it needed cancellation *between* products, which a single product cannot supply. Whether any member of the (one-parameter) solution family has a Hecke-theoretic reading is open.
-
-**The natural coordinates are the Markov and Hecke parameters, and there the expression is forced.** The rational coefficients above are a fact about the amplitude basis, not about the constraint. Writing $z = q^3/(q^2+1)$ for the Markov parameter and $\hbar_\times = q - 1/q$ for the Hecke deformation of $\sigma^2 = \hbar_\times\sigma + 1$,
+In the intrinsic Markov and Hecke coordinates $(z, \hbar_\times)$, where $\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = \hbar_\times z^2 + z$, the same channel is an integral polynomial of minimal total degree $6$,
 
 $$
-  (G\vec t)_5 \;=\; z^2 \;+\; 2\hbar_\times z \;+\; 3\hbar_\times^2 z^2 \;+\; \hbar_\times^3 z \;+\; \hbar_\times^4 z^2 ,
+  (G\vec{t})_5 \;=\; z^2 \;+\; 2\hbar_\times z \;+\; 3\hbar_\times^2 z^2 \;+\; \hbar_\times^3 z \;+\; \hbar_\times^4 z^2 ,
 $$
 
-with integer coefficients $(1,2,3,1,1)$ and no denominators. **Degree $6$ is minimal** — no polynomial in $(z,\hbar_\times)$ of total degree $\leq 5$ equals it — and minimal degree is a genuine invariant of the class. The polynomial identity is proved.
-
-**The coefficient string, however, is not an invariant.** The two parameters are algebraically dependent, satisfying the irreducible degree-$4$ relation
+unique modulo the irreducible degree-4 curve relation
 
 $$
-  \hbar_\times^3 z - \hbar_\times^2 z^2 + 4\hbar_\times z - 4z^2 + 1 \;=\; 0 ,
+  \hbar_\times^3 z - \hbar_\times^2 z^2 + 4\hbar_\times z - 4z^2 + 1 \;=\; 0
+  \qquad\Longleftrightarrow\qquad
+  (q + q^{-1})^2 \, z(z - \hbar_\times) \;=\; 1 .
 $$
-
-so $\mathbb{Q}[z,\hbar_\times]$ is not a polynomial ring but the coordinate ring of an affine rational curve, and a polynomial representative is unique only modulo that relation. The degree-$6$ representatives form a **six-parameter family**: $-1 + 4z^2 - 3\hbar_\times z + 4z^4 + \hbar_\times^2 z^4$ is an equally integral one, differing from the first by $(\hbar_\times z + z^2 + 1)$ times the relation. A reproducible choice is the grevlex normal form $\hbar_\times^5 z + 4\hbar_\times^3 z + \hbar_\times^2 - 2\hbar_\times z + 5z^2 - 1$, but even that depends on the term order. The relation is a fact about $H_n(q)$ and its Markov trace, not about the $q$-Toffoli.
-
-This is **forced, not fitted**. Every Markov trace of a Hecke word lies in $\mathbb{Z}[z,\hbar_\times]$ — the Markov property $\mathrm{tr}(x\sigma_{\mathrm{last}}) = z\,\mathrm{tr}(x)$ removes the highest generator and the quadratic relation reduces the rest — and in particular $\hbar_\times z^2 + z = \mathrm{tr}(\sigma_0\sigma_1\sigma_0)$. Since the $q$-Toffoli's normal-form coordinates are $\vec t = (0,0,1,\hbar_\times,0,0)$, that is $T_q = \sigma_1 + \hbar_\times\sigma_0\sigma_1$, the constraint $(G\vec t)_5 = \mathrm{tr}(W\sigma_1) + \hbar_\times\mathrm{tr}(W\sigma_0\sigma_1)$ lies in $\mathbb{Z}[z,\hbar_\times]$ before any computation is done.
-
-Both parameters are needed: the constraint's minimal polynomial over $\mathbb{Q}(z)$ has degree $3$ and over $\mathbb{Q}(\hbar_\times)$ degree $2$, so it is a function of neither alone. Since those degrees are coprime, $\mathbb{Q}(z,\hbar_\times) = \mathbb{Q}(q)$ and the content is the subring statement, not a field one. Separately, the numerator is neither reciprocal nor anti-reciprocal, so it is the Alexander polynomial of no knot — a scope-(b) exclusion resting on the reciprocity invariant.
-
-**Aether stability table:**
-See [Table 2](#tbl:toffoli-lp-stability-table2-data).

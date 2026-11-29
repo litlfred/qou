@@ -4,10 +4,10 @@ export default definition({
   label: "def:ns-obstruction",
   defines: ["ns-obstruction"],
   title: "NS obstruction class $\\mathrm{NS}(A)$",
-  lean: { ref: "qou:QOU.FluidDynamics.NSObstruction",
+  lean: { ref: "qou:NSObstruction",
     validation: "not_checked",
   },
-  uses: ["def:ns-regular-qou"],
+  uses: ["def:ns-regular-qou", "rem:hecke-algebra-from-braiding"],
   tags: [
     "definition",
     "obstruction",

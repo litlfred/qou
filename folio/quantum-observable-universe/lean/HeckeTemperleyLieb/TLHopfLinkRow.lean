@@ -218,7 +218,7 @@ theorem coe_sq_zpow_neg (ω : Kˣ) (m : ℕ) :
 
 /-- `[2m] = [m]·(ζ^m + ζ^{−m})` with `ζ = ω²`. -/
 theorem qInt_two_mul (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2) (2 * (k + 2))) (m : ℕ) :
-    qInt (ω ^ 2) (2 * m) = qInt (ω ^ 2) m * ((ω : K) ^ (2 * m) + (ω : K)⁻¹ ^ (2 * m)) := by
+    qIntBal (ω ^ 2) (2 * m) = qIntBal (ω ^ 2) m * ((ω : K) ^ (2 * m) + (ω : K)⁻¹ ^ (2 * m)) := by
   apply mul_left_cancel₀ (qDelta_ne_zero k hζ)
   rw [qDelta_mul_qInt, ← mul_assoc, qDelta_mul_qInt, coe_sq_zpow, coe_sq_zpow_neg, coe_sq_zpow,
     coe_sq_zpow_neg]

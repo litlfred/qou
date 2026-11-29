@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Planck--Reynolds number and the turbulence transition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-information-speed-of-light"
+    "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid"
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum",

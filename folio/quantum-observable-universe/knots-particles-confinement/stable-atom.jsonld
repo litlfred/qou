@@ -27,7 +27,7 @@
   "defines": [
     "stable-atom"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.StableAtom",
+  "leanRef": "qou:QOU.BraidKnot.StableAtom",
   "text": "stable-atom.md",
   "leanSource": "stable-atom.lean",
   "provenance": "authored"

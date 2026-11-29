@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-worked-examples-table10-data",
   "kind": "table",
-  "title": "Table 10 from tm-worked-examples",
+  "title": "Generator and transfer-matrix multiplication counts for light nuclei ($A \\leq 5$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-worked-examples"
   ],

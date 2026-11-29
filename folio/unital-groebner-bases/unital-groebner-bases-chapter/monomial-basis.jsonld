@@ -13,13 +13,21 @@
   ],
   "label": "def:monomial-basis",
   "kind": "definition",
-  "title": "Monomials and monomial bases",
+  "title": "Definition 3.2 (monomial basis)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/def-monomial"
+  ],
   "tags": [
     "groebner-basis",
-    "monomial"
+    "monomial-basis"
   ],
   "leanRef": "ugb:UGB.GrobnerShirshov.AlgElement",
   "text": "monomial-basis.md",
   "leanSource": "monomial-basis.lean",
+  "meta": {
+    "paperNumber": "3.2",
+    "paperLocation": "§2, p. 3",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

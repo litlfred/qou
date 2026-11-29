@@ -1,47 +1,31 @@
-/-
-  The golden-ratio threshold and the convention-C Toffoli diagonal.
-
-  SCOPE CORRECTED 2026-08-30 (bean qou-3j5m).  This file used to be
-  titled "LP-dual stability of the q-Toffoli braid" and to state that
-  the q-Toffoli diagonal numerator is P₇₇(q) = q + q^(1/2) - 1, whose
-  zero q⋆ = 1/φ² = (3 - √5)/2 is the stability threshold.  That
-  numerator belongs to the EXCISED convention C (z_C = √q/(q+1)).
-  Under the canonical convention D (z_D = q³/(q²+1)) the diagonal is
-
-      P₇₇(q) = q³(q⁴+1)/(q²+1)²,
-
-  strictly positive on q > 0 with NO positive zero — so the golden
-  threshold is a property of the excised frame, not of the gate, and
-  LP-stability is not equivalent to the positivity below.  See
-  folio/quantum-observable-universe/information-theory/
-  toffoli-lp-stability.md items 1-2 and the derivation probe
-  computations/probes/toffoli_trio_rederivation.py.
-
-  What survives, and is what this file actually proves, is the real
-  analysis:      q > q⋆   ↔   q + √q - 1 > 0.
-  It is a true and self-contained fact about f(q) = q + √q - 1; only
-  the identification of f with a live Toffoli amplitude is withdrawn.
-
-  Proof structure:
-    1. Golden-ratio identity: (√5 - 1)/2 squared equals q⋆, so
-       √q⋆ = (√5 - 1)/2 and q⋆ + √q⋆ - 1 = 0.
-    2. Monotonicity: f(q) := q + √q - 1 is strictly increasing on
-       [0, ∞) since both q ↦ q and q ↦ √q are monotone.
-    3. Combine: f(q) > 0 ↔ q > q⋆ (via strict monotonicity and
-       evaluation at q⋆).
-    4. For q ≤ 0, Real.sqrt returns 0, so f(q) = q - 1 ≤ -1 < 0,
-       and q⋆ > 0 > q, so both sides false.
-
-**Ground ring**: R_q = ℤ[q, q⁻¹]. Under convention D the diagonal
-numerator is q³(q⁴+1) = q⁷ + q³, an honest element of R_q — no
-q^(1/2) and hence no extension is needed. The convention-C numerator
-q + q^(1/2) - 1 was what required R_q[q^(1/2)].
--/
-import QOU.Core.QuantumObservableUniverse
 import MathlibExt.GroundRingCore
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+/-!
+# `QOU.Information` — LP-dual stability and amplitude thresholds of the `q`-Toffoli braid
+
+**Scope (`qou-3j5m`).** Under the canonical level-2 Ocneanu–Markov parameter
+`z = q³/(q²+1)`, the odd-channel `q`-Toffoli diagonal is
+`P₇₇(q) = q³(q⁴+1)/(q²+1)²`, strictly positive on `q > 0` with no positive
+zero, while the forward target-flip amplitude `P₇₆(q)` vanishes on `(0, ∞)`
+solely at the classical limit `q = 1` and is strictly negative on the aether
+regime `q > 1`. Direct evaluation of the `H₃(q)` cone condition `G · t(q) ≥ 0`
+is governed on the all-proton ordering by row 5,
+`(G · t)₅ = (q¹⁰ + q⁶ - q⁴ + q² - 1)/(q²+1)²`, which is strictly positive for
+every `q ≥ 9/10` (in particular throughout `q > 1`).
+
+The opening section retains the self-contained real-analytic threshold lemma
+`q > q⋆ ↔ q + √q - 1 > 0` for `q⋆ = (3 - √5)/2`; the live proposition
+`prop:toffoli-lp-stability` cites `toffoli_lp_stability_convention_d` and its
+division-free `[CommRing R]` companion `toffoli_convention_d_aether_poly`.
+
+**Ground ring**: `R_q = ℤ[q, q⁻¹]`. Under `z = q³/(q²+1)` the diagonal
+numerator is `q³(q⁴+1) = q⁷ + q³ ∈ R_q`.
+-/
+
+set_option autoImplicit false
 
 namespace QOU.Information
 
@@ -85,8 +69,8 @@ theorem q_star_pos : 0 < q_star_threshold := by
 theorem sqrt_q_star :
     Real.sqrt q_star_threshold = (Real.sqrt 5 - 1) / 2 := by
   have h5_ge_1 : (1 : ℝ) ≤ Real.sqrt 5 := by
-    have : Real.sqrt 1 ≤ Real.sqrt 5 := Real.sqrt_le_sqrt (by norm_num)
-    simpa [Real.sqrt_one] using this
+    have h15 : Real.sqrt 1 ≤ Real.sqrt 5 := Real.sqrt_le_sqrt (by norm_num)
+    rwa [Real.sqrt_one] at h15
   have h_nn : 0 ≤ (Real.sqrt 5 - 1) / 2 := by linarith
   have h_sq : ((Real.sqrt 5 - 1) / 2) ^ 2 = q_star_threshold := by
     unfold q_star_threshold
@@ -105,7 +89,7 @@ theorem f_at_q_star :
   ring
 
 /-- **Monotonicity of `f(q) = q + √q - 1` on `[0, ∞)`.** Strict. -/
-theorem f_strict_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+theorem f_strict_mono {a b : ℝ} (_ha : 0 ≤ a) (hab : a < b) :
     a + Real.sqrt a - 1 < b + Real.sqrt b - 1 := by
   have hsqrt_le : Real.sqrt a ≤ Real.sqrt b :=
     Real.sqrt_le_sqrt (le_of_lt hab)
@@ -244,7 +228,7 @@ arc rests on a numerical evaluation at a single anchor.
 | `P₇₇` strictly positive on `q > 0`, no positive root | `toffoliDiagonal_pos` |
 | `P₆₆` strictly positive on `q > 0` | `toffoliP66_pos` |
 | `P₇₆`'s only positive zero is `q = 1` | `toffoliFlip_eq_zero_iff` |
-| `P₇₆ < 0` on `q > 1` (the substrate side) | `toffoliFlip_neg_of_one_lt` |
+| `P₇₆ < 0` on `q > 1` (the aether side) | `toffoliFlip_neg_of_one_lt` |
 | `P₇₆ > 0` on `0 < q < 1` | `toffoliFlip_pos_of_lt_one` |
 | the flip channel is **not** antisymmetric | `toffoli_not_antisymmetric` |
 | `W_std > 0`, and `P₇₇·W_std > 0` | `wStd_pos`, `toffoliDiagonal_mul_wStd_pos` |
@@ -320,7 +304,7 @@ theorem toffoliFlip_eq_zero_iff {q : ℝ} (hq : 0 < q) :
     · exact absurd h2 (ne_of_gt hC)
   · intro h; rw [h]; ring
 
-/-- **`P₇₆ < 0` on `q > 1`** — including the substrate anchor. -/
+/-- **`P₇₆ < 0` on `q > 1`** — including the aether anchor. -/
 theorem toffoliFlip_neg_of_one_lt {q : ℝ} (hq : 1 < q) :
     toffoliFlipAmplitude q < 0 := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
@@ -941,5 +925,83 @@ theorem ocneanu_numerator_vanishes_at_content_neg {q z zm : ℝ} (hq : 0 < q)
   simp only [two_mul, pow_add, div_pow, one_pow]
   field_simp
   ring
+
+/-! ## Division-free `[CommRing R]` synthesis and canonical aether stability theorem -/
+
+section OrderedRingSynthesis
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- **Division-free ordered-ring synthesis for the `q`-Toffoli on `q > 1`.**
+Over any strictly ordered commutative ring `R`, every `q > 1` simultaneously
+satisfies:
+1. strict positivity of the odd-channel diagonal numerator `q³(q⁴ + 1) > 0`,
+2. strict negativity of the forward target-flip numerator
+   `-(q - 1)(q + 1)(q⁶ + q⁴ + 2q² + 1) < 0`,
+3. strict positivity of the governing row-5 LP cone numerator
+   `q¹⁰ + q⁶ - q⁴ + q² - 1 > 0`, and
+4. strict dominance of the 5D radical-quotient condition bound
+   `(q² + 1)(q⁸ + q⁶ + 2q⁴ + q² + 1) > 4(q⁴ + q² + 1)`. -/
+theorem toffoli_convention_d_aether_poly {q : R} (hq : (1 : R) < q) :
+    0 < q ^ 3 * (q ^ 4 + 1) ∧
+    -((q - 1) * (q + 1) * (q ^ 6 + q ^ 4 + 2 * q ^ 2 + 1)) < 0 ∧
+    0 < q ^ 10 + q ^ 6 - q ^ 4 + q ^ 2 - 1 ∧
+    4 * (q ^ 4 + q ^ 2 + 1) <
+      (q ^ 2 + 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) := by
+  have hd : (0 : R) < q - 1 := sub_pos.mpr hq
+  have hsum : (0 : R) < q + 1 := by linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
+    positivity
+  · have hsex : (0 : R) < q ^ 6 + q ^ 4 + 2 * q ^ 2 + 1 := by positivity
+    have hprod : (0 : R) < (q - 1) * (q + 1) * (q ^ 6 + q ^ 4 + 2 * q ^ 2 + 1) :=
+      mul_pos (mul_pos hd hsum) hsex
+    linarith
+  · have hcone_id :
+        q ^ 10 + q ^ 6 - q ^ 4 + q ^ 2 - 1 =
+          1 + (q ^ 2 - 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 2) := by
+      ring
+    have hq2_sub : (0 : R) < q ^ 2 - 1 := by
+      have hf : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
+      rw [hf]
+      exact mul_pos hd hsum
+    have hcof : (0 : R) < q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 2 := by positivity
+    rw [hcone_id]
+    exact add_pos zero_lt_one (mul_pos hq2_sub hcof)
+  · have hkap_id :
+        (q ^ 2 + 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) -
+            4 * (q ^ 4 + q ^ 2 + 1) =
+          (q - 1) * (q + 1) *
+            (q ^ 8 + 3 * q ^ 6 + 6 * q ^ 4 + 5 * q ^ 2 + 3) := by
+      ring
+    have hcof2 : (0 : R) < q ^ 8 + 3 * q ^ 6 + 6 * q ^ 4 + 5 * q ^ 2 + 3 := by
+      positivity
+    have hdiff :
+        (0 : R) <
+          (q ^ 2 + 1) * (q ^ 8 + q ^ 6 + 2 * q ^ 4 + q ^ 2 + 1) -
+            4 * (q ^ 4 + q ^ 2 + 1) := by
+      rw [hkap_id]
+      exact mul_pos (mul_pos hd hsum) hcof2
+    linarith
+
+end OrderedRingSynthesis
+
+/-- **Canonical `q`-Toffoli LP-cone and amplitude theorem (`prop:toffoli-lp-stability`).**
+For every `q > 1` (in particular at the aether anchor `q₀`), the odd- and
+even-channel diagonals `P₇₇(q)` and `P₆₆(q)` are strictly positive, the
+target-flip amplitude `P₇₆(q)` is strictly negative, the governing row-5 LP
+cone coordinate `(G · t)₅(q)` is strictly positive, and `P₇₆(q) · ħ(q) ≤ 0`. -/
+theorem toffoli_lp_stability_convention_d {q : ℝ} (hq : 1 < q) :
+    0 < toffoliDiagonal q ∧
+    0 < toffoliP66 q ∧
+    toffoliFlipAmplitude q < 0 ∧
+    0 < coneCoordRow5 q ∧
+    toffoliFlipAmplitude q * toffoliConeCoord q ≤ 0 := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hpoly := toffoli_convention_d_aether_poly hq
+  refine ⟨toffoliDiagonal_pos hq0, toffoliP66_pos hq0,
+    toffoliFlip_neg_of_one_lt hq, ?_, toffoliFlip_mul_coneCoord_nonpos q hq0⟩
+  rw [coneCoordRow5_pos_iff]
+  simpa [coneRow5Numerator] using hpoly.2.2.1
 
 end QOU.Information

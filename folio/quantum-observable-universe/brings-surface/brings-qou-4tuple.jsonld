@@ -20,6 +20,10 @@
     "papers/quantum-observable-universe/blocks/def-so3-generators"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-brings-surface",
+  "cites": [
+    "references/blair2010",
+    "references/dragomir-tomassini2006"
+  ],
   "text": "brings-qou-4tuple.md",
   "provenance": "authored"
 }

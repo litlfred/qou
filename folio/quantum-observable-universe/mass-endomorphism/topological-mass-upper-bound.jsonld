@@ -29,7 +29,7 @@
     "descent-involution",
     "upper-bound"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.mass_upper_bound_localised",
+  "leanRef": "qou:QOU.Torsion.mass_upper_bound_localised",
   "text": "topological-mass-upper-bound.md",
   "leanSource": "topological-mass-upper-bound.lean",
   "provenance": "authored"

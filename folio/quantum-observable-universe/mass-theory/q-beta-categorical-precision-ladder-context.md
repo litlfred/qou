@@ -162,10 +162,9 @@ canonical basis or a Khovanov–Rozansky spectral sequence.
 
 Tables 2 and 3 above are computed
 at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and
-$c_5 = -(b^2 + 1/2)$. That producer is the first in the corpus to evaluate the
-boxed five-rung product itself: the block's previously declared producer
-stops at $N=3$, carries no $c_5$, and is
-not the generator of these tables at all — its own witness records
+$c_5 = -(b^2 + 1/2)$. This evaluation computes the
+boxed five-rung product directly, whereas an earlier three-rung calculation
+stopped at $N=3$, carried no $c_5$, and recorded
 $\varepsilon_{N=1} = 674.83$ ppm against the $+73.80$ ppm of the $N=1$ row,
 because its first rung is $\cos(\alpha_{N=1})$ rather than the boxed
 $\cos(\alpha - b\hbar_q^2/2)$.

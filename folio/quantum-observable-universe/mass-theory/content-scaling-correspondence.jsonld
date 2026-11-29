@@ -29,7 +29,7 @@
     "scaling",
     "braid-graph"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.SeminormalRep.seminormalRep_qJM",
+  "leanRef": "qou:QOU.SchurWeyl.SeminormalRep.seminormalRep_qJM",
   "text": "content-scaling-correspondence.md",
   "provenance": "authored"
 }

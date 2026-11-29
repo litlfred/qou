@@ -1,0 +1,772 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1111.6565v4",
+ "source": {
+  "file": "arxiv-1111.6565v4.pdf",
+  "sha256": "c4292535b5f29889ba4fe81d2353edd1818fa77670ee0c34ef88494946fc925a",
+  "bytes": 852084,
+  "pages": 29,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:35:02Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1111.6565",
+   "version": "4",
+   "primary_class": "math.OA",
+   "stamp_date": "21 Mar 2012"
+  },
+  "doi": null,
+  "title": "THE (q, t)-GAUSSIAN PROCESS",
+  "authors_raw": "NATASHA BLITVI\u0106",
+  "title_lines": [
+   "THE (q, t)-GAUSSIAN PROCESS"
+  ],
+  "abstract": "The (q, t)-Fock space Fq,t(H ), introduced in this paper, is a deformation of the q-Fock space of Bo\u02d9zejko and Speicher. The corresponding creation and annihilation operators now satisfy the commutation relation aq,t(f)aq,t(g)\u2217\u2212q aq,t(g)\u2217aq,t(f) = \u27e8f, g\u27e9H tN, with N denoting the usual number operator, and generate a Hilbert space representation of the Chakrabarti-Jagannathan deformed quantum oscillator algebra. The moments of the deformed \ufb01eld operator sq,t(h) := aq,t(h) + aq,t(h)\u2217, the present analogue of the Gaussian random variable, are encoded by the joint statistics of crossings and nestings in pair partitions. The restriction of the vacuum expectation state to the (q, t)-Gaussian algebra is not tracial for t\u0338 = 1. The q = 0 < t specialization yields a new single-parameter deformation of the full Boltzmann Fock space of free probability. This re\ufb01nement is particularly natural as the probability measure as- sociated with the deformed semicircular element turns out to be encoded via the Rogers-Ramanujan continued fraction, the t-Airy function, the t-Catalan numbers of Carlitz-Riordan, and the \ufb01rst- order statistics of the reduced Wigner process.",
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.12",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181105175035Z"
+  },
+  "title_raw": "THE (q, t)-GAUSSIAN PROCESS",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "THE ( q, t ) -GAUSSIAN PROCESS Keywords: Free probability; q -Gaussians; Fock spaces; Deformed oscillator algebras. 1. Introduction Non-commutative probability refers, in broad terms, to a generalization of the classical probability theory to encompass quantum observables. In particular, Kolmogorov\u2019",
+   "outline": "1. Introduction",
+   "text": "THE (q, t)-GAUSSIAN PROCESS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "Deformed Quantum Harmonic Oscillators",
+   "page": 6,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "General Brownian Motion",
+   "page": 7,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Combinatorial Preliminaries",
+   "page": 8,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Partitions",
+   "page": 8,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Permutations",
+   "page": 9,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Paths",
+   "page": 10,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "The (q,t)-Fock Space",
+   "page": 10,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "The (q,t)-Gaussian Processes",
+   "page": 15,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "The (Gq,t,q,t) -probability space",
+   "page": 15,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Joint and marginal statistics of (q,t)-Gaussian elements",
+   "page": 19,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 2,
+   "title": "The (q,t,q,t) -probability space",
+   "page": 22,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 1,
+   "title": "Case 0=q<t: ``t-deformed Free Probability''",
+   "page": 22,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "The t-semicircular element",
+   "page": 23,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  },
+  {
+   "level": 2,
+   "title": "First-order statistics of the Wigner process",
+   "page": 26,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 27,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "An example of a crossing [left] and nesting [right] of a pair partition V = {(e1, z1), . . . , (en, zn)} of [2n]",
+   "page": 8,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Example of three pair paritions on [2n] = {1, . . . , 6}:",
+   "page": 8,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Example of transforming the permutation \u03c3 = (231) into a pairpartition, with permutation inversions corresponding to crossings and coinversions to nestings",
+   "page": 10,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "If \u03c0(1) = k, then there are exactly k \u22121 elements from the set {2, . . . , n} that map under \u03c0 to an element in {1, . . . , k \u22121} and exactly n \u2212k elements from {2, . . . , n} that map to {k + 1, . . . , n}. Thus, there are k \u22121 elements j > 1 for which \u03c0(j) < \u03c0(1) and",
+   "page": 13,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "The equivalence class of (\u2217, \u2217, \u2217, 1, 1, 1) \u2208\u03c8\u22121(D6) in P2(6)",
+   "page": 16,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "The sequential pairing of openings and closures corresponding to the Dyck path of Figure 5, with an arrow denoting the currently considered closure. In the left \ufb01gure, there are four available (i.e. as of yet unpaired) openings. In the right \ufb01gure, the current closure is paired to the indicated open",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "Weighted path corresponding to Figure 5 for \u2225h\u2225H = 1. weight of current pair is therefore given by Pm",
+   "page": 19,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Recurrence (33): given \u03c0 \u2208NC2(2n) with (1, 2k) \u2208\u03c0 such that the chords contained in the interval I = {2, . . . , 2k \u22121} generate m nestings and those",
+   "page": 24,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "24"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1305,
+   "n_words": 191,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 6,
+   "n_chars": 15149,
+   "n_words": 2619,
+   "label_start": "1",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-001-11-deformed-quantum-harmonic-oscillators",
+   "number": "1.1",
+   "title": "Deformed Quantum Harmonic Oscillators",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2179,
+   "n_words": 372,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-002-12-general-brownian-motion",
+   "number": "1.2",
+   "title": "General Brownian Motion",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 3484,
+   "n_words": 596,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-003-2-combinatorial-preliminaries",
+   "number": "2",
+   "title": "Combinatorial Preliminaries",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 301,
+   "n_words": 45,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-004-21-partitions",
+   "number": "2.1",
+   "title": "Partitions",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2468,
+   "n_words": 492,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-005-22-permutations",
+   "number": "2.2",
+   "title": "Permutations",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2824,
+   "n_words": 515,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-006-23-paths",
+   "number": "2.3",
+   "title": "Paths",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 1021,
+   "n_words": 210,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-007-3-the-qt-fock-space",
+   "number": "3",
+   "title": "The (q,t)-Fock Space",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 15,
+   "n_chars": 10605,
+   "n_words": 2296,
+   "label_start": "10",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-008-4-the-qt-gaussian-processes",
+   "number": "4",
+   "title": "The (q,t)-Gaussian Processes",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 19,
+   "n_chars": 12506,
+   "n_words": 2390,
+   "label_start": "15",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-009-42-joint-and-marginal-statistics-of-qt-gaussian",
+   "number": "4.2",
+   "title": "Joint and marginal statistics of (q,t)-Gaussian elements",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 22,
+   "n_chars": 9322,
+   "n_words": 1592,
+   "label_start": "19",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-010-5-case-0qt-t-deformed-free-probability",
+   "number": "5",
+   "title": "Case 0=q<t: ``t-deformed Free Probability''",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 23,
+   "n_chars": 2079,
+   "n_words": 388,
+   "label_start": "22",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-011-51-the-t-semicircular-element",
+   "number": "5.1",
+   "title": "The t-semicircular element",
+   "level": 2,
+   "page_start": 23,
+   "page_end": 26,
+   "n_chars": 6288,
+   "n_words": 1094,
+   "label_start": "23",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-012-52-first-order-statistics-of-the-wigner-process",
+   "number": "5.2",
+   "title": "First-order statistics of the Wigner process",
+   "level": 2,
+   "page_start": 26,
+   "page_end": 27,
+   "n_chars": 6102,
+   "n_words": 1101,
+   "label_start": "26",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-013-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 27,
+   "page_end": 29,
+   "n_chars": 7862,
+   "n_words": 1223,
+   "label_start": "27",
+   "label_end": "29"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 16,
+  "toc_inferred_entries": 0,
+  "figure_entries": 8,
+  "figure_sequence_gaps": [
+   "figure 5"
+  ],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 15,
+  "chars_total": 83495,
+  "furniture_lines_stripped": 0
+ }
+}

@@ -64,5 +64,6 @@ export default conjecture({
     "rem:skein-generation-hadron-reading",
     "def:neutrino-knot",
     "prop:bn-mtc-action",
+    "def:borromean-baryon",
   ],
 });

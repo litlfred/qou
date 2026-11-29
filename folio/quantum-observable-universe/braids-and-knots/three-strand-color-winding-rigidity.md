@@ -13,7 +13,7 @@ $\zeta_3$ quadratic $M^2 = -M - 1$, hence $M^3 = \mathrm{Id}$. The trace
 identity is a Laurent identity in $q$ alone; the determinant
 identity is exactly the Hoefsmit constraint
 $\beta^2 = a_2 a_{-2} + 1$ on the binding amplitude
-([prop:hoefsmit-binding-amplitude](hoefsmit-binding-amplitude.md)). Both
+([Hoefsmit binding amplitude $b^2 = [3]_q / [2]_q^2$](hoefsmit-binding-amplitude.md)). Both
 hold over a generic commutative ring with $q$ a unit
 and with both $\beta$ and the axial entry $a_{-2}$ carried as constrained
 variables — $\beta^2 = a_{-2} a_2 + 1$ and $a_{-2} (1 - q^4) = q - q^{-1}$ — so

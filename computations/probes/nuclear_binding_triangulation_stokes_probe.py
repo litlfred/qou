@@ -1186,6 +1186,11 @@ def evaluate_section_d_gg_census_and_quotient_lp(
             "duality_gap_clarabel": res_item["duality_gap_str"],
             "kkt_primal_residual": res_item["kkt_primal_residual_str"],
             "kkt_dual_residual": res_item["kkt_dual_residual_str"],
+            # Declares which partition weight the `y_lambda` column holds
+            # (y_lambda_conflation_audit check D): the weight this file builds
+            # in `TwoRowSpechtEvaluator`, y_(n-r,r) = [n-2r+1]_q / [2]_q^n.
+            "weight_family": "markov_two_row_qint_over_q2int_pow_n",
+            "weight_formula": "y_(n-r,r)(q0) = [n-2r+1]_q / [2]_q^n, [m]_q = (q^m - q^-m)/(q - q^-1), [2]_q = q + q^-1",
             "two_row_channels": [
                 {
                     "shape": ch["shape"],

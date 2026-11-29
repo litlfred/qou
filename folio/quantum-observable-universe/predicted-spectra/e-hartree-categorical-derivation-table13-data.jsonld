@@ -13,7 +13,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table13-data",
   "kind": "table",
-  "title": "Data table 13 from conj:e-hartree-categorical-derivation",
+  "title": "Comparison of bare and dressed weighted character contributions across $\\lambda \\vdash 4$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],

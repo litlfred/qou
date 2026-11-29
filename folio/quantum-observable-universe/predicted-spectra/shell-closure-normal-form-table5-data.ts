@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:shell-closure-normal-form-table5-data", title: "Table 5 from prop:shell-closure-normal-form", uses: ["prop:shell-closure-normal-form"], tags: ["extracted-table"] });
+export default table({ label: "tbl:shell-closure-normal-form-table5-data", title: "Dominant Coxeter basis words and lengths for symmetric $(p, p)$ nuclei", uses: ["prop:shell-closure-normal-form"], tags: ["extracted-table"] });

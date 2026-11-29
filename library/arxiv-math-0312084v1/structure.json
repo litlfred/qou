@@ -1,0 +1,461 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0312084v1",
+ "source": {
+  "file": "0312084.pdf",
+  "sha256": "c075407b261434de86367d49ef2fec2fb62d8b052c0ac492ef0072136115c60b",
+  "bytes": 199470,
+  "pages": 14,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:12:19Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0312084",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "3 Dec 2003"
+  },
+  "doi": null,
+  "title": "Noncommutative Hypergeometry",
+  "authors_raw": "A. Yu. Volkov",
+  "title_lines": [
+   "NONCOMMUTATIVE HYPERGEOMETRY"
+  ],
+  "abstract": "A certain special function of the generalized hypergeometric vari- ety is shown to fulﬁll a host of useful noncommutative identities.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181031050745-04'00'"
+  },
+  "title_raw": "Noncommutative Hypergeometry",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "NONCOMMUTATIVE HYPERGEOMETRY Introduction Fix complex τ with Im τ > 0 – so that q = e iπτ and q − 1 /τ 2 = e − iπ/τ both be less than 1 in modulus – and consider the function ( q 2 e − 2 iπz ; q 2 ) ∞ ( e − 2 iπz/τ ; q − 2 /τ 2 ) ∞ where ( a ; b ) ∞ is the usual Pochhammer-style symbol for (1 − a )(",
+   "outline": "Introduction",
+   "text": "Noncommutative Hypergeometry",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "Two equations",
+   "page": 2,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Reflection formula",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Under Fourier transform",
+   "page": 3,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Tau-binomial theorem",
+   "page": 4,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "Beyond Fourier transform",
+   "page": 5,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "Going noncommutative",
+   "page": 6,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Breakdown",
+   "page": 7,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Case bold0mu mumu ||=1||=1Raw||=1||=1||=1||=1",
+   "page": 9,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Yang-Baxterization",
+   "page": 12,
+   "source": "outline",
+   "number": "9",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The denominator, numerator and whole of function γ. As an exercise, ﬁgure out what happens as τ approaches the real line. Will it matter on which half it lands?",
+   "page": 1,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "1"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Case |τ| = 1 in old and new frames",
+   "page": 10,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "10"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 237,
+   "n_words": 31,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1703,
+   "n_words": 371,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-1-two-equations",
+   "number": "1",
+   "title": "Two equations",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 2177,
+   "n_words": 409,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-2-reflection-formula",
+   "number": "2",
+   "title": "Reflection formula",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 1429,
+   "n_words": 282,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-3-under-fourier-transform",
+   "number": "3",
+   "title": "Under Fourier transform",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 1615,
+   "n_words": 298,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-004-4-tau-binomial-theorem",
+   "number": "4",
+   "title": "Tau-binomial theorem",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 2556,
+   "n_words": 485,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-005-5-beyond-fourier-transform",
+   "number": "5",
+   "title": "Beyond Fourier transform",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 1974,
+   "n_words": 414,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-006-6-going-noncommutative",
+   "number": "6",
+   "title": "Going noncommutative",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 3606,
+   "n_words": 749,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-007-7-breakdown",
+   "number": "7",
+   "title": "Breakdown",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 12,
+   "n_chars": 10627,
+   "n_words": 2205,
+   "label_start": "7",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-008-9-yang-baxterization",
+   "number": "9",
+   "title": "Yang-Baxterization",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 2821,
+   "n_words": 540,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-009-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 1932,
+   "n_words": 275,
+   "label_start": "13",
+   "label_end": "14"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 11,
+  "toc_inferred_entries": 0,
+  "figure_entries": 2,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 11,
+  "chars_total": 30677,
+  "furniture_lines_stripped": 0
+ }
+}

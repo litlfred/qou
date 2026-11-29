@@ -11,6 +11,7 @@ export default theorem({
   uses: [
     "thm:frobenius-codim-universal",
     "conj:knot-factor-frobenius-pairing",
+    "prop:atomic-mass-gb-nf",
   ],
   cites: ["kassel1995"],
   tags: [

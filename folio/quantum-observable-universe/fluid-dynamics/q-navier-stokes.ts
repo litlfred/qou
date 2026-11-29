@@ -21,7 +21,7 @@ export default definition({
   defines: ["q-navier-stokes"],
   title: "$q$-deformed Navier--Stokes equation",
   lean: {
-    ref: "qou:QOU.FluidDynamics.QNavierStokes",
+    ref: "qou:QNavierStokes",
     validation: "not_checked",
   },
   uses: [

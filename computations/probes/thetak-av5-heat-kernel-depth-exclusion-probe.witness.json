@@ -1,0 +1,94 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T20:43:13.660846+00:00",
+  "commitSha": "278cf468091ede17dfc9a45b28ccad0ed62b7428",
+  "assertions": [
+    {
+      "name": "proton_pin_cds1_algebraic_lock_residual",
+      "computed": "1.53286554240293e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-98",
+      "source": "cds1 proton-pin lock at q_at(110)"
+    },
+    {
+      "name": "nz_cartan_square_meridian_re_u_eq_log_q0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal.nz_half_log_sq_eq_log"
+    },
+    {
+      "name": "depth_one_n2_c3_bar_odd_and_reality_bound_excluded",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal.depthOne_heatKernel_excluded_for_figureEight"
+    },
+    {
+      "name": "depth_two_n3_recursion_coeffs_exact_bar_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "QOU.Nuclear.ThetaKHeatKernelDefinitionAndC3Bridge.depthTwoC3_injective_in_seed"
+    },
+    {
+      "name": "av5_channel_roundtrip_exact_sleak_identity",
+      "computed": "7.39374888645433e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "QOU.Transcendental.Nuclear.ThetaKAV5DefinitionReal.s_channel_at_uFromC3_eq_sleak"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "thetak-av5-heat-kernel-depth-exclusion-probe",
+  "scriptFile": "thetak_av5_heat_kernel_depth_exclusion_probe.py",
+  "scriptHash": "8786bf2eb026",
+  "scriptCommitSha": "278cf468091ede17dfc9a45b28ccad0ed62b7428",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/thetak_av5_heat_kernel_depth_exclusion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/thetak_av5_heat_kernel_depth_exclusion_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of the AV5 theta_K <-> c_3 Neumann-Zagier Cartan definition, scope-(b) reality-bound exclusion of N=2 depth-1 heat-kernel c_3 (theta_sq = -1.5482 < 0), and exact bar-parity of N=3 depth-2 recursion coefficients (qou-8vt2).",
+  "parameters": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "q0_anchor": "proton",
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "c3_depth1_N2_proton_85dps": "-0.004562406242580847026908188980089701931522586644074020864762746488880707203820466944441",
+    "theta_sq_depth1_N2_proton_85dps": "-1.548205697913101093618122417528077185303883418600925482882557236142073679997642003276",
+    "n3_depth2_a1_proton_85dps": "0.03213624917671424779409089844390162866663262908124568049779290105774371995210603984789",
+    "n3_depth2_a2_proton_85dps": "0.000209975044824586648885686464861069256401355709206279730034846003547221705432059749006",
+    "n3_critical_seed_c1_sleak_zero_85dps": "-9514.211392651506305634056869601443404123054279211705178975163660156686340302345847315"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:hausdorff-dimension-recurrence-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:hausdorff-dimension-recurrence",
+  "title": "Comparison of classical and $q$-deformed entropy, Lyapunov exponent, and Hausdorff dimension",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hausdorff-dimension-recurrence"
   ],

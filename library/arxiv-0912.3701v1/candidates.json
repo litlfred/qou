@@ -1,0 +1,136 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0912.3701v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "1328dea896226d71622451bbce012a4492b81c95e52fbdb69df6da5ceee38183",
+  "file": "0912.3701v1.pdf"
+ },
+ "provenance": {
+  "title": "Representations of A-type Hecke algebras 1 Introduction",
+  "authors": "A.P. Isaeva and O. Ogievetskyb",
+  "arxiv": {
+   "id": "0912.3701",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "18 Dec 2009"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 8,
+  "by_kind": {
+   "proposition": 8
+  },
+  "formalization_candidates": 8
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "1",
+   "name": null,
+   "statement": "The set of Jucys - Murphy elements {yi} (i = 1, . . . , M + 1) generates a",
+   "section_file": "sections/sec-001-2-a-type-hecke-algebras-and-jucys---murphy-eleme.md",
+   "section_title": "A-Type Hecke algebras and Jucys - Murphy elements",
+   "pages": "2-4",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "3",
+   "name": null,
+   "statement": "Let \u039b = (a1, . . . , ai, ai+1, . . . , aM+1) \u2208Spec(y1, . . . , yM+1) be a possible",
+   "section_file": "sections/sec-002-3-generalization-of-the-approach-of-1-to-the-hec.md",
+   "section_title": "Generalization of the approach of [1] to the Hecke algebra case",
+   "pages": "4-5",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "4",
+   "name": null,
+   "statement": "Consider the string \u039b = (a1, . . . , an) of numbers ai = q2mi, where mi \u2208Zi",
+   "section_file": "sections/sec-002-3-generalization-of-the-approach-of-1-to-the-hec.md",
+   "section_title": "Generalization of the approach of [1] to the Hecke algebra case",
+   "pages": "4-5",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "5",
+   "name": null,
+   "statement": "There is a bijection between the set T(n) of the standard Young tableaux",
+   "section_file": "sections/sec-002-3-generalization-of-the-approach-of-1-to-the-hec.md",
+   "section_title": "Generalization of the approach of [1] to the Hecke algebra case",
+   "pages": "4-5",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "6",
+   "name": null,
+   "statement": "There is a bijection between the set T(n) of the standard Young tableaux",
+   "section_file": "sections/sec-003-4-coloured-young-graph-and-explicit-construction.md",
+   "section_title": "Coloured Young graph and explicit construction of idempotents e\u03b1",
+   "pages": "5-9",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "7",
+   "name": null,
+   "statement": "Ocneanu\u2019s traces of idempotents e([\u03bd]|\u03bb|), e([\u03bd\u2032]|\u03bb|) corresponding to",
+   "section_file": "sections/sec-003-4-coloured-young-graph-and-explicit-construction.md",
+   "section_title": "Coloured Young graph and explicit construction of idempotents e\u03b1",
+   "pages": "5-9",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "7",
+   "name": null,
+   "statement": "can be generalized. Let T be a quantum matrix satisfying",
+   "section_file": "sections/sec-003-4-coloured-young-graph-and-explicit-construction.md",
+   "section_title": "Coloured Young graph and explicit construction of idempotents e\u03b1",
+   "pages": "5-9",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "8",
+   "name": null,
+   "statement": "The quantum traces (for the de\ufb01nition of the quantum trace see e.g.",
+   "section_file": "sections/sec-003-4-coloured-young-graph-and-explicit-construction.md",
+   "section_title": "Coloured Young graph and explicit construction of idempotents e\u03b1",
+   "pages": "5-9",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

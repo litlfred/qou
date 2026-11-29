@@ -9,6 +9,7 @@ export default definition({
     "def:adelic-base-ring",
     "def:motivic-mass-measure",
     "def:spatial-realization-functor",
+    "def:algebraic-quantum-volume",
   ],
   cites: ["tate1967", "kashaev1997", "murakami-murakami2001"],
   lean: {

@@ -1848,5 +1848,7 @@
    "b": 2,
    "deg": 250
   }
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read"
 }

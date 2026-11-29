@@ -8,6 +8,6 @@ export default definition({
   lean: { ref: "qou:QOU.Hadron",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["def:exceptional-divisor"],
   examples: ["rem:hadron-operations", "rem:knot-factorization", "rem:knot-particle-dictionary"],
 });

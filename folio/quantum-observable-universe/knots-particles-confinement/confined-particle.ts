@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.BraidsAndKnots.ConfinedParticle",
     validation: "not_checked",
   },
-  uses: [],
+  uses: ["def:confinement-level"],
   tags: [
     "confinement",
     "particle",

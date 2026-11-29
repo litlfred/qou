@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sparks2011",
+  "library": {
+    "docId": "arxiv-1004.2461v2",
+    "dir": "library/arxiv-1004.2461v2",
+    "pdf": "library/arxiv-1004.2461v2/1004.2461v2.pdf",
+    "stage": "candidates",
+    "pages": 58,
+    "sections": 9,
+    "arxiv": "1004.2461v2"
+  },
+  "type": "article-journal",
+  "title": "Sasaki-Einstein Manifolds",
+  "author": [
+    {
+      "family": "Sparks",
+      "given": "James"
+    }
+  ],
+  "container-title": "Surveys in Differential Geometry",
+  "volume": "16",
+  "issue": "1",
+  "page": "265-324",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.4310/SDG.2011.v16.n1.a6",
+  "URL": "https://arxiv.org/abs/1004.2461",
+  "note": "arXiv:1004.2461v2, ingested at library/arxiv-1004.2461v2/ (58 pp., 9 sections, 67 candidates); Crossref-verified DOI 10.4310/SDG.2011.v16.n1.a6."
+}

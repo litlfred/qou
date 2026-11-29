@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "komendarczyk2010",
+  "library": {
+    "docId": "arxiv-0906.3494v2",
+    "dir": "library/arxiv-0906.3494v2",
+    "pdf": "library/arxiv-0906.3494v2/0906.3494v2.pdf",
+    "stage": "candidates",
+    "pages": 19,
+    "sections": 13,
+    "arxiv": "0906.3494v2"
+  },
+  "type": "article-journal",
+  "title": "The third order helicity of magnetic fields via link maps. II",
+  "author": [
+    {
+      "family": "Komendarczyk",
+      "given": "Rafał"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "51",
+  "issue": "12",
+  "page": "122702",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1063/1.3516611",
+  "URL": "https://doi.org/10.1063/1.3516611",
+  "note": "Held at library/arxiv-0906.3494v2/ (arXiv:0906.3494v2, 19 pp., 13 sections, ingested 2026-11-28 for beans qou-1q3m, qou-hrz3); Crossref-verified J. Math. Phys. 51(12), 122702 (2010), DOI 10.1063/1.3516611. Euclidean ℝ³ sequel to [komendarczyk2008] requested in docs/audits/2026-08-01-em-linking-reads-round1.md: extends [laurence-stredulinsky2000] and [laurence-stredulinsky2000cras] to arbitrary volume-preserving fields on pairwise disjoint unlinked handlebodies T_1 ∪ T_2 ∪ T_3 ⊂ ℝ³ via configuration-space Green forms on Conf_3(ℝ³) (Thm. 2.1 & Key Lemma 2.3) and proves the flat-space L²-energy lower bound in terms of |H_{123}(B; T)|, minimal inter-tube distance r_T, and first Neumann eigenvalue λ_{1,N} (Thm. 2.6)."
+}

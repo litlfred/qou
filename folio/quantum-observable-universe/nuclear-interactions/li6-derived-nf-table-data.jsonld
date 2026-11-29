@@ -13,7 +13,7 @@
   ],
   "label": "tbl:li6-derived-nf-table-data",
   "kind": "table",
-  "title": "Data table from ex:li6-derived-nf",
+  "title": "Stepwise nucleon assembly and confinement-operator regime transitions for ${}^6\\mathrm{Li}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-li6-derived-nf"
   ],

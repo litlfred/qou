@@ -635,7 +635,7 @@ theorem kantorovich_lp_attained_on_min_sector {K : Type*} [Field K] {ι : Type*}
 def planckTickChart {K : Type*} [Field K] (q : K) : K := q / (q - 1)
 
 /-- Per-step Reeb share / quantum Planck constant `ħ_q = 1 - q⁻¹`. -/
-def hbarChart {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
 
 /-- Electronic / hadronic per-tick energy scale `E₀(q) = m_e / (q * (q - 1))`. -/
 def hadronicScaleChart {K : Type*} [Field K] (m_e q : K) : K := m_e / (q * (q - 1))
@@ -646,14 +646,14 @@ by the Planck circuit tick `t_P = q / (q - 1)` (equivalently multiplying by `ħ_
 the hadronic energy scale `E₀ = m_e / (q * (q - 1))` (`CategoricalLagrangianTwoTermBridge.hadronicScale`). -/
 theorem three_unit_chart_bridge {K : Type*} [Field K] (m_e q : K)
     (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
-    (m_e * lightconeSpeed q ^ 2) / planckTickChart q = m_e * lightconeSpeed q ^ 2 * hbarChart q ∧
-      m_e * lightconeSpeed q ^ 2 * hbarChart q = hadronicScaleChart m_e q ∧
+    (m_e * lightconeSpeed q ^ 2) / planckTickChart q = m_e * lightconeSpeed q ^ 2 * hbarQ q ∧
+      m_e * lightconeSpeed q ^ 2 * hbarQ q = hadronicScaleChart m_e q ∧
       hadronicScaleChart m_e q = QOU.CategoricalLagrangianTwoTermBridge.hadronicScale m_e q := by
   have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
   refine ⟨?_, ?_, rfl⟩
-  · unfold lightconeSpeed planckTickChart hbarChart
+  · unfold lightconeSpeed planckTickChart hbarQ
     field_simp [hq0, hsub]
-  · unfold lightconeSpeed hbarChart hadronicScaleChart
+  · unfold lightconeSpeed hbarQ hadronicScaleChart
     field_simp [hq0, hsub]
 
 end KantorovichShadowPriceAndUnitCharts

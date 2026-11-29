@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:bar-involution-grading-lean-proofs",
   interprets: "def:bar-involution",
-  title: "The $\\mathbb{Z}/2\\mathbb{Z}$ bar-grading: Lean $\\leftrightarrow$ paper proof bridge",
+  title: "Algebraic identities of the $\\mathbb{Z}/2\\mathbb{Z}$ bar-grading and its projections",
   uses: [
     "def:bar-involution",
   ],

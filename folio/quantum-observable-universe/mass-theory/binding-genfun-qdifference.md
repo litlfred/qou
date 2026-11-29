@@ -65,7 +65,7 @@ the binding series.
 > depth $d$; the depth never enters the argument, only the degrees do.
 > This exclusion is proved.
 >
-> **Scope (b), structural exclusion, invariant cited.** The parity is the
+> **Structural exclusion via Newton slopes.** The parity is the
 > Newton-slope invariant: $L_{\mathcal{K}}$ is pure isoclinic of slope
 > $\tfrac12$ at infinity, every rank-1 $q$-difference module has *integer*
 > slope, and Newton slopes are additive on sub- and quotient modules.

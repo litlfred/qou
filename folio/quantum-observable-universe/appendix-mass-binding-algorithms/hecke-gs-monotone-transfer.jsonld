@@ -37,7 +37,7 @@
     "transfer-matrix",
     "bratteli-diagram"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.TemperleyLiebTower.markov_branching_general",
+  "leanRef": "qou:QOU.QBeta.TemperleyLiebTower.markov_branching_general",
   "text": "hecke-gs-monotone-transfer.md",
   "provenance": "authored"
 }

@@ -14,6 +14,9 @@
   "label": "thm:generation-completeness",
   "kind": "theorem",
   "title": "Generation completeness: all embeddable knots are reachable",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
+  ],
   "tags": [
     "completeness",
     "skein",
@@ -23,7 +26,7 @@
     "spectral-filter",
     "embeddability"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.generation_completeness",
+  "leanRef": "qou:QOU.Archimedean.generation_completeness",
   "text": "generation-completeness.md",
   "leanSource": "generation-completeness.lean",
   "provenance": "authored"

@@ -58,11 +58,15 @@ holomorphic harmonics need only the sphere and **one** torus `E`.
 * The **Laplace (Maass) spectrum** of `B`. It is transcendental and belongs in
   `QOU/Transcendental/`.
 
-## Caution for an existing file
+## Cross-check with `BringPrymRiemannRochGenerations` (`qou-efxy`)
 
-`QOU/StandardModel/BringPrymRiemannRochGenerations.lean` models `H⁰(B, K) ≅ V_std = [4,1]`.
-Item 2 says it is `[4,1] ⊗ sgn`. The two agree on `A₅`. They differ on `S₄`:
-`Hom_{S₄}([2,1,1,1], 1) = 0`. Flagged to the χ = −6 thread.
+`QOU/StandardModel/BringPrymRiemannRochGenerations.lean` originally modelled `H⁰(B, K)` as
+untwisted `V_std = [4,1]`; §3b and §4b of that module now carry the full `[2,1,1,1] = [4,1] ⊗ sgn`
+recheck (`no_c5_a5_s5_s4_s3xs2_fixed_in_any_alt_pic3_extension`, `bringAltF3_stabilizer_subspaces`,
+`h0K_s5_a5_and_s4_forbid_trivial_pairing`, and `h0K_a4_unlocks_pairing_and_s4_sign_equivariance`):
+`S₅`- and `A₅`-breaking survive unchanged, whereas `Pic⁰(B)[3]^{S₄} = 0` and
+`Hom_{S₄}([2,1,1,1], 1) = 0`, with the maximal Kummer stabilizer and pairing unlock shifting to
+`A₄ = S₄ ∩ A₅` (`8` non-trivial `A₄`-fixed `3`-torsion classes, `dim Hom_{A₄}([2,1,1,1], 1) = 1`).
 
 Everything is integer arithmetic. No empirical value enters.
 

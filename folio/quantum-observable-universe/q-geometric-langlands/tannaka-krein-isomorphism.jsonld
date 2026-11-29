@@ -28,7 +28,7 @@
     "quantum-group",
     "reconstruction"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.IsTannakaKreinDual",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.IsTannakaKreinDual",
   "text": "tannaka-krein-isomorphism.md",
   "leanSource": "tannaka-krein-isomorphism.lean",
   "provenance": "authored"

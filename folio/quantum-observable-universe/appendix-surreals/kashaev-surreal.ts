@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:kashaev-surreal",
   title:
     "Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity",
-  lean: { ref: "qou:QOU.Observations.AppendixSurreals.KashaevSurreal", validation: "stub" },
+  lean: { ref: "qou:QOU.AppendixSurreals.KashaevSurreal", validation: "stub" },
   tags: [
     "tier:famous",
     "surreal-numbers",
@@ -35,6 +35,9 @@ export default conjecture({
   cites: [
     "kashaev1997",
     "murakami-murakami2001",
+    "andersen-hansen2006",
+    "murakami2004a",
+    "murakami2008-acta-vietnam",
     "berarducci-mantova2018",
     "ecalle1981",
     "garoufalidis-zagier-2024",

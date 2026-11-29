@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kikuchi2023",
+  "library": {
+    "docId": "arxiv-2311.15631v3",
+    "dir": "library/arxiv-2311.15631v3",
+    "pdf": "library/arxiv-2311.15631v3/2311.15631v3.pdf",
+    "stage": "candidates",
+    "pages": 30,
+    "sections": 9,
+    "arxiv": "2311.15631v3"
+  },
+  "type": "article",
+  "title": "Classification of connected étale algebras in pre-modular fusion categories up to rank three",
+  "author": [
+    {
+      "family": "Kikuchi",
+      "given": "Ken"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2311.15631",
+  "note": "arXiv:2311.15631 [math.QA]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2311.15631v3/. Rated supporting in the bean qou-jl8h library relevance triage (connected etale algebras in pre-modular fusion categories of rank <= 3)."
+}

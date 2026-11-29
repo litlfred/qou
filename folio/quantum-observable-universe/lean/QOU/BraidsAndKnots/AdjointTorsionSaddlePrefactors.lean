@@ -69,9 +69,10 @@ $(-2,3,7)$ pretzel (`m016`), and the 2-component lepton / electroweak links:
      and `Δ_τ(q,q⁻¹) < 0 < Δ_e(q,q⁻¹) < Δ_μ(q,q⁻¹)` (inverting physical mass order $e < \mu < \tau$),
      while diagonal symmetrized Alexander polynomials of `T(2, 2k)` reproduce `[k]_q` (`k = 1..4`).
 
--- Ref: [dimofte-garoufalidis2013] Dimofte & Garoufalidis, Adv. Theor. Math. Phys. 17 (2013), arXiv:1202.6268
+-- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013), 1253–1315; arXiv:1202.6268, Defns. 1.1–1.2, Thms. 1.3–1.4
 -- Ref: [ohtsuki2016] Ohtsuki, Quantum Topol. 7 (2016) 669-735
--- Ref: [garoufalidis-gu-marino2023peacock] Garoufalidis, Gu & Marino, Commun. Math. Phys. 386 (2021), arXiv:2012.00062
+-- Ref: [garoufalidis-gu-marino2021] Garoufalidis, Gu & Mariño, Commun. Math. Phys. 386 (2021), 469–493; arXiv:2007.10190
+-- Ref: [garoufalidis-gu-marino2023peacock] Garoufalidis, Gu & Mariño, Res. Math. Sci. 10 (2023), Paper No. 29; arXiv:2012.00062, §3.1 eq. (60)
 -/
 
 set_option autoImplicit false

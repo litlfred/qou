@@ -17,7 +17,7 @@ export default proposition({
   lean: { ref: "qou:QOU.MassTheory.tau_leptonic_universality",
     validation: "not_checked",
   },
-  uses: ["prop:lepton-continuant-recurrence"],
+  uses: ["prop:lepton-continuant-recurrence", "rem:force-knot-identification"],
   authorNotes: [
     {
       kind: "note",
