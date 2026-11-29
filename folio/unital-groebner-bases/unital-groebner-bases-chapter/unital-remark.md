@@ -9,4 +9,4 @@ $$
 $$
 
 *Editorial note.* [Definition 5.2](#def:unital) lists two conditions; "the
-third condition" and "the second condition" are kept as printed.
+third condition" and "the second condition" are kept as printed. **Settled 2026-11-29 (delegated by the author):** Read as "the second condition follows if the first condition holds": when $\mathcal{B}$ is closed under multiplication, $\alpha\cdot\LM(g_\gamma)\cdot\beta$ is a basis element and condition 1 gives condition 2.

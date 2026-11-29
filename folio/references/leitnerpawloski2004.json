@@ -31,7 +31,7 @@
     ]
   },
   "URL": "https://arxiv.org/abs/math/0409565",
-  "note": "Corrected 2026-06-23 (doth, author-confirmed arXiv id): title was a fabricated 'On the morphisms of non-commutative formal groups' — the actual paper at arXiv:math/0409565v2 is 'Unital Gröbner Bases over Arbitrary Commutative Ground Rings' (verified vs local library/arxiv-math-0409565v2/0409565v2.pdf + bib-qa-verifications.json; matches the unital-groebner-bases folio paper). Given-name corrected Jan Pawłowski → Robert Pawloski. This is the Gröbner paper; PDF-verified to contain NO inner products / intertwiners — The agent-fabricated separate pawlowski-leitner-rep entry (a 2026-05-19 wrong-work-split) is DEPRECATED per author 2026-06-24: there is ONE Pawloski-Leitner paper (this one), and its inner-product / intertwiner citation sites (pawlowski-leitner-inner-product.lean, RepresentationTheory.lean) were rewired to this key; inline .lean titles corrected. See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §B. ERRATA (25 recorded, 4 suspected and put to the author): each deviation of qou from the printed text, with its nature and reason, is listed in folio/unital-groebner-bases and in the errata field of this entry.",
+  "note": "Corrected 2026-06-23 (doth, author-confirmed arXiv id): title was a fabricated 'On the morphisms of non-commutative formal groups' — the actual paper at arXiv:math/0409565v2 is 'Unital Gröbner Bases over Arbitrary Commutative Ground Rings' (verified vs local library/arxiv-math-0409565v2/0409565v2.pdf + bib-qa-verifications.json; matches the unital-groebner-bases folio paper). Given-name corrected Jan Pawłowski → Robert Pawloski. This is the Gröbner paper; PDF-verified to contain NO inner products / intertwiners — The agent-fabricated separate pawlowski-leitner-rep entry (a 2026-05-19 wrong-work-split) is DEPRECATED per author 2026-06-24: there is ONE Pawloski-Leitner paper (this one), and its inner-product / intertwiner citation sites (pawlowski-leitner-inner-product.lean, RepresentationTheory.lean) were rewired to this key; inline .lean titles corrected. See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §B. ERRATA (25 recorded, 4 settled by the author's delegated ruling of 2026-11-29): each deviation of qou from the printed text, with its nature and reason, is listed in folio/unital-groebner-bases and in the errata field of this entry.",
   "errata": [
     {
       "id": "ugb-example-pbw",
@@ -77,8 +77,8 @@
         "sourceFile": "folio/unital-groebner-bases/introduction/ugb-main-theorem-statement.md"
       },
       "nature": "mathematical",
-      "status": "suspected",
-      "description": "\"Let $R$ be a commutative algebra with unity\" is kept as printed; the standing hypothesis of §2 reads \"$R$ is a commutative ring with unity\".",
+      "status": "settled",
+      "description": "\"Let $R$ be a commutative algebra with unity\" is kept as printed; the standing hypothesis of §2 reads \"$R$ is a commutative ring with unity\". **Settled 2026-11-29 (delegated by the author):** Read as \"commutative ring with unity\", the standing hypothesis of §2.",
       "usedIn": [
         "folio/unital-groebner-bases/introduction/ugb-main-theorem-statement.md"
       ],
@@ -247,8 +247,8 @@
         "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
       },
       "nature": "mathematical",
-      "status": "suspected",
-      "description": "The coefficient $\\lambda_{k_1} - \\lambda_{k_2} c_{k_2}/c_{k_1}$ in the last line is kept as printed. With $S$ as defined above, collecting the terms in $u_{k_1} \\cdot g_{\\gamma_{k_1}} \\cdot v_{k_1}$ gives $\\lambda_{k_1} + \\lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that follows does not depend on this coefficient.",
+      "status": "settled",
+      "description": "The coefficient $\\lambda_{k_1} - \\lambda_{k_2} c_{k_2}/c_{k_1}$ in the last line is kept as printed. With $S$ as defined above, collecting the terms in $u_{k_1} \\cdot g_{\\gamma_{k_1}} \\cdot v_{k_1}$ gives $\\lambda_{k_1} + \\lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that follows does not depend on this coefficient. **Settled 2026-11-29 (delegated by the author):** The coefficient is corrected to $\\lambda_{k_1} + \\lambda_{k_2} c_{k_2}/c_{k_1}$.",
       "usedIn": [
         "folio/unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md"
       ],
@@ -366,8 +366,8 @@
         "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md"
       },
       "nature": "mathematical",
-      "status": "suspected",
-      "description": "The first sentence is kept as printed: it states $\\sum_i c_i = 0$, while the last line of the computation uses $c_1 a_1 + \\cdots + c_n a_n = 0$, the coefficient of $\\alpha$ in $f$.",
+      "status": "settled",
+      "description": "The first sentence is kept as printed: it states $\\sum_i c_i = 0$, while the last line of the computation uses $c_1 a_1 + \\cdots + c_n a_n = 0$, the coefficient of $\\alpha$ in $f$. **Settled 2026-11-29 (delegated by the author):** The hypothesis is read as $c_1 a_1 + \\cdots + c_n a_n = 0$, as the proof uses.",
       "usedIn": [
         "folio/unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md"
       ],
@@ -451,8 +451,8 @@
         "sourceFile": "folio/unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.md"
       },
       "nature": "mathematical",
-      "status": "suspected",
-      "description": "[Definition 5.2](#def:unital) lists two conditions; \"the third condition\" and \"the second condition\" are kept as printed.",
+      "status": "settled",
+      "description": "[Definition 5.2](#def:unital) lists two conditions; \"the third condition\" and \"the second condition\" are kept as printed. **Settled 2026-11-29 (delegated by the author):** Read as \"the second condition follows if the first condition holds\": when $\\mathcal{B}$ is closed under multiplication, $\\alpha\\cdot\\LM(g_\\gamma)\\cdot\\beta$ is a basis element and condition 1 gives condition 2.",
       "usedIn": [
         "folio/unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.md"
       ],
@@ -464,6 +464,7 @@
     "source": "folio/unital-groebner-bases",
     "generatedBy": "scripts/sync-reference-errata.py",
     "count": 25,
-    "suspected": 4
+    "suspected": 0,
+    "settled": 4
   }
 }

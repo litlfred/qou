@@ -66,4 +66,4 @@ $\lambda_{k_1} - \lambda_{k_2} c_{k_2}/c_{k_1}$ in the last line is kept as
 printed. With $S$ as defined above, collecting the terms in
 $u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}$ gives
 $\lambda_{k_1} + \lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that follows does
-not depend on this coefficient.
+not depend on this coefficient. **Settled 2026-11-29 (delegated by the author):** The coefficient is corrected to $\lambda_{k_1} + \lambda_{k_2} c_{k_2}/c_{k_1}$.

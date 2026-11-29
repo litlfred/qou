@@ -20,4 +20,4 @@ which gives the desired result.
 and "$c_1 a_1 + \cdots c_n a_n$"; the missing $+$ is written. (b) The first
 sentence is kept as printed: it states $\sum_i c_i = 0$, while the last line of
 the computation uses $c_1 a_1 + \cdots + c_n a_n = 0$, the coefficient of
-$\alpha$ in $f$.
+$\alpha$ in $f$. **Settled 2026-11-29 (delegated by the author):** The hypothesis is read as $c_1 a_1 + \cdots + c_n a_n = 0$, as the proof uses.

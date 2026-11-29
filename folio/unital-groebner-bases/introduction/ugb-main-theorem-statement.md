@@ -13,4 +13,4 @@ $\mathcal{G}$. Then:
 *Editorial notes.* (a) The source has "a $k$-module isomorphism" in (1); no $k$
 is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.
 (b) "Let $R$ be a commutative algebra with unity" is kept as printed; the
-standing hypothesis of §2 reads "$R$ is a commutative ring with unity".
+standing hypothesis of §2 reads "$R$ is a commutative ring with unity". **Settled 2026-11-29 (delegated by the author):** Read as "commutative ring with unity", the standing hypothesis of §2.
