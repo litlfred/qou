@@ -184,3 +184,22 @@ finish one interior-point iteration in the generic MPFR solver after 15 minutes 
 - **Three-body gap.** g* − g_chain ≈ 4.4830. Pimsner–Popa (λ(TL_9, TL_6) = q⁶/(q²+1)⁶) repairs give only g* − g_chain ≤ 6.396 (PR #10278); any repair that keeps w_chain fixed stops above 4.48.
 - **Solver.** The 1944 LP rows factor exactly with rank 250 (1 + 6 alone characters + 243 words V₀ᵃV₁ᵇV₂ᶜB₀^{m₀}B₁^{m₁}, from V³ = 1 + h²V − h²V²). The factored solve reproduces the dense objective to 8e-60, 1.7× faster.
 - **Scope.** The cut is at the rational q̂, not at the irrational q₀; an interval in q is not yet done.
+
+### Round 5b: the cut holds on a ball in q, and the certificate is committed
+
+The rational certificate is committed as `computations/probes/collision_height/a3-matrix-test-certificate.json`. It contains μ, Ŷ_λ, the mixture weights and the costs, all as rationals. `collision_height_cut_probe.py` checks it in about 11 s without the solver, rebuilding the words and Gram forms in ball arithmetic (arb, 600 bits) for every q in q̂ ± r.
+
+| radius r | blend ε | g_L | g_R | width |
+|---|---|---|---|---|
+| 1e-50 | 1e-44 | 23.40209222910499018502094308263782228667215987428922… | 23.40209222910499018502094308263782228667215998039416… | 1.06e-43 |
+| 1e-30 | 1e-24 | 23.4020922291049901850209430700515… | 23.4020922291049901850209536805… | 1.06e-23 |
+| 1e-12 | 1e-6 | 23.40209221651870711… | 23.40210282701276108… | 1.06e-5 |
+| 1e-9 | 1e-3 | 23.40207964281881341… | 23.41269013687588519… | 1.06e-2 |
+
+The width is set by ε. The lower end moves by about 1.3e4·r, which is a ball-arithmetic overestimate. So even over r = 1e-9, which is far wider than the CODATA uncertainty of the proton pin, g* is pinned to 23.4021 ± 0.011. The chained bound 18.919… has not yet been extended in q, so the q-uniform statement of the three-body gap still waits on that.
+
+Lean: `QOU.Confinement.CollisionSDP` now also proves the certificate-construction steps, all sorry-free:
+- `blend_posSemidef` and `blend_posSemidef_of_div_le` (blend toward a strict point);
+- `shift_trace_dist_le`, `shifted_dual` and `weak_duality_shifted` (shifted dual matrix);
+- `dual_height_lipschitz` (parameter extension);
+- `inf'_height_dual` and `weak_duality_inf'` (the dual height as a finite minimum).

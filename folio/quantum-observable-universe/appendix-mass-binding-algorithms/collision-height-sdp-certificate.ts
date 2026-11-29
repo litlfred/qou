@@ -22,8 +22,9 @@ export default algorithm({
   },
   computation: {
     engine: "python+rust",
-    script: "computations/probes/collision_height/exact_cut.py",
-    status: "experimental",
+    script: "computations/probes/collision_height/collision_height_cut_probe.py",
+    witness: ["computations/probes/collision_height/collision-height-cut-probe.witness.json"],
+    status: "verified",
   },
   tags: [
     "mba",
@@ -37,7 +38,7 @@ export default algorithm({
       kind: "status",
       date: "2026-11-29",
       body:
-        "Scripts are still in the session scratch area and are being promoted to `computations/probes/collision_height/` with witnesses; the `computation.script` path names their destination. The chained lower bound is interval-certified; the full three-particle cut is being certified over Q. Bean and PR: #10163.",
+        "The rational certificate is committed as `computations/probes/collision_height/a3-matrix-test-certificate.json` and is checked by the probe in about 11 s. The solver and the chained relaxation remain in the session scratch area; the chained bound is interval-certified but not yet a committed probe. PR #10163.",
     },
   ],
 });
