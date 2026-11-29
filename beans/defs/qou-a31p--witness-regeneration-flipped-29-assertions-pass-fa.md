@@ -1,13 +1,13 @@
 ---
 # qou-a31p
 title: Witness regeneration flipped 29 assertions PASS->FAIL and every blocking gate stayed green
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T14:00:03Z
-updated_at: 2026-10-04T15:14:26Z
+updated_at: 2026-11-29T10:08:25Z
 parent: qou-5vkl
 ---
 
@@ -145,3 +145,9 @@ passes back into the tree for one commit.
 Was in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
 
 In-progress in Round 99 PR litlfred/qou#8444.
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): The remaining ask is to make the failed-assertion ratchet blocking (scripts/precision-gates.sh:208, blocking=no). Owner ruling 2026-11-27 (owner-rulings.md:216): no red pre-merge gates except KG JSON-LD; all QA runs after merge.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

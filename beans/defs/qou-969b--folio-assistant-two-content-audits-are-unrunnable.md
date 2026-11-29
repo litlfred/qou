@@ -1,14 +1,14 @@
 ---
 # qou-969b
 title: 'folio-assistant: two content audits are unrunnable against a multi-paper folio'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - close-candidate
 created_at: 2026-09-02T21:49:25Z
-updated_at: 2026-10-04T15:19:14Z
+updated_at: 2026-11-29T10:08:25Z
 parent: qou-5vkl
 ---
 
@@ -73,3 +73,9 @@ The bug and its one-argument fix are unchanged. Only the impact claim shrinks: i
 corpus-wide witnesses, not the per-block verdicts.
 
 In-progress in Round 98 PR litlfred/qou#8442.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Both scripts now take --paper: folio-assistant-sci/pipeline/conjectural-propagation-audit.ts:44-59 (requirePaper(_paperArg)) and conditional-class-banner-audit.ts:45-46.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

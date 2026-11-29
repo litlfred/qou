@@ -1,13 +1,13 @@
 ---
 # qou-4kc0
 title: Detector-report witnesses contaminate the witness-copy index — measured, only the self case fixed
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T07:31:18Z
-updated_at: 2026-10-04T15:18:50Z
+updated_at: 2026-11-29T10:08:24Z
 parent: qou-5vkl
 ---
 
@@ -108,3 +108,9 @@ Option 4. The gate stays correct in the strict direction for the self case and
 keeps under-reporting by an unmeasured amount for the rest.
 
 - **Round 94 (`litlfred/qou#8424`)**: Advanced in `feat/round94-parity-level-lever1depth2-tauclosed-chainlog-43c1` (Commit 1 `c1698951b30460bb111c1e97552482f0b0622bd0`, Commit 2 `5a166eac86b999ab31c9bdd39f5908e1c848e122`, probe sha256 `1438398dfd335d3f6e9ebdcaa8df8fdc4613a507b4d480b0c9dde22e4b3c8bcb`).
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): computations/audits/witness_value_copy_audit.py:82 skips REPORT_WITNESSES. :191-205 declares the report list with a reason per entry, and _selftest checks each entry exists. This is option 2 from the bean.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

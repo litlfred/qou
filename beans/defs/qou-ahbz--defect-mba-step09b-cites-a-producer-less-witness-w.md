@@ -1,13 +1,13 @@
 ---
 # qou-ahbz
 title: 'DEFECT: mba-step09b cites a producer-less witness whose numbers contradict the live pipeline by 38-226%'
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T16:34:31Z
-updated_at: 2026-10-04T15:18:40Z
+updated_at: 2026-11-29T10:08:26Z
 parent: qou-5vkl
 ---
 
@@ -68,3 +68,9 @@ or retire the witness and have the block cite the live dashboard forms. Do NOT
 hand-edit the numbers.
 
 In-progress in Round 99 PR litlfred/qou#8444.
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): mba-step09b-per-isotope-binding no longer exists. It was consolidated into mass-theory/delta-lambda-value-vs-magnitude.ts:35 under qou-mba8, citing computations/delta-lambda-witness.json. No folio/ block cites canonical-mass-table-242ppb any more (grep).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

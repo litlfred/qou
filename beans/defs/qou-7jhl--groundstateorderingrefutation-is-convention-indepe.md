@@ -1,13 +1,13 @@
 ---
 # qou-7jhl
 title: GroundStateOrderingRefutation is convention-independent; qa-sweep sidecar left stale
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:35:46Z
-updated_at: 2026-10-04T15:20:38Z
+updated_at: 2026-11-29T10:08:24Z
 parent: qou-5vkl
 ---
 
@@ -83,3 +83,9 @@ QOU package .lake was symlinked in, making QOU last. Honest guidance: unset it
 unless you know what it contains; after the fix it is only ever additive.
 
 - **Round 96 (`litlfred/qou#8428`)**: Advanced in `feat/round96-milnororder-signrep-mirrorsplit-multibond-moebius-43c1` (Commit 1 `22d991a251c6bf1bcf86f7ea08f935c2c280b7b3`, Commit 2 `391eb320415cc99c2e005cd0ffab67710cb6bc1d`, probe sha256 `94f6f6be6af6f9daa73f3911e2df79962cba2a56eed95434d4d929e3d5348851`).
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): Lean work merged (#5724, 2026-08-24). The only open item, the stale in-tree ground-state-ordering.qa.json, can no longer be refreshed by qa-sweep, which writes to test/results/block-qa (qou-6ccl evidence). Items 2 and 3 were left deliberately.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

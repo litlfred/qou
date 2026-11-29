@@ -1,14 +1,14 @@
 ---
 # qou-l7pj
 title: 'Bibliography: split references.ts into one CSL-JSON file per entry in a declared directory (each a Reference node), keep LaTeX/BibTeX output identical'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - content
 created_at: 2026-10-14T17:50:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-11-29T10:08:23Z
 parent: qou-5lsb
 ---
 
@@ -96,3 +96,9 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-5lsb`: old parent `qou-8tlx` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): folio/references/ has 1477 per-entry files; qou.json:34-39 declares id references, path folio/references/ (bean qou-l7pj); folio/schema/references.ts is the 3403-line loader. Done-when item 4 (jsonld generator) is platform folio-assistant-63q4.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

@@ -1,13 +1,13 @@
 ---
 # qou-5ll9
 title: atomic-tr-m-helium4.witness.json is 7.55% stale — pre-dates the C→D excision
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:25:32Z
-updated_at: 2026-10-04T15:16:24Z
+updated_at: 2026-11-29T10:08:24Z
 parent: qou-5vkl
 ---
 
@@ -176,3 +176,9 @@ deserves its own change where the 7.55% move is the headline rather than a
 side effect.
 
 - **Round 95 (`litlfred/qou#8426`)**: Advanced in `feat/round95-layout-lowerbound-bondrule-maxcontact-simplex-43c1` (Commit 1 `d482ea2750e00fbd6e9e74457e935101b2f8b093`, Commit 2 `8ed5dd0ff69b4804c5e40f393e7c9157a2067a42`, probe sha256 `8b786124c3dfda15d0d1672a05f3bc16f486d17a5f41250533162305ad901679`).
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): computations/atomic-tr-m-helium4.witness.json now carries abs_tr_p_50dps 1.145759692457300869 and abs_tr_n_50dps 0.987743688115809571, matching the bean's live D output, q0Anchor proton, computedAt 2026-09-06.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

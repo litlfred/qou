@@ -1,13 +1,13 @@
 ---
 # qou-2wtx
 title: cross_check_trM_cw_seminormal_leg completes in 996s and FAILS (worst 1.91e+00) where its committed witness says allPassed — the 300s budget hid a pass-to-fail regression
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T18:49:51Z
-updated_at: 2026-10-04T15:18:31Z
+updated_at: 2026-11-29T10:08:23Z
 parent: qou-5vkl
 ---
 
@@ -621,3 +621,9 @@ reference, and this PR's subject is the A→C repin. Its expected value is the
 remaining ~1e-7.
 
 - **Round 93 (`litlfred/qou#8421`)**: Advanced in `feat/round93-strip-kindratio-kohnokz-resolvent-affinenorm-43c1` (Commit 1 `53341df5af4d7e77e4fbee34d9b0bead3b0b6187`, Commit 2 `2f40c0d2d071ec6bb42d20002fb53171245df01c`, probe sha256 `3d8255f15bbdfc2d9c41114f8ac21a1bec3996e0b1546ef080914210757c628c`).
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Step 1 (D peel) landed: worst 1.91 to 2.99e-7. Step 2 landed under qou-aj91: the QOU_Q0_ANCHOR=ideal setdefault was removed 2026-08-30 (computations/cross_check_trM_cw_seminormal_leg.py:42). Witness q0Anchor proton, allPassed True, computedAt 2026-09-13. Leftover: stale label q_pin.used 'canonical muon (QOU_Q0_ANCHOR=ideal)' at line 204.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4
