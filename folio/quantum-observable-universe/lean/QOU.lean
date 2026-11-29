@@ -2360,3 +2360,5 @@ import QOU.Transcendental.MassTheory.NZVolumeInteriorMax
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.Mathas37TranspositionSelectionRule
 import MathlibExt.HochschildCochainCupAndGerstenhaber
+import QOU.FluidDynamics.q_ns_peter_weyl_haar_complete
+import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
