@@ -143,7 +143,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "651568fe280460a69171df59ce3f07055048e5c2",
+          "ref": "b81b0a2291ef96d94644415e2d9e55dea0764036",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -159,7 +159,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "651568fe280460a69171df59ce3f07055048e5c2",
+              "ref": "b81b0a2291ef96d94644415e2d9e55dea0764036",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
@@ -171,7 +171,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
+          "ref": "92ae1d21eaaa7de5f45b01e5bb042e9a74aeab0e",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -190,7 +190,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "233b871294ee6e09d10dcb9038f2ca8dff0d8401",
+              "ref": "92ae1d21eaaa7de5f45b01e5bb042e9a74aeab0e",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
