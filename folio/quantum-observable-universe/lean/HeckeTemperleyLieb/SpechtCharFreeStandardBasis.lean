@@ -279,7 +279,7 @@ noncomputable def standardBasis_charFree :
 theorem specht_finrank_eq_numSYT_charFree (μ : YoungDiagram) :
     Module.finrank k (SpechtSubmodule (k := k) μ) = QOU.BraidKnot.numSYT μ := by
   rw [Module.finrank_eq_nat_card_basis (standardBasis_charFree (k := k) (μ := μ))]
-  rfl
+  exact (QOU.BraidKnot.numSYT_eq_natCard μ).symm
 
 end ArbitraryField
 

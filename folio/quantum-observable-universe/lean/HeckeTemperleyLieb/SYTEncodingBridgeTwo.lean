@@ -196,7 +196,7 @@ theorem numSYT_le_numStandardYoungTableaux (μ : YoungDiagram) :
     numSYT μ ≤ QOU.Mathlib.numStandardYoungTableaux μ := by
   haveI : Finite (QOU.Mathlib.StandardYoungTableau μ) :=
     Finite.of_injective _ QOU.Mathlib.StandardYoungTableau.encode_injective
-  unfold QOU.Mathlib.numStandardYoungTableaux numSYT
+  simp only [QOU.Mathlib.numStandardYoungTableaux_eq_natCard, numSYT_eq_natCard]
   exact Nat.card_le_card_of_injective _ toMathlibSYT_injective
 
 /-- **The bridge**: the two standard-Young-tableau encodings count the same thing. With it, the RSK

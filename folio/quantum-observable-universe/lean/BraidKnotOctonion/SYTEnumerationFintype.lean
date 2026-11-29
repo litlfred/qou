@@ -767,7 +767,7 @@ theorem nat_card_standardFillings (l : List ℕ) :
 structure-level count `numStandardYoungTableaux (ofRowLens l hl) = Nat.card (StandardYoungTableau)`. -/
 theorem numSYTenum_eq_numStandardYoungTableaux (l : List ℕ) (hl : List.Sorted (· ≥ ·) l) :
     numSYTenum l = numStandardYoungTableaux (YoungDiagram.ofRowLens l hl) := by
-  unfold numStandardYoungTableaux
+  simp only [numStandardYoungTableaux_eq_natCard]
   rw [Nat.card_congr (sytEquivStandardFillings hl), nat_card_standardFillings]
 
 /-- **Corollary on the partition index.** `dimSYT p` (the genuine `#SYT` of `p`'s shape) equals the
