@@ -123,3 +123,31 @@ This does not make the Bring map a rewriting complex. Nothing yet says a rewrite
 Second round: `QOU/BringsSurface/BringLiftedTriangulation.lean` and `QOU/BringsSurface/BringPermutohedron.lean` (§5a, §5d), all by `decide +kernel`. They use no axioms beyond `propext`.
 
 Everything else above is cited or computed. Work items: `qou-pnzy` (1a), `qou-vhxm` (duals), `qou-0ig1` (2a/2b), `qou-o7hz` (3a), `qou-4f77` (4a), all under `qou-tpzf`.
+
+## 6. The two-photon model on chiral and anti-chiral q-tetrahedra (owner, 19:35Z)
+
+Owner's model, verbatim: *"two photons (or \g\g deriviatives) evolve from point follow spherical / pilot wave QOU modifications. when ever they intersect, it is on a common facet, one is chiral one anti chiral. it is facets of two q-tetraherdons one on each sphere (q-tetrahedron and q-anti-tehtrahedron). q-triangle and q-anti-triangle are aligned. one tetrahedra for very simplest interactoin (more interaction more tentrahedeon intreact at q-levels) na-stokes is what transtfers enegery/applies knot conovotion from one photon to other assuming ILP constrains holds or so. does this work?"*
+
+**Lean:** `QOU/BraidsAndKnots/QTetrahedronChirality.lean` builds on `QOU.QTetrahedron` (#10419).
+
+### What works
+1. **Chiral meets anti-chiral is forced.** This is proved (`faceOrder_sign`, `glue_cancels_iff`, `rotation_glue_mirror`). Two oriented tetrahedra glued along a face have cancelling boundary terms exactly when ε' = −sign(f)·ε. For a rotation of labels the neighbour is the mirror. The aligned q-triangle and q-anti-triangle are the oriented gluing rule, not an extra hypothesis.
+2. **Chiral × anti-chiral is the Turaev–Viro structure [L].** TV(M) = RT(M)·RT(−M) (Turaev, *Quantum invariants*, 1994; Roberts, Topology 34 (1995)). The face-glued q-tetrahedron state sum is the product of a chiral theory and its mirror.
+3. **Photon selection rule.** This is proved (`photon_face`, `photon_tet_admissible`). A face with two colour-2 (spin-1) edges is admissible iff the third colour is in {0, 2, 4}. The simplest 2 → 2 tetrahedron has a 4-cycle of photon edges and an opposite pair of channels (a, b) ∈ {0, 2, 4}², giving 9 channels.
+
+### Issues
+1. **The 6j weight cannot see chirality.** Proved (`qint_inv`): [n] is invariant under q ↦ q⁻¹, so a tetrahedron and its mirror get the same 6j value. Chirality enters only through the twist θ_a, which q ↦ q⁻¹ inverts (`twist_inv_mul`). A chirality-dependent transfer must use θ or framing.
+2. **The tetrahedron count is not invariant.** Proved (`pachner_two_three_same_boundary`): the 2–3 move replaces 2 tetrahedra on a face by 3 on an edge with the same boundary. The TV sum does not change (Biedenharn–Elliott [L]). So "more interaction = more tetrahedra" needs either a fixed triangulation per q-level or the minimal count (Matveev complexity).
+3. **The network transfer changes under the 2–3 move.** Proved (`bipyramid_current`, `three_tet_current`): the apex-to-apex resistance goes from 2/3 to 2/5. An energy transfer computed by Kron/Stokes on the glued complex therefore depends on the triangulation, unless it is defined level by level on a Kron-exact tower (Kirchhoff thread).
+4. **Two round spheres meet in a circle, not a facet.** A common facet exists only after both are triangulated at a shared q-tower level. "q-spherical" is itself still open (photon thread).
+5. **No link to the ILP yet.** The bond-rule ILP (#10301) is non-negativity of Hecke two-row block characters on chain words. Nothing yet ties it to tetrahedron colours.
+
+### Best current synopsis [S]: the physical reading is kept out of every proof
+Two photons are colour-2 edge bundles on two triangulated q-spheres. They interact where the triangulations share a face. The two cells on that face are an oriented tetrahedron and its mirror, by the gluing rule. The interaction amplitude is the 6j weight of the cell, with channel colours in {0, 2, 4}: colour 0 is no exchange, 2 a spin-1 exchange, 4 a spin-2 exchange. Chirality, and so any handedness of the energy transfer, sits in the twist factors and not in the 6j. Higher-order interactions are more tetrahedra, but only counts that are invariant under the 2–3 move are meaningful. The γγ reduction count of 3 is order-independent, which makes it a candidate for such an invariant. Its match with the 3 edges of the shared face is numerology until proved.
+
+### Next derivations (bean qou-g2ph)
+- (a) The 6j values for the 9 photon channels over ℤ[q, q⁻¹], localized. Uses the separate evaluation file from the photon thread.
+- (b) A twist-weighted transfer whose sign flips under mirroring.
+- (c) An invariant interaction count under 2–3 moves, compared with `cancellation_count` = 3.
+- (d) Kron-exact transfer on the Kirchhoff tower of the 60-triangle Bring table.
+- (e) Whether ILP feasibility can be phrased as positivity of the face weights.
