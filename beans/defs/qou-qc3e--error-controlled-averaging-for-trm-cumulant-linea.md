@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T18:32:19Z
+updated_at: 2026-11-29T18:55:18Z
 parent: qou-e1uf
 ---
 
@@ -47,3 +47,9 @@ STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin
 ## Update 2026-11-29 (hann proved)
 - `exists_ann_TLFin` / `lawS_kolmogorov_unconditional` (QCltMarkovJonesFaithful.lean): for δ = q + q⁻¹ ≥ 2, hann holds in TLFin (nondegenerate trace ⇒ spin chain injective); lawS Berry–Esseen depends only on FMN Cor 30.
 - Open: FMN Cor 30 (cited), sharp threshold / closed-form slope.
+
+## Update 2026-11-29 (sharp threshold)
+- `kap_affine_sharp`: κ_r(S_n) affine for n ≥ ⌊r/2⌋ − 1; fails one step earlier for r = 4,5,6 (Lean), r ≤ 21 (exact probe tl_cumulant_sharp_threshold_probe.py).
+- Slope c_r = Σ_{s ≤ ⌊r/2⌋} W_r(s) (window sums); exact polynomials r ≤ 21 in probe.
+- Conjecture C1 (r ≤ 20 verified): top even window a_k = k·T_{2k−1}/2^{k−1} (tangent numbers), i.e. EGF (1−δ⁻²)·u·tanh u, u = t/√2. C2 (odd windows) weaker fit. Not proved.
+- Open: FMN Cor 30 (agent working on Esseen route); C1; sharpness for all r.
