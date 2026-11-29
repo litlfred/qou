@@ -52,7 +52,7 @@ $\binom{j+3}{j}$ grows monotonically in $j$, so the dominant
 contributions come from the **largest $j$** values where the
 $[\varepsilon^{m - j}]\,\chi_{(3)}$ factor is still non-zero —
 the smallest non-trivial $[\varepsilon^{m - j}]\,\chi_{(3)}$
-sit at $m - j \in \{1, 2\}$ per the witness data (e.g.
+sit at $m - j \in \{1, 2\}$ by the closed form of Step 2 (e.g.
 $[\varepsilon^1]\,\chi_{(3)} = -2$, $[\varepsilon^2]\,\chi_{(3)} = -3$).
 At $m = 10$ the dominant contributions are therefore at
 $j \in \{8, 9\}$, where $\binom{11}{8} = 165$ and
@@ -73,35 +73,6 @@ $$
   \;=\; -\mathrm{sgn}\bigl(c_k^{(1,1,1)}\bigr).
 $$
 
-The empirical $c_k$ from the Wenzl-bridge Markov trace at $H_3$
-selects the same signed combination (canonical structural verification at
-$k = 5, 6$ above; the Markov-trace decomposition by Wenzl
-([Wenzl 1988, Theorem 5]) factors through the character ring of
-$S_3$, with the long-element coefficient governing the
-sign-character extraction).
-
-The sign agreement at $k = 5, 6$ is therefore the **leading
-manifestation of the long-element character extraction** in the
-$c_k$ chain.
-
-## Open: magnitude closure
-
-The proposition closes the **sign** at $k = 5, 6$. The **magnitude**
-ratios ($1.49\times$ at $c_5$, $95.3\times$ at $c_6$) remain open.
-Candidate refinements:
-
-1. **Cross-block coupling via $\sigma_1$ matrix elements.** The
-   $V_{(2,1)}$ Hoefsmit matrix mixes the std rep into the
-   diagonal sum at the $b$-element (off-diagonal Hoefsmit entry).
-   The empirical c_k may carry a $b^{2k}$-multiplicative factor
-   not captured by the diagonal $\chi_\lambda$ values.
-2. **q-deformed long-element character** $\chi_\lambda^q(w_0)$ at
-   $q = q_0$ rather than $q = 1$. The character ring of $H_3(q)$
-   differs from that of $S_3$ at $q \neq 1$; the appropriate
-   weighting may use the q-deformed evaluation.
-3. **Higher partitions** (k $\ge$ 7) where additional $\lambda \vdash 3$
-   cancellations or new $\lambda \vdash 6$ contributions enter via
-   the Wenzl-bridge inductive ascent.
-
-These extensions are flagged for follow-up under the
-[closed-form resummation of the categorical stratum prefactors $\alpha_k$](#conj:alpha-k-categorical-closure) proposal. $\square$
+The Markov-trace decomposition of [Wenzl 1988, Theorem 5] factors
+through the character ring of $S_3$, and the long-element coefficient
+governs this sign-character extraction. $\square$

@@ -24,10 +24,10 @@ $\sigma_i$ replaced by $\sigma_{i+k+1}$. Then
 $$
   \mathrm{tr}_M\bigl(x\,\mathrm{sh}_{k+1}(y)\bigr) = \mathrm{tr}_M(x)\,\mathrm{tr}_M(y),
   \qquad
-  \mathrm{tr}_M\bigl(x\,\sigma_k\,\mathrm{sh}_{k+1}(y)\bigr) = z\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y).
+  \mathrm{tr}_M\bigl(x\,\sigma_{k+1}\,\mathrm{sh}_{k+1}(y)\bigr) = z\,\mathrm{tr}_M(x)\,\mathrm{tr}_M(y).
 $$
 
-*Proof.* Put $a = x$ or $a = x\sigma_k$; in both cases $a$ lies in
+*Proof.* Put $a = x$ or $a = x\sigma_{k+1}$; in both cases $a$ lies in
 $H_{k+2}(q)$. Consider the linear map $y \mapsto \mathrm{tr}_M(a\,\mathrm{sh}_{k+1}(y))$.
 For $m = 1$ it gives $\mathrm{tr}_M(a)$. For $m \ge 2$, write a basis
 element of $H_m(q)$ as $T_u\,\sigma_{m-1}\,T_v$ with $u, v \in S_{m-1}$, or
@@ -42,7 +42,7 @@ $$
 In the second case $\mathrm{sh}(T_u)$ lies in $H_{m+k}(q)$ and the trace
 restricts. This is the same recursion that computes $\mathrm{tr}_M(y)$ from
 $\mathrm{tr}_M(1) = 1$, so the map equals $\mathrm{tr}_M(a)\,\mathrm{tr}_M(y)$.
-The Markov property gives $\mathrm{tr}_M(x\sigma_k) = z\,\mathrm{tr}_M(x)$.
+The Markov property gives $\mathrm{tr}_M(x\sigma_{k+1}) = z\,\mathrm{tr}_M(x)$.
 
 Now write $\mathcal{B}_K = b_1\,\varepsilon_1\,b_2\,\varepsilon_2 \cdots
 \varepsilon_{A-1}\,b_A$, where $b_i$ is the word of the $i$-th nucleon on
@@ -52,15 +52,12 @@ the lemma $A - 1$ times, with $\sigma^{-1} = \sigma - h$ for the negative
 connectors, gives $\mathrm{tr}_M(\mathcal{B}_K) = z^{p_+}(z-h)^{p_-}
 \prod_i \mathrm{tr}_M(b_i)$, and $\mathrm{tr}_M(\mathcal{B}_K^{\mathrm{vac}})
 = \prod_i \mathrm{tr}_M(b_i)$. Dividing yields the boxed identity
-($\star$). An exact check over $\mathbb{Q}$ at $q = 2$ (three blocks on
-nine strands, one positive and one negative connector) reproduces
-$z(z-h)$.
+($\star$).
 
 ### Averaged (bar-invariant) p-n interface
 
 The same single Markov input fixes a **third** interface factor. The
-canonical p-n boundary (`closed_form_tau_M.canonical_interface_kinds`,
-the averaging-resonance rule) carries no preferred chirality, so it is
+p-n boundary of the canonical atomic braid carries no preferred chirality, so it is
 the **bar-invariant** ($q \leftrightarrow q^{-1}$ symmetric) crossing
 $$
   \sigma_{\mathrm{bar}} \;:=\; \tfrac{1}{2}\bigl(\sigma_g + \sigma_g^{-1}\bigr)
@@ -132,7 +129,7 @@ $$
   \;=\; \frac{(q-1)^{5}(q+1)^{3}(q^{2}+1)}{12\,q^{5}},
 $$
 
-nonzero for $q \neq 1$ (about $1.67 \times 10^{-5}$ at the aether anchor).
+nonzero for $q \neq 1$.
 The unweighted factor above is the only one of the two that is bar-even, and
 the derivation in this proof — trace-linearity from the single Markov axiom —
 yields that one. The weighted form requires $\delta$ as an additional input
@@ -164,40 +161,18 @@ aether Planck action.
 Consequently a bar-invariant colour weighting **exists**: $\varepsilon = q\,\delta\,E/4$
 is bar-odd for *any* bar-even $E$, since $\overline{q\delta} = -q\delta$. Two
 natural members are $E = 1$ and $E = [2]_q/2$ (the latter being the bar-odd
-projection of $\delta$), differing from the current offset by 11–12 % and hence
-by order $8 \times 10^{-6}$ in $f_{pn}$.
+projection of $\delta$).
 
 **Bar-invariance is necessary but not sufficient.** It fixes the parity and
 leaves a whole bar-even function $E$ free, so it does not by itself determine
 the weighting; selecting $E$ requires re-deriving the colour weighting from the
-colour-tube geometry, and no particular $E$ is asserted here. All of the above
-is checked in exact arithmetic
-(17 assertions), and the four identities that are field-theoretic rather than
-aether-specific — $\overline{z} = z - h$, the bar-symmetriser form, the bar
-defect $-(\overline{\varepsilon} + \varepsilon)h$, and the bar-even-iff-offset-bar-odd
-equivalence — are proved over an arbitrary characteristic-zero field.
+colour-tube geometry, and no particular $E$ is asserted here. The four identities that are
+field-theoretic rather than aether-specific — $\overline{z} = z - h$, the
+bar-symmetriser form, the bar defect $-(\overline{\varepsilon} + \varepsilon)h$, and the
+bar-even-iff-offset-bar-odd equivalence — hold over an arbitrary field of
+characteristic zero.
 
-### Full-trace verification at $z = q^3/(q^2+1)$ (4 atoms)
-
-The Markov trace $\mathrm{tr}_M$ is evaluated as $\sum_\lambda y_\lambda\,\chi_\lambda$ with the
-two-row weights at $z = q^3/(q^2+1)$ and Hoefsmit characters in MPFR at
-$q_0$, for $H_n$ with $n \in \{6, 9, 12\}$; averaged letters are expanded
-by linearity, and the route is checked against the independent Markov-ascent trace
-before use. Census word ($p$-$n$ interface $=\sigma_g$, as listed below):
-
-| atom | $A$ | $p_+$ | $p_-$ | $\mathrm{tr}_M^{\mathrm{FULL}}/\mathrm{tr}_M^{\mathrm{CONSTIT}}$ | predicted $z^{p_+}(z-h)^{p_-}$ | rel. err. |
-|---|:-:|:-:|:-:|---:|---:|---:|
-| D    | 2 | 1 | 0 | 0.61268804 | 0.61268804 | $4\times10^{-51}$ |
-| T    | 3 | 1 | 1 | 0.24729789 | 0.24729789 | $2\times10^{-50}$ |
-| ${}^{3}$He  | 3 | 2 | 0 | 0.37538663 | 0.37538663 | $3\times10^{-50}$ |
-| ${}^{4}$He  | 4 | 2 | 1 | 0.15151646 | 0.15151646 | $4\times10^{-51}$ |
-
-The live canonical word carries the bar-invariant colour-weighted $p$-$n$ letter
-$\sigma_g - h(\tfrac12 - \tfrac{\delta}{4})$ instead of $\sigma_g$; with that factor in
-place of $z$ the ratios are $\approx 0.50822979$, $0.20513564$, $0.31138631$ and
-$0.12568415$, again equal to the predicted product to $\le 5\times10^{-50}$ (and
-likewise for the colour-blind $\sigma_g - h/2$). The identity ($\star$) therefore holds
-at $z = q^3/(q^2+1)$ on every word tested, at the $10^{-50}$ floor of the arithmetic.
+### Interface census
 
 Per-atom interface census (from the canonical atom braid word):
 
@@ -222,35 +197,7 @@ $\bowtie_K$ via $p_+(K)$ and $p_-(K)$ counts — these are determined
 structurally by the canonical-braid construction, not phenomenologically
 fit.
 
-This locks 's interface-knot factorisation as
-*derivation-grade*: each interface in the canonical atomic braid
+So each interface in the canonical atomic braid
 contributes a Markov-trace factor that is either $z$ or $z - h$,
-determined by the crossing sign. No empirical-fit parameter remains
-at the $\mathrm{tr}_M$ level.
-
-### Constit-side companion identity (conjectural)
-
-The factorisation $(\star)$ isolates the **interface** contribution
-to the $\mathrm{tr}_M$ ratio.  The complementary **constit** factor —
-$\mathrm{tr}_M(\mathcal{B}_K^{\mathrm{vac}})$ at varying $Z$ — admits its own
-clean categorical form at the aether point:
-$$
-  \frac{\mathrm{tr}_M\!\bigl(\beta_{(Z+1, N)}^{\mathrm{constit}}\bigr)}
-       {\mathrm{tr}_M\!\bigl(\beta_{(Z, N)}^{\mathrm{constit}}\bigr)}
-  \;=\; (2q - 1) \,+\, O(h^4)
-  \quad\text{at }q_0.
-$$
-This is the content of
-the conjectured constituent factor $2q - 1$, whose $0.033\%$ agreement was measured at the
-half-argument weight $\sqrt{q}/(q+1)$ on the grouped intra-nucleon word.
-
-**The step does not survive at $z = q^3/(q^2+1)$.** The constituent product is
-multiplicative over disjoint strand blocks (checked to $10^{-50}$), so the constituent
-step is the single-proton trace $\mathrm{tr}_M(\beta_p)$. At $z = q^3/(q^2+1)$ and
-$q_0$ this is $\approx 0.62932840$ on the canonical (alternating) word and
-$\approx 1.14575969$ on the grouped word, against $2q_0 - 1 \approx 1.21995717$:
-misses of $48.4\%$ and $6.1\%$. The full per-$Z$ step on the canonical word is
-correspondingly $\approx 0.38558198$, not $q^3(2q-1)/(q^2+1) \approx 0.7475$. This is a
-scope-limited negative: the identification $(2q-1)$ for the constituent factor does not
-hold at $z = q^3/(q^2+1)$ for either intra-nucleon ordering; it says nothing about
-whether some other closed form describes the per-$Z$ step. $\square$
+determined by the crossing sign, and no fitted parameter enters at the
+level of $\mathrm{tr}_M$. $\square$

@@ -18,8 +18,8 @@ the optimum is standard convex duality.
    \mathrm{dual}$, and the complementary-slackness identity
    $\Phi^\star(y_0^\star I + \sum_\lambda y_\lambda^\star \pi_\lambda - T) = 0$
    certifies optimality (\cite{boyd-vandenberghe-2004}, §5.9). The shadow prices
-   $y_\lambda^\star \ge 0$ are exactly the per-block Frobenius-positivity
-   duals of the LP/SDP witness contract.
+   $y_\lambda^\star \ge 0$ are exactly the dual variables of the
+   per-block Frobenius-positivity constraints of the program above.
 
 The result is conditional on the strict-feasibility (Slater) hypothesis,
 and the conic-duality step is cited from the standard theory rather than

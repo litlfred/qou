@@ -39,4 +39,4 @@ which is positive for real $q > 0$.
 
 The vanishing of odd moments, eq. (12), is a conclusion of Theorem 2 about the normalised sum, not a hypothesis on the $b_i$. The non-zero value of $\mathrm{tr}(\tilde\sigma^{3})$ computed above is therefore a remark on the asymmetry of a single generator, not the obstruction.
 
-**Where the earlier argument went wrong.** It applied the Markov property to a factor $\tilde\sigma_i$ inside a word in which the same index $i$ occurs again. The Markov property $\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, that is, when $\sigma_n$ does not occur in $x$. It does not apply when the index is repeated. $\square$
+**Scope of the Markov property.** The Markov property $\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, that is, when $\sigma_n$ does not occur in $x$. It does not apply to a factor $\tilde\sigma_i$ inside a word in which the index $i$ occurs again; above it is used only at $x = 1$. $\square$

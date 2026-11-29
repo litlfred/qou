@@ -2,7 +2,7 @@ Categorical Chern classes are defined via $\tau$:
 $c_{i}(X) := c_{i}(\tau(X))$.  For $X = \mathrm{Ad}(A)$ with
 archimedean realisation $\tau(\mathrm{Ad}(A)) = \mathrm{Ad}(P)$, these
 are the Chern classes of the adjoint bundle of $P$, and the
-proposition's hypothesis
+lemma's hypothesis
 $c_{1}(\mathrm{Ad}(P)) = c_{2}(\mathrm{Ad}(P)) = 0$ is exactly axiom~(3).
 
 For $c_{2}(\mathrm{Ad}(P)) \neq 0$ one replaces $\mathbf{C}$ by the

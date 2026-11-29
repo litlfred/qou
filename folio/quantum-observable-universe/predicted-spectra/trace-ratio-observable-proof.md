@@ -18,7 +18,7 @@ The transition matrix element is the Skein amplitude at the beta-decay vertex, w
 $$
   |\mathcal{M}_q|^2
   = 
-  |\mathrm{skein\_amp}|^2
+  |s_q|^2
   \cdot
   \left|
     \frac{\mathrm{tr}(\mathcal{N}(Z, N))}
@@ -26,4 +26,4 @@ $$
   \right|^2
 $$
 
-where $\mathrm{skein\_amp} = q^{1/2} - q^{-1/2}$. $\square$
+where $s_q = q^{1/2} - q^{-1/2}$ is the Skein amplitude. $\square$

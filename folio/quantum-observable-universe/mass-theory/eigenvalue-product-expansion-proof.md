@@ -29,8 +29,7 @@ $$
 So the exact antisymmetry $\lambda_{\mathrm{anti}} = -\lambda_{\mathrm{sym}}$
 is a property of $\delta = 0$, not of the pn crossing as such, and the
 factorisation of $\Lambda_{\mathrm{sym}}$ below as a power of $[2]/2$ is
-conditional on that convention. The shift is $h\delta/4 \approx 7.190 \times
-10^{-5}$ at the aether anchor.
+conditional on that convention.
 
 The symmetric channel product over all crossings on $T_1$:
 
@@ -66,11 +65,7 @@ $$
   \ell_2 \cdot (A^2/4 - T^2)
 $$
 
-Expanding gives the four terms (I)--(IV).
-
-Verified against explicit Hoefsmit matrix computation for all $N = Z$
-nuclei ($T = 0$: ${}^4\mathrm{He}$, ${}^6\mathrm{Li}$, ${}^{12}\mathrm{C}$,
-${}^{16}\mathrm{O}$) to machine precision.
+Expanding gives the four terms of the statement.
 
 **The $q$-integer identification.**
 The volume coefficient involves $[c{+}1]_q$ where $c$ is the
@@ -87,7 +82,6 @@ $$
 $$
 
 The middle term is $[c{+}1]_q/2$, giving the $[c{+}1]$ factor in
-the volume coefficient.  For the Borromean braid ($c = 6$):
-$[7]_q \approx 7.63$.  For the figure-eight ($c = 4$):
-$[5]_q \approx 5.22$.
+the volume coefficient.  For the Borromean braid ($c = 6$) this is
+$[7]_q$, and for the figure-eight ($c = 4$) it is $[5]_q$.
 $\square$

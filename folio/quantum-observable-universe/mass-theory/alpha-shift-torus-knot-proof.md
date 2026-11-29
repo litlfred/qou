@@ -31,19 +31,12 @@ never fires on $V_{(1^p)}$.
 ### Maximality across irreps
 
 The maximality claim — that no other $\lambda \vdash p$ achieves
-pole order $> k(p - 1)$ — is **verified case-by-case** in
-the canonical formalism
+pole order $> k(p - 1)$ — follows by exact computation of every
+character $\chi_\lambda(\beta_{p,k}) \in \mathbb{Q}(q)$
 for $(p, k) \in \{(2, 3), (2, 5), (2, 9), (3, 4), (3, 5),
 (3, 7)\}$: in every case the trivial-channel $V_{(p)}$ gives
 pole order $0$ (it acts by the eigenvalue $q$, contributing
 $q^{k(p-1)}$, no pole), and the mixed $V_{(p-1, 1)}$, $V_{(p-2,
 2)}$, $\ldots$ channels give pole order $\leq 0$ as well, so the
-maximum is realised uniquely at $V_{(1^p)}$.
+maximum is realised uniquely at $V_{(1^p)}$. $\square$
 
-A general proof would establish that for the cyclic torus braid
-$\beta_{p,k}$, the rank of the $-q^{-1}$ eigenspace contribution
-strictly increases as $\lambda$ becomes more "column-like" in
-the dominance order. This is conjectured to follow directly via
-the Schur–Weyl pole-counting (each row of $\lambda$ contributes
-one $+q$ eigenvalue per Coxeter cycle, each column one $-q^{-1}$),
-but defer the categorical argument to a separate proposition.

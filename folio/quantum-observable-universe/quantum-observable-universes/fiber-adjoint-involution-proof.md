@@ -1,7 +1,9 @@
+*(1) Self-duality.*
 The Frobenius isomorphism $A \cong A^{\vee}$ sends
 $a \mapsto \int_A \circ \mu(a \otimes -)$, which is non-degenerate by
 the Frobenius--Hopf axiom.
 
+*(2) The orbit embedding.*
 By
 ([rank-1 projectors as a coadjoint orbit](#lem:fai-projector-coadjoint-orbit)),
 the traceless components of rank-$1$ projectors give an involution

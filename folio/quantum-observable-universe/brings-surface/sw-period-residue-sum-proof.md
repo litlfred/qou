@@ -21,14 +21,10 @@ left-hand side with the prolonged period $a_D^{(n)}$ of
 shape: the period is computed by collecting residues, with no contour
 integration — *once $E$ is known*.
 
-**Scope.** The argument cannot run over all $k$ poles, nor appeal to a period
-over a generating cycle of $\mathcal{S}_c$. $\mathbb{P}^1(\mathbb{C})$ has
-$H_1 = 0$, so there is no generating cycle; and the residue theorem on a compact
-Riemann surface states that the residues over *all* poles **sum to zero**, which
-would give $a_D^{(n)} = 0$ at every level rather than the positive binding period
-the keystone requires. This vanishing is a derived consequence rather than a
-claim, and its contrapositive — a nonzero period forces a nonzero total
-residue — is what forces $E$ to be a *proper* subset. The companion statement
-[The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum) carries the
-residue-sum shape as an explicit hypothesis; it does not derive it.
+**Scope.** The sum cannot range over all $k$ poles, nor can the period be
+taken over a generating cycle of $\mathcal{S}_c$. $\mathbb{P}^1(\mathbb{C})$ has
+$H_1 = 0$, so there is no generating cycle; and on a compact Riemann surface the
+residues of a meromorphic $1$-form over *all* poles **sum to zero**, which would
+give $a_D^{(n)} = 0$ at every level. Hence, whenever $a_D^{(n)} \neq 0$, the
+enclosed set $E$ is a *proper* subset of $\{p_1,\dots,p_k\}$.
 $\qquad\blacksquare$

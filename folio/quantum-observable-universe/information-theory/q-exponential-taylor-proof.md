@@ -23,5 +23,5 @@ This verifies the claimed coefficient. Convergence on a neighbourhood of $0$ hol
 | $q > 1$ | $q^{\binom{n}{2}}\,n!_{q^{-1}}$ | faster-than-classical growth |
 | $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, type $\log q$ |
 
-**Relation to physical constants.**
-Evaluating at the QOU :refterm[aether]{#aether} value $q_0$ ([local aether $q$](#prop:local-aether-q)) yields $e_{q_0}(x) = \sum x^n / [n]_{q_0}!$. This series generates the moments of the Reeb-flow distribution on $\mathcal{S}$. Because $[n]_{q_0}! \sim q_0^{\binom{n}{2}} n!_{q_0^{-1}}$ grows super-exponentially at $q_0 \approx 1.11$, the series **converges for all $x \in \mathbb{C}$**. $\square$
+**Convergence for real $q > 1$.**
+For every real $q > 1$, $[n]_q! = q^{\binom{n}{2}}\, n!_{q^{-1}}$ grows super-exponentially, so the series **converges for all $x \in \mathbb{C}$**. $\square$

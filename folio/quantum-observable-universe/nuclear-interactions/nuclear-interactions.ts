@@ -55,6 +55,7 @@ export default chapter({
             "confinement-nucleon-unit",
             "confinement-operator-selection",
             "confinement-operator-selection-proof",
+            "confinement-operator-selection-comparison",
             "confinement-operator-selection-interpretation",
             "confinement-operator-selection-table2-data",
             "confinement-operator-selection-table1-data",
