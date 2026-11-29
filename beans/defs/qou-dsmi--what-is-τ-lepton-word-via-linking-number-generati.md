@@ -3,8 +3,9 @@
 title: 'What is τ: lepton word via linking-number generation grading'
 status: todo
 type: task
+priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-11-29T14:13:24Z
+updated_at: 2026-11-29T14:14:17Z
 parent: qou-8lxd
 ---
 
@@ -31,3 +32,7 @@ Evidence: /mnt/project-files/lepton-ratio-2026-11-29/tau-derivation/report-7B.md
 
 ## Done when
 The tie-break reports, a ruling row names K5, K7 or "two-way open", and the coupling table is filled. Stays open while the identification is a conjecture.
+
+
+## 2026-11-29 T2 reported: no separation
+Arm A (photon twice) is inadmissible: μ fails at its own J point. Arm B (one shared e/μ/x photon state) rejects all 7 K5 rotations and the K7 J-survivors: scope (a), at three q, exact over ℚ. S9 cannot separate, proved scope (b). S12 was not run. Report: /mnt/project-files/lepton-ratio-2026-11-29/tau-tiebreak/report-T2.md. Post-hoc diagnostic, not used: every B survivor of length ≤ 6 has writhe 3. τ stays two-way open unless T1 (Front D) passes exactly one class.
