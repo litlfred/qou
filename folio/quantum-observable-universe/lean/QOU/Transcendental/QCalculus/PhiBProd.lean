@@ -1,5 +1,6 @@
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+import QCalculus.ModularDoubleShiftCocycle
+import QCalculus.FaddeevPhiStripGrowth
+import QCalculus.FaddeevStripGrowthConstructor
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 
@@ -81,33 +82,15 @@ only a monoid (zero).  The split-off-one-factor identity is rebuilt here from
 the `CommMonoid`-level pieces (`tprod_mul_tprod_compl`, `tprod_singleton`,
 `Equiv.tprod_eq`). -/
 
-/-- `ℕ ≃ ({0}ᶜ : Set ℕ)` by `k ↦ k + 1`. -/
-def succEquivCompl : ℕ ≃ ({0}ᶜ : Set ℕ) where
-  toFun k := ⟨k + 1, by simp⟩
-  invFun x := x.1 - 1
-  left_inv k := by simp
-  right_inv x := by
-    obtain ⟨n, hn⟩ := x
-    have hn0 : n ≠ 0 := by simpa using hn
-    exact Subtype.ext (Nat.succ_pred_eq_of_ne_zero hn0)
+/-- `ℕ ≃ ({0}ᶜ : Set ℕ)` by `k ↦ k + 1` (re-exported from `ModularDoubleShiftCocycle`). -/
+abbrev succEquivCompl : ℕ ≃ ({0}ᶜ : Set ℕ) :=
+  QOU.MathlibExt.ModularDoubleShiftCocycle.succEquivCompl
 
-/-- Split off the `k = 0` factor of a `tprod` over `ℕ`, assuming the shifted
-tail is multipliable (monoid-level replacement for `tprod_eq_zero_mul`). -/
+/-- Split off the `k = 0` factor of a `tprod` over `ℕ` (re-exported from
+`ModularDoubleShiftCocycle.tprod_eq_zero_mul_succ`). -/
 theorem tprod_eq_zero_mul_succ {f : ℕ → ℂ} (hf : Multipliable fun k => f (k + 1)) :
-    ∏' k, f k = f 0 * ∏' k, f (k + 1) := by
-  classical
-  have hshift : (fun k : ℕ => f ((succEquivCompl k : ℕ))) = fun k => f (k + 1) := rfl
-  have hg : Multipliable fun x : ({0}ᶜ : Set ℕ) => f x := by
-    rw [← succEquivCompl.multipliable_iff]
-    exact hf
-  have hs : Multipliable fun x : ({0} : Set ℕ) => f x :=
-    (hasProd_unique _).multipliable
-  have key := hs.tprod_mul_tprod_compl hg
-  have hsingle : (∏' x : ({0} : Set ℕ), f x) = f 0 := tprod_singleton 0 f
-  have hcompl : (∏' x : ({0}ᶜ : Set ℕ), f x) = ∏' k, f (k + 1) := by
-    rw [← succEquivCompl.tprod_eq (fun x : ({0}ᶜ : Set ℕ) => f x), hshift]
-  rw [hsingle, hcompl] at key
-  exact key.symm
+    ∏' k, f k = f 0 * ∏' k, f (k + 1) :=
+  QOU.MathlibExt.ModularDoubleShiftCocycle.tprod_eq_zero_mul_succ hf
 
 /-! ## Factor shift identities (pure exponent algebra) -/
 
@@ -408,3 +391,43 @@ theorem faddeevPhi_phiBProd_substrate {t : ℝ} (ht : 0 < t) :
     (fun w => multipliable_denFactor _ w (substrateB_sq_im_pos ht))
 
 end QOU.MathlibExt.PhiBProd
+
+namespace QOU.QBeta
+
+/-- **Strip-growth characterization class specialized to `phiBProd b`**
+(reducible specialization of `QOU.QBeta.StripGrowthComparable`). -/
+abbrev FaddeevPhiStripGrowth (b : ℂ) (Φ : ℂ → ℂ) : Prop :=
+  StripGrowthComparable (QOU.MathlibExt.PhiBProd.phiBProd b) Φ
+
+/-- **`phiBProd b` is a `FaddeevPhiStripGrowth` instance (`C = 1`).** -/
+theorem instPhiBProd (b : ℂ) :
+    FaddeevPhiStripGrowth b (QOU.MathlibExt.PhiBProd.phiBProd b) :=
+  instStripGrowthComparableSelf (QOU.MathlibExt.PhiBProd.phiBProd b)
+
+/-- **Bounded ratio of two `FaddeevPhiStripGrowth` solutions.** -/
+theorem ratio_bounded_of_stripGrowth (b : ℂ) (Φ₁ Φ₂ : ℂ → ℂ)
+    [FaddeevPhiStripGrowth b Φ₁] [FaddeevPhiStripGrowth b Φ₂] :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ z, Φ₂ z ≠ 0 → ‖Φ₁ z / Φ₂ z‖ ≤ C :=
+  ratio_bounded_of_stripGrowthComparable (QOU.MathlibExt.PhiBProd.phiBProd b) Φ₁ Φ₂
+
+namespace FaddeevStripGrowthConstructor
+
+open Module
+
+/-- **`FaddeevPhiStripGrowth` from the FKV eq-22 compact bound + same-divisor.** -/
+theorem stripGrowth_of_periodic_fkvBound {b : ℂ} {Φ : ℂ → ℂ}
+    {bas : Basis (Fin 2) ℝ ℂ} {C : ℝ} (hC : 0 < C)
+    (hper : ∀ (i : Fin 2) (z : ℂ),
+      (Φ (z + bas i) / QOU.MathlibExt.PhiBProd.phiBProd b (z + bas i)) =
+        Φ z / QOU.MathlibExt.PhiBProd.phiBProd b z)
+    (hballU : ∀ w : ℂ, ‖w‖ ≤ ‖bas 0‖ + ‖bas 1‖ →
+      ‖Φ w / QOU.MathlibExt.PhiBProd.phiBProd b w‖ ≤ C)
+    (hballL : ∀ w : ℂ, ‖w‖ ≤ ‖bas 0‖ + ‖bas 1‖ →
+      1 / C ≤ ‖Φ w / QOU.MathlibExt.PhiBProd.phiBProd b w‖)
+    (hDiv : ∀ z : ℂ, QOU.MathlibExt.PhiBProd.phiBProd b z = 0 → Φ z = 0) :
+    FaddeevPhiStripGrowth b Φ :=
+  stripGrowthComparable_of_periodic_fkvBound hC hper hballU hballL hDiv
+
+end FaddeevStripGrowthConstructor
+
+end QOU.QBeta
