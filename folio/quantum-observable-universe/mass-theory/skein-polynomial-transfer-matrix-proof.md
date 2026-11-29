@@ -14,10 +14,13 @@ The coefficients $(1, -(q - q^{-1}))$ for nn crossings are forced by the
 Hecke inverse relation $\sigma^{-1} = \sigma - (q - q^{-1})$: since
 $(c\sigma + d)\sigma = c + (c(q - q^{-1}) + d)\sigma$, the equation
 $(c\sigma + d)\sigma = 1$ has the unique solution $c = 1$,
-$d = -(q - q^{-1})$.  The unimodularity
-$\det T = -1$ is a theorem (consequence of the Hecke relation
-$\sigma^2 = (q - q^{-1})\sigma + 1$, which forces eigenvalues
-$q, -q^{-1}$ with product $-1$), not an assumption.
+$d = -(q - q^{-1})$.  For the
+$\mathfrak{p}$-$\mathfrak{p}$ and $\mathfrak{n}$-$\mathfrak{n}$ crossings
+the transfer matrix below has $\det T_j = -1$, a consequence of the Hecke
+relation $\sigma^2 = (q - q^{-1})\sigma + 1$, which forces the eigenvalues
+$q, -q^{-1}$ of $\sigma$ (and of $\sigma^{-1}$) with product $-1$. For the
+mixed crossing $\det T_j = -1 - \tfrac14 (q - q^{-1})^2$. The degree bound
+below does not use the determinant.
 
 The :refterm[transfer matrix]{#transfer-matrix-operator} at each crossing:
 

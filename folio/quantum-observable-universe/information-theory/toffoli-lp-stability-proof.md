@@ -33,6 +33,6 @@ $$
   \;>\; 0,
 $$
 
-so $p$ is strictly increasing on $[0,\infty)$. Because $p(1/4) = -815/1024 < 0 < 238259/1000000 = p(81/100)$ (where $(9/10)^2 = 81/100$ and $p(1) = 1$), $(G\vec{t})_5(q)$ has a unique positive root $q_c \in (1/2, 9/10)$ ($q_c \approx 0.8944802929$) and satisfies $(G\vec{t})_5(q) > 0$ for every $q \geq 9/10$.
+so $p$ is strictly increasing on $[0,\infty)$. Because $p(1/4) = -815/1024 < 0 < 340194401/10000000000 = p(81/100)$ (where $(9/10)^2 = 81/100$ and $p(1) = 1$), $(G\vec{t})_5(q)$ has a unique positive root $q_c \in (1/2, 9/10)$ ($q_c \approx 0.8944802929$) and satisfies $(G\vec{t})_5(q) > 0$ for every $q \geq 9/10$.
 
 Meanwhile $W_{\mathrm{std}}(q) = (q^2+1)^2/(q^4+4q^2+1) > 0$ and $P_{7,7}(q)W_{\mathrm{std}}(q) > 0$ for all $q > 0$, while $P_{7,6}(q) = -\hbar_\times(q^6+q^4+2q^2+1)/(2(q^2+1)^2)$ satisfies $P_{7,6}(q)\,\hbar_\times \leq 0$ everywhere on $(0,\infty)$ and remains strictly positive at both $q = 1/2$ and $q = 9/10$. No monomial product of $P_{7,7}W_{\mathrm{std}}$ with a sign determined by $P_{7,6}$ can vanish at $q_c \neq 1$. Clearing the common denominator $q^6(q^2+1)^4$ verifies directly both the degree-2 polynomial identity in $(M_{00}, M_{33}, M_{44}, P_{7,7})$ and the degree-4 curve identity $\hbar_\times^3 z - \hbar_\times^2 z^2 + 4\hbar_\times z - 4z^2 + 1 = 0$. $\square$

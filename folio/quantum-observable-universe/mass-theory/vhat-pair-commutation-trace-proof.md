@@ -1,4 +1,4 @@
-The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
+**Proof sketch.** The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
 construction
 ([algebraic quantum volume $\mathrm{Vol}_q(K)$](#def:algebraic-quantum-volume), partial-product expansion),
 an element of the **commutative** Laurent polynomial ring
@@ -14,11 +14,16 @@ $$
   \hat V_i \cdot \hat V_j \;=\; \hat V_j \cdot \hat V_i.
 $$
 
-Applying $\mathrm{tr}_M$ (which is $\mathbb{Z}[q^{\pm 1/2}, z]$-
-linear) and invoking the pair Markov-trace identity
-([the all-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$](#prop:markov-pair-z2)) gives the second
-equality $\mathrm{tr}_M(\hat V_i \hat V_j) = z^2$ for **all**
-$i, j$ — adjacent or not.
+The Markov trace is $\mathbb{Z}[q^{\pm 1/2}, z]$-linear with
+$\mathrm{tr}_M(\mathbf{1}) = 1$, so on these scalars
+$\mathrm{tr}_M(\hat V_i \hat V_j) = \hat V_i \hat V_j
+= \hat V_j \hat V_i = \mathrm{tr}_M(\hat V_j \hat V_i)$.
+The gap is the final value $z^2$: the pair identity
+([the all-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$](#prop:markov-pair-z2))
+concerns the generators $\sigma_i \sigma_j$, not the scalars
+$\hat V_i \hat V_j$, and $\hat V_i \hat V_j \neq z^2$ in general
+(for a single $\mathfrak{p}$-$\mathfrak{p}$ crossing
+$\hat V_0 = (q^4+1)/(q^2+1)$, and $\hat V_0^2 \neq z^2$).
 
 ## Validity of the pentagon ascension
 

@@ -21,9 +21,10 @@ $$
 so $\iota \cdot q \cdot \iota^{-1} = q^{-1}$.  The chart-swap inverts
 the scaling parameter — a non-trivial $\mathbb{Z}_2$ action on
 $\langle q \rangle$ — forcing the *semi*direct (not direct) product.
-Equivalent reading: $q$ and $q^{-1}$ are the two eigenvalues of the
-braiding ($\lambda_+ = q$, $\lambda_- = -q^{-1}$), and the chart-swap
-is exactly the involution exchanging them
+Equivalent reading in terms of the braiding eigenvalues
+$\lambda_+ = q$ and $\lambda_- = -q^{-1}$: the chart-swap $q \mapsto q^{-1}$
+sends $\lambda_+$ to $-\lambda_- = q^{-1}$, so it exchanges $\lambda_+$
+with $-\lambda_-$ (not with $\lambda_-$)
 ([the unit-circle convention for the braiding eigenvalue](#rem:braiding-unit-circle-convention)).
 
 The same semidirect persists in the commutative limit: in
@@ -53,9 +54,9 @@ recorded in [affine-chart origin of the categorical coordinates $i$ and $q$](#re
 
 | Specialisation | Resulting ring | Interpretation |
 |----------------|---------------|----------------|
-| $q \mapsto 1$, $R = \mathbb{C}$ | $\mathbb{C}$ (as $i \in \mathbb{C}$) | Archimedean commutative limit |
-| $q \mapsto 1$, $R = \mathbb{R}$ | $\mathbb{C} = \mathbb{R}[i]$ | Smallest archimedean ring with $i$ |
-| $q \mapsto e^{2\pi i/N}$, $R = \mathbb{C}$ | $\mathbb{C}$ | Root-of-unity (anyonic) limit |
+| $q \mapsto 1$, $R = \mathbb{C}$ | $\mathbb{C}[i]/(i^2+1) \cong \mathbb{C} \times \mathbb{C}$; $\mathbb{C}$ after choosing $i \mapsto \sqrt{-1}$ | Archimedean commutative limit |
+| $q \mapsto 1$, $R = \mathbb{R}$ | $\mathbb{R}[i]/(i^2+1) \cong \mathbb{C}$ | Smallest archimedean ring with $i$ |
+| $q \mapsto \zeta_N = e^{2\pi\sqrt{-1}/N}$, $R = \mathbb{C}$ | $\mathbb{C} \times \mathbb{C}$; $\mathbb{C}$ after choosing $i \mapsto \sqrt{-1}$ | Root-of-unity (anyonic) limit |
 | Universal $R = \mathbb{Z}$ | $\mathbb{Z}[i, q, q^{-1}]$ | Lusztig integral form with $i$ |
 
 **Relation to existing structure.**  The proposition does not add new categorical content

@@ -1,3 +1,5 @@
+*Proof sketch.* The argument below is a heuristic estimate supported by the build tables; it does not derive the boxed inequality from the Markov trace, and the gap is stated where the bound is introduced.
+
 ## The transfer matrix eigenvalue inequality
 
 Each generator $\sigma_i$ of the nuclear braid contributes a traced volume $\hat{V}_i = z \cdot M_{11}^{(i)} + M_{21}^{(i)}$ ([transfer matrix](#prop:skein-polynomial-transfer-matrix)). The Skein polynomial is the product
@@ -57,7 +59,7 @@ At $A = 6$, the product becomes negative ($P = -0.0053$) even though individual 
 
 ## The closed-form bound
 
-The sign flip comes from factorial versus exponential competition. The Hecke normal form $\mathcal{N}$ has at most $A!$ terms (the dimension of $H_A(q)$). The dominant term has coefficient $\sim q^{\binom{A}{2}}$. The Yang–Baxter cross-terms redistribute the coefficient among up to $(A-1)!$ reduced words. The Markov trace weights each word by $z^{f(w)}$ where $z = 1/[2]_q$ and $f(w)$ is the Markov height. The trace magnitude is
+The sign flip comes from factorial versus exponential competition. The Hecke normal form $\mathcal{N}$ has at most $A!$ terms (the dimension of $H_A(q)$). The dominant term has coefficient $\sim q^{\binom{A}{2}}$. The Yang–Baxter cross-terms redistribute the coefficient among up to $(A-1)!$ reduced words. The Markov trace weights each word by $z^{f(w)}$ where $z = q^{3}/(q^{2}+1)$ and $f(w)$ is the Markov height. The trace magnitude is
 
 $$
   |P(q)|  \leq  \sum_w |c_w| \cdot z^{f(w)}
@@ -68,7 +70,7 @@ The dominant contribution without cross-term cancellation scales as $q^{\binom{A
 
 See [Table 3](#tbl:skein-finiteness-bound-table3-data).
 
-The sign flips when $(A-1)!$ cross-terms overwhelm the dominant term, i.e. $(A-1)! > [2]_q^{A-1}$. The $q$-deformed version uses $q$-factorials throughout, removing the classical Stirling approximation and Euler $e$, and becomes $[A-1]_q! > [2]_q^{A-1}$. Equivalently, the average $q$-integer exceeds $[2]_q$:
+The sign flips when the $(A-1)!$ cross-terms overwhelm the dominant term. Measured against the normalisation $z^{-(A-1)}$ of the dominant term, this comparison reads $(A-1)! > z^{-(A-1)} = \bigl([2]_q\,q^{-2}\bigr)^{A-1}$, since $z^{-1} = (q^2+1)/q^3 = q^{-2}[2]_q$. The boxed bound $[A-1]_q! > [2]_q^{A-1}$ is instead the $q$-deformation of the classical comparison $(A-1)! > 2^{A-1}$, obtained by replacing each integer by its $q$-integer; this replacement is not derived from the trace estimate, and closing that step is the gap in the argument. Equivalently, the average $q$-integer exceeds $[2]_q$:
 
 $$
   \frac{1}{A-1}\sum_{k=1}^{A-1} \ln [k]_q

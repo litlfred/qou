@@ -30,25 +30,6 @@ This is the **dimension of the strand-pair coupling representation**
 ([borromean-baryon-interpretation](#rem:borromean-baryon-interpretation))
 where each pair of three strands forms a Borromean cycle.*
 
-**Connection to Hecke / quantum dimension.**
-
-*Under the $q$-deformation $H_{10}(q)$, the same direct-sum
-decomposition holds with q-dimensions:*
-
-$$
-\dim_q \Lambda^2 V_{\mathrm{nat}}
-\;=\; \dim_q V_{(9,1)} + \dim_q V_{(8,1,1)}
-\;=\; [9]_q + \binom{[9]_q}{2}_q,
-$$
-
-*where $\binom{n}{k}_q$ is the q-binomial.  At $q = 1$ this gives
-$9 + 36 = 45$.*
-
-*The α_EM formula uses the **classical** integer $45 = \binom{10}{2}$
-in $\binom{10}{2} \cdot [3]_q \cdot (1 + \delta_{CS} + \cdots)$.
-This is consistent with $45$ being the q-deformation-INVARIANT
-underlying combinatorial count.*
-
 **Origin of $V_{\mathrm{nat}}^{10}$.**
 
 The :refterm[atomic braid]{#atomic-braid} for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$

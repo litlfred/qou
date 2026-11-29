@@ -1,14 +1,12 @@
-Uniqueness reduces to the one-dimensionality of the relevant
-Hom-space: when $A$ is simple, a Schur-type argument forces a
-one-dimensional space of forms, so any two Frobenius forms must
-agree up to a unit scalar.  Concretely, each non-degenerate
-$\int_A^{(i)} \colon A \to \mathbf{1}$ factors
-uniquely through the isomorphism $A \xrightarrow{\sim} A^\vee$ as a
-morphism $A^\vee \to \mathbf{1}$.  The space
-$\mathrm{Hom}_{\mathbf{C}}(A^\vee, \mathbf{1}) \cong
-\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A) \otimes
-\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)$ is one-dimensional when
-$A$ is simple, by the Schur-type argument above.  Hence any
-two Frobenius forms differ by a unit scalar $c$, and the composite
-$\int_A^{(2)} \circ \mu = c \cdot \int_A^{(1)} \circ \mu$ inherits
-the same scaling.
+Uniqueness is Schur's lemma applied to $\mathrm{Hom}_{\mathbf{C}}(A, \mathbf{1})$.
+The unit object is simple, since $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$
+([quantum universe](#def:quantum-universe)), and $A$ is simple by hypothesis.
+A non-degenerate Frobenius form $\int_A^{(i)} \colon A \to \mathbf{1}$ is
+non-zero, so by Schur's lemma it is an isomorphism.  Set
+$c := \int_A^{(2)} \circ \bigl(\int_A^{(1)}\bigr)^{-1} \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$.
+It is a composite of isomorphisms, hence $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1})$,
+and $\int_A^{(2)} = c \circ \int_A^{(1)} = c \int_A^{(1)}$.  Composing with
+$\mu$ gives $\int_A^{(2)} \circ \mu = c \cdot \int_A^{(1)} \circ \mu$, so the
+induced Frobenius pairings differ by the same scalar.  No dual object of
+$A$ is used: a quantum universe is not assumed rigid, and the argument
+takes place entirely in $\mathrm{Hom}_{\mathbf{C}}(A, \mathbf{1})$.  $\square$

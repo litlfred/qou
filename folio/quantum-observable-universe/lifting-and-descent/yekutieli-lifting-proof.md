@@ -1,3 +1,5 @@
+**Proof sketch.** This argument identifies the obstruction with $\kappa_n$ only after Steps 1 and 2 are granted: the [jet prolongation](#prop:jet-prolongation) provides at each level the Hopf algebra $T(A)$ with the splitting $r \circ \ell = \mathrm{id}_A$, which is not a quantum observable universe, so the stack of lifts in Step 1 has to be taken as a stack of Hopf lifts over $T(A)$, and its banding by $\mathcal{B}$ in Step 2 is asserted rather than derived.
+
 By \cite[Theorem 4.17]{yekutieli2010}, any central extension of gerbes
 banded by an abelian sheaf on a ringed space satisfies the lifting
 criterion: an object in the base gerbe admits a lift to the total gerbe
