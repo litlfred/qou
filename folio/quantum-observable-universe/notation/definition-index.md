@@ -1275,7 +1275,7 @@
 | [conj:proton-normaliser-kl-coordinate](#conj:proton-normaliser-kl-coordinate) | The proton normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate | Ch 6 | — |
 | [conj:qdifference-kernel-prolongation-symbol](#conj:qdifference-kernel-prolongation-symbol) | The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module | Ch 12 | `qou:QOU.Mass.QDifferenceKernelIsProlongationSymbol` |
 | [conj:shell-space-is-self-square](#conj:shell-space-is-self-square) | The shell state space is the self-square of the angular object | Ch 17 | `qou:QOU.Molecular.ShellSpaceIsSelfSquare` |
-| [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment) | The three calibrations are the three cohomological data of H¹(Bring) | Ch 12 | — |
+| [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment) | CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring) | Ch 12 | — |
 | [conj:defect-legendrian-knot](#conj:defect-legendrian-knot) | The unit defect as a Legendrian knot | Ch 7 | `qou:QOU.Core.AlgebraicSubstrate.defect_legendrian_knot` |
 | [conj:wigner-axiom](#conj:wigner-axiom) | The Wigner axiom: a one-dimensional classical-limit obstruction | Ch 20 | `qou:QOU.BringsSurface.WignerAxiom` |
 | [conj:t-from-trace-cyclicity](#conj:t-from-trace-cyclicity) | Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) | Ch 13 | `qou:QOU.BraidsAndKnots.TFromTraceCyclicity` |
