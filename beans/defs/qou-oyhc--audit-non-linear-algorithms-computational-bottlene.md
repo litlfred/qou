@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T01:42:54Z
-updated_at: 2026-11-29T02:06:29Z
+updated_at: 2026-11-29T02:37:23Z
 ---
 
 Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We should keep an audit of the algorithms that are not linear ... part of a bean to be worked on for computational bottleneck." And: "nature is linear ... It's a rule. That rule may depend on q value, but it is something that can be executed in linear time."
@@ -29,3 +29,11 @@ Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We shoul
 - TL link-pattern integer Laurent polynomials for two-row blocks (tlpoly.py) match 1215/1215 at q0.
 - Chamber (chamber.py, exact fmpz_poly + arb at 300 bits): 7016 distinct switch polys, 9283 real roots in (1,1.7); q0 chamber (1.1096864527920268, 1.1103079264047926); 283 switch roots in (1,q0). Simplest rational q* = 91/82. ILP at q0 = ILP at q* = ILP at h-adic germ (q->1+): cost 30, states (3,3,3;1,2),(3,3,3;2,1), 40 feasible. Germ sign = q0 sign on 15263/15552 constraints.
 - OPEN: germ rule for larger N/k (expected to fail: one particle alone fails at k=63); linear-time computation of the h-adic leading term.
+
+
+## 2026-11-29 (later): N=3 ILP is a 2-state chain rule (measured) + Lean DP theorem
+- Exact at q0: feasible = sites k in {3,6} AND (m0 = 2 or m1 = 2); 40 states; middle cut has exactly 2 boundary classes.
+- Why (exact, N=3): at q=1 the both-bonds-odd word is cycle type (3,2,2,1,1), where chi_(5,4) of S9 = 0; next order is c(m)*x with c = -2,-11,-11,-14 independent of k; x(q0) > 0 so it fails. Branching (5,4) -> (5,2)+2(4,3) on 7 strands localises it to the two-bond window. Cross term +6 (not per-bond additive). Per-block cut ranks are up to 8 (rank 2 is only the Markov sum).
+- Lean QOU.Confinement.ChainLocalDP (a597ba20c): 2-local chain ILP min = left-to-right DP, N|alpha|^2 pair evals; bond rule = 2-state automaton. Sorry-free.
+- B+C (q-simplex + h-adic vertex certificates) at N=3: correct but 188,319 vertex evals vs 15,552 plain (1367 nodes, orders to 20) -- negative cost result, scope (a).
+- OPEN: N=4 rule (exact run in progress), general-N proof, closed form for c(m0,m1), Pb-scale accuracy scaling.
