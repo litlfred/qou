@@ -12638,6 +12638,10 @@ $N(\rho,\sigma,\tau) =\allowbreak{} \langle \chi_\rho\chi_\sigma\chi_\tau, 1\ran
 \[
   \sum_{x,y \in \Gamma} G(x,y)^3 = \frac{18364201}{22680000}.
 \]
+
+\emph{(v) The sunset operator $\Sigma = G \circ G \circ G$ (the entrywise cube) is a scalar on each type, and so is the bubble $G \circ G$. Both separate the two types of the eigenvalue $2$: on $[3,2]^+$ and $[3,1,1]^-$ the sunset eigenvalues are $3816763/141120000$ and $160197851/5927040000$, and the bubble eigenvalues are $65501/705600$ and $2347/25200$. The splitting is the reflection parity, not the loop order. The two types have opposite $c$-parity, and an $S_5 \times \langle c\rangle$-invariant kernel lies in the $7$-dimensional commutant, while polynomials in $\Delta$ span only $6$ dimensions of it.}
+
+\emph{(vi) The effective resistance $R(x,y) = G(x,x) + G(y,y) - 2G(x,y)$ is $29/60$ across every edge, so it sums to $29 = \vert V\vert  - 1$ over the $60$ edges (Foster), and $\sum_{x<y} R(x,y) = 3761/14$.}
 \end{proposition}
 
 \begin{proof}[{Proof of the exact discrete sunset on the Bring map graph}]
@@ -60900,7 +60904,37 @@ $\partial \ln m / \partial \ln q$ & $9.62$ & — & Derived \\
 \phantomsection\label{sec:crystal-resonance-intro}
 In bulk amorphous matter, thermal disorder averages out local fluctuations in the Reeb phase shift. In an ultra-pure single crystal, however, the periodic Bravais lattice enforces constructive Bragg interference of the $q$-Reeb phase across $10^{23}$ unit cells. This section designs a continuous-wave crystal-resonance experiment, derives the $q$-dependent Bragg peak splitting and magnetic friction signature, and establishes the projected sensitivity bounds for detecting \refterm{aether} $q$-anisotropy in the laboratory.
 
-\phantomsection\label{rem:crystal-probe-q}\phantomsection\label{rem:aether-telescope}\phantomsection\label{rem:lattice-layout}\phantomsection\label{rem:magnetic-friction}\phantomsection\label{sec:crystal-resonance-data}
+\phantomsection\label{rem:crystal-probe-q}\phantomsection\label{rem:aether-telescope}\phantomsection\label{rem:lattice-layout}\begin{proposition}[{A photon collision on a three-site crystal preserves a hidden $q$-tower invariant}]
+  \label{prop:crystal-photon-collision-invariant}
+  \blockannot[compiled]{prop:crystal-photon-collision-invariant}{QOU.Observations.CrystalPhotonCollision.hidden_collision_invariant}{quantum-observable-universe/observations/crystal-photon-collision-invariant.md}
+  \uses{def:observation, def:photon, rem:lattice-layout}
+Let $R$ be a commutative ring, let $q \in R$ be a unit, and let $h = q - q^{-1}$. Model a crystal as one excitation hopping on three lattice sites $e_0, e_1, e_2$. The generators of $H_3(R, q)$ act by
+
+\[
+  \sigma_i e_i = e_{i+1}, \qquad \sigma_i e_{i+1} = e_i + h\, e_{i+1}, \qquad \sigma_i e_j = q\, e_j \quad (j \notin \{i, i+1\}).
+\]
+
+This is the permutation module of $H_3(R, q)$. Translation by one site is $T = \sigma_0\sigma_1$. The \refterm{photon} $\gamma =\allowbreak{} 1 +\allowbreak{} \varphi_0\sigma_0 +\allowbreak{} \varphi_1\sigma_1 +\allowbreak{} \varphi_{01}\,\sigma_0\sigma_1^{-1}$ acts on states $\psi \in \mathrm{End}(R^3)$ by the elastic collision $\psi \mapsto \gamma\psi\gamma^{-1}$, as an \refterm{observation} does. The observable is the trace $\operatorname{tr}\psi$.
+
+Let $v = (1, q, q^2)$, so that $v$ has amplitude $q^j$ at site $j$. Let $N = v v^{\mathsf T}$ and $\mathcal{I}(\psi) =\allowbreak{} \operatorname{tr}(N\psi)$. Then the following hold.
+
+\begin{enumerate}
+  \item Every photon has $v$ as an eigenvector, with eigenvalue $c(\gamma) =\allowbreak{} 1 +\allowbreak{} q\varphi_0 +\allowbreak{} q\varphi_1 +\allowbreak{} \varphi_{01}$.
+  \item Every elastic photon collision preserves $\mathcal{I}$ exactly, for every coupling and every state.
+  \item $\mathcal{I}$ is not a function of the observable. On a diagonal state with site occupations $n_0, n_1, n_2$,
+\end{enumerate}
+
+\[
+  \mathcal{I} - \operatorname{tr}\psi = h\,\bigl(q\,n_1 + q(1 + q^2)\,n_2\bigr),
+\]
+so the structure the observable misses starts at order $h^1$.
+4. If $c(\gamma) = 0$, the photon annihilates $v$ and has no inverse, so it defines no elastic collision. If $h$ is nilpotent and the couplings lie in $hR$, every photon is invertible.
+5. $T v = q^2 v$ and $(T - q^2)(T^2 + T + 1) = 0$. The Bloch phase $q^2$ of $v$ equals a band momentum exactly when $1 + q^2 + q^4 = 0$, and then $N^2 = 0$.
+
+The photon does not conserve lattice momentum within the band: $\sigma_0\sigma_1^{-1}$ does not commute with $T$. Only the split between $v$ and the band is conserved.
+\end{proposition}
+
+\phantomsection\label{rem:magnetic-friction}\phantomsection\label{sec:crystal-resonance-data}
 \textbf{Existing data sets.}
 
 \begin{itemize}
@@ -75190,7 +75224,111 @@ Divided-power rings in positive and mixed characteristic originate with Grothend
 Note the boundary of each denominator-free lift: odd-rung $4_1$ cumulants $(2m+1)!\,z_{2m+1}$ retain Bernoulli prime denominators $p \ge 5$ starting at $3!\,z_3 = 1081/120$ (prime $5$), and evaluating $J(4_1; u)$ at a real parameter $q_0 > 1$ diverges factorially as an asymptotic expansion even though every formal coefficient in $R[[u]]$ is an integer.
 \end{theorem}
 
-\section{Conway normal form and asymptotic notation}
+\begin{theorem}[{Divided-power exponential and logarithm over a commutative ring: $1 - q^{-1}$ and $\ln q$ without factorials}]
+  \label{thm:divided-power-exp-log}
+  \blockannot[compiled]{thm:divided-power-exp-log}{MathlibExt.DividedPowersExpLog.mul_oneSubExpNeg_sq_eq_iff}{quantum-observable-universe/appendix-surreals/divided-power-exp-log.md}
+  \uses{thm:denominator-free-commring-formulations}
+Let $A$ be a commutative ring, $I \subseteq A$ an ideal with a divided-power structure $\gamma = (\gamma_n)_{n \ge 0}$, and $a, h \in I$. Write
+
+\[
+  q \;=\; \exp_\gamma(aX) \;=\; \sum_{n \ge 0} \gamma_n(a)\, X^n \;\in\; A[[X]],
+  \qquad
+  L_\gamma(h) \;=\; \sum_{n \ge 1} (n-1)!\,\gamma_n(h)\, X^n \;\in\; A[[X]].
+\]
+
+No factorial is inverted in either series.
+
+\emph{Then:}
+
+\begin{enumerate}
+  \item \emph{$q$ is a unit, with $q \cdot \exp_\gamma(-aX) = 1$, so $q^{-1} = \exp_\gamma(-aX)$.}
+  \item \emph{$1 -\allowbreak{} q^{-1} =\allowbreak{} \sum_{n \ge 1} (-1)^{n+1}\, \gamma_n(a)\, X^n$, and $q\,(1 - q^{-1}) = q - 1$.}
+  \item \emph{For all $V, M \in A$,}
+\end{enumerate}
+
+\[
+  M\,(1 - q^{-1})^2 \;=\; V
+  \quad\Longleftrightarrow\quad
+  M\,(q - 1)^2 \;=\; V\, q^2 .
+\]
+
+\begin{enumerate}
+  \item \emph{$\dfrac{d}{dX}\, q = a\, q$, and $(1 -\allowbreak{} hX)\, \dfrac{d}{dX}\, L_\gamma(h) =\allowbreak{} h$.}
+\end{enumerate}
+
+Over a $\mathbb{Q}$-algebra, $\gamma_n(x) = x^n/n!$ and the two differential equations in (4), with constant terms $1$ and $0$, identify $q = e^{aX}$ and $L_\gamma(h) = -\log(1 - hX)$. So the Jackson variable $\hbar_q = 1 - q^{-1}$ and the logarithm $\ln q =\allowbreak{} -\log(1 -\allowbreak{} \hbar_q) =\allowbreak{} \sum_{n \ge 1} (n-\allowbreak{}1)!\, \hbar_q^{[n]}$ are integral divided-power series of each other. Item (3) is the cleared form of an equation $M = V/\hbar_q^2$; it needs no inverse of $\hbar_q$, which is not a unit.
+
+The divided-power Hurwitz ring of \hyperref[thm:denominator-free-commring-formulations]{the denominator-free formulations} is the universal case: there $\gamma_n(u) = u^{[n]}$ and item (2) reads $1 -\allowbreak{} q^{-1} =\allowbreak{} \sum_{n \ge 1} (-1)^{n+1} u^{[n]}$.
+\end{theorem}
+
+\begin{proof}[{Proof of the divided-power exponential and logarithm identities}]
+  \label{prf:divided-power-exp-log}
+  \blockannot[drafted]{prf:divided-power-exp-log}{}{quantum-observable-universe/appendix-surreals/divided-power-exp-log-proof.md}
+  \uses{thm:divided-power-exp-log}
+\textbf{Item (1).} The divided-power axiom $\gamma_n(x +\allowbreak{} y) =\allowbreak{} \sum_{i + j = n} \gamma_i(x)\,\gamma_j(y)$ gives $\exp_\gamma((x+\allowbreak{}y)X) =\allowbreak{} \exp_\gamma(xX)\,\exp_\gamma(yX)$. Take $x = a$, $y = -a$; then $\exp_\gamma(0) = 1$, because $\gamma_0(0) = 1$ and $\gamma_n(0) = 0$ for $n \ge 1$.
+
+\textbf{Item (2).} The axiom $\gamma_n(c\,x) = c^n \gamma_n(x)$ with $c = -1$ gives $\gamma_n(-a) = (-1)^n \gamma_n(a)$. So the coefficient of $X^n$ in $1 - \exp_\gamma(-aX)$ is $0$ for $n = 0$ and $(-1)^{n+1}\gamma_n(a)$ for $n \ge 1$. Multiplying by $q$ and using (1) gives $q\,(1 - q^{-1}) = q - 1$.
+
+\textbf{Item (3).} By (2), $(q - 1)^2 = q^2 (1 - q^{-1})^2$. Multiplying by the unit $q^2$ is injective, so $M(1 - q^{-1})^2 = V$ holds exactly when $M (q-1)^2 = V q^2$.
+
+\textbf{Item (4).} The axiom $\gamma_1(x)\,\gamma_n(x) =\allowbreak{} (n+\allowbreak{}1)\,\gamma_{n+1}(x)$, with $\gamma_1(a) = a$, gives that the coefficient of $X^n$ in $\frac{d}{dX} q$, namely $(n+1)\,\gamma_{n+1}(a)$, equals $a\,\gamma_n(a)$. For the logarithm, the coefficient of $X^n$ in $\frac{d}{dX} L_\gamma(h)$ is $(n+\allowbreak{}1) \cdot n!\,\gamma_{n+1}(h) =\allowbreak{} (n+\allowbreak{}1)!\,\gamma_{n+1}(h) =\allowbreak{} h^{n+1}$, by the identity $n!\,\gamma_n(x) = x^n$. So $\frac{d}{dX} L_\gamma(h) =\allowbreak{} \sum_{n \ge 0} h^{n+1} X^n$, and multiplying by $1 - hX$ telescopes to $h$. ∎
+\end{proof}
+
+\begin{theorem}[{Exponential generating functions in divided powers: products, cumulants, involutions and the Todd series over a commutative ring}]
+  \label{thm:divided-power-generating-functions}
+  \blockannot[compiled]{thm:divided-power-generating-functions}{MathlibExt.DividedPowersExpLog.dpSeries_mul}{quantum-observable-universe/appendix-surreals/divided-power-generating-functions.md}
+  \uses{thm:divided-power-exp-log}
+Let $A$ be a commutative ring with a divided-power structure $\gamma$ on an ideal $I$, and let $a \in I$. For a sequence $b = (b_n)_{n \ge 0}$ in $A$ write
+
+\[
+  F_b \;=\; \sum_{n \ge 0} b_n\, \gamma_n(a)\, X^n \;\in\; A[[X]],
+  \qquad
+  (b \star c)_n \;=\; \sum_{i + j = n} \binom{n}{i}\, b_i\, c_j .
+\]
+
+Over a $\mathbb{Q}$-algebra $\gamma_n(a) = a^n/n!$, so $F_b = \sum_n b_n (aX)^n/n!$ is the exponential generating function of $b$, and $\exp_\gamma(aX) = e^{aX}$.
+
+\emph{Then:}
+
+\begin{enumerate}
+  \item \emph{$F_b\, F_c = F_{b \star c}$, and $\dfrac{d}{dX} F_b =\allowbreak{} a\, F_{(b_{n+1})_n}$.}
+  \item \emph{(Moments and cumulants.) If $\mu_{n+1} =\allowbreak{} \sum_{i+j=n} \binom{n}{i}\, \kappa_{i+1}\, \mu_j$ for all $n$, then $F_\mu' = F_\kappa'\, F_\mu$. Over a $\mathbb{Q}$-algebra, with $\mu_0 = 1$ and $\kappa_0 = 0$, this is $F_\mu = \exp F_\kappa$.}
+  \item \emph{(Involutions.) With $I(0) = I(1) = 1$ and $I(n+2) = I(n+1) + (n+1)\, I(n)$, the series $F_I =\allowbreak{} \sum_n I(n)\, \gamma_n(a)\, X^n$ satisfies $F_I' = (a + a^2 X)\, F_I$. Over a $\mathbb{Q}$-algebra this is}
+\end{enumerate}
+
+\[
+  \sum_{n \ge 0} I(n)\, \frac{(aX)^n}{n!} \;=\; \exp\!\Big(aX + \frac{(aX)^2}{2}\Big).
+\]
+
+\begin{enumerate}
+  \item \emph{(Todd series.) If $\sum_{i+j=n,\ j \ge 1} (-1)^{j+1} \binom{n}{i}\, b_i =\allowbreak{} [n =\allowbreak{} 1]$ for all $n$, then $F_b \cdot (1 -\allowbreak{} \exp_\gamma(-aX)) =\allowbreak{} aX$. Over $\mathbb{Q}$ the recursion is solved by $b_n = B'_n$ ($B'_1 = +\tfrac12$), giving}
+\end{enumerate}
+
+\[
+  \sum_{n \ge 0} B'_n\, \frac{t^n}{n!} \;=\; \frac{t}{1 - e^{-t}}, \qquad t = aX .
+\]
+
+Every coefficient in items (1)–(4) is an integer combination; no factorial is inverted. In item (4) the Bernoulli numbers appear only as the solution of an integer recursion, which is where their denominators come from.
+\end{theorem}
+
+\begin{proof}[{Proof of the divided-power generating-function identities}]
+  \label{prf:divided-power-generating-functions}
+  \blockannot[drafted]{prf:divided-power-generating-functions}{}{quantum-observable-universe/appendix-surreals/divided-power-generating-functions-proof.md}
+  \uses{thm:divided-power-generating-functions, thm:divided-power-exp-log}
+Two axioms of a divided-power structure do the work: $\gamma_i(a)\,\gamma_j(a) =\allowbreak{} \binom{i+j}{i}\, \gamma_{i+j}(a)$, and $\gamma_1(a) = a$. Together they give $(n+\allowbreak{}1)\,\gamma_{n+1}(a) =\allowbreak{} a\, \gamma_n(a)$.
+
+(1) The coefficient of $X^n$ in $F_b F_c$ is $\sum_{i+j=n} b_i c_j\, \gamma_i(a)\gamma_j(a) =\allowbreak{} \sum_{i+j=n} \binom{n}{i} b_i c_j\, \gamma_n(a)$. The coefficient of $X^n$ in $F_b'$ is $(n+\allowbreak{}1)\, b_{n+1}\, \gamma_{n+1}(a) =\allowbreak{} a\, b_{n+1}\, \gamma_n(a)$.
+
+(2) By (1), $F_\mu' = a F_{(\mu_{n+1})}$ and $F_\kappa' F_\mu =\allowbreak{} a F_{(\kappa_{n+1}) \star \mu}$. The recursion says these sequences agree.
+
+(3) By (1), the coefficient of $X^n$ in $F_I'$ is $a\, I(n+1)\, \gamma_n(a)$. On the right, the coefficient of $X^{k+1}$ in $a^2 X F_I$ is $a^2 I(k)\gamma_k(a) =\allowbreak{} a\,(k+\allowbreak{}1)\, I(k)\, \gamma_{k+1}(a)$. Adding $a\, I(k+1)\gamma_{k+1}(a)$ and applying the recursion gives $a\, I(k+2)\gamma_{k+1}(a)$. The case $n = 0$ is $I(1) = I(0) = 1$.
+
+(4) By \hyperref[thm:divided-power-exp-log]{the divided-power exponential}, $1 - \exp_\gamma(-aX) = F_c$ with $c_0 = 0$ and $c_j = (-1)^{j+1}$ for $j \ge 1$. By (1), $F_b F_c = F_{b \star c}$, and the hypothesis says $(b \star c)_n = [n = 1]$, so $F_{b \star c} = \gamma_1(a) X = aX$.
+
+Over a $\mathbb{Q}$-algebra, $n!\,\gamma_n(a) = a^n$ gives $\gamma_n(a) = a^n/n!$, which is the exponential form of each statement. In (2) and (3), the differential equation with its constant term determines the series uniquely over $\mathbb{Q}$, so it equals the stated exponential. Formalised in \texttt{Mathlib\allowbreak{}Ext/\allowbreak{}Ring\allowbreak{}Theory/\allowbreak{}Divided\allowbreak{}Powers/\allowbreak{}Exp\allowbreak{}Log.\allowbreak{}lean} (theorems \texttt{dp\allowbreak{}Series\_\allowbreak{}mul}, \texttt{derivative\_\allowbreak{}dp\allowbreak{}Series}, \texttt{dp\allowbreak{}Series\_\allowbreak{}eq\_\allowbreak{}egf}, \texttt{moment\_\allowbreak{}cumulant\_\allowbreak{}ode}, \texttt{involution\_\allowbreak{}ode}, \texttt{todd\_\allowbreak{}mul\_\allowbreak{}one\allowbreak{}Sub\allowbreak{}Exp\allowbreak{}Neg}).
+\end{proof}
+
+\phantomsection\label{rem:divided-power-jackson-chart}\section{Conway normal form and asymptotic notation}
 \label{sec:conway-normal-form}
 \sectionannot{sec:conway-normal-form}
 \phantomsection\label{sec:conway-normal-form-intro}
