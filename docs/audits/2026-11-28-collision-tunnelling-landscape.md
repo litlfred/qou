@@ -196,7 +196,16 @@ The rational certificate is committed as `computations/probes/collision_height/a
 | 1e-12 | 1e-6 | 23.40209221651870711… | 23.40210282701276108… | 1.06e-5 |
 | 1e-9 | 1e-3 | 23.40207964281881341… | 23.41269013687588519… | 1.06e-2 |
 
-The width is set by ε. The lower end moves by about 1.3e4·r, which is a ball-arithmetic overestimate. So even over r = 1e-9, which is far wider than the CODATA uncertainty of the proton pin, g* is pinned to 23.4021 ± 0.011. The chained bound 18.919… has not yet been extended in q, so the q-uniform statement of the three-body gap still waits on that.
+The width is set by ε. The lower end moves by about 1.3e4·r, which is a ball-arithmetic overestimate. So even over r = 1e-9, which is far wider than the CODATA uncertainty of the proton pin, g* is pinned to 23.4021 ± 0.011. The chained bound is now certified on the same balls (`collision_chain_cut_probe.py`, certificate `a3-chain-matrix-test-certificate.json`, 17 checks, about 5 s per radius):
+
+| r | blend ε | L_chain ≤ g_chain ≤ U_chain | width |
+|---|---|---|---|
+| 1e-50 | 1e-40 | 18.91905914581072885208692144098863444972017… ≤ … ≤ 18.91905914581072885208692144098863444972237… | 2.2e-39 |
+| 1e-9 | 1e-4 | 18.91903612815047774… ≤ … ≤ 18.92056723989614777… | 1.5e-3 |
+
+The minimiser is (3,3,3;2,2) at both radii and the binding block is the right-hand (4,2). So for every q in q̂ ± 1e-9 the three-body gap g* − g_chain lies in [23.40207964 − 18.92056724, 23.41269 − 18.91903613] = [4.4815, 4.4937]; it is strictly positive uniformly on the ball, and below the Pimsner–Popa ceiling 6.396.
+
+One technical point. The conditional expectation is formed in the orthogonal (Hoefsmit) frame, not by the seminormal congruence used for whole blocks: a diagonal sub-block of a seminormal ρ_λ is not the seminormal form of the sub-shape, because the placement of 1 versus 1+aa′ follows the SYT order in λ. Measured, the seminormal-frame version lost about 2e-5 in L and its primal (4,2) block failed. The whole-block probe is unaffected.
 
 Lean: `QOU.Confinement.CollisionSDP` now also proves the certificate-construction steps, all sorry-free:
 - `blend_posSemidef` and `blend_posSemidef_of_div_le` (blend toward a strict point);

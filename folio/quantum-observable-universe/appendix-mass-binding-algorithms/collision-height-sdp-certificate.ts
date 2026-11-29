@@ -23,7 +23,10 @@ export default algorithm({
   computation: {
     engine: "python+rust",
     script: "computations/probes/collision_height/collision_height_cut_probe.py",
-    witness: ["computations/probes/collision_height/collision-height-cut-probe.witness.json"],
+    witness: [
+      "computations/probes/collision_height/collision-height-cut-probe.witness.json",
+      "computations/probes/collision_height/collision-chain-cut-probe.witness.json",
+    ],
     status: "verified",
   },
   tags: [
