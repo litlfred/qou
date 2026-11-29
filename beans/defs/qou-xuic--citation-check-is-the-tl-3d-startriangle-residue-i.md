@@ -7,7 +7,8 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T17:10:49Z
-updated_at: 2026-11-29T17:10:49Z
+updated_at: 2026-11-29T17:14:44Z
+parent: qou-tpzf
 ---
 
 ElectricalTL.lean (PR #10381) proves u2(bc/D)u1(D)u2(ab/D) - u1(a)u2(b)u1(c) = -(d abc (D-b)/D^2) e2. Before calling it new, read arXiv:1905.03522 (Gorbounov–Talalaev, local Yang–Baxter / Ohm law) and Bychkov–Kazakov–Talalaev 2021 for the same identity. Full text was rate-limited on 2026-11-29.

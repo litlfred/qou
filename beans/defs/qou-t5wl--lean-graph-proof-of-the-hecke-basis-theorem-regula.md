@@ -7,7 +7,8 @@ priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T17:10:48Z
-updated_at: 2026-11-29T17:10:48Z
+updated_at: 2026-11-29T17:14:43Z
+parent: qou-tpzf
 ---
 
 Alternative to the ~18,700-line critical-pair route in HeckeCompletion.lean: (1) define the regular representation on functions on S_n as the edge-local 2x2 rule; (2) check quadratic/braid/far-commutation on squares and hexagons only; (3) irreducible words of the completed system are reduced and map to distinct permutations, so T_w(delta_e)=delta_w gives independence; (4) termination is proved. Bourbaki/Matsumoto route; needs Mathlib Coxeter length + exchange condition.

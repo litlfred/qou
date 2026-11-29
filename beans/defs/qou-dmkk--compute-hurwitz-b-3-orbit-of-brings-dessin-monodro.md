@@ -7,7 +7,8 @@ priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T17:10:48Z
-updated_at: 2026-11-29T17:10:48Z
+updated_at: 2026-11-29T17:14:43Z
+parent: qou-tpzf
 ---
 
 Braid group acts on monodromy triples (g0, g1, g_inf) in S_5 by Hurwitz moves; orbit is a finite graph on which B_3 acts by relabelling maps. Realises braid + far-commutation, not the quadratic relation. Compute orbit size and the permutation action of qou's e, mu, tau words; exposition only, no physics identification.
