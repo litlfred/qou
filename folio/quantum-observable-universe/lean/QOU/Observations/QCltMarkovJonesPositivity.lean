@@ -27,8 +27,9 @@ symmetric spin-chain representation of `QCltMarkovJonesSymmetric`:
 
 * `hann` for `S_n` **inside** `TL_{n+1}(δ)`: it would follow from faithfulness of the spin-chain
   representation, which is not proved here. It is not needed for `jones_kolmogorov`, whose law
-  is built on the matrix side; by moment determinacy of compactly supported laws it is the law
-  of `S_n` in any case, but that identification is not formalised.
+  is built on the matrix side. Whenever `hann` holds, `QCltMarkovJonesLawS.lawS_eq_jones`
+  proves `lawS T n Λ` **is** that law (for any `Λ'` annihilating `sMat`), and
+  `lawS_kolmogorov_jones'` gives the bound for `lawS` itself; `hann` alone stays open.
 * `FMNCorollary30` stays a cited hypothesis.
 * `δ = 2cos(π/k) < 2` (the discrete Jones values) is not covered.
 
