@@ -26,3 +26,10 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
 3. Report where it matches and where it fails, and why.
 
 **Done when.** Either an exact identity V̂_i = Σ c_k tr_M(h_k x) with algebra-fixed c_k on the light nuclei, or a counterexample with the reason.
+
+## Progress 23:10Z: the linear layer is local (#10472 merged); the tower layer is not linear
+- **Lean (LocalSlotProjectors.lean, sorry-free).** With s² = (q − q⁻¹)s + 1: P₊ = (s + q⁻¹)/(q + q⁻¹) and P₋ = (q − s)/(q + q⁻¹) are orthogonal idempotents summing to 1, and a s + b = (aq + b)P₊ + (b − a q⁻¹)P₋. So any trace of a slot word is the expectation of the local operator h_i = λ₊P₊ + λ₋P₋, with λ± the word's eigenvalues (not fitted).
+- **At q₀.** τ(P₊) = 0.7527 = w_[3] + w_[2,1] and τ(P₋) = 0.2473 = w_[2,1]. So V̂_i = 0.7527 λ₊ + 0.2473 λ₋ for every slot.
+- **Answer to the bean question, structural part.** The per-generator volumes V̂_i = tr_M(W_i) are exactly local one-slot expectations [L]. The tower mass 𝔪 = |Π V̂_i| + Σ Φ_q(|V̂_i|) + z² Σ_{|i−j|=1} Φ_q(|V̂_i V̂_j|) is nonlinear in them. So the mass is a sum of one-slot and nearest-neighbour terms in the local expectations, but it is not ⟨Σ h_e⟩ for any fixed H. "The energy is the expectation of a local Hamiltonian" is false at the tower layer and true at the linear layer.
+- **Not done.** No Z = 1–118 comparison. The volume target is untrustworthy past light nuclei (qou-2tuv pole; H_{3A} fails for 3A ≳ 35), and the structural answer does not need it.
+- **Possible next (owner's call).** (i) Ask whether Φ_q(|V̂|) is itself ⟨f(h_i)⟩ for a spectral function f: true if the word's two eigenvalues are both inside the cap, since then f(h_i) = f(λ₊)P₊ + f(λ₋)P₋. That needs Φ_q(⟨h⟩) vs ⟨Φ_q(h)⟩, which differ by Jensen. (ii) Stop here.
