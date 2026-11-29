@@ -31,7 +31,7 @@
     "closure-tier-a",
     "phase-1-discharge"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PontryaginDualCoxeterCharacter",
+  "leanRef": "qou:QOU.BraidsAndKnots.pontryagin_dual_coxeter_character_structural",
   "text": "pontryagin-dual-coxeter-character.md",
   "leanSource": "pontryagin-dual-coxeter-character.lean",
   "provenance": "authored"

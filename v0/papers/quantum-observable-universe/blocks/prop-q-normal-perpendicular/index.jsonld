@@ -22,7 +22,7 @@
     "photon-pair",
     "bilinear-form"
   ],
-  "leanRef": "qou:QOU.Confinement.PhotonPairPolygon.qNormal_orthogonal",
+  "leanRef": "qou:QOU.Confinement.PhotonPairPolygon.q_normal_perpendicular",
   "text": "q-normal-perpendicular.md",
   "provenance": "authored"
 }

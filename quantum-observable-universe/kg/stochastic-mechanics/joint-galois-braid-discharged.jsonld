@@ -12,7 +12,7 @@
   ],
   "label": "prop:joint-galois-braid-discharged",
   "kind": "proposition",
-  "title": "Joint motivic-Galois $\\times$ braid action commutes on every bi-filtration cell — discharged",
+  "title": "Joint motivic-Galois $\\times$ braid action commutes on cells with a central factorisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-figure-8-verified"
   ],

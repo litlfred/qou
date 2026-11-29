@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Scorecard, p-n splitting, and binding under-prediction for the derived mass formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-derived-mass-formula-light-isotopes"
+    "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-derived-mass-formula-light-isotopes",
+  "interprets": "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes",
   "tags": [
     "mass-formula",
     "light-isotopes",

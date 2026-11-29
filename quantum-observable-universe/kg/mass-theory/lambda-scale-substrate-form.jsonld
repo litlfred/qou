@@ -12,7 +12,7 @@
   ],
   "label": "prop:lambda-scale-aether-form",
   "kind": "proposition",
-  "title": "Borromean baryon $\\lambda_{\\text{scale}}$ empirical form $5/2 - h^2 \\cdot G$",
+  "title": "Borromean baryon $\\lambda_{\\text{scale}}$ exact form $5/2 + (3/4)\\,h^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
   ],

@@ -12,7 +12,7 @@
   ],
   "label": "prf:hadron-unique",
   "kind": "proof",
-  "title": "Proof of uniqueness of hadrons up to braid isotopy",
+  "title": "Proof of uniqueness of hadrons up to Hecke class",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hadron-unique"
   ],

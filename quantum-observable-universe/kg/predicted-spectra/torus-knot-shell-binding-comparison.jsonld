@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of torus-knot shell closures with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding"
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding",
+  "interprets": "papers/quantum-observable-universe/blocks/def-inter-shell-operator",
   "text": "torus-knot-shell-binding-comparison.md",
   "provenance": "authored"
 }

@@ -12,7 +12,7 @@
   ],
   "label": "prop:isotope-knot-equivalence",
   "kind": "proposition",
-  "title": "A reflexive, symmetric, transitive isotope relation is an equivalence",
+  "title": "The isotope relation is an equivalence relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-isotope-knot"
   ],

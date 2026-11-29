@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Withdrawn proposal: orbital shell sizes and cumulative magic numbers under $T_{2,2k+1}$ assignment",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding"
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
   ],
   "tags": [
     "extracted-table"

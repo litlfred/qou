@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the derived light-isotope mass formula with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-derived-mass-formula-light-isotopes"
+    "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-derived-mass-formula-light-isotopes",
+  "interprets": "papers/quantum-observable-universe/blocks/def-derived-mass-formula-light-isotopes",
   "text": "derived-mass-formula-light-isotopes-comparison.md",
   "provenance": "authored"
 }

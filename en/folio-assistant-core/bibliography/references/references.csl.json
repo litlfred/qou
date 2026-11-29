@@ -20123,6 +20123,35 @@
     "note": "Published in Perspectives in Operator Algebras and Mathematical Physics, Theta Ser. Adv. Math. 8, The Theta Foundation, Bucharest (2008), pp. 91-103 (Aalborg University VBN record); open-access 2006 preprint mp_arc 06-157 held at library/jensen-nenciu2006b/jensen-nenciu2006b.pdf (bean qou-oars)."
   },
   {
+    "id": "jerison-lee1987",
+    "type": "article-journal",
+    "title": "The Yamabe problem on CR manifolds",
+    "author": [
+      {
+        "family": "Jerison",
+        "given": "David"
+      },
+      {
+        "family": "Lee",
+        "given": "John M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Journal of Differential Geometry",
+    "volume": "25",
+    "issue": "2",
+    "page": "167-197",
+    "DOI": "10.4310/jdg/1214440849",
+    "URL": "https://doi.org/10.4310/jdg/1214440849",
+    "note": "Transformation law of the Webster scalar curvature under a pseudo-conformal change of contact form, and the CR Yamabe functional."
+  },
+  {
     "id": "jimbo1986",
     "type": "article-journal",
     "title": "A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation",

@@ -15,7 +15,9 @@
   "title": "Crossing energy and binding in the trefoil",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
-    "papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil"
+    "papers/quantum-observable-universe/blocks/ex-topological-mass-trefoil",
+    "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-crossing-energy",
   "tags": [

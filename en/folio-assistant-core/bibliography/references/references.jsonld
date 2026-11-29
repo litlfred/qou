@@ -12573,6 +12573,25 @@
       "dcterms:identifier": "https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/jerison-lee1987",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Yamabe problem on CR manifolds",
+      "dcterms:creator": [
+        "Jerison, David",
+        "Lee, John M."
+      ],
+      "dcterms:issued": "1987",
+      "dcterms:isPartOf": "Journal of Differential Geometry",
+      "bibo:volume": "25",
+      "bibo:issue": "2",
+      "bibo:pages": "167-197",
+      "bibo:doi": "10.4310/jdg/1214440849",
+      "dcterms:identifier": "https://doi.org/10.4310/jdg/1214440849"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/jimbo1986",
       "@type": [
         "fabio:Work",

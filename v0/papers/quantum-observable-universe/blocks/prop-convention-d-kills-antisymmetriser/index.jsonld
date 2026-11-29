@@ -28,7 +28,7 @@
     "characterisation",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.QBeta.TemperleyLiebTower.antisym_vanishes_only_at_two_roots",
+  "leanRef": "qou:QOU.QBeta.TemperleyLiebTower.antisym_vanishes_iff_two_roots",
   "text": "convention-d-kills-antisymmetriser.md",
   "provenance": "authored"
 }

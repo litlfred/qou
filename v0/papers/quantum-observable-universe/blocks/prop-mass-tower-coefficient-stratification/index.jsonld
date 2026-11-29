@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Mass-tower coefficients $(\\lambda_V, \\lambda_S, \\lambda_{\\mathrm{pair}}, \\alpha_k)$ as Wedderburn-block projections",
   "uses": [
+    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
     "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form",
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
   ],

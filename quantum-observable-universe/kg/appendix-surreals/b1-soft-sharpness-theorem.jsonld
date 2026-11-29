@@ -12,7 +12,7 @@
   ],
   "label": "prop:b1-soft-sharpness-theorem",
   "kind": "proposition",
-  "title": "Soft sharpness of the depth correspondence is theorem-level — via Borel + polylog non-vanishing",
+  "title": "Non-vanishing of the depth-2 Borel regulator for non-real shape parameters",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin"
   ],

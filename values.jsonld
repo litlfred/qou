@@ -211,7 +211,6 @@
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.md",
-    "folio/quantum-observable-universe/knots-particles-confinement/hadron-proton-example.md",
     "folio/quantum-observable-universe/mass-theory/mass-ordering-corrected.md",
     "folio/quantum-observable-universe/observations/mass-comparison-table-table2-data.md"
    ],
@@ -1376,8 +1375,7 @@
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/observations/local-aether-q-comparison.md",
-    "folio/quantum-observable-universe/observations/local-substrate-q.md"
+    "folio/quantum-observable-universe/observations/local-aether-q-comparison.md"
    ],
    "formatted": "206.768",
    "value": "206.7682827",
@@ -1433,8 +1431,6 @@
     "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.md",
     "folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md",
     "folio/quantum-observable-universe/observations/local-aether-q-comparison.md",
-    "folio/quantum-observable-universe/observations/local-substrate-q.md",
-    "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md",
     "folio/quantum-observable-universe/observations/skein-mass-relation.md",
     "folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.md"
    ],
@@ -1487,8 +1483,7 @@
    "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md",
-    "folio/quantum-observable-universe/observations/local-substrate-q.md"
+    "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md"
    ],
    "formatted": "1.10998",
    "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",

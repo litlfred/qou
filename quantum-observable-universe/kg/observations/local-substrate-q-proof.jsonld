@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-local-aether-q",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
-    "papers/quantum-observable-universe/blocks/prf-knot-volumes-verification"
+    "papers/quantum-observable-universe/blocks/rem-knot-volumes-verification"
   ],
   "cites": [
     "references/kashaev1997",

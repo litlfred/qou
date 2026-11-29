@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Consistency check of $m_\\mu / m_e$, the aether parameter $q$, and $\\hbar_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prf-knot-volumes-verification"
+    "papers/quantum-observable-universe/blocks/rem-knot-volumes-verification"
   ],
   "tags": [
     "extracted-table"
