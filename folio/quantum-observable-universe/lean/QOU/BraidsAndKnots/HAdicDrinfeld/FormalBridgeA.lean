@@ -23,12 +23,20 @@ and `Φ(B, A) = Φ(A, B)⁻¹` for a rational associator (Drinfeld's (5.12)). Ji
 
 ## Results (sorry-free)
 
-* `DrinfeldJimboConj N Φ` — the cited hypothesis: for every such `k, c` there is an invertible,
-  weight-preserving `F` with `F · dSigma_j = Ř_j · F`, `j = 1, 2`.
+* `DrinfeldJimboConj N Φ` — the comparison for one `Φ`: for every such `k, c` there is an
+  invertible, weight-preserving `F` with `F · dSigma_j = Ř_j · F`, `j = 1, 2`. Weight
+  preservation is our own addition, not stated in the sources; the trace argument needs it.
+* `IsAssociatorMod N Φ` — `Φ` is a Drinfeld associator modulo degree `N`: inversion, pentagon
+  and hexagon on every Drinfeld–Kohno family whose length-`N` words vanish. Group-likeness is not
+  encoded (`ℚ⟨X, Y⟩` carries no coproduct here).
+* `DrinfeldKohnoCited N` — **the cited result**: every associator modulo degree `N` satisfies
+  `DrinfeldJimboConj N`. `isAssociatorMod_three` checks the hypothesis is met by
+  `Φ = 1 + [X, Y]/24` at `N = 3`.
 * `intertwine_eval`, `trace_siteWeight_eval_eq` — an intertwiner of the generators intertwines
   every noncommutative polynomial in them, and a weight-preserving one leaves every site-weighted
   trace unchanged.
-* `formalBridgeA` — **Bridge A, formal form, three strands, conditional on the cited result.**
+* `formalBridgeA`, `formalBridgeA_of_cited` — **Bridge A, formal form, three strands,
+  conditional on the comparison** (for one `Φ`, or for every associator via the cited result).
   For every braid word (a polynomial `p` in the two generators; `σ_j⁻¹ = σ_j − (q − q⁻¹)`) and every
   site weight `w`, `Tr(K_w · Ř(p)) = Tr(K_w · dσ(p))` in `k`. The left side is the Jimbo trace that
   `massClass` normalises; the right side is built from the rational associator alone.
@@ -53,14 +61,17 @@ and `Φ(B, A) = Φ(A, B)⁻¹` for a rational associator (Drinfeld's (5.12)). Ji
 * That the corpus's own connection is KZ is Bridge A2, unchanged by this file.
 
 -- Ref: [drinfeld1991] V. G. Drinfeld, On quasitriangular quasi-Hopf algebras and on a group that
---   is closely connected with Gal(Q̄/Q), Leningrad Math. J. 2 (1991), Thm A, Thm A″ (p. 3)
+--   is closely connected with Gal(Q̄/Q), Leningrad Math. J. 2 (1991), Thms A, A″ (p. 832), B
+-- Ref: [drinfeld1990] V. G. Drinfeld, Quasi-Hopf algebras, Leningrad Math. J. 1 (1990)
+--   (the twist equivalence with U_h𝔤; not held in the library)
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987), Thm 1.2.8
 -/
 
 namespace QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
 
 open QOU.IwahoriHecke.RMatrix
-open QOU.BraidsAndKnots.RationalAssociator (eval eval_X eval_Y phiPoly eval_phiPoly phi)
+open QOU.BraidsAndKnots.RationalAssociator (eval eval_X eval_Y phiPoly eval_phiPoly phi expHalf
+  Trunc3 DK3 DK4 Pentagon pentagon_phiPoly hexagon)
 
 /-- The basis of `V^{⊗3}`, `V = k²`. -/
 abbrev T : Type := Fin 2 × Fin 2 × Fin 2
@@ -100,19 +111,54 @@ def WeightPreserving (F : Matrix T T k) : Prop := ∀ a b, wt a ≠ wt b → F a
 def siteWeight3 (w : Fin 2 → k) : Matrix T T k :=
   Matrix.diagonal fun a => w a.1 * w a.2.1 * w a.2.2
 
-/-- **Formal Drinfeld–Kohno for the `𝔤𝔩₂` fundamental on three strands, modulo `h^N`.** For every
-commutative `ℚ`-algebra `K` and `c ∈ K` with `c ^ N = 0` there is an invertible weight-preserving
-`F` carrying the Drinfeld generators of `Φ` to Jimbo's, `F · dσ_j = Ř_j(q) · F`, at
-`q = e^{c/2}` modulo `c^N`. For `Φ` a rational Drinfeld associator this is Drinfeld's theorem
-(the quasi-Hopf algebra `(U𝔤⟦h⟧, Δ, e^{ht/2}, Φ)` is twist-equivalent to `U_h𝔤`, and the twist
-fixes the Cartan subalgebra), read on `V^{⊗3}` and truncated.
+/-- **The Drinfeld–Kohno comparison for one `Φ`, on three strands, modulo `h^N`.** For every
+commutative `ℚ`-algebra `K` and `c ∈ K` with `c ^ N = 0` there is an invertible
+weight-preserving `F` carrying the Drinfeld generators of `Φ` to Jimbo's, `F · dσ_j = Ř_j(q) · F`,
+at `q = e^{c/2}` modulo `c^N`.
 
-Cited result: drinfeld1991-quasitriangular#theorem:A (with Theorem A″, p. 3) -/
+The weight-preserving condition is **our own addition**: the cited sources give a twist
+equivalence, not that the twist preserves weights on `V^{⊗3}`. It is what lets the trace
+argument (`commute_siteWeight3`) go through, and it holds in the `N = 3` case proved below. -/
 def DrinfeldJimboConj (N : ℕ) (Φ : FreeAlgebra ℚ (Fin 2)) : Prop :=
   ∀ (K : Type) [CommRing K] [Algebra ℚ K] (c : K), c ^ N = 0 →
     ∃ F G : Matrix T T K, F * G = 1 ∧ G * F = 1 ∧ WeightPreserving F ∧
       F * dSigma1 N c = rc1 (qh N c) (qhInv N c) * F ∧
       F * dSigma2 N Φ c = rc2 (qh N c) (qhInv N c) * F
+
+/-- Every word of length `N` in elements of `S` vanishes. -/
+def TruncWords {R : Type*} [Ring R] (N : ℕ) (S : Set R) : Prop :=
+  ∀ l : List R, l.length = N → (∀ x ∈ l, x ∈ S) → l.prod = 0
+
+/-- **`Φ` is a Drinfeld associator modulo degree `N`**, in the corpus's conventions
+(`RationalAssociator.LowDegree`): on every algebra over `ℚ` and every Drinfeld–Kohno family whose
+words of length `N` vanish, `Φ` satisfies inversion, the pentagon, and the hexagon with
+`E = E_N(t/2)`. Group-likeness, also a hypothesis of the source, is not encoded here. -/
+structure IsAssociatorMod (N : ℕ) (Φ : FreeAlgebra ℚ (Fin 2)) : Prop where
+  inversion : ∀ (R : Type) [Ring R] [Algebra ℚ R] (a b : R),
+    TruncWords N ({a, b} : Set R) → eval a b Φ * eval b a Φ = 1
+  pentagon : ∀ (R : Type) [Ring R] [Algebra ℚ R] (t12 t13 t14 t23 t24 t34 : R),
+    TruncWords N ({t12, t13, t14, t23, t24, t34} : Set R) → DK4 t12 t13 t14 t23 t24 t34 →
+      Pentagon Φ t12 t13 t23 t24 t34
+  hexagon : ∀ (R : Type) [Ring R] [Algebra ℚ R] (t12 t13 t23 : R),
+    TruncWords N ({t12, t13, t23} : Set R) → DK3 t12 t13 t23 →
+      expHalfT N (t13 + t23) =
+        eval t13 t12 Φ * expHalfT N t13 * eval t23 t13 Φ * expHalfT N t23 * eval t12 t23 Φ
+
+/-- **The cited Drinfeld–Kohno comparison, on three strands, modulo `h^N`**: every rational
+associator modulo degree `N` satisfies `DrinfeldJimboConj N`. Deriving this needs Drinfeld 1991
+Theorems A (the KZ associator and its uniqueness up to twist), A″ (a rational associator,
+`Φ = exp P(h t¹², h t²³)` with `P` a rational Lie series) and B (associators over `ℚ` are related
+by twists), together with the twist equivalence of `(U𝔤⟦h⟧, Δ, e^{ht/2}, Φ_KZ)` with `U_h𝔤`, which
+is in Drinfeld 1990, *Quasi-Hopf algebras* (not held), and Kohno 1987. Theorem A″ alone is
+rational existence only and mentions neither `U_h𝔤` nor Jimbo's R-matrix.
+
+The claim ids below are not numeric, so `cited-result-audit.py` (which matches
+`#theorem:<digits>`) does not register them; Theorem A″ has no claim id in the library's
+`candidates.json`.
+
+Cited result: drinfeld1991-quasitriangular#theorem:A, drinfeld1991-quasitriangular#theorem:B -/
+def DrinfeldKohnoCited (N : ℕ) : Prop :=
+  ∀ Φ : FreeAlgebra ℚ (Fin 2), IsAssociatorMod N Φ → DrinfeldJimboConj N Φ
 
 /-! ## Intertwiners and site-weighted traces -/
 
@@ -179,6 +225,14 @@ theorem formalBridgeA {N : ℕ} {Φ : FreeAlgebra ℚ (Fin 2)} (hDK : DrinfeldJi
       Matrix.trace (siteWeight3 w * eval (dSigma1 N c) (dSigma2 N Φ c) p) := by
   obtain ⟨F, G, hFG, hGF, hF, h1, h2⟩ := hDK K c hc
   exact trace_siteWeight_eval_eq hGF hFG hF h1 h2 w p
+
+/-- **Bridge A, formal form, from the cited result**, for an associator `Φ` modulo degree `N`. -/
+theorem formalBridgeA_of_cited {N : ℕ} {Φ : FreeAlgebra ℚ (Fin 2)} (hcite : DrinfeldKohnoCited N)
+    (hΦ : IsAssociatorMod N Φ) (K : Type) [CommRing K] [Algebra ℚ K] (c : K) (hc : c ^ N = 0)
+    (w : Fin 2 → K) (p : FreeAlgebra ℚ (Fin 2)) :
+    Matrix.trace (siteWeight3 w * eval (rc1 (qh N c) (qhInv N c)) (rc2 (qh N c) (qhInv N c)) p) =
+      Matrix.trace (siteWeight3 w * eval (dSigma1 N c) (dSigma2 N Φ c) p) :=
+  formalBridgeA (hcite Φ hΦ) K c hc w p
 
 /-! ## The base point `N = 1` -/
 
@@ -352,6 +406,30 @@ def commP : Matrix T T k :=
     if a = (1, 1, 0) ∧ b = (0, 1, 1) then (-1 : k) else
     if a = (1, 1, 0) ∧ b = (1, 0, 1) then (1 : k) else
     0
+
+theorem expHalfT_three_eq {R : Type*} [Ring R] [Algebra ℚ R] (x : R) :
+    expHalfT 3 x = expHalf x := by
+  rw [expHalfT_three, expHalf, sq]
+  norm_num
+
+theorem trunc3_of_truncWords {R : Type*} [Ring R] {S : Set R} (h : TruncWords 3 S) :
+    Trunc3 S := by
+  intro x y z hx hy hz
+  have := h [x, y, z] rfl (by
+    simp only [List.mem_cons, List.mem_nil_iff, or_false]
+    rintro w (rfl | rfl | rfl) <;> assumption)
+  simpa [mul_assoc] using this
+
+/-- The hypothesis of the cited result is met: `Φ = 1 + [X, Y]/24` is an associator modulo
+degree 3 (from `RationalAssociator.LowDegree`). -/
+theorem isAssociatorMod_three : IsAssociatorMod 3 (phiPoly (1 / 24)) where
+  inversion R _ _ a b h := by
+    rw [eval_phiPoly, eval_phiPoly]
+    exact QOU.BraidsAndKnots.RationalAssociator.inversion _ (trunc3_of_truncWords h)
+  pentagon R _ _ _ _ _ _ _ _ h hDK := pentagon_phiPoly _ (trunc3_of_truncWords h) hDK
+  hexagon R _ _ t12 t13 t23 h hDK := by
+    simp only [eval_phiPoly, expHalfT_three_eq]
+    exact hexagon (trunc3_of_truncWords h) hDK.n12_3 hDK.n13_2
 
 set_option maxHeartbeats 8000000 in
 omit [Algebra ℚ k] in
