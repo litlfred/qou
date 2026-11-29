@@ -1140,6 +1140,19 @@ UR  - https://doi.org/10.1142/S0217751X21502432
 ER  - 
 
 TY  - JOUR
+ID  - anshu2016
+AU  - Anshu, Anurag
+TI  - Concentration bounds for quantum states with finite correlation length on quantum spin lattice systems
+T2  - New Journal of Physics
+PY  - 2016
+DA  - 2016
+VL  - 18
+IS  - 8
+SP  - 083011
+DO  - 10.1088/1367-2630/18/8/083011
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1202.0067v3
 AU  - ANTON EVSEEV, ROWENA PAGET
 AU  - WILDON, MARK
@@ -4356,6 +4369,17 @@ SP  - 3090
 EP  - 3103
 DO  - 10.1103/PhysRevD.22.3090
 UR  - https://doi.org/10.1103/PhysRevD.22.3090
+ER  - 
+
+TY  - JOUR
+ID  - brandao-cramer2015
+AU  - Brandão, Fernando G. S. L.
+AU  - Cramer, Marcus
+TI  - Equivalence of Statistical Mechanical Ensembles for Non-Critical Quantum Systems
+PY  - 2015
+DA  - 2015
+PB  - arXiv
+UR  - https://arxiv.org/abs/1502.03263
 ER  - 
 
 TY  - JOUR
@@ -8984,6 +9008,18 @@ VL  - 152
 SP  - 589
 EP  - 624
 DO  - 10.1007/s00440-010-0331-6
+ER  - 
+
+TY  - CHAP
+ID  - feray-meliot-nikeghbali2019
+AU  - Féray, Valentin
+AU  - Méliot, Pierre-Loïc
+AU  - Nikeghbali, Ashkan
+TI  - Mod-$\phi$ convergence, II: Estimates on the speed of convergence
+T2  - Séminaire de Probabilités L
+PY  - 2019
+DA  - 2019
+DO  - 10.1007/978-3-030-28535-7_15
 ER  - 
 
 TY  - JOUR
@@ -16042,6 +16078,17 @@ DA  - 1996
 VL  - 180
 SP  - 109
 EP  - 151
+ER  - 
+
+TY  - JOUR
+ID  - kuwahara-saito2020
+AU  - Kuwahara, Tomotaka
+AU  - Saito, Keiji
+TI  - Gaussian concentration bound and ensemble equivalence in generic quantum many-body systems including long-range interactions
+T2  - Annals of Physics
+PY  - 2020
+DA  - 2020
+DO  - 10.1016/j.aop.2020.168278
 ER  - 
 
 TY  - JOUR

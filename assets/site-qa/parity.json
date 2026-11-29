@@ -2,31 +2,23 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/, pl-knot-topology/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, qou/, rust-api/, schema-docs/, simulators/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: lean/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, qou/, rust-api/, schema-docs/, simulators/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "code/",
-   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "the theme's side bar (#site-nav)",
-   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 70478,
+  "pages": 68959,
   "counts": {
-   "siteNav": 1,
-   "search": 60214,
-   "navbarRow": 60214,
-   "rail": 62876,
-   "translationMeta": 5539
+   "siteNav": 0,
+   "search": 59425,
+   "navbarRow": 59425,
+   "rail": 62067,
+   "translationMeta": 4787
   },
   "dirs": [
    "ar",
@@ -35,7 +27,6 @@
    "beans",
    "cat-harness",
    "cat-harness-tools",
-   "code",
    "contributing",
    "directory",
    "en",
@@ -47,7 +38,6 @@
    "lean",
    "leitner2005-formal-groups",
    "ns",
-   "pl-knot-topology",
    "process",
    "qa",
    "quantum-observable-universe",
@@ -69,13 +59,13 @@
   ]
  },
  "candidate": {
-  "pages": 68950,
+  "pages": 69009,
   "counts": {
    "siteNav": 0,
-   "search": 59416,
-   "navbarRow": 59416,
-   "rail": 62058,
-   "translationMeta": 4781
+   "search": 59463,
+   "navbarRow": 59463,
+   "rail": 62109,
+   "translationMeta": 4792
   },
   "dirs": [
    "ar",
@@ -93,6 +83,7 @@
    "id-lookup",
    "leitner2005-formal-groups",
    "ns",
+   "pl-knot-topology",
    "process",
    "qa",
    "quantum-observable-universe",

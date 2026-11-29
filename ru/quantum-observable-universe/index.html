@@ -374,7 +374,7 @@ addEventListener("DOMContentLoaded", () => {
 </h1>
     
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/quantum-observable-universe/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/quantum-observable-universe/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/quantum-observable-universe/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/quantum-observable-universe/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/quantum-observable-universe/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/quantum-observable-universe/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 3612 of 3993 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 3616 of 3997 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 <p class="fa-downloads">Download the current version: <a href="../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/quantum-observable-universe/export/">all formats</a></p>
 <nav class="fa-contents" aria-label="Contents">
 <p class="fa-contents-title"><strong>Contents</strong></p>
@@ -4136,7 +4136,7 @@ decomposes uniquely as a sum of horizontal and vertical parts, and
 for some <code class="language-math math-inline">g \in G</code>; equivalently, a point of the group <code class="language-math math-inline">G</code>.  For a
 manifold <code class="language-math math-inline">M</code> with <code class="language-math math-inline">A = C^{\infty}(M)</code>, a point <code class="language-math math-inline">p</code> corresponds to
 evaluation at <code class="language-math math-inline">p \in M</code>:</p>
-<div class="fa-tex"><a id="eq:point-diagram"></a><img class="fa-tex-svg" src="../../en/quantum-observable-universe/quantum-universes/rendered/categorical-point-0.svg" alt="\begin{equation}\label{eq:point-diagram}
+<div class="fa-tex"><a id="eq:point-diagram"></a><img class="fa-tex-svg" src="../../en/quantum-observable-universe/quantum-universes/rendered/categorical-point-explication-0.svg" alt="\begin{equation}\label{eq:point-diagram}
 \begin{tikzcd}[column sep=2.5em]
   \{*\} \ar[r, &quot;p&quot;]
   &amp; M
@@ -8841,16 +8841,23 @@ The Markov property <em>is</em> the locality statement. <code class="language-ma
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:hecke-satisfies-blitvic-hypothesis"></a>
-<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>The Hecke generators under the Markov trace do not satisfy Blitvić's pair-partition hypothesis.</strong> Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">q \in K^\times</code>, <code class="language-math math-inline">h = q - q^{-1}</code>, and let <code class="language-math math-inline">\mathrm{tr}</code> be a <code class="language-math math-inline">K</code>-linear trace on <code class="language-math math-inline">H_1(q)</code> with <code class="language-math math-inline">\mathrm{tr}(1) = 1</code> and <code class="language-math math-inline">\mathrm{tr}(\sigma) = z</code>. Put <code class="language-math math-inline">\tilde\sigma := \sigma - z \cdot 1</code>. Then</p>
+<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT.</strong> Let <code class="language-math math-inline">K</code> be a field, <code class="language-math math-inline">q \in K^\times</code>, <code class="language-math math-inline">h = q - q^{-1}</code>, and let <code class="language-math math-inline">\mathrm{tr}</code> be a <code class="language-math math-inline">K</code>-linear trace on <code class="language-math math-inline">H_1(q)</code> with <code class="language-math math-inline">\mathrm{tr}(1) = 1</code> and <code class="language-math math-inline">\mathrm{tr}(\sigma) = z</code>. Put <code class="language-math math-inline">\tilde\sigma := \sigma - z \cdot 1</code>. Then</p>
 <pre><code class="language-math math-display">  \mathrm{tr}\bigl(\tilde\sigma^{2}\bigr) = h z + 1 - z^{2},
   \qquad
   \mathrm{tr}\bigl(\tilde\sigma^{3}\bigr) = (h^{2}+1)\,z + h - 3 h z^{2} - 3 z + 2 z^{3}.</code></pre>
-<p>Every Markov trace on the Hecke tower restricts to such a trace on <code class="language-math math-inline">H_1(q)</code>. For the Markov parameter <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>, evaluating at <code class="language-math math-inline">q = 2</code> gives <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma^{3}) = -357/250 \neq 0</code>.</p>
-<p>So the odd centred moments of the Hecke generators under the Jones–Markov trace do <strong>not</strong> all vanish, and the generators do <strong>not</strong> satisfy the pair-partition hypothesis of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2, eqs. (12)–(13) at <code class="language-math math-inline">t = 1</code> in <span class="cite" data-keys="blitvic2012-clt">[blitvic2012-clt]</span>), which requires every odd moment to vanish.</p>
+<p>Every Markov trace on the Hecke tower restricts to such a trace on <code class="language-math math-inline">H_1(q)</code>. For the Markov parameter <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>, evaluating at <code class="language-math math-inline">q = 2</code> gives <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma^{3}) = -357/250 \neq 0</code>. For every real <code class="language-math math-inline">q > 0</code>,</p>
+<pre><code class="language-math math-display">  \mathrm{tr}\bigl(\tilde\sigma^{3}\bigr) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}} \neq 0.</code></pre>
+<p>For <code class="language-math math-inline">q > 0</code> and this <code class="language-math math-inline">z</code>, the centred variance is <code class="language-math math-inline">hz + 1 - z^{2} = (q^{4}+q^{2}+1)/(q^{2}+1)^{2} > 0</code>.</p>
+<p>So the Hecke generators under the Jones–Markov trace do <strong>not</strong> satisfy the hypotheses of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2 of <span class="cite" data-keys="blitvic2012-clt">[blitvic2012-clt]</span>), for two independent reasons:</p>
+<ol>
+<li><strong>Condition 2(1) fails.</strong> It requires <code class="language-math math-inline">\varphi(b_i b_i) = 0</code> for each variable <code class="language-math math-inline">b_i</code> of the sequence. With <code class="language-math math-inline">b_i = \tilde\sigma_i := \sigma_i - z \cdot 1</code> and <code class="language-math math-inline">\varphi = \mathrm{tr}</code>, the value is <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma_i\tilde\sigma_i) = hz + 1 - z^{2} > 0</code>.</li>
+<li><strong>The scalar commutation relation (10) fails.</strong> It requires <code class="language-math math-inline">b_i b_j = \mu(j,i)\, b_j b_i</code> with a scalar <code class="language-math math-inline">\mu(j,i)</code> for all <code class="language-math math-inline">i \neq j</code>. Adjacent generators satisfy the braid relation <code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_i = \sigma_{i+1}\sigma_i\sigma_{i+1}</code> instead, and no scalar relation. Distant generators commute, so <code class="language-math math-inline">\mu = 1</code>, and the moment condition (11) then forces <code class="language-math math-inline">q_{\mathrm{B}}\,t^{-1} = 1</code>, outside the range <code class="language-math math-inline">|q_{\mathrm{B}}| &#x3C; t</code> in which the <code class="language-math math-inline">(q_{\mathrm{B}},t)</code>-Fock space is a Hilbert space. Here <code class="language-math math-inline">q_{\mathrm{B}}</code> and <code class="language-math math-inline">t</code> are the two parameters of <span class="cite" data-keys="blitvic2012-clt">[blitvic2012-clt]</span>; <code class="language-math math-inline">q_{\mathrm{B}}</code> is not the Hecke parameter <code class="language-math math-inline">q</code>.</li>
+</ol>
+<p><strong>Remark.</strong> The non-zero third moment <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma^{3})</code> is not itself an obstruction. The vanishing of odd moments in eq. (12) of <span class="cite" data-keys="blitvic2012-clt">[blitvic2012-clt]</span> is a conclusion of Theorem 2 about the normalised sum <code class="language-math math-inline">S_N</code>, not a hypothesis on each <code class="language-math math-inline">b_i</code>, and when the summands factor as a product state their third moments add to <code class="language-math math-inline">N\,m_3</code>, which contributes <code class="language-math math-inline">N\,m_3/N^{3/2} \to 0</code> to the third moment of <code class="language-math math-inline">S_N/\sqrt{N}</code>, so it does not by itself block a central limit theorem. It records that the single-generator distribution under <code class="language-math math-inline">\mathrm{tr}</code> is not symmetric.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:hecke-blitvic-pair-partition-mechanism"></a>
-<span class="fa-block-kind">Замечание</span> <strong>Obstruction to a pair-partition expansion of Markov-trace moments.</strong> Blitvić's theorem applies when joint moments of centred variables vanish in odd degree and decompose as a sum over pair-partitions in even degree. For the Hecke generators under the Markov trace the first condition already fails: the third centred moment of a single generator is non-zero (<a href="#prop:hecke-satisfies-blitvic-hypothesis">the Blitvić-hypothesis proposition</a>). The quadratic relation reduces a repeated generator to a combination of <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\sigma_i</code>, not to a pairing, so the Markov-trace moments are not a pair-partition sum.</p>
+<span class="fa-block-kind">Замечание</span> <strong>Obstruction to a pair-partition expansion of Markov-trace moments.</strong> Blitvić's theorem takes as hypotheses Condition 2 (in particular <code class="language-math math-inline">\varphi(b_i b_i) = 0</code>) and a scalar commutation relation <code class="language-math math-inline">b_i b_j = \mu\, b_j b_i</code> between distinct variables; vanishing odd moments and the pair-partition sum, eqs. (12)–(13), are its conclusions. The Hecke generators under the Markov trace fail both hypotheses (<a href="#prop:hecke-satisfies-blitvic-hypothesis">the Blitvić-hypothesis proposition</a>): the centred variance <code class="language-math math-inline">hz + 1 - z^{2}</code> is positive, and adjacent generators obey the braid relation rather than a scalar one. The quadratic relation reduces a repeated generator to a combination of <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\sigma_i</code>, not to a pairing, so the Markov-trace moments are not organised as a pair-partition sum. The non-zero third centred moment of a single generator is consistent with this but is not by itself the obstruction.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 <p><a id="prf:hecke-satisfies-blitvic-hypothesis"></a>
@@ -8866,7 +8873,14 @@ The Markov property <em>is</em> the locality statement. <code class="language-ma
 <p><strong>A Markov trace restricts to such a trace.</strong> For a Markov trace family on the Hecke tower, <code class="language-math math-inline">\mathrm{tr}_1</code> is <code class="language-math math-inline">K</code>-linear with <code class="language-math math-inline">\mathrm{tr}_1(1) = 1</code>, and the Markov property at <code class="language-math math-inline">x = 1</code> gives <code class="language-math math-inline">\mathrm{tr}_1(\sigma_0) = z</code>.</p>
 <p><strong>The value at <code class="language-math math-inline">q = 2</code>.</strong> Here <code class="language-math math-inline">h = 3/2</code> and <code class="language-math math-inline">z = 8/5</code>, so</p>
 <pre><code class="language-math math-display">  \mathrm{tr}(\tilde\sigma^{3}) = \tfrac{13}{4}\cdot\tfrac{8}{5} + \tfrac{3}{2} - 3\cdot\tfrac{3}{2}\cdot\tfrac{64}{25} - \tfrac{24}{5} + 2\cdot\tfrac{512}{125} = -\tfrac{357}{250}.</code></pre>
-<p>Theorem 2, eq. (12) of <span class="cite" data-keys="blitvic2012-clt">[blitvic2012-clt]</span> (with even pair-partition moments given by eq. (13) at <code class="language-math math-inline">t = 1</code>) requires every odd centred moment to vanish, so Blitvić's hypothesis fails.</p>
+<p><strong>The value at general <code class="language-math math-inline">q</code>.</strong> Substituting <code class="language-math math-inline">h = q - q^{-1}</code> and <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> into the third-moment formula and putting everything over the common denominator <code class="language-math math-inline">q\,(q^{2}+1)^{3}</code> gives</p>
+<pre><code class="language-math math-display">  \mathrm{tr}(\tilde\sigma^{3}) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}},</code></pre>
+<p>whose numerator and denominator are positive for real <code class="language-math math-inline">q > 0</code>; at <code class="language-math math-inline">q = 2</code> it is <code class="language-math math-inline">-(17 \cdot 21)/(2 \cdot 125) = -357/250</code>.</p>
+<p><strong>Positivity of the variance.</strong> With <code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code> and <code class="language-math math-inline">h = q - q^{-1}</code>, <code class="language-math math-inline">hz = q^{2}(q^{2}-1)/(q^{2}+1)</code>, so</p>
+<pre><code class="language-math math-display">  hz + 1 - z^{2} = \frac{q^{2}(q^{2}-1)(q^{2}+1) + (q^{2}+1)^{2} - q^{6}}{(q^{2}+1)^{2}} = \frac{q^{4}+q^{2}+1}{(q^{2}+1)^{2}},</code></pre>
+<p>which is positive for real <code class="language-math math-inline">q > 0</code>.</p>
+<p><strong>The hypotheses of Theorem 2 fail.</strong> Condition 2(1) of <span class="cite" data-keys="blitvic2012-clt">[blitvic2012-clt]</span> requires <code class="language-math math-inline">\varphi(b_i b_i) = 0</code>. For <code class="language-math math-inline">b_i = \tilde\sigma_i</code> and <code class="language-math math-inline">\varphi = \mathrm{tr}</code> the variance computation gives <code class="language-math math-inline">hz + 1 - z^{2} > 0</code>, so Condition 2(1) fails. The commutation relation (10) requires a scalar <code class="language-math math-inline">\mu(j,i)</code> with <code class="language-math math-inline">b_i b_j = \mu(j,i)\,b_j b_i</code> for every <code class="language-math math-inline">i \neq j</code>. For <code class="language-math math-inline">|i - j| = 1</code> the generators satisfy the braid relation and no such scalar relation. For <code class="language-math math-inline">|i - j| \ge 2</code> they commute, so <code class="language-math math-inline">\mu = 1</code>, and (11) gives <code class="language-math math-inline">q_{\mathrm{B}}\,t^{-1} = \mathbb{E}\,\mu = 1</code>, outside the Fock-space range <code class="language-math math-inline">|q_{\mathrm{B}}| &#x3C; t</code> (here <code class="language-math math-inline">q_{\mathrm{B}}</code>, <code class="language-math math-inline">t</code> are Blitvić's parameters). Either failure alone puts the Hecke generators outside Theorem 2.</p>
+<p>The vanishing of odd moments, eq. (12), is a conclusion of Theorem 2 about the normalised sum, not a hypothesis on the <code class="language-math math-inline">b_i</code>. The non-zero value of <code class="language-math math-inline">\mathrm{tr}(\tilde\sigma^{3})</code> computed above is therefore a remark on the asymmetry of a single generator, not the obstruction.</p>
 <p><strong>Where the earlier argument went wrong.</strong> It applied the Markov property to a factor <code class="language-math math-inline">\tilde\sigma_i</code> inside a word in which the same index <code class="language-math math-inline">i</code> occurs again. The Markov property <code class="language-math math-inline">\mathrm{tr}(x\sigma_n) = z\,\mathrm{tr}(x)</code> holds only for <code class="language-math math-inline">x \in H_n(q)</code>, that is, when <code class="language-math math-inline">\sigma_n</code> does not occur in <code class="language-math math-inline">x</code>. It does not apply when the index is repeated. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
@@ -37952,7 +37966,7 @@ and projected to physical numbers by the
 <li><strong>q-CLT channel</strong>: the JSJ-additive estimator <code class="language-math math-inline">Z\,\mathfrak{m}_{\mathfrak{p}} + N\,\mathfrak{m}_{\mathfrak{n}} - B(Z,N)</code>, where <code class="language-math math-inline">B</code> is the binding energy (the <code class="language-math math-inline">\Delta_\lambda</code> correction).</li>
 </ol>
 <p>The additive <strong>structure</strong> is exact: the inter-nucleon tori make the volume — hence the leading mass term — linear in <code class="language-math math-inline">(Z,N)</code>. The <em>absolute</em> prediction depends on two residuals: the binding fraction <code class="language-math math-inline">B/\mathfrak{m}</code> (which plateaus near <code class="language-math math-inline">0.9\%</code> under nuclear saturation, so it does <strong>not</strong> vanish for heavy <code class="language-math math-inline">A</code>) and the nucleon-mass gap. The nucleon-mass gap is <code class="language-math math-inline">+2.89\%</code> in the <em>proved</em> pipeline (the production linking weight); the derived, no-fit spectral-phase correction <code class="language-math math-inline">\theta/(8\hbar_q^2)\approx 0.9711</code> reduces it <code class="language-math math-inline">\sim 35\times</code> to <code class="language-math math-inline">-819</code> ppm, but is <strong>exploratory and not part of the production route</strong> (its "why <code class="language-math math-inline">\theta/(8\hbar_q^2)</code>" step is unproved). Validated on the three light compound nuclei where <code class="language-math math-inline">B</code> is available (D, T, <code class="language-math math-inline">{}^3\mathrm{He}</code>), the binding-corrected channel reproduces the CODATA atomic mass to within the nucleon-mass gap, <em>uniformly</em> across isotopes — production residual <code class="language-math math-inline">\approx 2.89\%</code> (cross-isotope spread <code class="language-math math-inline">0.014\%</code>), spectral residual <code class="language-math math-inline">\approx -800</code> ppm. The uniformity is the signature that the additive structure is sound; the asymptotic claim is about the linear <strong>structure</strong>, not absolute exactness.</p>
-<p>The binding <code class="language-math math-inline">B</code> admits two evaluations in this channel: the framework's per-isotope <code class="language-math math-inline">\Delta_\lambda</code> prediction, and a self-contained <strong>factorized q-CLT</strong> binding <code class="language-math math-inline">B = \alpha \sum_i \ln\lvert V_i\rvert</code>, with the derived scale <code class="language-math math-inline">\alpha = \mathfrak{m}_e/\!\left(q_0(q_0-1)\right)</code> (fixed by <code class="language-math math-inline">q_0</code> and the <a class="refterm" href="#term-electron-knot">electron</a> mass alone — not <code class="language-math math-inline">Q_\beta</code>, not a fit) and each <code class="language-math math-inline">V_i</code> the Markov-trace ratio of a two-nucleon sub-braid for one bond type (<code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code>, <code class="language-math math-inline">p</code>–<code class="language-math math-inline">n</code>, <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code>). Because the <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond is more suppressing than the <code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code> bond, this form resolves the <code class="language-math math-inline">{}^3\mathrm{H}/{}^3\mathrm{He}</code> isospin splitting — which the isospin-blind leading term cannot — to within <code class="language-math math-inline">1.1\times</code> of the AME binding energy with no fit. The bond-count scaling (chain versus all-pairs) is a modeling choice rather than a derived quantity, and <code class="language-math math-inline">A \ge 4</code> undershoots, so this remains a structural estimator: the absolute mass still carries the nucleon-mass gap above. The binding-form diagram is given in the <a class="refterm" href="#term-standard-part-functor">standard-part map</a> appendix.</p>
+<p>The binding <code class="language-math math-inline">B</code> admits two evaluations in this channel: the framework's per-isotope <code class="language-math math-inline">\Delta_\lambda</code> prediction, and a self-contained <strong>factorised log-trace chain proxy</strong> <code class="language-math math-inline">B = \alpha \sum_i \ln\lvert V_i\rvert</code>, which is Conditional on the factorised-log-sum ansatz and is not a central limit theorem. Its scale <code class="language-math math-inline">\alpha = \mathfrak{m}_e/\!\left(q_0(q_0-1)\right)</code> is fixed by <code class="language-math math-inline">q_0</code> and the <a class="refterm" href="#term-electron-knot">electron</a> mass alone — not <code class="language-math math-inline">Q_\beta</code>, not a fit — but it is not derived: the map from categorical energy to MeV is still open and each <code class="language-math math-inline">V_i</code> the Markov-trace ratio of a two-nucleon sub-braid for one bond type (<code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code>, <code class="language-math math-inline">p</code>–<code class="language-math math-inline">n</code>, <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code>). Because the <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond is more suppressing than the <code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code> bond, this form gives the <code class="language-math math-inline">{}^3\mathrm{H}/{}^3\mathrm{He}</code> isospin splitting the correct sign, which the isospin-blind leading term cannot, with no fit. Its size is not reproduced: with the chain bond count the miss <code class="language-math math-inline">B_{\mathrm{AME}}/B</code> is <code class="language-math math-inline">1.34</code> (<code class="language-math math-inline">{}^3\mathrm{H}</code>) and <code class="language-math math-inline">1.50</code> (<code class="language-math math-inline">{}^3\mathrm{He}</code>), so the chain test fails its <code class="language-math math-inline">1 \pm 0.25</code> tolerance; with the all-pairs count it is <code class="language-math math-inline">0.90</code> and <code class="language-math math-inline">1.00</code>; and both counts overestimate the splitting itself (<code class="language-math math-inline">1.17</code> and <code class="language-math math-inline">1.75</code> MeV against the AME <code class="language-math math-inline">0.76</code> MeV). The bond-count scaling (chain versus all-pairs) is a modeling choice rather than a derived quantity, and <code class="language-math math-inline">A \ge 4</code> undershoots, so this remains a structural estimator: the absolute mass still carries the nucleon-mass gap above. The binding-form diagram is given in the <a class="refterm" href="#term-standard-part-functor">standard-part map</a> appendix.</p>
 </div>
 <p><a id="sec:hoefsmit-convergence-construction"></a></p>
 <h3 id="h-sec:hoefsmit-convergence-construction">
@@ -71912,10 +71926,10 @@ The Bakalov–Kirillov MTC structure on cyclotomic-KLR modules at a root of unit
 <p><a id="rem:skein-binding-lagrangian-derivation"></a>
 <span class="fa-block-kind">Замечание</span> <strong>Derivation of the Skein binding Lagrangian from the canonical action.</strong> The <a class="refterm" href="#term-skein-binding-lagrangian">canonical binding Lagrangian</a> is the <a class="refterm" href="#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q)</code> evaluated on the field configuration <code class="language-math math-inline">\psi = Z\mathfrak{p} \oplus N\mathfrak{n}</code>.</p>
 <p>The <a class="refterm" href="#term-categorical-lagrangian">categorical Lagrangian</a> <code class="language-math math-inline">\mathcal{L}_q = \mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi</code> decomposes via the Frobenius--Hopf structure into gravity, gauge, and matter sectors. When the state <code class="language-math math-inline">\psi</code> is a multi-nucleon Hopf link, the evaluation of the topological trace yields the nuclear binding terms exactly, without phenomenological liquid-drop fitting.</p>
-<p><strong>1. The q-CLT / JSJ Volume Extrapolation.</strong>
-The strong force binding derives strictly from the Jaco-Shalen-Johannson (JSJ) decomposition of the <code class="language-math math-inline">A</code>-nucleon knot complement. The leading mass term is volume-additive. This yields the categorical <code class="language-math math-inline">q</code>-Central Limit Theorem (<code class="language-math math-inline">q</code>-CLT) binding scale:</p>
+<p><strong>1. The factorised log-trace chain proxy and JSJ volume extrapolation.</strong>
+The binding is modelled on the Jaco-Shalen-Johannson (JSJ) decomposition of the <code class="language-math math-inline">A</code>-nucleon knot complement. The leading mass term is volume-additive. The factorised log-trace chain proxy for the binding is Conditional on the factorised-log-sum ansatz; it is not a central limit theorem:</p>
 <pre><code class="language-math math-display">  \mathcal{L}_{\mathrm{qCLT}} = \alpha \sum_i \ln\lvert V_i\rvert,</code></pre>
-<p>where <code class="language-math math-inline">\alpha = \mathfrak{m}_e / (q_0(q_0-1))</code> is the rigid <a class="refterm" href="#term-aether">aether</a> scale, determined solely by the <a class="refterm" href="#term-electron-knot">electron</a> mass and the unified <a class="refterm" href="#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0 \approx 1.1100</code>. The <code class="language-math math-inline">V_i</code> represent the Markov traces of the two-nucleon sub-braids. This categorical derivation requires no empirical Bethe-Weizsäcker parameters (<code class="language-math math-inline">a_V, a_S, a_A, a_P</code>). It relies strictly on the mathematical structure of the Hecke channel traces.</p>
+<p>where <code class="language-math math-inline">\alpha = \mathfrak{m}_e / (q_0(q_0-1))</code> is the <a class="refterm" href="#term-aether">aether</a> scale, fixed by the <a class="refterm" href="#term-electron-knot">electron</a> mass and the unified <a class="refterm" href="#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0 \approx 1.1100</code>; it is not derived, since the map from categorical energy to MeV is still open. The <code class="language-math math-inline">V_i</code> represent the Markov traces of the two-nucleon sub-braids. The proxy uses no empirical Bethe-Weizsäcker parameters (<code class="language-math math-inline">a_V, a_S, a_A, a_P</code>); its inputs are the Hecke channel traces, the ansatz and the scale <code class="language-math math-inline">\alpha</code>.</p>
 <p><strong>2. Derivation of Coulomb Repulsion.</strong>
 The Coulomb term arises organically from the <code class="language-math math-inline">q</code>-deformed wedge product <code class="language-math math-inline">\wedge_q</code> in the gauge sector of <code class="language-math math-inline">\mathfrak{S}_q</code>:</p>
 <pre><code class="language-math math-display">  \int_A \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)</code></pre>
@@ -93751,10 +93765,10 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>In the sense of Voiculescu and Biane <span class="cite" data-keys="biane1998">[biane1998]</span>, the inductive-limit Iwahori–Hecke algebra <code class="language-math math-inline">H_\infty(q)</code> equipped with the Jones–Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> (<code class="language-math math-inline">z = q^3/(q^2+1)</code>) forms a non-commutative probability space. Because <code class="language-math math-inline">\mathrm{tr}_M</code> vanishes on the three-row antisymmetriser ideal and factors through the positive-definite Temperley–Lieb quotient <code class="language-math math-inline">\mathrm{TL}_\infty(q)</code>, the Gelfand–Naimark–Segal (GNS) completion yields a finite von Neumann algebra in which the braid generators <code class="language-math math-inline">\sigma_i</code> act as non-commuting random variables and their joint moments evaluate link invariants.</p>
-<p>This section establishes three foundational theorems of the non-commutative probability sector:</p>
+<p>This section treats three foundational topics of the non-commutative probability sector:</p>
 <ol>
 <li><strong>The algebraic GNS embedding and non-commutative probability dictionary:</strong> Proving positivity of the centered Hecke variance at <code class="language-math math-inline">z = q^3/(q^2+1)</code> on <code class="language-math math-inline">\mathrm{TL}_n(q)</code> without threshold restrictions on <code class="language-math math-inline">q > 1</code>, and translating operator-algebraic invariants into physical observables.</li>
-<li><strong>The <code class="language-math math-inline">q</code>-deformed Central Limit Theorem and macroscopic washout:</strong> Demonstrating how non-commuting microscopic braid generators converge in the macroscopic <code class="language-math math-inline">A \to \infty</code> limit to continuous <code class="language-math math-inline">q</code>-Gaussian distributions over the Plancherel measure <code class="language-math math-inline">\mathbb{M}_{n,q}</code>.</li>
+<li><strong>The fluctuation limit and macroscopic washout:</strong> Showing how sums of non-commuting microscopic braid generators concentrate in the macroscopic <code class="language-math math-inline">A \to \infty</code> limit, with fluctuations on the central-limit scale whose limit under <code class="language-math math-inline">\mathrm{tr}_M</code> is the classical Gaussian, not a <code class="language-math math-inline">q</code>-Gaussian. The second moment is proved; the classical central limit theorem for <code class="language-math math-inline">\mathrm{tr}_M</code>, and an error-controlled form of it that licenses averaged evaluation at large strand count, are open.</li>
 <li><strong>Exponential brane-tower decay and Causal Fermion Systems (CFS) comparison:</strong> Bounding the <code class="language-math math-inline">\hbar_q^{2n}</code> brane-tower tail via <code class="language-math math-inline">q</code>-Laplacian spectral decay and comparing the categorical state space with Finster's Causal Fermion Systems framework.</li>
 </ol>
 <div class="fa-block fa-block-proposition" markdown="1">
@@ -93794,7 +93808,7 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 <ol>
 <li><strong>Knot theory evaluates non-commutative moments.</strong> Closed-braid knot invariants evaluate joint <a class="refterm" href="#term-transfer-matrix-operator">transfer matrix</a> moments under <code class="language-math math-inline">\mathrm{tr}_M</code>. The Kashaev–Murakami–Murakami volume conjecture operates as a free-entropy log-asymptotic.</li>
 <li><strong>Wedderburn idempotents define events.</strong> The central projectors <code class="language-math math-inline">e_\lambda</code> partition the unit. The Plancherel measure <code class="language-math math-inline">w_\lambda(q) = \mathrm{tr}_M(e_\lambda)</code> assigns probability mass.</li>
-<li><strong>Jucys--Murphy elements are commuting random variables.</strong> Biane proved large-<code class="language-math math-inline">n</code> <code class="language-math math-inline">J_k</code> elements converge to semicircle distributions at <code class="language-math math-inline">q = 1</code> [<code>biane1998</code>]. The <code class="language-math math-inline">q</code>-deformed version (Féray--Méliot) yields a <code class="language-math math-inline">q</code>-Gaussian [<code>marsh2006</code>].</li>
+<li><strong>Jucys--Murphy elements are commuting random variables.</strong> Biane proved large-<code class="language-math math-inline">n</code> <code class="language-math math-inline">J_k</code> elements converge to semicircle distributions at <code class="language-math math-inline">q = 1</code> [<code>biane1998</code>]. The <code class="language-math math-inline">q</code>-deformed version (Féray--Méliot) has classical Gaussian fluctuations: under the <code class="language-math math-inline">q</code>-Plancherel measure the rescaled row lengths (column lengths for <code class="language-math math-inline">q > 1</code>) converge to a Gaussian process [<code>feray-meliot2012</code>]. It is not a <code class="language-math math-inline">q</code>-Gaussian in either the operator sense of Bożejko--Speicher or the Tsallis sense.</li>
 </ol>
 <p><strong>Formal equivalence.</strong> The Hecke algebra under the Markov trace operates as a <code class="language-math math-inline">(W^*, \mathrm{tr})</code> probability space.</p>
 <p><strong>Imported tools.</strong> Voiculescu's R-/S-transforms, Speicher's free cumulants, free entropy, and Biane's asymptotic representation theory.</p>
@@ -93812,7 +93826,7 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 <tbody>
 <tr>
 <td>Sample space <code class="language-math math-inline">(\Omega, \mathcal{F}, P)</code></td>
-<td><code class="language-math math-inline">(H_\infty(q), \mathrm{tr}_M)</code> — type II<code class="language-math math-inline">_1</code> factor with faithful trace</td>
+<td><code class="language-math math-inline">(H_\infty(q), \mathrm{tr}_M)</code> — normalised trace, <strong>not</strong> faithful: <code class="language-math math-inline">\mathrm{tr}_M</code> vanishes on the three-row antisymmetriser ideal; the type II<code class="language-math math-inline">_1</code> factor is the GNS completion of the quotient</td>
 </tr>
 <tr>
 <td>Random variable <code class="language-math math-inline">X \colon \Omega \to \mathbb{R}</code></td>
@@ -93828,11 +93842,11 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 </tr>
 <tr>
 <td>Joint moment <code class="language-math math-inline">\mathbb{E}[X_1 X_2 \cdots X_k]</code></td>
-<td><code class="language-math math-inline">\mathrm{tr}_M(\sigma_{i_1} \sigma_{i_2} \cdots \sigma_{i_k}) = J_K(q)</code> — Jones polynomial of the closed braid <code class="language-math math-inline">K</code></td>
+<td><code class="language-math math-inline">\mathrm{tr}_M(\sigma_{i_1} \sigma_{i_2} \cdots \sigma_{i_k}) = J_K(q)</code> — Jones polynomial of the closed braid <code class="language-math math-inline">K</code>, up to writhe and loop normalisation</td>
 </tr>
 <tr>
 <td>Independence</td>
-<td>Voiculescu freeness (Jucys–Murphy elements at <code class="language-math math-inline">q = 1</code>)</td>
+<td>Product-state (tensor) locality: distant generators commute and their joint moments factor under <code class="language-math math-inline">\mathrm{tr}_M</code> (not Voiculescu freeness)</td>
 </tr>
 <tr>
 <td>Distribution / CDF</td>
@@ -93844,7 +93858,7 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 </tr>
 <tr>
 <td>Gaussian attractor of the CLT</td>
-<td>q-Gaussian attractor of the q-CLT [<code>marsh2006</code>]</td>
+<td>Classical Gaussian limit under <code class="language-math math-inline">\mathrm{tr}_M</code> (exact fourth-moment probe; the <code class="language-math math-inline">q</code>-Gaussian reading is refuted for <code class="language-math math-inline">q \neq 1</code>). The operator <code class="language-math math-inline">q</code>-Gaussian <span class="cite" data-keys="bozejko-speicher1991">[bozejko-speicher1991]</span> exists only for <code class="language-math math-inline">-1 \le q \le 1</code>; the Tsallis <code class="language-math math-inline">q</code>-Gaussian <span class="cite" data-keys="marsh2006">[marsh2006]</span> is a different object</td>
 </tr>
 <tr>
 <td>Variance</td>
@@ -93943,7 +93957,7 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:centered-hecke-variance-positive-interpretation"></a>
-<span class="fa-block-kind">Замечание</span> <strong>Non-degeneracy of the q-CLT limit from positive centred variance.</strong> <strong>Significance for the q-CLT.</strong> The second free cumulant <code class="language-math math-inline">\kappa_2^{(q)} = \mathrm{Var}(\sigma_i)</code> prevents q-Gaussian degeneration. This guarantees a non-degenerate q-CLT limit for every real <code class="language-math math-inline">q > 0</code>, where the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code> is a positive state.</p>
+<span class="fa-block-kind">Замечание</span> <strong>Non-degeneracy of the fluctuation limit from positive centred variance.</strong> <strong>Significance for the <code class="language-math math-inline">q</code>-CLT.</strong> The centred variance <code class="language-math math-inline">\kappa_2^{(q)} = \mathrm{Var}(\sigma_i)</code> is positive for every real <code class="language-math math-inline">q > 0</code>, where the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code> is a positive state. The fluctuations of the centred generator sum therefore do not degenerate: their normalised second moment converges to a non-zero variance, and this second moment is proved exactly in Lean for the centred Temperley–Lieb generator sum under any Markov trace (<code>QCltMarkovSecondMoment.tau_S_sq</code>). Positivity of the variance does not fix the shape of the limit. Under <code class="language-math math-inline">\mathrm{tr}_M</code> that shape is classical, not <code class="language-math math-inline">q</code>-Gaussian: an exact fourth-moment computation at <code class="language-math math-inline">q = 11/10</code>, <code class="language-math math-inline">3/2</code> and <code class="language-math math-inline">2</code> gives <code class="language-math math-inline">m_4/m_2^{2} \to 3</code>, and a classical fourth moment forces <code class="language-math math-inline">q = 1</code> in the <code class="language-math math-inline">q</code>-Gaussian limit class (<code>QCltCut.q_eq_one_of_fourth_limit</code>). The classical central limit theorem for <code class="language-math math-inline">\mathrm{tr}_M</code> is not yet a Lean theorem.</p>
 </div>
 <div class="fa-numbered fa-numbered-table" markdown="1">
 <p><a id="tbl:centered-hecke-variance-positive-table-data"></a>
@@ -94026,8 +94040,9 @@ Amphicheiral knots must yield exactly <code class="language-math math-inline">\d
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:archimedean-macroscopic-washout"></a>
-<span class="fa-block-kind">Замечание</span> <strong>Archimedean macroscopic wash-out: why bounded observers see continuous q-Gaussian bell curves on a discrete aether.</strong> <strong>Origin of continuous distributions.</strong> Macroscopic observers measure auto-correlated sums <code class="language-math math-inline">\mathcal{O}_{\mathrm{macro}}(\Phi) = n^{-1} \sum \mathrm{tr}_M(\sigma_{j_i}(\Phi))</code>. By the q-CLT, the rescaled sum converges to a q-Gaussian <code class="language-math math-inline">G_{q_0}(t, x)</code> peaked at <code class="language-math math-inline">\mathrm{tr}_M(\Phi)</code> with width <code class="language-math math-inline">\sqrt{\kappa_2^{(q)}/n}</code>.</p>
-<p><strong>q-Gaussian rather than Gaussian.</strong> Braid relations impose global correlations. Systems with global correlations possess q-Gaussian attractors [<code>marsh2006</code>]. At <code class="language-math math-inline">q_0 \approx 1.110</code>, the width deviates from a Gaussian. The probabilistic macroscopic behavior emerges as the CLT attractor.</p>
+<span class="fa-block-kind">Замечание</span> <strong>Archimedean macroscopic wash-out: why bounded observers see continuous Gaussian bell curves on a discrete aether.</strong> <strong>Origin of continuous distributions.</strong> Macroscopic observers measure averaged sums <code class="language-math math-inline">\mathcal{O}_{\mathrm{macro}}(\Phi) = n^{-1} \sum_{i=1}^{n} \mathrm{tr}_M(\sigma_{j_i}(\Phi))</code>. The <code class="language-math math-inline">n^{-1}</code> average concentrates at <code class="language-math math-inline">\mathrm{tr}_M(\Phi)</code>; this is the law-of-large-numbers scale. The fluctuations about that value live on the central-limit scale: rescaled by <code class="language-math math-inline">n^{-1/2}</code>, the centred sum has limit variance <code class="language-math math-inline">\kappa_2^{(q)}</code>, the centred Hecke variance, so the averaged observable has width of order <code class="language-math math-inline">\sqrt{\kappa_2^{(q)}/n}</code>. The exact second moment of the centred generator sum is proved in Lean (<code>QCltMarkovSecondMoment.tau_S_sq</code>).</p>
+<p><strong>Gaussian, not <code class="language-math math-inline">q</code>-Gaussian.</strong> Under <code class="language-math math-inline">\mathrm{tr}_M</code> the fluctuation limit is classical. An exact fourth-moment computation at <code class="language-math math-inline">q = 11/10</code>, <code class="language-math math-inline">3/2</code> and <code class="language-math math-inline">2</code> gives <code class="language-math math-inline">m_4/m_2^{2} \to 3</code>, the Gaussian value, and a classical fourth moment forces <code class="language-math math-inline">q = 1</code> in the <code class="language-math math-inline">q</code>-Gaussian limit class (<code>QCltCut.q_eq_one_of_fourth_limit</code>). The earlier reading of this remark, a <code class="language-math math-inline">q</code>-Gaussian attractor <code class="language-math math-inline">G_{q_0}</code> at <code class="language-math math-inline">q_0 \approx 1.110</code>, is therefore refuted for <code class="language-math math-inline">q \neq 1</code>; see also <a href="#prop:q-gaussian-obstruction-at-q0">the <code class="language-math math-inline">q</code>-Gaussian obstruction at <code class="language-math math-inline">q_0</code></a>. Two different objects share the name. The operator <code class="language-math math-inline">q</code>-Gaussian of Bożejko and Speicher <span class="cite" data-keys="bozejko-speicher1991">[bozejko-speicher1991]</span> is built on the <code class="language-math math-inline">q</code>-Fock space and exists only for <code class="language-math math-inline">-1 \le q \le 1</code>. The Tsallis <code class="language-math math-inline">q</code>-Gaussian of <code class="language-math math-inline">q</code>-statistics <span class="cite" data-keys="marsh2006">[marsh2006]</span> is a density arising for sums with global correlations. Neither describes this limit. The classical central limit theorem for <code class="language-math math-inline">\mathrm{tr}_M</code> is not yet a Lean theorem.</p>
+<p><strong>What the <code class="language-math math-inline">q</code>-CLT is for.</strong> The aim stands: a theorem that licenses averaged, approximate evaluation of <code class="language-math math-inline">\mathrm{tr}_M</code> when the strand count makes exact computation infeasible. With the limit now known to be classical, the error-controlled form of that theorem, a rate or an error bound, is open.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:brane-tower-q-laplacian-decay"></a>
@@ -158407,6 +158422,80 @@ leading coefficient matrices; the corresponding all-orders statements
 are checked numerically in the sandwich compute and are not proved here.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
+<p><a id="prop:figure-eight-stokes-leading"></a>
+<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>The leading <code class="language-math math-inline">4_1</code> Stokes matrices are unimodular with Stokes constants <code class="language-math math-inline">\pm 3</code>, and <code class="language-math math-inline">\det W_{-1}(0) = 2</code>.</strong> <em>For <code class="language-math math-inline">m \in \mathbb{Z}</code> let</em></p>
+<pre><code class="language-math math-display">G^{0}_{m}(q) = \sum_{n \ge 0} \frac{(-1)^n q^{\,n(n+1)/2 + mn}}{(q;q)_n^{2}},
+\qquad
+G^{1}_{m}(q) = \sum_{n \ge 0} \frac{(-1)^n q^{\,n(n+1)/2 + mn}}{(q;q)_n^{2}}
+\Bigl(2m + E_1(q) + 2\sum_{j=1}^{n}\frac{1+q^{j}}{1-q^{j}}\Bigr),</code></pre>
+<p><em>with <code class="language-math math-inline">E_1(q) = 1 - 4\sum_{n \ge 1} q^n/(1-q^n)</code>, as formal power series in <code class="language-math math-inline">q</code>
+over any commutative ring. Let</em></p>
+<pre><code class="language-math math-display">W_{-1}(q) = \begin{pmatrix} G^{0}_{-1} &#x26; G^{1}_{-1} \\ G^{0}_{0} &#x26; G^{1}_{0} \end{pmatrix},
+\qquad
+J = \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix},</code></pre>
+<p><em>and define the Stokes matrices of the figure-eight knot by</em></p>
+<pre><code class="language-math math-display">2S^{+}(q) = \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 1 \end{pmatrix} W_{-1} J\, W_{-1}^{\mathsf T}
+\begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 2 \end{pmatrix},
+\qquad
+2S^{-}(q) = \begin{pmatrix} -1 &#x26; -1 \\ 0 &#x26; 1 \end{pmatrix} W_{-1} J\, W_{-1}^{\mathsf T}
+\begin{pmatrix} 1 &#x26; 0 \\ -2 &#x26; 1 \end{pmatrix}.</code></pre>
+<p><em>Then the constant terms are</em></p>
+<pre><code class="language-math math-display">W_{-1}(0) = \begin{pmatrix} 0 &#x26; -2 \\ 1 &#x26; 1 \end{pmatrix},
+\quad \det W_{-1}(0) = 2,
+\qquad
+S^{+}(0) = \begin{pmatrix} 1 &#x26; 3 \\ 0 &#x26; 1 \end{pmatrix},
+\quad
+S^{-}(0) = \begin{pmatrix} 1 &#x26; 0 \\ -3 &#x26; 1 \end{pmatrix}.</code></pre>
+<h2>
+  
+  
+    <a href="#h-sec:fivetwo-habiro-identities" class="anchor-heading" aria-labelledby="h-sec:fivetwo-habiro-identities"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the statement does
+  
+  
+</h2>
+    
+<p><strong>Every sum is finite at each order.</strong> The <code class="language-math math-inline">n</code>-th term of each <code class="language-math math-inline">G</code> starts at
+order <code class="language-math math-inline">q^{\,n(n-1)/2}</code>, so the coefficient of <code class="language-math math-inline">q^{i}</code> involves only finitely
+many terms, and <code class="language-math math-inline">1/(q;q)_n</code> is the formal inverse of a series with constant
+term <code class="language-math math-inline">1</code>. No Borel transform, no Laplace integral and no sector enters. The
+Stokes matrices are elements of a matrix ring over <code class="language-math math-inline">\mathbb{Z}[[q]]</code>.</p>
+<p><strong>The constants are the <code class="language-math math-inline">4_1</code> Stokes constants.</strong> The off-diagonal entries
+<code class="language-math math-inline">\pm 3</code> are the Stokes constants of the figure-eight knot at the trivial
+saddle, and both leading matrices are unimodular. This is the <code class="language-math math-inline">4_1</code> companion
+of <a href="#prop:fivetwo-stokes-unimodular">the leading <code class="language-math math-inline">5_2</code> Stokes matrices</a>.</p>
+<p><strong>The determinant.</strong> <code class="language-math math-inline">\det W_{-1}(0) = 2</code> is the <code class="language-math math-inline">q^{0}</code> instance of the
+identity <code class="language-math math-inline">\det W_m(q) = 2</code> that the source proves for all <code class="language-math math-inline">q</code>.</p>
+<h2>
+  
+  
+    <a href="#h-sec:fivetwo-habiro-identities" class="anchor-heading" aria-labelledby="h-sec:fivetwo-habiro-identities"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The left factor of <code class="language-math math-inline">S^{+}</code>
+  
+  
+</h2>
+    
+<p>The source prints the left factor of <code class="language-math math-inline">S^{+}</code> as
+<code class="language-math math-inline">\begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 1 \end{pmatrix}</code>. With that factor the constant
+term of <code class="language-math math-inline">S^{+}</code> is <code class="language-math math-inline">\begin{pmatrix} -1 &#x26; -3 \\ 0 &#x26; 1 \end{pmatrix}</code> and
+<code class="language-math math-inline">\det S^{+} = -1</code>, which contradicts the leading matrix and the <code class="language-math math-inline">q</code>-expansion
+the same source gives. The factor used here has the sign of its first row
+flipped. The sign is not chosen to match: it is fixed by an independent
+formula of the same source, which equates the diagonal entry
+<code class="language-math math-inline">S^{+}_{11}(q)</code> with the rotated <code class="language-math math-inline">3</code>d index of <code class="language-math math-inline">4_1</code>. That index, computed from
+the tetrahedral index of Dimofte, Gaiotto and Gukov, begins
+<code class="language-math math-inline">1 - 8q - 9q^{2} + 18q^{3} + \cdots</code>, with leading coefficient <code class="language-math math-inline">+1</code>.</p>
+<h2>
+  
+  
+    <a href="#h-sec:fivetwo-habiro-identities" class="anchor-heading" aria-labelledby="h-sec:fivetwo-habiro-identities"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What is not claimed
+  
+  
+</h2>
+    
+<p>That these <code class="language-math math-inline">q</code>-series <em>are</em> the Stokes matrices of the resummed perturbative
+series of <code class="language-math math-inline">4_1</code> is a conjecture of the source, and is analytic. Integrality
+beyond <code class="language-math math-inline">q^{0}</code> and <code class="language-math math-inline">\det W_{-1}(q) = 2</code> at all orders are not proved here.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:fivetwo-level-seven-ladder"></a>
 <a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>The level-seven ladder: three five-term instances give the three <code class="language-math math-inline">\mathbb{Q}(\zeta_7)^{+}</code> numerators, with the <code class="language-math math-inline">7</code> supplied by the quadratic residues mod <code class="language-math math-inline">7</code>.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">L : R \to R</code> an abstract
 function, and <code class="language-math math-inline">L_1, w_2, q, r, s \in R</code>. Assume the four reflection relations</em></p>
@@ -164308,6 +164397,122 @@ Resummation statements bear neither on regulator transcendence nor
 on <code class="language-math math-inline">q</code>-oper flag data, and the three senses must not be
 cross-linked.</p>
 </div>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:depth-one-transseries"></a>
+<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#definition" title="Every определение in this document">Определение</a> <strong>Depth-one transseries: perturbative and instanton sectors in one Hahn series.</strong> Let <code class="language-math math-inline">V</code> be a linearly ordered abelian group of instanton actions (for a single
+knot, <code class="language-math math-inline">V = \mathbb{R}</code>) and let <code class="language-math math-inline">R</code> be a coefficient ring. Order the pairs
+<code class="language-math math-inline">(a, n) \in V \times \mathbb{Z}</code> lexicographically: first by <code class="language-math math-inline">a</code>, then by <code class="language-math math-inline">n</code>.</p>
+<p><strong>Definition.</strong> A <strong><dfn class="defterm" id="term-depth-one-transseries">depth-one transseries</dfn></strong>
+over <code class="language-math math-inline">(V, R)</code> is a formal sum</p>
+<pre><code class="language-math math-display">x \;=\; \sum_{(a,n)} c_{a,n}\, e^{-a/\hbar}\, \hbar^{\,n},
+\qquad c_{a,n} \in R,</code></pre>
+<p>whose support <code class="language-math math-inline">\{(a,n) : c_{a,n} \neq 0\}</code> is well ordered in the lexicographic
+order. Equivalently, it is a Hahn series in the ordered group
+<code class="language-math math-inline">V \times_{\mathrm{lex}} \mathbb{Z}</code>, with <code class="language-math math-inline">e^{-a/\hbar}\hbar^{n}</code> read as the
+monomial of exponent <code class="language-math math-inline">(a,n)</code>.</p>
+<p>The terms with <code class="language-math math-inline">a = 0</code> form the <strong>perturbative sector</strong>: an ordinary formal
+series in <code class="language-math math-inline">\hbar</code>, of the kind whose
+<a href="#def:ecalle-borel-resummation">Borel transform and lateral sums</a> are defined
+in this chapter. Each <code class="language-math math-inline">a > 0</code> in the support labels an <strong>instanton sector</strong>,
+weighted by <code class="language-math math-inline">e^{-a/\hbar}</code>.</p>
+<h2>
+  
+  
+    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Why the lexicographic order
+  
+  
+</h2>
+    
+<p>The order puts the instanton weight first. For <code class="language-math math-inline">a > 0</code> and any integers <code class="language-math math-inline">n, m</code>,
+the exponent <code class="language-math math-inline">(a, n)</code> comes after <code class="language-math math-inline">(0, m)</code>: an instanton monomial is smaller
+than every power of <code class="language-math math-inline">\hbar</code>, however high. This is the formal content of the
+phrase <em>beyond all orders</em>, and the next two propositions make it precise.</p>
+<p>Monomials multiply by adding exponents,</p>
+<pre><code class="language-math math-display">\bigl(c\, e^{-a/\hbar}\hbar^{n}\bigr)\bigl(d\, e^{-b/\hbar}\hbar^{m}\bigr)
+= cd\, e^{-(a+b)/\hbar}\hbar^{\,n+m},</code></pre>
+<p>so a product of two instanton sectors lands in the sector of the summed action.
+That is the bookkeeping that the alien calculus of
+<a href="#rem:ecalle-borel-resurgence-vocabulary">the surrounding resurgence vocabulary</a>
+needs.</p>
+<h2>
+  
+  
+    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Scope
+  
+  
+</h2>
+    
+<p>Everything here is algebra: the definition is a ring, and no sum is evaluated.
+Turning a transseries into a function of <code class="language-math math-inline">\hbar</code> is the resummation step, which
+is analytic and is not part of this definition.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+<p><a id="prop:transseries-instanton-beyond-all-orders"></a>
+<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>An instanton term is smaller than every perturbative term.</strong> <em>Let <code class="language-math math-inline">V</code> and <code class="language-math math-inline">R</code> be linearly ordered, with <code class="language-math math-inline">R</code> an ordered abelian group, and
+order <a href="#def:depth-one-transseries">depth-one transseries</a> over <code class="language-math math-inline">(V, R)</code> by the
+sign of their leading coefficient. Let <code class="language-math math-inline">a > 0</code> in <code class="language-math math-inline">V</code>, let <code class="language-math math-inline">n, m</code> be integers,
+let <code class="language-math math-inline">c \in R</code> be arbitrary and let <code class="language-math math-inline">d \in R</code> be nonzero. Then</em></p>
+<pre><code class="language-math math-display">\bigl|\, c\, e^{-a/\hbar}\hbar^{\,n} \,\bigr|
+\;&#x3C;\;
+\bigl|\, d\, \hbar^{\,m} \,\bigr| .</code></pre>
+<h2>
+  
+  
+    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the statement does
+  
+  
+</h2>
+    
+<p>The inequality holds for every <code class="language-math math-inline">n</code> and <code class="language-math math-inline">m</code>. So no truncation of the
+perturbative series, at any order, can see an instanton term: the term sits
+below all of them at once. This is the precise sense in which a contribution of
+size <code class="language-math math-inline">e^{-a/\hbar}</code> is <em>beyond all orders</em> in <code class="language-math math-inline">\hbar</code>.</p>
+<p>The coefficients play no role. The comparison is decided by the exponents
+alone, which is why <code class="language-math math-inline">c</code> may be large and <code class="language-math math-inline">d</code> small.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+<p><a id="prop:transseries-sign-rule"></a>
+<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>The sign of a transseries is the sign of its leading coefficient, and smaller sectors cannot change it.</strong> <em>Order <a href="#def:depth-one-transseries">depth-one transseries</a> as in
+<a href="#prop:transseries-instanton-beyond-all-orders">the instanton comparison</a>. Then:</em></p>
+<ol>
+<li><em>A transseries <code class="language-math math-inline">x</code> is positive if and only if its leading coefficient is
+positive.</em></li>
+<li><em>If every exponent in the support of <code class="language-math math-inline">e</code> comes strictly after the leading
+exponent of <code class="language-math math-inline">x</code>, then <code class="language-math math-inline">x + e</code> is positive if and only if <code class="language-math math-inline">x</code> is positive.</em></li>
+<li><em>If <code class="language-math math-inline">R</code> is a ring without zero divisors, the leading coefficient of <code class="language-math math-inline">xy</code> is
+the product of the leading coefficients of <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>.</em></li>
+</ol>
+<h2>
+  
+  
+    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the three statements do
+  
+  
+</h2>
+    
+<p><strong>The sign is read off one coefficient.</strong> Positivity of a transseries is not a
+statement about a sum. It is decided by the first nonzero term in the
+lexicographic order, and nothing after it matters.</p>
+<p><strong>Remainders do not flip the sign.</strong> Statement 2 is the form used in practice.
+Take <code class="language-math math-inline">x</code> to be the perturbative part of a quantity and <code class="language-math math-inline">e</code> its instanton
+corrections. By the instanton comparison every exponent of <code class="language-math math-inline">e</code> comes after
+every exponent of <code class="language-math math-inline">x</code>, so the sign of the whole quantity is the sign of its
+perturbative leading term. The corrections can be left unevaluated.</p>
+<p><strong>Signs multiply.</strong> Statement 3 makes the sign of a product the product of the
+signs, so the rule passes through products of transseries.</p>
+<h2>
+  
+  
+    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What is not claimed
+  
+  
+</h2>
+    
+<p>These are statements about formal transseries. The sign of the <em>function</em> that
+a transseries resums to agrees with the formal sign only where the resummation
+is known to be order-preserving; that is an analytic input, not part of this
+block.</p>
+</div>
 <div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:habiro-tail-archimedean-action"></a>
 <a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>Archimedean <code class="language-math math-inline">\rho_\infty</code> Habiro-tail action of <code class="language-math math-inline">4_1</code> is <code class="language-math math-inline">\pi^2/5</code> (golden-ratio dilogarithm), distinct from the geometric <code class="language-math math-inline">\mathrm{Vol}</code> face.</strong> <strong>Archimedean specialisation.</strong> <strong>Conditional on the standard dilogarithm functional equations.</strong>
@@ -164584,7 +164789,7 @@ first-order quantum correction.</p>
   
 </h2>
     
-<p>Two independently defined binding traces — the exact active-partition factorization <code class="language-math math-inline">B_{\mathrm{sym}}</code> and the Q-CLT statistical limit <code class="language-math math-inline">B_{\mathrm{qCLT}}</code> — must land on the <em>same</em> macroscopic observable, and the standard-part map is what guarantees it. Here <code class="language-math math-inline">\mathcal{F}_{Arch}</code> denotes the <strong>object-level standard-part map</strong> <code class="language-math math-inline">\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}</code> — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part <em>functor</em> <code class="language-math math-inline">\mathrm{St}</code> (<a href="#def:standard-part-functor">the standard-part functor</a>), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces rigorously commutes as the scale <code class="language-math math-inline">A \to \infty</code>. The payoff is already concrete in the tritium / helium-3 splitting: both routes agree that the <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond of tritium binds more tightly than the <code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code> bond of helium-3.</p>
+<p>Two independently defined binding traces — the exact active-partition factorization <code class="language-math math-inline">B_{\mathrm{sym}}</code> and the factorised log-trace chain proxy <code class="language-math math-inline">B_{\mathrm{qCLT}}</code>, which is Conditional on the factorised-log-sum ansatz and is not a central limit theorem — must land on the <em>same</em> macroscopic observable, and the standard-part map is what guarantees it. Here <code class="language-math math-inline">\mathcal{F}_{Arch}</code> denotes the <strong>object-level standard-part map</strong> <code class="language-math math-inline">\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}</code> — a surjective ring homomorphism — applied to the real-valued binding traces; it is the underlying evaluation of the categorical standard-part <em>functor</em> <code class="language-math math-inline">\mathrm{St}</code> (<a href="#def:standard-part-functor">the standard-part functor</a>), not a functor in its own right. It transforms algebraic traces into physical macroscopic observables, so that the evaluation of nuclear binding traces rigorously commutes as the scale <code class="language-math math-inline">A \to \infty</code>. The payoff is already concrete in the tritium / helium-3 splitting: both routes agree that the <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond of tritium binds more tightly than the <code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code> bond of helium-3.</p>
 <pre><code class="language-mermaid">flowchart TD
     classDef base fill:#1e1e2e,stroke:#89b4fa,stroke-width:2px,color:#cdd6f4
     classDef trace fill:#313244,stroke:#f38ba8,stroke-width:2px,color:#cdd6f4
@@ -164594,19 +164799,19 @@ first-order quantum correction.</p>
     M_unb["Unbound Base \n m_unbound = Z·m_p + N·m_n"]:::base
     
     B_sym["Exact Algebraic Trace \n B_sym = -α ln |τ_M(K)|"]:::trace
-    B_qCLT["Q-CLT Macroscopic Limit \n B_qCLT = -α Σ ln |V_i|"]:::proxy
+    B_qCLT["Factorised log-trace chain proxy (Conditional) \n B_qCLT = -α Σ ln |V_i|"]:::proxy
     
     M_sym["Exact Algebraic Mass \n m_sym = m_unbound - B_sym"]:::physical
-    M_qclt["Limit Approximation Mass \n m_qclt = m_unbound - B_qCLT"]:::physical
+    M_qclt["Proxy Approximation Mass \n m_qclt = m_unbound - B_qCLT"]:::physical
     M_obs["Macroscopic Empirical Observation \n AME 2020"]:::physical
 
     M_unb -->|"Exact active-partition factorization"| B_sym
-    M_unb -->|"Statistical averaging (Q-CLT macroscopic limit)"| B_qCLT
+    M_unb -->|"Factorised-log-sum ansatz"| B_qCLT
     
-    B_sym -.->|"Q-CLT Limit (A → ∞)"| B_qCLT
+    B_sym -.->|"Factorisation over bonds (ansatz)"| B_qCLT
     
     B_sym == "Standard-part map st (ring hom)" ==> M_sym
-    B_qCLT == "Asymptotic Convergence" ==> M_qclt
+    B_qCLT == "Standard-part map st (ring hom)" ==> M_qclt
     
     M_sym -.->|"Perfect mapping in algebraic limit"| M_obs
     M_qclt -.->|"Approximates"| M_obs
@@ -164621,26 +164826,27 @@ first-order quantum correction.</p>
     
 <p>The scale <code class="language-math math-inline">\alpha</code> in the diagram is the canonical energy scale <code class="language-math math-inline">\alpha = E_0 =
 \mathfrak{m}_e/\bigl(q_0(q_0-1)\bigr)</code>, the electron mass lifted by the aether
-factor — a derived quantity, not a free parameter (in particular it is neither
-the neutron <code class="language-math math-inline">\beta</code>-decay value <code class="language-math math-inline">\mathfrak{Q}_\beta</code> nor a deuteron-pinned fit). Writing the
+factor — not a free parameter (in particular it is neither the neutron
+<code class="language-math math-inline">\beta</code>-decay value <code class="language-math math-inline">\mathfrak{Q}_\beta</code> nor a deuteron-pinned fit), but not yet derived either:
+the map from categorical energy to MeV is still open. Writing the
 bond suppression <code class="language-math math-inline">s(K) = 1 - \mathrm{tr}_M(W_{\mathrm{atom}})/\mathrm{tr}_M(W_{\mathrm{free}})</code>
 and the log-ratio <code class="language-math math-inline">L(K) = \ln\bigl(\mathrm{tr}_M(W_{\mathrm{free}})/\mathrm{tr}_M(W_{\mathrm{atom}})\bigr)
 = -\ln(1-s)</code>, the exact algebraic trace is <code class="language-math math-inline">B_{\mathrm{sym}} = \alpha\,L</code>; its
 linearization <code class="language-math math-inline">B_{\mathrm{lin}} = \alpha\,s</code> is the leading term of <code class="language-math math-inline">L = s + s^2/2 +
-\cdots</code> and saturates at <code class="language-math math-inline">\alpha</code> (since <code class="language-math math-inline">s &#x3C; 1</code>); and the Q-CLT limit
+\cdots</code> and saturates at <code class="language-math math-inline">\alpha</code> (since <code class="language-math math-inline">s &#x3C; 1</code>); and the factorised log-trace chain proxy
 <code class="language-math math-inline">B_{\mathrm{qCLT}} = \alpha \sum_i \ln|V_i|</code> replaces the exact correlated trace by a
 sum of independent per-bond contributions, each <code class="language-math math-inline">V_i</code> the Markov-trace ratio of a
 two-nucleon sub-braid. Taking every <code class="language-math math-inline">V_i</code> equal to the deuteron bond gives the
-uniform limit; resolving the three bond types (<code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code>, <code class="language-math math-inline">p</code>–<code class="language-math math-inline">n</code>, <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code>) by their
+uniform proxy; resolving the three bond types (<code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code>, <code class="language-math math-inline">p</code>–<code class="language-math math-inline">n</code>, <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code>) by their
 own sub-braid ratios — with <code class="language-math math-inline">\ln|V_{n\text{-}n}| > \ln|V_{p\text{-}p}|</code> — gives the
-factorized limit.</p>
+factorised proxy.</p>
 <p>Evaluated on the light nuclei whose binding trace is canonical, the exact
 log-trace <code class="language-math math-inline">B_{\mathrm{sym}}(E_0)</code> reproduces the measured binding within
 <code class="language-math math-inline">\approx 1.2\times</code> for the non-anomalous <code class="language-math math-inline">A = 3</code> isotopes with no fit. The
 tritium / helium-3 splitting is resolved both by the exact trace and by the
-factorized Q-CLT: tritium carries an <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond where helium-3 carries a
+factorised proxy: tritium carries an <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> bond where helium-3 carries a
 <code class="language-math math-inline">p</code>–<code class="language-math math-inline">p</code> bond, and the larger <code class="language-math math-inline">n</code>–<code class="language-math math-inline">n</code> sub-braid suppression makes tritium the more
-bound — a distinction the uniform-per-bond limit, blind to bond type, averages
+bound — a distinction the uniform-per-bond proxy, blind to bond type, averages
 away. The doubly-magic <code class="language-math math-inline">^4\mathrm{He}</code>, which carries no single hyperbolic knot,
 is instead reproduced by the shell-closure specialization <code class="language-math math-inline">B = 2\,\mathfrak{m}_e\,
 A\,\mathrm{Vol}(L6a4)</code> with <code class="language-math math-inline">\mathrm{Vol}(L6a4) = 8G</code> the Borromean residue; the
@@ -167886,8 +168092,8 @@ Never write a bare <code class="language-math math-inline">n</code> in this arc.
 <tr>
 <td><code class="language-math math-inline">B_{\mathrm{qCLT}}</code></td>
 <td><code class="language-math math-inline">-\alpha \sum_i \ln\lvert V_i\rvert</code></td>
-<td>qCLT asymptotic, <code class="language-math math-inline">A\to\infty</code></td>
-<td>kept</td>
+<td>factorised log-trace chain proxy (not a CLT)</td>
+<td>Conditional (factorised-log-sum ansatz)</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">B_{\mathrm{lin}}</code></td>
@@ -174077,7 +174283,7 @@ The symbol <code class="language-math math-inline">\wp</code> is reserved for th
 <td><a href="#prop:c1-theta-zero-locus-and-pole-divisor">prop:c1-theta-zero-locus-and-pole-divisor</a></td>
 <td>The connection matrix of the ramified binding operator is <code class="language-math math-inline">p</code>-elliptic and its poles are theta zeros; the <code class="language-math math-inline">q</code>-theta vanishes on <code class="language-math math-inline">-p^{\mathbb{Z}}</code></td>
 <td>Ch 12</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.C1ThetaZeroLocus/QOU.QBeta.C1Poles.qThetaC_eq_zero_iff"><code>QOU.QBeta.C1Poles.qThetaC_eq_zero_iff</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge/QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm"><code>QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm</code></a></td>
 </tr>
 <tr>
 <td><a href="#prop:content-genfun-palindromic">prop:content-genfun-palindromic</a></td>
@@ -174189,7 +174395,7 @@ The symbol <code class="language-math math-inline">\wp</code> is reserved for th
 </tr>
 <tr>
 <td><a href="#prop:hecke-satisfies-blitvic-hypothesis">prop:hecke-satisfies-blitvic-hypothesis</a></td>
-<td>The Hecke generators under the Markov trace do not satisfy Blitvić's pair-partition hypothesis</td>
+<td>The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT</td>
 <td>Ch 6</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.hecke_satisfies_blitvic_hypothesis/QOU.Observations.markovTrace_centred_cube_ne_zero"><code>QOU.Observations.markovTrace_centred_cube_ne_zero</code></a></td>
 </tr>
@@ -179408,6 +179614,7 @@ The symbol <code class="language-math math-inline">\wp</code> is reserved for th
 </div>
 
 </div>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
 <!-- fa-doc:end -->
 
           

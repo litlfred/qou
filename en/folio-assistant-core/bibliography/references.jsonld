@@ -1682,6 +1682,23 @@
       "dcterms:identifier": "https://doi.org/10.1142/S0217751X21502432"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/anshu2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Concentration bounds for quantum states with finite correlation length on quantum spin lattice systems",
+      "dcterms:creator": [
+        "Anshu, Anurag"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "New Journal of Physics",
+      "bibo:volume": "18",
+      "bibo:issue": "8",
+      "bibo:pages": "083011",
+      "bibo:doi": "10.1088/1367-2630/18/8/083011"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1202.0067v3",
       "@type": [
         "fabio:Work",
@@ -6172,6 +6189,21 @@
       "bibo:pages": "3090-3103",
       "bibo:doi": "10.1103/PhysRevD.22.3090",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.22.3090"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/brandao-cramer2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Equivalence of Statistical Mechanical Ensembles for Non-Critical Quantum Systems",
+      "dcterms:creator": [
+        "Brandão, Fernando G. S. L.",
+        "Cramer, Marcus"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:publisher": "arXiv",
+      "dcterms:identifier": "https://arxiv.org/abs/1502.03263"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bravyi-gosset-havlicek-schatzki2025",
@@ -12698,6 +12730,22 @@
       "bibo:volume": "152",
       "bibo:pages": "589-624",
       "bibo:doi": "10.1007/s00440-010-0331-6"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/feray-meliot-nikeghbali2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Mod-$\\phi$ convergence, II: Estimates on the speed of convergence",
+      "dcterms:creator": [
+        "Féray, Valentin",
+        "Méliot, Pierre-Loïc",
+        "Nikeghbali, Ashkan"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Séminaire de Probabilités L",
+      "bibo:doi": "10.1007/978-3-030-28535-7_15"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/fernandez-gray1982",
@@ -22593,6 +22641,21 @@
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "180",
       "bibo:pages": "109-151"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuwahara-saito2020",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Gaussian concentration bound and ensemble equivalence in generic quantum many-body systems including long-range interactions",
+      "dcterms:creator": [
+        "Kuwahara, Tomotaka",
+        "Saito, Keiji"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:isPartOf": "Annals of Physics",
+      "bibo:doi": "10.1016/j.aop.2020.168278"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/kwiat2024",
