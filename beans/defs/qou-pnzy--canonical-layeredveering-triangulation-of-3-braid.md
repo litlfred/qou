@@ -1,0 +1,14 @@
+---
+# qou-pnzy
+title: Canonical layered/veering triangulation of 3-braid closure-plus-axis complements from the Farey word
+status: todo
+type: task
+priority: normal
+tags:
+    - graph-theory
+created_at: 2026-11-29T18:08:33Z
+updated_at: 2026-11-29T18:08:33Z
+parent: qou-tpzf
+---
+
+From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 1a (recommended). Farey words RL, R^2L, R^4L proved in QOU/Observations/LeptonFareyWords.lean. Next: shape/gluing equations for the layered triangulation of the 4-punctured-sphere bundle (closure plus axis), via LayeredFlipPtolemyStokes; Guéritaud-Futer 2006 and Agol 2011 cited. Backups 1b Epstein-Penner/Ford (needs SnapPy, case by case), 1c octahedra per crossing (not canonical). Caution: closure-plus-axis complement is not the knot complement except for 4_1.
