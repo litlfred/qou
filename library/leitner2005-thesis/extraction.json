@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "leitner2005-thesis",
+  "kinds": {
+    "contents": {
+      "state": "found",
+      "count": 21,
+      "note": "contents from inferred",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-11-28"
+    },
+    "sections": {
+      "state": "found",
+      "count": 22,
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-11-28"
+    },
+    "figures": {
+      "state": "found",
+      "count": 1,
+      "note": "1 raster, 0 vector; 0 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-11-28"
+    },
+    "tables": {
+      "state": "found",
+      "count": 5,
+      "note": "drafts; backend pdfplumber 0.11.10; 7 candidate(s) dropped: under two columns or no row under the header; 60 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-11-28"
+    },
+    "references": {
+      "state": "found",
+      "count": 24,
+      "tool": "references-extract",
+      "version": "5ba2d9d9e337",
+      "at": "2026-11-28"
+    },
+    "glossary": {
+      "state": "not-extracted",
+      "note": "the instance declares no glossary directory to hold the scheme",
+      "tool": "glossary-from-source",
+      "at": "2026-11-28"
+    },
+    "footnotes": {
+      "state": "partial",
+      "note": "no footnote linked to a mark; 955 mark(s) with no note found, kept for a reader to judge",
+      "tool": "pdf-footnotes.py",
+      "at": "2026-11-28"
+    }
+  }
+}

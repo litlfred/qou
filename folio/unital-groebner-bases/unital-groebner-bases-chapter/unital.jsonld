@@ -13,20 +13,22 @@
   ],
   "label": "def:unital",
   "kind": "definition",
-  "title": "Unital subset",
+  "title": "Definition 5.2 (unital)",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-groebner-basis",
     "papers/unital-groebner-bases/blocks/def-leading-term-data"
-  ],
-  "cites": [
-    "references/leitnerpawloski2004"
   ],
   "tags": [
     "groebner-basis",
     "unital"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.UnitalGroebnerBasis",
+  "leanRef": "ugb:QOU.UnitalGroebner.IsUnital",
   "text": "unital.md",
   "leanSource": "unital.lean",
+  "meta": {
+    "paperNumber": "5.2",
+    "paperLocation": "§2, p. 5",
+    "formalStatus": "states-conditions"
+  },
   "provenance": "authored"
 }

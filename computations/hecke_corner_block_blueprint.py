@@ -2,7 +2,7 @@
 """hecke_corner_block_blueprint — is the block-decomposed corner chain legal?
 
 The Lean development proves the block itself as
-`UGB.GrobnerShirshov.Hecke.CornerBlock.blockStep`. This is the check that ran
+`QOU.GrobnerShirshov.Hecke.CornerBlock.blockStep`. This is the check that ran
 first, to fix the loop invariant before writing it.
 
 
