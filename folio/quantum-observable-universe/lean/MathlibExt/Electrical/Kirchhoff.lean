@@ -37,6 +37,10 @@ voltage law built in: the voltage `φ x − φ y` is a coboundary `dφ`). The di
   linearen Vertheilung galvanischer Ströme geführt wird*, Ann. Phys. Chem. 72 (1847) 497–508.
 * H. Weyl, *Repartición de corriente en una red conductora*, Rev. Mat. Hisp.-Amer. 5 (1923)
   153–164 (the laws as the chain/cochain statements used here).
+* B. Eckmann, *Harmonische Funktionen und Randwertaufgaben in einem Komplex*, Comment. Math.
+  Helv. 17 (1944) 240–255 (discrete Hodge theory).
+* J. C. Baez, B. Fong, *A compositional framework for passive linear networks*, Theory Appl.
+  Categ. 33 (2018) 1158–1222 (composition of networks; Kron reduction as composition).
 * R. M. Foster, *The average impedance of an electrical network*, in Contributions to Applied
   Mechanics (Reissner Anniversary Volume), Edwards Bros., Ann Arbor, 1949, 333–340.
 * R. Lyons, Y. Peres, *Probability on Trees and Networks*, Cambridge Univ. Press, 2016,
