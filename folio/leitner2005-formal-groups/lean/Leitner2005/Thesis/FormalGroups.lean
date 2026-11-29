@@ -36,7 +36,7 @@ over a general commutative ring `R`.
 namespace Leitner2005
 
 open QOU.FormalGroups QOU.FormalGroups.PBW
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.BlockSplay
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
 open LinearAlgebra TensorProduct
 
 /-- A formal group law over `R` of dimension `ι` (§2 of arXiv:math/0602138). "Non-commutative"

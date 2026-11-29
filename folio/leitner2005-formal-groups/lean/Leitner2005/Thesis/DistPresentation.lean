@@ -3,7 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.LiftingDescent.PBWFormalGroup
-import UGB.GrobnerShirshov.SplayIntegration
+import QOU.GrobnerShirshov.SplayIntegration
 
 /-!
 # Proposition 2.4 of arXiv:math/0602138: Gröbner–Shirshov basis and presentation of `Dist(G)`
@@ -41,8 +41,8 @@ set_option linter.unusedSectionVars false
 
 namespace Leitner2005.DistPresentation
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond UGB.GrobnerShirshov.BlockSplay
-  UGB.GrobnerShirshov.Quadratic AlgElement QOU.FormalGroups
+open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
+  QOU.GrobnerShirshov.Quadratic AlgElement QOU.FormalGroups
 
 /-! ## §1  Converse of Normal-Form Basis (`(iii) ⇒ (i)` of Composition–Diamond) -/
 

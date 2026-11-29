@@ -1,14 +1,14 @@
 -- TODO upstream: Mathlib.RingTheory.GroebnerShirshov.LiePBW
--- Imports `UGB.GrobnerShirshov.LiePBW` (the ugb package's splay route); unavoidable until
+-- Imports `QOU.GrobnerShirshov.LiePBW` (the splay route, moved to QOU by #10107); unavoidable until
 -- the Gröbner–Shirshov machinery itself is upstreamed.
-import UGB.GrobnerShirshov.LiePBW
+import QOU.GrobnerShirshov.LiePBW
 
 /-!
 # Chapter 3 of the 2005 thesis: Proposition 3.2.1 and the PBW corollary
 
 F. C. Leitner, *Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic*,
-thesis, U. Arizona 2005, §3.2. The proofs are the Gröbner–Shirshov route of the `ugb` package
-(`UGB.GrobnerShirshov.Splay`); this file states the thesis's items under its numbering.
+thesis, U. Arizona 2005, §3.2. The proofs are the Gröbner–Shirshov route now in QOU
+(`QOU.GrobnerShirshov.Splay`); this file states the thesis's items under its numbering.
 
 Scope, recorded in the blocks' notes:
 
@@ -25,7 +25,7 @@ Scope, recorded in the blocks' notes:
 
 namespace GroebnerShirshov
 
-open UGB.GrobnerShirshov UGB.GrobnerShirshov.Splay
+open UGB.GrobnerShirshov QOU.GrobnerShirshov.Splay
 
 universe u v w
 

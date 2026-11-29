@@ -2146,7 +2146,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Bokut & Shiao — GS bases for Coxeter groups ───────────────
   // Added 2026-08-09: this refid was DANGLING. `[bokut2001]` is cited at
   // QOU/Archimedean/MassGapGm.lean:46 and the work is named in the
-  // References block of UGB/GrobnerShirshov/HeckeGS.lean, with no entry
+  // References block of QOU/GrobnerShirshov/HeckeGS.lean, with no entry
   // here. Bibliographic data taken from three independent bibliographies
   // in the 2026-08-09 upload batch (library/arxiv-0910.0096v1/0910.0096v1.pdf ref [4],
   // library/arxiv-1808.05026v1/1808.05026v1.pdf ref [3], library/fd58d8e18…pdf ref [3]),
@@ -3150,6 +3150,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
+  // The bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (the
+  // unital-groebner-bases paper), restored 2026-11-28.
+  { id: "adamsloustaunau1994" },
+  { id: "madlenerreinert1993" },
   { id: "goedel1930" },
   { id: "loeb1955" },
   { id: "lawvere1969" },
