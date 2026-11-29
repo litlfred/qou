@@ -1,4 +1,4 @@
-For an invertible endomorphism $T$ of a finite-dimensional vector space, the *q-normal* of $T$ is
+For an invertible endomorphism $T$ of a finite-dimensional vector space, the :defterm[q-normal]{#q-normal} of $T$ is
 $$
   N(T) = T - T^{-1}.
 $$
