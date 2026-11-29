@@ -21,7 +21,7 @@ Two exact identities behind reading Gröbner–Shirshov steps as graph moves.
   `(q a, −a − q⁻¹ b)`. `twistEdge_sq` proves that its matrix satisfies the balanced
   Hecke relation `M² = (q − q⁻¹)M + 1`, and `twistEdge_mul` that it is the update.
 
--- Ref: [iwahori1964] https://doi.org/10.15083/00039625
+-- Ref: [iwahori1964]
 -/
 
 namespace QOU.GrobnerShirshov.FlagPanel
