@@ -81,6 +81,8 @@ import HeckeTemperleyLieb.TemperleyLiebWordBlocks
 import HeckeTemperleyLieb.TemperleyLiebThresholdBridge
 import HeckeTemperleyLieb.TemperleyLiebDeltaRule
 import HeckeTemperleyLieb.MacdonaldTelescope
+import HeckeTemperleyLieb.BorromeanBrunnianMarkovClosure
+import HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QuantumDilogarithmInfinite
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
