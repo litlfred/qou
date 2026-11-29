@@ -262,3 +262,13 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **Why (first reading, [L] facts plus one [S] question).** The block cone is necessary for paired states x x† (#10461). The p and n normal forms are one-sided words, not of that form, so failing the block cone is no contradiction. Their pairings p p†, n n† pass it automatically. Open [S] question: is the bound nucleon the one-sided word (Gram test) or its paired closure (block test)?
 - **Corrections to the forwarded 22:31Z text.** (1) The 2-row column was already run in #10468 and still differs from Gram (confinement σ₁⁻², electron σ₀⁻¹, H–H σ₀), so the jump is not only [1,1,1] parity. (2) The closure of Δ₃ = σ₁σ₀σ₁ is the Hopf link, not the trefoil (conjugate to σ₁σ₁σ₀, destabilise). (3) The zero weight on [1,1,1] means tr_M factors through the TL₃ quotient (Jones), which is correct.
 - **Plan.** Keep the Gram LP as the primary rule; report the block cone beside it as a diagnostic in rem:waist-pairing-bridge with this table. Next: test p p† and n n† and the hadron table under "paired closure" to answer the [S] question.
+
+## Progress 22:45Z: nucleons, light nuclei and Z = 1–20 under the three cones (#10469 merged)
+- **Correction.** χ_[2,1](p) = −0.281 and χ_[2,1](n) = −0.372 (earlier −2.81 / −3.72 was a misread exponent). The verdicts are unchanged.
+- **Probe atoms_block_cone.py (q₀ = q_p).**
+  - Unpaired. Gram keeps π, p, n, ²H, ³H, ³He and Z ≤ 8 (8 of 20). The 2-row block cone fails p, n, ²H (χ_[2,1] = −1.24) and ³He (−1.21), and Be-9, B-11, N-14, F-19. It keeps 16 of 20, among them every even–even nucleus (He-4, C-12, O-16, Ne-20 … Ca-40). The all-block cone keeps 10 of 20.
+  - Paired x†x. All 20 atoms pass both block cones, as the theorem requires. p p† and n n† pass Gram too, but Gram rejects the paired atoms for Z ≥ 8 (7 of 20).
+  - So neither cone contains the other on physical states.
+- **Paper.** rem:waist-pairing-bridge merged (#10469), with the three-choice comparison and two owner-rulings rows.
+- **[S] readings, not in the paper.** The block failures fall on odd-A and odd–odd nuclei and on isolated nucleons; every even–even nucleus passes. Reading that as "the [2,1] defect drives pairing" is a physics interpretation.
+- **Next.** Why Gram rejects every atom from Ne-20 up (12 of 20 unstable under the production rule). Lean: global symmetrizer.
