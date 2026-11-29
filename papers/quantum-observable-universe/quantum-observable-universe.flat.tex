@@ -8986,7 +8986,7 @@ relation.
 The Markov property \emph{is} the locality statement. $\square$
 \end{proof}
 
-\phantomsection\label{rem:trace-locality-nc-probability-reading}\begin{proposition}[{The Hecke generators under the Markov trace do not satisfy Blitvić's pair-partition hypothesis}]
+\phantomsection\label{rem:trace-locality-nc-probability-reading}\begin{proposition}[{The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT}]
   \label{prop:hecke-satisfies-blitvic-hypothesis}
   \blockannot[compiled]{prop:hecke-satisfies-blitvic-hypothesis}{QOU.Observations.markovTrace_centred_cube_ne_zero}{quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis.md}
   \uses{rem:non-commutative-probability-dictionary, thm:jones-markov-trace}
@@ -8998,9 +8998,22 @@ Let $K$ be a field, $q \in K^\times$, $h = q - q^{-1}$, and let $\mathrm{tr}$ be
   \mathrm{tr}\bigl(\tilde\sigma^{3}\bigr) = (h^{2}+1)\,z + h - 3 h z^{2} - 3 z + 2 z^{3}.
 \]
 
-Every Markov trace on the Hecke tower restricts to such a trace on $H_1(q)$. For the Markov parameter $z = q^{3}/(q^{2}+1)$, evaluating at $q = 2$ gives $\mathrm{tr}(\tilde\sigma^{3}) =\allowbreak{} -357/250 \neq\allowbreak{} 0$.
+Every Markov trace on the Hecke tower restricts to such a trace on $H_1(q)$. For the Markov parameter $z = q^{3}/(q^{2}+1)$, evaluating at $q = 2$ gives $\mathrm{tr}(\tilde\sigma^{3}) =\allowbreak{} -357/250 \neq\allowbreak{} 0$. For every real $q > 0$,
 
-So the odd centred moments of the Hecke generators under the Jones–Markov trace do \textbf{not} all vanish, and the generators do \textbf{not} satisfy the pair-partition hypothesis of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2, eqs. (12)–(13) at $t = 1$ in \cite{blitvic2012-clt}), which requires every odd moment to vanish.
+\[
+  \mathrm{tr}\bigl(\tilde\sigma^{3}\bigr) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}} \neq 0.
+\]
+
+For $q > 0$ and this $z$, the centred variance is $hz +\allowbreak{} 1 -\allowbreak{} z^{2} =\allowbreak{} (q^{4}+\allowbreak{}q^{2}+\allowbreak{}1)/(q^{2}+\allowbreak{}1)^{2} >\allowbreak{} 0$.
+
+So the Hecke generators under the Jones–Markov trace do \textbf{not} satisfy the hypotheses of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2 of \cite{blitvic2012-clt}), for two independent reasons:
+
+\begin{enumerate}
+  \item \textbf{Condition 2(1) fails.} It requires $\varphi(b_i b_i) = 0$ for each variable $b_i$ of the sequence. With $b_i =\allowbreak{} \tilde\sigma_i :=\allowbreak{} \sigma_i -\allowbreak{} z \cdot 1$ and $\varphi = \mathrm{tr}$, the value is $\mathrm{tr}(\tilde\sigma_i\tilde\sigma_i) =\allowbreak{} hz +\allowbreak{} 1 -\allowbreak{} z^{2} >\allowbreak{} 0$.
+  \item \textbf{The scalar commutation relation (10) fails.} It requires $b_i b_j = \mu(j,i)\, b_j b_i$ with a scalar $\mu(j,i)$ for all $i \neq j$. Adjacent generators satisfy the braid relation $\sigma_i\sigma_{i+1}\sigma_i =\allowbreak{} \sigma_{i+1}\sigma_i\sigma_{i+1}$ instead, and no scalar relation. Distant generators commute, so $\mu = 1$, and the moment condition (11) then forces $q_{\mathrm{B}}\,t^{-1} = 1$, outside the range $\vert q_{\mathrm{B}}\vert  < t$ in which the $(q_{\mathrm{B}},t)$-Fock space is a Hilbert space. Here $q_{\mathrm{B}}$ and $t$ are the two parameters of \cite{blitvic2012-clt}; $q_{\mathrm{B}}$ is not the Hecke parameter $q$.
+\end{enumerate}
+
+\textbf{Remark.} The non-zero third moment $\mathrm{tr}(\tilde\sigma^{3})$ is not itself an obstruction. The vanishing of odd moments in eq. (12) of \cite{blitvic2012-clt} is a conclusion of Theorem 2 about the normalised sum $S_N$, not a hypothesis on each $b_i$, and when the summands factor as a product state their third moments add to $N\,m_3$, which contributes $N\,m_3/N^{3/2} \to 0$ to the third moment of $S_N/\sqrt{N}$, so it does not by itself block a central limit theorem. It records that the single-generator distribution under $\mathrm{tr}$ is not symmetric.
 \end{proposition}
 
 \phantomsection\label{rem:hecke-blitvic-pair-partition-mechanism}\begin{proof}[{Proof: the third centred moment of a Hecke generator}]
@@ -9036,7 +9049,23 @@ so
   \mathrm{tr}(\tilde\sigma^{3}) = \tfrac{13}{4}\cdot\tfrac{8}{5} + \tfrac{3}{2} - 3\cdot\tfrac{3}{2}\cdot\tfrac{64}{25} - \tfrac{24}{5} + 2\cdot\tfrac{512}{125} = -\tfrac{357}{250}.
 \]
 
-Theorem 2, eq. (12) of \cite{blitvic2012-clt} (with even pair-partition moments given by eq. (13) at $t = 1$) requires every odd centred moment to vanish, so Blitvić's hypothesis fails.
+\textbf{The value at general $q$.} Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the third-moment formula and putting everything over the common denominator $q\,(q^{2}+1)^{3}$ gives
+
+\[
+  \mathrm{tr}(\tilde\sigma^{3}) = -\frac{(q^{4}+1)(q^{4}+q^{2}+1)}{q\,(q^{2}+1)^{3}},
+\]
+whose numerator and denominator are positive for real $q > 0$; at $q = 2$ it is $-(17 \cdot 21)/(2 \cdot 125) =\allowbreak{} -357/250$.
+
+\textbf{Positivity of the variance.} With $z = q^{3}/(q^{2}+1)$ and $h = q - q^{-1}$, $hz = q^{2}(q^{2}-1)/(q^{2}+1)$, so
+
+\[
+  hz + 1 - z^{2} = \frac{q^{2}(q^{2}-1)(q^{2}+1) + (q^{2}+1)^{2} - q^{6}}{(q^{2}+1)^{2}} = \frac{q^{4}+q^{2}+1}{(q^{2}+1)^{2}},
+\]
+which is positive for real $q > 0$.
+
+\textbf{The hypotheses of Theorem 2 fail.} Condition 2(1) of \cite{blitvic2012-clt} requires $\varphi(b_i b_i) = 0$. For $b_i = \tilde\sigma_i$ and $\varphi = \mathrm{tr}$ the variance computation gives $hz + 1 - z^{2} > 0$, so Condition 2(1) fails. The commutation relation (10) requires a scalar $\mu(j,i)$ with $b_i b_j = \mu(j,i)\,b_j b_i$ for every $i \neq j$. For $\vert i - j\vert  = 1$ the generators satisfy the braid relation and no such scalar relation. For $\vert i - j\vert  \ge 2$ they commute, so $\mu = 1$, and (11) gives $q_{\mathrm{B}}\,t^{-1} =\allowbreak{} \mathbb{E}\,\mu =\allowbreak{} 1$, outside the Fock-space range $\vert q_{\mathrm{B}}\vert  < t$ (here $q_{\mathrm{B}}$, $t$ are Blitvić's parameters). Either failure alone puts the Hecke generators outside Theorem 2.
+
+The vanishing of odd moments, eq. (12), is a conclusion of Theorem 2 about the normalised sum, not a hypothesis on the $b_i$. The non-zero value of $\mathrm{tr}(\tilde\sigma^{3})$ computed above is therefore a remark on the asymmetry of a single generator, not the obstruction.
 
 \textbf{Where the earlier argument went wrong.} It applied the Markov property to a factor $\tilde\sigma_i$ inside a word in which the same index $i$ occurs again. The Markov property $\mathrm{tr}(x\sigma_n) =\allowbreak{} z\,\mathrm{tr}(x)$ holds only for $x \in H_n(q)$, that is, when $\sigma_n$ does not occur in $x$. It does not apply when the index is repeated. $\square$
 \end{proof}
@@ -62667,11 +62696,11 @@ If the \hyperref[rem:cosmological-chirality-flip]{cosmological chirality flip} h
 \phantomsection\label{sec:non-comm-probability-q-clt-intro}
 In the sense of Voiculescu and Biane \cite{biane1998}, the inductive-limit Iwahori–Hecke algebra $H_\infty(q)$ equipped with the Jones–Markov trace $\mathrm{tr}_M$ ($z = q^3/(q^2+1)$) forms a non-commutative probability space. Because $\mathrm{tr}_M$ vanishes on the three-row antisymmetriser ideal and factors through the positive-definite Temperley–Lieb quotient $\mathrm{TL}_\infty(q)$, the Gelfand–Naimark–Segal (GNS) completion yields a finite von Neumann algebra in which the braid generators $\sigma_i$ act as non-commuting random variables and their joint moments evaluate link invariants.
 
-This section establishes three foundational theorems of the non-commutative probability sector:
+This section treats three foundational topics of the non-commutative probability sector:
 
 \begin{enumerate}
   \item \textbf{The algebraic GNS embedding and non-commutative probability dictionary:} Proving positivity of the centered Hecke variance at $z = q^3/(q^2+1)$ on $\mathrm{TL}_n(q)$ without threshold restrictions on $q > 1$, and translating operator-algebraic invariants into physical observables.
-  \item \textbf{The $q$-deformed Central Limit Theorem and macroscopic washout:} Demonstrating how non-commuting microscopic braid generators converge in the macroscopic $A \to \infty$ limit to continuous $q$-Gaussian distributions over the Plancherel measure $\mathbb{M}_{n,q}$.
+  \item \textbf{The fluctuation limit and macroscopic washout:} Showing how sums of non-commuting microscopic braid generators concentrate in the macroscopic $A \to \infty$ limit, with fluctuations on the central-limit scale whose limit under $\mathrm{tr}_M$ is the classical Gaussian, not a $q$-Gaussian. The second moment is proved; the classical central limit theorem for $\mathrm{tr}_M$, and an error-controlled form of it that licenses averaged evaluation at large strand count, are open.
   \item \textbf{Exponential brane-tower decay and Causal Fermion Systems (CFS) comparison:} Bounding the $\hbar_q^{2n}$ brane-tower tail via $q$-Laplacian spectral decay and comparing the categorical state space with Finster's Causal Fermion Systems framework.
 \end{enumerate}
 
@@ -62721,15 +62750,15 @@ The left-multiplication action $\pi_{\mathrm{GNS}}(a)[x] := [a x]$ extends to a 
 \toprule
 Classical probability & QOU non-commutative analogue \\
 \midrule
-Sample space $(\Omega, \mathcal{F}, P)$ & $(H_\infty(q), \mathrm{tr}_M)$ — type II$_1$ factor with faithful trace \\
+Sample space $(\Omega, \mathcal{F}, P)$ & $(H_\infty(q), \mathrm{tr}_M)$ — normalised trace, \textbf{not} faithful: $\mathrm{tr}_M$ vanishes on the three-row antisymmetriser ideal; the type II$_1$ factor is the GNS completion of the quotient \\
 Random variable $X \colon \Omega \to \mathbb{R}$ & Braid \refterm{transfer-matrix-operator}{transfer matrix} $\sigma_i \in H_\infty(q)$ \\
 Expectation $\mathbb{E}[X] = \int X\, dP$ & $\mathrm{tr}_M(\sigma_i)$ \\
 Moment $\mathbb{E}[X^k]$ & $\mathrm{tr}_M(\sigma_i^k)$ \\
-Joint moment $\mathbb{E}[X_1 X_2 \cdots X_k]$ & $\mathrm{tr}_M(\sigma_{i_1} \sigma_{i_2} \cdots \sigma_{i_k}) =\allowbreak{} J_K(q)$ — Jones polynomial of the closed braid $K$ \\
-Independence & Voiculescu freeness (Jucys–Murphy elements at $q = 1$) \\
+Joint moment $\mathbb{E}[X_1 X_2 \cdots X_k]$ & $\mathrm{tr}_M(\sigma_{i_1} \sigma_{i_2} \cdots \sigma_{i_k}) =\allowbreak{} J_K(q)$ — Jones polynomial of the closed braid $K$, up to writhe and loop normalisation \\
+Independence & Product-state (tensor) locality: distant generators commute and their joint moments factor under $\mathrm{tr}_M$ (not Voiculescu freeness) \\
 Distribution / CDF & Linear functional $p \mapsto\allowbreak{} \mathrm{tr}_M(p(\sigma_i))$ on polynomials \\
 Cumulants & Free cumulants on the lattice of non-crossing partitions (Speicher) \\
-Gaussian attractor of the CLT & q-Gaussian attractor of the q-CLT [\texttt{marsh2006}] \\
+Gaussian attractor of the CLT & Classical Gaussian limit under $\mathrm{tr}_M$ (exact fourth-moment probe; the $q$-Gaussian reading is refuted for $q \neq 1$). The operator $q$-Gaussian \cite{bozejko-speicher1991} exists only for $-1 \le q \le 1$; the Tsallis $q$-Gaussian \cite{marsh2006} is a different object \\
 Variance & Second free cumulant $\kappa_2$; bounded by Féray–Méliot $O(1/\sqrt{n-3})$ for q-Plancherel \\
 Free entropy $\chi$ (Voiculescu) & $\log$-asymptotic of moments — same form as Kashaev hyperbolic volume $\mathrm{Vol}(K) =\allowbreak{} 2\pi \lim_{N \to \infty} \log\lvert J_N(K)\rvert / N$ \\
 \bottomrule
@@ -79988,7 +80017,7 @@ Symbol & Definition & Role & Status \\
 \midrule
 $B_{\mathrm{AME}}$ & AME 2020 measurement & experimental ground truth & anchor \\
 $B_{\mathrm{sym}}$ & $-\alpha \ln\lvert\varphi(\mathrm{tr}_M(K))\rvert$ (log-trace; comparison reading of $\mathrm{tr}_M \in \mathbb{Q}(q)$) & \textbf{exact} symbolic, light $A$ & kept \\
-$B_{\mathrm{qCLT}}$ & $-\alpha \sum_i \ln\lvert V_i\rvert$ & qCLT asymptotic, $A\to\infty$ & kept \\
+$B_{\mathrm{qCLT}}$ & $-\alpha \sum_i \ln\lvert V_i\rvert$ & factorised log-trace chain proxy (not a CLT) & Conditional (factorised-log-sum ansatz) \\
 $B_{\mathrm{lin}}$ & $Q_\beta(n)\,(\mathrm{tr}_M(W_{\text{free}}) -\allowbreak{} \mathrm{tr}_M(W_{\text{atom}}))$ & \textbf{linear-truncation} production & canonical compute \\
 $B_{\mathrm{depth}}$ & $\sum_k \alpha_k \Phi_k$ & depth-stratified tower & default; empirical $\alpha_k$ \\
 $B_{\mathrm{magic}}$ & $2\,m_e A\,\mathrm{Vol}(L6a4)$ (⁴He) & flat magic-$A$ & ⁴He canonical \\
@@ -81454,7 +81483,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:fivetwo-discriminant-vanishes]{prop} & The GGM curve's discriminant vanishes on the unit circle — two root branches do collide on the arc & Computational, Dual-Certificate, and Transfer-Matrix Algorithms & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.FiveTwoDiscriminant/QOU.QBeta.FiveTwoDiscriminant.exists_unit_circle_disc_zero}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Five\allowbreak{}Two\allowbreak{}Discriminant.\allowbreak{}exists\_\allowbreak{}unit\_\allowbreak{}circle\_\allowbreak{}disc\_\allowbreak{}zero}} \\
 \hyperref[prop:habiro-tail-cyclotomic-iff-n-le-5]{prop} & The Habiro tail $D(n)$ is a cyclotomic product exactly for $n \leq 5$ & Ch 12 & — \\
 \hyperref[prop:bring-harmonic-types]{prop} & The harmonics of Bring's surface by S5 type, exhaustively & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BringHarmonicTypes/QOU.Brings.HarmonicTypes.class_function_expansion}{\texttt{QOU.\allowbreak{}Brings.\allowbreak{}Harmonic\allowbreak{}Types.\allowbreak{}class\_\allowbreak{}function\_\allowbreak{}expansion}} \\
-\hyperref[prop:hecke-satisfies-blitvic-hypothesis]{prop} & The Hecke generators under the Markov trace do not satisfy Blitvić's pair-partition hypothesis & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.hecke_satisfies_blitvic_hypothesis/QOU.Observations.markovTrace_centred_cube_ne_zero}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}markov\allowbreak{}Trace\_\allowbreak{}centred\_\allowbreak{}cube\_\allowbreak{}ne\_\allowbreak{}zero}} \\
+\hyperref[prop:hecke-satisfies-blitvic-hypothesis]{prop} & The Hecke generators under the Markov trace do not satisfy the hypotheses of Blitvić's two-parameter CLT & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.hecke_satisfies_blitvic_hypothesis/QOU.Observations.markovTrace_centred_cube_ne_zero}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}markov\allowbreak{}Trace\_\allowbreak{}centred\_\allowbreak{}cube\_\allowbreak{}ne\_\allowbreak{}zero}} \\
 \hyperref[prop:hecke-sign-channel-is-fermi]{prop} & The Hecke sign channel is Fermi exchange & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.HeckeSignChannelIsFermi/QOU.EightfoldWay.HeckeSignChannelIsFermi.sign_iff}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Hecke\allowbreak{}Sign\allowbreak{}Channel\allowbreak{}Is\allowbreak{}Fermi.\allowbreak{}sign\_\allowbreak{}iff}} \\
 \hyperref[prop:hypercharge-sign-is-bring-orientation]{prop} & The hypercharge sign is the orientation of Bring's surface & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.HyperchargeSignIsBringOrientation/QOU.StandardModel.BringOrientation.minus_copy_restores_colour_isospin}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Bring\allowbreak{}Orientation.\allowbreak{}minus\_\allowbreak{}copy\_\allowbreak{}restores\_\allowbreak{}colour\_\allowbreak{}isospin}} \\
 \hyperref[prop:ground-state-ordering]{prop} & The interleaved ordering does not minimise the dilogarithm volume & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.GroundStateOrderingRefutation/QOU.MassTheory.GroundStateOrderingRefutation.prescribed_not_minimiser_A5}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Ground\allowbreak{}State\allowbreak{}Ordering\allowbreak{}Refutation.\allowbreak{}prescribed\_\allowbreak{}not\_\allowbreak{}minimiser\_\allowbreak{}A5}} \\
@@ -82812,6 +82841,11 @@ Latham Boyle.
 \newblock {The standard model, the exceptional Jordan algebra, and triality}.
 \newblock {\em Journal of Mathematical Physics}, 67(7):071701, 2026.
 
+\bibitem{bozejko-speicher1991}
+Marek Bożejko and Roland Speicher.
+\newblock {An example of a generalized Brownian motion}.
+\newblock {\em Communications in Mathematical Physics}, 137:519--531, 1991.
+
 \bibitem{bradshaw-tsai2018survey}
 Zachary Bradshaw and Tai-Peng Tsai.
 \newblock {Self-similar solutions to the Navier-Stokes equations: a survey of
@@ -83943,6 +83977,13 @@ Andrey~A. Markov.
 \newblock {{\"U}ber die freie Äquivalenz der geschlossenen Z{\"o}pfe}.
 \newblock {\em Recueil Math{\'{e}}matique (Matematicheskii Sbornik)},
   1(43)(1):73--78, 1936.
+
+\bibitem{marsh2006}
+J.~A. Marsh, M.~A. Fuentes, L.~G. Moyano, and C.~Tsallis.
+\newblock {Influence of global correlations on central limit theorems and
+  entropic extensivity}.
+\newblock {\em Physica A: Statistical Mechanics and its Applications},
+  372(2):183--202, 2006.
 
 \bibitem{martelli2016}
 Bruno Martelli.
