@@ -524,3 +524,11 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - STABLE: shadow recipe still works on this container: `cp -al` of the QOU pkg lib, srcsha-based cone walker, 9 stale modules (Clausen, BlochWignerLobachevsky, Rivin*, FigureEightVolume, GluingData, HabiroCyclotomicSeries) rebuilt in ~60 s.
 - TRAP (own walker): parse `import` lines ANYWHERE at line start; RivinConcavity has a 76-line docstring before its imports, and an early-break parser silently dropped Clausen from the cone.
 - STABLE (authoring): B3 as `PresentedGroup` + `PresentedGroup.toGroup` into `Matrix.SpecialLinearGroup (Fin 2) ℤ`; word images close with `SpecialLinearGroup.coe_mul/coe_inv/coe_pow` + `adjugate_fin_two_of` + `ext; fin_cases; simp`. `rw [...]` ending on a literal matrix equality closes by rfl — a following `ext` errors "No goals".
+
+## 2026-11-29 — ConnectorObstructions (same branch, 5e504b0c114)
+- STABLE: no worktree needed. Compile a new module from a scratch dir with `LEAN_PATH=<scratch>:<shadow>:<pkg libs>`
+  (cwd /home/claude/qou), commit with a private `GIT_INDEX_FILE` + `read-tree <branch tip>` + `commit-tree` + push sha:ref.
+  The shared checkout was on a sibling's branch throughout and stayed untouched.
+- TRAP (authoring): `group` does not expand `(a * b) ^ n`; unfold with `pow_two` / `pow_succ` first, or it stalls.
+- STABLE (authoring): `PresentedGroup.ext` + `cases` on the generator type proves two homs out of B3 equal;
+  `orderOf_eq_iff` with `SpecialLinearGroup.coe_pow` transfers matrix-level `M^6 = 1`, `M^k ≠ 1` to SL(2,ℤ).
