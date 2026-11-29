@@ -1492,6 +1492,7 @@
     "rho_prefactor_structural_verifier",
     "rho_w_crystal_vertex_trace",
     "ribbon_framing_ladder_scale_probe",
+    "ribbon_spin_orbit_window_probe",
     "ring_mass_alpha_beta_probe",
     "round51_devacuify_6qbv_probe",
     "route_c_step2_pivotal_vs_count_probe",

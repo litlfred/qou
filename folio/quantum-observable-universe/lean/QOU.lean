@@ -17,6 +17,7 @@ import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.A5VoltageMapChi
 import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
+import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.CommutativeImageDegeneration
@@ -2323,3 +2324,4 @@ import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 import MathlibExt.BlochSuslinAndGoncharovB3
 import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
+import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
