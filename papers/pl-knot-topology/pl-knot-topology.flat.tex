@@ -291,13 +291,14 @@
 \author{Frederick Carl Leitner}
 \date{2026-11-29}
 
+\definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
   pdftitle  = {Polygonal Knots, Braid Closures and Surfaces},
   pdfauthor = {Frederick Carl Leitner},
   colorlinks = true,
-  linkcolor  = blue,
-  citecolor  = blue,
-  urlcolor   = blue,
+  linkcolor  = foliolink,
+  citecolor  = foliolink,
+  urlcolor   = foliolink,
 }
 
 \begin{document}
@@ -326,6 +327,8 @@ This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/
 \end{minipage}
 \end{titlepage}
 
+\tableofcontents
+
 \clearpage
 \chapter*{Introduction}
 \label{chap:plk-intro}
@@ -345,10 +348,7 @@ The fourth chapter sets up embedded \refterm{triangle-complex}{triangle complexe
 Later chapters will treat Seifert surfaces of braid closures, a genus bound from the Conway polynomial, and the classification of links bounding an annulus.
 
 Every statement block is verified in Lean without unproved steps; its formal counterpart is recorded in the block metadata.
- 
-\tableofcontents
-
-\clearpage
+ \clearpage
 \chapter*{Polygons and polygonal links}
 \label{chap:plk-polygons}
 
