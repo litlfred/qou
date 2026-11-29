@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T19:37:52Z
+updated_at: 2026-11-29T20:05:54Z
 parent: qou-e1uf
 ---
 
@@ -68,3 +68,7 @@ Paper proof (agent, not yet formalised), β = 1 − δ⁻², ε = 1/δ, pair wor
 - (C) W_{2k}(k) = (−1)^{k−1} β N_k, N_k = # crossing chains (Lean: topWindow_eq_pairWindow reduces to pair words).
 - (D) N_k = k T_{2k−1}/2^{k−1} — random chords on circle, kernel min(x,y), alternating-volume E_{2k−1}/(2k−1)!. Exact check k ≤ 11 (tl_top_window_crossing_probe.py).
 Lean gaps: conditional expectation on TLFin for (A); partition/Möbius formula for cum for (B); discrete bijection for (D). C2 not attempted.
+
+## Update 2026-11-29 (C1 A–C in Lean)
+- Proved: M_pair (A), cum_pair (B), topWindow_eq_crossChain (C): W_{2k}(k) = (−1)^{k−1} β N_k. (QCltMarkovTopWindowMoment/Cumulant.lean)
+- Open: (D) N_k = k T_{2k−1}/2^{k−1} — paper proof is continuous (min-kernel); needs a discrete bijection/Entringer recursion. C2 not attempted.
