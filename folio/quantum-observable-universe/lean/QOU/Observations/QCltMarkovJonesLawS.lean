@@ -31,8 +31,8 @@ At `q > 0`, `δ = q + q⁻¹`, `ε = δ⁻¹`, `T : MarkovTower δ δ⁻¹`:
 
 ## What is NOT proved
 
-* `hann` for `S_n` inside `TL_{n+1}(δ)` (it would follow from faithfulness of the spin-chain
-  representation).
+* `hann` for `S_n` inside `TL_{n+1}(δ)` is not proved here; `QCltMarkovJonesFaithful` proves it
+  (`exists_ann_TLFin`) and gives `lawS_kolmogorov_unconditional`.
 * `FMNCorollary30` stays a cited hypothesis.
 
 No `sorry`, no axiom, no empirical input.
