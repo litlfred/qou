@@ -204,7 +204,7 @@ Lean: QOU/BringsSurface/IcosahedronFrames.lean, QOU/BringsSurface/GluedKnotModel
   - Full refinement no-go; Gresnigt citation.
 - **Next.** (a) m ≥ 2 divisor chain: Kron transfer of two adjacent terminal facets refined together. (b) E converse for Hermitian squares on weight one (s1, s2, s3 are symmetric). (c) wrap up G.
 
-## Progress 22:05Z: gap 1, Hermitian squares (PR #10459); audit of the owner's forwarded review
+## Progress 21:53Z: gap 1, Hermitian squares (PR #10459, merged); audit of the owner's forwarded review
 Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **Solved (positive direction of E).** Star = reverse the word, keep σᵢ (σᵢ† = σᵢ, real q).
   - `weight_one_positive`: tr(ρ(w)ρ(w†)) > 0 for every word on the 4-strand weight-one space; `elt_nonneg` ≥ 0 for real combinations.
