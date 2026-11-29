@@ -142,7 +142,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "774b3edc3c7485e1e01a90598c7a30359ecb546b",
+          "ref": "c0e563a22b8b04eac171571252dc50dc20fba336",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -158,7 +158,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "774b3edc3c7485e1e01a90598c7a30359ecb546b",
+              "ref": "c0e563a22b8b04eac171571252dc50dc20fba336",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
