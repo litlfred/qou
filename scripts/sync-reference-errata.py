@@ -42,7 +42,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIST_RE = re.compile(
-    r"^(E[0-9][0-9.]*?)( \*\(suspected\)\*)?\. \[(.+?)\]\(#([^)]+)\): (.+)$"
+    r"^(E[0-9][0-9.]*?)( \*\((?:suspected|settled)\)\*)?\. \[(.+?)\]\(#([^)]+)\): (.+)$"
 )
 KEPT_RE = re.compile(r"kept (as printed|verbatim)|put to the author|appears to need", re.I)
 
@@ -61,7 +61,7 @@ def item(eid: str, status: str, nature: str, location: dict, text: str) -> dict:
         "status": status,
         "description": text,
         "usedIn": [location["sourceFile"]],
-        "reportedToAuthors": status == "suspected",
+        "reportedToAuthors": status in ("suspected", "settled"),
     }
 
 
@@ -79,11 +79,11 @@ def from_list(path: Path) -> list[dict]:
         m = LIST_RE.match(line)
         if not m:
             continue
-        eid, susp, locator, anchor, text = m.groups()
+        eid, mark, locator, anchor, text = m.groups()
         if eid in seen:  # a duplicated line in the list is not a second erratum
             continue
         seen.add(eid)
-        out.append(item(eid, "suspected" if susp else "corrected", kind_of(text),
+        out.append(item(eid, "settled" if mark and "settled" in mark else "suspected" if mark else "corrected", kind_of(text),
                         {"item": locator, "anchor": anchor,
                          "sourceFile": str(path.relative_to(ROOT))}, text))
     return out
@@ -115,7 +115,7 @@ def from_blocks(root: Path) -> list[dict]:
             text = text.strip()
             kept = bool(KEPT_RE.search(text))
             out.append(item(stem + (f"-{letter}" if letter else ""),
-                            "suspected" if kept else "corrected",
+                            "settled" if "Settled 2026-11-29" in text else "suspected" if kept else "corrected",
                             "mathematical" if kept else "typographical",
                             {"item": title or stem, "block": label,
                              "sourceFile": str(md.relative_to(ROOT))}, text))
@@ -151,14 +151,21 @@ def main() -> int:
         if e["id"] in old and "found" in old[e["id"]]:
             e["found"] = old[e["id"]]["found"]
     nsusp = sum(e["status"] == "suspected" for e in errata)
+    nset = sum(e["status"] == "settled" for e in errata)
     meta = {
         "rule": "owner ruling 2026-11-28, docs/coordination/owner-rulings.md",
         "source": str(src.relative_to(ROOT)),
         "generatedBy": "scripts/sync-reference-errata.py",
         "count": len(errata),
         "suspected": nsusp,
+        "settled": nset,
     }
-    sentence = (f"ERRATA ({len(errata)} recorded, {nsusp} suspected and put to the author): "
+    parts = [f"{len(errata)} recorded"]
+    if nset:
+        parts.append(f"{nset} settled by the author's delegated ruling of 2026-11-29")
+    if nsusp:
+        parts.append(f"{nsusp} suspected and put to the author")
+    sentence = (f"ERRATA ({', '.join(parts)}): "
                 f"each deviation of qou from the printed text, with its nature and reason, "
                 f"is listed in {meta['source']} and in the errata field of this entry.")
     note = re.sub(r"\s*ERRATA \(\d+ recorded.*?entry\.", "", node.get("note", "")).rstrip()
