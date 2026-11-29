@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T17:39:54Z
-updated_at: 2026-11-29T10:26:32Z
+updated_at: 2026-11-29T16:44:58Z
+parent: qou-9nnz
 ---
 
 Branch `claude/ci-green-gates-20261128`. Repairs three precision-gate checkers, not math content:

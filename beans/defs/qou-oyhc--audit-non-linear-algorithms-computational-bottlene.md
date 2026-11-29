@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T01:42:54Z
-updated_at: 2026-11-29T03:36:58Z
+updated_at: 2026-11-29T16:45:01Z
+parent: qou-qdpz
 ---
 
 Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We should keep an audit of the algorithms that are not linear ... part of a bean to be worked on for computational bottleneck." And: "nature is linear ... It's a rule. That rule may depend on q value, but it is something that can be executed in linear time."

@@ -5,8 +5,8 @@ status: completed
 type: epic
 priority: normal
 created_at: 2026-08-29T19:45:34Z
-updated_at: 2026-11-28T17:23:42Z
-parent: qou-b9cj
+updated_at: 2026-11-29T16:45:05Z
+parent: b9cj
 ---
 
 `lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean` declares five `Prop`

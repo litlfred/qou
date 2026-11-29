@@ -5,7 +5,8 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-28T22:49:45Z
-updated_at: 2026-11-29T10:14:02Z
+updated_at: 2026-11-29T16:45:01Z
+parent: qou-rtxm
 ---
 
 Thread 'Formalize the 50 cited results in Lean', started 2026-11-28T22:44Z on owner 'y'. Follows qou-qjkc. Branch claude/cited-results-lean-2026-11-28. Ladder per skill cited-result-escalation; baseline audit on main 3f683ec: extracted 50, stated 0, proved 0. Topology results coordinate with PR 10156.

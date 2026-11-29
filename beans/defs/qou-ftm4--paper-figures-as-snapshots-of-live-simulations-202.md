@@ -7,7 +7,8 @@ priority: normal
 tags:
     - figures
 created_at: 2026-11-29T01:18:18Z
-updated_at: 2026-11-29T01:18:18Z
+updated_at: 2026-11-29T16:45:01Z
+parent: qou-lpep
 ---
 
 The paper has about 3,500 prose blocks and two figure blocks (both in brings-surface: `bring-fibre-q0-figure`, `bring-fibre-qhalf-figure`). This epic holds one bean per figure the owner named, each a live simulator plus a snapshot for the paper.

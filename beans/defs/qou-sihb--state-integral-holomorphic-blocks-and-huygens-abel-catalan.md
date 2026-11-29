@@ -1,11 +1,12 @@
 ---
-title: "Faddeev Phi_b state-integral holomorphic blocks, qou-values MPFR binary splitting & Huygens-Abel-Catalan bridge"
+# qou-sihb
+title: Faddeev Phi_b state-integral holomorphic blocks, qou-values MPFR binary splitting & Huygens-Abel-Catalan bridge
 status: completed
 type: task
 priority: high
-parent: qou-s028
 created_at: 2026-11-28T17:02:20Z
-updated_at: 2026-11-28T17:02:20Z
+updated_at: 2026-11-29T16:44:57Z
+parent: qou-dk7p
 ---
 
 ## Summary

@@ -3,8 +3,10 @@
 title: Illustrate the braid and closure of every identified particle
 status: todo
 type: task
+priority: normal
 created_at: 2026-11-29T14:06:47Z
-updated_at: 2026-11-29T14:06:47Z
+updated_at: 2026-11-29T16:45:02Z
+parent: qou-ftm4
 ---
 
 Owner ruling 2026-11-29 (docs/coordination/owner-rulings.md): every particle the paper identifies gets an illustration of its braid and its closure.

@@ -5,7 +5,8 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
-updated_at: 2026-11-29T15:35:31Z
+updated_at: 2026-11-29T16:45:00Z
+parent: qou-qdpz
 ---
 
 Found in thread 'Model JWST little red dots as aeon relics' (2026-11-28). predicted-spectra/shell-structure-eigenvalues-proof.md says binding ∝ λ₊^{-n} = q^{-n} 'approximates 1/n² over n = 1..7' and 'reproduces the Rydberg formula to the precision of low-n hydrogen spectroscopy'. At the proton pin q0 = 1.10997858…, the ratios E_bind(n)/E_bind(1) = q^{-(n-1)} are 0.901, 0.812, 0.731, 0.659, 0.594, 0.535 for n = 2..7, against Rydberg 0.25, 0.111, 0.0625, 0.04, 0.0278, 0.0204 (mpmath). An exponential cannot match a power law over that range. No QA sidecar entry flags it. Content change needs owner approval (2026-09-07 ask-first rule). Blocks any 'what does hydrogen at another q look like' comparison.

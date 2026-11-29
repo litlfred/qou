@@ -5,7 +5,8 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-29T11:27:28Z
-updated_at: 2026-11-29T11:44:24Z
+updated_at: 2026-11-29T16:45:01Z
+parent: qou-rtxm
 ---
 
 Owner request 2026-11-29 (project thread 'Prove cited MZV and associator results in Lean'): build Lean infrastructure to close cited MZV/associator results as formal proofs. Branch claude/mzv-associator-lean-2026-11-29. Coordinates with mass-pipeline thread (PR #10310 keeps the 3-strand intertwiner and degree-3 lepton-trace drop-out). Related: qou-3fdg (rational associator existence).

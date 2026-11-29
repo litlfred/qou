@@ -5,8 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T17:26:40Z
-updated_at: 2026-11-29T10:25:34Z
-parent: qou-b9cj
+updated_at: 2026-11-29T16:45:03Z
+parent: b9cj
 ---
 
 Research path, opened 2026-11-27 (thread 'Reeb flow and tetraplectic structure', PR #9496 merged).

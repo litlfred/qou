@@ -5,8 +5,8 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-10-10T14:43:05Z
-updated_at: 2026-11-28T17:23:42Z
-parent: qou-b9cj
+updated_at: 2026-11-29T16:45:07Z
+parent: b9cj
 ---
 
 Owner goal #1 (ofri, 2026-10-10, verbatim: 'start new session focused ONLY on showing that the trace equals the multiplicative integral. THAT IS PRIMARY GOAL #1 (GOAL #2 is 1ppq L2)').

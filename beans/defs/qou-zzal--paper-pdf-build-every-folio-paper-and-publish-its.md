@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T17:39:54Z
-updated_at: 2026-11-29T10:25:53Z
+updated_at: 2026-11-29T16:44:57Z
+parent: qou-n4r9
 ---
 
 Branch `claude/site-exports-chapter-pdfs-20261128`. `paper-pdf.yml` builds every folio paper, not only the main one, and `scripts/publish-paper-pdf.sh` publishes each paper's `chapters/*.pdf` beside its monolithic PDF, so the site's per-chapter exports resolve.

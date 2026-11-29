@@ -5,7 +5,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T17:39:55Z
-updated_at: 2026-11-29T10:24:12Z
+updated_at: 2026-11-29T16:44:58Z
+parent: qou-n4r9
 ---
 
 Branch `claude/repin-platform-20261128`. Re-pin qou to the platform main commits that carry the merged fixes:

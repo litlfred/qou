@@ -8,7 +8,8 @@ tags:
     - lint
     - qa
 created_at: 2026-11-28T18:24:56Z
-updated_at: 2026-11-28T18:29:33Z
+updated_at: 2026-11-29T16:44:59Z
+parent: qou-trd0
 ---
 
 Owner 2026-11-28: linting is part of the development process for every language. qou ran no lint at all (baseline doc: lint-baseline-2026-11-28). This bean adds scripts/lint-gates.sh (report-only ratchet over ruff must-pass set, clippy, rustfmt, shellcheck -S error, actionlint >= 1.7.12, eslint, Batteries runLinter via generated aggregators, lean-best-practices critical, sorry/axiom), commits scripts/lint-baseline.json with the 2026-11-28 counts, adds dispatch-only .github/workflows/lint-report.yml, and documents it in AGENTS.md (post-merge sweep) and skills/local/lean-build-hygiene.md. Not a pre-merge gate (owner ruling 2026-11-27). Branch claude/qou-lint-gates-20261128.

@@ -1,11 +1,12 @@
 ---
-title: "Cross-repo Stall-Safe Epic Continuity, Write-Ahead Lease Table & Bidirectional Relay Re-Entry skills + BPMN"
+# qou-rlay
+title: Cross-repo Stall-Safe Epic Continuity, Write-Ahead Lease Table & Bidirectional Relay Re-Entry skills + BPMN
 status: completed
 type: task
 priority: high
-parent: qou-s028
 created_at: 2026-11-28T17:02:20Z
-updated_at: 2026-11-28T21:10:00Z
+updated_at: 2026-11-29T16:44:56Z
+parent: qou-s028
 ---
 
 ## Scope & Deliverables (`Sibling 3`, `ws5-nov19-rebase`)

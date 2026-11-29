@@ -1,11 +1,12 @@
 ---
-title: "A >= 5 alpha-cluster FCC saturation, 3-row Delta_lambda, & parameter-free r_0^FCC Coulomb iron-peak turnover"
+# qou-acfc
+title: A >= 5 alpha-cluster FCC saturation, 3-row Delta_lambda, & parameter-free r_0^FCC Coulomb iron-peak turnover
 status: completed
 type: task
 priority: high
-parent: qou-s028
 created_at: 2026-11-28T17:02:20Z
-updated_at: 2026-11-28T21:10:00Z
+updated_at: 2026-11-29T16:44:55Z
+parent: qou-v2om
 ---
 
 ## Scope & Deliverables (`Sibling 6`, `main-base`)

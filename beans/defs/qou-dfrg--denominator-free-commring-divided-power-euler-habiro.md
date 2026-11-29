@@ -1,11 +1,12 @@
 ---
-title: "Denominator-free [CommRing R] reformulations: Hurwitz divided-power ring, Euler/Picard-Fuchs operators, Habiro Z[[u]], Cayley-Kummer & A_QOU"
+# qou-dfrg
+title: 'Denominator-free [CommRing R] reformulations: Hurwitz divided-power ring, Euler/Picard-Fuchs operators, Habiro Z[[u]], Cayley-Kummer & A_QOU'
 status: completed
 type: task
 priority: high
-parent: qou-s028
 created_at: 2026-11-28T17:02:20Z
-updated_at: 2026-11-28T21:10:00Z
+updated_at: 2026-11-29T16:44:56Z
+parent: qou-b86f
 ---
 
 ## Scope & Deliverables (`Sibling 8`, `ws12-pr9180`)
