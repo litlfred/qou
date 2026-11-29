@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1733,
+      "count": 1739,
       "unit": "open beans"
     }
   },
@@ -8026,12 +8026,12 @@
       "title": "Δ₁ Hodge Laplacian on Bring 1-cochains: typed spectrum and Green function (60 = 29 + 23 + 8)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:29:31Z",
-      "updatedAt": "2026-11-29T17:29:31Z",
+      "updatedAt": "2026-11-29T18:33:16Z",
       "preview": "Thread 'Find QOU's version of Ampère and Biot–Savart' (2026-11-29). Build Δ₁ = d₀d₀ᵀ + d₁ᵀd₁ on the 60 edges of the Bring map from BringAmpereWire.d0M/d1M. Prove nonzero spec Δ₁ = nonzero spec Δ₀ ∪ nonzero spec Δ₂ with multiplicities 29 + 23, ker Δ₁ = 8 (cf. qou-xued), decompose by S₅ types, and give the Green function Δ₁⁺. This is the 1-form analogue of BringDiscreteSunset's Δ₀⁺, and the vector p",
       "file": "beans/defs/qou-02zy--δ-hodge-laplacian-on-bring-1-cochains-typed-spect.md"
     },
@@ -8870,6 +8870,20 @@
       "updatedAt": "2026-11-29T10:23:50Z",
       "preview": "PR #7093 (branch claude/rev-pair-term-even-gap-minimizer-2026-09-07, 3 commits, awaiting merge permission) closed the (ℓ,W) route: Jensen is optimal per distance class, and the inter-class coupling factor SHRINKS with ℓ (1.208 at ℓ=8 → 1.072 at ℓ=60; 1.128 at the maximizer's ℓ=22, 8.2 % of B against a ~3× gap). The only remaining relaxation of size is the dropped constraint Σβ = n + ℓ(ℓ−1)/2, whic",
       "file": "beans/defs/qou-0ie7--rev-n-sharpness-the-dropped-σβ-n-ℓℓ12-constr.md"
+    },
+    {
+      "id": "qou-0ig1",
+      "title": "Exposition: Bring's curve as Kepler's small stellated dodecahedron (icosahedral A5) beside the Klein-Bring icosahedral bridge",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:08:34Z",
+      "updatedAt": "2026-11-29T18:08:34Z",
+      "preview": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 2a (recommended), weber2005 already in the bib. Also record 2b: McKay 2I <-> affine E8, Poincare sphere = -1 surgery on the left trefoil, and the Lean distinction S5 vs SL(2,F5) (QOU/BringsSurface/IcosahedralExtensions.lean). qou's eightfold way is the SU(3) octet; 2c (octet-E8 numerol",
+      "file": "beans/defs/qou-0ig1--exposition-brings-curve-as-keplers-small-stellated.md"
     },
     {
       "id": "qou-0irt",
@@ -10384,12 +10398,12 @@
       "title": "Harmonic part of the Bring wire field: the 8 handle fluxes (Aharonov–Bohm)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:29:31Z",
-      "updatedAt": "2026-11-29T17:29:31Z",
+      "updatedAt": "2026-11-29T18:33:16Z",
       "preview": "Ampère d₁B = I and Gauss d₀ᵀB = 0 fix B only up to the 8-dim harmonic space H¹ (DiscreteAmpere.ampere_gauss_unique_mod_harmonic). Give an exact rational harmonic basis on the Bring map, show each harmonic field has zero circulation around every face but nonzero periods on the 8 homology cycles, and prove that the Biot–Savart field d₁ᵀGI has zero periods (it is the minimum-energy solution, ampere_e",
       "file": "beans/defs/qou-1881--harmonic-part-of-the-bring-wire-field-the-8-handle.md"
     },
@@ -10550,14 +10564,14 @@
     {
       "id": "qou-1bh0",
       "title": "Iterate the Kennelly stellar refinement over a whole triangulation (multi-vertex Kron)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:40:00Z",
-      "updatedAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:21:00Z",
       "preview": "PR #10404 proves one step (`StellarRefinement.stellar_exact`) and order-independence of two eliminations over a ring (`NonabelianKron.elim_comm`). Missing: Kron reduction onto S' of the Kron reduction onto S equals Kron onto S' (field version, nested subtypes), hence one refinement of every triangle at once is undone exactly; then apply to the (2,4,5) barycentric triangulation of Bring's {5,4} map",
       "file": "beans/defs/qou-1bh0--iterate-the-kennelly-stellar-refinement-over.md"
     },
@@ -16313,6 +16327,20 @@
       "updatedAt": "2026-11-29T16:33:52Z",
       "preview": "prop:fibre-functor-atlas is now stated and proved for R an algebraically closed field (G = Aut^⊗(τ)). Missing case: a general commutative ground ring R, where non-emptiness of Isom^⊗(τ', τ'') (local triviality, fpqc) is not established. Either prove the gerbe statement fpqc-locally over R or keep the field hypothesis.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.",
       "file": "beans/defs/qou-4f2x--fibre-functor-atlas-general-ground-ring-case.md"
+    },
+    {
+      "id": "qou-4f77",
+      "title": "Two-sided q-tower of icosahedral volumes: outward growth, inward refinement, Kron-reduction coarsening",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:08:34Z",
+      "updatedAt": "2026-11-29T18:08:34Z",
+      "preview": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 4a. Reuse the Kirchhoff thread's inverse/direct system machinery ('Prove Kirchhoff's laws on finite and q-tower graphs'); any q-deformed tetrahedron must use the shared definition being written in the photon-ring thread (option 4c). Backup 4b finite spherical tower.",
+      "file": "beans/defs/qou-4f77--two-sided-q-tower-of-icosahedral-volumes-outward-g.md"
     },
     {
       "id": "qou-4f8t",
@@ -27478,12 +27506,12 @@
       "title": "Discrete Ampère on the braid-word network tower (link to Kirchhoff thread)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:29:31Z",
-      "updatedAt": "2026-11-29T17:29:31Z",
+      "updatedAt": "2026-11-29T18:33:16Z",
       "preview": "Once the Kirchhoff thread's level-k networks of braid words (electrical generators, Kron-compatible) land, add the 2-cell structure where it exists (planar networks have faces) and check that the DiscreteAmpere lemmas apply level by level: Kirchhoff's current law is d₀ᵀJ = 0, the same total-current lemma one degree down, and the wire field is d₁ᵀ G₂ I on each level. Decide whether the face Green f",
       "file": "beans/defs/qou-9vac--discrete-ampère-on-the-braid-word-network-tower-l.md"
     },
@@ -36648,14 +36676,14 @@
     {
       "id": "qou-dj6o",
       "title": "Correct the four-colour remarks: surface chromatic number 10, Bring map faces 2-colourable, vertices 3-colourable",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T16:10:05Z",
-      "updatedAt": "2026-11-29T16:10:05Z",
+      "updatedAt": "2026-11-29T18:12:00Z",
       "preview": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option B, owner-picked. rem:four-colourability and rem:four-colour-theorem say Bring's surface attains the planar bound 4; Ringel-Youngs (PNAS 60 (1968) 438-445) gives 10 for every genus-4 orientable surface. True statement is about the {5,4} map. Formal backing: QOU/BringsSurface/BringMapColouring",
       "file": "beans/defs/qou-dj6o--correct-the-four-colour-remarks-surface-chromatic.md"
     },
@@ -40022,14 +40050,14 @@
     {
       "id": "qou-f8a7",
       "title": "Lean: Bring vertex graph is Ramanujan; Ihara factors on |u|^2=1/3; N_1..N_6 walk counts",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T16:10:05Z",
-      "updatedAt": "2026-11-29T16:10:05Z",
+      "updatedAt": "2026-11-29T18:12:00Z",
       "preview": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option A, owner-picked. New file QOU/BringsSurface/BringGraphRamanujan.lean: Q(A)=56J annihilator, mean-zero spectrum {2,0,-1,-2,-3}, simple top eigenvalue, mu^2<=9<12, root-location lemma for 1-mu u+3u^2. Add closed non-backtracking walk counts N_1..N_6 = 0,0,0,0,240,1080 checked against the Ihara",
       "file": "beans/defs/qou-f8a7--lean-bring-vertex-graph-is-ramanujan-ihara-factors.md"
     },
@@ -45729,6 +45757,20 @@
       "updatedAt": "2026-07-25T16:37:09Z",
       "preview": "",
       "file": "beans/defs/qou-hy2t--pc3-sustained-forcing-channel-note-as-surviving-cl.md"
+    },
+    {
+      "id": "qou-hy54",
+      "title": "Check whether {5/2,5,4} (stellated-dodecahedron cells, vertex figure {5,4}) is a usable hyperbolic honeycomb",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:40:00Z",
+      "preview": "Options doc 5b, marked [P, unchecked]. The vertex figure {5,4} is the type of the Bring map but is hyperbolic, so the vertices are hyperideal. Check the literature (Coxeter 1954, star honeycombs in H^3) before claiming anything.",
+      "file": "beans/defs/qou-hy54--hyperbolic-stellated-honeycomb-5-2-5-4.md"
     },
     {
       "id": "qou-hy6q",
@@ -52604,7 +52646,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:29:32Z",
-      "updatedAt": "2026-11-29T17:43:24Z",
+      "updatedAt": "2026-11-29T18:14:13Z",
       "preview": "prop:variational-equations item (2) states ∇⋆_qF + q[F,⋆_qF] = J_ψ. Its proof is 'a standard computation', and variational-equations.lean only records the equation as a field of a structure (GaugeEquation.equation), so nothing is proved. Two points to raise with the owner before any content change: (a) the text says q·[F,⋆F] vanishes at q = 1; it vanishes when the gauge algebra is abelian (U(1)), ",
       "file": "beans/defs/qou-l8te--yangmills-variational-equation-lean-is-a-placehold.md"
     },
@@ -53710,6 +53752,20 @@
       "updatedAt": "2026-11-24T09:20:56Z",
       "preview": "Read-only adversarial audit. Doc: docs/audits/2026-08-22-avol-binding-redteam.md\n\nFINDING: a_V = E0*ln(1/W_free) = E0*ln([3]_q!) = 7.5836 MeV/nucleon (mpmath, proton pin). No continuous fit (E0, W_free both forced), BUT >=3 discrete post-hoc knobs: (1) surprisal ln(1/W) chosen over linear (1-W) because it lands near 8 (linear=3.5); (2) unnormalized weight called a 'surprisal' though Sum W != 1; (3",
       "file": "beans/defs/qou-lsvj--avol-b-vola-va-red-team-derived-parameter-free-tag.md"
+    },
+    {
+      "id": "qou-lt24",
+      "title": "Prove BringLiftedTriangulation table isomorphic to deg3_icosahedral_surface; per-edge resistances via Kirchhoff thread",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:40:00Z",
+      "preview": "Options doc 5a. The explicit 60-triangle table and the abstract dart model on main are not yet proved isomorphic. The Kirchhoff thread is building a Kron-exact tower on the table (stellar_refine_exact).",
+      "file": "beans/defs/qou-lt24--lifted-triangulation-iso-dart-model.md"
     },
     {
       "id": "qou-lt8x",
@@ -58999,6 +59055,20 @@
       "file": "beans/defs/qou-o7c0--a2-g1-xbots-xblocks-is-open-and-no-enumeration-can.md"
     },
     {
+      "id": "qou-o7hz",
+      "title": "Icosahedral volume: {3,5,3} hyperbolic honeycomb as the outward growth, Coxeter Poincare series as the q-generating function",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:08:34Z",
+      "updatedAt": "2026-11-29T18:08:34Z",
+      "preview": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 3a (recommended); backups 3b 600-cell in S^3 (2I vertices), 3c Euclidean Mackay shells with explicit gaps. Exact gap data in computations/probes/icosahedral_volume/icosahedral_gaps.py. Owner's speculative reading, kept out of proofs: gap fillers may carry unfound symmetries or host par",
+      "file": "beans/defs/qou-o7hz--icosahedral-volume-353-hyperbolic-honeycomb-as-the.md"
+    },
+    {
       "id": "qou-o7o9",
       "title": "Phase 5: Write §7-§8 (dictionary, open problems), slim SM appendix",
       "status": "completed",
@@ -59442,14 +59512,14 @@
     {
       "id": "qou-oeys",
       "title": "Tree-cotree remark for the H^1 construction, with spanning-tree count and tau(G)/tau(G*)=(7/5)^4",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T16:10:06Z",
-      "updatedAt": "2026-11-29T16:10:06Z",
+      "updatedAt": "2026-11-29T18:12:00Z",
       "preview": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option E, owner-approved after A and B. BringH1Standard / BringTessellationNonAbelianStokes build one spanning tree; state Eppstein's tree-cotree lemma (SODA 2003) behind it, the count tau=2^25 3^4 5^3 7^4, dual tau*=2^25 3^4 5^7, and flag the open (7/5)^4 = std+ (lambda 5) vs [2,1^3]- (lambda 7) o",
       "file": "beans/defs/qou-oeys--tree-cotree-remark-for-the-h1-construction-with-sp.md"
     },
@@ -62209,6 +62279,20 @@
       "file": "beans/defs/qou-pm48--prepare-merge-and-merge-4873-4876.md"
     },
     {
+      "id": "qou-pm4z",
+      "title": "Permutohedron of S4 inside the Bring map: prove the S4 x C2 symmetry and the hexagon structure in Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:40:00Z",
+      "preview": "Options doc 5d. On the branch: BringPermutohedron.lean proves the edges and squares. Not yet in Lean: the 45 placements and their 30/10/5 orbits, the order-48 stabilizer of the symmetric copy, and that the 8 hexagons are 6-rings around no vertex (probe bring_permutohedron.py).",
+      "file": "beans/defs/qou-pm4z--permutohedron-in-bring-map.md"
+    },
+    {
       "id": "qou-pmgw",
       "title": "Fix check-references-bib regeneration and summarize-library rewriting existing entries",
       "status": "completed",
@@ -62305,6 +62389,20 @@
       "updatedAt": "2026-07-26T11:50:14Z",
       "preview": "",
       "file": "beans/defs/qou-pniz--probe-argu-imq0-falsifiable-test-global-vs-per-anc.md"
+    },
+    {
+      "id": "qou-pnzy",
+      "title": "Canonical layered/veering triangulation of 3-braid closure-plus-axis complements from the Farey word",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:08:33Z",
+      "updatedAt": "2026-11-29T18:08:33Z",
+      "preview": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Option 1a (recommended). Farey words RL, R^2L, R^4L proved in QOU/Observations/LeptonFareyWords.lean. Next: shape/gluing equations for the layered triangulation of the 4-punctured-sphere bundle (closure plus axis), via LayeredFlipPtolemyStokes; Guéritaud-Futer 2006 and Agol 2011 cited. Backup",
+      "file": "beans/defs/qou-pnzy--canonical-layeredveering-triangulation-of-3-braid.md"
     },
     {
       "id": "qou-po2x",
@@ -64419,7 +64517,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T12:00:00Z",
-      "updatedAt": "2026-11-29T18:00:06Z",
+      "updatedAt": "2026-11-29T18:32:19Z",
       "preview": "Mirror of issue #10323 (owner pick A + B + D, \"lean all you can\", 2026-11-29). Branch claude/project-thread-z2x41a.\n\n- A: Lean, cumulants of S_n = sum(e_i - eps) under a Markov trace on the TL tower are affine in n. File QOU/Observations/QCltMarkovCumulants.lean (kappa3 = n(delta-2eps)v; kappa4 = n(mu4 - 2 delta eps v - 3v^2) + 2 delta eps v).\n- B: ingest FMN mod-phi II (1705.10485), Brandao-Crame",
       "file": "beans/defs/qou-qc3e--error-controlled-averaging-for-trm-cumulant-linea.md"
     },
@@ -66358,7 +66456,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:05:00Z",
-      "updatedAt": "2026-11-29T18:05:00Z",
+      "updatedAt": "2026-11-29T18:25:00Z",
       "preview": "Owner 2026-11-29: as the q-power goes up, read each level as a finer triangulation of Bring's surface built and volume-filled with q-tetrahedra, refined iteratively. Kron reduction (`kron`, `kron_effRes`) makes coarse levels exact Kron reductions of fine ones IF the fine vertex set contains the coarse one and conductances come from a fixed rule (e.g. cotangent weights). Open: (1) which q-tetrahedr",
       "file": "beans/defs/qou-r4js--bring-refinement-tower-from-q-tetrahedra-eac.md"
     },
@@ -68484,6 +68582,20 @@
       "file": "beans/defs/qou-s39m--conjcrossing-graded-mass-expansion-xi-inf-in-the-c.md"
     },
     {
+      "id": "qou-s3d5",
+      "title": "Volume tiling of S^3 by stellated dodecahedra: {5/2,5,3} as the recommended route (3d)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:40:00Z",
+      "preview": "Options doc section 5b, which supersedes 3a on the owner ruling of 18:21Z: \"Not the icosahedron. Rather the stellated dodecahedron\". The probe computations/probes/icosahedral_volume/small_stellated_120cell.py gives counts 120/1200/720/120, chi -480, numerical density 4, and stabilizers 120/12/20/120. Next: an exact (non-floating) density proof, and how the 4-fold covering enters the q-tower (4a). ",
+      "file": "beans/defs/qou-s3d5--stellated-120-cell-volume-tiling.md"
+    },
+    {
       "id": "qou-s3lw",
       "title": "GAP: depth correspondence soft sharpness beyond depth 2 (prop:b1-soft-sharpness-theorem)",
       "status": "todo",
@@ -69162,14 +69274,14 @@
     {
       "id": "qou-sfxj",
       "title": "Kirchhoff over a commutative ring R with divided powers (algebraic half)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:40:00Z",
-      "updatedAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:21:00Z",
       "preview": "Owner 2026-11-29: R is the commutative base ring of the category; divided powers allowed. Restate the algebraic half of MathlibExt/Electrical over CommRing R: KCL/KVL, Green identity with gamma_2 (no 1/2), Kron as Schur complement with unit pivots, naturality, Foster given a Green function, solutions affine; replace 'connected' by 'reduced Laplacian is a unit' (= spanning-tree polynomial is a unit",
       "file": "beans/defs/qou-sfxj--kirchhoff-over-a-commutative-ring-r-with-divi.md"
     },
@@ -72420,6 +72532,20 @@
       "updatedAt": "2026-07-19T03:23:31Z",
       "preview": "",
       "file": "beans/defs/qou-tq20--b2-vertex-local-tau-statement-tauh-2i-module-u-act.md"
+    },
+    {
+      "id": "qou-tq6j",
+      "title": "Selection rule: photon labels on two faces of a q-tetrahedron fix the admissible labels on the other two",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:40:00Z",
+      "updatedAt": "2026-11-29T18:40:00Z",
+      "preview": "Options doc 5c. Use QOU.QTetrahedron.QTet, QTet.Admissible and FaceGlue from PR #10419 (photon thread), not local definitions. The mathematics only; the reading of gamma-gamma as a reaction at a tetrahedron is [S] and stays out of proofs.",
+      "file": "beans/defs/qou-tq6j--qtet-photon-selection-rule.md"
     },
     {
       "id": "qou-tqab",
@@ -76342,6 +76468,20 @@
       "file": "beans/defs/qou-vhv6--researchwell-posed-torus-knot-q-bring-embedding-of.md"
     },
     {
+      "id": "qou-vhxm",
+      "title": "Speculative: match the 4-valent dual graph of an S5-symmetric ideal triangulation with the Bring vertex graph",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "qou-tpzf",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T18:08:33Z",
+      "updatedAt": "2026-11-29T18:08:33Z",
+      "preview": "From docs/audits/2026-11-29-bring-icosahedral-volume-options.md (owner questions 2026-11-29 18:01-18:06Z). Section 1, 'using the duals we have'. Needs a 30-tetrahedron triangulation with S5 symmetry; none known.",
+      "file": "beans/defs/qou-vhxm--speculative-match-the-4-valent-dual-graph-of-an-s5.md"
+    },
+    {
       "id": "qou-vibo",
       "title": "Session: M_n(K) magnitude gap -- can new 24h math close it",
       "status": "completed",
@@ -78083,7 +78223,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-11-29T18:05:00Z",
+      "updatedAt": "2026-11-29T18:55:00Z",
       "preview": "896 S3 declarations touch neither ℝ nor ℂ. They reach Zorn only through Mathlib linear algebra: Module.finrank, Nat.card, instIsSimpleModule, Module.Free.of_divisionRing and Module.instFiniteDimensionalOfIsReflexive. Biggest groups: BraidKnotOctonion 261, HeckeTemperleyLieb 165, QOU.Hecke 98, QOU.BraidKnot 76, MathlibExt 56. Options per site: (A) Fintype.card of an explicit basis instead of finran",
       "file": "beans/defs/qou-wb99--isolate-zorn-on-the-algebraic-side.md"
     },
@@ -91372,14 +91512,14 @@
         "file": "beans/defs/b9cj--open-conjecture-class-lean-carriers-ledger-epic.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 506,
-        "closed": 161,
-        "open": 337,
-        "inProgress": 8,
-        "todo": 328,
+        "total": 516,
+        "closed": 165,
+        "open": 343,
+        "inProgress": 7,
+        "todo": 335,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.3232931726907631
+        "share": 0.3248031496062992
       },
       {
         "id": "qou-0uga",
@@ -91413,8 +91553,8 @@
       }
     ],
     "orphanOpen": 6,
-    "openTotal": 1733,
-    "coveredOpen": 1718,
+    "openTotal": 1739,
+    "coveredOpen": 1724,
     "duplicateIds": 0
   }
 }
