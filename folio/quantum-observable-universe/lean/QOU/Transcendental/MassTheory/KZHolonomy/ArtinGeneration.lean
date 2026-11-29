@@ -1,5 +1,5 @@
-import QOU.MassTheory.KZHolonomy.ConfRegions
-import QOU.MassTheory.KZHolonomy.ConfGeneric
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
 
 /-!
 # The permuted half-turns generate the fundamental groupoid of `Conf_{m+1}(ℂ)`
