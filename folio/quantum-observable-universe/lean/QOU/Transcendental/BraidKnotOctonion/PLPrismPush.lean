@@ -2,41 +2,13 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLPolyPush
-import BraidKnotOctonion.PLDeltaMove
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove
 
 set_option autoImplicit false
 
 /-!
 # The prism push: a PL isotopy across a polyhedral body (issue #8902, stage 2, part 10)
-
-The family `s ↦ push S (s • v)` is not PL in `(s, x)` jointly: its coefficient is `s` times a
-PL function. Instead, push the centre of the **prism** `S' = [-1, 1] × S ⊆ ℝ × E` in the
-direction `(0, v)`. The gauge of `S'` is `max |τ| (gauge S y)`, so the push of `S'` is PL, it
-preserves the first coordinate, and its slice at `τ = s - 1` is a homeomorphism `H s` of `E`
-with `H 0 = id` and `H 1 = push S v`.
-
-## What is a DEFINITION here
-
-* `prismφ`, `prismr` — the inequalities of `S'` (`±τ ≤ 1`, `φ i y ≤ r i`).
-* `prismIso m s` — the slice homeomorphism, conjugated by the translation to `m`.
-
-## What is a THEOREM here
-
-* `gauge_prism` — the gauge of `S'` is `max |τ| (gauge S y)`.
-* `prismIso_apply`, `prismIso_zero`, `prismIso_one`, `continuous_prismIso`,
-  `continuous_prismIso_symm` — `prismIso` is an isotopy from the identity to
-  `x ↦ m + push S v (x - m)`.
-* `isPL_prismIso_track` — **its track `(t, x) ↦ prismIso m (clamp t) x` is PL.**
-* `pushData_of_polyBody` — a polyhedral body around the Δ-triangle with `a`, `b` on its
-  boundary, `c` inside, missing the edge rays and the rest of the link, gives a push provider
-  whose isotopy has a PL track.
-
-## What is NOT proved here
-
-* That such a polyhedral body exists: `pushData_of_polyBody` takes it as a hypothesis. Its
-  existence (a skew cross-polytope inside the ball hull) is `exists_polyBody` in
-  `PLDeltaPoly.lean`.
 -/
 
 namespace QOU.MathlibExt.PL
@@ -45,29 +17,18 @@ open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-namespace IsPL
-
-lemma min {f g : E → ℝ} (hf : IsPL f) (hg : IsPL g) : IsPL (fun x => Min.min (f x) (g x)) := by
-  have h := (hf.neg.max hg.neg).neg
-  convert h using 1
-  funext x
-  simp only [max_neg_neg, neg_neg]
-
-
 /-- The clamp of `ℝ` onto `[0, 1]`, as a real function, is PL. -/
-lemma clamp01 : IsPL (fun t : ℝ => ((clamp01 t : unitInterval) : ℝ)) := by
-  have h := (IsPL.const (E := ℝ) (0 : ℝ)).max ((IsPL.const 1).min IsPL.id)
+lemma IsPL.clamp01 : IsPL ℝ (fun t : ℝ => ((clamp01 t : unitInterval) : ℝ)) := by
+  have h := (IsPL.const ℝ (E := ℝ) (0 : ℝ)).max ((IsPL.const ℝ 1).min (IsPL.id ℝ))
   convert h using 1
 
-end IsPL
-
-variable {ι : Type} [Fintype ι] {φ : ι → E →L[ℝ] ℝ} {r : ι → ℝ}
+variable {ι : Type} [Fintype ι] {φ : ι → E →ₗ[ℝ] ℝ} {r : ι → ℝ}
 
 /-- The inequalities of the prism `[-1, 1] × polySet φ r`. -/
-noncomputable def prismφ (φ : ι → E →L[ℝ] ℝ) : Bool ⊕ ι → (ℝ × E) →L[ℝ] ℝ
-  | .inl true => ContinuousLinearMap.fst ℝ ℝ E
-  | .inl false => -ContinuousLinearMap.fst ℝ ℝ E
-  | .inr i => (φ i).comp (ContinuousLinearMap.snd ℝ ℝ E)
+noncomputable def prismφ (φ : ι → E →ₗ[ℝ] ℝ) : Bool ⊕ ι → (ℝ × E) →ₗ[ℝ] ℝ
+  | .inl true => LinearMap.fst ℝ ℝ E
+  | .inl false => -LinearMap.fst ℝ ℝ E
+  | .inr i => (φ i).comp (LinearMap.snd ℝ ℝ E)
 
 /-- Right-hand sides of the prism. -/
 def prismr (r : ι → ℝ) : Bool ⊕ ι → ℝ
@@ -81,19 +42,17 @@ lemma prismr_pos (hr : ∀ i, 0 < r i) (j : Bool ⊕ ι) : 0 < prismr r j := by
   | inr i => exact hr i
 
 /-- **The gauge of the prism.** -/
-theorem gauge_prism (hr : ∀ i, 0 < r i) (τ : ℝ) (y : E) :
+theorem gauge_prism [FiniteDimensional ℝ E] (hr : ∀ i, 0 < r i) (τ : ℝ) (y : E) :
     gauge (polySet (prismφ φ) (prismr r)) (τ, y) = Max.max |τ| (gauge (polySet φ r) y) := by
   rw [gauge_polySet (prismr_pos hr), gauge_polySet hr]
   apply le_antisymm
   · refine (Finset.fold_max_le _).mpr ⟨le_max_of_le_left (abs_nonneg τ), fun j _ => ?_⟩
     rcases j with (_ | _) | i
-    · simp only [prismφ, prismr, ContinuousLinearMap.neg_apply, ContinuousLinearMap.coe_fst',
-        div_one]
+    · simp only [prismφ, prismr, LinearMap.neg_apply, LinearMap.fst_apply, div_one]
       exact le_max_of_le_left (neg_le_abs τ)
-    · simp only [prismφ, prismr, ContinuousLinearMap.coe_fst', div_one]
+    · simp only [prismφ, prismr, LinearMap.fst_apply, div_one]
       exact le_max_of_le_left (le_abs_self τ)
-    · simp only [prismφ, prismr, ContinuousLinearMap.coe_comp', Function.comp_apply,
-        ContinuousLinearMap.coe_snd']
+    · simp only [prismφ, prismr, LinearMap.comp_apply, LinearMap.snd_apply]
       exact le_max_of_le_right ((Finset.le_fold_max _).mpr (Or.inr ⟨i, Finset.mem_univ _, le_rfl⟩))
   · refine max_le ?_ ((Finset.fold_max_le _).mpr ⟨(Finset.le_fold_max _).mpr (Or.inl le_rfl),
       fun i _ => (Finset.le_fold_max _).mpr (Or.inr ⟨.inr i, Finset.mem_univ _, ?_⟩)⟩)
@@ -106,6 +65,7 @@ theorem gauge_prism (hr : ∀ i, 0 < r i) (τ : ℝ) (y : E) :
 
 section Prism
 
+variable [FiniteDimensional ℝ E]
 variable (hr : ∀ i, 0 < r i) {v : E} (hv : gauge (polySet φ r) v < 1)
 include hr hv
 
@@ -189,24 +149,24 @@ lemma continuous_prismIso_symm (m : E) :
 
 /-- **The track of the prism isotopy is PL.** -/
 theorem isPL_prismIso_track (m : E) :
-    IsPL (fun p : ℝ × E => prismIso hr hv m (clamp01 p.1) p.2) := by
-  have hpush : IsPL (prismPush hr hv) := by
+    IsPL ℝ (fun p : ℝ × E => prismIso hr hv m (clamp01 p.1) p.2) := by
+  have hpush : IsPL ℝ (prismPush hr hv) := by
     have := isPL_push_polySet (prismr_pos hr) (((0 : ℝ), v) : ℝ × E) (φ := prismφ φ)
     convert this using 1
-  have hin : IsPL (fun p : ℝ × E => (((clamp01 p.1 : unitInterval) : ℝ) - 1, p.2 - m)) :=
-    (IsPL.clamp01.comp IsPL.fst |>.sub (IsPL.const 1)).prodMk (IsPL.snd.sub (IsPL.const m))
-  have h := (IsPL.const m).add (IsPL.snd.comp (hpush.comp hin))
+  have hin : IsPL ℝ (fun p : ℝ × E => (((clamp01 p.1 : unitInterval) : ℝ) - 1, p.2 - m)) :=
+    (IsPL.clamp01.comp (IsPL.fst ℝ) |>.sub (IsPL.const ℝ 1)).prodMk
+      ((IsPL.snd ℝ).sub (IsPL.const ℝ m))
+  have h := (IsPL.const ℝ m).add ((IsPL.snd ℝ).comp (hpush.comp hin))
   convert h using 1
 
 end Prism
 
 /-- The track property used for PL isotopies. -/
-def HasPLTrack (H : unitInterval → E ≃ₜ E) : Prop := IsPL fun p : ℝ × E => H (clamp01 p.1) p.2
+def HasPLTrack (H : unitInterval → E ≃ₜ E) : Prop := IsPL ℝ fun p : ℝ × E => H (clamp01 p.1) p.2
 
-/-- **A polyhedral body around the Δ-triangle gives a push provider with a PL track.** The body
-is `m + polySet φ r` with `m` the midpoint of `[a, b]`; `a`, `b` lie in it, `c` strictly inside
-every inequality, and it misses the two edge rays and `R'`. -/
-theorem pushData_of_polyBody {a b c wa wb : E} {R' : Set E} (φ : ι → E →L[ℝ] ℝ) (r : ι → ℝ)
+/-- **A polyhedral body around the Δ-triangle gives a push provider with a PL track.** -/
+theorem pushData_of_polyBody [FiniteDimensional ℝ E] {a b c wa wb : E} {R' : Set E}
+    (φ : ι → E →ₗ[ℝ] ℝ) (r : ι → ℝ)
     (hr : ∀ i, 0 < r i) (ha : a - midpoint ℝ a b ∈ polySet φ r)
     (hb : b - midpoint ℝ a b ∈ polySet φ r) (hc : ∀ i, φ i (c - midpoint ℝ a b) < r i)
     (hA : ∀ t : ℝ, 0 < t → a + t • wa ∉ {x | x - midpoint ℝ a b ∈ polySet φ r})

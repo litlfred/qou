@@ -2,8 +2,8 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLAmbientIsotopy
-import BraidKnotOctonion.PLPush
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLPush
 import Mathlib.Topology.Order.Compact
 
 set_option autoImplicit false
