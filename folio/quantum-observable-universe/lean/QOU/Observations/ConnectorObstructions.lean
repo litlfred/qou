@@ -30,6 +30,22 @@ or at its image under `ρ : B₃ →* SL(2, ℤ)`, or generically over a group.
   `tr(σ₀σ₁⁻¹) + 2 = −q² + 3 − q⁻²`, the Alexander polynomial `Δ_{4₁}(t) = −t + 3 − t⁻¹`
   at `t = q²`.
 
+## Prior work this file builds on
+
+* **SL(2, ℤ)-level precedent.** `QOU.Knot.RademacherReversible.rademacher_eq_zero_of_homogeneous`
+  (`lean/BraidKnotOctonion/RademacherReversible.lean`, bean `qou-aspz`) proves that a
+  conjugation-invariant homogeneous `Φ : SL(2, ℤ) → ℝ` vanishes on `(RL)ⁿ`, because `RL` is
+  reversible (conjugate to its inverse) in `SL(2, ℤ)`. This file lifts that argument to `B₃`
+  (`V_conj_V_inv` is the reversibility of `V = σ₀σ₁⁻¹` in `B₃` itself, not only of its
+  image), states it for any group and any 2-torsion-free abelian target
+  (`homogeneous_vanish_of_isConj_inv`), and applies it to the connecting braid `μ e⁻¹`
+  (`g_isConj_g_inv`).
+* **`τ = σ₀ L²` as a word.** `QOU.Observations.LeptonWordsCatMap.tau_word_eq`
+  (`LeptonWordsCatMap.lean`, words of `LeptonChargeClassTrace.lean`) already records
+  `τ = σ₀ · L²` with `L = σ₀σ₁⁻¹`, as an identity of letter lists. `τ_eq` below is the same
+  identity in the group `B₃` of `ConnectorVol41Chain`; the two files use different carriers
+  (lists vs. the presented group), so it is restated here rather than imported.
+
 No real number enters except in the mass-rule corollary; no measured value, no `q₀`.
 -/
 
@@ -83,7 +99,12 @@ theorem map_conj_V_inv {H : Type*} [Group H] (φ : B3 →* H) :
 theorem g_isConj_g_inv : IsConj g g⁻¹ :=
   ((g_isConj_V.symm).trans V_isConj_V_inv).trans g_inv_isConj_V_inv
 
-/-- **Item 8.** `τ = σ₀ V²`. -/
+/-- `Vⁿ` is conjugate to `V⁻ⁿ` in `B₃` for every `n`, by the same `σ₀²σ₁`. With `n = 2, 3`
+these are the braid words of `4₁` and of the Borromean rings, `(σ₀σ₁⁻¹)ⁿ`. -/
+theorem V_pow_isConj_inv (n : ℕ) : IsConj (V ^ n) (V ^ n)⁻¹ :=
+  isConj_iff.mpr ⟨w, by rw [← conj_pow, V_conj_V_inv, inv_pow]⟩
+
+/-- **Item 8.** `τ = σ₀ V²` in `B₃` (the word form is `LeptonWordsCatMap.tau_word_eq`). -/
 theorem τ_eq : τ = σ0 * V ^ 2 := by simp only [τ, V, pow_two]; group
 
 /-- **Item 8.** `τ V⁻³ = σ₀σ₁σ₀⁻¹`, a conjugate of the generator `σ₁`. -/
@@ -187,7 +208,8 @@ theorem odd_of_homogeneous (φ : G → A) (hhom : ∀ (x : G) (n : ℤ), φ (x ^
 
 /-- **Item 5b, quasimorphism form.** A conjugation-invariant homogeneous function (e.g. a
 homogeneous quasimorphism; the defect bound is not needed) vanishes on every element
-conjugate to its inverse. -/
+conjugate to its inverse. Generalises `RademacherReversible.rademacher_eq_zero_of_homogeneous`
+(`qou-aspz`, `SL(2, ℤ)`, `ℝ`-valued) to any group and target. -/
 theorem homogeneous_vanish_of_isConj_inv (φ : G → A)
     (hconj : ∀ c x : G, φ (c * x * c⁻¹) = φ x)
     (hhom : ∀ (x : G) (n : ℤ), φ (x ^ n) = n • φ x) {x : G} (hx : IsConj x x⁻¹) :
@@ -218,6 +240,15 @@ def homOfTriangle (f : G → A)
   map_mul' x y := by simp [additive_of_triangle f htri x y, ofAdd_add]
 
 end Obstruction
+
+/-- Every conjugation-invariant homogeneous function on `B₃` (2-torsion-free target) vanishes
+on `(σ₀σ₁⁻¹)ⁿ` for all `n` and on `μ e⁻¹`. -/
+theorem homogeneous_vanish_V_pow_and_g {A : Type*} [AddCommGroup A] [NoZeroSMulDivisors ℕ A]
+    (φ : B3 → A) (hconj : ∀ c x : B3, φ (c * x * c⁻¹) = φ x)
+    (hhom : ∀ (x : B3) (n : ℤ), φ (x ^ n) = n • φ x) :
+    (∀ n : ℕ, φ (V ^ n) = 0) ∧ φ g = 0 :=
+  ⟨fun n => homogeneous_vanish_of_isConj_inv φ hconj hhom (V_pow_isConj_inv n),
+    homogeneous_vanish_of_isConj_inv φ hconj hhom g_isConj_g_inv⟩
 
 /-- **Corollary (Item 5).** Any triangle-consistent rule `f : B₃ → A` is
 `f x = (expSum x) • f σ₀`, hence `f g = 0`. -/
