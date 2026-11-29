@@ -3,6 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:wigner-coefficient-derivation",
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration wigner_coefficient proves that wignerCoefficient 5 unfolds to $[1]_q[2]_q[3]_q[4]_q[5]_q\\,m_e$; that this is the coefficient of the Wigner term of the mass formula is not formalised." },
     {
       kind: "caveat",
       date: "2026-11-24",

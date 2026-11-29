@@ -1,18 +1,19 @@
-**Sketch.**
+**Proof.**
 
-The Markov trace $\mathrm{tr}_M$ is uniquely characterised by its
-cyclicity and Markov property
-([Existence and non-degeneracy of the Markov trace (Jones, 1987)](#thm:jones-markov-trace)).  The GS
-filtration $J^\bullet$ is two-sided
-\cite{geckpfeiffer2000, mathas1999}, so for $T_1 \in J^a$,
-$T_2 \in J^b$, $T_1 T_2 \in J^{a+b}$.  Cyclicity then implies that
-$\mathrm{tr}_M(T_1 T_2) - \mathrm{tr}_M(T_2 T_1) = 0 \in
-\mathbb{Q}(q)_{a + b}$, which is the right-hand grading at the
-correct level. Hence the restriction of $\mathrm{tr}_M$ to $J^\ell$
-descends to $J^\ell / J^{\ell+1}$ (any $T \in J^{\ell+1}$ has
-$\mathrm{tr}_M(T) \in \mathbb{Q}(q)_{\ell+1}$, which is *strictly*
-above the level $\ell$).  Uniqueness follows from the universal
-property of the quotient.
+A linear functional on $J^\ell / J^{\ell+1}$ whose composite with the
+projection is $\mathrm{tr}_M|_{J^\ell}$ exists if and only if
+$\mathrm{tr}_M$ vanishes on $J^{\ell+1}$; it then factors uniquely
+through $J^\ell / J^{\ell+1}$ by the universal property of the
+quotient, and it is a trace because $\mathrm{tr}_M$ is
+([Existence and non-degeneracy of the Markov trace (Jones, 1987)](#thm:jones-markov-trace))
+and the GS filtration $J^\bullet$ is by two-sided ideals
+\cite{geckpfeiffer2000, mathas1999}.
+
+Suppose the trace form is non-degenerate and $\mathrm{tr}_M(J^{\ell+1}) = 0$.
+For $x \in J^{\ell+1}$ and any $y \in H_n(q)$ one has $xy \in J^{\ell+1}$,
+since $J^{\ell+1}$ is a two-sided ideal, so $\mathrm{tr}_M(xy) = 0$ for all
+$y$, and non-degeneracy gives $x = 0$. Hence $J^{\ell+1} = 0$; the converse
+is immediate. $\square$
 
 The construction is purely algebraic — it makes no reference to
 analytic continuation, complex evaluation, or roots of unity. The

@@ -56,6 +56,7 @@ export default chapter({
         "complex-volume-sign-placement",
         "chirality-sign-is-hypercharge-sign",
         "linking-does-not-fix-charge",
+        "lepton-word-gauge-ledger",
         "strand-slot-separates-gen1",
         "slot-from-even-shape",
         "cal2-higgs-knot-coupling",

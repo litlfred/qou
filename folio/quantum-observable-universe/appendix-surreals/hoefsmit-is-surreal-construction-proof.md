@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.**
 
 The Hoefsmit seminormal basis is built by inductively decomposing
 $V^{\otimes n}$ via the chain
@@ -43,6 +43,8 @@ A full proof requires:
   $q$ and $-q^{-1}$; Conway's construction uses left/right of
   midpoint).
 
-The embedding ([sign sequence functor](#def:sign-sequence-of-braid))
-is therefore taken as a hypothesis pending
-these prerequisites.
+What is missing, mathematically, is an explicit definition of $\Phi$
+on the YJM tableau forest (via the [sign sequence functor](#def:sign-sequence-of-braid))
+together with a proof that it is well defined, injective, and
+birthday-bounded as in items 1–3; the step-by-step matching above
+describes $\Phi$ but does not establish these properties.

@@ -85,12 +85,12 @@ $$
   y_0^*(Z, N) = y_0^*(N, Z).
 $$
 
-*Status.* The argument that stood here fails at its first step.
-It asserted that $\tau$ is $S$-invariant for the antipode
+*Status.* The direct argument fails at its first step, which
+requires $\tau$ to be $S$-invariant for the antipode
 $S(\sigma_i) = \sigma_i^{-1}$. At the Markov parameter $z = q^3/(q^2+1)$,
 $\tau(\sigma_i) = z = q^3/(q^2+1)$, while
-$\tau(\sigma_i^{-1}) = \tau(\sigma_i) - (q - q^{-1}) = 1/\bigl(q(q^2+1)\bigr)$;
-at $q_0$ these are $0.6127$ and $0.4036$. Moreover $\sigma_i \mapsto
+$\tau(\sigma_i^{-1}) = \tau(\sigma_i) - (q - q^{-1}) = 1/\bigl(q(q^2+1)\bigr)$.
+Moreover $\sigma_i \mapsto
 \sigma_i^{-1}$ does not preserve the Hecke relation over $R$: the
 image satisfies $(\sigma_i^{-1} - q^{-1})(\sigma_i^{-1} + q) = 0$, the
 relation at $q^{-1}$. It is an algebra map only together with
@@ -101,12 +101,6 @@ met by the Markov trace with this $\sigma$, and $y_0^*(Z, N) =
 y_0^*(N, Z)$ does not follow. The $R$-linear anti-automorphism
 $T_w \mapsto T_{w^{-1}}$ does preserve $\tau$, but it fixes every
 generator and so does not exchange $Z$ and $N$.
-
-**Empirical confirmation.**
-[The $\alpha_5$ LP-dual crystal computation](../../../computations/alpha/alpha-5-lp-dual-crystal.witness.json)
-verifies $y_0^*(T) = y_0^*({}^3\mathrm{He})$ to machine
-precision (= 570.6762 at $q_0$, = 26.8242 in ht=6 stratum, and
-exactly equal across the entire $q$-sweep).
 
 **Corollary (pair-knot operator $Z \leftrightarrow N$ symmetry).**
 *For $A = H_n(R, q)$ as above, let $\sigma_{pp} = \sigma_{i_1}
@@ -125,50 +119,11 @@ $$
 *Proof.* The two sub-braids are the **same Hecke-algebra element**
 up to relabelling: each is a 4-letter word of intra-strand
 generators with the Hecke quadratic relation $\sigma_i^2 = (q -
-q^{-1})\sigma_i + 1$ identically structured (the per-strand
-algebraic volumes $\hat V_i$ at intra-positions take the same values
-$0.989$ and $0.971$ at $q_0$ regardless of whether the underlying
-nucleon is a proton or a neutron — proton/neutron distinction enters
-only through the inter-nucleon crossings, which are outside the
-intra-shell sub-braid). The two words differ by an index shift
+q^{-1})\sigma_i + 1$ identically structured (the
+proton/neutron distinction enters only through the inter-nucleon
+crossings, which are outside the intra-shell sub-braid). The two words differ by an index shift
 $\sigma_i \mapsto \sigma_{i+k}$, and the Markov trace is invariant
 under that shift (it is determined by the Markov property, which the
 shift respects). Hence the traces agree. The antipode $S$ plays no
 role, and could not: it sends $\sigma_i$ to $\sigma_i^{-1}$, not to
-another positive generator.
-
-**Empirical confirmation (Markov-trace level).**
-[The pair-knot Markov-trace computation](../../../computations/canonical evaluation-phiq-pair-knot-markov-trace.witness.json)
-computes
-$\mathrm{tr}_M(\sigma_{pp})$ and $\mathrm{tr}_M(\sigma_{nn})$ via
-Hoefsmit seminormal at $q_0$ for $T$ ($n=9$ with $N=2$ shell) and
-${}^3\mathrm{He}$ ($n=9$ with $Z=2$ shell):
-
-$$
-  \mathrm{tr}_M(\sigma_{pp}) \;=\; \mathrm{tr}_M(\sigma_{nn})
-  \;=\; 0.06216177120816107\ldots
-$$
-
-This is an exact representation evaluation. The equality is algebraic — it
-follows from the Hoefsmit seminormal form's $\sigma_{pp} = \sigma_{nn}$
-identity on the $V_{(2,1)}$ block — and so is independent of the working
-precision.
-
-The earlier $1.326\times$ ratio between $\Delta_{\text{shell}}(Z=2)$
-and $\Delta_{\text{shell}}(N=2)$ in
-the canonical formalism
-was a **product-volume artifact** — the simple convention
-$|\hat V_{\text{shell}}| = \prod_i |\hat V_i|$ does NOT respect the
-Hecke-algebra structure of the shell sub-braid, while the canonical
-Markov trace does.
-
-**Operator-level signature.** The
-the canonical formalism
-(per [Knot operator selection as linear program with LP duality](#prop:operator-selection-lp))
-confirms that $\sigma_{pp}, \sigma_{nn}$ are in the active set
-EXACTLY at magic-shell atoms ($Z=2$ activates $\sigma_{pp}$, $N=2$
-activates $\sigma_{nn}$, doubly magic ${}^{4}$He activates both) — see
-[brane-tower-z-habiro §"Pair-knot magic-shell canonical evaluation"](#conj:brane-tower-z-habiro).
-This is the operator-level signature of $Z=2$/$N=2$ closed-shell
-structure in the :refterm[aether]{#aether} algebra; the spin-involution corollary
-gives the structural symmetry that pins it down. $\square$
+another positive generator. $\square$

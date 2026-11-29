@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/sec-ugb-standing-hypothesis",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:ugb-standing-hypothesis",
+  "kind": "prose",
+  "cites": [
+    "references/li2002"
+  ],
+  "text": "ugb-standing-hypothesis.md",
+  "meta": {
+    "position": "opening",
+    "paperLocation": "§2, p. 2"
+  },
+  "provenance": "authored"
+}

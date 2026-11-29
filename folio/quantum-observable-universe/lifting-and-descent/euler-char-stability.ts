@@ -12,6 +12,11 @@ export default proposition({
   proofs: ["prf:euler-char-stability", "prf:euler-char-stability-C"],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration euler_char_constant proves $\\mathrm{tr}_n = \\mathrm{tr}_0$ by induction from an assumed one-step stability $\\mathrm{tr}_{n+1} = \\mathrm{tr}_n$; that prolongation preserves the rigidity data, the stability of $\\chi_{\\mathrm{eu}}(M_0)$ and the doubling $\\chi_{\\mathrm{eu}}(\\mathcal{S}_{n+1}) = 2\\chi_{\\mathrm{eu}}(\\mathcal{S}_n)$ are not formalised.",
+    },
+    {
       kind: "status",
       date: "2026-09-15",
       body:

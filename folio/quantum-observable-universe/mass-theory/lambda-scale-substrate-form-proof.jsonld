@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-lambda-scale-aether-form",
@@ -13,7 +12,7 @@
   ],
   "label": "prf:lambda-scale-aether-form",
   "kind": "proof",
-  "title": "Proof of Borromean baryon $\\lambda_{\\text{scale}}$ empirical form $5/2 - h^2 \\cdot G$",
+  "title": "Proof of Borromean baryon $\\lambda_{\\text{scale}}$ exact form $5/2 + (3/4)\\,h^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lambda-scale-aether-form"
   ],

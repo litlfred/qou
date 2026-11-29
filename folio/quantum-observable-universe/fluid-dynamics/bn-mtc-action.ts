@@ -9,6 +9,11 @@ export default proposition({
   cites: ["kitaev2006"],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration bnAction proves that a representation sending $\\sigma$ to the braiding $c_{V,V}$ does not factor through a group in which the image of $\\sigma$ squares to $1$, assuming $c_{V,V}^2 \\neq \\mathrm{id}$; the case $n > 2$ and the non-triviality of $c_{V,V}^2$ for a simple object of $\\mathbf{C}_{\\mathrm{any}}(N)$ are not formalised.",
+    },
+    {
       kind: "note",
       date: "2026-09-04",
       body:

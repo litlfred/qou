@@ -1,24 +1,3 @@
-Evaluating the mass functional $\mathfrak{m}$ on the Skein resolution
-of $H$ gives:
+**Proof sketch.** Resolve the crossings of $H$ by the Skein relation $L_+ - L_- = (q - q^{-1})\,L_0$ until every term is either a Hopf-linked pair or a disjoint union of the constituent knots $K_1, \dots, K_n$. Collecting coefficients, the linking terms contribute $Q(q)\,\mathcal{L}_{\mathrm{Hopf}}$ with $Q(q) \in \mathbb{Z}[q^{\pm1}]$, since every Skein step multiplies by $\pm1$ or $q - q^{-1}$. If $\mathfrak{m}$ is linear on this resolution and takes the value $\mathrm{Vol}(K_i)/\hbar_q^2$ on the constituent $K_i$, the displayed formula follows; for torus-knot constituents $\mathrm{Vol}(K_i) = 0$, so then $\mathfrak{m}(H) = Q(q)\,\mathfrak{m}(\mathcal{L}_{\mathrm{Hopf}})$.
 
-$$
-  \mathfrak{m}(H)
-  = 
-  \underbrace{Q(q) \cdot \mathfrak{m}(\mathcal{L}_{\mathrm{Hopf}})}_{\text{binding energy (from linking)}}
-  + 
-  \underbrace{\sum_{i=1}^{n}
-  \frac{\mathrm{Vol}(K_i)}{\hbar_q^{2}}}_{\text{constituent mass (zero for torus knots)}}
-$$
-
-where $Q(q) \in \mathbb{Z}[q^{\pm 1}]$ is the Skein polynomial of
-the linking configuration and $\hbar_q = 1 - q^{-1}$.
-
-For hadrons composed entirely of fundamental (torus-knot) constituents,
-$\mathrm{Vol}(K_i) = 0$ for all $i$, so the entire inertial mass
-arises from the linking topology:
-
-$$
-  \mathfrak{m}(H) =  Q(q) \cdot \mathfrak{m}(\mathcal{L}_{\mathrm{Hopf}}).
-$$
-
-$\square$
+Neither of the two properties used is established here: linearity of $\mathfrak{m}$ over the Skein resolution, and the constituent value $\mathfrak{m}(K_i) = \mathrm{Vol}(K_i)/\hbar_q^2$; nor is it shown that the resolution terminates in Hopf-linked pairs and the unlinked constituents alone.

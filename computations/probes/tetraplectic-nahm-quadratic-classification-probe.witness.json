@@ -1,0 +1,671 @@
+{
+  "engine": "python-sympy-mpmath-115dps",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-29T03:35:36.096940+00:00",
+  "commitSha": "6a1b5c36bc3321ffab2a84ab1a10b2d31e3ca138",
+  "assertions": [
+    {
+      "name": "ra_nahm_integrality_iff_a_in_3_4_for_3_to_12",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TetraplecticNahmQuadraticClassification.ra_nahm_integral_iff"
+    },
+    {
+      "name": "ra_cleared_symm_and_border_columns_for_3_to_12",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TetraplecticNahmQuadraticClassification.raB_mulVec_vLast and raB_mulVec_vPrev"
+    },
+    {
+      "name": "exact_algebraic_nahm_equations[RL_4_1]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact polynomial reduction over number field"
+    },
+    {
+      "name": "exact_algebraic_nahm_equations[R2L]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact polynomial reduction over number field"
+    },
+    {
+      "name": "exact_algebraic_nahm_equations[R3L]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact polynomial reduction over number field"
+    },
+    {
+      "name": "exact_algebraic_nahm_equations[R4L]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact polynomial reduction over number field"
+    },
+    {
+      "name": "exact_algebraic_nahm_equations[K2_5_2]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact polynomial reduction over number field"
+    },
+    {
+      "name": "exact_algebraic_nahm_equations[Whitehead_5_2_1]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact polynomial reduction over number field"
+    },
+    {
+      "name": "whitehead_regulator_matches_4_catalan_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "WhiteheadBlochClass 4*[i] regulator == 4*Catalan"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=3]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=3]",
+      "computed": "1.527214338688136479513543403937221520381486927645072749837946457688123455865532676974e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=3]",
+      "computed": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=4]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=4]",
+      "computed": "2.454198495419214848493753993970571678622378477926405909874127462469932103574088257875e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=4]",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=5]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=5]",
+      "computed": "2.277816689523591459484224621648453484481145978613959277777333188819368334302467095269e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=5]",
+      "computed": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=6]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=6]",
+      "computed": "2.420787210798377387108621323893037584952198203279840175950693492038302089346876403817e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=6]",
+      "computed": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=7]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=7]",
+      "computed": "1.008688312778777371494801153411824151630861715646607040231480120460967842022359321384e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=7]",
+      "computed": "1.522765102389389533964414733498326128094171309820657348963636192743686018733579684359e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=8]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=8]",
+      "computed": "6.661982355309032849207936193069278652490361396041051533911638803374392361789242440246e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=8]",
+      "computed": "1.015176734926259689309609822332217418729447539880438232642424128495790679155719789573e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=9]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=9]",
+      "computed": "2.853417798299623195510610009602680474788505440025800785034678167870675048533176496993e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=9]",
+      "computed": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "ra_futer_gueritaud_strictly_interior[a=10]",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "NZVolumeInteriorMax.ra_exists_isVolMax"
+    },
+    {
+      "name": "ra_maximizer_gluing_residual_85dps[a=10]",
+      "computed": "4.244769014312104759514170278800392930878676858989152065315766573859960336023101023664e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "NZVolumeCritical.exists_nzSolution_of_isVolMax"
+    },
+    {
+      "name": "ra_totV_matches_bloch_regulator_85dps[a=10]",
+      "computed": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "FiveTermProof.blochD_eq_lob"
+    },
+    {
+      "name": "r3l_interior_max_matches_quartic_697_regulator_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "R^3 L Casson-Rivin interior max == exact disc-697 quartic Nahm regulator"
+    },
+    {
+      "name": "r4l_interior_max_matches_cubic_neg176_regulator_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "R^4 L Casson-Rivin interior max == exact disc-(-176) cubic Nahm regulator"
+    },
+    {
+      "name": "habiro_41_q0_fixed_point_converged_85dps",
+      "computed": "1.727182766963962695742490455807030981226204804087713042394390790285506539931409867668e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "Habiro 4_1 finite-q_0 shift-ratio equation at physical_proton q_at(115)"
+    },
+    {
+      "name": "masbaum_52_q0_fixed_point_converged_85dps",
+      "computed": "5.675010471178504049504098159148127940059194400207174468330828389391992355145268402024e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0e-85",
+      "source": "Masbaum 5_2 finite-q_0 shift-ratio equations at physical_proton q_at(115)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 68,
+  "computation": "tetraplectic-nahm-quadratic-classification-probe",
+  "scriptFile": "tetraplectic_nahm_quadratic_classification_probe.py",
+  "scriptHash": "da287f0c1524",
+  "scriptCommitSha": "6a1b5c36bc3321ffab2a84ab1a10b2d31e3ca138",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/tetraplectic_nahm_quadratic_classification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/tetraplectic_nahm_quadratic_classification_probe.py"
+  },
+  "description": "Exact Z and Q Nahm quadratic-form integrality classification across R^a L for a from 3 to 12 inclusive, exact R^3 L quartic Nahm certificate, 85-dps Futer-Gueritaud interior volume maximization across R^a L for a from 3 to 10 inclusive, and 85-dps physical-proton q_0 shift-ratio deformation for 4_1 and 5_2",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "ra_classification_range": [
+      3,
+      12
+    ],
+    "ra_interior_max_range": [
+      3,
+      10
+    ]
+  },
+  "data": {
+    "ra_quadratic_classification": [
+      {
+        "a": 3,
+        "rank": 4,
+        "det_raB": 2,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 1,
+        "nahm_is_integral": true,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "a": 4,
+        "rank": 5,
+        "det_raB": -4,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 1,
+        "nahm_is_integral": true,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "a": 5,
+        "rank": 6,
+        "det_raB": 6,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 3,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "a": 6,
+        "rank": 7,
+        "det_raB": -8,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 2,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          4,
+          3,
+          0
+        ]
+      },
+      {
+        "a": 7,
+        "rank": 8,
+        "det_raB": 10,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 5,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "a": 8,
+        "rank": 9,
+        "det_raB": -12,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 3,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          5,
+          3,
+          1
+        ]
+      },
+      {
+        "a": 9,
+        "rank": 10,
+        "det_raB": 14,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 7,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          5,
+          4,
+          1
+        ]
+      },
+      {
+        "a": 10,
+        "rank": 11,
+        "det_raB": -16,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 4,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          5,
+          5,
+          1
+        ]
+      },
+      {
+        "a": 11,
+        "rank": 12,
+        "det_raB": 18,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 9,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          6,
+          5,
+          1
+        ]
+      },
+      {
+        "a": 12,
+        "rank": 13,
+        "det_raB": -20,
+        "abs_det_raB_eq_2_a_minus_2": true,
+        "ab_transpose_is_symm": true,
+        "cleared_nahm_is_symm": true,
+        "rational_nahm_is_symm": true,
+        "nahm_denom_lcm": 5,
+        "nahm_is_integral": false,
+        "matches_iff_a_in_3_4": true,
+        "v_last_identity_holds": true,
+        "v_prev_identity_holds": true,
+        "nahm_signature_pos_neg_zero": [
+          7,
+          5,
+          1
+        ]
+      }
+    ],
+    "exact_algebraic_nahm_models": {
+      "RL_4_1": {
+        "discriminant": -3,
+        "exact_nahm_holds": true,
+        "all_shapes_uhp": true,
+        "regulator_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273"
+      },
+      "R2L": {
+        "discriminant": -7,
+        "exact_nahm_holds": true,
+        "all_shapes_uhp": true,
+        "regulator_85dps": "2.666744783449059790796712462610650044098383888552639531393171803315723488415611318813"
+      },
+      "R3L": {
+        "discriminant": 697,
+        "exact_nahm_holds": true,
+        "all_shapes_uhp": true,
+        "regulator_85dps": "2.989120282929484924637348707960061453034096809374026709561415098618020757938188395947"
+      },
+      "R4L": {
+        "discriminant": -176,
+        "exact_nahm_holds": true,
+        "all_shapes_uhp": true,
+        "regulator_85dps": "3.177293278600325976353827624947885404429967553632914876947548662995936451449696799597"
+      },
+      "K2_5_2": {
+        "discriminant": -23,
+        "exact_nahm_holds": true,
+        "t_is_square_in_field": true,
+        "regulator_85dps": "2.828122088330783162763898809276634942770981317300649477043520327258802548322471630937",
+        "t_root_re_85dps": "0.2150798545009733670443000209402156755801012804355298897276344601716264019412667483418",
+        "t_root_im_85dps": "1.307141278682045480492352573513765428738006087802608514040238048879258881446890602787"
+      },
+      "Whitehead_5_2_1": {
+        "discriminant": -4,
+        "exact_nahm_holds": true,
+        "all_shapes_uhp": true,
+        "regulator_85dps": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+        "abs_diff_vs_4_catalan": "0.0"
+      }
+    },
+    "ra_futer_gueritaud_interior_maxima": [
+      {
+        "a": 3,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.3043954019864954407965175038485351364036025168739301532506088510875223129417068812459",
+        "totV_max_85dps": "2.989120282929484924637348707960061453034096809374026709561415098618020757938188395947",
+        "regulator_nzClass_85dps": "2.989120282929484924637348707960061453034096809374026709561415098618020757938188395947",
+        "totV_minus_regulator_abs": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+        "max_multiplicative_gluing_residual": "1.527214338688136479513543403937221520381486927645072749837946457688123455865532676974e-115"
+      },
+      {
+        "a": 4,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.1581094831686244677111327004440591464532440309558795043928950167391861373421322914086",
+        "totV_max_85dps": "3.177293278600325976353827624947885404429967553632914876947548662995936451449696799597",
+        "regulator_nzClass_85dps": "3.177293278600325976353827624947885404429967553632914876947548662995936451449696799597",
+        "totV_minus_regulator_abs": "0.0",
+        "max_multiplicative_gluing_residual": "2.454198495419214848493753993970571678622378477926405909874127462469932103574088257875e-115"
+      },
+      {
+        "a": 5,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.1119792930107932880758388273417914096937443007604265767867342963318832017262078239413",
+        "totV_max_85dps": "3.296902414326637335562593088559162089146991699269941951875989849869324250860299302483",
+        "regulator_nzClass_85dps": "3.296902414326637335562593088559162089146991699269941951875989849869324250860299302483",
+        "totV_minus_regulator_abs": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+        "max_multiplicative_gluing_residual": "2.277816689523591459484224621648453484481145978613959277777333188819368334302467095269e-113"
+      },
+      {
+        "a": 6,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.0700804513363347058489601475251770238219327628832843234449845941160438068202032873724",
+        "totV_max_85dps": "3.37759740823144249696125717179888282917602006971451946035038085190105579439249396011",
+        "regulator_nzClass_85dps": "3.37759740823144249696125717179888282917602006971451946035038085190105579439249396011",
+        "totV_minus_regulator_abs": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+        "max_multiplicative_gluing_residual": "2.420787210798377387108621323893037584952198203279840175950693492038302089346876403817e-115"
+      },
+      {
+        "a": 7,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.05295566538906027152512265467806873908391093407416077893559224957830332935412758170706",
+        "totV_max_85dps": "3.434540885902563701250335473165274495380101665474171663779718033441916041515556280543",
+        "regulator_nzClass_85dps": "3.434540885902563701250335473165274495380101665474171663779718033441916041515556280543",
+        "totV_minus_regulator_abs": "1.522765102389389533964414733498326128094171309820657348963636192743686018733579684359e-115",
+        "max_multiplicative_gluing_residual": "1.008688312778777371494801153411824151630861715646607040231480120460967842022359321384e-114"
+      },
+      {
+        "a": 8,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.03693307659855240842613639468310509724467867262168706436640115509998123404129334431713",
+        "totV_max_85dps": "3.476173989238985361183075238737067060053837856935636349865361120726728208216914531059",
+        "regulator_nzClass_85dps": "3.476173989238985361183075238737067060053837856935636349865361120726728208216914531059",
+        "totV_minus_regulator_abs": "1.015176734926259689309609822332217418729447539880438232642424128495790679155719789573e-115",
+        "max_multiplicative_gluing_residual": "6.661982355309032849207936193069278652490361396041051533911638803374392361789242440246e-115"
+      },
+      {
+        "a": 9,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.02914072504828158408198215934933871302745795182137366891450274549364659163352370189669",
+        "totV_max_85dps": "3.507503559505838404677910236508592416805082075288796170181258162931091900852045123741",
+        "regulator_nzClass_85dps": "3.507503559505838404677910236508592416805082075288796170181258162931091900852045123741",
+        "totV_minus_regulator_abs": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+        "max_multiplicative_gluing_residual": "2.853417798299623195510610009602680474788505440025800785034678167870675048533176496993e-114"
+      },
+      {
+        "a": 10,
+        "strictly_interior": true,
+        "min_dihedral_angle_85dps": "0.02176004805203013151153581432738597445206877506013850270462047015001334985544715594947",
+        "totV_max_85dps": "3.531651357296377212808292631454572994316673741041051023418872113207075018381094308968",
+        "regulator_nzClass_85dps": "3.531651357296377212808292631454572994316673741041051023418872113207075018381094308968",
+        "totV_minus_regulator_abs": "5.075883674631298446548049111661087093647237699402191163212120642478953395778598947865e-116",
+        "max_multiplicative_gluing_residual": "4.244769014312104759514170278800392930878676858989152065315766573859960336023101023664e-114"
+      }
+    ],
+    "finite_q0_shift_ratio_deformation": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "habiro_41_q0_root_uhp": true,
+      "habiro_41_q0_fixed_point_residual": "1.727182766963962695742490455807030981226204804087713042394390790285506539931409867668e-116",
+      "habiro_41_q0_residual_at_q1_root": "0.1220738714153831236781354179248673049751823010434210654104726859854850659563100271968",
+      "habiro_41_2D_at_q0_85dps": "2.026159068200791773738630464453335884655505641289461488687288950890190838776919619575",
+      "habiro_41_2D_at_q1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "habiro_41_finite_q0_shift_abs": "0.00372414461851547630377464409570468722787297377113809534768926266300411373956842469794",
+      "masbaum_52_q0_fixed_point_residual": "5.675010471178504049504098159148127940059194400207174468330828389391992355145268402024e-116",
+      "masbaum_52_D_at_q0_85dps": "2.99943337414148948416945137514316050863049164057779996630923483259839018237393174023",
+      "masbaum_52_D_at_q1_85dps": "2.828122088330783162763898809276634942770981317300649477043520327258802548322471630937",
+      "masbaum_52_finite_q0_shift_abs": "0.1713112858107063214055525658665255658595103232771504892657145053395876340514601092934"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "proton-ratio substrate pin q_at(115) for finite-q_0 Habiro and Masbaum shift-ratio evaluation",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

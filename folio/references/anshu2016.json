@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "anshu2016",
+  "type": "article-journal",
+  "title": "Concentration bounds for quantum states with finite correlation length on quantum spin lattice systems",
+  "author": [
+    {
+      "family": "Anshu",
+      "given": "Anurag"
+    }
+  ],
+  "container-title": "New Journal of Physics",
+  "volume": "18",
+  "issue": "8",
+  "page": "083011",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "DOI": "10.1088/1367-2630/18/8/083011",
+  "note": "arXiv:1508.07873 [quant-ph] (v4, 2017-03-28). Journal data from DOAJ. NOT held in library/: arxiv.org is refused by this container's egress proxy. Cited results: Theorem 4.2 (formal version of Theorem 1.1; states with (C,l_0,sigma)-decay of correlation on a D-dimensional lattice) and Theorem 5.3 (product states, Gaussian tail exp(-na^2/(4em^2)))."
+}

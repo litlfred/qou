@@ -30,16 +30,13 @@ export default proposition({
   uses: ["prop:cyclotomic-trilog-imaginary-closed-form"],
   authorNotes: [
     {
-      kind: "note",
-      date: "2026-08-08",
+      kind: "caveat",
+      date: "2026-11-29",
       body:
-        "**§7c base-ring note (archimedean specialisation).** " +
-        "The `B : ℝ` of " +
-        "`lean/QOU/BraidKnot/JonquiereCyclotomicTateRationality.lean` is the " +
-        "Bernoulli value fed to `QOU.Infra.Clausen.jonquiereWrongParity`, " +
-        "whose closed form is `-((2·Real.pi)^n / n!) · B`. The `Real.pi` in " +
-        "the consumed definition is archimedean, so the block sits on the " +
-        "archimedean side of the §7c wall by construction.",
+        "The Lean declaration `jonquiere_tate_rationality` states the inversion formula " +
+        "$\\mathrm{Li}_n(\\zeta_K) - (-1)^{n-1}\\mathrm{Li}_n(\\zeta_K^{-1}) = -\\tfrac{(2\\pi i)^n}{n!} B_n(1/K)$ " +
+        "over $\\mathbb{C}$, with $\\mathrm{Li}_n$ the series $\\sum_{m \\ge 1} z^m/m^n$; its proof is deferred (`sorry`, cited to Lewin), " +
+        "and the conclusions about the Beilinson regulator are not formalised. It replaces a reflexivity `def` that asserted nothing.",
     },
   ],
 });

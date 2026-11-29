@@ -65,8 +65,7 @@ table row 4) and the cusp-seeding computation both count: it takes
 $n$ to be the number of tetrahedra and emits one algebraic seed per tetrahedron, eight
 for the eight-tetrahedron $\mathtt{L6a4}$. But the same symbol is the Hecke
 index and GB-depth $k_\star(T_w) = n$ in that carrier's own hypothesis, a free
-truncation order swept over $1, \dots, 4$ in
-[q-pochhammer-seed.witness.json](../../../computations/q-pochhammer-seed.witness.json),
+truncation order swept over $1, \dots, 4$ in the partial-product seed computation,
 and unbounded in clause (2) below, which takes $n \to \infty$. For the
 figure-eight $4_1$ these disagree: the triangulation has **2** tetrahedra and
 **1** cusp, while the braid whose closure it is has Hecke index **3**. So
@@ -221,21 +220,19 @@ equals the imaginary part of the deformed volume, equivalently a deformed
 Chern–Simons phase, and the sign flip of $S$ forces an aether point with
 vanishing deformed Chern–Simons part.
 
-## Witness
+## Numerical bracketing
 
-Two witnesses bracket the matching, and neither is a SnapPy cusp solve
+Two numerical evaluations bracket the matching, and neither is a SnapPy cusp solve
 driven from the algebraic seeds.
 
-[q-pochhammer-seed.witness.json](../../../computations/q-pochhammer-seed.witness.json)
-sweeps the partial-product order over $n = 1, \dots, 4$; at each order it
-extracts the $n$ denominator zeros $q_0^{-k}$, lifts them off the real line by a
-fixed imaginary perturbation, and drives Newton-Raphson from each seed onto the
-**colour-tube discriminant** $\Delta(z) = 0$ — not onto the Thurston gluing
-equations. Nine of its ten runs converge, in at most 11 iterations. Its own
-caveat records that it *"does not yet drive a SnapPy Newton iteration"*.
+Sweeping the $q$-Pochhammer partial-product order over $n = 1, \dots, 4$, extracting
+at each order the $n$ denominator zeros $q_0^{-k}$, lifting them off the real line by a
+fixed imaginary perturbation, and driving Newton-Raphson from each seed onto the
+**colour-tube discriminant** $\Delta(z) = 0$ — rather than onto the Thurston gluing
+equations — converges in nine of ten runs within at most 11 iterations, without
+driving a SnapPy Newton iteration.
 
-[snappy-cusp-seeding.witness.json](../../../computations/snappy-cusp-seeding.witness.json)
-is the SnapPy side. It compares the bare algebraic seeds against SnapPy's
+On the SnapPy side, comparing the bare algebraic seeds directly against SnapPy's
 converged tetrahedral shape parameters for the figure-eight $4_1$
 ($\mathtt{m004}$), its sister $\mathtt{m003}$, and the Borromean rings
-$\mathtt{L6a4}$, and reports the pairing distance; it seeds no solve.
+$\mathtt{L6a4}$ measures the pairing distance directly and seeds no solve.

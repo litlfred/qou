@@ -13,6 +13,7 @@ export default proposition({
   ],
   proofs: ["prf:binding-genfun-qdifference"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration binding_qdifference_recurrence proves only that an annihilation relation with non-vanishing leading coefficient can be solved for its top term; the derivation of the position-dependent recurrence from $G(qx;q) = R(q,x)G(x;q)$ and the remaining items are not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): named by\n> [The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module](#conj:qdifference-kernel-prolongation-symbol)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): > ([`QOU.Mass.QDifferenceConfluentObstruction.no_bounded_depth_first_order_kernel`](../lean/QOU/Mass/QDifferenceConfluentObstruction.lean)).\n\n> Formalized in\n> [`QOU.Mass.BindingScalarKernelParityExclusion`](../lean/QOU/Mass/BindingScalarKernelParityExclusion.lean)." },
     {

@@ -12,9 +12,9 @@ export default definition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-09-15",
+      date: "2026-11-28",
       body:
-        "Introduced by the 2026-09-15 explicit-layer selection (owner option B): this is the `K_0 → HH_0 → R` layer through which `dim_q` factors, so that a quantum dimension is one evaluation of a character rather than a primitive. Lean: `QOU.GrothendieckChern.chernCharacter`, `evDimQ`, and the factorisation theorem `dimQK0_eq_evDimQ_chernCharacter` (bean `qou-mjt3`, item 3), sorry-free, in `lean/QOU/GrothendieckChern.lean`. The identification of `HH_0` of the semisimple category with the free module on the central idempotents is the presentation used, not an additional axiom.",
+        "Introduced by the 2026-09-15 explicit-layer selection (owner option B) and updated under Owner Ruling 2026-11-19 (`qou-ig2d`): this is the `K_0 → HH_0 → R` layer through which `dim_q` factors. In `lean/QOU/Core/GrothendieckChern.lean`, `QOU.GrothendieckChern.chernCharacter`, `evDimQ`, and `dimQK0_eq_evDimQ_chernCharacter` prove `dim_q = ev ∘ ch` sorry-free over any `[CommRing R]` for any `W : SemisimpleBlockData U`.",
     },
   ],
 });

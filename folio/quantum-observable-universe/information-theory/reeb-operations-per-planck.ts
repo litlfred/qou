@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration reeb_operations_per_planck proves t_P = 1/ℏ_q and 0 < ℏ_q < 1 for real q > 1, but takes n_R = t_P and the single braiding and prolongation step per iteration as fields of ReebOperationsPerPlanckContext; the count of f_q-iterations in one Reeb circuit over k^× ∖ {1} is not derived." },
     {
       kind: "note",
       date: "2026-08-08",

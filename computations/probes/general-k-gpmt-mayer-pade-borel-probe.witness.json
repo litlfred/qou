@@ -1,0 +1,247 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-11-29T03:28:27.370491+00:00",
+  "commitSha": "2f4fb0873ea27c9467c90c3e87d67d8c69f93af5",
+  "assertions": [
+    {
+      "name": "qou_xsmr_two_row_ocneanu_sum_eq_one_all_k0_to_k16",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "GeneralKGPMTGeneratingFunctionAndPadeResummation.two_row_ocneanu_weight_sum_eq_one"
+    },
+    {
+      "name": "qou_xsmr_d_mod_general_closed_form_and_k3_to_k8_cumulants",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "GeneralKGPMTGeneratingFunctionAndPadeResummation.d_mod_general_one_closed_form + s_gpmt_and_mu_gpmt_agree_h3_h4"
+    },
+    {
+      "name": "qou_xsmr_power_series_exp_mayer_and_pade11_pade22_syzygies",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "GeneralKGPMTGeneratingFunctionAndPadeResummation.z_gpmt_eq_exp_m_gpmt + pade22_hankel_order_five_syzygy"
+    },
+    {
+      "name": "qou_pwz4_borromean_hyperfine_ratio_and_charge_free_eight_baryon_mixing",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "LambdaSigmaTwoChannelBracketAndUSpinSynthesis.borromean_v3_to_one_crossing_hyperfine_ratio + charge_free_eight_baryon_neutral_cg_and_dalitz_von_hippel_mixing"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 126,
+  "computation": "general-k-gpmt-mayer-pade-borel-probe",
+  "scriptFile": "general_k_gpmt_mayer_pade_borel_probe.py",
+  "scriptHash": "7a51579cb5a2",
+  "scriptCommitSha": "2f4fb0873ea27c9467c90c3e87d67d8c69f93af5",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/general_k_gpmt_mayer_pade_borel_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/general_k_gpmt_mayer_pade_borel_probe.py"
+  },
+  "description": "85-dps proton-pinned probe for qou-xsmr, qou-pwz4, and qou-rgj8 (GeneralKGPMTGeneratingFunctionAndPadeResummation & LambdaSigmaTwoChannelBracketAndUSpinSynthesis): (1) all-K two-row Ocneanu-Wenzl sum = 1 across K=0..16; (2) Hasse-Schmidt dModGeneral, sGPMT(K), and muGPMT(K) across K=3..8; (3) formal PowerSeries.exp Mayer-Ursell identity Z_GPMT = exp(M_GPMT) and [1/1], [2/2] Pade cluster screening (A=4..238); (4) parameter-free Borromean-to-one-crossing Lambda-Sigma0 ratio and charge-value-free 8-baryon Dalitz-von Hippel mixing.",
+  "parameters": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "mp_over_me_codata": "1836.1526734312363173"
+  },
+  "data": {
+    "two_row_ocneanu_all_k_normalization": {
+      "max_two_row_sum_abs_err_k0_to_k16": "7.49068216751e-96",
+      "max_two_row_cell_vs_closed_abs_err": "1.17041908867e-96",
+      "sampled_k_records": {
+        "0": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "0.0"
+        },
+        "1": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "0.0"
+        },
+        "2": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "0.0"
+        },
+        "3": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "0.0"
+        },
+        "4": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "1.87267054188e-96"
+        },
+        "8": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "4.68167635469e-96"
+        },
+        "12": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "6.55434689657e-96"
+        },
+        "16": {
+          "sum": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_err_from_one": "7.49068216751e-96"
+        }
+      }
+    },
+    "hasse_schmidt_gpmt_k3_to_k8": {
+      "d_mod_111_abs_err": "1.17041908867e-96",
+      "d_mod_211_abs_err": "7.02251453204e-97",
+      "d_mod_1111_abs_err": "2.92604772168e-98",
+      "max_r1_closed_form_abs_err_k3_to_k8": "7.02251453204e-97",
+      "d_mod2_2222_at_k8": "-0.0002278842666201087691401454899573634684781244586016272886594409708713511716764922624066",
+      "k3_to_k8_table": {
+        "3": {
+          "total_partitions": 3,
+          "r_multiplicity_histogram": {
+            "0": 2,
+            "1": 1
+          },
+          "s_gpmt_full": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "s_gpmt_r1_stratum": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "mu_gpmt_binomial_full": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+          "mu_gpmt_binomial_r1": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145"
+        },
+        "4": {
+          "total_partitions": 5,
+          "r_multiplicity_histogram": {
+            "0": 3,
+            "1": 2
+          },
+          "s_gpmt_full": "0.5692301838212087585906931838417648060064566155752797351253047423490164631644371397193",
+          "s_gpmt_r1_stratum": "0.5692301838212087585906931838417648060064566155752797351253047423490164631644371397193",
+          "mu_gpmt_binomial_full": "-0.08430272840382080557202146550580168952855317232614035899861183876478122262049981233875",
+          "mu_gpmt_binomial_r1": "-0.08430272840382080557202146550580168952855317232614035899861183876478122262049981233875"
+        },
+        "5": {
+          "total_partitions": 7,
+          "r_multiplicity_histogram": {
+            "0": 3,
+            "1": 4
+          },
+          "s_gpmt_full": "0.6687859365855501306877106041549490086709832432852206020300427211014197501482313317958",
+          "s_gpmt_r1_stratum": "0.6687859365855501306877106041549490086709832432852206020300427211014197501482313317958",
+          "mu_gpmt_binomial_full": "-0.5435327019579197518589686916849587825237753648376278382866895378591683512116119866554",
+          "mu_gpmt_binomial_r1": "-0.5435327019579197518589686916849587825237753648376278382866895378591683512116119866554"
+        },
+        "6": {
+          "total_partitions": 11,
+          "r_multiplicity_histogram": {
+            "0": 4,
+            "1": 7
+          },
+          "s_gpmt_full": "0.06681905519658302793399447286651545481908453775088676219599043756559367725805573699574",
+          "s_gpmt_r1_stratum": "0.06681905519658302793399447286651545481908453775088676219599043756559367725805573699574",
+          "mu_gpmt_binomial_full": "1.324891631876265801854555358825461015214985372161658706275722340623333694910540081720",
+          "mu_gpmt_binomial_r1": "1.324891631876265801854555358825461015214985372161658706275722340623333694910540081720"
+        },
+        "7": {
+          "total_partitions": 15,
+          "r_multiplicity_histogram": {
+            "0": 4,
+            "1": 11
+          },
+          "s_gpmt_full": "-0.6163797163079532952295782646244476087296037729778161066431496032023877712571965573900",
+          "s_gpmt_r1_stratum": "-0.6163797163079532952295782646244476087296037729778161066431496032023877712571965573900",
+          "mu_gpmt_binomial_full": "-1.244251886160779610576125140106687984667193329241755705185581420501575219087830308314",
+          "mu_gpmt_binomial_r1": "-1.244251886160779610576125140106687984667193329241755705185581420501575219087830308314"
+        },
+        "8": {
+          "total_partitions": 22,
+          "r_multiplicity_histogram": {
+            "0": 5,
+            "1": 16,
+            "2": 1
+          },
+          "s_gpmt_full": "-0.4997667899466278588606834590146665414235265777580057790793790303661229054070186969933",
+          "s_gpmt_r1_stratum": "-0.4965764102139463360927214221552634528648328353375829970381468567739239890035478053196",
+          "mu_gpmt_binomial_full": "-0.4531558664352848303134881563761919392655649012333011570923425057519189599033577310231",
+          "mu_gpmt_binomial_r1": "-0.4499654867026033075455261195167888507068711588128783750511103321597200434998868393494"
+        }
+      }
+    },
+    "power_series_exp_mayer_and_pade_screening": {
+      "max_binomial_egf_abs_err": "2.32211147193e-94",
+      "max_power_series_exp_mayer_abs_err": "1.87267054188e-96",
+      "connected_mayer_ursell_cumulants_k3_to_k8": {
+        "3": "0.1633832280562573910406786623368916238837524469753550235309791452784494214462342380145",
+        "4": "-0.08430272840382080557202146550580168952855317232614035899861183876478122262049981233875",
+        "5": "-0.5435327019579197518589686916849587825237753648376278382866895378591683512116119866554",
+        "6": "1.057950839775435678881219235091955157023780689482759452224663902971938292633131140664",
+        "7": "-0.7621740696409632298826756357660628598859194599639118195959151492158515335949983090131",
+        "8": "4.271132017394598571620243806139187546656027893038934012410158276798005988934630614162"
+      },
+      "pade22_hankel_det_delta2": "-0.0001356775207228264583571628120627371984379763144333997854988024076393751985090385860994",
+      "max_pade11_pade22_syzygy_abs_err": "7.85454954448e-90",
+      "nuclide_cluster_screening": {
+        "A=4": {
+          "raw_truncated_per_A_k6": "0.1423075459553021896476732959604412015016141538938199337813261855872541157911092849298",
+          "pade11_cluster_u_A_minus_2": "0.04329211110207850212283327168360617819623534803263269821546049138589742848044221002669",
+          "pade22_cluster_u_A_minus_2": "0.02829140923231645376572982440549626363080348144051720527186630932108320711896129699443"
+        },
+        "A=12": {
+          "raw_truncated_per_A_k6": "65.66136895962354039267538566908191193646734274659250201235099004368259728823053894444",
+          "pade11_cluster_u_A_minus_2": "0.1189130437329349466253822537650702198841664573990103618052510097394275224879968208437",
+          "pade22_cluster_u_A_minus_2": "0.01865152251135506505974548998065526870581036033137331508898232960915593910349426530845"
+        },
+        "A=16": {
+          "raw_truncated_per_A_k6": "510.8528117455933336233128157426557551381679164582767426262249610716774200994915832207",
+          "pade11_cluster_u_A_minus_2": "0.1358646877748078617209185643385115326804848088261249114413648539311873910024755048850",
+          "pade22_cluster_u_A_minus_2": "0.01579221672747446133103722391758587935632311622542502741671673700672061302726972063110"
+        },
+        "A=56": {
+          "raw_truncated_per_A_k6": "730616.6014109693396935266691596177921329474393057299622967653301106974158553726384524",
+          "pade11_cluster_u_A_minus_2": "0.1845964190773666865421656901531138939555218146260394707406487311818195008841015023529",
+          "pade22_cluster_u_A_minus_2": "0.009481780449059013918130391604111727093712361062628689940755489561319678376199810882330"
+        },
+        "A=208": {
+          "raw_truncated_per_A_k6": "658033128.2722110989156711907126770327239062497526673555298313194399543175630918819211",
+          "pade11_cluster_u_A_minus_2": "0.2034410791865442276009562189543251331082664931399218726879305398353556197896959492715",
+          "pade22_cluster_u_A_minus_2": "0.007661839143345091399739868530254916788507165736350157085239010258172614720345746511514"
+        },
+        "A=238": {
+          "raw_truncated_per_A_k6": "1304729753.587626406370516870188534346738444869975272879473724914591236052795438782681",
+          "pade11_cluster_u_A_minus_2": "0.2043833374327906711006493989731283829758600970644467982841322106154471267182139630938",
+          "pade22_cluster_u_A_minus_2": "0.007578056375421322669475553251159113911070926268007423222783370236262618872514036183570"
+        }
+      }
+    },
+    "eightfold_lambda_sigma_ratio_and_charge_free_mixing": {
+      "borromean_v3_to_one_crossing_ratio": "0.01405582365728321721673519365262425836013231864345895171926117958505587607245153269442",
+      "borromean_ratio_laurent_vs_rational_abs_err": "8.77814316505e-98",
+      "charge_free_neutral_cg_abs_err": "0.0",
+      "charge_free_dalitz_von_hippel_mixing_abs_err": "0.0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Owner ruling 2026-11-28: strictly proton-pinned q0 (q_at(95)); muon pin on hold until rederivation."
+}

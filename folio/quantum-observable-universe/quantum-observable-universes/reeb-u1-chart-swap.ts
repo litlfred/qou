@@ -1,6 +1,9 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration eqReeb rewrites with two fields of its input structure, which assert that each subgroup equals $T_q$; the equalities of the chart-swap and Reeb-flow subgroups with the image of the maximal torus are not derived." },
+  ],
   label: "prop:reeb-u1-chart-swap",
   title:
     "Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\\mathrm{Aut}(\\mathbb{P}(V))$",

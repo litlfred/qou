@@ -31,6 +31,11 @@ export default proposition({
   },
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration markovWeights_eq_jones_of_fibre_categorical proves, at $n = 3$, that three Markov moment equations with no three-row weight force $[2]_q^2\\,y_{\\mathrm{mixed}} = 1$ and $z[2]_q = q^2$; the uniqueness of the Markov trace at fixed $z$ in part (i) and the general-$n$ selection are not formalised.",
+    },
+    {
       kind: "note",
       date: "2026-11-21",
       body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner: fix issues): The QOU mass identity uses the Frobenius co-Casimir trace identity ([Frobenius co-Casimir universal](#thm:frobenius-codim-universal)):",

@@ -7,7 +7,7 @@ proton–neutron Hopf linking:
  in $H_1(q)$).
 2. **Hopf-link** the next nucleon: append crossings
  $\sigma_j^{\epsilon(j,k)}$ for all existing nucleons $j < k$.
-3. **Reduce** via the Gröbner--Shirshov basis $G = \{\sigma_i^2 - (q - q^{-1})\sigma_i - 1, \text{YB}, \text{far-comm}\}$.
+3. **Reduce** via the Gröbner--Shirshov basis $G$ of $H_A(q)$ ([Hecke normal form](#def:hecke-normal-form), [nuclear reduction](#prop:nuclear-groebner-reduction)): the Hecke relation $\sigma_i^2 - (q - q^{-1})\sigma_i - 1$, far commutativity, and the Bokut--Shiao family $\sigma_i\sigma_{i-1}\cdots\sigma_j\sigma_i - \sigma_{i-1}\sigma_i\sigma_{i-1}\cdots\sigma_j$ ($1 \leq j \leq i-1$), which contains the Yang--Baxter relation as its case $j = i-1$. The three defining families alone are not a Gröbner--Shirshov basis once $A \geq 4$.
 4. Record the **Hecke reduction energy** $\Delta E_k$
  ([Gröbner–Shirshov energy](#thm:groebner-shirshov-energy))
  and the **word-length histogram** $h_k(\ell) = \#\{w \in
@@ -21,8 +21,8 @@ $\mathcal{N}(p, n)$ is in Gröbner--Shirshov normal form for **every**
 $A \geq 1$, by induction on $A$:
 
 - **Base case.** $\mathcal{N}(1, 0) = \mathbf{1}$ is by definition
- in normal form (the empty word has no squares, no YB triples, no
- far-comm pairs).
+ in normal form (the empty word contains no leading monomial of any
+ $g \in G$).
 
 - **Inductive step.** Given $\mathcal{N}$ at step $A$ in normal
  form in $H_A(q)$, the Hopf-link step produces
@@ -41,7 +41,7 @@ $A \geq 1$, by induction on $A$:
  contain $\sigma_j^2$ terms from multiplying $\sigma_j$ factors.
  Apply the Gröbner--Shirshov division algorithm
  ([division algorithm](#unital-groebner-bases:def:division-algorithm))
- with the Hecke basis $G$:
+ with the completed basis $G$ of step 3:
 
  $$
     \mathcal{N}(A+1)

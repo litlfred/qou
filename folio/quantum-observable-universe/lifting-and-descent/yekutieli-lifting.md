@@ -5,7 +5,7 @@ $$
    \longrightarrow  \mathfrak{G}_n
    \longrightarrow  1.
 $$
-These extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition). In the archimedean realisation, $\mathcal{B} = \mathcal{O}_M^{\times}$. The lift of the Frobenius--Hopf object from level $n$ to level $n{+}1$ exists if and only if the [quantum characteristic class](#def:quantum-characteristic-classes) obstruction $\kappa_n \in H^2(M, \mathcal{B})$ vanishes.
+Here $\mathfrak{G}_n$ is the stack of Hopf lifts over the Hopf algebra $T(A)$ supplied by the jet prolongation at level $n$ (with its splitting $r \circ \ell = \mathrm{id}_A$); it is not a stack of quantum observable universes. Suppose this stack is a gerbe banded by $\mathcal{B}$. Then these extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition), and the Hopf lift over $T(A)$ from level $n$ to level $n{+}1$ exists if and only if the [quantum characteristic class](#def:quantum-characteristic-classes) obstruction $\kappa_n \in H^2(M, \mathcal{B})$ vanishes. In the archimedean realisation, $\mathcal{B} = \mathcal{O}_M^{\times}$.
 
 When $M$ is a closed surface (for example :refterm[Bring's surface]{#brings-surface}), this archimedean band carries no obstruction. The exponential sequence gives $H^2(M, \mathcal{O}_M^{\times}) \cong H^3(M, \mathbb{Z}) = 0$, since $H^2(M, \mathcal{O}_M) = 0$ in both the holomorphic and the smooth setting. So every $\kappa_n$ vanishes there. A non-vanishing obstruction on a surface requires a different band, such as $\mathbb{Z}$ or $\mathbb{Z}/2$.
 

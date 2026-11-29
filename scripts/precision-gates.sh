@@ -69,6 +69,13 @@ GATES=(
   # safe: it is green at its own baseline, so it can only ever fire on a new
   # regression. Bean qou-y98b.
   "q0-anchor refill ratchet|computations/audits/q0_anchor_ratchet.py|--strict|yes|yes"
+  # The q0 DATAFLOW ratchet: a witness whose value was computed from a
+  # muon-anchored input but carries no anchor stamp is invisible to the two
+  # gates above. The detector shipped with --strict and a 12-entry baseline
+  # (q0-dataflow-unstamped-baseline.json) and its bean called the class GATED,
+  # but it was in no array, so nothing ran it (bean qou-zk51; the qou-j6gb
+  # lesson again). Green at its baseline on main 84c93f9fc (2026-11-29).
+  "q0 dataflow unstamped ratchet|computations/audits/muon_anchor_reader_invisible_staleness_audit.py|--strict|no|yes"
   "mpf(<float>) source|computations/mpf_float_source_audit.py|--strict|yes|yes"
   "import-time dps ratchet|computations/mpf_import_time_dps_audit.py|--strict|yes|yes"
   "never-raises-dps ratchet|computations/never_raises_dps_audit.py|--strict|yes|yes"
@@ -573,6 +580,15 @@ GATES=(
   # errors) rather than repository facts. Green on arrival (0 live across 3,900+
   # folio/**/*.qa.json sidecars; bean qou-zkia).
   "QA evidence provenance|scripts/qa-evidence-provenance-gate.py|--strict|yes|yes"
+
+  # ADVISORY. Provenance DELETION by a producer re-run: a changed witness that
+  # lost scriptFile / commitSha / engine / auditOnly present at HEAD or at the
+  # merge-base. The provenance audits above count over witnesses that HAVE the
+  # fields, so a deletion shrinks their denominator instead of failing; the
+  # in-writer guard is bypassed by producers that json.dump directly. Keys on
+  # the file, so it is free when no witness changed. Bean qou-4un2. Advisory
+  # under the 2026-11-27 no-red-gates ruling.
+  "witness provenance drop|scripts/witness-provenance-drop-check.py||yes|no"
 )
 
 if [ "${1:-}" = "--list" ]; then

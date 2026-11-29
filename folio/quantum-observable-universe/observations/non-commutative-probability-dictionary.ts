@@ -5,7 +5,7 @@ export default remark({
   title:
     "QOU as a non-commutative probability space: transfer matrices, traces, knot invariants as moments",
   interprets: "prop:algebraic-gns-embedding",
-  cites: ["biane1998", "blitvic2012"],
+  cites: ["biane1998", "blitvic2012", "feray-meliot2012"],
   tags: [
     "non-commutative-probability",
     "voiculescu",

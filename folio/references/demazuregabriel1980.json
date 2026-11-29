@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "demazuregabriel1980",
+  "type": "book",
+  "title": "Introduction to Algebraic Geometry and Algebraic Groups",
+  "author": [
+    {
+      "family": "Demazure",
+      "given": "Michel"
+    },
+    {
+      "family": "Gabriel",
+      "given": "Pierre"
+    }
+  ],
+  "publisher": "North-Holland",
+  "publisher-place": "Amsterdam",
+  "collection-title": "North-Holland Mathematics Studies",
+  "collection-number": 39,
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "note": "Cited as [4] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}
