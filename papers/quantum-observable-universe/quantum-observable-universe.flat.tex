@@ -39827,9 +39827,10 @@ nnn & $\binom{N}{3}$ & $\mathrm{tr}_M(\xi_{\mathrm{nnn}})$ \\
   \blockannot[compiled]{prop:habiro-residue-sum-equivalence}{QOU.BraidKnot.HabiroResidueSumEquivalence}{quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.md}
   \uses{prop:full-pole-structure-mass-trace}
 \emph{Let $T_w \in H_n(q)$ be a closed braid word and let
-$\mathrm{tr}_M(T_w, q)$ denote its Markov trace, viewed in the Habiro
-ring $\widehat{\mathbb{Z}[q]}$.  The two formulations of $\mathrm{tr}_M$
-arising in this chapter agree on the archimedean realization}
+$\mathrm{tr}_M(T_w, q)$ denote its Markov trace, viewed in the
+\refterm{habiro-ring}{Habiro ring} $\widehat{\mathbb{Z}[q]}$.  The two
+formulations of $\mathrm{tr}_M$ arising in this chapter agree on the
+archimedean realization}
 
 \[
   \widehat{\mathbb{Z}[q]} \;\xrightarrow{\;\rho_\infty\;}\; \mathbb{R}
@@ -39843,44 +39844,52 @@ arising in this chapter agree on the archimedean realization}
 $\mathcal{H}$ as $\mathrm{eval}_{u_0}(\mathcal{H}.\mathrm{trace})$
 with $u_0 = q_0^{1/2}$, and}
   \item \emph{the \textbf{residue spectral sum}, computed from any
-\hyperref[prop:gb-residue-spectral-sum]{Gröbner–Shirshov residue spectral sum}
+\hyperref[prop:gb-residue-spectral-sum]{Gröbner--Shirshov residue spectral sum}
 instance $\mathcal{R}$ as $\mathcal{R}.\mathrm{mass}$,}
 \end{enumerate}
 
-\emph{coincide as the two distinct constructions of
+\emph{coincide as two representations of the same element
 $\mathrm{tr}_M(T_w) \in \widehat{\mathbb{Z}[q]}$.}
 
-This is a
-\hyperref[def:archimedean-realization-functor]{non-trivial analytic identity}: it
-relates the cyclotomic-coefficient sum
-$\sum_m a_m(u_0) \cdot (u_0;u_0)_m$ (Habiro side) to the
-residue-spectral-sum
-$\vert \mathrm{tr}_M^{(0)}\vert +\allowbreak{} \sum_\ell \mathrm{Res}_{q\to\zeta_\ell}(\Phi_q \cdot \mathrm{tr}_{M,\ell})$
-(GB side).  The analytic identification of
-the residue contributions with the cyclotomic tail remains open.
+Through the
+\hyperref[def:archimedean-realization-functor]{archimedean realization functor},
+this equality equates the cyclotomic-coefficient expansion
+$\sum_m a_m(u_0) \cdot (u_0;u_0)_m / D(u_0)$ on the Habiro side with the
+Mittag-Leffler polar decomposition into entire, origin-polar, and
+cyclotomic-root principal parts on the residue-sum side.
 
-\textbf{Empirical witness.} The agreement is certified at machine precision
-on every available atomic Markov trace by
-the formal derivation.  The
-cross-pipeline witness records, per atom, the relative difference
-between the two paths.  The current run achieves:
+\textbf{Numerical cross-validation.} Under the level-$2$ Wenzl Markov parameter
+$z_D = q_0^3 / (q_0^2 + 1)$ evaluated at the calibrated
+\refterm{aether-parameter}{aether parameter} $q_0$ ($u_0 = q_0^{1/2}$),
+three independent evaluations of $\mathrm{tr}_M(T_w, q_0)$ --- the Habiro
+cyclotomic series, the exact $\mathbb{Q}(u)$ Mittag-Leffler polar residue
+decomposition, and the direct Hoefsmit seminormal matrix trace --- agree
+across all $85$ recorded decimal places on all five light atomic braids
+($105$-digit working precision):
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.246\linewidth}l}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.177\linewidth}>{\raggedright\arraybackslash}p{0.177\linewidth}>{\raggedright\arraybackslash}p{0.177\linewidth}>{\raggedright\arraybackslash}p{0.177\linewidth}c}
 \toprule
-Atom & Polynomial path $\rho_\infty(\mathcal{H}.\mathrm{trace})$ & Residue path $\mathcal{R}.\mathrm{mass}$ & $\vert \mathrm{rel\ diff}\vert $ \\
+Atom & Habiro cyclotomic series & Mittag-Leffler polar sum & Hoefsmit--Wenzl trace & $\max\,\vert \mathrm{rel\ diff}\vert $ \\
 \midrule
-$\mathfrak{p}$ (\refterm{categorical-proton}{proton}, $A=1$) & $2.1225825095$ & $2.1225825095$ & $0$ \\
-$\mathfrak{n}$ (\refterm{categorical-neutron}{neutron}, $A=1$) & $1.5893934460$ & $1.5893934460$ & $2.79\!\times\!10^{-16}$ \\
-D (deuteron, $A=2$) & $0.1774369242$ & $0.1774369242$ & $0$ \\
+$\mathfrak{p}$ (\refterm{categorical-proton}{proton}, $A=1$) & $0.629328402203$ & $0.629328402203$ & $0.629328402203$ & $2.60\!\times\!10^{-105}$ \\
+$\mathfrak{n}$ (\refterm{categorical-neutron}{neutron}, $A=1$) & $0.475133517156$ & $0.475133517156$ & $0.475133517156$ & $3.21\!\times\!10^{-105}$ \\
+$\mathrm{D}$ (deuteron, $A=2$) & $0.151968339204$ & $0.151968339204$ & $0.151968339204$ & $2.33\!\times\!10^{-102}$ \\
+$\mathrm{T}$ (triton, $A=3$) & $0.029144042361$ & $0.029144042361$ & $0.029144042361$ & $3.72\!\times\!10^{-100}$ \\
+$^3\mathrm{He}$ (helium-3, $A=3$) & $0.058596253654$ & $0.058596253654$ & $0.058596253654$ & $1.81\!\times\!10^{-99}$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-All differences fall within the relative tolerance $10^{-9}$ — the
-two paths agree to machine epsilon.  This is numerical evidence for the
-analytic identity stated above, not a proof; it is not used as a premise, and the proton case remains the
-open conjecture \hyperref[conj:gs-archimedean-agreement-residue]{Archimedean agreement (proton instance)}.
+For the \refterm{categorical-neutron}{neutron} the $u$-plane denominator
+$D_{\mathfrak{n}}(u) = 4u^{18}$ carries no cyclotomic root-of-unity factor,
+so its cyclotomic principal part vanishes identically, whereas for the
+\refterm{categorical-proton}{proton} the factor $(u^4 + 1)^2$ in
+$D_{\mathfrak{p}}(u) =\allowbreak{} 4u^{18}(u^4 +\allowbreak{} 1)^2$ contributes $-0.749652466379$ at
+$q = -1$.  These evaluations provide numerical evidence for the identity
+stated above rather than a formal proof; they are not used as a premise, and
+the \refterm{categorical-proton}{proton} instance is recorded separately as
+\hyperref[conj:gs-archimedean-agreement-residue]{Archimedean agreement (proton instance)}.
 \end{proposition}
 
 \phantomsection\label{rem:habiro-residue-sum-equivalence-interpretation}\begin{proposition}[{Borromean $h^4 = -3/4$ derived as $(-3) \cdot (1/4)$ via R-matrix + Markov normalisation}]
