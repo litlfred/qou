@@ -5,6 +5,12 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.FinCases
 
 /-!
 # QOU.Observations.RydbergContentLadder — where an exact `n²` lives in the Hecke setting
@@ -35,6 +41,11 @@ included, with no identification chosen to match).
    `q = 1`.  So a naive `q`-deformed `so(4)` does **not** give `1/n²` at the
    proton pin; it gives `1/[n]_q²`, which decays like `q^{-2n}` (a geometric
    ladder again, cf. `geometric_ne_rydberg`).
+5. *No-go for the Kibler–Négadi ladder* `1/(4[j]_q[j+1]_q + 1)`: its `E_2/E_1` is `1/4`
+   only at `q = 1` (`kn_ratio_ne_rydberg`).
+6. *Pauli's two constraints on `End_k(R)`*: left and right multiplication by `J_a` with
+   `Σ J_a² = c` give `L · M = 0` and `L² + M² = 4c` (`selfSquare_End_pauli`), checked on the
+   spin-`½` Pauli matrices, where `L² + M² + 1 = 2²` (`spinHalf_selfSquare`).
 
 **What stays open.**  Why the energy is `-κ / (4C + 1)`: classically this is
 Pauli's Runge–Lenz norm identity, or Fock's map of the Coulomb problem onto
@@ -128,6 +139,63 @@ theorem qdim_ladder_ne_rydberg (q : K) (hq : 0 < q) (hq1 : q ≠ 1) :
   · exact hq1 (by linarith)
   · linarith
 
+/-! ## No-go for the Kibler–Négadi ladder
+
+Kibler and Négadi (1991) put `E_j = E_0 / (4 [j]_q [j+1]_q + 1)` with `j = (n − 1)/2`, i.e. they
+replace `4C + 1` by its `q`-deformation.  Write `q = s²`, so `[k/2]_q = (s^k − s^{−k})/(s² − s^{−2})`.
+The ground state `n = 1` has level `1`; the first excited state `n = 2` has level `≠ 4` unless
+`s = 1`.  So the ratio `E_2/E_1` is not the Rydberg `1/4` at any `q ≠ 1`. -/
+
+/-- `[k/2]_q` with `q = s²`. -/
+noncomputable def qHalfInt {F : Type*} [Field F] (s : F) (k : ℕ) : F :=
+  (s ^ k - s⁻¹ ^ k) / (s ^ 2 - s⁻¹ ^ 2)
+
+/-- The Kibler–Négadi level `4 [j]_q [j+1]_q + 1`, `j = (n − 1)/2`. -/
+noncomputable def knLevel {F : Type*} [Field F] (s : F) (n : ℕ) : F :=
+  4 * qHalfInt s (n - 1) * qHalfInt s (n + 1) + 1
+
+theorem knLevel_one {F : Type*} [Field F] (s : F) : knLevel s 1 = 1 := by
+  simp [knLevel, qHalfInt]
+
+/-- **No-go.**  For `s > 0`, `s ≠ 1`, the Kibler–Négadi level at `n = 2` is not `4 = 2²`.
+Algebraically, `4[1/2]_q[3/2]_q + 1 − 4 = (s² − 1)⁴ / (s⁴ − 1)²`. -/
+theorem knLevel_two_ne_four (s : K) (hs : 0 < s) (hs1 : s ≠ 1) : knLevel s 2 ≠ 4 := by
+  intro h
+  have hs0 : s ≠ 0 := hs.ne'
+  have ht : s ^ 2 ≠ 1 := by
+    intro h2
+    have : (s - 1) * (s + 1) = 0 := by ring_nf; linarith
+    rcases mul_eq_zero.mp this with h3 | h3
+    · exact hs1 (by linarith)
+    · linarith
+  have hd : s ^ 2 - s⁻¹ ^ 2 ≠ 0 := by
+    intro h0
+    have : s ^ 4 = 1 := by
+      field_simp at h0; nlinarith [h0]
+    have : (s ^ 2 - 1) * (s ^ 2 + 1) = 0 := by ring_nf; linarith
+    rcases mul_eq_zero.mp this with h3 | h3
+    · exact ht (by linarith)
+    · nlinarith
+  unfold knLevel qHalfInt at h
+  simp only [show (2:ℕ) - 1 = 1 from rfl, show (2:ℕ)+1 = 3 from rfl, pow_one] at h
+  field_simp at h
+  have h4 : s ^ 4 - 1 ≠ 0 := by
+    intro h0; apply hd; field_simp; rw [h0]; ring
+  rw [div_add_one (pow_ne_zero 2 h4), div_eq_iff (pow_ne_zero 2 h4)] at h
+  have key : (s ^ 2 - 1) ^ 4 = 0 := by linear_combination h
+  have : s ^ 2 - 1 = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.mp key
+  exact ht (by linarith)
+
+/-- **Kibler–Négadi is not Rydberg.**  `E_2/E_1 = knLevel 1 / knLevel 2 ≠ 1/4` for `q ≠ 1`. -/
+theorem kn_ratio_ne_rydberg (s : K) (hs : 0 < s) (hs1 : s ≠ 1) :
+    knLevel s 1 / knLevel s 2 ≠ 1 / 4 := by
+  rw [knLevel_one]
+  intro h
+  apply knLevel_two_ne_four s hs hs1
+  have h0 : knLevel s 2 ≠ 0 := by
+    intro h0; rw [h0, div_zero] at h; norm_num at h
+  field_simp at h; linarith
+
 /-- **The Hecke side of Pauli's `4C + 1 = n²`.**  For the two-row diagram `(a, b)` with
 `a + b = n + 1` cells, the Murphy product `L_0 ⋯ L_n ∈ H_{n+1}(q)` acts on the seminormal
 representation by the scalar `q^{2 c}`, and its integer exponent `c` satisfies
@@ -175,6 +243,92 @@ theorem selfSquare_LsqMsq {R : Type*} [Ring R] (A B : Fin 3 → R) :
   rw [mul_add, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   noncomm_ring
+
+/-! ### The self-square on `End_k(R)`
+
+For a `k`-algebra `R` (for instance `R = End(V_j)` as a matrix algebra) and `J : Fin 3 → R` with
+`Σ J_a² = C`, take `A_a = mulLeft J_a`, `B_a = mulRight J_a` in `End_k(R)`.  They commute by
+associativity and have the same Casimir, so Pauli's two constraints hold exactly. -/
+
+theorem mulLeft_casimir {k R : Type*} [CommRing k] [Ring R] [Algebra k R] (J : Fin 3 → R) :
+    ∑ a, LinearMap.mulLeft k (J a) * LinearMap.mulLeft k (J a)
+      = LinearMap.mulLeft k (∑ a, J a * J a) := by
+  ext X; simp [Finset.sum_apply, Finset.sum_mul, mul_assoc]
+
+theorem mulRight_casimir {k R : Type*} [CommRing k] [Ring R] [Algebra k R] (J : Fin 3 → R) :
+    ∑ a, LinearMap.mulRight k (J a) * LinearMap.mulRight k (J a)
+      = LinearMap.mulRight k (∑ a, J a * J a) := by
+  ext X; simp [Finset.sum_apply, Finset.mul_sum, mul_assoc]
+
+/-- **Pauli's constraints on `End_k(R)`.**  If `Σ J_a² = c`, then with `L = A + B`, `M = A − B`:
+`L · M = 0` and `L² + M² = 4c`. -/
+theorem selfSquare_End_pauli {k R : Type*} [CommRing k] [Ring R] [Algebra k R]
+    (J : Fin 3 → R) (c : k) (hJ : ∑ a, J a * J a = algebraMap k R c) :
+    (∑ a, (LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+        * (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a)) = 0)
+    ∧ (∑ a, ((LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+          * (LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+        + (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a))
+          * (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a)))
+        = (4 * c) • (1 : Module.End k R)) := by
+  have hcomm : ∀ a b, LinearMap.mulLeft k (J a) * LinearMap.mulRight k (J b)
+      = LinearMap.mulRight k (J b) * LinearMap.mulLeft k (J a) := fun a b =>
+    (LinearMap.commute_mulLeft_right (J a) (J b)).eq
+  have hA : ∑ a, LinearMap.mulLeft k (J a) * LinearMap.mulLeft k (J a)
+      = c • (1 : Module.End k R) := by
+    rw [mulLeft_casimir, hJ]; ext X; simp [Algebra.smul_def]
+  have hB : ∑ a, LinearMap.mulRight k (J a) * LinearMap.mulRight k (J a)
+      = c • (1 : Module.End k R) := by
+    rw [mulRight_casimir, hJ]; ext X; simp [Algebra.smul_def, Algebra.commutes]
+  refine ⟨?_, ?_⟩
+  · rw [selfSquare_LdotM _ _ hcomm, hA, hB, sub_self]
+  · rw [selfSquare_LsqMsq, hA, hB, ← add_smul, ← two_mul,
+      show (4 : k) * c = 2 * c + 2 * c by ring, add_smul, two_mul]
+
+/-- The three Pauli matrices over a field with `i² = −1`. -/
+def pauliMat {F : Type*} [Field F] (i : F) : Fin 3 → Matrix (Fin 2) (Fin 2) F
+  | 0 => !![0, 1; 1, 0]
+  | 1 => !![0, -i; i, 0]
+  | 2 => !![1, 0; 0, -1]
+
+theorem pauliMat_sq_sum {F : Type*} [Field F] (i : F) (hi : i * i = -1) :
+    ∑ a, pauliMat i a * pauliMat i a = algebraMap F _ 3 := by
+  rw [Fin.sum_univ_three]
+  ext x y
+  fin_cases x <;> fin_cases y <;>
+    simp [pauliMat, hi, Matrix.algebraMap_matrix_apply] <;>
+    norm_num [hi]
+
+/-- **Spin `½`, an even `n`.**  On `End(V_{1/2}) = End(F²)` with `J_a = σ_a / 2`, the
+self-square has `L · M = 0` and `L² + M² + 1 = 2²`: Pauli's `4C + 1 = n²` at `n = 2`, checked
+on actual matrices. -/
+theorem spinHalf_selfSquare {F : Type*} [Field F] (i : F) (hi : i * i = -1) (h2 : (2 : F) ≠ 0) :
+    let J : Fin 3 → Matrix (Fin 2) (Fin 2) F := fun a => (2⁻¹ : F) • pauliMat i a
+    (∑ a, (LinearMap.mulLeft F (J a) + LinearMap.mulRight F (J a))
+        * (LinearMap.mulLeft F (J a) - LinearMap.mulRight F (J a)) = 0)
+    ∧ (∑ a, ((LinearMap.mulLeft F (J a) + LinearMap.mulRight F (J a))
+          * (LinearMap.mulLeft F (J a) + LinearMap.mulRight F (J a))
+        + (LinearMap.mulLeft F (J a) - LinearMap.mulRight F (J a))
+          * (LinearMap.mulLeft F (J a) - LinearMap.mulRight F (J a)))
+        + 1 = ((2 : F) ^ 2) • (1 : Module.End F (Matrix (Fin 2) (Fin 2) F))) := by
+  intro J
+  have hJ : ∑ a, J a * J a = algebraMap F _ (3 / 4 : F) := by
+    have : ∀ a, J a * J a = (4⁻¹ : F) • (pauliMat i a * pauliMat i a) := by
+      intro a; simp only [J, smul_mul_smul_comm]; congr 1; rw [← mul_inv]; norm_num
+    rw [Finset.sum_congr rfl (fun a _ => this a), ← Finset.smul_sum, pauliMat_sq_sum i hi,
+      Algebra.smul_def, ← map_mul]
+    congr 1; ring
+  obtain ⟨h1, h3⟩ := selfSquare_End_pauli J (3 / 4 : F) hJ
+  refine ⟨h1, ?_⟩
+  rw [h3]
+  have h4 : (4 : F) ≠ 0 := by
+    have : (4 : F) = 2 * 2 := by norm_num
+    rw [this]; exact mul_ne_zero h2 h2
+  have : (4 : F) * (3 / 4) = 3 := mul_div_cancel₀ _ h4
+  rw [this]
+  calc (3 : F) • (1 : Module.End F (Matrix (Fin 2) (Fin 2) F)) + 1
+      = ((3 : F) + 1) • (1 : Module.End F (Matrix (Fin 2) (Fin 2) F)) := by rw [add_smul, one_smul]
+    _ = ((2 : F) ^ 2) • 1 := by norm_num
 
 /-! ## The Pauli relation from scale balance
 
