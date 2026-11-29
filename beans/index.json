@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1604,
+      "count": 1606,
       "unit": "open beans"
     }
   },
@@ -28386,6 +28386,20 @@
       "file": "beans/defs/qou-afkd--front-1-resolved-4610-voltvolhe-computed-ρtr-m-ra.md"
     },
     {
+      "id": "qou-afvf",
+      "title": "Illustrate the braid and closure of every identified particle",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T14:06:47Z",
+      "updatedAt": "2026-11-29T14:06:47Z",
+      "preview": "Owner ruling 2026-11-29 (docs/coordination/owner-rulings.md): every particle the paper identifies gets an illustration of its braid and its closure.\n\nDone in PR claude/braid-closure-figures-2026-11-29: electron (σ₀σ₁σ₀, Hopf), muon (σ₀⁴σ₁⁻¹, T(2,4)), figure-eight / Higgs field ((σ₀σ₁⁻¹)², 4₁), tau candidates C0 (Whitehead) and C2a (T(2,6)), and five operator products of H₃(q). Generator: computati",
+      "file": "beans/defs/qou-afvf--illustrate-the-braid-and-closure-of-every-identifi.md"
+    },
+    {
       "id": "qou-afzu",
       "title": "Cite 1511.00400v2.pdf at folio/quantum-observable-universe/lean/QOU/OneLoopEdgeLattice.lean (--…",
       "status": "completed",
@@ -36392,6 +36406,20 @@
       "updatedAt": "2026-08-30T07:29:12Z",
       "preview": "Successor to `qou-6a7w`, which is completed (PR #5857 merged `6f4d0d2a3a`).\nLive on PR #5871.\n\n## The goal\n\n`QOU.MathlibExt.MacdonaldTelescope.PieriStep Q X lam`, i.e.\n\n    Σ_{μ ∈ addableCorners λ}  s_μ(Q,X)  =  ((1 − X)/(1 − Q)) · s_λ(Q,X)\n\nfor general `λ`. Everything it needs to be *stated* exists; the induction is\nwhat is missing.\n\n## What is already in Lean (all on main or #5871, all sorry-fre",
       "file": "beans/defs/qou-dsif--gap-p-the-pieri-step-of-the-macdonald-telescope-th.md"
+    },
+    {
+      "id": "qou-dsmi",
+      "title": "What is τ: lepton word via linking-number generation grading",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-8lxd",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T14:13:24Z",
+      "updatedAt": "2026-11-29T14:14:17Z",
+      "preview": "Owner work item 2026-11-29: \"what is τ\". Ruling row on PR #10328 (commit d2c8dc71a7d): linking number = generation (G1) adopted; τ is a T(2,6)-type lk-3 closure, chosen between two classes by a pre-registered tie-break. Until it reports, the C0 ruling is superseded and no single word is ruled. Sibling of qou-pvu4 (that bean is the m_τ MASS gap; this one is the WORD).\n\nPhoton form (STRICT): 1 + φ₀σ",
+      "file": "beans/defs/qou-dsmi--what-is-τ-lepton-word-via-linking-number-generati.md"
     },
     {
       "id": "qou-dsui",
@@ -63045,7 +63073,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T12:00:00Z",
-      "updatedAt": "2026-11-29T12:00:00Z",
+      "updatedAt": "2026-11-29T13:45:00Z",
       "preview": "Mirror of issue #10323 (owner pick A + B + D, \"lean all you can\", 2026-11-29). Branch claude/project-thread-z2x41a.\n\n- A: Lean, cumulants of S_n = sum(e_i - eps) under a Markov trace on the TL tower are affine in n. File QOU/Observations/QCltMarkovCumulants.lean (kappa3 = n(delta-2eps)v; kappa4 = n(mu4 - 2 delta eps v - 3v^2) + 2 delta eps v).\n- B: ingest FMN mod-phi II (1705.10485), Brandao-Crame",
       "file": "beans/defs/qou-qc3e--error-controlled-averaging-for-trm-cumulant-linea.md"
     },
@@ -89358,14 +89386,14 @@
         "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 262,
+        "total": 263,
         "closed": 88,
-        "open": 174,
+        "open": 175,
         "inProgress": 4,
-        "todo": 170,
+        "todo": 171,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.33587786259541985
+        "share": 0.33460076045627374
       },
       {
         "id": "qou-5vkl",
@@ -89383,9 +89411,9 @@
         "share": 0.6623853211009174
       }
     ],
-    "orphanOpen": 62,
-    "openTotal": 1604,
-    "coveredOpen": 1535,
+    "orphanOpen": 63,
+    "openTotal": 1606,
+    "coveredOpen": 1536,
     "duplicateIds": 0
   }
 }
