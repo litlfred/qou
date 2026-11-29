@@ -69,7 +69,7 @@ BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
 LEAN_LIBS=(MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion)
 ACTIONLINT_MIN="1.7.12"
-TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs lean-refs)
+TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs lean-refs lean-kg)
 
 ONLY="" JSON_OUT="" WRITE_BASELINE=0
 while [ $# -gt 0 ]; do
@@ -352,6 +352,15 @@ run_lean_refs() {
   put lean-refs "$n" "block lean.refs that resolve to no Lean declaration or module"
 }
 
+# Library Lean modules with no node in the paper's knowledge graph: no block's
+# lean.ref names the module or a declaration in it (scripts/lean-kg-coverage.py;
+# ledger docs/audits/lean-kg-coverage.json). Owner, 2026-11-28.
+run_lean_kg() {
+  local out
+  out=$($NICE python3 -I scripts/lean-kg-coverage.py --count 2>/dev/null) || { skip lean-kg:needs-block "lean-kg-coverage.py failed"; return; }
+  put lean-kg:needs-block "$(printf '%s\n' "$out" | awk -F'\t' '$1=="lean-kg:needs-block"{print $2}')" "library Lean modules with no KG node (no block lean.ref)"
+}
+
 want ruff       && run_ruff
 want clippy     && run_clippy
 want rustfmt    && run_rustfmt
@@ -365,6 +374,7 @@ want term-links && run_term_links
 want lean-callouts && run_lean_callouts
 want internal-refs && run_internal_refs
 want lean-refs  && run_lean_refs
+want lean-kg    && run_lean_kg
 
 # ---------------------------------------------------------------- compare
 python3 - "$RESULTS" "$BASELINE" "$WRITE_BASELINE" "${JSON_OUT:-}" <<'PY'
