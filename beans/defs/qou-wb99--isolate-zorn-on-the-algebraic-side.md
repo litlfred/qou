@@ -23,4 +23,5 @@ Owner go (litlfred, 2026-11-29, verbatim): "Then clear the cheap ones. Make sure
 - Slice 1 (cycle counting): PR https://github.com/litlfred/qou/pull/10413 (issue #10412). numCycles is now Fintype.card (computable). 20 declarations go from S3 to S2.
 - Slice 1 merged.
 - Slice A (Young-tableau counts): PR https://github.com/litlfred/qou/pull/10417 (issue #10415), branch claude/project-thread-7tjf9f. numStandardYoungTableaux and numSYT are now Fintype.card over Fintype.ofFinite, with *_eq_natCard bridges. 82 cone modules build. Zorn without ℝ/ℂ over the rebuilt modules: 388 → 362. Lower the ratchet baseline from the post-merge census.
-- Next: fDimSkew (skew count, same pattern), then finrank over matrix and Hecke algebras with a standard basis.
+- Slice A merged 2026-11-29 (PR #10417), including fDimSkew (18 more skew declarations leave Zorn).
+- Next: finrank over matrix and Hecke algebras with a standard basis (waits on the owner).
