@@ -22,7 +22,7 @@
     "toric-ideal",
     "groebner-fan"
   ],
-  "leanRef": "qou:ToricConicOpt.NuclearChamberGS.gPhys_strict_cost_decrease_of_chamber",
+  "leanRef": "qou:QOU.MathlibInfra.gPhys_strict_cost_decrease_of_chamber",
   "text": "nuclear-chamber-groebner-basis-proof.md",
   "provenance": "authored"
 }

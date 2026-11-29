@@ -25,6 +25,9 @@
     "littlewood-richardson",
     "support-contraction"
   ],
+  "defines": [
+    "fusion-process"
+  ],
   "leanRef": "qou:QOU.Confinement.Interactions.FusionProcessBlock.Process.isRearrangement",
   "text": "fusion-process.md",
   "leanSource": "fusion-process.lean",

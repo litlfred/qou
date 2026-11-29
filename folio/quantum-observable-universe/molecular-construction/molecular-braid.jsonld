@@ -24,6 +24,9 @@
     "covalent-bond",
     "iterative-construction"
   ],
+  "defines": [
+    "molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.MolecularBraid",
   "text": "molecular-braid.md",
   "leanSource": "molecular-braid.lean",

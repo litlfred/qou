@@ -1,0 +1,105 @@
+{
+  "engine": "mpmath+sympy",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-11-28T21:43:04.283794+00:00",
+  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
+  "assertions": [
+    {
+      "name": "nine_strand_cabled_atom_trace_factorization_rel_err",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-100",
+      "source": "Direct 9-strand Coxeter/Hecke Markov trace matches (2z-h)(z-h)*Pp*Pn*Pe to < 1e-105"
+    },
+    {
+      "name": "star_interleaved_tree_trace_factorization_rel_err",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-100",
+      "source": "Non-sequential star-interleaved 9-strand tree matches tr_treeBondExpr to < 1e-105"
+    },
+    {
+      "name": "bare_bond_z0_exact_vanishing",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-105",
+      "source": "6-strand pp-bonded word vanishes identically at z = 0 (tr_cabledAtomTree_eq_zero_of_bare_bond)"
+    },
+    {
+      "name": "convention_d_cleared_polynomial_rel_err",
+      "computed": "1.30211667843e-111",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-100",
+      "source": "(q^2+1)^2 * tr_z(W_atom) matches CommRing cleared Convention-D formula to < 1e-105"
+    },
+    {
+      "name": "geng_marshak_cubic_factorization_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "6 yQ^3 - 3 yu^3 - 3 yd^3 + 2 yL^3 - ye^3 == -18 yQ (yu - 4 yQ)(yu + 2 yQ) over Z[yQ, yu]"
+    },
+    {
+      "name": "geng_marshak_derives_ribbon_gmn_all_8_states",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "6 Y(s) == 2 T(s) - 3(2 I_3(s)) and 3(2 I_3(s)) + 6 Y(s) == 2 T(s) across all 8 chiral states"
+    },
+    {
+      "name": "z6_cyclic_subgroup_order_six_generated",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "addOrderOf([Y_2(Q_L)]) == 6 in (1/3 Z)/2Z ~= Z_6, generating all 6 residues"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "atomic-trace-and-ribbon-hypercharge-probe",
+  "scriptFile": "atomic_trace_and_ribbon_hypercharge_probe.py",
+  "scriptHash": "cac80ce5dd59",
+  "scriptCommitSha": "bc6733ae2f97b1ea51d16a5d21598b724f6b40a6",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/atomic_trace_and_ribbon_hypercharge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/atomic_trace_and_ribbon_hypercharge_probe.py"
+  },
+  "description": "85-dps direct Coxeter/Markov-trace verification of 9-strand cabled atomic braid factorization (qou-5zl1: sequential & star-interleaved trees, z=0 bare-bond vanishing, Convention-D cleared form) and exact symbolic verification of Z_6 ribbon hypercharge generation + non-fitted Geng-Marshak (1989) anomaly uniqueness (qou-qvpl).",
+  "parameters": {
+    "q0_proton_85dps": "1.1099785827513808075916690956107688798744991218736",
+    "Pp_zD_85dps": "0.5443700781796951822125780307547521634887555466715354801758890397503298867356537328373",
+    "Pn_zD_85dps": "0.4152946400093759016542811772706068106240211600852148226763812084147297067153399514255",
+    "Pe_zD_85dps": "0.6911664783584445261477195309790462066142411186781419511554914566083454946856524060101"
+  },
+  "data": {
+    "tr_direct_9strand_85dps": "0.06409776841299508411736355870526513735395503715609838660872570849381073824868971147488",
+    "z6_distinct_first_gen_residues": [
+      0,
+      1,
+      3,
+      4
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

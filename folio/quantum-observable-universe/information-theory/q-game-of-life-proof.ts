@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:q-game-of-life",
-  title: "Proof of q game of life",
+  title: "Proof of the quantum Game of Life (q-GoL) as a Toffoli-defined aether automaton",
   uses: ["prop:q-game-of-life"],
   cites: [
     "squier1984",

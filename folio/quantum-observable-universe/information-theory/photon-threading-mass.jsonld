@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Mass as photon threading cost",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-mass-identity"
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy"
   ],
   "tags": [
     "mass",

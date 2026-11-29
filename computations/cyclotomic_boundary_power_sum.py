@@ -157,6 +157,8 @@ def main() -> int:
                     both.append([j, r])
     print("c | a1 at non-triangular (j, r, n):", s1_integral, "; also c | 2 a2:", both)
     out = {"description": "Power-sum test on the cleared tail P_n of D(n); see module docstring.",
+           "q0Anchor": "independent",
+           "q0AnchorReason": "exact integer polynomial arithmetic on D(n); no substrate q0 is read",
            "checked_against_exact_tails": [10, N_EXACT], "range": [10, N],
            "not_settled_by_test": open_n, "rows": rows,
            "closed_form_scan": {"j_max": J, "c_divides_a1_nontriangular": s1_integral,

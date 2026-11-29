@@ -5,7 +5,7 @@ block.  Substituting in
 ([knot factor](#prop:knot-factor-spectral-form)) and applying the
 amphicheiral corollary
 ([amphicheiral](#cor:knot-factor-amphicheiral)) componentwise gives
-$(1 - h^2)^k$.  $\square$
+$(1 - h^2)^k$.
 
 **Application.** ${}^4\mathrm{He}$ is a Borromean-$2$ configuration;
-its knot factor is $(1 - h^2)^2$, a derived value.
+its knot factor is $(1 - h^2)^2$, a derived value. $\square$

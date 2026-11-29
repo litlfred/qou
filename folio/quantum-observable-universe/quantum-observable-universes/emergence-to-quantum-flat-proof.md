@@ -20,7 +20,7 @@ $\det(g_V) = 1$ of [$\mathrm{SU}(2)$ emergence](#thm:su2-emergence): $B$ is
 $\mathrm{Ad}(P)$-valued with $\mathrm{tr}B = 0$, i.e.
 $\mathfrak{su}_q(2)$-valued rather than $\mathfrak{gl}_q(2)$-valued.
 
-*Step 3: Simplicity plus :refterm[quantum flatness]{#quantum-flatness} gives the instanton
+*Step 3: Simplicity plus :refterm[quantum flatness]{#quantum-flatness} gives the :refterm[instanton]{#categorical-instanton}
 equation.*
 Imposing the simplicity constraint
 $B \in \Gamma(\Lambda^+\!H^* \otimes \mathrm{Ad}(P))$

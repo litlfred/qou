@@ -25,6 +25,9 @@
     "groupoid",
     "action"
   ],
+  "defines": [
+    "gauge-action-groupoid"
+  ],
   "leanRef": "qou:QOU.StandardModel.GaugeActionGroupoid",
   "text": "gauge-action-groupoid.md",
   "leanSource": "gauge-action-groupoid.lean",

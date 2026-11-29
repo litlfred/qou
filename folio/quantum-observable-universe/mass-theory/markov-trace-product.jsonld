@@ -24,7 +24,7 @@
     "hecke-algebra",
     "vertex-operator"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.Hecke.markov_trace_product",
+  "leanRef": "qou:QOU.Hecke.markov_trace_product",
   "text": "markov-trace-product.md",
   "provenance": "authored"
 }

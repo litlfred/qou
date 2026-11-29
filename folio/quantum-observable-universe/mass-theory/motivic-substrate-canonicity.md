@@ -1,7 +1,7 @@
-**Canonicity of the aether.** Three observations factor through $\mathcal{S}_{\mathrm{mot}}$ rather than any single realization:
+**Canonicity of the :refterm[aether]{#aether}.** Three observations factor through $\mathcal{S}_{\mathrm{mot}}$ rather than any single realization:
 - **Mass formulas.** The topological mass of a knot ([motivic mass measure](#def:motivic-mass-measure)) is a class $\mathfrak{m}_{\mathrm{mot}}(\beta) \in \widehat{\mathcal{M}}$, not a real number. The real-valued mass arises only after applying $\rho_\infty$.
 - **Adelic factorisation.** The global zeta integral $\mathcal{Z}(s)$ of the [adelic base ring](#def:adelic-base-ring) factorises as a restricted product $\prod_v \zeta_v(s)$. This is the realization-tower factorisation $\rho_{\mathrm{tot}} = \prod_v \rho_v$ applied to a single motivic class.
-- **Habiro evaluation.** The Habiro ring $\widehat{\mathbb{Z}[q]}$ is the universal target of the non-archimedean realizations of $\mathcal{S}_{\mathrm{mot}}$. The functor $\rho_p$ evaluates a motivic class at the level-$p$ root of unity. The inverse limit over $p$ recovers the Habiro completion.
+- **Habiro evaluation.** The :refterm[Habiro ring]{#habiro-ring} $\widehat{\mathbb{Z}[q]}$ is the universal target of the non-archimedean realizations of $\mathcal{S}_{\mathrm{mot}}$. The functor $\rho_p$ evaluates a motivic class at the level-$p$ root of unity. The inverse limit over $p$ recovers the Habiro completion.
 
 Every algebraic invariant taking values in $\mathbb{R}$, $\mathbb{Q}_p$, or the Habiro ring is the realization at some place $v$ of a single motivic class living in $\widehat{\mathcal{M}}$.
 

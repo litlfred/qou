@@ -1,5 +1,5 @@
 **Key identity.**
-The threading link's reduced Alexander weight sets the ring-closure barrier. For $T(2,6)$:
+The :refterm[threading link]{#threading-link}'s reduced Alexander weight sets the ring-closure barrier. For $T(2,6)$:
 
 $$
   \tilde\Delta_{T(2,6)}(q)
@@ -23,4 +23,4 @@ $$
   \qquad (|q| \approx 1).
 $$
 
-The threading carries **half the reduced Alexander weight** of the pairwise construction. This propagates into the crossing energy, halving the predicted ring-closure barrier.
+The threading carries **half the reduced Alexander weight** of the pairwise construction. This propagates into the :refterm[crossing energy]{#crossing-energy}, halving the predicted ring-closure barrier.

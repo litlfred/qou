@@ -6,6 +6,7 @@ export default corollary({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "cor:spectral-decomposition-qvalue",
+  uses: ["prop:rj-canonical-inner-product", "prop:beta-decay-transfer-matrix"],
   title:
     "Spectral decomposition of the $\\mathcal{Q}_q$-value over the torus knot basis of $\\Sigma_4$",
   tags: [
@@ -23,7 +24,7 @@ export default corollary({
     "self-duality",
     "hilbert-space-completeness",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.spectral_decomposition_qvalue",
+  lean: { ref: "qou:QOU.Archimedean.spectral_decomposition_qvalue",
     validation: "not_checked",
   },
   computation: {

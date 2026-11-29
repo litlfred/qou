@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quantum-planck-constant",
+  defines: ["quantum-planck-constant"],
   title: "Quantum Planck Constant",
   tags: ["planck", "deformation"],
   lean: { ref: "qou:QOU.quantumPlanckConstant",

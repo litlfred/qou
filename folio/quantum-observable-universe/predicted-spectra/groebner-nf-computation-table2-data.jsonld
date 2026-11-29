@@ -13,7 +13,7 @@
   ],
   "label": "tbl:groebner-nf-computation-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:groebner-nf-computation",
+  "title": "Coxeter-length histogram polynomials $\\sum_\\ell h(\\ell) r^\\ell$ as $r$-factorial products",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-groebner-nf-computation"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "prf:trace-ratio-observable",
   "kind": "proof",
-  "title": "Proof of trace ratio observable",
+  "title": "Proof of the physical observable: ratio of Markov-traced generator volumes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-trace-ratio-observable"
   ],

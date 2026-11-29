@@ -1,4 +1,4 @@
-Let $\mathfrak{S}_q$ be the categorical action. The three variational equations are:
+Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}. The three variational equations are:
 
 1. **Gravity (vary $\int_A$)**: $\delta\mathfrak{S}_q / \delta\!\int_A = 0$ is postulated to yield the *categorical Einstein equation* (treated here as an independent hypothesis rather than derived by an explicit variation):
    $$
@@ -12,7 +12,7 @@ Let $\mathfrak{S}_q$ be the categorical action. The three variational equations 
    $$
    where $J_\psi = \psi^* \otimes D_\nabla\psi - D_\nabla\psi^* \otimes \psi$ is the matter current.
 
-3. **Matter (vary $\psi$)**: $\delta\mathfrak{S}_q / \delta\psi = 0$ yields the *categorical transport equation*:
+3. **Matter (vary $\psi$)**: $\delta\mathfrak{S}_q / \delta\psi = 0$ yields the *:refterm[categorical transport equation]{#categorical-transport}*:
    $$
      D_\nabla\psi =  0.
    $$

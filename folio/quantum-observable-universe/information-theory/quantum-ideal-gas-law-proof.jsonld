@@ -13,7 +13,7 @@
   ],
   "label": "prf:quantum-ideal-gas-law",
   "kind": "proof",
-  "title": "Proof of quantum ideal gas law",
+  "title": "Proof of Quantum ideal gas law",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law"
   ],

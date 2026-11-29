@@ -1,0 +1,46 @@
+18
+
+er 0 0
+Ad; J(a,0,0) = (eal eye cl) pourrh={ 0 e® 0 | EH
+0 O et
+
+Dans l’autre sens
+Adj(a, 0,0) = (e'-a, 0,0)
+On choisit de faire s = t. Alors il faut quels que soient r et s
+
+(a',0',c) = JAdn(a, 0,0) = AdnJ(a,0,0) = (a’, eh, ec)
+
+car l'égalité centrale doit être vraie quel que soit h € H. La seule solution est que
+b' = € = 0 quel que soit a € C. On procède de la même manière pour les deux autres
+sous-espaces et on trouve que J préserve , m et n. Sur ces sous-espaces de dimension 2,
+ce ne peut-être que la rotation d’angle + par rapport à (.|-)|x, (-|-)|mxm ou (-|.)|nxae D
+
+On note dans la suite €1, €2, €3 les nombres, égaux à +1, tels que
+J (a,b,c) = (e1a, —€2b, eac)
+
+Puisqu’on connait la connexion de Levi-Civita V on peut calculer VJ. En exprimant
+qu’il doit être antisymétrique :
+
+(Vx J)¥ =—-(Vy J)X
+
+on obtient des conditions sur €1, €2,€3 et a, 3,7. Les trois sous-espaces étant préservés
+par J, (VxJ)Y =0 dès que X,Y appartiennent au même. Les autres cas donnent :
+
+(27) Bla tes) = (1—)(e1 + €2)
+y(a +e) = (1—a)(e+e)
+
+Si les trois signes sont égaux a = 1—a, c’est à dire a = à puis B= y= 3. En reportant
+dans (26) on trouve r = s = t, c’est à dire que g est un multiple strictement positif de la
+métrique NK connue. S’il y a deux signes distincts en revanche toutes les lignes de (27)
+sont nulles c’est à dire VJ = 0 et selon desquels il s’agit un paramètre dans l’écriture de
+la métrique est égal à la somme des deux autres. On appelle ces métriques g\,, (quand a
+est nul : les coefficients de la métrique sont alors s = À, = pet r = A+}), g\, (lorsque
+8 = 0) et g\, (7 = 0), pour chaque couple de nombres (A, y) strictement positifs. On a
+démontré la
+
+Proposition 5.4. L'espace des drapeaux peut-être muni d'une seule métrique stricte-
+ment NK homogène, trois-symétrique, à un changement d'échelle près, et des seules
+métriques kähleriennes homogènes g\u, Dp et Kw À, €]0; +00[. Ces dernières, lorsque
+À = y, correspondent, à un changement d'échelle près, à la métrique kählerienne na-
+turelle de l’espace de twisteur de CP(2), la fibration étant réalisée de trois façons dif-
+férentes à partir de F(1,2).

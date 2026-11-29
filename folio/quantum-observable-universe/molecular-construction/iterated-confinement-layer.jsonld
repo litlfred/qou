@@ -30,7 +30,10 @@
     "reduced-cost",
     "renormalization"
   ],
-  "leanRef": "qou:ToricConicOpt.ConfinementLayerTower.ConfinementLayer",
+  "defines": [
+    "iterated-confinement-layer"
+  ],
+  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer",
   "text": "iterated-confinement-layer.md",
   "provenance": "authored"
 }

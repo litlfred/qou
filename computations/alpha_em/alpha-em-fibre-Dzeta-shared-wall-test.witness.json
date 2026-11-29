@@ -25,7 +25,7 @@
   "durationMs": 5,
   "computation": "alpha-em-fibre-Dzeta-shared-wall-test",
   "scriptFile": "alpha_em_fibre_Dzeta_shared_wall_test_probe.py",
-  "scriptHash": "7675c3882e78",
+  "scriptHash": "0196cc7e9937",
   "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
   "precisionMetadata": {
     "compute_dps": 70,

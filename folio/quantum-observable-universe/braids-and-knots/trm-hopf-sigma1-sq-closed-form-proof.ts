@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:trm-hopf-sigma1-sq-closed-form",
-  title: "Proof of trm hopf sigma1 sq closed form",
+  title: "Proof of Closed form for the canonical Markov trace of $\\sigma_1^2$ (positive Hopf braid)",
   uses: ["prop:trm-hopf-sigma1-sq-closed-form"],
   authorNotes: [
     {

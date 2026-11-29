@@ -35,6 +35,9 @@
     "state-operator-correspondence",
     "R-matrix"
   ],
+  "defines": [
+    "vertex-operator"
+  ],
   "leanRef": "qou:QOU.VertexOperator",
   "text": "vertex-operator.md",
   "leanSource": "vertex-operator.lean",

@@ -26,7 +26,7 @@
     "chirality",
     "knot-operator"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.GammaGammaGeneration.gamma_gamma_span_top",
+  "leanRef": "qou:QOU.Archimedean.GammaGammaGeneration.gamma_gamma_span_top",
   "text": "gamma-gamma-generates-particles.md",
   "leanSource": "gamma-gamma-generates-particles.lean",
   "provenance": "authored"

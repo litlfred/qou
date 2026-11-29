@@ -13,7 +13,7 @@
   ],
   "label": "tbl:sigma-shell-from-beta-chain-derivation-table-data",
   "kind": "table",
-  "title": "Data table from conj:sigma-shell-from-beta-chain-derivation",
+  "title": "Evaluation of staircase-partition $(3,2,1)$ shell-coupling factors on the deuteron braid at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-sigma-shell-from-beta-chain-derivation"
   ],

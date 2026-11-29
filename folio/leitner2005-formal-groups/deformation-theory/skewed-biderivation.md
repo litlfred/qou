@@ -1,0 +1,1 @@
+**Proposition 2.2.3.** Let $k$ be a $\mathbb{Q}$-algebra. Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $k$. Let $\pi_<$ be as in (2.2.2) for the choice of an ordered basis $\mathfrak{g} = k\langle x_1 < \dots < x_n\rangle$. Then $\pi_<$ is a bi-derivation on $S\mathfrak{g}$.

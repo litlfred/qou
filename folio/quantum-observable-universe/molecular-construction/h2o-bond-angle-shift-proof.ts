@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:h2o-bond-angle-shift",
-  title: "Proof of h2o bond angle shift",
+  title: "Proof of Bent angle as a quadratic-well shift",
   uses: ["prop:h2o-bond-angle-shift"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling proves this inequality over $\\mathbb{R}$." },

@@ -13,7 +13,7 @@
   ],
   "label": "prf:adelic-reeb-restricted-product",
   "kind": "proof",
-  "title": "Proof of adelic reeb restricted product",
+  "title": "Proof of Restricted-product structure of the Reeb $\\omega$-order: additivity over places and local--global squeeze",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-adelic-reeb-restricted-product"
   ],

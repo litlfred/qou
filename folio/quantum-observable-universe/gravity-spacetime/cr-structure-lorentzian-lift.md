@@ -43,7 +43,7 @@ indiscernibility quotients the $n$-strand braid algebra modulo the null radical
 of the Jones--Markov trace ($z = q^3/(q^2 + 1)$, nontrivial for $n \ge 3$) onto
 the planar Temperley--Lieb algebra
 ([Temperley--Lieb trace-radical quotient](#ex:rieffel-quotient-temperley-lieb));
-Marc A. Rieffel's Lipschitz seminorm built from the categorical Dirac operator
+Marc A. Rieffel's Lipschitz seminorm built from the :refterm[categorical Dirac operator]{#categorical-dirac-operator}
 induces a faithful Kantorovich--Rubinstein transport metric on the quotient
 state space
 ([Rieffel quotient faithfulness](#rem:rieffel-metric-quotient-faithfulness),
@@ -55,5 +55,5 @@ fibre $K = \partial_\sigma$, contact twist forces $\mathrm{Ric}(K, K) = 1/2 \neq
 ruling out a vacuum Einstein metric $\mathrm{Ric} = \Lambda g_\theta$; deriving
 dynamical Einstein field equations
 $\delta G_{ab} k^a k^b = (8\pi G/c^4)\,\delta T_{ab} k^a k^b$ for metric
-perturbations of $(C(M^3), g_\theta)$ from the categorical action is not
+perturbations of $(C(M^3), g_\theta)$ from the :refterm[categorical action]{#categorical-action} is not
 established in this paper and remains conjectural.

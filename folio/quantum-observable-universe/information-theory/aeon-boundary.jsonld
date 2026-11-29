@@ -29,6 +29,9 @@
     "big-bang",
     "cyclic-cosmology"
   ],
+  "defines": [
+    "aeon-boundary"
+  ],
   "leanRef": "qou:QOU.aeonBoundary",
   "text": "aeon-boundary.md",
   "leanSource": "aeon-boundary.lean",

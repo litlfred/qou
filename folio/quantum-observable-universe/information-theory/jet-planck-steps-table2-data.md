@@ -1,6 +1,6 @@
 | Step | Jet | New particles | Antiparticles | Chirality | New structure |
 |:----:|-----|--------------|---------------|:---------:|---------------|
-| 0 | value $a_0$ | photon $\gamma$ | (self) | — | fiber value |
+| 0 | value $a_0$ | :refterm[photon]{#photon} $\gamma$ | (self) | — | fiber value |
 | 1 | linear | $\nu$ | $\nu^{\sigma}$ (orientation only) | no | transport, winding |
 | 2 | quadratic | gluon $g$, primary $e^-$ ($2^2_1$) | (self), $e^+$ | oriented | curvature, linking |
 | 3 | cubic | backup $e^-$, partners of $u$, $d$ | backup $e^+$, partners of $d$, $u$ | yes | torus chirality, $\varphi$, $B_3$ |

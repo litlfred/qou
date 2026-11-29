@@ -1,4 +1,4 @@
-The appendix so far treats the aether parameter $q = 1 +
+The appendix so far treats the :refterm[aether parameter]{#aether-parameter} $q = 1 +
 \varepsilon$ as a **single global element** of the valuation ring
 $\mathcal{O} \subset \mathbf{No}$. This conjecture proposes a
 richer structure: $\varepsilon$ is a **sheaf** of infinitesimals

@@ -31,7 +31,7 @@
     "reduced-cost",
     "star-positivity"
   ],
-  "leanRef": "qou:ToricConicOpt.ConfinementLayerTower.ConfinementLayer",
+  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer",
   "text": "confinement-layer-operator-selection.md",
   "provenance": "authored"
 }

@@ -3,7 +3,7 @@ The following ledger consolidates the epistemic status of every structural ingre
 | Ingredient | Status | Where |
 |---|---|---|
 | Gauge symmetry as action groupoid; reversal, gauge equivalence, residual-symmetry monoid | proved | [gauge action groupoid](#def:gauge-action-groupoid) |
-| Braid group onto $H_n(q)$ by the Hecke relation | standard | [Hecke algebra from braiding](#rem:hecke-algebra-from-braiding) |
+| :refterm[Braid group]{#braid-group} onto $H_n(q)$ by the Hecke relation | standard | [Hecke algebra from braiding](#rem:hecke-algebra-from-braiding) |
 | Fibre gauge group $\mathrm{Aut}^{\otimes}(\tau) \cong \mathrm{SU}(2)$ | proved in the framework | [$\mathrm{SU}(2)$ emergence](#thm:su2-emergence) |
 | Faithful Hecke realization of gauge automorphisms | conjectural. Via the canonical quotient on $B_n$: proved for $n = 2$ (iff $q$ is not a root of unity); faithful at generic $q$ for $n = 3, 4$ (Burau, literature); **open problem** for $n \geq 5$ | [Hecke realization](#conj:gauge-hecke-realization) |
 | Coulomb charge $Q = w/2$ | derived, no fitted scale | [Coulomb charge](#def:coulomb-charge) |

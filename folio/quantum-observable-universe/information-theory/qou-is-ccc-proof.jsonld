@@ -13,7 +13,7 @@
   ],
   "label": "prf:qou-is-ccc",
   "kind": "proof",
-  "title": "Proof of qou is ccc",
+  "title": "Proof of Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qou-is-ccc"
   ],

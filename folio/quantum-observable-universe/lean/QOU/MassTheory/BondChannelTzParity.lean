@@ -214,9 +214,17 @@ theorem bondL_pp_ne_nn {q : ℝ} (hh0 : 0 < hq q) (hh1 : hq q < 1)
 
 Two-row partitions `λ = (a,b) ⊢ A` are the isospin multiplets, with
 `T = (a−b)/2` and `|N − Z| = a − b = 2T` (bean `qou-xwur`); the Wenzl weight of
-the multiplet is the quantum dimension `[2T+1]_q`.  Indexed by the integer
-projection here, since that is what a parity statement needs. -/
-noncomputable def multipletWeight (q : ℝ) (tz : ℤ) : ℝ := qInt q (2 * tz.natAbs + 1)
+the multiplet is the balanced quantum dimension `[2T+1]_q` (`QOU.QInteger.qIntBal`,
+reconciled under `qou-qint` `D2`/`D3`/`D4` — previously resolved bare `qInt` to
+geometric `QOU.MathlibExt.qIntGeo`).  Indexed by the integer projection here,
+since that is what a parity statement needs. -/
+noncomputable def multipletWeight (q : ℝ) (tz : ℤ) : ℝ :=
+  QOU.QInteger.qIntBal q (2 * tz.natAbs + 1)
+
+/-- **The multiplet weight is bar-even under `q ↦ q⁻¹` (`D2`, `qou-qint`).** -/
+theorem multipletWeight_bar_even (q : ℝ) (tz : ℤ) :
+    multipletWeight q⁻¹ tz = multipletWeight q tz :=
+  QOU.QInteger.qIntBal_bar_even_canonical q (2 * tz.natAbs + 1)
 
 /-- **The multiplet weight is even in `T_z`, for every `q`.**
 

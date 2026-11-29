@@ -31,7 +31,7 @@
     "hecke-algebra",
     "categorical-density"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.atomicMassGBNF",
+  "leanRef": "qou:QOU.BraidKnot.GBNFAlgebra.atomicMassGBNF",
   "text": "atomic-mass-gb-nf.md",
   "leanSource": "atomic-mass-gb-nf.lean",
   "provenance": "authored"

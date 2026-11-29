@@ -29,7 +29,7 @@
     "self-conjugate-cells",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.BringsSurface.TwoFiltrationBridgeSmallCases.bridge_small_cases",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeSmallCases.bridge_small_cases",
   "text": "two-filtration-bridge-small-cases.md",
   "provenance": "authored"
 }

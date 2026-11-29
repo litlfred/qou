@@ -1,4 +1,4 @@
-*Let $\mathrm{tr}$ be a Markov trace with parameter $z$ on the Hecke tower, and let the constituent vacuum $\mathcal{B}_K^{\mathrm{vac}} \in H_{3A}(q)$ be the product of $Z$ proton and $N$ neutron block words on disjoint $3$-strand windows (generators $3k, 3k+1$ for block $k$), with no interface crossings. For a generator $\sigma_g$ carrying the accumulated factor $W_g = \alpha_g\,\sigma_g + \beta_g$, define $\hat V_g := \mathrm{tr}(W_g)$. Then*
+*Let $\mathrm{tr}$ be a Markov trace with parameter $z$ on the Hecke tower, and let the constituent vacuum $\mathcal{B}_K^{\mathrm{vac}} \in H_{3A}(q)$ be the product of $Z$ :refterm[proton]{#categorical-proton} and $N$ :refterm[neutron]{#categorical-neutron} block words on disjoint $3$-strand windows (generators $3k, 3k+1$ for block $k$), with no interface crossings. For a generator $\sigma_g$ carrying the accumulated factor $W_g = \alpha_g\,\sigma_g + \beta_g$, define $\hat V_g := \mathrm{tr}(W_g)$. Then*
 
 $$
   \hat V_g \;=\; \beta_g + \alpha_g\, z,

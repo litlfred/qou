@@ -24,7 +24,7 @@
     "crossing-multiplicity",
     "deuteron"
   ],
-  "leanRef": "qou:QOU.Nuclear.InterfaceScalar.content_keyed_interface_refuted",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.content_keyed_interface_refuted",
   "text": "content-keyed-interface-refuted.md",
   "provenance": "authored"
 }

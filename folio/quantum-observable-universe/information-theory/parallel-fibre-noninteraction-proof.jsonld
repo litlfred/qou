@@ -13,7 +13,7 @@
   ],
   "label": "prf:parallel-fibre-noninteraction",
   "kind": "proof",
-  "title": "Proof of parallel fibre noninteraction",
+  "title": "Proof of Parallel placement of one-dimensional channels forms a commutative monoid",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-parallel-fibre-noninteraction"
   ],

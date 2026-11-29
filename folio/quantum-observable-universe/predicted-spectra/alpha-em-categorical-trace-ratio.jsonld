@@ -28,7 +28,7 @@
     "algebraic-identity",
     "bring-complex"
   ],
-  "leanRef": "qou:QOU.MassTheory.ArchimedeanUniverse.alpha_em_categorical_trace_ratio",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.alpha_em_categorical_trace_ratio",
   "text": "alpha-em-categorical-trace-ratio.md",
   "leanSource": "alpha-em-categorical-trace-ratio.lean",
   "provenance": "authored"

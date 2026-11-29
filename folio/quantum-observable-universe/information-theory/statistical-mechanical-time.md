@@ -1,4 +1,4 @@
-The information-theoretic time acts as a strict counting measure on discrete Reeb operations. The passage to a smooth time coordinate entails a statistical coarse-graining, structurally analogous to the emergence of thermodynamic quantities from microscopic dynamics.
+The :refterm[information-theoretic time]{#information-theoretic-time} acts as a strict counting measure on discrete Reeb operations. The passage to a smooth time coordinate entails a statistical coarse-graining, structurally analogous to the emergence of thermodynamic quantities from microscopic dynamics.
 
 **The analogy.**
 See [Table](#tbl:statistical-mechanical-time-table-data).
@@ -10,12 +10,12 @@ At $q = q_0$ ([local aether $q$](#prop:local-aether-q)), one has $t_P \approx 10
 
 Conversely, at $q = 1.01$ ($t_P \approx 101$), fluctuations drop to $O(1/\sqrt{101}) \approx 10\%$. At $q = 1.001$, they fall to $\sim 3\%$ and time effectively smooths.
 
-**Exceptional divisor dynamics at each scale.**
+**:refterm[Exceptional divisor]{#exceptional-divisor} dynamics at each scale.**
 At the Big Bang ($t_P = 1$), each Planck unit captures exactly one braiding evaluation on the exceptional divisor. The link-length resolution increases by precisely one crossing per tick. Dynamics remain fully resolved. The Julia set iteration $f_q$ executes once.
 
 At $q = q_0$ ($t_P \approx 10$), each Planck unit executes $\sim 10$ braiding evaluations. The exceptional divisor undergoes $\sim 10$ iterations of $f_q$. The aggregate effect resolving $10$ crossings is fully observable. However, the intermediate states cannot be individually resolved at the Planck scale.
 
-At the classical limit ($t_P \to \infty$), infinitely many iterations fill each unit. The Julia set dynamics degenerates into continuous Reeb flow. The orbit structure flattens into the smooth invariant measure $\mu_J$.
+At the :refterm[classical limit]{#classical-limit-functor} ($t_P \to \infty$), infinitely many iterations fill each unit. The Julia set dynamics degenerates into continuous Reeb flow. The orbit structure flattens into the smooth invariant measure $\mu_J$.
 
 **Connection to jet prolongation.**
-Each Reeb operation executes exactly one jet prolongation. The $\sim 10$ jet prolongations occurring within a single Planck time generate a statistical jet, which averages the intermediate polynomial orders. The continuous limit ($q \to 1$) recovers the analytic germ $J^\infty E$. The smooth Taylor series arises as the thermodynamic limit of the discrete jet tower.
+Each Reeb operation executes exactly one jet prolongation. The $\sim 10$ jet prolongations occurring within a single :refterm[Planck time]{#planck-time} generate a statistical jet, which averages the intermediate polynomial orders. The continuous limit ($q \to 1$) recovers the analytic germ $J^\infty E$. The smooth Taylor series arises as the thermodynamic limit of the discrete jet tower.

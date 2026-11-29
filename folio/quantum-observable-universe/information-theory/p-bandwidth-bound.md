@@ -2,4 +2,4 @@ A skein evaluation on a link $L = \hat{\beta}$ with $c = 3N$ crossings lies in t
 $$
   t(c) \leq \mathfrak{B}(q)^{-1} \mathrm{poly}(c)
 $$
-Planck steps, where $\mathfrak{B}(q) = q\eta_q / (q-1)^2$ is the information bandwidth per Planck time.
+Planck steps, where $\mathfrak{B}(q) = q\eta_q / (q-1)^2$ is the :refterm[information bandwidth]{#information-bandwidth} per :refterm[Planck time]{#planck-time}.

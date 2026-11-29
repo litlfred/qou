@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chinta-jorgenson-karlsson-smajlovic2025",
+  "library": {
+    "docId": "chinta-2025-j-phys-a-math-theor-58-035203",
+    "dir": "library/chinta-2025-j-phys-a-math-theor-58-035203",
+    "pdf": "library/chinta-2025-j-phys-a-math-theor-58-035203/Chinta_2025_J._Phys._A__Math._Theor._58_035203.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 13
+  },
+  "type": "article-journal",
+  "title": "The discrete analogue of the Gaussian",
+  "author": [
+    {
+      "family": "Chinta",
+      "given": "Gautam"
+    },
+    {
+      "family": "Jorgenson",
+      "given": "Jay"
+    },
+    {
+      "family": "Karlsson",
+      "given": "Anders"
+    },
+    {
+      "family": "Smajlović",
+      "given": "Lejla"
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "58",
+  "issue": "3",
+  "page": "035203",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "DOI": "10.1088/1751-8121/ada64b",
+  "URL": "https://doi.org/10.1088/1751-8121/ada64b",
+  "note": "Verified DOI 10.1088/1751-8121/ada64b. Held at library/chinta-2025-j-phys-a-math-theor-58-035203/. Rated supporting in bean qou-xjfp non-arXiv library triage (discrete lattice heat kernel and theta/Bessel discrete Gaussian analogues)."
+}

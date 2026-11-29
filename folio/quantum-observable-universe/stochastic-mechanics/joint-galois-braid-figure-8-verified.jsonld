@@ -26,7 +26,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:QOU.BringsSurface.JointGaloisBraidFigure8.figure_8_joint_action",
+  "leanRef": "qou:QOU.BringsSurface.JointGaloisBraidFigure8.Figure8SelfConjugateCell.figure_8_joint_action",
   "text": "joint-galois-braid-figure-8-verified.md",
   "provenance": "authored"
 }

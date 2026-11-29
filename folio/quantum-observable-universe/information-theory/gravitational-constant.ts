@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:gravitational-constant",
+  defines: ["gravitational-constant"],
   title: "Gravitational constant from information geometry",
   tags: [
     "gravitational-constant",

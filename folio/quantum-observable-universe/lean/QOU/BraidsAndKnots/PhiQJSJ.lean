@@ -30,7 +30,7 @@ bridge theorem is fully verified by Lean.  This is Workplan B from
   phi-q-tower-jsj-bridge
 - [kashaev1997] https://doi.org/10.1023/A:1007364912784
 - [murakami-murakami2001] https://doi.org/10.1007/BF02392716
-- [thurston1978] https://doi.org/10.1007/978-1-4612-9903-6
+- [thurston1978] https://library.slmath.org/books/gt3m/
 -/
 
 namespace QOU.PhiQJSJ

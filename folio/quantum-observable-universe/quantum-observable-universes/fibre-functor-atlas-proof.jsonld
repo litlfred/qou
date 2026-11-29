@@ -13,7 +13,7 @@
   ],
   "label": "prf:fibre-functor-atlas",
   "kind": "proof",
-  "title": "Proof of fibre functor atlas",
+  "title": "Proof of Fibre functors as an affine atlas with $G$-torsor transitions",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fibre-functor-atlas"
   ],

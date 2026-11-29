@@ -1,4 +1,4 @@
-The [$q$-Casimir element](#def:q-casimir) is the distinguished central element of $\mathcal{U}_q(\mathfrak{su}(2))$ whose eigenvalue on the spin-$j$ irreducible encodes the categorical $q$-angular momentum. Subtracting $(q + q^{-1})$ in the numerator ensures the eigenvalue vanishes on the trivial representation and has a finite classical limit. Equivalently,
+The [$q$-Casimir element](#def:q-casimir) is the distinguished central element of $\mathcal{U}_q(\mathfrak{su}(2))$ whose eigenvalue on the spin-$j$ irreducible encodes the categorical $q$-angular momentum. Subtracting $(q + q^{-1})$ in the numerator ensures the eigenvalue vanishes on the trivial representation and has a finite :refterm[classical limit]{#classical-limit-functor}. Equivalently,
 $$
   C_q  =  E F  +  \frac{q^{-1}\,K + q\,K^{-1} - (q + q^{-1})}
                         {(q - q^{-1})^2}.

@@ -32,7 +32,7 @@
     "open-conjecture",
     "tier-a"
   ],
-  "leanRef": "qou:BraidKnotOctonion.StaircaseCornerHook.StaircaseEWResidual",
+  "leanRef": "qou:QOU.StaircaseCornerHook.StaircaseEWResidual",
   "text": "staircase-ew-residual.md",
   "provenance": "authored"
 }

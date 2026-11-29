@@ -13,7 +13,7 @@
   ],
   "label": "rem:ccg-cosimplicial-identities-remark",
   "kind": "remark",
-  "title": "Why the cosimplicial identities hold",
+  "title": "Reduction of the cosimplicial identities to disjoint-support commutation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
     "papers/quantum-observable-universe/blocks/lem-descent"

@@ -26,7 +26,7 @@
     "wedderburn",
     "non-negative-integer"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.LRCoefficientHecke",
+  "leanRef": "qou:QOU.BraidKnot.LRCoefficientHecke",
   "text": "lr-coefficient-hecke.md",
   "leanSource": "lr-coefficient-hecke.lean",
   "provenance": "authored"

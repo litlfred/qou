@@ -1,0 +1,344 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-0912.3701v1",
+ "source": {
+  "file": "0912.3701v1.pdf",
+  "sha256": "1328dea896226d71622451bbce012a4492b81c95e52fbdb69df6da5ceee38183",
+  "bytes": 142467,
+  "pages": 11,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:15:44Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "0912.3701",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "18 Dec 2009"
+  },
+  "doi": null,
+  "title": "Representations of A-type Hecke algebras 1 Introduction",
+  "authors_raw": "A.P. Isaeva and O. Ogievetskyb",
+  "title_lines": [
+   "Representations of A-type Hecke algebras1"
+  ],
+  "abstract": "We review some facts about the representation theory of the Hecke algebra. We adapt for the Hecke algebra case the approach of [1] which was developed for the representation theory of symmetric groups. We justify an explicit construction of the idempotents in the Hecke algebra in terms of Jucys-Murphy elements. Ocneanu\u2019s traces for these idempotents (which can be interpreted as q-dimensions of corresponding irreducible representations of quantum linear groups) are presented.",
+  "docinfo": {
+   "Title": "arXiv:0912.3701v1  [math.QA]  18 Dec 2009",
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "dvips(k) 5.95a Copyright 2005 Radical Eye Software",
+   "CreationDate": "D:20181027081521-04'00'"
+  },
+  "title_raw": "Representations of A-type Hecke algebras",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:0912.3701v1 [math.QA] 18 Dec 2009",
+   "heading": "Representations of A-type Hecke algebras 1 Introduction",
+   "text": "Representations of A-type Hecke algebras",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.85,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "A-Type Hecke algebras and Jucys - Murphy elements",
+   "page": 2,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Generalization of the approach of [1] to the Hecke algebra case",
+   "page": 4,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "Coloured Young graph and explicit construction of idempotents e\u03b1",
+   "page": 5,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "Appendix",
+   "page": 9,
+   "source": "inferred",
+   "number": "6",
+   "confidence": 0.85,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 10,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "10"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 952,
+   "n_words": 130,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1401,
+   "n_words": 230,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-2-a-type-hecke-algebras-and-jucys---murphy-eleme",
+   "number": "2",
+   "title": "A-Type Hecke algebras and Jucys - Murphy elements",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 4700,
+   "n_words": 919,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-3-generalization-of-the-approach-of-1-to-the-hec",
+   "number": "3",
+   "title": "Generalization of the approach of [1] to the Hecke algebra case",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 3725,
+   "n_words": 789,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-4-coloured-young-graph-and-explicit-construction",
+   "number": "4",
+   "title": "Coloured Young graph and explicit construction of idempotents e\u03b1",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 9,
+   "n_chars": 8302,
+   "n_words": 1622,
+   "label_start": "5",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-004-6-appendix",
+   "number": "6",
+   "title": "Appendix",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 841,
+   "n_words": 182,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-005-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 1950,
+   "n_words": 292,
+   "label_start": "10",
+   "label_end": "11"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 6,
+  "toc_inferred_entries": 6,
+  "toc_inferred_mean_confidence": 0.767,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 7,
+  "chars_total": 21871,
+  "furniture_lines_stripped": 0
+ }
+}

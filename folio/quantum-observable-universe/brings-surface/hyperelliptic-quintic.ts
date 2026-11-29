@@ -6,6 +6,7 @@ export default definition({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): of [Bring's surface](#def:brings-surface)" },
   ],
   label: "def:hyperelliptic-quintic",
+  defines: ["hyperelliptic-quintic"],
   // Was `qou:QOU.HyperellipticQuintic` — that names the *directory*
   // `QOU/HyperellipticQuintic/`, not a declaration, so it matched two files and
   // resolved to neither reliably. Pointed at the substantive module: both it and

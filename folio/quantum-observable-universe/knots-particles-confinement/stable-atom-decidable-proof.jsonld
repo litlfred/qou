@@ -13,7 +13,7 @@
   ],
   "label": "prf:stable-atom-decidable",
   "kind": "proof",
-  "title": "Proof of stable atom decidable",
+  "title": "Proof of Stability is decidable for any (Z, N) at fixed q",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-stable-atom-decidable"
   ],

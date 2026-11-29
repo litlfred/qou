@@ -92,7 +92,9 @@ def main():
         w.add_data("rows", rows)
         w.add_assertion("tp2_parity_and_shift", computed=str(int(tp_ok and sh_ok)), expected="1",
                         tolerance=0, source=f"TP2-par n≤{ntp}; shift n≤{nsh}")
-        print(f"Witness: {w.save()}")
+        anchor = {"q0Anchor": "independent",
+                  "q0AnchorReason": "exact integer combinatorics; no substrate q0 is read"}
+        print(f"Witness: {w.save(anchor)}")
     except ImportError as e:
         print(f"(witness skipped — witness_base unavailable: {e})")
     return 0 if tp_ok and sh_ok else 1

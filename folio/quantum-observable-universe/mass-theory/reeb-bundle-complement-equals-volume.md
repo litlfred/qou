@@ -1,5 +1,5 @@
 **Conditional on [Mass-volume factorization of the categorical mass endomorphism](#conj:mass-volume-factorization).**
-*Let $\mathcal{R}_p \cong S^3$ be the Reeb bundle. Let $K_\beta$ denote the closure of the colour-tube trajectory under $\beta \in B_3$. The categorical Markov-trace observable equals the JSJ-graded sum over the hyperbolic pieces $P_i$ of the knot complement $\mathcal{R}_p \setminus \nu(K_\beta)$:*
+*Let $\mathcal{R}_p \cong S^3$ be the :refterm[Reeb bundle]{#reeb-bundle}. Let $K_\beta$ denote the closure of the colour-tube trajectory under $\beta \in B_3$. The categorical Markov-trace observable equals the JSJ-graded sum over the hyperbolic pieces $P_i$ of the knot complement $\mathcal{R}_p \setminus \nu(K_\beta)$:*
 
 $$
   \mathrm{tr}_M\bigl(\rho(\beta)\bigr) \;=\; \sum_{P_i \text{ hyperbolic}} \rho_F(P_i)\,V_{\mathrm{hyp}}(P_i),

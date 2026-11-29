@@ -24,7 +24,10 @@
     "braid-word",
     "lepton"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.Positron",
+  "defines": [
+    "positron-knot"
+  ],
+  "leanRef": "qou:QOU.Archimedean.Positron",
   "text": "positron-knot.md",
   "leanSource": "positron-knot.lean",
   "provenance": "authored"

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cho2001",
+  "library": {
+    "docId": "arxiv-cond-mat-0112325v6",
+    "dir": "library/arxiv-cond-mat-0112325v6",
+    "pdf": "library/arxiv-cond-mat-0112325v6/0112325v6.pdf",
+    "stage": "candidates",
+    "pages": 9,
+    "sections": 6,
+    "arxiv": "cond-mat/0112325v6"
+  },
+  "type": "article",
+  "title": "Knots in Condensed Matters",
+  "author": [
+    {
+      "family": "Cho",
+      "given": "Y. M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/cond-mat/0112325",
+  "note": "arXiv:cond-mat/0112325 [cond-mat]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-cond-mat-0112325v6/. Rated supporting in the bean qou-jl8h library relevance triage (knot solitons in condensed matter)."
+}

@@ -1,5 +1,5 @@
 Magic-number lookup for the ${}^{14}\mathrm{C} \to {}^{14}\mathrm{N}$
-decay: the parent's neutron count $N = 8$ is a magic number
+decay: the parent's :refterm[neutron]{#categorical-neutron} count $N = 8$ is a magic number
 ($n_{\mathrm{out}} = 0$), so its outermost neutron shell is closed and
 the $\beta^-$ transition breaks that closure.
 

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-heavy-atom-examples-table3-data",
   "kind": "table",
-  "title": "Data table 3 from tm-heavy-atom-examples",
+  "title": "Per-generator volume differences for ${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$ decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-heavy-atom-examples"
   ],

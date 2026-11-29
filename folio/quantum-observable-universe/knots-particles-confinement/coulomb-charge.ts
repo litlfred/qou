@@ -22,6 +22,7 @@ export default definition({
     },
   ],
   label: "def:coulomb-charge",
+  defines: ["coulomb-charge"],
   title: "Coulomb charge of a knot composite",
   tags: ["coulomb", "charge", "crossing", "asymmetry", "skein"],
   lean: { ref: "qou:QOU.Braiding.CoulombCharge",

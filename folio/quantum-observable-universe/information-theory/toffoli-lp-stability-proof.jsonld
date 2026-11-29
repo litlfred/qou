@@ -13,7 +13,7 @@
   ],
   "label": "prf:toffoli-lp-stability",
   "kind": "proof",
-  "title": "Proof of toffoli lp stability",
+  "title": "Proof of LP-dual stability of the $q$-Toffoli braid and the golden-ratio threshold",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability"
   ],

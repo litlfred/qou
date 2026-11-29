@@ -1,8 +1,8 @@
-This appendix is self-contained: every transfer matrix appears in explicit closed form, with notation defined locally.
+This appendix is self-contained: every :refterm[transfer matrix]{#transfer-matrix-operator} appears in explicit closed form, with notation defined locally.
 
-Symbols are collected in [Table 1](#tbl:tm-notation-table1-data). Every transfer matrix is labelled by a pair of knots $(K_1, K_2)$ meeting at a crossing. The relevant knots and their labels are listed in [Table 2](#tbl:tm-notation-table2-data). Particle assignments for each knot type are in [Table 3](#tbl:tm-notation-table3-data). Knot assignments for the proton and neutron are given in [Table 4](#tbl:tm-notation-table4-data).
+Symbols are collected in [Table 1](#tbl:tm-notation-table1-data). Every transfer matrix is labelled by a pair of knots $(K_1, K_2)$ meeting at a crossing. The relevant knots and their labels are listed in [Table 2](#tbl:tm-notation-table2-data). Particle assignments for each knot type are in [Table 3](#tbl:tm-notation-table3-data). Knot assignments for the :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} are given in [Table 4](#tbl:tm-notation-table4-data).
 
-The per-crossing transfer matrices are composed across a nucleus to produce a single scalar, its nuclear Skein polynomial $P_{\mathcal{N}}(q)$.
+The per-crossing transfer matrices are composed across a :refterm[nucleus]{#stable-nucleus} to produce a single scalar, its nuclear Skein polynomial $P_{\mathcal{N}}(q)$.
 
 Given a nucleus with $A = Z + N$ nucleons, the braid word has $A - 1$ generators $\sigma_0, \ldots, \sigma_{A-2}$. At each generator $\sigma_i$, the transfer matrices of all crossings are composed as operators acting by left-multiplication, applied from right to left in the braid word:
 

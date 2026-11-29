@@ -5,4 +5,4 @@
 | $\sigma_1$ | $+0.998$ | Dominant up-quark channel |
 | $L_+$ | $+0.099$ | Gluon field |
 | $L_-$ | $+0.009$ | Mirror gluon |
-| $e^-$ | $-0.043$ | Beta decay channel |
+| $e^-$ | $-0.043$ | :refterm[Beta decay]{#beta-decay-skein} channel |

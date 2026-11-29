@@ -29,7 +29,7 @@
     "3b-cond",
     "pre-archimedean"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.delta_tau_M_canonical_has_q2_minus_1_factor",
+  "leanRef": "qou:QOU.BraidKnot.delta_tau_M_canonical_has_q2_minus_1_factor",
   "text": "qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.md",
   "leanSource": "qbeta-delta-tau-canonical-conditional-q2-minus-1-factor.lean",
   "provenance": "authored"

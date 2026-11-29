@@ -1,1 +1,1 @@
-For any quantum observable universe, the complementary projectors $\pi_H$ and $\pi_V$ exist on $\Omega^k(A)$ and satisfy $\pi_H + \pi_V = \mathrm{id}$, alongside the idempotency conditions $\pi_H^2 = \pi_H$ and $\pi_V^2 = \pi_V$.
+For any :refterm[quantum observable universe]{#quantum-observable-universe}, the complementary projectors $\pi_H$ and $\pi_V$ exist on $\Omega^k(A)$ and satisfy $\pi_H + \pi_V = \mathrm{id}$, alongside the idempotency conditions $\pi_H^2 = \pi_H$ and $\pi_V^2 = \pi_V$.

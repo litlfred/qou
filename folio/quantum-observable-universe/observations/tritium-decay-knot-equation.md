@@ -1,9 +1,9 @@
-**Tritium beta decay written as a knot/link equation.**
+**Tritium :refterm[beta decay]{#beta-decay-skein} written as a knot/link equation.**
 
 Tritium $\mathcal{N}(1, 2)$ decays to Helium-3 $\mathcal{N}(2, 1)$. Both have $A=3$ nucleons consisting of Borromean links joined by Hopf links.
 
 **The Skein crossing change.**
-One neutron converts to a proton. This changes the quark content, occurring at a $d$-$d$ crossing. The knot equation is:
+One :refterm[neutron]{#categorical-neutron} converts to a :refterm[proton]{#categorical-proton}. This changes the quark content, occurring at a $d$-$d$ crossing. The knot equation is:
 
 $$
   q  [\mathcal{N}(1, 2)]

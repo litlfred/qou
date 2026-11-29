@@ -1,4 +1,4 @@
-Let $z=x_0/x_1\in\mathbb{P}^1(\mathbb{C})$ be the projective spacetime ratio ([braid group action](#rem:braid-group-action)(i)). Let $h_3$ be the complete homogeneous symmetric cubic in three variables. On Bring's surface each color coordinate $x_i$, $i\in\{2,3,4\}$, satisfies $h_3(x_i,x_0,x_1)=0$. In the chart $x_1\neq0$, with color variable $X=x_i/x_1$, this is the cubic
+Let $z=x_0/x_1\in\mathbb{P}^1(\mathbb{C})$ be the projective spacetime ratio ([braid group action](#rem:braid-group-action)(i)). Let $h_3$ be the complete homogeneous symmetric cubic in three variables. On :refterm[Bring's surface]{#brings-surface} each color coordinate $x_i$, $i\in\{2,3,4\}$, satisfies $h_3(x_i,x_0,x_1)=0$. In the chart $x_1\neq0$, with color variable $X=x_i/x_1$, this is the cubic
 
 ```tex
 \begin{equation}\label{eq:color-elliptic}

@@ -10,7 +10,7 @@ $\sigma(e_j \otimes e_i) = e_i \otimes e_j + (q - q^{-1})\, e_j \otimes e_i$ for
 3. $\sigma x = q x$ if and only if $f_{lk} = q f_{kl}$ for $k < l$; every diagonal state
    $e_i \otimes e_i$ lies in this channel;
 4. at $q = 1$ the $-q^{-1}$ channel is the Fermi condition $f_{ji} = -f_{ij}$ of
-   [`prop:fermi-pair-wedge`](fermi-pair-wedge.md).
+   [the Fermi pair-wedge proposition](fermi-pair-wedge.md).
 
 Item 2 excludes equal labels for every $q$ with $q^2 + 1 \neq 0$, not only at $q = 1$.
 
@@ -20,7 +20,7 @@ $(q + q^{-1}) f_{kk} = 0$, and $q(q + q^{-1}) = q^2 + 1 \neq 0$. $\square$
 
 **Scope.** The braiding gives the two channels and their content. It does not choose
 between them: that a matter strand pair lies in the $-q^{-1}$ channel is still an input.
-With that input, every result of [`prop:fermi-pair-wedge`](fermi-pair-wedge.md) is a
+With that input, every result of [the Fermi pair-wedge proposition](fermi-pair-wedge.md) is a
 statement about the $-q^{-1}$ eigenspace of $\sigma$.
 
 **Mirror.** A pair state is in the $-q^{-1}$ channel if and only if its index-reversed

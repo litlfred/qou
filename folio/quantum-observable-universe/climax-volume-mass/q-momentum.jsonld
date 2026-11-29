@@ -23,6 +23,9 @@
     "crossing",
     "kinematic"
   ],
+  "defines": [
+    "q-momentum"
+  ],
   "leanRef": "qou:QOU.MassTheory.QMomentum",
   "text": "q-momentum.md",
   "leanSource": "q-momentum.lean",

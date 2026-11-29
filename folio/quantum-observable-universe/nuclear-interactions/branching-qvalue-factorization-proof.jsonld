@@ -13,7 +13,7 @@
   ],
   "label": "prf:branching-qvalue-factorization",
   "kind": "proof",
-  "title": "Proof of branching qvalue factorization",
+  "title": "Proof of Exact factorization of the branching Q-value",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
   ],

@@ -13,15 +13,10 @@
   ],
   "label": "def:groebner-basis",
   "kind": "definition",
-  "title": "Gröbner--Shirshov basis",
+  "title": "Definition 5.1 (Gröbner basis)",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
-    "papers/unital-groebner-bases/blocks/def-monomial-basis",
     "papers/unital-groebner-bases/blocks/def-leading-term-data"
-  ],
-  "cites": [
-    "references/bokut2005",
-    "references/leitnerpawloski2004"
   ],
   "tags": [
     "groebner-basis"
@@ -29,5 +24,10 @@
   "leanRef": "ugb:UGB.GrobnerShirshov.IsGrobnerShirshovBasis",
   "text": "groebner-basis.md",
   "leanSource": "groebner-basis.lean",
+  "meta": {
+    "paperNumber": "5.1",
+    "paperLocation": "§2, p. 5",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

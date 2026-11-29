@@ -23,6 +23,9 @@
     "disambiguation",
     "structural-discipline"
   ],
+  "defines": [
+    "quantum-dilogarithm-disambiguation"
+  ],
   "leanRef": "qou:QCalculus.BraidKnot.QuantumDilogarithm",
   "text": "quantum-dilogarithm-disambiguation.md",
   "provenance": "authored"

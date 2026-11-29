@@ -27,9 +27,9 @@ $$
   \quad\text{for}\quad k \in \{0, 1, 2, 3, \dots\}.
 $$
 
-Identifying $n = 2k+1$ exactly reproduces the Bohr $1/n^2$ energy-level spacing. The dressing-power $2k+1$ plays the role of the principal quantum number.
+Identifying $n = 2k+1$ gives the Bohr values $1/n^2$ at **odd** $n$ only. The identification is a choice, not a derivation, and it leaves out every even $n$; in particular there is no $n = 2$ level and so no Balmer series.
 
-The relative shell spacing $E_n / E_1 = 1/n^2$ emerges from the Hecke spectral-gap analysis without transport. This determines only ratios, not the absolute $\alpha_{EM}^{2}$ scale.
+On odd $n$, the relative spacing $E_n / E_1 = 1/n^2$ follows from the Hecke spectral-gap ratio without transport. This determines only ratios, not the absolute $\alpha_{EM}^{2}$ scale.
 
 #### Curvature rank and covalent bonds
 

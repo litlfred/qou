@@ -364,7 +364,7 @@ mod tests {
 
     #[test]
     fn hecke_gs_n4_counterexample_fails_before_completion_and_resolves_after() {
-        // Matches UGB/GrobnerShirshov/HeckeGS.lean `hecke_not_gs_basis_four` & `HeckeCompletion.lean`:
+        // Matches QOU/GrobnerShirshov/HeckeGS.lean `hecke_not_gs_basis_four` & `HeckeCompletion.lean`:
         // 4 generators sigma_0..sigma_3 (H_5(q)):
         // S-polynomial of (sigma_3 sigma_2 sigma_3 - sigma_2 sigma_3 sigma_2) and
         // (sigma_3 sigma_1 - sigma_1 sigma_3) on ambient word sigma_3 sigma_2 sigma_3 sigma_1 is

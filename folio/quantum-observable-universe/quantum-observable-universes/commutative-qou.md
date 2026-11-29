@@ -1,1 +1,1 @@
-A quantum observable universe is **strictly commutative** if its multiplication and comultiplication are respectively commutative and cocommutative.
+A :refterm[quantum observable universe]{#quantum-observable-universe} is **:defterm[strictly commutative]{#commutative-qou}** if its multiplication and comultiplication are respectively commutative and cocommutative.

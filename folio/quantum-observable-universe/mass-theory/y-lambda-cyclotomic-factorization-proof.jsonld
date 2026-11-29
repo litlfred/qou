@@ -13,7 +13,7 @@
   ],
   "label": "prf:y-lambda-cyclotomic-factorization",
   "kind": "proof",
-  "title": "Proof of y lambda cyclotomic factorization",
+  "title": "Proof of Cyclotomic factorisation of $y_\\lambda$ at $H_n(R, q)$ for small $n$ via Wenzl-bridge",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-cyclotomic-factorization"
   ],

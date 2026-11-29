@@ -1,4 +1,4 @@
-Let $\mathcal{A}_1, \ldots, \mathcal{A}_N$ be atoms arranged in a cycle. The **threading link** of the ring is the torus link
+Let $\mathcal{A}_1, \ldots, \mathcal{A}_N$ be atoms arranged in a cycle. The **:defterm[threading link]{#threading-link}** of the ring is the torus link
 
 $$
   \mathcal{T}_N =  T(2, N),

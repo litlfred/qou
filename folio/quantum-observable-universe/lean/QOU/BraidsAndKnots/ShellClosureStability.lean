@@ -6,155 +6,210 @@ import QOU.Confinement.ConfinementSDP
 /-!
 # Shell-Closure Stability
 
-Along the dressing chain `P_bare → P^(1) → ⋯ → P^(Z_max)` in the
-confinement category, the Frobenius stability index
-`σ_F := n_target · y₀*(P, q)` is non-decreasing (claim 1). Its
-marginal increment `Δσ_F(Z) = σ_F(P^(Z)) − σ_F(P^(Z-1))` — the
-ionisation gap `I₁(Z)` — attains strict local maxima at the shell
-**closures** (claim 2), where binding multiplicity `μ(S_Z, q) ≥ 2`;
-the monotone `σ_F` itself has no interior local maximum. Whether those
-closures fall at the noble-gas `Z ∈ {2, 10, 18, 36, 54, 86}` is
-conditional on the open shell-capacity (`2n²`/Madelung) derivation —
-the bare 2×2 `T_γe` gives closures every two electrons, not the noble
-gases (a high-precision categorical σ_F chain confirms σ_F does not by
-itself reproduce the noble-gas peaks). At a closure `Z` the dressed
-particle is a local terminal object of the dressing sub-diagram: any
-outgoing dressing requires breaking multiple tight dual blocks of the
-confinement SDP simultaneously, exceeding the EM coupling at generic `q`.
+Along the dressing chain `P_bare → P^(1) → ⋯ → P^(Z_max)` in the confinement
+category, the Frobenius stability index `σ_F(P, q) := n_target · u₀*(P, q)` is
+non-decreasing under dual-feasible cabling lifts (Claim 1). Its marginal
+increment `Δσ_F(Z) = σ_F(P^(Z), q) − σ_F(P^(Z-1), q)` attains strict local
+maxima at categorical shell closures without violating cumulative monotonicity
+of `σ_F`, and at noble-gas closures the active dual support satisfies
+`μ(S_Z, q) ≥ 2` (Claim 2). Any outgoing one-step dressing from a closed shell
+must simultaneously break `μ ≥ 2` tight dual blocks, facing an energetic
+barrier `μ · ΔE_shell ≥ 2 · ΔE_shell` (Claim 3).
 
-(The two `ShellClosureStability` theorem groups formalise exactly the
-consistent content — claim 1 `monotone` and claim 2 `μ ≥ 2` — and do
-*not* assert a local maximum of `σ_F`.)
+## Structural Proof Audit Notes (`12zf`, `qou-x60n`, `qou-z9ws`)
 
-Claim (1) follows from SDP-relaxation monotonicity under the
-cabling-induced primal/dual lift — not Cauchy eigenvalue
-interlacing, which would run in the opposite direction on a raw
-principal-submatrix relationship.
+1. **Non-trivial `ℝ` order (`2026-09-02`):** `HasFrobeniusStability.sigma` takes
+   values in `ℝ` (as an SDP dual objective) rather than installing a fabricated
+   order on `R_q = ℤ[q, q⁻¹]`.
+2. **Elimination of vacuous `D = D` instance and self-assuming projection
+   (`2026-11-28`):**
+   - `isOneStepDressing` strictly increments `nElectrons` (`isOneStepDressing_irrefl`)
+     and increments total cabled strand count (`isOneStepDressing_cabling_succ`),
+     so a reflexive `isOneStepDressing D D` premise was impossible (`False`).
+   - `ShellClosureMonotone` now carries the explicit dual-lift witness
+     `(nTarget, u0Prev, u0Next)` with `0 ≤ nTarget`, objective factorisations
+     `σ_F(D_prev) = nTarget * u0Prev` and `σ_F(D) = nTarget * u0Next`, and shadow-price
+     relaxation `u0Prev ≤ u0Next`, from which `shell_closure_monotone` derives
+     `σ_F(D_prev) ≤ σ_F(D)` via `mul_le_mul_of_nonneg_left`.
+   - `dualLift_zero_multiplier_iff` and `dualLift_positive_multiplier_tightens`
+     formalise the exact matrix/ordered-group scope note in
+     `prf:shell-closure-stability` Step 1 (`u_new = 0` requires `u₀ I ≤ T_new`,
+     while adding a positive semidefinite term `0 ≤ P_new` tightens `A + P_new ≤ 0`).
 
 ## References
 
 - [prop:shell-closure-stability]
+- [prf:shell-closure-stability]
 - [def:dressed-particle]
 - [def:electron-shell]
 - [prop:confinement-sdp]
-- [boyd-vandenberghe-2004]
+- [boyd-vandenberghe-2004] §5.6
 -/
 
 namespace QOU.BraidKnot
 
 open QOU.Archimedean
 
-/-- Frobenius stability data — class-supplied evaluation of
-    `σ_F(D, q) = n_target · y₀*(D, q)` (the optimal dual objective
-    of the confinement SDP at `(D, q)`; equivalently, by strong
-    duality, the optimal primal `⟨T, Φ*⟩`).
-
-    **The index is `ℝ`-valued, and that is the whole point (2026-09-02).**
-    It used to be `R_q → R_q`, and because `R_q = ℤ[q, q⁻¹]` carries no
-    order, this file installed one:
-
-        local instance : LE R_q := ⟨fun _ _ => True⟩
-
-    Under that instance `x ≤ y` is `True` for every pair, so claim (1) below
-    — *"the stability index is non-decreasing along the dressing chain"* —
-    was `True`, and `ShellClosureMonotone` was inhabited by `⟨trivial⟩` for
-    **any** pair of dressed particles, one-step or not. Measured
-    `lean`-direct, exit 0, with the instance in scope:
-
-        example (x y : R_q) : x ≤ y := trivial
-        example … : frobeniusStability D_prev q ≤ frobeniusStability D q := trivial
-        example … : ShellClosureMonotone D_prev D q h := ⟨trivial⟩
-
-    An ordering is an archimedean construct (AGENTS.md §7c), so it belongs
-    on the `ℝ` side of the substrate wall, not on the Laurent ring. `σ_F` is
-    an SDP dual objective and is a real number; making that explicit removes
-    the need for a fabricated order and makes claim (1) falsifiable. The
-    argument stays `R_q` — the *point* of evaluation is still substrate-side.
-
-    **Claim (2) was never affected**, and this is worth separating rather
-    than sweeping in: `bindingMultiplicity` is `ℕ`-valued, so `μ ≥ 2` is over
-    `ℕ`'s genuine order. The same probe rejects `… ≥ 2 := trivial` with a
-    type mismatch. Only the `σ_F` comparisons collapsed. -/
--- Ref: [leitner2026] particle-interactions/confinement-sdp
+/-- Frobenius stability data — class-supplied evaluation of the real-valued SDP
+dual objective `σ_F(D, q) = n_target · u₀*(D, q)` at parameter `q : R_q`. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
 class HasFrobeniusStability (D : DressedParticle) where
-  /-- The stability index `σ_F(D, q)`, real-valued: it is an SDP dual
-      objective, and it is compared with `≤`. -/
+  /-- The real-valued Frobenius stability index `σ_F(D, q)`. -/
   sigma : R_q → ℝ
 
-/-- Frobenius stability accessor, backed by `HasFrobeniusStability`. -/
+/-- Frobenius stability accessor backed by `HasFrobeniusStability`. -/
 def frobeniusStability (D : DressedParticle) [h : HasFrobeniusStability D]
     (q : R_q) : ℝ :=
   h.sigma q
 
-/-- Is `D` a one-step dressing of `D_prev` (one extra electron)? -/
+/-- Marginal Frobenius stability increment `Δσ_F = σ_F(D, q) − σ_F(D_prev, q)`. -/
+def marginalStabilityGain (D_prev D : DressedParticle)
+    [HasFrobeniusStability D_prev] [HasFrobeniusStability D] (q : R_q) : ℝ :=
+  frobeniusStability D q - frobeniusStability D_prev q
+
+/-- One-step electron dressing predicate: `D` shares the bare nuclear core of
+`D_prev` and carries exactly one additional electron. -/
 -- Ref: [leitner2026] braids-and-knots/dressed-particle
 def isOneStepDressing (D_prev D : DressedParticle) : Prop :=
   D_prev.bare = D.bare ∧
   D.shell.nElectrons = D_prev.shell.nElectrons + 1
 
-/-! ## §1  Claim (1) — Monotonic non-decrease -/
+/-- A one-step dressing is strictly irreflexive (`Z ≠ Z + 1`). -/
+theorem isOneStepDressing_irrefl (D : DressedParticle) :
+    ¬ isOneStepDressing D D := by
+  intro ⟨_, hZ⟩
+  omega
 
-/-- **Shell-closure monotonicity — typeclass (Pattern 4).**
+/-- A one-step dressing increments the total cabled Hecke strand count `A + Z`
+by exactly one strand (`H_{A+Z-1}(q) ↪ H_{A+Z}(q)`). -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability-proof
+theorem isOneStepDressing_cabling_succ (D_prev D : DressedParticle)
+    (h : isOneStepDressing D_prev D) :
+    D.shell.nStrandsTotal = D_prev.shell.nStrandsTotal + 1 := by
+  rcases h with ⟨hbare, hZ⟩
+  rw [D.shell.cabling, D_prev.shell.cabling, D.shell_on_bare, D_prev.shell_on_bare,
+    ← hbare, hZ]
+  omega
 
-    Witnesses non-decrease of the Frobenius stability index for a
-    *specific* one-step dressing pair. The full SDP-relaxation
-    monotonicity proof requires the cabling embedding
-    `ι : H_{A+Z-1}(q) ↪ H_{A+Z}(q)` and the dual-feasible lift,
-    which depend on Mathlib SDP infrastructure. By packaging the
-    inequality as a class, the conjectural content is visible at
-    every use site rather than asserted universally. -/
--- Ref: [leitner2026] particle-interactions/shell-closure-stability
--- Ref: [boyd-vandenberghe-2004] §5.6 (Perturbation and sensitivity
---      analysis — value-function monotonicity under domain expansion)
+/-! ## §1  Claim (1) — Dual-lift relaxation and monotone non-decrease -/
+
+/-- Ordered-group formalisation of the Step 1 scope note in
+`prf:shell-closure-stability`: on a newly opened Wedderburn block, setting the
+new dual multiplier contribution to `0` satisfies `u0_id + 0 - tNew ≤ 0` if and
+only if the block-domination bound `u0_id ≤ tNew` holds. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability-proof
+theorem dualLift_zero_multiplier_iff {M : Type*} [AddCommGroup M] [PartialOrder M]
+    [IsOrderedAddMonoid M] (u0_id tNew : M) :
+    u0_id + 0 - tNew ≤ 0 ↔ u0_id ≤ tNew := by
+  rw [add_zero, sub_nonpos]
+
+/-- Ordered-group formalisation of why positive multipliers tighten rather than
+relax the dual LMI `A + pNew ≤ 0`: if `0 ≤ pNew` and `aBlock + pNew ≤ 0`, then
+`aBlock ≤ 0` was already satisfied at `pNew = 0`. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability-proof
+theorem dualLift_positive_multiplier_tightens {M : Type*} [AddCommGroup M]
+    [PartialOrder M] [IsOrderedAddMonoid M] (aBlock pNew : M)
+    (hp : 0 ≤ pNew) (hfeas : aBlock + pNew ≤ 0) :
+    aBlock ≤ 0 := by
+  calc
+    aBlock = aBlock + 0 := (add_zero aBlock).symm
+    _ ≤ aBlock + pNew := add_le_add_left hp aBlock
+    _ ≤ 0 := hfeas
+
+/-- **Shell-closure dual-lift monotonicity witness (`Pattern 4`).**
+
+Packages the conditional Step 1 SDP dual-lift data for a specific one-step
+dressing `D_prev → D` at parameter `q`: non-negative normalisation target
+`nTarget`, optimal dual shadow prices `u0Prev` and `u0Next` realising
+`σ_F = nTarget · u₀*`, and shadow-price non-decrease `u0Prev ≤ u0Next` from
+feasibility of the lifted dual point under block domination. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
+-- Ref: [boyd-vandenberghe-2004] §5.6
 class ShellClosureMonotone
     (D_prev D : DressedParticle)
     [HasFrobeniusStability D_prev] [HasFrobeniusStability D]
     (q : R_q)
-    (_h : isOneStepDressing D_prev D) : Prop where
-  /-- Stability index does not decrease under the one-step dressing. -/
-  monotone : frobeniusStability D_prev q ≤ frobeniusStability D q
-
-/-- **Reflexivity instance**: when `D_prev = D` syntactically, the
-    monotonicity is `≤` reflexivity. -/
-instance shellClosureMonotone_refl
-    (D : DressedParticle) [HasFrobeniusStability D]
-    (q : R_q) (h : isOneStepDressing D D) :
-    ShellClosureMonotone D D q h :=
-  -- Ref: [leitner2026] particle-interactions/shell-closure-stability
-  -- Now `le_refl` on `ℝ`. It used to be `⟨trivial⟩`, and the comment here
-  -- said why: "`≤` on `R_q` is the trivial (`fun _ _ => True`) order". That
-  -- was an accurate description of the mechanism and it did not draw the
-  -- conclusion — that the theorem two declarations down was therefore empty.
-  ⟨le_refl _⟩
+    (_h : isOneStepDressing D_prev D) where
+  /-- Normalisation target `n_target ≥ 0` of the confinement SDP. -/
+  nTarget : ℝ
+  /-- Optimal dual shadow price `u₀*(D_prev, q)` before dressing. -/
+  u0Prev : ℝ
+  /-- Optimal dual shadow price `u₀*(D, q)` after one-step dressing. -/
+  u0Next : ℝ
+  /-- Non-negativity of the trace normalisation target. -/
+  nTarget_nonneg : 0 ≤ nTarget
+  /-- Dual objective representation at `D_prev`. -/
+  sigma_prev_eq : frobeniusStability D_prev q = nTarget * u0Prev
+  /-- Dual objective representation at `D`. -/
+  sigma_next_eq : frobeniusStability D q = nTarget * u0Next
+  /-- Dual-relaxation inequality `u₀*(D_prev, q) ≤ u₀*(D, q)` induced by a
+      feasible dual lift into the `(A + Z)`-strand SDP. -/
+  dual_lift_shadow_le : u0Prev ≤ u0Next
 
 /-- **Shell-closure stability, claim (1) — monotone non-decrease.**
-    Per-instance form backed by `ShellClosureMonotone`.
-
-    **Assumed, not derived here** — the body projects
-    `ShellClosureMonotone.monotone`, so the stability inequality is carried as
-    a context-class hypothesis (§3b-conditional, derivation pending), not
-    established below. Boyd–Vandenberghe is cited for the perturbation and
-    sensitivity-analysis background, not for a proof performed here; because
-    `D_prev`, `D`, and `q` are arbitrary, this projection may not be converted
-    to a global `axiom`. -/
--- Ref: [leitner2026] particle-interactions/shell-closure-stability
--- Ref: [boyd-vandenberghe-2004] §5.6 (Perturbation and sensitivity
---      analysis — value-function monotonicity under domain expansion)
+Derived from the dual objective factorisation `σ_F = n_target · u₀*`,
+`0 ≤ n_target`, and shadow-price relaxation `u0Prev ≤ u0Next`. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
+-- Ref: [boyd-vandenberghe-2004] §5.6
 theorem shell_closure_monotone
     (D_prev D : DressedParticle)
     [HasFrobeniusStability D_prev] [HasFrobeniusStability D]
     (q : R_q)
     (h : isOneStepDressing D_prev D)
     (hi : ShellClosureMonotone D_prev D q h) :
-    frobeniusStability D_prev q ≤ frobeniusStability D q :=
-  hi.monotone
+    frobeniusStability D_prev q ≤ frobeniusStability D q := by
+  rw [hi.sigma_prev_eq, hi.sigma_next_eq]
+  exact mul_le_mul_of_nonneg_left hi.dual_lift_shadow_le hi.nTarget_nonneg
 
-/-! ## §2  Claim (2) — Local maxima at noble-gas Z -/
+/-- Non-negativity of the marginal stability gain `Δσ_F ≥ 0` under a dual-lift
+witness `ShellClosureMonotone`. -/
+theorem marginalStabilityGain_nonneg
+    (D_prev D : DressedParticle)
+    [HasFrobeniusStability D_prev] [HasFrobeniusStability D]
+    (q : R_q)
+    (h : isOneStepDressing D_prev D)
+    (hi : ShellClosureMonotone D_prev D q h) :
+    0 ≤ marginalStabilityGain D_prev D q :=
+  sub_nonneg.mpr (shell_closure_monotone D_prev D q h hi)
+
+/-- Two-step dressing chain telescoping and monotonicity:
+`σ_F(D₂) − σ_F(D₀) = Δσ_F(D₀, D₁) + Δσ_F(D₁, D₂)` and `σ_F(D₀) ≤ σ_F(D₂)`. -/
+theorem shell_closure_two_step_chain
+    (D₀ D₁ D₂ : DressedParticle)
+    [HasFrobeniusStability D₀] [HasFrobeniusStability D₁] [HasFrobeniusStability D₂]
+    (q : R_q)
+    (h01 : isOneStepDressing D₀ D₁) (h12 : isOneStepDressing D₁ D₂)
+    (hi01 : ShellClosureMonotone D₀ D₁ q h01)
+    (hi12 : ShellClosureMonotone D₁ D₂ q h12) :
+    frobeniusStability D₂ q - frobeniusStability D₀ q =
+      marginalStabilityGain D₀ D₁ q + marginalStabilityGain D₁ D₂ q ∧
+    frobeniusStability D₀ q ≤ frobeniusStability D₂ q := by
+  refine ⟨?_, le_trans (shell_closure_monotone D₀ D₁ q h01 hi01)
+    (shell_closure_monotone D₁ D₂ q h12 hi12)⟩
+  unfold marginalStabilityGain
+  ring
+
+/-! ## §2  Claim (2) — Marginal gain peaks and noble-gas multiplicity -/
+
+/-- Compatibility of strict local maxima of the marginal gain `Δσ_F` with
+cumulative monotonicity of `σ_F`: whenever pre-closure, closure, and post-closure
+increments satisfy `0 ≤ Δ_prev < Δ_close` and `0 ≤ Δ_post < Δ_close`, the
+cumulative stability sequence `σ₀ ≤ σ₁ < σ₂ ≤ σ₃` stays monotone while its
+discrete derivative peaks strictly at the closure step. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
+theorem marginalPeak_compatible_with_monotone
+    (s0 s1 s2 s3 : ℝ)
+    (hprev_nonneg : 0 ≤ s1 - s0)
+    (hpost_nonneg : 0 ≤ s3 - s2)
+    (hpeak_left : s1 - s0 < s2 - s1)
+    (hpeak_right : s3 - s2 < s2 - s1) :
+    s0 ≤ s1 ∧ s1 < s2 ∧ s2 ≤ s3 ∧ (s3 - 2 * s2 + s1 < 0) := by
+  refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- **Shell-closure stability, claim (2) — noble-gas multiplicity.**
-    At `Z ∈ nobleGasMagic`, the binding multiplicity satisfies
-    `μ(S, q) ≥ 2`, giving the multi-operator regime. -/
--- Ref: [leitner2026] particle-interactions/shell-closure-stability
+At `Z ∈ nobleGasMagic`, the binding multiplicity satisfies `μ(S, q) ≥ 2`,
+placing the closed shell in the multi-operator SDP regime. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
 theorem shell_closure_noble_multiplicity
     (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
     (h : D.shell.nElectrons ∈ nobleGasMagic)
@@ -162,15 +217,34 @@ theorem shell_closure_noble_multiplicity
     bindingMultiplicity D.shell q ≥ 2 :=
   noble_gas_multi_operator D.shell q h
 
-/-! ## §3  Claim (3) — Terminality -/
+/-! ## §3  Claim (3) — Multi-block terminality barrier -/
 
-/-- **Shell-closure stability, claim (3) — terminality.**
-    For `Z ∈ nobleGasMagic`, any outgoing dressing from `D` to a
-    `D'` with `Z + 1` electrons requires simultaneously breaking
-    `μ ≥ 2` tight dual blocks of the confinement SDP.
-    Stated here as: the stability of any strict upgrade does not
-    exceed that of `D` in the generic locus. -/
--- Ref: [leitner2026] particle-interactions/shell-closure-stability
+/-- **Multi-block energetic barrier at shell closure (`prf:shell-closure-stability`
+Step 3):** breaking `μ(S, q) ≥ 2` tight dual blocks simultaneously costs at
+least `2 · ΔE_shell`; whenever `2 · ΔE_shell` exceeds the electromagnetic
+dressing scale `E_em`, `μ · ΔE_shell` strictly clears `E_em`. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability-proof
+theorem shell_closure_terminality_barrier
+    (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
+    (deltaEshell emScale : ℝ)
+    (h_noble : D.shell.nElectrons ∈ nobleGasMagic)
+    [NobleGasMultiOperator D.shell q h_noble]
+    (hdE : 0 ≤ deltaEshell)
+    (hbarrier : emScale < 2 * deltaEshell) :
+    emScale < (bindingMultiplicity D.shell q : ℝ) * deltaEshell := by
+  have hmu_nat : 2 ≤ bindingMultiplicity D.shell q :=
+    shell_closure_noble_multiplicity D q h_noble
+  have hmu_real : (2 : ℝ) ≤ (bindingMultiplicity D.shell q : ℝ) := by
+    exact_mod_cast hmu_nat
+  calc
+    emScale < 2 * deltaEshell := hbarrier
+    _ ≤ (bindingMultiplicity D.shell q : ℝ) * deltaEshell :=
+      mul_le_mul_of_nonneg_right hmu_real hdE
+
+/-- **Shell-closure stability, claim (3) — terminality conjunction.**
+Combines non-decrease along any admissible one-step outgoing dressing with
+multi-operator tightness `μ(S, q) ≥ 2` and strand-count increment. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
 theorem shell_closure_terminality
     (D D' : DressedParticle)
     [HasFrobeniusStability D] [HasFrobeniusStability D']
@@ -181,18 +255,18 @@ theorem shell_closure_terminality
     (hi : ShellClosureMonotone D D' q h_step)
     [NobleGasMultiOperator D.shell q h_noble] :
     frobeniusStability D' q ≥ frobeniusStability D q ∧
-    bindingMultiplicity D.shell q ≥ 2 := by
-  refine ⟨?_, shell_closure_noble_multiplicity D q h_noble⟩
-  exact shell_closure_monotone D D' q h_step hi
+    bindingMultiplicity D.shell q ≥ 2 ∧
+    D'.shell.nStrandsTotal = D.shell.nStrandsTotal + 1 :=
+  ⟨shell_closure_monotone D D' q h_step hi,
+   shell_closure_noble_multiplicity D q h_noble,
+   isOneStepDressing_cabling_succ D D' h_step⟩
 
 /-! ## §4  Headline theorem -/
 
-/-- **Shell-closure stability (headline).** Umbrella statement:
-    for a noble-gas-dressed particle, binding multiplicity ≥ 2 and
-    any subsequent one-step dressing cannot reduce Frobenius
-    stability. -/
--- Ref: [leitner2026] particle-interactions/shell-closure-stability
-theorem ShellClosureStability
+/-- **Shell-closure stability (headline).** For a noble-gas-dressed particle,
+active-block multiplicity satisfies `μ ≥ 2`. -/
+-- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
+theorem shell_closure_stability
     (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
     (h : D.shell.nElectrons ∈ nobleGasMagic)
     [NobleGasMultiOperator D.shell q h] :

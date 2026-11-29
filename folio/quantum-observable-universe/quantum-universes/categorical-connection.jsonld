@@ -25,6 +25,9 @@
     "connection",
     "curvature"
   ],
+  "defines": [
+    "categorical-connection"
+  ],
   "leanRef": "qou:QOU.CategoricalConnection",
   "text": "categorical-connection.md",
   "leanSource": "categorical-connection.lean",

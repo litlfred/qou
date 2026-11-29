@@ -1,4 +1,4 @@
-**Step 1 (decompose the bi-filtration cell).**  Every element
+**Step 1 (decompose the :refterm[bi-filtration]{#hq-bi-filtration} cell).**  Every element
 $\alpha \in \mathcal{H}_q^{(n, K)}$ admits a canonical factorisation:
 
 $$
@@ -27,7 +27,7 @@ $$
 
 **Step 2 (Galois action on the cell factorisation).**  The motivic-
 Galois action $G_{\mathrm{mot}}$ acts on:
-- The coefficient ring $F$ (cyclotomic Galois, bar involution etc.),
+- The coefficient ring $F$ (cyclotomic Galois, :refterm[bar involution]{#bar-involution} etc.),
 - The shape parameter $z_K \in F^\times$.
 
 It does **not** act on the partition $\lambda_K$ directly, but

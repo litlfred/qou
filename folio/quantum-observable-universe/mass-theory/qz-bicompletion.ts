@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:qz-bicompletion",
+  defines: ["qz-bicompletion"],
   title: "$(q, z)$-bicompletion $\\widehat{\\mathbb{Z}[q^{\\pm 1}, z]}_{q,z}$",
   lean: {
     ref: "qou:QOU.HabiroRing.QZBicompletionElement",

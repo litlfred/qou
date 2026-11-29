@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:y-lambda-closed-form-wenzl-bridge-table2-data",
-  title: "Data table 2 from prop:y-lambda-closed-form-wenzl-bridge",
+  title: "Exact numerical agreement between Wenzl hook-content weights at $r=2$ and closed-form two-row weights",
   uses: ["prop:y-lambda-closed-form-wenzl-bridge"],
   tags: ["extracted-table"],
 });

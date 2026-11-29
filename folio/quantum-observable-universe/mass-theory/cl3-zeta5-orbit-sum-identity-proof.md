@@ -40,12 +40,11 @@ $$
   -\frac{24}{25} \zeta(3),
 $$
 
-giving the boxed sum identity. $\square$
+giving the boxed sum identity.
 
 ### canonical structural verification at 50 dps
 
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/cl3-zeta5-orbit-sum.witness.json):
+the canonical formalism (evaluated to 50 decimal places):
 
 | Quantity | Value (50 dps) |
 |---|---|
@@ -93,4 +92,4 @@ similar weight-3 functional equations.
 
 **The depth-3 unproved surface for the depth correspondence over $\mathbb{Q}(\zeta_5)$
 shrinks from "2 candidate generators, 4 unknowns" to "1 specific
-real number" ($\approx$ 0.955).**
+real number" ($\approx$ 0.955).** $\square$

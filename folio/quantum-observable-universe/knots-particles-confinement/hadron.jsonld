@@ -14,6 +14,9 @@
   "label": "def:hadron",
   "kind": "definition",
   "title": "Hadron (stable knot composite)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-exceptional-divisor"
+  ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-hadron-operations",
     "papers/quantum-observable-universe/blocks/rem-knot-factorization",
@@ -25,6 +28,9 @@
     "composite",
     "stable",
     "crossing-energy"
+  ],
+  "defines": [
+    "hadron"
   ],
   "leanRef": "qou:QOU.Hadron",
   "text": "hadron.md",

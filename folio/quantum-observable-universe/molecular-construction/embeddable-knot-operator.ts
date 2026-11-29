@@ -9,6 +9,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). The structure and overlap-weighted sum are generic to any ordered field." },
   ],
   label: "def:embeddable-knot-operator",
+  defines: ["embeddable-knot-operator"],
   lean: {
     ref: "qou:QOU.Molecular.embeddableBinding",
     validation: "not_checked",

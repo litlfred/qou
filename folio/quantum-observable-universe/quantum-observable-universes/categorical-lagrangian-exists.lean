@@ -7,7 +7,8 @@ import Mathlib.CategoryTheory.Linear.Basic
 
 `𝓛_q(∇, ψ) = 𝒟_∇² + ψ* ⊗ 𝒟_∇ψ` exists as an endomorphism of `A`, built by
 composition and addition in the `R`-linear monoidal category `C` from a
-Dirac operator, a state, and a costate.  The witness genuinely realises the
+Dirac operator and a state; the costate is the adjoint section
+`ψ* = ∫_A ∘ μ ∘ ((S ∘ ψ) ⊗ id_A) ∘ ℓ_A⁻¹` of the state.  The witness genuinely realises the
 defining formula — `lagrangian` **equals** `𝒟² + ψ*⊗𝒟ψ`, not a trivial
 identity.
 
@@ -27,8 +28,8 @@ universe u v
 
 /-- **Existence of the categorical Lagrangian.**
 
-    In an `R`-linear monoidal category `C`, for any Dirac operator `D`, state
-    `ψ`, and costate `ψ*`, there exists a `CategoricalLagrangian R C fh` whose
+    In an `R`-linear monoidal category `C`, for any Dirac operator `D` and
+    state `ψ`, with `ψ*` the adjoint section of `ψ`, there exists a `CategoricalLagrangian R C fh` whose
     `lagrangian` endomorphism is exactly `𝒟_∇² + ψ* ⊗ 𝒟_∇ψ`.
 
     This replaces the earlier `Nonempty (CategoricalLagrangian C fh)` proved
@@ -42,13 +43,17 @@ theorem CategoricalLagrangian.exists
     [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
     (fh : FrobeniusHopfData C)
     (dirac : CategoricalDiracOperator R C fh)
-    (state : (𝟙_ C) ⟶ fh.obj) (costate : fh.obj ⟶ (𝟙_ C)) :
+    (state : (𝟙_ C) ⟶ fh.obj) :
     ∃ L : CategoricalLagrangian R C fh,
-      L.lagrangian = dirac.dirac ≫ dirac.dirac + costate ≫ state ≫ dirac.dirac :=
+      L.state = state ∧
+      L.lagrangian = dirac.dirac ≫ dirac.dirac +
+        adjointSection fh state ≫ state ≫ dirac.dirac :=
   ⟨{ dirac := dirac
      state := state
-     costate := costate
-     lagrangian := dirac.dirac ≫ dirac.dirac + costate ≫ state ≫ dirac.dirac
-     lagrangian_formula := rfl }, rfl⟩
+     costate := adjointSection fh state
+     costate_formula := rfl
+     lagrangian := dirac.dirac ≫ dirac.dirac +
+        adjointSection fh state ≫ state ≫ dirac.dirac
+     lagrangian_formula := rfl }, rfl, rfl⟩
 
 end QOU

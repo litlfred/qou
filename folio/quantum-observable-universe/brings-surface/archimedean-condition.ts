@@ -11,6 +11,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:archimedean-condition",
+  defines: ["archimedean-condition"],
   lean: { ref: "qou:QOU.ArchimedeanCondition", validation: "not_checked" },
   title: "Descartes condition",
   tags: ["archimedean-universe", "euler-characteristic"],

@@ -11,6 +11,7 @@ export default proposition({
   uses: [
     "conj:jet-prefix-gb-filtration",
     "prop:chirality-from-frobenius-self-pairing",
+    "prop:gb-spectral-sequence",
   ],
   tags: [
     "spectral-sequence",

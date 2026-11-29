@@ -13,6 +13,7 @@
   ],
   "label": "prf:s-polynomial-decomposition",
   "kind": "proof",
+  "title": "Proof of Proposition 7",
   "uses": [
     "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
   ],

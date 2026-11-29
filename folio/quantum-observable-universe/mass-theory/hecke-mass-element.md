@@ -20,7 +20,7 @@ $$
 
 and $L_{\alpha_\varrho} \in \mathrm{End}_{\mathbf{C}}(A)$ is left multiplication by $\alpha_\varrho$ in the Frobenius--Hopf algebra $A$.
 
-The **Hecke mass element** of the vortex $\varrho$ is
+The **:defterm[Hecke mass element]{#hecke-mass-element}** of the vortex $\varrho$ is
 
 $$
   \Phi_{\mathrm{mass}}(\beta)

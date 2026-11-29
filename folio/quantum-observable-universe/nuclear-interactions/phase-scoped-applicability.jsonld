@@ -14,6 +14,10 @@
   "label": "rem:phase-scoped-applicability",
   "kind": "remark",
   "title": "Phase-scoped applicability: confinement theorems hold on open strata only",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-phase-stratification",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-stability"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-confinement-phase-boundaries",
   "tags": [
     "phase",

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ecalle1985",
+  "library": {
+    "docId": "ecalle-85-05",
+    "dir": "library/ecalle-85-05",
+    "pdf": "library/ecalle-85-05/ecalle-85-05.pdf",
+    "stage": "candidates",
+    "pages": 600,
+    "sections": 86
+  },
+  "type": "book",
+  "title": "Les fonctions résurgentes, Tome III: L'équation du pont et la classification analytique des objets locaux",
+  "author": [
+    {
+      "family": "Écalle",
+      "given": "Jean"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "publisher": "Publications Mathématiques d'Orsay 85-05, Université Paris-Sud",
+  "URL": "https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/1e/fb/1efb0d44-9c6c-4cd3-86d3-13e781569de8/e_ecalle_85_05.pdf",
+  "note": "PDF library/ecalle-85-05/ — Third volume of Écalle's resurgence monograph: the bridge equation and analytic classification of local objects (bean qou-oatr)."
+}
