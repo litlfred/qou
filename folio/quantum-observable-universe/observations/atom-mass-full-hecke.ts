@@ -19,6 +19,7 @@ export default remark({
     "rem:mass-comparison-table",
     "rem:hecke-charge-mass-duality",
     "prop:y-lambda-closed-form-wenzl-bridge",
+    "def:transfer-matrix-operator",
   ],
   cites: [
     "jones1985",

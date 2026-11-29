@@ -1,0 +1,50 @@
+17
+
+C'est la métrique d’une submersion riemannienne au-dessus de CP(2) muni de la métrique
+standard si et seulement si deux paramètres, supposons r et s, sont égaux à 1. Alors n
+est l’espace tangent à la fibre en l’origine et (24) exprime que les fibres sont totalement
+géodésiques. Puisqu’il s’agit de la fibration d’un espace de twisteur au-dessus d’une
+variété d’Einstein auto-duale de courbure scalaire égale à 24, le théorème de Hitchin
+(0) ou Friedrich ([4]) dit que (F (1,2), g) est kählerienne si et seulement si le troisième
+paramètre { vaut 2. De plus par un autre théorème de Friedrich dans
+
+Theorème 5.2. Soit (M*,g) une variété riemannienne de dimension 4. Si son espace
+de twisteurs Z  M, muni de la métrique 1*g + tds?, où ds? est la métrique standard
+de CP(1), est d’Einstein pour un certain t > 0, alors (M, g) est auto-duale, d’Einstein,
+
+à courbure scalaire strictement positive R, et t vaut F ou a
+
+elle est d’Einstein si et seulement si t = 1 ou t = 2. Dans le premier cas elle est donc
+Kähler-Einstein, dans le second il s’avére (voir [2], p145) qu'elle est strictement NK.
+Comme en dimension 6 une variété NK est kählerienne ou d’Einstein ({6]), les seules
+possibilités que la variété soit NK dans le cas où deux paramètres sont égaux, par
+exemple r = s, sont finalement t = 2r = 2s ett=r=s.
+
+A cause de (23), (24), (25), on cherche une application A : t + so(t), représentant la
+connexion de Levi-Civita de g, de la forme
+
+A(X)U = al[X,U]
+A(U)A = BU, A]
+MA)X = 4A, X]
+MX)Y = AWU)V = A(A)B =0
+ot X,Y €, U,V © met A,B en. Par (2) on a alors
+A(U)X = (1—a)[U, X]
+A(AJU = (1-—B)[A,U]
+
+A(X)A = (1-)IX, A]
+
+En prenant dans (I) X € ,Y € m,Z € n puis en permutant circulairement on obtient
+les conditions, d’ailleurs suffisantes
+
+at = (1- 4)s
+(26) Br = (1-a)jt
+ys = (1-£)r
+
+Lemme 5.3. Les seules structures presque compleres invariantes de l’espace des dra-
+peaux, compatibles avec g, sont celles représentées par la multiplication par +i de chacun
+des trois nombres complexes intervenant dans l’écriture des matrices de €.
+
+Démonstration. On note de la même façon J une structure presque complexe invariante
+de F(1,2) ou l’endomorphisme de carré —1 de € qui la représente. Si on note
+
+VaeC, J(a,0,0) = (a’,b’,c’)

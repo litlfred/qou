@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration fermion_iff_odd proves that the closure $T(2,n)$, $n \\ge 2$, has one component if and only if $n$ is odd; the identification of one-component closures with $\\alpha_V \\neq 0$ (fermions) and two-component closures with $\\alpha_V = 0$ (bosons) is not formalised." },
     {
       kind: "note",
       date: "2026-11-24",

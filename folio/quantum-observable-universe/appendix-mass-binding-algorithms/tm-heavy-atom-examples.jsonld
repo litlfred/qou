@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tm-heavy-atom-examples",
@@ -16,7 +15,8 @@
   "title": "Heavy-atom worked examples",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
-    "papers/quantum-observable-universe/blocks/rem-shell-construction-rules"
+    "papers/quantum-observable-universe/blocks/rem-shell-construction-rules",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [
     "transfer-matrix",

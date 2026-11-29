@@ -1,7 +1,7 @@
-The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
+**Proof sketch.** The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
 ([Hecke mass element](#def:hecke-mass-element)) decomposes via the
 :refterm[descent]{#descent} involution into descended and transient contributions.  The
-transient trace localises to blow-up centres $p$ in the brane tower
+transient trace localises to blow-up centres $p$ in the :refterm[brane]{#brane} tower
 ([topological decomposition](#conj:topological-mass)); integrating the
 $q$-deformed expansion flow $\ln_q(1+t)/t$ along the radial
 coordinate of the Briggs--Klein chart
@@ -41,11 +41,6 @@ $$
 
 *so $\int_0^V (\ln_q(1+t)/t)\,dt = -\mathrm{Li}_2^q(-V)$.  $\square_{\text{sub}}$*
 
-*canonical structural verification: the integration value matches
-$-\mathrm{Li}_2^q(-V)$ to all displayed digits at $q_0 \approx 1.110$
-for $V \in \{0.1, 0.3, 0.5, 0.7, 0.85, 0.95, 0.989\}$
-.*
-
 *The integral is not the compact quantum dilogarithm
 $\Phi_q(V) = \prod_{k\geq 1}(1 - q^{-k}V)^{-1}$, whose logarithm uses
 asymmetric q-integers $(q^n - 1)$.  Both $\mathrm{Li}_2^q$ and
@@ -83,4 +78,5 @@ subsets of size $\geq 3$ are similarly subsumed — not into level-$n$
 singletons and pairs, but into the level-$(n{+}1)$ jet contribution
 via the pentagon identity of the quantum dilogarithm (for the
 explicit ascension see [jet-tower reformulation](#rem:mass-endomorphism-jet-tower)).
-$\square$
+
+Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs the localisation of the transient trace to blow-up centres, which is the content of the open [topological decomposition](#conj:topological-mass), and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on that conjecture.

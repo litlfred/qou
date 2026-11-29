@@ -1,0 +1,46 @@
+11
+
+Proposition 3.6. Soit une variété presque hermitienne de dimension 6, (M, g, J) munie
+d'une d’une 3-forme p de type (3,0) + (0,3). I existe une constante positive c telle que
+
+(16) uv)p A p = c uJv)vol
+où vol désigne la forme volume de g.
+Démonstration. Soit (vo, V1, V2, U3, V4, Us) un repère de M adapté à sa structure presque
+hermitienne : orthonormé et tel que Jus; = v2511 pour tout à = 0,1,2. Autrement dit si
+(lo; l1, 2, la, la, ls) est le repère « dual » des 1-formes, la forme de Kahler est
+
+w = do + Al3 + Als
+
+La forme volume est vol = lp Aly Ab Al Aly A ls. Maintenant A*° est de dimension
+complexe 1 donc il existe z = a + ib € C tel que p est la partie réelle de z(lo + ii) A
+(lo + la) A (la + ils) :
+
+—b(lo NlaAls + lo Al Ala—h Al Als +h Alb Al)
+
+Le stabilisateur en chaque point d’une telle 3-forme est SL(3,C). Il agit transitivement
+sur les vecteurs et préserve (TG). Il suffit alors de vérifier
+
+puis
+U(lo)p À p = 2(a? + P)u(l}vol
+O
+
+Cette expression intrinséque de J permet de le calculer dans n’importe quel repére :
+soit (X1, X2, X3, Ya, Yo, Ya) le repère associé à un co-repére circulaire (€1, €, e3, fi, fa, fa)
+dans lequel la forme de Kahler s'écrit ([5). Appelons, en reprenant les notations de
+Hitchin dans l’article [10], X, l'application linéaire de TM dans TM @ AfT*M définie
+par
+
+K,(v) = (v)p Ap
+en identifiant A°T*M et TM @ A®T*M, par l'intermédiaire du produit extérieur. On
+différentie l'expression (15) de w grâce aux formules (13). On trouve
+
+(17) Kacs(X1) = (At — AZ — AZ)X1 — 2A2AsVi) © 8
+où s = ey Neg A 63 À fi A foA fs. Pour calculer la constante c on se sert du fait que
+J? = —Id. En appliquant Ky, une nouvelle fois à la partie vectorielle de expression
+
+(I) ci-dessus, on trouve
+
+1 x
+c= VX — M 4-4 20243 + 233 + 222
+
+Dans cette base, J admet donc la matrice

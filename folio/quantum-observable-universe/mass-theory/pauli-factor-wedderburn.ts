@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Pauli factor $F_{\\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.pauli_factor_wedderburn",
+    ref: "qou:QOU.BraidKnot.pauli_factor_wedderburn",
     validation: "not_checked",
   },
   uses: [
@@ -27,6 +27,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration pauli_factor_wedderburn proves only that the Pauli factor, defined as the quotient of two supplied traces, times the symmetric-block trace equals the alternating-block trace; the identification with the Wedderburn-block characters of $H_n(R,q)$ and the formula $(-1)^w q^{-2w}$ are not formalised." },
     {
       kind: "caveat",
       date: "2026-11-16",

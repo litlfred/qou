@@ -49,7 +49,7 @@ The single-fibre tower of the
 [braiding](#chap:path-integrals-braiding) and
 [Bring's-surface](#chap:brings-surface) chapters has
 $\dim V = 2$ (the standard single-fibre construction yields a quantum
-form of $\mathrm{SU}(2)$; the Descartes condition $\chi(\mathcal{A}) = -6$
+form of $\mathrm{SU}(2)$; the :refterm[Descartes condition]{#archimedean-condition} $\chi(\mathcal{A}) = -6$
 is compatible with but does not uniquely force $N = 2$ --- see the
 $\chi$-rank audit).  The
 decomposition at $N = 2$ is:

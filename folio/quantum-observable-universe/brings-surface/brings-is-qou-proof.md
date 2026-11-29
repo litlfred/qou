@@ -17,31 +17,41 @@ calculus axiom; the left-covariant (not bi-covariant) $3D$
 calculus of \cite{woronowicz1987-twisted-su2} is used throughout.
 
 *Item (2).*
-The adjoint representation $\mathrm{Ad}(A)$ decomposes under
-$\mathrm{SU}_q(2)$ into irreducible representations of spin $j \geq 1$
-(the spin-$0$ component vanishes because
-$\mathrm{Ad} \cong V_1 \oplus V_2 \oplus \cdots$ with no trivial
-summand).  Therefore $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ by
-the quantum Schur lemma.
+The adjoint object of $\mathbf{C}$ is $\mathrm{Ad}(A) \cong V_1$, the simple
+object of spin $1$ and dimension $3$
+([spin labels](#prop:spin-labels)).  The quantum Casimir acts on $V_j$ by
+$[j]_q[j+1]_q$, so its eigenvalues on $V_0 = \mathbf{1}$ and on $V_1$ differ by
+$[1]_q[2]_q - [0]_q[1]_q = [2]_q = q + q^{-1}$.  This difference is a unit
+whenever $q + q^{-1}$ is invertible; at $q = 1$ it equals $2$, a unit since
+$30 \in R^{\times}$.  An intertwiner
+$\mathbf{1} \to V_1$ commutes with the Casimir, hence is annihilated by this
+difference, and therefore vanishes.  Thus
+$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.  (The full adjoint coaction of
+$A$ on itself, by contrast, decomposes as
+$\bigoplus_j \mathrm{End}(V_j)$ and contains one trivial summand for each
+$j$; the observability condition concerns the adjoint object $V_1$, not this
+coaction.)
 
 *Item (3).*
 By [jet prolongation](#prop:jet-prolongation), each first-order jet space
 $J^1(A_n)$ is a split infinitesimal algebra extension of $A_n$ inside the
 tangent prolongation $T(A_n)$ (rather than a Frobenius--Hopf bialgebra),
-generating the brane tower $\{A_n\}$.  Each transition
+generating the :refterm[brane]{#brane} tower $\{A_n\}$.  Each transition
 $A_n \hookrightarrow A_{n+1}$ gives a central extension of gerbes banded by
 the centre $\mathcal{B} = Z(\mathrm{Aut}(A_n))$.  The obstruction class
 $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ exists by the standard gerbe
-classification theorem, verifying the Quantum lifting condition
+classification theorem, verifying the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}
 ([quantum lifting](#prop:yekutieli-lifting)).
 
 *Item (4).*
-The categorical Euler characteristic equals $-6$ on Bring's surface
+The categorical Euler characteristic equals $-6$ on :refterm[Bring's surface]{#brings-surface}
 by ([Bring Euler-characteristic computation](#lem:brings-euler-characteristic)).
 
 *Item (5).*
-The canonical-system covering $\pi \colon \Sigma_4 \to \mathbb{P}(V)$
-has degree $4$, genus $4$ source, and total ramification
-$R_{\mathrm{tot}} = 14$ over exactly $6$ branch points by
-([Riemann--Hurwitz for $\Sigma_4 \to \mathbb{P}(V)$](#lem:brings-riemann-hurwitz)).
+A covering $\pi \colon \Sigma_4 \to \mathbb{P}(V) \cong \mathbb{P}^1$ of
+degree $4$ from the genus-$4$ source has total ramification
+$R_{\mathrm{tot}} = 14$ by
+([Riemann--Hurwitz for $\Sigma_4 \to \mathbb{P}(V)$](#lem:brings-riemann-hurwitz));
+the distribution of this ramification over $6$ branch points is the
+hypothesis of that lemma, compatible with two branch points of ramification contribution $3$ and four of contribution $2$, since $2 \cdot 3 + 4 \cdot 2 = 14$.
 $\square$

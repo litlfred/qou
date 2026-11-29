@@ -891,7 +891,8 @@
         "computations/markov/markov-pipeline-cross-validation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence.ts"
+        "folio/quantum-observable-universe/mass-theory/gs-graded-markov-trace-existence.ts",
+        "folio/quantum-observable-universe/mass-theory/habiro-residue-sum-equivalence.ts"
       ],
       "scriptExists": true
     },
@@ -1268,6 +1269,26 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/adiabatic_boundary_observational_uncertainty_probe.py",
+      "witnesses": [
+        "computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/measurement-observation/adiabatic-boundary-observational-uncertainty.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/all_orders_kashaev_saddle_and_knot_cuts_probe.py",
+      "witnesses": [
+        "computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.py",
       "witnesses": [
         "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"
@@ -1328,6 +1349,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/categorical_polyjets_qbessel_qjacobi_probe.py",
+      "witnesses": [
+        "computations/probes/categorical-polyjets-qbessel-qjacobi-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.ts"
       ],
       "scriptExists": true
     },
@@ -1471,12 +1502,32 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/garoufalidis_zagier_torsion_denominators_probe.py",
+      "witnesses": [
+        "computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-surreals/garoufalidis-zagier-torsion-denominators.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/gauge_coupling_uniqueness_probe.py",
       "witnesses": [
         "computations/probes/gauge-coupling-uniqueness-probe.witness.json"
       ],
       "blocks": [
         "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/graded_godel_ca_inner_outer_probe.py",
+      "witnesses": [
+        "computations/probes/graded-godel-ca-inner-outer-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/information-theory/graded-observational-completeness.ts"
       ],
       "scriptExists": true
     },
@@ -1552,12 +1603,32 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/huygens_tautochrone_abel_catalan_probe.py",
+      "witnesses": [
+        "computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/jucys_murphy_central_elements_qou_probe.py",
       "witnesses": [
         "computations/probes/jucys-murphy-central-elements-qou-probe.witness.json"
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/jucys-murphy-central-elements-qou.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/kashaev_weil_height_and_staged_cut_probe.py",
+      "witnesses": [
+        "computations/probes/kashaev-weil-height-and-staged-cut-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.ts"
       ],
       "scriptExists": true
     },
@@ -1609,6 +1680,16 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/ontological_transcription_counting_tower_probe.py",
+      "witnesses": [
+        "computations/probes/ontological-transcription-counting-tower-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.ts"
       ],
       "scriptExists": true
     },
@@ -1761,6 +1842,16 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/state_integral_qresidue_holomorphic_blocks_probe.py",
+      "witnesses": [
+        "computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/symbolic_character_table_probe.py",
       "witnesses": [
         "computations/probes/symbolic-character-table-probe.witness.json"
@@ -1777,6 +1868,26 @@
       ],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/two_component_seifert_orbital_spin_stats_probe.py",
+      "witnesses": [
+        "computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/probes/uq_sl2_hochschild_obstruction_probe.py",
+      "witnesses": [
+        "computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.ts"
       ],
       "scriptExists": true
     },
@@ -2231,6 +2342,16 @@
       "witnesses": [],
       "blocks": [
         "folio/quantum-observable-universe/mass-theory/toroidal-harmonics-delta-lambda.ts"
+      ],
+      "scriptExists": true
+    },
+    {
+      "script": "computations/qns_crow_efolds_probe.py",
+      "witnesses": [
+        "computations/qns-crow-efolds-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/fluid-dynamics/crow-approach-amplification.ts"
       ],
       "scriptExists": true
     },

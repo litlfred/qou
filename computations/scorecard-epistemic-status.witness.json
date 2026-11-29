@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T01:25:36.236428+00:00",
-  "commitSha": "151957d3b03354a5b1d44baadca57bb361359acd",
+  "computedAt": "2026-11-29T13:28:41.704549+00:00",
+  "commitSha": "0cea762d79ace2cb04a995061fe7945474e1818b",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "cad1da3ab8bf",
-  "scriptCommitSha": "405c56708499c1521378491d2f0d7ac992f8b8ee",
+  "scriptHash": "4ecf985775d3",
+  "scriptCommitSha": "abe42a1bbb326cdc1713aa4faf5c5dbfa0bff437",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -68,10 +68,10 @@
         "gloss": "CAL-3 proxy; calibration input 3"
       },
       "m_mu": {
-        "status": "Derived",
-        "basis": "computations/per-observable-100x-status.witness.json",
-        "basis_excerpt": "\"role\": \"validation\"",
-        "gloss": "proton-pinned q0 evaluated at the muon; scored as validation, no outstanding hypothesis"
+        "status": "Calibration",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "labelled as a calibration, not a derivation",
+        "gloss": "CAL-2 relation m_mu/m_e = Vol(4_1)/hbar_q^2, evaluated at the proton q0; owner ruling 2026-11-28"
       },
       "m_tau_over_m_e": {
         "status": "Conditional",
@@ -201,8 +201,8 @@
       }
     },
     "counts": {
-      "Calibration": 3,
-      "Derived": 2,
+      "Calibration": 4,
+      "Derived": 1,
       "Selected": 3,
       "Conditional": 11,
       "Unclassified": 6

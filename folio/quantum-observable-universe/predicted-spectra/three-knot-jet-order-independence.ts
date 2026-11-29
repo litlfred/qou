@@ -16,7 +16,7 @@ export default conjecture({
     "conj:hyperbolic-volume-transcendence",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.JetOrderIndependence",
+    ref: "qou:QOU.Archimedean.JetOrderIndependence",
     validation: "stub",
   },
   authorNotes: [

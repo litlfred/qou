@@ -106,7 +106,7 @@ theorem den_order_ne_top (b : ℂ) (hβ : 0 < (b ^ 2).im) (z : ℂ) :
 /-- **`phiBProd`'s order is finite everywhere** (branch `Im b² > 0`). -/
 theorem phiBProd_order_ne_top (b : ℂ) (hβ : 0 < (b ^ 2).im) (z : ℂ) :
     meromorphicOrderAt (phiBProd b) z ≠ ⊤ :=
-  PhiBProdOrderNeTop.phiBProd_order_ne_top_of_products b
+  PhiBProdOrderNeTop.phiBProd_order_ne_top_of_products (numFactor b) (denFactor b)
     (analyticOnNhd_num_tprod b hβ).meromorphicOn (analyticOnNhd_den_tprod b hβ).meromorphicOn
     (num_order_ne_top b hβ) (den_order_ne_top b hβ) z
 

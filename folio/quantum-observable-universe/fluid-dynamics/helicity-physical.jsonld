@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-helicity-physical",
@@ -23,6 +22,7 @@
     "references/enciso2017",
     "references/khesin2003",
     "references/deturck-gluck2008",
+    "references/deturck-gluck-electrodynamics2008",
     "references/komendarczyk2008"
   ],
   "tags": [

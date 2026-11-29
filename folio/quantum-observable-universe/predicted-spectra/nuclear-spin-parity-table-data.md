@@ -1,4 +1,4 @@
-| Nucleus | $A$ | $A \bmod 2$ | Observed $J$ | Consistent |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $A \bmod 2$ | Observed $J$ | Consistent |
 |---------|:---:|:---:|:---:|:---:|
 | ${}^{1}\mathrm{H}$ | 1 | odd | $1/2$ | $\checkmark$ |
 | ${}^{2}\mathrm{H}$ | 2 | even | $1$ | $\checkmark$ |

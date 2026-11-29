@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-two-filtration-bridge-general-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:two-filtration-bridge-general-table-data",
   "kind": "table",
-  "title": "Data table from conj:two-filtration-bridge-general",
+  "title": "Classification of partitions of $n$ into self-conjugate singletons and transpose chiral pairs",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general"
   ],

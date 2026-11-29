@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-molecular-crossing-table-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:molecular-crossing-table-table-data",
   "kind": "table",
-  "title": "Data table from rem:molecular-crossing-table",
+  "title": "Elementary nucleon--electron crossing coefficients $(c, d)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-molecular-crossing-table"
   ],

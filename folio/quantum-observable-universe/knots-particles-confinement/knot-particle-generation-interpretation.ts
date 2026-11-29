@@ -3,6 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:knot-particle-generation",
   label: "rem:knot-particle-generation-interpretation",
+  uses: ["rem:color-tube-interpretation"],
   title: "Hopf linking, color-tube threading, and Skein crossing change operations",
   tags: [
     "knot",

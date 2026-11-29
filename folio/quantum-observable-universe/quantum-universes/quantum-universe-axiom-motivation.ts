@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:quantum-universe",
   label: "rem:quantum-universe-axiom-motivation",
-  title: "What each axiom buys",
+  title: "Physical motivation for the quantum-universe axioms",
   tags: [
     "quantum-universe",
     "braiding",

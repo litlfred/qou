@@ -1,5 +1,5 @@
 **Setup.**
-Let $\varrho$ describe a stable vortex filament of length $L$ in the brane fluid, parametrised by arc length $s \in [0, L]$ under periodic boundary conditions $\varrho(0) = \varrho(L)$. Let $\eta(s, t)$ denote a small normal displacement of the filament from equilibrium (a Kelvin wave). The linearised [q-Navier--Stokes equation](#def:q-navier-stokes) governing normal perturbations of $\varrho$ reads
+Let $\varrho$ describe a stable vortex filament of length $L$ in the :refterm[brane]{#brane} fluid, parametrised by arc length $s \in [0, L]$ under periodic boundary conditions $\varrho(0) = \varrho(L)$. Let $\eta(s, t)$ denote a small normal displacement of the filament from equilibrium (a Kelvin wave). The linearised [q-Navier--Stokes equation](#def:q-navier-stokes) governing normal perturbations of $\varrho$ reads
 
 $$
   \partial_t^2 \eta

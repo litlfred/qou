@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with brane curve $X$ and quantum gauge group $G_q$ ([quantum gauge group](#def:quantum-gauge-group)). Let $x \in X$ be a closed point and $\lambda$ a dominant coweight of $G_q$. The **:defterm[$q$-Hecke operator]{#q-hecke-operator}** $\mathbf{T}_{x,\lambda}^{(q)}$ is the integral transform
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[brane]{#brane} curve $X$ and quantum gauge group $G_q$ ([quantum gauge group](#def:quantum-gauge-group)). Let $x \in X$ be a closed point and $\lambda$ a dominant coweight of $G_q$. The **:defterm[$q$-Hecke operator]{#q-hecke-operator}** $\mathbf{T}_{x,\lambda}^{(q)}$ is the integral transform
 
 $$
   \mathbf{T}_{x,\lambda}^{(q)} \colon

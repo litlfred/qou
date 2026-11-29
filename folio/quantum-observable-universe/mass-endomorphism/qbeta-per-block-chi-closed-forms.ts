@@ -17,9 +17,10 @@ export default proposition({
     "closed-form",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.chi_block_antipode_pairing",
+    ref: "qou:QOU.BraidKnot.chi_block_antipode_pairing",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration chi_block_antipode_pairing proves χ_(1,1,1) = q⁻⁴χ_(3) for the closed-form rational functions taken as definitions; that these closed forms are the characters of Δ_{T_β} on the Wedderburn blocks of H_3(q) is not formalised." },
     {
       kind: "caveat",
       date: "2026-11-24",

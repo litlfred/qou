@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-diophantine-valley-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:diophantine-valley-table-data",
   "kind": "table",
-  "title": "Data table from rem:diophantine-valley",
+  "title": "Elements where the empirical valley-of-stability neutron-to-proton ratio $N/Z$ crosses rational thresholds",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-diophantine-valley"
   ],

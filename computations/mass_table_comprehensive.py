@@ -47,9 +47,13 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
+import os
 import sys
 import time
 from pathlib import Path
+
+os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -57,8 +61,8 @@ sys.path.insert(0, str(HERE))
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(95)
+mp.mp.dps = max(mp.mp.dps, 95)
 
 from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -376,22 +380,22 @@ def try_binding_canonical(Z: int, N: int, q_str: str) -> dict | None:
     if A < 2:
         return {"B_pred_MeV": mp.mpf(0), "B_E0_MeV": mp.mpf(0), "method": "no binding (single nucleon)"}
 
-    # If A>12 and alpha cluster, try alpha_cluster_binding first
+    # If A>12 and alpha cluster, use Lean-backed tetrahedral alpha-simplex coordination
     if A > 12 and Z == N and A % 4 == 0:
         try:
-            from alpha.alpha_cluster_recursion import alpha_cluster_binding
-            r = alpha_cluster_binding(Z, N)
+            from alpha.tetrahedral_alpha_simplex import alpha_simplex_cluster_binding
+            r = alpha_simplex_cluster_binding(Z, N)
             if r.get("applicable"):
                 b_ac = mp.mpf(str(r["B_pred_MeV"]))
                 return {
                     "B_pred_MeV": b_ac,
                     "B_E0_MeV": b_ac,  # same scale
-                    "method": "alpha_cluster_recursion (recursive-on-⁴He)",
+                    "method": "tetrahedral_alpha_simplex (Lean-backed 3D simplex, 0-fit)",
                     "formula": r.get("formula"),
                 }
         except Exception as e:
             print(
-                f"WARN: alpha_cluster_binding failed for (Z={Z}, N={N}, A={A}): {e!s}",
+                f"WARN: alpha_simplex_cluster_binding failed for (Z={Z}, N={N}, A={A}): {e!s}",
                 file=sys.stderr,
             )
 
@@ -668,7 +672,7 @@ def main() -> int:
     # dps is captured authoritatively in precisionMetadata.compute_dps;
     # not duplicated here (see Copilot review #1756, witness-line 23/40).
 
-    q = q_at(80)
+    q = q_at(95)
 
     # Compute nucleon masses once
     nucleon = borromean_mass_prediction(q, 1, 0)
@@ -776,8 +780,8 @@ def main() -> int:
             atlas_tag = ATLAS_TAG[name]
         elif B_method and "Exact symbolic" in B_method:
             atlas_tag = "principled-derivation (Q-CLT proxy)"
-        elif B_method and "alpha_cluster_recursion" in B_method:
-            atlas_tag = "recursive-on-⁴He"
+        elif B_method and "tetrahedral_alpha_simplex" in B_method:
+            atlas_tag = "principled-derivation (3D tetrahedral alpha-simplex)"
         else:
             atlas_tag = "principled-derivation (extrapolated)"
 
@@ -980,7 +984,11 @@ def main() -> int:
     # records collapse to one edge per distinct upstream.
     builder.add_upstream_records(_UPSTREAM_RECORDS)
 
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "proton-ratio substrate pin q_at(95) for comprehensive mass table",
+        "q0Value": fmt(q),
+    })
     print(f"\n→ Witness: {out}")
     return 0
 

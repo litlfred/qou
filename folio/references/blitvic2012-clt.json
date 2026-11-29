@@ -1,15 +1,27 @@
 {
   "$schema": "folio-reference/v1",
   "id": "blitvic2012-clt",
+  "library": {
+    "docId": "arxiv-1205.4003v1",
+    "dir": "library/arxiv-1205.4003v1",
+    "pdf": "library/arxiv-1205.4003v1/arxiv-1205.4003v1.pdf",
+    "stage": "candidates",
+    "pages": 16,
+    "sections": 10,
+    "arxiv": "1205.4003v1"
+  },
   "type": "article-journal",
-  "title": "Two-Parameter Non-Commutative Central Limit Theorem",
+  "title": "Two-parameter non-commutative Central Limit Theorem",
   "author": [
     {
       "family": "Blitvić",
       "given": "Natasha"
     }
   ],
-  "container-title": "International Mathematics Research Notices",
+  "container-title": "Annales de l'Institut Henri Poincaré, Probabilités et Statistiques",
+  "volume": "50",
+  "issue": "4",
+  "page": "1456-1473",
   "issued": {
     "date-parts": [
       [
@@ -17,6 +29,7 @@
       ]
     ]
   },
-  "note": "arXiv:1205.4003. Different Blitvić paper from blitvic2012 (which is The (q,t)-Gaussian process). The PDF at library/blitvic2012.pdf currently contains THIS paper (CLT), not the (q,t)-Gaussian paper.",
-  "URL": "https://arxiv.org/abs/1205.4003"
+  "DOI": "10.1214/13-AIHP550",
+  "URL": "https://arxiv.org/abs/1205.4003",
+  "note": "PDF library/arxiv-1205.4003v1/ — arXiv:1205.4003v1 [math.OA]; journal metadata verified via CrossRef (DOI 10.1214/13-AIHP550). Distinct from blitvic2012 (The (q,t)-Gaussian process, arXiv:1111.6565v4)."
 }

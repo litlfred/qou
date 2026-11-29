@@ -2,6 +2,9 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   label: "cor:habiro-expansion-atomic",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration habiro_expansion_atomic proves that every p ∈ ℤ[X] has a unique terminating Habiro expansion with M(M − 1) ≤ 2 deg p; that Vol_alg(𝔥) of a confined atom is such a polynomial, and the relation between N and the number of valence nucleons, are not formalised." },
+  ],
   title: "Atomic-braid Habiro expansion: integrality and termination",
   uses: ["prop:full-pole-structure-mass-trace"],
   tags: [
@@ -14,7 +17,7 @@ export default corollary({
   ],
   cites: ["habiro2002", "kassel1995", "jones1987", "garoufalidis-kashaev-descendants2023"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.habiro_expansion_atomic",
+    ref: "qou:QOU.BraidKnot.habiro_expansion_atomic",
     validation: "not_checked",
   },
   computation: {

@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Spectrum
 
 /-!
-# QOU.QuantumObservableUniverse.fai_projector_coadjoint_orbit
+# QOU.Core.fai_projector_coadjoint_orbit
 
 Canonical Lean for content block
 [`lem:fai-projector-coadjoint-orbit`](../../../quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit.md):
@@ -46,7 +46,7 @@ sorry-free*:
   narrative proof block `prf:fai-projector-coadjoint-orbit`.
 -/
 
-namespace QOU.QuantumObservableUniverse
+namespace QOU.Core
 
 /-- **Involution identity for projectors** — if `ρ` is idempotent
     (`ρ * ρ = ρ`) in a (not necessarily commutative) ring, then
@@ -68,7 +68,7 @@ theorem twice_sigma_sq_eq_one {R : Type*} [Ring R] {ρ : R}
 
 /-- **Lemma** ([`lem:fai-projector-coadjoint-orbit`], involution part) —
     resolving declaration for the `lean.ref` URI
-    `qou:QOU.QuantumObservableUniverse.fai_projector_coadjoint_orbit`.
+    `qou:QOU.Core.fai_projector_coadjoint_orbit`.
 
     For any idempotent `ρ` in a ring, `(2ρ - 1)² = 1`: the doubled
     traceless component of a projector is an involution.  Proved
@@ -270,4 +270,4 @@ theorem fai_projector_coadjoint_orbit_orbit
         simp [sigmaBasePoint, hμ0, hμ1]
     rw [hσ, hdσ]
 
-end QOU.QuantumObservableUniverse
+end QOU.Core

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-tau-M-asymptotic-rep-theory",
@@ -40,7 +39,7 @@
     "rep-theory-prediction",
     "1ppb-roadmap"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.tau_M_asymptotic_rep_theory",
+  "leanRef": "qou:QOU.BraidKnot.tau_M_asymptotic_rep_theory",
   "text": "tau-M-asymptotic-rep-theory.md",
   "leanSource": "tau-M-asymptotic-rep-theory.lean",
   "provenance": "authored"

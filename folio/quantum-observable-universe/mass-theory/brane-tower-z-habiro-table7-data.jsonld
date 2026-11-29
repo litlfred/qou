@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-brane-tower-z-habiro-table7-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:brane-tower-z-habiro-table7-data",
   "kind": "table",
-  "title": "Data table 7 from conj:brane-tower-z-habiro",
+  "title": "Intra-nucleon and inter-nucleon crossing weights across $A \\le 4$ nuclides",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-brane-tower-z-habiro"
   ],

@@ -3,7 +3,7 @@
 
 The `a > b` regime is a loop over one index, each pass a Bokut–Shiao step plus a
 far-commutation transport, and it is proved in Lean at every pair of depths
-(`UGB.GrobnerShirshov.Hecke.CornerGeneral.resolves`). This measures the other
+(`QOU.GrobnerShirshov.Hecke.CornerGeneral.resolves`). This measures the other
 regime, the one that remains, before any Lean is written for it — the same order
 of work that `hecke_corner_block_blueprint.py` did for the first.
 
@@ -189,7 +189,7 @@ def main():
     w.add_parameter("self_similarity", "C = A[2:] ++ small(a),  D = [B10,B21] ++ small(a)")
     w.add_parameter("small_block", "2a - 3")
     w.add_parameter("lean_theorem_for_the_other_regime",
-                    "UGB.GrobnerShirshov.Hecke.CornerGeneral.resolves")
+                    "QOU.GrobnerShirshov.Hecke.CornerGeneral.resolves")
     w.add_assertion("cases_where_the_decomposition_fails",
                     computed=str(bad), expected="0")
     w.add_assertion("chains_not_using_the_quadratic_rule_exactly_twice",

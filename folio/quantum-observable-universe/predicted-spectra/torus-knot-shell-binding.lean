@@ -12,7 +12,7 @@ nucleon crosses the closed shell via a torus knot operator T_{2,n_s}
 whose index n_s equals the shell size.  The Chebyshev recurrence gives
 the crossing coefficients (c_n, d_n) for each T_{2,n}.
 
-LaTeX label: `prop:torus-knot-shell-binding`
+LaTeX label: `rem:torus-knot-shell-binding`
 
 ## References
 - [leitner2026] §6/torus-knot-shell-binding

@@ -1,0 +1,92 @@
+{
+  "$schema": "folio-run-context/v1",
+  "platform": {
+    "commit": "9699ebd4b6b780eff08faa680c535d46036082a3"
+  },
+  "mounts": {
+    "state": "locked",
+    "lock": {
+      "file": "index.lock.json",
+      "sha256": "62c346363b74322d1fcb53ba2bfe4117b5680b80f0c132726391ae0352a9fc67"
+    },
+    "instances": [
+      {
+        "instance": "bootstrap",
+        "repository": "litlfred/bootstrap",
+        "sha": "417192bef3ca2b9d6f3481b41c39f1f747cae57f"
+      },
+      {
+        "instance": "bootstrap-tools",
+        "repository": "litlfred/bootstrap-tools",
+        "sha": "60e5ffc23b88137c0d9eaef00601da89237df094"
+      },
+      {
+        "instance": "cat-harness",
+        "repository": "litlfred/cat-harness",
+        "sha": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73"
+      },
+      {
+        "instance": "cat-harness-tools",
+        "repository": "litlfred/cat-harness-tools",
+        "sha": "ca9508ed6526896a8555b29c5af187a8cca0496d"
+      },
+      {
+        "instance": "folio-assistant-core",
+        "repository": "litlfred/folio-assistant-core",
+        "sha": "c27f16afdaeb1616b2361d81e39bcdaf973598e5"
+      },
+      {
+        "instance": "folio-assistant-sci",
+        "repository": "litlfred/folio-assistant-sci",
+        "sha": "e26af99cf4ace8a172374d84b2a996331a256936"
+      }
+    ]
+  },
+  "releases": [
+    {
+      "state": "provisioned",
+      "release": "tesseract@5.5.2",
+      "digest": {
+        "algorithm": "sha256",
+        "digest": "d4965a3e2b128a457e88ad28980510fc45b4e4c6a1dbc3ef23bc0eeacbcf2b31"
+      }
+    },
+    {
+      "state": "provisioned",
+      "release": "pdftoppm@26.02.0",
+      "digest": {
+        "algorithm": "sha256",
+        "digest": "b2742a46635a013671534b512f1bd2a474dc1e33c48a308ce31f7e023c79861f"
+      }
+    },
+    {
+      "state": "provisioned",
+      "release": "tessdata-fra@sha256-ced037562e8c",
+      "digest": {
+        "algorithm": "sha256",
+        "digest": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca"
+      }
+    },
+    {
+      "state": "provisioned",
+      "release": "tessdata-eng@sha256-7d4322bd2a77",
+      "digest": {
+        "algorithm": "sha256",
+        "digest": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      }
+    }
+  ],
+  "invoker": {
+    "kind": "system",
+    "id": "cat-harness-tools/scripts/pdf-ocr.py",
+    "script_hash": "4ec71f2a25719848a578445b084253f083ca15c811c85350d36c6a1a577692b7"
+  },
+  "inputs": [
+    {
+      "hash": "f9c81a774d7e",
+      "inputs": [
+        "../../../../../tmp/ingest-denm/0401152v2.pdf"
+      ]
+    }
+  ]
+}

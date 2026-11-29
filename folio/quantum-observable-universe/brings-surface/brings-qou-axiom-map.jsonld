@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-brings-qou-axiom-map",
@@ -22,6 +21,10 @@
     "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+  "cites": [
+    "references/dragomir-tomassini2006",
+    "references/seiberg1994"
+  ],
   "text": "brings-qou-axiom-map.md",
   "provenance": "authored"
 }

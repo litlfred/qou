@@ -1,8 +1,8 @@
-The matrix identity $T^{n+1} = T \cdot T^n$ directly yields $(T^{n+1})_{21} = (T)_{11} (T^n)_{21} + (T)_{12} (T^n)_{22}$. Substitute $(T)_{11} = q - q^{-1}$ and $(T)_{12} = 1$. Using $\det T = -1$, identify $(T^n)_{22} = (T^{n-1})_{21}$. This produces the Chebyshev recurrence.
+The characteristic polynomial of $T = T_{\gamma e}$ is $\lambda^2 - (q - q^{-1})\lambda - 1$, so by Cayley--Hamilton $T^2 = (q - q^{-1})T + \mathbb{I}$, and multiplying by $T^{n-1}$ gives $T^{n+1} = (q - q^{-1})\,T^n + T^{n-1}$ for $n \geq 1$. Every entry of $T^n$ therefore satisfies the three-term recurrence, and so does $\hat{V}(n, q) = z\,(T^n)_{11} + (T^n)_{21}$, which is linear in the entries. This is the Chebyshev recurrence.
 
 The coefficient $q - q^{-1}$ in the recurrence defines the **Hecke deformation**. This is the identical parameter controlling parity violation ([Lee--Yang--Wu](#prop:parity-violation-skein)). At $q = 1$, the recurrence degenerates to $\hat{V}(n+1) = \hat{V}(n-1)$ (period 2, erasing shell structure).
 
-## The Rydberg formula
+## Shell energies (not the Rydberg formula)
 
 The energy of shell $n$ in hydrogen is:
 
@@ -34,7 +34,7 @@ $$
   \cdot \lambda_+^n \cdot (\lambda_+ - 1)
 $$
 
-The **Rydberg scaling** $E_n \propto 1/n^2$ emerges in the regime $\lambda_+ \approx 1 + \epsilon$ with $\epsilon = \lambda_+ - 1 \ll 1$. At the aether parameter $q$, $\epsilon = 0.1073$. For low shells ($n = 1, 2, 3, \ldots$):
+Since $\lambda_+ = q$, write $\lambda_+ = 1 + \epsilon$ with $\epsilon = q - 1$; in the regime where $\epsilon$ is small, for low shells ($n = 1, 2, 3, \ldots$):
 
 $$
   \lambda_+^n \approx e^{n\epsilon}
@@ -53,6 +53,6 @@ $$
   e^{-n\epsilon}
 $$
 
-For small $\epsilon$, this approximates $1/n^2$ over the relevant range ($n = 1$ to $\sim 7$). The exact formula is the **exponential** $\lambda_+^{-n}$. This reproduces the Rydberg formula to the precision of low-$n$ hydrogen spectroscopy.
+This ladder is **geometric**: $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) = \lambda_+^{-(n-1)}$. It is not the Rydberg ladder $1/n^2$. No geometric ladder $r^{\,n-1}$ equals $1/n^2$ for all $n \ge 1$. A derived $1/n^2$ ladder is open.
 
 The entire shell structure is encoded in the eigenvalues of $T_{\gamma e}(q)$, a $2 \times 2$ matrix with polynomial entries in $q$. $\square$

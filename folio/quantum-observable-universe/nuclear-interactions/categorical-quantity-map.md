@@ -1,4 +1,4 @@
-The four principal physical observables correspond rigidly to four distinct functionals acting on the categorical action:
+The four principal physical observables correspond rigidly to four distinct functionals acting on the :refterm[categorical action]{#categorical-action}:
 
 | Physical quantity | Categorical functional | Formula |
 |-------------------|----------------------|---------|

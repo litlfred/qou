@@ -11,7 +11,7 @@ weak inequalities with one strict term is strict.
 **Tate's thesis.** This is the surreal-register form of Tate's adelic
 factorisation \cite{tate1967}: where Tate writes the global zeta integral as a
 restricted product of local zeta integrals $\zeta_v(f_v, s)$ — one per place —
-the aether writes the global Reeb infinitesimal $\varepsilon$ as the
+the :refterm[aether]{#aether} writes the global :refterm[Reeb infinitesimal]{#reeb-epsilon} $\varepsilon$ as the
 restricted product of local $\varepsilon_v$, and the global valuation as the
 sum of local valuations. Part 1 is the valuation-theoretic shadow of the Euler
 product; part 2 gives a *separate squeeze at each prime*.
@@ -20,7 +20,7 @@ product; part 2 gives a *separate squeeze at each prime*.
 local orders $\ordw_v$ land in one common value group $\Gamma$ is not free: it
 is the requirement that the per-place surreal orders be **commensurable** — a
 single coherent birthday filtration spanning every prime and the archimedean
-place $v = \infty$ simultaneously. Without it the sum $\sum_v \ordw_v(f_v)$ does
-not even typecheck. This shared $\Gamma$ is the genuine additional structure the
+place $v = \infty$ simultaneously. Without it the sum $\sum_v \ordw_v(f_v)$ is
+not defined. This shared $\Gamma$ is the genuine additional structure the
 adelic lift exposes
 (a linearly ordered abelian group). $\square$

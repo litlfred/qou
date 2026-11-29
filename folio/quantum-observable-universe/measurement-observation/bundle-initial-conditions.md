@@ -4,4 +4,4 @@ $$
   \mathcal{S}_0 = \sum_{i \in I} (p_i, H_i),
 $$
 
-where each $(p_i, H_i)$ is a localized hadron or a photon, the index set $I$ may be infinite, and multiple constituents may share the same base point.
+where each $(p_i, H_i)$ is a :refterm[localized hadron]{#localized-hadron} or a :refterm[photon]{#photon}, the index set $I$ may be infinite, and multiple constituents may share the same base point.

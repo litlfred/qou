@@ -1,6 +1,6 @@
 The recurrence on the prolonged Seiberg--Witten periods has depth $2$
 ([A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)
-together with the $S_5$-Hodge count $H^1 = 2W$): the $2\times 2$ prolongation
+together with the $S_5$-Hodge count $H^1 = 2(W \otimes \mathrm{sgn})$, [sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)): the $2\times 2$ prolongation
 operator $B$ on the Hodge multiplicity plane carries the whole kernel,
 $R = x^2 - \mathrm{tr}(B)\,x + \det(B)$.
 

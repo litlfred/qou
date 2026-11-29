@@ -12,7 +12,7 @@ $T_1 = \mathrm{diag}(q, -q^{-1})$ contributes eigenvalues:
 
 The pn row uses $d = -h/2$, the $\delta = 0$ convention. Under the
 colour-tube-weighted interface factor $d = -h(1/2 - \delta/4)$, with
-$\delta$ the aether flavour split of
+$\delta$ the :refterm[aether]{#aether} flavour split of
 [the aether flavor split conjecture](#conj:flavor-split-aether-mass), *both* pn
 eigenvalues shift by the same $+h\delta/4$:
 
@@ -29,8 +29,7 @@ $$
 So the exact antisymmetry $\lambda_{\mathrm{anti}} = -\lambda_{\mathrm{sym}}$
 is a property of $\delta = 0$, not of the pn crossing as such, and the
 factorisation of $\Lambda_{\mathrm{sym}}$ below as a power of $[2]/2$ is
-conditional on that convention. The shift is $h\delta/4 \approx 7.190 \times
-10^{-5}$ at the aether anchor.
+conditional on that convention.
 
 The symmetric channel product over all crossings on $T_1$:
 
@@ -66,28 +65,11 @@ $$
   \ell_2 \cdot (A^2/4 - T^2)
 $$
 
-Expanding gives the four terms (I)--(IV).
-
-Verified against explicit Hoefsmit matrix computation for all $N = Z$
-nuclei ($T = 0$: ${}^4\mathrm{He}$, ${}^6\mathrm{Li}$, ${}^{12}\mathrm{C}$,
-${}^{16}\mathrm{O}$) to machine precision.
-
-**The $q$-integer identification.**
-The volume coefficient involves $[c{+}1]_q$ where $c$ is the
-confinement braid's crossing number.  This arises because the
-$c$-crossing eigenvalue product in the symmetric channel is
-$q^c$, and the Markov trace of $q^c$ in the $[2{,}1]$ representation
-evaluates to:
+Since $ZN = (A/2 + T)(A/2 - T) = A^2/4 - T^2$, expanding gives
 
 $$
-  \mathrm{tr}_M(q^c)
-  = W_{\mathrm{sym}} \cdot q^c +
-  W_{\mathrm{std}} \cdot \frac{\sum_{j=0}^{c} q^{c-2j}}{2} +
-  W_{\mathrm{alt}} \cdot q^{-c}
+  \ln|\Lambda_{\mathrm{sym}}|
+  = \ell_2 \cdot \frac{A^2}{4} + \ell \cdot T \cdot A - \ell \cdot T - \ell_2 \cdot T^2,
 $$
 
-The middle term is $[c{+}1]_q/2$, giving the $[c{+}1]$ factor in
-the volume coefficient.  For the Borromean braid ($c = 6$):
-$[7]_q \approx 7.63$.  For the figure-eight ($c = 4$):
-$[5]_q \approx 5.22$.
-$\square$
+the four terms of the statement. $\square$

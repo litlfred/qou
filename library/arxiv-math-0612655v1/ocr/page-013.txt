@@ -1,0 +1,53 @@
+Now, coincides with the canonical almost complex structure of SU(2) x
+SU (2)x SU(2)/ASU(2). Indeed, the automorphism of order 3, s : (hi, h2,h3)
+(h2,h3,h1), induces the endomorphism S : (X,Y) + (Y — X,-X) onm ~
+su(2) @ su(2). Then, by (), J is identified with
+
+Ji(XY)4 Ley — X,-2X +Y)
+
+V3
+This is no more than with \ = 1 for an appropriate choice of base.
+1
+NB : c = 2ud°V3 so by (Q0), pw =
+pd° V3 so by (20), 1 ava
+of w. Oo
+
+is inversely proportional to the norm
+
+3  Twistors spaces: the complex projective space
+CP? and the flag manifold F?
+
+The twistor space Z of a 4-dimensional, Riemannian, oriented manifold (N, h) is
+equipped with two natural almost complex structures. The first, J, studied by
+Atiyah, Hitchin and Singer [2], is integrable as soon as N is self-dual, i.e one half
+of the Wey] tensor of h vanishes, while the second J_, which was first considered
+by Salamon and Eels in [16], is never integrable. Now, on Z, varying the scalar
+curvature of the fibre, there are also a 1-parameter family of metrics (91)1¢]0,-+00[
+such that the twistor fibration over (NV, h) is a Riemannian submersion and for
+all t, (gz, Jt) is an almost Hermitian structure on Z. A natural problem is then
+to look at the type of this almost Hermitian structure. We are particularly
+interested in the case where N is compact, self-dual and Einstein.
+
+Theorem 3.1 (Hitchin, Eels & Salamon). Let (N,h) be a compact, Rieman-
+nian, oriented, self-dual, Einstein 4-manifold, Z its twistor space and (gt)1¢[0,+c0|>
+the twistor metrics. There exists a choice of parameter such that the scalar cur-
+vature of the fibre of 7: Z — N is proportionnal to t and
+
+(i) (Z, 92, J+.) is Kéhler
+
+(ii) (Z, 91, J-) is nearly Kahler.
+
+This provides us for two compact, homogeneous, nearly Kahler structures in
+dimension 6 on the complex projective space CP? and the flag manifold F*, the
+twistor spaces of S* and CP?, respectively. Moreover, we shall see that they
+correspond to a 3-symmetric structure. The goal of this section is to prove that.
+these are the only invariant nearly Kahler structures on the above mentioned
+spaces.
+
+This is quite easy for CP®. The complex projective space is seen, in this
+context, as Sip(2)/U(1)Sp(1). More generally, CP?4+! is isomorphic to Sp(q +
+1)/U(1)Sp(q). Indeed, Sp(q + 1) acts transitively on C?¢+? ~ H¢+!, preserving
+the complex lines, and the isotropy subgroup at « € CP?4+" fixes also ja and
+acts on the orthogonal of {x, jx}, identified with H‘, as Sp(q). Representing
+
+13

@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "senjanovic2011",
+  "library": {
+    "docId": "arxiv-1107.5322v1",
+    "dir": "library/arxiv-1107.5322v1",
+    "pdf": "library/arxiv-1107.5322v1/1107.5322v1.pdf",
+    "stage": "candidates",
+    "pages": 10,
+    "sections": 10,
+    "arxiv": "1107.5322v1"
+  },
   "type": "article-journal",
   "title": "Probing the Origin of Neutrino Mass: from GUT to LHC",
   "author": [
@@ -17,5 +26,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1107.5322",
-  "note": "arXiv:1107.5322v1. Ingested 2026-11-15 as library/arxiv-1107.5322v1/ from the owner upload (epic qou-s4ws). Metadata from the arXiv API record; no journal ref or DOI on record. HUMAN-REVIEW: unreviewed."
+  "note": "arXiv:1107.5322v1. Ingested 2026-11-15 and held at library/arxiv-1107.5322v1/ from the owner upload (epic qou-s4ws). Metadata from the arXiv API record; no journal ref or DOI on record. HUMAN-REVIEW: unreviewed."
 }

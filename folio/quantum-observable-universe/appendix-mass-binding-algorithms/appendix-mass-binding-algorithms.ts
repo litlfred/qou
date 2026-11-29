@@ -112,6 +112,7 @@ export default chapter({
         "fivetwo-bar-odd-arithmetic-home",
         "fivetwo-dt-spectrum-split",
         "fivetwo-stokes-unimodular",
+        "figure-eight-stokes-leading",
         "fivetwo-level-seven-ladder",
         "fivetwo-three-sevens",
         "fivetwo-envelope-transport",

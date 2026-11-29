@@ -13,7 +13,7 @@ roles: [reader, collaborator, owner]
 4. **Weak $\beta$-Decay** (free neutron conditional $T^3$ split, `6` monotone transfer-matrix benchmarks, `1,010` measured $\beta^-$ transitions, and $G_F$ crossing invariant $N_v$),
 5. **$\alpha$-Decay & Composite Fission** (`7` Gamow WKB emitters spanning $24$ orders of magnitude, $N=126$ Mayer–Jensen $^{210}\mathrm{Po}$ preformation, `1,051` exothermic $\alpha$ emitters, and $T(2,9) \to 3\,T(2,3)$ threshold fission),
 
-together with the CODATA/PDG/AME2020 **`1 ppQ` ($10^{-15}$) experimental precision floor** and the Lean 4 scope theorems (`QOU.CategoricalMassMarkov`, `QOU.Observations.QCltNonCommutative`, `QOU.MassTheory.AmeBindingNotPairwise`, `QOU.MassTheory.ChainBindingNoSaturationPeak`).
+together with the CODATA/PDG/AME2020 **`1 ppQ` ($10^{-15}$) experimental precision floor** and the Lean 4 scope theorems (`QOU.CategoricalMassMarkov`, `QOU.Observations.QCltMarkovSecondMoment` + `QOU.Observations.QCltCut` (second moment; no $q$-Gaussian limit at $q \ne 1$), `QOU.MassTheory.AmeBindingNotPairwise`, `QOU.MassTheory.ChainBindingNoSaturationPeak`).
 
 ## Architecture & Commit Stability
 

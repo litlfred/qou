@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.QuantumGaugeGroup",
     validation: "leanok",
   },
-  uses: ["def:aether-parameter"],
+  uses: ["def:aether-parameter", "prop:tannaka-krein-reconstruction"],
 });

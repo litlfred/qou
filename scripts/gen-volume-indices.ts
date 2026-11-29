@@ -3,16 +3,18 @@
  * Generate the per-volume definition and notation indices, and the primary
  * "where each notation is introduced" list, for Annex F (owner request
  * 2026-11-28: one primary notation index at the end of the paper, plus
- * definition and notation indices for each MEQOW volume).
+ * definition and notation indices for each MEQOU volume).
  *
  *   bun scripts/gen-volume-indices.ts          # write the .md bodies
  *   bun scripts/gen-volume-indices.ts --check  # exit 1 if any would change
  *
  * Writes, under folio/quantum-observable-universe/notation/:
  *   notation-sources.md       every notation block in the paper, by volume
- *   volume-index-<n>.md       for each volume n in meqow-volumes.ts: its
+ *   volume-index-<n>.md       for each volume n in meqou-volumes.ts: its
  *                             definitions (with Lean names) and its notation
  *                             blocks
+ *   definition-index.md       only its Lean column is rewritten: each
+ *                             declaration links to its rendered page
  *
  * Only the .md bodies are generated. The .ts manifests are hand-written and
  * listed in notation/notation.ts. Blocks are read from the chapter manifests,
@@ -23,13 +25,22 @@
  * (`tbl:*-data`) are folded into their parent. The rule is lexical and
  * deliberately simple; tag a block "notation" to add it.
  *
- * Volume membership comes from meqow-volumes.ts (draft qou#10075). An annex
+ * Every Lean name is a link to the declaration in the published Lean render
+ * (scripts/lean-doc-links.ts). A lean.ref that names no declaration or
+ * module of the Lean sources stays plain text: `--unresolved` lists those
+ * refs (and counts the ones the mounted render does not hold yet),
+ * `--unresolved-count` prints their number for the lint ratchet
+ * (scripts/lint-gates.sh `lean-refs`), and `--check-refs` exits 1 while any
+ * remain.
+ *
+ * Volume membership comes from meqou-volumes.ts (draft qou#10075). An annex
  * is listed with the volume it travels with. Annex F itself is not indexed.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import manifest from "../folio/quantum-observable-universe/quantum-observable-universe";
-import { meqowVolumes, annexes } from "../folio/quantum-observable-universe/meqow-volumes";
+import { meqouVolumes, annexes } from "../folio/quantum-observable-universe/meqou-volumes";
+import { leanCell, leanLinker } from "./lean-doc-links";
 
 const paperDir = join(import.meta.dir, "..", "folio", "quantum-observable-universe");
 const outDir = join(paperDir, "notation");
@@ -94,21 +105,22 @@ const shortTitle = (s: string) => {
   return i > 10 ? t.slice(0, i) : t;
 };
 const plural = (k: number, w: string) => `${k} ${w}${k === 1 ? "" : "s"}`;
-const leanName = (ref?: string) => (ref ? `\`${ref.replace(/^[a-z0-9]+:/, "")}\`` : "—");
+const linker = leanLinker(join(import.meta.dir, ".."));
+const leanName = (ref?: string) => leanCell(linker, ref);
 
 function volumeOf(dir: string): string | undefined {
-  for (const v of meqowVolumes) if (v.chapters.includes(dir)) return v.number;
+  for (const v of meqouVolumes) if (v.chapters.includes(dir)) return v.number;
   return annexes[dir];
 }
 
 function chapterOrder(n: string): string[] {
-  const v = meqowVolumes.find((x) => x.number === n)!;
+  const v = meqouVolumes.find((x) => x.number === n)!;
   const annexDirs = Object.keys(annexes).filter((d) => annexes[d] === n && !SKIP_CHAPTERS.has(d));
   return [...v.chapters, ...annexDirs];
 }
 
 const volumeHeading = (n: string) => {
-  const v = meqowVolumes.find((x) => x.number === n)!;
+  const v = meqouVolumes.find((x) => x.number === n)!;
   return `Volume ${v.number}: ${v.title}`;
 };
 
@@ -121,7 +133,7 @@ function notationSources(all: Entry[]): string {
   lines.push(
     `The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all ${notes.length} of those places, grouped by volume, so the register and the chapters can be read together.\n`,
   );
-  for (const v of meqowVolumes) {
+  for (const v of meqouVolumes) {
     const inVol = chapterOrder(v.number).flatMap((d) => notes.filter((e) => e.chapter === d));
     if (!inVol.length) continue;
     lines.push(`### ${volumeHeading(v.number)}\n`);
@@ -179,8 +191,39 @@ const outputs: [string, string][] = [["notation-sources.md", notationSources(all
 // A volume with no definitions and no notation (today Volume 0) gets no index.
 const indexed = (n: string) =>
   all.some((e) => chapterOrder(n).includes(e.chapter) && (e.kind === "definition" || isNotation(e)));
-for (const v of meqowVolumes)
+for (const v of meqouVolumes)
   if (indexed(v.number)) outputs.push([`${volumeSlug(v.number)}.md`, volumeIndex(v.number, all)]);
+
+/**
+ * The index of definitions (notation/definition-index.md) is written by the
+ * platform's generate-index; here only its Lean column is rewritten, row by
+ * row, from each block's lean.ref. A row whose label is not a block is left.
+ */
+function linkDefinitionIndex(cur: string): string {
+  const leanOf = new Map(all.map((e) => [e.label, e.lean]));
+  return cur
+    .split("\n")
+    .map((line) => {
+      const m = /^\| \[([^\]]+)\]\(#[^)]+\) \|(.*)\| ([^|]*) \|$/.exec(line);
+      if (!m || !leanOf.has(m[1]!)) return line;
+      return `${line.slice(0, line.length - m[3]!.length - 2)}${leanName(leanOf.get(m[1]!))} |`;
+    })
+    .join("\n");
+}
+const defIndex = join(outDir, "definition-index.md");
+if (existsSync(defIndex)) outputs.push(["definition-index.md", linkDefinitionIndex(readFileSync(defIndex, "utf8"))]);
+
+if (process.argv.includes("--unresolved-count")) {
+  console.log(linker.unresolved.size);
+  process.exit(0);
+}
+if (process.argv.includes("--unresolved")) {
+  for (const r of [...linker.unresolved].sort()) console.log(r);
+  console.log(`${linker.unresolved.size} Lean ref(s) name no declaration or module of the Lean sources`);
+  if (linker.notRendered)
+    console.log(`${linker.notRendered.size} more resolve in the sources but are not in the mounted Lean store (its render is older)`);
+  process.exit(0);
+}
 
 let stale = 0;
 for (const [f, body] of outputs) {
@@ -195,4 +238,7 @@ console.log(
   `${all.length} blocks read; ${all.filter((e) => e.kind === "definition").length} definitions, ` +
     `${all.filter(isNotation).length} notation blocks; ${stale} of ${outputs.length} files ${check ? "stale" : "written"}`,
 );
+if (linker.unresolved.size)
+  console.error(`${linker.unresolved.size} Lean ref(s) name no declaration or module of the Lean sources (--unresolved lists them)`);
 if (check && stale) process.exit(1);
+if (process.argv.includes("--check-refs") && linker.unresolved.size) process.exit(1);

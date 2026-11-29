@@ -16,8 +16,18 @@ export default theorem({
   lean: { ref: "qou:QOU.MassTheory.Archimedean.groebner_shirshov_energy",
     validation: "validated",
   },
-  uses: ["unital-groebner-bases:thm:ugb-main"],
+  uses: [
+    "unital-groebner-bases:thm:ugb-main",
+    "prop:nuclear-groebner-reduction",
+    "def:habiro-ring",
+    "def:archimedean-realization-functor",
+  ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration groebner_shirshov_energy is a definition, and the same file proves telescoping along a path (energyPath_telescopes), the single-step change (heckeStep_energy_change) and that a Hecke step can lower $E$; confluence of the Bokut--Shiao rules, and that only Hecke steps change $E$ for actual reductions, are not formalised.",
+    },
     {
       kind: "caveat",
       date: "2026-11-21",

@@ -14,6 +14,6 @@ export default remark({
     "skein",
     "negativity",
   ],
-  uses: ["rem:q-chromaticity"],
+  uses: ["rem:q-chromaticity", "prop:em-coupling-projection"],
   cites: ["feynman1963"],
 });

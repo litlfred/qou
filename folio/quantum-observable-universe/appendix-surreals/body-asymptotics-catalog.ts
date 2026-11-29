@@ -13,6 +13,8 @@ export default remark({
     "prop:feynman-classical-limit",
     "prf:mobius-energy",
     "def:surreal-blowup-calculus",
+    "rem:calculus-up-to-epsilon",
+    "prop:universal-braid-branching",
   ],
   tags: [
     "surreal-numbers",

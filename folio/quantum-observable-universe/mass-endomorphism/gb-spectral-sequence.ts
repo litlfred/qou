@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.gb_spectral_sequence",
+    ref: "qou:QOU.BraidKnot.gb_spectral_sequence",
     validation: "not_checked",
   },
   uses: ["def:hecke-normal-form"],
@@ -20,6 +20,11 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration gb_spectral_sequence returns $d \\circ d = 0$ as a field of the structure it assumes; the length filtration on Hochschild cochains, its compatibility with $d$ and the page statements are not formalised.",
+    },
     { kind: "note", date: "2026-11-21", body: "Moved out of the prose by the voice-leak drain (qou-d4kh, W14b, 2026-11-21): the n = 3 example is computed by `computations/probes/gb_spectral_sequence_h3_probe.py`." },
     {
       kind: "refined-framing",

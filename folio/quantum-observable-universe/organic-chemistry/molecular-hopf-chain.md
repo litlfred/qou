@@ -12,7 +12,7 @@ $$
   \mathcal{A}_N
 $$
 
-where $\underset{B_k}{\oplus}$ joins two adjacent atoms by an order-$k$ covalent bond $B_k(R_i, R_{i+1})$. The **linking matrix** is the tridiagonal $N \times N$ matrix
+where $\underset{B_k}{\oplus}$ joins two adjacent atoms by an order-$k$ :refterm[covalent bond]{#covalent-bond-types} $B_k(R_i, R_{i+1})$. The **linking matrix** is the tridiagonal $N \times N$ matrix
 
 $$
   L^{\mathrm{chain}}_{ij}

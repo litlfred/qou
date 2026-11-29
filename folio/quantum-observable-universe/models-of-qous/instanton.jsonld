@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/ex-instanton",
@@ -19,6 +18,11 @@
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-instanton",
+  "cites": [
+    "references/tanaka1975",
+    "references/webster1978",
+    "references/dragomir-tomassini2006"
+  ],
   "tags": [
     "instanton",
     "archimedean"

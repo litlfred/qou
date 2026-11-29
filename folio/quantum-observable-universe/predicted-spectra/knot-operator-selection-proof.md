@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** Parts (i) and (ii) follow from semisimplicity and linearity of the trace; part (iii) is argued below from non-degeneracy, which holds only on the quotient by the radical, and part (iv) is not proved: the extremum of $|\mathrm{tr}(\Phi)|$ over the self-dual curvature subspace is asserted, and the selection of a channel depends on a numerical value of $q$.
 
 **(i)** The Hecke algebra $H_r(q)$ is semisimple for generic $q$,
 so $\mathrm{End}_{H_r(q)}(V^{\otimes r})$ decomposes as
@@ -7,17 +7,17 @@ theorem.  The Markov trace projects onto each component with
 weight $d_\lambda(q)$ by Schur orthogonality
 ([RJ inner product](#prop:rj-canonical-inner-product)).
 
-**(ii)** The categorical action
+**(ii)** The :refterm[categorical action]{#categorical-action}
 $\mathfrak{S} = \mathrm{ev}_A \circ (\mathrm{id}_{A^\vee} \otimes \Phi) \circ \mathrm{coev}_A = \mathrm{tr}(\Phi)$
 is linear in $\Phi$.  Substituting the spectral decomposition
 (i) and using the identification
 $\mathrm{tr} = \mathrm{tr}_M$ (archimedean :refterm[descent]{#descent})
 gives the stated sum over channels.
 
-**(iii)** The Frobenius pairing
+**(iii)** The :refterm[Frobenius pairing]{#frobenius-pairing}
 $\langle a, b \rangle_F = \int_A \mu(a \otimes b) = \mathrm{tr}_M(\rho(\hat\beta_a) \cdot \rho(\hat\beta_b))$
 is the categorical inner product.  Non-degeneracy (QUO-1) means
-every element has a unique Frobenius dual.  In the NF basis,
+every element has a unique :refterm[Frobenius dual]{#frobenius-dual-h3}.  In the NF basis,
 this identifies positive coefficients with morphisms
 $\mathbf{1} \to A$ (supply, via coevaluation) and negative
 coefficients with morphisms $A \to \mathbf{1}$ (demand, via
@@ -27,9 +27,10 @@ evaluation).
 self-dual curvature subspace ($S([\sigma_i, \sigma_j])^* = [\sigma_i, \sigma_j]$).
 Within this subspace, the extremum of $|\mathrm{tr}(\Phi)|$ is
 attained at the irrep with largest quantum dimension times
-character evaluation.  For pair production at the observed $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps),
-this is $T_{2,3}$ (trefoil, $e^-$) — the lowest-crossing
-operator that unconditionally opens the degree-3 channel.
+character evaluation.  Which irrep attains it depends on the
+value of $q$; the identification of that channel at the observed
+value of $q$ is a comparison with measurement, recorded in the
+[multi-channel remark](#rem:knot-operator-selection-multichannel).
 
 ## Explicit dual construction
 

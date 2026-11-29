@@ -35,7 +35,7 @@ wired.
 
 -- Ref: [leitner2026] conj:im-q-physical-role
 -- Ref: [leitner2026] computations/qbeta/qbeta_c3_borel_pade_resummation_probe.py (Ohtsuki κ-tower)
--- Ref: [murakami-murakami2001] complex volume 𝔙 = Vol + i·CS
+-- Ref: [murakami-murakami2001] Theorem 4.9 & Conjecture 5.1 (real modulus); [murakami-murakami-okamoto-takata-yokota2002] complexified volume 𝔙 = Vol + i·CS
 -/
 
 namespace QOU.QBeta.OhtsukiTowerBarParity

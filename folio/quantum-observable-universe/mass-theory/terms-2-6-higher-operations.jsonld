@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/conj-terms-2-6-higher-operations",
@@ -29,7 +28,7 @@
     "term-2",
     "term-6"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.Terms26HigherOperations",
+  "leanRef": "qou:QOU.BraidKnot.Terms26HigherOperations",
   "text": "terms-2-6-higher-operations.md",
   "provenance": "authored"
 }

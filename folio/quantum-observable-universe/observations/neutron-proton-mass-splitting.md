@@ -7,23 +7,14 @@ $$
       \Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) -
       \Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d})
     \bigr\rvert
-  \approx 1.054 \;\mathrm{MeV}
 $$
 
 *where $\alpha = m_e \times 8G$ is the binding scale and $\Phi$
 is the quantum dilogarithm volume.*
 
-The volumes are the traced-volume closed forms evaluated at the canonical
-Markov parameter $z = q^3/(q^2+1) = 0.6126880371$ at $q_0$, pairing each
-strand with every later strand. This gives
-$\Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) \approx -0.614886$,
-$\Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) \approx -0.896395$ and
-$\lvert\Delta\Phi\rvert \approx 0.281509$, so with $\alpha = 3.7445$ the model
-value is $\Delta m \approx 1.0541$ MeV.
-
 **Comparison with measurement.** The CODATA splitting is
 $m_{\mathfrak{n}} - m_{\mathfrak{p}} \approx 1.29333$ MeV, so the model value
-is about $18.5\%$ below it. This comparison is the empirical claim of the block.
+$\Delta m \approx 1.0541$ MeV (evaluated at $q_0$ with $\alpha = 3.7445$) is about $18.5\%$ below it. This comparison is the empirical claim of the block.
 
 **A second model value.** The corpus has a second, independent route to the
 splitting. The $T^3$ weight split of the $z = q^3/(q^2+1)$ trace on the $\gamma\gamma$
@@ -33,7 +24,7 @@ derived hadronic scale. The decay kinematics
 $m_{\mathfrak n} - m_{\mathfrak p} = Q_\beta + m_e$ then give
 $\Delta m \approx 0.8364$ MeV, about $35.3\%$ below the measured value. That
 route uses $E_0$ in place of $(\mathrm{H}_\alpha)$. It fixes the size, not the
-sign: on its own it does not make the neutron the heavier nucleon. The two
+sign: on its own it does not make the :refterm[neutron]{#categorical-neutron} the heavier nucleon. The two
 values come from different constructions, and neither is selected by its
 residual.
 

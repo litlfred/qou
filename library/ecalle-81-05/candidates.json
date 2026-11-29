@@ -1,0 +1,40 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ecalle-81-05",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "7d238a22aca73a61c16530d32a73eef8720efe9cfe6fef43d1af6068d479e998",
+  "file": "ecalle-81-05.pdf"
+ },
+ "provenance": {
+  "title": "Les fonctions r\u00e9surgentes, Tome I: Les alg\u00e8bres de fonctions r\u00e9surgentes",
+  "authors": "FONCTIONS RESURGENTES",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "proposition": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "6",
+   "name": null,
+   "statement": "b4 (Repr\u00e9sentation.A-stable).",
+   "section_file": "sections/sec-003-chapitre-3-les-divers-mod\u00e8les-des-alg\u00e8bres-de-r\u00e9.md",
+   "section_title": "Chapitre 3 : Les divers mod\u00e8les des alg\u00e8bres de r\u00e9surgence.",
+   "pages": "97-250",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}

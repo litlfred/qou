@@ -1,10 +1,10 @@
-| ID | Canonical observable | canonical proxy | What it fixes | DOF of $H^1 = 2W$ |
+| ID | Canonical observable | canonical proxy | What it fixes | DOF of $H^1 = 2(W \otimes \mathrm{sgn})$ |
 |----|-----------|-------------|--------------|-------------------|
-| **CAL-1** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | electron mass (Penning trap) | the dimensional unit | $W$-plane scale |
-| **CAL-2** | $P_{\mathrm{skew}}^{\beta}$ (neutron $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | aether $q_0$ | $W$-plane modulus |
-| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | meson scale | orthogonal class |
+| **CAL-1** | $m_\mathfrak{e}$ (leptonic mass scale, order $h^0$) | :refterm[electron]{#electron-knot} mass (Penning trap) | the dimensional unit | $W$-plane scale |
+| **CAL-2** | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel, order $h^2$) | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; the modulus is overdetermined, pinned most precisely by $m_\mu/m_\mathfrak{e} = \mathrm{Vol}(4_1)/\hbar_q^2$, $\hbar_q = 1-q_0^{-1}$ | :refterm[aether]{#aether} $q_0$ | $W$-plane modulus |
+| **CAL-3** | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel, order $h^3$) | charged-pion mass $m_\pi$ (PDG); independent of $(m_\mathfrak{e}, q_0)$ via $\mathrm{Vol}(\mathrm{Hopf})=0$ | :refterm[meson]{#categorical-meson} scale | orthogonal class |
 
-All three are the three real degrees of freedom of the single $H^1 = 2W$
+All three are the three real degrees of freedom of the single $H^1 = 2(W \otimes \mathrm{sgn})$
 (rank-2 $W$-plane scale + modulus, plus one orthogonal class: $2+1=3$),
 **not** three distinct degrees $H^0/H^1/H^2$.
 
@@ -16,7 +16,7 @@ $m_\mathfrak{e}$, $m_\pi$ and the $Q$-value $\mathfrak{Q}_\beta =
 \hbar/P_{\mathrm{skew}}^{\beta}$. $m_\mathfrak{e}$ sets the unit, so the
 (dimensionless) modulus $q_0$ is pinned by the ratio $m_\mu/m_\mathfrak{e}$
 — the ideal proxy for CAL-2. The computed values take the numerical pin on
-the proton ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead
+the :refterm[proton]{#categorical-proton} ratio $m_{\mathfrak{p}}/m_\mathfrak{e}$ instead
 ([which pin the numbers use](#rem:epistemic-status-of-calibrations)).
 
 $\mathfrak{Q}_\beta$ is the **measured proxy for CAL-2** ($P_{\mathrm{skew}}^{\beta}$);

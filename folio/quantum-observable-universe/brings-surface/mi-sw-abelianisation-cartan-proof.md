@@ -1,4 +1,6 @@
-On the exceptional divisor $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ the principal
+**Proof sketch.** Items 1 and 2 are proved below; item 3 is not: nothing here shows that the Cartan component $A^0$ of the connection equals the Higgs-eigenvalue form $X\,dz$ on the sheet, which needs a relation between $\nabla_A$ and the Higgs field (for instance a Hitchin-type equation or a spectral-correspondence construction of $A$ from $X$) that is not supplied.
+
+On the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ the principal
 $\mathrm{SU}(2)$-bundle $P$ trivialises (every $\mathrm{SU}(2)$-bundle
 over $S^2$ is classified by $\pi_1(\mathrm{SU}(2)) = 0$).  The
 connection $\nabla_A$ therefore reduces to a $\mathfrak{su}(2)$-valued

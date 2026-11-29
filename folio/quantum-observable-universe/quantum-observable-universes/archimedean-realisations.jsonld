@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-archimedean-realisations",
@@ -20,6 +19,10 @@
     "papers/quantum-observable-universe/blocks/prop-variational-equations"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+  "cites": [
+    "references/dragomir-tomassini2006",
+    "references/webster1978"
+  ],
   "tags": [
     "archimedean",
     "realisations"

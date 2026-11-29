@@ -1,0 +1,342 @@
+{
+  "$schema": "translation-roundtrip-payloads/v0",
+  "locale": "zh",
+  "note": "Refresh 2026-11-28: the 15 introduction segments whose English changed in qou#10096. Machine translations, unreviewed by a person.",
+  "payloads": [
+    {
+      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "line": 14,
+      "segment": "N01",
+      "locale": "zh",
+      "backTranslation": "In this language, the dynamics is carried by a single endomorphism of $A$, and the action is its trace. The dynamics enters through the categorical Dirac operator, which fuses the connection $\\nabla$ with its projection onto the internal time flow (the Reeb derivation $\\xi$):",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Meaning, math and terms preserved; 'blends' rendered 'fuses' is a stylistic synonym.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "line": 18,
+      "segment": "N02",
+      "locale": "zh",
+      "backTranslation": "At $q = 1$ it reduces to the ordinary covariant derivative. Coupling the Dirac operator to a state $\\psi \\colon \\mathbf{1} \\to A$ yields the <a0>categorical Lagrangian</a0>, which is an endomorphism of $A$:",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; link marker and math intact.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "line": 22,
+      "segment": "N03",
+      "locale": "zh",
+      "backTranslation": "where $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ is the adjoint section. Once $\\nabla$, $\\psi$, $q$ and $\\xi$ are chosen, the Lagrangian exists and is unique. The <a0>categorical action</a0> is its trace,",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; clause reordering only.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/chapter-overview.md",
+      "line": 26,
+      "segment": "N04",
+      "locale": "zh",
+      "backTranslation": "and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The first summand of $\\mathcal{L}_q$ is bosonic: the Frobenius–Hopf structure forces the square $\\mathcal{D}_\\nabla^{2}$ to decompose into two curvature terms, namely the spatial curvature (Ricci) and the internal gauge curvature (Yang–Mills). The second summand, the coupling of the matter state $\\psi$, supplies a third term. The action is the sum of these three:",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; three-term structure of the action preserved.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md",
+      "line": 18,
+      "segment": "N05",
+      "locale": "zh",
+      "backTranslation": "The proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ fixes the aether parameter $q_0 \\approx 1.10997858$, i.e. the modulus, through the proton anchoring above; the earlier muon relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is retained as a labelled calibration rather than a derivation, and $m_\\mu/m_e$ is scored as a forward comparison at $q_0$ (<a0>the anchoring used by the numbers</a0>);",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; 'pin' rendered consistently as 'anchoring', calibration-not-derivation label kept, number intact.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md",
+      "line": 48,
+      "segment": "N06",
+      "locale": "zh",
+      "backTranslation": "Two later research programmes share this categorical background but do not involve knots. In algebraic quantum field theory on four-dimensional spacetime, Sergio Doplicher, Rudolf Haag and John E. Roberts proved that the local superselection sectors form a symmetric tensor category in which the braid group factors through the symmetric group \\cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E. Roberts reconstructed a compact gauge group from that category \\cite{doplicher-roberts1989}; in two- and three-dimensional spacetime, braided sector statistics appear in the framework of Klaus Fredenhagen, Karl-Henning Rehren and Bert Schroer \\cite{fredenhagen-rehren-schroer1989} and in that of Jürg Fröhlich and Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. In categorical quantum mechanics, Samson Abramsky and Bob Coecke \\cite{abramsky-coecke2004} and Peter Selinger \\cite{selinger2007} formulated finite-dimensional quantum processes in $\\dagger$-compact closed categories, within which framework Bob Coecke, Dusko Pavlovic and Jamie Vicary proved that commutative special $\\dagger$-Frobenius algebras correspond to orthonormal bases \\cite{coecke-pavlovic-vicary2013}. Both programmes treat particle masses as external parameters. This paper differs in that it works in a braided category with $\\sigma_i^2 \\neq 1$ and tests whether dimensionless invariants can be read off closed braids through the Markov trace. Four scope boundaries fix what this paper claims and what it does not: every Frobenius object used in the construction has finite rank; the proton-to-electron ratio $m_{\\mathfrak{p}}/m_e$ serves as the current calibration anchor fixing the evaluation point $q_0$, not as a derived output (the earlier muon relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is retained as a labelled calibration rather than a derivation; <a0>the anchoring used by the numbers</a0>); the overall magnitude of nuclear binding energy is still open; the derivation of the fermion algebra from the Bring curve has not been established. Within these boundaries, how well the derived ratios agree with experiment is the subject of the comparison chapters.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "warn",
+      "severity": "major",
+      "findings": [
+        "source: 'a derivation of the fermion generation count from Bring's curve is not established' vs back: 'the derivation of the fermion algebra from the Bring curve has not been established'"
+      ],
+      "reasoning": "One scope boundary changed object from the number of fermion generations to a 'fermion algebra'; everything else (citations, calibration labelling, open binding magnitude) is preserved.",
+      "uncertainties": [
+        "Probably the Chinese '费米子代数' (could mean 'number of generations' or 'algebra') read as 'algebra' by the back-translator. If so, the target is ambiguous rather than wrong; an unambiguous phrasing such as '费米子代的数目' would remove it. Escalate to fail if the target really says algebra."
+      ],
+      "action": "post-adjudication disambiguation: 费米子代数 (readable as 'fermion algebra') changed to 费米子代的数目 ('number of fermion generations')"
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md",
+      "line": 49,
+      "segment": "N07",
+      "locale": "zh",
+      "backTranslation": "1. From braid to algebra. Replacing each $\\sigma_1^{-1}$ with $\\sigma_1 - h$ and reducing using $\\sigma_i^2 = h\\sigma_i + 1$ yields a combination of the six basis elements $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ of $H_3(q)$, with coefficients in $\\mathbb{Z}[q, q^{-1}]$. 2. The trace. The Markov trace sends these six elements to $1, z, z, z^2, z^2, z(hz+1)$ respectively, and after summation this simplifies to $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. The blocks. The same rational function also equals $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ over $\\lambda = (3), (2,1), (1^3)$, where $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$, $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$, and $y_{(1^3)} = 0$. The sign block carries no weight: this is exactly the trace radical of $H_3(q)$ (<a0>Gram degeneracy</a0>) showing up in a single line. 4. The number. Substituting $q_0$ gives $0.998562\\ldots$. It is through this rational function that the proton-to-electron ratio anchors $q_0$ (<a1>the anchoring used by the numbers</a1>).",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "All four steps, formulas, coefficients and the value 0.998562 preserved.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md",
+      "line": 31,
+      "segment": "N08",
+      "locale": "zh",
+      "backTranslation": "This changes the shape of the question the paper asks. The constants of a physical theory are usually treated as given. Here, the categorical computations are carried out for all $q$ at once — the traces they produce are rational functions of $q$ with rational coefficients (<a0>derivation chain</a0>) — and only at the end is a particular value $q_0$ substituted. The observed universe is then one member of a family of mathematically consistent universes, selected by measurement rather than by axiom. That measurement is the proton-to-electron mass ratio. The proton anchoring fixes $q_0 \\approx 1.10997858$ as the root of:",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; q0 value and claim structure intact.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md",
+      "line": 47,
+      "segment": "N09",
+      "locale": "zh",
+      "backTranslation": "where $\\mathrm{Vol}(4_1)$ is the hyperbolic volume of the figure-eight knot complement and $F_{\\mathrm{Bor}}$ is the Borromean observable of the proton braid word (<a0>Borromean observable</a0>). The earlier relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ is retained as a labelled alternative calibration rather than a derivation (<a1>calibration inputs</a1>). Calibration is discussed below.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; 'labelled alternative calibration, not a derivation' kept.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "line": 1,
+      "segment": "N10",
+      "locale": "zh",
+      "backTranslation": "The starting point is a set of observations about how an observer interacts with the world. We see colours, three of which mix to produce white. The observer moves around, rotates, and looks from different angles, yet what is measured does not depend on where the observer stands or which way they face. Time flows in one direction, and the observer moves along with it. Threefold structure recurs in nature (three colours, three generations of matter, threefold chirality) with a persistence that does not look like coincidence; it calls for explanation rather than stipulation. Many observers share one world: they do not each light up a private universe, but travel through a common landscape.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; voice shift ('We see colours') is not a fault.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "line": 13,
+      "segment": "N11",
+      "locale": "zh",
+      "backTranslation": "Some observations go deeper. Observers measure, record and compare, and these comparisons are consistent: there is a pairing between what is observed and the instruments used. Smooth variation is the norm across scales, so linear approximation describes the world from planetary orbits to particle scattering, and integration and differentiation are its native operations. Things occupy space, and this space can be measured: the universe has volume. There is also the experience of choice: the observer decides what to measure and when, and that decision shapes what is recorded. Whether this experience reflects something in the structure of the world, or merely ignorance of it, is a question and not a premise; the paper returns to it when observation is treated as a process inside the structure (<a0>measurement and observation</a0>). Even the capacity to compute — to reason, count and calculate — seems to be woven into this structure rather than added on top of it.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; the choice question stays a question, not a premise.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "line": 29,
+      "segment": "N12",
+      "locale": "zh",
+      "backTranslation": "One assumption is deliberately dropped: that the constants of nature are constant. A physical theory usually takes its constants to be fixed numbers, measured once and then left unchanged. If they are allowed to vary — not arbitrarily, but in a controlled, algebraic way — how does that change the mechanics of observation? This is the question the paper poses, and the <a0>aether parameter</a0> below is the form it takes.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "line": 48,
+      "segment": "N13",
+      "locale": "zh",
+      "backTranslation": "Heisenberg wrote: \"What we observe is not nature itself, but nature exposed to our method of questioning\" \\cite{heisenberg1958}. The question is therefore not what the universe is, but what its mechanics does — how its processes compose and transform. Wigner judged the effectiveness of mathematics in describing nature to be \"unreasonable\", \"a wonderful gift which we neither understand nor deserve\" \\cite{wigner1960}. This paper treats that unreasonableness not as a mystery to be explained but as a principle to be axiomatised: it posits that the observable universe is the mathematical structure forced by its own observations, so that the fit between mathematics and the world is built in rather than discovered.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; quotations rendered freely, citation keys intact.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "line": 93,
+      "segment": "N14",
+      "locale": "zh",
+      "backTranslation": "The approach is relational, in the sense Gottfried Wilhelm Leibniz articulated in his 1715--1716 correspondence with Samuel Clarke \\cite{leibniz-clarke1717,earman1989}: sequential composition ($\\circ$) records the temporal order of successive things, the monoidal product and braiding ($\\otimes, \\sigma$) record the order of coexisting things, and the principle of the identity of indiscernibles identifies processes that agree on every closed trace pairing. On the $n$-strand Iwahori–Hecke braid algebra $H_n(q)$ equipped with the Jones–Markov trace $\\tau_q$ at parameter $z = q^3/(q^2 + 1)$, the trace radical $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ is zero for $n \\le 2$ and nonzero for every $n \\ge 3$; there the three-strand antisymmetriser annihilates all trace pairings and obstructs any finite spectral distance on $H_n(q)$ (<a0>Gram degeneracy</a0>). Taking the quotient by this null ideal, in the algebraic sense of Israel M. Gelfand, Mark A. Naimark and Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, gives, for nonzero $q \\in \\mathbb{C}$ with $q^k \\neq 1$ ($k \\ge 1$), the planar Temperley–Lieb algebra $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>Temperley–Lieb trace-radical quotient</a1>), on whose faithful state space Marc A. Rieffel's compact quantum metric seminorm \\cite{rieffel1999} induces a finite Kantorovich–Rubinstein transport metric (<a2>faithfulness of the Rieffel quotient</a2>). The classical relational mechanics of Julian B. Barbour and Bruno Bertotti \\cite{barbour-bertotti1982} quotients a pre-existing Euclidean configuration space $\\mathbb{R}^{3N}$ by rigid motions; Carlo Rovelli's relational quantum mechanics \\cite{rovelli1996} associates Hilbert-space state vectors with pairs of observers while leaving the spacetime metric external. Unlike both, the quantum observable universe posits no spatial manifold at the outset, and instead secures consistency between observers through the shared fibre functor $\\tau$. Downstream, this relational chain yields strictly pseudoconvex contact Cauchy–Riemann three-manifolds whose canonical circle bundle carries Charles L. Fefferman's kinematic $(3, 1)$ Lorentzian metric, while the dynamical Einstein field equations on that four-manifold remain conjectural (<a3>Lorentzian circle-bundle lift</a3>, <a4>emergence of gravity and spacetime</a4>).",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful; radical vanishing/nonzero ranges, z, conditions on q, the 'conjectural' status of the Einstein equations and all citation keys preserved; Barbour-Bertotti/Rovelli contrast restructured into separate sentences without loss.",
+      "uncertainties": []
+    },
+    {
+      "block": "folio/quantum-observable-universe/introduction/intro.md",
+      "line": 133,
+      "segment": "N15",
+      "locale": "zh",
+      "backTranslation": "The categorical language then recovers the concepts that describe the mechanics of a universe as internal components of the structure. The Dirac operator is a connection twisted by the system's own internal time flow (<a0>categorical Dirac operator</a0>); the Lagrangian is an endomorphism built from it, and the action is the trace of that endomorphism, i.e. the categorical integral (<a1>categorical action</a1>); curvature, gauge fields and matter currents are particular processes in the category. Each is a construction the axioms permit, not an entry borrowed from the classical dictionary.",
+      "backTranslator": {
+        "id": "blind-back-translator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "adjudicator": {
+        "id": "source-vs-back adjudicator",
+        "skill": "translation-roundtrip",
+        "session": "session_01Qmmkt7FmehzeRYwarT7f9a"
+      },
+      "verdict": "pass",
+      "severity": null,
+      "findings": [],
+      "reasoning": "Faithful.",
+      "uncertainties": []
+    }
+  ]
+}

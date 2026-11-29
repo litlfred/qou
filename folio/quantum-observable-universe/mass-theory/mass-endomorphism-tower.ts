@@ -4,13 +4,18 @@ export default proposition({
   label: "prop:mass-endomorphism-tower",
   title:
     "Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\\mathrm{Li}_2^q$): the mass formula is positive under a genuine norm and bounded dilogarithm",
-  lean: { ref: "qou:QOU.MassTheory.MassEndomorphism.mass_endomorphism_positive",
+  lean: { ref: "qou:QOU.MassEndomorphism.mass_endomorphism_positive",
     validation: "validated",
   },
   // rem:kashaev-volume-density dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
-  uses: ["rem:photon-channel-wedderburn-chain"],
+  uses: [
+    "rem:photon-channel-wedderburn-chain",
+    "def:quantum-bloch-group",
+    "rem:mass-endomorphism-jet-tower",
+    "cor:quantum-dilogarithm",
+  ],
   computation: {
     engine: "mpmath",
     script: "computations/habiro/habiro_exact_mass_endomorphism.py",
@@ -18,6 +23,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mass_endomorphism_positive proves that the three-term mass expression is positive when its $q$-dilogarithm sums are non-positive and the product term is positive; that this expression evaluates the mass of a vortex is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-20",

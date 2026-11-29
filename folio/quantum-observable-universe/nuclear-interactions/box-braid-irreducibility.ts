@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `photon_neutrino_requires_T35` proves that $T_{3,5}$ is recorded with crossing number $10$, braid-word length $10$ and braid index $3$; that $\\gamma\\gamma \\to \\nu\\nu^\\sigma$ requires the $T_{3,5}$ topology and that no simpler mediator exists are not formalised." },
     {
       kind: "note",
       date: "2026-11-24",
@@ -23,7 +24,7 @@ export default proposition({
     "photon",
     "virtual-particles",
   ],
-  lean: { ref: "qou:QOU.MassTheory.Archimedean.photon_neutrino_requires_T35",
+  lean: { ref: "qou:QOU.Archimedean.photon_neutrino_requires_T35",
     validation: "not_checked",
   },
   // rem:electron-immortality dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):

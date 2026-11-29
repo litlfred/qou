@@ -1,11 +1,11 @@
-*The categorical Dirac operator splits its action into a gradient part and a contact
+*The :refterm[categorical Dirac operator]{#categorical-dirac-operator} splits its action into a gradient part and a contact
 part,*
 
 $$
   D_\nabla \;=\; q^{-1}\,\nabla \;+\; \bigl(1 - q^{-1}\bigr)\,\iota_\xi \nabla ,
 $$
 
-*and its Reeb coefficient is the quantum Planck constant:*
+*and its Reeb coefficient is the :refterm[quantum Planck constant]{#quantum-planck-constant}:*
 
 $$
   \boxed{\;\; 1 - q^{-1} \;=\; \frac{q-1}{q} \;=\; \hbar_q. \;\;}
@@ -16,7 +16,7 @@ point. Two quantities introduced for unrelated reasons turn out to be one quanti
 The coefficient of $\iota_\xi\nabla$ was fixed by demanding that the Dirac operator
 weight the Reeb direction consistently with the $q$-connection; the quantum Planck
 constant was defined as the deformation gap $(q-1)/q$ that measures how far the
-aether sits from the classical point $q = 1$. Neither definition mentions the
+:refterm[aether]{#aether} sits from the classical point $q = 1$. Neither definition mentions the
 other.
 
 ## What the identification says

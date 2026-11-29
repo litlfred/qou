@@ -47,7 +47,7 @@ quantities, not extracted.
 fit; nothing wired; L2 unchanged (2/7); the q₀-continuation gate stays open.
 
 -- Ref: [leitner2026] docs/audits/2026-07-18-lr-modulus-bare-amplitude-exact.md
--- Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004
+-- Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004 (eqs. 2.11–2.12, 3.1, 3.8, Thm. 10)
 -/
 import BraidKnotOctonion.KeystoneLRModulusFold
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic

@@ -5,12 +5,12 @@ export default conjecture({
   title:
     "Empirical double-magic isotopes satisfy $|\\Delta i| \\leq 1$ across Bring shell indices",
   lean: {
-    ref: "qou:QOU.Confinement.DoubleMagicDeltaI.DeltaIBoundConjecture",
+    ref: "qou:QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture",
     validation: "not_checked",
   },
   uses: [
     "conj:diagrammatic-double-magic-lr-fusion",
-    "prop:torus-knot-shell-binding",
+    "rem:torus-knot-shell-binding",
   ],
   computation: {
     engine: "python",

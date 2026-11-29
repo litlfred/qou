@@ -12,8 +12,9 @@ Chebyshev recurrence:
   V̂(n+1) = (q - q⁻¹) · V̂(n) + V̂(n-1)
 
 The eigenvalues λ± = ½[(q-q⁻¹) ± √((q-q⁻¹)²+4)] determine
-all shell energies. The Rydberg formula E_n ∝ 1/n² emerges from
-λ₊ ≈ 1 + ε at q = 1.1097.
+all shell energies. The resulting binding ladder is geometric, ∝ λ₊⁻ⁿ;
+it is NOT the Rydberg ladder 1/n² (see `geometric_ne_rydberg` in
+`QOU.MassTheory.GammaGammaStageLadder`). A derived 1/n² ladder is open.
 
 LaTeX label: `prop:shell-structure-eigenvalues`
 

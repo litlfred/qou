@@ -31,9 +31,10 @@ export default proposition({
   uses: [
     "conj:crystal-graph-realization",
     "def:lp-duality-hypothesis-class",
+    "prop:alpha-shift-torus-knot",
   ],
   cites: ["schrijver1986theory", "macdonald1995"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },
+  lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },
   tags: [
     "lp-duality",
     "complementary-slackness",

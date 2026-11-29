@@ -28,9 +28,9 @@ See [Table 1](#tbl:schrodinger-color-falsifiability-table1-data).
 
 The large-$d$ logarithmic asymptote precisely matches the second-order Weber–Fechner law suggested by \cite{bujack2022}. The empirical power-law exponent of $\approx 0.5$ captures the intermediate-$d$ behavior of $\mathrm{arsinh}(\eta d)/\eta$, mapping the transition between the linear and logarithmic regimes.
 
-**Numerical prediction from the aether parameter.**
+**Numerical prediction from the :refterm[aether parameter]{#aether-parameter}.**
 
-Evaluation at the proton-pinned aether value $q_0 = 1.1099785827513808\ldots$ determines $\eta$ and the crossover scale $d^{\,*}$:
+Evaluation at the proton-pinned :refterm[aether]{#aether} value $q_0 = 1.1099785827513808\ldots$ determines $\eta$ and the crossover scale $d^{\,*}$:
 
 $$
   \eta = \frac{q_0 - q_0^{-1}}{2} = 0.10453015\ldots \approx 0.1045,

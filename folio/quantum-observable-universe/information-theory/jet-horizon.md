@@ -1,4 +1,4 @@
-Let $U \subset M_0$ be an open subset of the descended universe carrying an affine chart, and let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the brane tower.
+Let $U \subset M_0$ be an open subset of the descended universe carrying an affine chart, and let $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the :refterm[brane]{#brane} tower.
 
 A **:defterm[jet horizon]{#jet-horizon}** in $U$ is a closed codimension-$1$ subset $\mathcal{H} \subset U$ such that every section of $A_0$ extending continuously across $\mathcal{H}$ vanishes on $\mathcal{H}$:
 

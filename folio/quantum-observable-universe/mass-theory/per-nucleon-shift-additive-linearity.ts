@@ -24,11 +24,14 @@ import { proposition } from "../../schema/builders";
  * without Hecke NF computation.
  */
 export default proposition({
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration per_nucleon_shift_additive_linearity returns the two step increments, which are fields of its context; the increments $18$ and $21$ and the closed form $18Z + 21N + 1$ for the canonical atomic braid are not derived." },
+  ],
   label: "prop:per-nucleon-shift-additive-linearity",
   lean: { ref: "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity", validation: "not_checked" },
   title:
     "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
-  uses: [],
+  uses: ["prop:alpha-shift-torus-knot"],
   computation: {
     engine: "python",
     script: "computations/per_nucleon_shift_derivation.py",

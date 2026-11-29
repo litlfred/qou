@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-su2-basis",
@@ -21,7 +20,7 @@
   "defines": [
     "su2-basis"
   ],
-  "leanRef": "qou:QOU.StandardModel.PathIntegrals.SU2Basis",
+  "leanRef": "qou:QOU.PathIntegrals.SU2Basis",
   "text": "su2-basis.md",
   "leanSource": "su2-basis.lean",
   "provenance": "authored"

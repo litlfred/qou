@@ -1,3 +1,5 @@
+**Proof sketch.** Two steps are missing: that the multiplicative integral factors over the decomposition $\Sigma = \Sigma_0 \cup \bigcup_i D_i$, and that each exceptional disc $D_i$ contributes trivially to the descended integral. The argument below uses only that the transient part vanishes on $\Sigma_0$.
+
 The projection $\hat{\tau}_n(\alpha)$ lies in
 $\mathcal{A}_{n+1}^{\mathrm{desc}} = \mathrm{im}\hat{\tau}_n$, which is
 isomorphic to the level-$n$ section algebra via the ascent embedding

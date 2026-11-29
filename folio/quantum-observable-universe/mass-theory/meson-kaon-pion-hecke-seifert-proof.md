@@ -1,5 +1,7 @@
+*Proof.* The model ratio is defined by the product; it remains to evaluate its two factors.
+
 The algebraic factor arises from the Hecke representation theory
-of $H_3(q_0)$.  On the standard $(2,1)$ irreducible representation,
+of $H_3(q)$.  On the standard $(2,1)$ irreducible representation,
 $\sigma_1$ acts diagonally in the Hoefsmit seminormal basis with
 eigenvalues $q$ and $-q^{-1}$
 (cf. [Hoefsmit binding amplitude $b^2 = [3]_q/[2]_q^2$](../braids-and-knots/hoefsmit-binding-amplitude.md)).
@@ -22,77 +24,6 @@ $$
   \frac{V_S(T(2,5))}{V_S(T(2,3))} = \frac{9}{5}.
 $$
 
-The squaring exponent $n_q = 2$ reflects the meson's two-body composite
-structure: each quark constituent contributes one factor of the Seifert
-volume ratio to the geometric part of the mass formula.  A power scan
-over exponents $1$, $2$, $3$ is consistent with that reading, giving
-$290\;\mathrm{ppm}$ at $n_q = 2$ against
-$444{,}605\;\mathrm{ppm}$ at $n_q = 1$ and
-$799{,}479\;\mathrm{ppm}$ at $n_q = 3$.  The scan is a weak check and
-is not offered as evidence for the exponent: the two-body rationale
-names $n_q = 2$ in advance, and the two alternatives miss by $44\%$ and
-$80\%$ rather than marginally, so a scan that selected the exponent
-against the data would look no different.  What the scan establishes is
-only that the a-priori exponent is not contradicted.
+Combining: $\chi^{(2,1)}(\sigma_1^5) \times (9/5)^2 = h\,[5]_q \times \tfrac{81}{25} = \tfrac{81}{25}\,(q^5 - q^{-5})$.
 
-Combining: $(q_0^5 - q_0^{-5}) \times (9/5)^2 \approx 1.0914 \times
-3.24 = 3.5361$.
-
-## Computational witness
-
-A computation at $50$-digit precision verifies the formula, confirms the
-algebraic identity $q^5 - q^{-5} = h \cdot [5]_q$, and validates the Seifert
-ratio $V_S(T(2,5))/V_S(T(2,3)) = 9/5$ exactly.
-
-## What is proved vs. the remaining gap
-
-The argument separates the **two algebraic identities** (proved)
-from the **physical / empirical content** of the mass-ratio
-claim (not a theorem). This makes precise what remains "to be
-proved" downstream.
-
-| content | status |
-|---|---|
-| $\chi^{(2,1)}(\sigma_1^n)=q^n+(-q^{-1})^n=q^n-q^{-n}$ for odd $n$ | **proved** |
-| $V_S(T(2,5))/V_S(T(2,3))=9/5$ | **proved** (needs char $\neq 2,3,5$) |
-| the exponent record $n_q=2$ | **recorded** (true by definition) |
-| the assembled formula $\chi^{(2,1)}(\sigma_1^5)\cdot(9/5)^2$ | **definition** |
-
-**The gap (not proved, and intentionally so):**
-
-1. **The exponent $n_q=2$** has a *physical rationale* (two-quark
-   composite) and is *not contradicted* by the power scan ($290$ ppm at
-   $n_q=2$ vs $4.4\times 10^5$ ppm at $n_q=1$). It is **not derived** from
-   the aether, and the scan does not supply the missing derivation —
-   see the caveat in the proof body. Recording the value $n_q = 2$
-   does not select it.
-2. **The canonical exact match to the PDG ratio** ($\approx 290$ ppm) is a
-   *witnessed near-match*, not an equality — the numerical comparison is the
-   evidence; only the two underlying identities are proved.
-
-**Base-ring note.** The identities are stated over a generic field
-(no archimedean $\mathbb{R}$ dependence). The character identity is
-unconditional; the Seifert-ratio identity carries explicit $2,3,5\neq 0$
-hypotheses — the invertibility the rational identity genuinely needs,
-vacuous in any characteristic-0 specialisation.
-
-## Scope — this is not the canonical route to $m_K/m_\pi$
-
-This proof establishes the two algebraic identities above and assembles
-them into a *witnessed near-match*. It is **not** the framework's
-canonical closure of the meson ratio, and the two must not be conflated.
-The canonical route is the $q$-Clebsch--Gordan fusion together with the
-electromagnetic term,
-$m_K^2/m_\pi^2 = [3]_q\,[4]_q + (\alpha_{\mathrm{em}}/\pi)\bigl(1 + \log(1+\hbar_q)\bigr)$
-([Meson EM sinh-channel closed-form $1 + \hbar_q - \hbar_q^2/2 = (3q^2 - 1)/(2q^2)$](../braids-and-knots/meson-em-sinh-closed-form.md)),
-which is what the per-observable accuracy dashboard scores. The
-$(q_0^5 - q_0^{-5})(9/5)^2$ form here was formerly used there and was
-excluded from that role.
-
-The two agree with each other only to about a part in $3\,400$: the form
-proved here sits at $290$ parts per million, which misses this
-observable's accuracy target of $263.6$ parts per billion by a factor of
-$1{,}099$, while the canonical route sits at $51.5$ parts per billion.
-A reader who takes the $290$ ppm figure as the framework's accuracy on
-$m_K/m_\pi$ will be wrong by more than three orders of magnitude in the
-conservative direction. $\square$
+The character identity holds over any coefficient ring; the Seifert-ratio identity needs $2, 3, 5$ invertible. $\square$

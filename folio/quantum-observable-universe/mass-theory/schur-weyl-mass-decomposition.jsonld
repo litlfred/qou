@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition",
@@ -26,7 +25,7 @@
     "partition",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.SchurWeylMassDecomposition",
+  "leanRef": "qou:QOU.BraidKnot.SchurWeylMassDecomposition",
   "text": "schur-weyl-mass-decomposition.md",
   "leanSource": "schur-weyl-mass-decomposition.lean",
   "provenance": "authored"

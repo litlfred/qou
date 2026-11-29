@@ -1,9 +1,7 @@
-**Sketch.**
+**Proof sketch.** The three parts are consequences of formulas that are taken as given here rather than derived: the topological mass formula $\mathfrak{m} = V/\hbar_q^2$, the crossing-energy assignment $\tfrac{1}{3}(q + q^{-1})$ per Hopf pair, and the Fermi-gas form of the compression energy. 
 
-Part (1): The topological mass formula $\mathfrak{m} = V/\hbar_q^2$ with $V_B = 7.32772$ yields the Borromean mass. The diquark mass calculation uses $\mathrm{Vol}(\mathcal{L}_H) = 0$.
+Part (1): with $\mathfrak{m} = V/\hbar_q^2$ and $V_B = 7.32772$, two Borromean baryons give $M_B = 2V_B/\hbar_q^2 = 14.6554\,q^2/(q-1)^2$. Each of the three Hopf pairs has $\mathrm{Vol}(\mathcal{L}_H) = 0$ and contributes only its crossing energy $\tfrac{1}{3}(q + q^{-1})$, so $M_D = q + q^{-1}$. The inequality $M_D < M_B$ is equivalent to $(q^2+1)(q-1)^2 < 14.6554\,q^3$. The difference $g(q) = (q^2+1)(q-1)^2 - 14.6554\,q^3$ is negative at $q = 1$ and as $q \to 1^{+}$, positive for large $q$, and $g(q)/q^2 = (q + q^{-1})(q - 2 + q^{-1}) - 14.6554\,q$ has a single sign change on $(1, \infty)$, at $q_1 \approx 16.54$.
 
-Part (2): The crossing energy formula gives the binding energies. In the Borromean phase, the binding is topological, originating from the hyperbolic volume of the complement. In the diquark phase, the binding arises from the $R$-matrix braiding of the Hopf link ($2$ crossings per diquark pair, $3$ pairs per $6$-quark unit).
+Part (2): per baryon number, the Borromean binding is the volume term $V_B/\hbar_q^2$ of one baryon, and the diquark binding is that of three Hopf links shared between two baryon-number units, $\tfrac{3}{2}(q + q^{-1})$. Both sides of the crossover inequality are continuous on $q > 1$; as $q \to 1^{+}$ the right side diverges while the left tends to $3$, and as $q \to \infty$ the left side diverges while the right tends to $V_B$. Hence the crossover set is non-empty, and it begins at the root of $\tfrac{3}{2}(q + q^{-1}) = V_B\,q^2/(q-1)^2$, approximately $q = 6.63$.
 
-Part (3): Direct evaluation at $q = q_0$.
-
-Part (4): The compression energy is the standard Fermi gas kinetic energy utilizing the $q$-deformed Planck constant $\hbar_q = (q-1)/q$. The Borromean volume $V_B$ enters the mass denominator of the kinetic energy, thereby creating a volume-dependent feedback. The diquark phase contributes zero volume, rendering its kinetic energy independent of $V_B$. $\square$
+Part (3): the compression energy is the Fermi-gas kinetic energy with $\hbar_q$ in place of $\hbar$. The Borromean volume $V_B$ enters the mass in its denominator, while the diquark phase carries zero volume, so its kinetic energy is independent of $V_B$. The critical density is defined by the displayed equality.

@@ -12,7 +12,7 @@ complement $S^c$, so that $y_{S^c} = -y_S$ for every traceless diagonal charge $
 
 So chiral matter (no matter state whose conjugate is also matter) is equivalent to an odd
 number of strands. The oddness used in
-[`prop:even-strand-generation`](even-strand-generation.md) follows from chirality and is
+[the even-strand generation proposition](even-strand-generation.md) follows from chirality and is
 not a separate input.
 
 **Proof.** $|S^c| = n - |S|$, which gives 1. Item 2 follows from 1, and 3 from 2 together

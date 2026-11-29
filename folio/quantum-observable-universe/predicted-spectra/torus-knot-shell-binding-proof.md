@@ -1,8 +1,8 @@
-**Withdrawn.** The shell-size rule used here, that a closing shell of size $n_s$ is bound by the torus knot $T_{2,n_s}$, is withdrawn. Its basis was a mislabel: $(\sigma_0\sigma_1)^2\sigma_0$ closes to $T(2,4)$, not to the cinquefoil $T(2,5)$. The rule stays withdrawn until it is derived. Steps (i) and (v) use the rule directly, so this argument does not establish the [proposition](#prop:torus-knot-shell-binding).
+This remark sketches the construction of the [withdrawn shell-binding proposal](#rem:torus-knot-shell-binding). Steps (i) and (v) use the rule that a closing shell of size $n_s$ is bound by the torus knot $T_{2,n_s}$, which has no derivation (the word $(\sigma_0\sigma_1)^2\sigma_0$ closes to $T(2,4)$, not to $T(2,5)$), so the sketch establishes no shell-binding result.
 
 The construction proceeds by induction on nucleon count, with shell closures detected by palindromic word-length histograms.
 
-**(i) Shell closure triggers the inter-shell operator.**
+**(i) Shell closure triggers the :refterm[inter-shell operator]{#inter-shell-operator}.**
 When the word-length histogram of $\bar{\mathcal{N}}(p, n)$ is palindromic at nucleon count $A = A_{\mathrm{close}}$, the next nucleon crosses the closed shell via $\Phi_{\mathrm{shell}}^{(\ell)}$ with the torus knot $T_{2, n_s}$, where $n_s = A_{\mathrm{close}} - A_{\mathrm{prev}}$ is the size of the closing shell.
 
 **(ii) Normalization is preserved across shell boundaries.**
@@ -13,7 +13,7 @@ The embeddable torus knots on the Bring surface assign shell sizes via their $r 
 
 See [Table 2](#tbl:torus-knot-shell-binding-table2-data).
 
-The shell capacity is the number of nucleon pairs that the torus knot can bind. Each torus knot $T_{r,s}$ mediates a shell of size $r \times s$ nucleon crossings. The actual shell occupancy is the number of nucleon pairs (proton + neutron) that fill the shell before palindromic closure.
+The :refterm[shell capacity]{#electron-shell-braid-capacity} is the number of nucleon pairs that the torus knot can bind. Each torus knot $T_{r,s}$ mediates a shell of size $r \times s$ nucleon crossings. The actual shell occupancy is the number of nucleon pairs (:refterm[proton]{#categorical-proton} + :refterm[neutron]{#categorical-neutron}) that fill the shell before palindromic closure.
 
 The degree-1 knots ($T_{2,n}$, single-strand meridional winding) establish the primary shell sequence. The degree-2 knots ($T_{2,9}$, $T_{3,4}$) provide sub-shell splittings that refine the primary shells.
 
@@ -22,16 +22,10 @@ The magic numbers are the cumulative sums of shell occupancies. Each shell close
 
 See [Table 3](#tbl:torus-knot-shell-binding-table3-data).
 
-This construction is **proposed** to reproduce the experimental magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$; a closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — remains the **key open problem** and is not established by the induction above.
+A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — is open; the induction above does not supply it. The comparison with the observed magic numbers is in [the comparison remark](#rem:torus-knot-shell-binding-comparison).
 
 **(v) Energy gap at shell boundaries.**
-The Hecke energy $\Delta E$ jumps by a factor $\sim |\lambda_+(T_{2,n_s})/\lambda_-(T_{2,n_s})|$ at each shell boundary. For the first shell closure (He-4 $\to$ Li-5):
-
-$$
-  \frac{\Delta E_5}{\Delta E_4} \approx \frac{1.409}{0.095} = 14.8
-$$
-
-This ratio defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio $|\lambda_+/\lambda_-| = q^{2n_s}$ increases exponentially.
+The Hecke energy $\Delta E$ jumps by a factor $\sim |\lambda_+(T_{2,n_s})/\lambda_-(T_{2,n_s})|$ at each shell boundary. The ratio $\Delta E_{A_{\mathrm{close}}+1}/\Delta E_{A_{\mathrm{close}}}$ defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio $|\lambda_+/\lambda_-| = q^{2n_s}$ increases exponentially.
 
 ## Gröbner--Shirshov preservation across all shells (inductive summary)
 

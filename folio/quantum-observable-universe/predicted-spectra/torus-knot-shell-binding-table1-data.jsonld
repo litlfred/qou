@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-torus-knot-shell-binding-table1-data",
@@ -13,9 +12,9 @@
   ],
   "label": "tbl:torus-knot-shell-binding-table1-data",
   "kind": "table",
-  "title": "Data table 1 from prop:torus-knot-shell-binding",
+  "title": "Withdrawn proposal: two-strand normal-form coefficients $(c_n, d_n)$ and shell sizes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding"
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
   ],
   "tags": [
     "extracted-table"

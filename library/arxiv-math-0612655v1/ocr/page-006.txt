@@ -1,0 +1,49 @@
+Setting m = (m; @mj2) Ng, we get
+g=bem, Ad(A)mcm (3)
+
+so 3-symmetric spaces are also reductive. As a consequence, invariant tensors,
+for the left action of G on M, are represented by constant, Ad(H)-invariant ten-
+sors on m. For example, an invariant almost complex structure is identified, first
+with the subbundle T+ M c T©M of (1,0)-vectors, then with a decomposition
+
+m°=m*+@m- where Ad(H)m*t cmt and m =m*. (4)
+
+Definition 1.5. The canonical almost complex structure of a 8-symmetric space
+is the invariant almost complex structure associated to m; © mj2.
+
+In other words, the restriction ds : m + m represents an invariant tensor S
+of M satisfying:
+(i) S° = Id.
+(ii) For all « € M, 1 is not an eigenvalue of S,.
+One can then write S as for a (non trivial) third root of unity:
+
+3
+
+ye gy BB 5
+S= gla t me (5)
+
+where J is the canonical almost complex structure of M.
+
+Similarly, an Ad(H)-invariant scalar product g on m defines an invariant
+metric on M, also denoted by g, and the pair (M,g) is called a Riemannian
+3-symmetric space if and only g, J are compatible.
+
+Conversely a decomposition like comes from an automorphism of order
+3 if and only if h, m*, m~ satisfy
+
+fmt mt] com>, [m>,m™] cmt and [mt,m-] c 9°. (6)
+
+instead of (2). Now, conditions involving the Lie bracket might be interpreted,
+on a reductive homogeneous space, as conditions on the torsion and the curva-
+ture of the normal connection V. The latter is defined as the H-connection on
+G whose horizontal distribution is Gx mC TG2YG xg.
+
+Lemma 1.6. The torsion T and the curvature R of the normal connection vy,
+viewed as constant tensors, are respectively the m-valued 2-form and the b-valued
+2-form on m given by
+
+vX,Yem, T(X,Y)=—-[X,Y]™", Rxy =[X.y])
+
+Proposition 1.7. A reductive almost Hermitian homogeneous space M = G'/H
+is a 3-symmetric space if and only if it is quasi-Kahler and the intrinsic con-
+nection V coincides with V.

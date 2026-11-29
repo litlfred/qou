@@ -1,3 +1,5 @@
+**Proof sketch.** Steps 1--3 prove that $\Phi_1, \Phi_2, \Phi_3$ are the stated extremal-block readouts of the transfer chain. They do not prove that the atomic mass equals the displayed combination: the weights $-2[3]_q$ and $h_{\mathrm{A}}^2$ in Step 4 are motivated (a pair count, a minimal even power) rather than derived from a mass functional, the scale $\alpha$ rests on a conjecture, and no argument shows that the mass equals the free constituent sum plus a linear combination of these three invariants.
+
 Work over $R = \mathbb{Z}[q^{\pm 1/2}]$ at generic $q$, passing to
 the fraction field where inverses are required; write
 $h_{\mathrm{A}} = q - q^{-1}$ for the Hecke parameter and
@@ -130,7 +132,7 @@ $m_e$: no fitted parameter enters.
 
 Assembling: the binding functional
 $\alpha\,(\Phi_1 - 2[3]_q\,\Phi_2 + h_{\mathrm{A}}^2\,\Phi_3)$ is the weighted
-sum of the three extremal-block invariants of the atomic braid
+sum of the three extremal-block invariants of the :refterm[atomic braid]{#atomic-braid}
 established in Steps 1–3, with the weights of Step 4, added to the
 free constituent masses $Z \cdot m_{\mathfrak{p}} + N \cdot
 m_{\mathfrak{n}} + Z \cdot m_e$.

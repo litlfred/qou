@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-groebner-nf-computation-table2-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:groebner-nf-computation-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:groebner-nf-computation",
+  "title": "Coxeter-length histogram polynomials $\\sum_\\ell h(\\ell) r^\\ell$ as $r$-factorial products",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-groebner-nf-computation"
   ],

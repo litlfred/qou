@@ -1,4 +1,4 @@
-*Let $q > 1$ be the aether parameter and $\hbar_q = (q-1)/q$. Consider six quarks (two baryon-number units) with flavor content $(\mathfrak{u}, \mathfrak{d}, \mathfrak{s})^{\otimes 2}$. These six quarks can assemble in two topologically distinct configurations:*
+*Let $q > 1$ be the :refterm[aether parameter]{#aether-parameter} and $\hbar_q = (q-1)/q$. Consider six quarks (two baryon-number units) with flavor content $(\mathfrak{u}, \mathfrak{d}, \mathfrak{s})^{\otimes 2}$. These six quarks can assemble in two topologically distinct configurations:*
 
 *1. Borromean phase ($\mathcal{P}_B$): Two Borromean baryons $\mathcal{B}_3 \cdot \mathcal{B}_3$. Each baryon possesses Borromean volume $V_B = 7.32772$ and features inter-baryon Hopf binding.*
 *2. Diquark phase ($\mathcal{P}_D$): Three Hopf diquark pairs ([Hopf diquark](#def:hopf-diquark)) $D_{[\mathfrak{u}\mathfrak{d}]} \cdot D_{[\mathfrak{d}\mathfrak{s}]} \cdot D_{[\mathfrak{s}\mathfrak{u}]}$. Each pair is bound by $\mathcal{L}_H$.*
@@ -16,16 +16,16 @@ $$
   = 
   \frac{14.6554 q^2}{(q-1)^2}.
 $$
-*The diquark phase acquires mass from crossing energy alone, because the Hopf link volume is zero:*
+*The diquark phase acquires mass from :refterm[crossing energy]{#crossing-energy} alone, because the Hopf link volume is zero:*
 $$
   M_D
   = 
   3 \cdot \tfrac{1}{3}(q + q^{-1})
   = 
   q + q^{-1}
-   \approx  2.011  \text{Skein units}.
+  \quad \text{Skein units}.
 $$
-*Since $\mathrm{Vol}(\mathcal{L}_H) = 0$, the diquark mass derives purely from crossing energy rather than hyperbolic volume. For any $q > 1$, $M_D \ll M_B$.*
+*Since $\mathrm{Vol}(\mathcal{L}_H) = 0$, the diquark mass derives purely from crossing energy rather than hyperbolic volume. For $1 < q < q_1$, where $q_1 \approx 16.54$ is the unique root in $(1, \infty)$ of $(q^2+1)(q-1)^2 = 14.6554\,q^3$, one has $M_D < M_B$; the inequality reverses for $q > q_1$.*
 
 *2. Binding energy comparison.*
 *The binding energy per baryon number is:*
@@ -41,27 +41,7 @@ $$
   \frac{7.32772 q^2}{(q-1)^2}.
 $$
 
-*3. Evaluation at $q = q_0$.*
-*Evaluating the respective bindings at the aether parameter gives:*
-$$
-  \frac{3}{2}(q + q^{-1})
-  = 
-  \frac{3}{2}(q_0 + q_0^{-1})
-  = 
-  \frac{3}{2} \times 2.0108
-  =  3.016.
-$$
-$$
-  \frac{V_B}{\hbar_q^2}
-  = 
-  \frac{7.32772}{(0.09908)^2}
-  = 
-  \frac{7.32772}{0.0098172}
-  =  746.4.
-$$
-*At $q = q_0$, the inequality $3.016 \ll 746.4$ demonstrates that the Borromean binding vastly exceeds the Hopf-diquark binding. The Borromean phase dominates energetically by a factor of roughly $250$.*
-
-*4. Compression energy.*
+*3. Compression energy.*
 *At baryon density $\rho$, the compression energy (kinetic plus Pauli exclusion) per baryon scales as*
 $$
   \mathfrak{E}_{\mathrm{comp}}(\rho)

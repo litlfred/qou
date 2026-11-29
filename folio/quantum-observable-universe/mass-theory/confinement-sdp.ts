@@ -7,7 +7,7 @@ export default proposition({
   lean: { ref: "qou:QOU.ParticleInteractions.confinement_sdp",
     validation: "not_checked",
   },
-  uses: ["prop:confinement-lp"],
+  uses: ["prop:confinement-lp", "rem:hecke-algebra-from-braiding"],
   tags: [
     "semidefinite-programming",
     "confinement",
@@ -19,6 +19,11 @@ export default proposition({
     "spectral-gap",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration confinement_sdp returns strong duality $\\mathrm{primal} = n_{\\mathrm{target}}\\,y_0^*$ under Slater feasibility as a field of its context; strong duality, complementary slackness and the matrix shadow prices for the Hecke confinement program are not formalised.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",

@@ -1,0 +1,91 @@
+{
+  "$schema": "folio-document-images/v1",
+  "doc_id": "leitner2005-thesis",
+  "images": [
+    {
+      "id": "img-p001-1",
+      "file": "images/img-p001-1.png",
+      "role": "logo",
+      "basis": {
+        "method": "inspection",
+        "by": {
+          "kind": "agent",
+          "id": "claude-code",
+          "model": "claude-opus-5-5",
+          "session": "session_01Qmmkt4sfKMqvLeonH3fniw"
+        },
+        "at": "2026-11-28",
+        "saw": "repository cover-sheet banner, not part of the dissertation",
+        "page": 1
+      },
+      "narrative": [
+        {
+          "text": "Banner of the University of Arizona University Libraries, UA Campus Repository: the block-A logo with the words 'The University of Arizona University Libraries' and 'UA Campus Repository' on dark blue. It is on the repository's cover sheet, not in the dissertation.",
+          "lang": "en",
+          "state": "draft",
+          "drafted_by": {
+            "kind": "agent",
+            "id": "claude-code",
+            "model": "claude-opus-5-5"
+          },
+          "drafted_at": "2026-11-28"
+        },
+        {
+          "text": "Bandeau des bibliothèques de l'Université de l'Arizona (UA Campus Repository) : le logo « A » et les mots « The University of Arizona University Libraries » et « UA Campus Repository » sur fond bleu foncé. Il figure sur la page de couverture du dépôt, pas dans la thèse.",
+          "lang": "fr",
+          "state": "draft",
+          "drafted_by": {
+            "kind": "agent",
+            "id": "claude-code",
+            "model": "claude-opus-5-5"
+          },
+          "drafted_at": "2026-11-28"
+        },
+        {
+          "text": "Banda de las bibliotecas de la Universidad de Arizona (UA Campus Repository): el logotipo «A» y las palabras «The University of Arizona University Libraries» y «UA Campus Repository» sobre fondo azul oscuro. Está en la portada del repositorio, no en la tesis.",
+          "lang": "es",
+          "state": "draft",
+          "drafted_by": {
+            "kind": "agent",
+            "id": "claude-code",
+            "model": "claude-opus-5-5"
+          },
+          "drafted_at": "2026-11-28"
+        },
+        {
+          "text": "Баннер библиотек Аризонского университета (UA Campus Repository): логотип «A» и надписи «The University of Arizona University Libraries» и «UA Campus Repository» на тёмно-синем фоне. Он находится на титульном листе репозитория, а не в диссертации.",
+          "lang": "ru",
+          "state": "draft",
+          "drafted_by": {
+            "kind": "agent",
+            "id": "claude-code",
+            "model": "claude-opus-5-5"
+          },
+          "drafted_at": "2026-11-28"
+        },
+        {
+          "text": "亚利桑那大学图书馆（UA Campus Repository）的横幅：字母 A 标志，以及深蓝底上的“The University of Arizona University Libraries”和“UA Campus Repository”字样。它位于存储库的封面页上，不属于论文本身。",
+          "lang": "zh",
+          "state": "draft",
+          "drafted_by": {
+            "kind": "agent",
+            "id": "claude-code",
+            "model": "claude-opus-5-5"
+          },
+          "drafted_at": "2026-11-28"
+        },
+        {
+          "text": "شعار مكتبات جامعة أريزونا (UA Campus Repository): شعار الحرف A مع عبارتي \"The University of Arizona University Libraries\" و\"UA Campus Repository\" على خلفية زرقاء داكنة. يظهر في صفحة غلاف المستودع، وليس في الأطروحة.",
+          "lang": "ar",
+          "state": "draft",
+          "drafted_by": {
+            "kind": "agent",
+            "id": "claude-code",
+            "model": "claude-opus-5-5"
+          },
+          "drafted_at": "2026-11-28"
+        }
+      ]
+    }
+  ]
+}

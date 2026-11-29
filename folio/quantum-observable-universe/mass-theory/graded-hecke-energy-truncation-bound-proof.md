@@ -1,9 +1,11 @@
+**Proof sketch.** The argument is conditional on [graded Markov trace existence](#conj:gs-graded-markov-trace-existence), which is a conjecture, and it asserts without proof that each grade $d$ of $P_K(q)$ corresponds to a single filtration level through crystal-operator depth and that the filtration terminates at $J^{\ell(K,q_0)+1}(q) = 0$.
+
 By [graded Markov trace existence](#conj:gs-graded-markov-trace-existence),
 the trace $\mathrm{tr}_M$ descends to a sequence of functionals
 $\mathrm{tr}_{M, \ell} \colon J^\ell(q) / J^{\ell+1}(q) \to \mathbb{R}$
-along the GS confinement filtration $J^\bullet(q)$. By the
+along the GS :refterm[confinement filtration]{#confinement-level} $J^\bullet(q)$. By the
 homological boundedness of $\mathfrak{M}_K$ under the jet/filtration
-order — the defining content of the confinement level $\ell(K, q_0)$
+order — the defining content of the :refterm[confinement level]{#confinement-level} $\ell(K, q_0)$
 — the filtration terminates at $J^{\ell(K, q_0) + 1}(q) = 0$.
 
 Each grade $d \in \mathbb{Z}$ in $P_K(q)$ corresponds to one

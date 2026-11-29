@@ -5,7 +5,7 @@ export default proposition({
   title:
     "$\\mathfrak{Q}_\\beta$ precision-ladder $\\S 4(c)$ formalize-first gate — any candidate Habiro element $F(q)$ must reproduce the canonical integer shadows at $q = 1$: $c_2 \\to -1$ (the structural N=2 anchor) and $c_3 \\to J_{\\text{Hopf}}(1) = -2$ (registry anchor); a candidate failing either is structurally REFUTED",
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors",
+    ref: "qou:QOU.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors",
     validation: "not_checked",
   },
   uses: [
@@ -32,6 +32,7 @@ export default proposition({
     "no-fit",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qbeta_q_eq_one_shadow_anchors returns the two shadow values $c_2(1) = -1$, $c_3(1) = -2$, which are fields of its class, and companion lemmas show the class is uninhabited when a shadow fails; that every Habiro element generating the ladder satisfies the shadows is not formalised." },
     {
       kind: "status",
       body:

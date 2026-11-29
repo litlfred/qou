@@ -18,7 +18,8 @@
           "fr",
           "ru",
           "zh"
-        ]
+        ],
+        "publishUntranslated": true
       },
       "dependencies": {
         "folioAssistant": [
@@ -53,7 +54,8 @@
             "site:qa",
             "site:lean",
             "site:papers",
-            "site:repo-files"
+            "site:repo-files",
+            "site:simulations"
           ],
           "links": "report",
           "coverage": "report",
@@ -69,7 +71,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "e26af99cf4ace8a172374d84b2a996331a256936",
+          "ref": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -93,9 +95,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-28",
-              "ref": "e26af99cf4ace8a172374d84b2a996331a256936",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
+              "on": "2026-11-29",
+              "ref": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }
@@ -106,7 +108,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "c27f16afdaeb1616b2361d81e39bcdaf973598e5",
+          "ref": "3eeea5e37469916a3bd5f477c3c83bf92a76c27a",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -127,9 +129,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-28",
-              "ref": "c27f16afdaeb1616b2361d81e39bcdaf973598e5",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
+              "on": "2026-11-29",
+              "ref": "3eeea5e37469916a3bd5f477c3c83bf92a76c27a",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }
@@ -140,7 +142,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73",
+          "ref": "c0e563a22b8b04eac171571252dc50dc20fba336",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -155,9 +157,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-24",
-              "ref": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73",
-              "evidence": "litlfred 2026-11-24, owner rulings answering the four site questions: \"1 qou is platform later\" (qou becomes a standard platform layer, set up as the dth-hrh folio is). Refs are those qou's platform pin 42bd8d6 (.folio-assistant-pin) already locks, except cat-harness-tools at main 856f1e9, which carries cat-harness-tools#2510 (the `qa` declaration qou.json now uses)."
+              "on": "2026-11-29",
+              "ref": "c0e563a22b8b04eac171571252dc50dc20fba336",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }
@@ -168,7 +170,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "ca9508ed6526896a8555b29c5af187a8cca0496d",
+          "ref": "62ebd333946897992483c2691812199b0290564d",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -186,9 +188,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-28",
-              "ref": "ca9508ed6526896a8555b29c5af187a8cca0496d",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
+              "on": "2026-11-29",
+              "ref": "62ebd333946897992483c2691812199b0290564d",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }

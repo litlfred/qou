@@ -1,4 +1,4 @@
-*The covalent crossing eigenvalue ratio $q/q^{-1} = q^2 \approx 1.231$ is closer to 1 than the dressed atomic ratio $q^5/q^{-5} = q^{10} \approx 2.826$. The covalent channel has less destructive interference than the intra-atomic channels. The shared electron reduces $\Phi_1$ relative to two isolated atoms.*
+*The covalent crossing eigenvalue ratio $q/q^{-1} = q^2 \approx 1.231$ is closer to 1 than the dressed atomic ratio $q^5/q^{-5} = q^{10} \approx 2.826$. The covalent channel has less destructive interference than the intra-atomic channels. The shared :refterm[electron]{#electron-knot} reduces $\Phi_1$ relative to two isolated atoms.*
 
 ### Strand orderings
 

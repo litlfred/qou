@@ -364,6 +364,13 @@ threaded into the canonical mass-table sweep.
 
 ## §Long-compute logging discipline (STRICT — 2026-05-20)
 
+> **Launch through the harness, never `setsid`/`nohup`/`disown` (bean
+> `qou-6cm9`).** A job detached with `setsid nohup … & disown` is killed at
+> the next session boundary with no traceback; measured three losses in
+> [`docs/audits/2026-09-08-setsid-background-jobs-die-at-session-boundaries.md`](../../../docs/audits/2026-09-08-setsid-background-jobs-die-at-session-boundaries.md).
+> Use the Bash tool's `run_in_background` (harness-tracked, delivers a
+> completion notification), keeping the `python3 -u … 2>&1 | tee` logging below.
+
 Any Python compute script expected to run **> 5 minutes wall** (mass
 table beyond ⁴He, A-operator extraction at H_9+, joint-tower SDP,
 PSLQ basis size > 30, anything calling `markov_peel.tr_M_atomic`

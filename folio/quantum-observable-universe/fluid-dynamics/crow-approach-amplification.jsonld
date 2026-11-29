@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-crow-approach-amplification",
@@ -30,6 +29,7 @@
     "fluid-dynamics",
     "navier-stokes"
   ],
+  "leanRef": "qou:QOU.FluidDynamics.CrowDispersion.crow_band_and_engage_summary",
   "text": "crow-approach-amplification.md",
   "provenance": "authored"
 }

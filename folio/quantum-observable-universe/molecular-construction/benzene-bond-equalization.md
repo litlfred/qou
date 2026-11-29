@@ -1,7 +1,7 @@
-*The $D_6$ symmetry of the threading link $T(2, 6)$ ensures that all six C--C bonds are identical. Each bond has:*
+*The $D_6$ symmetry of the :refterm[threading link]{#threading-link} $T(2, 6)$ ensures that all six C--C bonds are identical. Each bond has:*
 
 - *1 $\sigma$ pair (from step 1--4 of the construction)*
-- *$\frac{1}{2}$ $\pi$ pair (from the threading link — each $\pi$ electron is shared between 2 adjacent carbons)*
+- *$\frac{1}{2}$ $\pi$ pair (from the threading link — each $\pi$ :refterm[electron]{#electron-knot} is shared between 2 adjacent carbons)*
 
 *Total bond order per C--C bond is $1 + \frac{1}{2} = \frac{3}{2}$.*
 

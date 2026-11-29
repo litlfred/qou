@@ -61,4 +61,18 @@ theorem markov_pair_z2 (T : QOU.MathlibExt.OcneanuTrace.MarkovTrace R_q A) (i : 
     T.tr (T.g i * T.g (i + 1)) = T.z * T.z :=
   T.tr_g_mul_g_succ i
 
+/-- **Every pair** `tr_M(σ_i · σ_j) = z²` for `i < j`, adjacent or not:
+    `σ_i ∈ H_{i+1} ⊆ H_j`, so Markov stabilisation at level `j` gives
+    `z · tr(σ_i)`, and `tr(σ_i) = tr(1 · σ_i) = z`. -/
+-- Ref: [jones1987] §5 (The Markov trace)
+theorem markov_pair_z2_of_lt (T : QOU.MathlibExt.OcneanuTrace.MarkovTrace R_q A)
+    {i j : ℕ} (hij : i < j) :
+    T.tr (T.g i * T.g j) = T.z * T.z := by
+  have hmem : T.g i ∈ T.H j := T.H_mono (Nat.succ_le_of_lt hij) (T.g_mem i)
+  have hgi : T.tr (T.g i) = T.z := by
+    have h := T.markov i 1 (T.H i).one_mem
+    rw [one_mul] at h
+    rw [h, T.tr_one, mul_one]
+  rw [T.markov j (T.g i) hmem, hgi]
+
 end QOU.Hecke

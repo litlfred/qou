@@ -1,4 +1,4 @@
-At the physical aether value $q_0 \approx 1.11$, exact enumeration of $H_n(q)$ irreducibles $\lambda \vdash n$ becomes infeasible for large $n$. The partition count grows as $p(n) \sim \exp(\pi\sqrt{2n/3})/(4n\sqrt{3})$, hitting $\sim 10^6$ at $n = 50$. Exact character-table computations fail beyond an exactness threshold $k_{\mathrm{exact}} \approx 9$--$15$.
+At the physical :refterm[aether]{#aether} value $q_0 \approx 1.11$, exact enumeration of $H_n(q)$ irreducibles $\lambda \vdash n$ becomes infeasible for large $n$. The partition count grows as $p(n) \sim \exp(\pi\sqrt{2n/3})/(4n\sqrt{3})$, hitting $\sim 10^6$ at $n = 50$. Exact character-table computations fail beyond an exactness threshold $k_{\mathrm{exact}} \approx 9$--$15$.
 
 **Fallback via the $q$-heat kernel.** For $k > k_{\mathrm{exact}}$, the Peter--Weyl decomposition supplies a principled approximation:
 $$
@@ -20,7 +20,7 @@ The approximation $\ln q_0 \approx 0.104$ agrees with $s_* = \hbar_{q_0} \approx
 $$
   \mathrm{tr}\,M_\lambda(W_N) \approx d_\lambda(q_0) \cdot G_{q_0}(N, \lambda_{\mathrm{centroid}}).
 $$
-The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classical Gaussian with rescaled variance $\sigma^2 = t/q^2$, it remains well-defined at $q_0 > 1$. The distribution simply narrows by a factor of $0.81$ relative to the classical case. No convergence obstruction manifests.
+The kernel $G_q$ is the Reeb-invariant $q$-Gaussian. Because $G_q$ is a classical Gaussian with rescaled variance $\sigma^2 = 2t/q^2$ per coordinate, it remains well-defined at $q_0 > 1$. The distribution simply narrows by a factor of $0.81$ relative to the classical case. No convergence obstruction manifests.
 
 **Computational protocol.** The numerical workflow proceeds in three stages:
 

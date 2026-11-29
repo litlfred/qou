@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `y_lambda_cyclotomic_factorization` proves, for $n = 2$ only, that the stated cyclotomic denominator is nonzero, so the two numerators can be divided by it; that $y_\\lambda = P_\\lambda/D_n$ for the Jones–Markov coefficients, and the cases $n = 3, 4$, are not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",

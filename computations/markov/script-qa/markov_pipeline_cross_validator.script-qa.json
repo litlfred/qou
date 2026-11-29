@@ -2,8 +2,7 @@
   "$schema": "script-qa/v1",
   "script_path": "computations/markov/markov_pipeline_cross_validator.py",
   "language": "python",
-  "source_hash": "b146c79f256a",
-  "updated_at": "2026-06-09T03:47:37.719Z",
+  "source_hash": "2198efa29eb5",
   "criteria": {
     "does_not_default_to_float": [
       {
@@ -22,6 +21,34 @@
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6",
         "severity": "major",
         "evidence": "computations/markov/markov_pipeline_cross_validator.py:94: bare `float(rz[\"tr_M_at_q0\"])` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision | computations/markov/markov_pipeline_cross_validator.py:104: bare `float(atom_record[\"tr_M_at_q0_polynomial\"])` cast — use `mpmath.mpf(\"...\")` / `Decimal(\"...\")` to preserve substrate precision | computations/markov/markov_pipeline_cross_validator.py:62: bare float literal `1e-9` — wrap in `mpmath.mpf(\"1e-9\")` / `Decimal(\"1e-9\")` to preserve substrate precision, or move to a string constant if it's an input parameter | computations/markov/markov_pipeline_cross_validator.py:119: bare float literal `0.0` — wrap in `mpmath.mpf(\"0.0\")` / `Decimal(\"0.0\")` to preserve substrate precision, or move to a string constant if it's an input parameter"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "respects_archimedean_wall": [
@@ -39,6 +66,34 @@
         },
         "reviewed_at": "2026-06-04T18:24:03.689Z",
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "code_is_commented": [
@@ -56,6 +111,34 @@
         },
         "reviewed_at": "2026-06-04T18:24:03.689Z",
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "variables_typed": [
@@ -73,6 +156,38 @@
         },
         "reviewed_at": "2026-06-04T18:24:03.689Z",
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
+        "severity": "minor",
+        "evidence": "computations/markov/markov_pipeline_cross_validator.py:109: `def eval_habiro_cyclotomic_series(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:128: `def eval_u_plane_polar_residue_sum(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:191: `def realizer_archimedean_by_atom(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:205: `def term6_archimedean_by_atom(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:214: `def peel_archimedean_by_name(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped)"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/markov/markov_pipeline_cross_validator.py:109: `def eval_habiro_cyclotomic_series(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:128: `def eval_u_plane_polar_residue_sum(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:191: `def realizer_archimedean_by_atom(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:205: `def term6_archimedean_by_atom(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped) | computations/markov/markov_pipeline_cross_validator.py:214: `def peel_archimedean_by_name(…)` has 1 parameter without type annotation: Any] — add `: type` (or `: Any` if the type genuinely is untyped)"
       }
     ],
     "has_references_to_paper": [
@@ -92,6 +207,38 @@
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6",
         "severity": "minor",
         "evidence": "computations/markov/markov_pipeline_cross_validator.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
+        "severity": "minor",
+        "evidence": "computations/markov/markov_pipeline_cross_validator.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/markov/markov_pipeline_cross_validator.py:1: script's sidecar has no `references` field — the criterion reads metadata only and does not grep source for citations. Add an explicit `references: [...]` entry to the script's `.script-qa.json` (content-block labels like `prop:foo`, bibliography keys like `wenzl1988`), or set `references: []` if the script is pure infrastructure with no paper backing"
       }
     ],
     "connected_to_ci_pipeline": [
@@ -109,6 +256,38 @@
         },
         "reviewed_at": "2026-06-04T18:24:03.689Z",
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1",
+        "severity": "minor",
+        "evidence": "computations/markov/markov_pipeline_cross_validator.py:1: script `markov_pipeline_cross_validator.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c",
+        "severity": "minor",
+        "evidence": "computations/markov/markov_pipeline_cross_validator.py:1: script `markov_pipeline_cross_validator.py` is not referenced from any `.github/workflows/*.yml` and is not imported by any sibling script — likely never exercised in CI. Either add a workflow invocation, mark as a library by adding `from <this-module> import` somewhere, or move to `_deprecated/`"
       }
     ],
     "deprecated": [
@@ -126,6 +305,34 @@
         },
         "reviewed_at": "2026-06-04T18:24:03.689Z",
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "uses_library_framework_appropriately": [
@@ -143,6 +350,34 @@
         },
         "reviewed_at": "2026-06-04T18:24:03.689Z",
         "reviewed_sha": "afce870d3c949d2018a034615c153abcca9000e6"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ],
     "compute_no_mpf_to_float_cast": [
@@ -175,6 +410,64 @@
         },
         "reviewed_at": "2026-06-09T03:47:37.719Z",
         "reviewed_sha": "3765bc9aa9274031018ed3d7696fc515f11274be"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "9b73d32158f1bc014a285edee4beab8db104d3b1"
+      },
+      {
+        "field_hash": {
+          "ts": "2198efa29eb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "pipeline/qa-checkers-python.ts",
+          "version": "v1",
+          "script_hash": "bec5453f4361",
+          "script_commit_sha": "unknown"
+        },
+        "reviewed_tree": "024eaf98711d726a938cc7bcf99598b71d266b5c"
       }
     ]
   }

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-double-magic-Ca40-diagram-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:double-magic-Ca40-diagram-table-data",
   "kind": "table",
-  "title": "Data table from ex:double-magic-Ca40-diagram",
+  "title": "Littlewood–Richardson fusion rigidity across doubly magic nuclides ${}^4\\mathrm{He}$, ${}^{16}\\mathrm{O}$, and ${}^{40}\\mathrm{Ca}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-double-magic-Ca40-diagram"
   ],

@@ -1,4 +1,4 @@
-*Let $\mathcal{H}_q$ be the aether convolution Hopf algebra
+*Let $\mathcal{H}_q$ be the :refterm[aether]{#aether} convolution Hopf algebra
 ([Frobenius–Hopf aether](#def:frobenius-hopf-aether)),
 filtered by iterated-integral depth
 $G^{(0)} \subseteq G^{(1)} \subseteq \cdots$.

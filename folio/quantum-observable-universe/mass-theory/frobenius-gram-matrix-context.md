@@ -46,7 +46,7 @@ factor of 3.0.
 ## Operator identification via the dual
 
 The Frobenius dual
-([def:frobenius-dual-h3](#def:frobenius-dual-h3)) exactly
+([Frobenius dual $K^\vee$ in $H_3(q)$](#def:frobenius-dual-h3)) exactly
 identifies each basis element with its corresponding knot operator.
 
 **Proposition (operator identification).**
@@ -64,4 +64,4 @@ operator for the electron.*
 ## Annihilation identity (symbolic)
 
 **Proposition.**
-*$e^- \cdot e^+ = \gamma$ (the photon / identity), for all $q$.*
+*$e^- \cdot e^+ = 1$ (the identity), for all $q$.*

@@ -1,4 +1,4 @@
-**Status: heuristic surreal comparison, not a complexity lower bound.** Writing the heuristic of [the Reeb--surreal conjecture](#conj:p-vs-np-qou) in Conway $\omega$-order notation \cite{conway1976}, for any standard-real $\delta_n > 0$,
+**Heuristic surreal comparison (not a complexity lower bound).** Writing the heuristic of [the Reeb--surreal conjecture](#conj:p-vs-np-qou) in Conway $\omega$-order notation \cite{conway1976}, for any standard-real $\delta_n > 0$,
 
 $$
 2^n \cdot \delta_n^2 \cdot \varepsilon^{-1} > 2^n \cdot \varepsilon^3 \qquad \text{in } \mathbb{R}(\varepsilon) \subset \mathbf{No},

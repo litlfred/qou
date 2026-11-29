@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-q-local-system",
@@ -16,7 +15,8 @@
   "title": "$q$-Local system",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction"
+    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection"
   ],
   "tags": [
     "geometric-langlands",

@@ -1,0 +1,58 @@
+9K = kvol
+
+Now, X +> w(X, JX) is the sum of three quadratic forms of degree 2:
+
+a
+
+2 .
+Gi: (i, Yi) ; (Aiparspoa? — (AP = AZ 1 — AP po) ays + Arp dAL2Y?)
+
+The discriminant of these forms is k? > 0 so they are definite and their sign is
+given by A1A2A3. Oo
+
+Using (19) it is easy to compute ¢, by (@, and translate the second line of
+into a system of equations on the ;. We refer to [8] for a detailed proof.
+
+Lemma 2.4. Let w be the invariant 2-form given by (16) in a cyclic co-frame.
+Then w, y= zdw induce a nearly Kéhler structure on S® x S® if and only if
+there exists 4 € R such that, for all i = 1,2,3,
+
+c= NAF ~ Net ~ Xj'+2) (20)
+
+where
+c= —2pk det C.
+
+Finally we can conclude:
+
+Proposition 2.5. There exists a unique (up to homothety, up to a sign) left-
+invariant nearly Kahler structure on S® x S°, corresponding to Ledger and
+Obata’s construction of a 3-symmetric space.
+
+Proof. Thanks to the preparatory work, we only need to solve the system (20)
+of equations of degree 4 on the \;. Let A = \7 + A3 + AZ. For all i = 1,2,3, A?
+is a solution of the unique equation of degree 2:
+
+2a? — Ar —c=0 (21)
+
+Suppose that \7, 3 are two distinct solutions of @I) and \3 = A3, for example.
+
+A ;
+The sum of the roots \? +3 equals > But then, we also have A = A? +.2A3, by
+
+definition of A. We immediatly get 1 = 0, i.e. w is degenerate, a contradiction.
+Thus, the A; must be equal, up to a sign. The positivity of the metric, or
+(ii), implies that the three signs are positive, or only one of them. These
+two solutions are in fact the same: one is obtained from the other by a rotation
+of angle z in the first factor. Finally, one can always write w, for a left-invariant
+nearly Kahler structure,
+
+w= A(ey A fi ter A fo +e3 A fs)
+
+where \ = Ay = Ax = Az € R™.
+We also have k = \?/3,
+
+1 1
+IX = -Xi+2Yi), JYi= —2Xi + Yi). 22
+at ) | . (2)
+
+12

@@ -1,4 +1,4 @@
-**Step 1 (Jonquière inversion formula, Lewin 1991 §7).** For
+**Step 1 (Jonquière inversion formula \cite{lewin1981}).** For
 $z \notin (0, 1)$ and $n \geq 1$:
 
 $$
@@ -25,8 +25,7 @@ $$
   \;=\; \frac{1}{K}.
 $$
 
-The Bernoulli polynomial evaluates at $1/K$ — a particularly
-clean specialisation. Substituting into Step 1:
+The Bernoulli polynomial is therefore evaluated at $1/K$. Substituting into Step 1:
 
 $$
   \mathrm{Li}_n(\zeta_K) - (-1)^{n - 1}\,\mathrm{Li}_n(\zeta_K^{-1})
@@ -64,17 +63,20 @@ $$
   \;=\; \pi^2 \left(\tfrac{1}{K^2} - \tfrac{1}{K} + \tfrac{1}{6}\right).
 $$
 
-At $K = 2$: $\pi^2(1/4 - 1/2 + 1/6) = -\pi^2/12$ (= $\mathrm{Re}\,\mathrm{Li}_2(-1)$). (yes)
+At $K = 2$: $\pi^2(1/4 - 1/2 + 1/6) = -\pi^2/12$ $= \mathrm{Re}\,\mathrm{Li}_2(-1)$.
 
 **$n = 3$ (odd, Im part):** $B_3(x) = x^3 - 3x^2/2 + x/2$.
 
+Then $B_3(1/K) = (K-1)(K-2)/(2K^3)$, so
+
 $$
   \mathrm{Im}\,\mathrm{Li}_3(\zeta_K)
-  \;=\; \frac{(n-1)(n-2)\pi^3}{3 n^3}
-  \quad \text{(see Theorem A)}.
+  \;=\; -\frac{(2\pi i)^3}{2 i \cdot 3!}\,B_3(1/K)
+  \;=\; \frac{2\pi^3}{3}\,B_3(1/K)
+  \;=\; \frac{(K-1)(K-2)\pi^3}{3 K^3}.
 $$
 
-This is the special case $n = 3$ — recovers
+This special case recovers
 [Trilogarithm imaginary part at $\zeta_n$: closed form $(n - 1)(n - 2)\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form).
 
 **$n = 4$ (even, Re part):** $B_4(x) = x^4 - 2x^3 + x^2 - 1/30$.
@@ -93,10 +95,4 @@ $$
   \;=\; -\frac{2 \pi^5}{15}\,B_5(1/K).
 $$
 
-### canonical structural verification at 50 dps
-
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/jonquiere-cyclotomic-general.witness.json):
-
-Verified at $n \in \{2, 3, 4, 5\}$ and $K \in \{3, 4, 5, 6, 7\}$ —
-20 combinations.  Max residual $4.0 \times 10^{-51}$. $\square$
+$\square$

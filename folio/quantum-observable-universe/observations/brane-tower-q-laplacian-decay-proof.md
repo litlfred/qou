@@ -8,7 +8,7 @@ $$
 $$
 Squaring and applying $\hbar_q = (q - 1)/q$ gives $\lambda_k^{(q)} = [k]_q^2 \hbar_q / L_q^2 \leq C\,q^{2k}$ for a constant $C = \hbar_q / \bigl((q - q^{-1})^2 L_q^2\bigr)$.
 
-**Step 2: Single-jet bound.** The $\hbar_q^2 \Delta^{(1)}$ term on a normalised mode $e_k$ of the Reeb bundle yields
+**Step 2: Single-jet bound.** The $\hbar_q^2 \Delta^{(1)}$ term on a normalised mode $e_k$ of the :refterm[Reeb bundle]{#reeb-bundle} yields
 $$
   \bigl|\langle e_k, \hbar_q^2 \Delta^{(1)} e_k \rangle\bigr|
   \;=\;
@@ -33,7 +33,7 @@ $$
   \bigl(\hbar_q^2 \, C \, q^{2k}\bigr)^n.
 $$
 
-**Step 4: Geometric-series sum.** Sum over $n$ with $k = 1$ fixed to extract the dominant mode contribution. Use $\hbar_q^2 C q^2 < 1$, which holds for $q \in (1, q_*)$ with $q_* \approx 1.2$. This range comfortably covers the aether $q_0 \approx 1.110$:
+**Step 4: Geometric-series sum.** Sum over $n$ with $k = 1$ fixed to extract the dominant mode contribution. Use $\hbar_q^2 C q^2 < 1$, which holds for $q \in (1, q_*)$ with $q_* \approx 1.2$. This range comfortably covers the :refterm[aether]{#aether} $q_0 \approx 1.110$:
 $$
   \sum_{n=1}^{\infty} \hbar_q^{2n} C^n q^{2n}
   \;=\;
@@ -61,6 +61,4 @@ $$
 $$
 Finally $\frac{1}{1 - \hbar_q^2} \leq \frac{q^{-2}}{1 - q^{-2}}$ on $1 < q \leq q_*$. With $x = q^{-1}$ and $\hbar_q = 1 - x$, this reads $1 - x^2 \leq 2x^3 - x^4$. The difference $f(x) = 2x^3 - x^4 + x^2 - 1$ has $f'(x) = 2x(1 + 3x - 2x^2) > 0$ on $(0, 1]$ and $f(1/1.2) > 0$, so it holds on $[1/1.2, 1]$. This yields the displayed bound.
 
-*Direct eigenvalue bound.* Bounding the tail directly through the exact leading eigenvalue avoids absorbing the Step-1 constant $C$ into $C q^2 \leq q^{-2}$ (which would require $L_q \geq q^2 \sqrt{\hbar_q}/(q - q^{-1}) \approx 1.855$ rather than the normalized value $L_q = \sqrt{\hbar_q}$), and therefore requires no auxiliary condition on $L_q$ beyond the uniform bound.
-
-**Sharpness.** At $q_0 \approx 1.110$, $\hbar_q \approx 0.099$ and $q^{-2} \approx 0.812$. Therefore, the geometric ratio $q^{-2} \hbar_q^2 \approx 0.008 \ll 1$. The single-jet term dominates the tower at the $\approx 1\%$ level. Three jet levels suffice for sub-ppm precision, justifying the truncations applied elsewhere in the mass-formula derivations. $\square$
+*Direct eigenvalue bound.* Bounding the tail directly through the exact leading eigenvalue avoids absorbing the Step-1 constant $C$ into $C q^2 \leq q^{-2}$ (which would require $L_q \geq q^2 \sqrt{\hbar_q}/(q - q^{-1}) \approx 1.855$ rather than the normalized value $L_q = \sqrt{\hbar_q}$), and therefore requires no auxiliary condition on $L_q$ beyond the uniform bound. $\square$

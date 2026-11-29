@@ -2,7 +2,7 @@
 It is conditional: it rests on
 [Two-filtration bridge: iterated-integral depth $\leftrightarrow$ partition-cellular GB-depth via $e_\lambda$](#conj:two-filtration-bridge), which defines
 $d_{\mathrm{II}}$, and on an unproved matching of the transposing involution
-$\#$ on $H_n(q)$ with orientation reversal on periods. The bar involution
+$\#$ on $H_n(q)$ with orientation reversal on periods. The :refterm[bar involution]{#bar-involution}
 itself fixes every $e_\lambda$ and does not separate $\lambda$ from
 $\lambda'$.*
 

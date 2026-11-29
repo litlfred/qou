@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/lem-jones-mobius-diagonal",
@@ -24,7 +23,7 @@
     "references/freedman1994",
     "references/ohara1991"
   ],
-  "leanRef": "qou:BraidKnotOctonion.JonesMobiusDiagonal.markov_eq_mobius_contact",
+  "leanRef": "qou:QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact",
   "text": "jones-mobius-diagonal.md",
   "provenance": "authored"
 }

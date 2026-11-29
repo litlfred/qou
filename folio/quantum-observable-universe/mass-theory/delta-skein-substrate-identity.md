@@ -1,4 +1,4 @@
-Under the common-scale Borromean baryon mass formula, the proton–neutron Skein difference is derived from three calibration inputs:
+Under the common-scale :refterm[Borromean baryon]{#borromean-baryon} mass formula, the :refterm[proton]{#categorical-proton}–:refterm[neutron]{#categorical-neutron} Skein difference is derived from three calibration inputs:
 
 $$
   \Delta S(n - p)
@@ -23,7 +23,7 @@ $$
   \;}
 $$
 
-This is a closed-form prediction in $\{m_e, q_0\}$ via the aether $\mathfrak{Q}_\beta$ Form A, recorded in the witness file, with no calibration to the proton or neutron individually.
+This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, recorded in the witness file, with no calibration to the proton or neutron individually.
 
 ## Normalisation
 
