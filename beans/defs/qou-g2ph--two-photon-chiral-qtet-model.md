@@ -284,3 +284,9 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - The Hoefsmit–Ram citation in rem:waist-pairing-bridge is replaced by the construction.
 - **Central-idempotent identity (to add to the remark on OK).** tr_M(p_λ x) = w_λ χ_λ(x): the 2-row block cone is the Gram-row test in the basis of central idempotents. L₋ = σ₁σ₀ has χ_[2,1] = −1 (the forwarded claim; check before use), which is why that row fails first for [2,1]-dominated atoms.
 - **Still open.** The converse of E (ILP → face map). The geometric half of the fill-in no-go. Known post-merge QA: base-ring-audit counts one [Field K] binder (genMat is over a field).
+
+## Progress 23:00Z: polish merged (#10471); d moved to qou-n93b
+- **#10471 BlockConeIdempotents.lean.** `trace_idempotent_mul`: tr(p_λ x) = w_λ χ_λ(x). `idempotent_rows_iff`: the idempotent rows ≥ 0 iff the block cone on the blocks with w_λ > 0. `zero_weight_row`: a weight-0 block is invisible to every trace row. `edge_split_not_exact`: a single split vertex joined to both apexes breaks Kron-exactness. The bridge remark states the two cones as one test in two bases.
+- **Central converse.** Already `central_iff` (#10461). The general converse (block PSD ⇒ sum of squares over ℚ(q)) needs Wedderburn surjectivity and is not attempted.
+- **Still open here.** The geometric half of the no-go in general (connectivity of new vertices through the shared face).
+- **Next.** d (local Hamiltonian vs per-generator volumes) is bean qou-n93b.
