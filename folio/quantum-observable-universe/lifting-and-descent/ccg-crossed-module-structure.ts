@@ -10,4 +10,11 @@ export default lemma({
   uses: [],
   proofs: ["prf:ccg-crossed-module-structure"],
   cites: ["yekutieli2014-descent"],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration ccg_crossed_module_structure proves only that a crossed module exists at each level, taken from the groupoid's own data; that $(\\mathrm{SU}_{q_n}(2), \\mathcal{O}_M^\\times)$ with $\\partial(a) = a \\cdot \\mathbf{1}$ and conjugation satisfies the crossed-module axioms is not formalised.",
+    },
+  ],
 });

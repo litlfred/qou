@@ -46,6 +46,8 @@ This bar-grading is derived from the two carriers' spins. The sector$\to$spin ma
 
 Spin fixes each carrier's sector (scalar $H \to A_+$; vectors $W, Z \to A_-$). It does not fix which of the two $A_-$ vector slots is the charged $W^\pm$ and which is the neutral $Z$. The crossing-to-charge map $Q = \tfrac12\,\mathrm{writhe}$ on the all-positive braid $\sigma_1^{2k}$ gives $Q(T(2,2k)) = k > 0$ for all three carriers. It cannot single out the neutral slot. The assignment $W = \sigma_1^4$ relies on the mass ordering $4 < 6 < 8$. Both $W = \sigma_1^4$ and the mirror $W = \sigma_3^6$ satisfy every proved constraint.
 
+**The carriers are slot words, not lepton closures.** The three carriers are the $B_6$ words $\sigma_1^4$, $\sigma_3^6$ and $\sigma_5^8$ at the far-commuting triple $(1,3,5)$. Their two-strand links coincide with lepton closures: the muon word $\sigma_0^4\sigma_1^{-1}$ closes to $T(2,4)$ and the $\tau$ class closes to $T(2,6)$. Under a mass that is a link invariant, $W^\pm$ and $\mu$ share one link, as do $Z$ and $\tau$. Every consumer of this conjecture reads only the twist index $k$ of $T(2,2k)$, so the coincidence moves no number; it does mean the identification is a statement about the slot words, not about the link type alone.
+
 **Supporting evidence.**
 
 1. **Mass ordering.** The standard-model ordering $m_{W^\pm} < m_Z < m_H$ maps monotonically onto the crossing-number ordering $4 < 6 < 8$.

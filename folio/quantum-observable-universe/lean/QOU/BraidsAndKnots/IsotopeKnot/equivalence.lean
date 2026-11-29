@@ -1,17 +1,17 @@
 import Mathlib.Data.Nat.Basic
 
 /-!
-# QOU.BraidKnot.IsotopeKnot.equivalence
+# QOU.BraidsAndKnots.IsotopeKnot.equivalence
 
 **Placeholder canonical** for content block at
 [`quantum-observable-universe/braids-and-knots/isotope-knot-equivalence.ts`](quantum-observable-universe/braids-and-knots/isotope-knot-equivalence.ts).
 
 The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.BraidKnot.IsotopeKnot.equivalence` resolves to a real declaration in the `qou`
+`lean.ref` URI `qou:QOU.BraidsAndKnots.IsotopeKnot.equivalence` resolves to a real declaration in the `qou`
 Lake package.
 -/
 
-namespace QOU.BraidKnot.IsotopeKnot
+namespace QOU.BraidsAndKnots.IsotopeKnot
 
 
 /-- Abstract context for the `equivalence` claim — manuscript-themed
@@ -74,4 +74,4 @@ theorem equivalence [ctx : EquivalenceContext] :
     Equivalence ctx.isotope :=
   ⟨ctx.claim_reflexivity, fun h => ctx.claim_symmetry _ _ h, fun h1 h2 => ctx.claim_transitivity _ _ _ h1 h2⟩
 
-end QOU.BraidKnot.IsotopeKnot
+end QOU.BraidsAndKnots.IsotopeKnot

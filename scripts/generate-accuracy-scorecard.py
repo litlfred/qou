@@ -83,6 +83,11 @@ FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+def _split_md_row(row: str) -> list[str]:
+    """Split a Markdown table row on unescaped pipes; `\\|` is a literal `|`."""
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
+
+
 def _m(val: Any) -> mpf:
     """Convert a JSON string or integer/decimal token to 80-dps mpf via str."""
     return mpf(str(val))
@@ -361,8 +366,39 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             return "Unclassified"
         return es_rows[rid]["status"]
 
+    # Two-axis status (owner card "Two axes", 2026-11-29; folio-assistant-sci#253). The label
+    # above is the derivation axis; agreement is read off the pull by the witness's own rule
+    # (data.vocabulary.agreement_rule, the Decision_Agreement table of estimate-status.dmn).
+    es_vocab = loaded["computations/scorecard-epistemic-status.witness.json"]["data"]["vocabulary"]
+    gl_rel = "folio/quantum-observable-universe/notation/glossary-estimate-status.md"
+
+    def _agreement(rid: str | None, pull: Any) -> str:
+        if rid is not None and _status(rid) == "Calibration":
+            return "by-construction"
+        if pull is None:
+            return "not-compared"
+        ap = abs(_m(pull)) if not isinstance(pull, mpf) else abs(pull)
+        if ap <= mpf(1):
+            return "within-1-sigma"
+        if ap <= mpf(3):
+            return "within-3-sigma"
+        return "discrepant"
+
+    for _a in ("by-construction", "within-1-sigma", "within-3-sigma", "discrepant", "not-compared"):
+        if _a not in es_vocab["agreements"]:
+            errors.append(f"agreement `{_a}` is not in the witness vocabulary")
+
+    _AGREE_WORD = {
+        "by-construction": "by construction", "within-1-sigma": "within 1σ",
+        "within-3-sigma": "within 3σ", "discrepant": "discrepant", "not-compared": "not compared",
+    }
+
     def _st(rid: str) -> str:
-        return f"**{_status(rid)}**"
+        return f"**[{_status(rid)}]({gl_rel})**"
+
+    def _ag(rid: str | None, pull: Any) -> str:
+        a = _agreement(rid, pull)
+        return f"[{_AGREE_WORD[a]}]({gl_rel})"
 
     anc = ma["anchors"]
     obs = ma["observables"]
@@ -523,7 +559,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # R1 feeds the resolvent the measured m_mu: its residual shows the Koide offset is not the muon relation's.
     mtau_rel_r1 = _m(g2["part_a_quadratic_resolvent"]["R1_codata_cal1_cal2"]["rel_err_vs_codata_2022"])
 
-    def _elem_row(label: str, key: str, po_key: str | None, status_txt: str) -> str:
+    def _elem_row(label: str, key: str, po_key: str | None, status_txt: str, rid: str | None = None) -> str:
         o = obs[key]
         pred = _m(o["pred"])
         exp = _m(o["exp"])
@@ -545,28 +581,28 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         return (
             f"| {label} | `{pred_s}{unit}` | `{exp_s} ± {_fmt_sci(sexp, 2)}{unit}` | "
             f"`{_fmt_sci(spred, 3)}{unit}` | `{_fmt_rel_human(rel_frac)}` | `{_fmt_ppq(rel_frac)}` | "
-            f"`{_fmt_fixed(pull, 2)}σ` | {b100} | {status_txt} |"
+            f"`{_fmt_fixed(pull, 2)}σ` | {b100} | {status_txt}; agreement {_ag(rid, pull)} |"
         )
 
     elem_rows = [
-        _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input 1"),
-        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (ruled a calibration, #9952) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)"),
+        _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input 1", rid="m_e"),
+        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (ruled a calibration, #9952) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
         (
             f"| Tau/electron $m_\\tau / m_e$ | `{_fmt_fixed(mtau_pred, 6)}` | "
             f"`{_fmt_fixed(mtau_exp_cod, 2)} ± {_fmt_fixed(mtau_sig_cod, 2)}` | "
             f"`—` | `{_fmt_rel_human(mtau_rel_cod)}` (`{_fmt_rel_human(mtau_rel_p24)}` PDG-24) | "
             f"`{_fmt_ppq(mtau_rel_cod)}` | "
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
-            f"No | {_st('m_tau_over_m_e')} on `KoideTopologicalProtectionHypothesis` (`< 1σ`) and on the muon-ratio relation "
+            f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}, on `KoideTopologicalProtectionHypothesis` (`< 1σ`) and on the muon-ratio relation "
             f"$m_\\mu/m_e = \\operatorname{{Vol}}(4_1)/\\hbar_q^2$ (ruled a calibration), which feeds the scored resolvent `R2a`; no record says why `R2a` is "
             f"scored over the measured-$m_\\mu$ resolvent `R1`, which shows the same Koide residual (`{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm`) |"
         ),
-        _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3"),
-        _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)"),
-        _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)"),
-        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it"),
+        _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
+        _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
+        _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
+        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -868,7 +904,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             continue
         q_pred = _m(mt_by_zn[(z, n)][_mk]) - _m(mt_by_zn[(z + 1, n - 1)][_mk]) - m_e
         rel = abs(q_pred - q_exp) / q_exp
-        beta_records.append(dict(Z=z, N=n, A=a, q_pred=q_pred, q_exp=q_exp, rel=rel, exo=(q_pred > 0)))
+        q_unc = e.get("beta_decay_energy_unc_keV")
+        q_sig = _m(q_unc) / TEN_3 if q_unc else mpf(0)
+        q_pull = abs(q_pred - q_exp) / q_sig if q_sig > 0 else None
+        beta_records.append(dict(Z=z, N=n, A=a, q_pred=q_pred, q_exp=q_exp, rel=rel, exo=(q_pred > 0), pull=q_pull))
 
     beta_band_defs = [
         ("Free Neutron ($A = 1$)", lambda a: a == 1, "Exothermic (`0.325` vs `0.782 MeV`, `-58.4%`)"),
@@ -1232,20 +1271,53 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     def _sig(pull: mpf) -> str:
         return f" (${_fmt_fixed(abs(pull), 1)}\\sigma$)"
 
-    def _obs_row(label: str, key: str, places: int, status: str, with_pull: bool = True) -> str:
+    # Status cells are two columns, one per axis; each word is a :refterm to the
+    # rem:glossary-estimate-status block, whose slugs are estimate-status-<concept>.
+    def _ref(word: str, concept: str) -> str:
+        return f":refterm[{word}]{{#estimate-status-{concept}}}"
+
+    def _made(rid: str | None) -> str:
+        st = _status(rid) if rid else "Unclassified"
+        return _ref(st.lower(), st.lower())
+
+    def _agree(rid: str | None, pull: Any) -> str:
+        a = _agreement(rid, pull)
+        return _ref(_AGREE_WORD[a], a)
+
+    def _obs_row(label: str, key: str, places: int, rid: str, with_pull: bool = True) -> str:
         o = obs[key]
         frac = _m(o["rel_ppb"]) / TEN_9
-        pull = _sig(_m(o["pull_exp"])) if with_pull else ""
+        pull_v = _m(o["pull_exp"])
+        pull = _sig(pull_v) if with_pull else ""
         return (
             f"| {label} | ${_fmt_fixed(_m(o['pred']), places)}$ | ${_fmt_fixed(_m(o['exp']), places)}$ | "
-            f"{_rel(frac)}{pull} | {status} |"
+            f"{_rel(frac)}{pull} | {_made(rid)} | {_agree(rid, pull_v)} |"
         )
 
-    def _bind_row(label: str, b_pred: mpf, b_ref: mpf, places: int, status: str) -> str:
+    def _bind_row(label: str, b_pred: mpf, b_ref: mpf, places: int, rid: str, z: int, n: int) -> str:
+        # Pull against AME2020's own uncertainty; no model uncertainty is carried for binding.
+        e = ame_by_zn[(z, n)]
+        b_sig = _m(e["binding_energy_per_A_unc_keV"]) * mpf(z + n) / TEN_3
+        pull_v = (b_pred - b_ref) / b_sig if b_sig > 0 else None
         return (
             f"| {label} | ${_fmt_fixed(b_pred, places)}$ | ${_fmt_fixed(b_ref, places)}$ | "
-            f"{_pct((b_pred - b_ref) / b_ref)} | {status} |"
+            f"{_pct((b_pred - b_ref) / b_ref)} | {_made(rid)} | {_agree(rid, pull_v)} |"
         )
+
+    def _agg(pulls: list[Any]) -> str:
+        # An aggregate row has no single pull: count its members by agreement, so the cell
+        # says how many are within 3 sigma and how many are discrepant.
+        tally = {a: 0 for a in _AGREE_WORD}
+        for p in pulls:
+            tally[_agreement(None, p)] += 1
+        near = tally["within-1-sigma"] + tally["within-3-sigma"]
+        parts = []
+        if near:
+            parts.append(f"${near}$ {_ref('within 3σ', 'within-3-sigma')}")
+        parts.append(f"${tally['discrepant']}$ {_ref('discrepant', 'discrepant')}")
+        if tally["not-compared"]:
+            parts.append(f"${tally['not-compared']}$ {_ref('not compared', 'not-compared')}")
+        return ", ".join(parts)
 
     b56_pred = _m(mt_by_zn[(26, 30)]["B_pred_MeV"])
     b56_ame = _m(ame_by_zn[(26, 30)]["binding_energy_total_keV"]) / TEN_3
@@ -1253,28 +1325,30 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     n_beta_comp_exo = sum(1 for x in beta_records if x["exo"] and x["A"] >= 2)
     beta_comp_med = _median([x["rel"] for x in beta_records if x["A"] >= 2])
     dash_rows = [
-        _obs_row("Muon mass (MeV)", "m_mu_MeV", 7, _status("m_mu")),
+        _obs_row("Muon mass (MeV)", "m_mu_MeV", 7, "m_mu"),
         (
             f"| Tau-to-electron mass ratio | ${_fmt_fixed(mtau_pred, 2)}$ | ${_fmt_fixed(mtau_exp_cod, 2)}$ | "
-            f"{_rel(mtau_rel_cod)}{_sig(mtau_pull_cod)} | {_status('m_tau_over_m_e')} |"
+            f"{_rel(mtau_rel_cod)}{_sig(mtau_pull_cod)} | {_made('m_tau_over_m_e')} | {_agree('m_tau_over_m_e', mtau_pull_cod)} |"
         ),
-        _obs_row("Kaon-to-pion mass ratio", "mk_over_mpi", 7, _status("mk_over_mpi"), with_pull=False),
-        _obs_row("Inverse fine-structure constant", "alpha_em_inv_form_b", 9, _status("alpha_form_b")),
-        _obs_row("Electroweak scale (GeV)", "v_ew_GeV", 5, _status("v_weak")),
-        _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, _status("m_n"), with_pull=False),
-        _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, _status("delta_m_np"), with_pull=False),
-        _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, _status("q_beta_free_neutron"), with_pull=False),
+        _obs_row("Kaon-to-pion mass ratio", "mk_over_mpi", 7, "mk_over_mpi", with_pull=False),
+        _obs_row("Inverse fine-structure constant", "alpha_em_inv_form_b", 9, "alpha_form_b"),
+        _obs_row("Electroweak scale (GeV)", "v_ew_GeV", 5, "v_weak"),
+        _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
+        _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, "delta_m_np", with_pull=False),
+        _obs_row("Neutron $\\beta$-decay $Q$-value (MeV)", "q_beta_base_MeV", 4, "q_beta_free_neutron", with_pull=False),
         (
             f"| $\\beta^-$ decays of nuclei, exothermic | ${n_beta_comp_exo}$ of ${n_beta_comp}$ | "
-            f"${n_beta_comp}$ of ${n_beta_comp}$ | median ${_fmt_fixed(beta_comp_med * HUNDRED, 0)}\\%$ in $Q$ | Open |"
+            f"${n_beta_comp}$ of ${n_beta_comp}$ | median ${_fmt_fixed(beta_comp_med * HUNDRED, 0)}\\%$ in $Q$ | "
+            f"{_made('hecke_1d_chain')} | {_agg([x['pull'] for x in beta_records if x['A'] >= 2])} |"
         ),
-        _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, _status("ka_rows")),
-        _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, _status("ruled_trace_2h")),
-        _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, _status("ka_rows")),
-        _bind_row("Iron-56 binding (MeV)", b56_pred, b56_ame, 1, "Open"),
+        _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
+        _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
+        _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
+        _bind_row("Iron-56 binding (MeV)", b56_pred, b56_ame, 1, "hecke_1d_chain", 26, 30),
         (
             f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | chain proxy | AME2020 | "
-            f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 0)}\\%$ low | Open |"
+            f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 0)}\\%$ low | "
+            f"{_made('hecke_1d_chain')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
         ),
     ]
     dash_replacements: dict[str, str] = {
@@ -1305,6 +1379,7 @@ def dashboard_manifest() -> str:
         "export default prose({\n"
         '  label: "prose:accuracy-dashboard",\n'
         '  title: "Accuracy dashboard",\n'
+        '  uses: ["rem:glossary-estimate-status"],\n'
         "});\n"
     )
 
@@ -1414,7 +1489,7 @@ def markdown_to_standalone_html(md_text: str) -> str:
             i += 1
             continue
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\|[\s:|-]+\|$", lines[i + 1].strip()):
-            headers = [c.strip() for c in stripped.strip("|").split("|")]
+            headers = _split_md_row(stripped)
             aligns_raw = [c.strip() for c in lines[i + 1].strip().strip("|").split("|")]
             aligns = [
                 "right" if a.endswith(":") and not a.startswith(":")
@@ -1429,7 +1504,7 @@ def markdown_to_standalone_html(md_text: str) -> str:
                 out.append(f'<th style="text-align:{al}">{_inline_md_to_html(h_cell)}</th>')
             out.append("</tr></thead><tbody>")
             while i < n and lines[i].strip().startswith("|"):
-                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                cells = _split_md_row(lines[i].strip())
                 out.append("<tr>")
                 for col_i, c_val in enumerate(cells):
                     al = aligns[col_i] if col_i < len(aligns) else "left"

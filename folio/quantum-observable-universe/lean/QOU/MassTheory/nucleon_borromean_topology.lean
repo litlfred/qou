@@ -1,13 +1,13 @@
 import Mathlib.Data.Real.Basic
 
 /-!
-# QOU.HadronicMass.nucleon_borromean_topology
+# QOU.MassTheory.nucleon_borromean_topology
 
 Canonical Lean for content block
 [`lem:nucleon-borromean-topology`](../../../quantum-observable-universe/mass-theory/nucleon-borromean-topology.md):
 *Nucleon Borromean topology and Hopf-link binding*.
 
-The `lean.ref` URI `qou:QOU.HadronicMass.nucleon_borromean_topology`
+The `lean.ref` URI `qou:QOU.MassTheory.nucleon_borromean_topology`
 resolves to `nucleon_borromean_topology` below.
 
 The lemma's content is that the Hopf link, being a torus link, has
@@ -30,7 +30,7 @@ encoding projected the whole conjunction from a self-asserting class
 field — a vacuous self-assuming projection — and is removed.
 -/
 
-namespace QOU.HadronicMass
+namespace QOU.MassTheory
 
 /-- **Nucleon Borromean topology / Hopf-link binding**
 ([`lem:nucleon-borromean-topology`]).
@@ -53,4 +53,4 @@ theorem nucleon_borromean_topology
   · rw [h_mass_volume, h_vol_hopf, zero_mul]
   · rw [h_mass_total, h_mass_volume, h_vol_hopf, zero_mul, zero_add]
 
-end QOU.HadronicMass
+end QOU.MassTheory

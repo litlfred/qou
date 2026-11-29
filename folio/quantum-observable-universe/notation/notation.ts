@@ -78,6 +78,7 @@ export default chapter({
         "glossary-dg-category",
         "glossary-fourier-mukai-transform",
         "glossary-observed-value",
+        "glossary-estimate-status",
         "glossary-weierstrass-projection",
       ],
     }),

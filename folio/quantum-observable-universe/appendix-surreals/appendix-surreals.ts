@@ -101,6 +101,11 @@ export default chapter({
         "all-orders-saddle-and-knot-cut-separation",
         "garoufalidis-zagier-torsion-denominators",
         "denominator-free-commring-formulations",
+        "divided-power-exp-log",
+        "divided-power-exp-log-proof",
+        "divided-power-generating-functions",
+        "divided-power-generating-functions-proof",
+        "divided-power-jackson-chart",
       ],
     },
     {

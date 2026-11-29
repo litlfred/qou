@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** The pair count and the sign and doubling conventions below motivate $\beta_2 = -2[3]_q$; they do not derive it as the coefficient of $\Phi_2$ in the Wedderburn mass formula, which requires computing that coefficient from the formula itself.
 The baryon has three color channels, corresponding to the three
 roots of the color-tube cubic.  The degree-2 symmetric function
 $\sigma_2 = \sum_{i<j} c_i c_j$ counts pairwise color products.
@@ -17,8 +17,4 @@ The factor $-2$ arises from two sources:
    keep coefficients integral), and the $\beta_2$ weight
    compensates this doubling in the alternating channel.
 
-At $q = q_0$: $[3]_q \approx 3.044$, giving
-$\beta_2 \approx -6.087$.  The degree-2 binding scale is
-$|\beta_2| \cdot \alpha \approx 6.09 \times 3.74 \approx 22.8$
-MeV, consistent with the strong-force binding energy scale.
 $\square$

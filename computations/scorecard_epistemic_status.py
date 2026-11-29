@@ -42,6 +42,22 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Unclassified")
 
+# Two-axis vocabulary (owner card "Two axes", 2026-11-29; litlfred/folio-assistant-sci#253):
+# the label above is the DERIVATION axis (how the value was made). The AGREEMENT axis (how
+# well it matches) is read off each row's pull by the rule below, which is the
+# Decision_Agreement table of folio-assistant-sci schemas/estimate-status.dmn. Every term is
+# a concept of the estimate-status SKOS scheme. "Open" is agreement = discrepant, not a label.
+SKOS_SCHEME = "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status"
+SKOS_SOURCE = "https://github.com/litlfred/folio-assistant-sci/blob/main/glossary/estimate-status.glossary.json"
+AGREEMENTS = ("by-construction", "within-1-sigma", "within-3-sigma", "discrepant", "not-compared")
+AGREEMENT_RULE = [
+    {"when": "the measurement is one of the calibration inputs", "agreement": "by-construction"},
+    {"when": "no measurement with a stated uncertainty, or no pull", "agreement": "not-compared"},
+    {"when": "|pull| <= 1", "agreement": "within-1-sigma"},
+    {"when": "|pull| <= 3", "agreement": "within-3-sigma"},
+    {"when": "|pull| > 3", "agreement": "discrepant"},
+]
+
 ALPHA_LADDER = "computations/alpha-em-schwinger-ladder.witness.json"
 BRING_ZERO_MODE = "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean"
 PER_OBS = "computations/per-observable-100x-status.witness.json"
@@ -67,7 +83,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # Table 3.1a
     "m_e": ("Calibration", PER_OBS, "CAL-1 anchor", "calibration input 1"),
     "m_p": ("Calibration", PER_OBS, "CAL-2 numerical anchor", "q0 pin; not scored"),
-    "m_pi": ("Calibration", "AGENTS.md", "m_π (PDG)", "CAL-3 proxy; calibration input 3"),
+    "m_pi": ("Calibration", "skills/local/calibration-and-fitting.md", "m_π (PDG)", "CAL-3 proxy; calibration input 3"),
     # 2026-11-29: m_mu = m_e Vol(4_1)/hbar_q^2 is CAL-2, which the owner ruled a calibration
     # (#9952; level one excluded by MuonLevelRatio.level_one_ne_cal2). So the row is not Derived.
     "m_mu": ("Conditional", MUON_RELATION, "CAL-2 is a calibration (#9952)",
@@ -163,17 +179,30 @@ def main() -> int:
             failures.append(f"{rid}: basis file missing: {basis}")
         elif excerpt not in p.read_text(encoding="utf-8"):
             failures.append(f"{rid}: basis {basis} no longer contains {excerpt!r}")
-        rows_out[rid] = {"status": status, "basis": basis, "basis_excerpt": excerpt, "gloss": gloss}
+        concept = status.lower()
+        rows_out[rid] = {"status": status, "derivation_status": concept,
+                         "derivation_status_iri": f"{SKOS_SCHEME}/{concept}",
+                         "basis": basis, "basis_excerpt": excerpt, "gloss": gloss}
     for f in failures:
         print("FAIL", f)
 
     counts = {s: sum(1 for r in rows_out.values() if r["status"] == s) for s in STATUSES}
     wb = WitnessBuilder("scorecard-epistemic-status", engine="python (no arithmetic)", output_dir=HERE)
     wb.set_description(
-        "Per-row epistemic status (Calibration / Derived / Selected / Conditional / Unclassified) "
+        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), "
+        "the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off "
+        "each row's pull by the rule in data.vocabulary.agreement_rule. "
         "for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. "
         "Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.")
     wb.add_data("statuses", list(STATUSES))
+    wb.add_data("vocabulary", {
+        "scheme": SKOS_SCHEME,
+        "source": SKOS_SOURCE,
+        "derivation_statuses": [s.lower() for s in STATUSES],
+        "agreements": list(AGREEMENTS),
+        "agreement_rule": AGREEMENT_RULE,
+        "open": "agreement = discrepant; read off the axes, never stored",
+    })
     wb.add_data("rows", rows_out)
     wb.add_data("counts", counts)
     wb.add_assertion("every_basis_present_and_quoting", computed=str(len(failures)), expected="0",

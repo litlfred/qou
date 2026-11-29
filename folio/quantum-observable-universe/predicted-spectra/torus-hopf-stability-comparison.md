@@ -1,0 +1,1 @@
+At the observed value $q_0$ of the :refterm[aether parameter]{#aether-parameter}, $\tanh(\ln q_0) \approx 0.104$, so the Coulomb correction in the [stability of torus-knot composites](#prop:torus-hopf-stability) is at most $\sim 10\%$ of the strong baseline. The proposition itself needs only $|\tanh(\ln q)| < 1$, which holds for every $q > 0$.

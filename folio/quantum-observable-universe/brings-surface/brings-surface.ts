@@ -240,6 +240,7 @@ export default chapter({
         "cohomological-embedding-table2-data",
         "torus-knot-generators-interpretation",
         "embeddability-closure",
+        "embeddability-closure-proof",
         "embeddability-closure-spectral-filter",
         "embeddability-closure-table-data",
         "embeddability-closure-interpretation",

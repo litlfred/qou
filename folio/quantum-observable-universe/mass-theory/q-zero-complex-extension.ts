@@ -13,6 +13,7 @@ export default proposition({
     "thm:jones-markov-trace",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration complex_q_is_unit proves only that a complex q with |q| > 1 is a unit; the specialisation at R = ℂ of the Hecke quadratic, the bar involution, the Frobenius pairing and the Markov trace is not formalised." },
     {
       kind: "status",
       date: "2026-05-24",
