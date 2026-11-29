@@ -13,18 +13,18 @@
   ],
   "label": "prop:c1-theta-zero-locus-and-pole-divisor",
   "kind": "proposition",
-  "title": "The connection matrix of the ramified binding operator is $p$-elliptic and its poles are theta zeros; the $q$-theta vanishes on $-p^{\\mathbb{Z}}$",
+  "title": "The connection matrix of the ramified binding operator is $p$-elliptic with exact theta pole divisor and closed-form cross-ratio",
   "cites": [
-    "references/sauloy2000"
+    "references/sauloy2000",
+    "references/ramis-sauloy-zhang2013"
   ],
   "tags": [
     "q-difference",
     "theta",
     "connection-matrix",
-    "c1",
-    "open-problem"
+    "c1"
   ],
-  "leanRef": "qou:QOU.QBeta.C1Poles.qThetaC_eq_zero_iff",
+  "leanRef": "qou:QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm",
   "text": "c1-theta-zero-locus-and-pole-divisor.md",
   "provenance": "authored"
 }

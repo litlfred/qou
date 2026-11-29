@@ -1,4 +1,5 @@
 import MathlibExt.Polylogarithm
+import Mathlib.Data.Real.Basic
 
 /-!
 # Cl_3(2π/5) + Cl_3(4π/5) = -(12/25) ζ(3)

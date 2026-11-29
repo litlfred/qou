@@ -1,0 +1,70 @@
+{
+  "scriptFile": "peter_weyl_haar_and_qhankel_probe.py",
+  "beans": [
+    "qou-kdh5",
+    "qou-t3nx"
+  ],
+  "leanModules": [
+    "QOU/FluidDynamics/q_ns_peter_weyl_haar_complete.lean",
+    "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean"
+  ],
+  "work_dps": 95,
+  "out_dps": 85,
+  "q0_aether_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "p_radial_step_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+  "Q_hankel_base_p2_85dps": "0.81165375436575805813221482214175212491853253779650630755266387068800625083814485403",
+  "checks": {
+    "kdh5_haar_biorthogonality_and_nonzero_diagonal_verified": true,
+    "kdh5_peter_weyl_haar_coordinate_reconstruction_exact": true,
+    "t3nx_base_reciprocity_Q_eq_q0_inv_sq_exact": true,
+    "t3nx_phi_symmetry_and_darboux_identities_exact": true,
+    "t3nx_qhankel_orthogonality_and_unit_normalization_verified": true,
+    "t3nx_qhankel_plancherel_and_inversion_verified": true
+  },
+  "peter_weyl_haar_summary": {
+    "max_offdiag_biorth_abs_err": "5.44343458648868e-90",
+    "min_diagonal_pairing_abs": "0.0648873159452203632389887",
+    "max_coordinate_reconstruction_abs_err": "4.72888263371183e-90",
+    "diagonal_samples_a1_m1": [
+      {
+        "a": 1,
+        "m": 1,
+        "n": 0,
+        "h_ab_dg": "-0.147194937447592966318967264162",
+        "h_dg_ab_modular": "-0.1813518839232302169781965326"
+      },
+      {
+        "a": 1,
+        "m": 1,
+        "n": 1,
+        "h_ab_dg": "-0.140473515604007008794893691392",
+        "h_dg_ab_modular": "-0.173070739645350043120362791829"
+      },
+      {
+        "a": 1,
+        "m": 1,
+        "n": 2,
+        "h_ab_dg": "-2.17189150423308120156383522434",
+        "h_dg_ab_modular": "-2.67588425797431224790538971797"
+      }
+    ]
+  },
+  "qhankel_hahn_exton_summary": {
+    "base_reciprocity_abs_err": "9.3633527093844e-97",
+    "phi_symmetry_abs_err": "4.72065679668449e-94",
+    "darboux_contiguity_max_abs_err": "2.63670724835267e-91",
+    "nu_half_unit_norm_abs_err": "6.29825919996741e-92",
+    "nu_half_offdiag_max_abs_err": "1.24731416781076e-92",
+    "plancherel_isometry_abs_err": "2.46341570033519e-90",
+    "inversion_max_abs_err": "7.39704081077471e-91"
+  },
+  "scriptHash": "8de7e0783915",
+  "scriptCommitSha": "3542ca03b8658b94a1198ee8f0b4ce1fcc2878ec",
+  "commitSha": "3542ca03b8658b94a1198ee8f0b4ce1fcc2878ec",
+  "engine": "mpmath",
+  "computedAt": "2026-11-29T03:45:26.343290+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
