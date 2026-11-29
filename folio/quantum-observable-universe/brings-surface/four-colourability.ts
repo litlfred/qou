@@ -3,6 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:brings-surface",
   label: "rem:four-colourability",
-  title: "Four-colourability of Bring's surface",
+  title: "Colourings of the Bring map",
+  lean: { ref: "qou:QOU.Brings.MapColourings.faces_two_colourable" },
   uses: ["def:brings-surface"],
 });
