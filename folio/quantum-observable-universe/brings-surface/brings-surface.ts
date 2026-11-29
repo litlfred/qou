@@ -131,6 +131,7 @@ export default chapter({
         "radial-projection",
         "four-colourability",
         "four-colour-theorem",
+        "bring-tree-cotree",
         "cyclotomic-reduction",
       ],
     }),
