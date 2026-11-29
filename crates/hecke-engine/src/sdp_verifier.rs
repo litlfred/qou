@@ -3,8 +3,10 @@
 //! For a candidate Hecke element T_w (e.g. the proton's Borromean
 //! braid), poses
 //!
+//! ```text
 //!     find  α* := max{α ∈ [0, 1] :
 //!         α · ρ_λ(T_w) + (1 − α) · I_{d_λ}  ⪰ 0  ∀ λ ⊢ n}
+//! ```
 //!
 //! and returns α*.
 //!
