@@ -167,3 +167,20 @@ which the 2026-11-28 ruling excludes; re-running them through the MPFR solver is
 pending. The three-particle reading-2 SDP (n 2501, m 4444, 4.7M nonzeros) did not
 finish one interior-point iteration in the generic MPFR solver after 15 minutes at
 5 GB; how to solve it without float is an open owner decision.
+
+## Round 5 (2026-11-29): three particles under the matrix test, certified
+
+**Superseded:** the open item above. The three-particle reading-2 SDP is solved without float by a Schur-complement MPFR interior-point solver (384 bits) and certified exactly over Q. The certificate is documented in the annex, [`alg:collision-height-sdp-certificate`](../../folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.md).
+
+- **Pass set.** 27 states pass the per-state matrix test, all with k_i ∈ {0,3,6} and m = (2,2) (60-digit eigenvalues). With all three particles present, the cheapest is (3,3,3;2,2) at cost 34; its least eigenvalue is 0.4439 on (5,4).
+- **Exact cut at the rational pin q̂ = 1.1099785827513808075916690956107688798744991218736.**
+  - g_L = 23.4020922291049901850209430826378222866721598744150833063286…
+  - g_R = 23.4020922291049901850209430826378222866721598850129910773673…
+  - width 1.0598e-44, from the 1e-45 blend toward (3,3,3;2,2).
+  - Lower end: rational Ŷ = D⁻¹YD⁻¹ is shown PSD by exact LDLᵀ (shift 1e-60).
+  - Upper end: rational mixture, exact LDLᵀ on every block.
+- **Seminormal congruence.** The orthogonal form is D⁻¹M_sD with G = D² diagonal positive, so the PSD test is sym(M_s G) ⪰ 0 and the certificate needs no square roots. Verified over Q on all 5 blocks. Proved generally in `QOU/Confinement/CollisionSDPStructure.lean` (`symmPart_posSemidef_iff`), with `weak_duality` and the outer-relaxation lemmas; sorry-free.
+- **Chained (pairwise) bound.** It imposes the two-particle matrix test on each adjacent pair through the Markov conditional expectation H_9 → H_6 and its strand-flip image. Interval-certified lower bound: 18.9190591458107288520869214409886344497201. The chain optimum's mixture is far from full-feasible: least eigenvalues are −0.77 on (8,1) and (7,2).
+- **Three-body gap.** g* − g_chain ≈ 4.4830. Pimsner–Popa (λ(TL_9, TL_6) = q⁶/(q²+1)⁶) repairs give only g* − g_chain ≤ 6.396 (PR #10278); any repair that keeps w_chain fixed stops above 4.48.
+- **Solver.** The 1944 LP rows factor exactly with rank 250 (1 + 6 alone characters + 243 words V₀ᵃV₁ᵇV₂ᶜB₀^{m₀}B₁^{m₁}, from V³ = 1 + h²V − h²V²). The factored solve reproduces the dense objective to 8e-60, 1.7× faster.
+- **Scope.** The cut is at the rational q̂, not at the irrational q₀; an interval in q is not yet done.

@@ -9,6 +9,7 @@ export default remark({
     "prop:collision-gap-threshold",
     "prop:collision-no-metastability",
     "def:confined-particle",
+    "alg:collision-height-sdp-certificate",
   ],
   computation: {
     engine: "python+mpmath",
