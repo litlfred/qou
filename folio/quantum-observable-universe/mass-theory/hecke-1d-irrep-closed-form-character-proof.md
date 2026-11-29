@@ -53,11 +53,6 @@ eigenvalues $\pm q^{\pm 1}$ are *aether-derived* — they come from the
 Hecke quadratic relation, not from any $n$-specific representation
 combinatorics.
 
-## Verification
-
-Bit-exact at 50 dps for all atoms in $\{p, n, D, T, {}^{3}\mathrm{He}\}$
-($n \in \{3, 5, 8\}$).
-
 ## Role in the τ_M decomposition
 
 The full Markov trace at any $n$ decomposes as

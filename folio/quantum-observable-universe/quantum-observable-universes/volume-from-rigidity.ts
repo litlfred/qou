@@ -2,6 +2,9 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:volume-from-rigidity",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration volume_from_rigidity derives rank V = 2 from C(rank V, 2) = 1, a field of SymplecticSelfDualContext; the factorisation of the volume form through Λ²V ≅ 𝟙 in a rigid monoidal category is not formalised." },
+  ],
   lean: { ref: "qou:QOU.Core.volume_from_rigidity",
     validation: "not_checked",
   },

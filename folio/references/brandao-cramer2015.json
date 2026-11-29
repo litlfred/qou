@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brandao-cramer2015",
+  "type": "article",
+  "title": "Equivalence of Statistical Mechanical Ensembles for Non-Critical Quantum Systems",
+  "author": [
+    {
+      "family": "Brandão",
+      "given": "Fernando G. S. L."
+    },
+    {
+      "family": "Cramer",
+      "given": "Marcus"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "publisher": "arXiv",
+  "number": "1502.03263",
+  "URL": "https://arxiv.org/abs/1502.03263",
+  "note": "arXiv:1502.03263v1 [quant-ph], 2015-02-11; no journal-ref or DOI on the abstract page. NOT held in library/: arxiv.org is refused by this container's egress proxy, so no PDF could be fetched. Cited result: Lemma 8 (Sec. V D, Auxiliary Lemmas), the quantum Berry-Esseen bound for a k-local Hamiltonian in a state with (xi,z)-exponentially decaying correlations on {1..n}^d, error Delta ln^{2d}(N)/sqrt(N). The paper attributes the lemma to Cramer, Brandão and Guta, 'A Berry-Esseen Theorem for Quantum Lattice Systems' (in preparation, 2015), and does not prove it."
+}

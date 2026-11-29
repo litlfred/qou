@@ -4,4 +4,4 @@
 
 **Item 5.** Put $P=\Phi_q^{[\le K']}(z)\ne0$ and $u=1-q^{-(K'+1)}z$. Then $\Phi_q^{[\le K'+1]}(z)=Pu^{-1}$, and $Pu^{-1}=P$ would force $u=1$, so $q^{-(K'+1)}z=0$, contradicting $q,z\ne0$. For the consequence apply this at $K'=k_0$. The hypotheses are satisfiable, for example $q=2$, $z=1$ over $\mathbb Q$.
 
-**Scope.** Items 1–4 hold for an arbitrary depth function on a finite index set. The Kazhdan–Lusztig basis and the cell–irreducible correspondence are cited [Kazhdan–Lusztig 1979] rather than proved here, and were checked exactly for $n\le5$. $\blacksquare$
+**Scope.** Items 1–3 hold for an arbitrary depth function on a finite index set. The Kazhdan–Lusztig basis and the cell–irreducible correspondence are cited [Kazhdan–Lusztig 1979] rather than proved here. $\blacksquare$

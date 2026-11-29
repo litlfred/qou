@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalProton.exists proves only that the structure CategoricalProton is inhabited, by the zero witness; existence of $\\mathcal{B}_3(\\mathfrak{u},\\mathfrak{u},\\mathfrak{d})$ in $H_3(q)$ and its Frobenius stability are not formalised." },
     {
       kind: "caveat",
       date: "2026-08-08",

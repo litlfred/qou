@@ -13,4 +13,11 @@ export default proposition({
   ],
   proofs: ["prf:categorical-neutron-unique"],
   tags: ["uniqueness", "neutron"],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration CategoricalNeutron.unique_up_to_isotopy derives equality of two neutron structures from an assumed equality of their four fields; uniqueness of the Hecke normal form of $\\mathcal{B}_3(\\mathfrak{u}, \\mathfrak{d}, \\mathfrak{d})$ in $H_3(q)$ and the $S_3$-independence are not formalised.",
+    },
+  ],
 });

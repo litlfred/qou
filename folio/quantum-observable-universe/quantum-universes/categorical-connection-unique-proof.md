@@ -1,3 +1,5 @@
+**Proof sketch.** The argument shows that connections form an affine space over the module of derivations $A \to A \otimes \Omega^1(A)$; it does not prove the identification of that module with $\Omega^1(A) \otimes \mathrm{Ad}(A)$, on which the stated form of the result depends.
+
 Uniqueness up to gauge follows once the difference of two
 connections is shown to be a derivation, hence lies in a fixed module. To that end,
 consider the difference $\omega = \nabla_2 - \nabla_1$, which is

@@ -434,6 +434,10 @@ import QOU.Transcendental.BraidKnotOctonion.PLScaling
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import BraidKnotOctonion.PLSlice
 import QOU.Transcendental.BraidKnotOctonion.PLTies
+import BraidKnotOctonion.PLTies
+import QOU.Transcendental.BraidKnotOctonion.PLConical
+import QOU.Transcendental.BraidKnotOctonion.PLDoublePoint
+import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
 import BraidKnotOctonion.PLCone
 import BraidKnotOctonion.PLDerived
 import BraidKnotOctonion.PLConeMap
@@ -690,6 +694,7 @@ import HeckeTemperleyLieb.HoefsmitRepGeneral
 import HeckeTemperleyLieb.QJucysMurphy
 import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.QJucysMurphyEigen
+import HeckeTemperleyLieb.MurphyProductTwist
 import HeckeTemperleyLieb.QHeatKernelRate
 import HeckeTemperleyLieb.QHeatKernelModeSet
 import HeckeTemperleyLieb.QHeatKernelRecursion
@@ -1385,6 +1390,7 @@ import QOU.MassTheory.SchwingerMeasureShape
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.ShellCapacitySelfSquare
+import QOU.Observations.RydbergContentLadder
 import QOU.Observations.ShellClosureNfTermCount
 
 import QOU.Core.ShellTransitionKnot
@@ -2111,6 +2117,9 @@ import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.Nuclear.CrossNucleonPairWedderburnZRemoval
 import QOU.Nuclear.EntangledLeptonPairTrace
 import QOU.Nuclear.LogTraceAdditiveEnergy
+import QOU.Nuclear.ChargeSectorWeights
+import QOU.Nuclear.ChargeSectorLogEnergy
+import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.ParityMapCandidates
 import QOU.Confinement.BetaEntangledSectorTrace
@@ -2362,3 +2371,5 @@ import HeckeTemperleyLieb.Mathas37TranspositionSelectionRule
 import MathlibExt.HochschildCochainCupAndGerstenhaber
 import QOU.FluidDynamics.q_ns_peter_weyl_haar_complete
 import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
+import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
+import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge

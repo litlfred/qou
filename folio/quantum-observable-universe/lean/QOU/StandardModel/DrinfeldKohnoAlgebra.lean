@@ -159,6 +159,18 @@ theorem toPerm_ut {i j : Fin n} (hij : i ≠ j) :
   rw [if_neg hij]
   rfl
 
+/-- **`prop:drinfeld-kohno-enveloping-algebra`, assembled.** A family `s` satisfying the
+Drinfeld–Kohno relations (taken to vanish on the diagonal) extends to a unique algebra map
+`U(𝔱ₙ) → A` with `t_{ij} ↦ s_{ij}`; and the transpositions give `t_{ij} ↦ (i j)` into `R[Sₙ]`. -/
+theorem enveloping_universal (s : Fin n → Fin n → A) (hs : IsInfPureBraid s)
+    (hdiag : ∀ i, s i i = 0) :
+    (∃! f : UT R n →ₐ[R] A, ∀ i j, f (ut R n i j) = s i j) ∧
+      ∀ i j : Fin n, i ≠ j →
+        toPerm (R := R) (ut R n i j) = MonoidAlgebra.of R _ (Equiv.swap i j) :=
+  ⟨⟨lift s hs hdiag, lift_ut s hs hdiag, fun f hf =>
+      lift_unique f _ fun i j => by rw [hf, lift_ut]⟩,
+    fun _ _ hij => toPerm_ut hij⟩
+
 /-! ## Three and four strands: the `RationalAssociator` relations -/
 
 open QOU.BraidsAndKnots.RationalAssociator

@@ -1,0 +1,23 @@
+import { proposition } from "../../schema/builders";
+
+/**
+ * No-go: the quantum-dimension (q-deformed so(4)) ladder 1/[n]_q² is not the
+ * Rydberg ladder away from q = 1. Research for bean qou-ezhl.
+ */
+export default proposition({
+  label: "prop:rydberg-qdim-ladder-not-rydberg",
+  title: "The quantum-dimension ladder is not the Rydberg ladder away from $q = 1$",
+  lean: {
+    ref: "qou:QOU.Observations.RydbergContentLadder.qdim_ladder_ne_rydberg",
+    validation: "not_checked",
+  },
+  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square"],
+  tags: ["hydrogen", "rydberg", "quantum-dimension", "no-go", "q-deformation"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Thread 'Derive the hydrogen 1/n2 ladder', bean qou-ezhl. Rules out the q-deformed so(4) candidate in its naive form. Companion of `geometric_ne_rydberg` (route R1).",
+    },
+  ],
+});

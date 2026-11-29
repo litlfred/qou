@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:trace-locality-meets-gs-non-locality",
   label: "rem:trace-locality-product-factorisation-check",
-  title: "Product factorisation over the normal form: what has been checked",
+  title: "Product factorisation over the normal form: what is known",
   cites: ["wenzl1988"],
   tags: ["markov-trace", "groebner-shirshov", "wedderburn", "locality"],
   authorNotes: [

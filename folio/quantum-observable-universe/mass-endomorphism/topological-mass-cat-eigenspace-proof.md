@@ -1,4 +1,4 @@
-By the ([mass identity](#def:mass-identity)), the mass of $\varrho$ is
+**Proof.** By the ([mass identity](#def:mass-identity)), the mass of $\varrho$ is
 
 $$
   \mathfrak{m}(\varrho)
@@ -33,17 +33,21 @@ $$
   = 
   \lVert \hat{\tau}_n(\alpha) \rVert^2
   + 
-  \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2,
+  \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2.
 $$
 
 The categorical trace is linear, so
 $\mathrm{tr}(\alpha) = \mathrm{tr}(\hat{\tau}_n(\alpha)) +
-\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))$, and the same
-$*$-compatibility carries the descended/transient orthogonality through
-the trace: $\mathrm{tr}(\hat{\tau}_n(\alpha)) \perp
-\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))$. Orthogonal vectors add in
-**quadrature**, not linearly (additivity would require alignment, not
-orthogonality), so the Pythagorean identity gives
+\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))$ in
+$\mathrm{End}(\mathbf{1}) \cong R$. The two traces are scalars, and
+for scalars $a, b$ one has $\lvert a + b\rvert^2 = \lvert a\rvert^2 +
+\lvert b\rvert^2$ exactly when $\mathrm{Re}(a \bar b) = 0$; the
+orthogonality of $\hat{\tau}_n(\alpha)$ and $\alpha - \hat{\tau}_n(\alpha)$
+in $\mathrm{End}_{\mathbf{C}}(A_{n+1})$ does not imply this condition for
+their traces. Under the additional hypothesis
+$\mathrm{Re}\bigl(\mathrm{tr}(\hat{\tau}_n(\alpha))\,
+\overline{\mathrm{tr}(\alpha - \hat{\tau}_n(\alpha))}\bigr) = 0$ the
+Pythagorean identity gives
 
 $$
   \mathfrak{m}(\varrho)^2

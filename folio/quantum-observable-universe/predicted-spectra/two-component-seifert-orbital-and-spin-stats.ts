@@ -46,6 +46,7 @@ export default theorem({
   ],
   proofs: ["prf:two-component-seifert-orbital-and-spin-stats"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `seifert_orbital_readout_two_component` proves the genus, Euler-characteristic and first-Betti-number readout $g = \\ell$, $\\chi = -2\\ell$, $b_1 = 2\\ell + 1$ for the two-component closures; the remaining items (cycle structure of $\\pi(e_n)$, dipole selection rule, spin sign) are separate declarations in the same module and are not part of this one." },
     {
       kind: "note",
       date: "2026-11-28",

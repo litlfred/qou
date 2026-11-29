@@ -1,4 +1,4 @@
-One verifies the cosimplicial identities and the crossed-module axioms.
+**Proof sketch.** What is missing, mathematically, is the verification of the four cosimplicial identities $\delta^j\delta^i = \delta^i\delta^{j-1}$ ($i<j$), $\sigma^j\sigma^i = \sigma^i\sigma^{j+1}$ ($i \le j$), and the mixed identities $\sigma^j\delta^i$, for the specific maps given by jet prolongation and the descent homomorphism; the argument below cites the identities as a definition rather than checking them for these maps.
 
 The coface and codegeneracy maps satisfy the four cosimplicial identities ([cosimplicial identities](#def:ccg-cosimplicial-identities)). At each level $n$, the pair $(\mathrm{SU}_{q_n}(2), \mathcal{O}_M^{\times})$ forms a crossed module ([crossed-module structure](#lem:ccg-crossed-module-structure)).
 

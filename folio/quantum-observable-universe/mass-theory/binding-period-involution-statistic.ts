@@ -9,6 +9,7 @@ export default proposition({
     "The balanced dimension sum is the involution generating function for $2\\,\\mathrm{maj} + \\mathrm{content} \\circ \\mathrm{RSK}$",
   proofs: ["prf:binding-period-involution-statistic"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration binding_period_involution_statistic_four proves the identity at $n = 4$, and the same file proves it at $n = 3$ and $n = 5$; the identity for general $n$ is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-09-07",

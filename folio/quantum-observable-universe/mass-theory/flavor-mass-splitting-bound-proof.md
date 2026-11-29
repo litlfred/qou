@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** The upper bound is proved below from the closed form, but the strict lower bound is not: it treats the splitting as $M_N$ times the positive aether factor up to a correction of order $(\Delta m/M_N)^2$, and no bound on that correction is given showing it cannot cancel the leading term.
 
 Two ingredients:
 
@@ -44,7 +44,7 @@ Two ingredients:
 The bound is **not** tight: the slack-ratio identity above shows
 that the realised splitting is exactly $(1/3) \cdot
 q(q^2+1)/(q^4+1)$ of the bound (plus a small higher-order
-correction); at $q_0$ this is $0.328$. The sharper bound
+correction). The sharper bound
 factor $q(q^2+1)/(q^4+1)$ equals $1$ only at $q = 1$. The dominant factor is the explicit $1/3$ baked
 into the aether formula of
 [Aether-pure derivation of the $u$--$d$ flavor split](flavor-split-substrate.md).
@@ -55,13 +55,13 @@ Tightening would require either:
  closed-form algebra).
 - A different categorical bound source (e.g.
  [Hecke convergence bound: $\mathrm{MAE}(H_k) \leq C \cdot r^{-(k-3)}$](hecke-convergence-bound.md)
- applied to the splitting word) — but this requires further
- development and is not committed in this revision.
+ applied to the splitting word), which would need a separate
+ argument.
 
 ## Per-flavor bounds (out of scope)
 
 This theorem does not assert per-flavor bounds
 $0 < \mu_q < c \cdot M_N$. Such bounds require additional
 non-aether inputs (the nucleon-baryon sum rule for the average
-$\bar\mu$) and live in the open follow-up; see
+$\bar\mu$); see
 [Dressed-quark numerology at $q_0$](../observations/dressed-quark-numerology-at-q0.md). $\square$

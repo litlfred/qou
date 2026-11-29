@@ -1,16 +1,7 @@
-## Net signed crossing
+**Proof sketch.** The formula $\delta q = \ell_{\mathrm{net}}\,\hbar_q^2/A^2$ is not derived here from the canonical action: what is missing is a computation, in the gauge sector of the action, showing that the crossing imbalance shifts the aether parameter at first order with coefficient $\hbar_q^2$ and with the normalisation $A^{-2}$. The heuristic behind the formula is as follows. The $q$-deformed wedge product $\wedge_q$ of the [canonical action](#prop:qou-canonical-action) weights $\mathfrak{p}$--$\mathfrak{p}$ crossings by $q$, $\mathfrak{n}$--$\mathfrak{n}$ crossings by $q^{-1}$ and $\mathfrak{p}$--$\mathfrak{n}$ crossings by the bar-invariant average $(q + q^{-1})/2$; the last are therefore taken to produce no shift, leaving the signed excess $\ell_{\mathrm{net}}$, and the factor $A^{-2}$ is read as a crossing density.
 
-The $q$-deformed wedge product $\wedge_q$ in the gauge sector of the canonical action ([canonical action](#prop:qou-canonical-action)) assigns weights to crossings:
-- $q$ to $\mathfrak{p}$--$\mathfrak{p}$ crossings (positive).
-- $q^{-1}$ to $\mathfrak{n}$--$\mathfrak{n}$ crossings (negative).
-- $(q + q^{-1})/2$ to $\mathfrak{p}$--$\mathfrak{n}$ crossings (neutral average).
-
-Neutral crossings contribute symmetrically and produce no shift in $q$. The imbalance between positive and negative crossings generates the aether field deformation. The $A^2$ normalization reflects linking density: crossings occupy a volume proportional to $A$, making the crossing density per unit volume $\ell_{\mathrm{net}} / A^2$.
-
-## Magnitude
-
-Evaluated at the background aether $q_0$, $\hbar_q \approx 0.0991$ and $\hbar_q^2 \approx 0.00982$. For representative nuclei:
-
-See [Table](#tbl:hadron-q-self-correction-table-data).
-
-The self-deformation is small: $|\delta q / q_0| < 0.1\%$ for all nuclei.
+The remaining assertions follow from the formula. With $\binom{m}{2} = m(m-1)/2$,
+$$
+  \ell_{\mathrm{net}}(p, n) = \frac{p(p-1) - n(n-1)}{2} = \frac{(p - n)(p + n - 1)}{2} = \frac{(p-n)(A-1)}{2}.
+$$
+For $A \geq 2$ the factor $A - 1$ is positive, so $\ell_{\mathrm{net}}$ has the sign of $p - n$; since $\hbar_q^2/A^2 > 0$, so does $\delta q$. Hence $q_{\mathrm{eff}} < q_0$ for $n > p$ and $q_{\mathrm{eff}} > q_0$ for $p > n$.

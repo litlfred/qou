@@ -18,7 +18,8 @@
           "fr",
           "ru",
           "zh"
-        ]
+        ],
+        "publishUntranslated": true
       },
       "dependencies": {
         "folioAssistant": [
@@ -70,7 +71,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
+          "ref": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -95,8 +96,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
+              "ref": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }
@@ -107,7 +108,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "6a0ccb03d11ba731135680ca82ab4882d71c029b",
+          "ref": "3eeea5e37469916a3bd5f477c3c83bf92a76c27a",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -129,8 +130,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "6a0ccb03d11ba731135680ca82ab4882d71c029b",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 7: cat-harness#1425 (811175e), folio-assistant-core#898 (6a0ccb0)."
+              "ref": "3eeea5e37469916a3bd5f477c3c83bf92a76c27a",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }
@@ -141,7 +142,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
+          "ref": "c0e563a22b8b04eac171571252dc50dc20fba336",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -157,8 +158,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 9: cat-harness#1427 (aff2e90)."
+              "ref": "c0e563a22b8b04eac171571252dc50dc20fba336",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }
@@ -169,7 +170,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
+          "ref": "62ebd333946897992483c2691812199b0290564d",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -188,8 +189,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
+              "ref": "62ebd333946897992483c2691812199b0290564d",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 16: re-pin to current mains."
             }
           }
         }

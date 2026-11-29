@@ -8,13 +8,14 @@ $$
   \text{in } \mathbb{Z}[q^{\pm 1/2}, z].
 $$
 
-*Equivalently:*
+*Consequently, since $\mathrm{tr}_M$ is $\mathbb{Z}[q^{\pm 1/2}, z]$-linear with $\mathrm{tr}_M(\mathbf{1}) = 1$,*
 
 $$
   \mathrm{tr}_M\!\bigl(\hat V_i \hat V_j\bigr)
   \;=\;
-  \mathrm{tr}_M\!\bigl(\hat V_j \hat V_i\bigr)
-  \;=\; z^2.
+  \hat V_i \hat V_j
+  \;=\;
+  \mathrm{tr}_M\!\bigl(\hat V_j \hat V_i\bigr).
 $$
 
 The pentagon identity requirement $uv = qvu$ applies strictly to non-commutative operator lifts, not to the scalar traced volumes. The traced volumes commute exactly.

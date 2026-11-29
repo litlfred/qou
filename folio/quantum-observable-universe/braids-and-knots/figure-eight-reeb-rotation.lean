@@ -111,4 +111,39 @@ theorem figureEightTrace_golden {q : ℝ} (h : q ^ 2 = q + 1) (hq : q ≠ 0) :
   rw [hz, zero_mul, zero_div] at hfac
   linarith
 
+/-- **Unit-modulus window.** For real `q > 0` with `q² < q + 1` and `1 < q² + q`
+    (equivalently `φ⁻¹ < q < φ`), the closed-form trace satisfies `t² < 4`, so every
+    root of the characteristic polynomial `λ² − tλ + 1` of `M_{4₁}` has modulus `1`. -/
+-- Ref: [leitner2026] prop:figure-eight-reeb-rotation
+theorem figure_eight_unit_modulus_on_golden_window {q : ℝ} (hq : 0 < q)
+    (hφ : q ^ 2 < q + 1) (hφinv : 1 < q ^ 2 + q) (lam : ℂ)
+    (hroot : lam ^ 2 - ((figureEightTrace q : ℝ) : ℂ) * lam + 1 = 0) :
+    ‖lam‖ = 1 := by
+  have hq0 : q ≠ 0 := hq.ne'
+  have hlow : -2 < figureEightTrace q := by
+    have hsq := figureEightTrace_add_two hq0
+    have hz : (q ^ (-2 : ℤ)) = 1 / q ^ 2 := by
+      rw [zpow_neg, zpow_two]; field_simp
+    have hpos : 0 < q ^ 2 - 1 + q ^ (-2 : ℤ) := by
+      rw [hz]
+      have hq2 : 0 < q ^ 2 := by positivity
+      have : q ^ 2 - 1 + 1 / q ^ 2 = ((q ^ 2 - 1 / 2) ^ 2 + 3 / 4) / q ^ 2 := by
+        field_simp; ring
+      rw [this]; positivity
+    nlinarith [hsq, mul_pos hpos hpos]
+  have hhigh : figureEightTrace q < 2 := by
+    have hfac := figureEightTrace_sub_two_factored hq0
+    have hnum : (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) < 0 := by
+      have a : q ^ 2 - q - 1 < 0 := by linarith
+      have b : 0 < q ^ 2 + q - 1 := by linarith
+      have c : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1 / 2)]
+      have d : 0 < q ^ 2 + q + 1 := by positivity
+      exact mul_neg_of_neg_of_pos a (by positivity)
+    have hq4 : 0 < q ^ 4 := by positivity
+    have : figureEightTrace q - 2 < 0 := by
+      rw [hfac]; exact div_neg_of_neg_of_pos hnum hq4
+    linarith
+  have ht : (figureEightTrace q) ^ 2 < 4 := by nlinarith
+  exact figure_eight_unitary_on_standard _ ht lam hroot
+
 end QOU.BraidsAndKnots

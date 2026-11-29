@@ -12,16 +12,16 @@ $$
   a_n \;=\; \prod_{k=1}^{n} \frac{1}{[k]_q} \;=\; \frac{1}{[n]_q!}.
 $$
 
-This verifies the claimed coefficient. Convergence on a neighbourhood of $0$ holds because $[n]_q! \to \infty$ faster than geometrically when $|q| < 1$ or $|q| > 1$. When $|q| = 1$, write $q = e^{2\pi i\theta}$; for irrational $\theta$ convergence holds by Diophantine estimates on $\theta$. This series provides the archimedean realisation of the universal grouplike. Its existence over $\mathbb{C}$ forms a theorem about the $\mathbb{C}$-fibre of the moduli of grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
+This verifies the claimed coefficient. For the archimedean realisation, the radius of convergence is $\rho = \liminf_n |[n]_q!|^{1/n}$. When $|q| > 1$, $|[k]_q| \geq (|q|^k - 1)/|q - 1|$ grows geometrically, so $[n]_q!$ grows faster than geometrically and $\rho = \infty$. When $|q| < 1$, $[k]_q \to 1/(1-q)$, so $|[n]_q!|^{1/n} \to |1 - q|^{-1}$ and $\rho = |1 - q|^{-1}$, finite but positive. When $|q| = 1$, write $q = e^{2\pi i\theta}$ with $\theta$ irrational; then $|[n]_q!| = \prod_{k=1}^n |2\sin(\pi k\theta)| / |1-q|^n$. For Diophantine $\theta$ the geometric mean of $|2\sin(\pi k\theta)|$ tends to $\exp\int_0^1 \log|2\sin \pi x|\,dx = 1$, so $\rho = |1-q|^{-1} > 0$; for suitable Liouville $\theta$ the factors $|2\sin(\pi k\theta)|$ can be small enough that $\rho = 0$, and no neighbourhood of convergence is asserted. This series provides the archimedean realisation of the universal grouplike. Its existence over $\mathbb{C}$ forms a theorem about the $\mathbb{C}$-fibre of the moduli of grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
 
 **Special values.**
 
 | Regime | $[n]_q!$ asymptotic | $\exp_q(x)$ behaviour |
 |--------|---------------------|---------------------|
 | $q = 1$ | $n!$ (classical) | $\exp_q(x) = e^x$ (ordinary exponential) |
-| $0 < q < 1$ | $(1 - q)^{-n}\,n!\,(1 + O(q^n))$ | slow-growth; radius $\infty$ |
-| $q > 1$ | $q^{\binom{n}{2}}\,n!_{q^{-1}}$ | faster-than-classical growth |
-| $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, type $\log q$ |
+| $0 < q < 1$ | $(q;q)_\infty\,(1 - q)^{-n}\,(1 + O(q^n))$ | radius $1/(1-q)$ |
+| $q > 1$ | $q^{\binom{n}{2}}\,[n]_{q^{-1}}!$ | entire |
+| $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, of order $0$ |
 
-**Relation to physical constants.**
-Evaluating at the QOU :refterm[aether]{#aether} value $q_0$ ([local aether $q$](#prop:local-aether-q)) yields $e_{q_0}(x) = \sum x^n / [n]_{q_0}!$. This series generates the moments of the Reeb-flow distribution on $\mathcal{S}$. Because $[n]_{q_0}! \sim q_0^{\binom{n}{2}} n!_{q_0^{-1}}$ grows super-exponentially at $q_0 \approx 1.11$, the series **converges for all $x \in \mathbb{C}$**. $\square$
+**Convergence for real $q > 1$.**
+For every real $q > 1$, $[n]_q! = q^{\binom{n}{2}}\, [n]_{q^{-1}}!$ grows super-exponentially, so the series **converges for all $x \in \mathbb{C}$**. $\square$

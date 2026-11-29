@@ -47,4 +47,7 @@ export default theorem({
     witness: "computations/probes/graded-godel-ca-inner-outer-probe.witness.json",
     status: "verified",
   },
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration boolJetTower_graded_completeness_capstone proves the four laws for the single concrete Boolean jet tower boolJetTower; the theorem for an arbitrary observational accuracy tower of a reversible cellular universe is not formalised." },
+  ],
 });

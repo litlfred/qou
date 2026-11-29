@@ -1,3 +1,5 @@
+**Proof sketch.** Two steps are asserted: that the vertical-generator axiom determines $\xi_i$ on the vertical summand by the displayed formula, which requires $\pi_V \circ d$ to be invertible there, and that a free $T$-action on $A_V$ has a unique lift to an endomorphism of $A$ up to the one-dimensional Lie-algebra action; neither the invertibility nor the uniqueness of the lift is proved, and the final step needs that the Maurer--Cartan condition and horizontality determine $\varTheta_A$ on $\pi_H(A)$.
+
 By the vertical-generator axiom,
 $\xi_i = \iota_{\xi_i} d\varTheta_A^{(i)} \circ (\pi_V \circ d)^{-1}$ on
 the vertical summand.  Because $T$ acts freely on $A_V = \pi_V(A)$,
