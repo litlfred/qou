@@ -1,4 +1,4 @@
-**Step 1 — character values at $w_0$.** The longest element
+**Proof sketch.** **Step 1 — character values at $w_0$.** The longest element
 $w_0 \in S_3$ is the involution $(1\,3)$ (cycle type $[2,1]$).
 Standard $S_n$ character theory gives:
 
@@ -20,59 +20,30 @@ $$
 \end{aligned}
 $$
 
-**Step 3 — conjugate-partition symmetry.** The
-conjugate-partition relation
-$\chi_{(1,1,1)}\text{-diff}(q) = \chi_{(3)}\text{-diff}(q) / q^4$
-proved in
-[All three $V_\lambda$ per-irrep character difference closed forms with **cyclotomic factor pattern**](#rem:chi-per-irrep-cyclotomic-closed-forms),
-implies, expanding both at $q = 1 + \varepsilon$,
-that **every** $\varepsilon^m$ coefficient (odd and even alike) of
-the $V_{(1,1,1)}$ difference is a $q^{-4} = (1+\varepsilon)^{-4}$
-binomial-shift of the $V_{(3)}$ coefficients:
-
+**Step 3 — exact even coefficients.** Clearing the factors,
 $$
-  [\varepsilon^m]\,\chi_{(1,1,1)}\text{-diff}
-  \;=\;
-  \sum_{j = 0}^{m} (-1)^j \binom{j + 3}{j}\,
-  [\varepsilon^{m - j}]\,\chi_{(3)}\text{-diff}.
+  \chi_{(3)}\text{-diff} = -\tfrac14\bigl(q^5 + q^3 - q - q^{-1}\bigr),
+  \qquad
+  \chi_{(1,1,1)}\text{-diff} = -\tfrac14\bigl(q + q^{-1} - q^{-3} - q^{-5}\bigr).
 $$
-
-The indices $j$ run over both parities. The $c_k$ in this
-proposition's statement are the *even-power* coefficients
-$c_k^{(\lambda)} = [\varepsilon^{2k}]\,\chi_\lambda\text{-diff}$;
-restoring the full ε-expansion is needed to pick out the
-$[\varepsilon^{2k}]$ contribution of $\chi_{(1,1,1)}$, which
-involves $[\varepsilon^{2k - j}]\,\chi_{(3)}$ for $j$ ranging
-over $\{0, 1, \ldots, 2k\}$ — including odd values like
-$j = 2k - 1$ where the input is the odd-power coefficient
-$[\varepsilon^1]\,\chi_{(3)}$.
-
-For $m = 2k \geq 10$ (i.e. $k \geq 5$), the binomial coefficient
-$\binom{j+3}{j}$ grows monotonically in $j$, so the dominant
-contributions come from the **largest $j$** values where the
-$[\varepsilon^{m - j}]\,\chi_{(3)}$ factor is still non-zero —
-the smallest non-trivial $[\varepsilon^{m - j}]\,\chi_{(3)}$
-sit at $m - j \in \{1, 2\}$ by the closed form of Step 2 (e.g.
-$[\varepsilon^1]\,\chi_{(3)} = -2$, $[\varepsilon^2]\,\chi_{(3)} = -3$).
-At $m = 10$ the dominant contributions are therefore at
-$j \in \{8, 9\}$, where $\binom{11}{8} = 165$ and
-$\binom{12}{9} = 220$. The alternating sign $(-1)^j$ from the
-$(1+\varepsilon)^{-4}$ expansion combined with the consistently
-negative low-order $\chi_{(3)}$ coefficients gives
-$c_k^{(1,1,1)} \gg c_k^{(3)}$ in magnitude with sign tied to
-the parity of the dominant $j$.
-
-**Step 4 — sign-character coincidence.** Substituting into
-$S_k^{(w_0)} = c_k^{(3)} - c_k^{(1,1,1)}$ and observing that
-$c_k^{(1,1,1)} \gg c_k^{(3)}$ for $k \geq 5$
-(because of the $q^{-4}$ amplification of the high-order ε-tail),
-
+Put $q = 1 + \varepsilon$. The polynomial terms contribute nothing to $[\varepsilon^m]$ for
+$m \geq 6$, and $[\varepsilon^m]\,q^{-r} = (-1)^m\binom{m+r-1}{m}$. Hence, for $m = 2k$ with
+$k \geq 3$,
 $$
-  \mathrm{sgn}\bigl(S_k^{(w_0)}\bigr)
-  \;=\; \mathrm{sgn}\bigl(-c_k^{(1,1,1)}\bigr)
-  \;=\; -\mathrm{sgn}\bigl(c_k^{(1,1,1)}\bigr).
+  c_k^{(3)} = \tfrac14,
+  \qquad
+  c_k^{(1,1,1)} = \tfrac14\Bigl(\tbinom{2k+2}{2} + \tbinom{2k+4}{4} - 1\Bigr),
 $$
+so that, for instance, $c_5^{(1,1,1)} = \tfrac{533}{2}$ and $c_6^{(1,1,1)} = \tfrac{955}{2}$.
 
-The Markov-trace decomposition of [Wenzl 1988, Theorem 5] factors
-through the character ring of $S_3$, and the long-element coefficient
-governs this sign-character extraction. $\square$
+**Step 4 — the weighted sum.** By Step 1 the weights are $(1, 0, -1)$, so for $k \geq 3$
+$$
+  S_k^{(w_0)} = c_k^{(3)} - c_k^{(1,1,1)}
+  = \tfrac14\Bigl(2 - \tbinom{2k+2}{2} - \tbinom{2k+4}{4}\Bigr) < 0,
+$$
+with $S_5^{(w_0)} = -\tfrac{1065}{4}$ and $S_6^{(w_0)} = -\tfrac{1909}{4}$; the same holds for
+$k = 1, 2$, where direct expansion gives $S_1^{(w_0)} = -8$ and $S_2^{(w_0)} = -22$.
+
+The remaining claim, that this sign agrees with that of the coefficients $c_5$, $c_6$ of the
+$Q_\beta$ ladder, is a comparison with values extracted from data and is not derived here: no
+step above determines the sign of that ladder.

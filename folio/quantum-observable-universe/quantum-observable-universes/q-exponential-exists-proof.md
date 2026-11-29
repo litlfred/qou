@@ -1,3 +1,5 @@
+**Proof sketch.** Only existence is shown below. Uniqueness, which the statement also asserts, is not proved: in the completed one-variable model it follows from the coefficient recursion $a_{n-1} = [n]_q\,a_n$ forced by $D_q f = f$ together with $a_0 = \epsilon(f) = 1$, but for a general $\mathcal{H}_q$ it is the content of [uniqueness of the $q$-exponential](#prop:q-exponential-unique), which is conditional on flow rigidity.
+
 Over any base ring $R$ in which the Jackson integers $[n]_q$ are
 invertible (for instance
 $R = \mathbb{Z}[q, q^{-1}]\bigl[\tfrac{1}{[n]_q!} : n \ge 1\bigr]$)

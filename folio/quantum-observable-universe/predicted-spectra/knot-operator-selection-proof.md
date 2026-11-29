@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** Parts (i) and (ii) follow from semisimplicity and linearity of the trace; part (iii) is argued below from non-degeneracy, which holds only on the quotient by the radical, and part (iv) is not proved: the extremum of $|\mathrm{tr}(\Phi)|$ over the self-dual curvature subspace is asserted, and the selection of a channel depends on a numerical value of $q$.
 
 **(i)** The Hecke algebra $H_r(q)$ is semisimple for generic $q$,
 so $\mathrm{End}_{H_r(q)}(V^{\otimes r})$ decomposes as

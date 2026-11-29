@@ -1,3 +1,5 @@
+**Proof sketch.** Three points are missing. The compatibility $\mathrm{tr}_n \circ \mathfrak{d}_{n+1} = \mathrm{tr}_{n+1}$ is asserted, not derived. The one-dimensionality of the fixed subalgebra $\mathcal{A}_\infty^{G_q}$ is a statement about every level of the direct limit, while the vanishing condition is imposed on $A$ alone. And the argument yields uniqueness only up to a scalar, fixed by the normalisation $\psi(\mathrm{id}) = 1$, which the statement does not impose.
+
 The algebra $\mathcal{A}_\infty$ is the direct limit
 $\varinjlim \mathrm{End}_{\mathbf{C}}(A_n)$
 ([direct limit algebra](#def:direct-limit-algebra)), and the quantum gauge

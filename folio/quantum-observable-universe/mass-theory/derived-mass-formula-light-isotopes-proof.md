@@ -1,3 +1,5 @@
+**Proof sketch.** The conclusion of the proposition, agreement with the atomic masses to sub-percent accuracy, is a comparison with measured values and is not a mathematical consequence of the definitions; what is established below is only that each term of the formula is defined from the cited blocks.
+
 The Wedderburn 3-term correction is the paper's
 [Wedderburn mass formula](#thm:wedderburn-mass-formula) with $\alpha = m_e \cdot 8G$ from
 [binding scale](#conj:binding-scale-catalan).

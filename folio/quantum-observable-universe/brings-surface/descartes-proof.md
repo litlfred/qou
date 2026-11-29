@@ -1,3 +1,5 @@
+**Proof sketch.** Two steps are missing. Existence needs a construction, for an arbitrary object of $\mathbf{C}_{-6}$, of an Euler-characteristic-preserving QOU morphism to the Bring QOU: a general genus-$4$ curve carries no $S_5$-action, so the descent data alone do not produce a map $\Sigma \to \Sigma_4$, and a non-constant holomorphic map between two genus-$4$ curves has degree $1$ by Riemann--Hurwitz, hence is an isomorphism. Uniqueness needs that any two such morphisms coincide, whereas Tannaka--Krein reconstruction identifies fibre functors only up to isomorphism.
+
 *Existence.*
 By [QU-to-QOU lifting](#thm:qu-to-qou) and
 [genus-maximal :refterm[descent]{#descent}](#prop:genus-maximal-descent), the base curve is a smooth

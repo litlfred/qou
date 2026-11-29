@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** The steps below indicate the argument; three of them are asserted rather than proved. Step 1 needs a proof that the torus-knot invariants in $\mathcal{E}_g$ span the representation ring in the stated degrees (the Möbius-inversion and inner-product claims are not carried out); step 4 needs the claim that the symmetric and standard components cancel on a filled shell; and step 5 needs a proof that no embeddable knot exists at degree $3$ and that the jet tower stops there.
 
 1. **Completeness.** The Rosso–Jones formula decomposes $J_{\tau(r,s)}(q) = \sum_{\lambda \vdash r} d_\lambda(q) \cdot \omega_\lambda^s$ into irreps of $H_r(q)$. Every irrep $\lambda$ is recoverable from the torus knot data by Möbius inversion on the power sums $\omega^s$. The self-duality $\tau(r,s) \leftrightarrow \tau(s,r)$ provides the required inner product. Thus, $\mathcal{E}_g$ spans the representation ring at each degree $\leq \lfloor 2g/(g-1) \rfloor$.
 

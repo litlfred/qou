@@ -1,4 +1,4 @@
-*(Representation-theoretic and topological.)*
+**Proof sketch.** The argument shows that the hyperbolic-volume normalisation used for baryons gives no meson scale and that Hecke character ratios fix only relative meson masses; it does not exclude every other invariant of the Hopf-link closure or of the Hecke data that could fix $m_\pi$ from $(m_\mathfrak{e}, q_0)$, which would require a precise definition of the class of derivable quantities and a proof that $m_\pi$ lies outside it.
 
 The baryon mass formula uses $\mathrm{Vol}(\mathcal{B}_3) / \hbar_q^2$ as the geometric normalization. $\mathrm{Vol}(\mathcal{B}_3) = 8G > 0$ is the hyperbolic volume of the Borromean complement. The :refterm[meson]{#categorical-meson}'s binding topology is the Hopf link $L_+$. Its complement is $T^2 \times I$, a Seifert-fibred space rather than a hyperbolic one, so $\mathrm{Vol}(\text{Hopf complement}) = 0$. Without a non-zero hyperbolic volume, there is no geometric invariant to set the meson mass scale from $(m_\mathfrak{e}, q_0)$.
 

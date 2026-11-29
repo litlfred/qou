@@ -1,3 +1,5 @@
+**Proof sketch.** What is missing, mathematically, is a proof that $\Phi_3$ has a finite limit as $q \to 1$, i.e. that every alternating character value $\chi^{\mathrm{alt}}_i$ entering $\Phi_3$ stays bounded away from $0$ near $q = 1$; the argument below states this in a parenthesis. Given that limit, the rest is complete.
+
 By [Frobenius S-classification](#prop:frobenius-s-classification),
 $h_{\mathrm{A}} = q - q^{-1}$ has $S$-eigenvalue $-1$, so
 $h_{\mathrm{A}}^2$ has eigenvalue $+1$. As $q \to 1$, $h_{\mathrm{A}} \to 0$ continuously,

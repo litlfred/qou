@@ -1,4 +1,4 @@
-The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
+**Proof sketch.** The Hecke mass element $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$
 ([Hecke mass element](#def:hecke-mass-element)) decomposes via the
 :refterm[descent]{#descent} involution into descended and transient contributions.  The
 transient trace localises to blow-up centres $p$ in the :refterm[brane]{#brane} tower
@@ -78,4 +78,5 @@ subsets of size $\geq 3$ are similarly subsumed — not into level-$n$
 singletons and pairs, but into the level-$(n{+}1)$ jet contribution
 via the pentagon identity of the quantum dilogarithm (for the
 explicit ascension see [jet-tower reformulation](#rem:mass-endomorphism-jet-tower)).
-$\square$
+
+Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs the localisation of the transient trace to blow-up centres, which is the content of the open [topological decomposition](#conj:topological-mass), and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on that conjecture.

@@ -1,3 +1,5 @@
+**Proof sketch.** The argument below motivates the kernel through the $q$-deformed commutator; it does not derive the displayed kernel from the definition of the categorical mass $\mathfrak{m}(\varrho)$ and the $q$-Hodge star, which would require computing the two-point contribution of non-adjacent strands to $\mathfrak{m}(\varrho)$ and showing that it equals $[2]_q/(r^2 - \hbar_q^2)$.
+
 For $q \neq 1$, the braiding $\check{R} = \sigma \circ \mathcal{R}$
 is non-trivial, and the categorical mass acquires a singular
 contribution from non-adjacent strand proximity.  Concretely,
@@ -15,7 +17,7 @@ $$
 $$
 
 which replaces the classical $1/r^2$ repulsion kernel with the
-strictly stronger
+kernel
 
 $$
   \frac{1}{\lvert \varrho(s) - \varrho(t) \rvert^2}

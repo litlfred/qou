@@ -1,3 +1,5 @@
+**Proof sketch.** The argument does not compute the $(2,2)$ $q$-hook product, and it does not connect that product to an energy: the step that each $np$ pair contributes $\hat{V}_{\mathrm{pn}}\cdot\alpha$ is asserted. The numerical value and its agreement with the empirical Wigner energy are comparisons with measurement, not consequences of the argument.
+
 The partition $(2,2)$ is self-conjugate ($\lambda = \lambda'$),
 with $q$-dimension $d_q((2,2)) = [2]_q$ and Wedderburn weight
 $w_{(2,2)} = [2]_q^2/[4]_q!$.

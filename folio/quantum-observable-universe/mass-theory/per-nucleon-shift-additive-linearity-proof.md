@@ -1,3 +1,5 @@
+**Proof sketch.** The induction below is valid once the increments $18$ and $21$ are known for every $(Z,N)$, but they are established only for the computed transitions; the recurrence for all $(Z,N)$ needs a general argument for the $u = 0$ pole order of $\mathrm{tr}_M$ of the atomic word under appending one nucleon block, including a proof that the leading term does not cancel, and the pole counts $+9$ and $+10.5$ quoted for that purpose are not derived.
+
 The per-new-nucleon increment is the same in the six computed transitions
 ($A : 2 \to 3$, $A : 3 \to 4$, etc.) for both :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron}
 additions, regardless of starting atom. Given these increments, the

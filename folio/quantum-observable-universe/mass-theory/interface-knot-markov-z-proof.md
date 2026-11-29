@@ -56,9 +56,11 @@ connectors, gives $\mathrm{tr}_M(\mathcal{B}_K) = z^{p_+}(z-h)^{p_-}
 
 ### Averaged (bar-invariant) p-n interface
 
-The same single Markov input fixes a **third** interface factor. The
-p-n boundary of the canonical atomic braid carries no preferred chirality, so it is
-the **bar-invariant** ($q \leftrightarrow q^{-1}$ symmetric) crossing
+The proposition assumes every connector is a single generator
+$\sigma_g^{\pm1}$. The same Markov input also evaluates a connector that is
+not of that form, and this is recorded for comparison; it lies outside the
+hypothesis of the proposition and is not used above. Consider the
+**bar-invariant** ($q \leftrightarrow q^{-1}$ symmetric) combination
 $$
   \sigma_{\mathrm{bar}} \;:=\; \tfrac{1}{2}\bigl(\sigma_g + \sigma_g^{-1}\bigr)
   \;=\; \sigma_g - \tfrac{h}{2}\cdot\mathbf{1},
@@ -70,8 +72,8 @@ $$
   \;=\; \mathrm{tr}_M(\alpha\cdot\sigma_g) - \tfrac{h}{2}\,\mathrm{tr}_M(\alpha)
   \;=\; \Bigl(z - \tfrac{h}{2}\Bigr)\cdot\mathrm{tr}_M(\alpha).
 $$
-Thus **all three** per-interface factors — $z$ (positive), $z-h$
-(negative), $z-\tfrac{h}{2}$ (bar-invariant p-n) — follow by
+Thus the three per-interface factors $z$ (positive), $z-h$
+(negative) and $z-\tfrac{h}{2}$ (bar-invariant combination) all follow by
 trace-linearity from the *single* Markov axiom $\mathrm{tr}_M(\alpha\sigma_g) =
 z\,\mathrm{tr}_M(\alpha)$ plus the skein $\sigma_g^{-1}=\sigma_g-h$; none is an
 independent input or a fit. The division-free form

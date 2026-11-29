@@ -1,3 +1,5 @@
+**Proof sketch.** The argument is incomplete at Step 3: the value $2D(\zeta_6)$ of the Markov-trace pairing of $e_{(2,2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ is stated rather than computed, and the conclusion rests on that evaluation.
+
 **Step 1.** [Depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#prop:depth-2-identification-bloch-suslin)
 establishes that, *over any number field $F$*, the depth-2
 grouplike image $\tau_{\mathrm{arch}}(G^{(2)}|_F) / \mathcal{P}_1$ is
@@ -32,7 +34,7 @@ expansion and saddle-point analysis \cite{andersen-hansen2006, murakami2008-acta
 \mathrm{Li}_2^q(\zeta_6)) = 2\,\mathrm{Cl}_2(\pi/3)$ matches the
 Bloch–Suslin regulator image. Step 4 confirms this is precisely
 $\mathrm{Vol}(4_1)$, the geometric invariant the Volume
-Conjecture predicts. So the depth correspondence at this row is fully discharged:
+Conjecture predicts. Granted Step 3, the depth correspondence at this row follows:
 
 - Depth match (yes, by construction): $\mathrm{Li}_2^q$ at depth 2,
   $\mathrm{Vol}(4_1)$ at Goncharov depth 2.

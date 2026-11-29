@@ -1,4 +1,4 @@
-**Sketch.**
+**Proof sketch.** The argument establishes attainment of the primal optimum; strong duality is obtained only under an unverified strict-feasibility (Slater) hypothesis, and the displayed dual carries no multipliers for the adjacent-pair constraints of item 2, so it is the Lagrangian dual of the primal only when those constraints are inactive.
 
 The program is a semidefinite program over the symmetric cone
 $\mathbb{S}_+^N$, $N = \dim_R H_n(R, q)$, and existence/attainment of

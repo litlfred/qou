@@ -1,3 +1,5 @@
+**Proof sketch.** What is missing, mathematically, is a derivation from the factorization theorem that the two-factor subset term of the level-$n$ trace equals $z^2\,\Phi_q(|\hat V_i^{(n)} \hat V_j^{(n)}|)$; the argument below names the weight $z^2$ and the regularisation $\Phi_q$ but does not show that they combine in this way.
+
 By the Markov-trace factorization theorem
 ([Exact factorization of the nuclear Markov trace](#thm:markov-trace-factorization)),
 the level-$n$ Markov trace of a product of factors decomposes as a

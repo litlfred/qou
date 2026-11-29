@@ -1,4 +1,4 @@
-The crystal-limit character $\chi^\lambda_{\mathrm{crystal}}(\sigma)$
+**Proof.** The crystal-limit character $\chi^\lambda_{\mathrm{crystal}}(\sigma)$
 on a single Hecke generator $\sigma$ is, by
 [crystal-graph realisation](#conj:crystal-graph-realization),
 the trace of the signed-permutation action
@@ -20,25 +20,25 @@ $$
 $$
 
 acting on the same SYT eigenline.  This is an input of the model
-(the $\lvert i\rvert$ reduction in the crystal computation),
-not a consequence of the Hecke relation.  The relation
-$(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ cannot be specialised at
-$q = 0$, because $q^{-1}$ is undefined there.  At generic $q$ it
-gives $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$, so $\sigma_i$ has
-eigenvalues $q, -q^{-1}$ while $\sigma_i^{-1}$ has $q^{-1}, -q$; the
-two are not equal on any line.  In the seminormal form $\sigma_i$ is
-also not diagonal on the SYT basis: it mixes $T$ with $s_i T$
-whenever $i$ and $i+1$ lie in different rows and columns of $T$.  The crystal-limit generators
-therefore act *diagonally* on the SYT basis with eigenvalues
-that are individually invariant under $\sigma_i \leftrightarrow
-\sigma_i^{-1}$.  For any fixed $T \in \mathrm{SYT}(\lambda)$, the
+(the $\lvert i\rvert$ reduction in the crystal computation), not a
+consequence of the Hecke relation, and it is the only property of
+the model used below: every letter $\sigma_i^{\pm1}$ acts diagonally
+on the SYT basis, and its eigenvalue on $T$, namely
+$\mathrm{sign}(\rho_T(i))$, depends on $i$ but not on the exponent
+$\pm1$.  (In $H_n(q)$ itself the situation is different: at generic
+$q$ the relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ gives
+$\sigma_i^{-1} = \sigma_i - (q - q^{-1})$, so $\sigma_i$ and
+$\sigma_i^{-1}$ have eigenvalues $\{q, -q^{-1}\}$ and
+$\{q^{-1}, -q\}$, and in the seminormal form $\sigma_i$ mixes $T$
+with $s_i T$; the relation cannot be specialised at $q = 0$.)
+For any fixed $T \in \mathrm{SYT}(\lambda)$, the
 eigenvalue product along a braid word
 
 $$
   \mu^\lambda_T(\beta) \;:=\; \prod_{\ell \,\in\, \beta} \mathrm{eigval}_T(\ell)
 $$
 
-is therefore equal under $\beta \to \beta'$.  Note that
+is therefore unchanged under $\beta \to \beta'$, since each factor is.  Note that
 $\mu^\lambda_T$ is *not* the character $\chi^\lambda$ — it is the
 eigenvalue product *on the line through $T$*; the character is the
 trace
@@ -77,10 +77,8 @@ $$
 Then*
 
 $$
-  S_{\mathrm{crystal}}(\tilde\beta_T) \;=\; S_{\mathrm{crystal}}(\tilde\beta_{{}^3\mathrm{He}}),
+  S_{\mathrm{crystal}}(\tilde\beta_T) \;=\; S_{\mathrm{crystal}}(\tilde\beta_{{}^3\mathrm{He}}).
 $$
-
-*and both sides equal $0.0020612874779541296\ldots$.*
 
 **Caveat — this corollary is *not* a statement about physical
 ${}^3\mathrm{H}$ vs. ${}^3\mathrm{He}$.** Under the
