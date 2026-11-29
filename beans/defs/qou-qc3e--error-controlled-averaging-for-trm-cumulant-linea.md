@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T13:45:00Z
+updated_at: 2026-11-29T15:20:00Z
 parent: qou-e1uf
 ---
 
@@ -26,3 +26,7 @@ STILL OPEN (do not close):
 1. A classical random variable / spectral measure realising the Markov trace on S_n.
 2. The uniform bound |kappa_r| <= N r^(r-2) (2D)^(r-1) A^r that FMN Corollary 30 needs.
 3. Sharp threshold and closed-form slope for general r.
+
+## 2026-11-29 later (PR #10327)
+CLOSED in Lean: the tree-graph bound (`treeGraphBound`), so |kappa_r(S_n)| <= n r^(r-2) 24^(r-1) A^r is unconditional (`abs_kap_mom_le_fmn`). Spectral law of S_n built (`QCltMarkovSpectralMeasure`): Mathlib cumulants = kap, law exists iff spectral weights >= 0, level one settled. `lawS_kolmogorov_of_spectral`: O(1/sqrt n) Kolmogorov bound conditional only on FMN Cor 30 (cited) and hann/hpos at level n.
+STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin; at eps = 1/delta this is Jones positivity); (2) sharp threshold and closed-form slope for general r; (3) FMN Cor 30 is cited, not proved.
