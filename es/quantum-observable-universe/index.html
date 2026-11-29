@@ -374,7 +374,7 @@ addEventListener("DOMContentLoaded", () => {
 </h1>
     
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/quantum-observable-universe/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/quantum-observable-universe/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/quantum-observable-universe/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/quantum-observable-universe/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/quantum-observable-universe/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/quantum-observable-universe/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 3616 of 3997 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 3612 of 3993 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 <p class="fa-downloads">Download the current version: <a href="../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/quantum-observable-universe/export/">all formats</a></p>
 <nav class="fa-contents" aria-label="Contents">
 <p class="fa-contents-title"><strong>Contents</strong></p>
@@ -4137,7 +4137,7 @@ decomposes uniquely as a sum of horizontal and vertical parts, and
 for some <code class="language-math math-inline">g \in G</code>; equivalently, a point of the group <code class="language-math math-inline">G</code>.  For a
 manifold <code class="language-math math-inline">M</code> with <code class="language-math math-inline">A = C^{\infty}(M)</code>, a point <code class="language-math math-inline">p</code> corresponds to
 evaluation at <code class="language-math math-inline">p \in M</code>:</p>
-<div class="fa-tex"><a id="eq:point-diagram"></a><img class="fa-tex-svg" src="../../en/quantum-observable-universe/quantum-universes/rendered/categorical-point-explication-0.svg" alt="\begin{equation}\label{eq:point-diagram}
+<div class="fa-tex"><a id="eq:point-diagram"></a><img class="fa-tex-svg" src="../../en/quantum-observable-universe/quantum-universes/rendered/categorical-point-0.svg" alt="\begin{equation}\label{eq:point-diagram}
 \begin{tikzcd}[column sep=2.5em]
   \{*\} \ar[r, &quot;p&quot;]
   &amp; M
@@ -158408,80 +158408,6 @@ leading coefficient matrices; the corresponding all-orders statements
 are checked numerically in the sandwich compute and are not proved here.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
-<p><a id="prop:figure-eight-stokes-leading"></a>
-<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every proposición in this document">Proposición</a> <strong>The leading <code class="language-math math-inline">4_1</code> Stokes matrices are unimodular with Stokes constants <code class="language-math math-inline">\pm 3</code>, and <code class="language-math math-inline">\det W_{-1}(0) = 2</code>.</strong> <em>For <code class="language-math math-inline">m \in \mathbb{Z}</code> let</em></p>
-<pre><code class="language-math math-display">G^{0}_{m}(q) = \sum_{n \ge 0} \frac{(-1)^n q^{\,n(n+1)/2 + mn}}{(q;q)_n^{2}},
-\qquad
-G^{1}_{m}(q) = \sum_{n \ge 0} \frac{(-1)^n q^{\,n(n+1)/2 + mn}}{(q;q)_n^{2}}
-\Bigl(2m + E_1(q) + 2\sum_{j=1}^{n}\frac{1+q^{j}}{1-q^{j}}\Bigr),</code></pre>
-<p><em>with <code class="language-math math-inline">E_1(q) = 1 - 4\sum_{n \ge 1} q^n/(1-q^n)</code>, as formal power series in <code class="language-math math-inline">q</code>
-over any commutative ring. Let</em></p>
-<pre><code class="language-math math-display">W_{-1}(q) = \begin{pmatrix} G^{0}_{-1} &#x26; G^{1}_{-1} \\ G^{0}_{0} &#x26; G^{1}_{0} \end{pmatrix},
-\qquad
-J = \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 0 \end{pmatrix},</code></pre>
-<p><em>and define the Stokes matrices of the figure-eight knot by</em></p>
-<pre><code class="language-math math-display">2S^{+}(q) = \begin{pmatrix} 0 &#x26; 1 \\ 1 &#x26; 1 \end{pmatrix} W_{-1} J\, W_{-1}^{\mathsf T}
-\begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 2 \end{pmatrix},
-\qquad
-2S^{-}(q) = \begin{pmatrix} -1 &#x26; -1 \\ 0 &#x26; 1 \end{pmatrix} W_{-1} J\, W_{-1}^{\mathsf T}
-\begin{pmatrix} 1 &#x26; 0 \\ -2 &#x26; 1 \end{pmatrix}.</code></pre>
-<p><em>Then the constant terms are</em></p>
-<pre><code class="language-math math-display">W_{-1}(0) = \begin{pmatrix} 0 &#x26; -2 \\ 1 &#x26; 1 \end{pmatrix},
-\quad \det W_{-1}(0) = 2,
-\qquad
-S^{+}(0) = \begin{pmatrix} 1 &#x26; 3 \\ 0 &#x26; 1 \end{pmatrix},
-\quad
-S^{-}(0) = \begin{pmatrix} 1 &#x26; 0 \\ -3 &#x26; 1 \end{pmatrix}.</code></pre>
-<h2>
-  
-  
-    <a href="#h-sec:fivetwo-habiro-identities" class="anchor-heading" aria-labelledby="h-sec:fivetwo-habiro-identities"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the statement does
-  
-  
-</h2>
-    
-<p><strong>Every sum is finite at each order.</strong> The <code class="language-math math-inline">n</code>-th term of each <code class="language-math math-inline">G</code> starts at
-order <code class="language-math math-inline">q^{\,n(n-1)/2}</code>, so the coefficient of <code class="language-math math-inline">q^{i}</code> involves only finitely
-many terms, and <code class="language-math math-inline">1/(q;q)_n</code> is the formal inverse of a series with constant
-term <code class="language-math math-inline">1</code>. No Borel transform, no Laplace integral and no sector enters. The
-Stokes matrices are elements of a matrix ring over <code class="language-math math-inline">\mathbb{Z}[[q]]</code>.</p>
-<p><strong>The constants are the <code class="language-math math-inline">4_1</code> Stokes constants.</strong> The off-diagonal entries
-<code class="language-math math-inline">\pm 3</code> are the Stokes constants of the figure-eight knot at the trivial
-saddle, and both leading matrices are unimodular. This is the <code class="language-math math-inline">4_1</code> companion
-of <a href="#prop:fivetwo-stokes-unimodular">the leading <code class="language-math math-inline">5_2</code> Stokes matrices</a>.</p>
-<p><strong>The determinant.</strong> <code class="language-math math-inline">\det W_{-1}(0) = 2</code> is the <code class="language-math math-inline">q^{0}</code> instance of the
-identity <code class="language-math math-inline">\det W_m(q) = 2</code> that the source proves for all <code class="language-math math-inline">q</code>.</p>
-<h2>
-  
-  
-    <a href="#h-sec:fivetwo-habiro-identities" class="anchor-heading" aria-labelledby="h-sec:fivetwo-habiro-identities"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> The left factor of <code class="language-math math-inline">S^{+}</code>
-  
-  
-</h2>
-    
-<p>The source prints the left factor of <code class="language-math math-inline">S^{+}</code> as
-<code class="language-math math-inline">\begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 1 \end{pmatrix}</code>. With that factor the constant
-term of <code class="language-math math-inline">S^{+}</code> is <code class="language-math math-inline">\begin{pmatrix} -1 &#x26; -3 \\ 0 &#x26; 1 \end{pmatrix}</code> and
-<code class="language-math math-inline">\det S^{+} = -1</code>, which contradicts the leading matrix and the <code class="language-math math-inline">q</code>-expansion
-the same source gives. The factor used here has the sign of its first row
-flipped. The sign is not chosen to match: it is fixed by an independent
-formula of the same source, which equates the diagonal entry
-<code class="language-math math-inline">S^{+}_{11}(q)</code> with the rotated <code class="language-math math-inline">3</code>d index of <code class="language-math math-inline">4_1</code>. That index, computed from
-the tetrahedral index of Dimofte, Gaiotto and Gukov, begins
-<code class="language-math math-inline">1 - 8q - 9q^{2} + 18q^{3} + \cdots</code>, with leading coefficient <code class="language-math math-inline">+1</code>.</p>
-<h2>
-  
-  
-    <a href="#h-sec:fivetwo-habiro-identities" class="anchor-heading" aria-labelledby="h-sec:fivetwo-habiro-identities"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What is not claimed
-  
-  
-</h2>
-    
-<p>That these <code class="language-math math-inline">q</code>-series <em>are</em> the Stokes matrices of the resummed perturbative
-series of <code class="language-math math-inline">4_1</code> is a conjecture of the source, and is analytic. Integrality
-beyond <code class="language-math math-inline">q^{0}</code> and <code class="language-math math-inline">\det W_{-1}(q) = 2</code> at all orders are not proved here.</p>
-</div>
-<div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:fivetwo-level-seven-ladder"></a>
 <a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every proposición in this document">Proposición</a> <strong>The level-seven ladder: three five-term instances give the three <code class="language-math math-inline">\mathbb{Q}(\zeta_7)^{+}</code> numerators, with the <code class="language-math math-inline">7</code> supplied by the quadratic residues mod <code class="language-math math-inline">7</code>.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">L : R \to R</code> an abstract
 function, and <code class="language-math math-inline">L_1, w_2, q, r, s \in R</code>. Assume the four reflection relations</em></p>
@@ -164382,122 +164308,6 @@ Lie-theoretic Borel <strong>subalgebras</strong> of the <code class="language-ma
 Resummation statements bear neither on regulator transcendence nor
 on <code class="language-math math-inline">q</code>-oper flag data, and the three senses must not be
 cross-linked.</p>
-</div>
-<div class="fa-block fa-block-definition" markdown="1">
-<p><a id="def:depth-one-transseries"></a>
-<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#definition" title="Every definición in this document">Definición</a> <strong>Depth-one transseries: perturbative and instanton sectors in one Hahn series.</strong> Let <code class="language-math math-inline">V</code> be a linearly ordered abelian group of instanton actions (for a single
-knot, <code class="language-math math-inline">V = \mathbb{R}</code>) and let <code class="language-math math-inline">R</code> be a coefficient ring. Order the pairs
-<code class="language-math math-inline">(a, n) \in V \times \mathbb{Z}</code> lexicographically: first by <code class="language-math math-inline">a</code>, then by <code class="language-math math-inline">n</code>.</p>
-<p><strong>Definition.</strong> A <strong><dfn class="defterm" id="term-depth-one-transseries">depth-one transseries</dfn></strong>
-over <code class="language-math math-inline">(V, R)</code> is a formal sum</p>
-<pre><code class="language-math math-display">x \;=\; \sum_{(a,n)} c_{a,n}\, e^{-a/\hbar}\, \hbar^{\,n},
-\qquad c_{a,n} \in R,</code></pre>
-<p>whose support <code class="language-math math-inline">\{(a,n) : c_{a,n} \neq 0\}</code> is well ordered in the lexicographic
-order. Equivalently, it is a Hahn series in the ordered group
-<code class="language-math math-inline">V \times_{\mathrm{lex}} \mathbb{Z}</code>, with <code class="language-math math-inline">e^{-a/\hbar}\hbar^{n}</code> read as the
-monomial of exponent <code class="language-math math-inline">(a,n)</code>.</p>
-<p>The terms with <code class="language-math math-inline">a = 0</code> form the <strong>perturbative sector</strong>: an ordinary formal
-series in <code class="language-math math-inline">\hbar</code>, of the kind whose
-<a href="#def:ecalle-borel-resummation">Borel transform and lateral sums</a> are defined
-in this chapter. Each <code class="language-math math-inline">a > 0</code> in the support labels an <strong>instanton sector</strong>,
-weighted by <code class="language-math math-inline">e^{-a/\hbar}</code>.</p>
-<h2>
-  
-  
-    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Why the lexicographic order
-  
-  
-</h2>
-    
-<p>The order puts the instanton weight first. For <code class="language-math math-inline">a > 0</code> and any integers <code class="language-math math-inline">n, m</code>,
-the exponent <code class="language-math math-inline">(a, n)</code> comes after <code class="language-math math-inline">(0, m)</code>: an instanton monomial is smaller
-than every power of <code class="language-math math-inline">\hbar</code>, however high. This is the formal content of the
-phrase <em>beyond all orders</em>, and the next two propositions make it precise.</p>
-<p>Monomials multiply by adding exponents,</p>
-<pre><code class="language-math math-display">\bigl(c\, e^{-a/\hbar}\hbar^{n}\bigr)\bigl(d\, e^{-b/\hbar}\hbar^{m}\bigr)
-= cd\, e^{-(a+b)/\hbar}\hbar^{\,n+m},</code></pre>
-<p>so a product of two instanton sectors lands in the sector of the summed action.
-That is the bookkeeping that the alien calculus of
-<a href="#rem:ecalle-borel-resurgence-vocabulary">the surrounding resurgence vocabulary</a>
-needs.</p>
-<h2>
-  
-  
-    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Scope
-  
-  
-</h2>
-    
-<p>Everything here is algebra: the definition is a ring, and no sum is evaluated.
-Turning a transseries into a function of <code class="language-math math-inline">\hbar</code> is the resummation step, which
-is analytic and is not part of this definition.</p>
-</div>
-<div class="fa-block fa-block-proposition" markdown="1">
-<p><a id="prop:transseries-instanton-beyond-all-orders"></a>
-<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every proposición in this document">Proposición</a> <strong>An instanton term is smaller than every perturbative term.</strong> <em>Let <code class="language-math math-inline">V</code> and <code class="language-math math-inline">R</code> be linearly ordered, with <code class="language-math math-inline">R</code> an ordered abelian group, and
-order <a href="#def:depth-one-transseries">depth-one transseries</a> over <code class="language-math math-inline">(V, R)</code> by the
-sign of their leading coefficient. Let <code class="language-math math-inline">a > 0</code> in <code class="language-math math-inline">V</code>, let <code class="language-math math-inline">n, m</code> be integers,
-let <code class="language-math math-inline">c \in R</code> be arbitrary and let <code class="language-math math-inline">d \in R</code> be nonzero. Then</em></p>
-<pre><code class="language-math math-display">\bigl|\, c\, e^{-a/\hbar}\hbar^{\,n} \,\bigr|
-\;&#x3C;\;
-\bigl|\, d\, \hbar^{\,m} \,\bigr| .</code></pre>
-<h2>
-  
-  
-    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the statement does
-  
-  
-</h2>
-    
-<p>The inequality holds for every <code class="language-math math-inline">n</code> and <code class="language-math math-inline">m</code>. So no truncation of the
-perturbative series, at any order, can see an instanton term: the term sits
-below all of them at once. This is the precise sense in which a contribution of
-size <code class="language-math math-inline">e^{-a/\hbar}</code> is <em>beyond all orders</em> in <code class="language-math math-inline">\hbar</code>.</p>
-<p>The coefficients play no role. The comparison is decided by the exponents
-alone, which is why <code class="language-math math-inline">c</code> may be large and <code class="language-math math-inline">d</code> small.</p>
-</div>
-<div class="fa-block fa-block-proposition" markdown="1">
-<p><a id="prop:transseries-sign-rule"></a>
-<a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every proposición in this document">Proposición</a> <strong>The sign of a transseries is the sign of its leading coefficient, and smaller sectors cannot change it.</strong> <em>Order <a href="#def:depth-one-transseries">depth-one transseries</a> as in
-<a href="#prop:transseries-instanton-beyond-all-orders">the instanton comparison</a>. Then:</em></p>
-<ol>
-<li><em>A transseries <code class="language-math math-inline">x</code> is positive if and only if its leading coefficient is
-positive.</em></li>
-<li><em>If every exponent in the support of <code class="language-math math-inline">e</code> comes strictly after the leading
-exponent of <code class="language-math math-inline">x</code>, then <code class="language-math math-inline">x + e</code> is positive if and only if <code class="language-math math-inline">x</code> is positive.</em></li>
-<li><em>If <code class="language-math math-inline">R</code> is a ring without zero divisors, the leading coefficient of <code class="language-math math-inline">xy</code> is
-the product of the leading coefficients of <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>.</em></li>
-</ol>
-<h2>
-  
-  
-    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What the three statements do
-  
-  
-</h2>
-    
-<p><strong>The sign is read off one coefficient.</strong> Positivity of a transseries is not a
-statement about a sum. It is decided by the first nonzero term in the
-lexicographic order, and nothing after it matters.</p>
-<p><strong>Remainders do not flip the sign.</strong> Statement 2 is the form used in practice.
-Take <code class="language-math math-inline">x</code> to be the perturbative part of a quantity and <code class="language-math math-inline">e</code> its instanton
-corrections. By the instanton comparison every exponent of <code class="language-math math-inline">e</code> comes after
-every exponent of <code class="language-math math-inline">x</code>, so the sign of the whole quantity is the sign of its
-perturbative leading term. The corrections can be left unevaluated.</p>
-<p><strong>Signs multiply.</strong> Statement 3 makes the sign of a product the product of the
-signs, so the rule passes through products of transseries.</p>
-<h2>
-  
-  
-    <a href="#h-sec:surreals-archimedean-algebraic" class="anchor-heading" aria-labelledby="h-sec:surreals-archimedean-algebraic"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What is not claimed
-  
-  
-</h2>
-    
-<p>These are statements about formal transseries. The sign of the <em>function</em> that
-a transseries resums to agrees with the formal sign only where the resummation
-is known to be order-preserving; that is an analytic input, not part of this
-block.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:habiro-tail-archimedean-action"></a>
@@ -174268,7 +174078,7 @@ The symbol <code class="language-math math-inline">\wp</code> is reserved for th
 <td><a href="#prop:c1-theta-zero-locus-and-pole-divisor">prop:c1-theta-zero-locus-and-pole-divisor</a></td>
 <td>The connection matrix of the ramified binding operator is <code class="language-math math-inline">p</code>-elliptic and its poles are theta zeros; the <code class="language-math math-inline">q</code>-theta vanishes on <code class="language-math math-inline">-p^{\mathbb{Z}}</code></td>
 <td>Ch 12</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge/QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm"><code>QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.C1ThetaZeroLocus/QOU.QBeta.C1Poles.qThetaC_eq_zero_iff"><code>QOU.QBeta.C1Poles.qThetaC_eq_zero_iff</code></a></td>
 </tr>
 <tr>
 <td><a href="#prop:content-genfun-palindromic">prop:content-genfun-palindromic</a></td>
@@ -179599,7 +179409,6 @@ The symbol <code class="language-math math-inline">\wp</code> is reserved for th
 </div>
 
 </div>
-<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
 <!-- fa-doc:end -->
 
           
