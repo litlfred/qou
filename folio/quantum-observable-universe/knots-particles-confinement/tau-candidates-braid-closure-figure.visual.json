@@ -3,43 +3,43 @@
   "figure": "fig:tau-candidates-braid-closure",
   "need": {
     "audience": "reader of the paper who knows braids but not this corpus",
-    "purpose": "owner ruling 2026-11-29: the two τ candidates side by side, with the open question",
-    "point": "C0 closes to the Whitehead link and C2a to T(2,6); neither is yet derived to be the tau",
+    "purpose": "owner rulings 2026-11-29: the open τ candidates side by side, with the open question; τ is graded by linking number = generation",
+    "point": "K5 (C2a) and K7 both close to T(2,6) with linking number 3 and differ only in writhe; neither is yet chosen",
     "placement": "after the figure-eight figure, near the knot-particle dictionary",
     "medium": "PDF and HTML (vector)",
     "kind": "two stacked three-panel braid / closure / simplified diagram rows"
   },
   "spec": {
     "parameters": {
-      "C0": "s0^2 s1^-1 s0 s1^-1",
-      "C2a": "s0^6 s1^-1"
+      "C2a": "s0^6 s1^-1",
+      "K7": "s0^5 s1 s0"
     },
     "mustShow": [
       {
-        "text": "C0 closure has 2 components, linking number 0",
-        "witnessKey": "C0"
-      },
-      {
-        "text": "C0 closure is the Whitehead link 5^2_1, volume 3.66386",
-        "witnessKey": "snappy.C0"
-      },
-      {
-        "text": "C2a closure has 2 components, linking number 3, and is T(2,6)",
+        "text": "C2a closure has 2 components, linking number 3, writhe 5, and is T(2,6)",
         "witnessKey": "C2a"
       },
       {
-        "text": "rows labelled (a) C0 and (b) C2a on a common scale"
+        "text": "K7 closure has 2 components, linking number 3, writhe 7, and is T(2,6)",
+        "witnessKey": "K7"
       },
       {
-        "text": "connector traces 2 (C0) and 5 (C2a); C2a bundle is m023",
+        "text": "both Markov-reduce to s0^6 in B2 (same Jones polynomial)",
+        "witnessKey": "K7_reduced s0^6 in B2 (positive Markov destabilisation of s0^6 s1)"
+      },
+      {
+        "text": "rows labelled (a) candidate K5 (C2a) and (b) candidate K7 on a common scale"
+      },
+      {
+        "text": "connector traces 5 (C2a, bundle m023) and 2 (K7 representative)",
         "witnessKey": "snappy"
       }
     ],
     "labels": [
-      "(a) C0, the least-crossing word",
-      "(b) C2a, the alternative word",
-      "Whitehead link 5^2_1",
-      "torus link T(2,6)"
+      "(a) candidate K5 (C2a)",
+      "(b) candidate K7",
+      "torus link T(2,6), writhe 5",
+      "torus link T(2,6), writhe 7"
     ]
   },
   "conventions": {

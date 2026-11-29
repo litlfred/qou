@@ -84,6 +84,7 @@ def simple_comps(kind):
         t=np.linspace(0,2*np.pi,400,endpoint=False); return [np.c_[np.cos(t),np.sin(t),0*t]]
     if kind=="4_1": return simple.circular_closed_braid([(0,1),(1,-1),(0,1),(1,-1)],3)
     if kind=="C0": return simple.circular_closed_braid([(0,1),(0,1),(1,-1),(0,1),(1,-1)],3)
+    if isinstance(kind,list): return simple.circular_closed_braid(kind,3)   # the word's own circular closure
     return simple.circular_closed_braid([(0,1)]*int(kind),2)
 def draw_simple(ax, kind, colours, x0, y0, scale):
     comps=simple_comps(kind); X=simple.crossings(comps)
@@ -155,7 +156,16 @@ if __name__=="__main__":
     fig("mu",WORDS["mu"],3,r"braid  $\mu=\sigma_0^4\sigma_1^{-1}$","closure (5 crossings)","fig-muon","4",r"torus link $T(2,4)$")
     fig("V2",WORDS["V2"],3,r"braid  $V^2=(\sigma_0\sigma_1^{-1})^2$","closure (4 crossings)","fig-figure-eight","4_1",r"figure-eight knot $4_1$")
     print("ok")
-    fig_rows([(WORDS["C0"],3,r"braid  $\mathrm{C0}=\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$","closure (5 crossings)","C0","Whitehead link $5^2_1$"),
-              (WORDS["C2a"],3,r"braid  $\mathrm{C2a}=\sigma_0^6\sigma_1^{-1}$","closure (7 crossings)","6",r"torus link $T(2,6)$")],
-             "fig-tau-candidates",["(a) C0, the least-crossing word","(b) C2a, the alternative word"])
+    fig_rows([(WORDS[k],3,r"braid  $\mathrm{%s}=%s$"%(k,tex),"closure (%d crossings)"%len(WORDS[k]),sk,lab)
+              for k,tex,sk,lab in [
+                ("C0",r"\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}","C0",r"Whitehead link $5^2_1$, lk 0"),
+                ("C1",r"\Delta^5=(\sigma_0\sigma_1\sigma_0)^5",WORDS["C1"],r"non-hyperbolic, lk 5"),
+                ("C2b",r"\sigma_0^6\sigma_1","6",r"torus link $T(2,6)$, lk 3"),
+                ("C3a",r"\sigma_0^{-2}\sigma_1\sigma_0^3\sigma_1",WORDS["C3a"],r"Whitehead link $5^2_1$, lk 0"),
+                ("C3b",r"\sigma_0^{-1}\sigma_1\sigma_0^{-1}\sigma_1^4",WORDS["C3b"],r"link $7^2_1$, lk 1"),
+                ("C3c",r"\sigma_0^{-1}\sigma_1^2\sigma_0^{-1}\sigma_1^3",WORDS["C3c"],r"link $7^2_4$, lk 0")]],
+             "fig-tau-excluded",["(a) C0, the earlier tau word","(b) C1","(c) C2b","(d) C3a","(e) C3b","(f) C3c"])
+    fig_rows([(WORDS["C2a"],3,r"braid  $K_5=\mathrm{C2a}=\sigma_0^6\sigma_1^{-1}$","closure (7 crossings)","6",r"torus link $T(2,6)$, writhe 5"),
+              (WORDS["K7"],3,r"braid  $K_7=\sigma_0^5\sigma_1\sigma_0$","closure (7 crossings)","6",r"torus link $T(2,6)$, writhe 7")],
+             "fig-tau-candidates",["(a) candidate $K_5$ (C2a)","(b) candidate $K_7$"])
     print("tau ok")

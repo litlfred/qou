@@ -10,8 +10,15 @@ WORDS = {
   "mu":  [(0,1)]*4 + [(1,-1)],                # s0^4 s1^-1
   "V":   [(0,1),(1,-1)],                      # s0 s1^-1
   "V2":  [(0,1),(1,-1),(0,1),(1,-1)],         # (s0 s1^-1)^2
-  "C0":  [(0,1)]*2 + [(1,-1),(0,1),(1,-1)],   # ruled tau word s0^2 s1^-1 s0 s1^-1
-  "C2a": [(0,1)]*6 + [(1,-1)],               # backup tau candidate s0^6 s1^-1
+  "C0":  [(0,1)]*2 + [(1,-1),(0,1),(1,-1)],   # former ruled tau word, excluded by lk = generation
+  "C2a": [(0,1)]*6 + [(1,-1)],               # tau candidate K5 (writhe 5) s0^6 s1^-1
+  # earlier tau candidates, all excluded (report-7B): grade7b.py NAMED, 1-indexed there
+  "C1":  [(0,1),(1,1),(0,1)]*5,               # Delta^5
+  "C2b": [(0,1)]*6 + [(1,1)],
+  "C3a": [(0,-1),(0,-1),(1,1),(0,1),(0,1),(0,1),(1,1)],
+  "C3b": [(0,-1),(1,1),(0,-1),(1,1),(1,1),(1,1),(1,1)],
+  "C3c": [(0,-1),(1,1),(1,1),(0,-1),(1,1),(1,1),(1,1)],
+  "K7":  [(0,1)]*5 + [(1,1),(0,1)],          # tau candidate K7 (writhe 7) s0^5 s1 s0, report-7B
   "g":   [(0,1)]*3 + [(1,-1)] + [(0,-1)]*2,   # s0^3 s1^-1 s0^-2 = s0^2 V s0^-2
 }
 def inv(w): return [(i,-e) for (i,e) in reversed(w)]

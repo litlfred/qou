@@ -139,6 +139,7 @@ export default chapter({
         "muon-braid-closure-figure",
         "figure-eight-braid-closure-figure",
         "tau-candidates-braid-closure-figure",
+        "tau-excluded-braid-closure-figure",
         "interaction-sector-taxonomy",
         "fusion-process",
         "binding-knots-visual-inventory",
