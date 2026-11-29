@@ -33,7 +33,7 @@ derived hadronic scale. The decay kinematics
 $m_{\mathfrak n} - m_{\mathfrak p} = Q_\beta + m_e$ then give
 $\Delta m \approx 0.8364$ MeV, about $35.3\%$ below the measured value. That
 route uses $E_0$ in place of $(\mathrm{H}_\alpha)$. It fixes the size, not the
-sign: on its own it does not make the neutron the heavier nucleon. The two
+sign: on its own it does not make the :refterm[neutron]{#categorical-neutron} the heavier nucleon. The two
 values come from different constructions, and neither is selected by its
 residual.
 

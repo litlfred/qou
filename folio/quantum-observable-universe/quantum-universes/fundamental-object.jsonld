@@ -29,6 +29,9 @@
     "self-dual",
     "tannaka-krein"
   ],
+  "defines": [
+    "fundamental-object"
+  ],
   "leanRef": "qou:QOU.FundamentalObject",
   "text": "fundamental-object.md",
   "leanSource": "fundamental-object.lean",

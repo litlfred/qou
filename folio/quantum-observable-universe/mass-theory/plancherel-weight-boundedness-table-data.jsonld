@@ -13,7 +13,7 @@
   ],
   "label": "tbl:plancherel-weight-boundedness-table-data",
   "kind": "table",
-  "title": "Data table from prop:plancherel-weight-boundedness",
+  "title": "Classical Plancherel weights $w_\\lambda = (\\dim V_\\lambda)^2/n!$ and partition depths at $n = 3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
   ],

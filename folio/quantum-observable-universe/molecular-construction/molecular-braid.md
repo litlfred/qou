@@ -1,4 +1,4 @@
-Let $\mathcal{A}_1, \ldots, \mathcal{A}_k$ be pre-computed atomic braids with strand counts $n_i = A_i + Z_i$. The **molecular braid** is the element
+Let $\mathcal{A}_1, \ldots, \mathcal{A}_k$ be pre-computed atomic braids with strand counts $n_i = A_i + Z_i$. The **:defterm[molecular braid]{#molecular-braid}** is the element
 
 $$
   \mathcal{M}(A_1, \ldots, A_k; \mathcal{B}) \;\in\; H_{N_{\mathrm{mol}}}(q), \qquad N_{\mathrm{mol}} = \sum_{i=1}^{k} n_i
@@ -6,9 +6,9 @@ $$
 
 constructed iteratively as follows:
 
-1. **Atomic assembly.** Embed each atomic braid $\mathcal{A}_i \in H_{n_i}(q)$ into $H_{N_{\mathrm{mol}}}(q)$ using the standard inclusion $\iota_i$ that shifts generator indices.
+1. **Atomic assembly.** Embed each :refterm[atomic braid]{#atomic-braid} $\mathcal{A}_i \in H_{n_i}(q)$ into $H_{N_{\mathrm{mol}}}(q)$ using the standard inclusion $\iota_i$ that shifts generator indices.
 2. **Inter-atomic crossings.** For each pair of atoms $(i, j)$ with $i < j$, apply the inter-atomic crossing operators determined by the molecular crossing table.
-3. **Shared-electron Hopf linking.** For each covalent bond $b \in \mathcal{B}$ connecting atoms $i$ and $j$ with bond order $k_b$, select $k_b$ electron trefoils from atom $i$ and Hopf-link them to atom $j$.
+3. **Shared-electron Hopf linking.** For each :refterm[covalent bond]{#covalent-bond-types} $b \in \mathcal{B}$ connecting atoms $i$ and $j$ with bond order $k_b$, select $k_b$ :refterm[electron]{#electron-knot} trefoils from atom $i$ and Hopf-link them to atom $j$.
 4. **Iterative reduction.** After each assembly step, apply Gröbner–Shirshov reduction to normal form before proceeding to the next step.
 
 Equivalently, $\mathcal{M} = \mathrm{NF}\bigl(\prod_i \iota_i(\mathcal{A}_i) \cdot \prod_{i<j} C_{\mathrm{mol}} \cdot \prod_b L_b\bigr)$.

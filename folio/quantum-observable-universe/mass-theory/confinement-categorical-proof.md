@@ -49,7 +49,7 @@ obstruction to extracting a non-central element through the GB
 filtration, just as the QCD string tension is the obstruction to
 extracting an isolated quark.*
 
-**Curvature-rank as confinement layer.**
+**:refterm[Curvature-rank]{#curvature-rank} as confinement layer.**
 
 *The strata $J^k / J^{k+1}$ index confinement layers: higher $k$
 corresponds to greater commutator depth and stronger obstruction to
@@ -60,7 +60,7 @@ analogous to the gluon condensate.*
 
 **Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula) (a conjecture) — predictive consequence.**
 
-*The hadron mass formula
+*The :refterm[hadron]{#hadron} mass formula
 ([unified mass formula](#conj:unified-curvature-rank-mass-formula))
 $\mathfrak{m}_{q,\mathcal{K}} = \sum_k \alpha_k \cdot
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$

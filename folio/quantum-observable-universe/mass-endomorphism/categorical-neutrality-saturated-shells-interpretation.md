@@ -12,7 +12,7 @@ The conjecture reformulates this homologically. Instead of verifying $\Phi_n$ wi
 
 ## Global topological neutrality
 
-The refactor identifies $\Phi_n$ as the global section of the mass functor over $\mathbf{C}$ ([rem:phi-n-global-section](#rem:phi-n-global-section)). A non-trivial full-twist action propagates unbounded ribbon flux through the brane tower. Finite observable mass demands global topological neutrality at saturation.
+Globally, $\Phi_n$ is identified as the global section of the mass functor over $\mathbf{C}$ ([$\Phi_n$ as global section of the mass functor](#rem:phi-n-global-section)). A non-trivial full-twist action propagates unbounded ribbon flux through the brane tower. Finite observable mass demands global topological neutrality at saturation.
 
 ## Operator-level support
 

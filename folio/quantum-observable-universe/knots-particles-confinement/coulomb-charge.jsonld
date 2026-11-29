@@ -24,6 +24,9 @@
     "asymmetry",
     "skein"
   ],
+  "defines": [
+    "coulomb-charge"
+  ],
   "leanRef": "qou:QOU.Braiding.CoulombCharge",
   "text": "coulomb-charge.md",
   "leanSource": "coulomb-charge.lean",

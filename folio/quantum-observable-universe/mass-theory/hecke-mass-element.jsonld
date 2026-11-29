@@ -26,7 +26,10 @@
     "fibre-functor",
     "schur-weyl"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.HeckeMassElement.HeckeMassElement",
+  "defines": [
+    "hecke-mass-element"
+  ],
+  "leanRef": "qou:QOU.Braiding.HeckeMassElement",
   "text": "hecke-mass-element.md",
   "leanSource": "hecke-mass-element.lean",
   "provenance": "authored"

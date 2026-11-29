@@ -28,6 +28,9 @@
     "deformation",
     "fibre-coordinate"
   ],
+  "defines": [
+    "aether-parameter"
+  ],
   "leanRef": "qou:QOU.AetherParameter",
   "text": "substrate-parameter.md",
   "leanSource": "substrate-parameter.lean",

@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Local shadow-price ordering $\\preceq_q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-unstable-atom"
+    "papers/quantum-observable-universe/blocks/def-unstable-atom",
+    "papers/quantum-observable-universe/blocks/def-knot-operator-energy"
   ],
   "tags": [
     "ordering",
@@ -24,7 +25,10 @@
     "continuity",
     "phase-boundary"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering",
+  "defines": [
+    "local-shadow-ordering"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.LocalShadowOrdering",
   "text": "local-shadow-ordering.md",
   "leanSource": "local-shadow-ordering.lean",
   "provenance": "authored"

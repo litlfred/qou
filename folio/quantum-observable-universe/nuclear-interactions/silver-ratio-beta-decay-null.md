@@ -1,4 +1,4 @@
-*Let $q$ be the aether parameter, $h = q - q^{-1}$ the Hecke skein
+*Let $q$ be the :refterm[aether parameter]{#aether-parameter}, $h = q - q^{-1}$ the Hecke skein
 parameter, and $\mathfrak{E}_\times(q) = \tfrac{1}{2}(q - q^{-1}) = h/2$ the
 per-crossing energy. Then:*
 
@@ -21,8 +21,8 @@ $$
 $$
 
 *that is, if and only if each crossing carries either **zero** or **unit**
-energy. The two roots are $q = 1$ (undeformed aether, $\mathfrak{E}_\times =
-0$) and $q = 1 + \sqrt{2}$, the **silver mean** (unit crossing energy); the
+energy. The two roots are $q = 1$ (undeformed :refterm[aether]{#aether}, $\mathfrak{E}_\times =
+0$) and $q = 1 + \sqrt{2}$, the **silver mean** (unit :refterm[crossing energy]{#crossing-energy}); the
 conjugate root $q = 1 - \sqrt{2}$ is negative and outside the aether range.*
 
 *The crossing-energy form is equivalent to the $h$-form by
@@ -32,7 +32,7 @@ $x \mapsto x^2$.*
 *At $q = 1 + \sqrt{2}$:*
 
 1. *The Hecke quadratic $\sigma^2 = h\sigma + 1$ becomes $\sigma^2 = 2\sigma + 1$. The generator $\sigma$ has eigenvalues equal to the silver-ratio conjugates themselves.*
-2. *Proton and neutron single-wrap Markov traces become equal: $\mathrm{net}(p) = \mathrm{net}(n) = 1 - h/2 = 1 - \mathfrak{E}_\times = 0$.*
+2. *:refterm[Proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} single-wrap Markov traces become equal: $\mathrm{net}(p) = \mathrm{net}(n) = 1 - h/2 = 1 - \mathfrak{E}_\times = 0$.*
 
 *Behaviour of the mass formula at the two roots. The volume term carries
 $\hbar_q = 1 - q^{-1}$ in the denominator as $\mathrm{Vol}/\hbar_q^{2}$. At

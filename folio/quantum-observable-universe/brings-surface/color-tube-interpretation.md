@@ -1,4 +1,4 @@
-The terminology *color tube* reflects two geometric features.
+The terminology *:refterm[color tube]{#color-tube-fibers}* reflects two geometric features.
 
 **Color.**
 The coordinates $r, g, b$ label the three color degrees of freedom. These correspond, via the $S_3$ subgroups of $S_5$ ([braid group action](#rem:braid-group-action)(iii)), to the three colour charges of quantum chromodynamics. The color coordinates $x_2, x_3, x_4$ of the QOU $4$-tuple ([Bring's QOU 4-tuple](#rem:brings-qou-4tuple)) descend to $c_r = w_2 - z$, $c_g = w_3 - z$, $c_b = w_4 - z$ upon shifting by the spacetime ratio $z$.

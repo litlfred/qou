@@ -5,6 +5,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:inter-shell-operator",
+  defines: ["inter-shell-operator"],
   title: "Inter-shell torus-knot operator $\\Phi_{\\mathrm{shell}}^{(\\ell)}$",
   tags: [
     "torus-knot",
@@ -15,7 +16,7 @@ export default definition({
     "nuclear-structure",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.InterShellOperator",
+    ref: "qou:QOU.Archimedean.InterShellOperator",
     validation: "not_checked",
   },
   uses: ["def:chebyshev-torus-coefficients"],

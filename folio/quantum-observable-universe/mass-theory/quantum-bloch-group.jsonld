@@ -23,6 +23,9 @@
     "references/neumann2004",
     "references/kirillov1995"
   ],
+  "defines": [
+    "quantum-bloch-group"
+  ],
   "leanRef": "qou:QOU.QuantumBlochGroup",
   "text": "quantum-bloch-group.md",
   "leanSource": "quantum-bloch-group.lean",

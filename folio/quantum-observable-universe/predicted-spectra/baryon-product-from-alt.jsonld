@@ -32,7 +32,7 @@
     "categorical",
     "archimedean-universe"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.baryonProductFromAlt",
+  "leanRef": "qou:QOU.Archimedean.baryonProductFromAlt",
   "text": "baryon-product-from-alt.md",
   "leanSource": "baryon-product-from-alt.lean",
   "provenance": "authored"

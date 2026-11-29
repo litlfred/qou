@@ -26,6 +26,9 @@
     "cohomology",
     "lifting"
   ],
+  "defines": [
+    "yekutieli-lifting-condition"
+  ],
   "leanRef": "qou:QOU.YekutieliLiftingCondition",
   "text": "yekutieli-lifting-condition.md",
   "leanSource": "yekutieli-lifting-condition.lean",

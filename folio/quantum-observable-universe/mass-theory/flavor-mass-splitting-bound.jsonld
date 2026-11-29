@@ -25,7 +25,7 @@
     "substrate-bound",
     "splitting-only"
   ],
-  "leanRef": "qou:QOU.Confinement.FlavorDressing.flavor_mass_splitting_bound",
+  "leanRef": "qou:QOU.FlavorDressing.flavor_mass_splitting_bound",
   "text": "flavor-mass-splitting-bound.md",
   "provenance": "authored"
 }

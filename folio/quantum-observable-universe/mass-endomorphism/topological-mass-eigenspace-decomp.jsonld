@@ -30,7 +30,7 @@
     "multiplicative-integral",
     "mass"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.LiftingDescentRoot.tm_eigenspace_decomp_norm_le",
+  "leanRef": "qou:QOU.LiftingDescent.tm_eigenspace_decomp_norm_le",
   "text": "topological-mass-eigenspace-decomp.md",
   "leanSource": "topological-mass-eigenspace-decomp.lean",
   "provenance": "authored"

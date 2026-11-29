@@ -31,7 +31,7 @@
     "categorical-derivation",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.C2Structural.c_2_eq_neg_one_structural",
+  "leanRef": "qou:QOU.QBeta.C2Structural.c_2_eq_neg_one_structural",
   "text": "q-beta-c-2-eq-neg-one-structural.md",
   "leanSource": "q-beta-c-2-eq-neg-one-structural.lean",
   "provenance": "authored"

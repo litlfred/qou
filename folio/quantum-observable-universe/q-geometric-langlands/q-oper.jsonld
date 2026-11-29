@@ -26,6 +26,9 @@
     "oper",
     "q-deformation"
   ],
+  "defines": [
+    "q-oper"
+  ],
   "leanRef": "qou:QOU.QOper",
   "text": "q-oper.md",
   "leanSource": "q-oper.lean",

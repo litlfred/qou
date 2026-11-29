@@ -1,4 +1,4 @@
-| Nucleus | Transition type | $\log ft$ | Sub-link status | Residual |
+| :refterm[Nucleus]{#stable-nucleus} | Transition type | $\log ft$ | Sub-link status | Residual |
 |---------|----------------|-----------|-----------------|----------|
 | ${}^{3}\mathrm{H}$ | Mirror (superallowed) | 3.05 | No sub-links ($A = 3$) | **1%** |
 | ${}^{14}\mathrm{C}$ | Shell-blocked ($n = 8$) | 9.04 | Breaks $n = 8$ closure | **17%** |

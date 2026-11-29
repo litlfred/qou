@@ -1,0 +1,501 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0612655v1",
+ "source": {
+  "file": "0612655v1.pdf",
+  "sha256": "fc7aebfdbb1332837e96eeb4bfc095647b8afc36ec7be61d74ae17d1b7562c4c",
+  "bytes": 352990,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:57:56Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes",
+  "ocr_pages": [
+   {
+    "page": 1,
+    "reason": "34 of 560 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 2,
+    "reason": "36 of 618 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 3,
+    "reason": "42 of 702 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 4,
+    "reason": "28 of 542 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 5,
+    "reason": "33 of 537 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 6,
+    "reason": "29 of 483 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 7,
+    "reason": "31 of 584 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 8,
+    "reason": "53 of 614 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 9,
+    "reason": "31 of 483 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 10,
+    "reason": "29 of 536 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 11,
+    "reason": "13 words mix Greek and Latin letters (\"d\u03c9\") in a en text: accents mapped through the wrong code page"
+   },
+   {
+    "page": 12,
+    "reason": "10 words mix Greek and Latin letters (\"\u03bbi\") in a en text: accents mapped through the wrong code page"
+   },
+   {
+    "page": 13,
+    "reason": "28 of 594 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 14,
+    "reason": "53 of 755 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 15,
+    "reason": "23 of 400 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 16,
+    "reason": "28 of 611 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 17,
+    "reason": "25 of 532 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 18,
+    "reason": "8 words mix Greek and Latin letters (\"\u03c9x\") in a en text: accents mapped through the wrong code page"
+   },
+   {
+    "page": 19,
+    "reason": "34 of 550 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 20,
+    "reason": "48 of 662 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 21,
+    "reason": "24 of 581 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 22,
+    "reason": "28 of 621 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 25,
+    "reason": "11 of 367 words are a stray single letter: the text layer splits words"
+   }
+  ],
+  "languages": [
+   "en"
+  ]
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0612655",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "21 Dec 2006"
+  },
+  "doi": null,
+  "title": "Homogeneous nearly K\u00e4hler manifolds",
+  "authors_raw": "Jean-Baptiste Butruille",
+  "title_lines": [
+   "Homogeneous nearly Kahler manifolds"
+  ],
+  "abstract": "We classify six-dimensional homogeneous nearly Kahler manifolds and give a positive answer to Gray and Wolf\u2019s conjecture: every homogeneous nearly Kahler manifold is a Riemannian 3-symmetric space equipped with its canonical almost Hermitian structure. The only four examples in di- mension 6 are S* x $\u00ae, the complex projective space CP\u00ae, the flag manifold F? and the sphere S\u00b0. We develop, about each of these spaces, a distinct aspect of nearly Kahler geometry and make in the same time a sharp description of its specific homogeneous structure.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181109022326-05'00'"
+  },
+  "title_raw": "Homogeneous nearly K\u00e4hler manifolds",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "are S 3 \u00d7 S 3 spa e C P 3 sphere S 6 on S 6 at S 6 of G 2 us S 6 \u2243 G 2 /SU (3) set \u2111\u2282 O ). of SU (3) generalizes S 6 spa es G/H Indeed, G and H that H some s : G \u2192 G . to s spa e Z",
+   "outline": "Preliminaries",
+   "text": "Homogeneous nearly K\u00e4hler manifolds",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Preliminaries",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "S3 S3",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Twistors spaces",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "The 6-sphere",
+   "page": 16,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 1,
+   "title": "Classification",
+   "page": 19,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 8096,
+   "n_words": 1338,
+   "label_start": "1",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-000-preliminaries",
+   "number": null,
+   "title": "Preliminaries",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 13,
+   "n_chars": 20086,
+   "n_words": 3706,
+   "label_start": "4",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-001-twistors-spaces",
+   "number": null,
+   "title": "Twistors spaces",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 17,
+   "n_chars": 10911,
+   "n_words": 1980,
+   "label_start": "13",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-002-the-6-sphere",
+   "number": null,
+   "title": "The 6-sphere",
+   "level": 1,
+   "page_start": 17,
+   "page_end": 19,
+   "n_chars": 2985,
+   "n_words": 541,
+   "label_start": "17",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-003-classification",
+   "number": null,
+   "title": "Classification",
+   "level": 1,
+   "page_start": 19,
+   "page_end": 25,
+   "n_chars": 16088,
+   "n_words": 2778,
+   "label_start": "19",
+   "label_end": "25"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 5,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 5,
+  "chars_total": 58166,
+  "furniture_lines_stripped": 0
+ }
+}

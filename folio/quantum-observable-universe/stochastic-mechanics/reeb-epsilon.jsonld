@@ -30,6 +30,9 @@
     "categorical-primitive",
     "classical-limit"
   ],
+  "defines": [
+    "reeb-epsilon"
+  ],
   "leanRef": "qou:QOU.BringsSurface.ReebEpsilon",
   "text": "reeb-epsilon.md",
   "leanSource": "reeb-epsilon.lean",

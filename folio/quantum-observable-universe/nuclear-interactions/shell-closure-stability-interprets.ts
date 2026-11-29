@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:shell-closure-stability-interprets",
+  uses: ["def:dressed-particle"],
   title:
     "Physical interpretation of shell-closure stability: periodicity, inertness, ionisation peaks",
   tags: [

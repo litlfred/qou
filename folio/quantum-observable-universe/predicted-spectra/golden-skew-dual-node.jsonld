@@ -25,7 +25,7 @@
     "stability-margin",
     "substrate-parameter"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.golden_skew_dual_node",
+  "leanRef": "qou:QOU.Archimedean.golden_skew_dual_node",
   "text": "golden-skew-dual-node.md",
   "leanSource": "golden-skew-dual-node.lean",
   "provenance": "authored"

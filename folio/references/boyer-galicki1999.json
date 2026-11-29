@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "boyer-galicki1999",
+  "library": {
+    "docId": "arxiv-hep-th-9810250v1",
+    "dir": "library/arxiv-hep-th-9810250v1",
+    "pdf": "library/arxiv-hep-th-9810250v1/9810250v1.pdf",
+    "stage": "candidates",
+    "pages": 59,
+    "sections": 34,
+    "arxiv": "hep-th/9810250v1"
+  },
+  "type": "article-journal",
+  "title": "3-Sasakian Manifolds",
+  "author": [
+    {
+      "family": "Boyer",
+      "given": "Charles P."
+    },
+    {
+      "family": "Galicki",
+      "given": "Krzysztof"
+    }
+  ],
+  "container-title": "Surveys in Differential Geometry",
+  "volume": "6",
+  "page": "123-284",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-th/9810250",
+  "note": "arXiv:hep-th/9810250v1, ingested at library/arxiv-hep-th-9810250v1/ (59 pp., 34 sections, 148 candidates)."
+}

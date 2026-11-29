@@ -155,6 +155,7 @@ theorem nzPoly₄₁_even : nzPoly₄₁.comp (-Polynomial.X) = nzPoly₄₁ := 
     the parity hypothesis is genuinely satisfied (not fabricated: `Φ₄₁` IS even).
     This is the §3b-cond parity class of `NeumannZagierParity`, NOT the keystone
     conjecture; no `SDeformedVolumeChannel` instance is produced. -/
+-- Ref: [neumann-zagier1985] §4, Lemma 4.1(b) (parity of the deformed cusp potential)
 noncomputable instance : QOU.Knot.NeumannZagierParity.NeumannZagierEvenPotential ℝ where
   potential := nzPoly₄₁
   even_potential := nzPoly₄₁_even

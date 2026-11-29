@@ -26,7 +26,7 @@
     "cobalt-60",
     "carbon-14"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.HalfLifeVerification.all_six_agree",
+  "leanRef": "qou:QOU.Archimedean.HalfLifeVerification.all_six_agree",
   "text": "hadron-half-life-verification.md",
   "leanSource": "hadron-half-life-verification.lean",
   "provenance": "authored"

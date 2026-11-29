@@ -26,6 +26,9 @@
     "non-abelian-stokes",
     "surface-integral"
   ],
+  "defines": [
+    "quantum-temperature"
+  ],
   "leanRef": "qou:QOU.Information.quantumTemperature",
   "text": "quantum-temperature.md",
   "leanSource": "quantum-temperature.lean",

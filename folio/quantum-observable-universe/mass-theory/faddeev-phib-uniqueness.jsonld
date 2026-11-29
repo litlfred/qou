@@ -27,7 +27,7 @@
     "rigidity",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
+  "leanRef": "qou:QOU.QBeta.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
   "text": "faddeev-phib-uniqueness.md",
   "provenance": "authored"
 }

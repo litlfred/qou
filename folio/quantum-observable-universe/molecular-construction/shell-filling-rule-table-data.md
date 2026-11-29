@@ -1,4 +1,4 @@
-| Electron | Carbon | Nitrogen | Oxygen |
+| :refterm[Electron]{#electron-knot} | Carbon | Nitrogen | Oxygen |
 |:---------|:-------|:---------|:-------|
 | $e_1$ | $\sigma_1^{-1}$ | $\sigma_1^{-1}$ | $\sigma_1^{-1}$ |
 | $e_2$ | $\sigma_0^{-1}$ | $\sigma_0^{-1}$ | $\sigma_0^{-1}$ |

@@ -16,7 +16,8 @@
   "title": "The classical limit functor $q \\to 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter-planck",
-    "papers/quantum-observable-universe/blocks/def-adelic-base-ring"
+    "papers/quantum-observable-universe/blocks/def-adelic-base-ring",
+    "papers/quantum-observable-universe/blocks/def-motivic-base-ring"
   ],
   "tags": [
     "classical-limit",
@@ -27,7 +28,10 @@
     "adelic-assembly",
     "realization-tower"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor",
+  "defines": [
+    "classical-limit-functor"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor",
   "text": "classical-limit-functor.md",
   "leanSource": "classical-limit-functor.lean",
   "provenance": "authored"

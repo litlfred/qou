@@ -25,6 +25,9 @@
     "threading-link",
     "molecular-braid"
   ],
+  "defines": [
+    "benzene-molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.BenzeneBraid",
   "text": "benzene-molecular-braid.md",
   "leanSource": "benzene-molecular-braid.lean",

@@ -13,7 +13,7 @@
   ],
   "label": "rem:mass-tower-open-problems-classes",
   "kind": "remark",
-  "title": "Lean classes carrying the four remaining mass-tower open problems as hypotheses",
+  "title": "Hypothesis classes packaging the four open problems of the mass tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode"
   ],

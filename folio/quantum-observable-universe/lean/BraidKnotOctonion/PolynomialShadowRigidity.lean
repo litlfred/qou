@@ -81,7 +81,8 @@ rigidity.
 Scope-(a) throughout: this constrains what the *fibre data* can pin. It excludes
 no ingredient and refutes no route.
 
--- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+-- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716 (Theorem 4.9 root-of-unity specialization & Conjecture 5.1)
+-- Ref: [habiro2008] (Habiro cyclotomic ring)
 -- Ref: [fintushelstern1990] https://doi.org/10.1112/plms/s3-61.1.109
 -- Ref: [leitner2026] docs/audits/2026-07-17-habiro-interpolation-wlambda.md
 -/

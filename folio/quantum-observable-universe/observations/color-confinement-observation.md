@@ -6,7 +6,7 @@ In the Descartes universe, this geometric constraint transplants to the Skein al
 See [Table](#tbl:color-confinement-observation-table-data).
 
 **Three-color canonicity.**
-The automorphism group $S_5$ of Bring's surface contains exactly three conjugate $S_3$ subgroups. Each subgroup is the quotient of the trefoil knot group restricted to one color fiber. The number three arises from geometric structure:
+The automorphism group $S_5$ of :refterm[Bring's surface]{#brings-surface} contains exactly three conjugate $S_3$ subgroups. Each subgroup is the quotient of the trefoil knot group restricted to one color fiber. The number three arises from geometric structure:
 1. The degree of the Bring curve is $5$ (quintic in $\mathbb{P}^4$).
 2. The resolvent structure factors as $5 = 1 + 1 + 3$ (one spacetime base, one longitudinal backbone, three chiral fibers).
 3. The $S_5$ subgroup structure contains three $S_3$ subgroups permuted by the remaining generators.
@@ -15,7 +15,7 @@ In the CIE diagram, three primaries model human color vision. In this paper, the
 
 **Confinement strength.**
 The Skein asymmetry $q - q^{-1}$ controls the necessity of negative coefficients:
-- At $q = 1$ (classical limit): the Skein relation simplifies to $[L_+] = [L_-]$. All coefficients can be made positive. Confinement vanishes. Individual colors are separately observable.
+- At $q = 1$ (:refterm[classical limit]{#classical-limit-functor}): the Skein relation simplifies to $[L_+] = [L_-]$. All coefficients can be made positive. Confinement vanishes. Individual colors are separately observable.
 - At $q = q_0$ (Descartes value): $q - q^{-1} = 0.209$. This produces roughly $20\%$ negativity in Skein coefficients. Individual quarks have negative $\tau$-evaluations and remain confined.
 - At $q \to \infty$: negativity saturates and confinement becomes absolute.
 
@@ -28,7 +28,7 @@ $$
   P_{\mathrm{isolation}} \sim (-q^{-1})^n \to 0
 $$
 
-This decays exponentially in the number of crossings. The proton consists of three trefoils linked by $T_{2,9}$, forming a Borromean structure. It requires $9$ binding crossings from the force carrier and $9$ matter crossings from the three trefoils, giving
+This decays exponentially in the number of crossings. The :refterm[proton]{#categorical-proton} consists of three trefoils linked by $T_{2,9}$, forming a Borromean structure. It requires $9$ binding crossings from the force carrier and $9$ matter crossings from the three trefoils, giving
 
 $$
   P_{\mathrm{isolation}} \sim q^{-18} \approx 0.153

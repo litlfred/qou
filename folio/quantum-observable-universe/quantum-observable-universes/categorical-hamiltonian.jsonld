@@ -25,6 +25,9 @@
     "reeb",
     "phase-space"
   ],
+  "defines": [
+    "categorical-hamiltonian"
+  ],
   "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.canonicalHamiltonian",
   "text": "categorical-hamiltonian.md",
   "leanSource": "categorical-hamiltonian.lean",

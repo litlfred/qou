@@ -28,6 +28,7 @@
     "poisson-lie",
     "comultiplication"
   ],
+  "leanRef": "leitner2005:Leitner2005.StrongMult.strongMult_prim_iff",
   "text": "strong-multiplicativity-poisson-lie.md",
   "provenance": "authored"
 }

@@ -1,4 +1,4 @@
-**Proton sub-shell filling sequence per row.** This table gives the
+**:refterm[Proton]{#categorical-proton} sub-shell filling sequence per row.** This table gives the
 column ordering used by the knot-centric periodic table
 ([knot-centric table](#rem:knot-centric-table)): for each nuclear
 row, the Mayer--Jensen sub-shells are listed in their left-to-right

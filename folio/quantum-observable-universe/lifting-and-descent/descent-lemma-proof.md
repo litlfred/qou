@@ -23,7 +23,7 @@ Hermitian Yang--Mills equations on $\mathcal{S}_{n-1}$ as it did at level $n{-}1
 *Step 3: The base level.*
 At $n = 1$ the restricted object is $A_0 = A$ itself, so its Frobenius form and the
 vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ are those of the
-original quantum observable universe. At $n \ge 2$ the object $A_{n-1}$ carries no
+original :refterm[quantum observable universe]{#quantum-observable-universe}. At $n \ge 2$ the object $A_{n-1}$ carries no
 required Frobenius form, and nothing further is claimed.
 
 *Step 4: The :refterm[descent]{#descent} homomorphism.*

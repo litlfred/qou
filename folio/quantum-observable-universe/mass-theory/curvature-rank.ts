@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:curvature-rank",
+  defines: ["curvature-rank"],
   title: "Curvature-rank $r(T_w)$",
   lean: {
     ref: "qou:QOU.WedderburnMass.curvatureRank",

@@ -16,7 +16,7 @@ $$
 
 *$C_{\dim_q}$ is categorical in three distinct senses:*
 
-1. *The Frobenius pairing $\tau \colon A \otimes A \to \mathbb{C}$
+1. *The :refterm[Frobenius pairing]{#frobenius-pairing} $\tau \colon A \otimes A \to \mathbb{C}$
    is a morphism in the :refterm[monoidal category]{#monoidal-category} of $A$-bimodules;
    $C_{\dim_q}$ is built from it by universal constructions
    (central idempotents + duality).*
@@ -117,7 +117,7 @@ $\sigma_w$ representing $\varrho$.  This is both a **feature** and a
 **limitation**:*
 
 * *Feature (universality):* *Every vortex on $H_3(R, q)$ —
-  proton $(uud)$, neutron $(udd)$, any nucleon-like trefoil —
+  :refterm[proton]{#categorical-proton} $(uud)$, :refterm[neutron]{#categorical-neutron} $(udd)$, any nucleon-like trefoil —
   inherits the same additive offset, $(2 + 1/[2]_q) \cdot m_e$ with
   every block included (not available at $z = q^3/(q^2+1)$, see above).  Mass differences between nucleons come entirely
   from the descended $|\mathrm{tr}_M|$ and brane-tower pieces,
@@ -136,7 +136,7 @@ $\sigma_w$ representing $\varrho$.  This is both a **feature** and a
 ([unified knot mass](#thm:knot-mass-formula-unified)) therefore has
 three tiers:*
 
-1. *Vortex-specific: descended $|\mathrm{tr}_M(\sigma_w)|$ and brane
+1. *Vortex-specific: descended $|\mathrm{tr}_M(\sigma_w)|$ and :refterm[brane]{#brane}
    tower $\sum \Phi_q$.*
 2. *Algebra-specific (but vortex-independent): Frobenius
    co-Casimir $\tau(C_{\dim_q}^{(A)})$.*
@@ -146,7 +146,7 @@ three tiers:*
 
 **Consistency.**
 
-1. *At $q = 1$ (classical limit): $\dim_q \to d_\lambda$ and
+1. *At $q = 1$ (:refterm[classical limit]{#classical-limit-functor}): $\dim_q \to d_\lambda$ and
    $\tau(p_\lambda) \to d_\lambda^2/|G|$ (normalised group-algebra trace), so
    $C_{\dim_q}$ reduces to $\sum_\lambda |G|/d_\lambda^3 \cdot p_\lambda$
    and its trace is $\sum_\lambda 1/d_\lambda$ — the classical

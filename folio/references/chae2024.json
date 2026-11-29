@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chae2024",
+  "library": {
+    "docId": "arxiv-2303.08330v2",
+    "dir": "library/arxiv-2303.08330v2",
+    "pdf": "library/arxiv-2303.08330v2/2303.08330v2.pdf",
+    "stage": "candidates",
+    "pages": 17,
+    "sections": 11,
+    "arxiv": "2303.08330v2"
+  },
+  "type": "article-journal",
+  "title": "A Cable Knot and BPS-Series II",
+  "author": [
+    {
+      "family": "Chae",
+      "given": "John"
+    }
+  ],
+  "container-title": "Experimental Mathematics",
+  "volume": "34",
+  "issue": "1",
+  "page": "1-12",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1080/10586458.2023.2300432",
+  "URL": "https://doi.org/10.1080/10586458.2023.2300432",
+  "note": "arXiv:2303.08330 [math.GT]. Crossref-verified DOI 10.1080/10586458.2023.2300432. Held at library/arxiv-2303.08330v2/. Rated supporting in the bean qou-jl8h library relevance triage (BPS q-series for cables of the figure-eight knot)."
+}

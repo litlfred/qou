@@ -22,6 +22,9 @@
     "connection",
     "deformation"
   ],
+  "defines": [
+    "categorical-q-connection"
+  ],
   "leanRef": "qou:QOU.CategoricalQConnection",
   "text": "categorical-q-connection.md",
   "leanSource": "categorical-q-connection.lean",

@@ -23,7 +23,7 @@
     "local-constancy",
     "phase-boundary"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ConfinementLocalConstancy",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementLocalConstancy",
   "text": "confinement-local-constancy.md",
   "leanSource": "confinement-local-constancy.lean",
   "provenance": "authored"

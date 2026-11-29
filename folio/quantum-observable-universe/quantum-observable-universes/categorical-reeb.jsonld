@@ -25,6 +25,9 @@
     "reeb",
     "derivation"
   ],
+  "defines": [
+    "categorical-reeb"
+  ],
   "leanRef": "qou:QOU.CategoricalReeb",
   "text": "categorical-reeb.md",
   "leanSource": "categorical-reeb.lean",

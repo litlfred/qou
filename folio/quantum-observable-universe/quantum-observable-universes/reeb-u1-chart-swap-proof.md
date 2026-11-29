@@ -13,7 +13,7 @@ image is a one-dimensional connected subgroup, hence a $U(1)$.
 construction ([Constructive Reeb derivation on Bring's coordinate
 ring](#ex:categorical-reeb-brings)), the Reeb generator
 $\xi = e_3 \in \mathfrak{su}(2)$ is the infinitesimal generator of
-the maximal torus $T_q \subset G_q$. The one-parameter group
+the :refterm[maximal torus]{#maximal-torus} $T_q \subset G_q$. The one-parameter group
 $\phi_t = \exp(t \xi) \subset G_q$ is therefore exactly $T_q$
 (as a real one-parameter group). Its induced action on
 $\mathbb{P}(V) = G_q / T_q$ is the standard $T_q$-action of Step 1.

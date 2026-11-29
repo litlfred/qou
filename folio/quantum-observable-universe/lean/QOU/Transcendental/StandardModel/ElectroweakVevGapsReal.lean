@@ -52,7 +52,7 @@ class EwVevReducedHypotheses (q Nv treeTerm zeroMode s c αloop b0 : ℝ) (k : �
   sector_group : b0 = oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)
   /-- Sign rule `s = −sgn b₀`. -/
   sign_rule : s = signRule b0
-  c_loop : c = (ewHbarQ q) ^ 2
+  c_loop : c = (hbarQ q) ^ 2
   self_consistency : αloop * Nv = 1
 
 /-- **The reduced hypotheses imply `EwVevHypotheses`.** -/

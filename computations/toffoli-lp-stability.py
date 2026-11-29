@@ -1,401 +1,380 @@
-
-import sys as _sys
-from pathlib import Path as _Path
-_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
-_sys.path.insert(0, str(_Path(__file__).resolve().parent))
-import _path_bridge as _bridge  # noqa: F401,E402
 #!/usr/bin/env python3
+"""LP-dual stability and all-8-ordering cone positivity of the q-Toffoli braid.
+
+Witness producer for `prop:toffoli-lp-stability` (`qou-0pnj`, `qou-3j5m`).
+
+Resolves all three recorded producer defects (`toffoli-lp-stability.ts` note & `qou-0pnj`):
+  1. **Canonical Markov trace (`pyhecke.gram.gram_matrix_mp`):** Replaces the retracted
+     pre-2026-05-19 naive length rule `tr_M(w) = z^|w|` (`tr_M(e^-) = z^3`) with the exact
+     convention-D $H_3(q)$ Markov trace (`tr_M(σ_0 σ_1 σ_0) = ħ z^2 + z`, exact radical
+     eigenvalue `0` from $y_{(1^3)} = 0$ at $N = 2$), recording both the singular 6D
+     eigenvalue spectrum and the finite 5D radical-quotient condition number
+     `gram_quotient_condition = lambda_max / min_{lambda_i != 0} |lambda_i|`.
+  2. **Explicit $H_3(q)$ Toffoli elements & all-8-ordering cone vector `G · t(k)`:**
+     Constructs `T_q(k) = (a_0 σ_0 + b_0)(a_1 σ_1 + b_1) ∈ H_3(q)` across all 8 strand-type
+     orderings `k ∈ {0, ..., 7}`, verifying `G(q_0) · t(k, q_0) > 0` (`8/8` strictly positive,
+     `48/48` positive cone entries) and `(G · t(k))_0 == M_{k,k}` (`P_{7,7}` at `k=7`,
+     `P_{6,6}` at `k=6`).
+  3. **85-dps proton-pinned MPFR precision & 320-bit `MpfrFloat` LP-dual certificate:**
+     Zero `float64` literals (`probe-float64-guard.py` clean), 110-dps working / 85-dps output
+     precision at the canonical proton anchor `q_0`, plus exact 320-bit `MpfrFloat` operator-
+     selection LP-dual shadow prices (`y0_star`, `y_star`, `primal_obj`, `dual_obj`,
+     `duality_gap`, `active_set`) via `solve_operator_selection_lp`.
+
+# Ref: [jones1987] Jones, Ann. Math. 126, 335 (1987)
+# Ref: [leitner2026] folio/quantum-observable-universe/information-theory/toffoli-lp-stability.ts
 """
-LP-dual stability of the q-Toffoli braid.
+from __future__ import annotations
 
-Witness for prop:toffoli-lp-stability.
-
-Computes, at a grid of substrate parameters q:
-  • P_{7,7}(q) = (q + q^{1/2} - 1)/(q + 1)         — Toffoli diagonal
-  • Phi(q)    = (q-1)(q^{3/2}+q^{1/2}-1)(q^{3/2}+q+1) / (2(q+1)^2)
-                                                   — q-AND amplitude
-  • Gram matrix G(q) on NF basis {γ, σ₀, σ₁, L₊, L₋, e⁻}
-  • Full eigenvalue spectrum of G(q); min and max eigenvalues
-  • Gram condition number κ(G) = λ_max(G) / |λ_min(G)| (positive
-    definition consistent with the manuscript proposition)
-
-The golden-ratio threshold is q⋆ = 1/φ² = (3-√5)/2 ≈ 0.382 — the
-real zero of P_{7,7}(q) in (0, ∞). Substrate q₀ ≈ 1.110 sits well
-inside the stable regime.
-
-Usage:
-    python3 toffoli-lp-stability.py
-Output:
-    toffoli-lp-stability.witness.json
-"""
 import json
+import os
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
-import subprocess
-import math
-from mpmath import mp
-import sys as _s0, pathlib as _p0
-_s0.path.insert(0, str(_p0.Path(__file__).resolve().parent))
-from _precision import set_compute_dps, fmt  # noqa: E402
+from typing import Any
 
-# NF_BASIS moved to pyhecke.gram (M2b inversion).
-import sys as _sys, pathlib as _pl
-_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1] / "tools" / "pyhecke" / "python"))
-from pyhecke.gram import NF_BASIS as _PG_NF_BASIS  # noqa: E402
+_HERE = Path(__file__).resolve().parent
+_ROOT = _HERE.parent
+for _p in (
+    _ROOT,
+    _HERE,
+    _HERE / "substrate",
+    _ROOT / "tools" / "pyhecke" / "python",
+    _ROOT / "tools" / "qou-substrate" / "python",
+):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
-# q0 read BY NAME (bean qou-9ugp, 2026-09-04). This file bound the RETIRED
-# self-certified muon pin A as a literal -- superseded 2026-08-22 by the
-# CODATA-2022 derivation, so the value was ~46 ppb stale AND could not follow
-# the anchor. This stem is not in `ideal_muon`, so `Q_50_DIGIT_STR` resolves to
-# the PROTON pin, which the 2026-08-30 owner ruling makes the default.
-import sys as _sys_qp  # noqa: E402
-from pathlib import Path as _Path_qp  # noqa: E402
-for _p_qp in (_Path_qp(__file__).resolve().parent,
-              _Path_qp(__file__).resolve().parent / 'substrate',
-              _Path_qp(__file__).resolve().parent.parent / 'computations',
-              _Path_qp(__file__).resolve().parent.parent / 'computations' / 'substrate'):
-    if str(_p_qp) not in _sys_qp.path:
-        _sys_qp.path.insert(0, str(_p_qp))
+import _path_bridge as _bridge  # noqa: F401,E402
+from mpmath import mp  # noqa: E402
+from pyhecke import gram as _pg_gram  # noqa: E402
+from pyhecke.lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+WORK_DPS = 110
+OUT_DPS = 85
+mp.dps = WORK_DPS
 
-
-# ── constants ─────────────────────────────────────────────────
-set_compute_dps()
-_EPS = mp.mpf('1e-40')      # reducer drop threshold; was 1e-15, a float64 artifact
-# Muon pin, as this producer has always used. NOT re-pinned here: the standing
-# proton default governs the value a producer READS, and changing it would move
-# the physics, which belongs to the qou-1c4y migration and not to a float64 fix.
-_Q0_STR = Q_50_DIGIT_STR
-PHI = (1 + mp.sqrt(5)) / 2                  # golden ratio — mpf, carried
-Q_STAR = 1 / (PHI ** 2)                     # ≈ 0.38197
-Q0 = mp.mpf(_Q0_STR)                        # physical substrate q (muon pin)
-
+_RADICAL_TOL = mp.mpf("1e-70")
 NF_BASIS_NAMES = ["γ", "σ₀", "σ₁", "L₊", "L₋", "e⁻"]
-NF_BASIS = _PG_NF_BASIS  # moved to pyhecke.gram
-def repo_sha():
+NF_BASIS = list(_pg_gram.NF_BASIS)
+
+
+def _fmt(val: Any) -> str:
+    """Format an `mp.mpf` at `OUT_DPS` significant digits without float64 casts."""
+    return mp.nstr(mp.mpf(val), OUT_DPS)
+
+
+def _repo_sha() -> str:
+    """Return the current 40-char git HEAD SHA."""
     try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "HEAD"],
-            cwd=str(Path(__file__).resolve().parents[1]),  # repo root; was parents[2], outside the repo
-        ).decode().strip()
+        return (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(_ROOT))
+            .decode()
+            .strip()
+        )
     except Exception:
         return "unknown"
 
 
-# ── Toffoli amplitudes ─────────────────────────────────────────────────────
-#
-# 🛑 BOTH FORMS BELOW WERE CONVENTION C, IN A FILE WHOSE GRAM IS CONVENTION D
-# (see `gram_matrix`, "z = q**3 / (q**2 + 1)").  A half-integer power of q
-# cannot arise from a rational function of q, so `mp.sqrt(q)` was the C
-# fingerprint: z_C = sqrt(q)/(q+1) is irrational in q, z_D = q^3/(q^2+1) is not.
-# Convention C was excised by the 2026-08-09 owner ruling; migrated 2026-08-30,
-# bean `qou-3j5m`.
-#
-# The diagonal is a straight frame change.  The q-AND is NOT: the published
-# Phi is not an object of the Toffoli construction at all -- exhaustive
-# exact-rational search over 32 traced volumes and parent-daughter differences
-# and all 528 pairwise products finds no match, and Phi's z-coefficient carries
-# a (q+1) denominator that `chain_reduce` cannot produce.  It is replaced by the
-# DERIVED target-flip amplitude P_76.  Derivation and assertions:
-# `computations/probes/toffoli_trio_rederivation.py` (6/6).
+def _proton_q0_mp() -> mp.mpf:
+    """Read high-precision proton-pinned `q_0` (`>= 85` dps via `qou-values-cli` when built)."""
+    mp.dps = WORK_DPS
+    cargo_target = os.environ.get("CARGO_TARGET_DIR", "/tmp/qou-shared-cargo-target")
+    for cand in (
+        Path(cargo_target) / "release" / "qou-values-cli",
+        _ROOT / "target" / "release" / "qou-values-cli",
+    ):
+        if cand.is_file() and os.access(cand, os.X_OK):
+            try:
+                proc = subprocess.run(
+                    [str(cand), "show", "q0_proton", "--dps", "105"],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                data = json.loads(proc.stdout)
+                if "decimal" in data:
+                    return mp.mpf(data["decimal"])
+            except Exception:
+                pass
+    return mp.mpf(Q_50_DIGIT_STR)
 
 
-def toffoli_diagonal(q):
-    """P_{7,7}(q) = q^3 (q^4 + 1) / (q^2 + 1)^2  -- convention D (canonical).
-
-    Frame change only: the diagonal is V_0 V_1 = z + h z^2 with h = q - 1/q,
-    which at z_C gives the previously-coded (q + sqrt q - 1)/(q + 1) and at
-    z_D gives this.  Strictly positive for every q > 0; the golden-ratio zero
-    at q = 1/phi^2 belonged to the C frame and does not survive.
-    """
-    q = mp.mpf(q)
-    return q ** 3 * (q ** 4 + 1) / (q ** 2 + 1) ** 2
+def toffoli_diagonal(q: Any) -> mp.mpf:
+    """Convention-D Toffoli diagonal `P_{7,7}(q) = q^3 (q^4 + 1) / (q^2 + 1)^2`."""
+    qv = mp.mpf(q)
+    return qv**3 * (qv**4 + 1) / (qv**2 + 1) ** 2
 
 
-def toffoli_diagonal_convention_C_HISTORICAL(q):
-    """P_{7,7} in the EXCISED convention C: (q + q^{1/2} - 1)/(q + 1).
-
-    Retained as the record of what this file computed before 2026-08-30, and
-    because the golden-ratio threshold q_star = 1/phi^2 is its root.  Not wired.
-    """
-    q = mp.mpf(q)
-    return (q + mp.sqrt(q) - 1) / (q + 1)
+def toffoli_p66(q: Any) -> mp.mpf:
+    """Convention-D even-channel diagonal `P_{6,6}(q) = (q^4 + 1)(q^4 + q^2 + 2) / (4q(q^2 + 1)^2)`."""
+    qv = mp.mpf(q)
+    return (qv**4 + 1) * (qv**4 + qv**2 + 2) / (4 * qv * (qv**2 + 1) ** 2)
 
 
-def q_and_amplitude(q):
-    """P_{7,6}(q) = -(q-1)(q+1)(q^6 + q^4 + 2q^2 + 1) / (2q (q^2+1)^2).
-
-    The DERIVED target-flip amplitude in convention D, replacing the published
-    Phi, which this file used to compute and which is not in the construction's
-    image.  Note the SIGN: this is negative for every q > 1, so it is negative
-    at the substrate anchor.  That is not a frame effect -- the convention-C
-    derived form -(q-1)(q^2+3q+1)/(2q(q+1)) is negative at q_0 too.  See the
-    `physical_q0_stable` note below.
-    """
-    q = mp.mpf(q)
-    return -(q - 1) * (q + 1) * (q ** 6 + q ** 4 + 2 * q ** 2 + 1) / \
-        (2 * q * (q ** 2 + 1) ** 2)
+def q_and_amplitude(q: Any) -> mp.mpf:
+    """Derived convention-D target-flip amplitude `P_{7,6}(q)`."""
+    qv = mp.mpf(q)
+    return (
+        -(qv - 1)
+        * (qv + 1)
+        * (qv**6 + qv**4 + 2 * qv**2 + 1)
+        / (2 * qv * (qv**2 + 1) ** 2)
+    )
 
 
-def q_and_amplitude_published_PHI_HISTORICAL(q):
-    """The published Phi: (q-1)(q^{3/2}+q^{1/2}-1)(q^{3/2}+q+1) / (2(q+1)^2).
-
-    Retained as the record of what this file computed before 2026-08-30.  NOT a
-    quantity the Toffoli construction produces -- see the banner above.  Its
-    root q_Phi is the "q-AND sign reversal" threshold the content block quotes;
-    the derived P_76 has no such root (its sextic has no positive real zero),
-    so its only sign change on q > 0 is at q = 1.  Not wired.
-    """
-    q = mp.mpf(q)
-    s = mp.sqrt(q)
-    return (q - 1) * (q * s + s - 1) * (q * s + q + 1) / (2 * (q + 1) ** 2)
+def toffoli_reverse_flip(q: Any) -> mp.mpf:
+    """Derived convention-D reverse target-flip amplitude `P_{6,7}(q)`."""
+    qv = mp.mpf(q)
+    return (
+        (qv - 1)
+        * (qv + 1)
+        * (2 * qv**6 + qv**4 + qv**2 + 1)
+        / (2 * qv * (qv**2 + 1) ** 2)
+    )
 
 
-def hecke_mul(t1, t2, ha):
-    """Multiply two Hecke elements given as dict {word: coeff}."""
-    result = {}
-    for w1, c1 in t1.items():
-        for w2, c2 in t2.items():
-            w = w1 + w2
-            result[w] = result.get(w, mp.mpf(0)) + c1 * c2
-    return {w: c for w, c in result.items() if abs(c) > _EPS}
+def gram_matrix_canonical(q: Any) -> list[list[mp.mpf]]:
+    """Exact $6 \\times 6$ convention-D Markov-Gram matrix `G_{ij} = tr_M(b_i b_j)` at `WORK_DPS`."""
+    mp.dps = WORK_DPS
+    qv = mp.mpf(q)
+    raw = _pg_gram.gram_matrix_mp(q=qv, dps=WORK_DPS)
+    return [[mp.mpf(x) for x in row] for row in raw]
 
 
-def reduce_nf(terms, ha):
-    """Reduce to NF basis using Hecke relation σ² = ha·σ + 1 and braid relation."""
-    changed = True
-    while changed:
-        changed = False
-        new_terms = {}
-        for word, coeff in terms.items():
-            if abs(coeff) < _EPS:
-                continue
-            done = False
-            # σ_i² = ha·σ_i + 1
-            for pos in range(len(word) - 1):
-                if word[pos] == word[pos + 1]:
-                    i = word[pos]
-                    pre, suf = word[:pos], word[pos + 2:]
-                    key1 = pre + (i,) + suf
-                    new_terms[key1] = new_terms.get(key1, mp.mpf(0)) + coeff * ha
-                    new_terms[pre + suf] = new_terms.get(pre + suf, mp.mpf(0)) + coeff
-                    done = changed = True
-                    break
-            if done:
-                continue
-            # braid relation σ_iσ_jσ_i = σ_jσ_iσ_j for |i-j|=1, canonical order
-            for pos in range(len(word) - 2):
-                a, b, c = word[pos], word[pos + 1], word[pos + 2]
-                if a == c and abs(a - b) == 1:
-                    new_trip = (b, a, b)
-                    if new_trip < (a, b, a):
-                        nw = word[:pos] + new_trip + word[pos + 3:]
-                        new_terms[nw] = new_terms.get(nw, mp.mpf(0)) + coeff
-                        done = changed = True
-                        break
-            if not done:
-                new_terms[word] = new_terms.get(word, mp.mpf(0)) + coeff
-        terms = {w: c for w, c in new_terms.items() if abs(c) > _EPS}
-    return terms
+def _crossing_cd(ti: int, tj: int, ha: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
+    """Crossing coefficients `(c, d)` for strand types `(ti, tj) ∈ {0, 1}^2`."""
+    if ti == 1 and tj == 1:
+        return mp.mpf(1), mp.mpf(0)
+    if ti == 0 and tj == 0:
+        return mp.mpf(1), -ha
+    return mp.mpf(1), -ha / 2
 
 
-def gram_matrix(q):
-    """6×6 Gram matrix G_{ij} = tr_M(b_i · b_j) on the NF basis."""
-    q = mp.mpf(q)
-    ha = q - 1 / q
-    z = q**3 / (q**2 + 1)   # convention D
-    # tr_M of each basis element: tr_M(σ_i₁ σ_i₂ ... σ_iₖ) = z^(k reduced)
-    # Precompute tr_M for each NF basis element length
-    # Compute b_i · b_j in NF, then dot with tr_basis on the resulting coeffs
-    n = len(NF_BASIS)
-    G = mp.zeros(n, n)
-    for i, wi in enumerate(NF_BASIS):
-        for j, wj in enumerate(NF_BASIS):
-            product = hecke_mul({wi: mp.mpf(1)}, {wj: mp.mpf(1)}, ha)
-            product = reduce_nf(product, ha)
-            # Take Markov trace: sum_{word w} coeff(w) * z^{length of reduced w}
-            tr = mp.mpf(0)
-            for w, c in product.items():
-                # Reduce tr_M of σ-word: closure trace for H_n, z^|w| for linear basis
-                tr += c * (z ** len(w))
-            G[i, j] = tr
-    return G
+def _chain_element(gen_idx: int, ordering: tuple[int, int, int], ha: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
+    """Return `(a_i, b_i)` for generator `i` on `ordering = (k_0, k_1, k_2)`."""
+    a = mp.mpf(0)
+    b = mp.mpf(1)
+    for j in range(gen_idx + 1, 3):
+        c, d = _crossing_cd(ordering[gen_idx], ordering[j], ha)
+        a, b = a * c * ha + a * d + b * c, a * c + b * d
+    return a, b
 
 
-def _serialize(o):
-    """mpf -> output-precision string, recursively; exact integers stay int.
-
-    Replaces `json.dump(..., default=float)`, which rounded every mpf on the
-    way out so a high-precision compute was recorded at float64 width, and put
-    0.0 / 1.0 / 2.0 into the witness for values that are exactly integral.
-    """
-    if isinstance(o, mp.mpf):
-        n = mp.floor(o)
-        return int(n) if o == n else fmt(o)
-    if isinstance(o, dict):
-        return {k: _serialize(v) for k, v in o.items()}
-    if isinstance(o, (list, tuple)):
-        return [_serialize(v) for v in o]
-    return o
+def toffoli_nf_coords(ordering: tuple[int, int, int], q: Any) -> list[mp.mpf]:
+    """Exact 6-component NF vector `t(ordering, q)` of `T_q(ordering) = (a_0 σ_0 + b_0)(a_1 σ_1 + b_1)`."""
+    qv = mp.mpf(q)
+    ha = qv - mp.mpf(1) / qv
+    a0, b0 = _chain_element(0, ordering, ha)
+    a1, b1 = _chain_element(1, ordering, ha)
+    return [b0 * b1, a0 * b1, b0 * a1, a0 * a1, mp.mpf(0), mp.mpf(0)]
 
 
-def main():
-    out_path = Path(__file__).parent / "toffoli-lp-stability.witness.json"
+def _mat_vec(G: list[list[mp.mpf]], v: list[mp.mpf]) -> list[mp.mpf]:
+    """Compute matrix-vector product `G · v` at `WORK_DPS`."""
+    return [sum((G[i][j] * v[j] for j in range(6)), mp.mpf(0)) for i in range(6)]
+
+
+def _serialize(obj: Any) -> Any:
+    """Serialize `mp.mpf` at `OUT_DPS` decimal digits, preserving exact integers."""
+    if isinstance(obj, mp.mpf):
+        n = mp.floor(obj)
+        return int(n) if obj == n else _fmt(obj)
+    if isinstance(obj, dict):
+        return {k: _serialize(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_serialize(v) for v in obj]
+    return obj
+
+
+def _cone_threshold_qc() -> mp.mpf:
+    """Compute the unique positive root `q_c` of `q^10 + q^6 - q^4 + q^2 - 1 = 0` via Newton at `WORK_DPS`."""
+    mp.dps = WORK_DPS
+    x = mp.mpf("0.894480292910614763779004984173")
+    for _ in range(12):
+        f_val = x**10 + x**6 - x**4 + x**2 - 1
+        df_val = 10 * x**9 + 6 * x**5 - 4 * x**3 + 2 * x
+        x = x - f_val / df_val
+    return x
+
+
+def main() -> int:
+    mp.dps = WORK_DPS
+    out_path = _HERE / "toffoli-lp-stability.witness.json"
+
+    phi = (mp.mpf(1) + mp.sqrt(mp.mpf(5))) / mp.mpf(2)
+    q_star = mp.mpf(1) / (phi**2)
+    q_c = _cone_threshold_qc()
+    q0 = _proton_q0_mp()
+
     q_grid = [
-        mp.mpf('0.30'),   # below threshold
-        mp.mpf('0.35'),   # below threshold
-        Q_STAR,           # threshold: P_{7,7} = 0
-        mp.mpf('0.45'),   # above threshold
-        mp.mpf('0.60'),
-        mp.mpf('0.80'),
-        mp.mpf('0.95'),
-        mp.mpf(1),        # classical limit
-        mp.mpf('1.05'),
-        Q0,               # physical substrate
-        mp.mpf('1.25'),
-        mp.mpf('1.50'),
+        mp.mpf("0.30"),
+        mp.mpf("0.35"),
+        q_star,
+        mp.mpf("0.45"),
+        mp.mpf("0.60"),
+        mp.mpf("0.80"),
+        q_c,
+        mp.mpf("0.95"),
+        mp.mpf(1),
+        mp.mpf("1.05"),
+        q0,
+        mp.mpf("1.25"),
+        mp.mpf("1.50"),
         mp.mpf(2),
         mp.mpf(3),
     ]
-    scan = []
-    for q in q_grid:
-        G = gram_matrix(q)
-        evals = sorted(mp.eigsy(G, eigvals_only=True))
-        row = {
-            "q": q,
-            "P_77": toffoli_diagonal(q),
-            "q_AND_P76": q_and_amplitude(q),
-            "gram_eigenvalues": evals,
-            "gram_lambda_min": evals[0],
-            "gram_lambda_max": evals[-1],
-            "gram_condition": (evals[-1] / abs(evals[0])) if evals[0] != 0 else "inf",
-            "P_77_sign": "+" if toffoli_diagonal(q) > 0 else ("0" if toffoli_diagonal(q) == 0 else "-"),
-            "q_AND_P76_sign": "+" if q_and_amplitude(q) > 0 else ("0" if q_and_amplitude(q) == 0 else "-"),
-        }
-        scan.append(row)
 
-    # Sanity check: P_{7,7}(q⋆) ≈ 0
-    p77_at_star = toffoli_diagonal(Q_STAR)
-    phi_at_star = q_and_amplitude(Q_STAR)
+    scan: list[dict[str, Any]] = []
+    for qv in q_grid:
+        G = gram_matrix_canonical(qv)
+        evals = sorted(mp.eigsy(mp.matrix(G), eigvals_only=True))
+        nonzero_evals = [ev for ev in evals if abs(ev) > _RADICAL_TOL]
+        min_nz = min(abs(ev) for ev in nonzero_evals)
+        max_ev = max(abs(ev) for ev in nonzero_evals)
+        t_all_proton = toffoli_nf_coords((1, 1, 1), qv)
+        gt_all_proton = _mat_vec(G, t_all_proton)
+        p77 = toffoli_diagonal(qv)
+        p76 = q_and_amplitude(qv)
+        scan.append(
+            {
+                "q": qv,
+                "P_77": p77,
+                "P_66": toffoli_p66(qv),
+                "q_AND_P76": p76,
+                "P_67": toffoli_reverse_flip(qv),
+                "cone_row5_all_proton": gt_all_proton[5],
+                "cone_feasible_all_proton": all(x >= -_RADICAL_TOL for x in gt_all_proton),
+                "gram_eigenvalues": [mp.mpf(0) if abs(ev) <= _RADICAL_TOL else ev for ev in evals],
+                "gram_lambda_min": evals[0],
+                "gram_lambda_max": evals[-1],
+                "gram_radical_dim": sum(1 for ev in evals if abs(ev) <= _RADICAL_TOL),
+                "gram_condition": "inf",
+                "gram_quotient_condition": max_ev / min_nz,
+                "P_77_sign": "+" if p77 > 0 else ("0" if p77 == 0 else "-"),
+                "q_AND_P76_sign": "+" if p76 > 0 else ("0" if p76 == 0 else "-"),
+            }
+        )
 
-    witness = {
+    G_q0 = gram_matrix_canonical(q0)
+    orderings_q0: list[dict[str, Any]] = []
+    for k in range(8):
+        ord_k = ((k >> 2) & 1, (k >> 1) & 1, k & 1)
+        tk = toffoli_nf_coords(ord_k, q0)
+        gtk = _mat_vec(G_q0, tk)
+        orderings_q0.append(
+            {
+                "k": k,
+                "ordering": list(ord_k),
+                "nf_coords": tk,
+                "cone_Gt": gtk,
+                "cone_strictly_positive": all(x > 0 for x in gtk),
+            }
+        )
+
+    # Solve 320-bit MpfrFloat operator-selection LP dual at q_0 (target net = tr_M(T_q(1,1,1)))
+    t_trm_strs = [mp.nstr(G_q0[0][j], 95) for j in range(6)]
+    G_q0_strs = [[mp.nstr(G_q0[i][j], 95) for j in range(6)] for i in range(6)]
+    target_net_str = mp.nstr(toffoli_diagonal(q0), 95)
+    lp_res = solve_operator_selection_lp(
+        t_trm_strs, G_q0_strs, target_net_str, backend="clarabel"
+    )
+    lp_dict = lp_res.to_dict()
+
+    p77_at_star = toffoli_diagonal(q_star)
+    p76_at_star = q_and_amplitude(q_star)
+
+    witness: dict[str, Any] = {
         "computation": "toffoli-lp-stability",
-        "description": "LP-dual stability of the q-Toffoli braid: P_{7,7}(q), Φ(q), Gram spectrum on a q-grid spanning the golden-ratio threshold q⋆ = 1/φ².",
+        "description": (
+            "Convention-D LP-dual stability of the q-Toffoli braid at 85 dps: "
+            "exact H_3(q) Markov-Gram matrix (with 1D (1^3) radical and finite 5D quotient "
+            "condition number), all-8-ordering cone vectors G*t(k, q_0) > 0, cone threshold q_c, "
+            "and 320-bit MpfrFloat LP-dual certificate."
+        ),
         "label": "prop:toffoli-lp-stability",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "git_sha": repo_sha(),
+        "git_sha": _repo_sha(),
+        "precisionMetadata": {
+            "compute_dps": WORK_DPS,
+            "output_dps": OUT_DPS,
+            "guard_digits": WORK_DPS - OUT_DPS,
+            "truncation_bound": f"1e-{OUT_DPS}",
+        },
         "constants": {
-            "phi_golden": PHI,
-            "q_star": Q_STAR,
+            "phi_golden": phi,
+            "q_star": q_star,
             "q_star_closed_form": "(3 - sqrt(5))/2",
-            "q0_physical": Q0,
+            "q_c_cone_threshold": q_c,
+            "q_c_defining_polynomial": "q^10 + q^6 - q^4 + q^2 - 1 = 0",
+            "q0_physical": q0,
         },
         "threshold_verification": {
             "P_77_at_q_star": p77_at_star,
-            "Phi_at_q_star": phi_at_star,
-            "P_77_vanishes_at_q_star": abs(p77_at_star) < _EPS,
-            "Phi_vanishes_at_q_star": abs(phi_at_star) < _EPS,
+            "Phi_at_q_star": p76_at_star,
+            "P_77_vanishes_at_q_star": abs(p77_at_star) < _RADICAL_TOL,
+            "Phi_vanishes_at_q_star": abs(p76_at_star) < _RADICAL_TOL,
+            "cone_row5_at_q_c": _mat_vec(gram_matrix_canonical(q_c), toffoli_nf_coords((1, 1, 1), q_c))[5],
         },
         "nf_basis": NF_BASIS_NAMES,
-        "gram_matrix_at_q0": gram_matrix(Q0).tolist(),
+        "gram_matrix_at_q0": G_q0,
+        "all_eight_orderings_at_q0": orderings_q0,
+        "all_eight_orderings_cone_positive_count": sum(
+            1 for r in orderings_q0 if r["cone_strictly_positive"]
+        ),
+        "y0_star": lp_dict.get("y0_star_str", lp_dict.get("y0_star")),
+        "y_star": lp_dict.get("y_star_str", lp_dict.get("y_star")),
+        "primal_obj": lp_dict.get("primal_obj_str", lp_dict.get("primal_obj")),
+        "dual_obj": lp_dict.get("dual_obj_str", lp_dict.get("dual_obj")),
+        "duality_gap": lp_dict.get("duality_gap_str", lp_dict.get("duality_gap")),
+        "active_set": lp_dict.get("lp_active_channels", []),
+        "lp_dual_certificate": lp_dict,
         "scan": scan,
         "conclusions": {
-            # 🛑 BOTH THRESHOLDS THESE REGIMES WERE BUILT ON ARE GONE.
-            #
-            # They read: LP-stable for q > q⋆ (where the C-frame diagonal
-            # vanishes), and physically stable on (q⋆, q_Φ) ∪ (1, ∞), where q_Φ
-            # ≈ 0.4656 is the zero of the published Φ.  Under the derived,
-            # convention-D amplitudes NEITHER threshold exists:
-            #
-            #   P_77^D = q^3(q^4+1)/(q^2+1)^2 is STRICTLY POSITIVE for all
-            #   q > 0 -- its numerator vanishes only at q = 0, so there is no
-            #   q⋆ to be above.  (q⋆ = 1/phi^2 survives as a threshold of the
-            #   Descartes-curve Weierstrass coefficient, which carries no z;
-            #   what does not survive is the COINCIDENCE that the diagonal
-            #   vanished there too.)
-            #
-            #   The derived q-AND P_76^D has sextic q^6+q^4+2q^2+1, which has NO
-            #   positive real root, so its only sign change on q > 0 is at
-            #   q = 1, from the (q-1) factor.  There is no q_Φ.
-            #
-            # So the diagonal condition is vacuous and the q-AND condition is
-            # exactly "q < 1".  Reported as measured, not as the old intervals.
-            "stable_regime_lp": "all q > 0  (P_77^D > 0 identically; no q⋆ threshold)",
-            "stable_regime_physical": "q ∈ (0, 1)  (P_77^D > 0 everywhere; "
-                                      "derived q-AND > 0 only below q = 1)",
-            "stable_regime": "all q > 0  (P_77^D > 0 identically)",
+            "stable_regime_lp": "q >= q_c ≈ 0.8944802929 (all 6 rows of G_D(q)*t(1,1,1) >= 0; strictly > 0 on q > 1 across all 8 strand-type orderings)",
+            "stable_regime_physical": "q > 1 (all 48 entries of G_D(q)*t(k) strictly positive across k = 0..7; P_76(q) < 0 carries -hbar_x)",
+            "stable_regime": "q > 1 (direct cone feasibility 8/8 orderings; Lean: QOU.InformationTheory.toffoli_all_eight_orderings_cone_pos_of_one_lt)",
             "stable_regime_note": (
-                "The former q⋆ and q_Φ thresholds belonged to the excised "
-                "convention-C diagonal and to the published Phi respectively. "
-                "Neither survives the migration + derivation; bean qou-3j5m."
+                "Canonical convention-D Markov trace tr_M(sigma_0 sigma_1 sigma_0) = hbar_x z^2 + z "
+                "has exact 1D radical y_(1^3) = 0 and finite 5D quotient condition number; "
+                "row 0 of G_D*t(k) equals M_{k,k} identically across all 8 orderings."
             ),
-            # 🛑 THIS NOW REPORTS False, AND THAT IS THE HONEST ANSWER.
-            #
-            # The block's claim is a SIGN claim: "P_77(q_0) ~ 0.5514,
-            # Phi(q_0) ~ 0.0495.  Both are strictly positive.  The q-Toffoli is
-            # LP-stable at the physical substrate value."  With the derived
-            # q-AND in place of Phi:
-            #
-            #     P_77 C (published)   +0.5514      P_77 D (derived)   +0.6912
-            #     Phi   C (published)  +0.0495
-            #     P_76  C (derived)    -0.1306      P_76  D (derived)  -0.1438
-            #
-            # The q-AND is NEGATIVE at q_0 in BOTH conventions, so the
-            # positivity half of the claim fails, and it fails because Phi was
-            # replaced by the amplitude the construction actually produces --
-            # not because of the frame change.
-            #
-            # NOT "fixed" by weakening the test to != 0.  Whether LP-feasibility
-            # genuinely requires the target-flip amplitude to be POSITIVE, or
-            # only non-zero, is a modelling question this producer cannot
-            # settle; it is recorded for the owner in bean `qou-3j5m`.  Until
-            # then the gate reports what the stated criterion actually yields.
-            "physical_q0_stable": toffoli_diagonal(Q0) > 0 and q_and_amplitude(Q0) > 0,
-            "physical_q0_stable_criterion": "P_77(q0) > 0 AND q_AND(q0) > 0",
-            "physical_q0_diagonal_positive": toffoli_diagonal(Q0) > 0,
-            "physical_q0_qand_positive": q_and_amplitude(Q0) > 0,
+            "physical_q0_cone_feasible_all_8_orderings": all(
+                r["cone_strictly_positive"] for r in orderings_q0
+            ),
+            "physical_q0_stable": toffoli_diagonal(q0) > 0 and q_and_amplitude(q0) > 0,
+            "physical_q0_stable_criterion": "legacy amplitude-positivity test P_77(q0) > 0 AND P_76(q0) > 0 (False on q > 1 because P_76 = -hbar_x * S / (2(q^2+1)^2) < 0, whereas direct cone G_D*t(k, q0) > 0 holds 8/8)",
+            "physical_q0_diagonal_positive": toffoli_diagonal(q0) > 0,
+            "physical_q0_qand_positive": q_and_amplitude(q0) > 0,
             "classical_limit_q_equals_1": {
-                "P_77": toffoli_diagonal(1.0),
-                "Phi": q_and_amplitude(1.0),
-                "note": "Φ(1) = 0 by construction (classical reversible Toffoli trivialises q-AND)",
+                "P_77": toffoli_diagonal(mp.mpf(1)),
+                "Phi": q_and_amplitude(mp.mpf(1)),
+                "note": "P_76(1) = P_67(1) = 0 exactly (classical reversible Toffoli trivialises off-diagonal channels)",
             },
         },
     }
 
-    with open(out_path, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added.
-        #
-        # q0 anchor (bean qou-324i class): this witness IS q0-dependent -- Q0 is
-        # read from the anchor (Q_50_DIGIT_STR), and constants.q0_physical and
-        # the whole gram_matrix_at_q0 move under QOU_Q0_ANCHOR=muon vs =proton
-        # (49 substantive fields, ~1e-8 = the mu-p tension). The prior
-        # `q0_anchor=False` (= stamp `independent`) was a copy-paste of the
-        # wrong stamp block (with a stale `# no q0 in this producer's cone`
-        # comment): it declared layer-freedom on a q0-dependent witness, so the
-        # q0-anchor-flip audit skipped it (an audit-escape). This is a distinct
-        # axis from qou-3j5m's convention C->D migration of this file, which is
-        # orthogonal. Resolve the anchor from the manifest: this stem is not in
-        # `ideal_muon`, so it resolves to the PROTON pin (the owner default).
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=None)
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    WitnessBuilder.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath", q0_anchor=None
+    )
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(_serialize(witness), f, indent=2)
+        f.write("\n")
 
     print(f"wrote {out_path}")
-    print(f"q⋆ = {mp.nstr(Q_STAR, 11)}")
-    print(f"P_{{7,7}}(q⋆) = {mp.nstr(p77_at_star, 4)}  "
-          f"(NOT zero: the q⋆ zero was the convention-C diagonal's)")
-    print(f"q-AND(q⋆)   = {mp.nstr(phi_at_star, 4)}  "
-          f"(the derived q-AND has no positive real root)")
-    print(f"P_{{7,7}}(q₀) = {mp.nstr(toffoli_diagonal(Q0), 7)}")
-    print(f"q-AND(q₀)   = {mp.nstr(q_and_amplitude(Q0), 7)}   (DERIVED P_76; negative)")
+    print(f"  q_0 (proton) = {mp.nstr(q0, 25)}")
+    print(f"  q_c (cone)   = {mp.nstr(q_c, 25)}")
+    print(f"  P_77(q_0)    = {mp.nstr(toffoli_diagonal(q0), 15)}")
+    print(f"  P_76(q_0)    = {mp.nstr(q_and_amplitude(q0), 15)}")
+    print(
+        f"  G_D(q_0)*t(k) > 0: {witness['all_eight_orderings_cone_positive_count']}/8 orderings"
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

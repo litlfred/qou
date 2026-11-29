@@ -24,6 +24,9 @@
     "category-theory",
     "quantum"
   ],
+  "defines": [
+    "quantum-universe"
+  ],
   "leanRef": "qou:QOU.QuantumUniverse",
   "text": "quantum-universe.md",
   "leanSource": "quantum-universe.lean",

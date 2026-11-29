@@ -27,6 +27,9 @@
     "turing-machine",
     "planck-step"
   ],
+  "defines": [
+    "computational-horizon"
+  ],
   "leanRef": "qou:QOU.InformationTheory.ComputationalHorizon",
   "text": "computational-horizon.md",
   "leanSource": "computational-horizon.lean",

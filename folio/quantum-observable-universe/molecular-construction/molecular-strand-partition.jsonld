@@ -24,6 +24,9 @@
     "molecular",
     "parabolic"
   ],
+  "defines": [
+    "molecular-strand-partition"
+  ],
   "leanRef": "qou:QOU.Molecular.StrandPartition",
   "text": "molecular-strand-partition.md",
   "leanSource": "molecular-strand-partition.lean",

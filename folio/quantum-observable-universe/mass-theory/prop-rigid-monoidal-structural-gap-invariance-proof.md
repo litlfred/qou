@@ -13,7 +13,7 @@ where $B_{\mathrm{AME}}$ is the tabulated experimental binding,
 $m_e$ and $\rho$ are fixed calibration constants, and
 $\tau \colon \mathrm{End}_{\mathbf{C}}(A^{\otimes n}) \to \mathbb{C}_q$
 is the canonical Markov trace. An *operator-volume convention* is a
-rule for evaluating the divergent brane tower
+rule for evaluating the divergent :refterm[brane]{#brane} tower
 $\sum_i \Phi_q(z_i)$ attached to $\mathfrak{H}$; it prescribes
 (i) which tower summands enter and with what weights or depths, and
 (ii) which operator data feed the tower argument. The only

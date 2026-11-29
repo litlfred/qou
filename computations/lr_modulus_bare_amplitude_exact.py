@@ -42,7 +42,7 @@ Discipline: scope-(a); no fit; nothing wired to production; μ–p tension NOT r
 the bare-amplitude precondition, not the archimedean 4-class separation). No `c_k` wired; L2
 unchanged (2/7). In-sandbox (sympy exact + mpmath); no cvxpy/SnapPy/Sage.
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004
 # Ref: [lawrence-rozansky1999] https://doi.org/10.1007/s002200050764
 # Ref: [fintushelstern1990] https://doi.org/10.1112/plms/s3-61.1.109
 """

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:cmb-functor",
+  defines: ["cmb-functor"],
   title: "CMB functor",
   tags: [
     "cmb-functor", "cmb", "horizon-functor",

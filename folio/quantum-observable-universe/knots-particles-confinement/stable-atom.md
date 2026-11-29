@@ -8,7 +8,7 @@ $$
   x_\lambda \in \mathbb{Z}_{\geq 0}.
 $$
 
-*The coefficient vector $x(K, q) := (x_\lambda)_\lambda$ is determined by $T_w$. The atom $K$ is **stable at $q$** if and only if this vector is an integer point of the positivity cone:*
+*The coefficient vector $x(K, q) := (x_\lambda)_\lambda$ is determined by $T_w$. The atom $K$ is **:defterm[stable at $q$]{#stable-atom}** if and only if this vector is an integer point of the positivity cone:*
 
 $$
   x(K, q) \in \mathbb{Z}_{\geq 0}^N

@@ -24,7 +24,7 @@
     "markov-trace",
     "deuteron"
   ],
-  "leanRef": "qou:QOU.Nuclear.InterfaceScalar.linearForm_extensivity_defect",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.linearForm_extensivity_defect",
   "text": "binding-functional-is-the-log.md",
   "provenance": "authored"
 }

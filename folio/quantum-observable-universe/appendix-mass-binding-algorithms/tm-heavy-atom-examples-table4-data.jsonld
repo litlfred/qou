@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-heavy-atom-examples-table4-data",
   "kind": "table",
-  "title": "Data table 4 from tm-heavy-atom-examples",
+  "title": "Magic-number shell occupancies for ${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$ decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-heavy-atom-examples"
   ],

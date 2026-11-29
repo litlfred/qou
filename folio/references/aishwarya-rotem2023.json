@@ -1,7 +1,16 @@
 {
   "$schema": "folio-reference/v1",
   "id": "aishwarya-rotem2023",
-  "type": "article",
+  "library": {
+    "docId": "arxiv-2311.05446v3",
+    "dir": "library/arxiv-2311.05446v3",
+    "pdf": "library/arxiv-2311.05446v3/2311.05446v3.pdf",
+    "stage": "candidates",
+    "pages": 32,
+    "sections": 12,
+    "arxiv": "2311.05446v3"
+  },
+  "type": "article-journal",
   "title": "New Brunn-Minkowski and functional inequalities via convexity of entropy",
   "author": [
     {
@@ -16,10 +25,14 @@
   "issued": {
     "date-parts": [
       [
-        2023
+        2026
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/2311.05446",
-  "note": "arXiv:2311.05446 [math.MG]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-2311.05446v3/. Cited by arXiv id in QOU/MassTheory/B3AggSecantCharacterisation.lean. Year is the v1 year; the held copy is v3 (20 Mar 2026). Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
+  "note": "arXiv:2311.05446 [math.MG]. Crossref-verified DOI 10.1016/j.aim.2026.110841. Held at library/arxiv-2311.05446v3/. Cited by arXiv id in QOU/MassTheory/B3AggSecantCharacterisation.lean. Year is the v1 year; the held copy is v3 (20 Mar 2026). Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory.",
+  "container-title": "Advances in Mathematics",
+  "volume": "490",
+  "page": "110841",
+  "DOI": "10.1016/j.aim.2026.110841"
 }

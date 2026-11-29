@@ -7,4 +7,4 @@ It is conjectured that two of the three calibrations are Hodge data of this fami
 | the scale $|\lambda|$ | CAL-1 $m_e$, the base period ([CAL-1 (m_e) is the n=0 base period of the prolongation tower](#prop:electron-period-base)) |
 | the period $\tau$ | CAL-2 $q_0$, through the $\mathrm{SL}_2$ trace of the prolongation ([Symplectic prolongation (det B = 1) gives a one-parameter recurrence](#prop:sl2-prolongation-recurrence)) |
 
-The third calibration, CAL-3 $m_\pi$, is not a datum of this family. The remaining parameter of the family is $\operatorname{Re}\tau$, and nothing in the first cohomology supplies a separate meson scale. So the count of three calibrations agrees with the count of Hodge parameters, but the two sets of three are not matched term by term.
+The third calibration, CAL-3 $m_\pi$, is not a datum of this family. The remaining parameter of the family is $\operatorname{Re}\tau$, and nothing in the first cohomology supplies a separate :refterm[meson]{#categorical-meson} scale. So the count of three calibrations agrees with the count of Hodge parameters, but the two sets of three are not matched term by term.

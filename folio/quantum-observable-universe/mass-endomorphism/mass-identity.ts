@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:mass-identity",
+  defines: ["mass-identity"],
   examples: ["ex:mass-identity-su2"],
   // 2026-10-10: ref moved to the mass integrand Ψ (MassTraceIdentity). Before that:
   // was `qou:QOU.categoricalMass` — wrong declaration entirely. That name is
@@ -10,7 +11,7 @@ export default definition({
   // declaration is `QOU.Torsion.MassIdentity`, which carries this block's own
   // LaTeX label `\label{def:mass-identity}`, and whose siblings back
   // `mass-identity-C.ts`, `mass-identity-exists.ts` and `mass-identity-unique.ts`.
-  lean: { ref: "qou:QOU.LiftingDescent.MassTraceIdentity.massIntegrand", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Torsion.MassTraceIdentity.massIntegrand", validation: "not_checked" },
   title: "Mass (Frobenius form of the mass integrand)",
   tags: ["mass", "categorical-trace", "frobenius-hopf"],
   uses: [

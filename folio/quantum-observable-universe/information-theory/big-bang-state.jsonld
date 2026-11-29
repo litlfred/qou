@@ -21,6 +21,9 @@
     "degree-zero",
     "deep-quantum"
   ],
+  "defines": [
+    "big-bang-state"
+  ],
   "leanRef": "qou:QOU.BigBangState",
   "text": "big-bang-state.md",
   "leanSource": "big-bang-state.lean",

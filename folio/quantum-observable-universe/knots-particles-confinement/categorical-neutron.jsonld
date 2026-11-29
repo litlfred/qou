@@ -25,6 +25,9 @@
     "knot",
     "categorical"
   ],
+  "defines": [
+    "categorical-neutron"
+  ],
   "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalNeutron",
   "text": "categorical-neutron.md",
   "leanSource": "categorical-neutron.lean",

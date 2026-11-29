@@ -10,5 +10,5 @@ The identity $\mathcal{J}_q^{\mathrm{thermo}}(\ln Z_q) = 0$ holds strictly at th
 **Comparison with the classical derivation.**
 See [Table](#tbl:quantum-ideal-gas-law-interpretation-table-data).
 
-**Classical limit.**
+**:refterm[Classical limit]{#classical-limit-functor}.**
 As $q \to 1$, $T_q = \hbar_q \to 0$. However, $N T_q = N \hbar_q$ remains finite in physical units via $k_B$. The correction vanishes identically as $\hbar_q^2 \to 0$. One recovers the classical ideal gas law $PV = Nk_BT$.

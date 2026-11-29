@@ -36,7 +36,7 @@
     "z-habiro",
     "open-problem-reduction"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.crystal_basis_reduction",
+  "leanRef": "qou:QOU.Archimedean.crystal_basis_reduction",
   "text": "crystal-basis-resolves-mass-tower-open-problems.md",
   "leanSource": "crystal-basis-resolves-mass-tower-open-problems.lean",
   "provenance": "authored"

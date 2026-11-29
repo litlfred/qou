@@ -9,6 +9,7 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:ilp-covalent-bond",
+  uses: ["def:molecular-braid", "def:atomic-braid"],
   lean: { ref: "qou:QOU.Molecular.inverse_trefoil_not_gammaGamma" },
   title: "The $H_2$ bond word among the powers of $V_s$ is $V_s^3$",
   tags: [

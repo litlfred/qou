@@ -42,7 +42,7 @@ $$
 $$
 
 *where $\binom{n}{k}_q$ is the q-binomial.  At $q = 1$ this gives
-$9 + 36 = 45$; at $q_0 = 1.109978595642739\ldots$ (muon pin; no producer recorded) the q-deformation differs from
+$9 + 36 = 45$; at $q_0 = 1.109978595642739\ldots$ (muon pin) the q-deformation differs from
 $45$ by an O($\hbar_q$) correction.*
 
 *The α_EM formula uses the **classical** integer $45 = \binom{10}{2}$
@@ -52,7 +52,7 @@ underlying combinatorial count.*
 
 **Origin of $V_{\mathrm{nat}}^{10}$.**
 
-The atomic braid for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
+The :refterm[atomic braid]{#atomic-braid} for a 4-nucleon system (e.g. $^4$He) lives on $3 \cdot 4 = 12$
 strands; for a 3-nucleon system on $9$.  The "10" comes from the
 **combined leptonic + baryonic strand structure**: 9 quark strands
 (3 nucleons $\times$ 3 quarks) + 1 lepton strand $\to$ 10 total.

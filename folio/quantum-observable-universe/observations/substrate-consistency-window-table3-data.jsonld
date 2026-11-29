@@ -13,7 +13,7 @@
   ],
   "label": "tbl:substrate-consistency-window-table3-data",
   "kind": "table",
-  "title": "Table 3 from prop:aether-consistency-window",
+  "title": "Calibration anchors and derived particle masses at $q_0$ compared with experiment",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-aether-consistency-window"
   ],

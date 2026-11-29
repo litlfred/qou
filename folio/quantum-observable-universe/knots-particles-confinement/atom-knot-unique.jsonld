@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Uniqueness of the atom-knot up to Markov equivalence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-atom-knot-exists"
+    "papers/quantum-observable-universe/blocks/prop-atom-knot-exists",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "tags": [
     "uniqueness",

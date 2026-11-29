@@ -5,7 +5,7 @@ After the $\sigma$-bond framework is assembled, there remain 6 unpaired electron
 | Configuration | Braid structure | Shared crossings |
 |:-------------|:---------------|:----------------|
 | 3 alternating double bonds (Kekulé) | 3 localised $\pi$ pairs | $3 \times 2 = 6$ |
-| Threading link $T(2, 6)$ | Non-local torus link | $6 \times 2 = 12$ |
+| :refterm[Threading link]{#threading-link} $T(2, 6)$ | Non-local torus link | $6 \times 2 = 12$ |
 | 2 Dewar bonds + 1 double | Mixed localised | Variable |
 
 The threading link is selected because:

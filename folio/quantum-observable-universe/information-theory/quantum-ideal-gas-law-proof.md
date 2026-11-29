@@ -7,7 +7,7 @@ $$
   e^{-\beta_q \, \mathfrak{S}_q(K)}.
 $$
 
-For $N$ non-interacting knots across $|U|$ brane points, the total partition function is
+For $N$ non-interacting knots across $|U|$ :refterm[brane]{#brane} points, the total partition function is
 
 $$
   Z_q
@@ -15,7 +15,7 @@ $$
   \left( |U| \cdot z_q \right)^N.
 $$
 
-The factor of $1/N!$ accounts for isotopy indistinguishability under the braid group action on $\mathrm{Conf}(U)$. Applying Stirling's approximation and substituting $V_q = |U| \cdot \pi^2 [2]_q$, the free energy $F_q = -T_q \ln Z_q$ yields
+The factor of $1/N!$ accounts for isotopy indistinguishability under the :refterm[braid group]{#braid-group} action on $\mathrm{Conf}(U)$. Applying Stirling's approximation and substituting $V_q = |U| \cdot \pi^2 [2]_q$, the free energy $F_q = -T_q \ln Z_q$ yields
 
 $$
   P_q \, V_q

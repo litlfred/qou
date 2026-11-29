@@ -25,6 +25,9 @@
     "triatomic",
     "molecular-braid"
   ],
+  "defines": [
+    "co2-molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.CO2Braid",
   "text": "co2-molecular-braid.md",
   "leanSource": "co2-molecular-braid.lean",

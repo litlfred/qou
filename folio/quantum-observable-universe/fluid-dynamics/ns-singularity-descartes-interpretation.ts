@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "thm:ns-singularity-descartes",
   label: "rem:ns-singularity-descartes-interpretation",
-  title: "What $\\chi(\\mathcal{S})=-6$ fixes about the Reeb bundle, and what it does not",
+  title: "Global Reeb Euler class on Bring's surface and vanishing curve restrictions",
   uses: ["thm:ns-singularity-descartes"],
   authorNotes: [
     {
