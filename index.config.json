@@ -109,7 +109,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "16c7e3186d85f5dae04725d53c5bf7e030a8bf0f",
+          "ref": "e1aba1af024f2623259930655ee2b06ab0d43895",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -131,7 +131,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "16c7e3186d85f5dae04725d53c5bf7e030a8bf0f",
+              "ref": "e1aba1af024f2623259930655ee2b06ab0d43895",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
@@ -143,7 +143,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "5756e295966d1492fd79d4d195b111aad618dc47",
+          "ref": "651568fe280460a69171df59ce3f07055048e5c2",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -159,7 +159,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "5756e295966d1492fd79d4d195b111aad618dc47",
+              "ref": "651568fe280460a69171df59ce3f07055048e5c2",
               "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 15:02Z \"merge all when green and ready\". Pass 20: re-pin to current mains (sci#256 snapshot bars without Pillow)."
             }
           }
