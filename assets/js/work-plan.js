@@ -146,23 +146,6 @@
     return fileWeb && file ? fileWeb + "/blob/" + forgePath(file) : null;
   }
 
-  /**
-   * Where a bean's page is: its own IRI, `<board>/<id>/`, when the projection
-   * names one (`page`, relative to the index it came in), else its source file.
-   *
-   * Owner, 2026-11-29: *"beans need their own IRI and rendering in KG (and
-   * linked from beans page)"*, *"not ? , not #, proper IRI for bean"*. A board
-   * whose generator writes no per-bean pages (the docs site's) carries no
-   * `page`, and keeps linking the file.
-   */
-  var PAGE_BASE = "";
-  function beanHref(b) {
-    if (b && b.page) {
-      try { return new URL(b.page, new URL(PAGE_BASE || ".", window.location.href)).href; } catch (_e) { /* fall through */ }
-    }
-    return b ? viewHref(b.file) : null;
-  }
-
   /** `<repo>/edit/<ref>/<file>` — where writing actually happens. */
   function editHrefFor(file) {
     return fileWeb && file ? fileWeb + "/edit/" + forgePath(file) : null;
@@ -212,7 +195,7 @@
       var h = hits[k];
       if (h.at < i) continue;                       // overlapped a previous hit
       if (h.at > i) node.appendChild(document.createTextNode(text.slice(i, h.at)));
-      var href = h.bean ? beanHref(h.bean)
+      var href = h.bean ? viewHref(h.bean.file)
                         : (repoWeb ? repoWeb + "/issues/" + h.issue : null);
       var label = h.bean ? (h.bean.title || h.label) : h.label;
       if (href) {
@@ -491,7 +474,7 @@
   /** One bean, as a row inside an expanded epic — or a search result, with its id. */
   function beanRow(b, withId) {
     var li = el("li", { class: "fa-workplan-bean-row" });
-    var href = beanHref(b);
+    var href = viewHref(b.file);
     var name = href
       ? el("a", { class: "fa-workplan-bean-link", href: href }, b.title)
       : el("span", { class: "fa-workplan-bean-link" }, b.title);
@@ -526,7 +509,7 @@
     for (var i = 0; i < ALL_BEANS.length; i++) {
       if (ALL_BEANS[i].id === id) { blocker = ALL_BEANS[i]; break; }
     }
-    var href = blocker ? beanHref(blocker) : null;
+    var href = blocker ? viewHref(blocker.file) : null;
     if (!blocker) {
       return el("span", { class: "fa-workplan-block-edge is-dangling", title: id + " — not a work item in this store" },
                 short + " (unknown)");
@@ -1173,10 +1156,6 @@
       label.setAttribute("data-goto", m.id);
       var head = el("span", { class: "fa-workplan-bar-label-wrap" });
       head.appendChild(label);
-      if (m.page) {
-        head.appendChild(document.createTextNode(" "));
-        head.appendChild(el("a", { class: "fa-workplan-bar-file", href: beanHref(m) }, "page"));
-      }
       if (href) {
         head.appendChild(document.createTextNode(" "));
         head.appendChild(el("a", { class: "fa-workplan-bar-file", href: href }, "source"));
@@ -1597,7 +1576,6 @@
         repoWeb = (beanDoc && beanDoc.repoWeb) || (todoDoc && todoDoc.repoWeb) || "";
         fileWeb = (beanDoc && beanDoc.fileWeb) || repoWeb;
         fileRef = (beanDoc && beanDoc.fileRef) || "main";
-        PAGE_BASE = beanUrl || "";
 
         var todoItems = todoDoc === undefined ? undefined : (todoDoc ? todoDoc.items : null);
 
@@ -1617,16 +1595,7 @@
           plan: beanDoc ? beanDoc.plan : undefined,
         };
 
-        // A `?q=` lists its matches, and the list is brought into view: it sits
-        // under the milestone frame, and a reader who lands on an unchanged
-        // first screen reads "the link did nothing" (owner, 2026-11-29). A bean
-        // is addressed by its own IRI, `<board>/<id>/`, not by a search; old
-        // `?q=<id>` links are not redirected ("clean break ok").
         renderBoard(host);
-        if (QUERY) {
-          var res = host.querySelector(".fa-workplan-results");
-          if (res && res.scrollIntoView) res.scrollIntoView({ block: "start" });
-        }
         mountStamp(host);
         wireBoard(host);
         if (beanDoc && beanUrl) loadBurndown(host, beanUrl);

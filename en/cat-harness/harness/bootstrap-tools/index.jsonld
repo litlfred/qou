@@ -22,12 +22,6 @@
       "@type": "PropertyValue",
       "name": "pinnedCommit",
       "value": "60e5ffc23b88137c0d9eaef00601da89237df094"
-    },
-    "subjectOf": {
-      "@id": "https://litlfred.github.io/folio-assistant/bootstrap-tools/bootstrap-tools.jsonld",
-      "@type": "Dataset",
-      "name": "Bootstrap tools knowledge graph",
-      "encodingFormat": "application/ld+json"
     }
   },
   "isPartOf": {
@@ -35,7 +29,6 @@
     "name": "Quantum Observable Universe"
   },
   "significantLink": [
-    "https://litlfred.github.io/folio-assistant/bootstrap-tools/bootstrap-tools.jsonld",
     "https://litlfred.github.io/folio-assistant/#harness-bootstrap-tools",
     "https://github.com/litlfred/bootstrap-tools/tree/60e5ffc23b88137c0d9eaef00601da89237df094",
     "https://github.com/litlfred/bootstrap-tools/blob/60e5ffc23b88137c0d9eaef00601da89237df094/README.md",
