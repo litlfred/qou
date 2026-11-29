@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mueger2001",
+  "library": {
+    "docId": "arxiv-math-0111205v1",
+    "dir": "library/arxiv-math-0111205v1",
+    "pdf": "library/arxiv-math-0111205v1/0111205v1.pdf",
+    "stage": "candidates",
+    "pages": 62,
+    "sections": 23,
+    "arxiv": "math/0111205v1"
+  },
+  "type": "article",
+  "title": "From Subfactors to Categories and Topology II. The quantum double of tensor categories and subfactors",
+  "author": [
+    {
+      "family": "Mueger",
+      "given": "Michael"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0111205",
+  "note": "arXiv:math/0111205 [math.CT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-math-0111205v1/. Rated supporting in the bean qou-jl8h library relevance triage (Muger centre, Drinfeld double)."
+}

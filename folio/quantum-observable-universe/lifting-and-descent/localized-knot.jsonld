@@ -24,6 +24,9 @@
     "fibre",
     "categorical"
   ],
+  "defines": [
+    "localized-knot"
+  ],
   "leanRef": "qou:QOU.LocalizedKnot",
   "text": "localized-knot.md",
   "leanSource": "localized-knot.lean",

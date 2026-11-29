@@ -14,6 +14,10 @@
   "label": "prop:wedderburn-as-noncomm-fourier",
   "kind": "proposition",
   "title": "The Wedderburn--Artin mass sum is the inverse non-commutative Fourier transform on $H_n(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995",

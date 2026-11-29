@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-formula-validation-table5-data",
   "kind": "table",
-  "title": "Data table 5 from rem:mass-formula-validation",
+  "title": "Observed versus predicted atomic masses $M_{\\mathrm{QOU}}$ across light nuclides",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-formula-validation"
   ],

@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birkedal2012",
+  "type": "article-journal",
+  "title": "First steps in synthetic guarded domain theory: step-indexing in the topos of trees",
+  "author": [
+    {
+      "family": "Birkedal",
+      "given": "Lars"
+    },
+    {
+      "family": "Møgelberg",
+      "given": "Rasmus Ejlers"
+    },
+    {
+      "family": "Schwinghammer",
+      "given": "Jan"
+    },
+    {
+      "family": "Støvring",
+      "given": "Kristian"
+    }
+  ],
+  "container-title": "Logical Methods in Computer Science",
+  "volume": "8",
+  "issue": "4",
+  "page": "1-45",
+  "issued": {
+    "date-parts": [
+      [
+        2012,
+        10,
+        3
+      ]
+    ]
+  },
+  "DOI": "10.2168/LMCS-8(4:1)2012",
+  "URL": "https://doi.org/10.2168/LMCS-8(4:1)2012",
+  "note": "Logical Methods in Computer Science 8 (2012), Issue 4, Paper 1, pp. 1-45. Develops synthetic guarded recursion and unique fixed points of 1-tick contractive operators in the topos of trees Set^{N^op}, directly underlying `AccuracyTower` and `GuardedFeedbackOp.guarded_feedback_unique_consistent_jet` in `QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean`. Verified via Crossref & OpenAlex APIs (2026-11-28)."
+}

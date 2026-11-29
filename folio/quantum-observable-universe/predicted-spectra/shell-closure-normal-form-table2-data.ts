@@ -1,2 +1,2 @@
 import { table } from "../../schema/builders";
-export default table({ label: "tbl:shell-closure-normal-form-table2-data", title: "Table 2 from prop:shell-closure-normal-form", uses: ["prop:shell-closure-normal-form"], tags: ["extracted-table"] });
+export default table({ label: "tbl:shell-closure-normal-form-table2-data", title: "Dominant normal-form coefficients $|c_w|$ and word lengths across $A = 3, 4, 5$ nuclei", uses: ["prop:shell-closure-normal-form"], tags: ["extracted-table"] });

@@ -28,7 +28,7 @@
     "ideal-tetrahedron",
     "hyperbolic-volume"
   ],
-  "leanRef": "qou:BraidKnotOctonion.KummerRadial.kummer",
+  "leanRef": "qou:QOU.Knot.KummerRadial.kummer",
   "text": "kummer-bloch-wigner-identity.md",
   "provenance": "authored"
 }

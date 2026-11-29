@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-spectral-sobolev",
   "kind": "proof",
-  "title": "Proof of p1 spectral sobolev",
+  "title": "Proof of Spectral theory and Sobolev embedding for the $q$-Laplacian on $\\Omega^1(A)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-spectral-sobolev"
   ],

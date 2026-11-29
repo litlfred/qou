@@ -1,0 +1,48 @@
+20
+
+Leur somme € = m@n est un supplémentaire de 6. Bien plus, chacun de ces sous-espaces
+i0
+est préservé par Ad(H). Un élément h € H représenté par ( % : ). u € Sp(1) agit
+
+par l’action adjointe comme
+
+0 a 0 et ab
+Adi, ( a 0 ) ~ ( berate"? 0) )
+
+sur les éléments de m et
+a 0 ea 0
+Ady ( 0 0 ) ~ ( 0 0 )
+
+sur n. Les deux représentations de H ainsi décrites sont irréductibles, la premiére, de
+dimension 4, a fortiori car les représentations de Sp(1) données par la multiplication
+à droite ou à gauche dans H le sont. Par conséquent Ad(H)t C € et É = m@n est
+une décomposition irréductible. L’espace des métriques homogénes est de dimension 2
+et si on s’autorise un changement d’échelle elles ne sont plus décrites que par un seul
+paramètre, la courbure scalaire de la fibre, isomorphe à CP(1), de la fibration riemanni-
+enne CP(3) > S*. Autrement dit ce sont les multiples strictement positifs des métriques
+twistorielles au dessus de S4, munie de sa métrique standard. Plus précisément, avec le
+produit scalaire sur € donné par (X,Y) = —}Re(tr(XY)) soit par
+
+et met n sont orthogonaux, les métriques twistorielles sont les métriques invariantes g;
+valant (.,.)|mxm+t(.,-)|nxn sur T,M © €. En effet on a vu que m est identifié à 7, (54).
+C'est lui qui reçoit la métrique de la base 54.
+
+Finalement, à cause des mêmes théorèmes de Friedrich et Hitchin sur les espaces de
+twisteurs en dimension 6 cités à la section précédente
+
+Proposition 6.2. Dans la famille (g:):20 de métriques homogènes de CP(3) = Sp(2)/S'x
+Sp(1), seules gi, strictement NK 3-symétrique, et g2, Kähler-Einstein, sont des métriques
+NK. Toutes les métriques NK homogènes sur CP(3) sont des multiples de celles-ci.
+
+7. LA SPHÈRE DE DIMENSION SIX
+
+Il y a un seul espace homogène M = G2/SU(3) — c'est à dire un seul sous-groupe de
+G2 à conjugaison près isomorphe à SU(3) — car les deux groupes sont de même rang.
+Il est isomorphe à la sphère de dimension 6. On peut construire une structure NK 3-
+symétrique sur M en prenant comme dans sur l’espace tangent l’unique métrique,
+à un multiple près, et l’unique structure presque complexe préservées par le groupe
+d’isotropie. En effet SU(3) n’admet pas de représentation autre que triviale avant la
+dimension 6, G2/SU(3) est donc à isotropie irréductible. On a par conséquent
+
+Proposition 7.1. La sphère S°, vue comme l’espace homogène G2/SU(3), admet une
+seule structure presque hermitienne invariante à homotétie près. Elle est NK, 3-symétrique.

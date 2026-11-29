@@ -13,7 +13,7 @@
   ],
   "label": "prf:polynomial-bar-involution",
   "kind": "proof",
-  "title": "Proof of polynomial bar involution",
+  "title": "Proof of Polynomial bar-involution on $R[X]$ via $X \\mapsto -X$ with bar-symmetric subring $R[X^2]$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution"
   ],

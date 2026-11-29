@@ -12,7 +12,13 @@
       "adapterModule": "./folio-assistant-sci/adapters/paper/index.ts",
       "translation": {
         "defaultLocale": "en",
-        "supportedLocales": ["ar", "es", "fr", "ru", "zh"],
+        "supportedLocales": [
+          "ar",
+          "es",
+          "fr",
+          "ru",
+          "zh"
+        ],
         "publishUntranslated": true
       },
       "dependencies": {
@@ -48,7 +54,8 @@
             "site:qa",
             "site:lean",
             "site:papers",
-            "site:repo-files"
+            "site:repo-files",
+            "site:simulations"
           ],
           "links": "report",
           "coverage": "report",
@@ -57,14 +64,14 @@
           ]
         }
       },
-      "_site_comment": "The recipe (cat-harness-tools build-instance-site.ts): site:document writes the Documents landing and one interactive page per paper at en/<slug>/ (folio-assistant-core build-document-site.ts; qou, ugb, fred2005, bach2013). The site steps run on the built site: the LaTeX PDF as each paper's export (en/<slug>/export/<slug>-latest.pdf), the accuracy scorecard (/en/accuracy/; no redirect from the old /accuracy/, owner 2026-11-28 \"clean break\"), the work plan (/beans/), the integrated QA panel (/qa/), the Lean library render (/lean/: the stored render for now; owner ruling 2026-11-24 \"2 verso\" moves it to the Verso tool, so it is one declared slot, scripts/site-step.sh lean), the /papers/<slug>/ redirects, and CONTRIBUTING and LICENSE. keep: [papers] because papers/ on gh-pages belongs to paper-pdf.yml (scripts/publish-paper-pdf.sh writes papers/<slug>/<slug>.pdf, .json and .flat.tex there). Without it every root publish replaced the branch and deleted the paper PDF that the README links and the export step reads (from 2026-11-27 22:13Z, the first root publish by this recipe). A kept entry is not overwritten by the build, so the redirects site:papers writes reach gh-pages only for a paper whose papers/<slug>/ is not there yet. coverage is `report` because the work plan and QA writers ship in cat-harness-tools#2511/#2512, not yet on the pinned platform; flip it to `refuse` once they are. links is `report` (owner ruling 2026-11-27: no red gates except JSON-LD KG publication); unresolved links are listed in the run log and fixed after."
+      "_site_comment": "The recipe (cat-harness-tools build-instance-site.ts): site:document writes the Documents landing and one interactive page per paper at en/<slug>/ (folio-assistant-core build-document-site.ts; qou, ugb, leitner2005). The site steps run on the built site: the LaTeX PDF as each paper's export (en/<slug>/export/<slug>-latest.pdf), the accuracy scorecard (/en/accuracy/; no redirect from the old /accuracy/, owner 2026-11-28 \"clean break\"), the work plan (/beans/), the integrated QA panel (/qa/), the Lean library render (/lean/: the stored render for now; owner ruling 2026-11-24 \"2 verso\" moves it to the Verso tool, so it is one declared slot, scripts/site-step.sh lean), the /papers/<slug>/ redirects, and CONTRIBUTING and LICENSE. keep: [papers] because papers/ on gh-pages belongs to paper-pdf.yml (scripts/publish-paper-pdf.sh writes papers/<slug>/<slug>.pdf, .json and .flat.tex there). Without it every root publish replaced the branch and deleted the paper PDF that the README links and the export step reads (from 2026-11-27 22:13Z, the first root publish by this recipe). A kept entry is not overwritten by the build, so the redirects site:papers writes reach gh-pages only for a paper whose papers/<slug>/ is not there yet. coverage is `report` because the work plan and QA writers ship in cat-harness-tools#2511/#2512, not yet on the pinned platform; flip it to `refuse` once they are. links is `report` (owner ruling 2026-11-27: no red gates except JSON-LD KG publication); unresolved links are listed in the run log and fixed after."
     },
     {
       "name": "folio-assistant-sci",
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "78f33214788754a4858f942ef6379a3a8a9b0d40",
+          "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -88,9 +95,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-25",
-              "ref": "78f33214788754a4858f942ef6379a3a8a9b0d40",
-              "evidence": "litlfred 2026-11-25 ~11:35Z, card answer \"Approve both (Recommended)\" to: approve pinning folio-assistant-sci 78f3321 (#222 + #221) and folio-assistant-core e2beef4 (#874 + #875) for the harness site publish; re-pin to the merge commits when they land."
+              "on": "2026-11-29",
+              "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
             }
           }
         }
@@ -101,7 +108,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "b3bc5bfd78dd93068bfdfb3f6bfec09ad9326c8e",
+          "ref": "6a0ccb03d11ba731135680ca82ab4882d71c029b",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -122,9 +129,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-27",
-              "ref": "b3bc5bfd78dd93068bfdfb3f6bfec09ad9326c8e",
-              "evidence": "litlfred 2026-11-27 19:47Z 'load one chapter at a time, as reader needs/requests it' and 19:43Z card 'Both, KG rendering as a bean': pin folio-assistant-core#876 merge commit (lazy chapters, in-block headings stay in chunk)"
+              "on": "2026-11-29",
+              "ref": "6a0ccb03d11ba731135680ca82ab4882d71c029b",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 7: cat-harness#1425 (811175e), folio-assistant-core#898 (6a0ccb0)."
             }
           }
         }
@@ -135,7 +142,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73",
+          "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -150,9 +157,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-24",
-              "ref": "dc97a6bc1aa3643e9dbf8213574225decb7e0e73",
-              "evidence": "litlfred 2026-11-24, owner rulings answering the four site questions: \"1 qou is platform later\" (qou becomes a standard platform layer, set up as the dth-hrh folio is). Refs are those qou's platform pin 42bd8d6 (.folio-assistant-pin) already locks, except cat-harness-tools at main 856f1e9, which carries cat-harness-tools#2510 (the `qa` declaration qou.json now uses)."
+              "on": "2026-11-29",
+              "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 9: cat-harness#1427 (aff2e90)."
             }
           }
         }
@@ -163,7 +170,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "25cdacffd3bd113fc2c21824a7461ab62d32cff6",
+          "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -181,9 +188,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-27",
-              "ref": "25cdacffd3bd113fc2c21824a7461ab62d32cff6",
-              "evidence": "litlfred 2026-11-27: asked for the QOU site \"up and running on proper harness\" (thread \"Get QOU site running on harness\") and chose \"Take every recommended option\" on the open cards, which included merging cat-harness-tools#2521 (publish a superseded run when the live root is older) and re-pinning qou to its merge commit."
+              "on": "2026-11-29",
+              "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
             }
           }
         }

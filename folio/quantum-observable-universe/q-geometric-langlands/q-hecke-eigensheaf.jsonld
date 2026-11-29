@@ -22,6 +22,9 @@
     "hecke-algebra",
     "eigensheaf"
   ],
+  "defines": [
+    "q-hecke-eigensheaf"
+  ],
   "leanRef": "qou:QOU.QHeckeEigensheaf",
   "text": "q-hecke-eigensheaf.md",
   "leanSource": "q-hecke-eigensheaf.lean",

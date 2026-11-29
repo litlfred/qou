@@ -25,7 +25,7 @@
     "bar-involution",
     "q-borel"
   ],
-  "leanRef": "qou:QCalculus.HabiroTailStar.star",
+  "leanRef": "qou:QOU.QBeta.HabiroTailStar.star",
   "text": "habiro-tail-star-identity.md",
   "provenance": "authored"
 }

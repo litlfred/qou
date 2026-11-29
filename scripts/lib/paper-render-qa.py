@@ -37,7 +37,7 @@ log = (out / "main.log").read_text(encoding="utf-8", errors="replace") if (out /
 
 LABEL = re.compile(r"^(def|prop|thm|lem|cor|conj|rem|ex|sec|eq|alg|prf|prose|sim|app|chap):[\w.:-]+$")
 LEAN = re.compile(
-    r"^(?:(?:QOU|Mathlib|UGB|Fred2005|CategoryTheory)\.[\w.'₀-₉]+"   # qualified
+    r"^(?:(?:QOU|Mathlib|UGB|Leitner2005|CategoryTheory)\.[\w.'₀-₉]+"   # qualified
     r"|[A-Z][a-z]+(?:[A-Z][a-z0-9]*)+"                                # CamelCase type/class
     r"|sorry|rfl|simp|ring|decide|native_decide|norm_num|linarith|by"  # tactics/keywords
     r")$"

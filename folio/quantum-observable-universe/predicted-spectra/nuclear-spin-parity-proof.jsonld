@@ -13,7 +13,7 @@
   ],
   "label": "prf:nuclear-spin-parity",
   "kind": "proof",
-  "title": "Proof of nuclear spin parity",
+  "title": "Proof of Nuclear spin is integral for even $A$ and half-integral for odd $A$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-spin-parity"
   ],

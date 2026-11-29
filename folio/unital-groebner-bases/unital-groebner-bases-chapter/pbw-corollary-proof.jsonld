@@ -13,9 +13,15 @@
   ],
   "label": "prf:pbw",
   "kind": "proof",
+  "title": "Proof of Corollary 9",
   "uses": [
     "papers/unital-groebner-bases/blocks/cor-pbw",
-    "papers/unital-groebner-bases/blocks/thm-buchberger"
+    "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/thm-ugb-main"
+  ],
+  "cites": [
+    "references/mora1994",
+    "references/degraaf2000"
   ],
   "text": "pbw-corollary-proof.md",
   "provenance": "authored"

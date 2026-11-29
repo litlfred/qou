@@ -33,31 +33,31 @@ variable {K : Type*} [Field K]
 
 /-- `ζ·[n+1] = ζ^{n+1} + [n]`. -/
 theorem zeta_mul_qInt_succ (ζ : Kˣ) (n : ℕ) :
-    (ζ : K) * qInt ζ (n + 1) = ((ζ ^ ((n + 1 : ℕ) : ℤ) : Kˣ) : K) + qInt ζ n := by
+    (ζ : K) * qIntBal ζ (n + 1) = ((ζ ^ ((n + 1 : ℕ) : ℤ) : Kˣ) : K) + qIntBal ζ n := by
   have hp : ((ζ ^ ((n + 1 : ℕ) : ℤ) : Kˣ) : K) = (ζ : K) * ((ζ ^ (n : ℤ) : Kˣ) : K) := by
     rw [show ((n + 1 : ℕ) : ℤ) = 1 + (n : ℤ) by push_cast; ring, zpow_one_add, Units.val_mul]
-  show (ζ : K) * (((ζ ^ (n : ℤ) : Kˣ) : K) + ((ζ⁻¹ : Kˣ) : K) * qInt ζ n) = _
+  show (ζ : K) * (((ζ ^ (n : ℤ) : Kˣ) : K) + ((ζ⁻¹ : Kˣ) : K) * qIntBal ζ n) = _
   rw [hp, mul_add, ← mul_assoc, Units.mul_inv, one_mul]
 
 /-- The balanced quantum integers satisfy the Chebyshev recurrence in `δ = ζ + ζ⁻¹`. -/
 theorem qInt_add_two (ζ : Kˣ) (n : ℕ) :
-    qInt ζ (n + 2) = ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) * qInt ζ (n + 1) - qInt ζ n := by
+    qIntBal ζ (n + 2) = ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) * qIntBal ζ (n + 1) - qIntBal ζ n := by
   have h := zeta_mul_qInt_succ ζ n
-  have hq : qInt ζ (n + 2) =
-      ((ζ ^ ((n + 1 : ℕ) : ℤ) : Kˣ) : K) + ((ζ⁻¹ : Kˣ) : K) * qInt ζ (n + 1) := rfl
+  have hq : qIntBal ζ (n + 2) =
+      ((ζ ^ ((n + 1 : ℕ) : ℤ) : Kˣ) : K) + ((ζ⁻¹ : Kˣ) : K) * qIntBal ζ (n + 1) := rfl
   rw [hq]
   linear_combination -h
 
 /-- **Bridge.** The corpus Chebyshev numbers at the loop value `δ = ζ + ζ⁻¹` are the balanced
 quantum integers of the root-of-unity `S`-matrix file. -/
-theorem qint_eq_qInt (ζ : Kˣ) : ∀ n, qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) n = qInt ζ n
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
+theorem qint_eq_qInt (ζ : Kˣ) : ∀ n, qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) n = qIntBal ζ n
+  | 0 => by simp [qIntBal]
+  | 1 => by simp [qIntBal]
   | n + 2 => by rw [qint_add_two, qInt_add_two, qint_eq_qInt ζ (n + 1), qint_eq_qInt ζ n]
 
 /-- At a primitive `2(k+2)`-th root of unity, `[m] ≠ 0` for `0 < m < k + 2`. -/
 theorem qInt_ne_zero {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) {m : ℕ}
-    (hm0 : 0 < m) (hm : m < k + 2) : qInt ζ m ≠ 0 := by
+    (hm0 : 0 < m) (hm : m < k + 2) : qIntBal ζ m ≠ 0 := by
   intro h
   have h1 := qDelta_mul_qInt ζ m
   rw [h, mul_zero] at h1
@@ -80,7 +80,7 @@ theorem vacuum_row_eq_sMatrix {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 
   have hg : ∀ j ≤ n, qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) (j + 1) ≠ 0 := fun j hj => by
     rw [qint_eq_qInt]; exact qInt_ne_zero k hζ (by omega) (by omega)
   rw [tau_jw T hε n hg (fun m hm => jw_spec _ m (fun j hj => hg j (by omega))), qint_eq_qInt]
-  have hs : sMatrix ζ k 0 ⟨n + 1, by omega⟩ = qInt ζ (n + 2) := by
+  have hs : sMatrix ζ k 0 ⟨n + 1, by omega⟩ = qIntBal ζ (n + 2) := by
     simp only [sMatrix, Fin.val_zero]; congr 1; ring
   rw [hs, mul_left_comm, ← mul_pow, hε, one_pow, mul_one]
 

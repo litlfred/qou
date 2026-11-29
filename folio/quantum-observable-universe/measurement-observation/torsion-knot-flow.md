@@ -1,4 +1,4 @@
-Given a bundle initial condition $\mathcal{S}_0 = \{(p_i, K_i)\}_{i=1}^{N}$, the **torsion-driven knot flow** is the one-parameter family of bundle states
+Given a :refterm[bundle initial condition]{#bundle-initial-conditions} $\mathcal{S}_0 = \{(p_i, K_i)\}_{i=1}^{N}$, the **:defterm[torsion-driven knot flow]{#torsion-knot-flow}** is the one-parameter family of bundle states
 
 $$
   \mathcal{S}_t = \bigl\{\bigl(\Phi_t^q(p_i), K_i\bigr)\bigr\}_{i=1}^{N} \qquad t \geq 0,

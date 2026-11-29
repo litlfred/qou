@@ -13,7 +13,7 @@
   ],
   "label": "tbl:categorical-proton-table2-data",
   "kind": "table",
-  "title": "Table 2 from def:categorical-proton",
+  "title": "Typed quark-pair crossing elements in the three-strand proton braid",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-proton"
   ],

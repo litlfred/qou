@@ -24,7 +24,7 @@
     "roots-of-unity",
     "hyperelliptic"
   ],
-  "leanRef": "qou:QOU.HyperellipticQuintic.z5_automorphism",
+  "leanRef": "qou:QOU.X5Z5.z5_automorphism",
   "text": "x5-z5-automorphism.md",
   "leanSource": "x5-z5-automorphism.lean",
   "provenance": "authored"

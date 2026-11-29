@@ -29,7 +29,7 @@
     "linking-neutrality",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonNeutralSelection.neutral_selects_corpus",
+  "leanRef": "qou:QOU.PhotonNeutralSelection.neutral_selects_corpus",
   "text": "borromean-photon-factorisations.md",
   "provenance": "authored"
 }

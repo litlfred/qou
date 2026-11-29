@@ -1,4 +1,4 @@
-Let $P_{\mathrm{flip}}(q; k_1, k_2)$ be the target-flip amplitude on a $3$-strand nuclear braid with control types $(k_1, k_2) \in \{0,1\}^2$ and target strand $3$, constructed from the Hecke crossing coefficients. Write $\hat{V}_i = z(q)\,a_i + b_i$ for the traced volume at generator $\sigma_i$, with $(a_i, b_i)$ rational in $q$, and
+Let $P_{\mathrm{flip}}(q; k_1, k_2)$ be the target-flip amplitude on a $3$-strand nuclear braid with control types $(k_1, k_2) \in \{0,1\}^2$ and target strand $3$, constructed from the Hecke :refterm[crossing coefficients]{#chebyshev-torus-coefficients}. Write $\hat{V}_i = z(q)\,a_i + b_i$ for the traced volume at generator $\sigma_i$, with $(a_i, b_i)$ rational in $q$, and
 
 $$
   P_{\mathrm{flip}} = \sum_i \Bigl[\prod_{j \neq i} \hat{V}_j^{\,\mathrm{par}}\Bigr] \bigl(\hat{V}_i^{\,\mathrm{par}} - \hat{V}_i^{\,\mathrm{dau}}\bigr),
@@ -34,7 +34,7 @@ $$
   P_{6,7}(q) = \frac{(q-1)(q+1)\bigl(2q^{6} + q^{4} + q^{2} + 1\bigr)}{2q\,(q^{2}+1)^{2}} .
 $$
 
-5. **(Classical limit.)** Every target-flip amplitude vanishes as $q \to 1$: each carries the factor $(q-1)$.
+5. **(:refterm[Classical limit]{#classical-limit-functor}.)** Every target-flip amplitude vanishes as $q \to 1$: each carries the factor $(q-1)$.
 
 6. **(Toffoli diagonals.)** The diagonal is $\hat V_0 \hat V_1$ with $\hat V_i = z\,a_i + b_i$ and $(a_i, b_i)$ rational in $q$. For the all-proton ordering every crossing has $(c,d) = (1,0)$, giving $P_{7,7}(q) = z + \hbar_\times z^2$ with $\hbar_\times = q - q^{-1}$. At $z = q^3/(q^2+1)$, the odd- and even-channel diagonal entries are
 $$

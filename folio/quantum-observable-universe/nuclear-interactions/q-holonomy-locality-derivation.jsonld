@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Derivation: locality from flatness of the KZ connection",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-soft-confinement-at-q0"
+    "papers/quantum-observable-universe/blocks/rem-soft-confinement-at-q0",
+    "papers/quantum-observable-universe/blocks/conj-crossing-graded-mass-expansion"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-lifted-crossing-locality",
   "cites": [

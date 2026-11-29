@@ -1,5 +1,5 @@
 The per-new-nucleon increment is invariant in 6 transitions
-($A : 2 \to 3$, $A : 3 \to 4$, etc.) for both proton and neutron
+($A : 2 \to 3$, $A : 3 \to 4$, etc.) for both :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron}
 additions, regardless of starting atom (witness §1). This linearity
 identifies the closed form by induction:
 
@@ -15,7 +15,7 @@ $\alpha((\sigma+\sigma^{-1})/2) = 1$ from the compound-shift theorem.
 This matches
 [Pole order at $q=0$ of the torus-knot character: $\alpha_{\mathrm{shift}}(T_{p,k}) = k(p-1)$ on $V_{(1^p)}$](#prop:alpha-shift-torus-knot)'s
 simplest interface case $\alpha = 1$ for the Hecke-symmetric
-average. $\square$
+average.
 
 ### Generator-decomposition reading of (18, 21)
 
@@ -35,10 +35,7 @@ combination $18 + 21 + 1 = 40$ are verified by direct symbolic
 Hoefsmit pole-order analysis:
 
 - **Proton ($A = 1$, $H_3$):**
-  the canonical formalism
-  (witness:
-  [proton $H_3$ pole record](../../../computations/per-irrep-pole-proton-h3.witness.json))
-  computes $\chi^\lambda_q(\mathcal{B}_p)$ for each $\lambda \vdash 3$
+  the canonical formalism computes $\chi^\lambda_q(\mathcal{B}_p)$ for each $\lambda \vdash 3$
   via the Hoefsmit seminormal, sums
   $\mathrm{tr}_M(\mathcal{B}_p) = \sum_\lambda y_\lambda(q) \chi^\lambda_q(\mathcal{B}_p)$
   with the canonical Wenzl Jones-Markov weights, substitutes $q = u^2$
@@ -47,16 +44,10 @@ Hoefsmit pole-order analysis:
   and reports $\mathrm{ord}_{u=0}(\mathrm{tr}_M(\mathcal{B}_p)) = 19$,
   matching $18 \cdot 1 + 21 \cdot 0 + 1$ exactly.
 - **Deuteron ($A = 2$, $H_6$):**
-  the canonical formalism
-  (witness:
-  [deuteron $H_6$ pole record](../../../computations/per-irrep-pole-deuteron-h6.witness.json))
-  uses three optimisations to make the symbolic $H_6$ analysis
+  the canonical formalism uses three optimisations to make the symbolic $H_6$ analysis
   tractable: (a) cached symbolic $y_\lambda(q)$ from
   the symbolic Wenzl-bridge weights (skipping the >5 min
-  symbolic solve at $n = 6$), (b) cached symbolic
-  $\chi^\lambda_q(\beta_D)$ in
-  [the deuteron $H_6$ character record](../../../computations/chi-deuteron-h6.witness.json)
-  (first-run ~131 s, then <1 s), (c) per-term
+  symbolic solve at $n = 6$), (b) symbolic $\chi^\lambda_q(\beta_D)$ evaluation in $H_6(q)$, (c) per-term
   $\mathrm{ord}_{u=0}(y_\lambda \cdot \chi^\lambda)$ analysis. The
   per-term maximum is **uniquely $40$ at $\lambda = (4, 1, 1)$**
   (next-highest $39$ at $(4, 2)$); since the maximum is unique,
@@ -72,4 +63,4 @@ $\chi^\lambda_q$.
 
 The cancellation count enumerates the $\sigma^2$-relation reductions
 ($\sigma^2 = h\sigma + 1$ in the Hecke quadratic) in the new
-nucleon's intrinsic $\sigma^{\pm 1}$-adjacencies plus its incoming interface contribution.
+nucleon's intrinsic $\sigma^{\pm 1}$-adjacencies plus its incoming interface contribution. $\square$

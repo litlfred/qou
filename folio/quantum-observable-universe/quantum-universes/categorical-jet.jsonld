@@ -20,7 +20,10 @@
   "tags": [
     "jet"
   ],
-  "leanRef": "qou:QOU.Core.Instanton.CategoricalJet",
+  "defines": [
+    "categorical-jet"
+  ],
+  "leanRef": "qou:QOU.CategoricalJet",
   "text": "categorical-jet.md",
   "provenance": "authored"
 }

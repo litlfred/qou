@@ -1,7 +1,16 @@
 {
   "$schema": "folio-reference/v1",
   "id": "dutta-mukherjee-neetu-parihar2021",
-  "type": "article",
+  "library": {
+    "docId": "arxiv-2105.09342v1",
+    "dir": "library/arxiv-2105.09342v1",
+    "pdf": "library/arxiv-2105.09342v1/2105.09342v1.pdf",
+    "stage": "candidates",
+    "pages": 31,
+    "sections": 16,
+    "arxiv": "2105.09342v1"
+  },
+  "type": "article-journal",
   "title": "A Unitary Matrix Model for q-deformed Plancherel Growth",
   "author": [
     {
@@ -28,5 +37,9 @@
     ]
   },
   "URL": "https://arxiv.org/abs/2105.09342",
-  "note": "arXiv:2105.09342 [hep-th]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-2105.09342v1/. Cited by library path in QOU/BraidKnot/M1EdgeCalculus.lean. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
+  "note": "arXiv:2105.09342 [hep-th]. Crossref-verified DOI 10.1016/j.nuclphysb.2021.115531. Held at library/arxiv-2105.09342v1/. Cited by library path in QOU/BraidKnot/M1EdgeCalculus.lean. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory.",
+  "container-title": "Nuclear Physics B",
+  "volume": "971",
+  "page": "115531",
+  "DOI": "10.1016/j.nuclphysb.2021.115531"
 }

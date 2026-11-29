@@ -13,7 +13,7 @@
   ],
   "label": "rem:borromean-word-selection",
   "kind": "remark",
-  "title": "What fixes the Borromean word",
+  "title": "Selection criteria for the Borromean braid word",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-borromean-word-minimal",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",

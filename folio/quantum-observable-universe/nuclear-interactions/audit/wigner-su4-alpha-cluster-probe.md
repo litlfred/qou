@@ -3,7 +3,7 @@
 
 ## Connection to nuclear-shell binding
 
-The framework's nuclear-shell-binding gap relies on the hard-coded `magic A·8G` rule for $^{4}\!\mathrm{He}$ and the α-cluster recursion for $A \geq 8$. This conjecture identifies the magic A$\cdot$8G closure as the SU(4) supermultiplet structure:
+The framework's nuclear-shell-binding gap relies on the prescribed `magic A·8G` rule for $^{4}\!\mathrm{He}$ and the α-cluster recursion for $A \geq 8$. This conjecture identifies the magic A$\cdot$8G closure as the SU(4) supermultiplet structure:
 
 | A | SU(4) supermultiplet | Framework rule |
 |---|----------------------|----------------|

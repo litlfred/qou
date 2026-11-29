@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:kashaev-volume-conjecture",
   title: "Kashaev–Murakami–Murakami volume conjecture",
   lean: {
-    ref: "qou:BraidKnotOctonion.Kashaev.VolumeConjecture",
+    ref: "qou:QOU.Kashaev.VolumeConjecture",
     validation: "not_checked",
   },
   uses: [

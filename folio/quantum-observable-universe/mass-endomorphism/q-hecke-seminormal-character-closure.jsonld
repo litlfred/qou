@@ -31,7 +31,7 @@
     "cross-check",
     "infrastructure"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.QHeckeSeminormalCharacterClosure.character_closure",
+  "leanRef": "qou:QOU.BraidKnot.QHeckeSeminormalCharacterClosure.character_closure",
   "text": "q-hecke-seminormal-character-closure.md",
   "provenance": "authored"
 }

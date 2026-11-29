@@ -2,7 +2,7 @@
 $\mathcal{A} \in H_{A+Z}(q)$
 ([atomic braid](#def:atomic-braid)).
 For each generator $i$ of the braid, let $M_i$ denote the
-$2 \times 2$ transfer matrix obtained by chaining the crossing
+$2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator} obtained by chaining the crossing
 matrices of all strands $j > i$.  Then the atomic mass is*
 
 $$

@@ -28,7 +28,7 @@
     "associator",
     "monoidal"
   ],
-  "leanRef": "qou:QOU.Core.DilogPentagonAssociator.pentagon_iff_isDilog",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.DilogPentagonAssociator.pentagon_iff_isDilog",
   "text": "dilog-pentagon-is-associator.md",
   "provenance": "authored"
 }

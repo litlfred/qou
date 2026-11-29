@@ -8,11 +8,11 @@
   },
   "results": [
     {
-      "paper": "fred2005-formal-groups",
-      "target": "Fred2005",
+      "paper": "leitner2005-formal-groups",
+      "target": "Leitner2005",
       "status": "ok",
       "elapsed_s": 6,
-      "log": "fred2005-formal-groups.log",
+      "log": "leitner2005-formal-groups.log",
       "failingModules": [],
       "errors": [],
       "sorries": []

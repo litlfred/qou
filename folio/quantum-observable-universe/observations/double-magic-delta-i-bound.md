@@ -1,4 +1,4 @@
-*Let $(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}$ be the Bring shell indices of an isotope's proton and neutron magic numbers. Define $\Delta i := i_N - i_Z$. Then every empirically observed doubly-magic isotope has*
+*Let $(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}$ be the Bring shell indices of an isotope's :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} magic numbers. Define $\Delta i := i_N - i_Z$. Then every empirically observed doubly-magic isotope has*
 
 $$
   \Delta i \;\in\; \{0, 1\}.

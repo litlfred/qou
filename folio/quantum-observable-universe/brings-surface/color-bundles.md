@@ -1,4 +1,4 @@
-The spacetime--color decomposition of Bring's surface maps onto three classical bundle structures over the $\mathbb{P}^1(\mathbb{C})$ base $z=x_0/x_1$.
+The spacetime--color decomposition of :refterm[Bring's surface]{#brings-surface} maps onto three classical bundle structures over the $\mathbb{P}^1(\mathbb{C})$ base $z=x_0/x_1$.
 
 **Cotangent bundle.**
 The three-sheeted cubic ([color elliptic curve](#prop:color-elliptic)) realises the color variables $X=(x_2,x_3,x_4)$ as a *spectral curve* $\Sigma\subset T^{*}\mathbb{P}^1(\mathbb{C})$. The base coordinate $z$ parametrises spacetime position. The three roots $X_1,X_2,X_3$ of [color elliptic curve](#prop:color-elliptic) are eigenvalues of a Higgs-like field $\Phi$ on the base. The six singular fibres (where the discriminant $\Delta(z)$ vanishes) specify the loci at which eigenvalues coincide and the differential $dX$ degenerates in the cotangent fibre.

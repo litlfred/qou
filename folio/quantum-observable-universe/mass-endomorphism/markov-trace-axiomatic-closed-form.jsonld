@@ -32,7 +32,7 @@
     "proton",
     "categorical-mass-anchor"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.markovTraceAxiomaticClosedForm",
+  "leanRef": "qou:QOU.BraidKnot.markovTraceAxiomaticClosedForm",
   "text": "markov-trace-axiomatic-closed-form.md",
   "leanSource": "markov-trace-axiomatic-closed-form.lean",
   "provenance": "authored"

@@ -13,7 +13,7 @@
   ],
   "label": "prf:q-gaussian-solves-q-heat",
   "kind": "proof",
-  "title": "Proof of q gaussian solves q heat",
+  "title": "Proof of Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat"
   ],

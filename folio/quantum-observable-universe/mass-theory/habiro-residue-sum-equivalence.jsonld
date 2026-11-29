@@ -30,7 +30,7 @@
     "equivalence",
     "computational-witness"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HabiroResidueSumEquivalence",
+  "leanRef": "qou:QOU.BraidKnot.HabiroResidueSumEquivalence",
   "text": "habiro-residue-sum-equivalence.md",
   "leanSource": "habiro-residue-sum-equivalence.lean",
   "provenance": "authored"

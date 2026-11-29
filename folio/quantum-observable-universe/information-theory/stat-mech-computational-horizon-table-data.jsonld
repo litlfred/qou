@@ -13,7 +13,7 @@
   ],
   "label": "tbl:stat-mech-computational-horizon-table-data",
   "kind": "table",
-  "title": "Data table from rem:stat-mech-computational-horizon",
+  "title": "Dictionary between computational-horizon invariants and statistical mechanics",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-stat-mech-computational-horizon"
   ],

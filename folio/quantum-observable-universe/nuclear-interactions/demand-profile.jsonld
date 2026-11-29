@@ -23,6 +23,9 @@
     "stability",
     "derived-atom"
   ],
+  "defines": [
+    "demand-profile"
+  ],
   "leanRef": "qou:QOU.ParticleInteractions.demandProfile",
   "text": "demand-profile.md",
   "leanSource": "demand-profile.lean",

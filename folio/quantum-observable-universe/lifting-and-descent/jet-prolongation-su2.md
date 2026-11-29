@@ -1,4 +1,4 @@
-One explicitly constructs the [jet prolongation](#prop:jet-prolongation) of $A = \mathcal{O}(\mathrm{SU}(2))$.
+Consider the [jet prolongation](#prop:jet-prolongation) of $A = \mathcal{O}(\mathrm{SU}(2))$.
 
 **Kähler differentials.** Let $I = \ker(m \colon A \otimes A \to A)$. The module of Kähler differentials is $\Omega^1_A = I/I^2$. Since $\mathrm{SU}(2)$ is a smooth group of dimension $3$, it is free with a left-invariant basis:
 $$

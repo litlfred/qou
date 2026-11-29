@@ -13,7 +13,7 @@
   ],
   "label": "tbl:frobenius-s-classification-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:frobenius-s-classification",
+  "title": "Bar-involution invariance of the $H_3(q)$ Wedderburn block weights and palindromic denominator",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-s-classification"
   ],

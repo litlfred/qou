@@ -1,4 +1,4 @@
-An open molecular Hopf chain behaves like a **topological spring**. Free endpoints undergo Reidemeister I moves, and Reidemeister II moves propagate without affecting interior bonds.
+An open :refterm[molecular Hopf chain]{#molecular-hopf-chain} behaves like a **topological spring**. Free endpoints undergo Reidemeister I moves, and Reidemeister II moves propagate without affecting interior bonds.
 
 **Longitudinal modes.**
 A compression or extension corresponds to a correlated sequence of Reidemeister II moves along the backbone.

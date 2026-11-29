@@ -1,4 +1,4 @@
-| Nucleus | $A$ | $Z$ | Knot formula |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $Z$ | Knot formula |
 |---------|-----|-----|-------------|
 | Hydrogen | $1$ | $1$ | $\mathfrak{p} \oplus e^-$ |
 | Deuterium | $2$ | $1$ | $\mathfrak{p} \oplus \mathfrak{n} \oplus e^-$ |

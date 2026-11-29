@@ -8,4 +8,4 @@ $$
 
 Every Markov trace on the Hecke tower restricts to such a trace on $H_1(q)$. For the Markov parameter $z = q^{3}/(q^{2}+1)$, evaluating at $q = 2$ gives $\mathrm{tr}(\tilde\sigma^{3}) = -357/250 \neq 0$.
 
-So the odd centred moments of the Hecke generators under the Jones–Markov trace do **not** all vanish, and the generators do **not** satisfy the pair-partition hypothesis of Blitvić's non-commutative central limit theorem [`blitvic2012`], which requires every odd moment to vanish.
+So the odd centred moments of the Hecke generators under the Jones–Markov trace do **not** all vanish, and the generators do **not** satisfy the pair-partition hypothesis of Blitvić's two-parameter non-commutative central limit theorem (Theorem 2, eqs. (12)–(13) at $t = 1$ in \cite{blitvic2012-clt}), which requires every odd moment to vanish.

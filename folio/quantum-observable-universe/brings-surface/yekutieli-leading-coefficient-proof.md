@@ -1,4 +1,4 @@
-The brane tower $A_n \hookrightarrow A_{n+1}$
+The :refterm[brane]{#brane} tower $A_n \hookrightarrow A_{n+1}$
 ([quantum characteristic classes](#def:quantum-characteristic-classes))
 provides a central extension of gerbes at each level.  For a
 torus knot $T_{2,p}$, the Seifert cycles index the tower levels.

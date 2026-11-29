@@ -1,4 +1,4 @@
-The **electron** is the braid word
+The **:defterm[electron]{#electron-knot}** is the braid word
 
 $$
   e^- = \sigma_0\sigma_1\sigma_0 \in B_3 ,

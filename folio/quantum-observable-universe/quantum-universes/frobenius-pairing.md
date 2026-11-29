@@ -1,6 +1,6 @@
 The Frobenius pairing makes $A$ self-dual. The motivating instance is the Haar pairing on the coordinate ring of $\mathrm{SU}(2)$ (see [example](#ex:frobenius-pairing-su2)). 
 
-Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) with multiplication $\mu \colon A \otimes A \to A$ and Frobenius form $\int_A \colon A \to \mathbf{1}$. The **Frobenius pairing** is the composite:
+Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe) with multiplication $\mu \colon A \otimes A \to A$ and Frobenius form $\int_A \colon A \to \mathbf{1}$. The **:defterm[Frobenius pairing]{#frobenius-pairing}** is the composite:
 
 ```tex
 \begin{equation}\label{eq:frobenius-pairing}

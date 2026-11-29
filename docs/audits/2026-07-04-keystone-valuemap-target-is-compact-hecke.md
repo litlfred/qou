@@ -103,4 +103,4 @@ only computed quantities are the exact compact quantum dimensions and a text
 scan. Three-calibration discipline untouched; nothing wired.
 
 # Ref: [murakami2022wrt] arXiv:2205.01282 (library/arxiv-2205.01282v2/2205.01282v2.pdf)
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004

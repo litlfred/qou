@@ -6,6 +6,6 @@ The Hoefsmit-Quantum-2 identity is $b^2(q) = 1 - 1/[2]_q^2$. From this, the $c_5
 $$
 c_5(q) \;=\; -\tfrac{3}{2} + \frac{1}{[2]_q^2} \;=\; -\tfrac{3}{2} + \frac{1}{h^2 + 4}.
 $$
-Both terms are strictly even functions of $h$. The constant $-3/2$ corresponds to half the dimension of the non-sign Wedderburn blocks of the symmetric group $S_3$. This identifies the $-1/2$ fingerprint in the empirical decomposition as the bar-symmetric contribution from the non-sign sector at the classical limit.
+Both terms are strictly even functions of $h$. The constant $-3/2$ corresponds to half the dimension of the non-sign Wedderburn blocks of the symmetric group $S_3$. This identifies the $-1/2$ fingerprint in the empirical decomposition as the bar-symmetric contribution from the non-sign sector at the :refterm[classical limit]{#classical-limit-functor}.
 
 Testing the sequence $c_k(q)$ reveals that the $c_5$ outlier only appears at the silver ratio, not at the golden ratio, confirming it is an inert-prime fingerprint tied to the $\beta$-decay null.

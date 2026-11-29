@@ -13,7 +13,7 @@
   ],
   "label": "tbl:bar-involution-table4-data",
   "kind": "table",
-  "title": "Data table 4 from def:bar-involution",
+  "title": "Rational and silver-pin fixed points under the bar involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],

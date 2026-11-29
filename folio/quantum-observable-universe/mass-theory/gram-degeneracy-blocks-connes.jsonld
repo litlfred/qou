@@ -48,7 +48,7 @@
     "convention-d",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.Nuclear.GramSignature.lip_kernel_forces_unbounded",
+  "leanRef": "qou:QOU.QBeta.GramSignature.lip_kernel_forces_unbounded",
   "text": "gram-degeneracy-blocks-connes.md",
   "provenance": "authored"
 }

@@ -1,7 +1,7 @@
 The NF decomposition of a knot operator determines which
 particle channel it opens on a given incoming pair — in
 particular whether its $e^-$ coefficient is nonzero, i.e.
-whether it produces the electron channel. Tabulating these
+whether it produces the :refterm[electron]{#electron-knot} channel. Tabulating these
 decompositions is therefore what realises the operator/channel
 selection that this appendix examines.
 
@@ -15,7 +15,7 @@ values appear only in the witness file for comparison at $q_0$.
 is $\{\ \gamma,\ \sigma_0,\ \sigma_1,\ L_+,\ L_-,\ e^-\ \}$,
 with $e^- = \sigma_0\sigma_1\sigma_0$.  An operator is named by the
 closure of its braid word $\beta(T)$: $T_{2,n}$ is the word
-$\sigma_0^n$ in the two-strand braid group $B_2$, whose closure is
+$\sigma_0^n$ in the two-strand :refterm[braid group]{#braid-group} $B_2$, whose closure is
 the $(2,n)$ torus knot or link, and $T_{2,n}^{(3)}$ is a word in the
 three-strand braid group $B_3$ whose closure is the same
 $(2,n)$ torus link.  Two such words are used: $\sigma_0\sigma_1\sigma_0$,

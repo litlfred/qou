@@ -13,7 +13,7 @@
   ],
   "label": "prf:nucleon-ordering-factorization",
   "kind": "proof",
-  "title": "Proof of nucleon ordering factorization",
+  "title": "Proof of Nucleon-level ordering factorization via jet-descended confinement",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nucleon-ordering-factorization"
   ],

@@ -1,0 +1,48 @@
+sp(q) as usual in the set of g x q matrices, the embedding of h = u(1) @sp(1), the
+Lie algebra of H = U(1)Sp(1), in g = sp(2) is given by the composition of the
+natural maps u(1) — sp(1) and the identity of sp(1), followed by the diagonal
+map sp(1) @ sp(1) @ sp(2). Thus, a natural choice of complement of b in g is
+m =p @v where
+
+p={( - 0 )iacm and v= {( H ) ) [base ky x,y ER}
+These two subsets are Ad(H)-invariant so their sum is too and m may be iden-
+tified with the isotropy representation of Sp(2)/U(1)Sp(1). The restriction of
+Ad(f) to p is irreducible because the induced representation of Sip(1) is isomor-
+phic to the standard one on H. Similarly, the restriction of Ad(H) to b induces
+the standard representation of U(1) on C. As a consequence, m has exactly two
+irreducible summands and the set of invariant metrics on CP* has dimension 2.
+Moreover, we can gain one degree of freedom by working "up to homothety".
+Finally, we get a 1-parameter family of metrics which may be identified with
+(gt)te[0,+00[-. On the other hand, CP® has 2? = 4 invariant almost complex
+structures according to [45], theorem 4.3: +J, and +J_. Thus, we are in the
+hypothesis of Muskarov’s work [34]. The conclusion is, as in proposition 3.1]
+
+Proposition 3.2. The homogeneous space CP? ~ Sp(2)/U(1)Sp(1) has a
+unique - up to homotethy, up to a sign — invariant nearly Kahler structure
+(g1,J_), associated to the twistor fibration of S*.
+
+Things are more complicated for F? because the isotropy representation has
+three irreducible summands. We could adapt Muskarov’s proof [34] for this case,
+as was done in [8], calculating VJ for all g with Levi-Civita connection V in
+the 3-dimensional space of invariants metrics, and all invariant almost complex
+structure J, or we can look more carefully at the structure of F?, as we will do
+now.
+
+The flag manifold is the space of pairs (I, p) where p C C? is a complex plane
+and | C p is a complex line. It is isomorphic to G/H where G = U(3) and
+H =S' x S! x $1. Indeed, we see U(3) as the space of unitary bases of C°.
+Then, the map (w1,u2,u3) > (I,p) where 1 = Cu; and p = Cu; @ Cus, is an
+H-principal bundle over F? with total space G.
+
+Now, the maps 7a : (l,p) ++ Cua, a = 1,2,3 are well-defined (because
+Cui =1; Cuz = I+ is the orthogonal line of | in p and finally Cuz = p+ is the
+orthogonal of p) and give three different CP1-fibrations from F? to CP? (or,
+if we identify the base spaces, three different realizations of F? as an almost
+complex submanifold of Z, the twistor space of CP”). This has the following
+geometrical interpretation: on the fibre of 73, | varies inside p ; on the fibre of
+7, it is the plane p that varies around the line / ; finally, on the fibre of 7,
+both J and p vary while I+ is fixed. These fibrations are all twistor fibrations
+over an Einstein self-dual 4-manifold. Let 4, J,, Ky and J_, J_, K_ be the
+associated almost complex structures, as in proposition[B.1] What is remarkable
+
+14

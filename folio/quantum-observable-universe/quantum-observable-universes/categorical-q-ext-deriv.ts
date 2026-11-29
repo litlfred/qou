@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-q-ext-deriv",
+  defines: ["categorical-q-ext-deriv"],
   title: "Categorical $q$-deformed exterior derivative",
   tags: ["exterior-derivative", "deformation"],
   lean: { ref: "qou:QOU.CategoricalQExtDeriv",

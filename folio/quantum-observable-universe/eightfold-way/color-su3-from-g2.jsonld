@@ -28,7 +28,7 @@
     "references/dubois-violette-todorov2018",
     "references/boyle2020"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three",
+  "leanRef": "qou:QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three",
   "text": "color-su3-from-g2.md",
   "provenance": "authored"
 }

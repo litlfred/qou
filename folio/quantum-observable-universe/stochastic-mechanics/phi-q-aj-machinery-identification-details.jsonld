@@ -13,7 +13,7 @@
   ],
   "label": "rem:phi-q-aj-machinery-identification-details",
   "kind": "remark",
-  "title": "$\\Phi_q$/AJ identification — full AJ statement, significance, and Lean structure",
+  "title": "Quantum A-polynomial saddle regimes and the $\\Phi_q$--$\\mathrm{Li}_2^q$ correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-phi-q-aj-machinery-identification"
   ],

@@ -15,7 +15,7 @@ paper-ingestion skills (`local/paper-importer`, `local/document-intake`), with t
    point at the *specific theorem/section* relied on, not just the paper.
 2. **Lean organized by papers.** Formalized results of an external paper live in a
    **per-paper Lake package / namespace** (the existing pattern: `qou`, `ugb`,
-   `fred2005`). A newly-ingested paper whose results we formalize gets its own
+   `leitner2005`). A newly-ingested paper whose results we formalize gets its own
    package (or a clearly-namespaced module), not scattered into `QOU`.
 3. **Wrapper-for-overlap (no duplication).** If a QOU result overlaps an uploaded
    paper's result, QOU's Lean should **import/wrap** the paper's formalization (a

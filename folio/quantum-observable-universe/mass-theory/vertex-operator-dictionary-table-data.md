@@ -1,6 +1,6 @@
 | VOA concept | QOU realisation | Location |
 |-------------|----------------|----------|
-| Graded state space $V = \bigoplus V_n$ | Brane tower $\bigoplus A_n = \bigoplus J^n(A_0)$ | [brane tower](#def:recursive-brane-tower) |
+| Graded state space $V = \bigoplus V_n$ | :refterm[Brane]{#brane} tower $\bigoplus A_n = \bigoplus J^n(A_0)$ | [brane tower](#def:recursive-brane-tower) |
 | Conformal weight $n$ | Jet prolongation level $n$ | [jet prolongation](#prop:jet-prolongation) |
 | Formal variable $z$ | Affine coordinate $z = v_1/v_2$ on the standard chart ($v_2 \neq 0$) of $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$; coordinate ring $\mathbb{C}[z]$ | [vertex operator](#def:vertex-operator) |
 | Vertex operator $Y(a, z)$ | $R$-matrix insertion at $z \in \mathcal{S}_p$ | [R-matrix braiding](#rem:r-matrix-braiding) |

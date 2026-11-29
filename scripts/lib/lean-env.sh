@@ -57,9 +57,9 @@ lean_leanpath() {
   local lp papers full
   lp=$(find "$REPO_ROOT/.lake/packages" "$LEAN_DIR/.lake/packages" -maxdepth 5 -type d \
          -path '*/.lake/build/lib/lean' 2>/dev/null | tr '\n' ':')
-  # Sibling paper-package build dirs (QOU / UGB / Fred2005). Without these
+  # Sibling paper-package build dirs (QOU / UGB / Leitner2005). Without these
   # a cross-paper content-sibling import (e.g. a climax-volume-mass file
-  # doing `import UGB.GrobnerShirshov.HeckeGS`) raises `unknown module
+  # doing `import UGB.GrobnerShirshov.Basic`) raises `unknown module
   # prefix 'UGB'` even though the olean is built in-tree. Additive: a
   # missing dir contributes nothing, distinct module roots so no clash.
   # Papers live under folio/ since the 2026-09-27 move (bean qou-yqko); this

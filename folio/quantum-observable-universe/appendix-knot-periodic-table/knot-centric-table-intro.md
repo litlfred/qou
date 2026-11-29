@@ -1,5 +1,5 @@
 The conventional periodic table indexes each element by its atomic
-number $Z$ and electron configuration, an ordering imposed from
+number $Z$ and :refterm[electron]{#electron-knot} configuration, an ordering imposed from
 outside the object it catalogues.  In the present framework an
 element *is* a knot: a nuclear Borromean shell structure dressed by
 electrons, the level words $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$ of its occupied shells.  Its most natural label is
@@ -14,4 +14,4 @@ Borromean unit; heavier elements are built by adding shells to this
 seed.  Each element is then indexed by its braid representative
 together with its Hecke level, and the grid arranges these indices so
 that rows track the nuclear harmonic-oscillator level $N$ and columns
-track the proton sub-shell filling order.
+track the :refterm[proton]{#categorical-proton} sub-shell filling order.

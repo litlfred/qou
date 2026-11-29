@@ -13,7 +13,7 @@
   ],
   "label": "prf:markov-trace-factorization",
   "kind": "proof",
-  "title": "Proof of markov trace factorization",
+  "title": "Proof of Exact factorization of the nuclear Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization"
   ],

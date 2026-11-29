@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:markov-trace-product",
-  title: "Proof of markov trace product",
+  title: "Proof of Product factorization of the Markov trace",
   uses: ["thm:markov-trace-product"],
   authorNotes: [
     {

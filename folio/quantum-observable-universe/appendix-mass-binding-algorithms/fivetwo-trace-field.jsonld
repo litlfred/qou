@@ -22,7 +22,7 @@
     "bar-odd",
     "quadratic-resolvent"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.FiveTwo.disc_eq_neg_23",
+  "leanRef": "qou:QOU.QBeta.FiveTwo.disc_eq_neg_23",
   "text": "fivetwo-trace-field.md",
   "provenance": "authored"
 }

@@ -28,6 +28,9 @@
     "grading",
     "filtration"
   ],
+  "defines": [
+    "birthday-grading"
+  ],
   "leanRef": "qou:QOU.Observations.BirthdayGrading",
   "text": "birthday-grading.md",
   "provenance": "authored"

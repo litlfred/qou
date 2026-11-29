@@ -34,7 +34,7 @@
     "self-conjugate",
     "consolidation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.WedderburnWeightCanonical",
+  "leanRef": "qou:QOU.BraidKnot.WedderburnWeightCanonical",
   "text": "wedderburn-weight-canonical.md",
   "leanSource": "wedderburn-weight-canonical.lean",
   "provenance": "authored"

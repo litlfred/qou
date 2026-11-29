@@ -56,12 +56,12 @@ variable {K : Type*} [Field K]
     `ℕ`-powers. -/
 def trP (w : K) (n : ℕ) : K :=
   ∑ j ∈ Finset.range (n + 1),
-    (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qInt (w ^ 2) (2 * j + 1)
+    (-1 : K) ^ j * w ^ (6 * (j * (j + 1))) * qIntBal (w ^ 2) (2 * j + 1)
 
 theorem trP_succ (w : K) (n : ℕ) :
     trP w (n + 1) = trP w n
       + (-1 : K) ^ (n + 1) * w ^ (6 * ((n + 1) * (n + 1 + 1)))
-        * qInt (w ^ 2) (2 * (n + 1) + 1) := by
+        * qIntBal (w ^ 2) (2 * (n + 1) + 1) := by
   unfold trP
   rw [Finset.sum_range_succ]
 
@@ -84,13 +84,13 @@ private theorem neg_one_pow_sub {n j : ℕ} (hj : j ≤ n) :
 theorem coloredJonesTrefoil_eq_P_form {w : K} (hw : w ≠ 0) (n : ℕ) :
     coloredJonesTrefoil w (n + 1)
       = (-1 : K) ^ n * (w ^ (6 * (n * (n + 2))))⁻¹ * trP w n
-          / qInt (w ^ 2) (n + 1) := by
+          / qIntBal (w ^ 2) (n + 1) := by
   show w ^ (-(3 : ℤ) * ((n : ℕ) * (n + 2) : ℤ))
       * (∑ j ∈ Finset.range (n + 1),
-          (twistEigenvalue w n j) ^ 3 * qInt (w ^ 2) (2 * j + 1))
-      / qInt (w ^ 2) (n + 1)
+          (twistEigenvalue w n j) ^ 3 * qIntBal (w ^ 2) (2 * j + 1))
+      / qIntBal (w ^ 2) (n + 1)
     = (-1 : K) ^ n * (w ^ (6 * (n * (n + 2))))⁻¹ * trP w n
-        / qInt (w ^ 2) (n + 1)
+        / qIntBal (w ^ 2) (n + 1)
   congr 1
   rw [Finset.mul_sum]
   unfold trP
@@ -118,19 +118,19 @@ theorem coloredJonesTrefoil_eq_P_form {w : K} (hw : w ≠ 0) (n : ℕ) :
   calc w ^ (-(3 : ℤ) * ((n : ℕ) * (n + 2) : ℤ))
         * (((-1 : K) ^ (n - j)
             * w ^ ((2 * j * (j + 1) : ℤ) - (n * (n + 2) : ℤ))) ^ 3
-          * qInt (w ^ 2) (2 * j + 1))
+          * qIntBal (w ^ 2) (2 * j + 1))
       = ((-1 : K) ^ (n - j))
           * ((w ^ ((2 * j * (j + 1) : ℤ) - (n * (n + 2) : ℤ))) ^ 3
             * w ^ (-(3 : ℤ) * ((n : ℕ) * (n + 2) : ℤ)))
-          * qInt (w ^ 2) (2 * j + 1) := by
+          * qIntBal (w ^ 2) (2 * j + 1) := by
         rw [mul_pow, hs]; ring
     _ = ((-1 : K) ^ n * (-1 : K) ^ j)
           * (w ^ (6 * (j * (j + 1))) * (w ^ (6 * (n * (n + 2))))⁻¹)
-          * qInt (w ^ 2) (2 * j + 1) := by
+          * qIntBal (w ^ 2) (2 * j + 1) := by
         rw [hz, neg_one_pow_sub hjn]
     _ = (-1 : K) ^ n * (w ^ (6 * (n * (n + 2))))⁻¹
           * ((-1 : K) ^ j * w ^ (6 * (j * (j + 1)))
-            * qInt (w ^ 2) (2 * j + 1)) := by
+            * qIntBal (w ^ 2) (2 * j + 1)) := by
         ring
 
 /-- The `[N+1]_{w²}` denominator is nonzero when `(w⁴)^N = 1` but
@@ -139,9 +139,9 @@ theorem coloredJonesTrefoil_eq_P_form {w : K} (hw : w ≠ 0) (n : ℕ) :
 private theorem qInt_succ_ne_zero {w : K} (hw : w ≠ 0)
     (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) {N : ℕ}
     (hnext : ((w : K) ^ 4) ^ (N + 1) = 1 → (w : K) ^ 4 = 1) :
-    qInt ((w : K) ^ 2) (N + 1) ≠ 0 := by
+    qIntBal ((w : K) ^ 2) (N + 1) ≠ 0 := by
   intro h
-  unfold qInt at h
+  unfold qIntBal at h
   rcases div_eq_zero_iff.mp h with hnum | hden
   · have hY : ((w : K) ^ 2) ^ (N + 1) ≠ 0 :=
       pow_ne_zero _ (pow_ne_zero _ hw)
@@ -175,9 +175,9 @@ theorem trefoil_eval_at_root_prev {w : K} (hw : w ≠ 0)
     (hroot : (w ^ 4) ^ N = 1) :
     coloredJonesTrefoil w (N + 1) = 1 := by
   have hsum : trP w N
-      = (-1 : K) ^ N * w ^ (6 * (N * (N + 2))) * qInt (w ^ 2) (N + 1) :=
+      = (-1 : K) ^ N * w ^ (6 * (N * (N + 2))) * qIntBal (w ^ 2) (N + 1) :=
     trP_sum_at_root_self hw hv hroot
-  have hq : qInt ((w : K) ^ 2) (N + 1) ≠ 0 := by
+  have hq : qIntBal ((w : K) ^ 2) (N + 1) ≠ 0 := by
     refine qInt_succ_ne_zero hw hv fun h3 => ?_
     rw [pow_succ, hroot, one_mul] at h3
     exact h3
@@ -186,11 +186,11 @@ theorem trefoil_eval_at_root_prev {w : K} (hw : w ≠ 0)
     rw [← mul_pow]; norm_num
   have hE : (w : K) ^ (6 * (N * (N + 2))) ≠ 0 := pow_ne_zero _ hw
   calc (-1 : K) ^ N * ((w : K) ^ (6 * (N * (N + 2))))⁻¹
-        * ((-1 : K) ^ N * w ^ (6 * (N * (N + 2))) * qInt ((w : K) ^ 2) (N + 1))
+        * ((-1 : K) ^ N * w ^ (6 * (N * (N + 2))) * qIntBal ((w : K) ^ 2) (N + 1))
       = ((-1 : K) ^ N * (-1 : K) ^ N)
           * (((w : K) ^ (6 * (N * (N + 2))))⁻¹ * w ^ (6 * (N * (N + 2))))
-          * qInt ((w : K) ^ 2) (N + 1) := by ring
-    _ = qInt ((w : K) ^ 2) (N + 1) := by
+          * qIntBal ((w : K) ^ 2) (N + 1) := by ring
+    _ = qIntBal ((w : K) ^ 2) (N + 1) := by
         rw [hee, inv_mul_cancel₀ hE, one_mul, one_mul]
 
 /-- **Evaluation core C (proved): root-of-unity periodicity, next slot.**
@@ -205,9 +205,9 @@ theorem trefoil_eval_at_root_next {w : K} (hw : w ≠ 0)
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
   have hroot' : ((w : K) ^ 4) ^ (n + 2) = 1 := hroot
   have hsum : trP w n
-      = (-1 : K) ^ n * w ^ (6 * (n * (n + 2))) * qInt (w ^ 2) (n + 1) :=
+      = (-1 : K) ^ n * w ^ (6 * (n * (n + 2))) * qIntBal (w ^ 2) (n + 1) :=
     trP_sum_at_root_offset hw hv hroot'
-  have hq : qInt ((w : K) ^ 2) (n + 1) ≠ 0 := by
+  have hq : qIntBal ((w : K) ^ 2) (n + 1) ≠ 0 := by
     refine qInt_succ_ne_zero hw hv fun h3 => ?_
     have h4 := hroot'
     rw [show n + 2 = n + 1 + 1 from rfl, pow_succ, h3, one_mul] at h4
@@ -217,11 +217,11 @@ theorem trefoil_eval_at_root_next {w : K} (hw : w ≠ 0)
     rw [← mul_pow]; norm_num
   have hE : (w : K) ^ (6 * (n * (n + 2))) ≠ 0 := pow_ne_zero _ hw
   calc (-1 : K) ^ n * ((w : K) ^ (6 * (n * (n + 2))))⁻¹
-        * ((-1 : K) ^ n * w ^ (6 * (n * (n + 2))) * qInt ((w : K) ^ 2) (n + 1))
+        * ((-1 : K) ^ n * w ^ (6 * (n * (n + 2))) * qIntBal ((w : K) ^ 2) (n + 1))
       = ((-1 : K) ^ n * (-1 : K) ^ n)
           * (((w : K) ^ (6 * (n * (n + 2))))⁻¹ * w ^ (6 * (n * (n + 2))))
-          * qInt ((w : K) ^ 2) (n + 1) := by ring
-    _ = qInt ((w : K) ^ 2) (n + 1) := by
+          * qIntBal ((w : K) ^ 2) (n + 1) := by ring
+    _ = qIntBal ((w : K) ^ 2) (n + 1) := by
         rw [hee, inv_mul_cancel₀ hE, one_mul, one_mul]
 
 /-! ## The assembled annihilation -/
@@ -233,9 +233,9 @@ set_option maxRecDepth 16384
 /-- `w⁴ = 1` collapse: every `qInt (w²) k` is `0` (its denominator
     vanishes), hence every tower value is the junk `0`. -/
 private theorem qInt_collapse {w : K} (hv : w ^ 2 - (w ^ 2)⁻¹ = 0) :
-    ∀ k, qInt (w ^ 2) k = 0 := by
+    ∀ k, qIntBal (w ^ 2) k = 0 := by
   intro k
-  unfold qInt
+  unfold qIntBal
   rw [hv, div_zero]
 
 private theorem cJ_collapse {w : K} (hv : w ^ 2 - (w ^ 2)⁻¹ = 0) :
@@ -255,8 +255,8 @@ private theorem w4_eq_one {w : K} (hw : w ≠ 0)
 
 /-- `[1]_{w²} = 1` when the denominator is nonzero. -/
 private theorem qInt_one {w : K} (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) :
-    qInt (w ^ 2) 1 = 1 := by
-  unfold qInt
+    qIntBal (w ^ 2) 1 = 1 := by
+  unfold qIntBal
   rw [pow_one]
   exact div_self hv
 
@@ -265,8 +265,8 @@ private theorem cJ_one {w : K} (hv : w ^ 2 - (w ^ 2)⁻¹ ≠ 0) :
     coloredJonesTrefoil w 1 = 1 := by
   show w ^ (-(3 : ℤ) * ((0 : ℕ) * (0 + 2) : ℤ))
       * (∑ j ∈ Finset.range (0 + 1),
-          (twistEigenvalue w 0 j) ^ 3 * qInt (w ^ 2) (2 * j + 1))
-      / qInt (w ^ 2) 1 = 1
+          (twistEigenvalue w 0 j) ^ 3 * qIntBal (w ^ 2) (2 * j + 1))
+      / qIntBal (w ^ 2) 1 = 1
   rw [Finset.sum_range_one, qInt_one hv]
   unfold twistEigenvalue
   norm_num
@@ -292,10 +292,10 @@ theorem trefoilOperator_annihilates {w : K} (hw : w ≠ 0) :
         have hJ0 : coloredJonesTrefoil w 0 = 0 := by
           show w ^ (-(3 : ℤ) * ((0 - 1 : ℕ) * (0 - 1 + 2) : ℤ))
               * (∑ j ∈ Finset.range ((0 - 1) + 1),
-                  (twistEigenvalue w (0 - 1) j) ^ 3 * qInt (w ^ 2) (2 * j + 1))
-              / qInt (w ^ 2) 0 = 0
-          have h0 : qInt (w ^ 2) 0 = 0 := by
-            unfold qInt
+                  (twistEigenvalue w (0 - 1) j) ^ 3 * qIntBal (w ^ 2) (2 * j + 1))
+              / qIntBal (w ^ 2) 0 = 0
+          have h0 : qIntBal (w ^ 2) 0 = 0 := by
+            unfold qIntBal
             norm_num
           rw [h0, div_zero]
         rw [pow_zero, show (0 + 0 : ℕ) = 0 from rfl,
@@ -397,14 +397,14 @@ theorem trefoilOperator_annihilates {w : K} (hw : w ≠ 0) :
                       * trP w M
                     + (w ^ (6 * ((M + 1) * (M + 1 + 2))))⁻¹
                       * (w ^ (6 * ((M + 1) * (M + 1 + 1)))
-                        * qInt (w ^ 2) (2 * (M + 1) + 1)))
-                  / qInt (w ^ 2) (M + 1 + 1) := by
+                        * qIntBal (w ^ 2) (2 * (M + 1) + 1)))
+                  / qIntBal (w ^ 2) (M + 1 + 1) := by
               rw [coloredJonesTrefoil_eq_P_form hw (M + 1), trP_succ]
               congr 1
               linear_combination
                 ((w ^ (6 * ((M + 1) * (M + 1 + 2))))⁻¹
                   * (w ^ (6 * ((M + 1) * (M + 1 + 1)))
-                    * qInt (w ^ 2) (2 * (M + 1) + 1))) * hee
+                    * qIntBal (w ^ 2) (2 * (M + 1) + 1))) * hee
             have b1 : (w : K) ^ (6 * ((M + 1) * (M + 1 + 2)))
                 = w ^ (6 * (M * (M + 2))) * (((w : K) ^ 2) ^ (M + 1)) ^ 6
                   * w ^ 6 := by
@@ -421,20 +421,20 @@ theorem trefoilOperator_annihilates {w : K} (hw : w ≠ 0) :
                 ← pow_add, ← pow_add]
               congr 1
               ring
-            have u1 : qInt ((w : K) ^ 2) (M + 1)
+            have u1 : qIntBal ((w : K) ^ 2) (M + 1)
                 = (((w : K) ^ 2) ^ (M + 1) - (((w : K) ^ 2) ^ (M + 1))⁻¹)
                   / (w ^ 2 - (w ^ 2)⁻¹) := rfl
-            have u2 : qInt ((w : K) ^ 2) (M + 1 + 1)
+            have u2 : qIntBal ((w : K) ^ 2) (M + 1 + 1)
                 = (((w : K) ^ 2) ^ (M + 1) * w ^ 2
                     - (((w : K) ^ 2) ^ (M + 1) * w ^ 2)⁻¹)
                   / (w ^ 2 - (w ^ 2)⁻¹) := by
-              unfold qInt
+              unfold qIntBal
               rw [pow_succ]
-            have u3 : qInt ((w : K) ^ 2) (2 * (M + 1) + 1)
+            have u3 : qIntBal ((w : K) ^ 2) (2 * (M + 1) + 1)
                 = ((((w : K) ^ 2) ^ (M + 1)) ^ 2 * w ^ 2
                     - ((((w : K) ^ 2) ^ (M + 1)) ^ 2 * w ^ 2)⁻¹)
                   / (w ^ 2 - (w ^ 2)⁻¹) := by
-              unfold qInt
+              unfold qIntBal
               rw [show ((w : K) ^ 2) ^ (2 * (M + 1) + 1)
                   = (((w : K) ^ 2) ^ (M + 1)) ^ 2 * w ^ 2 from by
                 rw [show (((w : K) ^ 2) ^ (M + 1)) ^ 2 = w ^ (2 * (M + 1) * 2)

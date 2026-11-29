@@ -1,8 +1,8 @@
 The $q$-geometric Langlands correspondence assembled here yields a
-single functorial statement: the aether parameter $q$ controls
+single functorial statement: the :refterm[aether parameter]{#aether-parameter} $q$ controls
 both the categorical structure of $\mathbf{C}$ and the spectral
 distribution of its associated $L$-functions.  This closes the main
-argument of the paper, packaging the aether arithmetic —
+argument of the paper, packaging the :refterm[aether]{#aether} arithmetic —
 Tannaka–Krein duality on the Hopf side, the Weil-bound stability on
 the spectral side, and the geometric Riemann hypothesis exposition
 that ties them together — into that one correspondence.

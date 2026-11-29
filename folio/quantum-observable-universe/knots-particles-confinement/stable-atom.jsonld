@@ -24,7 +24,10 @@
     "atom",
     "frobenius-positivity"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.StableAtom",
+  "defines": [
+    "stable-atom"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.StableAtom",
   "text": "stable-atom.md",
   "leanSource": "stable-atom.lean",
   "provenance": "authored"

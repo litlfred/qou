@@ -50,7 +50,8 @@ import numpy as np
 from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
-_ROOT = _HERE.parents[1]
+_ROOT = next((_a for _a in Path(__file__).resolve().parents
+                  if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])
 for _p in (str(_HERE),
            str(_ROOT / "tools" / "pyhecke" / "python"),
            str(_ROOT / "tools" / "qou-substrate" / "python")):

@@ -71,6 +71,19 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
   # The lookups are written below.
   cat <<'TEX'
 \makeatletter
+% paper-preamble.tex passes #1 unbraced into \item[\hskip\labelsep\itshape #1.],
+% which prematurely closes \item[...] on any ']' inside a proof title (such as
+% $[3]_q$, $R[X]$, or $\mathbb{Z}[q^{\pm 1/2}, z]$). Brace the \item label.
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep0.8ex\@plus0.2ex\@minus0.1ex\relax
+  \trivlist
+  \item[{\hskip\labelsep
+        \itshape
+    #1\@addpunct{.}}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
 \newcommand{\folioleanhref}[2]{%
   \ifcsname folio@src@\detokenize{#1}\endcsname
     \href{\sourcebase\csname folio@src@\detokenize{#1}\endcsname}{#2}%
@@ -300,7 +313,7 @@ target, mode = {}, "none"
 try:
     idx = json.load(open(ld / "kg-index.json", encoding="utf-8"))
     mods = [m if isinstance(m, str) else m.get("name") or m.get("module") for m in idx["modules"]]
-    lib_roots = tuple(r + "." for r in ("QOU", "UGB", "Fred2005"))
+    lib_roots = tuple(r + "." for r in ("QOU", "UGB", "Leitner2005"))
     for name, mi, *_ in json.load(open(ld / "kg-names.json", encoding="utf-8")):
         mod = mods[mi]
         # a block sibling may restate a library declaration: prefer the library one

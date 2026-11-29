@@ -13,7 +13,7 @@
   ],
   "label": "prf:ns-singularity-descartes",
   "kind": "proof",
-  "title": "Proof of ns singularity descartes",
+  "title": "Proof of Topology of the Reeb bundle of the Descartes universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ns-singularity-descartes"
   ],

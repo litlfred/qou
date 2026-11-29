@@ -329,6 +329,31 @@ export default definition({
 });
 ```
 
+## Ingest requested for a cited result (owner 2026-11-28)
+
+An ingest request often exists because a QOU block or Lean file **cites a
+specific result** of the work: an open-access ingest bean (tagged `for-agy`
+or not), an issue, a chat request. The platform rule is
+[`cited-result-escalation`](../../folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md)
+§"For an ingest agent"; in qou that means:
+
+1. **The request names the result, not only the work.** A bean asking for an
+   ingest lists, per paper, the locator (`Theorem 3.2, p. 14`) and the citing
+   file (`QOU/…/X.lean:41` or the block). Whoever writes the bean adds them;
+   whoever works it asks for them when they are missing.
+2. **Ingest the whole work as usual** (Stages 1–3 above).
+3. **Check the named result was extracted** in `candidates.json`, with the
+   source's number, and that its statement keeps the hypotheses its section
+   states. Add or correct it by hand when extraction missed it.
+4. **Report, in the bean's result, each named result's `claim_id`, its
+   `evidence_location` and `external_refs`, and its rung** from
+   `python3 scripts/library-claim-citation-audit.py`.
+5. **The Lean statement is the next rung.** State it as a named hypothesis
+   with `Cited result: <claim_id>` when you can; otherwise leave the claim at
+   `extracted` and say so, so the formalising thread starts from the node.
+   A result the source proves elsewhere names the external work, which gets
+   its own ingest request.
+
 ## Integration with Other Skills
 
 | Skill | Integration point |

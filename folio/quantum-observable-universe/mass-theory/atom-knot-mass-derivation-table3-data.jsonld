@@ -13,7 +13,7 @@
   ],
   "label": "tbl:atom-knot-mass-derivation-table3-data",
   "kind": "table",
-  "title": "Data table 3 from conj:atom-knot-mass-derivation",
+  "title": "Semidefinite-program optimality parameters $\\alpha^*$ and positivity diagnostics for light nuclei",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation"
   ],

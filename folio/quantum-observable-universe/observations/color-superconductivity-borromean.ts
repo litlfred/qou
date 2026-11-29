@@ -8,7 +8,7 @@ export default conjecture({
   title:
     "Color superconductivity as Borromean-to-Hopf topological reconfiguration",
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.first_order_transition",
+    ref: "qou:QOU.Archimedean.first_order_transition",
     validation: "not_checked",
   },
   tags: [
@@ -25,6 +25,7 @@ export default conjecture({
   uses: [
     "prop:borromean-hopf-energy-crossover",
     "rem:deconfinement-golden-threshold",
+    "conj:borromean-quark",
   ],
   cites: [
     "alford1999",

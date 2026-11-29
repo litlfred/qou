@@ -12,7 +12,7 @@ OPTS = ["-DautoImplicit=false", "-s", "65536"]
 plan = json.load(open(S / "plan.json"))
 lib = plan["lib"]
 ENV = dict(os.environ, LEAN_PATH=str(M))
-LIBROOTS = ("QOU", "UGB", "Fred2005")
+LIBROOTS = ("QOU", "UGB", "Leitner2005")
 LOGD = S / "logs"; LOGD.mkdir(exist_ok=True)
 out = open(S / "results.jsonl", "a")
 lock = threading.Lock()

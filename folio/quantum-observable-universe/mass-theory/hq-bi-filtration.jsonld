@@ -29,6 +29,9 @@
     "graded-mikusinski",
     "framework-definition"
   ],
+  "defines": [
+    "hq-bi-filtration"
+  ],
   "leanRef": "qou:QOU.BringsSurface.HqBiFiltration.BiFiltration",
   "text": "hq-bi-filtration.md",
   "leanSource": "hq-bi-filtration.lean",

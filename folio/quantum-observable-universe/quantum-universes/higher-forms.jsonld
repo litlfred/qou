@@ -24,6 +24,9 @@
     "differential-forms",
     "category-theory"
   ],
+  "defines": [
+    "higher-forms"
+  ],
   "leanRef": "qou:QOU.HigherForms",
   "text": "higher-forms.md",
   "leanSource": "higher-forms.lean",

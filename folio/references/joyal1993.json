@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "joyal1993",
+  "type": "article-journal",
+  "title": "Braided Tensor Categories",
+  "author": [
+    {
+      "family": "Joyal",
+      "given": "André"
+    },
+    {
+      "family": "Street",
+      "given": "Ross"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "102",
+  "issue": "1",
+  "page": "20-78",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1006/aima.1993.1055",
+  "URL": "https://doi.org/10.1006/aima.1993.1055"
+}

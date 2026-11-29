@@ -13,12 +13,9 @@
   ],
   "label": "def:leading-term-data",
   "kind": "definition",
-  "title": "Leading monomial, coefficient, and term",
+  "title": "Definition 3.3 (leading monomial, coefficient and term)",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-monomial-basis"
-  ],
-  "cites": [
-    "references/leitnerpawloski2004"
   ],
   "tags": [
     "groebner-basis",
@@ -27,5 +24,10 @@
   "leanRef": "ugb:QOU.GrobnerShirshov.ContentBlock.LeadingTermData",
   "text": "leading-term-data.md",
   "leanSource": "leading-term-data.lean",
+  "meta": {
+    "paperNumber": "3.3",
+    "paperLocation": "§2, p. 3",
+    "formalStatus": "placeholder"
+  },
   "provenance": "authored"
 }

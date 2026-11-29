@@ -94,7 +94,8 @@ workflow WAY TOO SLOW"*). Recorded in
   advisory on a non-release merge), and the JSON-LD KG publication check
   (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
-  `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`, producer re-runs,
+  `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
+  `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
   and the site + QA publish (`site-publish.yml` on push to main;
   `scripts/publish-main-local.sh --deploy` when Actions cannot run). A
   post-merge failure becomes a bean and a follow-up PR, never a revert by
@@ -160,6 +161,7 @@ Adapt ALL responses accordingly:
   4. **Update the user promptly** once the subagent reports back.
 - **Persistent niche-specialist research agents + selective cross-fertilization (STRICT, owner directive 2026-11-28).** Verbatim: *"updates skills: if you have queue of research agents, generally keep them researching deep into niche topic areas. so related questions go to same agent. occasionally, if hints of cross-fertilization, ask questions of multiple agents to see if connections can be made"*. Keep research agents specialized deep in coherent niche areas and route related follow-up questions to the same specialist (`send_message`) rather than spawning fresh cold agents; when a hint of cross-domain connection appears, query multiple specialists in parallel to test whether a synthesis holds (see [`.claude/skills/local/dispatch-agent.md` §0d](.claude/skills/local/dispatch-agent.md)).
 - **Evidence gathering, multi-database KG ingestion & authoring provenance (STRICT, owner directive 2026-11-28).** Verbatim: *"research agents need to also use evidence gathering skills and process (may need to add this / update this in KG) when researching a topic... write up topic areas of research, for each, develop a short list of papers, data etc needed, retrieve and ingest into KG, assess for relevancy. also make use of other databases that agent or user may have access to google scholar, DOI, arxiv, pubmed, etc... this should be a part of document authoring. provenance of paper recorded as part of notes in authoring process and linked in paper as relevant"*. Follow [`.claude/skills/local/evidence-gathering-and-provenance.md`](.claude/skills/local/evidence-gathering-and-provenance.md) and [`processes/content/evidence-gathering-and-provenance.bpmn`](processes/content/evidence-gathering-and-provenance.bpmn): (1) write up topic areas and shortlist needed papers/datasets; (2) query Crossref/DOI, arXiv, INSPIRE-HEP, PubMed, Semantic Scholar/OpenAlex/Google Scholar, and CODATA/PDG/AME2020; (3) ingest into QOU's KG (`folio/references/<key>.json` + `library/<doc-id>/` + `test/attestations/bib-verification/<key>.json` + `folio/schema/references.ts` / `references.bib`); (4) assess relevancy and in-paper theorem/measurement scope; (5) record provenance in block `authorNotes` (`kind: "note"`) during authoring and link via `cites: [...]` / `\cite{key}` in paper prose as relevant.
+- **Cited results escalate to Lean (STRICT, owner directive 2026-11-28).** Every math paper's key results are extracted; a result QOU actually cites goes further: cite the result (`-- Ref: [key] Theorem 3.2`, `\cite[Thm. 3.2]{key}`), state it in Lean as a named hypothesis whose doc comment says `Cited result: <claim_id>` (minimum), then prove it (goal); never `sorry`/`axiom`. A result proved elsewhere builds on the external result's own node. Ingest requests (including `for-agy` beans) name the cited result and locator. Skill: `folio-assistant-sci` [`cited-result-escalation`](folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md); qou procedure: [`skills/local/document-intake.md`](skills/local/document-intake.md) §"Ingest requested for a cited result"; report: `python3 scripts/library-claim-citation-audit.py`.
 - **Every question is a card with numbered options and a recommendation**: [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json) `#question-on-a-card` (see §AGENT PROCESS RULES above).
 - **🟥 ASK WITH A CARD. NEVER WITH PROSE THE USER HAS TO ANSWER BY TYPING
   (STRICT, owner instruction 2026-11-20).** Verbatim: *"If you have questions
@@ -1794,6 +1796,22 @@ table, against a path-filtered trigger and against full push+PR triggers. So
 this script is not a stopgap until CI returns; it *is* the gate. Treat a skipped
 run the way you would treat a skipped CI check, and do not re-propose enabling
 the trigger without a new reason.
+
+**Lint ratchet — every language, report-only (2026-11-28, bean `qou-p52r`).**
+Owner, 2026-11-28: linting is part of the development process for every
+language we use. [`scripts/lint-gates.sh`](scripts/lint-gates.sh) runs ruff
+(the must-pass set in [`ruff.toml`](ruff.toml)), `cargo clippy` and `cargo fmt
+--check`, `shellcheck -S error`, actionlint ≥ 1.7.12, eslint with the platform
+config, Batteries `runLinter` per community Lean library (warm `.lake` only),
+the critical count of `lean-best-practices-lint.py`, and the sorry / axiom
+counts. It prints one table and exits 1 only when a count **rises** above
+[`scripts/lint-baseline.json`](scripts/lint-baseline.json); a missing tool is
+skipped with a note. It is part of the post-merge sweep, not a pre-merge gate
+(ruling 2026-11-27), and `lint-report.yml` is its dispatch-only Actions route.
+Before committing, run it on the tools your change touches
+(`--only ruff,clippy`), and lint only the files you changed: never reformat a
+file you did not touch. `--write-baseline` only lowers an entry. When a row
+reaches 0, promote that rule to an error in the tool's own config.
 
 **A warn-only commit hook now surfaces the blocking gate (2026-08-25).** The
 paragraph above was true and nothing acted on it: `core.hooksPath` was unset,
@@ -4511,12 +4529,12 @@ The repo uses a **single root Lake workspace** (`/lakefile.toml`,
 |---------|-----------------|----------------|
 | `qou` | `folio/quantum-observable-universe/lean/` | `QOU` |
 | `ugb` | `folio/unital-groebner-bases/lean/` | `UGB` |
-| `fred2005` | `folio/fred2005-formal-groups/lean/` | `Fred2005` |
+| `leitner2005` | `folio/leitner2005-formal-groups/lean/` | `Leitner2005` |
 
 **Preferred build commands** (always run from repo root):
 
 ```bash
-lake build QOU UGB Fred2005   # build every paper package
+lake build QOU UGB Leitner2005   # build every paper package
 lake build QOU                # single paper library
 lake exe cache get            # fetch Mathlib cache for the workspace
 ```
@@ -4571,7 +4589,7 @@ lean: { ref: "qou:QOU.Torsion.lifting_exists" }
 lean: { ref: "ugb:UGB.GrobnerShirshov.Basis" }
 ```
 
-- **Package prefix** must be one of `qou`, `ugb`, `fred2005` — see
+- **Package prefix** must be one of `qou`, `ugb`, `leitner2005` — see
   `folio-assistant/schemas/lean-packages.ts` for the registry and
   `parseLeanRef()` helper.
 - The legacy `decl:` / `file:` shape is **removed**.  Validation fails
@@ -5931,7 +5949,7 @@ lake exe cache get && lake build
 # Or build a single paper package
 lake build QOU        # quantum-observable-universe
 lake build UGB        # unital-groebner-bases
-lake build Fred2005   # fred2005-formal-groups
+lake build Leitner2005   # leitner2005-formal-groups
 ```
 
 ### Local Mathlib cache
@@ -6025,9 +6043,9 @@ git fetch --depth=1 origin "$BR" \
 # used, because the real limit is a per-session quota near 38G.
 
 # 🟩 RESEEDED 2026-11-21, head `7c61a1ba876` (bean qou-56qy): an incremental
-# `lake build QOU UGB Fred2005` at main 9428c3511c, 7464 jobs green. 24 parts,
+# `lake build QOU UGB Leitner2005` at main 9428c3511c, 7464 jobs green. 24 parts,
 # 2.1 GB, 61436 tar entries: 7478 oleans / 7479 traces (mathlib 3697, QOU 3466,
-# UGB 35, Fred2005 2). Paper paths are stored as `folio/...`, so the
+# UGB 35, Leitner2005 2). Paper paths are stored as `folio/...`, so the
 # content->folio transform below is a no-op on this seed. Checked: a clean
 # restore plus scripts/lake-restore-package-git.sh, then `lake build`, rebuilds
 # 0 modules. The figures below (a792c46d01b, 2026-09-06) are history.
@@ -6035,7 +6053,7 @@ git fetch --depth=1 origin "$BR" \
 # 🛑 MEASURE the traces; do NOT assume them either way. This block used to state
 # flatly that "a RESTORED tree has oleans but NO .trace files". That WAS true and
 # is now FALSE for this branch: `lake-cache/qou-v4-24-0` was RESEEDED AGAIN
-# 2026-09-06 from a full `lake build QOU UGB Fred2005`, then GAP-FILLED the same
+# 2026-09-06 from a full `lake build QOU UGB Leitner2005`, then GAP-FILLED the same
 # day. Measured on the branch head `a792c46d01b` (part19 of a 20-part seed
 # stamped "fresh f897ebc"; parts 00-19 are 19x94371840 + 28770096 B = 1.70 GiB):
 # **6492 oleans / 6492 PAIRED traces = 100.0% coverage**, 32461 tar entries,
@@ -6090,9 +6108,9 @@ git fetch --depth=1 origin "$BR" \
 # real build and risks the cache). Keep preferring lean-direct.
 #
 # The eviction, measured 2026-08-15 (bean qou-r13s) running `lake build QOU UGB
-# Fred2005` at the root against an UNTRACED restore: root mathlib oleans
+# Leitner2005` at the root against an UNTRACED restore: root mathlib oleans
 # 6990 -> 334, and of the 536 oleans written in ten minutes, 520 were
-# mathlib/aesop/batteries and ZERO were QOU/UGB/Fred2005. It is silent — the
+# mathlib/aesop/batteries and ZERO were QOU/UGB/Leitner2005. It is silent — the
 # output reads as ordinary build progress. Verify with lean-direct instead
 # (2.4 s vs 50 minutes of nothing); guard any build step with:
 #     [ -f "$ROOT/.lake/RESTORED-NO-TRACES" ] && echo "restored — do NOT lake build"
@@ -6277,7 +6295,7 @@ re-restore the cache branch before `lean`-direct. Full recipe + recovery:
 > computed against *this* container's olean tree, so a result is
 > **container-scoped**: two sessions measured the same dependency as stale and
 > as current, and both were right. And neither script sweeps the **UGB** or
-> **Fred2005** packages.
+> **Leitner2005** packages.
 >
 > **A source-change count is the wrong population.** Six of those 74 have no
 > olean at all — a *new* file inherits its dependencies' staleness without ever
@@ -6436,7 +6454,7 @@ editor skill suggests the `lean_setup` MCP tool rather than silently failing.
 | `lakefile.toml`, `lean-toolchain` | **Root Lake workspace** — aggregates every paper package; `lake build` here builds all |
 | `folio/quantum-observable-universe/lean/` | `qou` Lake package (lib: `QOU`) |
 | `folio/unital-groebner-bases/lean/` | `ugb` Lake package (lib: `UGB`) |
-| `folio/fred2005-formal-groups/lean/` | `fred2005` Lake package (lib: `Fred2005`) |
+| `folio/leitner2005-formal-groups/lean/` | `leitner2005` Lake package (lib: `Leitner2005`) |
 | `folio-assistant/schemas/lean-packages.ts` | Registry mapping `lean.ref` URI prefixes → Lake packages |
 | `blueprint/src/` | LeanBlueprint source (content.tex, preamble.tex, web.tex, print.tex) |
 | `home_page/` | Jekyll landing page for GitHub Pages |

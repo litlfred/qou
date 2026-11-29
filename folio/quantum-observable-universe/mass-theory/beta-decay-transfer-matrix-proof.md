@@ -9,9 +9,9 @@ $T_{\mathrm{mix}} = T(1, -h/2)$: entries $[[h/2, 1], [1, -h/2]]$
 
 The differences $T_{\mathrm{mix}} - T_{nn}$ and
 $T_{pp} - T_{\mathrm{mix}}$ both equal
-$[[h/2, 0], [0, h/2]] = \frac{h}{2} \mathbb{I}$.  $\square$
+$[[h/2, 0], [0, h/2]] = \frac{h}{2} \mathbb{I}$.
 
-**Explicit entries at the aether parameter $q$:**
+**Explicit entries at the :refterm[aether parameter]{#aether-parameter} $q$:**
 
 $$
   \Delta_\beta(q_0) = 
@@ -75,4 +75,4 @@ parameter, and the $1/z$ factor is
 map the eigenfunction observable $\ln V_{\mathrm{pp}}/V_{\mathrm{nn}}$
 onto the energy scale $E_0$.
 
-Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis (whereas the historical $z = 1$ counit expression Form A is not an admissible specialization at $z = q^3/(q^2 + 1)$).
+Form B provides an additive log-ratio decomposition across generators for $N \geq 1$ brane-tower truncation analysis (whereas the historical $z = 1$ counit expression Form A is not an admissible specialization at $z = q^3/(q^2 + 1)$). $\square$

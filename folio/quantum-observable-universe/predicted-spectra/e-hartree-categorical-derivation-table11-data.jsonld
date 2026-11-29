@@ -13,7 +13,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table11-data",
   "kind": "table",
-  "title": "Data table 11 from conj:e-hartree-categorical-derivation",
+  "title": "Candidate $q$-rational prefactors for the molecular Hartree coefficient at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],
