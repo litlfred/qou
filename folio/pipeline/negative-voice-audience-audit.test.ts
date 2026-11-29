@@ -92,4 +92,32 @@ describe("negative-voice-audience-audit", () => {
       expect(scanNarrativeBlock(md, { audienceOverride: ["physicist"] })).toEqual([]);
     });
   });
+
+  test("permits scholarly critical-edition 'The editor checked' apparatus inside errata while still blocking assistant/coder leaks", () => {
+    withTmp((dir) => {
+      const errataDir = join(dir, "errata");
+      mkdirSync(errataDir, { recursive: true });
+      const errataMd = join(errataDir, "errata-list.md");
+      writeFileSync(errataMd, "E3.6. The editor checked the remaining lines.\n");
+      expect(scanNarrativeBlock(errataMd, { audienceOverride: ["mathematician"] })).toEqual([]);
+
+      writeFileSync(errataMd, "E3.6. The assistant checked the remaining lines.\n");
+      expect(
+        scanNarrativeBlock(errataMd, { audienceOverride: ["mathematician"] }).some(
+          (h) => h.sub === "non-author-voice",
+        ),
+      ).toBe(true);
+
+      const blockMd = join(dir, "sl2-coordinates.md");
+      writeFileSync(blockMd, "> **Erratum E6.30.** The editor checked that the omitted term vanishes.\n");
+      expect(scanNarrativeBlock(blockMd, { audienceOverride: ["mathematician"] })).toEqual([]);
+
+      writeFileSync(blockMd, "The editor checked that the omitted term vanishes.\n");
+      expect(
+        scanNarrativeBlock(blockMd, { audienceOverride: ["mathematician"] }).some(
+          (h) => h.sub === "non-author-voice",
+        ),
+      ).toBe(true);
+    });
+  });
 });
