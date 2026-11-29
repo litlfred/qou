@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T15:20:00Z
+updated_at: 2026-11-29T17:54:54Z
 parent: qou-e1uf
 ---
 
@@ -30,3 +30,8 @@ STILL OPEN (do not close):
 ## 2026-11-29 later (PR #10327)
 CLOSED in Lean: the tree-graph bound (`treeGraphBound`), so |kappa_r(S_n)| <= n r^(r-2) 24^(r-1) A^r is unconditional (`abs_kap_mom_le_fmn`). Spectral law of S_n built (`QCltMarkovSpectralMeasure`): Mathlib cumulants = kap, law exists iff spectral weights >= 0, level one settled. `lawS_kolmogorov_of_spectral`: O(1/sqrt n) Kolmogorov bound conditional only on FMN Cor 30 (cited) and hann/hpos at level n.
 STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin; at eps = 1/delta this is Jones positivity); (2) sharp threshold and closed-form slope for general r; (3) FMN Cor 30 is cited, not proved.
+
+## Update 2026-11-29 (PR #10402)
+- Jones positivity proved on the spin chain (QCltMarkovJonesSymmetric / QCltMarkovJonesPositivity).
+- `jones_kolmogorov_of_two_le`: for δ ≥ 2, ε = 1/δ, a probability law with moments τ_n(S_n^k) satisfies the 1/√n Kolmogorov bound, conditional only on cited FMN Cor 30. `hpos` discharged.
+- Open: `hann` in TLFin (faithfulness), μ = lawS identification, δ = 2cos(π/k), FMN Cor 30 cited, sharp threshold / closed-form slope.
