@@ -2320,7 +2320,6 @@ import QOU.Nuclear.NucleusFlavourRankOneLedger
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.MagnusChenAndAssociatorConjugation
 import HeckeTemperleyLieb.HookSquareContentAndMayaPolynomial
-import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.GeneralNJucysMurphyAndBernsteinCenter
 import MathlibExt.BlochSuslinAndGoncharovB3
@@ -2330,3 +2329,13 @@ import QCalculus.FigureEightRotated3DIndexConvention
 import MathlibExt.HochschildChainComplexAndHKR
 import HeckeTemperleyLieb.FramedTangleAndReshetikhinTuraevFunctor
 import QOU.Nuclear.EpCanonicalB3HeckeObstruction
+import QOU.AppendixSurreals
+import QOU.GrothendieckChern
+import QOU.Interactions
+import QOU.MathlibExt.OctonionDerivations
+import QOU.MathlibExt.PL
+import QOU.MathlibInfra.ConfinementLayerTower
+import QOU.Photon
+import HeckeTemperleyLieb.MixedCumulantTiltBounds
+import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
+import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
