@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "quantum-observable-universe",
-  "commit": "0a9f6e6bf075e57dcf21cba0dceabb43e97dec60",
-  "commitDate": "2026-11-29T14:57:55+01:00",
+  "commit": "f4ed0caabbcf56bad061873b13ee055e84684915",
+  "commitDate": "2026-11-29T15:38:55+01:00",
   "pages": 1127,
-  "bytes": 9103827,
+  "bytes": 9107570,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
