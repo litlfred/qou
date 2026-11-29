@@ -2339,3 +2339,4 @@ import QOU.Photon
 import HeckeTemperleyLieb.MixedCumulantTiltBounds
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
 import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
+import QOU.BraidsAndKnots.HookEvenPowerContentAndA2Bounds
