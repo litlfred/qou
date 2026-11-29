@@ -11,3 +11,18 @@ updated_at: 2026-11-29T14:51:08Z
 ---
 
 305 of 804 provables (theorem/lemma/proposition/corollary) have no narrative Markdown proof. Detected by the platform rule provable-narrative-proof (litlfred/folio-assistant-sci#252, warning level). Inventory: /mnt/project-files/narrative-proofs-2026-11-29/report.md and gaps.tsv. Rule: no empirical or numerical claim may enter a proof; a provable whose only support is a comparison with measurement is reclassified, not given a proof. A Lean proof does not stand in for the narrative one. Requested by litlfred 2026-11-29.
+
+## checkpoint: qou-uisz voice-fix swarm 2026-11-29T15:17Z (handover)
+
+Holder: thread "Fill missing narrative proofs and review voice" (session_01Qmmkt7CWw3hexY4H7eEsjK). Owner asked 15:00Z: fix all voice findings with a swarm, align proofs to Lean and result statements; maths changes need per-item owner OK.
+
+1. Children / dispatch lines:
+   - Do bean qou-20b9 on branch claude/project-thread-n8icnu of repo litlfred/qou. (voice fixes; issue #10343; in progress)
+   - Do bean qou-egxs on branch claude/narrative-proof-links of repo litlfred/qou. (todo)
+   - Do bean qou-vk6f on branch claude/narrative-proof-triage of repo litlfred/qou. (todo)
+   - qou-h8qj, qou-9wwu, qou-pf2z, qou-38qs (write proofs by chapter), qou-9elo (gate) — todo, need triage first.
+2. In flight: 8 fix agents over the 504 proofs, base origin/main f4ed0caabbcf56bad061873b13ee055e84684915. Inputs: scratchpad batches fix-1..8.json (copies of the review batches in /mnt/project-files/narrative-proofs-2026-11-29/voice-review/batch-N.json). Outputs: /mnt/project-files/narrative-proofs-2026-11-29/fix/batch-N.json (owner items, alignment verdicts, changes). Batches 1,2,6,7 done at 15:17Z; 3,4,5,8 running. Edits are uncommitted in the thread's container checkout until pushed.
+   Remaining after the swarm: add each new rem:*-comparison block to its chapter manifest (<chapter>/<chapter>.ts blocks[]), run scripts/run-validate.ts, commit, push, draft PR for #10343.
+3. Excluded: no mathematical edits by agents (owner items listed in fix/batch-N.json instead). Platform rule provable-narrative-proof is folio-assistant-sci#252 (draft, CI green).
+4. Lease table: | /home/claude/qou (container) | claude/project-thread-n8icnu | — | this thread | none |
+If this thread stops before pushing: re-run the fix swarm from the voice-review JSON; the fix/batch-N.json files record what each agent changed.
