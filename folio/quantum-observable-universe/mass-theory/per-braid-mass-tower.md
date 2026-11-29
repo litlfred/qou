@@ -1,4 +1,4 @@
-*Let $W \in H_{3A}(q)$ be the atomic Hecke word of a nucleus $(Z, N)$. The mass functional decomposes as*
+*Let $W \in H_{3A}(q)$ be the atomic Hecke word of a :refterm[nucleus]{#stable-nucleus} $(Z, N)$. The mass functional decomposes as*
 
 $$
   \mathfrak{m}(W)

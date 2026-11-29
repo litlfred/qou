@@ -21,6 +21,9 @@
     "markov-trace",
     "information-theory"
   ],
+  "defines": [
+    "one-dim-qou-channel"
+  ],
   "leanRef": "qou:QOU.Information.OneDimChannel",
   "text": "one-dim-qou-channel.md",
   "leanSource": "one-dim-qou-channel.lean",

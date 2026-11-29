@@ -23,7 +23,10 @@
     "generator",
     "local-cohomology"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.UnitParticleState",
+  "defines": [
+    "unit-particle-state"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.UnitParticleState",
   "text": "unit-particle-state.md",
   "leanSource": "unit-particle-state.lean",
   "provenance": "authored"

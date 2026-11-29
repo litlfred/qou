@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:aeon-boundary",
+  defines: ["aeon-boundary"],
   title: "Boundary of an aeon",
   tags: [
     "aeon", "jet-horizon", "boundary",

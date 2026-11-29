@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:spatial-realization-functor",
+  defines: ["spatial-realization-functor"],
   lean: { ref: "qou:QOU.SpatialRealizationFunctor",
     validation: "not_checked",
   },

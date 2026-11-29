@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alberts2002",
+  "type": "chapter",
+  "title": "The Self-Assembly and Dynamic Structure of Cytoskeletal Filaments",
+  "author": [
+    {
+      "family": "Alberts",
+      "given": "Bruce"
+    },
+    {
+      "family": "Johnson",
+      "given": "Alexander"
+    },
+    {
+      "family": "Lewis",
+      "given": "Julian"
+    },
+    {
+      "family": "Raff",
+      "given": "Martin"
+    },
+    {
+      "family": "Roberts",
+      "given": "Keith"
+    },
+    {
+      "family": "Walter",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Molecular Biology of the Cell",
+  "edition": "4",
+  "publisher": "Garland Science",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "URL": "https://www.ncbi.nlm.nih.gov/books/NBK26862/",
+  "note": "NCBI Bookshelf NBK26862 (bean qou-oamr). Automated HTML/text fetch from ncbi.nlm.nih.gov/books/NBK26862/ encountered a Google reCAPTCHA challenge page on 2026-11-28 and was halted per anti-bot policy; full-text ingest awaits manual owner upload."
+}

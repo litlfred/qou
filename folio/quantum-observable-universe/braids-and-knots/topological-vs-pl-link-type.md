@@ -1,4 +1,4 @@
-A topological link enters this paper only through a polygonal representative, and such links are tame. The :refterm[link type]{#link-type} of a polygonal link is a PL notion. Its relation to topological ambient isotopy has two parts.
+A topological link enters this paper only through a polygonal representative, and such links are tame. The :refterm[link type]{#link-type} of a :refterm[polygonal link]{#polygonal-link} is a PL notion. Its relation to topological ambient isotopy has two parts.
 
 1. **Smooth isotopies.** If two polygonal links are joined by a $C^1$ ambient isotopy, they have the same link type. Sampling each component finely enough keeps the inscribed polygons simple and disjoint along the isotopy, yielding a sequence of elementary $\Delta$-moves.
 

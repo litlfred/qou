@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "magnus1954",
+  "type": "article-journal",
+  "title": "On the exponential solution of differential equations for a linear operator",
+  "author": [
+    {
+      "family": "Magnus",
+      "given": "Wilhelm"
+    }
+  ],
+  "container-title": "Communications on Pure and Applied Mathematics",
+  "volume": "7",
+  "issue": "4",
+  "page": "649-673",
+  "issued": {
+    "date-parts": [
+      [
+        1954
+      ]
+    ]
+  },
+  "DOI": "10.1002/cpa.3160070404",
+  "URL": "https://doi.org/10.1002/cpa.3160070404",
+  "note": "Original Magnus expansion expressing the fundamental operator solution Y(t) = exp(Ω(t)) of dY/dt = A(t)Y as an iterated-commutator Lie series in the tangent operator A(t) (Pillar 1, bean qou-oaex). Closed-access Wiley journal issue (OpenAlex is_oa=false; no legitimate open-access preprint/report copy located)."
+}

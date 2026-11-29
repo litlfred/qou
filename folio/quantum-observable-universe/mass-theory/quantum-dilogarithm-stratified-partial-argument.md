@@ -1,6 +1,6 @@
-**Partial argument for [the stratified quantum dilogarithm conjecture](#conj:quantum-dilogarithm-stratified).** Steps 1, 2 and 4 below are argued; Step 3 is not established, and as written it cannot be: $F_n(z)$ in (d) is a single power of $z$, so the product expansion $F_n(z) = \prod_k (1 - q^{-k}z)^{-c_k(n)}\, u_n(q)$ fails for it. What is proved is Step 1, the mutual orthogonality of the depth strata under the Frobenius pairing.
+**Partial argument for [the stratified quantum dilogarithm conjecture](#conj:quantum-dilogarithm-stratified).** Steps 1, 2 and 4 below are argued; Step 3 is not established, and as written it cannot be: $F_n(z)$ in (d) is a single power of $z$, so the product expansion $F_n(z) = \prod_k (1 - q^{-k}z)^{-c_k(n)}\, u_n(q)$ fails for it. What is proved is Step 1, the mutual orthogonality of the depth strata under the :refterm[Frobenius pairing]{#frobenius-pairing}.
 
-*Step 1 (Frobenius dual decomposition of $Z(A)$).* Partitioning the
+*Step 1 (:refterm[Frobenius dual]{#frobenius-dual-h3} decomposition of $Z(A)$).* Partitioning the
 primitive central idempotents $e_\lambda$ ($\lambda \vdash n$) by the
 max-hook statistic $\mathrm{depth}_{\mathrm{GB}}(\lambda) := \max_{\square \in \lambda} h(\square)$,
 the centre $Z(A) = \bigoplus_{\lambda \vdash n} R \cdot e_\lambda$
@@ -116,7 +116,7 @@ $(1 - q^{-k} z)^{-c_k(n)}$ contributes the depth-$k$ stratum of $Z(A)$.
 (e) The single-stratum factor $(1 - q^{-k}z)^{-1}$ in $\Phi_q$ is
 the $c_k = 1$ specialisation of (d) — applicable when each depth-$k$
 stratum is one-dimensional or when factoring over irreducible
-strata. For the brane-tower, each exceptional divisor $p_i$
+strata. For the brane-tower, each :refterm[exceptional divisor]{#exceptional-divisor} $p_i$
 contributes one $(1 - q^{-k} z_i)^{-1}$ per depth $k$, and the full
 $\Phi_q(z_i) = \prod_k (1 - q^{-k} z_i)^{-1}$ is the universal
 generating function over all depths.
@@ -189,7 +189,7 @@ independent gaps in Step 3 and the analytic limit: first, Step 3(a)–(c)
 uses the definitional max-hook statistic
 $\mathrm{depth}_{\mathrm{GB}}(\lambda) = \max_{\square \in \lambda} h(\square)$,
 whereas [curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-filters $H_n(R, q)$ by word curvature rank $r(T_w)$ without establishing
+filters $H_n(R, q)$ by word :refterm[curvature rank]{#curvature-rank} $r(T_w)$ without establishing
 the word-to-partition identification; second, the product expansion
 $F_n(z) = \prod_k (1 - q^{-k}z)^{-c_k(n)} \cdot u_n(q)$ asserted in **(d)**
 is false for $n \geq 2$ because $F_n(z)$ is a single homogeneous monomial

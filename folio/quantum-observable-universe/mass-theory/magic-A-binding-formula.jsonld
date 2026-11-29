@@ -34,7 +34,7 @@
     "no-fitting",
     "regime-dispatch"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.magic_A_binding_formula",
+  "leanRef": "qou:QOU.BraidKnot.magic_A_binding_formula",
   "text": "magic-A-binding-formula.md",
   "leanSource": "magic-A-binding-formula.lean",
   "provenance": "authored"

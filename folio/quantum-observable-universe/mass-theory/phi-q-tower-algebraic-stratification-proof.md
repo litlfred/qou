@@ -1,5 +1,5 @@
 1. **Algebraic stratification exists.** For each $S$, $\beta_S$ is
-   a well-defined element of the braid group $B_n$ (skein-smoothing
+   a well-defined element of the :refterm[braid group]{#braid-group} $B_n$ (skein-smoothing
    commutes with the braid-group structure). The image
    $\rho(\beta_S)$ in $H_n(R, q)$ is an explicit Laurent polynomial
    in the Hecke generators. *Direct from the definition of

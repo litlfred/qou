@@ -23,6 +23,9 @@
     "connection",
     "q-deformation"
   ],
+  "defines": [
+    "q-flat-connection"
+  ],
   "leanRef": "qou:QOU.QFlatConnection",
   "text": "q-flat-connection.md",
   "leanSource": "q-flat-connection.lean",

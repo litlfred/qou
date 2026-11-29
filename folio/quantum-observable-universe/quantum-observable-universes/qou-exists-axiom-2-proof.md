@@ -16,4 +16,4 @@ $\mathcal{O}_q(G) \cong \bigoplus_{\lambda} V_\lambda^{*} \otimes V_\lambda$
 $V_\lambda^{*} \otimes V_\lambda \cong \mathrm{End}(V_\lambda)$ carries the
 invariant $\mathrm{id}_{V_\lambda}$, so the invariants of that coaction are
 the class functions, one for each $\lambda$, and are not zero modulo the
-unit. The previous version of this proof argued the opposite. $\square$
+unit. $\square$

@@ -1,4 +1,4 @@
-*The **flavor dressing functor** assigns a dressed-mass scale to each quark flavor:*
+*The **:defterm[flavor dressing functor]{#flavor-dressing-functor}** assigns a dressed-mass scale to each quark flavor:*
 
 $$
   \mu \colon \mathbf{Flavor} \longrightarrow \mathbb{R}_{>0},
@@ -14,10 +14,10 @@ The focus is the doublet $\{\mathfrak{u}, \mathfrak{d}\}$. Heavy flavors are inc
 
 The functor bridges two categorical layers:
 
-1. **Aether side.** The splitting $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$ is determined by the aether flavor split modulo the pair-skein factor.
+1. **:refterm[Aether]{#aether} side.** The splitting $\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}$ is determined by the aether flavor split modulo the pair-skein factor.
 2. **Bounds side.** The splitting respects the categorical bound enforced by the aether factors $\hbar_q$, $h_q$, and $[2]_q$.
 
-The flavor dressing functor composes with the shell dressing morphism at the hadron and atom levels:
+The flavor dressing functor composes with the shell dressing morphism at the :refterm[hadron]{#hadron} and atom levels:
 
 ```tex
 \begin{tikzcd}

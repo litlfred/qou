@@ -1,4 +1,4 @@
-The shell energy scale $\lambda_{\mathrm{shell}}$ ([Skein shell correction](#rem:skein-shell-correction)) corresponds to the crossing energy of the Skein smoothing $L_0$ at the beta-decay vertex. This threading link interpolates between the parent and daughter nuclear configurations.
+The shell energy scale $\lambda_{\mathrm{shell}}$ ([Skein shell correction](#rem:skein-shell-correction)) corresponds to the :refterm[crossing energy]{#crossing-energy} of the Skein smoothing $L_0$ at the beta-decay vertex. This :refterm[threading link]{#threading-link} interpolates between the parent and daughter nuclear configurations.
 
 **Setup.**
 
@@ -10,7 +10,7 @@ $$
   (q^{1/2} - q^{-1/2})  [L_0].
 $$
 
-In beta decay $\mathcal{N}(Z, N) \to \mathcal{N}(p\!+\!1, n\!-\!1)$, a neutron $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ becomes a proton $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$. This operates as a Skein crossing change on the $\mathfrak{d} \to \mathfrak{u}$ quark strand inside one nucleon. The terms in the Skein relation evaluate as follows.
+In :refterm[beta decay]{#beta-decay-skein} $\mathcal{N}(Z, N) \to \mathcal{N}(p\!+\!1, n\!-\!1)$, a :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ becomes a :refterm[proton]{#categorical-proton} $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$. This operates as a Skein crossing change on the $\mathfrak{d} \to \mathfrak{u}$ quark strand inside one nucleon. The terms in the Skein relation evaluate as follows.
 
 - $L_+$ is the parent configuration $\mathcal{N}(Z, N)$ (positive crossing at the $d$-quark site).
 - $L_-$ is the daughter configuration $\mathcal{N}(p\!+\!1, n\!-\!1)$ (negative crossing after the $\mathfrak{d} \to \mathfrak{u}$ flip).
@@ -25,7 +25,7 @@ The shell energy is determined by the pair Skein mass $\mathcal{S}_{ab}(q)$ eval
 
 The smoothing $L_0$ resolves the crossing between the converting quark strand and the surrounding nuclear link. Its topology depends on the local linking structure around the converting nucleon.
 
-For a nucleus where the converting neutron sits inside a closed sub-link (shell closure), $L_0$ threads through that closed sub-link. The threading link's Alexander polynomial encodes the shell structure:
+For a :refterm[nucleus]{#stable-nucleus} where the converting neutron sits inside a closed sub-link (shell closure), $L_0$ threads through that closed sub-link. The threading link's Alexander polynomial encodes the shell structure:
 
 - **No shell closure.** At generic position, $L_0$ is a simple unknotted strand. Then $\Delta_{L_0}(q) = 1$ and $\lambda_{\mathrm{shell}} = E_{\mathrm{Hopf}}$ (the baseline Hopf junction energy). This yields no shell correction.
 - **At a shell closure.** When $n$ or $p$ is magic, $L_0$ threads through the closed sub-link and acquires a nontrivial Alexander polynomial. The shell energy exceeds the baseline.

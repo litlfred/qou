@@ -1,4 +1,4 @@
-In the VOA formalism, each vertex volume $\hat{V}_i$ is the correlation function of a single vertex operator insertion:
+In the VOA formalism, each vertex volume $\hat{V}_i$ is the correlation function of a single :refterm[vertex operator]{#vertex-operator} insertion:
 
 $$
   \hat{V}_i(q) = \bigl\langle Y(\sigma_i, z_i) \bigr\rangle_{\mathrm{Markov}}.

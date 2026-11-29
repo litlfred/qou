@@ -1,4 +1,4 @@
-*The **confinement category** $\mathbf{Conf}$ has:*
+*The **:defterm[confinement category]{#confinement-category}** $\mathbf{Conf}$ has:*
 
 - ***Objects:** confined particles $P$ at every level $\ell \ge 0$.*
 - ***Morphisms:** structure-preserving maps organised into three families:*

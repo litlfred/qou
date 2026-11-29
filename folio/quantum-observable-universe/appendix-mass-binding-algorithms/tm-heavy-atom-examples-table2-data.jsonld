@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-heavy-atom-examples-table2-data",
   "kind": "table",
-  "title": "Data table 2 from tm-heavy-atom-examples",
+  "title": "Magic-number shell occupancies for ${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$ decay",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-heavy-atom-examples"
   ],

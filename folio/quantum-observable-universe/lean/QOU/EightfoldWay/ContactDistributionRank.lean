@@ -88,10 +88,12 @@ and conversely, that complex rank 3 holds exactly at `dim M = 7`, that no
 
 * that a compatible `J` **exists** on `ker Θ` for the corpus's `Θ`.  A contact
   distribution admits one (the space of compatible `J` is contractible and
-  non-empty), but that is a cited fact about contact geometry, not something
-  stated here, and nothing in the corpus attaches a `J` to `ker Θ`.
+  non-empty; `[blair2010, Ch. 3]`, `[geiges2008, Ch. 2]`), which is a cited fact
+  about contact geometry rather than something stated here, and nothing in the
+  corpus attaches a `J` to `ker Θ`.
 * that `Λ^n_ℂ ξ ≅ 𝟙` **holds** for any manifold in the corpus.  Triviality of
-  the canonical bundle is a genuine geometric condition (Sasaki–Einstein), not a
+  the canonical bundle is a genuine geometric condition (Sasaki–Einstein;
+  `[sparks2011, §§1–2]`, `[boyer-galicki2008, Ch. 11]`), not a
   consequence of being contact.  This file says which `n` it *would* require.
 * the identification of `ξ` with a fundamental object of the braided category.
   Mathlib has exterior powers of **modules** (`⋀[R]^n M`,
@@ -106,19 +108,28 @@ and conversely, that complex rank 3 holds exactly at `dim M = 7`, that no
   contradiction is unresolved and is the author's to settle.
 
 Base ring: none — integer arithmetic (§7c: no `ℝ`, no ring at all).
+
+-- Ref: [blair2010] Ch. 3, §§3.1–3.4 (contact form α on M^{2n+1}, rank-2n contact distribution ξ = ker α, Reeb vector field, and contractible space of compatible almost-complex structures J making ξ complex rank n)
+-- Ref: [geiges2008] Ch. 2, §§2.1–2.5 (Darboux theorem, contact volume form α ∧ (dα)^n, symplectic vector bundle (ξ, dα|_ξ), and unitary structure group U(n))
+-- Ref: [sparks2011] §§1–2 (Sasakian contact distribution of complex rank n on M^{2n+1} and Sasaki–Einstein transversal canonical-bundle triviality Λ^n_ℂ ξ ≅ 𝟙; held at library/arxiv-1004.2461v2)
+-- Ref: [boyer-galicki2008] Ch. 6–7, 11 (Sasakian structures and Sasaki–Einstein 5- and 7-manifolds)
+-- Ref: [boyer-galicki1999] §§1–2 (3-Sasakian 7-manifolds and quaternionic-Kähler / hyper-Kähler cones; held at library/arxiv-hep-th-9810250v1)
 -/
 
 namespace QOU.Eightfold.ContactDistributionRank
 
 /-- The dimension of a contact manifold with `n`-fold symplectic
 distribution: `dim M = 2n + 1`. -/
+-- Ref: [blair2010] Ch. 3, §3.1; [geiges2008] Ch. 2, §2.5 (Darboux theorem on M^{2n+1})
 def contactDim (n : ℕ) : ℕ := 2 * n + 1
 
 /-- The **real** rank of the contact distribution `ξ = ker α`. -/
+-- Ref: [blair2010] Ch. 3, §3.1 (hyperplane field ker α of real rank 2n)
 def distributionRealRank (n : ℕ) : ℕ := 2 * n
 
 /-- The **complex** rank of `ξ` once a compatible `J` is chosen — half the real
 rank.  This is the object whose top exterior power the eightfold way needs. -/
+-- Ref: [blair2010] Ch. 3, §3.4; [geiges2008] Prop. 2.4.5 (compatible J promotes (ξ, dα|_ξ) to a Hermitian rank-n bundle)
 def distributionComplexRank (n : ℕ) : ℕ := n
 
 /-- The degree of the contact volume form `α ∧ (dα)^n`: the top degree. -/

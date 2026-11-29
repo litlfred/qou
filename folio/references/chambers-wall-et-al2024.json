@@ -1,0 +1,59 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chambers-wall-et-al2024",
+  "library": {
+    "docId": "arxiv-2407.04744v2",
+    "dir": "library/arxiv-2407.04744v2",
+    "pdf": "library/arxiv-2407.04744v2/2407.04744v2.pdf",
+    "stage": "candidates",
+    "pages": 29,
+    "sections": 26,
+    "arxiv": "2407.04744v2"
+  },
+  "type": "article-journal",
+  "title": "Magnetic structure of $A \\le 10$ nuclei using the Norfolk nuclear models with quantum Monte Carlo methods",
+  "author": [
+    {
+      "family": "Chambers-Wall",
+      "given": "G."
+    },
+    {
+      "family": "Gnech",
+      "given": "A."
+    },
+    {
+      "family": "King",
+      "given": "G. B."
+    },
+    {
+      "family": "Pastore",
+      "given": "S."
+    },
+    {
+      "family": "Piarulli",
+      "given": "M."
+    },
+    {
+      "family": "Schiavilla",
+      "given": "R."
+    },
+    {
+      "family": "Wiringa",
+      "given": "R. B."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "110",
+  "issue": "5",
+  "page": "054316",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevC.110.054316",
+  "URL": "https://doi.org/10.1103/PhysRevC.110.054316",
+  "note": "arXiv:2407.04744 [nucl-th]. Crossref-verified DOI 10.1103/PhysRevC.110.054316. Held at library/arxiv-2407.04744v2/. Rated supporting in the bean qou-jl8h library relevance triage (magnetic structure of A <= 10 nuclei by QMC (comparison data))."
+}

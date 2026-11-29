@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Proof strategy for archimedean = $\\mathrm{St}$ of surreal QOU",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
+    "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart",
+    "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-archimedean-stpart",
   "tags": [

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:crossing-parity-test-table-data",
   "kind": "table",
-  "title": "Data table from rem:crossing-parity-test",
+  "title": "Valence-shell crossing-parity criterion and phase behavior across light elements",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-crossing-parity-test"
   ],

@@ -1,4 +1,4 @@
-The **braid group on three strands** has the presentation:
+The **:defterm[braid group on three strands]{#braid-group}** has the presentation:
 ```tex
 \begin{equation}\label{eq:braid-presentation}
   B_3

@@ -29,7 +29,7 @@ $$
 
 **Building block values.**
 
-| Knot | $n$ (strands) | $j$ | $J_q^2$ at the aether parameter $q$ | Classical $j(j+1)$ |
+| Knot | $n$ (strands) | $j$ | $J_q^2$ at the :refterm[aether parameter]{#aether-parameter} $q$ | Classical $j(j+1)$ |
 |------|:---:|:---:|:---:|:---:|
 | $0_1$ (unknot) | $1$ | $0$ | $0$ | $0$ |
 | $3_1$ (trefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q = 0.7507$ | $0.75$ |
@@ -41,7 +41,7 @@ All single-component knots in $B_2$ carry spin $j = \tfrac{1}{2}$. The nuclear s
 
 **Nuclear $q$-angular momentum.**
 
-For a nucleus $\mathcal{N}(Z, N)$ with $A = Z + N$:
+For a :refterm[nucleus]{#stable-nucleus} $\mathcal{N}(Z, N)$ with $A = Z + N$:
 
 $$
   J_q^2(\mathcal{N}) =  [J]_q  [J+1]_q

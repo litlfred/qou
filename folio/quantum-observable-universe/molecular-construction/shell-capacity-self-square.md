@@ -4,7 +4,7 @@ $$
   \sum_{\ell=0}^{n-1} (2\ell+1) \;=\; n^2,
 $$
 
-*and the electron capacity of the shell, carrying the spin factor $2$, is*
+*and the :refterm[electron]{#electron-knot} capacity of the shell, carrying the spin factor $2$, is*
 
 $$
   \sum_{\ell=0}^{n-1} 2(2\ell+1) \;=\; 2n^2 .

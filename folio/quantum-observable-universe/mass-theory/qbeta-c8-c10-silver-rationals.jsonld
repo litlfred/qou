@@ -23,7 +23,7 @@
     "closed-form",
     "lean"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.qbeta_c10_at_silver",
+  "leanRef": "qou:QOU.QBeta.qbeta_c10_at_silver",
   "text": "qbeta-c8-c10-silver-rationals.md",
   "leanSource": "qbeta-c8-c10-silver-rationals.lean",
   "provenance": "authored"

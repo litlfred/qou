@@ -22,7 +22,7 @@
     "seminormal-form",
     "block-diagonal"
   ],
-  "leanRef": "qou:QOU.MassTheory.AtomicMass.magic_numbers_from_q",
+  "leanRef": "qou:QOU.AtomicMass.magic_numbers_from_q",
   "text": "magic-numbers-from-q.md",
   "leanSource": "magic-numbers-from-q.lean",
   "provenance": "authored"

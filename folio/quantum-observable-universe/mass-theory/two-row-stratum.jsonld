@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Two-row Wedderburn stratum $\\Lambda^2(n) := \\{\\lambda \\vdash n : \\ell(\\lambda) \\le 2\\}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "tags": [
     "wedderburn-decomposition",
@@ -27,7 +28,7 @@
   "defines": [
     "two-row-stratum"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TwoRowStratum.TwoRowStratum",
+  "leanRef": "qou:QOU.BraidKnot.TwoRowStratum.TwoRowStratum",
   "text": "two-row-stratum.md",
   "leanSource": "two-row-stratum.lean",
   "provenance": "authored"

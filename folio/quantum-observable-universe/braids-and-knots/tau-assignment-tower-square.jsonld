@@ -29,7 +29,7 @@
     "tower-inclusion",
     "hodge-lift"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.HeckeTauAssignmentTower.tauAssignment_tower_natural",
+  "leanRef": "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_natural",
   "text": "tau-assignment-tower-square.md",
   "provenance": "authored"
 }

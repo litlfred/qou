@@ -16,7 +16,9 @@
   "title": "Inductive construction ($A \\to A+1$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-stability",
-    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition"
+    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [
     "transfer-matrix",

@@ -13,7 +13,7 @@
   ],
   "label": "rem:q-dimension-layer-remark",
   "kind": "remark",
-  "title": "What the q-dimension layer retains",
+  "title": "Invariants retained at the $q$-dimension layer",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-dimension-layer",
     "papers/quantum-observable-universe/blocks/def-delta-q-decoration"

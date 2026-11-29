@@ -15,7 +15,9 @@
   "kind": "definition",
   "title": "Breit--Wheeler pair production (categorical)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
   "tags": [
     "breit-wheeler",
@@ -26,6 +28,9 @@
     "hecke-algebra",
     "colored-photon",
     "normal-form"
+  ],
+  "defines": [
+    "breit-wheeler-pair-production"
   ],
   "leanRef": "qou:QOU.MassTheory.BreitWheelerPairProduction",
   "text": "breit-wheeler-pair-production.md",

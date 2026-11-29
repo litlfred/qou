@@ -24,6 +24,9 @@
     "reeb-flow",
     "hausdorff-dimension"
   ],
+  "defines": [
+    "operational-entropy"
+  ],
   "leanRef": "qou:QOU.Information.operationalEntropy",
   "text": "operational-entropy.md",
   "leanSource": "operational-entropy.lean",

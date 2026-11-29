@@ -25,6 +25,9 @@
     "category-theory",
     "involutive"
   ],
+  "defines": [
+    "involutive-structure"
+  ],
   "leanRef": "qou:QOU.InvolutiveStructure",
   "text": "involutive-structure.md",
   "leanSource": "involutive-structure.lean",

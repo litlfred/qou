@@ -10,6 +10,7 @@ export default remark({
     "prop:fiber-adjoint-involution",
     "prop:variational-equations",
   ],
+  cites: ["dragomir-tomassini2006", "webster1978"],
   authorNotes: [
     {
       kind: "status",

@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:q-beta-spectral-bridge-table-data",
-  title: "Data table from conj:q-beta-spectral-bridge",
+  title: "Numerical comparison of Form A counit and Form B transfer-matrix $\\mathfrak{Q}_\\beta$ evaluations at $q_0$",
   uses: ["conj:q-beta-spectral-bridge"],
   tags: ["extracted-table"],
   authorNotes: [

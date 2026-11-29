@@ -6,7 +6,7 @@
 and
 [Regularity breakdown at $q = 1$: the classical limit as a phase transition](#conj:regularity-breakdown).**
 
-*Let $\varepsilon = 1/\omega > 0$ be the Reeb infinitesimal, $q = 1 + \varepsilon$, and let $\Delta_q \asymp \tfrac{1}{2}\varepsilon^3$ (mass gap) and $\Omega_q \asymp \varepsilon^{-1}$ (Reeb period) be the classical-limit scalings of [collapse of the quantum gap](#thm:quantum-gap-collapse). In $\mathbb{R}(\varepsilon)$ the following strict inequalities hold:*
+*Let $\varepsilon = 1/\omega > 0$ be the :refterm[Reeb infinitesimal]{#reeb-epsilon}, $q = 1 + \varepsilon$, and let $\Delta_q \asymp \tfrac{1}{2}\varepsilon^3$ (mass gap) and $\Omega_q \asymp \varepsilon^{-1}$ (Reeb period) be the classical-limit scalings of [collapse of the quantum gap](#thm:quantum-gap-collapse). In $\mathbb{R}(\varepsilon)$ the following strict inequalities hold:*
 
 $$
   \Delta_q > 0, \qquad \Omega_q > 0, \qquad \Delta_q < \lambda < \Omega_q, \qquad \delta^2\,\Omega_q > \Delta_q

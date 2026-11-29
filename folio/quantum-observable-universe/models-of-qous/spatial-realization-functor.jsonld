@@ -24,6 +24,9 @@
     "functor",
     "contact-geometry"
   ],
+  "defines": [
+    "spatial-realization-functor"
+  ],
   "leanRef": "qou:QOU.SpatialRealizationFunctor",
   "text": "spatial-realization-functor.md",
   "leanSource": "spatial-realization-functor.lean",

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quark-antiquark-production",
+  defines: ["quark-antiquark-production"],
   title: "Quark--antiquark production from pair creation",
   tags: [
     "quark",

@@ -22,6 +22,9 @@
     "hodge-star",
     "deformation"
   ],
+  "defines": [
+    "q-hodge-star"
+  ],
   "leanRef": "qou:QOU.QHodgeStar",
   "text": "q-hodge-star.md",
   "leanSource": "q-hodge-star.lean",

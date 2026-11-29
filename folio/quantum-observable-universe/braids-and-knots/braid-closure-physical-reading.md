@@ -29,5 +29,5 @@ invariant. Its classical counterpart is the asymptotic linking number, in which 
 segments are closed by short paths whose contribution vanishes in the limit
 \cite{komendarczyk2008}; the closing arcs are again unseen.
 
-Which physical object the closure axis is (a photon loop, a periodic direction, or nothing) is
+Which physical object the closure axis is (a :refterm[photon]{#photon} loop, a periodic direction, or nothing) is
 an interpretation and is not derived here.

@@ -69,7 +69,7 @@ where:
    - $c(\lambda) < 0$: charge-type ($Z$-dependent)
 
 The factorisation is unique because the Wedderburn blocks are
-orthogonal under the Frobenius pairing: different partitions
+orthogonal under the :refterm[Frobenius pairing]{#frobenius-pairing}: different partitions
 contribute to linearly independent scaling functions.
 
 **Mass-formula decomposition.**  The binding energy is:

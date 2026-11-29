@@ -1,4 +1,4 @@
-*The :defterm[per-nucleon channel decomposition]{#per-nucleon-channel-decomposition} of the typed Garside element for a nucleus of mass number $A$ is the factorization*
+*The :defterm[per-nucleon channel decomposition]{#per-nucleon-channel-decomposition} of the :refterm[typed Garside element]{#typed-garside-element} for a :refterm[nucleus]{#stable-nucleus} of mass number $A$ is the factorization*
 
 $$
   G(c_1, \ldots, c_A)

@@ -19,7 +19,7 @@ are cited (T(A) = 𝒪(TG)). No Frobenius form on T(A) is required (owner ruling
 ## References
 
 - [leitner2026] §3 Proposition: Jet Prolongation
-- [leitner2005] Strong multiplicativity / Gröbner–Shirshov deformation
+- [leitner2005] Strong multiplicativity (Def. 3.2.4.4) and the Gröbner–Shirshov presentation of Dist(G) (Prop. 5.2.2)
 -/
 
 open scoped CategoryTheory CategoryTheory.MonoidalCategory
@@ -35,7 +35,7 @@ universe u v
     LaTeX: `\label{prop:jet-prolongation}`
     Ref: [leitner2026] §3 -/
 -- Ref: [leitner2026] §3
--- Ref: [leitner2005] Integration of Skewed-Poisson Structures on Non-co — see folio/schema/references.ts
+-- Ref: [leitner2005] Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic, Def. 3.2.4.4, Prop. 5.2.2
 structure JetProlongation (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     (fh : FrobeniusHopfData C) where

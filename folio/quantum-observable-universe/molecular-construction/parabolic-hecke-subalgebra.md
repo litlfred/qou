@@ -1,4 +1,4 @@
-Let $\lambda = (n_1,\dots,n_k)$ be a strand-partition with $\sum_i n_i = N$. The **parabolic Hecke subalgebra** is the tensor product
+Let $\lambda = (n_1,\dots,n_k)$ be a strand-partition with $\sum_i n_i = N$. The **:defterm[parabolic Hecke subalgebra]{#parabolic-hecke-subalgebra}** is the tensor product
 
 $$
   H_\lambda(q) \;=\; H_{n_1}(q) \otimes \cdots \otimes H_{n_k}(q) \;\hookrightarrow\; H_N(q),

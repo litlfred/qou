@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen1957",
+  "type": "article-journal",
+  "title": "Integration of paths, geometric invariants and a generalized Baker–Hausdorff formula",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Kuo-Tsai"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "volume": "65",
+  "issue": "1",
+  "page": "163-178",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "DOI": "10.2307/1969671",
+  "URL": "https://doi.org/10.2307/1969671",
+  "note": "Iterated path integrals Taking values in a completed tensor algebra whose logarithm yields Lie series via a generalized Baker–Campbell–Hausdorff theorem (Pillar 1, bean qou-oaex). Closed-access JSTOR/Annals archive (OpenAlex is_oa=false)."
+}

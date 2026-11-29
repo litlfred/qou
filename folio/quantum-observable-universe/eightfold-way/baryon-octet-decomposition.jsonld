@@ -18,7 +18,7 @@
     "references/gellmann1962",
     "references/jimbo1986"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0",
+  "leanRef": "qou:QOU.Eightfold.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0",
   "text": "baryon-octet-decomposition.md",
   "provenance": "authored"
 }

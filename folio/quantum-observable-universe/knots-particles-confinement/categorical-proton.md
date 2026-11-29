@@ -1,4 +1,4 @@
-*The **proton** is the baryon governed by the $2 + 1$ crossing partition: two up quarks (positive orientation) and one down quark (negative orientation) bound within the Borromean braid $\mathcal{B}_3$.*
+*The **:defterm[proton]{#categorical-proton}** is the baryon governed by the $2 + 1$ crossing partition: two up quarks (positive orientation) and one :refterm[down quark]{#down-quark} (negative orientation) bound within the Borromean braid $\mathcal{B}_3$.*
 
 $$
   \mathfrak{p} = \mathcal{B}_3(\mathfrak{u},\mathfrak{u},\mathfrak{d})

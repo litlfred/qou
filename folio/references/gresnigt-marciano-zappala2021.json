@@ -1,7 +1,16 @@
 {
   "$schema": "folio-reference/v1",
   "id": "gresnigt-marciano-zappala2021",
-  "type": "article",
+  "library": {
+    "docId": "arxiv-2106.01332v4",
+    "dir": "library/arxiv-2106.01332v4",
+    "pdf": "library/arxiv-2106.01332v4/2106.01332v4.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 14,
+    "arxiv": "2106.01332v4"
+  },
+  "type": "article-journal",
   "title": "Braided matter interactions in quantum gravity via 1-handle attachment",
   "author": [
     {
@@ -25,5 +34,10 @@
     ]
   },
   "URL": "https://arxiv.org/abs/2106.01332",
-  "note": "arXiv:2106.01332 [gr-qc]. Preprint; no journal reference or DOI added (not verified). Held in full at library/arxiv-2106.01332v4/. Rated core in the 2026-11-22 relevance triage of uncited library papers. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory."
+  "note": "arXiv:2106.01332 [gr-qc]. Crossref-verified DOI 10.1103/PhysRevD.104.086021. Held at library/arxiv-2106.01332v4/. Rated core in the 2026-11-22 relevance triage of uncited library papers. Title and authors read from page 1 of the held PDF on 2026-11-22 (bean qou-jl8h); nothing added from memory.",
+  "container-title": "Physical Review D",
+  "volume": "104",
+  "issue": "8",
+  "page": "086021",
+  "DOI": "10.1103/PhysRevD.104.086021"
 }

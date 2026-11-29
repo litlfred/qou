@@ -1,1 +1,1 @@
-The formal series $\mathrm{Li}_2^q(x) = \sum_{n \geq 1} x^n / (n\,[n]_q)$ holds coefficients in the Habiro ring $\widehat{\mathbb{Z}[q]}[\![x]\!]$. Cyclotomic projection evaluates the series at any root of unity without invoking analytic continuation.
+The formal series $\mathrm{Li}_2^q(x) = \sum_{n \geq 1} x^n / (n\,[n]_q)$ holds coefficients in the :refterm[Habiro ring]{#habiro-ring} $\widehat{\mathbb{Z}[q]}[\![x]\!]$. Cyclotomic projection evaluates the series at any root of unity without invoking analytic continuation.

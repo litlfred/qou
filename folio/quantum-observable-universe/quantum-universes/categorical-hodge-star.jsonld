@@ -23,6 +23,9 @@
   "tags": [
     "hodge-star"
   ],
+  "defines": [
+    "categorical-hodge-star"
+  ],
   "leanRef": "qou:QOU.CatHodgeInvolution",
   "text": "categorical-hodge-star.md",
   "leanSource": "categorical-hodge-star.lean",

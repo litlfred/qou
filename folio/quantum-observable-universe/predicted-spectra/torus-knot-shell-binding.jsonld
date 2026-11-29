@@ -16,7 +16,9 @@
   "title": "Withdrawn: shell binding from the torus knot hierarchy: $T_{2,3} \\to T_{2,5} \\to T_{2,7} \\to T_{2,9}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-inter-shell-operator",
-    "papers/quantum-observable-universe/blocks/def-chebyshev-torus-coefficients"
+    "papers/quantum-observable-universe/blocks/def-chebyshev-torus-coefficients",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-shell-construction-rules"

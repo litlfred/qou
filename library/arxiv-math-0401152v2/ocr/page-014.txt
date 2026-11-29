@@ -1,0 +1,47 @@
+14
+
+connexes, on retient que la surjectivité de @ vue en (9) implique premièrement p < q,
+deuxièmement que le morphisme de groupe obtenu en restreignant au facteur (S1}? de
+H et en projetant dans G sur le facteur ($')? est lui-même surjectif. Au niveau des
+algébres de Lie cela se traduit, en notant p la projection sur @4R, parallèlement à
+
+@ su(2), par
+(21) hogs irk est surjectif
+
+Dans cette section on s’intéresse aux espaces homogènes G/H où G et H sont des
+produits directs de S! et S? ou des quotients finis de ces produits. Par conséquent
+h doit être iR, iR @ iR, su(2) ou iR & su(2) et d’après le lemme [2.6] on a toujours
+g = b @ su(2) © su(2). Cependant on ignore encore si su(2) © su(2) aparaissant dans
+cette décomposition est Ad(H)-invariant.
+
+Proposition 4.1. Soit M = G/H un espace homogène NK simplement connexe de
+dimension 6 avec g et b sommes directes d’algèbres de Lie isomorphes à iR ou su(2).
+Alors h admet pour supplémentaire dans g un idéal m isomorphe à su(2) @ su(2) et M
+est isomorphe à S° x S® muni de son unique structure NK 3-symétrique invariante.
+
+Démonstration. Un idéal est bien sûr en particulier ad(b)-invariant et même Ad(H)-
+invariant puisque H est connexe. Considérons chaque cas :
+
+—g=iR© su(2) 6 su(2),h =iR
+
+D'après (21), 4 o p est surjectif, c'est à dire dans ce cas bijectif. L’intersection du
+plongement de h avec le noyau de la projection est y(h) N (su(2) @ su(2)) = {0} et
+ce dernier est par conséquent toujours un supplémentaire de 6 dans g, quel que soit
+précisément le plongement.
+
+—g=iR@iR G su(2) © su(2),h =iR GIR
+De même ici m = su(2) © su(2) convient.
+
+— g = su(2) @ su(2) @ su(2), h = su(2)
+
+En projetant sur chaque facteur su(2) de g on obtient un endomorphisme de su(2),
+soit une représentation unitaire de dimension 2 de su(2). Or su(2) n'a qu’une seule
+représentation irréductible complexe en chaque dimension. En dimension 2 on ne peut
+donc avoir que l’identité de su(2) ou la représentation triviale. Si les trois représentations
+étaient triviales ce ne serait pas un plongement. Il y a donc au moins un facteur su(2)
+tel que la projection q vérifie comme plus haut : yo q est surjectif et on prend m égal
+au noyau de q : la somme des deux autres. C’est encore un idéal.
+
+— g=iR © su(2) © su(2) @ su(2), h = iR @ su(2)
+Cela résulte de la combinaison des deux arguments précédents pour les facteurs iR et
+su(2), respectivement, de g.

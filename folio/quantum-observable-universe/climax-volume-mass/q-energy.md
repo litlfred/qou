@@ -1,4 +1,4 @@
-The **$q$-energy** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless aether action/mass chart ($\ell_P = \hbar_q\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\mathbf{C}, A, \tau)$ and the aether parameter $q$.
+The **:defterm[$q$-energy]{#q-energy}** of a particle knot $K$ evaluates the [categorical Hamiltonian](#def:categorical-hamiltonian) in the dimensionless :refterm[aether]{#aether} action/mass chart ($\ell_P = \hbar_q\,t_P = 1$), summing the rotational, translational, and rest-action projections derived from $(\mathbf{C}, A, \tau)$ and the :refterm[aether parameter]{#aether-parameter} $q$.
 
 Let $K = \hat{\beta}$ be a particle knot with braid representative $\beta \in B_n$. The **$q$-energy** is
 
@@ -14,8 +14,8 @@ where:
 
 - $J_q^2(K) = [j]_q [j+1]_q$ is the $q$-angular momentum ([q-angular momentum](#def:q-angular-momentum)),
 - $p_q(\beta)$ is the $q$-momentum (writhe) ([q-momentum](#def:q-momentum)),
-- $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\beta))$ is the categorical action — the Markov trace of the braid in the Hecke algebra $H_n(R, q)$,
-- $\hbar_q = 1 - q^{-1}$ is the quantum Planck constant,
+- $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\beta))$ is the :refterm[categorical action]{#categorical-action} — the Markov trace of the braid in the Hecke algebra $H_n(R, q)$,
+- $\hbar_q = 1 - q^{-1}$ is the :refterm[quantum Planck constant]{#quantum-planck-constant},
 - $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ is the $q$-number.
 
 **At rest** ($p_q = 0$, $J_q = 0$):

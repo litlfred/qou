@@ -24,7 +24,7 @@
     "half-line",
     "reeb-spectrum"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.spectral_half_line",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.spectral_half_line",
   "text": "spectral-half-line.md",
   "leanSource": "spectral-half-line.lean",
   "provenance": "authored"

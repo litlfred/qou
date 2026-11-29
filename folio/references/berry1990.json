@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berry1990",
+  "type": "article-journal",
+  "title": "Histories of adiabatic quantum transitions",
+  "author": [
+    {
+      "family": "Berry",
+      "given": "Michael Victor"
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences",
+  "volume": "429",
+  "issue": "1876",
+  "page": "61-72",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.1990.0051",
+  "URL": "https://doi.org/10.1098/rspa.1990.0051"
+}

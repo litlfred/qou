@@ -18,7 +18,7 @@ specific number $2 D(\zeta_6) = 2\,\mathrm{Cl}_2(\pi/3) \approx
 [Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)](#conj:bring-figure-eight-depth-2-witness).
 **Theorem-level (explicit Hoefsmit/Markov computation).**
 
-**Step 4.** Murakami–Murakami 2001 \cite{murakami-murakami2001}:
+**Step 4.** By the colored-Jones specialization identity $\langle 4_1\rangle_N = J_{4_1}^{(N)}(e^{2\pi i/N})$ of Murakami--Murakami \cite[Theorem~4.9]{murakami-murakami2001} together with the proved figure-eight asymptotic limit \cite{andersen-hansen2006, murakami2008-acta-vietnam}:
 
 $$
   \lim_{N \to \infty} \frac{2\pi}{N} \log\!\bigl|J_{4_1}^{(N)}(e^{2\pi i/N})\bigr|
@@ -28,8 +28,8 @@ $$
   2\,\mathrm{Cl}_2(\pi/3).
 $$
 
-The asymptotic is proved via Faddeev–Kashaev quantum-dilogarithm
-expansion + saddle-point analysis. **Theorem (published proof).**
+The asymptotic is proved via Faddeev--Kashaev quantum-dilogarithm
+expansion and saddle-point analysis \cite{andersen-hansen2006, murakami2008-acta-vietnam}. **Theorem (published proof).**
 
 **Step 5 (combination).** Steps 1–3 give: $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot
 \mathrm{Li}_2^q(\zeta_6)) = 2\,\mathrm{Cl}_2(\pi/3)$ matches the

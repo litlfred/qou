@@ -13,7 +13,7 @@
   ],
   "label": "tbl:frobenius-s-classification-table3-data",
   "kind": "table",
-  "title": "Table 3 from prop:frobenius-s-classification",
+  "title": "Action of the Frobenius bar-involution on quark-pair crossing parameters $(c, d)$ and determinants",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-s-classification"
   ],

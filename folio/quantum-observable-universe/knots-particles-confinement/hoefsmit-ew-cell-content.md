@@ -12,7 +12,7 @@ $$
    $$
      \sum_{(\epsilon_1, \epsilon_2, \epsilon_3) \neq (s,s,s),\,(a,a,a)} E(\epsilon_1, \epsilon_2, \epsilon_3) \;=\; 1 - E(s,s,s) - E(a,a,a).
    $$
-4. *(Closure invariants of the carrier powers.) For $k = 2, 3, 4$, the word $\sigma^{2k}$ in the braid group $B_2$ of a single strand pair induces the identity permutation of the strand endpoints, so its closure has two components, and its writhe is $2k$.*
+4. *(Closure invariants of the carrier powers.) For $k = 2, 3, 4$, the word $\sigma^{2k}$ in the :refterm[braid group]{#braid-group} $B_2$ of a single strand pair induces the identity permutation of the strand endpoints, so its closure has two components, and its writhe is $2k$.*
 
 ### Computed tableau multiplicities
 

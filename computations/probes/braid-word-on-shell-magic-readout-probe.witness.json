@@ -1,0 +1,360 @@
+{
+  "scriptFile": "braid_word_on_shell_magic_readout_probe.py",
+  "bean": "qou-bwsh",
+  "leanModule": "QOU/BraidsAndKnots/BraidWordOnShellAndMagicReadout.lean",
+  "work_dps": 95,
+  "out_dps": 85,
+  "q0_aether_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "checks": {
+    "level_words_e1_to_e7_readout_exact": true,
+    "off_shell_positron_trefoil_bare_negcurl_rejected": true,
+    "bare_h2_annihilator_zero_and_dressed_strictly_positive": true,
+    "h3_pauli_antisymmetrizer_in_gram_radical_and_subbraid_positive": true,
+    "orbital_roundtrip_and_madelung_1_to_118_recovers_7_noble_gases": true,
+    "nuclear_borromean_magic_7_and_gs_palindromicity_verified": true
+  },
+  "single_electron_level_readout": [
+    {
+      "n": 1,
+      "writhe": 3,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 0,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 1
+    },
+    {
+      "n": 2,
+      "writhe": 4,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 1,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 2
+    },
+    {
+      "n": 3,
+      "writhe": 5,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 2,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 3
+    },
+    {
+      "n": 4,
+      "writhe": 6,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 3,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 4
+    },
+    {
+      "n": 5,
+      "writhe": 7,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 4,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 5
+    },
+    {
+      "n": 6,
+      "writhe": 8,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 5,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 6
+    },
+    {
+      "n": 7,
+      "writhe": 9,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 6,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": true,
+      "principal_shell_n": 7
+    }
+  ],
+  "off_shell_rejections": {
+    "positron_core": {
+      "writhe": -3,
+      "destabilized_core": [
+        [
+          0,
+          false
+        ],
+        [
+          1,
+          false
+        ],
+        [
+          0,
+          false
+        ]
+      ],
+      "stripped_pos_curls": 0,
+      "closure_components": 2,
+      "hopf_linking_number_x2": -2,
+      "is_topological_electron_word": false,
+      "principal_shell_n": 0
+    },
+    "trefoil_b3": {
+      "writhe": 4,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ],
+      "stripped_pos_curls": 0,
+      "closure_components": 1,
+      "hopf_linking_number_x2": 3,
+      "is_topological_electron_word": false,
+      "principal_shell_n": 2
+    },
+    "bare_sigma0_inv": {
+      "writhe": -1,
+      "destabilized_core": [
+        [
+          0,
+          false
+        ]
+      ],
+      "stripped_pos_curls": 0,
+      "closure_components": 2,
+      "hopf_linking_number_x2": -1,
+      "is_topological_electron_word": false,
+      "principal_shell_n": 0
+    },
+    "neg_curl_attempt": {
+      "writhe": 2,
+      "destabilized_core": [
+        [
+          0,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          0,
+          true
+        ],
+        [
+          2,
+          false
+        ]
+      ],
+      "stripped_pos_curls": 0,
+      "closure_components": 2,
+      "hopf_linking_number_x2": 2,
+      "is_topological_electron_word": false,
+      "principal_shell_n": 0
+    }
+  },
+  "on_shell_lp_and_pauli_gram_at_proton_pin": {
+    "bare_annihilator_residual": "0.0",
+    "dressed_cone_lower_bound": "4.488427286409888295310885",
+    "h3_antisymmetrizer_gram_max_abs": "1.87267054187688e-96",
+    "h3_subbraid_gram_min_entry": "0.2472978867480345984062206",
+    "h3_full_twist_casimir": {
+      "sym_3_q6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+      "mixed_2_1_unit": "1.0",
+      "antisym_1_1_1_q_minus_6": "0.5347027350564906937416534930004478809004267522326424373486834565917502932025436216867",
+      "cubic_characteristic_max_err": "0.0"
+    }
+  },
+  "atomic_shell_and_magic_readout": {
+    "coulomb_unscreened_closures_1_to_5": [
+      2,
+      10,
+      28,
+      60,
+      110
+    ],
+    "detected_magic_clouds_across_Z_1_to_118": [
+      2,
+      10,
+      18,
+      36,
+      54,
+      86,
+      118
+    ],
+    "total_roundtrip_verified_orbitals": 118
+  },
+  "nuclear_borromean_and_gs_palindromicity": {
+    "s3_intrusion_threshold": 6,
+    "derived_major_shell_capacities": [
+      2,
+      6,
+      12,
+      8,
+      22,
+      32,
+      44
+    ],
+    "derived_nuclear_magic_closures": [
+      2,
+      8,
+      20,
+      28,
+      50,
+      82,
+      126
+    ],
+    "gs_histogram_samples": [
+      {
+        "A": 2,
+        "basis_dim": 2,
+        "max_word_length": 1,
+        "is_palindrome": true,
+        "poincare_q_factorial_rel_err": "0.0"
+      },
+      {
+        "A": 3,
+        "basis_dim": 6,
+        "max_word_length": 3,
+        "is_palindrome": true,
+        "poincare_q_factorial_rel_err": "1.7898434264826e-96"
+      },
+      {
+        "A": 4,
+        "basis_dim": 24,
+        "max_word_length": 6,
+        "is_palindrome": true,
+        "poincare_q_factorial_rel_err": "1.27386373322718e-96"
+      },
+      {
+        "A": 8,
+        "basis_dim": 40320,
+        "max_word_length": 28,
+        "is_palindrome": true,
+        "poincare_q_factorial_rel_err": "1.84799399355136e-96"
+      }
+    ]
+  },
+  "scriptHash": "7f061eac46a4",
+  "scriptCommitSha": "8806755b91b001398147ded92f26128372ee6b1e",
+  "commitSha": "8806755b91b001398147ded92f26128372ee6b1e",
+  "engine": "mpmath",
+  "computedAt": "2026-11-28T17:57:48.523176+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

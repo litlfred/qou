@@ -20,6 +20,9 @@
     "confinement",
     "hecke-algebra"
   ],
+  "defines": [
+    "lp-stable"
+  ],
   "leanRef": "qou:QOU.ParticleInteractions.LPStable",
   "text": "lp-stable.md",
   "leanSource": "lp-stable.lean",
