@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# QOU.Archimedean.eos_borromean_cfl
+# QOU.Transcendental.MassTheory.eos_borromean_cfl
 
 Canonical Lean declaration for content block at
 [`quantum-observable-universe/observations/eos-borromean-cfl.ts`](quantum-observable-universe/observations/eos-borromean-cfl.ts).
@@ -17,7 +17,7 @@ conjecture rather than projecting context fields.  The context class
 carries the genuine *inputs*; a Lean instance would be the conjecture.
 -/
 
-namespace QOU.Archimedean
+namespace QOU.Transcendental.MassTheory
 
 
 /-- Abstract context (inputs) for the `eos_borromean_cfl` claim — the
@@ -160,4 +160,4 @@ def eos_borromean_cfl (ctx : EosBorromeanCflContext) : Prop :=
   ctx.P_D / ctx.P_B = (ctx.M_B / ctx.M_D) * (3 : ℝ) ^ ((5 : ℝ) / 3) +
     3 * ctx.Δ_CFL ^ 2 * ctx.μ_q ^ 2 / (Real.pi ^ 2 * ctx.P_B)
 
-end QOU.Archimedean
+end QOU.Transcendental.MassTheory

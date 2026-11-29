@@ -17,3 +17,7 @@ $$
 $$
   \sum_{x,y \in \Gamma} G(x,y)^3 = \frac{18364201}{22680000}.
 $$
+
+*(v) The sunset operator $\Sigma = G \circ G \circ G$ (the entrywise cube) is a scalar on each type, and so is the bubble $G \circ G$. Both separate the two types of the eigenvalue $2$: on $[3,2]^+$ and $[3,1,1]^-$ the sunset eigenvalues are $3816763/141120000$ and $160197851/5927040000$, and the bubble eigenvalues are $65501/705600$ and $2347/25200$. The splitting is the reflection parity, not the loop order. The two types have opposite $c$-parity, and an $S_5 \times \langle c\rangle$-invariant kernel lies in the $7$-dimensional commutant, while polynomials in $\Delta$ span only $6$ dimensions of it.*
+
+*(vi) The effective resistance $R(x,y) = G(x,x) + G(y,y) - 2G(x,y)$ is $29/60$ across every edge, so it sums to $29 = |V| - 1$ over the $60$ edges (Foster), and $\sum_{x<y} R(x,y) = 3761/14$.*

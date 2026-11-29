@@ -16,7 +16,7 @@ export default proposition({
     "murakami-murakami-okamoto-takata-yokota2002",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.FigureEightSelfDuality.higgs_complex_volume_real",
+    ref: "qou:QOU.Knot.SelfDuality.higgs_complex_volume_real",
   },
   authorNotes: [
     {

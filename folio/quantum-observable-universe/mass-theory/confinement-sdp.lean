@@ -1,4 +1,6 @@
 import QOU.Core.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # QOU.ParticleInteractions.ConfinementSDP
@@ -11,6 +13,8 @@ positivity, 2×2 pair PSD. Dual matrix inequality
 
 LaTeX: `\label{prop:confinement-sdp}`
 -/
+
+set_option autoImplicit false
 
 namespace QOU.ParticleInteractions
 
@@ -54,5 +58,43 @@ def ConfinementSDPData.slaterStrictFeasible (ctx : ConfinementSDPData) : Prop :=
 theorem confinement_sdp [ctx : ConfinementSDPData] (h : ctx.slaterStrictFeasible) :
     ctx.primalOpt = ctx.nTarget * ctx.y0Star := by
   exact ctx.strong_duality h
+
+/-- Concrete $2 \times 2$ Sylvester-PSD matrix SDP model (`T = !![3, -1; -1, 3]`,
+`nTarget = 2`, `y0Star = 2`, `primalOpt = 4`), with genuine positive-definiteness and
+spectrahedral feasibility (`¬ PosDef 0`, `¬ Feasible 0`). -/
+def twoByTwoSylvesterSDP : ConfinementSDPData where
+  Primal := Fin 2 → Fin 2 → ℝ
+  PosDef Φ := Φ 0 1 = Φ 1 0 ∧ 0 < Φ 0 0 ∧ 0 < Φ 0 0 * Φ 1 1 - Φ 0 1 * Φ 1 0
+  Feasible Φ :=
+    Φ 0 1 = Φ 1 0 ∧ 0 ≤ Φ 0 0 ∧ 0 ≤ Φ 1 1 ∧
+      Φ 0 1 ^ 2 ≤ Φ 0 0 * Φ 1 1 ∧ Φ 0 0 + Φ 1 1 = 2
+  primalOpt := 4
+  nTarget := 2
+  y0Star := 2
+  strong_duality _ := by norm_num
+
+/-- Non-degeneracy of `twoByTwoSylvesterSDP`: `0` is excluded, `I_2` is strictly Slater-feasible,
+every feasible `Φ` has Frobenius objective `3 Φ₀₀ + 3 Φ₁₁ - 2 Φ₀₁ ≥ 4`, and the rank-1 PSD
+projector `Φ* = !![1, 1; 1, 1]` attains `primalOpt = 4 = nTarget * y0Star`. -/
+theorem twoByTwoSylvesterSDP_certified :
+    ¬ twoByTwoSylvesterSDP.PosDef (fun _ _ => 0) ∧
+      twoByTwoSylvesterSDP.slaterStrictFeasible ∧
+      (∀ Φ : twoByTwoSylvesterSDP.Primal,
+        twoByTwoSylvesterSDP.Feasible Φ → 4 ≤ 3 * Φ 0 0 + 3 * Φ 1 1 - 2 * Φ 0 1) ∧
+      twoByTwoSylvesterSDP.Feasible (fun _ _ => 1) ∧
+      (3 * (1 : ℝ) + 3 * 1 - 2 * 1 =
+        twoByTwoSylvesterSDP.nTarget * twoByTwoSylvesterSDP.y0Star) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    simp [twoByTwoSylvesterSDP] at h
+  · refine ⟨fun i j => if i = j then 1 else 0, ?_, ?_⟩
+    · simp [twoByTwoSylvesterSDP]
+    · simp [twoByTwoSylvesterSDP]; norm_num
+  · rintro Φ ⟨_, _, _, hdet, htr⟩
+    have hsq : 0 ≤ (Φ 0 0 - Φ 1 1) ^ 2 := sq_nonneg _
+    have hle1 : Φ 0 1 ≤ 1 := by nlinarith
+    linarith
+  · simp [twoByTwoSylvesterSDP]; norm_num
+  · simp [twoByTwoSylvesterSDP]; norm_num
 
 end QOU.ParticleInteractions

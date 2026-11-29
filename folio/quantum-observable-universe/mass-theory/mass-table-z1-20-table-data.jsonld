@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-mass-table-z1-20-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:mass-table-z1-20-table-data",
   "kind": "table",
-  "title": "Data table from rem:mass-table-z1-20",
+  "title": "Predicted versus observed atomic masses for $Z = 1$ to $20$ at the proton-pinned $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-table-z1-20"
   ],

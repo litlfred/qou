@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-torus-ns-regular-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:torus-ns-regular-table-data",
   "kind": "table",
-  "title": "Data table from ex:torus-ns-regular",
+  "title": "Topological comparison of the two-torus and Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-torus-ns-regular"
   ],

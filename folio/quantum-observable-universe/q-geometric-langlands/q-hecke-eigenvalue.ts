@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration q_hecke_eigenvalue proves that two eigensheaves with the same specialisation and holonomy residues have equal eigenvalues, by projecting the field eigenvalue_unique of the hypothesis class FibreFunctorRigidity; the reconstruction of $\\mathcal{L}_q$ from the Hecke eigenvalue data by $\\mathrm{Aut}^\\otimes(\\tau)$-equivariantisation is not formalised." },
     {
       kind: "note",
       date: "2026-08-09",
@@ -24,7 +25,7 @@ export default proposition({
     },
   ],
   label: "prop:q-hecke-eigenvalue",
-  lean: { ref: "qou:QOU.InformationTheory.QGeometricLanglands.q_hecke_eigenvalue", validation: "not_checked" },
+  lean: { ref: "qou:QOU.QGeometricLanglands.q_hecke_eigenvalue", validation: "not_checked" },
   title: "$q$-Hecke eigenvalues from the fibre functor",
   uses: [
     "def:q-hecke-eigensheaf",

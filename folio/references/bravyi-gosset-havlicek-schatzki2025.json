@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bravyi-gosset-havlicek-schatzki2025",
+  "library": {
+    "docId": "bq28-r2r7",
+    "dir": "library/bq28-r2r7",
+    "pdf": "library/bq28-r2r7/bq28-r2r7.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 12
+  },
+  "type": "article-journal",
+  "title": "Classical and Quantum Algorithms for Characters of the Symmetric Group",
+  "author": [
+    {
+      "family": "Bravyi",
+      "given": "Sergey"
+    },
+    {
+      "family": "Gosset",
+      "given": "David"
+    },
+    {
+      "family": "Havlíček",
+      "given": "Vojtěch"
+    },
+    {
+      "family": "Schatzki",
+      "given": "Louis"
+    }
+  ],
+  "container-title": "PRX Quantum",
+  "volume": "6",
+  "issue": "3",
+  "page": "030323",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "DOI": "10.1103/bq28-r2r7",
+  "URL": "https://doi.org/10.1103/bq28-r2r7",
+  "note": "Verified DOI 10.1103/bq28-r2r7. Held at library/bq28-r2r7/. Rated supporting in bean qou-xjfp non-arXiv library triage (complexity and quantum algorithms for symmetric-group character evaluation)."
+}

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:antiparticle-crossing-reversal",
   lean: { ref: "qou:QOU.LiftingDescent.antiparticle_crossing_reversal" },
   title: "Antiparticles from crossing reversal",
-  uses: ["def:knot-particle-generation"],
+  uses: ["def:knot-particle-generation", "def:coulomb-charge"],
   tags: [
     "trefoil", "chirality", "electron", "positron",
     "antiparticle", "crossing-energy",

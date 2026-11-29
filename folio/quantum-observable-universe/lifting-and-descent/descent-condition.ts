@@ -2,7 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:descent-condition",
-  lean: { ref: "qou:QOU.LiftingDescent.Torsion.descent_condition",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration descent_condition obtains global consistency from vanishing obstructions by projecting the equivalence global_iff_vanishing, a field of the DescentCondition structure, so it assumes the conclusion; the equivalence with the twisted $2$-cocycle condition is not formalised." },
+  ],
+  lean: { ref: "qou:QOU.Torsion.descent_condition",
     validation: "not_checked",
   },
   title: "Descent condition --- twisted $2$-cocycle",

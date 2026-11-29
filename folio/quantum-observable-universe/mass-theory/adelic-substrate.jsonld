@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-adelic-base-ring",
@@ -26,7 +25,7 @@
   "defines": [
     "adelic-base-ring"
   ],
-  "leanRef": "qou:QOU.BringsSurface.AdelicBaseRing",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.AdelicBaseRing",
   "text": "adelic-substrate.md",
   "leanSource": "adelic-substrate.lean",
   "provenance": "authored"

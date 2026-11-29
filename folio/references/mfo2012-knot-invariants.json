@@ -1,0 +1,46 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mfo2012-knot-invariants",
+  "library": {
+    "docId": "oberwolfachreports1223-v20120708-9-40",
+    "dir": "library/oberwolfachreports1223-v20120708-9-40",
+    "pdf": "library/oberwolfachreports1223-v20120708-9-40/OberwolfachReports1223_v20120708_9_40.pdf",
+    "stage": "candidates",
+    "pages": 67,
+    "sections": 29
+  },
+  "type": "article-journal",
+  "title": "Invariants in Low-Dimensional Topology and Knot Theory (Oberwolfach Report No. 28/2012)",
+  "author": [
+    {
+      "family": "Kauffman",
+      "given": "Louis H."
+    },
+    {
+      "family": "Lück",
+      "given": "Wolfgang"
+    },
+    {
+      "family": "Ohtsuki",
+      "given": "Tomotada"
+    },
+    {
+      "family": "Sossinsky",
+      "given": "Alexei B."
+    }
+  ],
+  "container-title": "Oberwolfach Reports",
+  "volume": "9",
+  "issue": "2",
+  "page": "1687-1758",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "DOI": "10.4171/OWR/2012/28",
+  "URL": "https://doi.org/10.4171/OWR/2012/28",
+  "note": "Verified DOI 10.4171/OWR/2012/28. Held at library/oberwolfachreports1223-v20120708-9-40/. Rated supporting in bean qou-xjfp non-arXiv library triage (MFO workshop proceedings on quantum and low-dimensional knot invariants)."
+}

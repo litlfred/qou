@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-shell-closure-normal-form-table3-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:shell-closure-normal-form-table3-data",
   "kind": "table",
-  "title": "Table 3 from prop:shell-closure-normal-form",
+  "title": "Incremental energy changes $\\Delta E$ and Hecke reduction step counts across $A = 4$ shell closure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
   ],

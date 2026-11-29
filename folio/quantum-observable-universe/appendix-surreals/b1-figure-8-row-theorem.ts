@@ -5,7 +5,7 @@ export default proposition({
   title:
     "The depth correspondence is theorem-level at the figure-8 row (Bloch--Suslin + Murakami--Murakami)",
   lean: {
-    ref: "qou:QOU.Observations.B1Figure8RowTheorem.b1_figure_8_row",
+    ref: "qou:QOU.AppendixSurreals.B1Figure8RowTheorem.b1_figure_8_row",
     validation: "not_checked",
   },
   uses: ["prop:b1-soft-sharpness-theorem"],
@@ -28,6 +28,7 @@ export default proposition({
     "graded-mikusinski",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `b1_figure_8_row` proves, from an assumed context, only that the depth index of $4_1$ is $2$ and that its Bloch–Wigner value is nonzero; that $\\tau_{\\mathrm{arch}}(e_{(2,2)}\\cdot\\mathrm{Li}_2^q(\\zeta_6))$ generates $[\\mathrm{Vol}(4_1)]$ in $\\mathcal{P}_2/\\mathcal{P}_1$ is not formalised." },
     {
       kind: "note",
       date: "2026-08-07",

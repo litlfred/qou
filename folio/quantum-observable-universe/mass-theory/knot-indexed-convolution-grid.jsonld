@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
@@ -26,7 +25,7 @@
     "EW-interface-knot",
     "graded-mikusinski"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.KnotIndexedConvolutionGrid.placement_depth",
+  "leanRef": "qou:QOU.BraidKnot.KnotIndexedConvolutionGrid.placement_depth",
   "text": "knot-indexed-convolution-grid.md",
   "leanSource": "knot-indexed-convolution-grid.lean",
   "provenance": "authored"

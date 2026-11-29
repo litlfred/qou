@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-e-hartree-categorical-derivation-table4-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table4-data",
   "kind": "table",
-  "title": "Data table 4 from conj:e-hartree-categorical-derivation",
+  "title": "Quantum-dimension weights $\\delta_q$ on the identity and single-crossing basis elements",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],

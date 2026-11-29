@@ -1,13 +1,17 @@
+**Proof.**
+
+*(1) Self-duality.*
 The Frobenius isomorphism $A \cong A^{\vee}$ sends
 $a \mapsto \int_A \circ \mu(a \otimes -)$, which is non-degenerate by
 the Frobenius--Hopf axiom.
 
+*(2) The orbit embedding.*
 By
 ([rank-1 projectors as a coadjoint orbit](#lem:fai-projector-coadjoint-orbit)),
 the traceless components of rank-$1$ projectors give an involution
 $2\sigma(\rho)$ in $\mathrm{End}(V)$ and identify
 $\mathbb{P}(V) \cong G/T$ with a closed coadjoint orbit in
-$\mathrm{Ad}(A)$.
+$\mathrm{Ad}(A)$; $\sigma$ is a bijection onto this orbit, so $\sigma$ and its inverse on the orbit determine each other.
 
 *(3) Observability.*
 Suppose there exists a non-zero morphism
@@ -22,7 +26,6 @@ from the trivial representation $\mathbf{1}$ to an irreducible
 non-trivial representation is the zero morphism.  Therefore
 $f = 0$, contradicting the assumption.
 
-Hence $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$.  The
-non-degeneracy of $\int_A$ excludes any hidden global symmetry:
-there is no non-trivial invariant section of the adjoint bundle.
+Hence $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$: there is no
+non-trivial invariant section of the adjoint bundle.
 $\square$

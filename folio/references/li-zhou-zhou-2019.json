@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "li-zhou-zhou-2019",
+  "library": {
+    "docId": "arxiv-1903.10084v2",
+    "dir": "library/arxiv-1903.10084v2",
+    "pdf": "library/arxiv-1903.10084v2/1903.10084.pdf",
+    "stage": "candidates",
+    "pages": 7,
+    "sections": 4,
+    "arxiv": "1903.10084v2"
+  },
   "type": "article-journal",
   "title": "Probing the linear polarization of photons in ultraperipheral heavy ion collisions",
   "author": [
@@ -27,5 +36,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1903.10084",
-  "note": "arXiv:1903.10084. Ingested 2026-11-15 as library/arxiv-1903.10084v2/ (session for epic qou-s4ws). Title/authors/DOI from the arXiv API record. HUMAN-REVIEW: unreviewed."
+  "note": "arXiv:1903.10084. Ingested 2026-11-15 and held at library/arxiv-1903.10084v2/ (session for epic qou-s4ws). Title/authors/DOI from the arXiv API record. HUMAN-REVIEW: unreviewed."
 }

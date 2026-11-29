@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qa-writer — one of qou's QA writers, as qou.json `qa.writers` declares them.
 #
-#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|compute|accuracy>
+#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-build|compute|accuracy>
 #
 # The integrated QA page (cat-harness-tools scripts/qa-page.ts) draws one
 # section per QA axis from the records a layer publishes to its qa-reports
@@ -22,7 +22,7 @@
 # (layer-qa-publish.yml fails the job on a failing writer, so a partial record
 # is never published).
 set -euo pipefail
-WHO=${1:?usage: qa-writer.sh <rendering|lean|compute|accuracy>}
+WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-build|compute|accuracy>}
 CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
@@ -69,6 +69,31 @@ json.dump(d, open(p, "w", encoding="utf-8"), indent=2)
 print(f"qa-writer lean: {d['counts']} over {d['scanned_files']} file(s)")
 PY
     ;;
+  lean-build)
+    # Which Lean modules did not build, read off the mounted Lean store
+    # (qou.json storage `lean-docs`, path lean/): lean-kg-publish records each
+    # failure as index.notBuilt (folio-assistant-sci#241). fail = modules that
+    # did not build, pass = modules rendered. No store mounted here: no record,
+    # so the page reads the axis as unknown rather than clean.
+    IDX=${LEAN_STORE:-$HERE/lean}/data/index.json
+    if [ ! -f "$IDX" ]; then
+      echo "qa-writer lean-build: $IDX is absent (Lean store not mounted): no record, the axis reads unknown"; exit 0
+    fi
+    mkdir -p "$HOME_ABS/lean"
+    python3 - "$IDX" "$HOME_ABS/lean/lean-build.json" <<'PY2'
+import json, sys
+idx = json.load(open(sys.argv[1], encoding="utf-8"))
+nb = idx.get("notBuilt") or []
+rec = {
+    "schema": "qou-lean-build/v1",
+    "source": "lean/data/index.json",
+    "notBuilt": nb,
+    "counts": {"fail": len(nb), "warn": 0, "pass": len(idx.get("modules", []))},
+}
+json.dump(rec, open(sys.argv[2], "w", encoding="utf-8"), indent=2)
+print(f"qa-writer lean-build: {rec['counts']}" + "".join(f"\n  not built: {n['name']} ({n['reason']})" for n in nb))
+PY2
+    ;;
   compute)
     # Every compute-QA gate (processes/tools/compute-qa.bpmn). A gate whose
     # setup is missing here (the MPFR LP binary, say) is recorded `unknown`,
@@ -83,7 +108,11 @@ PY
     PYTHONPATH=computations:tools/pyhecke/python:tools/qou-substrate/python:computations/substrate \
       python3 scripts/compute-qa.py --every || true
     if git rev-parse --git-dir >/dev/null 2>&1; then
-      git diff --name-only | while IFS= read -r f; do
+      # Collect the list first: piping `git diff` into a loop that runs
+      # `git checkout` races on .git/index.lock (git diff refreshes the index).
+      changed=$(git diff --name-only)
+      printf '%s\n' "$changed" | while IFS= read -r f; do
+        [ -n "$f" ] || continue
         printf '%s\n' "$before" | grep -qxF "$f" || git checkout -q -- "$f"
       done
     fi

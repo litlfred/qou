@@ -3,6 +3,11 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration eigenbasis_decomposition returns the bound $\\#\\{\\lambda\\} \\leq \\lfloor n/2 \\rfloor + 1$ as a field of its input; the Schur--Weyl decomposition of $V^{\\otimes n}$ and the braid action on each $S_\\lambda$ are not formalised.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:
@@ -19,7 +24,7 @@ export default lemma({
     },
   ],
   label: "lem:feynman-eigenbasis-decomposition",
-  lean: { ref: "qou:QOU.StandardModel.FeynmanPathIntegrals.eigenbasis_decomposition",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasis_decomposition",
     validation: "not_checked",
   },
   title: "Eigenbasis decomposition for the Feynman amplitude",

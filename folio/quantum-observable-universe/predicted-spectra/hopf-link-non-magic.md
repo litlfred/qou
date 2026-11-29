@@ -19,7 +19,7 @@ in the framework's knot-operator basis:
 **Cohomological location in the framework.**
 The Hopf link lives entirely in the $E_\infty^{0, *}$ slot of the
 brane-tower spectral sequence
-([conj:mass-endomorphism](#conj:mass-endomorphism)) — the
+([the mass-endomorphism conjecture](#conj:mass-endomorphism)) — the
 *descended Markov-trace* piece.
 
 **Non-magic shells use the Hopf link.**
@@ -32,12 +32,12 @@ $E_\infty^{0, *}$ (the descended Markov-trace piece per
 **Magic shells require higher-cohomology operators.**
 At magic $n$, the SDP optimum requires non-trivial contribution
 from $E_\infty^{p, q \geq 1}$ — operators NOT Hopf-decomposable.
-The [torus-knot shell-binding proposition](#prop:torus-knot-shell-binding)
+The [withdrawn torus-knot shell-binding proposal](#rem:torus-knot-shell-binding)
 proposed that the active operator at each magic $n$ is one of the six
 Bring-embeddable torus knots
 $\{T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5}\}$, none of
 which is Hopf-decomposable. Its shell-size rule $T_{2,n_s}$ is withdrawn,
-so that proposition does not establish which
+so that proposal does not establish which
 operator is active at a magic $n$.
 
 **Operational reading of the magic predicate.**
@@ -50,6 +50,6 @@ Selection of the active knot operator at strand count $n$ is a
 | magic | non-Hopf Bring torus knot ($T_{p, q}$ with $q \geq 3$, $p \in \{2, 3\}$) | $E_\infty^{p \geq 1, q \geq 1}$ |
 
 This matches the empirical mass-decomposition observation
-([conj:mass-endomorphism](#conj:mass-endomorphism)) that descended
+([the mass-endomorphism conjecture](#conj:mass-endomorphism)) that descended
 $\mathrm{tr}_M$ contributes $\lesssim 0.5\%$ of magic-shell binding;
 the rest is brane-tower (= higher-cohomological) contribution.

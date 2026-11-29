@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/lem-degree-one-braid-trivial-volume",
@@ -14,6 +13,9 @@
   "label": "lem:degree-one-braid-trivial-volume",
   "kind": "lemma",
   "title": "Braid words of a degree-one element have non-hyperbolic closures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
+  ],
   "cites": [
     "references/kashaev1997"
   ],
@@ -24,7 +26,7 @@
     "archimedean",
     "unknot"
   ],
-  "leanRef": "qou:QOU.StandardModel.Photon.linearVol_eq_zero_of_mem_span",
+  "leanRef": "qou:QOU.Photon.linearVol_eq_zero_of_mem_span",
   "text": "degree-one-braid-trivial-volume.md",
   "leanSource": "degree-one-braid-trivial-volume.lean",
   "provenance": "authored"

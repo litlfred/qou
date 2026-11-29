@@ -5,7 +5,7 @@ import Mathlib.Data.Nat.Basic
 
 
 /-!
-# QOU.Archimedean.genus_filtration_ideal
+# QOU.MassTheory.genus_filtration_ideal
 
 Genus-filtration ideal: the genus g = 4 is DERIVED from Hecke
 completeness (not assumed), and the Chebyshev degree of the

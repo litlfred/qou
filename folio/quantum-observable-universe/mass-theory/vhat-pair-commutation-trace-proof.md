@@ -1,6 +1,6 @@
-The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
+**Proof.** The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
 construction
-([def:algebraic-quantum-volume §partial-product expansion](#def:algebraic-quantum-volume)),
+([algebraic quantum volume $\mathrm{Vol}_q(K)$](#def:algebraic-quantum-volume), partial-product expansion),
 an element of the **commutative** Laurent polynomial ring
 $\mathbb{Z}[q^{\pm 1/2}, z]$ — the coefficients $a_i, b_i$ are
 polynomials in $q^{\pm 1/2}$ and $z$ is a single transcendental
@@ -14,11 +14,14 @@ $$
   \hat V_i \cdot \hat V_j \;=\; \hat V_j \cdot \hat V_i.
 $$
 
-Applying $\mathrm{tr}_M$ (which is $\mathbb{Z}[q^{\pm 1/2}, z]$-
-linear) and invoking the pair Markov-trace identity
-([prop:markov-pair-z2](#prop:markov-pair-z2)) gives the second
-equality $\mathrm{tr}_M(\hat V_i \hat V_j) = z^2$ for **all**
-$i, j$ — adjacent or not.
+The Markov trace is $\mathbb{Z}[q^{\pm 1/2}, z]$-linear with
+$\mathrm{tr}_M(\mathbf{1}) = 1$, so on these scalars
+$\mathrm{tr}_M(\hat V_i \hat V_j) = \hat V_i \hat V_j
+= \hat V_j \hat V_i = \mathrm{tr}_M(\hat V_j \hat V_i)$.
+This value is not $z^2$ in general: the identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$
+([the all-pairs Markov-trace identity](#prop:markov-pair-z2)) concerns the generators
+$\sigma_i \sigma_j$, and for a single $\mathfrak{p}$-$\mathfrak{p}$ crossing
+$\hat V_0 = (q^4+1)/(q^2+1)$ one has $\hat V_0^2 \neq z^2$.
 
 ## Validity of the pentagon ascension
 
@@ -59,7 +62,7 @@ operator identity on $\hat V$'s.
 ## Operator lift (where pentagon would apply)
 
 For completeness: the $q$-deformed brane tower
-([def:recursive-brane-tower](../lifting-and-descent/recursive-brane-tower.md))
+([the recursive brane tower](../lifting-and-descent/recursive-brane-tower.md))
 admits a non-commutative quantization in which the level-shift
 operator $\hat\tau_n$ supplies the canonical pair $u, v$
 satisfying $uv = q\,vu$. Specifically, if $\widehat U_i$ and

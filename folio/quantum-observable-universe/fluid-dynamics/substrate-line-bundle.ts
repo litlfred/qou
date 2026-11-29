@@ -7,7 +7,7 @@ export default definition({
   title:
     "The aether line bundle and the $\\mathbb{G}_m$-family of differentials",
   lean: {
-    ref: "qou:QOU.FluidDynamics.SubstrateLineBundle",
+    ref: "qou:SubstrateLineBundle",
     validation: "not_checked",
   },
   uses: ["def:aether-parameter"],

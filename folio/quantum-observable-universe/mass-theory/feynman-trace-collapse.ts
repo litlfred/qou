@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration trace_collapse proves that the number of partitions in a SchurWeylDecomposition is at most $n/2 + 1$; the collapse of the path integral to a finite weighted sum over the summands $V_\\lambda \\otimes S_\\lambda$ is not formalised." },
     {
       kind: "note",
       date: "2026-08-08",
@@ -19,7 +20,7 @@ export default lemma({
     },
   ],
   label: "lem:feynman-trace-collapse",
-  lean: { ref: "qou:QOU.StandardModel.FeynmanPathIntegrals.trace_collapse",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.trace_collapse",
     validation: "not_checked",
   },
   title: "Path integral collapses to a finite sum on the eigenbasis",

@@ -4,13 +4,18 @@ export default proposition({
   label: "prop:euler-char-stability",
   title: "Stability of the categorical trace and of the base Euler characteristic",
   tags: ["euler-characteristic", "brane-tower", "frobenius-trace"],
-  lean: { ref: "qou:QOU.LiftingDescent.Torsion.euler_char_constant",
+  lean: { ref: "qou:QOU.Torsion.euler_char_constant",
     validation: "not_checked",
   },
   uses: ["def:quantum-characteristic-classes"],
   foreshadows: ["rem:three-euler-characteristics"],
   proofs: ["prf:euler-char-stability", "prf:euler-char-stability-C"],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration euler_char_constant proves $\\mathrm{tr}_n = \\mathrm{tr}_0$ by induction from an assumed one-step stability $\\mathrm{tr}_{n+1} = \\mathrm{tr}_n$; that prolongation preserves the rigidity data, the stability of $\\chi_{\\mathrm{eu}}(M_0)$ and the doubling $\\chi_{\\mathrm{eu}}(\\mathcal{S}_{n+1}) = 2\\chi_{\\mathrm{eu}}(\\mathcal{S}_n)$ are not formalised.",
+    },
     {
       kind: "status",
       date: "2026-09-15",

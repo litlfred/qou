@@ -2,13 +2,13 @@
 $\mathrm{tr}_M(T_w) = z\,\mathrm{tr}_M(T_v T_u)$.
 The product $T_v T_u$ expands in the :refterm[standard basis]{#su2-basis} of $H_n(q)$ with coefficients in $\mathbb{Z}[h]$, because the only relation used is $\sigma_i^{2} = h\,\sigma_i + 1$. By induction each $\mathrm{tr}_M(T_x)$, $x \in S_n$, is a polynomial in $z$ of degree at most $n-1$ over $\mathbb{Z}[h]$, so $\mathrm{tr}_M(T_w)$ has degree at most $n$. For $w \in S_n$ the induction hypothesis applies directly. Since $h \in \mathbb{Z}[q^{\pm 1}]$ and $(q^{2}+1)z = q^{3}$, multiplying by $(q^{2}+1)^{n-1}$ clears every denominator.
 
-*Part 2.* $\mathbb{Z}[q^{\pm1}] \subset \widehat{\mathbb{Z}[q]}$ because $q$ is a unit there. Sequential division by $(1 - q^{m+1})$ produces the coefficients $a_m$ ([atomic Habiro expansion](#cor:habiro-expansion-atomic), Step 2) \cite{habiro2004}.
+*Part 2.* $\mathbb{Z}[q^{\pm1}] \subset \widehat{\mathbb{Z}[q]}$ because $q$ is a unit there. Sequential division by $(1 - q^{m+1})$ produces the coefficients $a_m$ ([atomic Habiro expansion](#cor:habiro-expansion-atomic), Step 2) \cite{habiro2004cyclotomic}.
 
 *Part 3.* Evaluation at a root of unity is a ring homomorphism on $\widehat{\mathbb{Z}[q]}$. If $z$ lay in $\widehat{\mathbb{Z}[q]}$, applying evaluation at $q = i$ to $(1+q^{2})z = q^{3}$ would give $0 = -i$.
 
-## Inadequacy of the previous wording
+## Failure of a global $\mathbb{C}$-meromorphic continuation
 
-Two specific failures of the "meromorphic on $\mathbb{C}$" picture:
+Two specific obstructions exclude a single meromorphic continuation across $S^1$:
 
 1. **Density on $S^1$.** The set
  $\{\zeta_n^{(j)} : \gcd(j,n)=1, n \geq 2\}$ is dense in $S^1$.
@@ -26,11 +26,9 @@ Two specific failures of the "meromorphic on $\mathbb{C}$" picture:
  $((q;q)_\bullet)$-topology by construction, and reduces
  modulo $(q;q)_m$ at every truncation order.
 
-This proposition replaces the earlier "meromorphic with poles at
-all primitive roots of unity" wording with the algebraically
-correct Habiro-ring statement; the residue spectral sum
-([GB residue spectral sum](#prop:gb-residue-spectral-sum)) is
-retained as the **symbolic feeding lemma** that produces the
-cyclotomic coefficients $a_m$ from the Wedderburn-stratum residues
-$r_n^{(j)}$, but is no longer claimed to define a global
-$\mathbb{C}$-meromorphic function. $\square$
+Accordingly, the residue spectral sum
+([GB residue spectral sum](#prop:gb-residue-spectral-sum)) serves as
+the **symbolic feeding lemma** that produces the cyclotomic
+coefficients $a_m$ from the Wedderburn-stratum residues
+$r_n^{(j)}$ inside the Habiro ring, without claiming a global
+$\mathbb{C}$-meromorphic function across $S^1$. $\square$

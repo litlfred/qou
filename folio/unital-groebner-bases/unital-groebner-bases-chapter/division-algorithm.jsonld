@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/unital-groebner-bases/blocks/def-division-algorithm",
@@ -16,7 +15,8 @@
   "title": "Division algorithm",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
-    "papers/unital-groebner-bases/blocks/def-remainder-module"
+    "papers/unital-groebner-bases/blocks/def-remainder-module",
+    "papers/unital-groebner-bases/blocks/def-divisibility"
   ],
   "tags": [
     "groebner-basis",
@@ -26,5 +26,9 @@
   "leanRef": "ugb:UGB.GrobnerShirshov.reduce",
   "text": "division-algorithm.md",
   "leanSource": "division-algorithm.lean",
+  "meta": {
+    "paperLocation": "§2, pp. 4–5",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

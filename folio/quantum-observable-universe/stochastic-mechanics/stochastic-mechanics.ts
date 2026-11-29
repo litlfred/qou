@@ -49,6 +49,7 @@ export default chapter({
         "polynomial-bar-involution-table-data",
         "c5-involution-leibniz-decomposition",
         "c5-involution-leibniz-decomposition-proof",
+        "c5-involution-leibniz-decomposition-comparison",
         "c5-involution-leibniz-decomposition-interpretation",
         "braid-group-n-strand-table3-data",
       ],

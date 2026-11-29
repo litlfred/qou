@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/cor-mass-identity-C",
@@ -30,7 +29,7 @@
     "multiplicative-integral",
     "yekutieli"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.MassIdentityC",
+  "leanRef": "qou:QOU.Torsion.MassIdentityC",
   "text": "mass-identity-C.md",
   "leanSource": "mass-identity-C.lean",
   "provenance": "authored"

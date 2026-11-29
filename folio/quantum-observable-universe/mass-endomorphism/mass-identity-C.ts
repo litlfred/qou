@@ -2,7 +2,7 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   label: "cor:mass-identity-C",
-  lean: { ref: "qou:QOU.LiftingDescent.Torsion.MassIdentityC", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Torsion.MassIdentityC", validation: "not_checked" },
   title: "Archimedean realisation: nonabelian multiplicative integration",
   proofs: ["prf:mass-identity-C"],
   tags: ["archimedean", "mass", "multiplicative-integral", "yekutieli"],
@@ -14,6 +14,7 @@ export default corollary({
     "yekutieli2015",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration MassIdentityC is a structure recording archimedean mass data, a CR-compatible cycle and a non-negative integrand as fields; the identification of the categorical mass with Yekutieli's nonabelian multiplicative integral is not formalised." },
     {
       kind: "status",
       date: "2026-09-06",

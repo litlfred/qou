@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "_comment": [
+    "Literary epigraph source for the information-theory chapter opening (sec:info-theory-intro). Enters no proof.",
+    "The quoted passage is in the essay \"Gnarly SF\" (Part 1 of the collection). Rucker's note on that essay says this 2012 version merges earlier ones, including material worked into The Lifebox, the Seashell, and the Soul (Thunder's Mouth Press, 2005).",
+    "Wording checked 2026-11-29 against the publisher's online edition (rudyrucker.com/transrealbooks/collectedessays) and the author's blog post of 2013-09-06, \"Gnarly SF Reality. #1: What Is Gnarl?\". The source uses curly apostrophes."
+  ],
+  "id": "rucker2012",
+  "type": "chapter",
+  "title": "Gnarly SF",
+  "author": [
+    {
+      "family": "Rucker",
+      "given": "Rudy"
+    }
+  ],
+  "container-title": "Collected Essays",
+  "publisher": "Transreal Books",
+  "publisher-place": "Los Gatos, CA",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "ISBN": "978-0-9847585-2-4",
+  "URL": "https://www.rudyrucker.com/transrealbooks/collectedessays/"
+}

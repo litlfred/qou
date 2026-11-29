@@ -28,8 +28,10 @@ $$
     - (q^2 + q^{-2})(\alpha\gamma + 1)
 $$
 
-Using $\alpha + \gamma = h$ and $\alpha\gamma = -1/([3]+1)$ (both
-verified symbolically), this simplifies to:
+From the Hoefsmit entries,
+$\alpha + \gamma = \dfrac{q^4 - 1}{q(q^2+1)} = q - q^{-1} = h$ and
+$\alpha\gamma = -\dfrac{q^2}{(q^2+1)^2} = -\dfrac{1}{[3]+1}$, since
+$[3] + 1 = q^2 + 2 + q^{-2} = (q^2+1)^2/q^2$. With these, the trace simplifies to:
 
 $$
   = -\alpha\gamma(1 + [3]) - ([3] - 1)
@@ -48,30 +50,6 @@ $$
   = (2 - [3])^3 - 3(2 - [3])
   = -([ 3] - 2)([3]^2 - 4[3] + 1)
 $$
-
-At $q_0 \approx 1.110$: $\chi_{B_3}^{\mathrm{std}} \approx 1.994$
-(near $2$, reflecting the Borromean braid's near-identity in the
-standard channel).
-
-**Convergence bound.**
-The Bethe--Weizsäcker mass formula at Hecke level $k$ uses the first
-$p(k)$ partitions.  The Plancherel measure concentrates: the
-Wedderburn--Artin weight $w_\lambda = \dim_q(\lambda)^2/[k]_q!$ peaks
-at $\sim 10$ dominant partitions regardless of $k$.  The residual error
-from truncating at level $k$ satisfies:
-
-$$
-  \mathrm{MAE}(k) \;\leq\; C_0 \times [2]_q^{-2(k-3)}
-$$
-
-where $C_0 \approx 0.035\%$ is the mass MAE at $k = 3$ and
-$[2]_q^2 \approx 4.04$ is the concentration rate.  Each additional
-Hecke level gains a factor $\sim 4\times$ in precision.
-
-The **ultimate precision floor** is set by the :refterm[aether parameter]{#aether-parameter}
-uncertainty $\delta q \approx 1.4 \times 10^{-9}$ (from CODATA
-$m_\mu/m_e$), giving $\delta M/M \sim 10^{-7}\%$, reached at
-$k \approx 13$.
 
 *Formal asymptotic content. The per-level q-deformed Wedderburn
 weight has $\ordw(\text{per-level weight}) = -2\,\ordw([2]_q)$ in the surreal

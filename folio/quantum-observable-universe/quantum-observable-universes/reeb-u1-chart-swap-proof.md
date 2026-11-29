@@ -37,16 +37,20 @@ they are equal as subgroups of $\mathrm{Aut}_{\mathbf{C}}(\mathbb{P}(V))$.
 
 **Explicit parameterisation (corollary).** The two parameterisations
 differ only by a scale and sign determined by SU(2) conventions. With
-$\xi = e_3 = \tfrac{1}{2}\mathrm{diag}(1, -1)$ and $Z = y x^{-1}$
-($x$ weight $+\tfrac{1}{2}$, $y$ weight $-\tfrac{1}{2}$, so $Z$ has
-$T_q$-weight $-1$), the flow acts as
+$\xi = e_3 = \tfrac{i}{2}\mathrm{diag}(1, -1) \in \mathfrak{su}(2)$ and
+$Z = y x^{-1}$ ($x$ weight $+\tfrac{1}{2}$, $y$ weight $-\tfrac{1}{2}$, so
+$Z$ has $T_q$-weight $-1$), $\exp(t\xi)$ multiplies $x$ by $e^{it/2}$ and
+$y$ by $e^{-it/2}$, so the flow acts as
 
 $$
-  \phi_t \cdot Z  =  e^{-t}\, Z  =  \rho_{i t}(Z)
-  \qquad (\text{equivalently } \varTheta = i\,t),
+  \phi_t \cdot Z  =  e^{-it}\, Z  =  \rho_{-t}(Z)
+  \qquad (\text{equivalently } \varTheta = -t),
 $$
 
-consequently the chart-swap parameter $\varTheta$ and the Reeb parameter $t$
-are related by Wick rotation $\varTheta = i\,t$ (real Reeb time
-$\leftrightarrow$ imaginary chart-swap angle, recovering the
-Bargmann–Hall–Wightman forward-tube reading). $\square$
+a phase rotation, as Steps 2–4 require. The real diagonal element
+$\tfrac{1}{2}\mathrm{diag}(1,-1) = -i\xi$ lies in the complexification
+$\mathfrak{sl}_2(\mathbb{C})$, not in $\mathfrak{su}(2)$; its flow
+$Z \mapsto e^{-t} Z = \rho_{it}(Z)$ is a real dilation, outside $T_q$.
+The two are related by the Wick rotation $t \mapsto -it$, under which
+real dilation time corresponds to the imaginary chart-swap angle
+$\varTheta = i\,t$ (the Bargmann–Hall–Wightman forward-tube reading). $\square$

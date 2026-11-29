@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-normal-perpendicular",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-normal-perpendicular",
+  "kind": "proposition",
+  "title": "The q-normal is a quarter turn in the metric the vertex preserves",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-normal",
+    "papers/quantum-observable-universe/blocks/prop-photon-pair-cubic"
+  ],
+  "tags": [
+    "q-normal",
+    "photon-pair",
+    "bilinear-form"
+  ],
+  "leanRef": "qou:QOU.Confinement.PhotonPairPolygon.q_normal_perpendicular",
+  "text": "q-normal-perpendicular.md",
+  "provenance": "authored"
+}

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/def-ns-obstruction",
@@ -15,7 +14,8 @@
   "kind": "definition",
   "title": "NS obstruction class $\\mathrm{NS}(A)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-ns-regular-qou"
+    "papers/quantum-observable-universe/blocks/def-ns-regular-qou",
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
   "tags": [
     "definition",
@@ -28,7 +28,7 @@
   "defines": [
     "ns-obstruction"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.NSObstruction",
+  "leanRef": "qou:NSObstruction",
   "text": "ns-obstruction.md",
   "leanSource": "ns-obstruction.lean",
   "provenance": "authored"

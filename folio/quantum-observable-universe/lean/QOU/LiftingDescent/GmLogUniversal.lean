@@ -22,7 +22,7 @@ rule. Write `δ_a` for the distribution `⟨δ_a, f⟩ = coeff_a f`.
 
 Pure algebra, proved without placeholders. No measured values.
 
--- Ref: [leitner2005]
+-- Ref: [leitner2005] background only: Ex. 4.1.9 (G_m); the logarithm identity is not stated in the thesis, which works in characteristic p
 -/
 
 namespace QOU.FormalGroups

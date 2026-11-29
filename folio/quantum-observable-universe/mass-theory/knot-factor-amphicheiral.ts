@@ -5,7 +5,7 @@ export default corollary({
   title:
     "Knot factor for Markov-amphicheiral knots: sum of positive squares",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.knot_factor_amphicheiral",
+    ref: "qou:QOU.BraidKnot.knot_factor_amphicheiral",
     validation: "not_checked",
   },
   uses: ["prop:knot-factor-spectral-form"],
@@ -24,6 +24,11 @@ export default corollary({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration knot_factor_amphicheiral proves $a_\\mathcal{K} = 1 - w_{\\mathrm{alt}}(1 + r_{\\mathrm{alt}}^2)$ under the hypothesis that the mirror character flips sign on the alternating block and a normalisation of the other blocks; the stated formula as a sum of positive squares under conjugacy of $\\beta^*_\\mathcal{K}$ and $\\beta_\\mathcal{K}$ is not formalised.",
+    },
     {
       kind: "caveat",
       date: "2026-08-21",

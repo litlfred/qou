@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-phase-scoped-applicability",
@@ -14,6 +13,10 @@
   "label": "rem:phase-scoped-applicability",
   "kind": "remark",
   "title": "Phase-scoped applicability: confinement theorems hold on open strata only",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-phase-stratification",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-stability"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-confinement-phase-boundaries",
   "tags": [
     "phase",

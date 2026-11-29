@@ -3,7 +3,7 @@ import QOU.Confinement.AtomKnot
 
 
 /-!
-# QOU.BraidKnot.IsotopeKnot.equivalence — isotope is an equivalence relation
+# QOU.BraidsAndKnots.IsotopeKnot.equivalence — isotope is an equivalence relation
 
 LaTeX: `\label{prop:isotope-knot-equivalence}`
 -/

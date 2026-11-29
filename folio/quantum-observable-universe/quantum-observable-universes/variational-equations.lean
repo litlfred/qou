@@ -3,7 +3,7 @@ import Mathlib.Data.Int.Basic
 
 
 /-!
-# QOU.variational_equations — Three variational equations
+# QOU.Core.variational_equations — Three variational equations
 
 From δS_q = 0, three variational equations emerge:
 

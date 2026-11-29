@@ -2,7 +2,7 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.ParticleInteractions.transfer_matrix_identities
+# QOU.Confinement.transfer_matrix_identities
 
 Canonical Lean formalization for content block
 [`prop:transfer-matrix-identities`](../../../quantum-observable-universe/mass-theory/transfer-matrix-identities.md):
@@ -35,11 +35,11 @@ Supporting lemmas record the corollary facts stated in the `.md`:
 eigenvalues `q·(−q⁻¹) = −1`), `trace T_pn = 0`, and
 `det T_pn = −(1 + (q − q⁻¹)²/4)`.
 
-The `lean.ref` URI `qou:QOU.ParticleInteractions.transfer_matrix_identities`
+The `lean.ref` URI `qou:QOU.Confinement.transfer_matrix_identities`
 resolves to the bundled theorem `transfer_matrix_identities` below.
 -/
 
-namespace QOU.ParticleInteractions
+namespace QOU.Confinement
 
 open Matrix
 
@@ -140,10 +140,10 @@ theorem T_pn_det (q : K) (h2 : (2 : K) ≠ 0) :
 
 Stated over a generic field `K` with `q ≠ 0` and `(2 : K) ≠ 0`
 (AGENTS.md §7c). This is the declaration resolved by the block's
-`lean.ref` URI `qou:QOU.ParticleInteractions.transfer_matrix_identities`. -/
+`lean.ref` URI `qou:QOU.Confinement.transfer_matrix_identities`. -/
 theorem transfer_matrix_identities (q : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
     (T_pp q * T_nn q = 1 ∧ T_nn q * T_pp q = 1) ∧
       T_pn q * T_pn q = ((q + q⁻¹) ^ 2 / 4) • (1 : Matrix (Fin 2) (Fin 2) K) :=
   ⟨⟨T_pp_mul_T_nn q, T_nn_mul_T_pp q⟩, T_pn_sq q hq h2⟩
 
-end QOU.ParticleInteractions
+end QOU.Confinement

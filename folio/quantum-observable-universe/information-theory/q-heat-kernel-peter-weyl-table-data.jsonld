@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-q-heat-kernel-peter-weyl-table-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:q-heat-kernel-peter-weyl-table-data",
   "kind": "table",
-  "title": "Data table from prop:q-heat-kernel-peter-weyl",
+  "title": "Content-Casimir eigenvalues $\\mu_\\lambda(q_0)$ on low-rank partitions",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
   ],

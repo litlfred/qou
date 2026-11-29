@@ -21,6 +21,7 @@ export default proposition({
   },
   uses: ["prop:three-parameters-wedderburn"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration plancherel_via_recipe proves the normalisation of the recipe weights s_i/Z for arbitrary data and the existence of a block with d_λy_λ ≠ 0; the identity Σ_λ d_λ y_λ(q) = 1 for the Markov-trace weights of H_n(R, q) is a field of PlancherelViaRecipeContext and is not derived." },
     {
       kind: "note",
       date: "2026-08-07",

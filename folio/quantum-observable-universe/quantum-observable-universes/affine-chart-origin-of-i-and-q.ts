@@ -17,6 +17,8 @@ export default remark({
     "prop:spectral-chart-correspondence",
     "rem:i-as-braiding-orientation",
     "rem:braiding-unit-circle-convention",
+    "def:commutative-qou",
+    "def:quantum-gauge-group",
   ],
   interprets: "def:projective-line-object",
 });

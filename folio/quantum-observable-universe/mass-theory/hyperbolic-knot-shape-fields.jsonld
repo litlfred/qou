@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields",
@@ -30,7 +29,7 @@
     "ideal-triangulation",
     "number-field"
   ],
-  "leanRef": "qou:BraidKnotOctonion.GeneratedGluing.K61.edge_0",
+  "leanRef": "qou:QOU.Knot.GeneratedGluing.K61.edge_0",
   "text": "hyperbolic-knot-shape-fields.md",
   "provenance": "authored"
 }

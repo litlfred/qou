@@ -4,8 +4,9 @@ export default proposition({
   label: "prop:knot-operator-selection",
   lean: { ref: "qou:QOU.MassTheory.knot_operator_selection", validation: "not_checked" },
   title: "Knot operator selection via Frobenius dual",
-  uses: ["prop:rj-canonical-inner-product"],
+  uses: ["prop:rj-canonical-inner-product", "def:breit-wheeler-pair-production"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_operator_selection is a proposition naming the conjunction of the four claims over free data and is not proved; none of the spectral decomposition, channel sum, Frobenius non-degeneracy or minimum-action selection is formalised for H_r(q)." },
     {
       kind: "caveat",
       date: "2026-09-14",

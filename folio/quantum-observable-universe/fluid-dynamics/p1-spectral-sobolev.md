@@ -12,10 +12,10 @@ $$
   [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}},
 $$
 
-bounded tightly by
+bounded by
 
 $$
-  \frac{q^{2k}}{(q - q^{-1})^2}
+  q^{2k-2}
    \leq 
   \mu_k^{(q)}
    \leq 
@@ -32,7 +32,7 @@ $$
    \leq 
   C_q\lVert v \rVert_{H^1_q},
   \qquad
-  C_q = \left(\sum_{k=1}^\infty [k]_q^{-2}\right)^{1/2}.
+  C_q = \Bigl(1 + 2\sum_{k=1}^\infty \frac{1}{1+[k]_q^2}\Bigr)^{1/2},
 $$
 
-The constant $C_q$ converges for all $q > 1$ because $[k]_q^{-2} = O(q^{-2k})$. In the one-dimensional :refterm[classical limit]{#classical-limit-functor} ($q \to 1$), $[k]_q \to k$ and $C_q^2 \to \sum k^{-2} = \pi^2/6$. However, across the 3-dimensional state bundle $\mathcal{S}$, the growing eigenvalue multiplicities $(2j+1)^2$ force $C_q$ to diverge. The embedding fails in the classical 3D limit.
+and this constant is sharp. The constant $C_q$ converges for all $q > 1$ because $(1+[k]_q^2)^{-1} = O(q^{-2k})$. In the one-dimensional :refterm[classical limit]{#classical-limit-functor} ($q \to 1$), $[k]_q \to k$ and $C_q^2 \to 1 + 2\sum_{k \geq 1}(1+k^2)^{-1} = \pi\coth\pi$. However, across the 3-dimensional state bundle $\mathcal{S}$, the growing eigenvalue multiplicities $(2j+1)^2$ force $C_q$ to diverge. The embedding fails in the classical 3D limit.

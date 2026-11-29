@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration nucleon_borromean_topology proves only that Vol_Hopf = 0 makes the volume mass term vanish so that the total mass is the skein mass; the Borromean 6_2^3 configuration of the nucleons and Vol(L_Hopf) = 0 enter as hypotheses." },
     {
       kind: "note",
       date: "2026-11-24",

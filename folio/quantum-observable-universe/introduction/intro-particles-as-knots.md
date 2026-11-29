@@ -1,7 +1,7 @@
 The state space on which all of this lives is not free to take any
 shape. It is a compact Riemann surface, and its Euler characteristic
 $\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the
-foundational chapters force $g \geq 1$; the *Descartes condition*
+foundational chapters force $g \geq 1$; the *:refterm[Descartes condition]{#archimedean-condition}*
 $\chi = -6$ fixes $g = 4$. Among the universes satisfying that
 condition one surface is terminal: Bring's curve of genus four, whose
 automorphism group is the symmetric group $S_5$
@@ -12,10 +12,10 @@ Particles are modelled as knots and links in this setting. The
 dictionary is a naming convention for constructions inside the model,
 in the way a topologist calls a particular knot "the trefoil": a loop
 with no crossings is the lightest, most elusive particle, the
-neutrino; a single over–under knot, the trefoil, is the electron; two
+:refterm[neutrino]{#neutrino-knot}; a single over–under knot, the trefoil, is the :refterm[electron]{#electron-knot}; two
 loops linked once, the Hopf link, is the strong binding of quarks;
 three loops linked so that no two are directly joined, the Borromean
-rings, is the proton or neutron. The same objects can be read as
+rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as
 vortex lines in a fluid, and the later chapters use both pictures.
 
 The idea that particles are knots has a history. Helmholtz proved in
@@ -49,7 +49,7 @@ Two later programmes share the categorical setting without the knots.
 In algebraic quantum field theory in four spacetime dimensions, Sergio
 Doplicher, Rudolf Haag, and John E. Roberts showed that the local
 superselection sectors form a symmetric tensor category in which the
-braid group factors through the symmetric group
+:refterm[braid group]{#braid-group} factors through the symmetric group
 \cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E.
 Roberts reconstructed a compact gauge group from that category
 \cite{doplicher-roberts1989}; braided sector statistics arise in two and
@@ -96,7 +96,7 @@ $n = 3$ the splitting is
 $\mathbb{C}[S_3] \cong \mathbb{C} \oplus \mathbb{C} \oplus M_2(\mathbb{C})$,
 of total dimension six; the deformation keeps this shape.
 
-The photon stands apart. It is not a knot but a blend of the four
+The :refterm[photon]{#photon} stands apart. It is not a knot but a blend of the four
 simplest operations,
 
 $$
@@ -112,7 +112,7 @@ The embeddability bound on the genus-four surface keeps the operator
 content at exactly that six-dimensional algebra, so the list of
 elementary interactions is finite.
 [Table](#tbl:intro-gg-hadron-highlights) summarises the resulting
-two-photon hadron and nuclear-junction invariants evaluated at $q_0$,
+two-photon :refterm[hadron]{#hadron} and nuclear-junction invariants evaluated at $q_0$,
 and [Table](#tbl:intro-eightfold-status) records which Eightfold Way and
 first-generation multiplet statements are proved over generic
 commutative rings and which rest on assumed or open inputs.

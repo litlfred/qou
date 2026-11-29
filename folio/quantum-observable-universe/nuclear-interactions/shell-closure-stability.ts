@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.shell_closure_terminality",
     validation: "leanok",
   },
-  uses: ["def:dressed-particle"],
+  uses: ["def:dressed-particle", "prop:confinement-topological", "prop:confinement-sdp"],
   computation: {
     engine: "mpmath",
     script: "computations/sigma_f_electron_shell_chain.py",
@@ -23,6 +23,7 @@ export default proposition({
     "multi-operator-binding",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration shell_closure_terminality proves the stability inequalities from the hypotheses ShellClosureMonotone and NobleGasMultiOperator, which encode them; the monotonicity of the Frobenius stability index along the dressing chain is not formalised." },
     {
       kind: "note",
       date: "2026-11-28",

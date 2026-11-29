@@ -1,3 +1,5 @@
+*Proof sketch.* The argument below is a heuristic estimate supported by the build tables; it does not derive the boxed inequality from the Markov trace, and the gap is stated where the bound is introduced.
+
 ## The transfer matrix eigenvalue inequality
 
 Each generator $\sigma_i$ of the nuclear braid contributes a traced volume $\hat{V}_i = z \cdot M_{11}^{(i)} + M_{21}^{(i)}$ ([transfer matrix](#prop:skein-polynomial-transfer-matrix)). The Skein polynomial is the product
@@ -57,7 +59,7 @@ At $A = 6$, the product becomes negative ($P = -0.0053$) even though individual 
 
 ## The closed-form bound
 
-The sign flip comes from factorial versus exponential competition. The Hecke normal form $\mathcal{N}$ has at most $A!$ terms (the dimension of $H_A(q)$). The dominant term has coefficient $\sim q^{\binom{A}{2}}$. The Yang–Baxter cross-terms redistribute the coefficient among up to $(A-1)!$ reduced words. The Markov trace weights each word by $z^{f(w)}$ where $z = 1/[2]_q$ and $f(w)$ is the Markov height. The trace magnitude is
+The sign flip comes from factorial versus exponential competition. The Hecke normal form $\mathcal{N}$ has at most $A!$ terms (the dimension of $H_A(q)$). The dominant term has coefficient $\sim q^{\binom{A}{2}}$. The Yang–Baxter cross-terms redistribute the coefficient among up to $(A-1)!$ reduced words. The Markov trace weights each word by $z^{f(w)}$ where $z = q^{3}/(q^{2}+1)$ and $f(w)$ is the Markov height. The trace magnitude is
 
 $$
   |P(q)|  \leq  \sum_w |c_w| \cdot z^{f(w)}
@@ -68,7 +70,7 @@ The dominant contribution without cross-term cancellation scales as $q^{\binom{A
 
 See [Table 3](#tbl:skein-finiteness-bound-table3-data).
 
-The sign flips when $(A-1)!$ cross-terms overwhelm the dominant term, i.e. $(A-1)! > [2]_q^{A-1}$. The $q$-deformed version uses $q$-factorials throughout, removing the classical Stirling approximation and Euler $e$, and becomes $[A-1]_q! > [2]_q^{A-1}$. Equivalently, the average $q$-integer exceeds $[2]_q$:
+The sign flips when the $(A-1)!$ cross-terms overwhelm the dominant term. Measured against the normalisation $z^{-(A-1)}$ of the dominant term, this comparison reads $(A-1)! > z^{-(A-1)} = \bigl([2]_q\,q^{-2}\bigr)^{A-1}$, since $z^{-1} = (q^2+1)/q^3 = q^{-2}[2]_q$. The boxed bound $[A-1]_q! > [2]_q^{A-1}$ is instead the $q$-deformation of the classical comparison $(A-1)! > 2^{A-1}$, obtained by replacing each integer by its $q$-integer; this replacement is not derived from the trace estimate, and closing that step is the gap in the argument. Equivalently, the average $q$-integer exceeds $[2]_q$:
 
 $$
   \frac{1}{A-1}\sum_{k=1}^{A-1} \ln [k]_q
@@ -80,7 +82,7 @@ For $q > 1$, $[k]_q$ strictly increases in $k$ and $[1]_q = 1 < [2]_q$, so the a
 
 See [Table 4](#tbl:skein-finiteness-bound-table4-data).
 
-The crossover occurs at $A = 5$ for all $q > 1$. The $q$-correction is $O(\varepsilon^2)$ where $\varepsilon = \ln q$; at $q = q_0$, $\varepsilon^2 = 0.011$, negligible.
+The crossover occurs at $A = 5$ for all $q > 1$, exactly: by the Clebsch--Gordan rule $[m]_q[n]_q = \sum_{j=0}^{\min(m,n)-1}[m+n-1-2j]_q$ one has $[2]_q^2 = [3]_q + 1$, so for $A \le 4$ the inequality reduces to $1 > [2]_q$, $1 > [2]_q$ or $[3]_q > [3]_q + 1$ and fails, while for $A = 5$ it reads $[3]_q[4]_q = [6]_q + [4]_q + [2]_q > [4]_q + 2[2]_q = [2]_q^3$, i.e. $[6]_q > [2]_q$, which holds for $q > 1$. The $q$-correction is $O(\varepsilon^2)$ where $\varepsilon = \ln q$; at $q = q_0$, $\varepsilon^2 = 0.011$, negligible.
 
 **At $q = q_0$:** $[A\!-\!1]_q! > [2]_q^{A-1}$ first at $A = 5$. The Skein polynomial sign flip occurs at $A = 6$, one step later because the $(2,2)$ shell closure stabilises $A = 4$.
 
@@ -88,4 +90,4 @@ The crossover occurs at $A = 5$ for all $q > 1$. The $q$-correction is $O(\varep
 
 **At $q \to \infty$:** $[k]_q \sim q^{k-1}$, giving $[A\!-\!1]_q! \sim q^{(A-1)(A-2)/2}$ and $[2]_q^{A-1} \sim q^{A-1}$. The crossover shifts to $(A-1)(A-2)/2 > A-1$, forcing $A > 4$, the same crossover.
 
-**Note.** This bound applies to the alternating $\mathfrak{p} \mathfrak{n}$ filling order. Shell closures ([shell closure](#prop:shell-closure-normal-form)) create stability islands beyond $A_{\max}$: the palindromic Poincaré distribution restores $P > 0$, and successive shell closures at magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ re-stabilize the Skein polynomial, so the physical nuclear chart extends to $A \sim 300$.
+**Note.** This bound applies to the alternating $\mathfrak{p} \mathfrak{n}$ filling order. Shell closures ([shell closure](#prop:shell-closure-normal-form)) create stability islands beyond $A_{\max}$: the palindromic Poincaré distribution restores $P > 0$, and successive shell closures at magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ re-stabilize the Skein polynomial.

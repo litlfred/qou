@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-crossing-energy-interpretation",
@@ -16,7 +15,8 @@
   "title": "Physical interpretation: strong binding and Coulomb repulsion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
-    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
+    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table",
+    "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
   "tags": [

@@ -36,10 +36,11 @@ By item (2), $H^1(\mathcal{S}, \underline{\mathrm{U}(1)}) \cong H^2(\mathcal{S},
 Cohomological persistence of $\kappa_0$ therefore holds in the Kummer tower of item (3) rather than at every level of the jet tower. In the jet tower, the holomorphic extension classes of the tangent bundle are non-zero at every level except $n = 3$; see the [remark on jet-tower splitting](#rem:jet-tower-splitting-bring).
 
 *Item (4): Riemann--Hurwitz.*
-The branched covering $\pi \colon S \to \mathbb{P}(V)$ of degree $d$ has
-total ramification $R_{\mathrm{tot}} = 2d + \lvert\chi(A)\rvert$ by
-Riemann--Hurwitz: $\chi(S) = d \cdot \chi(\mathbb{P}(V)) - R_{\mathrm{tot}}$
-with $\chi(\mathbb{P}(V)) = 2$.
+The branched covering $\pi \colon S \to \mathbb{P}(V)$ of degree $d$ from
+a closed surface $S$ satisfies the Riemann--Hurwitz formula
+$\chi(S) = d \cdot \chi(\mathbb{P}(V)) - R_{\mathrm{tot}}$
+with $\chi(\mathbb{P}(V)) = 2$, so $R_{\mathrm{tot}} = 2d - \chi(S)$;
+when $S$ has genus at least $1$ this is $2d + \lvert\chi(S)\rvert$.
 
 *Item (5): Terminal fiber data.*
 At a branch point $p$, the Krull dimension of the centre is $0$, so the

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-trivial-knot-photon-interpretation-table4-data",
@@ -13,7 +12,7 @@
   ],
   "label": "tbl:trivial-knot-photon-interpretation-table4-data",
   "kind": "table",
-  "title": "Table 4 from rem:trivial-knot-photon-interpretation",
+  "title": "Two-photon Hecke normal-form expansion: chiral-vertex products (terms 13–16)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-trivial-knot-photon-interpretation"
   ],

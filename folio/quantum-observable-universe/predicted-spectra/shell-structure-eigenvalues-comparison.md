@@ -1,0 +1,1 @@
+At the :refterm[aether parameter]{#aether-parameter} the geometric binding ladder $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) = \lambda_+^{-(n-1)}$ of [the shell-structure eigenvalues](#prop:shell-structure-eigenvalues) gives the ratios $0.901, 0.812, 0.731$ for $n = 2, 3, 4$, against $0.25, 0.111, 0.0625$ for the Rydberg ladder $1/n^2$.

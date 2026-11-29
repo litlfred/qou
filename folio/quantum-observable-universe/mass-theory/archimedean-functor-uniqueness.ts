@@ -41,10 +41,15 @@ export default proposition({
     "thurston1978",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.archimedean_functor_uniqueness",
+    ref: "qou:QOU.Archimedean.archimedean_functor_uniqueness",
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration archimedean_functor_uniqueness takes the Bloch--Suslin uniqueness as a class field and applies it to real functions on $\\mathbb{R}$; uniqueness on $\\mathbb{C} \\setminus \\{0, 1\\}$, and its derivation from (C1) and (C2), are not formalised.",
+    },
     {
       kind: "note",
       date: "2026-11-21",

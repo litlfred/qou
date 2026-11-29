@@ -37,7 +37,7 @@ The full torus-link family $T(2, 2k)$ supplies the electroweak bosons ($T(2,2)$ 
 
 ## Trefoil $3_1 = T(2,3)$ (two-strand backup ladder)
 
-The trefoil knot is the simplest non-trivial single-component knot and serves as the two-strand backup model for the **electron** (alongside the primary three-strand word $\sigma_0\sigma_1\sigma_0 \in B_3 \to T(2,2)$) and the generation-partner label of $(\mathfrak{u}, \mathfrak{d})$. Its braid word $\sigma_0^3 \in B_2$ closes to a 3-cusp shape with three over/under crossings, with crossing energy $3 \cdot \mathfrak{E}_\times(q) = \frac{3}{2}(q - q^{-1})$.
+The trefoil knot is the simplest non-trivial single-component knot and serves as the two-strand torus-knot model for the **electron** (alongside the primary three-strand word $\sigma_0\sigma_1\sigma_0 \in B_3 \to T(2,2)$) and the generation-partner label of $(\mathfrak{u}, \mathfrak{d})$. Its braid word $\sigma_0^3 \in B_2$ closes to a 3-cusp shape with three over/under crossings, with crossing energy $3 \cdot \mathfrak{E}_\times(q) = \frac{3}{2}(q - q^{-1})$.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt]

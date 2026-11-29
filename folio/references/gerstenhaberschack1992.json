@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gerstenhaberschack1992",
+  "type": "chapter",
+  "title": "Algebras, Bialgebras, Quantum Groups, and Algebraic Deformations",
+  "author": [
+    {
+      "family": "Gerstenhaber",
+      "given": "Murray"
+    },
+    {
+      "family": "Schack",
+      "given": "Samuel D."
+    }
+  ],
+  "container-title": "Deformation Theory and Quantum Groups with Applications to Mathematical Physics",
+  "collection-title": "Contemporary Mathematics",
+  "collection-number": 134,
+  "publisher-place": "Providence, RI",
+  "publisher": "American Mathematical Society",
+  "page": "51-92",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "note": "Cited as [10] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+}

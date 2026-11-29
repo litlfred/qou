@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-confinement-topological",
@@ -25,7 +24,7 @@
     "negative-eigenvalue",
     "borromean"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.gram_indefinite_witness",
+  "leanRef": "qou:QOU.Interactions.gram_indefinite_witness",
   "text": "confinement-topological.md",
   "provenance": "authored"
 }

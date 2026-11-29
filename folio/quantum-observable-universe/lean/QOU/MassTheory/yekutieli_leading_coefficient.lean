@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 
 /-!
-# QOU.Archimedean.yekutieli_leading_coefficient — `κ(T_{2,p}) = c_{(p−1)/2} = 1 ≠ 0`
+# QOU.MassTheory.yekutieli_leading_coefficient — `κ(T_{2,p}) = c_{(p−1)/2} = 1 ≠ 0`
 
 **Lemma** ([`lem:yekutieli-leading-coefficient`](../../../quantum-observable-universe/brings-surface/yekutieli-leading-coefficient.md)).
 
@@ -77,7 +77,7 @@ field are domains, so nothing downstream is lost.  Mirrors
 
 open Polynomial
 
-namespace QOU.Archimedean
+namespace QOU.MassTheory
 
 /-- **Geometric data of the level-`n` Yekutieli obstruction for `T_{2,p}`.**
 
@@ -282,4 +282,4 @@ theorem yekutieli_obstruction_ne_zero [IsDomain R]
   rw [obstructionCoord_eq_kappaRaw]
   exact yekutieliObstructionData_kappaRaw_ne_zero d hq_ne
 
-end QOU.Archimedean
+end QOU.MassTheory

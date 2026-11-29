@@ -4,7 +4,7 @@ export default definition({
   label: "def:categorical-jet",
   defines: ["categorical-jet"],
   title: "Categorical jet object",
-  lean: { ref: "qou:QOU.Core.Instanton.CategoricalJet",
+  lean: { ref: "qou:QOU.CategoricalJet",
     validation: "axioms_only",
   },
   uses: ["def:categorical-connection"],

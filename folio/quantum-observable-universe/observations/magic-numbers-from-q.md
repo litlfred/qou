@@ -16,7 +16,7 @@ $$
 
 *These three values are reproducible from $q_0$ with no empirical input. What they do **not** establish is any relation between $\delta^2\Phi$ and the magic numbers; see the scope below.*
 
-**Scope — this is a conjecture, and the tabulated values above are not evidence for it.** *Three measured facts bound what the signal can support. Each was obtained by re-running the producer over the full range $Z \le 32$, not by inspecting the three magic $Z$ alone.*
+**Scope — this is a conjecture, and the tabulated values above are not evidence for it.** *Three measured facts bound what the signal can support. Each was obtained by evaluating $\delta^2\Phi(Z)$ across the full range $Z \le 32$, not by inspecting the three magic $Z$ alone.*
 
 *1. **The sign of $\delta^2\Phi$ is a parity test.** Over $Z = 3 \ldots 31$ at $K = 10$, $\delta^2\Phi(Z) > 0$ holds precisely when $Z$ is even, with no exceptions. Every magic number is even, so the positivity property is satisfied by every even $Z$ and distinguishes none of them.*
 

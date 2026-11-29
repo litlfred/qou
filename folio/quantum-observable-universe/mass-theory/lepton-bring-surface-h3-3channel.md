@@ -1,4 +1,4 @@
-*For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the preserved two-strand lepton backup tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:*
+*For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the two-strand lepton torus-knot tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:*
 
 $$
   \hat V_\ell^{\mathrm{full}}
