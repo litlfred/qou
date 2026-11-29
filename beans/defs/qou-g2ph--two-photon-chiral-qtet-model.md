@@ -203,3 +203,16 @@ Lean: QOU/BringsSurface/IcosahedronFrames.lean, QOU/BringsSurface/GluedKnotModel
   - ED (exceptional divisor = terminal Planck facet at the hourglass waist): an analogy [S]. Checkable: θ exponents c(c+2)/2 = 0, 4, 12. Undefined: Reeb phase velocity along ED, and the m ≥ 2 divisor chain.
   - Full refinement no-go; Gresnigt citation.
 - **Next.** (a) m ≥ 2 divisor chain: Kron transfer of two adjacent terminal facets refined together. (b) E converse for Hermitian squares on weight one (s1, s2, s3 are symmetric). (c) wrap up G.
+
+## Progress 22:05Z: gap 1, Hermitian squares (PR #10459); audit of the owner's forwarded review
+Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
+- **Solved (positive direction of E).** Star = reverse the word, keep σᵢ (σᵢ† = σᵢ, real q).
+  - `weight_one_positive`: tr(ρ(w)ρ(w†)) > 0 for every word on the 4-strand weight-one space; `elt_nonneg` ≥ 0 for real combinations.
+  - Photon block: tr(W W†) ≥ 0 with W† = D Wᵀ D⁻¹; D > 0 for d ≥ 2; F is D-self-adjoint (`F_dagger`).
+  - Mirror trap recorded: x = 1 + σ₁ against 1 + σ₁⁻¹ on the singlet gives (1 − q⁻¹)(1 − q) < 0 (−1/2 at q = 2).
+- **Still open in E.** Per-irreducible positivity (needs orthogonal seminormal form; seminormalRep is on main, so a bridge may be short). The converse of E (needs the ILP → face map).
+- **Hourglass dip, rechecked (probe narrow_compensated.py).** The merged dip `ico_narrow_one` is the uncompensated convention. With stellar_tet_exact compensation at w = 1 the resistance rises at every step (0.2765, 0.3019, 0.3419, 0.4115). Step 1 dips only for w > 2.323 (bisection), not w > 2 as the forwarded heuristic said. w = 2 dips at step 2. "Nucleation is favourable" is [S].
+- **Gap 2 (no-go), audit.** The forwarded proof sketch is not right as stated: a single tetrahedron's vertices form K4, so there are no non-adjacent pairs and `stellar_tet_exact` is exact. The no-go must be level to level: if the eliminated new vertices form a connected set touching two coarse vertices that are not adjacent, the Schur complement adds positive conductance between them (fill-in). That lemma is provable; shape regularity forcing edge splits is the other half.
+- **Gap 3, audit.** A 1-component diagram with ≤ 4 crossings and det 3 (or 5) is the trefoil (figure-eight), given the cited Rolfsen table. Needs the component count (medialOrbits can do it) and the crossing bound.
+- **Gap 6, citations to verify [C].** Gresnigt, Phys. Lett. B 783 (2018) 212, arXiv:1803.02202; Furey, Phys. Lett. B 785 (2018) 84 and arXiv:1611.09182; Lam–Pylyavskyy, "Electrical networks and Lie theory", Algebra & Number Theory 9 (2015), arXiv:1103.3475 (the Sp claim to check against the paper).
+- **Next.** (a) per-irreducible E via seminormal form; (b) gap 2 fill-in lemma; (c) gap 3 knot names; (d) divisor chain; (e) G.
