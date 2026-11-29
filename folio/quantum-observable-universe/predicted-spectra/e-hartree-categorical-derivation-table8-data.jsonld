@@ -13,7 +13,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table8-data",
   "kind": "table",
-  "title": "Data table 8 from conj:e-hartree-categorical-derivation",
+  "title": "Intertwined strand counts and $H_4(q)$ partition labels of the force-carrier pair $(T_{2,9}, T_{3,5})$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],

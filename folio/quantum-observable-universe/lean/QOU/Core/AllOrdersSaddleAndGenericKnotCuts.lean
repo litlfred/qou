@@ -54,7 +54,7 @@ remainders across QOU knot invariants:
      (and at `d₀ = 1`, `∀ r : ℚ, ¬ S.InAllStages r`).
 
 -- Ref: [zagier2010] Zagier, Quantum Modular Forms, Clay Math. Proc. 11 (2010) 659-675
--- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315
+-- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013) 1253-1315, §§1.2–1.3, Defns. 1.1–1.2, Thms. 1.3–1.4
 -- Ref: [garoufalidis2018] Garoufalidis, Quantum knot invariants, Res. Math. Sci. 5 (2018) 11 (OEIS A301732/A301733)
 -- Ref: [bettin-drappeau2019] Bettin & Drappeau, Math. Ann. 382 (2022) 1631-1679
 -- Ref: [garoufalidis-zagier2023] Garoufalidis & Zagier, Res. Math. Sci. 10 (2023)

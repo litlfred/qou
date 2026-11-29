@@ -17,7 +17,7 @@
   "durationMs": 4,
   "computation": "lr-modulus-identification-sigma235",
   "scriptFile": "lr_modulus_identification_sigma235.py",
-  "scriptHash": "ebed789b2af0",
+  "scriptHash": "5589980e33dd",
   "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
   "precisionMetadata": {
     "compute_dps": 70,

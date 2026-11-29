@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blair2010",
+  "type": "book",
+  "title": "Riemannian Geometry of Contact and Symplectic Manifolds",
+  "author": [
+    {
+      "family": "Blair",
+      "given": "David E."
+    }
+  ],
+  "collection-title": "Progress in Mathematics",
+  "volume": "203",
+  "edition": "2",
+  "publisher": "Birkhäuser",
+  "publisher-place": "Boston",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "ISBN": "978-0-8176-4959-3",
+  "DOI": "10.1007/978-0-8176-4959-3",
+  "URL": "https://doi.org/10.1007/978-0-8176-4959-3",
+  "note": "Crossref-verified (DOI 10.1007/978-0-8176-4959-3). Ch. 3 covers contact forms on M^{2n+1}, the rank-2n contact distribution ker alpha, the Reeb vector field, and compatible almost-complex structures."
+}

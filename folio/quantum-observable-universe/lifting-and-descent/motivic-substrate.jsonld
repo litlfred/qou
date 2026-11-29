@@ -34,7 +34,7 @@
   "defines": [
     "motivic-base-ring"
   ],
-  "leanRef": "qou:QOU.BringsSurface.MotivicBaseRing",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.MotivicBaseRing",
   "text": "motivic-substrate.md",
   "leanSource": "motivic-substrate.lean",
   "provenance": "authored"

@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "LP stability of the atomic braid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "leanRef": "qou:QOU.Confinement.atomic_lp_stability",
   "text": "atomic-lp-stability.md",

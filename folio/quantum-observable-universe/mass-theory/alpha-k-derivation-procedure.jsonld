@@ -27,7 +27,7 @@
     "procedure",
     "parameterised"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.alpha_k_derivation_procedure",
+  "leanRef": "qou:QOU.BraidKnot.alpha_k_derivation_procedure",
   "text": "alpha-k-derivation-procedure.md",
   "leanSource": "alpha-k-derivation-procedure.lean",
   "provenance": "authored"

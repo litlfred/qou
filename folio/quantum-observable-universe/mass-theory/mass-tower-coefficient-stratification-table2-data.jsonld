@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-tower-coefficient-stratification-table2-data",
   "kind": "table",
-  "title": "Data table 2 from prop:mass-tower-coefficient-stratification",
+  "title": "Spectral integral expressions and verification status of stratified mass-tower coefficients",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification"
   ],

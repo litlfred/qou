@@ -10,7 +10,7 @@ $\mathrm{linkSum} = 2\,\mathrm{lk}$:
    unchanged.
 
 So the linking sign is the handedness of the braid, a parity-type datum, while the open
-sign of [`prop:chirality-sign-is-hypercharge-sign`](chirality-sign-is-hypercharge-sign.md)
+sign of [the chirality--hypercharge sign proposition](chirality-sign-is-hypercharge-sign.md)
 is a charge-conjugation-type datum ($Y \mapsto -Y$). The linking number, alone, does not fix
 it.
 

@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:e-hartree-categorical-derivation-table4-data",
-  title: "Data table 4 from conj:e-hartree-categorical-derivation",
+  title: "Quantum-dimension weights $\\delta_q$ on the identity and single-crossing basis elements",
   uses: ["conj:e-hartree-categorical-derivation"],
   tags: ["extracted-table"],
 });

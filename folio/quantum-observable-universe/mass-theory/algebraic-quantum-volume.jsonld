@@ -17,7 +17,7 @@
   "defines": [
     "algebraic-quantum-volume"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume",
+  "leanRef": "qou:AlgebraicQuantumVolume",
   "text": "algebraic-quantum-volume.md",
   "leanSource": "algebraic-quantum-volume.lean",
   "provenance": "authored"

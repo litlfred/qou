@@ -32,7 +32,7 @@
   "defines": [
     "nucleon-hecke-element"
   ],
-  "leanRef": "qou:QOU.Braiding.NucleonHeckeElement",
+  "leanRef": "qou:NucleonHeckeElement",
   "text": "nucleon-hecke-element.md",
   "leanSource": "nucleon-hecke-element.lean",
   "provenance": "authored"

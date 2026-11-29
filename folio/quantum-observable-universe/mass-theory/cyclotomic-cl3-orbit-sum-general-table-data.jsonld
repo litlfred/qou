@@ -13,7 +13,7 @@
   ],
   "label": "tbl:cyclotomic-cl3-orbit-sum-general-table-data",
   "kind": "table",
-  "title": "Data table from prop:cyclotomic-cl3-orbit-sum-general",
+  "title": "Galois orbit sums of the trilogarithm Clausen function $\\mathrm{Cl}_3(2\\pi k/N)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-cl3-orbit-sum-general"
   ],

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:schrodinger-color-falsifiability-table4-data",
   "kind": "table",
-  "title": "Table 4 from rem:schrodinger-color-falsifiability",
+  "title": "Bootstrap parameter estimates for the curvature scale $\\hat{\\eta}$ and perceptual noise $\\hat{\\sigma}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-schrodinger-color-falsifiability"
   ],

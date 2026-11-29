@@ -1,0 +1,328 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-9905075v2",
+ "source": {
+  "file": "arxiv-math-9905075v2.pdf",
+  "sha256": "cd14ae98bd4fc51a7997669ac38810f51fb749307262e04a010681e30fcc5f74",
+  "bytes": 211377,
+  "pages": 18,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:35:36Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/9905075",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "10 Jun 1999"
+  },
+  "doi": null,
+  "title": "arXiv:math/9905075v2 [math.GT] 10 Jun 1999",
+  "authors_raw": "HITOSHI MURAKAMI AND JUN MURAKAMI",
+  "title_lines": [
+   "THE COLORED JONES POLYNOMIALS",
+   "THE SIMPLICIAL VOLUME OF A KNOT"
+  ],
+  "abstract": "We show that the set of colored Jones polynomials and the set of generalized Alexander polynomials de\ufb01ned by Akutsu, Deguchi and Oh- tsuki intersect non-trivially. Moreover it is shown that the intersection is (at least includes) the set of Kashaev\u2019s quantum dilogarithm invariants for links. Therefore Kashaev\u2019s conjecture can be restated as follows: The colored Jones polynomials determine the hyperbolic volume for a hyperbolic knot. Modi- fying this, we propose a stronger conjecture: The colored Jones polynomials determine the simplicial volume for any knot. If our conjecture is true, then we can prove that a knot is trivial if and only if all of its Vassiliev invariants are trivial. In [13], R.M. Kashaev de\ufb01ned a family of complex valued link invariants indexed by integers N \u22652 using the quantum dilogarithm. Later he calculated the asymp- totic behavior of his invariant and observed that for the three simplest hyperbolic knots it grows as exp(Vol(K)N/2\u03c0) when N goes to the in\ufb01nity, where Vol(K) is the hyperbolic volume of the complement of a knot K [14]. This amazing result and his conjecture that the same also holds for any hyperbolic knot have been almost ignored by mathematicians since his de\ufb01nition of the invariant is too complicated (though it uses only elementary tools). The aim of this paper is to reveal his mysterious de\ufb01nition and to show that his invariant is nothing but a specialization of the colored Jones polynomial. The col- ored Jones polynomial is de\ufb01ned for colored links (each component is decorated with an irreducible representation of the Lie algebra sl(2, C)). The original Jones poly- nomial corresponds to the case that all the colors are identical to the 2-dimensional fundamental representation. We show that Kashaev\u2019s invariant with parameter N coincides with the colored Jones polynomial in a certain normalization with every color the N-dimensional representation, evaluated at the primitive N-th root of unity. (We have to normalize the colored ",
+  "docinfo": {
+   "Title": "arXiv:math/9905075v2  [math.GT]  10 Jun 1999",
+   "Producer": "GPL Ghostscript 10.01.2",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20241126161636-05'00'"
+  },
+  "title_raw": "THE COLORED JONES POLYNOMIALS THE SIMPLICIAL VOLUME OF A KNOT",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:math/9905075v2 [math.GT] 10 Jun 1999",
+   "heading": "THE COLORED JONES POLYNOMIALS AND THE SIMPLICIAL VOLUME OF A KNOT In [13], R.M. Kashaev de\ufb01ned a family of complex valued link invariants indexed by integers N \u2265 2 using the quantum dilogarithm. Later he calculated the asymptotic behavior of his invariant and observed that for the three simplest hyp",
+   "text": "THE COLORED JONES POLYNOMIALS THE SIMPLICIAL VOLUME OF A KNOT",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Preliminaries",
+   "page": 2,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 1.0,
+   "evidence": [
+    "latex",
+    "body"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The intersection of the generalized Alexander polynomials and the colored Jones polynomials",
+   "page": 3,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 1.0,
+   "evidence": [
+    "latex",
+    "body"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Kashaev's R-matrix and his invariant",
+   "page": 10,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 1.0,
+   "evidence": [
+    "latex",
+    "body"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "page": 15,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 1.0,
+   "evidence": [
+    "latex",
+    "body"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 5796,
+   "n_words": 918,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-preliminaries",
+   "number": "1",
+   "title": "Preliminaries",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 2095,
+   "n_words": 393,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-the-intersection-of-the-generalized-alexander",
+   "number": "2",
+   "title": "The intersection of the generalized Alexander polynomials and the colored Jones polynomials",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 10,
+   "n_chars": 11236,
+   "n_words": 2175,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-4-kashaevs-r-matrix-and-his-invariant",
+   "number": "4",
+   "title": "Kashaev's R-matrix and his invariant",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 15,
+   "n_chars": 7387,
+   "n_words": 1487,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-5-relation-between-the-simplicial-volume-and-the",
+   "number": "5",
+   "title": "Relation between the simplicial volume and the colored Jones polynomials.",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 18,
+   "n_chars": 8942,
+   "n_words": 1522,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 4,
+  "toc_inferred_entries": 6,
+  "toc_inferred_mean_confidence": 1.0,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "latex",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 5,
+  "chars_total": 35456,
+  "furniture_lines_stripped": 0,
+  "headings_tidied": [
+   {
+    "title": "$\\check{R}$-matrix for the colored Jones polynomial at the $N$th root of unity",
+    "page": 5,
+    "action": "dropped",
+    "why": "opens in lower case"
+   },
+   {
+    "title": "appendix",
+    "page": 16,
+    "action": "dropped",
+    "why": "opens in lower case"
+   }
+  ]
+ }
+}

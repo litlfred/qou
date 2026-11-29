@@ -13,7 +13,7 @@
   ],
   "label": "tbl:torus-knot-shell-binding-table2-data",
   "kind": "table",
-  "title": "Data table 2 from prop:torus-knot-shell-binding",
+  "title": "Withdrawn proposal: torus-knot winding pairs $(r, s)$, Seifert genera, and shell indices",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding"
   ],

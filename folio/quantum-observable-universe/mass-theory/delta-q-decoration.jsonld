@@ -29,7 +29,7 @@
   "defines": [
     "delta-q-decoration"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.delta_q",
+  "leanRef": "qou:QOU.QResolvent.delta_q",
   "text": "delta-q-decoration.md",
   "leanSource": "delta-q-decoration.lean",
   "provenance": "authored"

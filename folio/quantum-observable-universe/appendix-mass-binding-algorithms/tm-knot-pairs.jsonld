@@ -16,6 +16,7 @@
   "title": "Transfer matrices of knot pairs",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+    "papers/quantum-observable-universe/blocks/rem-building-block-knots",
     "papers/quantum-observable-universe/blocks/def-photon"
   ],
   "tags": [

@@ -1,0 +1,270 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-0804.4214v1",
+ "source": {
+  "file": "0804.4214v1.pdf",
+  "sha256": "7cb1fc06c21ca290993db1f930ad8548b99935e11518b6ac211f0548f64277ab",
+  "bytes": 151267,
+  "pages": 11,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:15:46Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "0804.4214",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "26 Apr 2008"
+  },
+  "doi": null,
+  "title": "On the idempotents of Hecke algebras",
+  "authors_raw": "A.P. Isaeva, A.I. Molevb and A.F. Os\u2019kina",
+  "title_lines": [
+   "On the idempotents of Hecke algebras"
+  ],
+  "abstract": "We give a new construction of primitive idempotents of the Hecke algebras asso- ciated with the symmetric groups. The idempotents are found as evaluated products of certain rational functions thus providing a new version of the fusion procedure for the Hecke algebras. We show that the normalization factors which occur in the procedure are related to the Ocneanu\u2013Markov trace of the idempotents.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20181031143328-04'00'"
+  },
+  "title_raw": "On the idempotents of Hecke algebras",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "On the idempotents of Hecke algebras",
+   "outline": "Introduction",
+   "text": "On the idempotents of Hecke algebras",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "Idempotents of Hn and Jucys\u2013Murphy elements",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Fusion formulas for primitive idempotents",
+   "page": 4,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "The Ocneanu\u2013Markov trace of the idempotents",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 814,
+   "n_words": 114,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2259,
+   "n_words": 409,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-idempotents-of-hn-and-jucysmurphy-elements",
+   "number": null,
+   "title": "Idempotents of Hn and Jucys\u2013Murphy elements",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 4778,
+   "n_words": 1079,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-fusion-formulas-for-primitive-idempotents",
+   "number": null,
+   "title": "Fusion formulas for primitive idempotents",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 8,
+   "n_chars": 6826,
+   "n_words": 1520,
+   "label_start": "4",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-003-the-ocneanumarkov-trace-of-the-idempotents",
+   "number": null,
+   "title": "The Ocneanu\u2013Markov trace of the idempotents",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 11,
+   "n_chars": 4870,
+   "n_words": 885,
+   "label_start": "8",
+   "label_end": "11"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 4,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 5,
+  "chars_total": 19547,
+  "furniture_lines_stripped": 11
+ }
+}

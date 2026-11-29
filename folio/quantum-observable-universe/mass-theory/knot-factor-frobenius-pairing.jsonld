@@ -35,7 +35,7 @@
     "categorical-binding",
     "reciprocity"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.HeckeFunctional.markovKnotFactor",
+  "leanRef": "qou:QOU.BraidKnot.HeckeFunctional.markovKnotFactor",
   "text": "knot-factor-frobenius-pairing.md",
   "provenance": "authored"
 }

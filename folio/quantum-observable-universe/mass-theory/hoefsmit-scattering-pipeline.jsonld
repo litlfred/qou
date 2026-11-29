@@ -30,7 +30,7 @@
     "observation-frame",
     "pipeline"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.hoefsmit_pipeline_conditional",
+  "leanRef": "qou:QOU.BraidKnot.hoefsmit_pipeline_conditional",
   "text": "hoefsmit-scattering-pipeline.md",
   "leanSource": "hoefsmit-scattering-pipeline.lean",
   "provenance": "authored"

@@ -30,7 +30,7 @@
     "asymptotic-freedom",
     "1ppb-roadmap"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.categorical_chain_convergence_mechanisms",
+  "leanRef": "qou:QOU.BraidKnot.categorical_chain_convergence_mechanisms",
   "text": "categorical-chain-convergence-mechanisms.md",
   "leanSource": "categorical-chain-convergence-mechanisms.lean",
   "provenance": "authored"

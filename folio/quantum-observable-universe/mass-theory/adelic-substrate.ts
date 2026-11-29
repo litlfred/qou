@@ -12,7 +12,7 @@ export default definition({
   ],
   cites: ["tate1967"],
   lean: {
-    ref: "qou:QOU.BringsSurface.AdelicBaseRing",
+    ref: "qou:QOU.AlgebraicSubstrate.AdelicBaseRing",
     validation: "not_checked",
   },
 });

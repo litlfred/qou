@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-filtration-depth-bounds",
   title: "Bounds on the photon stopping depth $L(n)$",
-  lean: { ref: "qou:QOU.StandardModel.PhotonStoppingDepth.depth_lower_bound" },
+  lean: { ref: "qou:QOU.PhotonStoppingDepth.depth_lower_bound" },
   uses: ["def:photon"],
   cites: ["iwahori1964", "kassel2008"],
   tags: ["photon", "hecke-algebra", "filtration", "sliding-photon", "gamma-gamma"],

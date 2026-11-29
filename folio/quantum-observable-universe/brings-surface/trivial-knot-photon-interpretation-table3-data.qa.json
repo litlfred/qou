@@ -1028,7 +1028,7 @@
           "in_degree": 0,
           "cone_size": 103,
           "depth": 29,
-          "pagerank": 7.4e-05,
+          "pagerank": 0.000074,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -1059,7 +1059,7 @@
           "in_degree": 0,
           "cone_size": 90,
           "depth": 28,
-          "pagerank": 7.5e-05,
+          "pagerank": 0.000075,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -2213,7 +2213,24 @@
         "reviewed_tree": "a67a1283b2d2ce59712d101df3beff7579f830a6",
         "notes": "unchanged since origin/main"
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "091ebee3cfff",
+          "ts": "f0a842cf9f38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:58.276Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:36:03.078Z"
+  "updated_at": "2026-11-28T22:22:58.276Z"
 }

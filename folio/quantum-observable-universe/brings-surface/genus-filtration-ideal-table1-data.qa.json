@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read (4-row genus-filtration table). Counts recomputed by enumerating torus knots with (r-1)(s-1)/2 <= g: g=2 gives 2, g=3 gives 4, g=4 gives 6, g=5 gives 7 (adding T_{2,11}; T_{3,7} and T_{4,5} both need g=6). All four counts correct. No prose trap constructions."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "7e2f09227fe4",
+          "ts": "bf8db717bea3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:58.041Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:36:01.152Z"
+  "updated_at": "2026-11-28T22:22:58.041Z"
 }

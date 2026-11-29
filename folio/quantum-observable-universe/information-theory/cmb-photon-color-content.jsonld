@@ -16,7 +16,8 @@
   "title": "The CMB as photon color content surviving the horizon",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-cmb-boundary-datum",
-    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-vertex"
+    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-vertex",
+    "papers/quantum-observable-universe/blocks/rem-knot-basis-color-content"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-cmb-boundary-datum",
   "tags": [

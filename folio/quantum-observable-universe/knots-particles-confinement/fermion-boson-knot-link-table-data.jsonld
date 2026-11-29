@@ -13,7 +13,7 @@
   ],
   "label": "tbl:fermion-boson-knot-link-table-data",
   "kind": "table",
-  "title": "Data table from prop:fermion-boson-knot-link",
+  "title": "Component parity, spin-statistics classification, and particle assignments for $T(2,n)$ closures",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
   ],

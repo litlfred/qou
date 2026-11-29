@@ -23,7 +23,7 @@
     "confinement",
     "filtration"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementLevel.unique",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementLevel.unique",
   "text": "confinement-level-unique.md",
   "leanSource": "confinement-level-unique.lean",
   "provenance": "authored"

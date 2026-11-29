@@ -32,12 +32,13 @@ export default proposition({
   label: "prop:mass-coefficient-shadow-price",
   title:
     "Mass-formula coefficients as shadow prices of the Frobenius positivity constraints",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.MassCoefficientShadowPrice",
+  lean: { ref: "qou:QOU.BraidKnot.MassCoefficientShadowPrice",
     validation: "validated",
   },
   uses: [
     "prop:wigner-coefficient-derivation",
     "prop:operator-selection-lp",
+    "prop:wedderburn-weight-canonical",
   ],
   tags: [
     "mass-formula",

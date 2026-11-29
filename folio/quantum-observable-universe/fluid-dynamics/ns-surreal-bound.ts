@@ -5,7 +5,7 @@ export default remark({
   title:
     "Surreal rate comparison in the $q \\to 1^+$ limit: cascade ceiling versus viscous gap",
   interprets: "prop:blowup-yekutieli",
-  uses: ["prop:blowup-yekutieli", "conj:critical-exponent"],
+  uses: ["prop:blowup-yekutieli", "conj:critical-exponent", "prop:ns-obstruction-computation"],
   tags: [
     "navier-stokes",
     "surreal",

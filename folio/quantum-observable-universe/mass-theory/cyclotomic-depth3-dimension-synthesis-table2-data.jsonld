@@ -13,7 +13,7 @@
   ],
   "label": "tbl:cyclotomic-depth3-dimension-synthesis-table2-data",
   "kind": "table",
-  "title": "Table 2 from conj:cyclotomic-depth3-dimension-synthesis",
+  "title": "Predicted depth-3 cyclotomic period dimensions $(K - 3)/2$ across odd primes $K$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cyclotomic-depth3-dimension-synthesis"
   ],

@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuperberg1996",
+  "library": {
+    "docId": "arxiv-q-alg-9712003v1",
+    "dir": "library/arxiv-q-alg-9712003v1",
+    "pdf": "library/arxiv-q-alg-9712003v1/arxiv-q-alg-9712003v1.pdf",
+    "stage": "candidates",
+    "pages": 33,
+    "sections": 33,
+    "arxiv": "q-alg/9712003v1"
+  },
+  "type": "article-journal",
+  "title": "Spiders for rank 2 Lie algebras",
+  "author": [
+    {
+      "family": "Kuperberg",
+      "given": "Greg"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "180",
+  "issue": "1",
+  "page": "109-151",
+  "issued": {
+    "date-parts": [
+      [
+        1996,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02101184",
+  "URL": "https://arxiv.org/abs/q-alg/9712003v1",
+  "note": "Comm. Math. Phys. 180 (1996), no. 1, 109-151; arXiv:q-alg/9712003v1 (ingested as library/arxiv-q-alg-9712003v1, 33 pp., 33 page-sections, 26 extracted candidates; PDF not committed under arXiv assumed-1991-2003 licence). Introduces combinatorial rank-2 spiders (planar web categories) for A_2 (sl_3), B_2, and G_2, proves equivalence with representation-theoretic invariant spaces (Theorems 2.1, 5.1, 6.1), and derives explicit A_2 clasp recurrences. Verified via Crossref & arXiv APIs (2026-11-28)."
+}

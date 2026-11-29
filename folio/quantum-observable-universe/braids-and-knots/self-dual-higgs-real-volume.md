@@ -2,7 +2,7 @@ The figure-eight knot $4_1$ (the Higgs mass-scale motif) is strongly amphichiral
 $$
   J_N(4_1; q) = J_N(4_1; q^{-1}) \qquad (\forall N).
 $$
-Consequently, its Neumann--Zagier complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ of Walter D. Neumann and Don Zagier \cite{neumann-zagier1985} (in the asymptotic colored-Jones normalisation of Rinat M. Kashaev \cite{kashaev1997} and Hitoshi Murakami and Jun Murakami \cite{murakami-murakami2001}) is real:
+Consequently, its Neumann--Zagier complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ of Walter D. Neumann and Don Zagier \cite{neumann-zagier1985} (in the asymptotic colored-Jones normalisation of Rinat M. Kashaev \cite{kashaev1997}, Hitoshi Murakami and Jun Murakami \cite[Theorem~4.9, Conjecture~5.1]{murakami-murakami2001}, and its complexification \cite{murakami-murakami-okamoto-takata-yokota2002}) is real:
 $$
   \mathrm{CS}(4_1) = 0,
   \qquad

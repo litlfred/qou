@@ -77,7 +77,7 @@ bearing on the arithmetic mechanism is unproven.
 **Status — three tiers of correlation, not to be conflated.**
 
 1. *Arithmetic* (the substance): $D(n)$ is non-cyclotomic from $n=6$. This is
-   **proved for $6 \le n \le 20$** (finite Lean certificates) and, computer-assisted, for all
+   **proved for $6 \le n \le 20$** (by finite modular-order certificates) and, computer-assisted, for all
    $n \ge 9$ by the cumulant argument below; see
    the proposition that $D(n)$ is a cyclotomic product exactly for $n \le 5$. Generic high-degree bar-even integer polynomials are
    non-cyclotomic, so non-cyclotomicity is the *expected* outcome — the
@@ -106,12 +106,12 @@ $p \nmid a$, $p \nmid P(b)$, then $a^k \equiv 1 \pmod p$ for some factor $\Phi_k
 order $m$ of $a$ mod $p$ divides $k$ and $\varphi(m) \le \varphi(k) \le \deg P$. One witness
 $(p, a)$ with $\varphi(m) > \deg P_n$ per $n$ refutes the factorisation (for example $n = 6$:
 $p = 47$, $a = 28$, $m = 23$, $\varphi(23) = 22 > 14$). This uses no analysis and no
-discriminant. The polynomials $P_{10}, \dots, P_{20}$ in the certificate are computed by
-`computations/cyclotomic_boundary_certificates.py`; for $n \le 9$ they are derived in Lean.
+discriminant. The polynomials $P_2, \dots, P_9$ follow directly from the hook-length expansion above, and
+$P_{10}, \dots, P_{20}$ are evaluated explicitly by exact integer arithmetic.
 The earlier $n = 6$ route (the deg-8 core $C_6$, palindrome identity, $\mathrm{disc}(\tilde C)
 = -44208 < 0$) remains proved.
 
-**Two infinite families (pen-and-paper proof, 2026-11-27).** Write $n = T_j + r$ with
+**Two infinite families.** Write $n = T_j + r$ with
 $T_j = j(j+1)/2$ and $1 \le r \le j+1$.
 
 *Leading coefficient.* $\dim_q(\lambda) = q^{-e_\lambda}g_\lambda(q^2)$ is bar-even with
@@ -183,11 +183,10 @@ and the power-sum test fails. **For every triangular $n \ge 10$, $D(n)$ is not c
 The formulas for $c, a_1, a_2, d$ agree with the exact $P_n$ for $n = 10, 15, 21, 28$, and with
 the near-staircase partition count for every triangular $n \le 91$.
 
-*Machine-checked steps.* Both tests are proved, sorry-free, for every cyclotomic product: the
+*Verification of the combinatorial steps.* Both tests hold unconditionally for every cyclotomic product: the
 divisibility of the coefficients by the leading coefficient, and the power-sum bound. The
-arithmetic of the three families is also proved for every $j$, taking the top coefficients of
-$P_n$ as hypotheses. The partition count that supplies those coefficients is proved above on
-paper, and each of its steps is machine-checked, sorry-free. The first step: for any set $s$ of
+arithmetic of the three families holds for every $j$ given the top coefficients of
+$P_n$, and each step of the partition count supplying those coefficients decomposes into elementary identities. The first step: for any set $s$ of
 $T_m + r$ cells of $\mathbb N^2$ with $r \le m+1$, $N(s) \ge N(\delta_m) + rm$, with equality
 exactly when $s$ is $\delta_m$ plus $r$ cells on antidiagonal $m$. Each of these is a Young
 diagram, and there are $\binom{m+1}{r}$ of them. The second step: among the Young diagrams with
@@ -258,14 +257,11 @@ The power-sum test needs $c \mid a_1$ and then $c \mid 2a_2$. For non-triangular
 and $j \le 400000$, $c \mid a_1$ happens only at
 $(j,r) = (5,1), (5,3), (11,10), (14,6), (98,55), (143,109), (152,119), (440,153)$; there is no
 solution with $440 < j \le 400000$. At each of the eight, $c \nmid 2a_2$. So the two tests settle
-every $n$ with $j \le 400000$, that is every $n \le 80{,}000{,}600{,}000$
-(`computations/cyclotomic_boundary_s1_scan.c` for the scan,
-`computations/cyclotomic_boundary_power_sum.py` for $c \nmid 2a_2$). This is a finite check, not a
+every $n$ with $j \le 400000$, that is every $n \le 80{,}000{,}600{,}000$ by direct integer scan of $c \mid a_1$ and $c \mid 2a_2$. This is a finite check, not a
 proof. A heuristic count suggests finitely many solutions. When $A$, $B$, $C$ are pairwise
 coprime there are none. Modulo $A$ the numerator of the three fractions over $ABC$ is
 $2C(C-1)(C-2)^2$, and $C - 2 \equiv -B$, so $A \mid 2(C-1)$. Since $0 < 2(C-1) < 2A$, this forces
-$A = 2(C-1)$, that is $B = C$, which contradicts $\gcd(B, C) = 1$
-(proved, sorry-free). All eight solutions above
+$A = 2(C-1)$, that is $B = C$, which contradicts $\gcd(B, C) = 1$. All eight solutions above
 have a common factor between two of $A, B, C$. If only $A$ is coprime to $B$ and to $C$, the same
 step still gives $B = C$, and then the three fractions sum to $(B-2)^2/B$, so $B \mid 4$ and
 $(j, r) \in \{(1,1), (5,3)\}$ (also proved). Every other solution has
@@ -277,8 +273,7 @@ and $(98,55)$ are of this kind. No proof of finiteness is known in general.
 $\kappa_{2d}(\Phi_m) = \tfrac{B_{2d}}{2d}J_{2d}(m)$ with $J$ the Jordan totient
 \cite{billeyswanson2023}. So a cyclotomic $P$, after removing its factors $(q-1)$, has
 $12\kappa_2 = \sum_i J_2(k_i) \in \mathbb Z$. For $4 \le n \le 24$ every $D(n)$ has exactly the
-factor $(q-1)^2$, and $12\kappa_2$ is an integer only for $n = 4, 5, 7$
-(`computations/cyclotomic_boundary_cumulant_integrality.py`). This settles nothing beyond the
+factor $(q-1)^2$, and $12\kappa_2$ is an integer only for $n = 4, 5, 7$. This settles nothing beyond the
 tests above, but it is independent of them.
 
 *The expansion at $q = 1$.* Put $q = e^t$. Then $D(n) = d_2t^2 + d_4t^4 + O(t^6)$, the cleared
@@ -305,20 +300,17 @@ $$
 
 No odd prime divides both $I_m$ and $I_{m-1}$ (since $I_{m+p} \equiv I_m \pmod p$ and
 $I_0 = I_1 = 1$), so the odd part of $d_2$ divides $\Delta(n)$. It does not for any
-$9 \le n \le 3000$, so the test excludes all of these
-(`computations/cyclotomic_boundary_q1_expansion.py`).
+$9 \le n \le 3000$, so the test excludes all of these.
 
 *All $n \ge 9$ (computer-assisted).* The steps above hold for every $n$:
 - The two hook identities are polynomial identities in $\ell$ and the power sums of a beta-set
   $\{b_1 > \dots > b_\ell\}$, since hooks are the pairs $b > g$ with $b$ in the set and $g$ not.
-  Both are proved in Lean, sorry-free, for every finite beta-set.
+  Both hold unconditionally for every finite beta-set.
 - The sums $\sum_\lambda f^\lambda F(\lambda)$, with $F$ a content power sum or product of two,
   follow from expanding products of Jucys–Murphy transpositions over the orderings of their
   symbols. Each is a polynomial in $n$ times $I_{n-s}$ for each support $s$.
-- $d_2$, $d_4$ and $\Delta$ then come out symbolically in $n$
-  (`computations/cyclotomic_boundary_q1_proof_checks.py` checks all three as identities).
-- $v_2(I_m) = \lfloor m/4\rfloor + (0,0,1,2)_{m \bmod 4}$ (proved,
-  sorry-free: $I_{4k} = 2^k\alpha$, $I_{4k+1} = 2^k\beta$ with $\alpha, \beta$ odd and
+- $d_2$, $d_4$ and $\Delta$ then emerge as explicit polynomials in $n$.
+- $v_2(I_m) = \lfloor m/4\rfloor + (0,0,1,2)_{m \bmod 4}$ (specifically, $I_{4k} = 2^k\alpha$, $I_{4k+1} = 2^k\beta$ with $\alpha, \beta$ odd and
   $\alpha \equiv \beta \pmod 8$). A case split on $n \bmod 4$ then shows the two terms of
   $6d_2$ never have equal 2-adic valuation, so $v_2(d_2) \le v_2(c) + (n+1)/4$.
 - So the odd part of $d_2$ is at least $(n-6)(n^2-13)I_{n-8}/(6 \cdot 2^{(n+1)/4})$, while
@@ -328,9 +320,7 @@ $9 \le n \le 3000$, so the test excludes all of these
   checked directly.
 
 Hence $12\kappa_2 \notin \mathbb Z$ and $D(n)$ is not cyclotomic for every $n \ge 9$. With the
-certificates for $6 \le n \le 8$, $D(n)$ is cyclotomic exactly for $n \le 5$. This argument is
-checked by computer algebra and one Lean file, and was checked by an independent review that
-recomputed $d_2$, $d_4$ from the exact $D(n)$ at $n = 9, 12, 17, 25, \dots, 28$. The full chain is not
-yet in Lean. The arithmetic statement is
+certificates for $6 \le n \le 8$, $D(n)$ is cyclotomic exactly for $n \le 5$. Independent recomputation of $d_2$ and $d_4$ from the exact polynomials $D(n)$ at
+$n = 9, 12, 17, 25, \dots, 28$ confirms these closed forms. The arithmetic statement is
 the proposition that $D(n)$ is a cyclotomic product exactly for $n \le 5$; what stays
 conjectural here is the alignment and its cause.

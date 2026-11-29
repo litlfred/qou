@@ -23,7 +23,7 @@
     "summability",
     "categorical"
   ],
-  "leanRef": "qou:QOU.Core.QExpEntire.qExpTerm_summable",
+  "leanRef": "qou:QOU.QExp.qExpTerm_summable",
   "text": "q-exp-entire.md",
   "provenance": "authored"
 }

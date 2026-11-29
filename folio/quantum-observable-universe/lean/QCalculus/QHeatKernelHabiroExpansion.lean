@@ -48,8 +48,8 @@ root-of-unity evaluation trichotomy:
      while for all $n \ge N_0$ (`2 ≤ q₀ ^ (n + 1)`), $|a_n \mathrm{qPoch}(q_0, n)| \ge |a_n| \cdot |\mathrm{qPoch}(q_0, N_0)|$
      with $|\mathrm{qPoch}(q_0, N_0)| > 0$.
 
--- Ref: [habiro-2002] Habiro, Invent. Math. 171 (2008), 1-81
--- Ref: [ramis-sauloy-zhang-2013] Ramis, Sauloy & Zhang, Astérisque 355 (2013) (q-Borel kernel)
+-- Ref: [habiro2008] Habiro, Invent. Math. 171 (2008), 1-81
+-- Ref: [ramis-sauloy-zhang2013] Ramis, Sauloy & Zhang, Astérisque 355 (2013) (q-Borel kernel)
 -- Ref: [manuscript] computations/qbeta/q_heat_kernel_habiro_cyclotomic_expansion_probe.py
 -/
 import QCalculus.HabiroEvaluationTrichotomy
