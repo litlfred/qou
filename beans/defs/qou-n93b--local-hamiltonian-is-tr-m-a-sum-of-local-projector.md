@@ -64,3 +64,8 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
   - ln tr(x†x) is between −0.026 and +0.044, with an odd–even pattern and no ⁴He spike. Spearman +0.25.
   - The clipped tower binding is about 1e7 per nucleon and grows with A. It is set by z²Φ_q(|V̂_pole·V̂_j|), whose clipped value is reached whenever the partner slot has V̂ = 1, as it does at the free interfaces. Its Spearman of +0.75 follows A, not the algebra.
 - **Slot values.** Every ⟨P₋⟩ lies in [0.191, 0.312]. On ⁸Be, the bridge between the two α blocks is 0.247295, which is the empty-slot value τ(P₋) = 0.247298 to five digits.
+- **Chain no-go, Lean #10482 ChainTraceProduct.lean (merged, standard axioms).** These theorems iterate the cut lemma:
+  - chain_trace_prod: τ(x) = ∏ τ(aᵢ).
+  - chain_paired_prod: τ(x⋆x) = ∏ τ(aᵢ⋆aᵢ).
+  - chain_ratio: chains that differ only on S have ratio ∏_S.
+  So the exact binding of a chain word is a sum of one-piece terms, and on these words it cannot single out ⁴He. A card is open on the next step; the recommended option is D, the Lean no-go and then a probe of a closed α word.
