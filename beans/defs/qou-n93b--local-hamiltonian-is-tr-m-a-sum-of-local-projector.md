@@ -69,3 +69,12 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
   - chain_paired_prod: τ(x⋆x) = ∏ τ(aᵢ⋆aᵢ).
   - chain_ratio: chains that differ only on S have ratio ∏_S.
   So the exact binding of a chain word is a sum of one-piece terms, and on these words it cannot single out ⁴He. A card is open on the next step; the recommended option is D, the Lean no-go and then a probe of a closed α word.
+
+## Progress 23:55Z: owner chose D (B, then C); C done (#10483 merged)
+- **Closed α probe (closed_alpha_probe.py), A ≤ 4.** The production word is unchanged. A non-adjacent bond is the production bond letter conjugated by a band word.
+- **Checks.** Traces use the two-row (TL) factorization, δ = 2.0109. That factorization agrees with the exact Ocneanu trace for n = 3–6 to 7e-18, and with the factorized ⁴He chain to 3e-15.
+- **Result: ln tr(x†x), atom minus free, per nucleon.**
+  - ⁴He: chain 0.011, ring 0.042, complete 0.053. With the closing bonds placed first, complete is 0.081.
+  - ³He: chain 0.044, ring and complete 0.080, closing bonds first 0.083.
+  - So closing the bonds does not single out ⁴He, and the value depends on where the closing bonds are placed, which is a free choice the model would have to fix.
+- **What the probe can't reach.** A ≥ 5 is out of range for the dense two-row probe: n = 18 needs representations of dimension 4862.
