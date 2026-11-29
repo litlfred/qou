@@ -19,6 +19,10 @@ quadratic rule, the braid move), the trace, and the triangulated patch is one th
 | no rule fires (increasing chain) | `τ(s₀ s₁ ⋯ sₙ₋₁) = zⁿ = ∏ τ(sᵢ)` | `chain_trace`, `chain_factors` |
 | braid overlap `s₀s₁s₀` | defect `z(1 + h z − z²)` | `braid_overlap_defect` |
 | corners and hinges of a patch | `3·#faces = 2·#interior + #boundary edges` | `corner_hinge_count` |
+| cut between two generator ranges | `τ(Y X) = τ(Y) τ(X)`, `τ(X′Y′YX) = τ(Y′Y) τ(XX′)` | `cut_trace`, `paired_cut_trace` |
+
+Row 6 takes as a hypothesis that the conditional expectation onto the lower algebra sends the
+upper generator range to scalars; this holds for the Markov trace tower but is not proved here.
 
 The general Gröbner–Shirshov machinery (reductions, compositions, the diamond lemma) is in the
 `UGB.GrobnerShirshov` package; this file proves only the consequences used by the slot and loop
@@ -135,6 +139,28 @@ theorem braid_overlap_defect (τ : A →ₗ[K] K) (s₀ s₁ : A) (h z : K)
     (hmark : τ ((s₀ * s₀) * s₁) = z * τ (s₀ * s₀)) :
     τ (s₀ * s₁ * s₀) - τ s₀ * τ s₁ * τ s₀ = z * (1 + h * z - z ^ 2) :=
   OneLoop.loop_defect τ s₀ s₁ h z hcyc hone h0 h1 hrel hmark
+
+/-! ## Row 6: a cut between two generator ranges factors the trace -/
+
+/-- **Cut factorization.** Let `E` be a `τ`-preserving, left `B`-linear map whose values on `C`
+are scalars. Then `τ(b c) = τ(b) τ(c)` for `b ∈ B`, `c ∈ C`. -/
+theorem cut_trace (τ : A →ₗ[K] K) (E : A →ₗ[K] A) (B C : Subalgebra K A)
+    (hτE : ∀ y, τ (E y) = τ y) (hmod : ∀ b ∈ B, ∀ y, E (b * y) = b * E y)
+    (hC : ∀ c ∈ C, E c = τ c • (1 : A)) {b c : A} (hb : b ∈ B) (hc : c ∈ C) :
+    τ (b * c) = τ b * τ c := by
+  rw [← hτE, hmod b hb, hC c hc, mul_smul_comm, mul_one, map_smul, smul_eq_mul, mul_comm]
+
+/-- **Paired cut factorization.** For `x = Y X` with `Y′ Y ∈ B` and `X X′ ∈ C`, a cyclic `τ`
+gives `τ(X′ Y′ · Y X) = τ(Y′ Y) τ(X X′)`. -/
+theorem paired_cut_trace (τ : A →ₗ[K] K) (E : A →ₗ[K] A) (B C : Subalgebra K A)
+    (hcyc : ∀ x y : A, τ (x * y) = τ (y * x))
+    (hτE : ∀ y, τ (E y) = τ y) (hmod : ∀ b ∈ B, ∀ y, E (b * y) = b * E y)
+    (hC : ∀ c ∈ C, E c = τ c • (1 : A)) {X X' Y Y' : A} (hY : Y' * Y ∈ B)
+    (hX : X * X' ∈ C) :
+    τ (X' * Y' * (Y * X)) = τ (Y' * Y) * τ (X * X') := by
+  have e : τ (X' * Y' * (Y * X)) = τ ((Y' * Y) * (X * X')) := by
+    rw [show X' * Y' * (Y * X) = X' * (Y' * Y * X) by noncomm_ring, hcyc, mul_assoc (Y' * Y)]
+  rw [e, cut_trace τ E B C hτE hmod hC hY hX]
 
 end Chain
 
