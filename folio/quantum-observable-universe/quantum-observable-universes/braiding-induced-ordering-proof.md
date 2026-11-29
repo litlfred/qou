@@ -25,7 +25,7 @@ does a common suffix $v$, because $w$ and $w'$ have equal length
 and their first difference occurs before $v$ begins.  Hence
 $u\,w\,v \prec_c u\,w'\,v$.  This is the admissibility
 condition of an
-([admissible system](#unital-groebner-bases:def:admissible-system))
+[admissible system](#unital-groebner-bases:def:admissible-system)
 on the free monoid; it uses only concatenation, not the quadratic or
 Yang--Baxter relations.
 

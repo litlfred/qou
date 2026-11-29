@@ -23,6 +23,7 @@ export default proposition({
     "rosso-jones1993",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration rj_canonical_inner_product proves that the Markov parameter is $q^2/[2]_q$, the hook-product identity $\\prod_{i<r}[2+i] = [r+1]\\prod_{i<r}[r-i]$, and part (iii) at $r = 2$; the descent of $\\mathrm{tr}_M$ to the form $d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ on $R(H_r(q))$ for general $r$ is not formalised." },
     {
       kind: "note",
       date: "2026-11-24",

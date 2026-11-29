@@ -12,4 +12,7 @@ export default proposition({
     "def:quantum-characteristic-classes",
   ],
   proofs: ["prf:global-gluing"],
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration global_gluing is an instance that reads the ring structure on the global algebra from a field of the structure GlobalGluing; the existence and uniqueness of the global gluing of the twisted deformation and the sheaf-section property of $\\mathcal{A}_\\infty$ are not formalised." },
+  ],
 });

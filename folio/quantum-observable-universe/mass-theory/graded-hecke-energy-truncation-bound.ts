@@ -22,6 +22,7 @@ export default proposition({
     "klr-module",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration graded_hecke_energy_truncation_bound proves the vanishing of the coefficients outside $[0, \\ell(K,q)]$ by projecting the fields vanishes_above and vanishes_below of the hypothesis class GradedMarkovTraceDescent, so it assumes the conclusion; the bound for the graded dimensions of Hom spaces into the KLR module $\\mathfrak{M}_K$ is not formalised." },
     {
       kind: "caveat",
       date: "2026-09-06",

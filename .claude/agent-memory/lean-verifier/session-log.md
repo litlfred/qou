@@ -519,3 +519,23 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 ## 2026-11-29 — ChainLocalDP.lean (Mathlib-only file), no restore needed
 - STABLE: a file importing Mathlib only verifies against the root `.lake/packages/*/.lake/build/lib/lean` already present (3744 mathlib oleans); no cache fetch, ~3 s per run.
 - TRAP (v4.24.0 Mathlib): `List.Chain'` / `chain'_reverse` / `chain'_cons'` are deprecated -> `List.IsChain`, `isChain_reverse`, `isChain_cons'`. `∑ x : α, f` needs `Mathlib.Algebra.BigOperators.Group.Finset.Basic`. Defs valued in `ℕ∞` with `Finset.inf` need `noncomputable section` (instCompleteLinearOrderENat has no code).
+
+## 2026-11-29 — ConnectorVol41Chain (branch claude/connector-vol41-chain-2026-11-29, 842ab3a005f)
+- STABLE: shadow recipe still works on this container: `cp -al` of the QOU pkg lib, srcsha-based cone walker, 9 stale modules (Clausen, BlochWignerLobachevsky, Rivin*, FigureEightVolume, GluingData, HabiroCyclotomicSeries) rebuilt in ~60 s.
+- TRAP (own walker): parse `import` lines ANYWHERE at line start; RivinConcavity has a 76-line docstring before its imports, and an early-break parser silently dropped Clausen from the cone.
+- STABLE (authoring): B3 as `PresentedGroup` + `PresentedGroup.toGroup` into `Matrix.SpecialLinearGroup (Fin 2) ℤ`; word images close with `SpecialLinearGroup.coe_mul/coe_inv/coe_pow` + `adjugate_fin_two_of` + `ext; fin_cases; simp`. `rw [...]` ending on a literal matrix equality closes by rfl — a following `ext` errors "No goals".
+
+## 2026-11-29 — ConnectorObstructions (same branch, 5e504b0c114)
+- STABLE: no worktree needed. Compile a new module from a scratch dir with `LEAN_PATH=<scratch>:<shadow>:<pkg libs>`
+  (cwd /home/claude/qou), commit with a private `GIT_INDEX_FILE` + `read-tree <branch tip>` + `commit-tree` + push sha:ref.
+  The shared checkout was on a sibling's branch throughout and stayed untouched.
+- TRAP (authoring): `group` does not expand `(a * b) ^ n`; unfold with `pow_two` / `pow_succ` first, or it stalls.
+- STABLE (authoring): `PresentedGroup.ext` + `cases` on the generator type proves two homs out of B3 equal;
+  `orderOf_eq_iff` with `SpecialLinearGroup.coe_pow` transfers matrix-level `M^6 = 1`, `M^k ≠ 1` to SL(2,ℤ).
+- TRAP: `lean -o` on a file outside cwd fails "must be contained in root directory"; pass `--root=<scratch dir>`.
+  Also an EMPTY `<scratch>/out/QOU` first on LEAN_PATH shadows every `QOU.*` module ("object file ... does not exist").
+- TRAP (repo): ACCURACY.md is GENERATED (scripts/generate-accuracy-scorecard.py, labels from
+  computations/scorecard_epistemic_status.py); a hand edit there is reverted on regeneration.
+## 2026-11-29 — PhotonVertexSiteRule (branch claude/polytope-four-particle-2026-11-29)
+- PhotonVertexCubic had NO olean anywhere; built it into a scratch root (`lean -o`, ~2 min cold) and put that root FIRST on LEAN_PATH (only QOU/ dir there — no shadowing, since no other QOU oleans were on the path). Mathlib-only cone, so no shadow needed.
+- Authoring: after `interval_cases k`, `simp only [show (3=3 ∨ 3=6) by decide, iff_true]` left goal `False`; use `exact iff_of_true (by nlinarith) (by decide)` for the true branches.

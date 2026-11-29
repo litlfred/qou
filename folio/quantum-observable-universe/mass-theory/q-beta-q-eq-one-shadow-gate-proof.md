@@ -25,16 +25,16 @@ experimental input. The classical shadow
 $\lim_{q \to 1} c_2(q) = -1$ holds trivially, as the limit of a
 constant function.
 
-**Step 2 — the $c_3$ shadow equals $J_{\mathrm{Hopf}}(1) = -2$.** The
-canonical $N = 3$ correction is anchored, per the registry anchoring
-recorded in the statement, to the Jones polynomial of the Hopf link in
-the :refterm[classical limit]{#classical-limit-functor}; at the value level for $q \ne 1$ the coefficient
-remains a near-match, which this gate does not use. It remains to
-evaluate $J_{\mathrm{Hopf}}(1)$. Work in the normalization
-$J_{\mathrm{unknot}} = 1$ with the skein relation
-$J_{L_+} - J_{L_-} = (q - q^{-1})\,J_{L_0}$.
+**Step 2 — the $c_3$ shadow equals $J_{\mathrm{Hopf}}(1) = -2$.** We
+take as hypothesis that the canonical $N = 3$ correction has, in the
+:refterm[classical limit]{#classical-limit-functor}, the value of the Jones polynomial of the Hopf link;
+for $q \ne 1$ the coefficient is only a near-match, and that is not used
+here. It remains to evaluate $J_{\mathrm{Hopf}}(1)$. Work in the normalization
+$J_{\mathrm{unknot}} = 1$ with the Jones skein relation
+$q^{-1} J_{L_+} - q\, J_{L_-} = (q^{1/2} - q^{-1/2})\,J_{L_0}$.
 
-1. At $q = 1$ the right-hand side vanishes, so
+1. At $q = 1$ the right-hand side vanishes and both coefficients on
+   the left equal $1$, so
    $J_{L_+}(1) = J_{L_-}(1)$: the evaluation at $q = 1$ is invariant
    under crossing changes.
 2. Crossing changes transform any diagram of an $n$-component link
@@ -52,7 +52,7 @@ $J(q) = -q^{1/2} - q^{5/2}$, whose value at $q = 1$ is $-2$.)
 
 **Step 3 — the gate.** The canonical ladder therefore satisfies
 $c_2(1) = -1$ (Step 1, exactly, at every $q$) and $c_3(1) = -2$
-(Step 2, via the registry anchoring). Both anchors are integers
+(Step 2, under its hypothesis). Both anchors are integers
 evaluated at $q = 1$: the test lives entirely at the fibre level,
 involves no :refterm[aether]{#aether} anchor $q_0$, and admits no experimental
 tolerance — agreement is exact or it is not. Suppose a candidate $F$
@@ -61,5 +61,4 @@ $c_3(1) \ne -2$. Then its coefficient functions disagree with the
 canonical ladder's at order $u^2$ or $u^3$ in the classical limit;
 since the $c_k$ are determined by $F$ through the $q$-difference
 kernel, $F$ does not generate the canonical ladder. The candidate is
-structurally refuted before any anchor sweep at $q_0$ — the
-formalize-first rejection. $\blacksquare$
+therefore refuted at $q = 1$, independently of any evaluation at $q_0$. $\blacksquare$

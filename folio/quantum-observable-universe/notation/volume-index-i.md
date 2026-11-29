@@ -7,7 +7,7 @@ This volume covers [Quantum Universes](#chap:qu), [Quantum Observable Universes]
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
-| [def:q-deformed-commutator](#def:q-deformed-commutator) | $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ | Quantum Observable Universes | `QOU.BraidsKnots.NsiQDeformedKernelContext.qDeformedCommutator` |
+| [def:q-deformed-commutator](#def:q-deformed-commutator) | $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ | Quantum Observable Universes | `QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator` |
 | [def:q-dilogarithm](#def:q-dilogarithm) | $q$-Dilogarithm (iterated primitive, categorical) | Quantum Observable Universes | [`QOU.QDilogarithm`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QDilogarithm) |
 | [def:q-exponential](#def:q-exponential) | $q$-Exponential (grouplike) | Quantum Observable Universes | [`QOU.QExponential`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QExponential) |
 | [def:q-heat-equation](#def:q-heat-equation) | $q$-Heat equation | Quantum Observable Universes | [`QOU.QHeatEquation`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QHeatEquation) |

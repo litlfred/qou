@@ -1,7 +1,7 @@
 import Mathlib.Tactic
 
 /-!
-# QOU.QuantumObservableUniverse.exists_axiom_1_frobenius
+# QOU.Core.exists_axiom_1_frobenius
 
 **Placeholder canonical** for content block
 [`lem:qou-exists-axiom-1`](../../../quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1.md): *Axiom 1 — Haar state gives a non-degenerate Frobenius pairing*.
@@ -9,11 +9,11 @@ import Mathlib.Tactic
 The lemma is *named* as a `Prop` over a primitive-data carrier
 (pattern C of the vacuity-fix playbook) rather than asserted via a
 self-assuming projection; the `lean.ref` URI
-`qou:QOU.QuantumObservableUniverse.exists_axiom_1_frobenius`
+`qou:QOU.Core.exists_axiom_1_frobenius`
 resolves to it.  An instance of the proposition is the open
 faithfulness claim. -/
 
-namespace QOU.QuantumObservableUniverse
+namespace QOU.Core
 
 
 /-- Carrier for the `exists_axiom_1_frobenius` data — only the
@@ -54,4 +54,4 @@ An instance of this proposition is the open faithfulness claim. -/
 def exists_axiom_1_frobenius [ctx : ExistsAxiom1FrobeniusContext] : Prop :=
     Function.Bijective ctx.pairing_map
 
-end QOU.QuantumObservableUniverse
+end QOU.Core

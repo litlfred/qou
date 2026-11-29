@@ -173,4 +173,12 @@ theorem qInt_four_eq_zero (hζ : IsPrimitiveRoot ζ 8) : qInt ζ 4 = 0 := by
 def wenzlAnnihilatorHolds (chi_lambda_at_zeta : ℕ → R) : Prop :=
   ∀ firstCol : ℕ, 4 ≤ firstCol → chi_lambda_at_zeta firstCol = 0
 
+/-- **The three level-2 witness identities together** (`prop:zeta8-witness-level2-su2`):
+    `(ζ; ζ)_7 = 8`, `ζ^k ≠ 1` for `1 ≤ k ≤ 7`, and `[4]_ζ = 0`. -/
+-- Ref: [wenzl1987] §3; [washington1997] Ch. 2
+theorem zeta8_witness (hζ : IsPrimitiveRoot ζ 8) :
+    qPoch ζ 7 = (8 : R) ∧ (∀ k : ℕ, 1 ≤ k → k ≤ 7 → ζ ^ k ≠ 1) ∧ qInt ζ 4 = 0 :=
+  ⟨qPoch_seven_eq_eight hζ, fun k h1 h7 => zeta_pow_ne_one hζ k h1 (by omega),
+    qInt_four_eq_zero hζ⟩
+
 end QOU.BraidKnot.Zeta8Witness

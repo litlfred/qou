@@ -4,4 +4,4 @@ $$
   d_q\alpha = q^{-1}d\alpha + (1 - q^{-1})\varTheta \wedge \mathcal{L}_\xi\alpha.
 $$
 
-The vertical projection $\pi_V \circ d$ becomes $\varTheta \wedge \mathcal{L}_\xi$, and $d_q^2 = q^{-1}(1-q^{-1})d\varTheta \wedge \mathcal{L}_\xi$.
+The vertical projection $\pi_V \circ d$ becomes $\varTheta \wedge \iota_\xi \circ d = \varTheta \wedge (\mathcal{L}_\xi - d\,\iota_\xi)$, which equals $\varTheta \wedge \mathcal{L}_\xi$ on horizontal forms ($\iota_\xi\alpha = 0$), and $d_q^2 = q^{-1}(1-q^{-1})d\varTheta \wedge \mathcal{L}_\xi$.

@@ -64,4 +64,4 @@ operator for the electron.*
 ## Annihilation identity (symbolic)
 
 **Proposition.**
-*$e^- \cdot e^+ = \gamma$ (the photon / identity), for all $q$.*
+*$e^- \cdot e^+ = 1$ (the identity), for all $q$.*

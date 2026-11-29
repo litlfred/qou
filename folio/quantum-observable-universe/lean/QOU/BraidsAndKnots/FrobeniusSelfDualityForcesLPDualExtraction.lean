@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
-# QOU.BraidKnot.FrobeniusSelfDualityForcesLPDualExtraction
+# QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 
 **Canonical declaration** for content block at
 [`quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts`](quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts).
@@ -16,7 +16,7 @@ non-degenerate symmetric pairing, hence self-dual; the Observation Frame `Obs_τ
 the shadow-price representative of every observable. Generic ring (§7c-clean).
 -/
 
-namespace QOU.BraidKnot
+namespace QOU.BraidsAndKnots
 
 /-- The Frobenius / Markov-trace data on an algebra `A`.
 
@@ -94,4 +94,4 @@ end FrobeniusSelfDualityForcesLPDualExtraction
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/frobenius-self-duality-forces-lp-dual-extraction.ts
 
-end QOU.BraidKnot
+end QOU.BraidsAndKnots

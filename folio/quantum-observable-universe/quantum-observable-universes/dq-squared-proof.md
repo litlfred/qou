@@ -21,3 +21,5 @@ $\mathcal{L}_\xi\varTheta = 0$ (since $\iota_\xi d\varTheta = 0$ and $\varTheta(
 $\mathcal{L}_\xi(\varTheta \wedge \mathcal{L}_\xi\alpha) = \varTheta \wedge \mathcal{L}_\xi^2\alpha$;
 the factor $\varTheta \wedge \varTheta = 0$ in $b^2\varTheta \wedge \varTheta \wedge \mathcal{L}_\xi^2\alpha$ kills this term. Hence
 $d_q^2\alpha = abd\varTheta \wedge \mathcal{L}_\xi\alpha$.
+
+Since $q$ is invertible, $ab = q^{-1}(1 - q^{-1})$ vanishes if and only if $q = 1$. Hence $d_q^2\alpha = 0$ whenever $q = 1$ or $\mathcal{L}_\xi\alpha = 0$. The converse, that $d_q^2\alpha = 0$ with $q \neq 1$ forces $\mathcal{L}_\xi\alpha = 0$, requires $d\varTheta \wedge \mathcal{L}_\xi\alpha = 0 \Rightarrow \mathcal{L}_\xi\alpha = 0$. By the Lefschetz property of the symplectic form $d\varTheta$ on $H$, wedging with $d\varTheta$ is injective on horizontal forms of degree less than half the rank of $H$, so the converse holds, for instance, when $\mathcal{L}_\xi\alpha$ is such a form; in higher degrees wedging with $d\varTheta$ has a kernel, and the converse fails in general. $\square$

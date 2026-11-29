@@ -1,0 +1,1 @@
+At the aether parameter $q_0$, the condition $E_F \gg M_B = V_B/\hbar_q^2$ under which the Borromean phase of [the two equations of state](#prop:eos-borromean-cfl) reaches the conformal limit requires $E_F \sim 749$ Skein units, which corresponds to unphysical compression.

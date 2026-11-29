@@ -267,4 +267,13 @@ theorem qNormal_orthogonal {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
     simpa using hB.eq (T v) v
   rw [map_sub, h1, h2, sub_self]
 
+/-- **`prop:q-normal-perpendicular`, both parts.** On the two-dimensional block of `H₃(q)`,
+`N(V)² = −(1 − h²)(3 + h²)` for `V = σ₀σ₁⁻¹`; and for any symmetric bilinear form `B`
+preserved by an invertible linear map `T`, `B v (N(T) v) = 0` for every `v`. -/
+theorem q_normal_perpendicular {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) :
+    qNormal (V q) * qNormal (V q) = (-(1 - hq q ^ 2) * (3 + hq q ^ 2)) • (1 : Matrix _ _ K) ∧
+    ∀ {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M), B.IsSymm →
+      ∀ T : M ≃ₗ[K] M, (∀ u v, B (T u) (T v) = B u v) → ∀ v : M, B v (T v - T.symm v) = 0 :=
+  ⟨qNormal_sq hq0, fun B hB T hT v => qNormal_orthogonal B hB T hT v⟩
+
 end QOU.Confinement.PhotonPairPolygon

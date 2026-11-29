@@ -21,27 +21,30 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 2,
+  "candidates": 4,
   "by_kind": {
    "proposition": 1,
-   "remark": 1
+   "remark": 1,
+   "definition": 1,
+   "corollary": 1
   },
-  "formalization_candidates": 1,
+  "formalization_candidates": 3,
   "by_domain": {
-   "math": 2
+   "math": 4
   },
   "by_evidence_kind": {
-   "deductive-proof": 1,
-   "explanatory": 1
+   "deductive-proof": 2,
+   "explanatory": 1,
+   "definition": 1
   },
   "by_evidence_location": {
-   "in-paper": 1,
+   "in-paper": 3,
    "elsewhere": 1
   },
   "by_lean_status": {
-   "unformalized": 1
+   "unformalized": 3
   },
-  "needs_lean_proof": 1
+  "needs_lean_proof": 2
  },
  "candidates": [
   {
@@ -92,6 +95,51 @@
    "block_id": "rem-sec-025-02",
    "block_iri": "library/arxiv-1705.10485v2/blocks/rem-sec-025-02",
    "claim_id": "arxiv-1705.10485v2#remark:60"
+  },
+  {
+   "claim_domain": "math",
+   "section_file": "sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md",
+   "section_title": "Cumulants, zone of control and Kolmogorov bound",
+   "pages": "28-31",
+   "external_refs": [],
+   "lean_decls": [],
+   "lean_status": "unformalized",
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "28",
+   "name": "uniform bounds on cumulants",
+   "statement": "Let (S_n) be a sequence of (centered) real-valued random variables. (S_n) admits uniform bounds on cumulants with parameters (D_n, N_n, A) if, for any r >= 2, |kappa^(r)(S_n)| <= N_n r^(r-2) (2 D_n)^(r-1) A^r.",
+   "evidence_kind": "definition",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Definition 28 (label def:virtual), sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md (p. 28-31)",
+   "formalization_candidate": true,
+   "formalization_note": "Hand-added 2026-11-29 (extraction missed it): hypothesis of Corollary 30, cited by QOU. Numbering from the svmult envcountsame shared counter, recounted from source/files/speed_wide.tex.",
+   "route_to": "formalizer",
+   "claim_id": "arxiv-1705.10485v2#definition:28",
+   "needs_lean_proof": false
+  },
+  {
+   "claim_domain": "math",
+   "section_file": "sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md",
+   "section_title": "Cumulants, zone of control and Kolmogorov bound",
+   "pages": "28-31",
+   "external_refs": [],
+   "lean_decls": [],
+   "lean_status": "unformalized",
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "30",
+   "name": "Berry-Esseen bound from uniform cumulant bounds",
+   "statement": "Let S_n be a sequence with uniform bounds on cumulants with parameters (D_n, N_n, A) (Definition 28) and let Y_n = S_n / sqrt(Var(S_n)). Then d_Kol(Y_n, N(0,1)) <= (76.36 A^3 / sigma~_n^3) sqrt(D_n / N_n), where sigma~_n^2 = Var(S_n)/(N_n D_n) (so sigma~_n^2 <= 2A^2). Remark 31 refines this to d_Kol <= 27.55 ((A/sigma~_n)^3 + A/sigma~_n) sqrt(D_n/N_n).",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "evidence_locator": "Corollary 30 (label cor:Cumulants_Kol), proof via Lemma 29 and Theorems 19-20, sections/sec-017-41-cumulants-zone-of-control-and-kolmogorov-boun.md (p. 28-31)",
+   "proof_excerpt": "We can apply Theorem [thm:kolmogorov], choosing gamma=1, and lambda=0.193. It yields a constant smaller than 77.911. ... The best constant is then obtained with rho=6.79 and lambda=0.185.",
+   "formalization_candidate": true,
+   "formalization_note": "Hand-added 2026-11-29 (extraction missed it). Cited by QOU as a named Lean hypothesis (Cited result: arxiv-1705.10485v2#corollary:30).",
+   "route_to": "formalizer",
+   "claim_id": "arxiv-1705.10485v2#corollary:30",
+   "needs_lean_proof": true
   }
  ]
 }

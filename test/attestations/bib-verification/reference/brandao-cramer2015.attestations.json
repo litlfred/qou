@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "brandao-cramer2015",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 515,
+      "entry": {
+        "source": {
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1502.03263"
+        },
+        "id": "brandao-cramer2015",
+        "status": "unreviewed",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Requested as a cited result for a QOU Lean hypothesis (thread claude/project-thread-z2x41a).",
+          "keyResults": [
+            {
+              "locator": "Lemma 8 (Sec. V D, Auxiliary Lemmas)",
+              "statement": "Quantum Berry-Esseen: on {1..n}^d with N = n^d > 1, H k-local, rho with (xi,z)-exponentially decaying correlations, sup_x |F(x) - G(x)| <= Delta ln^{2d}(N)/sqrt(N), Delta = C_d (max{k,xi}(z+1))^{2d} /(sigma/sqrt N) * max{1/(max{k,xi}(z+1) ln N), 1/(sigma^2/N)}.",
+              "useForFolio": "Quantum analogue of the classical Berry-Esseen input; the paper attributes it to an unpublished Cramer-Brand\u00e3o-Guta manuscript and does not prove it.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T00:00:00Z"
+        },
+        "note": "NOT ingested: arxiv.org refused by the egress proxy (HTTP 403). Statement transcribed from a web-fetch of the arXiv PDF; re-check verbatim against the PDF when it can be fetched.",
+        "verified_at": "2026-11-29T00:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        }
+      }
+    }
+  ]
+}

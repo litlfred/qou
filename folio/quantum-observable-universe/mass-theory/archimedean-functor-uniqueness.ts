@@ -46,6 +46,11 @@ export default proposition({
   },
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration archimedean_functor_uniqueness takes the Bloch--Suslin uniqueness as a class field and applies it to real functions on $\\mathbb{R}$; uniqueness on $\\mathbb{C} \\setminus \\{0, 1\\}$, and its derivation from (C1) and (C2), are not formalised.",
+    },
+    {
       kind: "note",
       date: "2026-11-21",
       body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner: fix issues): Hypothesis (C1) ended \"together with the archimedean limit\n   ([$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).\"; the same conjecture is already the block's opening conditional banner.",
