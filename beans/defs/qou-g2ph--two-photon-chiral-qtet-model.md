@@ -7,7 +7,7 @@ priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-11-29T19:50:00Z
+updated_at: 2026-11-29T20:00:00Z
 parent: qou-tpzf
 ---
 
@@ -19,3 +19,14 @@ Interface for item (f), from the Kirchhoff thread: MathlibExt.Electrical TriLeve
 - **3D Kennelly lemma: proved.** QOU/BraidsAndKnots/StellarTetrahedron.lean, PR to the merge train. `star_mesh_equal`: a star with n equal legs w reduces to a mesh of conductance w/n (n = 3 is Kennelly's rule, n = 4 the tetrahedron). `stellar_tet_exact`: the 1→4 refinement (centroid legs w, each of the six edges reduced by w/4) Kron-reduces exactly back to K4 with conductance g. `refined_positive`: the refinement stays positive for 0 < w < 4g.
 - **Consequence.** A q-ball is a triangulated sphere surface with inner tetrahedra. Refining it by 1→3 on faces (Kirchhoff thread, stellar_refine_exact) and 1→4 on cells gives a Kron-exact tower, so effective resistances between old vertices are the same at every level. The photon-to-photon transfer is then well defined at the limit, and the 2–3 move ambiguity is removed by fixing the refinement scheme. Still to check: doing both steps in one level. Cell centroids form an independent set, so eliminate them first, then the face centres. A shared face must be refined identically from both sides.
 - **The braid-current to TL link exists in the corpus. The earlier "gap" was wrong.** QOU/GrobnerShirshov/ElectricalTL.lean (#10381, thread "Explore braid relations as graph rewrites") shows that the Lam–Pylyavskyy electrical relation u1(a)u2(b)u1(c) = u2(bc/D)u1(D)u2(ab/D), which is the star–triangle (Kron) move, holds in TL3(d) exactly when d = 0, or on the locus D = b. For a = b = c that locus is 1 + d a + a^2 = 0, the uniform Kauffman-bracket crossing. MathlibExt/Electrical/NonabelianKron.lean has `electrical_braid` (#10404). The Kauffman–Lins recoupling behind the q-tetrahedron 6j lives in the same TL algebra, with d = −(A^2 + A^−2). So braid relation, star–triangle and one Kron step are the same relation on that locus. Next: state it for the QTet face, and check whether the photon colour-2 channel lies on that locus.
+
+## Review of an external analysis (owner-forwarded, 19:55Z), checked 20:00Z
+- **(a) The 9-channel matrix is CONFIRMED numerically.** The unitary recoupling matrix for four colour-2 legs, channels {0,2,4}, with d = q + 1/q and Δ2 = d²−1, Δ4 = d⁴−3d²+1:
+  - U00 = 1/Δ2, U02 = 1/√Δ2, U04 = √Δ4/Δ2;
+  - U22 = (d²−3)/(d²−2), U24 = −√Δ4/(√Δ2 (d²−2)), U44 = 1/(Δ2 (d²−2)).
+  
+  It matches the exact quantum Racah 6j at q = 3/2 and q = 5/4, and U·Uᵀ = I there (/tmp script; port to computations/probes). At d² = 3 the channel U22 vanishes. Next: Lean orthogonality over ℚ(d), with s2² = Δ2 and s4² = Δ4 as hypotheses, so no Real.sqrt is needed.
+- **Coupled 1→3 + 1→4 leakage: CORRECT, and standard.** The Schur complement onto the old vertices puts a positive entry between any two old vertices joined through eliminated vertices. When both cells and the shared face are refined, the interior new vertices form one connected set that touches both apexes, so a 4L–4R coupling appears that the original lacks. That refinement is not Kron-exact. Use 1→4 on cells only, or 1→3 on surface faces only.
+- **"2–3 move cured by reweighting": WRONG as stated.** Both complexes have the same 5 vertices and no interior vertex. Their response matrices are their Laplacians, and these are equal only if the new axial conductance is 0. Matching the single apex resistance (g0 + 3/2·g' = 3/2) is a tuning of one number, not an invariance. The 2–3 move is not a Kron move.
+- **(e) "ILP ⇔ QTet positivity is literal": OVERSTATED.** It is true that the two-row Hecke irreps are the ones that survive in TL, with trunk colour n−2k, so both sides live in the same TL sectors. It is also true that Δc > 0 for real q > 1. But the ILP asks for the signs of characters of specific words, and positive quantum dimensions do not imply those. Plausible route, unproved.
+- **(b) twist.** θ_c − θ_c⁻¹ = 0 for generic A only when c = 0: correct. Their θ2 = q², θ4 = q⁶ uses q = A⁴. With θ_c = (−1)^c A^{c(c+2)} the values are A⁸ and A²⁴, so fix one convention before use. The link to writhe in the γγ reduction is [S].
