@@ -1,0 +1,27 @@
+---
+# qou-spr1
+title: "Sprint cycles: swarm manager, merge train, handover and a near-final build per sprint"
+status: todo
+type: feature
+priority: high
+created_at: 2026-11-29T19:40:00Z
+updated_at: 2026-11-29T19:40:00Z
+related: [qou-s028]
+---
+
+Owner, 2026-11-29 19:38Z: "keep merging and i want a near final build on currnent sprint (add bean to create srpint cycles w/ swmar mananger, handover, etc.)". Also: "just make sure abrupt shutfowns are coming" — sessions end without warning when budget runs out.
+
+Make the 2026-11-29 merge-train day a repeatable cycle:
+1. **Sprint open**: a swarm manager names the sprint goal, the threads, and one merge-train owner (owner rulings 2026-11-29 17:39Z "Merged train so things don't collide" and 18:24Z "Open PR's merge when green and ready for anything that is incoming").
+2. **During**: threads open PRs and mark them ready; only the train merges (sweep: `/mnt/project-files/merge-log/sweep.sh`); re-pin at most every 15 min (each qou main push restarts a ~40 min site build); after any references.bib conflict, check brace depth 0 and no duplicate keys (a dropped brace broke every PDF 17:28–18:31Z, fixed in qou#10422).
+3. **Sprint close**: one re-pin, one site + PDF build from that main, verified on gh-pages ("Publish qou <sha>" and "paper PDFs at <sha>" commits).
+4. **Handover, continuously** (abrupt shutdown is the normal case): append each merge and re-pin to the merge log as it happens; keep this bean and the log as the restart point; no state only in a session.
+
+## Handover state at 19:40Z
+- qou main after re-pin 21 (#10434, 4ecda46): pins cat-harness 5756e29, tools 233b871, core 16c7e31, sci 31cb0cb. folio-assistant keeps sci 8216256.
+- Log: /mnt/project-files/merge-log/merge-log-2026-11-28.md (passes 14–18).
+- Open drafts left alone: qou#10309, #10305, #10162, #10153, #10137, #10117, #9400; cat-harness#1442; sci#220.
+- Known QA debt: sci#255's model-estimates-with-error has no committed command (gen-skill-commands); BringSchwingerNormalizationDerivationReal has a duplicate declaration on main; site QA job fails on unresolved links (advisory).
+
+## Done when
+A sprint-cycle process (BPMN or skill) exists with the four phases above, names the swarm-manager and merge-train roles, and one sprint has been run through it ending in a verified site + PDF build.
