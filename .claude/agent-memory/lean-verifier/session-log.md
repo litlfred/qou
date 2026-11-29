@@ -519,3 +519,8 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 ## 2026-11-29 — ChainLocalDP.lean (Mathlib-only file), no restore needed
 - STABLE: a file importing Mathlib only verifies against the root `.lake/packages/*/.lake/build/lib/lean` already present (3744 mathlib oleans); no cache fetch, ~3 s per run.
 - TRAP (v4.24.0 Mathlib): `List.Chain'` / `chain'_reverse` / `chain'_cons'` are deprecated -> `List.IsChain`, `isChain_reverse`, `isChain_cons'`. `∑ x : α, f` needs `Mathlib.Algebra.BigOperators.Group.Finset.Basic`. Defs valued in `ℕ∞` with `Finset.inf` need `noncomputable section` (instCompleteLinearOrderENat has no code).
+
+## 2026-11-29 — MatrixTestCertificate.lean (Mathlib-only), fresh container, no hook
+- STABLE: toolchain via GitHub release zip `github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.zip` (730 MB, 27 s), unzipped to `/tmp/lean-tc/lean-4.24.0-linux`; `by decide` + `#eval` smoke test exit 0.
+- BASELINE (2026-11-29): throwaway-repo fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` head `7c61a1ba876` 4m29s (2.1 G, 24 parts); streamed extract PIPESTATUS 0 0; root mathlib 3697 oleans; net disk +11 G.
+- TRAP: `unknown tactic` at a `linarith`/`nlinarith` line = the tactic is not imported (BigOperators/Chebyshev/Matrix.Mul do not pull `Mathlib.Tactic.Linarith`; `ring`/`gcongr` are). The error reads like a parse failure; add the import.
