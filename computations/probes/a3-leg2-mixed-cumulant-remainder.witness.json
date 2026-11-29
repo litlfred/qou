@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath+fraction",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-29T02:54:40.515887+00:00",
-  "commitSha": "8dcfbb845023cda7571f34ac6cec0436d57e7e89",
+  "computedAt": "2026-11-29T03:03:14.488117+00:00",
+  "commitSha": "28b77f3d470871abde14b2935805e5caf1bbf272",
   "assertions": [
     {
       "name": "mixed_cumulant_jet_matches_centred_formulas_and_complex_step_85dps",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 16,
   "computation": "a3-leg2-mixed-cumulant-remainder",
   "scriptFile": "a3_leg2_mixed_cumulant_remainder_probe.py",
   "scriptHash": "e92d2f8221a6",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "28b77f3d470871abde14b2935805e5caf1bbf272",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
