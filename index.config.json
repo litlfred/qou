@@ -168,7 +168,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "ca9508ed6526896a8555b29c5af187a8cca0496d",
+          "ref": "d7a0a6247f592bdb0c61add46b91c74380031744",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -186,9 +186,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-28",
-              "ref": "ca9508ed6526896a8555b29c5af187a8cca0496d",
-              "evidence": "litlfred 2026-11-28T17:41:05Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqg7GnQ71hCk5owA2VKn9E3yT: \"repin and merge what gereen and ready. window 24 hrs\" (standing approval to 2026-11-29T17:41Z). Re-pin 5: folio-assistant-core main c27f16a (#889 book style 73ecad7, #887 locale pages), cat-harness-tools main ca9508e (#2544 publishUntranslated), folio-assistant-sci main e26af99 (#237 lean-library-ingestion command)."
+              "on": "2026-11-29",
+              "ref": "d7a0a6247f592bdb0c61add46b91c74380031744",
+              "evidence": "litlfred 2026-11-29T00:59:14Z, decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqgQsUNQdSLE7U7kVSUsGXx9E in thread 'Make translation-status pages useful': chose 'Yes, open, merge, republish' on 'Open a qou PR re-pinning cat-harness-tools so the qou site gets the new pages?' Brings cat-harness-tools #2547 (translation-status pages show strings, stats and languages)."
             }
           }
         }
