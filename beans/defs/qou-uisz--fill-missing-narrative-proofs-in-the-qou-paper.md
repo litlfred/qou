@@ -26,3 +26,6 @@ Holder: thread "Fill missing narrative proofs and review voice" (session_01Qmmkt
 3. Excluded: no mathematical edits by agents (owner items listed in fix/batch-N.json instead). Platform rule provable-narrative-proof is folio-assistant-sci#252 (draft, CI green).
 4. Lease table: | /home/claude/qou (container) | claude/project-thread-n8icnu | — | this thread | none |
 If this thread stops before pushing: re-run the fix swarm from the voice-review JSON; the fix/batch-N.json files record what each agent changed.
+
+## checkpoint: qou-uisz 2026-11-29T15:35Z
+Voice-fix swarm finished; all 8 batches recorded in /mnt/project-files/narrative-proofs-2026-11-29/fix/. Pushed as qou PR #10349 (draft, branch claude/project-thread-n8icnu, head ea0a5c6). Owner items (58 math-error, 111 not-a-proof, 11 empirical-needed, 11 citation, 392 misalignment) in /mnt/project-files/narrative-proofs-2026-11-29/owner-items.md; next work is per-item maths fixes (owner allowed auto PRs until 2026-11-30 03:20Z).
