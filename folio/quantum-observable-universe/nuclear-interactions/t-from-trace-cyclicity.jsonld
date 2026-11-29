@@ -6,13 +6,13 @@
       "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-t-from-trace-cyclicity",
+  "@id": "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:t-from-trace-cyclicity",
-  "kind": "conjecture",
+  "label": "prop:t-from-trace-cyclicity",
+  "kind": "proposition",
   "title": "Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure",
@@ -31,12 +31,9 @@
     "duality-d8",
     "markov-trace-cyclicity",
     "word-reversal",
-    "cpt-decomposition",
-    "axiom-class",
-    "open-problem",
-    "conditional-on-class"
+    "cpt-decomposition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicity",
+  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_timeReversal",
   "text": "t-from-trace-cyclicity.md",
   "provenance": "authored"
 }
