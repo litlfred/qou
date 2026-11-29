@@ -248,3 +248,17 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **Paper bridge (owner cards 22:2xZ).** `rem:waist-pairing-bridge` placed before operator-selection-lp; derives the block-wise cone and says beside it that it is not the Gram cone. Drafted, validated, uncommitted (branch claude/waist-pairing-bridge-2026-11-29). No existing block changed.
 - **Owner criterion for switching (22:2xZ, verbatim).** "If it keeps the low hadrons stable and or improve the calculations then we switch. If not then we investigate why."
 - **Next.** (1) Which scorecard numbers depend on the cone; redo those under the block cone and diff. (2) Low hadrons (p, n, π, light mesons) and Z = 1–20 under both cones. (3) Add options and impacts to the bridge remark; owner-rulings rows; PR. (4) Publish run: gates raw-float64, authors-note-coverage, lp-dual-backend failed (post-merge QA, not blocking); deploy status being checked.
+
+## Progress 22:40Z: switch test on low hadrons. Result: the block cone destabilises p and n
+- **Scorecard dependence.** Of the 20 scorecard witnesses, only gg-hadron-datum-table uses the operator-selection LP, and only as a stability certificate on its rows. No scorecard mass number is a function of the cone. So "redo the scorecard" reduces to the stability column of that table.
+- **That table already carries all three cones** (Gram LP, all-Specht, 2-row quotient) at q_p. Low-hadron verdicts (min margin; χ_[3], χ_[2,1], χ_[1,1,1]):
+  - pion σ₀² : Gram ✓ 0.52; 2-row ✓ 1.02; all-block ✓.
+  - nucleon bare (σ₀σ₁⁻¹)³ : all three ✓.
+  - **proton uud** : Gram ✓ 0.538; 2-row ✗ (χ_[2,1] = −2.81); all-block ✗ (χ_[1,1,1] = −7.39).
+  - **neutron udd** : Gram ✓ 0.386; 2-row ✗ (χ_[2,1] = −3.72); all-block ✗ (χ_[1,1,1] = −9.11).
+  - vertices σ₀σ₁⁻¹ and its square: Gram ✓, block ✗ (χ_[2,1] < 0).
+  - four-photon (1 − q⁻¹hV)⁴: Gram ✗ (−0.41), block ✓.
+- **Owner criterion applied.** The switch does not keep the low hadrons stable (p and n fail even the 2-row cone), so: do not switch; investigate why.
+- **Why (first reading, [L] facts plus one [S] question).** The block cone is necessary for paired states x x† (#10461). The p and n normal forms are one-sided words, not of that form, so failing the block cone is no contradiction. Their pairings p p†, n n† pass it automatically. Open [S] question: is the bound nucleon the one-sided word (Gram test) or its paired closure (block test)?
+- **Corrections to the forwarded 22:31Z text.** (1) The 2-row column was already run in #10468 and still differs from Gram (confinement σ₁⁻², electron σ₀⁻¹, H–H σ₀), so the jump is not only [1,1,1] parity. (2) The closure of Δ₃ = σ₁σ₀σ₁ is the Hopf link, not the trefoil (conjugate to σ₁σ₁σ₀, destabilise). (3) The zero weight on [1,1,1] means tr_M factors through the TL₃ quotient (Jones), which is correct.
+- **Plan.** Keep the Gram LP as the primary rule; report the block cone beside it as a diagnostic in rem:waist-pairing-bridge with this table. Next: test p p† and n n† and the hadron table under "paired closure" to answer the [S] question.
