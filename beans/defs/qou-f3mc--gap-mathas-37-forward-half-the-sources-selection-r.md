@@ -1,13 +1,13 @@
 ---
 # qou-f3mc
 title: 'GAP: Mathas 3.7 forward half -- the source''s selection rule for the inductive step is wrong; find a correct one'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T15:03:40Z
-updated_at: 2026-10-04T15:14:54Z
+updated_at: 2026-11-29T10:35:25Z
 parent: qou-hqo3
 ---
 
@@ -466,3 +466,8 @@ attempts failed to find and whose negatives say no label-naming rule can work.
     3.7 forward    proved modulo Bjorner-Brenti Thm 2.1.5, nothing else
     (a) (b) (c)    all done
     (d)            the one Mathlib-scale piece
+
+
+
+## 2026-11-29 — closed after merge of #10289 (Stability drain check)
+Mathas37TranspositionSelectionRule.lean has dominance_to_bruhatLe_repaired; UPDATE 8's sorryAx note is now outdated. File lives in HeckeTemperleyLieb/, not BraidKnot/. Checked on main by reading files (sorry/admit/axiom grep clean); not compiled in this check. Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

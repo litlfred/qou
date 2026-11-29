@@ -10,7 +10,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-11-29T10:26:51Z
+updated_at: 2026-11-29T10:35:26Z
 parent: qou-dxbw
 ---
 
@@ -90,3 +90,8 @@ parent: qou-dxbw
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-11-29 — Slice 2 merged (#10287)
+HochschildCochainCupAndGerstenhaber.lean on main. Everything else in M7 remains (Čech LES, gerbes, k-forms, 2-Stokes, surreal transfer, q-Borel, Carleman, conic SDP).

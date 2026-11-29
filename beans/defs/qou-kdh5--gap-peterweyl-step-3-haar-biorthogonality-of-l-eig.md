@@ -1,11 +1,11 @@
 ---
 # qou-kdh5
 title: 'GAP: Peter–Weyl step 3 — Haar biorthogonality of L-eigenbases on dual components (Lean)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-27T23:10:57Z
-updated_at: 2026-11-29T10:23:43Z
+updated_at: 2026-11-29T10:35:25Z
 parent: qou-rtxm
 ---
 
@@ -21,3 +21,8 @@ Not established: any Lean proof. Candidate route: h o X± = 0 (q_ns_haar_field_i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-11-29 — closed after merge of #10284 (Stability drain check)
+q_ns_peter_weyl_haar_complete.lean: haarState diag ne_zero, peterWeylBasis, dual biorthogonality (assumes q non-torsion). Checked on main by reading files (sorry/admit/axiom grep clean); not compiled in this check. Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

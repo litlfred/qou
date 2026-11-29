@@ -1,13 +1,13 @@
 ---
 # qou-c1ln
 title: 'LEAN: discharge the C1 connection results that are only numerical'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T22:20:00Z
-updated_at: 2026-11-24T03:03:21Z
+updated_at: 2026-11-29T10:35:26Z
 parent: b9cj
 ---
 
@@ -286,3 +286,8 @@ elsewhere in the same corpus*, and both were read as current by a later agent
 systemic look — a stale-summary check has no owner today.
 
 Algebraic layer of Rows 4 & 6 proved sorry-free in C1ConnectionAlgebraicIdentities.lean (8bddf72a4dd).
+
+
+
+## 2026-11-29 — closed after merge of #10280 (Stability drain check)
+C1ConnectionAnalyticDischarge.lean + MultiplicativeEllipticLiouville.lean cover rows 4-6. Caveat: identities proved on the punctured disc only; row 5 shows poles lie in the two orbits. Checked on main by reading files (sorry/admit/axiom grep clean); not compiled in this check. Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

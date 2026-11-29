@@ -1,13 +1,13 @@
 ---
 # qou-dk7p
-title: 'Analytic / transcendental strangulation'
+title: Analytic / transcendental strangulation
 status: in-progress
 type: milestone
 priority: high
 tags:
     - constructive
 created_at: 2026-11-27T14:50:12Z
-updated_at: 2026-11-28T19:32:35Z
+updated_at: 2026-11-29T10:35:26Z
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"
@@ -35,3 +35,8 @@ BASELINE: re-measure before quoting.
 9. Classical.choose in model definitions; Float in 3 files.
 
 Related: knot-volume thread (analytic squeeze), dilog-Bloch thread (algebraic Bloch group), observer-intent thread (h-adic).
+
+
+
+## 2026-11-29 — batches S2 (#10286) and S2d (#10291) merged
+S2b (#10292) still open; transcendental-boundary-baseline.json lists 316 modules. Items 1-9 still wait on owner options.
