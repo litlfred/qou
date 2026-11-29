@@ -2338,3 +2338,5 @@ import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Photon
 import HeckeTemperleyLieb.MixedCumulantTiltBounds
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
+import QOU.FluidDynamics.q_ns_peter_weyl_haar_complete
+import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
