@@ -1,0 +1,33 @@
+---
+# qou-dsmi
+title: 'What is τ: lepton word via linking-number generation grading'
+status: todo
+type: task
+created_at: 2026-11-29T14:13:24Z
+updated_at: 2026-11-29T14:13:24Z
+parent: qou-8lxd
+---
+
+Owner work item 2026-11-29: "what is τ". Ruling row on PR #10328 (commit d2c8dc71a7d): linking number = generation (G1) adopted; τ is a T(2,6)-type lk-3 closure, chosen between two classes by a pre-registered tie-break. Until it reports, the C0 ruling is superseded and no single word is ruled. Sibling of qou-pvu4 (that bean is the m_τ MASS gap; this one is the WORD).
+
+Photon form (STRICT): 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹.
+
+## Live candidates (both open)
+- **K5**: w = 5 class, contains C2a = σ₀⁶σ₁⁻¹ (T(2,6), lk 3).
+- **K7**: w = 7 class, rotations of σ₀⁵σ₁σ₀.
+- Tie-break, pre-registered before any computation: /mnt/project-files/lepton-ratio-2026-11-29/tau-tiebreak/prereg-tiebreak.md. Order: T1 gauge match (fixed from e and μ only), then T2 next-order J. Writhe-nearest-3 is excluded because its outcome was already seen. If neither separates, τ stays two-way open.
+
+## Deliverable: coupling table (owner 2026-11-29)
+Columns: observed / QOU status / rep-theory / guessed, for e, μ, K5, K7. Rows: γ, Z, W±→ν_τ, Higgs Yukawa. For each vertex: first-order behaviour, and whether it derives from Lie-algebra or braid relations. Producer: Front D, output /mnt/project-files/lepton-ratio-2026-11-29/tau-sm/.
+
+## Old candidates, kept, with why ruled out (owner: "keep old candidates too")
+- **C0** = σ₀²σ₁⁻¹σ₀σ₁⁻¹ (Whitehead; w 1, lk 0), the earlier ruled τ: lk 0 is not generation 3 under G1; fails J; no connector volume. Superseded, not deleted.
+- **C1** = Δ⁵: conflicts with μ; fails J.
+- **C2b**: fails J; its w = 7 class survives only through rotations (that is K7).
+- **C3a/b/c**: fail J.
+- **G2** (G1 plus a writhe-3 requirement): empty set, inconsistent with J.
+- **G3** (transposition flavour): proved impossible as an observable grading, scope (b). G4a/G4b: no third lepton.
+Evidence: /mnt/project-files/lepton-ratio-2026-11-29/tau-derivation/report-7B.md and grade7b.out.
+
+## Done when
+The tie-break reports, a ruling row names K5, K7 or "two-way open", and the coupling table is filled. Stays open while the identification is a conjecture.
