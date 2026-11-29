@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-11-29T15:28:22Z
+updated_at: 2026-11-29T15:38:06Z
 parent: qou-dk7p
 ---
 
@@ -76,3 +76,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-29 — gap drain
 4_1 all-N positivity at every Galois conjugate is already proved on main (kashaev_complex_ge, KashaevHermitianCertificate.lean; kashaev_complex_ge_sq_add_sq, KashaevReflection.lean), re-verified lean-direct exit 0, standard axioms only. 8_18 / 10_123 uniform-in-N still open. New, numeric only (branch claude/gap-pc7n-positivity-2026-11-29, 802de572372): eigenvalue-only transfer-matrix certificate fails (N=6 gives −3.86 vs true 89; matrix not diagonalisable, Jordan blocks). Next: exact Jordan structure over Q(ζ_N) for N=3..7, or pair 8_18 Habiro terms as the 4_1 reflection identity does. Report: /mnt/project-files/gap-drain-2026-11-29/qou-pc7n/report.md.
+
+
+## 2026-11-29 round 2
+Jordan route is a scope-(a) negative (branch @ dca422b13e6; report /mnt/project-files/gap-drain-2026-11-29/qou-pc7n/report-round2.md): unit part sign varies across conjugates and non-unit spectrum has unit-modulus eigenvalues. N=3 is exact: λ^m+λ^{-m}−2−2m² with λ+1/λ=5. Next: dominance bound; small Lean target = positivity of that N=3 formula for all m.
