@@ -1,6 +1,6 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-11-29T01:36:49Z",
+  "pinnedAt": "2026-11-29T01:56:19Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
@@ -20,7 +20,7 @@
     {
       "harness": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "ref": "f00d12407f1a12049c99dad55f40e804482ac1be"
+      "ref": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409"
     },
     {
       "harness": "bootstrap",
@@ -136,7 +136,7 @@
     {
       "instance": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "sha": "f00d12407f1a12049c99dad55f40e804482ac1be",
+      "sha": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409",
       "upstreamRoot": "",
       "path": "cat-harness-tools",
       "via": "cat-harness-tools",
@@ -150,7 +150,7 @@
           "id": "*",
           "path": "cat-harness-tools",
           "upstreamPath": ".",
-          "treeDigest": "9511ee5cf0e22aa332d3aa2f8452c0646580ab95251cf97070678cbcd10cdc91",
+          "treeDigest": "44b0b88b18f9645c6e702527f657e8fd2dea06504d33620e791930391dc0bff9",
           "files": 5104
         }
       ],
@@ -158,7 +158,7 @@
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-11-29",
-        "ref": "f00d12407f1a12049c99dad55f40e804482ac1be",
+        "ref": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409",
         "approver": "declared"
       }
     },
