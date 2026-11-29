@@ -27,3 +27,8 @@ Plan (waiting on owner's option pick): inventory per file first (generic vs QOU-
 
 ## 2026-11-29 reconciliation with the approved layout
 The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lref) keeps six Tier-B Reservoir libs. Tier-B files must NOT move into MathlibExt. Batch-1 plan withdrawn (7 of 8 files were Tier-B). Remaining scope inside the layout: (1) MathlibExt->QOU import leaks in FiveTwoRogersReflection and BorelSingularity; (2) three MathlibExt locations with two namespace styles; (3) scratch files scratch_matrix, CheckAbs, scratch_lean; (4) generic QOU/ files to the lib named in docs/audits/2026-11-24-lean-reservoir-module-map.json. Owner card posted; recommended (1)+(3) first.
+
+## 2026-11-29 progress (owner chose option C: A, B, then QOU/ files by map)
+- A done: PR #10386 (issue #10383). Moved BorelSingularity, FiveTwoRogersReflection, FiveTwoAbelFiveTerm to QOU/Transcendental/MathlibExt; scratch files to the fsh-guts branch. Lean-direct 81/81 ok.
+- B: QOU/MathlibExt/{PL,OctonionDerivations} are compat shims, not misplaced (moving them would leak). Remaining naming question on an owner card: 285/342 files, 3955 decls in QOU.* namespaces.
+- C: the 2026-11-24 module map is fully applied (0 modules still at an old path the map moves). 64 pure-math files sit in lib QOU by that map; moving them needs a new classification (owner call).
