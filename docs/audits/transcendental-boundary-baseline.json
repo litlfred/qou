@@ -201,13 +201,6 @@
    "real-completion",
    "transcendental-function"
   ],
-  "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": [
-   "analysis"
-  ],
-  "HeckeTemperleyLieb/KZTwoStrandHecke.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
   "HeckeTemperleyLieb/SeminormalV21Trace.lean": [
    "real-completion",
    "transcendental-function"
@@ -373,20 +366,6 @@
    "analysis"
   ],
   "MathlibExt/JensenZeroCounting.lean": [
-   "analysis"
-  ],
-  "MathlibExt/KZHolonomy/BraidGeometry.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "MathlibExt/KZHolonomy/FlatTransport.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "MathlibExt/KZHolonomy/KZForm.lean": [
-   "analysis"
-  ],
-  "MathlibExt/KZHolonomy/LinearODE.lean": [
    "analysis"
   ],
   "MathlibExt/LiouvilleThird.lean": [
@@ -566,9 +545,6 @@
   ],
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": [
    "transcendental-function"
-  ],
-  "QOU/BraidsAndKnots/Flat2D.lean": [
-   "analysis"
   ],
   "QOU/BraidsAndKnots/FuchsianAnalytic.lean": [
    "analysis",
@@ -826,37 +802,6 @@
   ],
   "QOU/MassTheory/IntraOrderingInvariance.lean": [
    "transcendental-function"
-  ],
-  "QOU/MassTheory/KZHolonomy/ArtinGeneration.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/BraidGauge.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/ConfConnected.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/ConfGeneric.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/ConfRegions.lean": [
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/KZHolonomy/Continuity.lean": [
-   "analysis",
-   "transcendental-function"
-  ],
-  "QOU/MassTheory/KZHolonomy/FlatCocycle.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/FlatGauge.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/ODETransport.lean": [
-   "analysis"
-  ],
-  "QOU/MassTheory/KZHolonomy/SmoothGauge.lean": [
-   "analysis"
   ],
   "QOU/MassTheory/KZUnitModulusPrune.lean": [
    "transcendental-function"

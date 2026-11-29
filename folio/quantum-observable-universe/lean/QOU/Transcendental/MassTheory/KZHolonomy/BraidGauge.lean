@@ -1,6 +1,6 @@
-import QOU.MassTheory.KZHolonomy.SmoothGauge
-import HeckeTemperleyLieb.KZHolonomy.BraidRep
-import QOU.MassTheory.KZHolonomy.ConfConnected
+import QOU.Transcendental.MassTheory.KZHolonomy.SmoothGauge
+import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
 import MathlibExt.LocalCocycleGenerated
 
 /-!
