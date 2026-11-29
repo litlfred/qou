@@ -53162,9 +53162,10 @@ The categorical split maps onto the Strutinsky energy decomposition <code class=
 <div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:habiro-residue-sum-equivalence"></a>
 <a class="fa-block-kind" href="../../en/quantum-observable-universe/assets/#proposition" title="Every 命题 in this document">命题</a> <strong>Habiro completion ≡ Gröbner–Shirshov residue spectral sum (equivalence).</strong> <em>Let <code class="language-math math-inline">T_w \in H_n(q)</code> be a closed braid word and let
-<code class="language-math math-inline">\mathrm{tr}_M(T_w, q)</code> denote its Markov trace, viewed in the Habiro
-ring <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code>.  The two formulations of <code class="language-math math-inline">\mathrm{tr}_M</code>
-arising in this chapter agree on the archimedean realization</em></p>
+<code class="language-math math-inline">\mathrm{tr}_M(T_w, q)</code> denote its Markov trace, viewed in the
+<a class="refterm" href="#term-habiro-ring">Habiro ring</a> <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code>.  The two
+formulations of <code class="language-math math-inline">\mathrm{tr}_M</code> arising in this chapter agree on the
+archimedean realization</em></p>
 <pre><code class="language-math math-display">  \widehat{\mathbb{Z}[q]} \;\xrightarrow{\;\rho_\infty\;}\; \mathbb{R}</code></pre>
 <p><em>whenever both correspond to the same braid word <code class="language-math math-inline">T_w</code>, namely:</em></p>
 <ol>
@@ -53176,59 +53177,83 @@ with <code class="language-math math-inline">u_0 = q_0^{1/2}</code>, and</em></p
 </li>
 <li>
 <p><em>the <strong>residue spectral sum</strong>, computed from any
-<a href="#prop:gb-residue-spectral-sum">Gröbner–Shirshov residue spectral sum</a>
+<a href="#prop:gb-residue-spectral-sum">Gröbner--Shirshov residue spectral sum</a>
 instance <code class="language-math math-inline">\mathcal{R}</code> as <code class="language-math math-inline">\mathcal{R}.\mathrm{mass}</code>,</em></p>
 </li>
 </ol>
-<p><em>coincide as the two distinct constructions of
+<p><em>coincide as two representations of the same element
 <code class="language-math math-inline">\mathrm{tr}_M(T_w) \in \widehat{\mathbb{Z}[q]}</code>.</em></p>
-<p>This is a
-<a href="#def:archimedean-realization-functor">non-trivial analytic identity</a>: it
-relates the cyclotomic-coefficient sum
-<code class="language-math math-inline">\sum_m a_m(u_0) \cdot (u_0;u_0)_m</code> (Habiro side) to the
-residue-spectral-sum
-<code class="language-math math-inline">|\mathrm{tr}_M^{(0)}| + \sum_\ell \mathrm{Res}_{q\to\zeta_\ell}(\Phi_q \cdot \mathrm{tr}_{M,\ell})</code>
-(GB side).  The analytic identification of
-the residue contributions with the cyclotomic tail remains open.</p>
-<p><strong>Empirical witness.</strong> The agreement is certified at machine precision
-on every available atomic Markov trace by
-the formal derivation.  The
-cross-pipeline witness records, per atom, the relative difference
-between the two paths.  The current run achieves:</p>
+<p>Through the
+<a href="#def:archimedean-realization-functor">archimedean realization functor</a>,
+this equality equates the cyclotomic-coefficient expansion
+<code class="language-math math-inline">\sum_m a_m(u_0) \cdot (u_0;u_0)_m / D(u_0)</code> on the Habiro side with the
+Mittag-Leffler polar decomposition into entire, origin-polar, and
+cyclotomic-root principal parts on the residue-sum side.</p>
+<p><strong>Numerical cross-validation.</strong> Under the level-<code class="language-math math-inline">2</code> Wenzl Markov parameter
+<code class="language-math math-inline">z_D = q_0^3 / (q_0^2 + 1)</code> evaluated at the calibrated
+<a class="refterm" href="#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code> (<code class="language-math math-inline">u_0 = q_0^{1/2}</code>),
+three independent evaluations of <code class="language-math math-inline">\mathrm{tr}_M(T_w, q_0)</code> --- the Habiro
+cyclotomic series, the exact <code class="language-math math-inline">\mathbb{Q}(u)</code> Mittag-Leffler polar residue
+decomposition, and the direct Hoefsmit seminormal matrix trace --- agree
+across all <code class="language-math math-inline">85</code> recorded decimal places on all five light atomic braids
+(<code class="language-math math-inline">105</code>-digit working precision):</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
-<th>Atom</th>
-<th>Polynomial path <code class="language-math math-inline">\rho_\infty(\mathcal{H}.\mathrm{trace})</code></th>
-<th>Residue path <code class="language-math math-inline">\mathcal{R}.\mathrm{mass}</code></th>
-<th><code class="language-math math-inline">\vert \mathrm{rel\ diff}\vert </code></th>
+<th align="left">Atom</th>
+<th align="center">Habiro cyclotomic series</th>
+<th align="center">Mittag-Leffler polar sum</th>
+<th align="center">Hoefsmit--Wenzl trace</th>
+<th align="center"><code class="language-math math-inline">\max\,\vert \mathrm{rel\ diff}\vert </code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code class="language-math math-inline">\mathfrak{p}</code> (<a class="refterm" href="#term-categorical-proton">proton</a>, <code class="language-math math-inline">A=1</code>)</td>
-<td><code class="language-math math-inline">2.1225825095</code></td>
-<td><code class="language-math math-inline">2.1225825095</code></td>
-<td><code class="language-math math-inline">0</code></td>
+<td align="left"><code class="language-math math-inline">\mathfrak{p}</code> (<a class="refterm" href="#term-categorical-proton">proton</a>, <code class="language-math math-inline">A=1</code>)</td>
+<td align="center"><code class="language-math math-inline">0.629328402203</code></td>
+<td align="center"><code class="language-math math-inline">0.629328402203</code></td>
+<td align="center"><code class="language-math math-inline">0.629328402203</code></td>
+<td align="center"><code class="language-math math-inline">2.60\!\times\!10^{-105}</code></td>
 </tr>
 <tr>
-<td><code class="language-math math-inline">\mathfrak{n}</code> (<a class="refterm" href="#term-categorical-neutron">neutron</a>, <code class="language-math math-inline">A=1</code>)</td>
-<td><code class="language-math math-inline">1.5893934460</code></td>
-<td><code class="language-math math-inline">1.5893934460</code></td>
-<td><code class="language-math math-inline">2.79\!\times\!10^{-16}</code></td>
+<td align="left"><code class="language-math math-inline">\mathfrak{n}</code> (<a class="refterm" href="#term-categorical-neutron">neutron</a>, <code class="language-math math-inline">A=1</code>)</td>
+<td align="center"><code class="language-math math-inline">0.475133517156</code></td>
+<td align="center"><code class="language-math math-inline">0.475133517156</code></td>
+<td align="center"><code class="language-math math-inline">0.475133517156</code></td>
+<td align="center"><code class="language-math math-inline">3.21\!\times\!10^{-105}</code></td>
 </tr>
 <tr>
-<td>D (deuteron, <code class="language-math math-inline">A=2</code>)</td>
-<td><code class="language-math math-inline">0.1774369242</code></td>
-<td><code class="language-math math-inline">0.1774369242</code></td>
-<td><code class="language-math math-inline">0</code></td>
+<td align="left"><code class="language-math math-inline">\mathrm{D}</code> (deuteron, <code class="language-math math-inline">A=2</code>)</td>
+<td align="center"><code class="language-math math-inline">0.151968339204</code></td>
+<td align="center"><code class="language-math math-inline">0.151968339204</code></td>
+<td align="center"><code class="language-math math-inline">0.151968339204</code></td>
+<td align="center"><code class="language-math math-inline">2.33\!\times\!10^{-102}</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">\mathrm{T}</code> (triton, <code class="language-math math-inline">A=3</code>)</td>
+<td align="center"><code class="language-math math-inline">0.029144042361</code></td>
+<td align="center"><code class="language-math math-inline">0.029144042361</code></td>
+<td align="center"><code class="language-math math-inline">0.029144042361</code></td>
+<td align="center"><code class="language-math math-inline">3.72\!\times\!10^{-100}</code></td>
+</tr>
+<tr>
+<td align="left"><code class="language-math math-inline">^3\mathrm{He}</code> (helium-3, <code class="language-math math-inline">A=3</code>)</td>
+<td align="center"><code class="language-math math-inline">0.058596253654</code></td>
+<td align="center"><code class="language-math math-inline">0.058596253654</code></td>
+<td align="center"><code class="language-math math-inline">0.058596253654</code></td>
+<td align="center"><code class="language-math math-inline">1.81\!\times\!10^{-99}</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>All differences fall within the relative tolerance <code class="language-math math-inline">10^{-9}</code> — the
-two paths agree to machine epsilon.  This is numerical evidence for the
-analytic identity stated above, not a proof; it is not used as a premise, and the proton case remains the
-open conjecture <a href="#conj:gs-archimedean-agreement-residue">Archimedean agreement (proton instance)</a>.</p>
+<p>For the <a class="refterm" href="#term-categorical-neutron">neutron</a> the <code class="language-math math-inline">u</code>-plane denominator
+<code class="language-math math-inline">D_{\mathfrak{n}}(u) = 4u^{18}</code> carries no cyclotomic root-of-unity factor,
+so its cyclotomic principal part vanishes identically, whereas for the
+<a class="refterm" href="#term-categorical-proton">proton</a> the factor <code class="language-math math-inline">(u^4 + 1)^2</code> in
+<code class="language-math math-inline">D_{\mathfrak{p}}(u) = 4u^{18}(u^4 + 1)^2</code> contributes <code class="language-math math-inline">-0.749652466379</code> at
+<code class="language-math math-inline">q = -1</code>.  These evaluations provide numerical evidence for the identity
+stated above rather than a formal proof; they are not used as a premise, and
+the <a class="refterm" href="#term-categorical-proton">proton</a> instance is recorded separately as
+<a href="#conj:gs-archimedean-agreement-residue">Archimedean agreement (proton instance)</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:habiro-residue-sum-equivalence-interpretation"></a>
