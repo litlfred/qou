@@ -532,3 +532,7 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - TRAP (authoring): `group` does not expand `(a * b) ^ n`; unfold with `pow_two` / `pow_succ` first, or it stalls.
 - STABLE (authoring): `PresentedGroup.ext` + `cases` on the generator type proves two homs out of B3 equal;
   `orderOf_eq_iff` with `SpecialLinearGroup.coe_pow` transfers matrix-level `M^6 = 1`, `M^k ≠ 1` to SL(2,ℤ).
+- TRAP: `lean -o` on a file outside cwd fails "must be contained in root directory"; pass `--root=<scratch dir>`.
+  Also an EMPTY `<scratch>/out/QOU` first on LEAN_PATH shadows every `QOU.*` module ("object file ... does not exist").
+- TRAP (repo): ACCURACY.md is GENERATED (scripts/generate-accuracy-scorecard.py, labels from
+  computations/scorecard_epistemic_status.py); a hand edit there is reverted on regeneration.
