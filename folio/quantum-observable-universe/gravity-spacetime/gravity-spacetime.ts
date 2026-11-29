@@ -32,7 +32,7 @@ export default chapter({
     section({
       title: "Routes to a gravitational coupling",
       label: "sec:gravitational-coupling-routes",
-      blocks: ["gravitational-coupling-conjecture", "gravitational-coupling-routes", "outro-gravity-spacetime"],
+      blocks: ["gravitational-coupling-conjecture", "gravitational-coupling-routes", "gravity-trace-equation-dim3", "gravity-trace-equation-dim3-proof", "outro-gravity-spacetime"],
     }),
   ],
 });
