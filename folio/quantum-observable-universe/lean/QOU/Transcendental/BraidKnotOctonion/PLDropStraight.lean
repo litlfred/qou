@@ -93,7 +93,7 @@ theorem eventually_dropStraight {N : ℕ} {W : X → Fin (N + 3) → E} (hW : Co
       exact (corner_adj_zero hP).le
     · rw [hc0]
       exact right_notMem_segment_ratioPt hr0.le hr1 hbv.symm
-    · exact corner_ne hP (by simp [Fin.ext_iff])
+    · exact corner_ne hP (by simp)
   -- the other path edges miss the triangle
   have hK : ∀ k : Fin (N + 1), k ≠ 0 → ∀ᶠ x in 𝓝 x₀,
       segment ℝ (W x k.castSucc.castSucc) (W x k.succ.castSucc) ∩
@@ -126,13 +126,16 @@ theorem eventually_dropStraight {N : ℕ} {W : X → Fin (N + 3) → E} (hW : Co
         simpa [hb_def] using hk
       have : z ∈ ({b x} : Set E) :=
         hBx ⟨hz', by rwa [insert_comm]⟩
-      exact Or.inr (Or.inl (mem_singleton_iff.mp this))
-    · have := hKx k hk0
-      exact absurd (this ▸ (⟨hk, hzT⟩ : z ∈ _)) (not_mem_empty z)
+      exact Or.inr this
+    · have hzz : z ∈ segment ℝ (W x k.castSucc.castSucc) (W x k.succ.castSucc) ∩
+          convexHull ℝ {v x, b x, c x} := ⟨hk, hzT⟩
+      rw [hKx k hk0] at hzz
+      exact absurd hzz (notMem_empty z)
   · have : z ∈ ({v x} : Set E) := hAx ⟨by rwa [segment_symm], hzT⟩
     exact Or.inl (mem_singleton_iff.mp this)
   · obtain ⟨j, hj⟩ := mem_iUnion.mp hz
-    have := hSx j
-    exact absurd (this ▸ (⟨hj, hzT⟩ : z ∈ _)) (not_mem_empty z)
+    have hzz : z ∈ segment ℝ (s j x) (t j x) ∩ convexHull ℝ {v x, b x, c x} := ⟨hj, hzT⟩
+    rw [hSx j] at hzz
+    exact absurd hzz (notMem_empty z)
 
 end QOU.MathlibExt.PL

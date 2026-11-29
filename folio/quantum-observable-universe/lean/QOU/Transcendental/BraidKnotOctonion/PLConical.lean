@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLMaps
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Topology.Order.Basic
 
@@ -38,15 +39,18 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 /-- **Rays stay in a polyhedron for a uniform time.** If `p` satisfies every constraint, rays from
 `p` whose direction obeys the constraints active at `p` stay inside for times in `[0, δ]`, with one
 `δ` for every direction of norm at most `1`. -/
-theorem exists_ray_mem_polyhedron {κ : Type} [Fintype κ] (φ : κ → E →L[ℝ] ℝ) (r : κ → ℝ)
+theorem exists_ray_mem_polyhedron [FiniteDimensional ℝ E] {κ : Type} [Fintype κ]
+    (φ : κ → E →ₗ[ℝ] ℝ) (r : κ → ℝ)
     (p : E) (hp : ∀ j, φ j p ≤ r j) :
     ∃ δ > 0, ∀ u : E, ‖u‖ ≤ 1 → (∀ j, φ j p = r j → φ j u ≤ 0) →
       ∀ s ∈ Icc (0 : ℝ) δ, ∀ j, φ j (p + s • u) ≤ r j := by
-  have hj : ∀ j, ∀ᶠ δ in 𝓝[>] (0 : ℝ), φ j p < r j → δ * ‖φ j‖ ≤ r j - φ j p := by
+  let φc : κ → E →L[ℝ] ℝ := fun j => LinearMap.toContinuousLinearMap (φ j)
+  have hφc : ∀ j x, φc j x = φ j x := fun _ _ => rfl
+  have hj : ∀ j, ∀ᶠ δ in 𝓝[>] (0 : ℝ), φ j p < r j → δ * ‖φc j‖ ≤ r j - φ j p := by
     intro j
     by_cases h : φ j p < r j
-    · have ht : Tendsto (fun δ : ℝ => δ * ‖φ j‖) (𝓝 0) (𝓝 0) := by
-        have := (continuous_id.mul continuous_const : Continuous fun δ : ℝ => δ * ‖φ j‖).tendsto 0
+    · have ht : Tendsto (fun δ : ℝ => δ * ‖φc j‖) (𝓝 0) (𝓝 0) := by
+        have := (continuous_id.mul continuous_const : Continuous fun δ : ℝ => δ * ‖φc j‖).tendsto 0
         simpa using this
       have hev := (ht.eventually (gt_mem_nhds (sub_pos.mpr h)))
       exact (hev.filter_mono nhdsWithin_le_nhds).mono fun δ hδ _ => hδ.le
@@ -59,23 +63,24 @@ theorem exists_ray_mem_polyhedron {κ : Type} [Fintype κ] (φ : κ → E →L[�
   · have := mul_nonpos_of_nonneg_of_nonpos hs.1 (hact j ha)
     linarith
   · have hlt : φ j p < r j := lt_of_le_of_ne (hp j) ha
-    have h1 : φ j u ≤ ‖φ j‖ := by
-      calc φ j u ≤ |φ j u| := le_abs_self _
-        _ = ‖φ j u‖ := (Real.norm_eq_abs _).symm
-        _ ≤ ‖φ j‖ * ‖u‖ := (φ j).le_opNorm u
-        _ ≤ ‖φ j‖ * 1 := mul_le_mul_of_nonneg_left hu (norm_nonneg _)
-        _ = ‖φ j‖ := mul_one _
-    have h2 : s * φ j u ≤ δ * ‖φ j‖ :=
-      calc s * φ j u ≤ s * ‖φ j‖ := mul_le_mul_of_nonneg_left h1 hs.1
-        _ ≤ δ * ‖φ j‖ := mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)
+    have h1 : φ j u ≤ ‖φc j‖ := by
+      rw [← hφc]
+      calc φc j u ≤ |φc j u| := le_abs_self _
+        _ = ‖φc j u‖ := (Real.norm_eq_abs _).symm
+        _ ≤ ‖φc j‖ * ‖u‖ := (φc j).le_opNorm u
+        _ ≤ ‖φc j‖ * 1 := mul_le_mul_of_nonneg_left hu (norm_nonneg _)
+        _ = ‖φc j‖ := mul_one _
+    have h2 : s * φ j u ≤ δ * ‖φc j‖ :=
+      calc s * φ j u ≤ s * ‖φc j‖ := mul_le_mul_of_nonneg_left h1 hs.1
+        _ ≤ δ * ‖φc j‖ := mul_le_mul_of_nonneg_right hs.2 (norm_nonneg _)
     have h3 := hδ j hlt
     linarith
 
 /-- A PL map is affine along every short ray from a point: there is `δ > 0` such that for every
 direction `u` with `‖u‖ ≤ 1` some linear map `ℓ` gives `f (p + s • u) = f p + s • ℓ u` for all
 `s ∈ [0, δ]`. -/
-theorem IsPL.exists_ray_affine {f : E → F} (hf : IsPL f) (p : E) :
-    ∃ δ > 0, ∀ u : E, ‖u‖ ≤ 1 → ∃ ℓ : E →L[ℝ] F,
+theorem IsPL.exists_ray_affine [FiniteDimensional ℝ E] {f : E → F} (hf : IsPL ℝ f) (p : E) :
+    ∃ δ > 0, ∀ u : E, ‖u‖ ≤ 1 → ∃ ℓ : E →ₗ[ℝ] F,
       ∀ s ∈ Icc (0 : ℝ) δ, f (p + s • u) = f p + s • ℓ u := by
   obtain ⟨ι, _, K, A, hK, hKu, hfA⟩ := hf
   choose κ inst ψ ρ hKeq using hK
@@ -117,7 +122,8 @@ theorem IsPL.exists_ray_affine {f : E → F} (hf : IsPL f) (p : E) :
   have hpK : p ∈ K i := by
     have hcl : IsClosed (K i) := by
       rw [hKeq i]; simp only [setOf_forall]
-      exact isClosed_iInter fun j => isClosed_le (ψ i j).continuous continuous_const
+      exact isClosed_iInter fun j =>
+        isClosed_le (LinearMap.continuous_of_finiteDimensional (ψ i j)) continuous_const
     exact hcl.mem_of_frequently_of_tendsto hi htend
   -- the direction obeys the constraints active at `p`
   have hact : ∀ j, ψ i j p = ρ i j → ψ i j u ≤ 0 := by
@@ -129,15 +135,15 @@ theorem IsPL.exists_ray_affine {f : E → F} (hf : IsPL f) (p : E) :
     rw [map_add, map_smul, smul_eq_mul, hj] at h1
     have h2 : s * ψ i j u ≤ 0 := by linarith
     exact nonpos_of_mul_nonpos_right h2 (by simpa using hspos)
-  refine ⟨(A i).contLinear, fun s hs => ?_⟩
+  refine ⟨(A i).linear, fun s hs => ?_⟩
   have hmem := hδ i hpK u hu hact s hs
-  rw [hfA i hmem, hfA i hpK, affine_apply_eq (A i) (p + s • u), affine_apply_eq (A i) p, map_add,
+  rw [hfA i hmem, hfA i hpK, affine_apply_eq ℝ (A i) (p + s • u), affine_apply_eq ℝ (A i) p, map_add,
     map_smul]
   abel
 
 /-- **PL maps are locally conical.** Near any point `p`, a PL map is its value at `p` plus a
 positively homogeneous map. -/
-theorem IsPL.exists_conical {f : E → F} (hf : IsPL f) (p : E) :
+theorem IsPL.exists_conical [FiniteDimensional ℝ E] {f : E → F} (hf : IsPL ℝ f) (p : E) :
     ∃ δ > 0, ∃ C : E → F, (∀ c : ℝ, 0 ≤ c → ∀ v, C (c • v) = c • C v) ∧
       ∀ v : E, ‖v‖ ≤ δ → f (p + v) = f p + C v := by
   obtain ⟨δ, hδ, hray⟩ := hf.exists_ray_affine p
