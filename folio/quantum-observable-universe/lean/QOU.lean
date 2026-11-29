@@ -2326,3 +2326,4 @@ import MathlibExt.BlochSuslinAndGoncharovB3
 import QOU.BringsSurface.BringNewtonIdealAndConductor50Arithmetic
 import HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower
 import QCalculus.FigureEightRotated3DIndexConvention
+import MathlibExt.HochschildChainComplexAndHKR
