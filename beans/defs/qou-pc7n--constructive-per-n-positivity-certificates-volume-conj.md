@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-11-29T10:26:25Z
+updated_at: 2026-11-29T15:28:22Z
 parent: qou-dk7p
 ---
 
@@ -72,3 +72,7 @@ already proved analytically (KashaevAsymptoticBounds). Bean stays open.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-11-29 — gap drain
+4_1 all-N positivity at every Galois conjugate is already proved on main (kashaev_complex_ge, KashaevHermitianCertificate.lean; kashaev_complex_ge_sq_add_sq, KashaevReflection.lean), re-verified lean-direct exit 0, standard axioms only. 8_18 / 10_123 uniform-in-N still open. New, numeric only (branch claude/gap-pc7n-positivity-2026-11-29, 802de572372): eigenvalue-only transfer-matrix certificate fails (N=6 gives −3.86 vs true 89; matrix not diagonalisable, Jordan blocks). Next: exact Jordan structure over Q(ζ_N) for N=3..7, or pair 8_18 Habiro terms as the 4_1 reflection identity does. Report: /mnt/project-files/gap-drain-2026-11-29/qou-pc7n/report.md.
