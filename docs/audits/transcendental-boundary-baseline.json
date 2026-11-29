@@ -162,17 +162,6 @@
       "analysis",
       "transcendental-function"
     ],
-    "MathlibExt/ArgumentPrinciple.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/ArgumentPrincipleAnnulus.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/BoundedMeromorphicLiouville.lean": [
-      "analysis"
-    ],
     "MathlibExt/C1GevreyLinearCoeff.lean": [
       "analysis",
       "transcendental-function"
@@ -180,9 +169,6 @@
     "MathlibExt/CechChernClass.lean": [
       "analysis",
       "transcendental-function"
-    ],
-    "MathlibExt/CircleIntegralFinsetSum.lean": [
-      "analysis"
     ],
     "MathlibExt/Clausen.lean": [
       "transcendental-function"
@@ -219,20 +205,6 @@
     "MathlibExt/EDCoherentLocality.lean": [
       "real-completion",
       "transcendental-function"
-    ],
-    "MathlibExt/EllipticAnnulusDescent.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/EllipticAnnulusWinding.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/EllipticDivisorDegree.lean": [
-      "analysis"
-    ],
-    "MathlibExt/ExponentOfConvergence.lean": [
-      "analysis"
     ],
     "MathlibExt/ExponentialGrowthRate.lean": [
       "analysis",
@@ -294,14 +266,6 @@
     "MathlibExt/H4VertexEnergy.lean": [
       "transcendental-function"
     ],
-    "MathlibExt/HadamardFactorization.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/HadamardZeroFree.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "MathlibExt/HalfPlaneNonCancellation.lean": [
       "transcendental-function"
     ],
@@ -309,9 +273,6 @@
       "transcendental-function"
     ],
     "MathlibExt/ImplicitScalar.lean": [
-      "analysis"
-    ],
-    "MathlibExt/JensenZeroCounting.lean": [
       "analysis"
     ],
     "MathlibExt/KZHolonomy/BraidGeometry.lean": [
@@ -328,14 +289,8 @@
     "MathlibExt/KZHolonomy/LinearODE.lean": [
       "analysis"
     ],
-    "MathlibExt/LiouvilleThird.lean": [
-      "transcendental-function"
-    ],
     "MathlibExt/LocalCocycleTransport.lean": [
       "analysis"
-    ],
-    "MathlibExt/MahlerJensen.lean": [
-      "transcendental-function"
     ],
     "MathlibExt/ManifoldForms.lean": [
       "analysis"
@@ -347,18 +302,11 @@
       "real-completion",
       "transcendental-function"
     ],
-    "MathlibExt/ParallelogramContour.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "MathlibExt/PathLebesgue.lean": [
       "analysis"
     ],
     "MathlibExt/PeriodicDense.lean": [
       "analysis",
-      "transcendental-function"
-    ],
-    "MathlibExt/Polylogarithm.lean": [
       "transcendental-function"
     ],
     "MathlibExt/QGevreyOrder.lean": [
@@ -367,9 +315,6 @@
     ],
     "MathlibExt/QuadraticIrrationalBadlyApproximable.lean": [
       "real-completion"
-    ],
-    "MathlibExt/RatioEntireOfSameDivisor.lean": [
-      "analysis"
     ],
     "MathlibExt/RigidityReductionScope.lean": [
       "analysis"
@@ -422,40 +367,7 @@
       "analysis",
       "transcendental-function"
     ],
-    "MathlibExt/WeierstrassFactorEstimate.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/CanonicalProductGrowth.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/FiveTwoComplexPentagon.lean": [
-      "analysis",
-      "real-completion",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardApplicability.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardAssembly.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardMinimumModulus.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
-    "QCalculus/HadamardQuotient.lean": [
-      "analysis",
-      "transcendental-function"
-    ],
     "QCalculus/PhiBFibreExtension.lean": [
-      "transcendental-function"
-    ],
-    "QCalculus/PhiBProd.lean": [
-      "real-completion",
       "transcendental-function"
     ],
     "QCalculus/PhiBProdDivisor.lean": [

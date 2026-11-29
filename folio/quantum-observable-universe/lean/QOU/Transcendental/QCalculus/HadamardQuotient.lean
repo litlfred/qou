@@ -1,6 +1,6 @@
-import MathlibExt.ExponentOfConvergence
-import QCalculus.CanonicalProductGrowth
-import MathlibExt.HadamardZeroFree
+import QOU.Transcendental.MathlibExt.ExponentOfConvergence
+import QOU.Transcendental.QCalculus.CanonicalProductGrowth
+import QOU.Transcendental.MathlibExt.HadamardZeroFree
 import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.NormalForm

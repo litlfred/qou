@@ -60,7 +60,7 @@ theorem bernoulli3_eval (x : ℝ) :
 -- Ref: [lewin1981] Polylogarithms and Associated Functions, Ch. 7
 theorem imLi3_zeta_hasSum (n : ℕ) (hn : 1 ≤ n) :
     HasSum (fun m : ℕ => 1 / (m : ℝ) ^ 3 * Real.sin (2 * Real.pi * m / n))
-      (imLi3ZetaPredicted n) := by
+      (imLi3ZetaPredicted (n : ℝ) (Real.pi ^ 3)) := by
   have hx : (1 / (n : ℝ)) ∈ Set.Icc (0 : ℝ) 1 := by
     have : (1 : ℝ) ≤ n := by exact_mod_cast hn
     constructor

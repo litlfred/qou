@@ -1,6 +1,6 @@
-import MathlibExt.EllipticDivisorDegree
-import MathlibExt.EllipticAnnulusDescent
-import MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
+import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 
 /-!
 # QOU.Mathlib.LiouvilleThird — Liouville's third theorem, proved
