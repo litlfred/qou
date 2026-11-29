@@ -102,3 +102,16 @@ The owner's design: the ball grows by one prism shell per tick (R_k = q^k R_0), 
   - **One direction is shown:** a single photon crossing on c = 2 has eigenvalue −q⁻² < 0 on an admissible face. So face admissibility does not imply a non-negative word character. The same already happens on H_2, where the sign block gives σ ↦ −q⁻¹. Odd powers are negative and even powers positive. [L, elementary]
   - **Converse untested:** whether every ILP-feasible chain word gives admissible QTet faces needs the word-to-triangulation map. Nobody has defined that map yet; it is the real open step.
   - **[S] claim:** "ILP coincides with face positivity on even-clasp words" is unproved and is not implied by the eigenvalue signs. A trace mixes channels.
+
+## Progress 20:50Z: knot convolution across m shared facets (owner's analysis, 20:41Z)
+- **The transfer curve, computed exactly.** Two identical coned balls are glued by the identity on a patch P, so R = 2·R(apex → P grounded). Probe: computations/probes/icosahedral_volume/curve.py (local, not yet pushed).
+  - Coned icosahedron: m=1 → 60/217 (0.2765); m=2 strip → 100/413 (0.2421); m=3 strip → 8620/39389 (0.2188); m=5 vertex star → 19/92 (0.2065); m=20 → 1/6. The owner's guess of about 0.22 for m=2 is off; the exact value is 0.242.
+  - Coned Bring lift: m=1 → 0.1596; m=2 → 0.1357; star of a degree-5 vertex (m=5) → 0.1133; star of a degree-10 vertex (m=10) → 0.0989; m=60 → 1/12.
+- **Correction: R depends on the shared VERTEX set, not on m.** By the swap symmetry the patch sits at potential 1/2, so edges inside the patch carry no current. For a disk patch with i interior vertices, V(P) = m + 2 − i. A 5-strip (7 vertices) and a 5-star (6 vertices) both have m = 5 but give different R. Monotonicity (Rayleigh) holds in the vertex set. [C, standard; not in Lean]
+- **So two counts are in play.** #10444 shows the Pachner-invariant combinatorial count is m (shared facets). The Kirchhoff transfer instead depends on which vertices are shared. The two agree only within one patch shape family.
+- **cross_betti (true, elementary).** Join two connected dual graphs by m bridge edges and b1 rises by m − 1. [L-ready]
+- **Causal-cone count m·4^k per side (true by definition).** These are the descendants of the m cone cells. Exactly one cell touches each shared facet at every level, because centroid splits keep faces. By #10444 the descendant count is gauge.
+- **[S], not checked:**
+  - "m=1 allows only a connected sum; m=2 makes prime knots" needs a defined medial-knot convolution operator, and none exists yet.
+  - The Sp_8 claim at m = 5 is unchecked.
+- **Furey and Gresnigt.** That 6j symbols are the associator of a fusion category is standard [C]. Gresnigt (Phys. Lett. B 783, 2018) maps framed 3-braids to Furey's ideals [C, citation to verify]. "Z[ω]/(2+ω) ≅ F_7 relates to the Fano plane" is numerology [S]: both facts are true, but no map has been given.
