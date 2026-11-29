@@ -241,7 +241,9 @@ function setupCompare(){
   const c = F.paper;
   document.getElementById("cite").innerHTML =
     `Source: ${c.authors.join(", ")}, “${c.title}”, <i>${c.journal}</i> <b>${c.volume}</b>, ${c.page} (${c.year}). ` +
-    `<a href="${c.url}">doi:${c.doi}</a> · <a href="${c.arxiv}">arXiv</a>. Figures below are extracted from the ingested copy.`;
+    `<a href="${c.url}">doi:${c.doi}</a> · <a href="${c.arxiv}">arXiv</a>. ` +
+    `The figures below are extracted from the ingested arXiv copy and are shown under the licence the entry records: ` +
+    `<a href="${c.licence}">arXiv non-exclusive distribution licence</a>, © the authors.`;
   for (const k of ["fig2", "fig3"]) {
     document.getElementById(k + "img").src = F.figures[k].file;
     document.getElementById(k + "cap").textContent = F.figures[k].caption || "";

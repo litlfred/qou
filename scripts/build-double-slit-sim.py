@@ -149,6 +149,7 @@ def claims() -> dict:
 def paper() -> dict:
     """The citation, from the corpus's reference record."""
     r = json.loads(REF.read_text(encoding="utf-8"))
+    lic = json.loads((ROOT / ENTRY / "licence.json").read_text(encoding="utf-8"))
     return {
         "title": r["title"],
         "authors": [f"{a['given']} {a['family']}" for a in r["author"]],
@@ -157,6 +158,10 @@ def paper() -> dict:
         "doi": r["DOI"], "url": r["URL"],
         "arxiv": f"https://arxiv.org/abs/{ENTRY.split('arxiv-')[1]}",
         "source": "folio/references/bach2013.json",
+        # The figures' licence is the one the entry records (owner, 2026-11-29:
+        # record them under the arXiv licence only, unless CC BY is confirmed).
+        "licence": lic["id"],
+        "licence_source": f"{ENTRY}/licence.json",
     }
 
 
