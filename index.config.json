@@ -18,7 +18,8 @@
           "fr",
           "ru",
           "zh"
-        ]
+        ],
+        "publishUntranslated": true
       },
       "dependencies": {
         "folioAssistant": [
