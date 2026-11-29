@@ -60,12 +60,16 @@ to the knot.
 
 **What is not derived.**
 
-- **The prefactor $1/\hbar_q^{2}$.** Nothing above produces it. The
-  volume is the leading term of a figure-eight partition function, and
-  the power of $\hbar_q$ depends on which variable the expansion uses
-  ([two carriers](#rem:cal2-carrier-stokes-relation)). The leading
-  carrier, and the $\widehat A^{2}$ dressing that relates the two forms,
-  are open.
+- **The prefactor $1/\hbar_q^{2}$.** The connector does not produce
+  it; the Stokes picture explains its shape. The two ideal tetrahedra of
+  $4_1$ give the volume, the quantum-dilogarithm asymptotics give a
+  leading exponent $\mathrm{Vol}(4_1)/s$, and the mass, as the derivative
+  of that exponent, gives $\mathrm{Vol}(4_1)/s^{2}$. With $s = \hbar_q$
+  this is the carrier; with $s = \ln q$ it is the Stokes form. The two are
+  the lattice sum and the integral of the same data, and differ by the
+  factor $\widehat A(\ln q)^{2}$
+  ([two carriers](#rem:cal2-carrier-stokes-relation)). Open: why the mass
+  is that derivative, and why it reads the lattice.
 - **The step from braid to bundle.** That $\rho$ is the Birman–Hilden map
   to the mapping class group of the punctured torus is the reading that
   makes "the bundle of a braid" meaningful. It is cited, not proved.

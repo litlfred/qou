@@ -58,11 +58,15 @@ to the photon-pair vertex $\sigma_0\sigma_1^{-1}$, which acts on the torus
 as the cat map. The reverse connector $g^{-1}$ gives the same manifold
 with the opposite orientation, so it has the same volume
 ([why $\mathrm{Vol}(4_1)$](#rem:vol41-from-connector)). The factor
-$1/\hbar_q^{2}$ is not derived from this. The carrier
+$1/\hbar_q^{2}$ comes from the Stokes picture instead: the two ideal
+tetrahedra give the volume, and the quantum-dilogarithm asymptotics give
+$\mathrm{Vol}(4_1)/s$ with a derivative $\mathrm{Vol}(4_1)/s^{2}$. The carrier
 $\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the leading term of the figure-eight
 action in the step $\hbar_q$ of the $q$-difference. Written instead in
 $\ln q$, the same leading term is the quantum-dilogarithm (Stokes) form
-$\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$. The two differ by the Bernoulli term
-$\tfrac{1}{12}$, and which of them truncates cleanly is an open derivation
+$\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$. The carrier sums the same data over the
+lattice of steps, the Stokes form integrates it, and the two differ by the
+Euler–Maclaurin factor $\widehat{A}(\ln q)^{2}$, whose first term is
+$\tfrac{1}{12}$. Which of them truncates cleanly is an open derivation
 ([two carriers](#rem:cal2-carrier-stokes-relation)). The calibration is
 discussed below.

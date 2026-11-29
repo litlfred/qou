@@ -58,10 +58,33 @@ exponent in $\ln q$ and the derivative in $\hbar_q$, so it mixes the two
 charts; its difference from the carrier is the factor
 $\widehat{A}(\ln q)^{2}$. Writing both in $\ln q$ gives
 $\mathrm{Vol}(4_1)/(\ln q)^{2}$, which differs already at order
-$\hbar_q^{-1}$. Why the mass should carry the $\widehat{A}^{2}$ dressing
-is not derived. $\widehat{A}$ and Todd factors are the usual one-loop
-dressing in index formulas, so a one-loop computation might supply it;
-that is a question, not a result.
+$\hbar_q^{-1}$.
+
+**Lattice sum versus integral.** The two forms read the same data in two
+ways. In $t = \ln q$, the leading exponent is a Laplace integral of the
+constant density $\mathrm{Vol}(4_1)$ over $s \ge 0$; the carrier sums the
+same density over the integers $s = n \ge 0$:
+
+$$
+  \frac{\mathrm{Vol}(4_1)}{\ln q} = \mathrm{Vol}(4_1)\int_0^\infty q^{-s}\,ds,
+  \qquad
+  \frac{\mathrm{Vol}(4_1)}{\hbar_q} = \mathrm{Vol}(4_1)\sum_{n \ge 0} q^{-n}.
+$$
+
+On the mass side the same holds one order up:
+$q/(\ln q)^{2} = q\int_0^\infty s\,q^{-s}\,ds$, while
+$1/\hbar_q^{2} = \sum_{n \ge 0} (n+1)\,q^{-n}$. The difference between a
+sum over a unit lattice and the integral it approximates is the
+Euler–Maclaurin series, whose coefficients are the Bernoulli numbers; this
+is the whole content of the $\widehat{A}(\ln q)^{2}$ factor, and its first
+term is the $\tfrac{1}{12} = B_2/2$. The lattice sum is the kind of sum
+from which the Jackson $q$-integral of $d_q$ is built, and
+$\sum_{n \ge 0} q^{-n}$ is the limit of the $q$-integers
+$\sum_{n<N} q^{-n}$. So within the paper's own calculus the carrier is
+the natural reading and the Stokes form is its continuum limit. This is an
+argument for the chart, not a derivation of it: it does not show that the
+mass reads its Borel data on the integer lattice, nor that the density is
+constant.
 
 **Where the difference goes.** Neither choice discards the
 $\tfrac{1}{12}$; a change of variable only moves it. Exactly,

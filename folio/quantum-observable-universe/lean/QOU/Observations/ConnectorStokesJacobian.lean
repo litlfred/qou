@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Order.Filter.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # The Stokes Jacobian `F(q) = q / (ln q)²` of the CAL-2 relation
@@ -307,5 +308,43 @@ theorem inv_hbarQ_sq_eq_stokesJacobian_mul_Ahat_sq {q : ℝ} (hq : 1 < q) :
   rw [Real.exp_neg, Real.exp_log hq0] at h
   unfold hbarQ stokesJacobian
   rw [one_div q, h]
+
+/-! ## Item 6: lattice sum versus integral
+
+`1/ln q = ∫₀^∞ q^{-s} ds` is the Laplace integral of the constant density `1`. The
+two lemmas below give the same density summed over the integer lattice `s = n`: the sums
+are `1/ℏ_q` and its derivative-side partner `1/ℏ_q²`. So the carrier and the Stokes form
+read the same Borel data, one by a lattice sum and one by an integral; the `Â²` factor of
+item 5 is the Euler–Maclaurin difference between the two. -/
+
+/-- `Σ_{n ≥ 0} q^{-n} = 1/ℏ_q` for `q > 1`. -/
+theorem hasSum_inv_pow_inv_hbarQ {q : ℝ} (hq : 1 < q) :
+    HasSum (fun n : ℕ => (q⁻¹) ^ n) (hbarQ q)⁻¹ := by
+  have h0 : 0 ≤ q⁻¹ := inv_nonneg.2 (by linarith)
+  have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have h := hasSum_geometric_of_lt_one h0 h1
+  unfold hbarQ
+  rw [one_div]
+  exact h
+
+/-- `Σ_{n ≥ 0} (n + 1) q^{-n} = 1/ℏ_q²` for `q > 1`. -/
+theorem hasSum_succ_mul_inv_pow_inv_hbarQ_sq {q : ℝ} (hq : 1 < q) :
+    HasSum (fun n : ℕ => ((n : ℝ) + 1) * (q⁻¹) ^ n) ((hbarQ q)⁻¹ ^ 2) := by
+  have h0 : 0 ≤ q⁻¹ := inv_nonneg.2 (by linarith)
+  have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hn : ‖q⁻¹‖ < 1 := by rw [Real.norm_eq_abs, abs_of_nonneg h0]; exact h1
+  have hA := hasSum_coe_mul_geometric_of_norm_lt_one hn
+  have hB := hasSum_geometric_of_lt_one h0 h1
+  have hne : (1 : ℝ) - q⁻¹ ≠ 0 := by linarith
+  have hsum := hA.add hB
+  have hf : (fun n : ℕ => ((n : ℝ) + 1) * (q⁻¹) ^ n)
+      = fun n : ℕ => (n : ℝ) * (q⁻¹) ^ n + (q⁻¹) ^ n := by
+    funext n; ring
+  rw [hf]
+  convert hsum using 1
+  unfold hbarQ
+  rw [one_div]
+  field_simp
+  ring
 
 end QOU.Observations.ConnectorStokesJacobian
