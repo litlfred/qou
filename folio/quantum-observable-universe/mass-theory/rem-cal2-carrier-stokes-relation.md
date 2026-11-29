@@ -1,0 +1,114 @@
+The CAL-2 carrier of record is
+$m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$, with $\hbar_q = 1 - q^{-1}$
+([calibration inputs](#rem:calibration-inputs)). This remark states how it
+relates to the quantum-dilogarithm (Stokes) form
+$\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$, and what is still needed to derive
+either one.
+
+**Two variables for one step.** Write $t = \ln q$, so $q = e^{t}$. The
+step of the $q$-difference operator $d_q$ is
+$\hbar_q = 1 - e^{-t}$ ([aether parameter](#def:aether-parameter)). It is
+the discrete step, and $t$ is its continuum generator. The two are related
+by the Todd series
+
+$$
+  \frac{1}{\hbar_q} = \frac{1}{1 - e^{-t}}
+  = \frac{1}{t} + \frac{1}{2} + \frac{t}{12} + O(t^{3}),
+$$
+
+whose coefficients are Bernoulli numbers. This is the Euler–Maclaurin
+correction between summing over steps and integrating.
+
+**The two carriers.** Suppose the leading term of the figure-eight
+partition function is $\log Z \approx \mathrm{Vol}(4_1)/s$ for a small
+variable $s$, and define the carrier as $M = -\partial \log Z/\partial
+\hbar_q$.
+
+- With $s = \hbar_q$, the carrier is $\mathrm{Vol}(4_1)/\hbar_q^{2}$,
+  exactly.
+- With $s = t = \ln q$, and $dt/d\hbar_q = q$, it is
+  $\mathrm{Vol}(4_1)\,F$ with $F = q/(\ln q)^{2}$.
+
+The Todd series gives
+
+$$
+  F = \frac{1}{\hbar_q^{2}} + \frac{1}{12} + O(\hbar_q),
+  \qquad
+  F - \frac{1}{\hbar_q^{2}} \ge \frac{1}{12} \quad (q > 1).
+$$
+
+So the two carriers agree at leading order. They differ by
+$\mathrm{Vol}(4_1)/12$ at order $\hbar_q^{0}$, which is $0.091\,\%$ of
+$m_\mu/m_e$ at $q_0$.
+
+**An exact form of the relation.** With
+$\widehat{A}(x) = (x/2)/\sinh(x/2)$, the Todd function factors as
+$t/(1 - e^{-t}) = e^{t/2}\,\widehat{A}(t)$. Hence, exactly,
+
+$$
+  \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}}
+  = \mathrm{Vol}(4_1)\,\frac{q}{(\ln q)^{2}}\;\widehat{A}(\ln q)^{2},
+  \qquad
+  \widehat{A}(t)^{2} = 1 - \frac{t^{2}}{12} + \frac{t^{4}}{240} - \cdots .
+$$
+
+The carrier of record writes both the exponent and the derivative in the
+step $\hbar_q$ of $d_q$ (the Jackson chart). The Stokes form writes the
+exponent in $\ln q$ and the derivative in $\hbar_q$, so it mixes the two
+charts; its difference from the carrier is the factor
+$\widehat{A}(\ln q)^{2}$. Writing both in $\ln q$ gives
+$\mathrm{Vol}(4_1)/(\ln q)^{2}$, which differs already at order
+$\hbar_q^{-1}$. Why the mass should carry the $\widehat{A}^{2}$ dressing
+is not derived. $\widehat{A}$ and Todd factors are the usual one-loop
+dressing in index formulas, so a one-loop computation might supply it;
+that is a question, not a result.
+
+**Where the difference goes.** Neither choice discards the
+$\tfrac{1}{12}$; a change of variable only moves it. Exactly,
+
+$$
+  \frac{\mathrm{Vol}(4_1)}{\ln q}
+  = \frac{\mathrm{Vol}(4_1)}{\hbar_q} - \frac{\mathrm{Vol}(4_1)}{2}
+    - \frac{\mathrm{Vol}(4_1)\,\hbar_q}{12} + O(\hbar_q^{2}).
+$$
+
+The constant drops out of $M$. The last term contributes
+$+\mathrm{Vol}(4_1)/12$ to $M$, at the same order as the one-loop terms
+of a full asymptotic series. In the Garoufalidis–Zagier form of the
+figure-eight Kashaev asymptotics,
+$\widehat\Phi(h) = e^{V/h}\,\Phi(h)$ with $h = \ln q$, those terms are:
+
+- the power prefactor, which contributes $-\tfrac{3}{2}\hbar_q^{-1}$ and a
+  constant to $M$;
+- the first coefficient of the series $\Phi$.
+
+A full series gives the same $M$ in either variable. Only truncations
+differ.
+
+**What the carrier of record claims.** Keeping only
+$\mathrm{Vol}(4_1)/\hbar_q^{2}$ claims that the expansion in $\hbar_q$
+truncates cleanly. In other words, the order-$\hbar_q^{0}$ terms of $M$
+must sum to almost zero. The comparison points constrain this claim:
+
+- The fine-structure Form B uses no figure-eight carrier, and it fixes
+  $q_0$ within about $12$ ppb of the value fixed by the proton and muon
+  identities with $\mathrm{Vol}(4_1)/\hbar_q^{2}$.
+- With the Stokes form, the proton and muon pins move by $43$–$50$ ppm,
+  and no calibration reconciles them with the fine-structure value.
+
+**What remains to be derived.** The relation above is mathematics. That
+$\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the right truncation is an open
+derivation, not a fact. It needs three things.
+
+1. **The mass functional.** A proof that $M = -\partial\log Z/\partial
+   \hbar_q$, for an identified $Z$, is the mass of the categorical
+   construction. Otherwise $\mathrm{Vol}(4_1)/\hbar_q^{2}$ needs its own
+   derivation.
+2. **The discrete action.** A proof that the categorical action, built by
+   non-abelian Stokes at finite step $\hbar_q$, has leading term exactly
+   $\mathrm{Vol}(4_1)/\hbar_q$, with no Todd corrections.
+3. **The cancellation.** A proof that the order-$\hbar_q^{0}$ terms
+   cancel, including the prefactor term. The Garoufalidis–Zagier series is
+   stated at roots of unity, $h = 2\pi i/N$. Carrying it to real $q > 1$
+   needs the rotation $i\,\mathrm{Vol} \to \mathrm{Vol}$, which is also
+   open.

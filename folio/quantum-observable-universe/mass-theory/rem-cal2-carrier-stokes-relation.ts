@@ -1,0 +1,17 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:cal2-carrier-stokes-relation",
+  title:
+    "The CAL-2 carrier $\\mathrm{Vol}(4_1)/\\hbar_q^{2}$ and the Stokes form $\\mathrm{Vol}(4_1)\\,q/(\\ln q)^{2}$",
+  interprets: "rem:calibration-inputs",
+  uses: ["rem:calibration-inputs", "def:aether-parameter"],
+  tags: ["cal-2", "muon", "stokes", "figure-eight", "bernoulli", "open-derivation"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-29",
+      body: "Owner sequence 2026-11-29: the Stokes form was ruled the carrier (12:26Z), then paused (12:35Z), then reverted with option A, *\"explain relation to Stokes so we ahve na-Stokes foundation properly\"* (12:41Z). Measurements behind the revert: `/mnt/project-files/accuracy-error-sources-2026-11-29/stokes-calibration-scores.md` and `stokes-q0-shift-review.md`; `/mnt/project-files/lepton-ratio-2026-11-29/cal2-whatif/report.md`. The inequality $\\tfrac1{12} \\le F - \\hbar_q^{-2}$ and the limit $F - \\hbar_q^{-2} \\to \\tfrac1{12}$ are proved in `QOU/Observations/ConnectorStokesJacobian.lean` on branch `claude/connector-vol41-chain-2026-11-29` (not yet on main). Literature: Garoufalidis–Zagier, arxiv-2111.06645, §3.1 and §4.1. The exact identity $\\mathrm{Vol}/\\hbar_q^2 = \\mathrm{Vol}\\,q/(\\ln q)^2\\,\\widehat A(\\ln q)^2$ and the Jackson-chart reading come from the accuracy dashboard thread: `/mnt/project-files/accuracy-error-sources-2026-11-29/carrier-vs-stokes-identity.md` (checked at $q_0$ to 3e-49 at 50 dps).",
+    },
+  ],
+});
