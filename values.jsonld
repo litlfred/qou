@@ -1376,7 +1376,7 @@
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/observations/local-substrate-q-proof.md",
+    "folio/quantum-observable-universe/observations/local-aether-q-comparison.md",
     "folio/quantum-observable-universe/observations/local-substrate-q.md"
    ],
    "formatted": "206.768",
@@ -1394,8 +1394,7 @@
    "reference": "qou.computations.q-pinning-50-digit.calibration_inputs.m_mu_over_e_str | precision: 7",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/observations/local-substrate-q-proof.md",
-    "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md"
+    "folio/quantum-observable-universe/observations/local-aether-q-comparison.md"
    ],
    "formatted": "206.7683",
    "value": "206.7682827",
@@ -1433,7 +1432,7 @@
     "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md",
     "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.md",
     "folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.md",
-    "folio/quantum-observable-universe/observations/local-substrate-q-proof.md",
+    "folio/quantum-observable-universe/observations/local-aether-q-comparison.md",
     "folio/quantum-observable-universe/observations/local-substrate-q.md",
     "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md",
     "folio/quantum-observable-universe/observations/skein-mass-relation.md",
@@ -1444,40 +1443,6 @@
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "calibration_inputs.Vol_4_1_str",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
-   }
-  },
-  {
-   "@id": "values/qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q%20%7C%20precision%3A%204",
-   "key": "qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q",
-   "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md"
-   ],
-   "formatted": "0.09908",
-   "value": "0.09908172650757769994900513212191813328007160819686755672969350570705254",
-   "provenance": {
-    "file": "computations/q-pinning-50-digit.witness.json",
-    "path": "derived_50_digit.hbar_q",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
-   }
-  },
-  {
-   "@id": "values/qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q_sq%20%7C%20precision%3A%204",
-   "key": "qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q_sq",
-   "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.hbar_q_sq | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md"
-   ],
-   "formatted": "0.009817",
-   "value": "0.009817188527722425437750202432517666656054200594570201864112973133249281",
-   "provenance": {
-    "file": "computations/q-pinning-50-digit.witness.json",
-    "path": "derived_50_digit.hbar_q_sq",
     "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
     "scriptHash": "38b72eccb35b"
    }
@@ -1523,31 +1488,13 @@
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md",
-    "folio/quantum-observable-universe/observations/local-substrate-q.md",
-    "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md"
+    "folio/quantum-observable-universe/observations/local-substrate-q.md"
    ],
    "formatted": "1.10998",
    "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",
    "provenance": {
     "file": "computations/q-pinning-50-digit.witness.json",
     "path": "derived_50_digit.q",
-    "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-    "scriptHash": "38b72eccb35b"
-   }
-  },
-  {
-   "@id": "values/qou.computations.q-pinning-50-digit.derived_50_digit.q_inv%20%7C%20precision%3A%204",
-   "key": "qou.computations.q-pinning-50-digit.derived_50_digit.q_inv",
-   "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q_inv | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/observations/skein-mass-relation-proof.md"
-   ],
-   "formatted": "0.9009",
-   "value": "0.9009182734924223000509948678780818667199283918031324432703064942929475",
-   "provenance": {
-    "file": "computations/q-pinning-50-digit.witness.json",
-    "path": "derived_50_digit.q_inv",
     "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
     "scriptHash": "38b72eccb35b"
    }

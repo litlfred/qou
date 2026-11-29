@@ -24,7 +24,7 @@
     "additionalProperty": {
       "@type": "PropertyValue",
       "name": "pinnedCommit",
-      "value": "dc82dc32ab0677fe06854a508df01a4efb8dcdef"
+      "value": "3dc5eafae72ecd81b1355e8427a6fcf49f544b01"
     }
   },
   "isPartOf": {
@@ -33,8 +33,8 @@
   },
   "significantLink": [
     "https://litlfred.github.io/folio-assistant/cat-harness-tools/",
-    "https://github.com/litlfred/cat-harness-tools/tree/dc82dc32ab0677fe06854a508df01a4efb8dcdef",
-    "https://github.com/litlfred/cat-harness-tools/blob/dc82dc32ab0677fe06854a508df01a4efb8dcdef/README.md",
-    "https://github.com/litlfred/cat-harness-tools/blob/dc82dc32ab0677fe06854a508df01a4efb8dcdef/AGENTS.md"
+    "https://github.com/litlfred/cat-harness-tools/tree/3dc5eafae72ecd81b1355e8427a6fcf49f544b01",
+    "https://github.com/litlfred/cat-harness-tools/blob/3dc5eafae72ecd81b1355e8427a6fcf49f544b01/README.md",
+    "https://github.com/litlfred/cat-harness-tools/blob/3dc5eafae72ecd81b1355e8427a6fcf49f544b01/AGENTS.md"
   ]
 }
