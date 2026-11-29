@@ -3,8 +3,9 @@
 title: 'Audit: non-linear algorithms (computational bottleneck)'
 status: todo
 type: task
+priority: normal
 created_at: 2026-11-29T01:42:54Z
-updated_at: 2026-11-29T01:42:54Z
+updated_at: 2026-11-29T02:06:29Z
 ---
 
 Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We should keep an audit of the algorithms that are not linear ... part of a bean to be worked on for computational bottleneck." And: "nature is linear ... It's a rule. That rule may depend on q value, but it is something that can be executed in linear time."
@@ -20,3 +21,11 @@ Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We shoul
 - Is there a q-dependent local rule (per-step admissibility test) that decides reading-3 confinement in O(N)? Candidate: the per-particle rule cos(k theta(q)) >= 0 plus a per-bond rule; not shown.
 - Owner asked whether the Bring-surface triangulation gives such a path. Corpus-grep (folio md, bring + triangulation / transfer / linear) found no stated route. Hypothesis only.
 - Extend this audit to other producers (Hecke reduction, SDP, PSLQ) with measured scaling.
+
+
+## 2026-11-29 update (scratch scripts in /mnt/project-files/polytope-three-particle-2026-11-29/)
+- N=4 (H_12): Markov-trace cut rank exactly 2 at all three cuts (middle cut 9x9), bonds (1,1,1),(2,2,2),(1,2,3); 3rd s.v. < 5e-62 at 60 dps. n4.log.
+- Per-block path-sum transfer (pathsum.py) matches exact seminormal H_9 traces 1215/1215.
+- TL link-pattern integer Laurent polynomials for two-row blocks (tlpoly.py) match 1215/1215 at q0.
+- Chamber (chamber.py, exact fmpz_poly + arb at 300 bits): 7016 distinct switch polys, 9283 real roots in (1,1.7); q0 chamber (1.1096864527920268, 1.1103079264047926); 283 switch roots in (1,q0). Simplest rational q* = 91/82. ILP at q0 = ILP at q* = ILP at h-adic germ (q->1+): cost 30, states (3,3,3;1,2),(3,3,3;2,1), 40 feasible. Germ sign = q0 sign on 15263/15552 constraints.
+- OPEN: germ rule for larger N/k (expected to fail: one particle alone fails at k=63); linear-time computation of the h-adic leading term.
