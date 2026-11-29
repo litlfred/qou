@@ -6340,7 +6340,12 @@ re-restore the cache branch before `lean`-direct. Full recipe + recovery:
 
 ### Remote MCP server
 
-A Docker-based remote deployment is available in `deploy/`:
+> **Retired 2026-11-29 (owner card, bean `qou-ezqh`): the server is not in use.**
+> The deployment files below now live on the fsh-guts branch at
+> `fsh-guts/deprecated/hetzner-deploy/`; only the two protected whitelists stay
+> in `deploy/`. The description is kept as history.
+
+A Docker-based remote deployment was available in `deploy/`:
 
 ```bash
 cd deploy && ./setup-remote.sh

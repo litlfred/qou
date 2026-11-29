@@ -349,7 +349,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
-import QOU.BraidsAndKnots.Flat2D
+import QOU.Transcendental.BraidsAndKnots.Flat2D
 import QOU.BraidsAndKnots.FuchsianAnalytic
 import QOU.BraidsAndKnots.FuchsianConvergence
 import QOU.BraidsAndKnots.FuchsianFormal
@@ -434,6 +434,10 @@ import QOU.Transcendental.BraidKnotOctonion.PLScaling
 import QOU.Transcendental.BraidKnotOctonion.PLMoiseAssembly
 import BraidKnotOctonion.PLSlice
 import QOU.Transcendental.BraidKnotOctonion.PLTies
+import BraidKnotOctonion.PLTies
+import QOU.Transcendental.BraidKnotOctonion.PLConical
+import QOU.Transcendental.BraidKnotOctonion.PLDoublePoint
+import QOU.Transcendental.BraidKnotOctonion.PLDropStraight
 import BraidKnotOctonion.PLCone
 import BraidKnotOctonion.PLDerived
 import BraidKnotOctonion.PLConeMap
@@ -690,6 +694,7 @@ import HeckeTemperleyLieb.HoefsmitRepGeneral
 import HeckeTemperleyLieb.QJucysMurphy
 import HeckeTemperleyLieb.ContentCasimir
 import HeckeTemperleyLieb.QJucysMurphyEigen
+import HeckeTemperleyLieb.MurphyProductTwist
 import HeckeTemperleyLieb.QHeatKernelRate
 import HeckeTemperleyLieb.QHeatKernelModeSet
 import HeckeTemperleyLieb.QHeatKernelRecursion
@@ -1385,6 +1390,7 @@ import QOU.MassTheory.SchwingerMeasureShape
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.ShellCapacitySelfSquare
+import QOU.Observations.RydbergContentLadder
 import QOU.Observations.ShellClosureNfTermCount
 
 import QOU.Core.ShellTransitionKnot
@@ -2009,15 +2015,17 @@ import QOU.Transcendental.MassTheory.BridgeAColourSplit
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
 import QOU.Transcendental.MassTheory.BridgeAStokesAlgebraic
 import QOU.Transcendental.MassTheory.BridgeAP2Regular
-import QOU.MassTheory.KZHolonomy.FlatCocycle
-import QOU.MassTheory.KZHolonomy.FlatGauge
-import QOU.MassTheory.KZHolonomy.ODETransport
-import QOU.MassTheory.KZHolonomy.SmoothGauge
-import QOU.MassTheory.KZHolonomy.ConfConnected
-import QOU.MassTheory.KZHolonomy.BraidGauge
-import QOU.MassTheory.KZHolonomy.ConfRegions
-import QOU.MassTheory.KZHolonomy.ConfGeneric
-import QOU.MassTheory.KZHolonomy.ArtinGeneration
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatCocycle
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.ODETransport
+import QOU.Transcendental.MassTheory.KZHolonomy.SmoothGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
+import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
+import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
+import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration
+import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
+import QOU.MassTheory.KZHolonomy.HAdicHolonomyCutBridge
 import BraidKnotOctonion.BorromeanThreeCuspNZHessian
 import QOU.Nuclear.McPhailSnyderBridgeExclusion
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
@@ -2355,3 +2363,10 @@ import QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12
 import QOU.MassTheory.GeneralKGPMTGeneratingFunctionAndPadeResummation
 import QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax
+import HeckeTemperleyLieb.DominanceIsBruhat
+import HeckeTemperleyLieb.Mathas37TranspositionSelectionRule
+import MathlibExt.HochschildCochainCupAndGerstenhaber
+import QOU.FluidDynamics.q_ns_peter_weyl_haar_complete
+import QOU.Transcendental.Nuclear.QHankelOrthogonalityAndInversionReal
+import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
+import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge
