@@ -28,7 +28,9 @@ hyperplane `p₁ = 0`.
 
 That the strand relabellings are Bring's symmetries is a hypothesis, not proved; so is
 `n - 1 = g` in the genus route. The two hypotheses are compatible: the holomorphic
-differentials of Bring carry `std ⊗ sgn` of `S₅` (bean `qou-efxy`, not formalised), the
+differentials of Bring carry `std ⊗ sgn = [2,1,1,1]` of `S₅`
+(`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`,
+`QOU.StandardModel.BringPrymRiemannRochGenerations`), the
 four-dimensional traceless part of the permutation representation twisted by the sign. The
 three colour strands are the colour tube coordinates (`def:color-tube-coordinates`),
 also not derived here. Base ring: none (counting only).

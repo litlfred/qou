@@ -26,5 +26,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/math/0602138",
-  "note": "arXiv:math/0602138v1 [math.RA], 7 Feb 2006. Preprint, no journal record. Uploaded by the owner 2026-11-21 as the thesis leitner2005; the chapter folio/leitner2005-formal-groups cites this paper's numbering. Works over a field of characteristic p > 0 throughout: splays with Poisson structures (Def. 1.1), PBW (Thm. 1.9), strong multiplicativity (Def. 1.11, Prop. 1.13), Gröbner presentation of Dist(G) (Prop. 2.4), integration of geometric formal groups (Thm. 3.7). Metadata read from page 1 of the PDF."
+  "note": "arXiv:math/0602138v1 [math.RA], 7 Feb 2006. Preprint, no journal record. A shorter later write-up of the material of the dissertation leitner2005 (library/leitner2005-thesis/), with its own numbering; it was uploaded on 2026-11-21 in place of the thesis, which was itself uploaded on 2026-11-28, and since then the folio folio/leitner2005-formal-groups follows the thesis. Works over a field of characteristic p > 0 throughout: splays with Poisson structures (Def. 1.1), PBW (Thm. 1.9), strong multiplicativity (Def. 1.11, Prop. 1.13), Gröbner presentation of Dist(G) (Prop. 2.4), integration of geometric formal groups (Thm. 3.7). Metadata read from page 1 of the PDF."
 }

@@ -23,16 +23,16 @@ where $\varrho_i'$ and $\varrho_j'$ designate the reconnected filaments. The sur
 The first two classes map exactly to the two eigenvalues of the [Hecke relation](#rem:braid-fluid) $(T - q)(T + q^{-1}) = 0$, explicitly verifying the [braid--fluid correspondence](#rem:braid-fluid). The third class, annihilation, triggers when a filament encounters its orientation-reversed partner $\bar\varrho_i$. The pair physically collapses into an exceptional divisor $E_0 \cong \mathbb{CP}^1$, jettisoning energy $2\mathcal{E}_q[\varrho_i]$ as Kelvin-wave radiation along adjacent filaments.
 
 **Blowup and pair creation.**
-The inverse mechanism — the **blowup** of an exceptional divisor — constitutes pair creation. When an intense Kelvin wave on a filament $\varrho_k$ concentrates energy locally, and that density breaches $2\mathcal{E}_q[\varrho_{\min}]$ (twice the fundamental [geodesic vortex](#rem:geodesic-vortices) energy), the exceptional divisor forcefully inflates into a filament--anti-filament pair:
+The inverse mechanism — the **blowup** of an exceptional divisor — constitutes pair creation. When an intense Kelvin wave on a filament $\varrho_k$ concentrates energy locally, and that density breaches $2\mathcal{E}_q[\varrho_{\min}]$ (twice the fundamental [geodesic vortex](#rem:geodesic-vortices) energy), the exceptional divisor expands into a filament--anti-filament pair:
 
 $$
   E_0  \to  \varrho_{\mathrm{new}} + \bar\varrho_{\mathrm{new}}.
 $$
 
-These newly spawned filaments adopt the absolute minimum intensity level $j = \frac{1}{2}$. This serves as the precise fluid-dynamical mapping of pair production: a :refterm[photon]{#photon} (the Kelvin wave) generates an electron--positron pair (the vortex--antivortex pair).
+These newly created filaments carry the minimal spin $j = \frac{1}{2}$. This gives the fluid-dynamical analogue of pair production: a :refterm[photon]{#photon} (the Kelvin wave) generates an electron--positron pair (the vortex--antivortex pair).
 
 **Selection rules.**
-Reconnections are strictly filtered. The $\mathrm{SU}_q(2)$ representation theory issues rigid **fusion rules** controlling divisor surgery. The specific reconnection $\varrho_i + \varrho_j \to \varrho_{i'} + \varrho_{j'}$ proceeds if and only if the Clebsch--Gordan decomposition
+Reconnections obey the **fusion rules** of $\mathrm{SU}_q(2)$ representation theory. The specific reconnection $\varrho_i + \varrho_j \to \varrho_{i'} + \varrho_{j'}$ proceeds if and only if the Clebsch--Gordan decomposition
 
 $$
   V_{j_i} \otimes V_{j_j}
@@ -40,7 +40,7 @@ $$
   \bigoplus_{J = |j_i - j_j|}^{j_i + j_j} V_J
 $$
 
-incorporates the target representation $V_{j_{i'}} \otimes V_{j_{j'}}$ as a viable summand. This binds vortex reconnection entirely to the structural Clebsch--Gordan coefficients of the :refterm[quantum group]{#quantum-su2}.
+incorporates the target representation $V_{j_{i'}} \otimes V_{j_{j'}}$ as a viable summand. This ties vortex reconnection to the Clebsch--Gordan decomposition of the :refterm[quantum group]{#quantum-su2}.
 
 **Connection to chirality.**
 The [trefoil chirality flip](#rem:trefoil-vortex-chirality-flip) defines three avenues for chirality reversal. Translated to divisor terms:

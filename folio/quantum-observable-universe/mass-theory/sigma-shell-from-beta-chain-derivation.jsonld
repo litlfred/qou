@@ -33,7 +33,7 @@
     "derivation",
     "scope-b-excluded"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.SigmaShellFromBetaChainDerivation",
+  "leanRef": "qou:QOU.BraidKnot.SigmaShellFromBetaChainDerivation",
   "text": "sigma-shell-from-beta-chain-derivation.md",
   "leanSource": "sigma-shell-from-beta-chain-derivation.lean",
   "provenance": "authored"

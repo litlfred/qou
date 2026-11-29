@@ -24,7 +24,7 @@
     "electron",
     "crossing"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.skein_coulomb_enhancement",
+  "leanRef": "qou:QOU.Archimedean.skein_coulomb_enhancement",
   "text": "skein-coulomb-enhancement.md",
   "leanSource": "skein-coulomb-enhancement.lean",
   "provenance": "authored"

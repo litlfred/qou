@@ -13,7 +13,7 @@
   ],
   "label": "tbl:six-term-per-derivation-weights-table3-data",
   "kind": "table",
-  "title": "Table 3 from conj:six-term-per-derivation-weights",
+  "title": "Predicted atomic masses versus AME2020 values under per-derivation six-term weights (extended range)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-six-term-per-derivation-weights"
   ],

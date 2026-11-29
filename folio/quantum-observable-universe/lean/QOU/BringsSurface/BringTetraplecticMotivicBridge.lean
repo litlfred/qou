@@ -61,7 +61,7 @@ algebraic, representation-theoretic, and motivic bridges for conjecture-audit su
 
 -- Ref: [levin2005] Levin & Wen, Phys. Rev. B 71 (2005) 045110
 -- Ref: [alekseev1995] Alekseev, Grosse, & Schomerus, Commun. Math. Phys. 172 (1995) 317-358
--- Ref: [riera-rodriguez1992] Riera & Rodríguez, Pac. J. Math. 154 (1992) 179-200
+-- Ref: [riera-rodriguez-1992] Riera & Rodríguez, Pac. J. Math. 154 (1992) 179-200
 -/
 
 set_option autoImplicit false

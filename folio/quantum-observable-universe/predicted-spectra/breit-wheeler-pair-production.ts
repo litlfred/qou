@@ -14,7 +14,7 @@ export default definition({
     "colored-photon",
     "normal-form",
   ],
-  uses: ["def:photon"],
+  uses: ["def:photon", "def:positron-knot", "sec:knot-notation-convention"],
   lean: { ref: "qou:QOU.MassTheory.BreitWheelerPairProduction",
     validation: "not_checked",
   },

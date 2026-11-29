@@ -13,7 +13,7 @@
   ],
   "label": "tbl:knot-centric-table-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:knot-centric-table",
+  "title": "Mayer--Jensen proton sub-shell filling order by row",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-centric-table"
   ],

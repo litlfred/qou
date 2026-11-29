@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-heavy-atom-examples-table7-data",
   "kind": "table",
-  "title": "Data table 7 from tm-heavy-atom-examples",
+  "title": "Exact transfer-matrix operation counts for ${}^{210}\\mathrm{Bi} \\to {}^{210}\\mathrm{Po}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-heavy-atom-examples"
   ],

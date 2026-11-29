@@ -5,5 +5,6 @@ export default proof({
   title: "Proof of the pair Skein nucleon identities",
   uses: [
     "lem:pair-skein-mass-formula",
+    "prop:knot-eigenbasis-complete",
   ],
 });

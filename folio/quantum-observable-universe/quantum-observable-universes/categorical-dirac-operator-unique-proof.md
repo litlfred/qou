@@ -1,6 +1,4 @@
-The strategy relies on a direct algebraic classification. Take a general affine operator of the form $\alpha \nabla + \beta \iota_\xi \nabla$ and apply the defining categorical constraints; they algebraically force the unique solution $\alpha=q^{-1}$ and $\beta=1-q^{-1}$.
-
-The formula is a fixed $R$-linear combination of $\nabla$ and
+The formula $\mathcal{D}_\nabla = q^{-1}\nabla + (1 - q^{-1})\iota_\xi\nabla$ is a fixed $R$-linear combination of $\nabla$ and
 $\iota_\xi \nabla$.  Any morphism $\mathcal{D}'$ that equals this
 combination with the same coefficients is literally the same
 morphism, since the underlying data $(\nabla, \xi, q)$ is part of the

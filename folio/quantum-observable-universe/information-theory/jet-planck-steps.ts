@@ -23,5 +23,6 @@ export default remark({
     "def:recursive-brane-tower",
     "prop:color-elliptic",
     "rem:golden-ratio-degeneration",
+    "prop:fermion-boson-knot-link",
   ],
 });

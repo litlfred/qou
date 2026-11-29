@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:mass-tower-open-problems-classes",
   title:
-    "Lean classes carrying the four remaining mass-tower open problems as hypotheses",
+    "Hypothesis classes packaging the four open problems of the mass tower",
   interprets: "prop:em-coupling-bring-zero-mode",
   tags: [
     "mass-tower",

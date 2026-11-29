@@ -6,6 +6,7 @@ export default proposition({
     "Additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
   uses: [
     "prop:exterior-square-borromean",
+    "prop:em-coupling-projection",
   ],
   cites: ["jones1987", "kassel1995", "suslin1991", "bloch2000", "riera-rodriguez-1992", "beardon1983", "ratcliffe"],
   computation: {
@@ -30,7 +31,7 @@ export default proposition({
     "derivation-lead",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.bring_zero_mode_additive_form",
+    ref: "qou:QOU.Archimedean.bring_zero_mode_additive_form",
     validation: "not_checked",
   },
   authorNotes: [

@@ -13,7 +13,7 @@ export default proposition({
     "knot-operator",
     "motivic-shadows",
   ],
-  uses: ["prop:confinement-lp"],
+  uses: ["prop:confinement-lp", "def:motivic-base-ring"],
   computation: {
     engine: "python",
     script: "computations/operator_selection_lp_symbolic_qq.py",

@@ -24,7 +24,7 @@
     "sl2z",
     "lean-proved"
   ],
-  "leanRef": "qou:QOU.MassTheory.BorromeanSL2ZFibre.fibre_two_point",
+  "leanRef": "qou:QOU.Mass.BorromeanSL2ZFibre.fibre_two_point",
   "text": "borromean-character-fibre.md",
   "provenance": "authored"
 }

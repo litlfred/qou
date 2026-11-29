@@ -13,7 +13,7 @@
   ],
   "label": "tbl:particle-nf-table-table-data",
   "kind": "table",
-  "title": "Data table from rem:particle-nf-table",
+  "title": "Particle braid normal forms in $H_3(q_0)$ across the six basis channels",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-particle-nf-table"
   ],

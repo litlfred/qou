@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "First aether correction to the Casimir force is carried by the figure-eight knot $4_1$",
   lean: {
-    ref: "qou:QOU.Observations.AppendixSurreals.FirstInteractingCasimirCorrection",
+    ref: "qou:QOU.AppendixSurreals.FirstInteractingCasimirCorrection",
   },
   uses: [
     "conj:casimir-epsilon-vacuum",

@@ -32,7 +32,7 @@
     "volume-conjecture",
     "tau-infty"
   ],
-  "leanRef": "qou:QOU.MassTheory.RealisationVolumeCompatibility.realisation_volume_compatibility",
+  "leanRef": "qou:QOU.Archimedean.RealisationVolumeCompatibility.realisation_volume_compatibility",
   "text": "archimedean-realisation-volume-compatibility.md",
   "provenance": "authored"
 }

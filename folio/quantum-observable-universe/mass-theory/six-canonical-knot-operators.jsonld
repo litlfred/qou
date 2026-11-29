@@ -27,7 +27,7 @@
     "garside-element",
     "color-sectors"
   ],
-  "leanRef": "qou:QOU.Core.SixCanonicalKnotOperators.boundary_perm_realises_S3",
+  "leanRef": "qou:QOU.CategoricalReeb.boundary_perm_realises_S3",
   "text": "six-canonical-knot-operators.md",
   "provenance": "authored"
 }

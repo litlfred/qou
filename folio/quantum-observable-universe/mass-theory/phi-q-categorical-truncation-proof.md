@@ -144,7 +144,7 @@ $k_\star(T_w)$ structurally determined by NF support, and the analytic
 $\Phi_q$ infinite product is a faithful Frobenius-pairing
 representation up to the depth-$k_\star$ truncation — is closed
 modulo the depth-stratified version of $\Phi_q$
-([conj:quantum-dilogarithm-stratified](#conj:quantum-dilogarithm-stratified)).
+([partition-depth stratification of the quantum dilogarithm](#conj:quantum-dilogarithm-stratified)).
 The remaining gap is between the categorical equality and its
 real-valued canonical evaluation at $|\hat{V}|\approx 1$.
 

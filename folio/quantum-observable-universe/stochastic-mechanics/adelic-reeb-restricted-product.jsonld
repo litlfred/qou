@@ -31,7 +31,7 @@
     "local-global",
     "squeeze"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.adelic_reeb_order_additive",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.adelic_reeb_order_additive",
   "text": "adelic-reeb-restricted-product.md",
   "leanSource": "adelic-reeb-restricted-product.lean",
   "provenance": "authored"

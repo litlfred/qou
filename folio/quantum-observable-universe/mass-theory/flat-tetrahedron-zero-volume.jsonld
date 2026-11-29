@@ -29,7 +29,7 @@
     "dilogarithm",
     "degenerate"
   ],
-  "leanRef": "qou:BraidKnotOctonion.FlatTetrahedra.BlochWigner_lob_ofReal",
+  "leanRef": "qou:QOU.Knot.FlatTet.BlochWigner_lob_ofReal",
   "text": "flat-tetrahedron-zero-volume.md",
   "provenance": "authored"
 }

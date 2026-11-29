@@ -13,7 +13,7 @@
   ],
   "label": "tbl:hecke-operations-table1-data",
   "kind": "table",
-  "title": "Table 1 from rem:hecke-operations",
+  "title": "Elementary $H_3(q)$ braid operations and normal-form evaluations at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hecke-operations"
   ],

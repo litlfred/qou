@@ -7,7 +7,7 @@ export default theorem({
     "involution $\\sigma_i \\mapsto -\\sigma_i^{-1}$",
   tags: ["temperley-lieb", "radical", "convention-d", "trace-convention", "hecke"],
   lean: {
-    ref: "qou:BraidKnotOctonion.TLKernelEquality.mem_tlKernelPulled_iff",
+    ref: "qou:QOU.IwahoriHecke.TLKernelEquality.mem_tlKernelPulled_iff",
     validation: "not_checked",
   },
   uses: ["rem:hecke-radical-is-temperley-lieb"],

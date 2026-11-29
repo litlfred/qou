@@ -2,13 +2,19 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:calibration-cohomology-alignment",
-  title: "The three calibrations are the three cohomological data of H¹(Bring)",
+  title: "CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)",
   uses: [
-    "prop:prolonged-periods-fixed-depth",
+    "thm:equivariant-hodge-moduli-three-parameters",
+    "def:equivariant-polarised-hodge-datum",
     "prop:sl2-prolongation-recurrence",
     "prop:electron-period-base",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-11-29",
+      body: "**Restated (owner delegated the choice to the recommended option, 2026-11-29).** The count is now a theorem, `thm:equivariant-hodge-moduli-three-parameters`, with sorry-free Lean. The parameters are a scale and the two coordinates of one period; the meson scale is not among them. What stays conjectural is the identification of CAL-1 with the scale and CAL-2 with the period.",
+    },
     {
       kind: "status",
       date: "2026-11-20",

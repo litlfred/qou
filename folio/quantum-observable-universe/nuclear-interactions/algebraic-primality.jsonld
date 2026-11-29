@@ -24,7 +24,7 @@
   "defines": [
     "algebraic-primality"
   ],
-  "leanRef": "qou:QOU.Confinement.AlgebraicPrimality.IsAlgebraicallyPrime",
+  "leanRef": "qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",
   "text": "algebraic-primality.md",
   "leanSource": "algebraic-primality.lean",
   "provenance": "authored"

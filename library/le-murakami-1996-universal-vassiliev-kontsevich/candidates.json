@@ -1,0 +1,40 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "le-murakami-1996-universal-vassiliev-kontsevich",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "04b195a2ed9fd7be0f21ac81593db2a81ac30b5ba320bba14463c6bcce31df2b",
+  "file": "le-murakami-1996-universal-vassiliev-kontsevich.pdf"
+ },
+ "provenance": {
+  "title": "The universal Vassiliev-Kontsevich invariant for framed oriented links",
+  "authors": "TU QUOC THANG LE",
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "11",
+   "name": null,
+   "statement": "can be proved by evaluating Z f of the object Tn in Figure 9c. It is",
+   "section_file": "sections/sec-005-pn-c6n.md",
+   "section_title": "Pn C[6n",
+   "pages": "23-24",
+   "formalization_candidate": true,
+   "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
+   "route_to": "formalizer"
+  }
+ ]
+}
