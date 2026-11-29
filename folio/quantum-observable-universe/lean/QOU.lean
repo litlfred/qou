@@ -2117,6 +2117,9 @@ import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
 import QOU.Nuclear.CrossNucleonPairWedderburnZRemoval
 import QOU.Nuclear.EntangledLeptonPairTrace
 import QOU.Nuclear.LogTraceAdditiveEnergy
+import QOU.Nuclear.ChargeSectorWeights
+import QOU.Nuclear.ChargeSectorLogEnergy
+import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.NormalFormLengthInvariants
 import QOU.Nuclear.ParityMapCandidates
 import QOU.Confinement.BetaEntangledSectorTrace
