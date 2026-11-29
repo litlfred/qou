@@ -1,4 +1,4 @@
-**Proof sketch.** The argument is conditional on [the unified mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture, for the identification of each Bethe--Weizsäcker term with its stratum; the completeness of the Wedderburn enumeration is not given a source; and neither the uniqueness of each scalar $\alpha_k$ nor the absence of a fitted prefactor is argued.
+**Proof sketch.** The argument is conditional on [the unified mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture, for the identification of each Bethe--Weizsäcker term with its stratum; the completeness of the Wedderburn enumeration is not given a source; and the comparison of each projection $\alpha_k$ with its Bethe--Weizsäcker coefficient is open (Table 2).
 
 By the spectral-sequence collapse
 ([spectral-sequence collapse](#prop:spectral-sequence-collapse)) and

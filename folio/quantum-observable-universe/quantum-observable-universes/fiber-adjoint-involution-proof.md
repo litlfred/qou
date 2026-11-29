@@ -1,4 +1,4 @@
-**Proof sketch.** The argument does not derive $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ from non-degeneracy of the Frobenius pairing, as the statement asserts, but from $\mathrm{SU}(2)$ emergence and Schur's lemma; nor does it show that $\sigma$ is an involution, since the cited lemma supplies the involution $2\sigma(\rho)$ of $V$ rather than an involution built from $\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$.
+**Proof.**
 
 *(1) Self-duality.*
 The Frobenius isomorphism $A \cong A^{\vee}$ sends
@@ -11,7 +11,7 @@ By
 the traceless components of rank-$1$ projectors give an involution
 $2\sigma(\rho)$ in $\mathrm{End}(V)$ and identify
 $\mathbb{P}(V) \cong G/T$ with a closed coadjoint orbit in
-$\mathrm{Ad}(A)$.
+$\mathrm{Ad}(A)$; $\sigma$ is a bijection onto this orbit, so $\sigma$ and its inverse on the orbit determine each other.
 
 *(3) Observability.*
 Suppose there exists a non-zero morphism

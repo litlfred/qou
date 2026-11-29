@@ -1,5 +1,7 @@
-**Proof sketch.** No computation is given: the eigenvalues $\lambda_\pm(q)$, the eigenspace ratio and the factor $\alpha(q, q')$ are not written down, and the invariance is asserted rather than verified.
-
-Direct algebraic verification on the Hecke eigenvalues isolates the conformal scaling as a global factor. For eigenvalues structured as words in $q$, the relative quotient factors through the fundamental algebra relations. This preserves the exactness of the eigenspace ratio.
-
-All eigenvalues are words in $q$ and $q^{-1}$. The defining quotient of the Hecke algebra acts as a projective equivalence, so under a deformation $q \to q'$ the relative ratios of the eigenspaces are preserved up to the global factor $\alpha(q, q')$. $\square$
+*Proof.* The characteristic polynomial of $T_{\gamma e}(q)$ is $\lambda^2 - (q - q^{-1})\lambda - 1 = (\lambda - q)(\lambda + q^{-1})$, so $\lambda_+(q) = q$ and $\lambda_-(q) = -q^{-1}$. Hence
+$$
+\frac{\lambda_+(q)^{n}}{\lambda_+(q)^{m}} = q^{\,n-m},
+\qquad
+\frac{\lambda_-(q)^{n}}{\lambda_-(q)^{m}} = (-1)^{n-m} q^{-(n-m)} .
+$$
+Replacing $q$ by $q'$ multiplies the first by $(q'/q)^{n-m}$ and the second by $(q'/q)^{-(n-m)}$, the sign $(-1)^{n-m}$ being unchanged. $\square$

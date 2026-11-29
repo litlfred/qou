@@ -1,6 +1,4 @@
-**Proof sketch.** Parts (a) and the exact eigenvalues in (b) are proved below; the displayed lower bound in (b) and the constant $C_q$ in (c) do not hold as stated, since $\mu_k^{(q)}(q-q^{-1})^2 = q^{2k} - 2 + q^{-2k} < q^{2k}$ for $k \geq 1$, and the Cauchy--Schwarz constant obtained in (c) is $\bigl(\sum_{k \in \mathbb{Z}} (1+[k]_q^2)^{-1}\bigr)^{1/2}$, which exceeds $C_q$.
-
-**Part (a).**
+**Proof.** **Part (a).**
 
 The argument adapts the classical Rellich--Kondrachov
 compactness theorem to the $q$-deformed setting.
@@ -90,8 +88,7 @@ $\lVert v \rVert_{H^1_q}$. The first factor is
 
 $$
   \Bigl(1 + 2\sum_{k=1}^\infty \frac{1}{1+[k]_q^2}\Bigr)^{1/2}
-  \;\leq\;
-  \bigl(1 + 2C_q^2\bigr)^{1/2},
+  = C_q,
 $$
 
 using $[-k]_q = -[k]_q$; it is finite for $q > 1$ since

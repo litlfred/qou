@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:q-bessel-second-order-qdifference",
-  of: "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+  of: "lem:hahn-exton-second-order-qdifference",
   uses: [
     "prf:q-bessel-c-k-recurrence-cfinite",
   ],

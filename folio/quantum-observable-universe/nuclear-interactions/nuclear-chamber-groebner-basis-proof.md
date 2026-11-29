@@ -1,4 +1,4 @@
-**Proof sketch.** Three parts of the statement are not argued below: the enumeration in part 1 (the $28$ Graver binomials, $17$ circuits, $27$-element universal Gröbner basis and $73$ chambers), which is a finite computation not reproduced here; the fact that the eleven binomials of $\mathcal{G}_{\mathrm{phys}}$ form the reduced Gröbner basis of $I_{A_0}$ for costs in $\mathcal{C}_{\mathrm{phys}}$, of which only the strict cost decrease is shown; and the location of the aether binding energies at $q_0$ inside $\mathcal{C}_{\mathrm{phys}}$, which is a numerical evaluation.
+**Proof sketch.** Two parts of the statement are not argued below: the enumeration in part 1 (the $28$ Graver binomials, $17$ circuits, $27$-element universal Gröbner basis and $73$ chambers), which is the exact finite computation attached to the proposition and is not reproduced here; and the fact that the eleven binomials of $\mathcal{G}_{\mathrm{phys}}$ form the reduced Gröbner basis of $I_{A_0}$ for costs in $\mathcal{C}_{\mathrm{phys}}$, of which only the strict cost decrease is shown.
 
 ## Kernel invariance and strict cost drop across $\mathcal{G}_{\mathrm{phys}}$
 

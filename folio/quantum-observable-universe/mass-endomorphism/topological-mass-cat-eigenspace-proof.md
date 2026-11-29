@@ -1,4 +1,4 @@
-**Proof sketch.** By the ([mass identity](#def:mass-identity)), the mass of $\varrho$ is
+**Proof.** By the ([mass identity](#def:mass-identity)), the mass of $\varrho$ is
 
 $$
   \mathfrak{m}(\varrho)

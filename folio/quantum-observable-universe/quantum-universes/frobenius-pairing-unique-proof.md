@@ -1,12 +1,11 @@
-Uniqueness is Schur's lemma applied to $\mathrm{Hom}_{\mathbf{C}}(A, \mathbf{1})$.
-The unit object is simple, since $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$
-([quantum universe](#def:quantum-universe)), and $A$ is simple by hypothesis.
-A non-degenerate Frobenius form $\int_A^{(i)} \colon A \to \mathbf{1}$ is
-non-zero, so by Schur's lemma it is an isomorphism.  Set
-$c := \int_A^{(2)} \circ \bigl(\int_A^{(1)}\bigr)^{-1} \in \mathrm{End}_{\mathbf{C}}(\mathbf{1})$.
-It is a composite of isomorphisms, hence $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1})$,
-and $\int_A^{(2)} = c \circ \int_A^{(1)} = c \int_A^{(1)}$.  Composing with
-$\mu$ gives $\int_A^{(2)} \circ \mu = c \cdot \int_A^{(1)} \circ \mu$, so the
-induced Frobenius pairings differ by the same scalar.  No dual object of
-$A$ is used: a quantum universe is not assumed rigid, and the argument
-takes place entirely in $\mathrm{Hom}_{\mathbf{C}}(A, \mathbf{1})$.  $\square$
+Write $\lambda_i := \tau\bigl(\int_A^{(i)}\bigr) \colon B \to R$, using $\tau(\mathbf{1}) = R$. Non-degeneracy of $\lambda_1$ means that $B \to B^{*}$, $a \mapsto \lambda_1(a\,\cdot\,)$, is an isomorphism of $R$-modules ($B$ is finitely generated projective). Hence there is a unique $a \in B$ with $\lambda_2(x) = \lambda_1(a x)$ for all $x \in B$; since $\lambda_2$ is also non-degenerate, the same argument with the roles exchanged gives $a' \in B$ with $\lambda_1(x) = \lambda_2(a' x) = \lambda_1(a a' x)$, so $a a' = 1$ by uniqueness, and likewise $a' a = 1$.
+
+Symmetry of both forms gives, for all $x, y \in B$,
+
+$$
+  \lambda_1(a x y) = \lambda_2(x y) = \lambda_2(y x) = \lambda_1(a y x) = \lambda_1(x a y),
+$$
+
+the last step by symmetry of $\lambda_1$. Thus $\lambda_1\bigl((a x - x a) y\bigr) = 0$ for every $y$, and non-degeneracy gives $a x = x a$. So $a \in Z(B) = R \cdot 1_B$, say $a = c \cdot 1_B$, and $a^{-1} = a'$ is central as well, $a' = d \cdot 1_B$. Then $(cd - 1)\cdot 1_B = 0$; since $R \to B$, $r \mapsto r \cdot 1_B$, is injective (its image is $Z(B) \cong R$), $cd = 1$ and $c \in R^{\times}$.
+
+Therefore $\tau\bigl(\int_A^{(2)}\bigr) = c\,\tau\bigl(\int_A^{(1)}\bigr) = \tau\bigl(c \int_A^{(1)}\bigr)$, using that $\tau$ is $R$-linear and $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong R$. Faithfulness of $\tau$ gives $\int_A^{(2)} = c \int_A^{(1)}$, with $c \in \mathrm{Aut}_{\mathbf{C}}(\mathbf{1})$. Composing with $\mu$ gives $\langle\cdot,\cdot\rangle_2 = c\,\langle\cdot,\cdot\rangle_1$. The counterexamples follow from $\mathrm{tr}(a\,xy) \neq \mathrm{tr}(a\,yx)$ for suitable $x, y$ when $a$ is not central, and from a direct check for $R \times R$. $\square$

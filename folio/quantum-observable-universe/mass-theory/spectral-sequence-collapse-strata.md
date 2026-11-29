@@ -1,8 +1,8 @@
-**The duality of strata fails on the centre.** The duality of strata stated in
-the proof of [the collapse proposition](#prop:spectral-sequence-collapse)
-transports the annihilator duality from $A$ to the *strata*, and the practical
-consequence there reads those strata off the central idempotents
-$e_\lambda$. On that basis the pairing is **diagonal**, not
+**The duality of strata fails on the centre.** A duality of strata
+accompanying [the collapse proposition](#prop:spectral-sequence-collapse)
+would transport the annihilator duality from $A$ to the *strata* of the
+centre $Z = \mathrm{HH}^0$, with those strata read off the central
+idempotents $e_\lambda$. On that basis the pairing is **diagonal**, not
 anti-diagonal, so distinct strata pair to **zero**: for any linear
 functional $\varphi$,
 $\varphi(e_\lambda e_\mu) = \varphi(\delta_{\lambda\mu} e_\lambda)$.
@@ -25,13 +25,13 @@ this defect is independent of the gap described next.
 
 **Not refuted:** $(J^\ell)^\perp = J^{N - \ell}$ as a statement about
 the filtration of $A$ itself, which is a different claim and is
-untouched here; and the practical consequence, which uses the
-Wedderburn sum and not this duality. Same defect as
+untouched here; and the Wedderburn-weighted projection onto the centre,
+which uses the Wedderburn sum and not this duality. Same defect as
 [Partial argument for the stratified quantum dilogarithm](#rem:quantum-dilogarithm-stratified-partial-argument)
 Step 1.
 
-**Grading of the centre.** The practical consequence reads a grading of the
-**centre** by *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
+**Grading of the centre.** A grading of the **centre** by *partition*
+depth cannot be read off a proposition that stratifies $H_n(R,q)$ by the
 :refterm[curvature rank]{#curvature-rank} of **words**. That identification is not stated in the cited
 proposition, and the three readings of $J^\bullet$ considered in the framework are
 each excluded: the ideal-power reading is provably $\bot$ above degree $0$;

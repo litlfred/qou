@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:joint-galois-braid-discharged",
   title:
-    "Joint motivic-Galois $\\times$ braid action commutes on every bi-filtration cell — discharged",
+    "Joint motivic-Galois $\\times$ braid action commutes on cells with a central factorisation",
   lean: {
     ref: "qou:QOU.BringsSurface.JointGaloisBraidDischarged.joint_action_discharged",
     validation: "not_checked",

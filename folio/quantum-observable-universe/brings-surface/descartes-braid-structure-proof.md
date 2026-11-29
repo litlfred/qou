@@ -1,9 +1,4 @@
-**Proof sketch.** Item (2) as stated cannot hold together with item (1): the
-braid group $B_3$ is infinite and torsion-free, so a faithful $\rho_3$ has
-infinite image, whereas $\mathrm{Dic}_3$ has order $12$; the argument below
-proves item (1) for transcendental $q$ and item (2) for the homomorphism
-$B_3 \to \mathrm{SU}(2)$, $\sigma_1 \mapsto \alpha$, $\sigma_2 \mapsto \beta$,
-which is a different representation from $\rho_3$.
+**Proof.** Item (1) concerns $\rho_3$ for transcendental $q$; items (2) and (3) concern the homomorphism $\psi\colon B_3 \to \mathrm{SU}(2)$, $\sigma_1 \mapsto \beta$, $\sigma_2 \mapsto \alpha^2\beta$. The two cannot be the same representation: $B_3$ is infinite and torsion-free, so a faithful $\rho_3$ has infinite image, whereas $\mathrm{Dic}_3$ has order $12$.
 
 *Item (1).* The braiding on $V^{\otimes 3}$, with $V$ the $2$-dimensional
 fundamental representation of $\mathrm{SU}_q(2)$, defines $\rho_3$ by
@@ -24,13 +19,13 @@ alone do not imply faithfulness.
 
 For *item (2)*, the fibre functor $\tau$ sends the braiding to the
 matrix $\check{R} = P \circ \mathcal{R}$ acting on
-$\mathbb{C}^2 \otimes \mathbb{C}^2$.  The generators $\sigma_1, \sigma_2$
-map to the $\mathrm{SU}(2)$ elements $\alpha, \beta$
-([SU(2) generators](#def:su2-generators)) generating $\mathrm{Dic}_3$, as
-verified in [trefoil operator algebra](#ex:trefoil-operator-algebra).
+$\mathbb{C}^2 \otimes \mathbb{C}^2$.  Under $\psi$ the generators $\sigma_1, \sigma_2$
+map to $s_1 = \beta$ and $s_2 = \alpha^2\beta = \alpha s_1 \alpha^{-1}$
+([SU(2) generators](#def:su2-generators)). These satisfy the braid relation $s_1 s_2 s_1 = s_2 s_1 s_2$, as
+verified in [trefoil operator algebra](#ex:trefoil-operator-algebra), so $\psi$ is a homomorphism. Its image contains $s_1^2 = -I$ and $s_1 s_2 = \beta\alpha^2\beta = -\alpha^{-2}$, hence $\alpha^{2}$, hence $\alpha^{-1} = -\alpha^{2}$ (as $\alpha^3 = -I$); so $\alpha$ and $\beta = s_1$ lie in the image, which is therefore $\mathrm{Dic}_3$. The generators $\alpha, \beta$ themselves do not satisfy the braid relation ($\alpha\beta\alpha = \beta$ while $\beta\alpha\beta = -\alpha^{-1}$), which is why $\sigma_1 \mapsto \alpha$, $\sigma_2 \mapsto \beta$ does not define a homomorphism.
 
 *Item (3)*: the projection $\mathrm{Dic}_3 \to S_3$ sends
-$\alpha \mapsto (123)$ and $\beta \mapsto (12)$.  The three
+$\alpha \mapsto (123)$ and $\beta \mapsto (12)$, so the composite sends $\sigma_1 \mapsto (12)$ and $\sigma_2 \mapsto (123)^2(12)$, two distinct transpositions, which generate $S_3$.  The three
 copies of $S_3$ inside $S_5$ are the stabilisers of the three pairs
 of color coordinates
 ([color sector coords](#def:color-sector-coords)), and conjugation by

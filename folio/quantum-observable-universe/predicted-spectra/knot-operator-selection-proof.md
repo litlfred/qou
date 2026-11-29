@@ -27,9 +27,10 @@ evaluation).
 self-dual curvature subspace ($S([\sigma_i, \sigma_j])^* = [\sigma_i, \sigma_j]$).
 Within this subspace, the extremum of $|\mathrm{tr}(\Phi)|$ is
 attained at the irrep with largest quantum dimension times
-character evaluation.  For pair production at the observed $q_0 = 1.109978595642739\ldots$, fixed by the muon calibration,
-this is $T_{2,3}$ (trefoil, $e^-$) — the lowest-crossing
-operator that unconditionally opens the degree-3 channel.
+character evaluation.  Which irrep attains it depends on the
+value of $q$; the identification of that channel at the observed
+value of $q$ is a comparison with measurement, recorded in the
+[multi-channel remark](#rem:knot-operator-selection-multichannel).
 
 ## Explicit dual construction
 

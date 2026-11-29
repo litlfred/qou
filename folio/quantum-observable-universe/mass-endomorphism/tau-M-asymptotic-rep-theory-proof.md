@@ -6,8 +6,8 @@
 
 **One-dimensional irreducible representations.** For the trivial representation $V_{(n)}$ and the sign representation $V_{(1^n)}$, $\rho_\lambda(\sigma_i)$ is a scalar. The off-diagonal coupling vanishes ($b_\lambda = 0$, hence $u_\lambda = 0$), and the Markov-symmetrised character equals the bare character. Thus, $F_\lambda \equiv 1$. $\square$
 
-**$N=1$ envelope (coupling $b$), $V_{(2,1)}$.** The first non-trivial irreducible representation is the two-dimensional $V_{(2,1)}$ of $H_3$. Its single $\tilde f_1$ Kashiwara edge carries weight $b_\lambda = b$. This produces the eigenphase shift $-b\,\hbar_q^2/2$, given by the $\tilde f_1$ matrix element in the seminormal basis multiplied by $\hbar_q^2/2$. The shift resums into the $\cos(\alpha - b\hbar_q^2/2)$ envelope. $\square$
+**$N=1$ envelope (coupling $b$), $V_{(2,1)}$.** The first non-trivial irreducible representation is the two-dimensional $V_{(2,1)}$ of $H_3$. Its single $\tilde f_1$ Kashiwara edge carries weight $b_\lambda = b$. This produces the eigenphase shift $-b\,\hbar_q^2/2$, given by the $\tilde f_1$ matrix element in the seminormal basis multiplied by $\hbar_q^2/2$. The shift is asserted to resum into the $\cos(\alpha - b\hbar_q^2/2)$ envelope; this matrix-element computation is not carried out here.
 
 **Second rung, $V_{(2,1)}$: $c_2 = -1$.** The $N=2$ correction factor is $(1 - b^2\hbar_q^4) = (1 - u^2)$ with $u = b\hbar_q^2$. Written in the ladder form $(1 + c_2 u^2)$, it gives $c_2 = -1$. This is a rewriting of the factor, not a derivation of it: the factor $(1 - b^2\hbar_q^4)$ is taken from the Kashiwara $\tilde f_1^\dagger\tilde f_1$ correction, which is not proved here. $\square$
 
-The proof gives $F_\lambda = 1$ at $q = 1$, the one-dimensional triviality, the $N=1$ coupling $b$, the reading $c_2 = -1$ of the $N=2$ factor, and the evenness in $\hbar_q$ of the factorised form. $\blacksquare$
+The argument establishes $F_\lambda = 1$ at $q = 1$, the one-dimensional triviality, the reading $c_2 = -1$ of the $N=2$ factor, and the evenness in $\hbar_q$ of the factorised form; the $N=1$ envelope is asserted, not computed.

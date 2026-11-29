@@ -1,3 +1,1 @@
-The conjecture was structurally automatic. Bar, cyclotomic Galois, and the rest of $G_{\mathrm{mot}}$ act on the coefficient ring and shape parameter. The :refterm[braid group]{#braid-group} acts on the Hecke cell. By design, these two structures are separate factors of $\mathcal{H}_q^{(n, K)}$, so disjoint actions commute.
-
-The joint-action conjecture is now fully discharged. Combined with the small-cases bridge verification, the graded-Mikusiński :refterm[bi-filtration]{#hq-bi-filtration} framework's structural theorems are complete.
+On a cell with a central factorisation the commutation is automatic. Bar, cyclotomic Galois, and the rest of $G_{\mathrm{mot}}$ act on the coefficient ring and shape parameter, while the :refterm[braid group]{#braid-group} acts by conjugation, which fixes central elements. The joint-action conjecture is reduced to the existence of the central factorisation on every cell, which remains open.

@@ -1,3 +1,5 @@
+At $q = q_0$ the scale evaluates to $\mathbf{\Delta}_{(2,2)} \approx 6.29\;\mathrm{MeV}$, comparable to the empirical Wigner energy; no parameter is adjusted to obtain it.
+
 Adding the $(2,2)$ Wigner term to the mass formula changes the relative mass error of $N = Z$ atoms as follows:
 
 | Atom | Before | After | Change |

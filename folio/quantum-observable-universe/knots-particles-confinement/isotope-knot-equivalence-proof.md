@@ -1,6 +1,4 @@
-*An equivalence relation is, by definition, a reflexive, symmetric and transitive relation, so $\sim$ is an equivalence relation.*
-
-*For the relation $K_1 \sim K_2$ if and only if $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$ (agreement of the proton-quark blocks), the three properties hold:*
+*It suffices to check reflexivity, symmetry and transitivity of $K_1 \sim K_2 \iff w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$:*
 
 - ***Reflexivity:*** *$K \sim K$ by definition since $w_{q^Z}^{(1)} = w_{q^Z}^{(2)} = w_{q^Z}$ for $K_1 = K_2$.*
 

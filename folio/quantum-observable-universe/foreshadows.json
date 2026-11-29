@@ -427,7 +427,7 @@
         "rem:flavor-split-aether-codata-comparison"
       ]
     },
-    "prf:knot-volumes-verification": {
+    "rem:knot-volumes-verification": {
       "derived": [
         "tbl:knot-volumes-verification-table1-data",
         "tbl:knot-volumes-verification-table2-data"
