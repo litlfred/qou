@@ -38,7 +38,7 @@
     "minimal-archimedean",
     "conditional-class-3b-cond"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj",
+  "leanRef": "qou:QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj",
   "text": "phi-q-aj-machinery-identification.md",
   "leanSource": "phi-q-aj-machinery-identification.lean",
   "provenance": "authored"

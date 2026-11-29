@@ -10,7 +10,7 @@
     "sections": 7,
     "arxiv": "math/0008027v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Kashaev's invariant and the volume of a hyperbolic knot after Y. Yokota",
   "author": [
     {
@@ -21,10 +21,13 @@
   "issued": {
     "date-parts": [
       [
-        2000
+        2001
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/math/0008027v1",
-  "note": "arXiv:math/0008027v1 [math.GT]. Preprint; no journal reference or DOI added. Held in full at library/arxiv-math-0008027v1/ (21 pp., 7 sections; library block wired 2026-11-28 during qou-g71v audit). Expositions Yokota's ideal-triangulation saddle-point derivation of hyperbolic volume from Kashaev's invariant."
+  "note": "arXiv:math/0008027v1 [math.GT]. Preprint; no journal reference or DOI added. Held at library/arxiv-math-0008027v1/ (21 pp., 7 sections; library block wired 2026-11-28 during qou-g71v audit). Expositions Yokota's ideal-triangulation saddle-point derivation of hyperbolic volume from Kashaev's invariant.",
+  "container-title": "Physics and Combinatorics",
+  "page": "244-272",
+  "DOI": "10.1142/9789812810199_0008"
 }

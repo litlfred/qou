@@ -5,7 +5,7 @@ export default example({
   title: "The proton as a Borromean hadron",
   interprets: "def:hadron",
   cites: ["dgkmsv2013"],
-  uses: ["ex:crossing-energy-trefoil"],
+  uses: ["ex:crossing-energy-trefoil", "def:borromean-baryon"],
   tags: ["hadron", "proton", "borromean", "example"],
   computation: {
     engine: "python",

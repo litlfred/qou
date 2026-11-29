@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "walker-loud-carlson-miller-2012",
+  "library": {
+    "docId": "arxiv-1210.7777v1",
+    "dir": "library/arxiv-1210.7777v1",
+    "pdf": "library/arxiv-1210.7777v1/1210.7777v1.pdf",
+    "stage": "candidates",
+    "pages": 7,
+    "sections": 5,
+    "arxiv": "1210.7777v1"
+  },
   "type": "article-journal",
   "title": "Cottingham formula for the electromagnetic self-energy contribution to Mp − Mn",
   "author": [
@@ -25,5 +34,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1210.7777",
-  "note": "arXiv:1210.7777v1 [hep-lat] (29 Oct 2012); The 30 International Symposium on Lattice Field Theory - Lattice 2012, June 24-29, 2012, Cairns, Australia. Ingested 2026-11-18 as library/arxiv-1210.7777v1/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  "note": "arXiv:1210.7777v1 [hep-lat] (29 Oct 2012); The 30 International Symposium on Lattice Field Theory - Lattice 2012, June 24-29, 2012, Cairns, Australia. Ingested 2026-11-18 and held at library/arxiv-1210.7777v1/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
 }

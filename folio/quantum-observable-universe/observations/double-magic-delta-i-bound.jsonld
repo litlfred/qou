@@ -32,7 +32,7 @@
     "open-problem",
     "axiom-class"
   ],
-  "leanRef": "qou:QOU.Confinement.DoubleMagicDeltaI.DeltaIBoundConjecture",
+  "leanRef": "qou:QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture",
   "text": "double-magic-delta-i-bound.md",
   "provenance": "authored"
 }

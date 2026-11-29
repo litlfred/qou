@@ -3,6 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "thm:jones-markov-trace",
   label: "rem:hecke-algebra-from-braiding",
+  uses: ["def:aether-parameter", "prop:braiding-eigenvalue-extraction"],
   title: "The Iwahori--Hecke algebra $H_n(q)$ as a categorical quotient",
   tags: [
     "hecke-algebra",

@@ -7,9 +7,10 @@
     "pdf": "library/0510388v1/0510388v1.pdf",
     "stage": "candidates",
     "pages": 108,
-    "sections": 10
+    "sections": 64,
+    "arxiv": "math/0510388v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Electrodynamics and the Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
   "author": [
     {
@@ -21,6 +22,10 @@
       "given": "Herman"
     }
   ],
+  "container-title": "Journal of Mathematical Physics",
+  "volume": "49",
+  "issue": "2",
+  "page": "023504",
   "issued": {
     "date-parts": [
       [
@@ -28,6 +33,7 @@
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/math/0510388",
-  "note": "PDF library/0510388v1/ — split out 2026-08-16 from [deturck-gluck2008], which had two source-ledger rows claiming it: one for this 108-page paper and one for the 40-page 'The Gauss linking integral on the 3-sphere and in hyperbolic 3-space'. They are different papers — the duplicate detector scored the pair 0.038 and it was adjudicated different-work in docs/audits/library-duplicate-ledger.json — so the entry described one and linked the other. Title extracted from the PDF, not verified against the publisher record."
+  "DOI": "10.1063/1.2827467",
+  "URL": "https://doi.org/10.1063/1.2827467",
+  "note": "Held at library/0510388v1/ (arXiv:math/0510388v1, 108 pp., 64 sections); Crossref-verified publication record J. Math. Phys. 49(2), 023504 (2008), DOI 10.1063/1.2827467. Split out 2026-08-16 from [deturck-gluck2008] (the 40-page announcement arXiv:math/0406276v1, adjudicated different-work in docs/audits/library-duplicate-ledger.json). Supplies full proofs for the S³ and H³ Gauss linking integrals (§1 Thm 1, §§54-56), Biot--Savart magnetic fields (§3 Thm 2, §45), and the decaying H³ scalar Laplacian Green's kernel φ₀(α) = −(coth α − 1)/(4π) (§5, library/0510388v1/sections/sec-006-5-scalar-valued-greens-operators-in-r3-s3-and-h3.md) together with the non-uniqueness of the vector Green's operator on H³ (§52)."
 }

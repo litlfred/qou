@@ -24,7 +24,7 @@
     "gap-a-3",
     "brane-tower"
   ],
-  "leanRef": "qou:QOU.MassTheory.LevelSelectionLogarithmic.no_linear_selection",
+  "leanRef": "qou:QOU.Mass.LevelSelection.no_linear_selection",
   "text": "level-selection-not-linear.md",
   "provenance": "authored"
 }

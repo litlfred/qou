@@ -1,18 +1,20 @@
-Let $R$, $A$, and $(B, <)$ be as in the
-[Gröbner--Shirshov basis](#def:groebner-basis) definition.
-
-For $f, f' \in A$, an **$S$-polynomial** is
-constructible about $f$ and $f'$ if there exist
-$u, u', v, v' \in B$, $\lambda, \lambda' \in R^*$ such that
+For $f, f' \in A$ we say that an *S-polynomial is constructible about $f$ and
+$f'$* if there is some $u, u', v, v' \in \mathcal{B}$,
+$\lambda, \lambda' \in R^{\ast}$ such that:
 
 $$
-  \lambda\,\mathrm{LT}(u \cdot \mathrm{LT}(f) \cdot v)
-  = \lambda'\,\mathrm{LT}(u' \cdot \mathrm{LT}(f') \cdot v').
+\lambda \LT(u \cdot \LT(f) \cdot v) = \lambda' \LT(u' \cdot \LT(f') \cdot v')
 $$
 
-In this case,
+In which case we write:
 
 $$
-  S(f, f') := \lambda\, u \cdot f \cdot v
-    - \lambda'\, u' \cdot f' \cdot v'.
+S := S(f, f') := \lambda u \cdot f \cdot v - \lambda' u' \cdot f' \cdot v'
 $$
+
+We say that $S$ is an *$S$-polynomial about $f$ and $f'$*. The choices of
+$u, u', v, v'$ are not in general unique.
+
+*Editorial notes.* (a) The source reads "constructible about $f$ and $g$"; the
+elements are $f$ and $f'$. (b) The source lists the multipliers as
+"$u, u', v', v'$"; they are $u, u', v, v'$.

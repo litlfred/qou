@@ -26,7 +26,7 @@
   "defines": [
     "adelic-base-ring"
   ],
-  "leanRef": "qou:QOU.BringsSurface.AdelicBaseRing",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.AdelicBaseRing",
   "text": "adelic-substrate.md",
   "leanSource": "adelic-substrate.lean",
   "provenance": "authored"

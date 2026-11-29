@@ -39,7 +39,7 @@ consists of two content hypotheses, the winding-tower law and the light-doublet
 anchor; conditional on them, the
 charm block equals $\mathrm{contRatio}(5)$ times the up block.
 
-**Status: OPEN (primary conjecture).** No realisation of the two hypotheses is exhibited.
+**Open problem (primary conjecture).** No realisation of the two hypotheses is exhibited.
 Constructing the categorically-fixed functional $\mathfrak{M}$ — equivalently
 deriving $\mathrm{contRatio}$ and the block projections from the Frobenius
 pairing $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$ — is the open

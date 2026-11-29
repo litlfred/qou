@@ -13,7 +13,7 @@
   ],
   "label": "tbl:statistical-mechanical-time-table-data",
   "kind": "table",
-  "title": "Data table from rem:statistical-mechanical-time",
+  "title": "Correspondence between statistical-mechanical ensembles and Reeb-flow time",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-statistical-mechanical-time"
   ],

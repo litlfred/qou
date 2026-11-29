@@ -40,7 +40,7 @@
     "cyclotomic-field",
     "structural-sub-conjecture"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.bring_hyperbolic_decomposition",
+  "leanRef": "qou:QOU.Archimedean.bring_hyperbolic_decomposition",
   "text": "bring-hyperbolic-knot-bloch-decomposition.md",
   "leanSource": "bring-hyperbolic-knot-bloch-decomposition.lean",
   "provenance": "authored"

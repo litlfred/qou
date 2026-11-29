@@ -32,7 +32,7 @@
     "1ppb",
     "derivation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.rho_k_h3a_refinement",
+  "leanRef": "qou:QOU.BraidKnot.rho_k_h3a_refinement",
   "text": "rho-k-h3a-refinement.md",
   "leanSource": "rho-k-h3a-refinement.lean",
   "provenance": "authored"

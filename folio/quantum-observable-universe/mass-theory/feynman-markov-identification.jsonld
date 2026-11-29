@@ -27,7 +27,7 @@
     "hecke",
     "identification"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.markov_identification_of_markovTrace",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.markov_identification_of_markovTrace",
   "text": "feynman-markov-identification.md",
   "provenance": "authored"
 }

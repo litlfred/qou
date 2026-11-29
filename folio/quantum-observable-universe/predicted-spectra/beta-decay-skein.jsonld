@@ -30,7 +30,7 @@
   "defines": [
     "beta-decay-skein"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.BetaDecaySkein",
+  "leanRef": "qou:QOU.Archimedean.BetaDecaySkein",
   "text": "beta-decay-skein.md",
   "leanSource": "beta-decay-skein.lean",
   "provenance": "authored"

@@ -7,7 +7,7 @@ export default corollary({
     ref: "qou:QOU.WedderburnMass.commutative_chirality_vanishes",
     validation: "not_checked",
   },
-  uses: ["rem:commutative-crossing-energy"],
+  uses: ["rem:commutative-crossing-energy", "prop:frobenius-s-classification"],
   computation: {
     engine: "mpmath",
     script: "computations/probes/commutative_chirality_vanishes_probe.py",

@@ -16,7 +16,8 @@
   "title": "Uniqueness of the decay channel off the boundary variety",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-unstable-atom",
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price"
+    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/def-knot-operator-energy"
   ],
   "tags": [
     "decay",

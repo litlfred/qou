@@ -31,7 +31,7 @@
     "wedderburn-coupling",
     "phase-3"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.RhoKPairGenCanonicalForm.PairGenCanonical",
+  "leanRef": "qou:QOU.BraidKnot.RhoKPairGenCanonicalForm.PairGenCanonical",
   "text": "conj-rho-k-pair-gen-canonical-form.md",
   "leanSource": "conj-rho-k-pair-gen-canonical-form.lean",
   "provenance": "authored"

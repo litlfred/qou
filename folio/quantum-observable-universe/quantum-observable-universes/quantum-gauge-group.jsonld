@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Quantum Gauge Group",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction"
   ],
   "tags": [
     "gauge-group",

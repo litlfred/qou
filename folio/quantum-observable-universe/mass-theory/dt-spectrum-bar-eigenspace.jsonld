@@ -26,7 +26,7 @@
     "chirality",
     "stokes-constant"
   ],
-  "leanRef": "qou:QOU.Nuclear.FiveTwoDTSpectrumSplit.dtPair52_grading",
+  "leanRef": "qou:QOU.QBeta.FiveTwoDTSpectrumSplit.dtPair52_grading",
   "text": "dt-spectrum-bar-eigenspace.md",
   "provenance": "authored"
 }

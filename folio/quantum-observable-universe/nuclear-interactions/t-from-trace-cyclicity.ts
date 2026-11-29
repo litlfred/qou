@@ -1,35 +1,41 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
+export default proposition({
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-11-29",
+      body:
+        "**Promoted to `proposition` (2026-11-29, bean `qou-cj01`).** " +
+        "Proved unconditionally (`0 sorry`) for every strand count $n$ and " +
+        "representation dimension $d$ over any commutative ring in " +
+        "`QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean` " +
+        "(`markovTrace_timeReversal`) via " +
+        "`QOU.IwahoriHecke.HeckeTraceReversal.cyclic_reverse`: every cyclic " +
+        "linear functional on an algebra carrying a type-$A$ Hecke family is " +
+        "invariant under word reversal by induction on the double-coset " +
+        "decomposition $H_{k+1} = H_k + H_k \\sigma_k H_k$ along the " +
+        "generator-fixing anti-involution $\\iota$.",
+    },
     {
       kind: "caveat",
       date: "2026-08-09",
       body:
-        "**The stated derivation does not go through.** The text derives " +
-        "trace invariance under word reversal \"by the Markov trace " +
-        "cyclicity axiom $\\mathrm{tr}_M(ab) = \\mathrm{tr}_M(ba)$\". " +
-        "Cyclicity gives invariance under *rotation* of a word " +
-        "($\\mathrm{tr}(vw) = \\mathrm{tr}(wv)$, formalised as " +
-        "`QOU.markovTrace_append_comm`); reversal is a different " +
-        "operation, and for non-commuting matrices " +
-        "$\\mathrm{tr}(ABC) \\neq \\mathrm{tr}(CBA)$ in general. The claim " +
-        "is plausible by a different route — the anti-automorphism of " +
-        "$H_n(q)$ fixing each generator, under which characters are " +
-        "invariant — but that route is not in the corpus. Reversal " +
-        "invariance is therefore carried as the conjectural class field " +
-        "`trace_reversal_invariant`, not proved. The block's structural " +
-        "claims about $T$ (involution, crossing-count and generator-sign " +
-        "preservation, acting only on crossing order) *are* proved " +
-        "unconditionally in the Lean sibling.",
+        "Historical note prior to `HeckeTraceReversal.lean`: cyclicity alone " +
+        "gives invariance under cyclic rotation ($\\mathrm{tr}(vw) = \\mathrm{tr}(wv)$), " +
+        "whereas word reversal requires combining trace cyclicity with the " +
+        "generator-fixing anti-automorphism $\\iota$ of $H_n(q)$ across the " +
+        "double-coset filtration $H_{k+1} = H_k + H_k \\sigma_k H_k$, now " +
+        "formalised in `HeckeTemperleyLieb/HeckeTraceReversal.lean` and " +
+        "`QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean`.",
     },
   ],
-  label: "conj:t-from-trace-cyclicity",
+  label: "prop:t-from-trace-cyclicity",
   title:
     "Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicity",
-    validation: "validated",
+    ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_timeReversal",
+    validation: "leanok",
   },
   uses: [
     "conj:cpt-d6-d7-d8-closure",
@@ -49,8 +55,5 @@ export default conjecture({
     "markov-trace-cyclicity",
     "word-reversal",
     "cpt-decomposition",
-    "axiom-class",
-    "open-problem",
-    "conditional-on-class",
   ],
 });

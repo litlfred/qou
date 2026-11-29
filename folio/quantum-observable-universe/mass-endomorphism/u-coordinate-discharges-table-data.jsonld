@@ -13,7 +13,7 @@
   ],
   "label": "tbl:u-coordinate-discharges-table-data",
   "kind": "table",
-  "title": "Data table from rem:u-coordinate-discharges",
+  "title": "Rational closed forms of squared Hecke and Hoefsmit invariants in the Macdonald coordinate $u = q^2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-u-coordinate-discharges"
   ],

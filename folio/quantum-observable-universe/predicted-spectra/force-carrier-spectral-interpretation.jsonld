@@ -14,6 +14,9 @@
   "label": "rem:force-carrier-spectral-interpretation",
   "kind": "remark",
   "title": "Force-carrier sector has no degrees of freedom",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-force-knot-identification"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness",
   "tags": [
     "interpretation",

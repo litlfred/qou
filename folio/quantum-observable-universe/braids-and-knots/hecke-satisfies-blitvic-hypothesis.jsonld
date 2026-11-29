@@ -33,7 +33,7 @@
     "established",
     "negative-result"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.hecke_satisfies_blitvic_hypothesis.markovTrace_centred_cube_ne_zero",
+  "leanRef": "qou:QOU.Observations.markovTrace_centred_cube_ne_zero",
   "text": "hecke-satisfies-blitvic-hypothesis.md",
   "provenance": "authored"
 }

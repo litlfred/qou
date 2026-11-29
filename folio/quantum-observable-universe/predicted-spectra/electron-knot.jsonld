@@ -28,7 +28,7 @@
   "defines": [
     "electron-knot"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.Electron",
+  "leanRef": "qou:QOU.Archimedean.Electron",
   "text": "electron-knot.md",
   "leanSource": "electron-knot.lean",
   "provenance": "authored"

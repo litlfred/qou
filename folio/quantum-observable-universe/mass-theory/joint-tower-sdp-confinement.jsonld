@@ -27,7 +27,7 @@
     "wedderburn",
     "cross-level-consistency"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.JointTowerSdp",
+  "leanRef": "qou:QOU.BraidKnot.JointTowerSdp",
   "text": "joint-tower-sdp-confinement.md",
   "leanSource": "joint-tower-sdp-confinement.lean",
   "provenance": "authored"

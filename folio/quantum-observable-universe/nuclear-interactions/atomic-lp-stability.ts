@@ -7,7 +7,7 @@ export default proposition({
   label: "prop:atomic-lp-stability",
   lean: { ref: "qou:QOU.Confinement.atomic_lp_stability", validation: "not_checked" },
   title: "LP stability of the atomic braid",
-  uses: ["def:atomic-braid"],
+  uses: ["def:atomic-braid", "def:borromean-baryon"],
   authorNotes: [
     {
       kind: "caveat",

@@ -1,7 +1,7 @@
 """The composition `IsGrobnerShirshovBasis` for the Hecke system used to rest on.
 
 **Discharged 2026-08-24** (bean `qou-auq3`, §4bw of `HeckeCompletion.lean`).
-`UGB.GrobnerShirshov.Hecke.deep_selfOverlap_resolves` proves this composition
+`QOU.GrobnerShirshov.Hecke.deep_selfOverlap_resolves` proves this composition
 resolves for general `i`, and `heckeCompleted_isGrobnerShirshovBasis` is now
 unconditional -- `[propext, Classical.choice, Quot.sound]`, no hypothesis.
 This probe is kept because it is what supplied the **target**: the induction had

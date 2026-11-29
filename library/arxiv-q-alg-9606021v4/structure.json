@@ -1,0 +1,819 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-q-alg-9606021v4",
+ "source": {
+  "file": "9606021v4.pdf",
+  "sha256": "e87d99469d6e821483fc762e756ef9ace4160b92cbf68e2d31a37ce9ddff5f28",
+  "bytes": 354725,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T22:12:44Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "q-alg/9606021",
+   "version": "4",
+   "primary_class": null,
+   "stamp_date": "3 Jun 1999"
+  },
+  "doi": null,
+  "title": "arXiv:q-alg/9606021v4 3 Jun 1999",
+  "authors_raw": "GROUP I",
+  "title_lines": [
+   "ON ASSOCIATORS AND THE GROTHENDIECK-TEICHMULLER"
+  ],
+  "abstract": "We present a formalism within which the relationship (discovered by Drinfel\u2019d in [Dr1, Dr2]) between associators (for quasi-triangular quasi-Hopf algebras) and (a variant of) the Grothendieck-Teichmuller group becomes simple and natural, leading to a simpli\ufb01ca- tion of Drinfel\u2019d\u2019s original work. In particular, we reprove that rational associators exist and can be constructed iteratively, though the proof itself still depends on the apriori knowledge that a not-necessarily-rational associator exists.",
+  "docinfo": {
+   "Title": "arXiv:q-alg/9606021v4  3 Jun 1999",
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20181030120435-04'00'"
+  },
+  "title_raw": "On associators and the Grothendieck-Teichmuller group I",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:q-alg/9606021v4 3 Jun 1999",
+   "heading": "ON ASSOCIATORS AND THE GROTHENDIECK-TEICHMULLER GROUP I Contents Introduction Reminders about quasi-triangular quasi-Hopf algebras What we do Acknowledgement The basic de\ufb01nitions Parenthesized braids and GT Parenthesized chord diagrams and GRT Isomorphisms and associators The Main Theorem The statem",
+   "text": "On associators and the Grothendieck-Teichmuller group I",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.55,
+   "evidence": [
+    "contents",
+    "number"
+   ],
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "Reminders about quasi-triangular quasi-Hopf algebras",
+   "page": 1,
+   "source": "inferred",
+   "number": "1.1",
+   "confidence": 0.55,
+   "evidence": [
+    "contents",
+    "number"
+   ],
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "What we do",
+   "page": 2,
+   "source": "inferred",
+   "number": "1.2",
+   "confidence": 0.55,
+   "evidence": [
+    "contents",
+    "number"
+   ],
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgement",
+   "page": 4,
+   "source": "inferred",
+   "number": "1.3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 1,
+   "title": "The basic de\ufb01nitions",
+   "page": 4,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Parenthesized braids and GT",
+   "page": 4,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Parenthesized chord diagrams and GRT",
+   "page": 8,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Isomorphisms and associators",
+   "page": 11,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "The Main Theorem",
+   "page": 15,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "The statement, consequences, and \ufb01rst reduction",
+   "page": 15,
+   "source": "inferred",
+   "number": "4.1",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "More on the group \\ GRT",
+   "page": 15,
+   "source": "inferred",
+   "number": "4.2",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "The second reduction",
+   "page": 18,
+   "source": "inferred",
+   "number": "4.3",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "18"
+  },
+  {
+   "level": 2,
+   "title": "A cohomological interlude",
+   "page": 19,
+   "source": "inferred",
+   "number": "4.4",
+   "confidence": 0.55,
+   "evidence": [
+    "contents",
+    "number"
+   ],
+   "page_label": "19"
+  },
+  {
+   "level": 2,
+   "title": "Proof of the semi-classical hexagon equation",
+   "page": 20,
+   "source": "inferred",
+   "number": "4.5",
+   "confidence": 0.95,
+   "evidence": [
+    "contents",
+    "body",
+    "style",
+    "number"
+   ],
+   "page_label": "20"
+  },
+  {
+   "level": 1,
+   "title": "Just for completeness",
+   "page": 22,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 0.8,
+   "evidence": [
+    "contents",
+    "body",
+    "number"
+   ],
+   "page_label": "22"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 24,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.75,
+   "evidence": [
+    "contents",
+    "body"
+   ],
+   "page_label": "24"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "A parenthesized braid whose domain is ((\u2022\u2022)\u2022) and whose range is (\u2022(\u2022\u2022)) (left), and a parenthesized braid whose domain is (((\u2022\u2022)\u2022)\u2022) and whose range is ((\u2022\u2022)(\u2022\u2022)) (right)",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "A morphism B in PaB and its skeleton S(B) in PaP",
+   "page": 6,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Elements of Apb",
+   "page": 8,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The composition of a morphism in morPaCD((\u2022(\u2022\u2022)), (\u2022(\u2022\u2022))) with a morphism in morPaCD((\u2022(\u2022\u2022)), ((\u2022\u2022)\u2022))",
+   "page": 9,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "The proof of equation (9)",
+   "page": 21,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "21"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 689,
+   "n_words": 92,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 14,
+   "n_words": 2,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-001-11-reminders-about-quasi-triangular-quasi-hopf-a",
+   "number": "1.1",
+   "title": "Reminders about quasi-triangular quasi-Hopf algebras",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 3054,
+   "n_words": 494,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-12-what-we-do",
+   "number": "1.2",
+   "title": "What we do",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 5261,
+   "n_words": 908,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-003-13-acknowledgement",
+   "number": "1.3",
+   "title": "Acknowledgement",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 1196,
+   "n_words": 218,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-004-2-the-basic-de\ufb01nitions",
+   "number": "2",
+   "title": "The basic de\ufb01nitions",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 342,
+   "n_words": 60,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-005-21-parenthesized-braids-and-gt",
+   "number": "2.1",
+   "title": "Parenthesized braids and GT",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 8,
+   "n_chars": 8201,
+   "n_words": 1528,
+   "label_start": "4",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-006-22-parenthesized-chord-diagrams-and-grt",
+   "number": "2.2",
+   "title": "Parenthesized chord diagrams and GRT",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 11,
+   "n_chars": 6476,
+   "n_words": 1313,
+   "label_start": "8",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-007-3-isomorphisms-and-associators",
+   "number": "3",
+   "title": "Isomorphisms and associators",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 15,
+   "n_chars": 8953,
+   "n_words": 1780,
+   "label_start": "11",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-008-4-the-main-theorem",
+   "number": "4",
+   "title": "The Main Theorem",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 19,
+   "n_words": 4,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-009-41-the-statement-consequences-and-\ufb01rst-reduction",
+   "number": "4.1",
+   "title": "The statement, consequences, and \ufb01rst reduction",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 1986,
+   "n_words": 353,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-010-42-more-on-the-group-grt",
+   "number": "4.2",
+   "title": "More on the group \\ GRT",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 18,
+   "n_chars": 6845,
+   "n_words": 1315,
+   "label_start": "15",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-011-43-the-second-reduction",
+   "number": "4.3",
+   "title": "The second reduction",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 2525,
+   "n_words": 451,
+   "label_start": "18",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-012-44-a-cohomological-interlude",
+   "number": "4.4",
+   "title": "A cohomological interlude",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 20,
+   "n_chars": 3489,
+   "n_words": 720,
+   "label_start": "19",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-013-45-proof-of-the-semi-classical-hexagon-equation",
+   "number": "4.5",
+   "title": "Proof of the semi-classical hexagon equation",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 3198,
+   "n_words": 579,
+   "label_start": "20",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-014-5-just-for-completeness",
+   "number": "5",
+   "title": "Just for completeness",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 24,
+   "n_chars": 3108,
+   "n_words": 627,
+   "label_start": "22",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-015-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 24,
+   "page_end": 25,
+   "n_chars": 4499,
+   "n_words": 647,
+   "label_start": "24",
+   "label_end": "25"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 16,
+  "toc_inferred_entries": 16,
+  "toc_inferred_mean_confidence": 0.744,
+  "toc_inferred_empty_share": 0.125,
+  "toc_inferred_method": "contents",
+  "figure_entries": 5,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 4,
+    "items": [
+     "Introduction",
+     "Reminders about quasi-triangular quasi-Hopf algebras",
+     "What we do",
+     "A cohomological interlude"
+    ]
+   },
+   "found_not_listed": {
+    "count": 2,
+    "items": [
+     "3 . A similar construction can be made in the case of B(m), C(m) and ASS(m), and the same statements hold.",
+     "2 The group law is given by"
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 17,
+  "chars_total": 59855,
+  "furniture_lines_stripped": 0
+ }
+}

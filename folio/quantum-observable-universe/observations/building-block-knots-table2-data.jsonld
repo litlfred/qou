@@ -13,7 +13,7 @@
   ],
   "label": "tbl:building-block-knots-table2-data",
   "kind": "table",
-  "title": "Data table 2 from rem:building-block-knots",
+  "title": "Low-crossing hyperbolic knots, volumes, and scalar-boson assignments",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-building-block-knots"
   ],

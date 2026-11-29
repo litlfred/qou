@@ -24,7 +24,7 @@
   "defines": [
     "chebyshev-torus-coefficients"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.chebyshevTorusCoefficients",
+  "leanRef": "qou:QOU.Archimedean.chebyshevTorusCoefficients",
   "text": "chebyshev-torus-coefficients.md",
   "leanSource": "chebyshev-torus-coefficients.lean",
   "provenance": "authored"
