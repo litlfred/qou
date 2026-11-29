@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T18:55:18Z
+updated_at: 2026-11-29T19:10:35Z
 parent: qou-e1uf
 ---
 
@@ -53,3 +53,7 @@ STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin
 - Slope c_r = Σ_{s ≤ ⌊r/2⌋} W_r(s) (window sums); exact polynomials r ≤ 21 in probe.
 - Conjecture C1 (r ≤ 20 verified): top even window a_k = k·T_{2k−1}/2^{k−1} (tangent numbers), i.e. EGF (1−δ⁻²)·u·tanh u, u = t/√2. C2 (odd windows) weaker fit. Not proved.
 - Open: FMN Cor 30 (agent working on Esseen route); C1; sharpness for all r.
+
+## Update 2026-11-29 (FMN replaced, weaker rate)
+- QCltEsseen*.lean: fully proved Kolmogorov bound, no cited hypothesis: d_Kol ≤ 59·C0^{1/3} = c·n^{−1/6} for lawS (δ ≥ 2) and δ = 2cos(π/k). Constants nontrivial only for n ≳ 10^19.
+- Open: sharp n^{−1/2} rate (needs Esseen 1/|t| smoothing, ~600–900 lines); C1 tangent-number conjecture; Tendsto lemma.
