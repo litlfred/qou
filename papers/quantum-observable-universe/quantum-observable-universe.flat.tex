@@ -1137,29 +1137,29 @@ The current comparison with experiment is in the \hyperref[sec:authors-note-accu
 The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes $q_0$), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is \href{https://github.com/litlfred/qou/blob/main/ACCURACY.md}{ACCURACY.md} in the repository; this table is generated from the same computations and changes when they do.
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.237\linewidth}llll}
+\begin{tabular}{l l l l l l}
 \toprule
-Quantity & Model & Experiment & Difference & Status \\
+Quantity & Model & Experiment & Difference & How it was made & Agreement \\
 \midrule
-Muon mass (MeV) & $105.6583978$ & $105.6583755$ & $+211$ ppb ($9.7\sigma$) & Calibration \\
-Tau-to-electron mass ratio & $3477.44$ & $3477.23$ & $+61$ ppm ($0.9\sigma$) & Conditional \\
-Kaon-to-pion mass ratio & $3.5371186$ & $3.5371184$ & $+51$ ppb & Selected \\
-Inverse fine-structure constant & $137.035999127$ & $137.035999177$ & $-0.37$ ppb ($2.4\sigma$) & Conditional \\
-Electroweak scale (GeV) & $246.21964$ & $246.21965$ & $-29$ ppb ($0.1\sigma$) & Conditional \\
-Neutron mass (MeV) & $939.1085$ & $939.5654$ & $-486$ ppm & Conditional \\
-Neutron–proton mass difference (MeV) & $0.8364$ & $1.2933$ & $-35.3\%$ & Conditional \\
-Neutron $\beta$-decay $Q$-value (MeV) & $0.3254$ & $0.7823$ & $-58.4\%$ & Conditional \\
-$\beta^-$ decays of nuclei, exothermic & $1009$ of $1009$ & $1009$ of $1009$ & median $93\%$ in $Q$ & Open \\
-Deuteron binding (MeV) & $2.265$ & $2.225$ & $+1.8\%$ & Selected \\
-Deuteron binding, ruled trace pipeline (MeV) & $0.00636$ & $2.22457$ & $-99.7\%$ & Conditional \\
-Helium-4 binding (MeV) & $29.33$ & $28.30$ & $+3.7\%$ & Selected \\
-Iron-56 binding (MeV) & $135.1$ & $492.3$ & $-72.6\%$ & Open \\
-Binding, all $2542$ nuclides with $A \ge 2$ & chain proxy & AME2020 & median $69\%$ low & Open \\
+Muon mass (MeV) & $105.6583978$ & $105.6583755$ & $+211$ ppb ($9.7\sigma$) & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-discrepant}{discrepant} \\
+Tau-to-electron mass ratio & $3477.44$ & $3477.23$ & $+61$ ppm ($0.9\sigma$) & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-within-1-sigma}{within 1σ} \\
+Kaon-to-pion mass ratio & $3.5371186$ & $3.5371184$ & $+51$ ppb & \refterm{estimate-status-selected}{selected} & \refterm{estimate-status-within-1-sigma}{within 1σ} \\
+Inverse fine-structure constant & $137.035999127$ & $137.035999177$ & $-0.37$ ppb ($2.4\sigma$) & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-within-3-sigma}{within 3σ} \\
+Electroweak scale (GeV) & $246.21964$ & $246.21965$ & $-29$ ppb ($0.1\sigma$) & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-within-1-sigma}{within 1σ} \\
+Neutron mass (MeV) & $939.1085$ & $939.5654$ & $-486$ ppm & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-discrepant}{discrepant} \\
+Neutron–proton mass difference (MeV) & $0.8364$ & $1.2933$ & $-35.3\%$ & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-discrepant}{discrepant} \\
+Neutron $\beta$-decay $Q$-value (MeV) & $0.3254$ & $0.7823$ & $-58.4\%$ & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-discrepant}{discrepant} \\
+$\beta^-$ decays of nuclei, exothermic & $1009$ of $1009$ & $1009$ of $1009$ & median $93\%$ in $Q$ & \refterm{estimate-status-unclassified}{unclassified} & $5$ \refterm{estimate-status-within-3-sigma}{within 3σ}, $1004$ \refterm{estimate-status-discrepant}{discrepant} \\
+Deuteron binding (MeV) & $2.265$ & $2.225$ & $+1.8\%$ & \refterm{estimate-status-selected}{selected} & \refterm{estimate-status-discrepant}{discrepant} \\
+Deuteron binding, ruled trace pipeline (MeV) & $0.00636$ & $2.22457$ & $-99.7\%$ & \refterm{estimate-status-conditional}{conditional} & \refterm{estimate-status-discrepant}{discrepant} \\
+Helium-4 binding (MeV) & $29.33$ & $28.30$ & $+3.7\%$ & \refterm{estimate-status-selected}{selected} & \refterm{estimate-status-discrepant}{discrepant} \\
+Iron-56 binding (MeV) & $135.1$ & $492.3$ & $-72.6\%$ & \refterm{estimate-status-unclassified}{unclassified} & \refterm{estimate-status-discrepant}{discrepant} \\
+Binding, all $2542$ nuclides with $A \ge 2$ & chain proxy & AME2020 & median $69\%$ low & \refterm{estimate-status-unclassified}{unclassified} & $2542$ \refterm{estimate-status-discrepant}{discrepant} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-\emph{Derived} means computed from the three inputs with no unproved hypothesis; \emph{selected} means an object (a pair, a grid cell, a chart) was chosen because it lands near the measured value, which counts as a fit; \emph{conditional} means the value rests on a stated conjecture or an unproved step; \emph{open} means the model does not yet reproduce the quantity. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about $6\;\mathrm{keV}$, $99.7\%$ short. Beyond the lightest nuclei the binding energies come from a chain proxy whose saturation is open, and they fall short by a median of $69\%$. The $\beta$-decay values and the binding energies are the clearest places where the model, as it stands, does not yet work.
+Each row carries two statuses, defined in the \hyperref[rem:glossary-estimate-status]{estimate-status glossary}. \emph{How it was made} is \refterm{estimate-status-calibration}{calibration}, \refterm{estimate-status-derived}{derived}, \refterm{estimate-status-conditional}{conditional}, \refterm{estimate-status-selected}{selected} (a fit) or \refterm{estimate-status-unclassified}{unclassified}; \emph{agreement} is the pull against the measurement's stated uncertainty. A close agreement does not make a value derived, and a derived value can still be \refterm{estimate-status-discrepant}{discrepant}; a quantity the model does not yet reproduce is one whose agreement is discrepant. An aggregate row counts its members by agreement. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about $6\;\mathrm{keV}$, $99.7\%$ short. Beyond the lightest nuclei the binding energies come from a chain proxy whose saturation is open, and they fall short by a median of $69\%$. The $\beta$-decay values and the binding energies are the clearest places where the model, as it stands, does not yet work.
 
 \section{Verification and source}
 \label{sec:authors-note-verification}
@@ -11667,7 +11667,7 @@ In short: \textbf{two knots settle into the lowest-energy operator because that 
 
 The next remark details why this functions as the "hyperbolic relaxation" picture, mapping SDP dual variables to thimble depths.
 
-\phantomsection\label{rem:radial-projection}\phantomsection\label{rem:four-colourability}\phantomsection\label{rem:four-colour-theorem}\phantomsection\label{rem:cyclotomic-reduction}\section{Spectral resolvents and gauge structures}
+\phantomsection\label{rem:radial-projection}\phantomsection\label{rem:four-colourability}\phantomsection\label{rem:four-colour-theorem}\phantomsection\label{rem:bring-tree-cotree}\phantomsection\label{rem:cyclotomic-reduction}\section{Spectral resolvents and gauge structures}
 \label{sec:spectral-gauge}
 \sectionannot{sec:spectral-gauge}
 \phantomsection\label{sec:spectral-gauge-intro}
@@ -14595,6 +14595,34 @@ Hopf\allowbreak{}${}^2$ color & $\mathfrak{t}$ & — & $\leftarrow T_{3,4}$ & �
 \end{adjustbox}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/braid-closures/fig-muon.pdf}
+  \label{fig:muon-braid-closure}
+  \caption{The braid $\mu^- = \sigma_0^4\sigma_1^{-1} \in B_3$ (left), its closure (middle), and a simplified diagram of the same link (right): the positive torus link $T(2,4)$, the Solomon link. Removing $\sigma_1^{-1}$ (a Markov move) leaves $\sigma_0^4 \in B_2$. Words are read left to right and drawn bottom to top; $\sigma_i$ is the positive crossing of strands $i+1$ and $i+2$, in which the strand running bottom-left to top-right passes over. Colour marks the components of the closed link and is kept across the three panels.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/braid-closures/fig-figure-eight.pdf}
+  \label{fig:figure-eight-braid-closure}
+  \caption{The braid $V^2 = (\sigma_0\sigma_1^{-1})^2 \in B_3$ with $V = \sigma_0\sigma_1^{-1}$ (left), its closure (middle), and a simplified diagram of the same knot (right): the figure-eight knot $4_1$. Words are read left to right and drawn bottom to top; $\sigma_i$ is the positive crossing of strands $i+1$ and $i+2$, in which the strand running bottom-left to top-right passes over. Colour marks the components of the closed link and is kept across the three panels.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/braid-closures/fig-tau-candidates.pdf}
+  \label{fig:tau-candidates-braid-closure}
+  \caption{The two open candidates for the tau lepton, each as a braid in $B_3$ (left), its closure (middle) and a simplified diagram of the same link (right). Both have linking number $3$, as the rule linking number $=$ generation requires, and both close to the torus link $T(2,6)$. (a) $K_5 = \mathrm{C2a} = \sigma_0^6\sigma_1^{-1}$, writhe $5$. (b) $K_7 = \sigma_0^5\sigma_1\sigma_0$, writhe $7$. Removing $\sigma_1^{\mp 1}$ by a Markov move leaves $\sigma_0^6 \in B_2$ in both cases, so the two closures are the same link and the words differ only in writhe. Which of the two is the tau is an open question. Words are read left to right and drawn bottom to top; $\sigma_i$ is the positive crossing of strands $i+1$ and $i+2$, in which the strand running bottom-left to top-right passes over. Colour marks the components of the closed link and is kept across the three panels of a row.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/braid-closures/fig-tau-excluded.pdf}
+  \label{fig:tau-excluded-braid-closure}
+  \caption{Six earlier candidate words for the tau lepton, each as a braid in $B_3$ (left), its closure (middle) and a diagram of the same link (right), with the reason each was set aside. (a) $\mathrm{C0} = \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$, the earlier tau word: Whitehead link $5^2_1$, linking number $0$, so not generation $3$; it fails the joint rule $J$, and its connector with the electron is parabolic. (b) $\mathrm{C1} = \Delta^5$: linking number $5$; fails $J$. (c) $\mathrm{C2b} = \sigma_0^6\sigma_1$: $T(2,6)$, linking number $3$, but the word fails $J$; its conjugacy class survives as the candidate $K_7$. (d) $\mathrm{C3a}$: Whitehead link, linking number $0$; fails $J$. (e) $\mathrm{C3b}$: link $7^2_1$, linking number $1$; fails $J$. (f) $\mathrm{C3c}$: link $7^2_4$, linking number $0$; fails $J$. In (b), (d), (e) and (f) the right panel is the closure of the word itself, drawn round a circle. Words are read left to right and drawn bottom to top; $\sigma_i$ is the positive crossing of strands $i+1$ and $i+2$, in which the strand running bottom-left to top-right passes over. Colour marks the components of the closed link.}
+\end{figure}
+
 \begin{definition}[{Interaction-sector taxonomy}]
   \label{def:interaction-sector-taxonomy}
   \blockannot[compiled]{def:interaction-sector-taxonomy}{QOU.QBeta.PairReadoutTensorReduction.Sector}{quantum-observable-universe/knots-particles-confinement/interaction-sector-taxonomy.md}
@@ -15999,7 +16027,56 @@ Having classified individual leptons, mesons, Borromean baryons, and the electro
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{definition}
 
-\phantomsection\label{ex:confined-particle-examples}\begin{definition}[{The confinement category $\mathbf{Conf}$}]
+\phantomsection\label{ex:confined-particle-examples}\begin{definition}[{Collision transition and collision gap}]
+  \label{def:collision-transition}
+  \blockannot[compiled]{def:collision-transition}{ToricConicOpt.CollisionBarrier.Allowed}{quantum-observable-universe/knots-particles-confinement/collision-transition.md}
+  \uses{def:confined-particle}
+\emph{Let $S$ be a set of states with a symmetric move relation, let $\mathrm{ht} : S \to \mathbb{N}$ be a height, and let $\mathrm{conf} \subseteq S$ be the \hyperref[def:confined-particle]{confined} states. Let $E \in \mathbb{N}$ be a formal parameter, the \textbf{collision energy}. A \textbf{\defterm{collision-transition}{collision transition}} from $a$ to $b$ at energy $E$ exists when $a$ and $b$ are confined and some path of moves from $a$ to $b$ passes only through states $x$ with $\mathrm{ht}(x) \le\allowbreak{} \mathrm{ht}(a) +\allowbreak{} E$. The interior states of the path need not be confined; this is the endpoint rule of \hyperref[def:confined-particle]{confined particles}, read on paths.}
+
+\emph{When some energy admits a transition from $a$ to $b$, the least such energy is the \textbf{\defterm{collision-gap}{collision gap}} $\mathrm{gap}(a, b)$. A confined state $a$ is a \textbf{\defterm{metastable-confined-state}{metastable confined state}} when every transition from $a$ at energy $0$ ends at a confined state of height at least $\mathrm{ht}(a)$.}
+
+\emph{In the model of this chapter a state is a word in the braid generators, $\mathrm{ht}$ is either its crossing count or a height derived from it, and a move changes one power by one. The collision energy is never a measured value.}
+\end{definition}
+
+\begin{proposition}[{A collision crosses a gap exactly when its energy covers it}]
+  \label{prop:collision-gap-threshold}
+  \blockannot[compiled]{prop:collision-gap-threshold}{ToricConicOpt.CollisionBarrier.allowed_iff_gap_le}{quantum-observable-universe/knots-particles-confinement/collision-gap-threshold.md}
+  \uses{def:collision-transition}
+\emph{In the setting of \hyperref[def:collision-transition]{collision transitions}, let $a, b$ be confined states joined by some transition. Then:}
+
+\begin{enumerate}
+  \item \emph{a \hyperref[def:collision-transition]{collision transition} from $a$ to $b$ at energy $E$ exists if and only if $E \ge \mathrm{gap}(a, b)$, the \hyperref[def:collision-transition]{collision gap};}
+  \item \emph{every such transition ends low enough: $\mathrm{ht}(b) \le\allowbreak{} \mathrm{ht}(a) +\allowbreak{} E$;}
+  \item \emph{a transition through confined states only is a collision transition, so passing through unconfined states can only lower a gap;}
+  \item \emph{the reverse transition has $\mathrm{gap}(b, a) =\allowbreak{} \mathrm{gap}(a, b) -\allowbreak{} (\mathrm{ht}(b) -\allowbreak{} \mathrm{ht}(a))$, since both directions climb to the same highest state;}
+  \item \emph{the least height at which two states are joined is an ultrametric on states, so the confined states form a tree ordered by the energy needed to join them.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof that a collision crosses a gap exactly when its energy covers it}]
+  \label{prf:collision-gap-threshold}
+  \blockannot[drafted]{prf:collision-gap-threshold}{}{quantum-observable-universe/knots-particles-confinement/collision-gap-threshold-proof.md}
+  \uses{prop:collision-gap-threshold}
+\emph{Raising the ceiling $\mathrm{ht}(a) + E$ keeps every path admissible, so the set of energies admitting a transition is closed upward. Its least element is the gap, which gives (1). Along an admissible path every state, including the endpoint $b$, has height at most $\mathrm{ht}(a) + E$, which gives (2). A path through confined states is in particular a path, which gives (3). For (4), reverse the path. It stays below the same ceiling $\mathrm{ht}(a) +\allowbreak{} E =\allowbreak{} \mathrm{ht}(b) +\allowbreak{} (\mathrm{ht}(a) +\allowbreak{} E -\allowbreak{} \mathrm{ht}(b))$, and this energy is non-negative by (2). For (5), concatenate a path below $L$ with a path below $M$ to get a path below $\max(L, M)$.}
+\end{proof}
+
+\begin{proposition}[{Free tunnelling leaves no metastable confined states}]
+  \label{prop:collision-no-metastability}
+  \blockannot[compiled]{prop:collision-no-metastability}{ToricConicOpt.CollisionBarrier.metastable_iff_global_min}{quantum-observable-universe/knots-particles-confinement/collision-no-metastability.md}
+  \uses{def:collision-transition, prop:collision-gap-threshold}
+\emph{In the setting of \hyperref[def:collision-transition]{collision transitions}, suppose some state $z$ can be reached from every state $x$ along a path that never rises above $\mathrm{ht}(x)$. Then for confined $a, b$ a \hyperref[def:collision-transition]{collision transition} from $a$ to $b$ at energy $E$ exists if and only if $\mathrm{ht}(b) \le\allowbreak{} \mathrm{ht}(a) +\allowbreak{} E$. A confined state is a \hyperref[def:collision-transition]{metastable confined state} if and only if it has the least height among all confined states.}
+
+\emph{The hypothesis holds when the height is the crossing count and moves lower or raise one power: lowering every power to its least value never raises the count. So if unconfined interior states cost nothing beyond their crossings, every \hyperref[def:collision-transition]{collision gap} is just the height difference of its endpoints, and the only metastable confined state is the ground state. Confined states that are local minima need a height under which unconfined states cost more.}
+\end{proposition}
+
+\begin{proof}[{Proof that free tunnelling leaves no metastable confined states}]
+  \label{prf:collision-no-metastability}
+  \blockannot[drafted]{prf:collision-no-metastability}{}{quantum-observable-universe/knots-particles-confinement/collision-no-metastability-proof.md}
+  \uses{prop:collision-no-metastability, prop:collision-gap-threshold}
+\emph{If $\mathrm{ht}(b) \le\allowbreak{} \mathrm{ht}(a) +\allowbreak{} E$, go from $a$ down to $z$ below $\mathrm{ht}(a)$, then from $z$ up to $b$ by reversing the path from $b$, which stays below $\mathrm{ht}(b) \le\allowbreak{} \mathrm{ht}(a) +\allowbreak{} E$. The converse is part (2) of \hyperref[prop:collision-gap-threshold]{the gap threshold}. If a confined $b$ had $\mathrm{ht}(b) < \mathrm{ht}(a)$, this would give a transition at energy $0$ to a lower confined state, so $a$ would not be metastable. A global minimum is metastable because no confined state is lower.}
+\end{proof}
+
+\phantomsection\label{rem:collision-lagrangian-height}\begin{definition}[{The confinement category $\mathbf{Conf}$}]
   \label{def:confinement-category}
   \blockannot[compiled]{def:confinement-category}{QOU.BraidsAndKnots.ConfinementCategory}{quantum-observable-universe/knots-particles-confinement/confinement-category.md}
   \uses{def:confined-particle, prop:level-sufficiency}
@@ -35090,7 +35167,7 @@ identity} of the quantum dilogarithm $\Phi_q$:
   \qquad \text{where } uv = qvu
 \]
 
-In the form $e_q(a)\,e_q(b) =\allowbreak{} e_q(b)\,e_q(-ba)\,e_q(a)$ with $ab = qba$, this is the Faddeev–Kashaev pentagon relation, a quantum analogue of the Rogers five-term relation \cite[§2.5, Thm. I and Cor. 11]{kirillov1995}. This identity is the \textbf{Yang–Baxter equation in
+In the form $e_q(a)\,e_q(b) =\allowbreak{} e_q(b)\,e_q(-ba)\,e_q(a)$ with $ab = qba$, this is the Faddeev–Kashaev pentagon relation, a quantum analogue of the Rogers five-term relation \cite[§2.5, Thm. I, eq. (2.60)]{kirillov1995}. This identity is the \textbf{Yang–Baxter equation in
 exponential form}.
 
 The connection to the QOU framework — why $\Phi_1$ is a quantum
@@ -41055,7 +41132,7 @@ Prime $K$ & $(K - 3)/2$ & Conditional dimension \\
 
 \phantomsection\label{rem:cyclotomic-depth3-dimension-synthesis-sketch}\begin{proposition}[{General Jonquière Tate-rationality: wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ has closed form $-(2\pi i)^n / n! \cdot B_n(1/K)$ at every depth}]
   \label{prop:jonquiere-cyclotomic-tate-rationality}
-  \blockannot[drafted]{prop:jonquiere-cyclotomic-tate-rationality}{QOU.BraidKnot.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality}{quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.md}
+  \blockannot[compiled]{prop:jonquiere-cyclotomic-tate-rationality}{QOU.BraidKnot.JonquiereCyclotomicTateRationality.jonquiere_tate_rationality}{quantum-observable-universe/mass-theory/jonquiere-cyclotomic-tate-rationality.md}
   \uses{prop:cyclotomic-trilog-imaginary-closed-form}
 \emph{For every depth $n \geq 2$, the wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ obeys a uniform Bernoulli-polynomial closed form:}
 
@@ -52140,7 +52217,14 @@ It is the lepton partner of the \hyperref[def:up-quark]{up quark} in the \hyperr
 Only the braid word is fixed here. The numerical value of $m_e$ is CAL-1, the leptonic mass-scale input used to normalize the observable tower; it is not derived from the word.
 \end{definition}
 
-\phantomsection\label{ex:electron-knot-concrete}\begin{definition}[{Positron}]
+\phantomsection\label{ex:electron-knot-concrete}\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/braid-closures/fig-electron.pdf}
+  \label{fig:electron-braid-closure}
+  \caption{The braid $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (left), its closure (middle), and a simplified diagram of the same link (right): the positive Hopf link. Conjugating to $\sigma_0^2\sigma_1$ and removing $\sigma_1$ (a Markov move) leaves $\sigma_0^2 \in B_2$, whose closure is the two-crossing diagram on the right. Words are read left to right and drawn bottom to top; $\sigma_i$ is the positive crossing of strands $i+1$ and $i+2$, in which the strand running bottom-left to top-right passes over. Colour marks the components of the closed link and is kept across the three panels.}
+\end{figure}
+
+\begin{definition}[{Positron}]
   \label{def:positron-knot}
   \blockannot[compiled]{def:positron-knot}{QOU.Archimedean.Positron}{quantum-observable-universe/predicted-spectra/positron-knot.md}
   \uses{rem:chirality-trefoil-electron-positron}
@@ -53442,7 +53526,7 @@ muon pin $\to$ proton pin & $79.17$ ppb (for either form) \\
   \qquad
   H \;=\; \frac{[2]_q}{8\pi},
   \qquad
-  h \;=\; \frac{q-1}{q}.
+  h \;=\; q - q^{-1}.
 \]
 
 \emph{Assume the $\mathcal{O}(\alpha^2)$ normalization hypothesis holds at $(q,\alpha)$. The exact $\mathcal{O}(\alpha^2)$ self-energy normalization of the coupling equation is $H\cdot(1-h^2\alpha)$. This is the archimedean image of a class in the Bloch group $B_3(\mathbb{C})$. Consequently, $\alpha$ solves the self-consistent fixed point:}
@@ -69934,6 +70018,13 @@ $e^- \cdot e^-$ & $1$ & $h$ & $h$ & $h^2$ & $h^2$ & $h^3+h$ \\
 \end{adjustbox}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/braid-closures/fig-operator-products.pdf}
+  \label{fig:knot-operator-products}
+  \caption{Five products of the six basis words of the Hecke algebra $H_3(q)$: $\gamma$ (the empty word), $\sigma_0$, $\sigma_1$, $L_+ = \sigma_0\sigma_1$, $L_- = \sigma_1\sigma_0$ and $e^- = \sigma_0\sigma_1\sigma_0$, with $\sigma_i^2 = h\sigma_i + 1$ and $h = q - q^{-1}$. Braids are read bottom to top; in $\sigma_i$ the strand running bottom-left to top-right crosses over. On the left each product is drawn as one stacked braid (first factor below the dashed line); on the right it is written in the basis, and beneath each basis word is the link type of its closure. Strand colour marks the components of that diagram's closure; one-component closures are purple. The rows show a plain composition ($\sigma_0\cdot\sigma_1 = L_+$), the quadratic relation ($\sigma_0\cdot\sigma_0$), a concatenation that is already a basis word ($\sigma_0\cdot L_- = e^-$ with no reduction), a word times its reverse ($L_+\cdot L_-$), and $e^-\cdot e^-$, which uses all six basis words.}
+\end{figure}
+
 \begin{table}[htbp]
   \centering
   \caption{Bilinear action of the electron operator $e^- = \sigma_0\sigma_1\sigma_0$ on basis pairs}
@@ -70624,6 +70715,29 @@ Throughout this annex, standard external algorithms—completed Coxeter/Hecke Gr
   \item \textbf{Output:} Exact irreducible characters $\chi^\lambda(\beta) \in \mathbb{Q}(q)$ and normalized Markov trace $\tau_q(\beta) =\allowbreak{} \sum_{\ell(\lambda) \le 2} y_\lambda(q)\,\chi^\lambda(\beta)$, evaluated symbolically over $\mathbb{Q}(q)$ or at 80 decimal digits at $q = q_0$.
   \item \textbf{QOU delta (monotone fine-Bratteli $2\times 2$ transfer sweep):} Because each factor $O_g = c_g \sigma_g + d_g$ acts on a single step $s_g \subset s_{g+1}$ of the multiplicity-free Gelfand--Tsetlin standard-tableau chain $\varnothing \subset s_1 \subset \cdots \subset s_{3A} =\allowbreak{} \lambda$, trace closure projects $O_g$ onto its $1\times 1$ (same-row/same-column) or $2\times 2$ (axial-distance) diagonal edge block. Contracting the resulting transfer operator sequentially along the fine-Bratteli edge graph computes $\chi^\lambda(\beta)$ in a single sweep without materializing $(3A)!$ Coxeter basis words or $d_\lambda \times d_\lambda$ representation matrices.
   \item \textbf{Complexity and precision:} $\mathcal{O}(\vert E_{\mathrm{Bratteli}}(3A)\vert )$ exact rational operations in $\mathbb{Q}(q)$, scaling with the Catalan two-row path count $\dim TL_{3A}(q) = C_{3A}$ rather than $(3A)!$; numerical specialization at $q_0$ uses 80-decimal-place arithmetic with truncation bound $\le 10^{-60}$.
+\end{itemize}
+\end{algorithmblock}
+
+\begin{algorithmblock}[{Hecke Right Multiplication as a Permutahedron Edge Sweep ($\mathcal{L}_0$)}]
+  \label{alg:hecke-permutahedron-sweep}
+  \blockannot[compiled]{alg:hecke-permutahedron-sweep}{QOU.GrobnerShirshov.FlagPanel.panel_quadratic}{quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md}
+  \uses{def:hecke-normal-form, alg:hecke-gs-monotone-transfer}
+\textbf{Prior art.} The permutation basis $\{T_p : p \in S_n\}$ of $H_n(q)$ and its right-multiplication rule
+$T_p\,\sigma_i \;=\allowbreak{}\; \begin{cases}T_{p s_i},&\ell(p s_{i}) > \ell(p),\\ h\,T_{p} + q_{0}\,T_{p s_i},&\ell(p s_{i}) < \ell(p),\end{cases}$
+are those of \textbf{Nagayoshi Iwahori} \cite{iwahori1964}. In his realisation of the Hecke ring on the flags of $\mathbb{F}_q^n$, $\sigma_i$ is the adjacency operator of the relation "differ only in the $i$-th subspace". Every $i$-panel is a clique on $q+1$ flags, so $A_i^2 = (q-1)A_i + q$. The rank-two residues are projective planes for $\vert i-j\vert  = 1$ and squares for $\vert i-j\vert  \ge 2$. The completed Gröbner–Shirshov normal form of \textbf{Leonid A. Bokut} and \textbf{L.-S. Shiao} \cite{bokut2001} and of \textbf{Seok-Jin Kang}, \textbf{In-Sok Lee}, \textbf{Kyu-Hwan Lee} and \textbf{Hyekyung Oh} \cite[Prop.~4.3]{kangleeleeoh2002} labels each $T_p$ by the lexicographically least reduced word of $p$ (\hyperref[def:hecke-normal-form]{Hecke normal form}).
+
+\begin{itemize}
+  \item \textbf{Input:} A word $\sigma_{i_1}\cdots\sigma_{i_L}$ in $H_n(q)$, or a factor sequence $\prod_k (c_k\sigma_{g_k} + d_k)$, together with the quadratic coefficients $(h, q_0)$ in $\sigma_i^2 = h\,\sigma_i + q_0$.
+  \item \textbf{Output:} The exact coordinates $\sum_{p \in S_n} c_p\,T_p$, which are identical to the Gröbner–Shirshov normal form of \hyperref[alg:hecke-gs-monotone-transfer]{the completed reduction}.
+  \item \textbf{QOU delta (dense edge sweep):} The $i$-coloured edges $\{p, p s_i\}$ of the permutahedron of $S_n$ form a perfect matching. On each matched pair, right multiplication by $\sigma_i$ acts by the fixed $2\times 2$ block $(x_p, x_{ps_i}) \mapsto\allowbreak{} (q_0\,x_{ps_i},\; x_p +\allowbreak{} h\,x_{ps_i})$, for $\ell(p) < \ell(ps_i)$. Index $S_n$ by Lehmer rank and precompute the $n-1$ matchings once, at a cost of $(n-1)\,n!/2$ pairs. Each generator is then one in-place pass over $n!/2$ pairs, with no lookups or allocation. A hybrid keeps the sparse support map while the support is below $n!/50$, then switches to the dense array.
+\end{itemize}
+
+\textbf{Verification.}
+
+\begin{itemize}
+  \item \emph{Identical output.} For $n = 6,\dots,9$ and random positive words of length $4n$, $8n$ and $12n$, the hybrid output equals the sparse output exactly, word for word. The sweep is $1.0$ to $35$ times faster and never slower; it is largest when the support fills $S_n$ (witness \texttt{dense-\allowbreak{}permutahedron-\allowbreak{}sweep.\allowbreak{}witness.\allowbreak{}json}).
+  \item \emph{Agreement with Iwahori's flag action.} On the flag graphs of $(q,n) = (2,3), (3,3), (5,3), (2,4)$ (21, 52, 186 and 315 flags), the panel operators satisfy the quadratic, braid and far-commutation relations. For 30 random words each, the product $A_{i_1}\cdots A_{i_L}$ equals $\sum_p c_p\,T_p$, where $T_p$ is the relation "relative position $p$" and the $c_p$ come from the completed rewriting system. The check uses exact integers (witness \texttt{flag-\allowbreak{}graph-\allowbreak{}gs.\allowbreak{}witness.\allowbreak{}json}).
+  \item \emph{Formal pieces.} \texttt{panel\_\allowbreak{}quadratic} proves $A^2 = (q-1)A + q$ for the adjacency matrix of a clique on $q+1$ vertices. \texttt{twist\allowbreak{}Edge\_\allowbreak{}sq} proves the balanced quadratic relation for the $2\times 2$ edge block in the convention $\sigma \mapsto q\cdot 1 - e$.
 \end{itemize}
 \end{algorithmblock}
 
@@ -72789,6 +72903,33 @@ $Q(-1) = -23$ as well, and that one is a coincidence: $Q$ takes the value $-23$
 at $u = -1$, $u = 1$ and $u = 2$ alike, and only $u = 2$ corresponds to $x = 1$.
 Nothing is claimed from the other two.
 \end{proposition}
+
+\section{Collision-height semidefinite certificates}
+\label{sec:collision-height-sdp}
+\sectionannot{sec:collision-height-sdp}
+\begin{algorithmblock}[{Rigorous Bounds for the Matrix-Test Collision Height: Factored Word Basis, Chained Relaxation and Exact Rational Cut}]
+  \label{alg:collision-height-sdp-certificate}
+  \blockannot[compiled]{alg:collision-height-sdp-certificate}{QOU.Confinement.CollisionSDP.weak_duality}{quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.md}
+  \uses{prop:collision-no-metastability, def:collision-transition, alg:rationalized-dual-slack-certificate}
+\textbf{Prior-art reduction.} The matrix test reads confinement as positivity of the symmetric part of $\rho_\lambda(w)$ on every live block, so the dual of the least-crossing selection is a semidefinite program with matrix multipliers $Y_\lambda \succeq 0$. Its structure is that of the reduced-density-matrix bounds of \textbf{Zhengji Zhao} and coauthors \cite{zhao2004}: a pair-level positivity condition is a relaxation of the full one, and the gap between the two levels is what three-body terms carry, as in the moment hierarchies of \textbf{Jean B. Lasserre} \cite{lasserre2001} and \textbf{Monique Laurent} \cite{laurent2003}. Candidate primal and dual points come from an arbitrary-precision interior-point method in the style of \textbf{David Simmons-Duffin} \cite{simmons-duffin2015} and \textbf{Paul J. Goulart} and \textbf{Yuwen Chen} \cite{goulart-chen2024}; they are then certified outside the solver (\hyperref[alg:rationalized-dual-slack-certificate]{Rationalized dual-slack certificate}).
+
+The certified quantity is the dual height of \hyperref[prop:collision-no-metastability]{No metastability under free tunnelling} for \hyperref[def:collision-transition]{collision transitions}.
+
+\begin{itemize}
+  \item \textbf{Input:} The open chain of three particles $V^{k_0}, V^{k_1}, V^{k_2}$ in $H_9(q)$ with two bonds $B^{m_0}, B^{m_1}$, where $V = \sigma_0\sigma_1^{-1}$, $1 \le k_i \le 6$, $1 \le m_j \le 3$ (1944 states); the crossing cost $c(s)$; the live blocks $\lambda \in \{(9), (8,1), (7,2), (6,3), (5,4)\}$ of dimensions $1, 8, 27, 48, 42$; and $q$ equal to the 50-digit pin read as an exact decimal.
+  \item \textbf{Output:} A cut $\{g_L \mid g_R\}$ on the matrix-test dual value $g^\ast(q)$, with $g_L, g_R \in \mathbb{Q}$ and $g_L \le g^\ast(q) \le g_R$ for every $q$ in a declared ball $[\hat q - r, \hat q + r]$, together with the exact width $g_R - g_L$.
+  \item \textbf{QOU delta.}
+\begin{enumerate}
+  \item \emph{Seminormal congruence.} The orthogonal (Hoefsmit) form is $D^{-1} M_s D$, where $M_s$ has rational entries, its off-diagonal entries on a transposition edge $i<j$ are $1$ and $1 + a a'$ with $a = h/(1 - q^{-2\rho})$ and $a' = h/(1 - q^{2\rho})$, and $G = D^2$ is diagonal, rational and positive. So the PSD test on the orthogonal form is equivalent to $\operatorname{sym}(M_s G) \succeq 0$, and $\langle Y, \operatorname{Sym}\rho\rangle =\allowbreak{} \operatorname{tr}(\hat Y M_s G)$ with $\hat Y = D^{-1} Y D^{-1}$. No square root enters the certificate.
+  \item \emph{Factored word basis.} Each $V_i$ satisfies $V_i^3 = 1 + h^2 V_i - h^2 V_i^2$, checked exactly on every block. Every state is therefore a rational combination of the 243 words $V_0^a V_1^b V_2^c B_0^{m_0} B_1^{m_1}$ with $a,b,c \in \{0,1,2\}$ and $m_j \in \{1,2,3\}$, and the dual height $H(s) =\allowbreak{} c(s) -\allowbreak{} \mu\cdot\chi(s) -\allowbreak{} \sum_\lambda \operatorname{tr}(\hat Y_\lambda W_s G_\lambda)$ is linear in 243 traces.
+  \item \emph{Lower certificate.} Rationalize $\mu \ge 0$ and $\hat Y$; shift $\hat Y$ by a small multiple of the identity until an exact $LDL^\mathsf{T}$ factorization over $\mathbb{Q}$ shows $\hat Y \succeq 0$. Weak duality then gives $g_L = \min_s H(s) \le g^\ast$.
+  \item \emph{Upper certificate.} Rationalize the primal mixture $w$, blend $(1-\allowbreak{}\varepsilon)w +\allowbreak{} \varepsilon e_{s_0}$ with the strictly confined state $s_0 = (3,3,3;2,2)$, and raise $\varepsilon$ until every block passes the exact $LDL^\mathsf{T}$ test. Then $g_R = \sum_s w_s c(s) \ge g^\ast$.
+  \item \emph{Uniformity in $q$.} The certificate is rational and does not depend on $q$; only the words $W_s(q)$, the forms $G_\lambda(q)$ and the characters do. Rebuilding them in ball arithmetic over $[\hat q - r, \hat q + r]$ encloses every height, so the lower end holds for every $q$ in the ball. The upper end holds once the blended mixture is certainly positive definite there, which the strict point $s_0$ makes possible by raising $\varepsilon$ in proportion to $r$.
+  \item \emph{Chained relaxation.} The Markov conditional expectation $E: H_9 \to H_6$ is positive and the strand flip is inner, so imposing the two-particle matrix test on each adjacent pair is an outer relaxation; its value is a lower bound on $g^\ast$ and is certified by interval arithmetic on the same $q$-ball. The expectation is formed in the orthogonal (Hoefsmit) frame: a diagonal sub-block of a seminormal $\rho_\lambda$ is not the seminormal form of the sub-shape, so the congruence of step 1 applies to whole blocks only.
+\end{enumerate}
+  \item \textbf{Complexity and precision:} The full SDP has 2501 dual variables and 4444 rows; the interior-point method runs in MPFR at 384 bits with a Schur-complement Cholesky. The 1944 linear rows factor exactly as $A_{\mathrm{LP}} = C B^\mathsf{T}$ with rank $r = 1 + 6 + 243 = 250$ fixed by the algebra (constant, alone characters, basis words), so the linear part of the Schur complement is formed as $B (C^\mathsf{T} D C) B^\mathsf{T}$ with exact fixed-point dot products. Against the dense rows this shrinks the problem file from 450 MB to 48 MB, cuts the linear Schur step 5.6-fold and the total time 1.7-fold, and reproduces the dense objective to $8 \times 10^{-60}$; the remaining cost is the $2501 \times 2501$ Cholesky. Basis construction over $\mathbb{Q}$ takes about 200 s; the trace cross-check against the 60-digit characters agrees to $3 \times 10^{-59}$. Certificate arithmetic is exact over $\mathbb{Q}$; floating point enters nowhere.
+\end{itemize}
+\end{algorithmblock}
  
 \clearpage
 \chapter{Standard Model Parameter and Categorical Gauge Ledger}
@@ -75226,7 +75367,7 @@ Note the boundary of each denominator-free lift: odd-rung $4_1$ cumulants $(2m+1
 
 \begin{theorem}[{Divided-power exponential and logarithm over a commutative ring: $1 - q^{-1}$ and $\ln q$ without factorials}]
   \label{thm:divided-power-exp-log}
-  \blockannot[compiled]{thm:divided-power-exp-log}{MathlibExt.DividedPowersExpLog.mul_oneSubExpNeg_sq_eq_iff}{quantum-observable-universe/appendix-surreals/divided-power-exp-log.md}
+  \blockannot[compiled]{thm:divided-power-exp-log}{DividedPowers.mul_oneSubExpNeg_sq_eq_iff}{quantum-observable-universe/appendix-surreals/divided-power-exp-log.md}
   \uses{thm:denominator-free-commring-formulations}
 Let $A$ be a commutative ring, $I \subseteq A$ an ideal with a divided-power structure $\gamma = (\gamma_n)_{n \ge 0}$, and $a, h \in I$. Write
 
@@ -75276,7 +75417,7 @@ The divided-power Hurwitz ring of \hyperref[thm:denominator-free-commring-formul
 
 \begin{theorem}[{Exponential generating functions in divided powers: products, cumulants, involutions and the Todd series over a commutative ring}]
   \label{thm:divided-power-generating-functions}
-  \blockannot[compiled]{thm:divided-power-generating-functions}{MathlibExt.DividedPowersExpLog.dpSeries_mul}{quantum-observable-universe/appendix-surreals/divided-power-generating-functions.md}
+  \blockannot[compiled]{thm:divided-power-generating-functions}{DividedPowers.dpSeries_mul}{quantum-observable-universe/appendix-surreals/divided-power-generating-functions.md}
   \uses{thm:divided-power-exp-log}
 Let $A$ be a commutative ring with a divided-power structure $\gamma$ on an ideal $I$, and let $a \in I$. For a sequence $b = (b_n)_{n \ge 0}$ in $A$ write
 
@@ -79392,6 +79533,36 @@ This identity defines the polynomial projection $\pi_z \colon R_z \times G_z \ti
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{remark}
 
+\begin{remark}[{Status of a model estimate}]
+  \label{rem:glossary-estimate-status}
+  \blockannot[drafted]{rem:glossary-estimate-status}{}{quantum-observable-universe/notation/glossary-estimate-status.md}
+A value the model computes and sets beside a measured value carries two statuses: how the value was made, and how well it agrees with the measurement. The two are independent. A close agreement says nothing about how a value was made, and a value made from the inputs alone may still disagree with measurement.
+
+\emph{How the value was made.} Exactly one of the following holds, checked in this order; the short words calibration, selected, unclassified, conditional and derived name them in tables.
+
+\begin{itemize}
+  \item \defterm{estimate-status-calibration}{Calibration estimate}: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction.
+  \item \defterm{estimate-status-selected}{Selected estimate}: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected.
+  \item \defterm{estimate-status-unclassified}{Unclassified estimate}: nothing in the corpus decides the status yet. The gap is shown, not filled.
+  \item \defterm{estimate-status-conditional}{Conditional estimate}: the value is computed from the inputs but rests on a named, unproved hypothesis (a conjecture, a conditional class, an unproved step, or an input that is itself conditional). Proving a statement under a hypothesis does not establish the hypothesis.
+  \item \defterm{estimate-status-derived}{Derived estimate}: the value is computed from the inputs alone, every step proved or exact computation, with nothing chosen by its closeness to the measurement.
+\end{itemize}
+
+\emph{How well it agrees.} Write $r = f - y$ for the residual of the model value $f$ against the measured value $y$, and $u$ for the combined standard uncertainty, the root sum of squares of the measurement's standard uncertainty, the uncertainty propagated from the inputs, and any model uncertainty. The pull is $r/u$.
+
+The short forms by construction, within 1σ, within 3σ, discrepant and not compared name these in tables.
+
+\begin{itemize}
+  \item \defterm{estimate-status-by-construction}{Agreement by construction}: the measurement was one of the inputs.
+  \item \defterm{estimate-status-within-1-sigma}{Agreement within 1σ}: $\vert r/u\vert  \le 1$.
+  \item \defterm{estimate-status-within-3-sigma}{Agreement within 3σ}: $1 < \vert r/u\vert  \le 3$.
+  \item \defterm{estimate-status-discrepant}{Discrepant estimate}: $\vert r/u\vert  > 3$.
+  \item \defterm{estimate-status-not-compared}{Estimate not compared}: no measurement with a stated uncertainty is available.
+\end{itemize}
+
+A quantity is an \defterm{estimate-status-open}{open quantity} when the model does not yet reproduce it, that is, when its agreement is discrepant. Openness is read off the second status and is not a third one. The measured values enter only here, at the comparison; no measured value enters a proof.
+\end{remark}
+
 \phantomsection\label{rem:glossary-weierstrass-projection}\section{Index of definitions, theorems, propositions, and conjectures}
 \label{sec:definition-index}
 \sectionannot{sec:definition-index}
@@ -82664,11 +82835,22 @@ Richard~G. Larson and Moss~E. Sweedler.
 \newblock {An associative orthogonal bilinear form for Hopf algebras}.
 \newblock {\em American Journal of Mathematics}, 91(1):75--94, 1969.
 
+\bibitem{lasserre2001}
+Jean~B. Lasserre.
+\newblock {Global Optimization with Polynomials and the Problem of Moments}.
+\newblock {\em SIAM Journal on Optimization}, 11(3):796--817, 2001.
+
 \bibitem{latremoliere2016}
 Fr{\'{e}}d{\'{e}}ric Latr{\'{e}}moli{\`{e}}re.
 \newblock {The quantum Gromov–Hausdorff propinquity}.
 \newblock {\em Transactions of the American Mathematical Society},
   368(1):365--411, 2016.
+
+\bibitem{laurent2003}
+Monique Laurent.
+\newblock {A Comparison of the Sherali-Adams, Lov{\'{a}}sz-Schrijver, and
+  Lasserre Relaxations for 0–1 Programming}.
+\newblock {\em Mathematics of Operations Research}, 28(3):470--496, 2003.
 
 \bibitem{lawvere1973}
 F.~William Lawvere.
@@ -83569,6 +83751,13 @@ Jianqiang Zhao.
   Unity}.
 \newblock {\em Documenta Mathematica}, 2010.
 
+\bibitem{zhao2004}
+Zhengji Zhao, Bastiaan~J. Braams, Mituhiro Fukuda, Michael~L. Overton, and
+  Jerome~K. Percus.
+\newblock {The reduced density matrix method for electronic structure
+  calculations and the role of three-index representability conditions}.
+\newblock {\em The Journal of Chemical Physics}, 120(5):2095--2104, 2004.
+
 \bibitem{zhedanov1991}
 Alexei~S. Zhedanov.
 \newblock {'Hidden symmetry' of Askey-Wilson polynomials}.
@@ -83586,7 +83775,7 @@ R{\'{e}}amonn Ó~Buachalla.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (282 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (283 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -83647,6 +83836,7 @@ Every definition in the text, alphabetically (282 entries). Each term links to i
 \hangindent=1em\hyperref[def:classical-riemann-zeta]{Classical Riemann zeta function as adelic limit}\dotfill\ref{def:classical-riemann-zeta}, p.\,\pageref{def:classical-riemann-zeta}\,\folioleanhref{QOU.AlgebraicSubstrate.ClassicalRiemannZeta}{$\forall$}\par
 \hangindent=1em\hyperref[def:cmb-boundary-datum]{CMB as boundary datum of a big bang state}\dotfill\ref{def:cmb-boundary-datum}, p.\,\pageref{def:cmb-boundary-datum}\,\folioleanhref{QOU.CMBBoundaryDatum}{$\forall$}\par
 \hangindent=1em\hyperref[def:cmb-functor]{CMB functor}\dotfill\ref{def:cmb-functor}, p.\,\pageref{def:cmb-functor}\,\folioleanhref{QOU.InformationTheory.CMBFunctor}{$\forall$}\par
+\hangindent=1em\hyperref[def:collision-transition]{Collision transition and collision gap}\dotfill\ref{def:collision-transition}, p.\,\pageref{def:collision-transition}\,\folioleanhref{ToricConicOpt.CollisionBarrier.Allowed}{$\forall$}\par
 \hangindent=1em\hyperref[def:color-sector-coords]{Color sector coordinates $\mathfrak{r},\mathfrak{g},\mathfrak{b}$}\dotfill\ref{def:color-sector-coords}, p.\,\pageref{def:color-sector-coords}\,\folioleanhref{QOU.ColorSectorCoords}{$\forall$}\par
 \hangindent=1em\hyperref[def:color-tube-coordinates]{Color tube coordinates}\dotfill\ref{def:color-tube-coordinates}, p.\,\pageref{def:color-tube-coordinates}\,\folioleanhref{QOU.BringsSurface.ColorTubeCoordinates}{$\forall$}\par
 \hangindent=1em\hyperref[def:color-tube-fibers]{Color tube fibers}\dotfill\ref{def:color-tube-fibers}, p.\,\pageref{def:color-tube-fibers}\,\folioleanhref{QOU.Confinement.ColorTubeFibers}{$\forall$}\par
