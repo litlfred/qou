@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1618,
+      "count": 1606,
       "unit": "open beans"
     }
   },
@@ -18287,20 +18287,6 @@
       "file": "beans/defs/qou-5h7z--low-isotope-mass-tablewitnessjson-is-a-pre-convent.md"
     },
     {
-      "id": "qou-5h99",
-      "title": "DP-8 Bessel / Jacobi perturbation jets over R",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:43Z",
-      "updatedAt": "2026-11-29T14:24:43Z",
-      "preview": "Core/QBesselAndQJacobiPerturbationJets (classicalBesselSiegelJet ν = Σ (−1)^k X^k/(k!(ν+k)!)). 1/(k!(ν+k)!) is a product of two divided powers; check which statements need ℚ.",
-      "file": "beans/defs/qou-5h99--dp-8-bessel-jacobi-perturbation-jets-over-r.md"
-    },
-    {
       "id": "qou-5hcf",
       "title": "Horn 1 (crux): is the Stokes phase forced ±i, supplying the Δ_λ chirality sign? StokesPhaseSign carrier; test vs mixed-sign target n=3(1+/2−),n=6(6+/5−). cf descent qou-yju0",
       "status": "todo",
@@ -27444,20 +27430,6 @@
       "file": "beans/defs/qou-a2d7--assess-is-propqou-is-ccc-real-math-or-definitional.md"
     },
     {
-      "id": "qou-a2ea",
-      "title": "DP-2 GmFormalExp: state exp(at) as hI.exp a over R, ℚ version second",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:41Z",
-      "updatedAt": "2026-11-29T14:24:41Z",
-      "preview": "QOU/LiftingDescent/GmFormalExp.lean proves exp(a t) = Σ aⁿtⁿ/n! over a ℚ-algebra K. Restate over A with a PD ideal using exp_eq_rescale_exp. Small.",
-      "file": "beans/defs/qou-a2ea--dp-2-gmformalexp-state-expat-as-hiexp-a-over-r-ℚ.md"
-    },
-    {
       "id": "qou-a2g2",
       "title": "A5/S5 branching of SO(3) irreps: exact character probe of orbital-degeneracy splitting (l=3 -> 3'+4, l=4 -> 4+5, cap at dim 5); ties to shell-filling swarm 1c24; Lean statement follow-up",
       "status": "completed",
@@ -30672,20 +30644,6 @@
       "updatedAt": "2026-11-29T10:25:27Z",
       "preview": "## The gap is a DEFINITION, not a proof\n\n`QOU/Archimedean/BlochWignerLobachevsky.FiveTwoTriangulation` is the last\nnon-analytic input to `FiveTwoOhtsukiBridge.volume_conjecture_five_two_cLiTwoExt`.\nIts three fields are:\n\n    shape_im_pos    : 0 < shape.im\n    shape_root      : fiveTwoSaddleCubic shape = 0\n    vol_eq_three_D  : vol = 3 * BlochWigner_lob shape\n\nThe first two are **already theorems**",
       "file": "beans/defs/qou-b84o--gap-d-vol5-2-is-blocked-on-a-missing-definition-of.md"
-    },
-    {
-      "id": "qou-b86f",
-      "title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R",
-      "status": "in-progress",
-      "type": "milestone",
-      "priority": "high",
-      "parent": "",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:07Z",
-      "updatedAt": "2026-11-29T14:24:07Z",
-      "preview": "Owner request (litlfred, 2026-11-29, verbatim): \"also plan to see what this lets us move from \\R real, \\Q k field to R comm ring. it is another stranflation milestone with worktiems i want under beans dashboard show\". Earlier the same day: \"for reader should often put divided powers then exp() version so they are more comfortable\" and \"move as much as possible to commm ring R pre archmedian\".\n\nSib",
-      "file": "beans/defs/qou-b86f--divided-power-translation-move-ℝ-ℚ-field-state.md"
     },
     {
       "id": "qou-b88x",
@@ -36459,7 +36417,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T14:13:24Z",
-      "updatedAt": "2026-11-29T14:37:00Z",
+      "updatedAt": "2026-11-29T14:18:23Z",
       "preview": "Owner work item 2026-11-29: \"what is τ\". Ruling row on PR #10328 (commit d2c8dc71a7d): linking number = generation (G1) adopted; τ is a T(2,6)-type lk-3 closure, chosen between two classes by a pre-registered tie-break. Until it reports, the C0 ruling is superseded and no single word is ruled. Sibling of qou-pvu4 (that bean is the m_τ MASS gap; this one is the WORD).\n\nPhoton form (STRICT): 1 + φ₀σ",
       "file": "beans/defs/qou-dsmi--what-is-τ-lepton-word-via-linking-number-generati.md"
     },
@@ -41081,20 +41039,6 @@
       "file": "beans/defs/qou-g3x3--b-el-swap-dashboard-atomic-table-ame-fit-derived-e.md"
     },
     {
-      "id": "qou-g48s",
-      "title": "Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)",
-      "status": "todo",
-      "type": "epic",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:25:21Z",
-      "updatedAt": "2026-11-29T14:25:21Z",
-      "preview": "Owner, 2026-11-29 (verbatim): \"lets try to clean up all the lean.  (uner matlib-contrib i guess)\". Reading taken: move Lean that is generic mathematics (no QOU physics content) out of QOU/ and the sibling libraries into the MathlibExt library, which is the mathlib-contrib layer, with a narrative QA block per new file.\n\nBaseline, measured 2026-11-29 on branch claude/project-thread-rry9u6, folio/qua",
-      "file": "beans/defs/qou-g48s--lean-cleanup-move-generic-mathematics-into-mathlib.md"
-    },
-    {
       "id": "qou-g49k",
       "title": "raw-float64 ratchet: gswz_epsm_m3_one_two_relation_closure carries a wall-clock float",
       "status": "completed",
@@ -42285,20 +42229,6 @@
       "updatedAt": "2026-08-10T03:44:46Z",
       "preview": "SETTLED: #4514 is LIVE, not absorbed. It is a beans-only PR (4 .beans/ files, no code) - which is why the heuristic failed twice over: the script skips .beans/*, and a failed fetch left a stale FETCH_HEAD. Checked directly vs main dcf83fb9a1: qou-5gnb, qou-r0jg, qou-xqjx are ABSENT from main; qou-ctkw is on main at status completed. Also re-verified the HLF claim I made to them: numSYT_mul_hookPro",
       "file": "beans/defs/qou-goj5--4514-landing-status-undetermined-no-merge-base-at.md"
-    },
-    {
-      "id": "qou-gp24",
-      "title": "DP-10 Survey refresh: re-runnable count of Lean files dividing by n! over ℚ/ℝ",
-      "status": "todo",
-      "type": "task",
-      "priority": "low",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:44Z",
-      "updatedAt": "2026-11-29T14:24:44Z",
-      "preview": "Turn the 2026-11-29 survey (57 files) into a re-runnable count so the milestone has a number that goes down. Exclude finite-ratio and growth-bound files by list. Report-only, no gate.",
-      "file": "beans/defs/qou-gp24--dp-10-survey-refresh-re-runnable-count-of-lean-fil.md"
     },
     {
       "id": "qou-gp9r",
@@ -55795,20 +55725,6 @@
       "updatedAt": "2026-08-23T17:10:20Z",
       "preview": "**Not a new sighting.** Bean `qou-aemy` already recorded the symptom as an\naside: *\"That hook also errors on main: `lean-build-bg.sh: line 177:\nmathlib_local_available: command not found`.\"* It was never given its own bean\nand is still live. What is added here is the root cause and the measured cost.\n\n## Root cause\n\n`scripts/lean-build-bg.sh` lines 176-179:\n\n    # ── Step 0: local mathlib redirect",
       "file": "beans/defs/qou-n6u5--lean-build-bgsh-calls-two-functions-that-do-not-ex.md"
-    },
-    {
-      "id": "qou-n730",
-      "title": "DP-5 Moment–cumulant and EGF files onto moment_cumulant_ode",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:42Z",
-      "updatedAt": "2026-11-29T14:24:42Z",
-      "preview": "Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12 (1 + Σ Z_K t^K/K! = exp(Σ μ_m t^m/m!)), MassTheory/GeneralKGPMTGeneratingFunctionAndPadeResummation ((1/r!)∂^r w_λ), Core/GaroufalidisZagierTorsionDenominators (exp(Σ z_k (24v)^k) = Σ (A_k/B_k) v^k/k!; rational coefficients, so only partly integral), QCalculus/QHeatKernelHabiroExpansion (c_m = α^m/m!). Full exp K needs DP-1.",
-      "file": "beans/defs/qou-n730--dp-5-momentcumulant-and-egf-files-onto-moment-cumu.md"
     },
     {
       "id": "qou-n7mj",
@@ -71674,20 +71590,6 @@
       "file": "beans/defs/qou-u1fy--cite-9705010v1pdf-at-propsw-period-residue-sum.md"
     },
     {
-      "id": "qou-u1xy",
-      "title": "DP-9 Paper: divided powers first, then exp(), in the main paper",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:43Z",
-      "updatedAt": "2026-11-29T14:24:43Z",
-      "preview": "Owner 2026-11-29: \"for reader should often put divided powers then exp() version so they are more comfortable\"; divided powers belong in the main paper and annex, not the intro. Record as a row in docs/coordination/owner-rulings.md, then apply to the .md blocks behind DP-2..DP-8 and to brings-surface/chern-character-and-riemann-roch, appendix-surreals ecalle-borel-* / borel-partial-resolution, cla",
-      "file": "beans/defs/qou-u1xy--dp-9-paper-divided-powers-first-then-exp-in-the-ma.md"
-    },
-    {
       "id": "qou-u2al",
       "title": "PROVE(lean) queue (P2.RES)",
       "status": "todo",
@@ -74856,20 +74758,6 @@
       "file": "beans/defs/qou-vim1--door-iv-owner-insight-ggm-as-22-matrix-sub-block-o.md"
     },
     {
-      "id": "qou-vipn",
-      "title": "DP-3 ToddDilogExpansion: integer Todd recursion over R",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:41Z",
-      "updatedAt": "2026-11-29T14:24:41Z",
-      "preview": "QOU/Nuclear/ToddDilogExpansion.lean: Todd(t)(1 − e^{−t}) = t over ℚ, and the ħ-expansion of log (x;q)_∞ with coefficients B'_n/n!. todd_mul_oneSubExpNeg gives the R form. To do: a Lean bridge proving B'_n solves the recursion (from Mathlib sum_bernoulli' or todd_mul_one_sub_exp_neg); so far checked to n ≤ 11 in exact arithmetic only. Consider the Cayley–Kummer twist (c^{2r} − 1) from qou-dfrg for ",
-      "file": "beans/defs/qou-vipn--dp-3-todddilogexpansion-integer-todd-recursion-ove.md"
-    },
-    {
       "id": "qou-visr",
       "title": "Rust+WASM QOU Double-Slit & Evolving Particle-Network Visualizers + reusable crate API (qou-visualizer-core, qou-visualizer-wasm, folio/visualizer/)",
       "status": "completed",
@@ -76376,20 +76264,6 @@
       "file": "beans/defs/qou-w8es--gap-g3-derive-the-irreducibility-of-h1-m0-2w-as-an.md"
     },
     {
-      "id": "qou-w8fg",
-      "title": "DP-1 Infrastructure: divided-power structure on X·A[[X]] (compose exp, log with series)",
-      "status": "todo",
-      "type": "feature",
-      "priority": "high",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:41Z",
-      "updatedAt": "2026-11-29T14:24:41Z",
-      "preview": "Blocker for everything that needs exp K or log F for a general series K, F (pdLog ∘ ℏ for ln q = Σ (n−1)! ℏ^[n]; exp of a cumulant series; Garoufalidis–Zagier exp(Σ z_k (24v)^k)). Today the toolkit handles these only as ODEs (moment_cumulant_ode). Check whether a newer Mathlib has DividedPowers on power-series ideals before building. Deliverable: a PD structure on X·I[[X]] or on (X) in A[[X]], wit",
-      "file": "beans/defs/qou-w8fg--dp-1-infrastructure-divided-power-structure-on-xax.md"
-    },
-    {
       "id": "qou-w8hn",
       "title": "B2b: define H_n(q) — quadratic (T_s−q)(T_s+1)=0 + braid relations (FreeAlgebra quotient or T_w basis). [track2]",
       "status": "completed",
@@ -76962,20 +76836,6 @@
       "updatedAt": "2026-11-29T01:18:18Z",
       "preview": "Build the one mechanism every figure below uses: open a simulator page in headless Chromium at fixed parameters (URL hash or config), take a still (SVG where the page draws SVG, else PNG at device scale 2 plus a PDF), write a witness with the parameters and exact values shown, and emit a `diagram()` figure block (pattern: `folio/quantum-observable-universe/brings-surface/bring-fibre-qhalf-figure.t",
       "file": "beans/defs/qou-wk5l--figure-snapshot-pipeline-from-live-simulator-to-pa.md"
-    },
-    {
-      "id": "qou-wka6",
-      "title": "DP-7 Chen iterated sums and GRT exponential over R",
-      "status": "todo",
-      "type": "feature",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:43Z",
-      "updatedAt": "2026-11-29T14:24:43Z",
-      "preview": "LiftingDescent/ChenMultiplicativeIntegralBridge (wordProd x w / |w|!; the word-product part is algebraic), BraidsAndKnots/RationalAssociator/GRTFlow and ExpHalfTrunc (Exp(y) = Σ L_y^k(1)/k!). Noncommutative: needs divided powers in a completed free or shuffle algebra; MathlibExt/MagnusChenAndAssociatorConjugation already has a division-free Magnus. Coordinate with qou-3fdg.",
-      "file": "beans/defs/qou-wka6--dp-7-chen-iterated-sums-and-grt-exponential-over-r.md"
     },
     {
       "id": "qou-wkai",
@@ -78722,20 +78582,6 @@
       "updatedAt": "2026-09-05T07:09:03Z",
       "preview": "Opened after attempting the refactor `qou-ah2l` scoped. The refactor is NOT\nthe mechanical job it looked like; it is blocked on one specific error, and\nthat error is the whole cost.\n\n## The blocker, verbatim\n\n    (kernel) incorrect number of universe levels parameters for\n    'QOU.SchurWeyl.SeminormalRep.seminormalRep', #1 expected, #0 provided\n\nNaming `seminormalRep` from\n`content/quantum-observa",
       "file": "beans/defs/qou-xcvx--blocker-retiring-descartesmarkovtrace-is-blocked-b.md"
-    },
-    {
-      "id": "qou-xd62",
-      "title": "DP-4 Involution EGF files onto involution_ode",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:42Z",
-      "updatedAt": "2026-11-29T14:24:42Z",
-      "preview": "KeystoneBridgeC1Binding (Σ I(m)x^m/m! = exp(x + x²/2), ℚ-heavy), QCalculus/BindingQGaussianHabiro, QCalculus/QDifferenceConfluentObstruction (carrier b n = f n / n!). Restate the classical-limit statements over R with involution_ode; the q-deformed parts are already over R. Prove the involution numbers here equal the files' I(m).",
-      "file": "beans/defs/qou-xd62--dp-4-involution-egf-files-onto-involution-ode.md"
     },
     {
       "id": "qou-xdwp",
@@ -81579,20 +81425,6 @@
       "updatedAt": "2026-08-23T15:33:08Z",
       "preview": "computations/reduced_block_kernel.py::chi_all_lambda_reduced_block returns SILENTLY WRONG results when n is not divisible by 3. It composes cached H_3 blocks (that is the whole point of the optimisation) and its loop is hard-wired to nucleon-sized groups of 3 generators; a caller passing any other n gets zeros with NO error.\n\nMEASURED on the EMPTY word, where chi^lambda must equal dim lambda = f^l",
       "file": "beans/defs/qou-ym48--defect-chi-all-lambda-reduced-block-is-silently-wr.md"
-    },
-    {
-      "id": "qou-yn6b",
-      "title": "DP-6 Formal Borel transform as divided-power change of basis over R",
-      "status": "todo",
-      "type": "task",
-      "priority": "normal",
-      "parent": "qou-b86f",
-      "blocking": [],
-      "blockedBy": [],
-      "createdAt": "2026-11-29T14:24:42Z",
-      "updatedAt": "2026-11-29T14:24:42Z",
-      "preview": "Borel Σ aₙzⁿ ↦ Σ aₙ ζ^[n] is the coefficient map to divided powers and needs no field. Split the formal half to R, keep the Laplace integral over ℝ: Transcendental/MathlibExt/BorelResummation, BorelLaplace, HeckeTemperleyLieb/QBorelResummation, MathlibExt/BorelSingularity, MathlibExt/AlienDerivation, BraidsAndKnots/HabiroJetGsFiltrationBridge. Coordinate with qou-gfsr (constructive 5).",
-      "file": "beans/defs/qou-yn6b--dp-6-formal-borel-transform-as-divided-power-chang.md"
     },
     {
       "id": "qou-ynff",
@@ -89504,21 +89336,6 @@
         "share": 0.3678571428571429
       },
       {
-        "id": "qou-b86f",
-        "title": "Divided-power translation: move ℝ / ℚ-field statements to a commutative ring R",
-        "file": "beans/defs/qou-b86f--divided-power-translation-move-ℝ-ℚ-field-state.md",
-        "status": "in-progress",
-        "epics": 1,
-        "total": 11,
-        "closed": 0,
-        "open": 11,
-        "inProgress": 0,
-        "todo": 11,
-        "draft": 0,
-        "unclassified": 0,
-        "share": 0
-      },
-      {
         "id": "qou-lpep",
         "title": "Exposition & paper",
         "file": "beans/defs/qou-lpep--exposition-and-paper.md",
@@ -89595,8 +89412,8 @@
       }
     ],
     "orphanOpen": 63,
-    "openTotal": 1618,
-    "coveredOpen": 1547,
+    "openTotal": 1606,
+    "coveredOpen": 1536,
     "duplicateIds": 0
   }
 }
