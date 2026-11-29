@@ -598,6 +598,7 @@ export default chapter({
         "mass-endomorphism-tower",
         "mass-endomorphism-tower-phi-q-history",
         "mass-endomorphism-tower-proof",
+        "mass-tower-exact-chain-trace",
         "quantum-dilog-convergence-proof",
         "motivic-mass-rationale",
         "kashaev-volume-conjecture",
