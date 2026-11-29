@@ -2338,3 +2338,4 @@ import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Photon
 import HeckeTemperleyLieb.MixedCumulantTiltBounds
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
+import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization

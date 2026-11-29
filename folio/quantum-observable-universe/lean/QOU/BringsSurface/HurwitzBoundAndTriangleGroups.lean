@@ -60,8 +60,8 @@ Combinatorial and algebraic M3 capstone (`Refs: qou-ct0m`, `0 sorry`, `0` custom
      and **`(120, h=0, (2,4,5))`**, with `bring_surface` / `bring_bary_surface` + `S₅` (`|S₅| = 120`)
      explicitly attaining `40 * (4 - 1) = 120` (`genus_four_no_hurwitz_group_and_bring_120`).
 
--- Ref: [hurwitz1892] A. Hurwitz, Über algebraische Gebilde mit eindeutigen Transformationen in sich, Math. Ann. 41 (1892) 403–442
--- Ref: [macbeath1961] A. M. Macbeath, On a theorem of Hurwitz, Proc. Glasgow Math. Assoc. 5 (1961) 90–96
+-- Ref: [weber2005] M. Weber, Kepler's small stellated dodecahedron as a Riemann surface, Pacific J. Math. 220 (2005) 167–182
+-- Ref: [braden-disney-hogg-2022] H. W. Braden & L. Disney-Hogg, Bring's curve: its period matrix and the vector of Riemann constants (2022)
 -- Ref: [farkas-kra1992] Farkas & Kra, Riemann Surfaces, 2nd ed., §V.1.3 (Hurwitz's theorem)
 -- Ref: [edge1978] W. L. Edge, Bring's curve, J. London Math. Soc. 18 (1978) 539–545
 -/
