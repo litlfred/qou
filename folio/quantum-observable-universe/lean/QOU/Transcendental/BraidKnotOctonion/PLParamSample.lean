@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLSubdivide
-import BraidKnotOctonion.PLAmbientIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
 import Mathlib.Data.Finset.Sort
 
 set_option autoImplicit false

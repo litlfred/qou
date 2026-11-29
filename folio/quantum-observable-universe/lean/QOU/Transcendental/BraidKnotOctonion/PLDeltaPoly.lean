@@ -2,37 +2,12 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLPrismPush
+import QOU.Transcendental.BraidKnotOctonion.PLPrismPush
 
 set_option autoImplicit false
 
 /-!
 # A Δ-move is a PL ambient isotopy (issue #8902, stage 2, part 11)
-
-The ball hull of `PLDeltaIsotopy.lean` is not a polyhedron. This file puts a polyhedral body
-inside it, so that the prism push of `PLPrismPush.lean` realizes the Δ-move.
-
-## What is a DEFINITION here
-
-* `crossφ B sp sm` — for a basis `B` indexed by `κ` and scales `sp k, sm k > 0`, the `2^κ`
-  linear functionals `y ↦ ∑ₖ (±) (B.repr y k) / s±(k)` (sign chosen by `σ : κ → Bool`). Their
-  polyhedron `polySet (crossφ B sp sm) 1` is the **skew cross-polytope** with vertices
-  `sp k • B k` and `-(sm k) • B k`.
-
-## What is a THEOREM here
-
-* `polySet_cross_subset` — the skew cross-polytope lies in every convex set that contains `0`
-  and its vertices.
-* `exists_polyBody` — in finite dimension, for the Δ-triangle `a, b, c` there is a polyhedral
-  body around `midpoint a b`, inside the ball hull, with `a`, `b` in it and `c` in its interior.
-  The basis starts with `b - m` (and `c - m`, when it is not on the line of `a, b`).
-* `deltaPushProvider_PL` — the prism push is a Δ-move provider with a **PL track**.
-* `Move.plAmbientIsotopic`, `DeltaEquiv.plAmbientIsotopic` — **Δ-equivalent polygonal links
-  are PL ambient isotopic** (finite dimension).
-
-## What is NOT proved here
-
-* The converse, PL ambient isotopy implies Δ-equivalence.
 -/
 
 namespace QOU.MathlibExt.PL
@@ -49,11 +24,9 @@ variable {κ : Type} [Fintype κ]
 noncomputable def crossCoef (sp sm : κ → ℝ) (σ : κ → Bool) (k : κ) : ℝ :=
   if σ k then (sp k)⁻¹ else -(sm k)⁻¹
 
-variable [FiniteDimensional ℝ E]
-
-/-- The functionals of the skew cross-polytope. -/
-noncomputable def crossφ (B : Basis κ ℝ E) (sp sm : κ → ℝ) (σ : κ → Bool) : E →L[ℝ] ℝ :=
-  LinearMap.toContinuousLinearMap (∑ k, crossCoef sp sm σ k • B.coord k)
+/-- The algebraic linear functionals of the skew cross-polytope. -/
+noncomputable def crossφ (B : Basis κ ℝ E) (sp sm : κ → ℝ) (σ : κ → Bool) : E →ₗ[ℝ] ℝ :=
+  ∑ k, crossCoef sp sm σ k • B.coord k
 
 variable (B : Basis κ ℝ E) (sp sm : κ → ℝ)
 
@@ -151,15 +124,14 @@ lemma exists_basis_of_linearIndepOn {s : Set E} (hs : LinearIndepOn ℝ id s) :
     fun x hx => ⟨e ⟨x, Basis.subset_extend hs hx⟩, ?_⟩⟩
   simp [B0, Basis.reindex_apply, Basis.coe_extend]
 
-/-- **A polyhedral body inside the ball hull of the Δ-triangle**, with `a`, `b` in it, `c` in its
-interior, and the rays and the far part of the link outside it. -/
+/-- **A polyhedral body inside the ball hull of the Δ-triangle**. -/
 theorem exists_polyBody {a b c wa wb : E} {R' : Set E}
     (hsa : ∀ θ ∈ Icc (0 : ℝ) 1, (1 - θ) • (midpoint ℝ a b - a) + θ • (c - a) ≠ 0)
     (hsb : ∀ θ ∈ Icc (0 : ℝ) 1, (1 - θ) • (midpoint ℝ b a - b) + θ • (c - b) ≠ 0)
     (hta : ∀ t : ℝ, 0 < t → t ≤ 1 → a + t • wa ∉ convexHull ℝ {a, b, c})
     (htb : ∀ t : ℝ, 0 < t → t ≤ 1 → b + t • wb ∉ convexHull ℝ {a, b, c})
     (hR' : IsCompact R') (hdisj : Disjoint R' (convexHull ℝ {a, b, c})) :
-    ∃ (ι : Type) (_ : Fintype ι) (φ : ι → E →L[ℝ] ℝ) (r : ι → ℝ), (∀ i, 0 < r i) ∧
+    ∃ (ι : Type) (_ : Fintype ι) (φ : ι → E →ₗ[ℝ] ℝ) (r : ι → ℝ), (∀ i, 0 < r i) ∧
       a - midpoint ℝ a b ∈ polySet φ r ∧ b - midpoint ℝ a b ∈ polySet φ r ∧
       (∀ i, φ i (c - midpoint ℝ a b) < r i) ∧
       (∀ t : ℝ, 0 < t → a + t • wa ∉ {x | x - midpoint ℝ a b ∈ polySet φ r}) ∧
@@ -332,7 +304,7 @@ theorem Move.plAmbientIsotopic {L L' : PolygonalLink E} (h : Move L L') :
     refine ⟨AmbientIsotopy.ofRelabel e r h, ?_⟩
     have : (AmbientIsotopy.ofRelabel e r h).track = Prod.snd := funext fun _ => rfl
     rw [this]
-    exact IsPL.snd
+    exact IsPL.snd ℝ
   | delta e m c hother hm htri => exact plAmbientIsotopic_of_delta L L' e m c hother hm htri
 
 /-- **Δ-equivalent polygonal links are PL ambient isotopic** (finite dimension). -/

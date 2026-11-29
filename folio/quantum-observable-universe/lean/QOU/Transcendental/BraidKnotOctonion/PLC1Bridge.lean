@@ -2,9 +2,9 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLReachAll
-import BraidKnotOctonion.PLC1Uniform
-import BraidKnotOctonion.PLSampleBuild
+import QOU.Transcendental.BraidKnotOctonion.PLReachAll
+import QOU.Transcendental.BraidKnotOctonion.PLC1Uniform
+import QOU.Transcendental.BraidKnotOctonion.PLSampleBuild
 
 set_option autoImplicit false
 
