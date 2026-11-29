@@ -139,7 +139,10 @@ dimensions 1, 5, 9, 5.
   (5,1) symmetric part ≈ -1.24 at (3,3;1), ≈ -1.88 at (3,3;3)), m = 2 passes
   (≈ +0.65 at (3,3;2)). Under reading 2 the bonded pair is (k_0, k_1; 2).
 - **Dual value.** Certified g* = 13.0959920295968576018011513061010555923, equal
-  to the primal mixture value to 4.3e-45. The single-particle multipliers vanish
+  to the primal mixture value to 4.3e-45. The 4.3e-45 is the solver's internal primal-dual
+  gap. The input matrices were built at 40 dps (`chain_reaction_cascade_probe.DPS`),
+  so g* is a value of the model only to about 1e-38; the trailing digits are
+  not meaningful until the data are rebuilt at higher precision. The single-particle multipliers vanish
   (≈ 1e-47): the matrix multipliers Y_λ carry everything, with traces 0, 3.983,
   3.049, 0.576 on (6), (5,1), (4,2), (3,3).
 - **Integer optimum is on the dual value.** (3,3;2), cost 20, has H = g*. The
