@@ -581,6 +581,7 @@
     "gap_a4_cross_isotope_residual_probe",
     "garoufalidis_zagier_torsion_denominators_probe",
     "gauge_coupling_uniqueness_probe",
+    "general_k_gpmt_mayer_pade_borel_probe",
     "generation_count_t29_truncation_probe",
     "geom_leading_alt_q_locality_probe",
     "geometric_qdilog_amplitude_r_frontier_probe",
