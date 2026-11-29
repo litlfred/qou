@@ -1,0 +1,13 @@
+---
+# qou-r4js
+title: Bring refinement tower from q-tetrahedra: each level a finer triangulation, coarsening = Kron
+status: todo
+type: task
+created_at: 2026-11-29T18:05:00Z
+updated_at: 2026-11-29T18:05:00Z
+parent: qou-tpzf
+---
+
+Owner 2026-11-29: as the q-power goes up, read each level as a finer triangulation of Bring's surface built and volume-filled with q-tetrahedra, refined iteratively. Kron reduction (`kron`, `kron_effRes`) makes coarse levels exact Kron reductions of fine ones IF the fine vertex set contains the coarse one and conductances come from a fixed rule (e.g. cotangent weights). Open: (1) which q-tetrahedra (no Lean or md definition of 'q-tetrahedron' found in qou; candidates: ideal tetrahedra with q-shapes as in brings-surface/thurston-relaxation.md, or Kashaev quantum-dilogarithm tetrahedra); (2) the conductance rule; (3) whether refinement is Kron-compatible exactly or only in the limit.
+## Done when
+A definition of the level-k triangulation and its network is chosen with the owner, and Kron compatibility of consecutive levels is proved or refuted on Bring's {5,4} map.

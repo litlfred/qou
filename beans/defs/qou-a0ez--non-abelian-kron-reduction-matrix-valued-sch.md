@@ -1,0 +1,13 @@
+---
+# qou-a0ez
+title: Non-abelian Kron reduction: matrix-valued Schur complement as discrete non-abelian Stokes
+status: todo
+type: task
+created_at: 2026-11-29T18:05:00Z
+updated_at: 2026-11-29T18:05:00Z
+parent: qou-tpzf
+---
+
+Owner 2026-11-29: refinement redistributes energy; at the fundamental level this is non-abelian Stokes. Scalar Kron is proved (PR #10391). Matrix/connection-Laplacian version: block Schur complement over a noncommutative ring, naturality, order-independence of eliminations (quotient formula), link to QOU/BringsSurface/NonabelianStokesTrace.lean and to the star-triangle in QOU/GrobnerShirshov/ElectricalTL.lean. A subagent of the Kirchhoff thread started this; carry over whatever it did not finish.
+## Done when
+NonabelianKron.lean proves order-independence of two single-vertex eliminations, and the Y-Delta case is linked to the electrical braid relation.
