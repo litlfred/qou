@@ -77,7 +77,10 @@ What rule A says, read structurally: L(1) = 0 means the bond is classically the 
 - 12 of them are classically trivial (Cayley length 0). Their minimum characters are all ≥ 0.985, and L₂ ≤ 0.0059 or L₂ < 0 (V(1)V(2)V(1)V(2) unbinds).
 - The two non-trivial passers are B10 and its reverse (Cayley length 2), with minimum characters 0.0332 and 0.0685.
 - This confirms the "cheapest under A" claim within this alphabet.
-- At q = 1 itself, see `gg_enum_q1.json`: no non-trivial word of length ≤ 6 passes (§5).
+- **At q = 1 the picture is reversed** (`gg_enum_q1.json`, the same exact functions evaluated at q = 1).
+  - 30 of the 114 non-trivial words pass reading 3 at q = 1, among them V(1)V(2) at length 2. Every one of the 30 passes only marginally: its minimum character is exactly 0.
+  - B10 and its reverse are **not** among them. Their minimum character at q = 1 is −1.
+  - So, within this alphabet, the non-trivial words that pass at q = 1 and those that pass at q₀ form disjoint sets. A reading-3 pass under rule A is a q-deformation effect, not a property of the bond at q = 1.
 
 ## 4. The B10 tie
 
@@ -105,5 +108,5 @@ The choice between "γγ grammar" (B) and "binds classically" (A, or D outside t
 1. *Lean: the one-strand law in the qou package.* Move or port `markovTrace_disjointProduct` so that `OneStrandLaw` stops being a hypothesis.
 2. *Lean: the two-row seminormal H₆ trace.* Discharge the closed forms in §3 and §4 (the T_z (2,2) character, the B10 (3,3) character, and r₂(B10)) from a formal representation, not from the script.
 3. *B10 reading-3 window as a theorem.* Prove the threshold by Sturm or interval arithmetic: B10 fails on (1, 1.1071) and passes above it, in Lean.
-4. *Reading 3 at q = 1 for non-trivial γγ words.* Is it empty for every length, not only for length ≤ 6? See `gg_enum_q1.json`.
+4. *Reading 3 near q = 1 for non-trivial γγ words.* The words that pass marginally at q = 1 (minimum character 0) all fail just above q = 1 (§3). Is the passing set for q ∈ (1, 1.107) empty at every length, not only for length ≤ 6?
 5. *Owner decision.* The bond letter among A, B, C and D, and for A the splice tie-breaker. Present it on a card. Do not pick by data.
