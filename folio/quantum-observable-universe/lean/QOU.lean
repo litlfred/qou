@@ -2359,3 +2359,4 @@ import QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.Mathas37TranspositionSelectionRule
+import MathlibExt.HochschildCochainCupAndGerstenhaber
