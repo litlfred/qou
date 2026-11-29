@@ -151,3 +151,13 @@ Two photons are colour-2 edge bundles on two triangulated q-spheres. They intera
 - (c) An invariant interaction count under 2–3 moves, compared with `cancellation_count` = 3.
 - (d) Kron-exact transfer on the Kirchhoff tower of the 60-triangle Bring table.
 - (e) Whether ILP feasibility can be phrased as positivity of the face weights.
+
+### Owner refinement (19:44Z)
+Verbatim: *"not really a sphere, a q-tringaulation of sphere surface and innter q-tetrahdera (or so to get to stelleaeted-dodecathedron+brings...) graph that on higher and higher resos\lution grpah on q tower approximates q-sphere in limit. think of edges as where current/engegy transfers accroding to braid relatiosn..."*
+
+What this fixes:
+- **Issue 4 goes away.** Each photon is a triangulated ball: a q-triangulated surface plus inner q-tetrahedra. Two balls meet on a shared face of a common tower level, never in a circle.
+- **Issue 3 becomes a requirement.** The transfer is defined level by level on the q-tower. To have a limit, each refinement must be Kron-exact, so the lower level is the Kron reduction of the higher one. This is what `KronTower.Exact` and `stellar_refine_exact` (Kirchhoff thread) provide for Kennelly 1→3 face refinement.
+- **Edges carry the current.** Braid relations act as local rewrites of the edge currents.
+
+Next derivation (f), added to qou-g2ph: on the coned icosahedron (12 boundary vertices, a centre, 20 inner tetrahedra) and its Kennelly 1→3 refinements, prove the tower is Kron-exact. Then compute the apex-to-apex transfer between two such balls glued on one face, level by level. The lift to Bring and the stellated dodecahedron uses the 60-triangle table.
