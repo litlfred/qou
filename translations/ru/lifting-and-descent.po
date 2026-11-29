@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Lifting and Descent"
+msgstr "Подъём и спуск"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Jet Prolongation and the Recursive Brane Tower"
+msgstr "Джетовое продолжение и рекурсивная башня бран"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Categorical Lifting: Transport and Torsion"
+msgstr "Категорный подъём: перенос и кручение"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Descent Preliminaries"
+msgstr "Предварительные сведения о спуске"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Categorical lifting and quantum characteristic classes"
+msgstr "Категорный подъём и квантовые характеристические классы"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Kummer filtration and motivic Galois enrichment"
+msgstr "Фильтрация Куммера и мотивное обогащение Галуа"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Direct Limit Algebra"
+msgstr "Алгебра прямого предела"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Mass in the Brane Tower"
+msgstr "Масса в башне бран"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Betti Numbers and Harmonic Basis"
+msgstr "Числа Бетти и гармонический базис"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Descent"
+msgstr "Спуск"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Cosimplicial Crossed Groupoid Structure"
+msgstr "Косимплициальная структура скрещённого группоида"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Localized Knots"
+msgstr "Локализованные узлы"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Archimedean specialisations: foundations"
+msgstr "Архимедовы специализации: основания"

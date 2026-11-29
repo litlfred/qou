@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
+msgstr "Algorithmes de calcul, à certificat dual et par matrices de transfert"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "$\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ computational and dual-certificate algorithms"
+msgstr "Algorithmes de calcul et à certificat dual $\\mathcal{L}_0\\text{--}\\mathcal{L}_4$"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Transfer-matrix notation, general form, and knot-pair operators"
+msgstr "Notation des matrices de transfert, forme générale et opérateurs de paires de nœuds"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
+msgstr "Matrices d'interaction, formes normales inductives de Gröbner–Shirshov et témoins de Pauli"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Worked light-nucleus transfer-matrix examples"
+msgstr "Exemples détaillés de matrices de transfert pour les noyaux légers"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Shell-structure and heavy-atom transfer-matrix examples"
+msgstr "Exemples de structure en couches et de matrices de transfert pour les atomes lourds"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Exact $5_2$ trace-field and Habiro star identities"
+msgstr "Identités exactes du corps de traces de $5_2$ et identités étoile de Habiro"

@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic Chemistry from Hopf Chains"
+msgstr "الكيمياء العضوية من سلاسل هوبف"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Covalent bonding as shared sub-Hopf links"
+msgstr "الترابط التساهمي بوصفه وصلات هوبف فرعية مشتركة"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Molecular Hopf chains and rings"
+msgstr "سلاسل هوبف الجزيئية وحلقاتها"
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Carbon chains, benzene, and organic chain taxonomy"
+msgstr "سلاسل الكربون، والبنزين، وتصنيف السلاسل العضوية"

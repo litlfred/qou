@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Stochastic Mechanics"
+msgstr "Mécanique stochastique"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Introduction"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Markov axioms and braid-link enumeration"
+msgstr "Axiomes de Markov et énumération des entrelacs de tresses"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Markov closure map and $c_k$ extraction"
+msgstr "L'application de fermeture de Markov et l'extraction des $c_k$"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Classical limit: construction"
+msgstr "Limite classique : construction"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Classical limit: implications"
+msgstr "Limite classique : conséquences"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Classical and reverse limits of the $q$-machinery"
+msgstr "Limites classique et inverse de la $q$-machinerie"

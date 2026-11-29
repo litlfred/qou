@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Models of QOUs"
+msgstr "نماذج QOU"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "The five-step arc"
+msgstr "القوس ذو الخطوات الخمس"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Physical interpretation and the main result"
+msgstr "التفسير الفيزيائي والنتيجة الرئيسة"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Crossing-energy positivity and Levi back-reaction"
+msgstr "موجبية طاقة التقاطع وردّ فعل ليفي"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "The symmetric point $q = 1$"
+msgstr "النقطة المتناظرة $q = 1$"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Archimedean witnesses"
+msgstr "الشواهد الأرخميدية"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Categorical-differential bridge"
+msgstr "الجسر الفئوي–التفاضلي"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Non-Archimedean models"
+msgstr "النماذج غير الأرخميدية"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Lifting via Formal Groups and Witt Vectors"
+msgstr "الرفع عبر الزمر الصورية ومتجهات فيت"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Finite fields and Jones polynomials"
+msgstr "الحقول المنتهية وكثيرات حدود جونز"
+
+#: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
+msgctxt "title"
+msgid "Mostow confinement and the Archimedean wall"
+msgstr "حبس موستو والجدار الأرخميدي"

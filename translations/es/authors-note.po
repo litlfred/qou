@@ -224,3 +224,28 @@ msgstr "Nota de los autores"
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea."
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Status: a work in progress"
+msgstr "Estado: un trabajo en curso"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Verification and source"
+msgstr "Verificación y fuente"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Authoring method"
+msgstr "Método de autoría"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Compute infrastructure"
+msgstr "Infraestructura de cómputo"
+
+#: folio/quantum-observable-universe/authors-note/authors-note.ts
+msgctxt "title"
+msgid "Contributions and authorship"
+msgstr "Contribuciones y autoría"

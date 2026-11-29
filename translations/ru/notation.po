@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Notation Register, Categorical Glossary, and Index of Definitions"
+msgstr "Реестр обозначений, категорный глоссарий и указатель определений"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Symbol register and key collision avoidances"
+msgstr "Реестр символов и устранение основных коллизий"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Glossary of monoidal, rigid, and enriched categorical notions"
+msgstr "Глоссарий моноидальных, жёстких и обогащённых категорных понятий"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Glossary of geometric, information-theoretic, and homological notions"
+msgstr "Глоссарий геометрических, теоретико-информационных и гомологических понятий"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Index of definitions, theorems, propositions, and conjectures"
+msgstr "Указатель определений, теорем, предложений и гипотез"
+
+#: folio/quantum-observable-universe/notation/notation.ts
+msgctxt "title"
+msgid "Definition and notation indices by volume"
+msgstr "Указатели определений и обозначений по томам"

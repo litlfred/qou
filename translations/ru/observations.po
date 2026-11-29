@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Physical Observations"
+msgstr "Физические наблюдения"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "The Aether Consistency Window"
+msgstr "Окно согласованности эфира"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Particle Identification Conjectures"
+msgstr "Гипотезы об идентификации частиц"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Double-slit experiment"
+msgstr "Опыт с двумя щелями"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Aether Parameter from Lepton Masses"
+msgstr "Параметр эфира из масс лептонов"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Mass predictions: methodology and validation"
+msgstr "Предсказания масс: методология и проверка"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Mass predictions vs Feynman amplitudes"
+msgstr "Предсказания масс в сравнении с фейнмановскими амплитудами"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Mass predictions: per-particle derivations"
+msgstr "Предсказания масс: выводы для отдельных частиц"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Terminal resolution"
+msgstr "Терминальное разрешение"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium"
+msgstr "Бета-распад как $\\operatorname{Im}\\mathfrak{V}$: $Q$-значения, период полураспада и тритий"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Half-life regimes and the $N_V$ tower"
+msgstr "Режимы периода полураспада и башня $N_V$"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Beta decay: magic-shell structure and complex-volume consequences"
+msgstr "Бета-распад: структура магических оболочек и следствия комплексного объёма"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Magic numbers and the $k=12$ barrier"
+msgstr "Магические числа и барьер $k=12$"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Large-Scale Observations"
+msgstr "Крупномасштабные наблюдения"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Nuclear Stability"
+msgstr "Ядерная устойчивость"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Strangelet Stability and Deconfinement"
+msgstr "Устойчивость стрейнджлетов и деконфайнмент"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Precision Tests"
+msgstr "Прецизионные проверки"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Proton Radius, Gravity Tests and the $W$-Boson Mass"
+msgstr "Радиус протона, проверки гравитации и масса $W$-бозона"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Crystal Resonance Experiments"
+msgstr "Эксперименты по кристаллическому резонансу"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Breit--Wheeler Pair Creation"
+msgstr "Рождение пар Брейта--Уилера"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Complexity and Interpretation"
+msgstr "Сложность и интерпретация"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
+msgstr "Некоммутативная вероятность, q-ЦПТ и архимедов макроскопический предел"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Transcendence Falsifiability Signatures"
+msgstr "Сигнатуры фальсифицируемости трансцендентности"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Interactive Simulations"
+msgstr "Интерактивные симуляции"

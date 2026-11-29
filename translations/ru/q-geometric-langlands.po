@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$q$-Geometric Langlands Correspondence"
+msgstr "$q$-геометрическое соответствие Ленглендса"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Введение"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$\\mathbb{G}_m$-torsors and $q$-local systems"
+msgstr "$\\mathbb{G}_m$-торсоры и $q$-локальные системы"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$q$-Hecke correspondences"
+msgstr "$q$-соответствия Гекке"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "The $q$-Geometric Langlands conjecture"
+msgstr "$q$-геометрическая гипотеза Ленглендса"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$q$-Opers and the spectral side"
+msgstr "$q$-оперы и спектральная сторона"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Classical limit and physical interpretation"
+msgstr "Классический предел и физическая интерпретация"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Spectral trace and Tannaka--Krein duality"
+msgstr "Спектральный след и двойственность Таннаки--Крейна"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "Geometric stability via the Weil bound"
+msgstr "Геометрическая устойчивость через оценку Вейля"
+
+#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+msgctxt "title"
+msgid "$L$-values, mirror symmetry, and the quantum Langlands dual"
+msgstr "$L$-значения, зеркальная симметрия и квантовый ленглендсовский дуал"

@@ -1,0 +1,82 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Information-Theoretic Perspectives"
+msgstr "منظورات نظرية المعلومات"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Emergent Gravity and Information Geometry"
+msgstr "الجاذبية المنبثقة وهندسة المعلومات"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Time and Computation"
+msgstr "الزمن والحوسبة"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
+msgstr "النسبة الذهبية، ومجموعات جوليا، والديناميكا المتقطعة"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Speed of Light and Mass--Energy Equivalence"
+msgstr "سرعة الضوء وتكافؤ الكتلة والطاقة"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Optical Fibres and 1D Quantum Channels"
+msgstr "الألياف البصرية والقنوات الكمومية الأحادية البعد"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Computation at Planck Time Lengths"
+msgstr "الحوسبة عند أطوال زمن بلانك"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
+msgstr "تقييم أثر السكين، وحدود عرض النطاق، وصلابة الكتل"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "$q$-Heat kernel and spectral analysis"
+msgstr "نواة الحرارة $q$ والتحليل الطيفي"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Statistical Mechanics"
+msgstr "الميكانيكا الإحصائية"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Phase Transitions and Sublimation"
+msgstr "انتقالات الطور والتسامي"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Incompleteness and the Horizon"
+msgstr "عدم الاكتمال والأفق"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Horizons and Aeons"
+msgstr "الآفاق والدهور"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Connections to the Swampland Program"
+msgstr "الصلات ببرنامج المستنقع (Swampland)"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Quantum Geometry Variants"
+msgstr "تنويعات الهندسة الكمومية"
