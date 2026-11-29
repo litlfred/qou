@@ -90,6 +90,7 @@ export default chapter({
             "lp-confined",
             "nuclear-chamber-groebner-basis",
             "nuclear-chamber-groebner-basis-proof",
+            "nuclear-chamber-groebner-basis-aether-location",
             "lp-dual-stability",
             "lp-dual-stability-confinement-reading",
             "lp-dual-stability-table-data",

@@ -29,7 +29,7 @@ The rung coefficients are conjectured to be determined by the proved second-orde
 |------:|:---:|:---|
 | $q = 1$ | $F_\lambda = 1$ | proved (permutation-matrix limit) |
 | 1-d irreps | $F_\lambda \equiv 1$ | proved ($V_{(n)}, V_{(1^n)}$: $b_\lambda = 0$) |
-| $N=1$ envelope | $\cos(\alpha - b\hbar_q^2/2)$, coupling $b$ | proved (Hoefsmit $\tilde f_1$ matrix element) |
+| $N=1$ envelope | $\cos(\alpha - b\hbar_q^2/2)$, coupling $b$ | open: the eigenphase shift $-b\hbar_q^2/2$ from the Hoefsmit $\tilde f_1$ matrix element and its resummation into the cosine are not computed |
 | $k = 2$ | $c_2 = -1$, factor $(1 - b^2\hbar_q^4)$ | structural: the $N=2$ factor rewritten as $1 + c_2 u^2$; the factor itself is not derived |
 | $k = 3$ | $c_3$ | open (recursion kernel open) |
 | $k \geq 4$ | $c_k^{(\lambda)}$ | recursion-generated; kernel open |

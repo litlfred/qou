@@ -1,14 +1,1 @@
-**Proof sketch.** Neither existence nor uniqueness is established by the argument below. Milnor--Moore identifies $\mathrm{Prim}(\mathcal{H}_q)$ with the Lie algebra of the grouplike group $G(\mathcal{H}_q)$, which suggests a formal logarithm, but the composite $\log_q \circ \exp_q$ of a primitive with a grouplike is not defined here, so neither the equation $\log_q \circ \exp_q = \mathrm{id}$ nor the uniqueness of its solution has been given a meaning that an argument could address. The explicit series
-
-$$
-  \log_q(1 + x) \;=\; \sum_{n \ge 1} \frac{(-1)^{n-1}  x^n}{[n]_q},
-$$
-
-over $R = \mathbb{Z}[q, q^{-1}]\bigl[\tfrac{1}{[n]_q} : n \ge 1\bigr]$, is not inverse to $\exp_q(x) = \sum_{n \ge 0} x^n/[n]_q!$ under composition of power series: the coefficient of $x^3$ in $\log_q(\exp_q(x))$ is
-
-$$
-  \frac{1}{[3]_q!} - \frac{2}{[2]_q^2} + \frac{1}{[3]_q}
-  \;=\; \frac{[2]_q - 2[3]_q + [2]_q^2}{[2]_q^2\,[3]_q},
-$$
-
-which vanishes at $q = 1$ but not identically; for the balanced integers the numerator is $[2]_q + 2 - [2]_q^2$, using $[2]_q^2 = [3]_q + 1$. A proof needs a definition of the pairing in the statement and an inverse series that is checked against it.
+**Proof.** Write $e(x) := \exp_q(x) - 1 = x + \sum_{n \geq 2} e_n x^n$ with $e_n = 1/[n]_q! \in R$. A series $\ell(y) = y + \sum_{m \geq 2} \ell_m y^m$ satisfies $e(\ell(y)) = y$ if and only if, for each $m \geq 2$, the coefficient of $y^m$ in $\ell(y) + \sum_{n=2}^{m} e_n\,\ell(y)^n$ vanishes. That coefficient is $\ell_m + P_m(\ell_2, \ldots, \ell_{m-1})$, where $P_m$ is a polynomial with coefficients in $R$ in the earlier coefficients, because $\ell(y)^n$ for $n \geq 2$ has $y^m$-coefficient depending only on $\ell_1 = 1, \ell_2, \ldots, \ell_{m-1}$. So $\ell_m = -P_m(\ell_2, \ldots, \ell_{m-1})$ is forced, and recursion determines a unique $\ell$; put $\log_q(1 + y) := \ell(y)$. The leading coefficient of $\ell$ is the unit $1$, so $\ell$ itself has a right compositional inverse $f \in x\,R[[x]]$ by the same argument, and $e = e \circ (\ell \circ f) = (e \circ \ell) \circ f = f$; hence $\ell \circ e = \ell \circ f = \mathrm{id}$, that is, $\log_q(\exp_q(x)) = x$. The displayed coefficients follow from the recursion: at order $2$, $\ell_2 + e_2 = 0$ gives $\ell_2 = -1/[2]_q$; at order $3$, $\ell_3 + 2e_2\ell_2 + e_3 = 0$. $\square$

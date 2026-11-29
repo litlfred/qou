@@ -5,9 +5,11 @@ $$
   = 
   \mathrm{ev}_A
     \circ
-    \bigl(\mathrm{id}_{A^\vee} \otimes \Phi\bigr)
+    \mathrm{swap}
+    \circ
+    \bigl(\Phi \otimes \mathrm{id}_{A^\vee}\bigr)
     \circ
     \mathrm{coev}_A,
 $$
 
-where $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ is the Lagrangian endomorphism. The evaluation $\mathrm{ev}_A \colon A^\vee \otimes A \to \mathbf{1}$ and coevaluation $\mathrm{coev}_A \colon \mathbf{1} \to A \otimes A^\vee$ are the structure maps of the rigid duality on $A$. Composing them with an inserted endomorphism produces the categorical trace $\mathfrak{S} = \mathrm{tr}(\Phi)$.
+where $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ is the Lagrangian endomorphism and $\mathrm{swap} \colon A \otimes A^\vee \to A^\vee \otimes A$ is the symmetry (or braiding) of $\mathbf{C}$. The evaluation $\mathrm{ev}_A \colon A^\vee \otimes A \to \mathbf{1}$ and coevaluation $\mathrm{coev}_A \colon \mathbf{1} \to A \otimes A^\vee$ are the structure maps of the rigid duality on $A$. Composing them with an inserted endomorphism produces the categorical trace $\mathfrak{S} = \mathrm{tr}(\Phi)$.

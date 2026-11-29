@@ -1,4 +1,4 @@
-**Proof sketch.** At each inductive step, the product $\mathcal{N}_{\leq k} \cdot C \cdot \mathfrak{N}_{k+1}$ contains at most $|\mathcal{N}_{\leq k}| \times 2 \times 6$ terms. (The crossing $C$ contains at most 2 terms; the nucleon normal form contains 6 terms.) Gröbner–Shirshov reduction eliminates all $\sigma_i^2$ factors via the Hecke relation and sorts words via Yang–Baxter. Each reduction keeps the support inside the normal-form basis, so the support after each step is bounded by the dimension of the algebra.
+**Proof.** The first nucleon normal form has $6$ terms. At each inductive step, the product $\mathcal{N}_{\leq k} \cdot C \cdot \mathfrak{N}_{k+1}$ contains at most $|\mathcal{N}_{\leq k}| \times 2 \times 6$ terms. (The crossing $C$ contains at most 2 terms; the nucleon normal form contains 6 terms.) Gröbner–Shirshov reduction eliminates all $\sigma_i^2$ factors via the Hecke relation and sorts words via Yang–Baxter. Each reduction keeps the support inside the normal-form basis, so the support after each step is bounded by the dimension $n!$ of the algebra. Induction on $k$ gives $|\mathcal{N}_{\leq k}| \leq \min(6 \cdot 12^{k-1}, n!)$. $\square$
 
 The **Hecke square rule** for typed crossings enforces this bound:
 
@@ -18,11 +18,11 @@ For $C_{pn} = \tfrac12(\sigma_i + \sigma_i^{-1}) = \sigma_i - \tfrac12 h_{\mathr
 
 ## Complexity bound
 
-| Mass number $A$ | Unreduced terms | Reduced NF terms | Hecke steps |
+| Mass number $A$ | Unreduced terms | Reduced NF terms (not derived) | Hecke steps |
 | :---: | :---: | :---: | :---: |
 | 2 | 12 | $\leq 2$ | 1 |
 | 4 | 432 | $\leq 8$ | $\leq 12$ |
 | 8 | $\sim 10^5$ | $\leq 32$ | $\leq 80$ |
 | 16 | $\sim 10^{10}$ | $\leq 128$ | $\leq 480$ |
 
-The argument above bounds only the unreduced product at each step. The claimed bound $\binom{A-1}{\lfloor (A-1)/2\rfloor}$ on the reduced normal form is not derived: it needs a count of the normal-form words that survive the reduction, and the tabulated sizes $2, 8, 32, 128$ are not that binomial coefficient ($1, 3, 35, 6435$ at $A = 2, 4, 8, 16$), so they do not supply it.
+The argument above bounds only the product at each step and the dimension of the algebra. A bound $\binom{A-1}{\lfloor (A-1)/2\rfloor}$ on the reduced normal form would need a count of the normal-form words that survive the reduction, and the tabulated sizes $2, 8, 32, 128$ are not that binomial coefficient ($1, 3, 35, 6435$ at $A = 2, 4, 8, 16$), so they do not supply it.

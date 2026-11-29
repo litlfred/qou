@@ -1,4 +1,4 @@
-**Proof sketch.** The twisted equation of the statement is not index-consistent: its left side $d(g^{(n)}_{ijk})$ is a Čech $3$-cochain, indexed by quadruple overlaps, while its right side is indexed by the triple $(i,j,k)$; and [cocycle deviation as a twisted Čech 2-cocycle](#lem:descent-cocycle-deviation) records only the recursion $g^{(n+1)}_{ijk} = a^{(n)}_{ij}a^{(n)}_{jk}(a^{(n)}_{ik})^{-1}g^{(n)}_{ijk}$, not a cocycle equation. The argument below therefore reduces the descent condition to the lifting criterion of \cite{yekutieli2010} and does not derive the displayed equation.
+**Proof sketch.** Items 1 and 2 are the standard argument for lifting transition functions through a central extension; item 3 is the lifting criterion of \cite{yekutieli2010}, whose application to the brane tower is asserted rather than derived.
 
 Let $\{U_i\}$ be a good cover trivialising the tower. On $U_i \cap U_j$ the gauge transition function $g_{ij}^{(n)}$ patches the connection $A_n$:
 

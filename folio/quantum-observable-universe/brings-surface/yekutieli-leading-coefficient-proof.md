@@ -1,4 +1,4 @@
-**Proof sketch.** Two points are not established. The identification of the obstruction class $\kappa(T_{2,p})$ with the Chebyshev coefficient $c_{(p-1)/2}$ is asserted, not derived; and the level $n = g + 1 = 5$ agrees with the genus $g(T_{2,p}) = (p-1)/2$ only for $p = 9$, so the argument as written covers that single case.
+**Proof sketch.** Here $g = 4$ is the genus of $\Sigma_4$, not the Seifert genus of the knot. The identification of the obstruction class $\kappa(T_{2,p})$ with the Chebyshev coefficient $c_{(p-1)/2}$ is asserted below, not derived; the non-vanishing of the level-$5$ obstruction for $q \neq 1$ is the part that is computed.
 
 The :refterm[brane]{#brane} tower $A_n \hookrightarrow A_{n+1}$
 ([quantum characteristic classes](#def:quantum-characteristic-classes))

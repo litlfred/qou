@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-topological-decomposition-mass",
+  "@id": "papers/quantum-observable-universe/blocks/conj-topological-decomposition-mass",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:topological-decomposition-mass",
-  "kind": "proposition",
+  "label": "conj:topological-decomposition-mass",
+  "kind": "conjecture",
   "title": "Conjectural Topological Decomposition of Mass",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm"

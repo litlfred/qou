@@ -82,7 +82,7 @@ For $q > 1$, $[k]_q$ strictly increases in $k$ and $[1]_q = 1 < [2]_q$, so the a
 
 See [Table 4](#tbl:skein-finiteness-bound-table4-data).
 
-The crossover occurs at $A = 5$ for all $q > 1$. The $q$-correction is $O(\varepsilon^2)$ where $\varepsilon = \ln q$; at $q = q_0$, $\varepsilon^2 = 0.011$, negligible.
+The crossover occurs at $A = 5$ for all $q > 1$, exactly: by the Clebsch--Gordan rule $[m]_q[n]_q = \sum_{j=0}^{\min(m,n)-1}[m+n-1-2j]_q$ one has $[2]_q^2 = [3]_q + 1$, so for $A \le 4$ the inequality reduces to $1 > [2]_q$, $1 > [2]_q$ or $[3]_q > [3]_q + 1$ and fails, while for $A = 5$ it reads $[3]_q[4]_q = [6]_q + [4]_q + [2]_q > [4]_q + 2[2]_q = [2]_q^3$, i.e. $[6]_q > [2]_q$, which holds for $q > 1$. The $q$-correction is $O(\varepsilon^2)$ where $\varepsilon = \ln q$; at $q = q_0$, $\varepsilon^2 = 0.011$, negligible.
 
 **At $q = q_0$:** $[A\!-\!1]_q! > [2]_q^{A-1}$ first at $A = 5$. The Skein polynomial sign flip occurs at $A = 6$, one step later because the $(2,2)$ shell closure stabilises $A = 4$.
 

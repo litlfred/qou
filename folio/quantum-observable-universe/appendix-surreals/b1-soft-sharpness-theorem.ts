@@ -19,7 +19,7 @@ export default proposition({
   ],
   label: "prop:b1-soft-sharpness-theorem",
   title:
-    "Soft sharpness of the depth correspondence is theorem-level — via Borel + polylog non-vanishing",
+    "Non-vanishing of the depth-2 Borel regulator for non-real shape parameters",
   lean: {
     ref: "qou:QOU.AppendixSurreals.B1SoftSharpnessTheorem.b1_soft_sharpness",
     validation: "not_checked",

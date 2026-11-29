@@ -1,23 +1,13 @@
-Recall the definition from the statement block: for a confined
-particle $\mathfrak{H}$,
-
-$$
-  \Delta_{\mathrm{cat}}(\mathfrak{H})
-  \;=\;
-  B_{\mathrm{AME}}(\mathfrak{H})
-  \;-\;
-  m_e \cdot \rho \cdot \bigl|\tau(\beta_{\mathfrak{H}})\bigr|,
-$$
-
-where $B_{\mathrm{AME}}$ is the tabulated experimental binding,
-$m_e$ and $\rho$ are fixed calibration constants, and
+Recall from the statement that
+$\Delta_{F,G}(\mathfrak{H}) = F(\mathfrak{H}) - G(|\tau(\beta_{\mathfrak{H}})|)$,
+where $F$ and $G$ do not depend on the convention and
 $\tau \colon \mathrm{End}_{\mathbf{C}}(A^{\otimes n}) \to \mathbb{C}_q$
 is the canonical Markov trace. An *operator-volume convention* is a
 rule for evaluating the divergent :refterm[brane]{#brane} tower
 $\sum_i \Phi_q(z_i)$ attached to $\mathfrak{H}$; it prescribes
 (i) which tower summands enter and with what weights or depths, and
 (ii) which operator data feed the tower argument. The only
-quantity in the definition of $\Delta_{\mathrm{cat}}$ that could
+quantity in the definition of $\Delta_{F,G}$ that could
 conceivably depend on such a rule is $\tau(\beta_{\mathfrak{H}})$.
 The proof factors into three steps.
 
@@ -66,23 +56,22 @@ the functional applied to $\beta_{\mathfrak{H}}$, which in each
 family obeys M1–M3 and therefore, by Step 1, equals the canonical
 Markov trace. The conventions differ only in how the divergent
 tower — a quantity that does not appear in the definition of
-$\Delta_{\mathrm{cat}}$ — is regularized.
+$\Delta_{F,G}$ — is regularized.
 
-**Step 3: convention-independence of $\Delta_{\mathrm{cat}}$.**
+**Step 3: convention-independence of $\Delta_{F,G}$.**
 Let $c$ and $c'$ be any two of these conventions. By Steps 1 and 2,
 the categorical factor computed under either convention is the
 canonical value, so
 $|\tau(\beta_{\mathfrak{H}})|_c = |\tau(\beta_{\mathfrak{H}})|_{c'}$.
-The remaining ingredients $B_{\mathrm{AME}}(\mathfrak{H})$, $m_e$,
-and $\rho$ make no reference to the convention. Substituting into
+The remaining ingredients $F$ and $G$ make no reference to the convention. Substituting into
 the defining formula,
 
 $$
-  \Delta_{\mathrm{cat}}(\mathfrak{H})\big|_{c}
+  \Delta_{F,G}(\mathfrak{H})\big|_{c}
   \;=\;
-  \Delta_{\mathrm{cat}}(\mathfrak{H})\big|_{c'},
+  \Delta_{F,G}(\mathfrak{H})\big|_{c'},
 $$
 
-so $\Delta_{\mathrm{cat}}(\mathfrak{H})$ depends only on the
+so $\Delta_{F,G}(\mathfrak{H})$ depends only on the
 categorical-trace invariant $\tau(\beta_{\mathfrak{H}})$ and is
 strictly invariant under the choice of operator-volume convention. $\square$

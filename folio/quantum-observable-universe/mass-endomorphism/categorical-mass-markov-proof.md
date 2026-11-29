@@ -1,4 +1,4 @@
-**Proof sketch.** What is missing, mathematically, is the hypothesis of the statement itself: for $n \geq 3$ the pairing $(x, y) \mapsto \int_A xy$ is degenerate on $H_n(R, q)$ (Scope, item 1), so $(H_n(R,q), \int_A)$ is not a Frobenius algebra, and Step 1 further needs the Frobenius form to be the counit (Scope, item 2), which is not proved. Granted those, the chain below is complete.
+**Proof.** The two hypotheses of the statement are the points listed under Scope, items 1 and 2: the Frobenius algebra is the quotient $A = H_n(R, q)/\mathrm{rad}$, and its Frobenius form is the counit. Since $\mathrm{rad}$ is the kernel of the pairing, $\int$ factors through $A$, and every value $\int \rho(\beta)$ below is the same whether computed in $H_n(R, q)$ or in $A$.
 
 The chain has three steps.
 

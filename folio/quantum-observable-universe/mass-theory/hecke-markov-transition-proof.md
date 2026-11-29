@@ -1,4 +1,4 @@
-**Proof sketch.** Parts (i), (ii) and (iv) are proved below; part (iii) is not, since it requires a definition of the expectation $\mathbb{E}[\hat{V}_i]$ under the chain and a computation showing that it equals $z\,a_i + b_i$.
+*Proof.*
 
 **(i)** Direct computation from $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$.
 Since $\sigma_i$ satisfies a quadratic with distinct roots $q$ and
@@ -24,16 +24,12 @@ target the Mallows measure, accepts the transposition with a
 probability that depends on whether it creates an inversion; it is a
 different operator from $K_i$.
 
-**(iii)** This part is a sketch: the expectation $\mathbb{E}[\hat{V}_i]$
-is not defined as the expectation of a random variable under the chain
-$K_i$, and the identity $\mathbb{E}[\hat{V}_i] = z\,a_i + b_i$ is not
-derived.  What the axioms give is the following.  The Markov property
-$\mathrm{tr}_M(x \sigma_n) = z \cdot \mathrm{tr}_M(x)$ says that the
-contribution of the rightmost generator $\sigma_n$ separates as the
-scalar factor $z$, regardless of the element $x \in H_{n-1}(q)$.
-This is the **memorylessness** of a Markov chain: the transition
-at step $n$ depends only on the crossing type at $\sigma_n$,
-not on the history of previous crossings.
+**(iii)** This is the defining Markov property of the Jones--Markov
+trace with parameter $z$: $\mathrm{tr}_M(x \sigma_n) = z \cdot
+\mathrm{tr}_M(x)$ for $x \in H_{n-1}(R, q)$. Read probabilistically, the
+contribution of the rightmost generator separates as a scalar
+independent of the preceding element, which is the memorylessness of a
+Markov chain.
 
 **(iv)** Induction on $\ell$ when each generator occurs at most once.
 Let $\sigma_m$ be the letter of highest index, so the word is

@@ -2,14 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration figure_eight_branching_rule states a reflexive identity $X = X$ and carries no content; the expression of $\\chi(4_1, \\lambda)$ through the skew counts $f^{\\lambda/\\mu}$ is not formalised." },
+    { kind: "caveat", date: "2026-11-29", body: "No Lean declaration formalises this statement. The declaration figure_eight_branching_rule in figure-eight-branching-rule.lean states a reflexive identity and is not linked; a content-bearing statement needs $\\chi(4_1, \\lambda)$ defined from a seminormal representation and skewSYTCount defined." },
   ],
   label: "prop:figure-eight-branching-rule",
   title:
     "Figure-eight character from Young's lattice branching multiplicities",
-  lean: { ref: "qou:QOU.BraidKnot.figure_eight_branching_rule",
-    validation: "not_checked",
-  },
   uses: ["prop:hoefsmit-seminormal-form"],
   cites: ["hoefsmit1974"],
   tags: [

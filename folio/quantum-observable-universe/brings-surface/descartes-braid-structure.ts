@@ -2,7 +2,7 @@ import { corollary } from "../../schema/builders";
 
 export default corollary({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration descartes_braid_structure proves the braid relation for the two R-matrix generators, $|\\mathrm{Dic}_3| = 12$, the braid relation and generation for the two $\\mathrm{Dic}_3$ generators, surjectivity of $\\mathrm{Dic}_3 \\to S_3$ and injectivity of the colour-sector maps; faithfulness of $\\rho_3$ and the identification of its image with $\\mathrm{Dic}_3$ are not formalised." },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration descartes_braid_structure proves the braid relation for the two R-matrix generators, $|\\mathrm{Dic}_3| = 12$, the braid relation and generation for the two $\\mathrm{Dic}_3$ generators, surjectivity of $\\mathrm{Dic}_3 \\to S_3$ and injectivity of the colour-sector maps; faithfulness of $\\rho_3$ (item 1) is not formalised." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "cor:descartes-braid-structure",

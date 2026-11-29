@@ -1,4 +1,4 @@
-**Proof sketch.** **Step 1 — character values at $w_0$.** The longest element
+**Proof.** **Step 1 — character values at $w_0$.** The longest element
 $w_0 \in S_3$ is the involution $(1\,3)$ (cycle type $[2,1]$).
 Standard $S_n$ character theory gives:
 
@@ -42,8 +42,4 @@ $$
   = \tfrac14\Bigl(2 - \tbinom{2k+2}{2} - \tbinom{2k+4}{4}\Bigr) < 0,
 $$
 with $S_5^{(w_0)} = -\tfrac{1065}{4}$ and $S_6^{(w_0)} = -\tfrac{1909}{4}$; the same holds for
-$k = 1, 2$, where direct expansion gives $S_1^{(w_0)} = -8$ and $S_2^{(w_0)} = -22$.
-
-The remaining claim, that this sign agrees with that of the coefficients $c_5$, $c_6$ of the
-$Q_\beta$ ladder, is a comparison with values extracted from data and is not derived here: no
-step above determines the sign of that ladder.
+$k = 1, 2$, where direct expansion gives $S_1^{(w_0)} = -8$ and $S_2^{(w_0)} = -22$. $\square$

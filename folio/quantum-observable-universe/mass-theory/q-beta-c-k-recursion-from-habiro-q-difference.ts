@@ -9,6 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
+    "lem:hahn-exton-second-order-qdifference",
     "prop:q-beta-over-e0-classical-vanishing",
     "prop:t-beta-markov-frobenius-collapse",
     "prop:alpha-em-habiro-bar-involution",
@@ -16,7 +17,6 @@ export default proposition({
   ],
   proofs: [
     "prf:q-bessel-c-k-recurrence-cfinite",
-    "prf:q-bessel-second-order-qdifference",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004", "koelink1994", "garoufalidis-le-2005"],
   computation: {

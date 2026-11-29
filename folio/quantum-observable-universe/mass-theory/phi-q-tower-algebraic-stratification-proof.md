@@ -1,7 +1,7 @@
-Throughout, $\Phi_q$ denotes the quantum dilogarithm of the
-[mass endomorphism tower](#prop:mass-endomorphism-tower),
-$\Phi_q(x) = \prod_{k \geq 1} (1 - q^{-k} x)^{-1}$, read as a formal
-power series in $x$.
+Throughout, $\mathrm{Li}_2^q(x) = \sum_{m \geq 1} x^m/(m\,[m]_q)$ is the
+symmetric $q$-dilogarithm of the
+[mass endomorphism tower](#prop:mass-endomorphism-tower), read as a
+formal power series in $x$.
 
 1. **Algebraic stratification exists.** Fix a braid word for $\beta$
    and, for a set $S$ of its letters, let $\beta_S$ be the word obtained
@@ -18,7 +18,7 @@ power series in $x$.
 2. **The mass formula sums over levels.** Per the
    [mass endomorphism tower](#prop:mass-endomorphism-tower)
    formula, the categorical mass equals
-   $\bigl\lvert\prod_i \hat V_i\bigr\rvert + \sum_i \Phi_q(|\hat V_i|) + z^2 \sum_{(i,j)} \Phi_q(|\hat V_i \hat V_j|)$.
+   $\bigl\lvert\prod_i \hat V_i\bigr\rvert - \sum_i \mathrm{Li}_2^q(-|\hat V_i|) - z^2 \sum_{(i,j)} \mathrm{Li}_2^q(-|\hat V_i \hat V_j|)$.
    The first term corresponds to $\beta_\emptyset$ (level 0); the
    singleton sum to $\beta_{\{i\}}$ (level 1); the pair sum to
    $\beta_{\{i,j\}}$ (level 2). Identification term-by-term. *Direct.*
@@ -27,15 +27,14 @@ power series in $x$.
    pentagon ascension
    ([jet-tower remark](#rem:mass-endomorphism-jet-tower) §"Pentagon
    ascension"), any would-be order-3 contribution
-   $\Phi_q(|\hat V_i \hat V_j \hat V_k|)$ rewrites via the pentagon
+   $\mathrm{Li}_2^q(-|\hat V_i \hat V_j \hat V_k|)$ rewrites via a pentagon
    identity as a product of order-$\leq 2$ factors at level $n$
    plus a residual that ascends to level $(n+1)$ as a new singleton
    or pair. Iteration covers all higher orders.
    *This step is an argument, not a proof: it is the hypothesis of the
    proposition, expressed algebraically as a regrouping in which the level-$\geq 3$ sum, minus
-   the lower-stratum corrections, lies in the next-jet-level submodule $J$. Every truncation
-   $\prod_{k=1}^{K} (1 - q^{-k} x)^{-1}$ of $\Phi_q$ is nowhere zero
-   where it is defined, so ascension cannot mean that the
+   the lower-stratum corrections, lies in the next-jet-level submodule $J$. The power series
+   $\mathrm{Li}_2^q(-x)$ is non-zero for $x \neq 0$ small, so ascension cannot mean that the
    level-$\geq 3$ summands are identically zero.*
 
 4. **Each summand is in $\mathbb{Z}[q^{\pm 1/2}]$.** $\hat V_S$ is a
@@ -57,7 +56,7 @@ The conjecture
 [Φ$_q$-tower JSJ archimedean bridge](#rem:phi-q-tower-jsj-bridge)
 states that under $\tau_{\mathrm{arch}}$ each algebraic stratum $S$
 maps to a JSJ piece of $\widehat\beta$, with the algebraic value
-$\Phi_q(|\hat V_S|)$ τ-realising to $\rho_q \cdot \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_S)$.
+$\mathrm{Li}_2^q(-|\hat V_S|)$ τ-realising to $\rho_q \cdot \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_S)$.
 That conjecture **interprets** the algebraic stratification on the
 3-manifold side. The algebraic stratification does not depend on it; it is
 conditional only on pentagon ascension (Step 3), which is not proved.

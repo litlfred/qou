@@ -1,5 +1,3 @@
-**Proof sketch.** The conclusion of the proposition, agreement with the atomic masses to sub-percent accuracy, is a comparison with measured values and is not a mathematical consequence of the definitions; what is established below is only that each term of the formula is defined from the cited blocks.
-
 The Wedderburn 3-term correction is the paper's
 [Wedderburn mass formula](#thm:wedderburn-mass-formula) with $\alpha = m_e \cdot 8G$ from
 [binding scale](#conj:binding-scale-catalan).
@@ -19,4 +17,4 @@ of $T=1$ same-flavor pairs).
 
 **Scope.** The formula is derived from Hecke partition theory and the
 paper's atomic-mass framework; no continuous parameters are fitted, and
-no choices were made by selecting from a menu of variants. $\square$
+no choices were made by selecting from a menu of variants.

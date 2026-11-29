@@ -4,7 +4,7 @@ export default proof({
   label: "prf:local-aether-q",
   renamedFrom: ["prf:local-substrate-q"],
   title: "Proof of Local Value of the Aether Parameter",
-  uses: ["prop:local-aether-q", "def:three-calibration-discipline", "prf:knot-volumes-verification"],
+  uses: ["prop:local-aether-q", "def:three-calibration-discipline", "rem:knot-volumes-verification"],
   computation: {
     engine: "snappea",
     script: "computations/knot-volumes.py",

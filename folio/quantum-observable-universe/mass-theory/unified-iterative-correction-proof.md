@@ -1,4 +1,4 @@
-**Proof sketch.** The argument below does not establish the stated result: it identifies a coefficient $u_\lambda^* = C_\lambda S_\lambda$ rather than the stated weight $u_\lambda = w_\lambda/d_\lambda - 1/[k]_q!$, it never accounts for the resolvent factor $\varrho_\lambda(s_\ast)$ in $B_\lambda$, and it does not prove that $1/[k]_q! = \min_\lambda w_\lambda/d_\lambda$ with the minimum attained exactly at $(k)$ and $(1^k)$; the $(2,1)$ volume, surface and Coulomb decomposition is likewise left open.
+**Proof sketch.** The argument below does not establish the stated result: it identifies a coefficient $u_\lambda^* = C_\lambda S_\lambda$ rather than the stated weight $u_\lambda = w_\lambda/d_\lambda - 1/[k]_q!$, and it never accounts for the resolvent factor $\varrho_\lambda(s_\ast)$ in $B_\lambda$; the $(2,1)$ volume, surface and Coulomb decomposition is likewise left open. The minimality of the subtrahend is proved in the closing paragraph.
 
 By [Frobenius shadow-price mass coefficients](#prop:mass-coefficient-shadow-price),
 the BW coefficient of partition $\lambda$ is the LP-dual variable
@@ -101,3 +101,9 @@ The three dedicated mechanisms specialise:
 
 *Formal asymptotic content. The Féray–Méliot rate $O(1/\sqrt{A})$
 has $\ordw(\text{accumulator}) = -\tfrac{1}{2}\,\ordw(A)$ in the surreal valuation.* $\square$
+
+**Minimality of the subtrahend.** The quantum dimension $\dim_q(\lambda) = [k]_q!/\prod_{\square}[h(\square)]_q$ is a Laurent polynomial in $q$, invariant under $q \mapsto q^{-1}$, with non-negative integer coefficients summing to $d_\lambda$: it is the generating function of the standard tableaux of shape $\lambda$ by a symmetric statistic. For $q > 0$, pairing $q^{e}$ with $q^{-e}$ and using $q^{e} + q^{-e} \ge 2$ gives $\dim_q(\lambda) \ge d_\lambda$. Hence
+$$
+  \frac{w_\lambda}{d_\lambda} = \frac{\dim_q(\lambda)^2}{d_\lambda\,[k]_q!} \;\ge\; \frac{d_\lambda}{[k]_q!} \;\ge\; \frac{1}{[k]_q!},
+$$
+with equality in the second step exactly when $d_\lambda = 1$, and then $\dim_q(\lambda) = 1$ gives equality in the first. The partitions with $d_\lambda = 1$ are $(k)$ and $(1^k)$. $\square$

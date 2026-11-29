@@ -433,6 +433,7 @@ export default chapter({
         "q-beta-c-k-recursion-from-habiro-q-difference-comparison",
         "q-beta-c-k-recursion-from-habiro-q-difference-interpretation",
         "q-bessel-c-k-recurrence-cfinite",
+        "hahn-exton-second-order-qdifference",
         "q-bessel-second-order-qdifference",
         "hahn-exton-connection-prior-art",
         "jackson-q-bessel-contiguity-recurrence",

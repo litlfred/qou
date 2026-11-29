@@ -12,9 +12,9 @@
   ],
   "label": "prf:topological-decomposition-mass",
   "kind": "proof",
-  "title": "Proof of Conjectural Topological Decomposition of Mass",
+  "title": "Proof sketch for the Conjectural Topological Decomposition of Mass",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-topological-decomposition-mass"
+    "papers/quantum-observable-universe/blocks/conj-topological-decomposition-mass"
   ],
   "text": "topological-mass-conjecture-proof.md",
   "provenance": "authored"
