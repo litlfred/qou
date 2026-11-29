@@ -1,10 +1,10 @@
-Let $R$ be a commutative ring and $x \in R$. The *photon-pair coefficient triple* $(A_k, B_k, C_k) \in R^3$, for $k \geq 0$, is defined by $(A_0, B_0, C_0) = (1, 0, 0)$ and
+Let $R$ be a commutative ring and $x \in R$. The :defterm[photon-pair coefficient triple]{#photon-pair-coefficient-triple} $(A_k, B_k, C_k) \in R^3$, for $k \geq 0$, is defined by $(A_0, B_0, C_0) = (1, 0, 0)$ and
 
 $$
   (A_{k+1}, B_{k+1}, C_{k+1}) = (C_k,\; A_k + x\,C_k,\; B_k - x\,C_k).
 $$
 
-The *photon-pair transfer matrix* is
+The :defterm[photon-pair transfer matrix]{#photon-pair-transfer-matrix} is
 
 $$
   T_x = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & x \\ 0 & 1 & -x \end{pmatrix},
