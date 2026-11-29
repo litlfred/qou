@@ -24,3 +24,6 @@ Baseline, measured 2026-11-29 on branch claude/project-thread-rry9u6, folio/quan
 BASELINE: re-measure before quoting.
 
 Plan (waiting on owner's option pick): inventory per file first (generic vs QOU-specific, sorry status, importer count), then move sorry-free generic files in batches with deprecated aliases so downstream imports keep compiling, lean-direct verified per batch. Related: qou-w4la (push decls to generic R), qou-68a4 (boundary moves).
+
+## 2026-11-29 reconciliation with the approved layout
+The two-tier layout (owner 2026-11-23, bean qou-lnkg, landed PR #9364 via qou-lref) keeps six Tier-B Reservoir libs. Tier-B files must NOT move into MathlibExt. Batch-1 plan withdrawn (7 of 8 files were Tier-B). Remaining scope inside the layout: (1) MathlibExt->QOU import leaks in FiveTwoRogersReflection and BorelSingularity; (2) three MathlibExt locations with two namespace styles; (3) scratch files scratch_matrix, CheckAbs, scratch_lean; (4) generic QOU/ files to the lib named in docs/audits/2026-11-24-lean-reservoir-module-map.json. Owner card posted; recommended (1)+(3) first.
