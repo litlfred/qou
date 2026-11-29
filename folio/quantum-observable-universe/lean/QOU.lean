@@ -2115,6 +2115,7 @@ import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.BondRuleGeneralN
 import QOU.Confinement.ChainILPOptimum
+import QOU.Confinement.ThreeStrandLadderCharacter
 import QOU.Confinement.GamowTellerSpin
 import QOU.Confinement.HyperchargeGradingNoGo
 import QOU.Confinement.IsospinRaisingRoundTrip
