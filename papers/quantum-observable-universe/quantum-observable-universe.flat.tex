@@ -4317,9 +4317,9 @@ Let $\mathfrak{S}_q$ be the \refterm{categorical-action}{categorical action}. Th
 where $T_q$ is the stress-energy endomorphism constructed from the gauge and matter terms.
   \item \textbf{Gauge (vary $\nabla$)}: $\delta\mathfrak{S}_q / \delta\nabla =\allowbreak{} 0$ yields the \emph{categorical Yang--Mills equation}:
 \[
-  \nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla] =  J_\psi,
+  d_\nabla \star_q F_\nabla =  \star_q J_\psi,
 \]
-where $J_\psi =\allowbreak{} \psi^* \otimes D_\nabla\psi -\allowbreak{} D_\nabla\psi^* \otimes \psi$ is the matter current.
+an equation between $\mathrm{End}(A)$-valued $(n-1)$-forms, where $d_\nabla$ is the covariant exterior derivative and the matter current $J_\psi \in \Omega^1(A)$ is defined by $\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi) =\allowbreak{} \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$. In the abelian case it is $d \star F = \star J$, the Ampère--Maxwell law.
   \item \textbf{Matter (vary $\psi$)}: $\delta\mathfrak{S}_q / \delta\psi =\allowbreak{} 0$ yields the \emph{\refterm{categorical-transport}{categorical transport equation}}:
 \[
   D_\nabla\psi =  0.
@@ -4352,13 +4352,19 @@ which any admissible stress-energy endomorphism must satisfy.
 \emph{Item (2): Vary $\nabla$.}
 The gauge term
 $\int_A \circ \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)$
-depends on $\nabla$ through $F_\nabla = \nabla^2$.  A standard
-computation using $\delta F_\nabla =\allowbreak{} \nabla(\delta\nabla)$ and
-integration by parts (via non-degeneracy of $\int_A$) yields
-$\nabla \star_q F_\nabla +\allowbreak{} q \cdot [F_\nabla, \star_q F_\nabla] =\allowbreak{} J_\psi$.
-The commutator term $q \cdot [F_\nabla, \star_q F_\nabla]$ arises from
-the non-commutativity of the $q$-deformed wedge product; it vanishes
-when $q = 1$ (the abelian/\refterm{classical-limit-functor}{classical limit}).
+depends on $\nabla$ through $F_\nabla = \nabla^2$, with
+$\delta F_\nabla =\allowbreak{} d_\nabla(\delta\nabla)$.  Integrating by parts
+(via non-degeneracy of $\int_A$) moves $d_\nabla$ onto
+$\star_q F_\nabla$, and the matter term contributes
+$\int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$ by the
+definition of $J_\psi$.  Requiring the sum to vanish for every
+$\delta\nabla$ gives $d_\nabla \star_q F_\nabla =\allowbreak{} \star_q J_\psi$.
+Both sides are $(n-1)$-forms, as $\star_q$ maps $k$-forms to
+$(n-k)$-forms.  In the abelian case on a finite cochain complex this
+step is \texttt{QOU.\allowbreak{}Electromagnetism.\allowbreak{}Discrete\allowbreak{}Ampere.\allowbreak{}ampere\_\allowbreak{}euler\_\allowbreak{}lagrange}.
+Whether a $q$-correction of degree $n-1$ is added for $q \neq 1$ is
+open: it would come from the failure of $\wedge_q$ to be graded
+commutative, and $\wedge_q$ is not defined in this setting.
 
 \emph{Item (3): Vary $\psi$.}
 The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is quadratic
