@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mora1994",
+  "type": "article-journal",
+  "title": "An Introduction to Commutative and Noncommutative Gröbner Bases",
+  "author": [
+    {
+      "family": "Mora",
+      "given": "T."
+    }
+  ],
+  "container-title": "Theoretical Computer Science",
+  "volume": "134",
+  "page": "131-173",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "note": "Bibliographic data as printed in the bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (library/arxiv-math-0409565v2/source/e-print), which cites this work; given names are kept as the initials printed there. Not checked against a publisher record (Crossref was unreachable from the session, 2026-11-28), so no DOI or ISBN is claimed. Registered for the unital-groebner-bases restoration."
+}

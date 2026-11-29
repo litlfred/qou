@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "li2002",
+  "type": "book",
+  "title": "Noncommutative Gröbner Bases and Filtered-Graded Transfer",
+  "author": [
+    {
+      "family": "Li",
+      "given": "H."
+    }
+  ],
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": "1795",
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Berlin",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "Bibliographic data as printed in the bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (library/arxiv-math-0409565v2/source/e-print), which cites this work; given names are kept as the initials printed there. Not checked against a publisher record (Crossref was unreachable from the session, 2026-11-28), so no DOI or ISBN is claimed. Registered for the unital-groebner-bases restoration."
+}

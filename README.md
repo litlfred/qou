@@ -301,6 +301,7 @@ by Lean modulo a single, named, axiomatised input.
 | `QOU.FrobeniusHopfData.*` | `3 files` |
 | `QOU.GaugeFieldFluidDynamics.*` | `1 files` |
 | `QOU.Geometry.*` | `1 files` |
+| `QOU.GrobnerShirshov.*` | `23 files` |
 | `QOU.Habiro.*` | `3 files` |
 | `QOU.HadronicMass.*` | `3 files` |
 | `QOU.Hecke.*` | `86 files` |
@@ -349,14 +350,10 @@ by Lean modulo a single, named, axiomatised input.
 
 | Module | Source |
 |--------|--------|
-| `UGB.BuchbergerPBW` | `BuchbergerPBW.lean` |
 | `UGB.GrobnerShirshov` | `GrobnerShirshov.lean` |
-| `UGB.Introduction` | `Introduction.lean` |
 | `UGB.UnitalGroebner` | `UnitalGroebner.lean` |
-| `UGB.BuchbergerPBW.*` | `3 files` |
-| `UGB.GrobnerShirshov.*` | `13 files` |
-| `UGB.Introduction.*` | `1 files` |
-| `UGB.UnitalGroebner.*` | `7 files` |
+| `UGB.GrobnerShirshov.*` | `8 files` |
+| `UGB.UnitalGroebner.*` | `1 files` |
 
 **Integration of Skewed-Poisson Structures on Non-commutative Formal Groups**
 
