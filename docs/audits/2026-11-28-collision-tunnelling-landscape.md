@@ -172,7 +172,7 @@ finish one interior-point iteration in the generic MPFR solver after 15 minutes 
 
 **Superseded:** the open item above. The three-particle reading-2 SDP is solved without float by a Schur-complement MPFR interior-point solver (384 bits) and certified exactly over Q. The certificate is documented in the annex, [`alg:collision-height-sdp-certificate`](../../folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.md).
 
-- **Pass set.** 27 states pass the per-state matrix test, all with k_i ∈ {0,3,6} and m = (2,2) (60-digit eigenvalues). With all three particles present, the cheapest is (3,3,3;2,2) at cost 34; its least eigenvalue is 0.4439 on (5,4).
+- **Pass set.** 27 states pass the per-state matrix test, all with k_i ∈ {0,3,6} and m = (2,2). This is confirmed exactly at q̂ over all 3087 states by the h-adic thread, using link-pattern blocks, a meander form that is positive definite at q̂, and charpoly sign counts. It found no zero eigenvalues. (3,3,3;2,2) is certified by the (q−1)-adic truncation at order K = 12 (report: /mnt/project-files/hadic-matrix-test-2026-11-29/report.md). With all three particles present, the cheapest is (3,3,3;2,2) at cost 34; its least eigenvalue is 0.4439 on (5,4).
 - **Exact cut at the rational pin q̂ = 1.1099785827513808075916690956107688798744991218736.**
   - g_L = 23.4020922291049901850209430826378222866721598744150833063286…
   - g_R = 23.4020922291049901850209430826378222866721598850129910773673…
