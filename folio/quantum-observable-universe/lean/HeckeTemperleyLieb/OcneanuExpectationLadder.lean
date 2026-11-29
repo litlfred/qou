@@ -48,8 +48,10 @@ Specialisations:
 
 * **Assumed, as a structure parameter, not proved:** the existence of an
   `OcneanuExpectation` on a given tower.  For the Iwahori-Hecke tower this is a classical
-  theorem (Ocneanu; Jones 1987 §5), not a conjecture, but it is **not formalised here**.
-  `unitOcneanuExpectation` is the non-vacuity witness (one-dimensional, commutative).
+  theorem (Ocneanu; Jones 1987 §5), not a conjecture, and it is **not formalised in this
+  file**: it is constructed for the Iwahori–Hecke tower, at every `z`, in
+  `OcneanuExpectationHecke.ocneanuExpectationHecke`.  `unitOcneanuExpectation` below is an
+  additional one-dimensional witness.
 * **Not assumed:** faithfulness or non-degeneracy of the trace.  The theorem holds at every
   `z`, so in particular at the Wenzl level-2 value `z_D`, where the trace is degenerate on
   `H₃` (`y_(1³) = 0`).  It is convention-neutral: nothing fixes `z`.
