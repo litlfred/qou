@@ -108,7 +108,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "2c5ce196eb4464a2afb4397896700061f57ba25b",
+          "ref": "82392f75bf67a83c5ee6fdf913fd7bfe349fbec7",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -130,8 +130,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "2c5ce196eb4464a2afb4397896700061f57ba25b",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 13:55Z \"Merge what is green and ready\". Pass 14: mains moved during the pass."
+              "ref": "82392f75bf67a83c5ee6fdf913fd7bfe349fbec7",
+              "evidence": "Owner choice 2026-11-29 on the shared-JSON-LD-context thread: \"A. Merge both, then do qou\" (folio-assistant-core#909 82392f7, cat-harness-tools#2570 dc82dc3), within standing \"repin as needed\"."
             }
           }
         }
@@ -170,7 +170,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "417bf1177601317f98c52fc5315420f9c86e6373",
+          "ref": "dc82dc32ab0677fe06854a508df01a4efb8dcdef",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -189,8 +189,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "417bf1177601317f98c52fc5315420f9c86e6373",
-              "evidence": "Owner approved 14:28Z order, within 13:55Z \"Merge what is green and ready\" and standing \"repin as needed\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU). Pass 14: cat-harness-tools#2569 (417bf11)."
+              "ref": "dc82dc32ab0677fe06854a508df01a4efb8dcdef",
+              "evidence": "Owner choice 2026-11-29 on the shared-JSON-LD-context thread: \"A. Merge both, then do qou\" (folio-assistant-core#909 82392f7, cat-harness-tools#2570 dc82dc3), within standing \"repin as needed\"."
             }
           }
         }
