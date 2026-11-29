@@ -1979,13 +1979,13 @@
         },
         {
           "path": "pipeline/negative-voice-audience-audit.test.ts",
-          "bytes": 4404,
-          "size": "4.3 KB"
+          "bytes": 5697,
+          "size": "5.6 KB"
         },
         {
           "path": "pipeline/negative-voice-audience-audit.ts",
-          "bytes": 15331,
-          "size": "15.0 KB"
+          "bytes": 15557,
+          "size": "15.2 KB"
         },
         {
           "path": "pipeline/paper-commentary-audit.test.ts",
@@ -32608,6 +32608,11 @@
           "size": "5.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/DeterminantalMayaBesselDepoissonization.lean",
+          "bytes": 59278,
+          "size": "57.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/DiagonalSeparation.lean",
           "bytes": 6527,
           "size": "6.4 KB"
@@ -33711,6 +33716,11 @@
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/Matsumoto.lean",
           "bytes": 14021,
           "size": "13.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/MixedCumulantTiltBounds.lean",
+          "bytes": 16527,
+          "size": "16.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/MolienFakeDegreeGeneralN.lean",
@@ -36914,8 +36924,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 130521,
-          "size": "127.5 KB"
+          "bytes": 130770,
+          "size": "127.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -37636,6 +37646,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean",
           "bytes": 12228,
           "size": "11.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HookEvenPowerContentAndA2Bounds.lean",
+          "bytes": 40242,
+          "size": "39.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HopfBindingK.lean",
@@ -39079,8 +39094,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/HurwitzBoundAndTriangleGroups.lean",
-          "bytes": 59631,
-          "size": "58.2 KB"
+          "bytes": 59658,
+          "size": "58.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/IcosahedralBranchedCoversG2.lean",
@@ -49666,6 +49681,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/SmallHbar.lean",
           "bytes": 17792,
           "size": "17.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/YoungDiagramPincerRemainderBounds.lean",
+          "bytes": 32442,
+          "size": "31.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ZigZag.lean",
