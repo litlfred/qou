@@ -26,8 +26,9 @@ come from `QCalculus.GaroufalidisWheelerSlash`.
 `q b_i / b_j` for `i ≠ j` (with `b₀ = q`). (16), garbled in extraction as
 `φ(qa_i/b; qa_i/a; …)`, is read as numerator parameters `q a_j / b_i` (`i = 0..r−1`), lower
 parameters `q a_j / a_i` (`i ≠ j`), argument `q b₁⋯b_{r−1}/(a₁⋯a_r t)`. Both readings were checked
-numerically for `r = 2` (each function solves (11) to 1e-12, and `V⁻¹U` agrees with (18) to
-1e-9). "Generic `a, b`" is read as: off a closed nowhere-dense set of parameters. The theorem's
+numerically for `r = 2` in `mpmath` at 60 digits, no floating point
+(`computations/audits/gw_modular_qholonomic_checks.py`): each function solves (11) to relative
+residual ≤ 3e-58, and the second column of `V⁻¹U` agrees with (18) to 2e-60. "Generic `a, b`" is read as: off a closed nowhere-dense set of parameters. The theorem's
 remark about specialisations (coefficients of expansions at singular parameters) is not modelled.
 
 **Named hypothesis.** `GWTheorem14`: the monodromy formula (18), the modular law (6) for every
