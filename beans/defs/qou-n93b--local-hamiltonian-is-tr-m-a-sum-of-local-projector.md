@@ -45,3 +45,22 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
   - Bridge slots factor exactly, so every deviation of tr_M(x_A) from ∏ V̂_i sits inside the nucleons, at about a factor 0.55 (p) and 0.48 (n) per nucleon.
 - **Not done.** Normalized ⟨H⟩ = tr_M(Hx)/tr_M(x) on the global H_{3A} states for A ≤ 11. The existing H_{3A} trace (markov_trace_3A) is the deprecated Plancherel form, and the canonical tr_M_word cannot expand 3A-strand atom words, so this needs a new evaluator.
 - **Findings worth an owner decision.** (1) The tower's per-generator volumes cannot see the Borromean ordering inside a nucleon. (2) One slot per nucleon is always past the Φ_q pole, so that slot's tower contribution is the clip value.
+
+## Progress 23:45Z: dictionary in Lean (#10479) and exact O(A) evaluator (#10481), both merged
+- **Owner chose B (build the H_3A evaluator first), 23:20Z.**
+- **Lean #10479 RewritingDictionary.lean**, one theorem per row, standard axioms only:
+  - far_slide: far commutation is disjoint support.
+  - pow_normal_form and pow_proj: sⁿ = qⁿP₊ + (−q⁻¹)ⁿP₋.
+  - chain_trace and chain_factors: the Markov peel on increasing chains.
+  - braid_overlap_defect.
+  - corner_hinge_count: 3F = 2·interior + boundary.
+  - cut_trace and paired_cut_trace: τ(YX) = τ(Y)τ(X) and τ(X′Y′YX) = τ(Y′Y)τ(XX′). These assume that the conditional expectation is scalar on the upper generator range, which is not proved in Lean.
+- **The atom word is nearest-neighbour.** Nucleon k uses σ₃ₖ and σ₃ₖ₊₁, and one interface letter σ₃ₖ₊₂ follows it. Backsteps go back by at most 1 and stay inside a block. The word splits at every piece boundary, so the transfer matrices are 1×1.
+- **Evaluator #10481 (exact_atom_trace.py).**
+  - tr(x) and tr(x†x) are products over pieces. Each ⟨P₋,ᵢ⟩ comes from a window of at most 4 strands.
+  - It agrees with direct H₆ computation to 0 for both traces and to 5e-41 for ⟨P₋⟩, and it runs to Z = 118 in under a minute.
+- **Table for A ≤ 12, atom minus free, per nucleon.**
+  - The linear Σ⟨P₋⟩ is between −0.027 and +0.004, with no ⁴He spike. Its Spearman correlation with reference B/A is +0.34.
+  - ln tr(x†x) is between −0.026 and +0.044, with an odd–even pattern and no ⁴He spike. Spearman +0.25.
+  - The clipped tower binding is about 1e7 per nucleon and grows with A. It is set by z²Φ_q(|V̂_pole·V̂_j|), whose clipped value is reached whenever the partner slot has V̂ = 1, as it does at the free interfaces. Its Spearman of +0.75 follows A, not the algebra.
+- **Slot values.** Every ⟨P₋⟩ lies in [0.191, 0.312]. On ⁸Be, the bridge between the two α blocks is 0.247295, which is the empty-slot value τ(P₋) = 0.247298 to five digits.
