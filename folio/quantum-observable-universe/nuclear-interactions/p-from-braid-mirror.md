@@ -11,7 +11,7 @@ an involution ($P^2 = \mathrm{id}$) and is **distinct from**:*
 - *charge conjugation [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](#conj:c-from-color-flavor-swap),
   which acts on color-sheet flavor labels with no Hecke-
   generator action;*
-- *time-reversal [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#conj:t-from-trace-cyclicity),
+- *time-reversal [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity),
   which reverses the braid word at the Markov-trace level.*
 
 ## The action
