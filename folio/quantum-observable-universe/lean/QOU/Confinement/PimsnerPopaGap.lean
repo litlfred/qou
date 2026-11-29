@@ -388,6 +388,27 @@ theorem gap_le_at_pin {κ' m₀ gstar gchain : ℝ} (hd : PinData κ' m₀ gchai
     norm_num
   linarith
 
+/-- **Direct repair toward `s₀`, without Pimsner–Popa.** If the mixture
+`(1-ε) X(w_chain) + ε S(s₀)` passes the full test at `ε = 0.4241`, then
+`g* - g_chain ≤ 0.4241 (34 - g_chain) ≤ 6.396`.
+
+Numerical input (named hypothesis `hpass`, not proved here): at the proton pin, with the
+collisions thread's 60-digit orthogonal-form matrices
+(`collision-height/sym-rho-pass27-and-X-chain.json`), the smallest eigenvalue of
+`(1-ε)X + εS(s₀)` at `ε = 4241/10000` is `1, 0.0313, 0.00395, 4.17e-6, 0.0254` on
+`(9), (8,1), (7,2), (6,3), (5,4)`; the smallest admissible `ε` is `0.424097…`. Mixing
+`s₀` with any of the other seven confined states with every `k_i ≥ 1` only raises the
+bound. -/
+theorem gap_le_direct_repair {n : Type*} [Fintype n] [DecidableEq n]
+    {X S₀ : Matrix n n ℝ} {gstar gchain : ℝ}
+    (hpass : ((1 - (0.4241 : ℝ)) • X + (0.4241 : ℝ) • S₀).PosSemidef)
+    (hmin : ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ((1 - ε) • X + ε • S₀).PosSemidef →
+      gstar ≤ (1 - ε) * gchain + ε * 34)
+    (hg : 18.919 ≤ gchain) :
+    gstar - gchain ≤ 6.396 := by
+  have := hmin 0.4241 (by norm_num) (by norm_num) hpass
+  linarith
+
 end Assembled
 
 end QOU.Confinement.PimsnerPopaGap
