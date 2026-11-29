@@ -1,0 +1,76 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 9,
+  "outputs": [
+    {
+      "slug": "introduction",
+      "title": "Introduction",
+      "pages": [
+        1,
+        1
+      ],
+      "path": "introduction.pdf"
+    },
+    {
+      "slug": "polygons",
+      "title": "Polygons and polygonal links",
+      "pages": [
+        2,
+        2
+      ],
+      "path": "polygons.pdf"
+    },
+    {
+      "slug": "unknots",
+      "title": "Unknots",
+      "pages": [
+        3,
+        3
+      ],
+      "path": "unknots.pdf"
+    },
+    {
+      "slug": "braid-closures",
+      "title": "Closures of braids",
+      "pages": [
+        4,
+        4
+      ],
+      "path": "braid-closures.pdf"
+    },
+    {
+      "slug": "surfaces",
+      "title": "Triangulated surfaces and the twisted band",
+      "pages": [
+        5,
+        6
+      ],
+      "path": "surfaces.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        7,
+        9
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          1
+        ]
+      ],
+      "bundled_chapters": [
+        "introduction",
+        "glossary"
+      ]
+    }
+  ]
+}

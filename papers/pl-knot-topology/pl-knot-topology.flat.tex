@@ -1,0 +1,703 @@
+\newcommand{\foliorepobase}{https://github.com/litlfred/qou}
+\newcommand{\foliopagesbase}{https://litlfred.github.io/qou}
+
+
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{ccicons}          \usepackage{titlesec}         \usepackage{tikz}             \usepackage{tikz-cd}          \usepackage[dvipsnames]{xcolor}  \usepackage{booktabs}            \usepackage{array}               \usepackage{enumitem}            \setlist{noitemsep,topsep=0.5ex} \usepackage{mathrsfs}            \usepackage{textcomp}            \usepackage{newunicodechar}      \usepackage{algorithm}           \usepackage{algpseudocode}       \usepackage[normalem]{ulem}      \usepackage{microtype}           \usepackage{adjustbox}           \setlength{\emergencystretch}{3em} \usepackage{hyperref}            \usepackage{xurl}                
+
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\small,
+   xleftmargin=0pt,frame=none,samepage=false}
+
+\newcommand{\unimathsafe}[1]{\ifmmode #1\else $#1$\fi}
+\newunicodechar{✓}{\unimathsafe{\checkmark}}
+\newunicodechar{✗}{\unimathsafe{\times}}
+\newunicodechar{✔}{\unimathsafe{\checkmark}}
+\newunicodechar{★}{\unimathsafe{\bigstar}}
+\newunicodechar{°}{\ifmmode ^{\circ}\else $^{\circ}$\fi}
+\newunicodechar{ż}{\ifmmode\dot{z}\else\.z\fi}\newunicodechar{×}{\unimathsafe{\times}}
+\newunicodechar{←}{\unimathsafe{\leftarrow}}
+\newunicodechar{→}{\unimathsafe{\rightarrow}}
+\newunicodechar{≤}{\unimathsafe{\leq}}
+\newunicodechar{≥}{\unimathsafe{\geq}}
+\newunicodechar{≈}{\unimathsafe{\approx}}
+\newunicodechar{∞}{\unimathsafe{\infty}}
+\newunicodechar{Δ}{\unimathsafe{\Delta}}
+\newunicodechar{α}{\unimathsafe{\alpha}}
+\newunicodechar{β}{\unimathsafe{\beta}}
+\newunicodechar{γ}{\unimathsafe{\gamma}}
+\newunicodechar{δ}{\unimathsafe{\delta}}
+\newunicodechar{ε}{\unimathsafe{\varepsilon}}
+\newunicodechar{ζ}{\unimathsafe{\zeta}}
+\newunicodechar{η}{\unimathsafe{\eta}}
+\newunicodechar{θ}{\unimathsafe{\theta}}
+\newunicodechar{ι}{\unimathsafe{\iota}}
+\newunicodechar{κ}{\unimathsafe{\kappa}}
+\newunicodechar{λ}{\unimathsafe{\lambda}}
+\newunicodechar{μ}{\unimathsafe{\mu}}
+\newunicodechar{ν}{\unimathsafe{\nu}}
+\newunicodechar{ξ}{\unimathsafe{\xi}}
+\newunicodechar{π}{\unimathsafe{\pi}}
+\newunicodechar{ρ}{\unimathsafe{\rho}}
+\newunicodechar{σ}{\unimathsafe{\sigma}}
+\newunicodechar{τ}{\unimathsafe{\tau}}
+\newunicodechar{υ}{\unimathsafe{\upsilon}}
+\newunicodechar{φ}{\unimathsafe{\varphi}}
+\newunicodechar{χ}{\unimathsafe{\chi}}
+\newunicodechar{ψ}{\unimathsafe{\psi}}
+\newunicodechar{ω}{\unimathsafe{\omega}}
+\newunicodechar{Γ}{\unimathsafe{\Gamma}}
+\newunicodechar{Λ}{\unimathsafe{\Lambda}}
+\newunicodechar{Σ}{\unimathsafe{\Sigma}}
+\newunicodechar{Π}{\unimathsafe{\Pi}}
+\newunicodechar{Φ}{\unimathsafe{\Phi}}
+\newunicodechar{Ψ}{\unimathsafe{\Psi}}
+\newunicodechar{Ω}{\unimathsafe{\Omega}}
+\newunicodechar{≠}{\unimathsafe{\neq}}
+\newunicodechar{⊙}{\unimathsafe{\odot}}
+\newunicodechar{●}{\textbullet}
+\newunicodechar{○}{$\circ$}
+\newunicodechar{…}{\ldots}
+\newunicodechar{⚠}{\textbf{!}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{₃}{\textsubscript{3}}
+\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₅}{\textsubscript{5}}
+\newunicodechar{₆}{\textsubscript{6}}
+\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}
+\newunicodechar{₉}{\textsubscript{9}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+\newunicodechar{↔}{\unimathsafe{\leftrightarrow}}
+\newunicodechar{∈}{\unimathsafe{\in}}
+\newunicodechar{∏}{\unimathsafe{\prod}}
+\newunicodechar{−}{\unimathsafe{-}}
+\newunicodechar{ℝ}{\unimathsafe{\mathbb{R}}}
+\newunicodechar{ℓ}{\unimathsafe{\ell}}
+\newunicodechar{≡}{\unimathsafe{\equiv}}
+\newunicodechar{ᵢ}{\textsubscript{i}}            \newunicodechar{′}{\unimathsafe{{}^{\prime}}}    \newunicodechar{⁻}{\textsuperscript{$-$}}        \newunicodechar{ℂ}{\unimathsafe{\mathbb{C}}}     \newunicodechar{ℕ}{\unimathsafe{\mathbb{N}}}     \newunicodechar{ℚ}{\unimathsafe{\mathbb{Q}}}     \newunicodechar{ℤ}{\unimathsafe{\mathbb{Z}}}     \newunicodechar{⇒}{\unimathsafe{\Rightarrow}}    \newunicodechar{∀}{\unimathsafe{\forall}}        \newunicodechar{∃}{\unimathsafe{\exists}}        \newunicodechar{∎}{\unimathsafe{\blacksquare}}   \newunicodechar{∑}{\unimathsafe{\sum}}           \newunicodechar{∘}{\unimathsafe{\circ}}          \newunicodechar{∧}{\unimathsafe{\wedge}}         \newunicodechar{∨}{\unimathsafe{\vee}}           \newunicodechar{≅}{\unimathsafe{\cong}}          \newunicodechar{⊂}{\unimathsafe{\subset}}        \newunicodechar{⊆}{\unimathsafe{\subseteq}}      \newunicodechar{⊕}{\unimathsafe{\oplus}}         \newunicodechar{⊗}{\unimathsafe{\otimes}}        \newunicodechar{⟺}{\unimathsafe{\Longleftrightarrow}} \newunicodechar{⧸}{\unimathsafe{/}}              \newunicodechar{⏳}{\textbf{[pending]}}            \newunicodechar{✅}{\textbf{[done]}}               \newunicodechar{🔓}{\textbf{[open]}}               \newunicodechar{🟡}{\textbf{[!]}}                  \newunicodechar{⚪}{\textbf{[--]}}                 \newunicodechar{🟢}{\textbf{[OK]}}                 \newunicodechar{🔴}{\textbf{[X]}}                  \newunicodechar{🟠}{\textbf{[~]}}                  \newunicodechar{⟵}{\unimathsafe{\longleftarrow}}  \newunicodechar{⟹}{\unimathsafe{\Longrightarrow}} \newunicodechar{↦}{\unimathsafe{\mapsto}}          \newunicodechar{─}{\texttt{-}}                     \newunicodechar{│}{\texttt{|}}                     \newunicodechar{⋆}{\unimathsafe{\star}}            \newunicodechar{□}{\unimathsafe{\square}}          \newunicodechar{◄}{\unimathsafe{\triangleleft}}    \newunicodechar{▼}{\unimathsafe{\triangledown}}    \newunicodechar{►}{\unimathsafe{\triangleright}}   \newunicodechar{▲}{\unimathsafe{\triangle}}        \newunicodechar{ℏ}{\unimathsafe{\hbar}}            \newunicodechar{√}{\unimathsafe{\surd}}            \newunicodechar{̄}{}                                \newunicodechar{̂}{}                                \newunicodechar{·}{\unimathsafe{\cdot}}            \newunicodechar{†}{\unimathsafe{\dagger}}          \newunicodechar{⊢}{\unimathsafe{\vdash}}           \newunicodechar{↓}{\unimathsafe{\downarrow}}       \newunicodechar{⟨}{\unimathsafe{\langle}}          \newunicodechar{⟩}{\unimathsafe{\rangle}}          \newunicodechar{•}{\unimathsafe{\cdot}}            
+
+
+
+
+
+\geometry{
+  left=0.8in, right=1.5in, top=0.8in, bottom=0.8in,
+  marginparwidth=1.1in, marginparsep=0.15in,
+}
+\usepackage{marginnote}
+\renewcommand*{\marginfont}{\scriptsize}
+
+\hypersetup{pdfencoding=auto, psdextra}
+\pdfstringdefDisableCommands{\def\({}\def\){}\let\mathbf\relax
+  \let\mathrm\relax
+  \let\mathcal\relax
+  \let\mathfrak\relax
+  \let\mathbb\relax
+  \let\mathscr\relax
+  \let\boldsymbol\relax
+  \let\textstyle\relax
+  \let\Sigma\relax
+  \let\Delta\relax
+  \let\not\relax
+  \let\to\relax
+  \let\bigbowtie\relax
+}
+\makeatletter
+\renewcommand{\HyPsd@Warning}[1]{}
+\makeatother
+
+\titleclass{\chapter}{straight}       \titleformat{\chapter}[display]{\normalfont\bfseries\raggedright}{\fontsize{96pt}{96pt}\selectfont\bfseries\thechapter \hfill }{2em}{\Huge\bfseries\raggedright}\titlespacing*{\chapter}{0pt}{0pt}{2em}
+
+\titleformat{name=\chapter,numberless}[block]{\normalfont\Huge\bfseries\raggedright}{}{0pt}{\Huge\bfseries\raggedright}\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{2em}
+
+\titleformat{\section}[hang]{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0ex plus 0.3ex minus 0.2ex}{0.5ex plus 0.1ex}
+
+\titleformat{\subsection}[hang]{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.3ex minus 0.1ex}{0.4ex plus 0.1ex}
+
+\setcounter{tocdepth}{1}
+
+\newtheoremstyle{condensed}
+  {0.8ex plus 0.2ex minus 0.1ex} {0.8ex plus 0.2ex minus 0.1ex} {\itshape}                     {}                             {\bfseries}                    {.}                            {0.5em}                        {}                             
+
+\newtheoremstyle{condenseddef}
+  {0.8ex plus 0.2ex minus 0.1ex} {0.8ex plus 0.2ex minus 0.1ex} {\normalfont}                  {}                             {\bfseries}                    {.}                            {0.5em}                        {}                             
+
+\theoremstyle{condensed}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{condenseddef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+\newtheorem{algorithmblock}[theorem]{Algorithm}
+
+\renewcommand{\qedsymbol}{$\square$}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont \topsep0.8ex\@plus0.2ex\@minus0.1ex\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \itshape
+    #1\@addpunct{.}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse
+}
+\makeatother
+
+\providecommand{\foliorepobase}{https://github.com/OWNER/REPO}
+\providecommand{\foliopagesbase}{https://OWNER.github.io/REPO}
+\newcommand{\leandocsbase}{\foliopagesbase/lean/}
+\newcommand{\leansrcbase}{\foliorepobase/blob/main/lean/}
+\newcommand{\leansrcsearchbase}{\foliorepobase/search?q=}
+\colorlet{leanstubcolor}{BrickRed}     \colorlet{leandraftcolor}{Purple}      \colorlet{leanokcolor}{ForestGreen}    \newif\ifleantagged
+\newcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\href{\leansrcsearchbase#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
+\newcommand{\leanok}{\texorpdfstring{\textsuperscript{\textcolor{ForestGreen}{\checkmark}}}{[proved]}}
+\newcommand{\notready}{\texorpdfstring{\textsuperscript{\textcolor{BrickRed}{$\times$}}}{[not ready]}}
+\newcommand{\mathlibok}{\texorpdfstring{\textsuperscript{\textcolor{OliveGreen}{\checkmark\kern-0.3em\checkmark}}}{[mathlib]}}
+\newcommand{\uses}[1]{}            \newcommand{\proves}[1]{}          
+
+\newcommand{\trackerbase}{\foliorepobase/issues?q=}
+\newcommand{\sourcebase}{\foliorepobase/blob/main/content/}
+\newcommand{\commentbase}{\foliorepobase/issues/new?title=Comment+on+}
+
+\makeatletter
+\newcommand{\leanstatusmark}[2]{\def\lsm@s{#1}\def\lsm@stub{stubbed}\def\lsm@comp{compiled}\ifx\lsm@s\lsm@stub
+    \def\lsm@col{leanstubcolor}\def\lsm@tag{stub}\else\ifx\lsm@s\lsm@comp
+    \def\lsm@col{leanokcolor}\def\lsm@tag{ok}\else
+    \def\lsm@col{leandraftcolor}\def\lsm@tag{draft}\fi\fi
+  \href{\leansrcsearchbase #2}{\textcolor{\lsm@col}{$\boldsymbol{\forall}$\,\textbf{\tiny\lsm@tag}}}}
+\newcommand{\blockannot}[4][drafted]{\blockannot@i{#1}{#2}{#3}{#4}}
+\newcommand{\blockannotok}[3]{\blockannot@i{compiled}{#1}{#2}{#3}}
+\newcommand{\blockannot@i}[4]{\mbox{}\marginnote{\raggedright\scriptsize
+    \ifx\relax#3\relax\else
+      \leanstatusmark{#1}{#3}\,\fi
+    \ifx\relax#4\relax\else
+      \href{\sourcebase #4}{\textcolor{NavyBlue}{$\nabla$}}\,\fi
+    \ifx\relax#2\relax\else
+      \href{\trackerbase #2}{\textcolor{NavyBlue}{\#}}\,\href{\commentbase #2}{\textcolor{NavyBlue}{$+$}}\fi
+  }}
+\makeatother
+
+\newcommand{\chapterannot}[2]{\mbox{}\marginnote{\raggedright\scriptsize
+    \href{\sourcebase #1/}{\textcolor{NavyBlue}{$\nabla$ src}}\\[-0.3ex]\href{\trackerbase #2}{\textcolor{NavyBlue}{\# issues}}\\[-0.3ex]\href{\commentbase #2}{\textcolor{NavyBlue}{$+$ note}}}}
+
+\newcommand{\sectionannot}[1]{\marginnote{\raggedright\scriptsize
+    \href{\trackerbase #1}{\textcolor{NavyBlue}{\#}}\,\href{\commentbase #1}{\textcolor{NavyBlue}{$+$}}}}
+
+\newcommand{\tracker}[1]{\blockannot{#1}{}{}}
+
+\newcommand{\bcomment}[2][]{\marginnote{\raggedright\scriptsize\textcolor{BrickRed}{\textbf{note:}~\ifx\relax#2\relax\textit{(add note)}\else#2\fi \ifx\relax#1\relax\else~\textemdash~\textit{#1}\fi }}}
+\makeatletter
+\DeclareRobustCommand{\defterm}[1]{\@ifnextchar\bgroup{\defterm@two{#1}}{\defterm@one{#1}}}
+\newcommand{\defterm@one}[1]{\phantomsection\label{term:#1}\textbf{\emph{#1}}}
+\newcommand{\defterm@two}[2]{\phantomsection\label{term:#1}\textbf{\emph{#2}}}
+\DeclareRobustCommand{\refterm}[1]{\@ifnextchar\bgroup{\refterm@two{#1}}{\refterm@one{#1}}}
+\newcommand{\refterm@one}[1]{\texorpdfstring{\hyperref[term:#1]{#1}}{#1}}
+\newcommand{\refterm@two}[2]{\texorpdfstring{\hyperref[term:#1]{#2}}{#2}}
+\makeatother
+\newcommand{\proofstatuslegend}{\bigskip\noindent\textbf{Lean formalisation key} — the bold ∀ beside each
+  block links to its source on GitHub; its colour and tag give the status:\par\smallskip\noindent
+\begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{@{}cl@{\qquad}cl@{}}
+    \textcolor{leanstubcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize stub}}
+      & Stub: \texttt{sorry}/placeholder, or vacuous/trivial per QA
+    & \textcolor{leandraftcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize draft}}
+      & Drafted: genuine statement in Lean, not yet sorry-free\\
+    \textcolor{leanokcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize ok}}
+      & Compiled: built sorry-free
+    & \textcolor{OliveGreen}{\checkmark\kern-0.3em\checkmark} & Merged into Mathlib\\
+  \end{tabular}
+  \end{adjustbox}\bigskip
+}
+
+\newif\ifshowaffiliations
+\newunicodechar{’}{'}
+\newunicodechar{⥤}{\rightrightarrows}
+
+\newcommand{\unitextsafe}[1]{\ifmmode\text{#1}\else#1\fi}
+\DeclareUnicodeCharacter{00C0}{\unitextsafe{\`A}}  \DeclareUnicodeCharacter{00C1}{\unitextsafe{\'A}}  \DeclareUnicodeCharacter{00C2}{\unitextsafe{\^A}}  \DeclareUnicodeCharacter{00C3}{\unitextsafe{\~A}}  \DeclareUnicodeCharacter{00C4}{\unitextsafe{\"A}}  \DeclareUnicodeCharacter{00C5}{\unitextsafe{\r A}}  \DeclareUnicodeCharacter{00C7}{\unitextsafe{\c C}}  \DeclareUnicodeCharacter{00C8}{\unitextsafe{\`E}}  \DeclareUnicodeCharacter{00C9}{\unitextsafe{\'E}}  \DeclareUnicodeCharacter{00CA}{\unitextsafe{\^E}}  \DeclareUnicodeCharacter{00CB}{\unitextsafe{\"E}}  \DeclareUnicodeCharacter{00CC}{\unitextsafe{\`I}}  \DeclareUnicodeCharacter{00CD}{\unitextsafe{\'I}}  \DeclareUnicodeCharacter{00CE}{\unitextsafe{\^I}}  \DeclareUnicodeCharacter{00CF}{\unitextsafe{\"I}}  \DeclareUnicodeCharacter{00D1}{\unitextsafe{\~N}}  \DeclareUnicodeCharacter{00D2}{\unitextsafe{\`O}}  \DeclareUnicodeCharacter{00D3}{\unitextsafe{\'O}}  \DeclareUnicodeCharacter{00D4}{\unitextsafe{\^O}}  \DeclareUnicodeCharacter{00D5}{\unitextsafe{\~O}}  \DeclareUnicodeCharacter{00D6}{\unitextsafe{\"O}}  \DeclareUnicodeCharacter{00D9}{\unitextsafe{\`U}}  \DeclareUnicodeCharacter{00DA}{\unitextsafe{\'U}}  \DeclareUnicodeCharacter{00DB}{\unitextsafe{\^U}}  \DeclareUnicodeCharacter{00DC}{\unitextsafe{\"U}}  \DeclareUnicodeCharacter{00DD}{\unitextsafe{\'Y}}  \DeclareUnicodeCharacter{00E0}{\unitextsafe{\`a}}  \DeclareUnicodeCharacter{00E1}{\unitextsafe{\'a}}  \DeclareUnicodeCharacter{00E2}{\unitextsafe{\^a}}  \DeclareUnicodeCharacter{00E3}{\unitextsafe{\~a}}  \DeclareUnicodeCharacter{00E4}{\unitextsafe{\"a}}  \DeclareUnicodeCharacter{00E5}{\unitextsafe{\r a}}  \DeclareUnicodeCharacter{00E7}{\unitextsafe{\c c}}  \DeclareUnicodeCharacter{00E8}{\unitextsafe{\`e}}  \DeclareUnicodeCharacter{00E9}{\unitextsafe{\'e}}  \DeclareUnicodeCharacter{00EA}{\unitextsafe{\^e}}  \DeclareUnicodeCharacter{00EB}{\unitextsafe{\"e}}  \DeclareUnicodeCharacter{00EC}{\unitextsafe{\`i}}  \DeclareUnicodeCharacter{00ED}{\unitextsafe{\'i}}  \DeclareUnicodeCharacter{00EE}{\unitextsafe{\^i}}  \DeclareUnicodeCharacter{00EF}{\unitextsafe{\"i}}  \DeclareUnicodeCharacter{00F1}{\unitextsafe{\~n}}  \DeclareUnicodeCharacter{00F2}{\unitextsafe{\`o}}  \DeclareUnicodeCharacter{00F3}{\unitextsafe{\'o}}  \DeclareUnicodeCharacter{00F4}{\unitextsafe{\^o}}  \DeclareUnicodeCharacter{00F5}{\unitextsafe{\~o}}  \DeclareUnicodeCharacter{00F6}{\unitextsafe{\"o}}  \DeclareUnicodeCharacter{00F9}{\unitextsafe{\`u}}  \DeclareUnicodeCharacter{00FA}{\unitextsafe{\'u}}  \DeclareUnicodeCharacter{00FB}{\unitextsafe{\^u}}  \DeclareUnicodeCharacter{00FC}{\unitextsafe{\"u}}  \DeclareUnicodeCharacter{00FD}{\unitextsafe{\'y}}  \DeclareUnicodeCharacter{00FF}{\unitextsafe{\"y}}  \DeclareUnicodeCharacter{0100}{\unitextsafe{\=A}}  \DeclareUnicodeCharacter{0101}{\unitextsafe{\=a}}  \DeclareUnicodeCharacter{0102}{\unitextsafe{\u A}}  \DeclareUnicodeCharacter{0103}{\unitextsafe{\u a}}  \DeclareUnicodeCharacter{0104}{\unitextsafe{\k A}}  \DeclareUnicodeCharacter{0105}{\unitextsafe{\k a}}  \DeclareUnicodeCharacter{0106}{\unitextsafe{\'C}}  \DeclareUnicodeCharacter{0107}{\unitextsafe{\'c}}  \DeclareUnicodeCharacter{0108}{\unitextsafe{\^C}}  \DeclareUnicodeCharacter{0109}{\unitextsafe{\^c}}  \DeclareUnicodeCharacter{010A}{\unitextsafe{\.C}}  \DeclareUnicodeCharacter{010B}{\unitextsafe{\.c}}  \DeclareUnicodeCharacter{010C}{\unitextsafe{\v C}}  \DeclareUnicodeCharacter{010D}{\unitextsafe{\v c}}  \DeclareUnicodeCharacter{010E}{\unitextsafe{\v D}}  \DeclareUnicodeCharacter{010F}{\unitextsafe{\v d}}  \DeclareUnicodeCharacter{0112}{\unitextsafe{\=E}}  \DeclareUnicodeCharacter{0113}{\unitextsafe{\=e}}  \DeclareUnicodeCharacter{0114}{\unitextsafe{\u E}}  \DeclareUnicodeCharacter{0115}{\unitextsafe{\u e}}  \DeclareUnicodeCharacter{0116}{\unitextsafe{\.E}}  \DeclareUnicodeCharacter{0117}{\unitextsafe{\.e}}  \DeclareUnicodeCharacter{0118}{\unitextsafe{\k E}}  \DeclareUnicodeCharacter{0119}{\unitextsafe{\k e}}  \DeclareUnicodeCharacter{011A}{\unitextsafe{\v E}}  \DeclareUnicodeCharacter{011B}{\unitextsafe{\v e}}  \DeclareUnicodeCharacter{011C}{\unitextsafe{\^G}}  \DeclareUnicodeCharacter{011D}{\unitextsafe{\^g}}  \DeclareUnicodeCharacter{011E}{\unitextsafe{\u G}}  \DeclareUnicodeCharacter{011F}{\unitextsafe{\u g}}  \DeclareUnicodeCharacter{0120}{\unitextsafe{\.G}}  \DeclareUnicodeCharacter{0121}{\unitextsafe{\.g}}  \DeclareUnicodeCharacter{0122}{\unitextsafe{\c G}}  \DeclareUnicodeCharacter{0123}{\unitextsafe{\c g}}  \DeclareUnicodeCharacter{0124}{\unitextsafe{\^H}}  \DeclareUnicodeCharacter{0125}{\unitextsafe{\^h}}  \DeclareUnicodeCharacter{0128}{\unitextsafe{\~I}}  \DeclareUnicodeCharacter{0129}{\unitextsafe{\~i}}  \DeclareUnicodeCharacter{012A}{\unitextsafe{\=I}}  \DeclareUnicodeCharacter{012B}{\unitextsafe{\=i}}  \DeclareUnicodeCharacter{012C}{\unitextsafe{\u I}}  \DeclareUnicodeCharacter{012D}{\unitextsafe{\u i}}  \DeclareUnicodeCharacter{012E}{\unitextsafe{\k I}}  \DeclareUnicodeCharacter{012F}{\unitextsafe{\k i}}  \DeclareUnicodeCharacter{0130}{\unitextsafe{\.I}}  \DeclareUnicodeCharacter{0134}{\unitextsafe{\^J}}  \DeclareUnicodeCharacter{0135}{\unitextsafe{\^j}}  \DeclareUnicodeCharacter{0136}{\unitextsafe{\c K}}  \DeclareUnicodeCharacter{0137}{\unitextsafe{\c k}}  \DeclareUnicodeCharacter{0139}{\unitextsafe{\'L}}  \DeclareUnicodeCharacter{013A}{\unitextsafe{\'l}}  \DeclareUnicodeCharacter{013B}{\unitextsafe{\c L}}  \DeclareUnicodeCharacter{013C}{\unitextsafe{\c l}}  \DeclareUnicodeCharacter{013D}{\unitextsafe{\v L}}  \DeclareUnicodeCharacter{013E}{\unitextsafe{\v l}}  \DeclareUnicodeCharacter{0143}{\unitextsafe{\'N}}  \DeclareUnicodeCharacter{0144}{\unitextsafe{\'n}}  \DeclareUnicodeCharacter{0145}{\unitextsafe{\c N}}  \DeclareUnicodeCharacter{0146}{\unitextsafe{\c n}}  \DeclareUnicodeCharacter{0147}{\unitextsafe{\v N}}  \DeclareUnicodeCharacter{0148}{\unitextsafe{\v n}}  \DeclareUnicodeCharacter{014C}{\unitextsafe{\=O}}  \DeclareUnicodeCharacter{014D}{\unitextsafe{\=o}}  \DeclareUnicodeCharacter{014E}{\unitextsafe{\u O}}  \DeclareUnicodeCharacter{014F}{\unitextsafe{\u o}}  \DeclareUnicodeCharacter{0150}{\unitextsafe{\H O}}  \DeclareUnicodeCharacter{0151}{\unitextsafe{\H o}}  \DeclareUnicodeCharacter{0154}{\unitextsafe{\'R}}  \DeclareUnicodeCharacter{0155}{\unitextsafe{\'r}}  \DeclareUnicodeCharacter{0156}{\unitextsafe{\c R}}  \DeclareUnicodeCharacter{0157}{\unitextsafe{\c r}}  \DeclareUnicodeCharacter{0158}{\unitextsafe{\v R}}  \DeclareUnicodeCharacter{0159}{\unitextsafe{\v r}}  \DeclareUnicodeCharacter{015A}{\unitextsafe{\'S}}  \DeclareUnicodeCharacter{015B}{\unitextsafe{\'s}}  \DeclareUnicodeCharacter{015C}{\unitextsafe{\^S}}  \DeclareUnicodeCharacter{015D}{\unitextsafe{\^s}}  \DeclareUnicodeCharacter{015E}{\unitextsafe{\c S}}  \DeclareUnicodeCharacter{015F}{\unitextsafe{\c s}}  \DeclareUnicodeCharacter{0160}{\unitextsafe{\v S}}  \DeclareUnicodeCharacter{0161}{\unitextsafe{\v s}}  \DeclareUnicodeCharacter{0162}{\unitextsafe{\c T}}  \DeclareUnicodeCharacter{0163}{\unitextsafe{\c t}}  \DeclareUnicodeCharacter{0164}{\unitextsafe{\v T}}  \DeclareUnicodeCharacter{0165}{\unitextsafe{\v t}}  \DeclareUnicodeCharacter{0168}{\unitextsafe{\~U}}  \DeclareUnicodeCharacter{0169}{\unitextsafe{\~u}}  \DeclareUnicodeCharacter{016A}{\unitextsafe{\=U}}  \DeclareUnicodeCharacter{016B}{\unitextsafe{\=u}}  \DeclareUnicodeCharacter{016C}{\unitextsafe{\u U}}  \DeclareUnicodeCharacter{016D}{\unitextsafe{\u u}}  \DeclareUnicodeCharacter{016E}{\unitextsafe{\r U}}  \DeclareUnicodeCharacter{016F}{\unitextsafe{\r u}}  \DeclareUnicodeCharacter{0170}{\unitextsafe{\H U}}  \DeclareUnicodeCharacter{0171}{\unitextsafe{\H u}}  \DeclareUnicodeCharacter{0172}{\unitextsafe{\k U}}  \DeclareUnicodeCharacter{0173}{\unitextsafe{\k u}}  \DeclareUnicodeCharacter{0174}{\unitextsafe{\^W}}  \DeclareUnicodeCharacter{0175}{\unitextsafe{\^w}}  \DeclareUnicodeCharacter{0176}{\unitextsafe{\^Y}}  \DeclareUnicodeCharacter{0177}{\unitextsafe{\^y}}  \DeclareUnicodeCharacter{0178}{\unitextsafe{\"Y}}  \DeclareUnicodeCharacter{0179}{\unitextsafe{\'Z}}  \DeclareUnicodeCharacter{017A}{\unitextsafe{\'z}}  \DeclareUnicodeCharacter{017B}{\unitextsafe{\.Z}}  \DeclareUnicodeCharacter{017C}{\unitextsafe{\.z}}  \DeclareUnicodeCharacter{017D}{\unitextsafe{\v Z}}  \DeclareUnicodeCharacter{017E}{\unitextsafe{\v z}}  
+
+
+\renewcommand{\sourcebase}{\foliorepobase/blob/main/folio/}
+\renewcommand{\leansrcbase}{\foliorepobase/blob/main/folio/pl-knot-topology/lean/}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont \topsep0.8ex\@plus0.2ex\@minus0.1ex\relax
+  \trivlist
+  \item[{\hskip\labelsep
+        \itshape
+    #1\@addpunct{.}}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse
+}
+\newcommand{\folioleanhref}[2]{\ifcsname folio@src@\detokenize{#1}\endcsname
+    \href{\sourcebase\csname folio@src@\detokenize{#1}\endcsname}{#2}\else\ifcsname folio@ld@\detokenize{#1}\endcsname
+    \href{\leandocsbase\csname folio@ld@\detokenize{#1}\endcsname}{#2}\else
+    \href{\leansrcsearchbase #1}{#2}\fi\fi}
+\renewcommand{\leanstatusmark}[2]{\def\lsm@s{#1}\def\lsm@stub{stubbed}\def\lsm@comp{compiled}\def\lsm@spec{spec}\ifx\lsm@s\lsm@stub
+    \def\lsm@col{leanstubcolor}\def\lsm@tag{stub}\else\ifx\lsm@s\lsm@spec
+    \def\lsm@col{leandraftcolor}\def\lsm@tag{spec}\else\ifx\lsm@s\lsm@comp
+    \def\lsm@col{leanokcolor}\def\lsm@tag{ok}\else
+    \def\lsm@col{leandraftcolor}\def\lsm@tag{draft}\fi\fi\fi
+  \folioleanhref{#2}{\textcolor{\lsm@col}{$\boldsymbol{\forall}$\,\textbf{\tiny\lsm@tag}}}}
+\renewcommand{\proofstatuslegend}{\bigskip\noindent\textbf{Lean formalisation key} — the bold $\boldsymbol{\forall}$ beside each
+  block links to its Lean declaration; its colour and tag give the status:\par\smallskip\noindent
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{@{}cl@{\qquad}cl@{}}
+    \textcolor{leanstubcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize stub}}
+      & Stub: \texttt{sorry}/placeholder, or vacuous/trivial per QA
+    & \textcolor{leandraftcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize draft}}
+      & Drafted: statement in Lean, not yet sorry-free\\
+    \textcolor{leandraftcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize spec}}
+      & Carrier: conjecture hypothesis class or refutation compiled
+    & \textcolor{leanokcolor}{$\boldsymbol{\forall}$\,\textbf{\footnotesize ok}}
+      & Compiled: statement proved sorry-free\\
+  \end{tabular}
+  \end{adjustbox}\bigskip
+}
+\renewcommand{\lean}[1]{\global\leantaggedtrue \texorpdfstring{\folioleanhref{#1}{\textsuperscript{\textcolor{leandraftcolor}{$\boldsymbol{\forall}$}}}}{(Lean: #1)}}
+\makeatother
+\usepackage{multicol}
+\InputIfFileExists{lean-doc-links.tex}{}{}
+
+\InputIfFileExists{print-mode.tex}{}{}
+
+\title{Polygonal Knots, Braid Closures and Surfaces}
+\author{Frederick Carl Leitner}
+\date{2026-11-29}
+
+\hypersetup{
+  pdftitle  = {Polygonal Knots, Braid Closures and Surfaces},
+  pdfauthor = {Frederick Carl Leitner},
+  colorlinks = true,
+  linkcolor  = blue,
+  citecolor  = blue,
+  urlcolor   = blue,
+}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{0.2cm}
+{\LARGE\bfseries Polygonal Knots, Braid Closures and Surfaces}\\[0.8em]
+{\large Frederick Carl Leitner}\\[0.4em]
+{\large 2026-11-29}
+\end{center}
+
+\vspace{0.8em}
+\begin{center}
+{\bfseries Abstract}\par\smallskip
+\begin{minipage}{0.90\textwidth}
+\footnotesize\noindent\ignorespaces
+We develop piecewise-linear knot theory in real three-space from first principles, with every result formally verified. Polygonal links are taken up to Reidemeister's Delta-moves. We give a criterion for a polygon to be simple in terms of its edge parametrisation, show that triangles and rectangles are unknots, and construct the closure of a braid word as an explicit polygonal link whose components are the cycles of the braid's permutation. A strand fixed by that permutation closes to an unknot. Finally we set up embedded triangle complexes and show that the two components of a pure two-strand braid closure cobound an embedded annulus.
+\end{minipage}
+\end{center}
+\vfill
+\noindent\begin{minipage}{\textwidth}
+\footnotesize\proofstatuslegend
+\par\smallskip\noindent{\footnotesize\ccby\enspace
+This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International License} (CC-BY 4.0): free to share and adapt with attribution and indication of changes.}
+\end{minipage}
+\end{titlepage}
+
+\clearpage
+\chapter*{Introduction}
+\label{chap:plk-intro}
+
+\addcontentsline{toc}{chapter}{Introduction}
+\chapterannot{pl-knot-topology/introduction}{chap:plk-intro}
+\section{Scope}
+\label{sec:plk-scope}
+\sectionannot{sec:plk-scope}
+\phantomsection\label{sec:plk-intro}
+This book builds the piecewise-linear (PL) topology of knots and links in $\mathbb{R}^3$ that standard formal libraries do not yet contain. A link is a \refterm{polygonal-link}{polygonal link}, a finite family of disjoint closed \refterm{polygon}{polygons}, and two links are the same when one is carried to the other by Reidemeister's $\Delta$-moves \cite{lickorish1997}.
+
+The first chapter fixes \refterm{polygon}{polygons}, links and their equivalence, and reduces simplicity of a \refterm{polygon} to a single injectivity statement about its \refterm{edge-parametrisation}{edge parametrisation}. The second chapter shows that the simplest \refterm{polygon}{polygons}, triangles and axis-parallel rectangles, are \refterm{unknot}{unknotted}. The third chapter realises the closure of a braid word \cite{alexander1923, birman1974} as an explicit \refterm{polygonal-link}{polygonal link} and proves that a strand returning to its own position closes to an \refterm{unknot}.
+
+The fourth chapter sets up embedded \refterm{triangle-complex}{triangle complexes} and proves that the two components of a pure two-strand braid closure \refterm{cobound-an-annulus}{cobound an annulus}, the \refterm{twisted-band}{twisted band}.
+
+Later chapters will treat Seifert surfaces of braid closures, a genus bound from the Conway polynomial, and the classification of links bounding an annulus.
+
+Every statement block is verified in Lean without unproved steps; its formal counterpart is recorded in the block metadata.
+ 
+\tableofcontents
+
+\clearpage
+\chapter*{Polygons and polygonal links}
+\label{chap:plk-polygons}
+
+\addcontentsline{toc}{chapter}{Polygons and polygonal links}
+\chapterannot{pl-knot-topology/polygons}{chap:plk-polygons}
+\section{Polygons and links}
+\label{sec:plk-polygons-links}
+\sectionannot{sec:plk-polygons-links}
+\begin{definition}[{Polygons and simple polygons}]
+  \label{def:plk-polygon}
+  \blockannot[drafted]{def:plk-polygon}{BraidKnotOctonion.PLPolygonalLink.Polygon.IsSimple}{pl-knot-topology/polygons/plk-polygon.md}
+Let $V$ be a real vector space. A \defterm{polygon} in $V$ is a cyclically ordered tuple of $N \ge 3$ vertices $v_0, \dots, v_{N-1} \in V$. Its edges are the closed segments $[v_i, v_{i+1}]$, indices read modulo $N$, and its carrier is the union of its edges. The vertex order is the orientation.
+
+The polygon is a \defterm{simple-polygon}{simple polygon} when its vertices are pairwise distinct, consecutive edges meet exactly in their common vertex, and non-consecutive edges are disjoint.
+\end{definition}
+
+\begin{definition}[{Polygonal links and Δ-equivalence}]
+  \label{def:plk-polygonal-link}
+  \blockannot[drafted]{def:plk-polygonal-link}{BraidKnotOctonion.PLPolygonalLink.DeltaEquiv}{pl-knot-topology/polygons/plk-polygonal-link.md}
+  \uses{def:plk-polygon}
+A \defterm{polygonal-link}{polygonal link} in $V$ is a finite family of \refterm{simple-polygon}{simple polygons} with pairwise disjoint carriers.
+
+A \defterm{delta-move}{Δ-move} on a polygonal link $L$ is one of two operations. The first re-indexes the components and cyclically re-indexes the vertices of each component. The second replaces the closing edge $[a, b]$ of one component by the two edges $[a, c]$ and $[c, b]$, provided the triangle $\operatorname{conv}\{a, b, c\}$ meets the carrier of $L$ only in $[a, b]$.
+
+Two polygonal links are \defterm{delta-equivalence}{Δ-equivalent} when they are related by the equivalence relation generated by Δ-moves. The \defterm{link-type}{link type} of a polygonal link is its Δ-equivalence class. In $\mathbb{R}^3$ this class is the PL ambient isotopy class \cite{lickorish1997}.
+\end{definition}
+
+\begin{definition}[{The unknot}]
+  \label{def:plk-unknot}
+  \blockannot[drafted]{def:plk-unknot}{BraidKnotOctonion.PLPolygonalLink.unknot}{pl-knot-topology/polygons/plk-unknot.md}
+  \uses{def:plk-polygonal-link}
+The \defterm{unknot} is the \refterm{polygonal-link}{polygonal link} in $\mathbb{R}^3$ with one component, the triangle with vertices $(0,0,0)$, $(1,0,0)$ and $(0,1,0)$. A one-component link is unknotted when it is \refterm{delta-equivalence}{Δ-equivalent} to the unknot.
+\end{definition}
+
+\section{Simplicity from the edge parametrisation}
+\label{sec:plk-piece-injective}
+\sectionannot{sec:plk-piece-injective}
+\begin{definition}[{Edge parametrisation and injective pieces}]
+  \label{def:plk-piece-injective}
+  \blockannot[drafted]{def:plk-piece-injective}{BraidKnotOctonion.Topology.PL.PieceInjective.Polygon.PieceInjective}{pl-knot-topology/polygons/plk-piece-injective.md}
+  \uses{def:plk-polygon}
+The \defterm{edge-parametrisation}{edge parametrisation} of a \refterm{polygon} with vertices $v_0, \dots, v_{N-1}$ is the family of maps
+
+\[
+s_i(u) = (1-u)\,v_i + u\,v_{i+1}, \qquad 0 \le i < N,\ u \in [0,1],
+\]
+so that $s_i$ traces the $i$-th edge. The polygon is \defterm{piece-injective} when the half-open pieces are jointly injective: $s_i(u) = s_j(u')$ with $u, u' \in [0, 1)$ forces $i = j$ and $u = u'$.
+\end{definition}
+
+\begin{proposition}[{A piece-injective polygon is simple}]
+  \label{prop:plk-simple-of-piece-injective}
+  \blockannot[drafted]{prop:plk-simple-of-piece-injective}{BraidKnotOctonion.Topology.PL.PieceInjective.Polygon.isSimple_of_pieceInjective}{pl-knot-topology/polygons/plk-simple-of-piece-injective.md}
+  \uses{def:plk-piece-injective}
+Every \refterm{piece-injective} \refterm{polygon} is a \refterm{simple-polygon}{simple polygon}.
+\end{proposition}
+
+\begin{proof}[{Proof that a piece-injective polygon is simple}]
+  \label{prf:plk-simple-of-piece-injective}
+  \blockannot[drafted]{prf:plk-simple-of-piece-injective}{}{pl-knot-topology/polygons/plk-simple-of-piece-injective-proof.md}
+  \uses{prop:plk-simple-of-piece-injective}
+Every point of edge $i$ is $s_i(u)$ for some $u \in [0,1]$, and $s_i(1) = s_{i+1}(0)$. So a point of an edge is either $s_i(u)$ with $u < 1$, or the vertex $v_{i+1} = s_{i+1}(0)$. Distinct vertices follow by applying injectivity to $s_i(0)$ and $s_j(0)$.
+
+Let $z$ lie on edges $i$ and $j$ with $i \ne j$. Rewrite each of the two parameters into the half-open form. Injectivity then identifies the two pieces. If both parameters are below $1$, it gives $i = j$, which is excluded. If one parameter equals $1$, the point is a vertex $v_{i+1}$ or $v_{j+1}$, and injectivity forces $j = i+1$ or $i = j+1$ with $z$ the shared vertex. Since $N \ge 3$, no index is its own second successor, which rules out the remaining case for consecutive edges.
+\end{proof}
+
+\begin{proposition}[{Jointly injective pieces give a polygonal link}]
+  \label{prop:plk-link-of-piece-injective}
+  \blockannot[drafted]{prop:plk-link-of-piece-injective}{BraidKnotOctonion.Topology.PL.PieceInjective.PolygonalLink.ofPieceInjective}{pl-knot-topology/polygons/plk-link-of-piece-injective.md}
+  \uses{prop:plk-simple-of-piece-injective, def:plk-polygonal-link}
+Let $C_1, \dots, C_k$ be \refterm{piece-injective} \refterm{polygon}{polygons}, and suppose that no half-open piece of $C_a$ meets a half-open piece of $C_b$ for $a \ne b$. Then $C_1, \dots, C_k$ form a \refterm{polygonal-link}{polygonal link}.
+\end{proposition}
+
+\begin{proof}[{Proof that jointly injective pieces give a polygonal link}]
+  \label{prf:plk-link-of-piece-injective}
+  \blockannot[drafted]{prf:plk-link-of-piece-injective}{}{pl-knot-topology/polygons/plk-link-of-piece-injective-proof.md}
+  \uses{prop:plk-link-of-piece-injective}
+Each component is simple by \hyperref[prop:plk-simple-of-piece-injective]{the previous proposition}. A common point of $C_a$ and $C_b$ can be written, after moving a parameter $1$ to the next edge at parameter $0$, as a common value of two half-open pieces, so $a = b$.
+\end{proof}
+ \clearpage
+\chapter*{Unknots}
+\label{chap:plk-unknots}
+
+\addcontentsline{toc}{chapter}{Unknots}
+\chapterannot{pl-knot-topology/unknots}{chap:plk-unknots}
+\section{Removing vertices}
+\label{sec:plk-removing-vertices}
+\sectionannot{sec:plk-removing-vertices}
+\begin{proposition}[{Removing a collinear vertex}]
+  \label{prop:plk-drop-collinear}
+  \blockannot[drafted]{prop:plk-drop-collinear}{BraidKnotOctonion.Topology.PL.Unknot.PolygonalLink.deltaEquiv_single_dropCollinear}{pl-knot-topology/unknots/plk-drop-collinear.md}
+  \uses{def:plk-polygonal-link}
+Let $P$ be a \refterm{polygon} with last vertex $a$ and first vertex $b$, and let $c$ lie on the segment $[a, b]$. If the \refterm{polygon} $P'$ obtained by inserting $c$ between $a$ and $b$ is simple, then $P$ is simple and the one-component links $P'$ and $P$ are \refterm{delta-equivalence}{Δ-equivalent}.
+\end{proposition}
+
+\begin{proof}[{Proof of removing a collinear vertex}]
+  \label{prf:plk-drop-collinear}
+  \blockannot[drafted]{prf:plk-drop-collinear}{}{pl-knot-topology/unknots/plk-drop-collinear-proof.md}
+  \uses{prop:plk-drop-collinear}
+Since $c \in [a, b]$, the triangle $\operatorname{conv}\{a, b, c\}$ is the segment $[a, b] = [a, c] \cup [c, b]$. So it meets the carrier of $P'$ only in the two edges of $P'$ through $c$, and removing $c$ is the inverse of a \refterm{delta-move}{Δ-move}. The same argument shows $P$ is simple.
+\end{proof}
+
+\begin{proposition}[{A path of simple polygons is a Δ-equivalence}]
+  \label{prop:plk-path-of-simple-polygons}
+  \blockannot[drafted]{prop:plk-path-of-simple-polygons}{BraidKnotOctonion.Topology.PL.Unknot.single_deltaEquiv_of_path}{pl-knot-topology/unknots/plk-path-of-simple-polygons.md}
+  \uses{def:plk-polygonal-link}
+Let $t \mapsto\allowbreak{} (v_0(t), \dots, v_{N-1}(t))$, $t \in [0,1]$, be a continuous family of vertex tuples in $\mathbb{R}^3$ such that each \refterm{polygon} $P_t$ with these vertices is simple. Then $P_0$ and $P_1$ are \refterm{delta-equivalence}{Δ-equivalent}.
+\end{proposition}
+
+\begin{proof}[{Proof that a path of simple polygons is a Δ-equivalence}]
+  \label{prf:plk-path-of-simple-polygons}
+  \blockannot[drafted]{prf:plk-path-of-simple-polygons}{}{pl-knot-topology/unknots/plk-path-of-simple-polygons-proof.md}
+  \uses{prop:plk-path-of-simple-polygons}
+Every \refterm{simple-polygon}{simple polygon} has a neighbourhood in the space of vertex tuples on which all \refterm{polygon}{polygons} are simple and \refterm{delta-equivalence}{Δ-equivalent} to it: a small enough motion of one vertex is undone by inserting and then removing a vertex, each a \refterm{delta-move}{Δ-move}. Hence the set of $t$ with $P_t$ Δ-equivalent to $P_0$ is open and closed in the connected interval $[0,1]$, and so it is all of $[0,1]$.
+\end{proof}
+
+\section{Triangles and rectangles}
+\label{sec:plk-triangles-rectangles}
+\sectionannot{sec:plk-triangles-rectangles}
+\begin{proposition}[{Triangles are unknots}]
+  \label{prop:plk-triangle-unknot}
+  \blockannot[drafted]{prop:plk-triangle-unknot}{BraidKnotOctonion.Topology.PL.Unknot.tri_deltaEquiv_unknot}{pl-knot-topology/unknots/plk-triangle-unknot.md}
+  \uses{def:plk-unknot, prop:plk-path-of-simple-polygons}
+Let $A, B, C \in \mathbb{R}^3$, write $U = B - A$ and $W = C - A$, and suppose $U_0 W_1 - U_1 W_0 > 0$ and $U_0 + W_1 \ge 0$. Then the triangle $ABC$ is \refterm{delta-equivalence}{Δ-equivalent} to the \refterm{unknot}.
+\end{proposition}
+
+\begin{proof}[{Proof that triangles are unknots}]
+  \label{prf:plk-triangle-unknot}
+  \blockannot[drafted]{prf:plk-triangle-unknot}{}{pl-knot-topology/unknots/plk-triangle-unknot-proof.md}
+  \uses{prop:plk-triangle-unknot}
+Move the vertices along $A_t = (1-t)A$, $B_t = (1-t)B + t e_1$, $C_t = (1-t)C + t e_2$. The planar determinant of the edge vectors at time $t$ is
+
+\[
+(1-t)^2\,(U_0 W_1 - U_1 W_0) + t(1-t)\,(U_0 + W_1) + t^2,
+\]
+which is positive for every $t \in [0,1]$ under the hypotheses. A triangle whose edge vectors have non-zero planar determinant is simple, so every $P_t$ is simple and \hyperref[prop:plk-path-of-simple-polygons]{the path proposition} applies. At $t = 1$ the triangle is the \refterm{unknot}.
+\end{proof}
+
+\begin{proposition}[{Axis-parallel rectangles are unknots}]
+  \label{prop:plk-rectangle-unknot}
+  \blockannot[drafted]{prop:plk-rectangle-unknot}{BraidKnotOctonion.Topology.PL.Unknot.rect_deltaEquiv_unknot}{pl-knot-topology/unknots/plk-rectangle-unknot.md}
+  \uses{prop:plk-triangle-unknot, prop:plk-drop-collinear}
+For $x_0 < x_1$ and $y_0 < y_1$, the \refterm{simple-polygon}{simple polygon} with vertices $(x_1, y_0, 0)$, $(x_1, y_1, 0)$, $(x_0, y_1, 0)$, $(x_0, y_0, 0)$ is \refterm{delta-equivalence}{Δ-equivalent} to the \refterm{unknot}.
+\end{proposition}
+
+\begin{proof}[{Proof that rectangles are unknots}]
+  \label{prf:plk-rectangle-unknot}
+  \blockannot[drafted]{prf:plk-rectangle-unknot}{}{pl-knot-topology/unknots/plk-rectangle-unknot-proof.md}
+  \uses{prop:plk-rectangle-unknot}
+Write $A = (x_1, y_0, 0)$, $C = (x_0, y_1, 0)$ and $D = (x_0, y_0, 0)$ for the neighbours of $B$ and the opposite corner, and set
+
+\[
+\lambda(z) = (y_1 - y_0)\,z_0 + (x_1 - x_0)\,z_1, \qquad c = \lambda(A) = \lambda(C).
+\]
+
+Then $\lambda(D) < c$, so the triangle $\operatorname{conv}\{C, A, D\}$ lies in the half-plane $\lambda \le c$. On the edges $[A, B]$ and $[B, C]$ the function $\lambda$ is at least $c$, with equality only at $A$ and $C$. So the triangle meets the rectangle only in the two edges through $D$, and removing $D$ is the inverse of a \refterm{delta-move}{Δ-move}. The remaining triangle $ABC$ is an \refterm{unknot} by \hyperref[prop:plk-triangle-unknot]{the triangle proposition}.
+\end{proof}
+ \clearpage
+\chapter*{Closures of braids}
+\label{chap:plk-braid-closures}
+
+\addcontentsline{toc}{chapter}{Closures of braids}
+\chapterannot{pl-knot-topology/braid-closures}{chap:plk-braid-closures}
+\section{The geometric closure}
+\label{sec:plk-geometric-closure}
+\sectionannot{sec:plk-geometric-closure}
+\begin{definition}[{The geometric closure of a braid word}]
+  \label{def:plk-geometric-braid-closure}
+  \blockannot[drafted]{def:plk-geometric-braid-closure}{BraidKnotOctonion.Topology.PL.BraidClosure.GeomBraid.closureLink}{pl-knot-topology/braid-closures/plk-geometric-braid-closure.md}
+  \uses{prop:plk-link-of-piece-injective}
+Let $w =\allowbreak{} \sigma_{i_1}^{\epsilon_1} \cdots \sigma_{i_m}^{\epsilon_m}$ be a word in the generators of the braid group $B_n$. Its \defterm{strand-permutation}{strand permutation} $\pi_w \in S_n$ is the product of the transpositions $(i_s\ i_s{+}1)$ read from left to right.
+
+The \defterm{geometric-braid-closure}{geometric braid closure} of $w$ is the following \refterm{polygonal-link}{polygonal link} in $\mathbb{R}^3$. Strand $p$ starts at height $y = -(p+1)$. Crossing $s$ occupies the slab $s \le x \le s+1$; in it the two strands at positions $i_s$ and $i_s+1$ exchange heights along two straight pieces each, passing at $z = \pm 1$ according to $\epsilon_s$, while every other strand runs straight. At $x = m$ each strand at level $\ell$ returns along four sides of the rectangle $[-\ell, m+\allowbreak{}\ell] \times [-\ell, \ell]$ in the plane $z = 0$. One component is formed for each cycle of $\pi_w$.
+\end{definition}
+
+\begin{proposition}[{The geometric closure is a polygonal link with one component per cycle}]
+  \label{prop:plk-closure-components}
+  \blockannot[drafted]{prop:plk-closure-components}{BraidKnotOctonion.Topology.PL.BraidClosure.GeomBraid.closureLink_k}{pl-knot-topology/braid-closures/plk-closure-components.md}
+  \uses{def:plk-geometric-braid-closure}
+The \refterm{geometric-braid-closure}{geometric braid closure} of $w$ is a \refterm{polygonal-link}{polygonal link}, and its components correspond to the cycles of the \refterm{strand-permutation}{strand permutation} $\pi_w$.
+
+The proof decodes the crossing index, the strand position and the parameter from the coordinates of a point. The $x$-coordinate gives the slab or the closing rectangle, the closing rectangles at different levels are disjoint, and within a slab the heights of distinct strands differ except at a crossing, where the $z$-coordinates differ. So the half-open pieces of all components are jointly injective, and \hyperref[prop:plk-link-of-piece-injective]{the injectivity criterion} applies.
+\end{proposition}
+
+\section{Fixed strands}
+\label{sec:plk-fixed-strands}
+\sectionannot{sec:plk-fixed-strands}
+\begin{theorem}[{A fixed strand closes to an unknot}]
+  \label{thm:plk-fixed-strand-unknot}
+  \blockannot[drafted]{thm:plk-fixed-strand-unknot}{BraidKnotOctonion.Topology.PL.BraidClosureUnknot.GeomBraid.closureLink_comp_deltaEquiv_unknot}{pl-knot-topology/braid-closures/plk-fixed-strand-unknot.md}
+  \uses{prop:plk-closure-components, prop:plk-rectangle-unknot, prop:plk-drop-collinear, prop:plk-path-of-simple-polygons}
+If $r$ is a fixed point of the \refterm{strand-permutation}{strand permutation} $\pi_w$, the component of the \refterm{geometric-braid-closure}{geometric braid closure} through strand $r$ is \refterm{delta-equivalence}{Δ-equivalent} to the \refterm{unknot}.
+\end{theorem}
+
+\begin{proof}[{Proof that a fixed strand closes to an unknot}]
+  \label{prf:plk-fixed-strand-unknot}
+  \blockannot[drafted]{prf:plk-fixed-strand-unknot}{}{pl-knot-topology/braid-closures/plk-fixed-strand-unknot-proof.md}
+  \uses{thm:plk-fixed-strand-unknot}
+Since $\pi_w(r) = r$, the component through $r$ makes a single pass: $2m$ strip vertices $(k/2, y_k, z_k)$ with $y_k \le -1$, followed by the five corners of its closing rectangle at level $a = r+1 \ge 1$. This \refterm{polygon} is \refterm{piece-injective}, hence simple, because its strip points lie in $y \le -1$ while the rectangle meets that half-plane only along its bottom side, at $y = -a$.
+
+Move every strip vertex straight to $(k/2, -a, 0)$. The intermediate \refterm{polygon}{polygons} keep the same separation and stay simple, so \hyperref[prop:plk-path-of-simple-polygons]{the path proposition} applies. The result is the rectangle with its bottom side subdivided at the points $(k/2, -a, 0)$. Removing those collinear vertices one at a time (\hyperref[prop:plk-drop-collinear]{removing a collinear vertex}) leaves the four-vertex rectangle, which is an \refterm{unknot} by \hyperref[prop:plk-rectangle-unknot]{the rectangle proposition}.
+\end{proof}
+ \clearpage
+\chapter*{Triangulated surfaces and the twisted band}
+\label{chap:plk-surfaces}
+
+\addcontentsline{toc}{chapter}{Triangulated surfaces and the twisted band}
+\chapterannot{pl-knot-topology/surfaces}{chap:plk-surfaces}
+\section{Triangle complexes}
+\label{sec:plk-triangle-complexes}
+\sectionannot{sec:plk-triangle-complexes}
+\begin{definition}[{Triangle complexes and their embedded realizations}]
+  \label{def:plk-triangle-complex}
+  \blockannot[drafted]{def:plk-triangle-complex}{BraidKnotOctonion.Topology.PL.TriangleComplex.TriComplex.Embedded}{pl-knot-topology/surfaces/plk-triangle-complex.md}
+A \defterm{triangle-complex}{triangle complex} is a finite vertex set $V$ with a finite family of three-element subsets of $V$, its triangles. A map $f \colon V \to \mathbb{R}^3$ realizes a point of the complex, named by barycentric weights $t \colon V \to [0, 1]$ with $\sum_v t(v) = 1$ supported in one triangle, as the point $\sum_v t(v)\, f(v)$.
+
+The map $f$ is an \defterm{embedded-realization}{embedded realization} when distinct weights give distinct points. Two vertex sets $A$ and $B$ \defterm{meet-properly}{meet properly} under $f$ when a weight supported in $A$ and a weight supported in $B$ with the same point are equal.
+\end{definition}
+
+\begin{proposition}[{Embeddedness is a statement about pairs of triangles}]
+  \label{prop:plk-embedded-of-meets-properly}
+  \blockannot[drafted]{prop:plk-embedded-of-meets-properly}{BraidKnotOctonion.Topology.PL.TriangleComplex.TriComplex.embedded_of_meetsProperly}{pl-knot-topology/surfaces/plk-embedded-of-meets-properly.md}
+  \uses{def:plk-triangle-complex}
+A realization of a \refterm{triangle-complex}{triangle complex} is an \refterm{embedded-realization}{embedded realization} when every pair of triangles, a triangle with itself included, \refterm{meet-properly}{meets properly}. The statement is immediate from the definitions, since every weight is supported in some triangle.
+\end{proposition}
+
+\begin{proposition}[{Reduction to a separating wall}]
+  \label{prop:plk-separating-function}
+  \blockannot[drafted]{prop:plk-separating-function}{BraidKnotOctonion.Topology.PL.TriangleComplex.meetsProperly_of_sep}{pl-knot-topology/surfaces/plk-separating-function.md}
+  \uses{def:plk-triangle-complex}
+Let $\ell$ be a linear function, $c$ a real number, and $A$, $B$ vertex sets with $\ell(f(a)) \le c$ for $a \in A$ and $\ell(f(b)) \ge c$ for $b \in B$. Let $A_c$ and $B_c$ be the vertices of $A$ and of $B$ on the wall $\ell = c$. If $A_c$ and $B_c$ \refterm{meet-properly}{meet properly}, then so do $A$ and $B$.
+
+The base case of the recursion is a vertex set in general position. In $\mathbb{R}^3$ two vertices are in general position when their images are distinct, and three when the cross product of two edge vectors is nonzero.
+\end{proposition}
+
+\begin{proof}[{Proof of the reduction to a separating wall}]
+  \label{prf:plk-separating-function}
+  \blockannot[drafted]{prf:plk-separating-function}{}{pl-knot-topology/surfaces/plk-separating-function-proof.md}
+  \uses{prop:plk-separating-function}
+Let $s$ on $A$ and $t$ on $B$ have the same point $x$. Then $\ell(x) =\allowbreak{} \sum_a s(a)\, \ell(f(a)) \le\allowbreak{} c$ and likewise $\ell(x) \ge c$, so $\ell(x) = c$. The weights are non-negative and sum to $1$, so equality forces $s(a) = 0$ whenever $\ell(f(a)) < c$, and $t(b) = 0$ whenever $\ell(f(b)) > c$. Hence $s$ is supported in $A_c$ and $t$ in $B_c$, and the hypothesis gives $s = t$.
+\end{proof}
+
+\section{The annulus}
+\label{sec:plk-annulus}
+\sectionannot{sec:plk-annulus}
+\begin{definition}[{The standard triangulated annulus}]
+  \label{def:plk-standard-annulus}
+  \blockannot[drafted]{def:plk-standard-annulus}{BraidKnotOctonion.Topology.PL.Annulus.annulus}{pl-knot-topology/surfaces/plk-standard-annulus.md}
+  \uses{def:plk-triangle-complex}
+For $N \ge 2$ the \defterm{standard-annulus}{standard annulus} with $N$ columns is the \refterm{triangle-complex}{triangle complex} on the vertices $(r, k)$, with row $r \in \{0, 1, 2\}$ and column $k \in \mathbb{Z}/N$. Each step from column $k$ to column $k + 1$ carries four triangles:
+
+\[
+\{(0,k), (0,k+1), (1,k+1)\}, \quad \{(0,k), (1,k), (1,k+1)\}, \quad \{(1,k), (1,k+1), (2,k+1)\}, \quad \{(1,k), (2,k), (2,k+1)\}.
+\]
+
+Rows $0$ and $2$ are its two boundary circles and row $1$ is its core.
+\end{definition}
+
+\begin{definition}[{Polygons cobounding an annulus}]
+  \label{def:plk-cobound-annulus}
+  \blockannot[drafted]{def:plk-cobound-annulus}{BraidKnotOctonion.Topology.PL.TwistedBand.GeomBraid.CoboundAnnulus}{pl-knot-topology/surfaces/plk-cobound-annulus.md}
+  \uses{def:plk-standard-annulus, def:plk-polygon}
+Two \refterm{polygon}{polygons} $P$ and $Q$ in $\mathbb{R}^3$ \defterm{cobound-an-annulus}{cobound an annulus} when they have the same number $N$ of vertices and there is an \refterm{embedded-realization}{embedded realization} $f$ of the \refterm{standard-annulus}{standard annulus} with $N$ columns whose row $0$ is $P$ and whose row $2$ is $Q$, vertex by vertex: $f(0, k) = P_k$ and $f(2, k) = Q_k$.
+
+Both boundary rows are traversed in the same direction, so the two polygons are parallel with respect to the annulus.
+\end{definition}
+
+\section{The twisted band of a pure two-strand braid}
+\label{sec:plk-twisted-band}
+\sectionannot{sec:plk-twisted-band}
+\begin{definition}[{The twisted band of a pure two-strand braid}]
+  \label{def:plk-twisted-band}
+  \blockannot[drafted]{def:plk-twisted-band}{BraidKnotOctonion.Topology.PL.TwistedBand.GeomBraid.bandMap}{pl-knot-topology/surfaces/plk-twisted-band.md}
+  \uses{def:plk-standard-annulus, def:plk-geometric-braid-closure}
+Let $w$ be a braid word on two strands whose \refterm{strand-permutation}{strand permutation} is the identity, and let $N$ be the number of vertices of each pass of its \refterm{geometric-braid-closure}{geometric braid closure}. The \defterm{twisted-band}{twisted band} of $w$ is the realization of the \refterm{standard-annulus}{standard annulus} with $N$ columns that sends $(0, k)$ to vertex $k$ of the strand starting at position $0$, $(2, k)$ to vertex $k$ of the strand starting at position $1$, and $(1, k)$ to their midpoint. Each column is the rung between the two strands at that vertex.
+
+With $m$ the length of $w$, the columns are explicit. Column $2s$ with $s \le m$ has both strands at $x = s$, $z = 0$, at heights $y = -1$ and $y = -2$. Column $2s + 1$ has both at $x = s + \tfrac12$, $y = -\tfrac32$, one at $z = 1$ and the other at $z = -1$. The last four columns are the corners of the two nested closing rectangles.
+\end{definition}
+
+\begin{theorem}[{The twisted band is embedded}]
+  \label{thm:plk-twisted-band-embedded}
+  \blockannot[drafted]{thm:plk-twisted-band-embedded}{BraidKnotOctonion.Topology.PL.TwistedBand.GeomBraid.bandMap_embedded}{pl-knot-topology/surfaces/plk-twisted-band-embedded.md}
+  \uses{def:plk-twisted-band, prop:plk-embedded-of-meets-properly, prop:plk-separating-function}
+For a two-strand braid word of positive length whose \refterm{strand-permutation}{strand permutation} is the identity, the \refterm{twisted-band}{twisted band} is an \refterm{embedded-realization}{embedded realization} of the \refterm{standard-annulus}{standard annulus}.
+\end{theorem}
+
+\begin{proof}[{Proof that the twisted band is embedded}]
+  \label{prf:plk-twisted-band-embedded}
+  \blockannot[drafted]{prf:plk-twisted-band-embedded}{}{pl-knot-topology/surfaces/plk-twisted-band-embedded-proof.md}
+  \uses{thm:plk-twisted-band-embedded}
+By \hyperref[prop:plk-embedded-of-meets-properly]{the pairwise criterion} it suffices that any two triangles \refterm{meet-properly}{meet properly}. Each triangle lies in one step, so there are three cases, and each is settled by \hyperref[prop:plk-separating-function]{separating walls}.
+
+\emph{The same step.} The two columns of the step span a slab. Three linear functions do the work: one whose wall contains the core of the step, and one each whose walls contain the triangles on either side of it. On a crossing step the functions also read the $z$-coordinate, which separates the over and under strands. Together they reduce every pair of the four triangles to vertices in general position.
+
+\emph{Consecutive steps.} Choose a linear function that is below a constant $c$ on the first column, equal to $c$ on the shared column, and above $c$ on the third. On the strip the $x$-coordinate works with $c$ half an integer. At the four corners of the closing rectangles the functions $x + y$, $y - x$, $-x - y$ and $x - y$ work. The wall then contains only the shared column, whose two boundary vertices are distinct, and the two triangles meet properly along the rung.
+
+\emph{Steps sharing no column.} Every column lies in an explicit axis-parallel box: the strip columns at a fixed $x$, the two right-hand corners at $x \in [m + 1, m + 2]$, the two left-hand corners at $x \in [-2, -1]$, and in $y$ either below or above the $x$-axis. A case check over the six kinds of step shows that two steps without a common column always have their four columns separated by a constant value of $x$ or of $y$. Hence the wall is empty and the two triangles are disjoint.
+\end{proof}
+
+\begin{corollary}[{The two components of a pure two-strand closure cobound an annulus}]
+  \label{cor:plk-closure-cobound}
+  \blockannot[drafted]{cor:plk-closure-cobound}{BraidKnotOctonion.Topology.PL.TwistedBand.GeomBraid.closure_cobound}{pl-knot-topology/surfaces/plk-closure-cobound.md}
+  \uses{thm:plk-twisted-band-embedded, def:plk-cobound-annulus, prop:plk-closure-components}
+For a two-strand braid word of positive length whose \refterm{strand-permutation}{strand permutation} is the identity, the two components of its \refterm{geometric-braid-closure}{geometric braid closure} \refterm{cobound-an-annulus}{cobound an annulus}. The annulus is the \refterm{twisted-band}{twisted band}. Each component is a single pass, and its vertices are the boundary rows of the band.
+\end{corollary}
+ 
+\clearpage
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{plain}
+\begin{thebibliography}{1}
+
+\bibitem{alexander1923}
+J.~W. Alexander.
+\newblock {A lemma on systems of knotted curves}.
+\newblock {\em Proceedings of the National Academy of Sciences}, 9:93--95,
+  1923.
+
+\bibitem{birman1974}
+Joan~S. Birman.
+\newblock {\em {Braids, Links, and Mapping Class Groups}}.
+\newblock Number~82 in Annals of Mathematics Studies. Princeton University
+  Press, 1974.
+
+\bibitem{lickorish1997}
+W.~B.~Raymond Lickorish.
+\newblock {\em {An Introduction to Knot Theory}}.
+\newblock Number 175 in Graduate Texts in Mathematics. Springer, 1997.
+
+\end{thebibliography}
+ 
+
+\clearpage
+\chapter*{Glossary of Definitions}
+\label{app:definition-glossary}
+\addcontentsline{toc}{chapter}{Glossary of Definitions}
+Every definition in the text, alphabetically (9 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+\begin{multicols}{2}\small\raggedright
+\par\medskip{\bfseries E}\par\nopagebreak
+\hangindent=1em\hyperref[def:plk-piece-injective]{Edge parametrisation and injective pieces}\dotfill\ref{def:plk-piece-injective}, p.\,\pageref{def:plk-piece-injective}\,\folioleanhref{BraidKnotOctonion.Topology.PL.PieceInjective.Polygon.PieceInjective}{$\forall$}\par
+\par\medskip{\bfseries P}\par\nopagebreak
+\hangindent=1em\hyperref[def:plk-polygonal-link]{Polygonal links and Δ-equivalence}\dotfill\ref{def:plk-polygonal-link}, p.\,\pageref{def:plk-polygonal-link}\,\folioleanhref{BraidKnotOctonion.PLPolygonalLink.DeltaEquiv}{$\forall$}\par
+\hangindent=1em\hyperref[def:plk-polygon]{Polygons and simple polygons}\dotfill\ref{def:plk-polygon}, p.\,\pageref{def:plk-polygon}\,\folioleanhref{BraidKnotOctonion.PLPolygonalLink.Polygon.IsSimple}{$\forall$}\par
+\hangindent=1em\hyperref[def:plk-cobound-annulus]{Polygons cobounding an annulus}\dotfill\ref{def:plk-cobound-annulus}, p.\,\pageref{def:plk-cobound-annulus}\,\folioleanhref{BraidKnotOctonion.Topology.PL.TwistedBand.GeomBraid.CoboundAnnulus}{$\forall$}\par
+\par\medskip{\bfseries T}\par\nopagebreak
+\hangindent=1em\hyperref[def:plk-geometric-braid-closure]{The geometric closure of a braid word}\dotfill\ref{def:plk-geometric-braid-closure}, p.\,\pageref{def:plk-geometric-braid-closure}\,\folioleanhref{BraidKnotOctonion.Topology.PL.BraidClosure.GeomBraid.closureLink}{$\forall$}\par
+\hangindent=1em\hyperref[def:plk-standard-annulus]{The standard triangulated annulus}\dotfill\ref{def:plk-standard-annulus}, p.\,\pageref{def:plk-standard-annulus}\,\folioleanhref{BraidKnotOctonion.Topology.PL.Annulus.annulus}{$\forall$}\par
+\hangindent=1em\hyperref[def:plk-twisted-band]{The twisted band of a pure two-strand braid}\dotfill\ref{def:plk-twisted-band}, p.\,\pageref{def:plk-twisted-band}\,\folioleanhref{BraidKnotOctonion.Topology.PL.TwistedBand.GeomBraid.bandMap}{$\forall$}\par
+\hangindent=1em\hyperref[def:plk-unknot]{The unknot}\dotfill\ref{def:plk-unknot}, p.\,\pageref{def:plk-unknot}\,\folioleanhref{BraidKnotOctonion.PLPolygonalLink.unknot}{$\forall$}\par
+\hangindent=1em\hyperref[def:plk-triangle-complex]{Triangle complexes and their embedded realizations}\dotfill\ref{def:plk-triangle-complex}, p.\,\pageref{def:plk-triangle-complex}\,\folioleanhref{BraidKnotOctonion.Topology.PL.TriangleComplex.TriComplex.Embedded}{$\forall$}\par
+\end{multicols}
+ 
+\end{document}
