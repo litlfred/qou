@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 
 /-!
@@ -45,9 +46,94 @@ theorem qGaussianSolvesQHeat (q : ℝ) (hq : 0 < q) (n : ℕ) :
         (q ^ 2)⁻¹ * ∑ i : Fin n,
           deriv (deriv (fun r : ℝ =>
             qGaussian q t n (x + r • EuclideanSpace.single i (1 : ℝ)))) 0 := by
-  -- Ref: [leitner2026] §9 — the computation is carried out in the proof
-  -- block; it needs the chain rule through `Real.rpow` and `Real.exp`.
-  sorry
+  -- Direct differentiation (proof block): chain rule through `Real.rpow`
+  -- and `Real.exp` in `t`; along each axis `‖x + r eᵢ‖² = ‖x‖² + 2 r xᵢ + r²`.
+  intro t x ht
+  have hq2 : (0 : ℝ) < q ^ 2 := by positivity
+  have hq2ne : q ^ 2 ≠ 0 := hq2.ne'
+  have htne : t ≠ 0 := ht.ne'
+  set p : ℝ := -(n : ℝ) / 2 with hp
+  set N : ℝ := ‖x‖ ^ 2 with hN
+  set P : ℝ := (4 * Real.pi * t / q ^ 2) ^ p with hP
+  have hbase : 0 < 4 * Real.pi * t / q ^ 2 := by positivity
+  -- time derivative
+  have hT1 : HasDerivAt (fun s : ℝ => (4 * Real.pi * s / q ^ 2) ^ p)
+      (4 * Real.pi / q ^ 2 * p * (4 * Real.pi * t / q ^ 2) ^ (p - 1)) t := by
+    have hlin : HasDerivAt (fun s : ℝ => 4 * Real.pi * s / q ^ 2) (4 * Real.pi / q ^ 2) t := by
+      simpa using ((hasDerivAt_id t).const_mul (4 * Real.pi)).div_const (q ^ 2)
+    exact hlin.rpow_const (Or.inl hbase.ne')
+  have hE : HasDerivAt (fun s : ℝ => -(q ^ 2 * N) / (4 * s))
+      ((0 * (4 * t) - (-(q ^ 2 * N)) * (4 * 1)) / (4 * t) ^ 2) t := by
+    exact (hasDerivAt_const t (-(q ^ 2 * N))).div ((hasDerivAt_id t).const_mul 4)
+      (by positivity)
+  have hT := hT1.mul hE.exp
+  have hTd : deriv (fun s : ℝ => qGaussian q s n x) t =
+      4 * Real.pi / q ^ 2 * p * (4 * Real.pi * t / q ^ 2) ^ (p - 1) *
+          Real.exp (-(q ^ 2 * N) / (4 * t)) +
+        P * (Real.exp (-(q ^ 2 * N) / (4 * t)) *
+          ((0 * (4 * t) - (-(q ^ 2 * N)) * (4 * 1)) / (4 * t) ^ 2)) := hT.deriv
+  rw [hTd, Real.rpow_sub_one hbase.ne', ← hP]
+  -- space derivatives
+  have hsp : ∀ i : Fin n,
+      deriv (deriv (fun r : ℝ =>
+        qGaussian q t n (x + r • EuclideanSpace.single i (1 : ℝ)))) 0 =
+      P * Real.exp (-(q ^ 2 * N) / (4 * t)) *
+        ((q ^ 2 * (2 * x i) / (4 * t)) ^ 2 - q ^ 2 * 2 / (4 * t)) := by
+    intro i
+    have hnorm : ∀ r : ℝ, ‖x + r • EuclideanSpace.single i (1:ℝ)‖ ^ 2
+        = N + 2 * r * x i + r ^ 2 := by
+      intro r
+      rw [norm_add_sq_real, inner_smul_right, EuclideanSpace.inner_single_right, norm_smul,
+        EuclideanSpace.norm_single]
+      simp
+      ring
+    set E : ℝ → ℝ := fun r => -(q ^ 2 * (N + 2 * r * x i + r ^ 2)) / (4 * t) with hEdef
+    set E' : ℝ → ℝ := fun r => -(q ^ 2 * (2 * x i + 2 * r)) / (4 * t) with hE'def
+    have hEd : ∀ r, HasDerivAt E (E' r) r := by
+      intro r
+      have h1 : HasDerivAt (fun r : ℝ => N + 2 * r * x i + r ^ 2) (2 * x i + 2 * r) r := by
+        have := (((hasDerivAt_id r).const_mul 2).mul_const (x i)).const_add N |>.add
+          ((hasDerivAt_id r).pow 2)
+        convert this using 1
+        simp
+      have := ((h1.const_mul (q ^ 2)).neg).div_const (4 * t)
+      simpa [hEdef, hE'def, neg_div] using this
+    have hE'd : ∀ r, HasDerivAt E' (-(q ^ 2 * 2) / (4 * t)) r := by
+      intro r
+      have h1 : HasDerivAt (fun r : ℝ => 2 * x i + 2 * r) 2 r := by
+        simpa using ((hasDerivAt_id r).const_mul 2).const_add (2 * x i)
+      have := ((h1.const_mul (q ^ 2)).neg).div_const (4 * t)
+      simpa [hE'def, neg_div] using this
+    have hf : (fun r : ℝ => qGaussian q t n (x + r • EuclideanSpace.single i (1 : ℝ)))
+        = fun r => P * Real.exp (E r) := by
+      funext r
+      simp only [qGaussian, hnorm, hEdef, hP, hp]
+    have hd1 : deriv (fun r : ℝ => P * Real.exp (E r))
+        = fun r => P * (Real.exp (E r) * E' r) := by
+      funext r
+      exact (((hEd r).exp).const_mul P).deriv
+    have hd2 : HasDerivAt (fun r : ℝ => P * (Real.exp (E r) * E' r))
+        (P * (Real.exp (E 0) * E' 0 * E' 0 + Real.exp (E 0) * (-(q ^ 2 * 2) / (4 * t)))) 0 :=
+      (((hEd 0).exp.mul (hE'd 0))).const_mul P
+    rw [hf, hd1, hd2.deriv]
+    simp only [hEdef, hE'def]
+    have : -(q ^ 2 * (N + 2 * 0 * x i + 0 ^ 2)) / (4 * t) = -(q ^ 2 * N) / (4 * t) := by ring
+    rw [this]
+    ring
+  rw [Finset.sum_congr rfl (fun i _ => hsp i), ← Finset.mul_sum, Finset.sum_sub_distrib]
+  have hsumsq : ∑ i : Fin n, (q ^ 2 * (2 * x i) / (4 * t)) ^ 2
+      = (q ^ 2 / (2 * t)) ^ 2 * N := by
+    have : ∑ i : Fin n, (x i) ^ 2 = N := by
+      rw [hN, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]
+      simp
+    rw [← this, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    ring
+  rw [hsumsq]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [hp]
+  field_simp
+  ring
 
 /-- **Classical limit** (q = 1): G_q recovers the ordinary Gaussian
     heat kernel. -/

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Withdrawn proposal: two-strand normal-form coefficients $(c_n, d_n)$ and shell sizes",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding"
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
   ],
   "tags": [
     "extracted-table"

@@ -1,4 +1,4 @@
-**1375** indexed entries across 7 categories.
+**1374** indexed entries across 7 categories.
 
 ## Definitions
 
@@ -10,7 +10,7 @@
 | [def:so3-generators](#def:so3-generators) | $\mathrm{SO}(3)$ generators | Ch 6 | [`QOU.PathIntegrals.SO3Generators`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PathIntegrals/QOU.PathIntegrals.SO3Generators) |
 | [def:su2-generators](#def:su2-generators) | $\mathrm{SU}(2)$ generators of $\mathrm{Dic}_3$ | Ch 6 | [`QOU.StandardModel.Su2Generators`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Su2Generators) |
 | [def:q-angular-momentum](#def:q-angular-momentum) | $q$-Angular momentum from the $\mathrm{SU}_q(2)$ Casimir | Ch 11 | [`QOU.Archimedean.QAngularMomentum`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QAngularMomentum/QOU.Archimedean.QAngularMomentum) |
-| [def:q-deformed-commutator](#def:q-deformed-commutator) | $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ | Ch 3 | `QOU.BraidsKnots.NsiQDeformedKernelContext.qDeformedCommutator` |
+| [def:q-deformed-commutator](#def:q-deformed-commutator) | $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ | Ch 3 | `QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator` |
 | [def:q-energy](#def:q-energy) | $q$-Deformed Energy | Ch 11 | [`QOU.Archimedean.QEnergy`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QEnergy/QOU.Archimedean.QEnergy) |
 | [def:q-navier-stokes](#def:q-navier-stokes) | $q$-deformed Navier--Stokes equation | Ch 19 | [`QNavierStokes`](https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.QNavierStokes/QNavierStokes) |
 | [def:double-slit-q-phase](#def:double-slit-q-phase) | $q$-deformed path phase | Ch 16 | [`QOU.Experimental.double_slit_q_phase`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.DoubleSlitQPhase/QOU.Experimental.double_slit_q_phase) |
@@ -983,7 +983,6 @@
 | [prop:wigner-coefficient-derivation](#prop:wigner-coefficient-derivation) | Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity | Ch 12 | [`QOU.BraidKnot.wigner_coefficient`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WignerCoefficientDerivation/QOU.BraidKnot.wigner_coefficient) |
 | [prop:wigner-np-pairing](#prop:wigner-np-pairing) | Wigner energy from $T{=}0$ np pairing: $(2,2)$ partition at $k{=}4$ | Ch 12 | [`QOU.Archimedean.ConfinedKnotBinding.wigner_energy_from_22`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ConfinedKnotBinding/QOU.Archimedean.ConfinedKnotBinding.wigner_energy_from_22) |
 | [prop:wigner-2-coefficient](#prop:wigner-2-coefficient) | Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \cdot h/2$ from self-conjugate trace pairing | Ch 12 | [`QOU.BraidKnot.self_conjugate_trace`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.Wigner2Coefficient/QOU.BraidKnot.self_conjugate_trace) |
-| [prop:torus-knot-shell-binding](#prop:torus-knot-shell-binding) | Withdrawn: shell binding from the torus knot hierarchy: $T_{2,3} \to T_{2,5} \to T_{2,7} \to T_{2,9}$ | Ch 15 | [`QOU.MassTheory.torus_knot_shell_binding`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.torus_knot_shell_binding) |
 | [prop:torus-knot-delta-q-writhe](#prop:torus-knot-delta-q-writhe) | Writhe exponent of the torus-knot $\delta_q$ decoration: $\delta^{\mathrm{top}}_q(T_{m,p}) = h\,[(m-1)p]_q$ | Ch 12 | [`QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.TorusKnotDeltaQWrithe/QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket) |
 | [prop:r-matrix-braiding-structure](#prop:r-matrix-braiding-structure) | Yang--Baxter equation and braid operator from the $R$-matrix | Ch 6 | [`BraidKnotOctonion.r_matrix_braiding_structure`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.r_matrix_braiding_structure) |
 | [prop:alpha-decay-gamow-tunneling](#prop:alpha-decay-gamow-tunneling) | Zero-parameter Gamow--Gurney--Condon $\alpha$-decay tunneling and the $N=126$ shell-closure hindrance | Ch 16 | [`QOU.Observations.alpha_decay_gamow_tunneling`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.AlphaDecayGamowTunneling/QOU.Observations.alpha_decay_gamow_tunneling) |

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Torus-knot mediation of inter-shell crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding",
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding",
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-torus-knot-shell-binding",
+  "interprets": "papers/quantum-observable-universe/blocks/def-inter-shell-operator",
   "text": "torus-knot-shell-binding-interpretation.md",
   "provenance": "authored"
 }
