@@ -78,3 +78,13 @@ Owner card 2026-11-29 22:50Z ("b+c lite, then d"). Follow-on from qou-g2ph. The 
   - ³He: chain 0.044, ring and complete 0.080, closing bonds first 0.083.
   - So closing the bonds does not single out ⁴He, and the value depends on where the closing bonds are placed, which is a free choice the model would have to fix.
 - **What the probe can't reach.** A ≥ 5 is out of range for the dense two-row probe: n = 18 needs representations of dimension 4862.
+
+## Progress 23:50Z: owner asked to Lean-prove all assertions; #10484 merged
+- **AtomWordCutTrace.lean**, standard axioms only. On any braided Markov tower the cut hypothesis is no longer needed, because the disjoint-block law disjointBlock_of_braided is already proved from the Hecke relations. The file proves:
+  - paired_cut;
+  - chain_tr and chain_paired_tr, at increasing cut levels;
+  - slot_window and slot_window_ratio: τ(x′Px) = τ(Y′Y)·τ(W′PW)·τ(XX′), assuming P commutes with Y;
+  - pp_bond_norm (1 + hz) and nn_bond_norm (1 − h(z − h));
+  - averaged_letter: the pn letter is u·g + v·g⁻¹ with u + v = 1, and its trace is z − hv. With v = ½ − δ/4 that trace is 0.508, not 0. This corrects a pasted claim that the pn letter is traceless.
+- **Still numerical only.** The two-row TL weight formula w_k = [n−2k+1]_t/δⁿ used by closed_alpha_probe.py; it is checked to 7e-18 for n = 3–6. The commutation P·Y = Y·P (far commutation) is taken as a hypothesis.
+- **Owner, 23:42Z.** The owner forwarded advice to hold off on any model change, such as spin labels or α blocks. The open card recommends A: record and close.
