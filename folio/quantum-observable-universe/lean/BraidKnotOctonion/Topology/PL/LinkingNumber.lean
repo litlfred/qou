@@ -227,4 +227,49 @@ theorem lkCone_delta_right (o z : E3) (P Q : Polygon E3)
     rw [← neg_eq_zero, ← Finset.sum_neg_distrib]; simpa using this
   linarith
 
+/-- **The cone count is symmetric** (general position): counting `Q` against the cone over `P`
+from `o` gives the same as counting `P` against the cone over `Q` from `o'`. -/
+theorem lkCone_symm (o o' : E3) (P Q : Polygon E3)
+    (hgen : ∀ i j, GenPos6 o' (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))) :
+    lkCone o P Q = lkCone o' Q P := by
+  have key : ∀ i j, iota (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i)) -
+      iota (P.v i) (P.v (P.next i)) o' (Q.v j) (Q.v (Q.next j)) =
+      (iota o (P.v i) o' (Q.v j) (Q.v (Q.next j)) -
+        iota o (P.v (P.next i)) o' (Q.v j) (Q.v (Q.next j))) -
+      (iota o' (Q.v j) o (P.v i) (P.v (P.next i)) -
+        iota o' (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))) := by
+    intro i j
+    obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩ := hgen i j
+    have hs := iotaBoundary_symm (hgen i j)
+    rw [iota_swap (p := o') (q := Q.v (Q.next j)) h6 h8 (by rw [det4_swap23]; simpa using h7),
+      iota_swap (p := o) (q := P.v (P.next i)) (a := o') (b := Q.v j) (c := Q.v (Q.next j))
+        (by rw [det4_p2301 o' (Q.v j) o]; exact h4)
+        (by rw [det4_p2301 (Q.v j) (Q.v (Q.next j)) o]; exact h11)
+        (by rw [det4_p2310 o' (Q.v (Q.next j)) o]; simpa using h7)] at hs
+    linarith
+  have hP : ∀ j, ∑ i, (iota o (P.v i) o' (Q.v j) (Q.v (Q.next j)) -
+      iota o (P.v (P.next i)) o' (Q.v j) (Q.v (Q.next j))) = 0 := by
+    intro j
+    have := telescope P (fun i => iota o (P.v i) o' (Q.v j) (Q.v (Q.next j)))
+    rw [← neg_eq_zero, ← Finset.sum_neg_distrib]; simpa using this
+  have hQ : ∀ i, ∑ j, (iota o' (Q.v j) o (P.v i) (P.v (P.next i)) -
+      iota o' (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))) = 0 := by
+    intro i
+    have := telescope Q (fun j => iota o' (Q.v j) o (P.v i) (P.v (P.next i)))
+    rw [← neg_eq_zero, ← Finset.sum_neg_distrib]; simpa using this
+  have : lkCone o P Q - lkCone o' Q P = 0 := by
+    unfold lkCone
+    rw [Finset.sum_comm (f := fun j i => iota (P.v j) (P.v (P.next j)) o' (Q.v i) (Q.v (Q.next i))),
+      ← Finset.sum_sub_distrib]
+    simp_rw [← Finset.sum_sub_distrib, key, Finset.sum_sub_distrib]
+    have h1 := Finset.sum_eq_zero (s := Finset.univ) (fun j (_ : j ∈ Finset.univ) => hP j)
+    have h2 := Finset.sum_eq_zero (s := Finset.univ) (fun i (_ : i ∈ Finset.univ) => hQ i)
+    simp only [Finset.sum_sub_distrib] at h1 h2
+    have c1 : ∑ j, ∑ i, iota o' (Q.v j) o (P.v i) (P.v (P.next i)) =
+        ∑ i, ∑ j, iota o' (Q.v j) o (P.v i) (P.v (P.next i)) := Finset.sum_comm
+    have c2 : ∑ j, ∑ i, iota o' (Q.v (Q.next j)) o (P.v i) (P.v (P.next i)) =
+        ∑ i, ∑ j, iota o' (Q.v (Q.next j)) o (P.v i) (P.v (P.next i)) := Finset.sum_comm
+    linarith
+  linarith
+
 end QOU.MathlibExt.PL
