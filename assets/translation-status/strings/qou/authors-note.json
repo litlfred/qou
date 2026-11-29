@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "authors-note",
  "hashes": {
-  "ar": "8d85a2ab7b28f454",
-  "es": "5041ca478917f6d7",
-  "fr": "bdbfad30ed674428",
-  "ru": "3851b6d01cbb4400",
-  "zh": "a9600976b396f0a6"
+  "ar": "000b164ef3cc32c5",
+  "es": "08651e5efd8ceda2",
+  "fr": "73ca86ad42b515c6",
+  "ru": "6ab5d818a204587d",
+  "zh": "e062321e7d41840b"
  },
  "strings": [
   {
@@ -2075,6 +2075,206 @@
     },
     "zh": {
      "text": "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Status: a work in progress",
+   "hash": "90a59370529cff7c",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الحالة: عمل قيد الإنجاز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estado: un trabajo en curso",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Statut : un travail en cours",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Статус: работа продолжается",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "现状：尚在进行中的工作",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Verification and source",
+   "hash": "b1735e565e44b4a0",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التحقّق والمصدر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Verificación y fuente",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Vérification et source",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Верификация и источники",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "验证与源代码",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Authoring method",
+   "hash": "2e68c4cc49b9fc17",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "منهج التأليف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Método de autoría",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Méthode de rédaction",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Метод написания",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "撰写方法",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compute infrastructure",
+   "hash": "eb2c95ee68da3d2b",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنية التحتية للحوسبة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Infraestructura de cómputo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Infrastructure de calcul",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вычислительная инфраструктура",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "计算基础设施",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Contributions and authorship",
+   "hash": "44a20ed304bbe016",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المساهمات والتأليف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Contribuciones y autoría",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Contributions et qualité d'auteur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вклад и авторство",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "贡献与作者身份",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

@@ -37,6 +37,19 @@
     "text": "If A is a spherical Hopf algebra over F then the category of left A-modules is a spherical category.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9310164v2/proposition-3-6.png",
+    "page": 13,
+    "width": 955,
+    "height": 400,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": false
    }
   }
  ]

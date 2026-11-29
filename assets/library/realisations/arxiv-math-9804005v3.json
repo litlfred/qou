@@ -46,6 +46,19 @@
     "text": "Let F be a noetherian connected ﬁltration on A and let ˜A := ReesFA.",
     "truncated": false,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-9804005v3/theorem-6-2.png",
+    "page": 31,
+    "width": 805,
+    "height": 312,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": false
    }
   }
  ]

@@ -63,15 +63,15 @@
   }
 </style><script type="application/json" id="fa-translation-meta">{
   "lang": "ar",
-  "translationStatus": "",
-  "translationSource": "",
+  "translationStatus": "unverified",
+  "translationSource": "Unital Gröbner Bases over Arbitrary Commutative Ground Rings",
   "supportedLocales": ["ar","zh","en","fr","ru","es"],
-  "availableLocales": null,
+  "availableLocales": ["en","ar","es","fr","ru","zh"],
   "translationQa":{
     "key": "page.translation",
-    "slug": "ar-unital-groebner-bases-index.html",
-    "src": "../../assets/qa/ar-unital-groebner-bases-index.html/page.translation.json",
-    "index": "../../assets/qa/ar-unital-groebner-bases-index.html/qa-index.json",
+    "slug": "Unital Gröbner Bases over Arbitrary Commutative Ground Rings",
+    "src": "../../assets/qa/Unital%20Gr%C3%B6bner%20Bases%20over%20Arbitrary%20Commutative%20Ground%20Rings/page.translation.json",
+    "index": "../../assets/qa/Unital%20Gr%C3%B6bner%20Bases%20over%20Arbitrary%20Commutative%20Ground%20Rings/qa-index.json",
     "list": "../../assets/qa/translation-qa-pages.json"
   },
   "sweep":{
@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/ar/unital-groebner-bases/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#chap:ugb-introduction","label":"مقدمة","icon":"·"},{"href":"#chap:ugb","label":"Unital Gröbner Bases","icon":"·"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/ar/unital-groebner-bases/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#chap:ugb-introduction","label":"مقدمة","icon":"1"},{"href":"#chap:ugb","label":"Unital Gröbner Bases","icon":"2"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -237,6 +237,11 @@
 .fa-doc .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
 .fa-doc .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
 .fa-doc .fa-contents li { margin: .1rem 0; }
+.fa-doc .fa-contents summary { cursor: pointer; }
+.fa-doc .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+.fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+.fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
 
 .fa-doc .pc-bar { position: static; background: none; }
 
@@ -264,12 +269,21 @@
 .fa-doc h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
 .fa-doc h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
 .fa-doc h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+.fa-doc .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
 .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
 .fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
 .fa-doc .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
 .fa-doc .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
 .fa-doc .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
 .fa-doc .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+.fa-doc .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+.fa-doc .fa-front-grid .fa-front { margin-bottom: 0; }
+.fa-doc .fa-front-grid .fa-abstract { margin-inline: 0; }
+.fa-doc .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+@media (max-width: 52rem) {
+.fa-doc .fa-front-grid { grid-template-columns: minmax(0, 1fr); }
+.fa-doc .fa-front-grid .fa-contents { margin-top: 0; }
+}
 .fa-doc a.fa-block-kind, .fa-doc .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
 .fa-doc .cite, .fa-doc .cite a { color: inherit; opacity: 1; }
 .fa-doc :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
@@ -339,19 +353,37 @@ addEventListener("DOMContentLoaded", () => {
   
 </h1>
     
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<div class="fa-front">
+<p class="fa-authors">Frederick Leitner, Robert Pawloski</p>
+<p class="fa-date">2026-11-29 <span class="fa-date-commit">(commit <code>171a98cde38</code>)</span></p>
+<section class="fa-abstract" aria-label="الملخص"><p class="fa-abstract-title">الملخص</p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Let <code class="language-math math-inline">R</code> be a commutative ring with unity and let <code class="language-math math-inline">A</code> be a not necessarily commutative <code class="language-math math-inline">R</code>-algebra which is free as an <code class="language-math math-inline">R</code>-module.  If <code class="language-math math-inline">I</code> is an ideal in <code class="language-math math-inline">A</code>, one can ask when <code class="language-math math-inline">A/I</code> is also free as an <code class="language-math math-inline">R</code>-module.  We show that if <code class="language-math math-inline">A</code> has an admissible system and <code class="language-math math-inline">I</code> has a unital Gröbner basis then <code class="language-math math-inline">A/I</code> is free as an <code class="language-math math-inline">R</code>-module.  We prove a version of Buchberger's theorem over <code class="language-math math-inline">R</code> and, as a corollary, we obtain a Gröbner basis proof of the Poincaré–Birkhoff–Witt Theorem over a commutative ground ring.</p>
+
+</div></section>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><a href="#chap:ugb-introduction"><span class="fa-num">1</span> مقدمة</a></li><li><a href="#chap:ugb"><span class="fa-num">2</span> Unital Gröbner Bases</a></li></ol>
+</details>
+</nav>
+</div>
+</div>
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/unital-groebner-bases/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/unital-groebner-bases/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/unital-groebner-bases/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/unital-groebner-bases/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/unital-groebner-bases/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/unital-groebner-bases/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 <p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 26 of 29 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 <p class="fa-downloads">Download the current version: <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/unital-groebner-bases/export/">all formats</a></p>
-<nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:ugb-introduction">مقدمة</a></li><li><a href="#chap:ugb">Unital Gröbner Bases</a></li></ol>
-</nav>
 
 <p><a id="chap:ugb-introduction"></a></p>
 <h2 id="h-chap:ugb-introduction">
   
   
-    <a href="#h-chap:ugb-introduction" class="anchor-heading" aria-labelledby="h-chap:ugb-introduction"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> مقدمة
+    <a href="#h-chap:ugb-introduction" class="anchor-heading" aria-labelledby="h-chap:ugb-introduction"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1</span> مقدمة
   
   
 </h2>
@@ -371,7 +403,7 @@ described through the known Gröbner basis theory.</p>
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:ugb-polynomial-quotient"></a>
-<span class="fa-block-kind">مثال</span> <strong>Example 1.1.</strong> Let <code class="language-math math-inline">A</code> be the polynomial algebra <code class="language-math math-inline">k[x_1,\cdots,x_n]</code> and consider the ideal
+<span class="fa-block-kind">مثال 1.1</span> <strong>Example 1.1.</strong> Let <code class="language-math math-inline">A</code> be the polynomial algebra <code class="language-math math-inline">k[x_1,\cdots,x_n]</code> and consider the ideal
 <code class="language-math math-inline">m=(x_1,\cdots,x_n)</code>. Taking a graded lexicographic ordering on <code class="language-math math-inline">A</code> with
 <code class="language-math math-inline">x_i &#x3C; x_j</code> if <code class="language-math math-inline">i &#x3C; j</code>, <code class="language-math math-inline">m^2</code> has a Gröbner basis given by <code class="language-math math-inline">\{x_i x_j\}</code>. Thus
 the quotient <code class="language-math math-inline">A/m^2</code> is an <code class="language-math math-inline">n+1</code>-dimensional <code class="language-math math-inline">k</code>-vector space with a basis
@@ -380,7 +412,7 @@ given by:</p>
 </div>
 <div class="fa-block fa-block-example" markdown="1">
 <p><a id="ex:ugb-pbw-motivation"></a>
-<span class="fa-block-kind">مثال</span> <strong>Example 1.2.</strong> If <code class="language-math math-inline">\mathfrak{g}</code> is a Lie algebra with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>
+<span class="fa-block-kind">مثال 1.2</span> <strong>Example 1.2.</strong> If <code class="language-math math-inline">\mathfrak{g}</code> is a Lie algebra with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>
 over <code class="language-math math-inline">k</code> then one forms the universal enveloping algebra
 <code class="language-math math-inline">\mathfrak{U}\mathfrak{g}</code> as the quotient of the tensor or free algebra
 <code class="language-math math-inline">T\mathfrak{g}</code> on <code class="language-math math-inline">\mathfrak{g}</code> by the two sided ideal <code class="language-math math-inline">J</code>:</p>
@@ -414,7 +446,7 @@ will prove the following:</p>
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:ugb-main"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Theorem 2.</strong> Let <code class="language-math math-inline">R</code> be a commutative algebra with unity. Let <code class="language-math math-inline">A</code> be an <code class="language-math math-inline">R</code>-algebra which is
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#theorem" title="Every مبرهنة 1.3 in this document">مبرهنة 1.3</a> <strong>Theorem 2.</strong> Let <code class="language-math math-inline">R</code> be a commutative algebra with unity. Let <code class="language-math math-inline">A</code> be an <code class="language-math math-inline">R</code>-algebra which is
 free as an <code class="language-math math-inline">R</code>-module and without quasi-zeros. Let <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> be an
 <a href="#def:admissible-system">admissible system</a> on <code class="language-math math-inline">A</code> and let <code class="language-math math-inline">I</code> be a two-sided
 ideal of <code class="language-math math-inline">A</code> with a <a href="#def:unital">unital</a> <a href="#def:groebner-basis">Gröbner basis</a>
@@ -433,7 +465,7 @@ standing hypothesis of §2 reads "<code class="language-math math-inline">R</cod
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:ugb-left-ideals-and-pbw"></a>
-<span class="fa-block-kind">ملاحظة</span> <strong>Remark (left ideals, quasi-zeros, and the PBW corollary).</strong> For the case of a left ideal <code class="language-math math-inline">I</code>, or for the case where <code class="language-math math-inline">A</code> has quasi-zeros, one
+<span class="fa-block-kind">ملاحظة 1.4</span> <strong>Remark (left ideals, quasi-zeros, and the PBW corollary).</strong> For the case of a left ideal <code class="language-math math-inline">I</code>, or for the case where <code class="language-math math-inline">A</code> has quasi-zeros, one
 only need to combine the techniques in <span class="cite" data-keys="li2002">[Li 2002]</span> with ours. As a corollary
 we obtain the <a href="#cor:pbw">PBW theorem</a> over an arbitrary commutative ring with
 unity. In particular, if <code class="language-math math-inline">R</code> is a <code class="language-math math-inline">\mathbb{Q}</code>-algebra we have a Gröbner basis
@@ -445,7 +477,7 @@ over <code class="language-math math-inline">R</code> and (finite dimensional) s
 <h2 id="h-chap:ugb">
   
   
-    <a href="#h-chap:ugb" class="anchor-heading" aria-labelledby="h-chap:ugb"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Unital Gröbner Bases
+    <a href="#h-chap:ugb" class="anchor-heading" aria-labelledby="h-chap:ugb"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">2</span> Unital Gröbner Bases
   
   
 </h2>
@@ -464,7 +496,7 @@ notation, following closely that of <span class="cite" data-keys="li2002">[Li 20
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:monomial"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 3.1 (monomial).</strong> Let <code class="language-math math-inline">A</code> be an <code class="language-math math-inline">R</code>-algebra with multiplication <code class="language-math math-inline">\cdot</code> (and without
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.1 in this document">تعريف 2.1</a> <strong>Definition 3.1 (monomial).</strong> Let <code class="language-math math-inline">A</code> be an <code class="language-math math-inline">R</code>-algebra with multiplication <code class="language-math math-inline">\cdot</code> (and without
 quasi-zeros). Choose a set of (algebra) generators
 <code class="language-math math-inline">A = R\langle x_i \mid i \in \Lambda \rangle</code> for some index set <code class="language-math math-inline">\Lambda</code>.
 Items 3.1–3.6 of Definition 3 are made in this setting.</p>
@@ -475,7 +507,7 @@ Items 3.1–3.6 of Definition 3 are made in this setting.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:monomial-basis"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 3.2 (monomial basis).</strong> Suppose that <code class="language-math math-inline">A</code> is a free <code class="language-math math-inline">R</code>-module. We say that <code class="language-math math-inline">A</code> has a <em>monomial basis
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.2 in this document">تعريف 2.2</a> <strong>Definition 3.2 (monomial basis).</strong> Suppose that <code class="language-math math-inline">A</code> is a free <code class="language-math math-inline">R</code>-module. We say that <code class="language-math math-inline">A</code> has a <em>monomial basis
 <code class="language-math math-inline">\mathcal{B}</code> sub-ordinate to <code class="language-math math-inline">\Lambda</code></em> if <code class="language-math math-inline">\mathcal{B}</code> is a subset of all
 words of finite length in <code class="language-math math-inline">\Lambda</code> such that <code class="language-math math-inline">A</code> has an <code class="language-math math-inline">R</code>-basis:</p>
 <pre><code class="language-math math-display">A = R\{ x^{\beta} \mid \beta \in \mathcal{B} \}</code></pre>
@@ -483,7 +515,7 @@ words of finite length in <code class="language-math math-inline">\Lambda</code>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:leading-term-data"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 3.3 (leading monomial, coefficient and term).</strong> Assume that <code class="language-math math-inline">\mathcal{B}</code> is well ordered by <code class="language-math math-inline">&#x3C;</code>. Let <code class="language-math math-inline">f \in A</code>, then we may
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.3 in this document">تعريف 2.3</a> <strong>Definition 3.3 (leading monomial, coefficient and term).</strong> Assume that <code class="language-math math-inline">\mathcal{B}</code> is well ordered by <code class="language-math math-inline">&#x3C;</code>. Let <code class="language-math math-inline">f \in A</code>, then we may
 write <code class="language-math math-inline">f</code> uniquely as the finite sum:</p>
 <pre><code class="language-math math-display">f = c_1 b_1 + c_2 b_2 + \cdots + c_n b_n \quad \text{for } c_i \in R^{\ast} := R \setminus \{0\} \text{ and } b_i \in \mathcal{B}.</code></pre>
 <p>such that <code class="language-math math-inline">b_1 > b_2 > \cdots > b_n</code>. Then the <em>leading (or head) monomial of
@@ -500,7 +532,7 @@ is defined as:</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:monomial-ordering"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 3.4 (monomial ordering).</strong> A <em>monomial ordering</em> for a basis <code class="language-math math-inline">\mathcal{B}</code> of an algebra <code class="language-math math-inline">A</code> is a well
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.4 in this document">تعريف 2.4</a> <strong>Definition 3.4 (monomial ordering).</strong> A <em>monomial ordering</em> for a basis <code class="language-math math-inline">\mathcal{B}</code> of an algebra <code class="language-math math-inline">A</code> is a well
 ordering <code class="language-math math-inline">&#x3C;</code> on <code class="language-math math-inline">\mathcal{B}</code> such that for <code class="language-math math-inline">b, b', r, s \in \mathcal{B}</code> we
 have:</p>
 <ol>
@@ -514,12 +546,12 @@ the algebra is <code class="language-math math-inline">A</code>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:admissible-system"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 3.5 (admissible system).</strong> If <code class="language-math math-inline">\mathcal{B}</code> admits a <a href="#def:monomial-ordering">monomial ordering</a> <code class="language-math math-inline">&#x3C;</code>, then
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.5 in this document">تعريف 2.5</a> <strong>Definition 3.5 (admissible system).</strong> If <code class="language-math math-inline">\mathcal{B}</code> admits a <a href="#def:monomial-ordering">monomial ordering</a> <code class="language-math math-inline">&#x3C;</code>, then
 the pair <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> is an <em>admissible system</em>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:divisibility"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 3.6 (divisibility).</strong> If <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> is an <a href="#def:admissible-system">admissible system</a>, and
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.6 in this document">تعريف 2.6</a> <strong>Definition 3.6 (divisibility).</strong> If <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> is an <a href="#def:admissible-system">admissible system</a>, and
 <code class="language-math math-inline">0 \ne f \in A</code>, then we say that <code class="language-math math-inline">\beta \in \mathcal{B}</code> divides <code class="language-math math-inline">f</code> (and
 write <code class="language-math math-inline">\beta \mid f</code>) if there are <code class="language-math math-inline">u, v \in \mathcal{B}</code> and
 <code class="language-math math-inline">\lambda \in R^{\ast}</code> such that:</p>
@@ -528,7 +560,7 @@ write <code class="language-math math-inline">\beta \mid f</code>) if there are 
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:ugb-division-algorithm-meaning"></a>
-<span class="fa-block-kind">ملاحظة</span> <strong>Remark (the meaning of the division algorithm).</strong> We now describe for a subset <code class="language-math math-inline">I \subseteq A</code>, <code class="language-math math-inline">I</code> not necessarily an ideal, a
+<span class="fa-block-kind">ملاحظة 2.7</span> <strong>Remark (the meaning of the division algorithm).</strong> We now describe for a subset <code class="language-math math-inline">I \subseteq A</code>, <code class="language-math math-inline">I</code> not necessarily an ideal, a
 "division algorithm." We have put quotations to emphasize that this algorithm
 does not in general have a meaning. In fact, one may view the statement of
 (<a href="#thm:ugb-main">Theorem 2</a>) as ascribing a meaning to this algorithm when we
@@ -541,7 +573,7 @@ this point:</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:remainder-module"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 4.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.8 in this document">تعريف 2.8</a> <strong>Definition 4.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
 an <code class="language-math math-inline">R</code>-module and without quasi-zeros, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an admissible system
 on <code class="language-math math-inline">A</code>, and a subset <code class="language-math math-inline">I \subseteq A</code>. Then define a <code class="language-math math-inline">R</code>-submodule <code class="language-math math-inline">O(I)</code> of <code class="language-math math-inline">A</code>
 to be the <code class="language-math math-inline">R</code>-submodule spanned by the set:</p>
@@ -553,7 +585,7 @@ set:</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:division-algorithm"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Division algorithm.</strong> <strong>Input:</strong> <code class="language-math math-inline">R</code> a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.9 in this document">تعريف 2.9</a> <strong>Division algorithm.</strong> <strong>Input:</strong> <code class="language-math math-inline">R</code> a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free
 as an <code class="language-math math-inline">R</code>-module and without quasi-zeros, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an
 <a href="#def:admissible-system">admissible system</a> on <code class="language-math math-inline">A</code>, a subset <code class="language-math math-inline">I \subseteq A</code>,
 and <code class="language-math math-inline">f \in A</code>.</p>
@@ -593,7 +625,7 @@ being divided is <code class="language-math math-inline">f_{i-1}</code>, as in t
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:groebner-basis"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 5.1 (Gröbner basis).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as a
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.10 in this document">تعريف 2.10</a> <strong>Definition 5.1 (Gröbner basis).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as a
 <code class="language-math math-inline">R</code>-module and without quasi-zeros, and let <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> be an
 <a href="#def:admissible-system">admissible system</a> on <code class="language-math math-inline">A</code>. Items 5.1–5.3 of
 Definition 5 are made in this setting.</p>
@@ -612,7 +644,7 @@ element represented is <code class="language-math math-inline">h</code>, so <cod
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:unital"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 5.2 (unital).</strong> We call a subset <code class="language-math math-inline">\mathcal{G} \subseteq A</code> <em>unital</em> if:</p>
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.11 in this document">تعريف 2.11</a> <strong>Definition 5.2 (unital).</strong> We call a subset <code class="language-math math-inline">\mathcal{G} \subseteq A</code> <em>unital</em> if:</p>
 <ol>
 <li>For all <code class="language-math math-inline">\gamma \in \Gamma</code> we have:
 <code class="language-math math-inline">\LC(g_{\gamma}) \in R^{\times} :=</code> units of <code class="language-math math-inline">R</code></li>
@@ -623,7 +655,7 @@ have <code class="language-math math-inline">\LC(\alpha \cdot g_{\gamma} \cdot \
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:s-polynomial"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Definition 5.3 (S-polynomial).</strong> For <code class="language-math math-inline">f, f' \in A</code> we say that an <em>S-polynomial is constructible about <code class="language-math math-inline">f</code> and
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#definition" title="Every تعريف 2.12 in this document">تعريف 2.12</a> <strong>Definition 5.3 (S-polynomial).</strong> For <code class="language-math math-inline">f, f' \in A</code> we say that an <em>S-polynomial is constructible about <code class="language-math math-inline">f</code> and
 <code class="language-math math-inline">f'</code></em> if there is some <code class="language-math math-inline">u, u', v, v' \in \mathcal{B}</code>,
 <code class="language-math math-inline">\lambda, \lambda' \in R^{\ast}</code> such that:</p>
 <pre><code class="language-math math-display">\lambda \LT(u \cdot \LT(f) \cdot v) = \lambda' \LT(u' \cdot \LT(f') \cdot v')</code></pre>
@@ -637,7 +669,7 @@ elements are <code class="language-math math-inline">f</code> and <code class="l
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:ugb-unital-conditions"></a>
-<span class="fa-block-kind">ملاحظة</span> <strong>Remark (the unital conditions; the leading monomial of an S-polynomial).</strong> The extra conditions of a Gröbner basis being unital are not that strong: If
+<span class="fa-block-kind">ملاحظة 2.13</span> <strong>Remark (the unital conditions; the leading monomial of an S-polynomial).</strong> The extra conditions of a Gröbner basis being unital are not that strong: If
 the ground ring is a field, then a Gröbner basis is automatically a unital
 Gröbner basis. If <code class="language-math math-inline">\mathcal{B}</code> is closed under multiplication, then the third
 condition follows if the second condition holds. We also note that the
@@ -648,7 +680,7 @@ third condition" and "the second condition" are kept as printed. <strong>Settled
 </div>
 <div class="fa-block fa-block-lemma" markdown="1">
 <p><a id="lem:generator-choice"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#lemma" title="Every تمهيدية in this document">تمهيدية</a> <strong>Lemma 6 (Madlener–Reinert).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#lemma" title="Every تمهيدية 2.14 in this document">تمهيدية 2.14</a> <strong>Lemma 6 (Madlener–Reinert).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
 an <code class="language-math math-inline">R</code>-module, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an admissible system on <code class="language-math math-inline">A</code>, and let <code class="language-math math-inline">I</code> be a
 two sided ideal of <code class="language-math math-inline">A</code> which is generated by a unital Gröbner basis:</p>
 <pre><code class="language-math math-display">\mathcal{G} = \{ g_{\gamma} \mid \gamma \in \Gamma \}.</code></pre>
@@ -732,7 +764,7 @@ we will have a contradiction by taking <code class="language-math math-inline">h
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 <p><a id="prop:s-polynomial-decomposition"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#proposition" title="Every قضية in this document">قضية</a> <strong>Proposition 7.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#proposition" title="Every قضية 2.15 in this document">قضية 2.15</a> <strong>Proposition 7.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
 an <code class="language-math math-inline">R</code>-module, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an admissible system on <code class="language-math math-inline">A</code>. Let
 <code class="language-math math-inline">\alpha \in \mathcal{B}</code> and suppose that <code class="language-math math-inline">f_1, \cdots, f_n \in A</code> satisfy
 <code class="language-math math-inline">\LM(f_i) = \alpha</code> and <code class="language-math math-inline">\LC(f_i) \in R^{\times}</code>. Then if:</p>
@@ -766,7 +798,7 @@ the computation uses <code class="language-math math-inline">c_1 a_1 + \cdots + 
 </div>
 <div class="fa-block fa-block-theorem" markdown="1">
 <p><a id="thm:buchberger"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Theorem 8 (Buchberger).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#theorem" title="Every مبرهنة 2.16 in this document">مبرهنة 2.16</a> <strong>Theorem 8 (Buchberger).</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
 an <code class="language-math math-inline">R</code>-module, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an admissible system on <code class="language-math math-inline">A</code>. Let <code class="language-math math-inline">I \le A</code> be
 an ideal generated by a <a href="#def:unital">unital</a> set:</p>
 <pre><code class="language-math math-display">\mathcal{G} := \{ g_{\gamma} \mid \gamma \in \Gamma \}</code></pre>
@@ -826,7 +858,7 @@ one is written. (d) As in the source, <code class="language-math math-inline">g_
 </div>
 <div class="fa-block fa-block-corollary" markdown="1">
 <p><a id="cor:pbw"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every نتيجة طبيعية in this document">نتيجة طبيعية</a> <strong>Corollary 9 (PBW).</strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every نتيجة طبيعية 2.17 in this document">نتيجة طبيعية 2.17</a> <strong>Corollary 9 (PBW).</strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
 with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>. Then:</p>
 <pre><code class="language-math math-display">\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)</code></pre>
 <p>is isomorphic as an <code class="language-math math-inline">R</code>-module to <code class="language-math math-inline">S\mathfrak{g}</code>, the symmetric algebra on

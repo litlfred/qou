@@ -7319,8 +7319,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-exp-log.jsonld",
-          "bytes": 992,
-          "size": "992 B"
+          "bytes": 975,
+          "size": "975 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-exp-log.md",
@@ -7329,8 +7329,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-exp-log.ts",
-          "bytes": 974,
-          "size": "974 B"
+          "bytes": 957,
+          "size": "957 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-generating-functions-proof.jsonld",
@@ -7349,8 +7349,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-generating-functions.jsonld",
-          "bytes": 1026,
-          "size": "1.0 KB"
+          "bytes": 1009,
+          "size": "1009 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-generating-functions.md",
@@ -7359,7 +7359,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/divided-power-generating-functions.ts",
-          "bytes": 1135,
+          "bytes": 1118,
           "size": "1.1 KB"
         },
         {
@@ -36478,6 +36478,36 @@
           "size": "3.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Exhaustion.lean",
+          "bytes": 12526,
+          "size": "12.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Harmonic.lean",
+          "bytes": 4951,
+          "size": "4.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Kirchhoff.lean",
+          "bytes": 20720,
+          "size": "20.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Kron.lean",
+          "bytes": 16041,
+          "size": "15.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Pushforward.lean",
+          "bytes": 9758,
+          "size": "9.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/StarMesh.lean",
+          "bytes": 6304,
+          "size": "6.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/EndBaseChange.lean",
           "bytes": 4544,
           "size": "4.4 KB"
@@ -37144,7 +37174,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/RingTheory/DividedPowers/ExpLog.lean",
-          "bytes": 12053,
+          "bytes": 12079,
           "size": "11.8 KB"
         },
         {
@@ -38014,7 +38044,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 134124,
+          "bytes": 134160,
           "size": "131.0 KB"
         },
         {
@@ -40033,6 +40063,11 @@
           "size": "8.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringAmpereWire.lean",
+          "bytes": 9721,
+          "size": "9.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringCone.lean",
           "bytes": 24529,
           "size": "24.0 KB"
@@ -40066,6 +40101,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringDiscreteSunset.lean",
           "bytes": 43051,
           "size": "42.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringElectricalNetwork.lean",
+          "bytes": 3978,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringFosterSunsetOperator.lean",
@@ -40226,6 +40266,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/EssentialSeparatingLeptonCount.lean",
           "bytes": 10502,
           "size": "10.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/EssentialSeparatingLinkCount.lean",
+          "bytes": 23376,
+          "size": "22.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/HqBiFiltration/BiFiltration.lean",
@@ -40831,6 +40876,11 @@
           "path": "quantum-observable-universe/lean/QOU/Confinement/MarkovPeelH3.lean",
           "bytes": 9918,
           "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/MatrixTestCertificate.lean",
+          "bytes": 11397,
+          "size": "11.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Confinement/MesonFluxTubeReduction.lean",
@@ -42451,6 +42501,11 @@
           "path": "quantum-observable-universe/lean/QOU/EightfoldWay/beta4_hook.lean",
           "bytes": 2790,
           "size": "2.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Electromagnetism/DiscreteAmpere.lean",
+          "bytes": 10547,
+          "size": "10.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean",
@@ -47608,6 +47663,11 @@
           "size": "5.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/DeuteronBondDrop.lean",
+          "bytes": 6414,
+          "size": "6.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/DilogTheory.lean",
           "bytes": 6113,
           "size": "6.0 KB"
@@ -49419,8 +49479,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovBerryEsseen.lean",
-          "bytes": 2096,
-          "size": "2.0 KB"
+          "bytes": 2213,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantBound.lean",
@@ -49448,6 +49508,16 @@
           "size": "7.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovJonesPositivity.lean",
+          "bytes": 9976,
+          "size": "9.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovJonesSymmetric.lean",
+          "bytes": 11580,
+          "size": "11.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovSecondMoment.lean",
           "bytes": 4931,
           "size": "4.8 KB"
@@ -49459,8 +49529,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovSpectralMeasure.lean",
-          "bytes": 23344,
-          "size": "22.8 KB"
+          "bytes": 23514,
+          "size": "23.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovTreeBound.lean",

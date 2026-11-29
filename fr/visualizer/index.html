@@ -63,15 +63,15 @@
   }
 </style><script type="application/json" id="fa-translation-meta">{
   "lang": "fr",
-  "translationStatus": "",
-  "translationSource": "",
+  "translationStatus": "unverified",
+  "translationSource": "QOU Visualizer",
   "supportedLocales": ["ar","zh","en","fr","ru","es"],
-  "availableLocales": null,
+  "availableLocales": ["en","ar","es","fr","ru","zh"],
   "translationQa":{
     "key": "page.translation",
-    "slug": "fr-visualizer-index.html",
-    "src": "../../assets/qa/fr-visualizer-index.html/page.translation.json",
-    "index": "../../assets/qa/fr-visualizer-index.html/qa-index.json",
+    "slug": "QOU Visualizer",
+    "src": "../../assets/qa/QOU%20Visualizer/page.translation.json",
+    "index": "../../assets/qa/QOU%20Visualizer/qa-index.json",
     "list": "../../assets/qa/translation-qa-pages.json"
   },
   "sweep":{
@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/fr/visualizer/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#h-chap:viz-overview","label":"Overview","children":[{"href":"#h-sec:viz-intro","label":"Introduction","depth":1},{"href":"#h-sec:viz-brings","label":"Bring's Surface","depth":1},{"href":"#h-sec:viz-knots","label":"Knot Complements","depth":1},{"href":"#h-sec:viz-double-slit","label":"Double-Slit Interferometry","depth":1},{"href":"#h-sec:viz-particle-network","label":"Evolving Particle and Vortex Networks","depth":1}],"fold":"5 sub-sections"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/fr/visualizer/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#h-chap:viz-overview","label":"Overview","icon":"1","children":[{"href":"#h-sec:viz-intro","label":"Introduction","icon":"1.1","depth":1},{"href":"#h-sec:viz-brings","label":"Bring's Surface","icon":"1.2","depth":1},{"href":"#h-sec:viz-knots","label":"Knot Complements","icon":"1.3","depth":1},{"href":"#h-sec:viz-double-slit","label":"Double-Slit Interferometry","icon":"1.4","depth":1},{"href":"#h-sec:viz-particle-network","label":"Evolving Particle and Vortex Networks","icon":"1.5","depth":1}],"fold":"5 sub-sections"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -237,6 +237,11 @@
 .fa-doc .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
 .fa-doc .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
 .fa-doc .fa-contents li { margin: .1rem 0; }
+.fa-doc .fa-contents summary { cursor: pointer; }
+.fa-doc .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+.fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+.fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
 
 .fa-doc .pc-bar { position: static; background: none; }
 
@@ -264,12 +269,21 @@
 .fa-doc h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
 .fa-doc h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
 .fa-doc h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+.fa-doc .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
 .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
 .fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
 .fa-doc .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
 .fa-doc .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
 .fa-doc .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
 .fa-doc .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+.fa-doc .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+.fa-doc .fa-front-grid .fa-front { margin-bottom: 0; }
+.fa-doc .fa-front-grid .fa-abstract { margin-inline: 0; }
+.fa-doc .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+@media (max-width: 52rem) {
+.fa-doc .fa-front-grid { grid-template-columns: minmax(0, 1fr); }
+.fa-doc .fa-front-grid .fa-contents { margin-top: 0; }
+}
 .fa-doc a.fa-block-kind, .fa-doc .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
 .fa-doc .cite, .fa-doc .cite a { color: inherit; opacity: 1; }
 .fa-doc :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
@@ -339,6 +353,10 @@ addEventListener("DOMContentLoaded", () => {
   
 </h1>
     
+<div class="fa-front">
+<p class="fa-authors">litlfred</p>
+<p class="fa-date">2026-11-29 <span class="fa-date-commit">(commit <code>171a98cde38</code>)</span></p>
+</div>
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/visualizer/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/visualizer/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/visualizer/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/visualizer/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/visualizer/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/visualizer/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 <p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 6 of 7 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 <p class="fa-downloads">Download the current version: <a href="../../en/visualizer/export/visualizer-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/visualizer/export/visualizer-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/visualizer/export/">all formats</a></p>
@@ -347,7 +365,7 @@ addEventListener("DOMContentLoaded", () => {
 <h2 id="h-chap:viz-overview">
   
   
-    <a href="#h-chap:viz-overview" class="anchor-heading" aria-labelledby="h-chap:viz-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Overview
+    <a href="#h-chap:viz-overview" class="anchor-heading" aria-labelledby="h-chap:viz-overview"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1</span> Overview
   
   
 </h2>
@@ -356,7 +374,7 @@ addEventListener("DOMContentLoaded", () => {
 <h3 id="h-sec:viz-intro">
   
   
-    <a href="#h-sec:viz-intro" class="anchor-heading" aria-labelledby="h-sec:viz-intro"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Introduction
+    <a href="#h-sec:viz-intro" class="anchor-heading" aria-labelledby="h-sec:viz-intro"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.1</span> Introduction
   
   
 </h3>
@@ -404,14 +422,14 @@ theorems, and conjectures depend on each other, with formal verification status 
 <h3 id="h-sec:viz-brings">
   
   
-    <a href="#h-sec:viz-brings" class="anchor-heading" aria-labelledby="h-sec:viz-brings"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Bring's Surface
+    <a href="#h-sec:viz-brings" class="anchor-heading" aria-labelledby="h-sec:viz-brings"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.2</span> Bring's Surface
   
   
 </h3>
     
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:viz-brings-surface"></a>
-<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition in this document">Définition</a> <strong>Bring's surface viewport.</strong> The <strong>Bring's surface visualizer</strong> renders quaternionic spectral resolvents as
+<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition 1.1 in this document">Définition 1.1</a> <strong>Bring's surface viewport.</strong> The <strong>Bring's surface visualizer</strong> renders quaternionic spectral resolvents as
 interactive 3D surfaces. The viewport state is fully serialisable and can be embedded in URLs or
 Markdown to reproduce a specific view.</p>
 <p><strong>Viewport parameters:</strong></p>
@@ -431,14 +449,14 @@ look-at target.</li>
 <h3 id="h-sec:viz-knots">
   
   
-    <a href="#h-sec:viz-knots" class="anchor-heading" aria-labelledby="h-sec:viz-knots"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Knot Complements
+    <a href="#h-sec:viz-knots" class="anchor-heading" aria-labelledby="h-sec:viz-knots"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.3</span> Knot Complements
   
   
 </h3>
     
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:viz-knot-complement"></a>
-<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition in this document">Définition</a> <strong>Knot complement (SnapPea).</strong> A <strong>knot complement</strong> <code class="language-math math-inline">S^3 \setminus K</code> is the 3-manifold obtained by
+<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition 1.2 in this document">Définition 1.2</a> <strong>Knot complement (SnapPea).</strong> A <strong>knot complement</strong> <code class="language-math math-inline">S^3 \setminus K</code> is the 3-manifold obtained by
 removing a tubular neighbourhood of a knot <code class="language-math math-inline">K</code> from the 3-sphere. When
 <code class="language-math math-inline">K</code> is hyperbolic, the complement admits a unique complete hyperbolic
 structure (by Mostow rigidity), and its volume is a topological invariant.</p>
@@ -459,14 +477,14 @@ the particle's mass scale.</p>
 <h3 id="h-sec:viz-double-slit">
   
   
-    <a href="#h-sec:viz-double-slit" class="anchor-heading" aria-labelledby="h-sec:viz-double-slit"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Double-Slit Interferometry
+    <a href="#h-sec:viz-double-slit" class="anchor-heading" aria-labelledby="h-sec:viz-double-slit"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.4</span> Double-Slit Interferometry
   
   
 </h3>
     
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:viz-double-slit"></a>
-<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition in this document">Définition</a> <strong>Double-slit interferometry viewport (Rust/WASM).</strong> The <strong>Double-Slit Interferometry Visualizer</strong> renders controlled single-particle buildup, aperture boundary-layer profiles, and two-mode scattering envelopes using a compiled WebAssembly physics kernel. All geometric lengths <code class="language-math math-inline">(a, d, \lambda_{\mathrm{dB}}, L)</code> are converted strictly into SI meters prior to wave-number evaluation, eliminating unit-scale ambiguity between nanometer apertures and picometer relativistic de Broglie wavelengths.</p>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition 1.3 in this document">Définition 1.3</a> <strong>Double-slit interferometry viewport (Rust/WASM).</strong> The <strong>Double-Slit Interferometry Visualizer</strong> renders controlled single-particle buildup, aperture boundary-layer profiles, and two-mode scattering envelopes using a compiled WebAssembly physics kernel. All geometric lengths <code class="language-math math-inline">(a, d, \lambda_{\mathrm{dB}}, L)</code> are converted strictly into SI meters prior to wave-number evaluation, eliminating unit-scale ambiguity between nanometer apertures and picometer relativistic de Broglie wavelengths.</p>
 <p><strong>Core capabilities and regimes:</strong></p>
 <ul>
 <li><strong>Controlled single-slit and double-slit piezoelectric mask (<code class="language-math math-inline">P_1 \to P_{12} \to P_2</code>)</strong> — reproduces both the focused-ion-beam nominal (<code class="language-math math-inline">a = 50\,\mathrm{nm}</code>, <code class="language-math math-inline">d = 280\,\mathrm{nm}</code>) and scanning-electron-microscope measured (<code class="language-math math-inline">a = 62\,\mathrm{nm}</code>, <code class="language-math math-inline">d = 272\,\mathrm{nm}</code>) <code class="language-math math-inline">600\,\mathrm{eV}</code> single-electron geometries of Bach, Pope, Liou, and Batelaan <span class="cite" data-keys="bach2013">[Bach et al. 2013]</span> alongside Feynman's probability-addition test <code class="language-math math-inline">P_{12}(\theta) \neq P_1(\theta) + P_2(\theta)</code> <span class="cite" data-keys="feynman1965">[Feynman et al. 1965]</span> on the calibrated physical angle axis <code class="language-math math-inline">\theta_{\mathrm{phys}} = \theta_{\mathrm{sim}} / 5</code> (<code class="language-math math-inline">\Delta\theta_1 = \lambda_{\mathrm{dB}}^{\mathrm{rel}} / d = 0.178764\,\mathrm{mrad}</code>).</li>
@@ -485,14 +503,14 @@ contrasting hadronic pion-Yukawa (<code class="language-math math-inline">\ell =
 <h3 id="h-sec:viz-particle-network">
   
   
-    <a href="#h-sec:viz-particle-network" class="anchor-heading" aria-labelledby="h-sec:viz-particle-network"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Evolving Particle and Vortex Networks
+    <a href="#h-sec:viz-particle-network" class="anchor-heading" aria-labelledby="h-sec:viz-particle-network"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> <span class="fa-num">1.5</span> Evolving Particle and Vortex Networks
   
   
 </h3>
     
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:viz-particle-network"></a>
-<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition in this document">Définition</a> <strong>Evolving particle &#x26; vortex network viewport (Rust/WASM).</strong> The <strong>Evolving Particle and Vortex Network Visualizer</strong> simulates non-rigid atomic membranes, multi-generation lepton link clusters, quantized vortex-filament reconnections, and Huygens cycloid tautochrone dynamics using a symplectic Velocity–Verlet WebAssembly engine. Every node carries its own certified particle species, rest mass, and knot or link carrier distinct from any barrier nuclide <code class="language-math math-inline">(Z, A)</code>, while the local aether section relaxes smoothly inside the bounded interval <code class="language-math math-inline">q_i(\mathbf{x}) \in [1, q_0^{(p)}]</code>.</p>
+<a class="fa-block-kind" href="../../en/visualizer/assets/#definition" title="Every définition 1.4 in this document">Définition 1.4</a> <strong>Evolving particle &#x26; vortex network viewport (Rust/WASM).</strong> The <strong>Evolving Particle and Vortex Network Visualizer</strong> simulates non-rigid atomic membranes, multi-generation lepton link clusters, quantized vortex-filament reconnections, and Huygens cycloid tautochrone dynamics using a symplectic Velocity–Verlet WebAssembly engine. Every node carries its own certified particle species, rest mass, and knot or link carrier distinct from any barrier nuclide <code class="language-math math-inline">(Z, A)</code>, while the local aether section relaxes smoothly inside the bounded interval <code class="language-math math-inline">q_i(\mathbf{x}) \in [1, q_0^{(p)}]</code>.</p>
 <p><strong>Dynamical regimes and topological invariants:</strong></p>
 <ul>
 <li><strong>Deformable slit-lattice transit and multi-cluster dynamics</strong> — couples a transiting projectile (<code class="language-math math-inline">e^-, \mu^-, p, {}^4\mathrm{He}, \mathrm{C}_{60}</code>) to a harmonically tethered <code class="language-math math-inline">{}^{12}\mathrm{C}</code> or <code class="language-math math-inline">{}^{197}\mathrm{Au}</code> double-slit crystal membrane, tracking relative Hamiltonian conservation <code class="language-math math-inline">\Delta H / H_0</code>, non-abelian <code class="language-math math-inline">\mathrm{SU}(2)</code> Stokes triangle holonomies <code class="language-math math-inline">\|\Omega_2(\triangle_{ijk})\|_F^2</code>, and Convention-D Wenzl at-most-two-row channel energies <code class="language-math math-inline">E_\lambda = -E_0 \ln y_\lambda</code>.</li>

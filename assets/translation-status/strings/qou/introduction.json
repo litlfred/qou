@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "eac567e8cc222655",
-  "es": "c15644f984b64e47",
-  "fr": "69026217ed7bb8ad",
-  "ru": "03921e44df1c39c1",
-  "zh": "51a027b3041c9c9e"
+  "ar": "316b6a0bdd70aaee",
+  "es": "84686062334feff5",
+  "fr": "e7a1300e748059b1",
+  "ru": "fbe42a4fb484d0c0",
+  "zh": "d1db516b68d2e5f2"
  },
  "strings": [
   {
@@ -1814,31 +1814,31 @@
    ],
    "locales": {
     "ar": {
-     "text": "وكل فعل فئوي ينشأ على هذا النحو، بوصفه أثر تشاكل ذاتي لاغرانجي واحد. والحدّ الأول من $\\mathcal{L}_q$ بوزوني: إذ تفرض بنية فروبينيوس–هوبف على المربّع $\\mathcal{D}_\\nabla^{2}$ أن يتفكّك إلى حدّي انحناء، الانحناء المكاني (ريتشي) والانحناء المعياري الداخلي (يانغ–ميلز). والحدّ الثاني، اقتران حالة المادة $\\psi$، يقدّم الثالث. والفعل هو مجموع الثلاثة:",
+     "text": "وكل فعل فئوي ينشأ على هذا النحو، بوصفه أثر تشاكل ذاتي لاغرانجي واحد. والحدّ الأول من $\\mathcal{L}_q$ بوزوني: إذ تفرض بنية فروبينيوس–هوبف أن ينقسم المربع $\\mathcal{D}_\\nabla^{2}$ إلى حدَّي انحناء، الانحناء المكاني (ريتشي) والانحناء المعياري الداخلي (يانغ–ميلز). أما الحدّ الثاني، أي اقتران حالة المادة $\\psi$، فيوفّر الثالث. والفعل هو مجموع الثلاثة:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "y toda acción categórica surge de este modo, como la traza de un único endomorfismo lagrangiano. El primer sumando de $\\mathcal{L}_q$ es bosónico: la estructura de Frobenius–Hopf obliga a que el cuadrado $\\mathcal{D}_\\nabla^{2}$ se descomponga en dos términos de curvatura, la curvatura espacial (Ricci) y la curvatura de gauge interna (Yang–Mills). El segundo sumando, el acoplamiento del estado de materia $\\psi$, aporta el tercero. La acción es la suma de los tres:",
+     "text": "y toda acción categórica surge de este modo, como la traza de un único endomorfismo lagrangiano. El primer sumando de $\\mathcal{L}_q$ es bosónico: la estructura de Frobenius–Hopf fuerza que el cuadrado $\\mathcal{D}_\\nabla^{2}$ se descomponga en dos términos de curvatura, la curvatura espacial (Ricci) y la curvatura de gauge interna (Yang–Mills). El segundo sumando, el acoplamiento del estado de materia $\\psi$, aporta el tercero. La acción es la suma de los tres:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "et toute action catégorique s'obtient de cette manière, comme la trace d'un unique endomorphisme lagrangien. Le premier terme de $\\mathcal{L}_q$ est bosonique : la structure de Frobenius–Hopf contraint le carré $\\mathcal{D}_\\nabla^{2}$ à se décomposer en deux termes de courbure, la courbure spatiale (Ricci) et la courbure de jauge interne (Yang–Mills). Le second terme, le couplage de l'état de matière $\\psi$, fournit le troisième. L'action est la somme des trois :",
+     "text": "et toute action catégorique s'obtient de cette manière, comme trace d'un unique endomorphisme lagrangien. Le premier terme de $\\mathcal{L}_q$ est bosonique : la structure de Frobenius–Hopf impose au carré $\\mathcal{D}_\\nabla^{2}$ de se scinder en deux termes de courbure, la courbure spatiale (Ricci) et la courbure de jauge interne (Yang–Mills). Le second terme, le couplage de l'état de matière $\\psi$, fournit le troisième. L'action est la somme des trois :",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "и всякое категорное действие возникает именно так — как след единственного лагранжева эндоморфизма. Первое слагаемое $\\mathcal{L}_q$ бозонное: структура Фробениуса–Хопфа вынуждает квадрат $\\mathcal{D}_\\nabla^{2}$ распадаться на два члена кривизны — пространственную кривизну (Риччи) и внутреннюю калибровочную кривизну (Янга–Миллса). Второе слагаемое — взаимодействие с состоянием материи $\\psi$ — даёт третий. Действие есть сумма этих трёх:",
+     "text": "и всякое категорное действие возникает именно так — как след единственного лагранжева эндоморфизма. Первое слагаемое $\\mathcal{L}_q$ бозонное: структура Фробениуса–Хопфа вынуждает квадрат $\\mathcal{D}_\\nabla^{2}$ распадаться на два члена кривизны: пространственную кривизну (Риччи) и внутреннюю калибровочную кривизну (Янга–Миллса). Второе слагаемое — взаимодействие с состоянием материи $\\psi$ — даёт третий. Действие есть сумма этих трёх членов:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "并且每一个范畴作用量都以这种方式产生，即作为单个拉格朗日自同态的迹。$\\mathcal{L}_q$ 的第一个求和项是玻色性的：弗罗贝尼乌斯–霍普夫结构迫使平方 $\\mathcal{D}_\\nabla^{2}$ 分解为两个曲率项，即空间曲率（里奇）与内部规范曲率（杨–米尔斯）。第二个求和项，即物质态 $\\psi$ 的耦合，提供第三项。作用量是这三者之和：",
+     "text": "而每一个范畴作用量都以这种方式产生，即作为单个拉格朗日自同态的迹。$\\mathcal{L}_q$ 的第一个求和项是玻色性的：弗罗贝尼乌斯–霍普夫结构迫使平方 $\\mathcal{D}_\\nabla^{2}$ 分解为两个曲率项，即空间曲率（里奇）与内部规范曲率（杨–米尔斯）。第二个求和项，即物质态 $\\psi$ 的耦合，提供第三项。作用量是这三者之和：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -1970,7 +1970,7 @@
    ],
    "locales": {
     "ar": {
-     "text": "يؤول هذا إلى المشتقة المتغايرة المعتادة عند $q = 1$. وباقتران مؤثر ديراك بحالة $\\psi \\colon \\mathbf{1} \\to A$ نحصل على <a0>اللاغرانجي الفئوي</a0>، وهو تشاكل ذاتي لـ $A$:",
+     "text": "عند $q = 1$ يؤول إلى المشتقة المتغايرة العادية. وباقتران مؤثر ديراك بحالة $\\psi \\colon \\mathbf{1} \\to A$ نحصل على <a0>اللاغرانجي الفئوي</a0>، وهو تشاكل ذاتي لـ $A$:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -1982,19 +1982,19 @@
      "candidates": []
     },
     "fr": {
-     "text": "En $q = 1$, il se réduit à la dérivée covariante usuelle. Le couplage de l'opérateur de Dirac à un état $\\psi \\colon \\mathbf{1} \\to A$ donne le <a0>lagrangien catégorique</a0>, un endomorphisme de $A$ :",
+     "text": "En $q = 1$, il se réduit à la dérivée covariante ordinaire. Le couplage de l'opérateur de Dirac à un état $\\psi \\colon \\mathbf{1} \\to A$ donne le <a0>lagrangien catégorique</a0>, un endomorphisme de $A$ :",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "При $q = 1$ он сводится к обычной ковариантной производной. Связывание оператора Дирака с состоянием $\\psi \\colon \\mathbf{1} \\to A$ даёт <a0>категорный лагранжиан</a0> — эндоморфизм $A$:",
+     "text": "При $q = 1$ он сводится к обычной ковариантной производной. Сопряжение оператора Дирака с состоянием $\\psi \\colon \\mathbf{1} \\to A$ даёт <a0>категорный лагранжиан</a0> — эндоморфизм $A$:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "它在 $q = 1$ 时化为通常的协变导数。将狄拉克算子与一个态 $\\psi \\colon \\mathbf{1} \\to A$ 耦合，便得到<a0>范畴拉格朗日量</a0>，它是 $A$ 的一个自同态：",
+     "text": "在 $q = 1$ 时，它化为通常的协变导数。将狄拉克算子与一个态 $\\psi \\colon \\mathbf{1} \\to A$ 耦合，便得到<a0>范畴拉格朗日量</a0>，即 $A$ 的一个自同态：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -3608,13 +3608,13 @@
    ],
    "locales": {
     "ar": {
-     "text": "في هذه اللغة تحمل الديناميكا تشاكلٌ ذاتي واحد لـ $A$، والفعل هو أثره. وتدخل الديناميكا عبر مؤثر ديراك الفئوي، الذي يمزج الاتصال $\\nabla$ بإسقاطه على التدفق الزمني الداخلي (اشتقاق ريب $\\xi$):",
+     "text": "في هذه اللغة يحمل الديناميكا تشاكلٌ ذاتي واحد لـ $A$، والفعل هو أثره. وتدخل الديناميكا عبر مؤثر ديراك الفئوي، الذي يمزج الاتصال $\\nabla$ بإسقاطه على التدفق الزمني الداخلي (اشتقاق ريب $\\xi$):",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "En este lenguaje la dinámica la lleva un único endomorfismo de $A$, y la acción es su traza. La dinámica entra a través del operador de Dirac categórico, que combina la conexión $\\nabla$ con su proyección sobre el flujo temporal interno (la derivación de Reeb $\\xi$):",
+     "text": "En este lenguaje la dinámica la porta un único endomorfismo de $A$, y la acción es su traza. La dinámica entra a través del operador de Dirac categórico, que combina la conexión $\\nabla$ con su proyección sobre el flujo temporal interno (la derivación de Reeb $\\xi$):",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -3626,7 +3626,7 @@
      "candidates": []
     },
     "ru": {
-     "text": "На этом языке динамика задаётся единственным эндоморфизмом $A$, а действие есть его след. Динамика входит через категорный оператор Дирака, который сочетает связность $\\nabla$ с её проекцией на внутренний поток времени (дифференцирование Риба $\\xi$):",
+     "text": "На этом языке динамику несёт единственный эндоморфизм $A$, а действие есть его след. Динамика входит через категорный оператор Дирака, который сочетает связность $\\nabla$ с её проекцией на внутренний поток времени (дифференцирование Риба $\\xi$):",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -4094,7 +4094,7 @@
      "candidates": []
     },
     "ru": {
-     "text": "Одно допущение намеренно опущено: что постоянные природы постоянны. Физическая теория обычно принимает свои постоянные за фиксированные числа, однажды измеренные и затем неизменные. Если позволить им меняться не произвольно, а контролируемым, алгебраическим образом, как это изменит механику наблюдения? Именно этот вопрос ставит статья, и вводимый ниже <a0>параметр эфира</a0> — та форма, которую он принимает.",
+     "text": "Одно допущение намеренно опущено: что постоянные природы постоянны. Физическая теория обычно принимает свои постоянные за фиксированные числа, однажды измеренные и затем неизменные. Если позволить им меняться, не произвольно, а контролируемым, алгебраическим образом, как это изменит механику наблюдения? Именно этот вопрос ставит статья, и вводимый ниже <a0>параметр эфира</a0> — та форма, которую он принимает.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -4979,19 +4979,19 @@
      "candidates": []
     },
     "es": {
-     "text": "Algunas observaciones calan más hondo. Los observadores miden, registran y comparan, y las comparaciones son coherentes: existe un emparejamiento entre lo observado y los instrumentos empleados. El cambio suave es la regla en todas las escalas, de modo que la aproximación lineal describe el mundo desde las órbitas planetarias hasta la dispersión de partículas, con la integración y la diferenciación como operaciones propias. Las cosas ocupan espacio, y ese espacio puede medirse: el universo tiene volumen. Existe la experiencia de la elección: un observador decide qué medir y cuándo, y la decisión determina lo que se registra. Si esa experiencia refleja algo de la estructura del mundo, o solo la ignorancia que se tiene de ella, es una pregunta y no una premisa; el artículo vuelve sobre ella cuando la observación se trata como un proceso interno a la estructura (<a0>Medición y observación</a0>). Incluso la capacidad de cómputo, de razonar, contar y calcular, parece entretejida en el tejido mismo, y no añadida a él.",
+     "text": "Algunas observaciones calan más hondo. Los observadores miden, registran y comparan, y las comparaciones son coherentes: existe un emparejamiento entre lo observado y los instrumentos empleados. El cambio suave es la regla en todas las escalas, de modo que la aproximación lineal describe el mundo desde las órbitas planetarias hasta la dispersión de partículas, con la integración y la diferenciación como operaciones propias. Las cosas ocupan espacio, y ese espacio puede medirse: el universo tiene volumen. Existe la experiencia de la elección: un observador decide qué medir y cuándo, y la decisión determina lo que se registra. Si esa experiencia refleja algo de la estructura del mundo, o solo la ignorancia que se tiene de ella, es una pregunta y no una premisa; el artículo vuelve sobre ella cuando la observación se trata como un proceso interno a la estructura (<a0>Medición y observación</a0>). Incluso la capacidad de cómputo, la de razonar, contar y calcular, parece entretejida en el tejido mismo, y no añadida a él.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Certaines observations vont plus loin. Les observateurs mesurent, enregistrent et comparent, et les comparaisons sont cohérentes : il existe un accouplement entre ce qui est observé et les instruments utilisés. Le changement régulier est la règle à toutes les échelles, si bien que l'approximation linéaire décrit le monde, des orbites planétaires à la diffusion des particules, avec l'intégration et la différentiation pour opérations natives. Les choses occupent de l'espace, et cet espace peut être mesuré : l'univers a un volume. Il y a l'expérience du choix : un observateur décide quoi mesurer et quand, et cette décision façonne ce qui est enregistré. Que cette expérience reflète quelque chose de la structure du monde, ou seulement l'ignorance que l'on en a, est une question plutôt qu'une prémisse ; l'article y revient lorsque l'observation est traitée comme un processus interne à la structure (<a0>Mesure et observation</a0>). Même la capacité de calcul, celle de raisonner, de compter et de calculer, semble tissée dans l'étoffe du monde plutôt qu'ajoutée après coup.",
+     "text": "Certaines observations vont plus loin. Les observateurs mesurent, enregistrent et comparent, et les comparaisons sont cohérentes : il existe un accouplement entre ce qui est observé et les instruments utilisés. Le changement régulier est la règle à toutes les échelles, si bien que l'approximation linéaire décrit le monde, des orbites planétaires à la diffusion des particules, avec l'intégration et la différentiation pour opérations natives. Les choses occupent de l'espace, et cet espace peut être mesuré : l'univers a un volume. Il y a l'expérience du choix : un observateur décide quoi mesurer et quand, et cette décision façonne ce qui est enregistré. Que cette expérience reflète quelque chose de la structure du monde, ou seulement notre ignorance de celle-ci, est une question plutôt qu'une prémisse ; l'article y revient lorsque l'observation est traitée comme un processus interne à la structure (<a0>Mesure et observation</a0>). Même la capacité de calcul, celle de raisonner, de compter et de calculer, semble tissée dans l'étoffe du monde plutôt qu'ajoutée après coup.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Некоторые наблюдения уходят глубже. Наблюдатели измеряют, записывают и сравнивают, и сравнения согласованы: существует спаривание между наблюдаемым и используемыми приборами. Плавное изменение — правило на всех масштабах, так что линейное приближение описывает мир от планетных орбит до рассеяния частиц, а интегрирование и дифференцирование служат его естественными операциями. Вещи занимают пространство, и это пространство можно измерить: у вселенной есть объём. Существует опыт выбора: наблюдатель решает, что и когда измерять, и это решение определяет то, что будет записано. Отражает ли этот опыт нечто в структуре мира или лишь незнание о ней — это вопрос, а не посылка; статья возвращается к нему, когда наблюдение рассматривается как процесс внутри структуры (<a0>Измерение и наблюдение</a0>). Даже способность к вычислению, то есть рассуждать, считать и вычислять, кажется вплетённой в саму ткань мира, а не добавленной извне.",
+     "text": "Некоторые наблюдения уходят глубже. Наблюдатели измеряют, записывают и сравнивают, и сравнения согласованы: существует спаривание между наблюдаемым и используемыми приборами. Плавное изменение — правило на всех масштабах, так что линейное приближение описывает мир от планетных орбит до рассеяния частиц, а интегрирование и дифференцирование служат его естественными операциями. Вещи занимают пространство, и это пространство можно измерить: у вселенной есть объём. Существует опыт выбора: наблюдатель решает, что и когда измерять, и это решение определяет то, что будет записано. Отражает ли этот опыт нечто в структуре мира или лишь незнание о ней — это вопрос, а не посылка; статья возвращается к нему, когда наблюдение рассматривается как процесс внутри структуры (<a0>Измерение и наблюдение</a0>). Даже способность к вычислению, к тому, чтобы рассуждать, считать и вычислять, кажется вплетённой в саму ткань мира, а не добавленной извне.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5324,7 +5324,7 @@
    ],
    "locales": {
     "ar": {
-     "text": "النهج علائقي بالمعنى الذي عرضه غوتفريد فيلهلم لايبنتس في مراسلاته مع صموئيل كلارك في 1715--1716 \\cite{leibniz-clarke1717,earman1989}: فالتركيب المتتابع ($\\circ$) يسجّل الترتيب الزمني للتعاقبات، والجداء أحادي الشكل والضفر ($\\otimes, \\sigma$) يسجّلان ترتيب التعايشات، ومبدأ هوية اللامتمايزات يساوي بين العمليات التي تتفق في كل اقتران أثري مغلق. وعلى جبر الضفائر لإيواهوري--هيكه ذي $n$ خيطًا $H_n(q)$ المزوَّد بأثر جونز--ماركوف $\\tau_q$ عند الوسيط $z = q^3/(q^2 + 1)$، ينعدم جذر الأثر $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ من أجل $n \\le 2$ ويكون غير صفري من أجل كل $n \\ge 3$، حيث يُعدِم التناظرُ المضاد ثلاثي الخيوط جميعَ الاقترانات الأثرية ويحول دون أي مسافة طيفية منتهية على $H_n(q)$ (<a0>تحلّل غرام</a0>). وبأخذ خارج القسمة على ذلك المثالي الصفري بالمعنى الجبري لإسرائيل م. غلفاند ومارك أ. نايمارك وإرفينغ إ. سيغال \\cite{gelfand-naimark1943,segal1947} نحصل، من أجل $q \\in \\mathbb{C}$ غير صفري مع $q^k \\neq 1$ ($k \\ge 1$)، على جبر تمبرلي--ليب المستوي $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>خارج قسمة تمبرلي--ليب على جذر الأثر</a1>)، الذي تستحث على فضاء حالاته الأمين أنصافُ النظيمات المترية الكمومية المتراصة لمارك أ. ريفل \\cite{rieffel1999} مترًا نقليًا منتهيًا من نوع كانتوروفيتش--روبنشتاين (<a2>أمانة خارج القسمة وفق ريفل</a2>). وخلافًا للميكانيكا العلائقية الكلاسيكية لجوليان ب. باربور وبرونو بيرتوتي \\cite{barbour-bertotti1982}، التي تأخذ خارج قسمة فضاء تشكيلات إقليدي قائم مسبقًا $\\mathbb{R}^{3N}$ على الحركات الصلبة، وخلافًا للميكانيكا الكمومية العلائقية لكارلو روفيلي \\cite{rovelli1996}، التي تفهرس متجهات حالات فضاء هلبرت بأزواج من الراصدين مع ترك المتر الزمكاني خارجيًا، فإن الكون الكمومي القابل للرصد لا يفترض أي متعدد شعب مكاني في البدء، ويفرض الاتساق بين الراصدين عبر دالّي الألياف المشترك $\\tau$. وفي المراحل اللاحقة، تُفضي هذه السلسلة العلائقية إلى متعددات شعب ثلاثية الأبعاد من نوع كوشي--ريمان التماسية المحدّبة زائفًا تحدّبًا صارمًا، تحمل حزمةُ الدائرة القانونية عليها المترَ اللورنتزي الحركي $(3, 1)$ لتشارلز ل. فيفرمان، بينما تبقى معادلات حقل أينشتاين الديناميكية على ذلك المتعدد الرباعي الأبعاد حدسية (<a3>الرفع اللورنتزي لحزمة الدائرة</a3>، <a4>الجاذبية وانبثاق الزمكان</a4>).",
+     "text": "هذا النهج علائقي بالمعنى الذي عرضه غوتفريد فيلهلم لايبنتس في مراسلاته مع صموئيل كلارك في 1715--1716 \\cite{leibniz-clarke1717,earman1989}: فالتركيب المتتابع ($\\circ$) يسجّل الترتيب الزمني للتعاقبات، والجداء أحادي الشكل والضفر ($\\otimes, \\sigma$) يسجّلان ترتيب التعايشات، ومبدأ هوية اللامتمايزات يساوي بين العمليات التي تتفق في كل اقتران أثري مغلق. وعلى جبر الضفائر لإيواهوري--هيكه ذي $n$ خيطًا $H_n(q)$ المزوَّد بأثر جونز--ماركوف $\\tau_q$ عند الوسيط $z = q^3/(q^2 + 1)$، ينعدم جذر الأثر $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ من أجل $n \\le 2$ ويكون غير صفري من أجل كل $n \\ge 3$، حيث يُعدِم التناظرُ المضاد ثلاثي الخيوط جميعَ الاقترانات الأثرية ويحول دون أي مسافة طيفية منتهية على $H_n(q)$ (<a0>تحلّل غرام</a0>). وبأخذ خارج القسمة على ذلك المثالي الصفري بالمعنى الجبري لإسرائيل م. غلفاند ومارك أ. نايمارك وإرفينغ إ. سيغال \\cite{gelfand-naimark1943,segal1947} نحصل، من أجل $q \\in \\mathbb{C}$ غير صفري مع $q^k \\neq 1$ ($k \\ge 1$)، على جبر تمبرلي--ليب المستوي $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>خارج قسمة تمبرلي--ليب على جذر الأثر</a1>)، الذي تستحث على فضاء حالاته الأمين أنصافُ النظيمات المترية الكمومية المتراصة لمارك أ. ريفل \\cite{rieffel1999} مترًا نقليًا منتهيًا من نوع كانتوروفيتش--روبنشتاين (<a2>أمانة خارج القسمة وفق ريفل</a2>). وخلافًا للميكانيكا العلائقية الكلاسيكية لجوليان ب. باربور وبرونو بيرتوتي \\cite{barbour-bertotti1982}، التي تأخذ خارج قسمة فضاء تشكيلات إقليدي قائم مسبقًا $\\mathbb{R}^{3N}$ على الحركات الصلبة، وخلافًا للميكانيكا الكمومية العلائقية لكارلو روفيلي \\cite{rovelli1996}، التي تفهرس متجهات حالات فضاء هلبرت بأزواج من الراصدين مع ترك المتر الزمكاني خارجيًا، فإن الكون الكمومي القابل للرصد لا يفترض أي متعدد شعب مكاني في البدء، ويفرض الاتساق بين الراصدين عبر دالّي الألياف المشترك $\\tau$. وفي المراحل اللاحقة، تُفضي هذه السلسلة العلائقية إلى متعددات شعب ثلاثية الأبعاد من نوع كوشي--ريمان التماسية المحدّبة زائفًا تحدّبًا صارمًا، تحمل حزمةُ الدائرة القانونية عليها المترَ اللورنتزي الحركي $(3, 1)$ لتشارلز ل. فيفرمان، بينما تبقى معادلات حقل أينشتاين الديناميكية على ذلك المتعدد الرباعي الأبعاد حدسية (<a3>الرفع اللورنتزي لحزمة الدائرة</a3>، <a4>الجاذبية وانبثاق الزمكان</a4>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5336,7 +5336,7 @@
      "candidates": []
     },
     "fr": {
-     "text": "Cette démarche est relationnelle au sens que Gottfried Wilhelm Leibniz a exposé dans sa correspondance de 1715--1716 avec Samuel Clarke \\cite{leibniz-clarke1717,earman1989} : la composition séquentielle ($\\circ$) enregistre l'ordre chronologique des successions, le produit monoïdal et le tressage ($\\otimes, \\sigma$) enregistrent l'ordre des coexistences, et le principe de l'identité des indiscernables identifie les processus qui coïncident sur tout accouplement de trace fermé. Sur l'algèbre de tresses d'Iwahori--Hecke à $n$ brins $H_n(q)$, munie de la trace de Jones--Markov $\\tau_q$ au paramètre $z = q^3/(q^2 + 1)$, le radical de la trace $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ s'annule pour $n \\le 2$ et est non nul pour tout $n \\ge 3$, cas où l'antisymétrisation à trois brins annule tous les accouplements de trace et interdit toute distance spectrale finie sur $H_n(q)$ (<a0>dégénérescence de Gram</a0>). Le quotient par cet idéal nul, au sens algébrique d'Israel M. Gelfand, Mark A. Naimark et Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, donne, pour $q \\in \\mathbb{C}$ non nul avec $q^k \\neq 1$ ($k \\ge 1$), l'algèbre planaire de Temperley--Lieb $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>quotient de Temperley--Lieb par le radical de la trace</a1>), sur l'espace d'états fidèle de laquelle les semi-normes de métrique quantique compacte de Marc A. Rieffel \\cite{rieffel1999} induisent une métrique de transport de Kantorovitch--Rubinstein finie (<a2>fidélité du quotient de Rieffel</a2>). Contrairement à la mécanique relationnelle classique de Julian B. Barbour et Bruno Bertotti \\cite{barbour-bertotti1982}, qui quotiente un espace de configuration euclidien préexistant $\\mathbb{R}^{3N}$ par les mouvements rigides, et contrairement à la mécanique quantique relationnelle de Carlo Rovelli \\cite{rovelli1996}, qui indexe les vecteurs d'état d'un espace de Hilbert par des paires d'observateurs tout en laissant la métrique d'espace-temps extérieure, un univers quantique observable ne pose aucune variété spatiale au départ et assure la cohérence entre observateurs au moyen du foncteur fibre partagé $\\tau$. En aval, cette chaîne relationnelle fournit des variétés de Cauchy--Riemann de contact de dimension trois, strictement pseudoconvexes, dont le fibré en cercles canonique porte la métrique lorentzienne cinématique $(3, 1)$ de Charles L. Fefferman, tandis que les équations dynamiques du champ d'Einstein sur cette variété de dimension quatre restent conjecturales (<a3>relèvement lorentzien au fibré en cercles</a3>, <a4>Gravitation et émergence de l'espace-temps</a4>).",
+     "text": "La démarche est relationnelle au sens que Gottfried Wilhelm Leibniz a exposé dans sa correspondance de 1715–1716 avec Samuel Clarke \\cite{leibniz-clarke1717,earman1989} : la composition séquentielle ($\\circ$) enregistre l'ordre chronologique des successions, le produit monoïdal et le tressage ($\\otimes, \\sigma$) enregistrent l'ordre des coexistences, et le principe de l'identité des indiscernables identifie les processus qui coïncident sur tout accouplement de trace fermé. Sur l'algèbre de tresses d'Iwahori–Hecke à $n$ brins $H_n(q)$, munie de la trace de Jones–Markov $\\tau_q$ au paramètre $z = q^3/(q^2 + 1)$, le radical de la trace $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ s'annule pour $n \\le 2$ et est non nul pour tout $n \\ge 3$, cas où l'antisymétrisation à trois brins annule tous les accouplements de trace et interdit toute distance spectrale finie sur $H_n(q)$ (<a0>dégénérescence de Gram</a0>). Le quotient par cet idéal nul, au sens algébrique d'Israel M. Gelfand, Mark A. Naimark et Irving E. Segal \\cite{gelfand-naimark1943,segal1947}, donne, pour $q \\in \\mathbb{C}$ non nul avec $q^k \\neq 1$ ($k \\ge 1$), l'algèbre planaire de Temperley–Lieb $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>quotient de Temperley–Lieb par le radical de la trace</a1>), sur l'espace d'états fidèle de laquelle les semi-normes de métrique quantique compacte de Marc A. Rieffel \\cite{rieffel1999} induisent une métrique de transport de Kantorovitch–Rubinstein finie (<a2>fidélité du quotient de Rieffel</a2>). Contrairement à la mécanique relationnelle classique de Julian B. Barbour et Bruno Bertotti \\cite{barbour-bertotti1982}, qui quotiente un espace de configuration euclidien préexistant $\\mathbb{R}^{3N}$ par les mouvements rigides, et contrairement à la mécanique quantique relationnelle de Carlo Rovelli \\cite{rovelli1996}, qui indexe les vecteurs d'état d'un espace de Hilbert par des paires d'observateurs tout en laissant la métrique d'espace-temps extérieure, un univers quantique observable ne pose aucune variété spatiale au départ et assure la cohérence entre observateurs au moyen du foncteur fibre partagé $\\tau$. En aval, cette chaîne relationnelle fournit des variétés de Cauchy–Riemann de contact de dimension trois, strictement pseudoconvexes, dont le fibré en cercles canonique porte la métrique lorentzienne cinématique $(3, 1)$ de Charles L. Fefferman, tandis que les équations dynamiques du champ d'Einstein sur cette variété de dimension quatre restent conjecturales (<a3>relèvement lorentzien au fibré en cercles</a3>, <a4>Gravitation et émergence de l'espace-temps</a4>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5363,7 +5363,7 @@
    ],
    "locales": {
     "ar": {
-     "text": "ثم تستعيد اللغة الفئوية، بوصفها قطعًا داخلية من البنية، المفاهيمَ التي تصف ميكانيكا الكون. فمؤثر ديراك اتصالٌ ملتوٍ بالتدفق الزمني الداخلي للنظام نفسه (<a0>مؤثر ديراك الفئوي</a0>)؛ واللاغرانجي تشاكل ذاتي مبني منه، والفعل أثر ذلك التشاكل الذاتي، أي التكامل الفئوي (<a1>الفعل الفئوي</a1>)؛ والانحناء، والحقل المعياري، وتيار المادة عملياتٌ بعينها في الفئة. وكلٌّ منها إنشاءٌ تسمح به المسلّمات، لا مدخلٌ مستعار من القاموس الكلاسيكي.",
+     "text": "ثم تستعيد اللغة الفئوية، بوصفها قطعًا داخلية من البنية، المفاهيمَ التي تصف ميكانيكا الكون. فمؤثر ديراك اتصالٌ ملتوٍ بالتدفق الزمني الداخلي للنظام نفسه (<a0>مؤثر ديراك الفئوي</a0>)؛ واللاغرانجي تشاكل ذاتي مبني منه، والفعل هو أثر ذلك التشاكل الذاتي، أي التكامل الفئوي (<a1>الفعل الفئوي</a1>)؛ والانحناء، والحقل المعياري، وتيار المادة عملياتٌ بعينها في الفئة. وكلٌّ منها إنشاءٌ تسمح به المسلّمات، لا مدخلٌ مستعار من القاموس الكلاسيكي.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5375,7 +5375,7 @@
      "candidates": []
     },
     "fr": {
-     "text": "Le langage catégorique retrouve alors, comme pièces internes de la structure, les concepts qui décrivent la mécanique d'un univers. L'opérateur de Dirac est une connexion tordue par le flot temporel interne propre au système (<a0>opérateur de Dirac catégorique</a0>) ; le lagrangien est un endomorphisme construit à partir de celui-ci, et l'action est la trace de cet endomorphisme, l'intégrale catégorique (<a1>action catégorique</a1>) ; la courbure, le champ de jauge et le courant de matière sont des processus déterminés de la catégorie. Chacun est une construction que les axiomes autorisent, et non une entrée empruntée au dictionnaire classique.",
+     "text": "Le langage catégorique retrouve alors, comme pièces internes de la structure, les concepts qui décrivent la mécanique d'un univers. L'opérateur de Dirac est une connexion tordue par le flot temporel interne propre au système (<a0>opérateur de Dirac catégorique</a0>) ; le lagrangien est un endomorphisme construit à partir de lui, et l'action est la trace de cet endomorphisme, l'intégrale catégorique (<a1>action catégorique</a1>) ; la courbure, le champ de jauge et le courant de matière sont des processus déterminés de la catégorie. Chacun est une construction que les axiomes autorisent, et non une entrée empruntée au dictionnaire classique.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -5387,7 +5387,7 @@
      "candidates": []
     },
     "zh": {
-     "text": "随后，范畴语言将描述一个宇宙力学的那些概念作为结构的内部组成部分复现出来。狄拉克算子是由系统自身内部时间流扭曲的联络（<a0>范畴狄拉克算子</a0>）；拉格朗日量是由它构造出的一个自同态，而作用量是该自同态的迹，即范畴积分（<a1>范畴作用量</a1>）；曲率、规范场与物质流是范畴中的特定过程。每一者都是公理所允许的构造，而非从经典词典中借来的条目。",
+     "text": "随后，范畴语言将描述一个宇宙力学的那些概念作为结构的内部组成部分复现出来。狄拉克算子是由系统自身内部时间流扭曲的联络（<a0>范畴狄拉克算子</a0>）；拉格朗日量是由它构造的一个自同态，而作用量是该自同态的迹，即范畴积分（<a1>范畴作用量</a1>）；曲率、规范场与物质流是范畴中的特定过程。每一者都是公理所允许的构造，而非从经典词典中借来的条目。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6104,31 +6104,31 @@
    ],
    "locales": {
     "ar": {
-     "text": "نقطة الانطلاق مجموعة من الأرصاد عن كيفية تفاعل الراصد مع العالم. فالألوان تُرى، وثلاثة منها تمتزج لتنتج الأبيض. ويتحرك الراصد ويدور وينظر من زوايا مختلفة، ومع ذلك لا تعتمد الأشياء المقيسة على موضع وقوف الراصد أو الجهة التي يواجهها. والزمن يجري في اتجاه واحد، والراصدون محمولون معه. والبنية الثلاثية تتكرر في أرجاء الطبيعة (ثلاثة ألوان، وثلاثة أجيال من المادة، ويدوانية ثلاثية) بإلحاح يمنع أن تكون مصادفة؛ فهي تستدعي تفسيرًا لا اشتراطًا. وراصدون كثيرون يتقاسمون عالمًا واحدًا: فلا يضيء كلٌّ منهم كونًا خاصًا، بل يجوبون مشهدًا مشتركًا.",
+     "text": "نقطة الانطلاق مجموعة من الأرصاد عن كيفية تفاعل الراصد مع العالم. فالألوان تُرى، وثلاثة منها تمتزج لتنتج الأبيض. ويتحرك الراصد ويدور وينظر من زوايا مختلفة، ومع ذلك لا تعتمد الأشياء المقيسة على موضع وقوف الراصد أو الجهة التي يواجهها. والزمن يجري في اتجاه واحد، والراصدون محمولون معه. والبنية الثلاثية تتكرر في أرجاء الطبيعة (ثلاثة ألوان، وثلاثة أجيال من المادة، ويدوانية ثلاثية) بإلحاح يمنع أن تكون مصادفة؛ فهي تستدعي تفسيرًا لا اشتراطًا. والراصدون الكثيرون يتقاسمون عالمًا واحدًا: فلا يضيء كلٌّ منهم كونًا خاصًا، بل يجوبون مشهدًا مشتركًا.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El punto de partida es un conjunto de observaciones sobre cómo interactúa un observador con el mundo. Se ven colores, y tres de ellos se mezclan para producir el blanco. Un observador se desplaza, gira y mira desde distintos ángulos y, sin embargo, lo que mide no depende de dónde se sitúe ni de hacia dónde mire. El tiempo fluye en una dirección, y los observadores son arrastrados con él. La estructura triple reaparece en toda la naturaleza (tres colores, tres generaciones de materia, quiralidad triple) con demasiada insistencia para ser una coincidencia; reclama una explicación más que una estipulación. Muchos observadores comparten un único mundo: no iluminan cada uno un universo privado, sino que recorren un paisaje común.",
+     "text": "El punto de partida es un conjunto de observaciones sobre cómo interactúa un observador con el mundo. Se ven colores, y tres de ellos se mezclan para producir el blanco. Un observador se desplaza, gira y mira desde distintos ángulos y, sin embargo, lo que mide no depende de dónde se sitúe ni de hacia dónde mire. El tiempo fluye en una dirección, y los observadores son arrastrados con él. La estructura triple reaparece en toda la naturaleza (tres colores, tres generaciones de materia, quiralidad triple) con demasiada insistencia para ser una coincidencia; reclama una explicación más que una estipulación. Muchos observadores comparten un mismo mundo: no iluminan cada uno un universo privado, sino que recorren un paisaje común.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le point de départ est un ensemble d'observations sur la manière dont un observateur interagit avec le monde. On voit des couleurs, et trois d'entre elles se mélangent pour produire le blanc. Un observateur se déplace, tourne sur lui-même et regarde sous différents angles, et pourtant ce qui est mesuré ne dépend ni de l'endroit où il se tient ni de la direction dans laquelle il est tourné. Le temps s'écoule dans une seule direction, et les observateurs sont emportés avec lui. Une structure ternaire revient partout dans la nature (trois couleurs, trois générations de matière, une chiralité d'ordre trois) avec trop d'insistance pour être une coïncidence ; elle appelle une explication plutôt qu'une stipulation. Plusieurs observateurs partagent un même monde : ils n'éclairent pas chacun un univers privé, mais parcourent un paysage commun.",
+     "text": "Le point de départ est un ensemble d'observations sur la manière dont un observateur interagit avec le monde. On voit des couleurs, et trois d'entre elles se mélangent pour produire le blanc. Un observateur se déplace, tourne sur lui-même et regarde sous différents angles, et pourtant ce qu'il mesure ne dépend ni de l'endroit où il se tient ni de la direction dans laquelle il regarde. Le temps s'écoule dans une seule direction, et les observateurs sont emportés avec lui. Une structure ternaire revient partout dans la nature (trois couleurs, trois générations de matière, une chiralité d'ordre trois) avec trop d'insistance pour être une coïncidence ; elle appelle une explication plutôt qu'une stipulation. De nombreux observateurs partagent un même monde : ils n'éclairent pas chacun un univers privé, mais parcourent un paysage commun.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Отправная точка — набор наблюдений о том, как наблюдатель взаимодействует с миром. Мы видим цвета, и три из них при смешении дают белый. Наблюдатель перемещается, поворачивается и смотрит под разными углами, и всё же измеряемое не зависит от того, где он стоит и куда обращён. Время течёт в одном направлении, и наблюдатели увлекаются им. Трёхкратная структура повторяется в природе повсюду (три цвета, три поколения материи, трёхкратная киральность) слишком настойчиво, чтобы быть совпадением; она требует объяснения, а не постулирования. Многие наблюдатели разделяют один мир: каждый из них не освещает свою частную вселенную, а ориентируется в общем ландшафте.",
+     "text": "Отправная точка — набор наблюдений о том, как наблюдатель взаимодействует с миром. Мы видим цвета, и три из них при смешении дают белый. Наблюдатель перемещается, поворачивается и смотрит под разными углами, и всё же измеряемое не зависит от того, где он стоит и куда обращён. Время течёт в одном направлении, и наблюдатели увлекаются им. Трёхкратная структура повторяется в природе повсюду (три цвета, три поколения материи, трёхкратная киральность) слишком настойчиво, чтобы быть совпадением; она требует объяснения, а не постулирования. Множество наблюдателей разделяют один мир: каждый из них не освещает свою частную вселенную, а ориентируется в общем ландшафте.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "出发点是关于观测者如何与世界相互作用的一组观测。我们看见颜色，其中三种混合产生白色。观测者四处移动、旋转并从不同角度观看，然而所测之物并不依赖于观测者站在何处或面朝何方。时间朝一个方向流动，观测者随之而行。三重结构在自然中反复出现（三种颜色、三代物质、三重手征性），其执着程度不像是巧合；它要求的是解释而非规定。众多观测者共享同一个世界：他们并非各自照亮一个私人的宇宙，而是在一片共同的地景中行进。",
+     "text": "出发点是关于观测者如何与世界相互作用的一组观测。我们看见颜色，其中三种混合产生白色。观测者四处移动、旋转并从不同角度观看，然而所测之物并不依赖于观测者站在何处或面朝何方。时间朝一个方向流动，观测者随之而行。三重结构在自然中反复出现（三种颜色、三代物质、三重手征性），其执着程度不像是巧合；它要求的是解释而非规定。众多观测者共享一个世界：他们并非各自照亮一个私人的宇宙，而是在一片共同的地景中行进。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6849,31 +6849,31 @@
    ],
    "locales": {
     "ar": {
-     "text": "حيث $\\mathrm{Vol}(4_1)$ هو الحجم الزائدي لمتمِّم عقدة الرقم ثمانية، و$F_{\\mathrm{Bor}}$ هو المرصود البوروميّ لكلمة ضفيرة البروتون (<a0>المرصود البوروميّ</a0>). وتُبقى العلاقة الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ معايرةً بديلةً موسومةً بوصفها كذلك، لا اشتقاقًا (<a1>مدخلات المعايرة</a1>). وتُناقَش المعايرة أدناه.",
+     "text": "حيث $\\mathrm{Vol}(4_1)$ هو الحجم الزائدي لمتمِّم عقدة الرقم ثمانية، و$F_{\\mathrm{Bor}}$ هو المرصود البوروميّ لكلمة الضفيرة الخاصة بالبروتون (<a0>المرصود البوروميّ</a0>). أما العلاقة الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ فيُحتفَظ بها معايرةً بديلة موسومة، لا اشتقاقًا (<a1>مدخلات المعايرة</a1>). وتُناقَش المعايرة أدناه.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "donde $\\mathrm{Vol}(4_1)$ es el volumen hiperbólico del complemento del nudo en forma de ocho y $F_{\\mathrm{Bor}}$ es el observable borromeo de la palabra de trenza del protón (<a0>observable borromeo</a0>). La relación anterior $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ se conserva como calibración alternativa etiquetada, no como derivación (<a1>entradas de calibración</a1>). La calibración se discute más adelante.",
+     "text": "donde $\\mathrm{Vol}(4_1)$ es el volumen hiperbólico del complemento del nudo en forma de ocho y $F_{\\mathrm{Bor}}$ es el observable borromeo de la palabra de trenza del protón (<a0>observable borromeo</a0>). La relación más antigua $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ se conserva como calibración alternativa etiquetada, no como derivación (<a1>entradas de calibración</a1>). La calibración se discute más adelante.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "où $\\mathrm{Vol}(4_1)$ est le volume hyperbolique du complémentaire du nœud de huit et $F_{\\mathrm{Bor}}$ est l'observable borroméenne du mot de tresse du proton (<a0>observable borroméenne</a0>). L'ancienne relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ est conservée comme étalonnage alternatif explicitement signalé comme tel, et non comme dérivation (<a1>données d'étalonnage</a1>). L'étalonnage est examiné plus loin.",
+     "text": "où $\\mathrm{Vol}(4_1)$ est le volume hyperbolique du complémentaire du nœud de huit et $F_{\\mathrm{Bor}}$ l'observable borroméenne du mot de tresse du proton (<a0>observable borroméenne</a0>). L'ancienne relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ est conservée comme étalonnage alternatif étiqueté, et non comme dérivation (<a1>données d'étalonnage</a1>). L'étalonnage est examiné plus loin.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "где $\\mathrm{Vol}(4_1)$ — гиперболический объём дополнения узла «восьмёрка», а $F_{\\mathrm{Bor}}$ — борромеева наблюдаемая косового слова протона (<a0>борромеева наблюдаемая</a0>). Прежнее соотношение $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ сохранено как помеченная альтернативная калибровка, а не вывод (<a1>калибровочные входные данные</a1>). Калибровка обсуждается ниже.",
+     "text": "где $\\mathrm{Vol}(4_1)$ — гиперболический объём дополнения узла «восьмёрка», а $F_{\\mathrm{Bor}}$ — борромеева наблюдаемая косового слова протона (<a0>борромеева наблюдаемая</a0>). Прежнее соотношение $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ сохраняется как помеченная альтернативная калибровка, а не вывод (<a1>калибровочные входные данные</a1>). Калибровка обсуждается ниже.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "其中 $\\mathrm{Vol}(4_1)$ 是八字结补空间的双曲体积，$F_{\\mathrm{Bor}}$ 是质子辫字的博罗梅安可观测量（<a0>博罗梅安可观测量</a0>）。较早的关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ 作为带标注的另一种标定保留，而非一种推导（<a1>标定输入</a1>）。标定将在下文讨论。",
+     "text": "其中 $\\mathrm{Vol}(4_1)$ 是八字结补空间的双曲体积，$F_{\\mathrm{Bor}}$ 是质子辫字的博罗梅安可观测量（<a0>博罗梅安可观测量</a0>）。较早的关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^{2}$ 作为一个带标注的备选标定而保留，而非一项推导（<a1>标定输入</a1>）。标定将在下文讨论。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6888,7 +6888,7 @@
    ],
    "locales": {
     "ar": {
-     "text": "حيث $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ هو المقطع المرافق. واللاغرانجي موجود ووحيد متى اختيرت $\\nabla$ و$\\psi$ و$q$ و$\\xi$. و<a0>الفعل الفئوي</a0> هو أثره،",
+     "text": "حيث $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ هو المقطع المرافق. ويوجد اللاغرانجي ويكون وحيدًا متى اختيرت $\\nabla$ و$\\psi$ و$q$ و$\\xi$. و<a0>الفعل الفئوي</a0> هو أثره،",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6900,7 +6900,7 @@
      "candidates": []
     },
     "fr": {
-     "text": "où $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ est la section adjointe. Le lagrangien existe et est unique dès que $\\nabla$, $\\psi$, $q$ et $\\xi$ sont choisis. L'<a0>action catégorique</a0> en est la trace,",
+     "text": "où $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ est la section adjointe. Le lagrangien existe et est unique dès lors que $\\nabla$, $\\psi$, $q$ et $\\xi$ sont choisis. L'<a0>action catégorique</a0> en est la trace,",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -6912,7 +6912,7 @@
      "candidates": []
     },
     "zh": {
-     "text": "其中 $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ 为伴随截面。一旦选定 $\\nabla$、$\\psi$、$q$ 与 $\\xi$，拉格朗日量便存在且唯一。<a0>范畴作用量</a0>是它的迹，",
+     "text": "其中 $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ 为伴随截面。一旦选定 $\\nabla$、$\\psi$、$q$ 与 $\\xi$，该拉格朗日量便存在且唯一。<a0>范畴作用量</a0>是它的迹，",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -7069,6 +7069,1924 @@
     },
     "zh": {
      "text": "扭率 $0$；中性交叉对",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Overview",
+   "hash": "3b4b9aac51d038eb",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نظرة عامة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Panorama general",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Vue d'ensemble",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обзор",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "概述",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The aether parameter",
+   "hash": "a179c1506c375d2a",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسيط الأثير",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El parámetro del éter",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le paramètre d'éther",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Параметр эфира",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太参数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Why not the real numbers",
+   "hash": "33f71dbde640156b",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لماذا ليست الأعداد الحقيقية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Por qué no los números reales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pourquoi pas les nombres réels",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Почему не вещественные числа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "为何不用实数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "State space and knots",
+   "hash": "52b2effe364fcc0a",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فضاء الحالات والعقد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Espacio de estados y nudos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Espace d'états et nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пространство состояний и узлы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "状态空间与纽结",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "From structure to numbers",
+   "hash": "f98c0f4da01ecacd",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "من البنية إلى الأعداد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "De la estructura a los números",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "De la structure aux nombres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "От структуры к числам",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "从结构到数值",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Mathematics and measurement",
+   "hash": "d6618570e3ecedba",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الرياضيات والقياس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Matemáticas y medición",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mathématiques et mesure",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Математика и измерение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "数学与测量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Chapter overview",
+   "hash": "d9d66a4131b725a0",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/introduction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نظرة عامة على الفصل",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Panorama del capítulo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Aperçu des chapitres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обзор глав",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本章概览",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Part I: Foundations. This paper's destination is a concise table of dimensionless quantities set against measured constants—lepton and :refterm[meson]{#categorical-meson} mass ratios, the electroweak scale, the fine-structure constant—each computed from one algebraic skeleton and a single :refterm[aether parameter]{#aether-parameter} (<a0>Table</a0>). That skeleton is the subject of Part I.",
+   "hash": "99c530e617d7ae1f",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجزء الأول: الأسس. وجهة هذه الورقة جدولٌ موجز لكميات لابُعدية موضوعة في مقابل الثوابت المقيسة — نسب كتل اللبتونات و:refterm[الميزونات]{#categorical-meson}، والمقياس الكهروضعيف، وثابت البنية الدقيقة — كلٌّ منها محسوب من هيكل جبري واحد و:refterm[وسيط أثير]{#aether-parameter} واحد (<a0>الجدول</a0>). وذلك الهيكل هو موضوع الجزء الأول.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Parte I: Fundamentos. El destino de este artículo es una tabla concisa de magnitudes adimensionales confrontadas con constantes medidas —cocientes de masas de leptones y :refterm[mesones]{#categorical-meson}, la escala electrodébil, la constante de estructura fina—, cada una calculada a partir de un único esqueleto algebraico y un único :refterm[parámetro del éter]{#aether-parameter} (<a0>Tabla</a0>). Ese esqueleto es el objeto de la Parte I.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Partie I : Fondements. La destination de cet article est un tableau concis de grandeurs sans dimension confrontées aux constantes mesurées — rapports de masses des leptons et des :refterm[mésons]{#categorical-meson}, échelle électrofaible, constante de structure fine —, chacune calculée à partir d'un même squelette algébrique et d'un unique :refterm[paramètre d'éther]{#aether-parameter} (<a0>Tableau</a0>). Ce squelette est l'objet de la partie I.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Часть I: Основания. Конечная цель статьи — компактная таблица безразмерных величин, сопоставленных с измеренными постоянными, — отношения масс лептонов и :refterm[мезонов]{#categorical-meson}, электрослабый масштаб, постоянная тонкой структуры, — каждая из которых вычислена из одного алгебраического каркаса и единственного :refterm[параметра эфира]{#aether-parameter} (<a0>Таблица</a0>). Этот каркас и составляет предмет части I.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "第一部分：基础。本文的目的地是一张简洁的表格，将无量纲量与测得的常数相对照——轻子与:refterm[介子]{#categorical-meson}质量比、电弱能标、精细结构常数——每一项都由同一个代数骨架和单一的:refterm[以太参数]{#aether-parameter}计算得出（<a0>表</a0>）。这一骨架就是第一部分的主题。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>Quantum Universes</a0> introduces the :refterm[quantum universe]{#quantum-universe} (QU): the algebraic skeleton encoded in the rigid triple",
+   "hash": "de05b76e47885f13",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يقدّم <a0>الأكوان الكمومية</a0> :refterm[الكونَ الكمومي]{#quantum-universe} (QU): الهيكل الجبري المرمَّز في الثلاثية الصلبة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>Universos cuánticos</a0> introduce el :refterm[universo cuántico]{#quantum-universe} (QU): el esqueleto algebraico codificado en la terna rígida",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>Univers quantiques</a0> introduit l':refterm[univers quantique]{#quantum-universe} (QU) : le squelette algébrique encodé dans le triplet rigide",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Квантовые вселенные</a0> вводит :refterm[квантовую вселенную]{#quantum-universe} (QU): алгебраический каркас, закодированный в жёсткой тройке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>量子宇宙</a0>引入:refterm[量子宇宙]{#quantum-universe}（QU）：编码于刚性三元组中的代数骨架",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "comprising a :refterm[rigid monoidal category]{#rigid-monoidal-category} $\\mathbf{C}$, a Frobenius–Hopf object $A$, and a fibre functor $\\tau$. The Frobenius trace $\\int_A \\colon A \\to \\mathbf{1}$ acts as categorical integration, assigning a scalar to each algebra element. Coupled with Kähler differentials, it supplies the algebra with both integration and differentiation. The Frobenius self-duality $A \\cong A^{\\vee}$ guarantees their compatibility: integrating then differentiating agrees with differentiating then integrating. Information is conserved. From this triple come the Frobenius relation, the dagger involution, and the Tannaka–Krein reconstruction of the symmetry group.",
+   "hash": "ee286c2b439b7072",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المؤلَّفة من :refterm[فئة أحادية الشكل صلبة]{#rigid-monoidal-category} $\\mathbf{C}$، وكائن فروبينيوس–هوبف $A$، ودالّي الألياف $\\tau$. ويعمل أثر فروبينيوس $\\int_A \\colon A \\to \\mathbf{1}$ بوصفه تكاملًا فئويًا، يسند قيمة قياسية إلى كل عنصر من عناصر الجبر. وباقترانه بتفاضليات كيلر، يزوِّد الجبرَ بالتكامل والتفاضل معًا. وتضمن الثنوية الذاتية لفروبينيوس $A \\cong A^{\\vee}$ توافقهما: فالتكامل ثم التفاضل يتفق مع التفاضل ثم التكامل. والمعلومات محفوظة. ومن هذه الثلاثية تنشأ علاقة فروبينيوس، والتبديل الالتفافي الخنجري، وإعادة بناء زمرة التناظر وفق تاناكا–كرين.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "que consta de una :refterm[categoría monoidal rígida]{#rigid-monoidal-category} $\\mathbf{C}$, un objeto de Frobenius–Hopf $A$ y un funtor fibra $\\tau$. La traza de Frobenius $\\int_A \\colon A \\to \\mathbf{1}$ actúa como integración categórica y asigna un escalar a cada elemento del álgebra. Junto con las diferenciales de Kähler, dota al álgebra tanto de integración como de diferenciación. La autodualidad de Frobenius $A \\cong A^{\\vee}$ garantiza su compatibilidad: integrar y después diferenciar coincide con diferenciar y después integrar. La información se conserva. De esta terna proceden la relación de Frobenius, la involución daga y la reconstrucción de Tannaka–Krein del grupo de simetría.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "constitué d'une :refterm[catégorie monoïdale rigide]{#rigid-monoidal-category} $\\mathbf{C}$, d'un objet de Frobenius–Hopf $A$ et d'un foncteur fibre $\\tau$. La trace de Frobenius $\\int_A \\colon A \\to \\mathbf{1}$ joue le rôle d'une intégration catégorique, en associant un scalaire à chaque élément de l'algèbre. Couplée aux différentielles de Kähler, elle munit l'algèbre à la fois d'une intégration et d'une différentiation. L'autodualité de Frobenius $A \\cong A^{\\vee}$ garantit leur compatibilité : intégrer puis différentier revient à différentier puis intégrer. L'information est conservée. De ce triplet découlent la relation de Frobenius, l'involution dague et la reconstruction de Tannaka–Krein du groupe de symétrie.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "состоящей из :refterm[жёсткой моноидальной категории]{#rigid-monoidal-category} $\\mathbf{C}$, объекта Фробениуса–Хопфа $A$ и функтора слоя $\\tau$. След Фробениуса $\\int_A \\colon A \\to \\mathbf{1}$ играет роль категорного интегрирования, сопоставляя каждому элементу алгебры скаляр. Вместе с кэлеровыми дифференциалами он наделяет алгебру и интегрированием, и дифференцированием. Самодвойственность Фробениуса $A \\cong A^{\\vee}$ гарантирует их согласованность: интегрирование с последующим дифференцированием совпадает с дифференцированием с последующим интегрированием. Информация сохраняется. Из этой тройки возникают соотношение Фробениуса, кинжальная инволюция и реконструкция группы симметрий по Таннаке–Крейну.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "它由一个:refterm[刚性幺半范畴]{#rigid-monoidal-category} $\\mathbf{C}$、一个弗罗贝尼乌斯–霍普夫对象 $A$ 和一个纤维函子 $\\tau$ 组成。弗罗贝尼乌斯迹 $\\int_A \\colon A \\to \\mathbf{1}$ 起着范畴积分的作用，为每个代数元赋予一个标量。与凯勒微分相结合，它使该代数同时具备积分与微分。弗罗贝尼乌斯自对偶 $A \\cong A^{\\vee}$ 保证二者相容：先积分后微分与先微分后积分的结果一致。信息是守恒的。由这一三元组得出弗罗贝尼乌斯关系、匕首对合，以及对称群的坦纳卡–克赖因重构。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>Quantum Observable Universes</a0> imposes exactly three cohomological constraints—observability, measurability, and volume—promoting the QU to a :refterm[quantum observable universe]{#quantum-observable-universe} (QOU). The volume axiom formalises size: the non-degenerate trace $\\int_A$ provides a volume form, so volume is not an external assumption. Self-duality within this constrained space forces the gauge group $G = \\mathrm{SU}_2(R)$, a coordinate $q$, and an ordering direction; the genus of the state space is then fixed at four by the :refterm[Descartes condition]{#archimedean-condition} rather than forced by self-duality. The QOU manifests as the archimedean tuple",
+   "hash": "ccd6ad1782bcbd88",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يفرض <a0>الأكوان الكمومية القابلة للرصد</a0> ثلاثة قيود كوهومولوجية بالضبط — قابلية الرصد، وقابلية القياس، والحجم — فيرقّي QU إلى :refterm[كون كمومي قابل للرصد]{#quantum-observable-universe} (QOU). وتصوغ مسلّمة الحجم مفهومَ الحجم صوريًا: فالأثر غير المتحلِّل $\\int_A$ يوفّر صيغة حجم، فلا يكون الحجم افتراضًا خارجيًا. وتفرض الثنوية الذاتية ضمن هذا الفضاء المقيَّد الزمرةَ المعيارية $G = \\mathrm{SU}_2(R)$، وإحداثيًا $q$، واتجاهَ ترتيب؛ ثم يُثبَّت جنس فضاء الحالات عند أربعة بـ:refterm[شرط ديكارت]{#archimedean-condition} لا بفعل الثنوية الذاتية. ويتجلّى QOU في الصفّ الأرخميدي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>Universos cuánticos observables</a0> impone exactamente tres restricciones cohomológicas —observabilidad, medibilidad y volumen— que promueven el QU a un :refterm[universo cuántico observable]{#quantum-observable-universe} (QOU). El axioma de volumen formaliza el tamaño: la traza no degenerada $\\int_A$ proporciona una forma de volumen, de modo que el volumen no es una hipótesis externa. La autodualidad dentro de este espacio restringido fuerza el grupo de gauge $G = \\mathrm{SU}_2(R)$, una coordenada $q$ y una dirección de orden; el género del espacio de estados queda entonces fijado en cuatro por la :refterm[condición de Descartes]{#archimedean-condition}, y no forzado por la autodualidad. El QOU se manifiesta como la tupla arquimediana",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>Univers quantiques observables</a0> impose exactement trois contraintes cohomologiques — observabilité, mesurabilité et volume — qui promeuvent le QU au rang d':refterm[univers quantique observable]{#quantum-observable-universe} (QOU). L'axiome de volume formalise la taille : la trace non dégénérée $\\int_A$ fournit une forme volume, de sorte que le volume n'est pas une hypothèse extérieure. L'autodualité au sein de cet espace contraint impose le groupe de jauge $G = \\mathrm{SU}_2(R)$, une coordonnée $q$ et une direction d'ordre ; le genre de l'espace d'états est alors fixé à quatre par la :refterm[condition de Descartes]{#archimedean-condition}, plutôt qu'imposé par l'autodualité. Le QOU se manifeste sous la forme du quadruplet archimédien",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Квантовые наблюдаемые вселенные</a0> налагает ровно три когомологических ограничения — наблюдаемость, измеримость и объём, — превращая QU в :refterm[квантовую наблюдаемую вселенную]{#quantum-observable-universe} (QOU). Аксиома объёма формализует размер: невырожденный след $\\int_A$ задаёт форму объёма, так что объём не является внешним предположением. Самодвойственность в этом ограниченном пространстве вынуждает калибровочную группу $G = \\mathrm{SU}_2(R)$, координату $q$ и направление упорядочения; род пространства состояний затем фиксируется равным четырём :refterm[условием Декарта]{#archimedean-condition}, а не вынуждается самодвойственностью. QOU проявляется как архимедов кортеж",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>量子可观测宇宙</a0>恰好施加三个上同调约束——可观测性、可测量性与体积——将 QU 提升为:refterm[量子可观测宇宙]{#quantum-observable-universe}（QOU）。体积公理将“大小”形式化：非退化迹 $\\int_A$ 提供一个体积形式，因此体积并非外加的假设。在这一受约束空间内的自对偶性迫使规范群为 $G = \\mathrm{SU}_2(R)$，并给出一个坐标 $q$ 与一个序方向；状态空间的亏格随后由:refterm[笛卡儿条件]{#archimedean-condition}确定为四，而非由自对偶性所迫使。QOU 体现为阿基米德元组",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>Models of QOUs</a0> examines concrete archimedean, $p$-adic, and finite-field realisations. The archimedean model maps directly to physical reality; non-archimedean models supply arithmetic analogues. This establishes the genus-four state space—:refterm[Bring's surface]{#brings-surface}.",
+   "hash": "bbcdd24529c4383a",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يتناول <a0>نماذج QOU</a0> تحقيقاتٍ ملموسة أرخميدية، و$p$-أدية، وعلى حقول منتهية. فالنموذج الأرخميدي يقابل الواقع الفيزيائي مباشرة؛ والنماذج غير الأرخميدية تقدّم نظائر حسابية. وبهذا يُرسى فضاء الحالات ذو الجنس أربعة — :refterm[سطح برينغ]{#brings-surface}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>Modelos de QOU</a0> examina realizaciones concretas arquimedianas, $p$-ádicas y sobre cuerpos finitos. El modelo arquimediano se corresponde directamente con la realidad física; los modelos no arquimedianos aportan análogos aritméticos. Esto establece el espacio de estados de género cuatro: la :refterm[superficie de Bring]{#brings-surface}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>Modèles de QOU</a0> examine des réalisations concrètes archimédiennes, $p$-adiques et sur des corps finis. Le modèle archimédien correspond directement à la réalité physique ; les modèles non archimédiens fournissent des analogues arithmétiques. On établit ainsi l'espace d'états de genre quatre : la :refterm[surface de Bring]{#brings-surface}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Модели QOU</a0> рассматривает конкретные архимедовы, $p$-адические реализации и реализации над конечными полями. Архимедова модель непосредственно отображается на физическую реальность; неархимедовы модели дают арифметические аналоги. Это задаёт пространство состояний рода четыре — :refterm[поверхность Бринга]{#brings-surface}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>QOU 的模型</a0>考察具体的阿基米德、$p$-进与有限域实现。阿基米德模型直接对应于物理实在；非阿基米德模型则提供算术上的类比。由此确立了亏格四的状态空间——:refterm[布林曲面]{#brings-surface}。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>Lifting and Descent</a0> resolves global extensions of local categorical data. The :refterm[quantum lifting condition]{#yekutieli-lifting-condition} states that an object admits a lift if and only if its obstruction class $\\kappa(x) \\in H^2(S, B)$ vanishes. The :refterm[descent involution]{#descent-involution} $\\hat{\\tau}$ decomposes the algebra into observable (descended) and pre-observable (transient) modes. The lifting obstructions reduce to the genus of the base curve: $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ with $g \\geq 1$, and the Descartes condition fixes $g = 4$. The Kummer exact sequence filtrates the obstruction space, revealing an obstruction that vanishes at the levels $n \\mid \\chi(A)$ and persists at every other level.",
+   "hash": "10a78ab4bb4b8cd4",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يحلّ <a0>الرفع والنزول</a0> مسألةَ التمديدات الشاملة للمعطيات الفئوية المحلية. فـ:refterm[شرط الرفع الكمومي]{#yekutieli-lifting-condition} ينص على أن الكائن يقبل رفعًا إذا وفقط إذا انعدم صنف عائقه $\\kappa(x) \\in H^2(S, B)$. ويفكِّك :refterm[التبديل الالتفافي للنزول]{#descent-involution} $\\hat{\\tau}$ الجبرَ إلى أنماط قابلة للرصد (نازلة) وأنماط سابقة للرصد (عابرة). وتؤول عوائق الرفع إلى جنس منحنى القاعدة: $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ مع $g \\geq 1$، ويثبِّت شرطُ ديكارت $g = 4$. وترشِّح متتالية كومر التامة فضاءَ العوائق، كاشفةً عن عائق ينعدم عند المستويات $n \\mid \\chi(A)$ ويستمر عند كل مستوى آخر.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>Levantamiento y descenso</a0> resuelve las extensiones globales de datos categóricos locales. La :refterm[condición cuántica de levantamiento]{#yekutieli-lifting-condition} establece que un objeto admite un levantamiento si y solo si su clase de obstrucción $\\kappa(x) \\in H^2(S, B)$ se anula. La :refterm[involución de descenso]{#descent-involution} $\\hat{\\tau}$ descompone el álgebra en modos observables (descendidos) y preobservables (transitorios). Las obstrucciones al levantamiento se reducen al género de la curva base: $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ con $g \\geq 1$, y la condición de Descartes fija $g = 4$. La sucesión exacta de Kummer filtra el espacio de obstrucciones y revela una obstrucción que se anula en los niveles $n \\mid \\chi(A)$ y persiste en todos los demás niveles.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>Relèvement et descente</a0> traite des extensions globales de données catégoriques locales. La :refterm[condition quantique de relèvement]{#yekutieli-lifting-condition} énonce qu'un objet admet un relèvement si et seulement si sa classe d'obstruction $\\kappa(x) \\in H^2(S, B)$ s'annule. L':refterm[involution de descente]{#descent-involution} $\\hat{\\tau}$ décompose l'algèbre en modes observables (descendus) et pré-observables (transitoires). Les obstructions au relèvement se ramènent au genre de la courbe de base : $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ avec $g \\geq 1$, et la condition de Descartes fixe $g = 4$. La suite exacte de Kummer filtre l'espace des obstructions et fait apparaître une obstruction qui s'annule aux niveaux $n \\mid \\chi(A)$ et persiste à tous les autres niveaux.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Подъём и спуск</a0> решает задачу глобального продолжения локальных категорных данных. :refterm[Квантовое условие подъёма]{#yekutieli-lifting-condition} утверждает, что объект допускает подъём тогда и только тогда, когда его класс препятствий $\\kappa(x) \\in H^2(S, B)$ обращается в нуль. :refterm[Инволюция спуска]{#descent-involution} $\\hat{\\tau}$ разлагает алгебру на наблюдаемые (спущенные) и преднаблюдаемые (переходные) моды. Препятствия к подъёму сводятся к роду базовой кривой: $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ при $g \\geq 1$, а условие Декарта фиксирует $g = 4$. Точная последовательность Куммера задаёт фильтрацию пространства препятствий и выявляет препятствие, которое обращается в нуль на уровнях $n \\mid \\chi(A)$ и сохраняется на всех остальных уровнях.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>提升与下降</a0>处理局部范畴数据的整体扩张问题。:refterm[量子提升条件]{#yekutieli-lifting-condition}断言：一个对象可被提升，当且仅当其障碍类 $\\kappa(x) \\in H^2(S, B)$ 为零。:refterm[下降对合]{#descent-involution} $\\hat{\\tau}$ 将代数分解为可观测（已下降）模式与前可观测（瞬态）模式。提升障碍归结为底曲线的亏格：$\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$，其中 $g \\geq 1$，而笛卡儿条件确定 $g = 4$。库默尔正合列对障碍空间给出滤过，揭示出一个在层级 $n \\mid \\chi(A)$ 处消失、而在其余每个层级上持续存在的障碍。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Part II: Structural Mechanics. <a0>Braids and Knots</a0> replaces continuum path integrals with discrete braid-group representations inside the Iwahori–Hecke algebra $H_n(q)$. The aether parameter $q$ fixes the :refterm[crossing energy]{#crossing-energy}:",
+   "hash": "4b9d9904cfbf4afa",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجزء الثاني: الميكانيكا البنيوية. يستبدل <a0>الضفائر والعقد</a0> بتكاملات المسارات المتصلة تمثيلاتٍ منفصلة لزمرة الضفائر داخل جبر إيواهوري–هيكه $H_n(q)$. ويثبِّت وسيط الأثير $q$ :refterm[طاقةَ التقاطع]{#crossing-energy}:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Parte II: Mecánica estructural. <a0>Trenzas y nudos</a0> sustituye las integrales de camino del continuo por representaciones discretas del grupo de trenzas dentro del álgebra de Iwahori–Hecke $H_n(q)$. El parámetro del éter $q$ fija la :refterm[energía de cruce]{#crossing-energy}:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Partie II : Mécanique structurelle. <a0>Tresses et nœuds</a0> remplace les intégrales de chemin du continu par des représentations discrètes du groupe des tresses dans l'algèbre d'Iwahori–Hecke $H_n(q)$. Le paramètre d'éther $q$ fixe l':refterm[énergie de croisement]{#crossing-energy} :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Часть II: Структурная механика. <a0>Косы и узлы</a0> заменяет континуальные интегралы по траекториям дискретными представлениями группы кос в алгебре Ивахори–Гекке $H_n(q)$. Параметр эфира $q$ фиксирует :refterm[энергию пересечения]{#crossing-energy}:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "第二部分：结构力学。<a0>辫与纽结</a0>以岩堀–赫克代数 $H_n(q)$ 中的离散辫群表示取代连续统路径积分。以太参数 $q$ 确定:refterm[交叉能量]{#crossing-energy}：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Specific braids and link closures map to particle identities: the unknot $0_1$ models the :refterm[neutrino]{#neutrino-knot}, the three-strand braid $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$ closing to the positive Hopf link $T(2,2)$ models the :refterm[electron]{#electron-knot} (with the two-strand left trefoil $T_{2,3} = 3_1$ retained as the single-component alternative), and the least-crossing two-component three-strand links $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) and $\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (the Whitehead link), alongside the odd $(2,n)$ torus knots, model the heavier leptons. The :refterm[photon]{#photon} is a four-term Hecke element $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. Two-photon products generate the massive spectrum. In the topological volume model, the figure-eight knot volume enters the muon-to-electron mass candidate through",
+   "hash": "d36e4a536870a4a0",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تقابل ضفائرُ بعينها وانغلاقات وصلات بعينها هوياتِ الجسيمات: فالعقدة البديهية $0_1$ تنمذج :refterm[النيوترينو]{#neutrino-knot}، والضفيرة ثلاثية الخيوط $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$ التي تنغلق إلى وصلة هوبف الموجبة $T(2,2)$ تنمذج :refterm[الإلكترون]{#electron-knot} (مع الإبقاء على العقدة ثلاثية الفصوص اليسرى ثنائية الخيوط $T_{2,3} = 3_1$ بديلًا ذا مركّبة واحدة)، والوصلات ثلاثية الخيوط ذات المركّبتين والأقل تقاطعًا $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) و$\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (وصلة وايتهيد)، إلى جانب العقد الطوقية الفردية $(2,n)$، تنمذج اللبتونات الأثقل. و:refterm[الفوتون]{#photon} عنصر هيكي رباعي الحدود $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. وتولِّد حواصل ضرب الفوتونين الطيفَ الكتلي. وفي نموذج الحجم الطوبولوجي، يدخل حجمُ عقدة الرقم ثمانية في مرشَّح نسبة كتلة الميون إلى الإلكترون عبر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Trenzas y cierres de enlaces concretos se corresponden con identidades de partículas: el nudo trivial $0_1$ modela el :refterm[neutrino]{#neutrino-knot}; la trenza de tres hebras $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, que se cierra en el enlace de Hopf positivo $T(2,2)$, modela el :refterm[electrón]{#electron-knot} (manteniéndose el trébol izquierdo de dos hebras $T_{2,3} = 3_1$ como alternativa de una sola componente), y los enlaces de tres hebras y dos componentes con el menor número de cruces $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) y $\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (el enlace de Whitehead), junto con los nudos tóricos impares $(2,n)$, modelan los leptones más pesados. El :refterm[fotón]{#photon} es un elemento de Hecke de cuatro términos $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. Los productos de dos fotones generan el espectro masivo. En el modelo topológico de volumen, el volumen del nudo en forma de ocho entra en el candidato para el cociente de masas muon-electrón a través de",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Des tresses et des fermetures d'entrelacs déterminées correspondent à des identités de particules : le nœud trivial $0_1$ modélise le :refterm[neutrino]{#neutrino-knot}, la tresse à trois brins $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, qui se referme sur l'entrelacs de Hopf positif $T(2,2)$, modélise l':refterm[électron]{#electron-knot} (le trèfle gauche à deux brins $T_{2,3} = 3_1$ étant conservé comme variante à une seule composante), et les entrelacs à trois brins et deux composantes ayant le moins de croisements, $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) et $\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (l'entrelacs de Whitehead), ainsi que les nœuds toriques $(2,n)$ impairs, modélisent les leptons plus lourds. Le :refterm[photon]{#photon} est un élément de Hecke à quatre termes $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. Les produits de deux photons engendrent le spectre massif. Dans le modèle topologique du volume, le volume du nœud de huit entre dans le candidat pour le rapport des masses du muon et de l'électron par",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Конкретные косы и замыкания зацеплений сопоставляются частицам: тривиальный узел $0_1$ моделирует :refterm[нейтрино]{#neutrino-knot}, трёхнитевая коса $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, замыкающаяся в положительное зацепление Хопфа $T(2,2)$, моделирует :refterm[электрон]{#electron-knot} (с двухнитевым левым трилистником $T_{2,3} = 3_1$, сохраняемым в качестве однокомпонентной альтернативы), а двухкомпонентные трёхнитевые зацепления с наименьшим числом пересечений $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) и $\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (зацепление Уайтхеда) наряду с нечётными торическими узлами $(2,n)$ моделируют более тяжёлые лептоны. :refterm[Фотон]{#photon} — четырёхчленный элемент алгебры Гекке $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. Произведения двух фотонов порождают массивный спектр. В топологической модели объёма объём узла «восьмёрка» входит в кандидатное отношение масс мюона и электрона через",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "特定的辫及其链环闭合对应于粒子身份：平凡结 $0_1$ 模拟:refterm[中微子]{#neutrino-knot}；闭合为正霍普夫链环 $T(2,2)$ 的三股辫 $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$ 模拟:refterm[电子]{#electron-knot}（两股左手三叶结 $T_{2,3} = 3_1$ 作为单分支的备选而保留）；交叉数最少的双分支三股链环 $\\sigma_0^4\\sigma_1^{-1}$（$T(2,4)$）与 $\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$（怀特黑德链环），连同奇数 $(2,n)$ 环面纽结，模拟较重的轻子。:refterm[光子]{#photon}是一个四项赫克元 $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$。双光子乘积生成有质量谱。在拓扑体积模型中，八字结的体积通过下式进入 μ 子与电子质量之比的候选式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Active computations fix the :refterm[aether]{#aether} modulus $q_0 \\approx 1.10997858$ solely on the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$. The figure-eight relation above is held on hold as an open rederivation target on the two-component link ladder, so evaluating $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ against the measured $m_\\mu/m_e$ serves as a forward comparison ($+211.2\\;\\mathrm{ppb}$, corresponding to an $11.6\\;\\mathrm{ppb}$ shift in $q_0$; <a0>which pin the numbers use</a0>).",
+   "hash": "179e070892767b7a",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تثبِّت الحسابات الجارية معاملَ :refterm[الأثير]{#aether} $q_0 \\approx 1.10997858$ استنادًا حصرًا إلى نسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$. أما علاقة عقدة الرقم ثمانية المذكورة أعلاه فمعلَّقة بوصفها هدفًا مفتوحًا لإعادة الاشتقاق على سلَّم الوصلات ذات المركّبتين، ولذا فإن تقييم $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ مقابل القيمة المقيسة لـ $m_\\mu/m_e$ يؤدي دور مقارنة استشرافية ($+211.2\\;\\mathrm{ppb}$، بما يقابل إزاحة قدرها $11.6\\;\\mathrm{ppb}$ في $q_0$؛ <a0>أي تثبيت تستخدمه الأرقام</a0>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Los cálculos activos fijan el módulo del :refterm[éter]{#aether} $q_0 \\approx 1.10997858$ únicamente mediante el cociente de masas protón-electrón $m_{\\mathfrak{p}}/m_e$. La relación del nudo en forma de ocho anterior queda en suspenso como objetivo abierto de una nueva derivación en la escalera de enlaces de dos componentes, de modo que evaluar $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ frente al $m_\\mu/m_e$ medido sirve como comparación prospectiva ($+211.2\\;\\mathrm{ppb}$, que corresponde a un desplazamiento de $11.6\\;\\mathrm{ppb}$ en $q_0$; <a0>qué anclaje usan las cifras</a0>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les calculs en vigueur fixent le module d':refterm[éther]{#aether} $q_0 \\approx 1.10997858$ uniquement sur le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$. La relation du nœud de huit ci-dessus est mise en suspens comme objectif ouvert de redérivation sur l'échelle des entrelacs à deux composantes, de sorte que l'évaluation de $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ face à la valeur mesurée de $m_\\mu/m_e$ sert de comparaison prospective ($+211.2\\;\\mathrm{ppb}$, correspondant à un décalage de $11.6\\;\\mathrm{ppb}$ sur $q_0$ ; <a0>quel ancrage les nombres utilisent</a0>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "В действующих вычислениях модуль :refterm[эфира]{#aether} $q_0 \\approx 1.10997858$ фиксируется исключительно по отношению масс протона и электрона $m_{\\mathfrak{p}}/m_e$. Приведённое выше соотношение для узла «восьмёрка» отложено как открытая цель повторного вывода на лестнице двухкомпонентных зацеплений, поэтому вычисление $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ в сопоставлении с измеренным $m_\\mu/m_e$ служит прямым сравнением ($+211.2\\;\\mathrm{ppb}$, что соответствует сдвигу $q_0$ на $11.6\\;\\mathrm{ppb}$; <a0>какую привязку используют числа</a0>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "当前的计算仅依据质子与电子质量之比 $m_{\\mathfrak{p}}/m_e$ 来确定:refterm[以太]{#aether}模 $q_0 \\approx 1.10997858$。上述八字结关系作为双分支链环阶梯上一个未决的重新推导目标而暂被搁置，因此将 $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ 与测得的 $m_\\mu/m_e$ 相比较只是一项前向比较（$+211.2\\;\\mathrm{ppb}$，对应于 $q_0$ 的 $11.6\\;\\mathrm{ppb}$ 偏移；<a0>数值所用的锚定</a0>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>Knots, Particles, and Confinement</a0> establishes the knot–particle dictionary used throughout the monograph: pairwise braiding from the hexagon identities, quark and nucleon derivation from pair production, the :refterm[hadron]{#hadron} algebra and its knot factorisation, the :refterm[Borromean baryon]{#borromean-baryon} $(6_3^2)$ whose stability is invariant under the three Reidemeister moves, the electroweak and Higgs sector as the even-twist torus-link triplet $\\{T(2,4), T(2,6), T(2,8)\\}$ whose Seifert genera sum to $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$, and the confinement hierarchy culminating in atomic and isotopic shells.",
+   "hash": "19bf422d8181db89",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يرسي <a0>العقد والجسيمات والحبس</a0> قاموسَ العقد–الجسيمات المستخدم في أرجاء هذه الدراسة: الضفر الزوجي انطلاقًا من متطابقات السداسي، واشتقاق الكواركات والنويات من إنتاج الأزواج، وجبر :refterm[الهادرونات]{#hadron} وتحليله إلى عقد، و:refterm[الباريون البوروميّ]{#borromean-baryon} $(6_3^2)$ الذي يبقى استقراره لا متغيرًا تحت حركات رايدمايستر الثلاث، والقطاع الكهروضعيف وقطاع هيغز بوصفهما ثلاثية الوصلات الطوقية ذات الالتواء الزوجي $\\{T(2,4), T(2,6), T(2,8)\\}$ التي مجموع أجناس سايفرت لها $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$، وتراتبية الحبس التي تبلغ ذروتها في القشرات الذرية والنظائرية.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>Nudos, partículas y confinamiento</a0> establece el diccionario nudo–partícula empleado a lo largo de la monografía: el trenzado por pares a partir de las identidades del hexágono, la derivación de quarks y nucleones a partir de la producción de pares, el álgebra :refterm[hadrónica]{#hadron} y su factorización en nudos, el :refterm[barión borromeo]{#borromean-baryon} $(6_3^2)$ cuya estabilidad es invariante bajo los tres movimientos de Reidemeister, el sector electrodébil y de Higgs como el triplete de enlaces tóricos de torsión par $\\{T(2,4), T(2,6), T(2,8)\\}$ cuyos géneros de Seifert suman $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$, y la jerarquía de confinamiento que culmina en las capas atómicas e isotópicas.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>Nœuds, particules et confinement</a0> établit le dictionnaire nœuds–particules utilisé dans toute la monographie : le tressage par paires issu des identités de l'hexagone, la dérivation des quarks et des nucléons à partir de la création de paires, l'algèbre des :refterm[hadrons]{#hadron} et sa factorisation en nœuds, le :refterm[baryon borroméen]{#borromean-baryon} $(6_3^2)$ dont la stabilité est invariante sous les trois mouvements de Reidemeister, le secteur électrofaible et de Higgs comme triplet d'entrelacs toriques à torsion paire $\\{T(2,4), T(2,6), T(2,8)\\}$ dont les genres de Seifert ont pour somme $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$, et la hiérarchie du confinement qui culmine dans les couches atomiques et isotopiques.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Узлы, частицы и конфайнмент</a0> устанавливает словарь «узел — частица», используемый на протяжении всей монографии: попарное сплетение из тождеств шестиугольника, вывод кварков и нуклонов из рождения пар, :refterm[адронная]{#hadron} алгебра и её узловая факторизация, :refterm[борромеев барион]{#borromean-baryon} $(6_3^2)$, устойчивость которого инвариантна относительно трёх движений Рейдемейстера, электрослабый и хиггсовский сектор как триплет торических зацеплений с чётным числом закручиваний $\\{T(2,4), T(2,6), T(2,8)\\}$, роды Зейферта которых в сумме дают $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$, и иерархия конфайнмента, завершающаяся атомными и изотопическими оболочками.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>纽结、粒子与禁闭</a0>建立了贯穿全书的纽结–粒子词典：由六边形恒等式得到的成对辫结，由对产生导出夸克与核子，:refterm[强子]{#hadron}代数及其纽结分解，稳定性在三种赖德迈斯特移动下不变的:refterm[博罗梅安重子]{#borromean-baryon} $(6_3^2)$，作为偶扭环面链环三重组 $\\{T(2,4), T(2,6), T(2,8)\\}$ 的电弱与希格斯部分（其塞弗特亏格之和为 $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$），以及终于原子壳层与同位素壳层的禁闭层级。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>The Mass Endomorphism</a0> extracts mass from the spectral data of a single categorical endomorphism $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. Mass is a categorical invariant given by the Jones–Markov trace $\\mathrm{tr}_M$ of the :refterm[Hecke mass element]{#hecke-mass-element} $\\Phi_{\\mathrm{mass}}(\\beta)$ at the Markov parameter $z = q^3/(q^2+1)$ (where the three-row weight $y_{(1^3)}$ vanishes and is resolved by the Geer–Patureau-Mirand–Turaev modified trace), paired with the complex volume $\\mathfrak{V}$ that separates binding energy ($\\mathrm{Re}\\,\\mathfrak{V}$) from the $\\beta$-decay $Q$-value ($\\mathrm{Im}\\,\\mathfrak{V}$).",
+   "hash": "881d29037f56cdf6",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يستخرج <a0>تشاكل الكتلة الذاتي</a0> الكتلةَ من المعطيات الطيفية لتشاكل ذاتي فئوي واحد $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. فالكتلة لا متغير فئوي يعطيه أثر جونز–ماركوف $\\mathrm{tr}_M$ لـ:refterm[عنصر الكتلة الهيكي]{#hecke-mass-element} $\\Phi_{\\mathrm{mass}}(\\beta)$ عند وسيط ماركوف $z = q^3/(q^2+1)$ (حيث ينعدم وزن الصفوف الثلاثة $y_{(1^3)}$ ويُعالَج بالأثر المعدَّل لغير–باتورو-ميران–تورايف)، مقرونًا بالحجم العقدي $\\mathfrak{V}$ الذي يفصل طاقة الربط ($\\mathrm{Re}\\,\\mathfrak{V}$) عن قيمة $Q$ لاضمحلال $\\beta$ ($\\mathrm{Im}\\,\\mathfrak{V}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>El endomorfismo de masa</a0> extrae la masa de los datos espectrales de un único endomorfismo categórico $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. La masa es un invariante categórico dado por la traza de Jones–Markov $\\mathrm{tr}_M$ del :refterm[elemento de masa de Hecke]{#hecke-mass-element} $\\Phi_{\\mathrm{mass}}(\\beta)$ en el parámetro de Markov $z = q^3/(q^2+1)$ (donde el peso de tres filas $y_{(1^3)}$ se anula y se resuelve mediante la traza modificada de Geer–Patureau-Mirand–Turaev), emparejada con el volumen complejo $\\mathfrak{V}$ que separa la energía de enlace ($\\mathrm{Re}\\,\\mathfrak{V}$) del valor $Q$ de la desintegración $\\beta$ ($\\mathrm{Im}\\,\\mathfrak{V}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>L'endomorphisme de masse</a0> extrait la masse des données spectrales d'un unique endomorphisme catégorique $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. La masse est un invariant catégorique donné par la trace de Jones–Markov $\\mathrm{tr}_M$ de l':refterm[élément de masse de Hecke]{#hecke-mass-element} $\\Phi_{\\mathrm{mass}}(\\beta)$ au paramètre de Markov $z = q^3/(q^2+1)$ (où le poids à trois lignes $y_{(1^3)}$ s'annule et est résolu par la trace modifiée de Geer–Patureau-Mirand–Turaev), associée au volume complexe $\\mathfrak{V}$ qui sépare l'énergie de liaison ($\\mathrm{Re}\\,\\mathfrak{V}$) de la valeur $Q$ de la désintégration $\\beta$ ($\\mathrm{Im}\\,\\mathfrak{V}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Эндоморфизм массы</a0> извлекает массу из спектральных данных единственного категорного эндоморфизма $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. Масса — категорный инвариант, задаваемый следом Джонса–Маркова $\\mathrm{tr}_M$ :refterm[гекковского элемента массы]{#hecke-mass-element} $\\Phi_{\\mathrm{mass}}(\\beta)$ при марковском параметре $z = q^3/(q^2+1)$ (где трёхстрочный вес $y_{(1^3)}$ обращается в нуль, а вырождение разрешается модифицированным следом Гира–Патюро-Мирана–Тураева), в паре с комплексным объёмом $\\mathfrak{V}$, который разделяет энергию связи ($\\mathrm{Re}\\,\\mathfrak{V}$) и $Q$-значение $\\beta$-распада ($\\mathrm{Im}\\,\\mathfrak{V}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>质量自同态</a0>从单个范畴自同态 $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$ 的谱数据中提取质量。质量是一个范畴不变量，由:refterm[赫克质量元]{#hecke-mass-element} $\\Phi_{\\mathrm{mass}}(\\beta)$ 在马尔可夫参数 $z = q^3/(q^2+1)$ 处的琼斯–马尔可夫迹 $\\mathrm{tr}_M$ 给出（在该处三行权重 $y_{(1^3)}$ 为零，并由吉尔–帕图罗-米朗–图拉耶夫修正迹加以处理），并与复体积 $\\mathfrak{V}$ 配对，后者将结合能（$\\mathrm{Re}\\,\\mathfrak{V}$）与 $\\beta$ 衰变 $Q$ 值（$\\mathrm{Im}\\,\\mathfrak{V}$）区分开来。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>Physical Observations</a0> sets the framework against measured reality. Exactly three physical inputs calibrate the three degrees of freedom of $H^1 = 2W$: the scale ($m_e$), the modulus ($m_{\\mathfrak{p}}/m_e$, fixing $q_0 \\approx 1.10997858$ while the figure-eight muon-ratio pin is held on hold for rederivation; <a1>which pin the numbers use</a1>), and the orthogonal meson class ($m_{\\pi^\\pm}$). From these inputs the framework computes mass ratios, binding energies, decay $Q$-values, and the :refterm[proton]{#categorical-proton}–:refterm[neutron]{#categorical-neutron} splitting, together with the fine-structure constant ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$), with no empirical nuclear tuning. That chapter reports the residual on each against the framework's own target of one hundredth of the experimental uncertainty: the scan-selected kaon-to-pion mass ratio meets that threshold numerically, the fine-structure constant misses by a factor of $238$ in its one-loop Schwinger form and rests on two unproved kernel premises, the muon-to-electron ratio misses by $970$, and the $\\beta$-decay $Q$-value and the neutron quantities derived from it miss by seven orders of magnitude.",
+   "hash": "79309f099fe34edf",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يضع <a0>الأرصاد الفيزيائية</a0> الإطارَ في مواجهة الواقع المقيس. فثلاثة مدخلات فيزيائية بالضبط تعاير درجات الحرية الثلاث لـ $H^1 = 2W$: المقياس ($m_e$)، والمعامل ($m_{\\mathfrak{p}}/m_e$، الذي يثبِّت $q_0 \\approx 1.10997858$ بينما يبقى تثبيت نسبة الميون عبر عقدة الرقم ثمانية معلَّقًا بانتظار إعادة الاشتقاق؛ <a1>أي تثبيت تستخدمه الأرقام</a1>)، وصنف الميزونات المتعامد ($m_{\\pi^\\pm}$). ومن هذه المدخلات يحسب الإطار نسب الكتل، وطاقات الربط، وقيم $Q$ للاضمحلال، والانشطار بين :refterm[البروتون]{#categorical-proton} و:refterm[النيوترون]{#categorical-neutron}، إلى جانب ثابت البنية الدقيقة ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$)، دون أي ضبط نووي تجريبي. ويعرض ذلك الفصل البواقي في كلٍّ منها مقابل الهدف الذي يضعه الإطار لنفسه، وهو جزء من مئة من اللايقين التجريبي: فنسبة كتلة الكاوون إلى البيون المنتقاة بالمسح تستوفي تلك العتبة عدديًا، وثابت البنية الدقيقة يخطئها بمعامل $238$ في صيغة شفينغر ذات الحلقة الواحدة ويستند إلى مقدمتين نواتيتين غير مبرهنتين، ونسبة الميون إلى الإلكترون تخطئها بمعامل $970$، وقيمة $Q$ لاضمحلال $\\beta$ والكميات النيوترونية المشتقة منها تخطئها بسبع مراتب عشرية.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>Observaciones físicas</a0> confronta el marco con la realidad medida. Exactamente tres entradas físicas calibran los tres grados de libertad de $H^1 = 2W$: la escala ($m_e$), el módulo ($m_{\\mathfrak{p}}/m_e$, que fija $q_0 \\approx 1.10997858$ mientras el anclaje del cociente del muon mediante el nudo en forma de ocho queda en suspenso a la espera de una nueva derivación; <a1>qué anclaje usan las cifras</a1>) y la clase mesónica ortogonal ($m_{\\pi^\\pm}$). A partir de estas entradas el marco calcula cocientes de masas, energías de enlace, valores $Q$ de desintegración y la separación :refterm[protón]{#categorical-proton}–:refterm[neutrón]{#categorical-neutron}, junto con la constante de estructura fina ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$), sin ningún ajuste nuclear empírico. Ese capítulo informa del residuo de cada una frente al objetivo propio del marco, una centésima de la incertidumbre experimental: el cociente de masas kaón-pion, seleccionado mediante un barrido, cumple numéricamente ese umbral; la constante de estructura fina falla por un factor de $238$ en su forma de Schwinger a un lazo y descansa en dos premisas de núcleo no demostradas; el cociente muon-electrón falla por un factor de $970$, y el valor $Q$ de la desintegración $\\beta$ y las magnitudes del neutrón derivadas de él fallan por siete órdenes de magnitud.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>Observations physiques</a0> confronte le cadre à la réalité mesurée. Exactement trois données physiques étalonnent les trois degrés de liberté de $H^1 = 2W$ : l'échelle ($m_e$), le module ($m_{\\mathfrak{p}}/m_e$, qui fixe $q_0 \\approx 1.10997858$, tandis que l'ancrage sur le rapport du muon via le nœud de huit est mis en suspens en attendant d'être redérivé ; <a1>quel ancrage les nombres utilisent</a1>), et la classe mésonique orthogonale ($m_{\\pi^\\pm}$). À partir de ces données, le cadre calcule des rapports de masses, des énergies de liaison, des valeurs $Q$ de désintégration et l'écart :refterm[proton]{#categorical-proton}–:refterm[neutron]{#categorical-neutron}, ainsi que la constante de structure fine ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$), sans aucun réglage nucléaire empirique. Ce chapitre rapporte le résidu de chaque grandeur au regard de l'objectif que se fixe le cadre, à savoir un centième de l'incertitude expérimentale : le rapport des masses du kaon et du pion, sélectionné par balayage, atteint numériquement ce seuil ; la constante de structure fine le manque d'un facteur $238$ dans sa forme de Schwinger à une boucle et repose sur deux prémisses de noyau non démontrées ; le rapport muon sur électron le manque d'un facteur $970$ ; et la valeur $Q$ de la désintégration $\\beta$ ainsi que les grandeurs neutroniques qui en dérivent le manquent de sept ordres de grandeur.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Физические наблюдения</a0> сопоставляет теорию с измеренной реальностью. Ровно три физических входных значения калибруют три степени свободы $H^1 = 2W$: масштаб ($m_e$), модуль ($m_{\\mathfrak{p}}/m_e$, фиксирующий $q_0 \\approx 1.10997858$, тогда как привязка через отношение масс мюона и электрона, связанная с узлом «восьмёрка», отложена до повторного вывода; <a1>какую привязку используют числа</a1>) и ортогональный мезонный класс ($m_{\\pi^\\pm}$). Из этих входных данных теория вычисляет отношения масс, энергии связи, $Q$-значения распадов и :refterm[протон]{#categorical-proton}-:refterm[нейтронное]{#categorical-neutron} расщепление, а также постоянную тонкой структуры ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$), без какой-либо эмпирической настройки ядерных параметров. Эта глава сообщает для каждой величины невязку относительно собственного критерия теории — одной сотой экспериментальной погрешности: выбранное перебором отношение масс каона и пиона численно удовлетворяет этому порогу, постоянная тонкой структуры не достигает его в $238$ раз в однопетлевой форме Швингера и опирается на две недоказанные посылки о ядре, отношение масс мюона и электрона не достигает его в $970$ раз, а $Q$-значение $\\beta$-распада и выводимые из него нейтронные величины отклоняются на семь порядков.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>物理观测</a0>将本框架与测得的实在相对照。恰好三个物理输入标定 $H^1 = 2W$ 的三个自由度：标度（$m_e$）、模（$m_{\\mathfrak{p}}/m_e$，它确定 $q_0 \\approx 1.10997858$，而八字结 μ 子比值锚定暂被搁置以待重新推导；<a1>数值所用的锚定</a1>），以及正交的介子类（$m_{\\pi^\\pm}$）。由这些输入，本框架计算质量比、结合能、衰变 $Q$ 值与:refterm[质子]{#categorical-proton}–:refterm[中子]{#categorical-neutron}劈裂，以及精细结构常数（$1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$），不作任何经验性的核参数调节。该章对每一项报告其残差，并以框架自身的目标——实验不确定度的百分之一——为准：经扫描选定的 K 介子与 π 介子质量之比在数值上满足该阈值；精细结构常数在其单圈施温格形式下相差 $238$ 倍，并依赖于两个未经证明的核前提；μ 子与电子之比相差 $970$ 倍；而 $\\beta$ 衰变 $Q$ 值以及由其导出的中子量相差七个数量级。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Generation windings on :refterm[Bring's surface]{#brings-surface} $\\Sigma_4$",
+   "hash": "7bc8d1e8e177586e",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-eightfold-status.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لفّات الأجيال على :refterm[سطح برينغ]{#brings-surface} $\\Sigma_4$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Enrollamientos de generación sobre la :refterm[superficie de Bring]{#brings-surface} $\\Sigma_4$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Enroulements des générations sur la :refterm[surface de Bring]{#brings-surface} $\\Sigma_4$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обмотки поколений на :refterm[поверхности Бринга]{#brings-surface} $\\Sigma_4$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": ":refterm[布林曲面]{#brings-surface} $\\Sigma_4$ 上的代缠绕",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Algebra proved; :refterm[photon]{#photon} weights $\\pm q^{\\pm 1}h$ ruled",
+   "hash": "2a9bf64549ff832f",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجبر مبرهَن؛ أوزان :refterm[الفوتون]{#photon} $\\pm q^{\\pm 1}h$ معتمدة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Álgebra demostrada; pesos del :refterm[fotón]{#photon} $\\pm q^{\\pm 1}h$ dictaminados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Algèbre démontrée ; poids des :refterm[photons]{#photon} $\\pm q^{\\pm 1}h$ arrêtés par décision",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Алгебра доказана; веса :refterm[фотона]{#photon} $\\pm q^{\\pm 1}h$ установлены решением",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "代数已证明；:refterm[光子]{#photon}权重 $\\pm q^{\\pm 1}h$ 已裁定",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Orthogonal :refterm[meson]{#categorical-meson} and strange fusion ($\\pi^\\pm, K^\\pm$)",
+   "hash": "40477047495a6a90",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": ":refterm[الميزون]{#categorical-meson} المتعامد والاندماج الغريب ($\\pi^\\pm, K^\\pm$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": ":refterm[Mesón]{#categorical-meson} ortogonal y fusión extraña ($\\pi^\\pm, K^\\pm$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": ":refterm[Méson]{#categorical-meson} orthogonal et fusion étrange ($\\pi^\\pm, K^\\pm$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ортогональный :refterm[мезон]{#categorical-meson} и странное слияние ($\\pi^\\pm, K^\\pm$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "正交:refterm[介子]{#categorical-meson}与奇异融合（$\\pi^\\pm, K^\\pm$）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Everything described so far is mathematics. The words :refterm[electron]{#electron-knot}, :refterm[proton]{#categorical-proton}, mass and binding energy name constructions inside the model, and a statement about them is a statement about those constructions. The physical content of the paper is located in one place: where a quantity computed in the model is set beside a measured one — the CODATA fundamental constants, the Particle Data Group tables, the AME2020 atomic-mass evaluation. Those comparisons are the empirical claims, and the <a0>Physical Observations</a0> chapter collects them.",
+   "hash": "56c93866223a6dc1",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كل ما وُصف حتى الآن رياضيات. فكلمات :refterm[الإلكترون]{#electron-knot}، و:refterm[البروتون]{#categorical-proton}، والكتلة، وطاقة الربط تسمّي إنشاءات داخل النموذج، والعبارة عنها عبارةٌ عن تلك الإنشاءات. أما المحتوى الفيزيائي للورقة فيقع في موضع واحد: حيث توضع كمية محسوبة في النموذج إلى جانب كمية مقيسة — الثوابت الأساسية في CODATA، وجداول مجموعة بيانات الجسيمات (Particle Data Group)، وتقييم الكتل الذرية AME2020. وتلك المقارنات هي الادعاءات التجريبية، ويجمعها فصل <a0>الأرصاد الفيزيائية</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Todo lo descrito hasta aquí es matemática. Las palabras :refterm[electrón]{#electron-knot}, :refterm[protón]{#categorical-proton}, masa y energía de enlace nombran construcciones internas al modelo, y un enunciado sobre ellas es un enunciado sobre esas construcciones. El contenido físico del artículo se sitúa en un único lugar: allí donde una magnitud calculada en el modelo se pone junto a una medida —las constantes fundamentales de CODATA, las tablas del Particle Data Group, la evaluación de masas atómicas AME2020—. Esas comparaciones son las afirmaciones empíricas, y el capítulo <a0>Observaciones físicas</a0> las reúne.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tout ce qui a été décrit jusqu'ici relève des mathématiques. Les mots :refterm[électron]{#electron-knot}, :refterm[proton]{#categorical-proton}, masse et énergie de liaison désignent des constructions internes au modèle, et un énoncé à leur sujet est un énoncé sur ces constructions. Le contenu physique de l'article se situe en un seul endroit : là où une grandeur calculée dans le modèle est placée à côté d'une grandeur mesurée — les constantes fondamentales CODATA, les tables du Particle Data Group, l'évaluation des masses atomiques AME2020. Ces comparaisons constituent les affirmations empiriques, et le chapitre <a0>Observations physiques</a0> les rassemble.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Всё описанное до сих пор — математика. Слова «:refterm[электрон]{#electron-knot}», «:refterm[протон]{#categorical-proton}», «масса» и «энергия связи» обозначают конструкции внутри модели, и утверждение о них есть утверждение об этих конструкциях. Физическое содержание статьи сосредоточено в одном месте: там, где величина, вычисленная в модели, ставится рядом с измеренной, — фундаментальными постоянными CODATA, таблицами Particle Data Group, оценкой атомных масс AME2020. Эти сопоставления и являются эмпирическими утверждениями, и их собирает глава <a0>Физические наблюдения</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "至此所描述的一切都是数学。:refterm[电子]{#electron-knot}、:refterm[质子]{#categorical-proton}、质量与结合能这些词语指称的是模型内部的构造，关于它们的命题就是关于这些构造的命题。本文的物理内容集中于一处：即模型中计算出的量与测量值并列之处——CODATA 基本物理常数、粒子数据组（Particle Data Group）的表格、AME2020 原子质量评估。这些比较就是经验性的断言，<a0>物理观测</a0>一章将它们汇集在一起。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ fixes the :refterm[aether parameter]{#aether-parameter} $q_0 \\approx 1.10997858$, the modulus, through the proton pin above; the older muon relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is kept as a labelled calibration, not a derivation, and $m_\\mu/m_e$ is scored as a forward comparison at $q_0$ (<a0>which pin the numbers use</a0>);",
+   "hash": "e951736008efba6e",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$ تثبِّت :refterm[وسيط الأثير]{#aether-parameter} $q_0 \\approx 1.10997858$، أي المعامل، عبر تثبيت البروتون المذكور أعلاه؛ أما علاقة الميون الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ فيُحتفَظ بها معايرةً موسومة، لا اشتقاقًا، وتُقيَّم $m_\\mu/m_e$ بوصفها مقارنة استشرافية عند $q_0$ (<a0>أي تثبيت تستخدمه الأرقام</a0>)؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el cociente de masas protón-electrón $m_{\\mathfrak{p}}/m_e$ fija el :refterm[parámetro del éter]{#aether-parameter} $q_0 \\approx 1.10997858$, el módulo, mediante el anclaje del protón descrito más arriba; la relación más antigua del muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ se conserva como calibración etiquetada, no como derivación, y $m_\\mu/m_e$ se evalúa como comparación prospectiva en $q_0$ (<a0>qué anclaje usan las cifras</a0>);",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$ fixe le :refterm[paramètre d'éther]{#aether-parameter} $q_0 \\approx 1.10997858$, c'est-à-dire le module, par l'ancrage sur le proton ci-dessus ; l'ancienne relation du muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ est conservée comme étalonnage étiqueté, et non comme dérivation, et $m_\\mu/m_e$ est évalué comme comparaison prospective en $q_0$ (<a0>quel ancrage les nombres utilisent</a0>) ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "отношение масс протона и электрона $m_{\\mathfrak{p}}/m_e$ фиксирует :refterm[параметр эфира]{#aether-parameter} $q_0 \\approx 1.10997858$, модуль, через приведённую выше протонную привязку; прежнее соотношение для мюона $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ сохраняется как помеченная калибровка, а не вывод, и $m_\\mu/m_e$ оценивается как прямое сравнение при $q_0$ (<a0>какую привязку используют числа</a0>);",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质子与电子质量之比 $m_{\\mathfrak{p}}/m_e$ 通过上述质子锚定确定:refterm[以太参数]{#aether-parameter} $q_0 \\approx 1.10997858$，即模；较早的 μ 子关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ 作为一个带标注的标定而保留，而非一项推导，$m_\\mu/m_e$ 则作为在 $q_0$ 处的前向比较来评分（<a0>数值所用的锚定</a0>）；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the charged-pion mass $m_{\\pi^\\pm}$ fixes the one remaining orthogonal class, the :refterm[meson]{#categorical-meson} scale.",
+   "hash": "8bf334aacd3829da",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كتلة البيون المشحون $m_{\\pi^\\pm}$ تثبِّت الصنف المتعامد الوحيد المتبقي، مقياس :refterm[الميزونات]{#categorical-meson}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "la masa del pion cargado $m_{\\pi^\\pm}$ fija la única clase ortogonal restante, la escala :refterm[mesónica]{#categorical-meson}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "la masse du pion chargé $m_{\\pi^\\pm}$ fixe la classe orthogonale restante, l'échelle :refterm[mésonique]{#categorical-meson}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "масса заряженного пиона $m_{\\pi^\\pm}$ фиксирует единственный оставшийся ортогональный класс — масштаб :refterm[мезонов]{#categorical-meson}.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "带电 π 介子质量 $m_{\\pi^\\pm}$ 确定剩下的一个正交类，即:refterm[介子]{#categorical-meson}标度。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The state space on which all of this lives is not free to take any shape. It is a compact Riemann surface, and its Euler characteristic $\\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the foundational chapters force $g \\geq 1$; the :refterm[Descartes condition]{#archimedean-condition} $\\chi = -6$ fixes $g = 4$. Among the universes satisfying that condition one surface is terminal: Bring's curve of genus four, whose automorphism group is the symmetric group $S_5$ (<a0>Descartes theorem</a0>; <a1>Bring's surface</a1>).",
+   "hash": "ee0263bde371adbe",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فضاء الحالات الذي يحيا عليه كل هذا ليس حرًا في اتخاذ أي شكل. فهو سطح ريمان متراص، ومميز أويلر له $\\chi = 2 - 2g$ يسجّل جنسه $g$. وتفرض عوائقُ الرفع في الفصول التأسيسية $g \\geq 1$؛ ويثبِّت :refterm[شرط ديكارت]{#archimedean-condition} $\\chi = -6$ القيمة $g = 4$. ومن بين الأكوان المستوفية لهذا الشرط ثمة سطح واحد نهائي: منحنى برينغ ذو الجنس أربعة، الذي زمرة تشاكلاته الذاتية هي الزمرة التناظرية $S_5$ (<a0>مبرهنة ديكارت</a0>؛ <a1>سطح برينغ</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El espacio de estados en el que vive todo esto no puede adoptar cualquier forma. Es una superficie de Riemann compacta, y su característica de Euler $\\chi = 2 - 2g$ registra su género $g$. Las obstrucciones al levantamiento de los capítulos fundamentales fuerzan $g \\geq 1$; la :refterm[condición de Descartes]{#archimedean-condition} $\\chi = -6$ fija $g = 4$. Entre los universos que satisfacen esa condición hay una superficie terminal: la curva de Bring de género cuatro, cuyo grupo de automorfismos es el grupo simétrico $S_5$ (<a0>teorema de Descartes</a0>; <a1>superficie de Bring</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'espace d'états sur lequel tout cela vit n'est pas libre de prendre n'importe quelle forme. C'est une surface de Riemann compacte, et sa caractéristique d'Euler $\\chi = 2 - 2g$ enregistre son genre $g$. Les obstructions au relèvement des chapitres fondamentaux imposent $g \\geq 1$ ; la :refterm[condition de Descartes]{#archimedean-condition} $\\chi = -6$ fixe $g = 4$. Parmi les univers qui satisfont cette condition, une surface est terminale : la courbe de Bring de genre quatre, dont le groupe d'automorphismes est le groupe symétrique $S_5$ (<a0>théorème de Descartes</a0> ; <a1>surface de Bring</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пространство состояний, на котором всё это существует, не может принимать произвольную форму. Это компактная риманова поверхность, и её эйлерова характеристика $\\chi = 2 - 2g$ фиксирует её род $g$. Препятствия к подъёму из глав об основаниях вынуждают $g \\geq 1$; :refterm[условие Декарта]{#archimedean-condition} $\\chi = -6$ фиксирует $g = 4$. Среди вселенных, удовлетворяющих этому условию, одна поверхность терминальна: кривая Бринга рода четыре, группа автоморфизмов которой есть симметрическая группа $S_5$ (<a0>теорема Декарта</a0>; <a1>поверхность Бринга</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "承载这一切的状态空间并不能随意取任何形状。它是一个紧黎曼曲面，其欧拉示性数 $\\chi = 2 - 2g$ 记录了其亏格 $g$。基础各章中的提升障碍迫使 $g \\geq 1$；:refterm[笛卡儿条件]{#archimedean-condition} $\\chi = -6$ 确定 $g = 4$。在满足该条件的宇宙中，有一个曲面是终对象：亏格为四的布林曲线，其自同构群为对称群 $S_5$（<a0>笛卡儿定理</a0>；<a1>布林曲面</a1>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Particles are modelled as knots and links in this setting. The dictionary is a naming convention for constructions inside the model, in the way a topologist calls a particular knot \"the trefoil\": a loop with no crossings is the lightest, most elusive particle, the :refterm[neutrino]{#neutrino-knot}; a single over–under knot, the trefoil, is the :refterm[electron]{#electron-knot}; two loops linked once, the Hopf link, is the strong binding of quarks; three loops linked so that no two are directly joined, the Borromean rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as vortex lines in a fluid, and the later chapters use both pictures.",
+   "hash": "f1f536ae8a664317",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تُنمذَج الجسيمات في هذا السياق بوصفها عقدًا ووصلات. والقاموس اصطلاح تسمية لإنشاءات داخل النموذج، على نحو ما يسمّي الطوبولوجي عقدةً بعينها «العقدة ثلاثية الفصوص»: فالحلقة الخالية من التقاطعات هي أخف الجسيمات وأكثرها مراوغة، :refterm[النيوترينو]{#neutrino-knot}؛ والعقدة ذات التقاطع الفوقي–التحتي البسيط، العقدة ثلاثية الفصوص، هي :refterm[الإلكترون]{#electron-knot}؛ وحلقتان متشابكتان مرة واحدة، وصلة هوبف، هما الربط القوي للكواركات؛ وثلاث حلقات متشابكة بحيث لا تتصل أي حلقتين منها مباشرةً، حلقات بوروميو، هي :refterm[البروتون]{#categorical-proton} أو :refterm[النيوترون]{#categorical-neutron}. ويمكن قراءة الكائنات نفسها بوصفها خطوط دوامات في مائع، والفصول اللاحقة تستخدم الصورتين كلتيهما.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En este marco, las partículas se modelan como nudos y enlaces. El diccionario es una convención de nomenclatura para construcciones internas al modelo, del mismo modo que un topólogo llama a un nudo concreto «el trébol»: un lazo sin cruces es la partícula más ligera y esquiva, el :refterm[neutrino]{#neutrino-knot}; un único nudo de cruces alternados por encima y por debajo, el trébol, es el :refterm[electrón]{#electron-knot}; dos lazos enlazados una vez, el enlace de Hopf, es la ligadura fuerte de los quarks; tres lazos enlazados de modo que ninguno de los dos esté unido directamente, los anillos de Borromeo, es el :refterm[protón]{#categorical-proton} o el :refterm[neutrón]{#categorical-neutron}. Los mismos objetos pueden leerse como líneas de vórtice en un fluido, y los capítulos posteriores utilizan ambas imágenes.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dans ce cadre, les particules sont modélisées par des nœuds et des entrelacs. Le dictionnaire est une convention de nommage pour des constructions internes au modèle, à la manière dont un topologue appelle un nœud particulier « le trèfle » : une boucle sans croisement est la particule la plus légère et la plus insaisissable, le :refterm[neutrino]{#neutrino-knot} ; un nœud à un seul passage dessus–dessous, le trèfle, est l':refterm[électron]{#electron-knot} ; deux boucles enlacées une fois, l'entrelacs de Hopf, sont la liaison forte des quarks ; trois boucles enlacées de sorte qu'aucune paire ne soit directement liée, les anneaux borroméens, sont le :refterm[proton]{#categorical-proton} ou le :refterm[neutron]{#categorical-neutron}. Les mêmes objets peuvent se lire comme des lignes de tourbillon dans un fluide, et les chapitres ultérieurs emploient les deux images.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "В этой постановке частицы моделируются узлами и зацеплениями. Словарь — это соглашение об именовании конструкций внутри модели, подобно тому как тополог называет определённый узел «трилистником»: петля без пересечений — легчайшая и наиболее неуловимая частица, :refterm[нейтрино]{#neutrino-knot}; простейший узел с чередованием проходов «над — под», трилистник, — :refterm[электрон]{#electron-knot}; две петли, сцепленные однократно, зацепление Хопфа, — сильная связь кварков; три петли, сцепленные так, что никакие две не соединены непосредственно, кольца Борромео, — :refterm[протон]{#categorical-proton} или :refterm[нейтрон]{#categorical-neutron}. Те же объекты можно читать как вихревые линии в жидкости, и в последующих главах используются обе картины.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "在此框架中，粒子被建模为纽结与链环。这一词典是对模型内部构造的命名约定，正如拓扑学家把某一特定纽结称为“三叶结”一样：没有交叉的圈是最轻、最难捉摸的粒子，即:refterm[中微子]{#neutrino-knot}；单个上下交叠的纽结——三叶结——是:refterm[电子]{#electron-knot}；两个相互链接一次的圈——霍普夫链环——是夸克之间的强结合；三个圈相互链接而任意两个不直接相连——博罗梅安环——是:refterm[质子]{#categorical-proton}或:refterm[中子]{#categorical-neutron}。同样的对象也可解读为流体中的涡线，后面各章兼用这两种图像。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Two later programmes share the categorical setting without the knots. In algebraic quantum field theory in four spacetime dimensions, Sergio Doplicher, Rudolf Haag, and John E. Roberts showed that the local superselection sectors form a symmetric tensor category in which the :refterm[braid group]{#braid-group} factors through the symmetric group \\cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E. Roberts reconstructed a compact gauge group from that category \\cite{doplicher-roberts1989}; braided sector statistics arise in two and three spacetime dimensions in the frameworks of Klaus Fredenhagen, Karl-Henning Rehren, and Bert Schroer \\cite{fredenhagen-rehren-schroer1989} and of Jürg Fröhlich and Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. In categorical quantum mechanics, Samson Abramsky and Bob Coecke \\cite{abramsky-coecke2004} and Peter Selinger \\cite{selinger2007} formulated finite-dimensional quantum processes inside $\\dagger$-compact closed categories, within which Bob Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special $\\dagger$-Frobenius algebras correspond to orthonormal bases \\cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses as external parameters. This paper differs in working inside a braided category with $\\sigma_i^2 \\neq 1$ and testing whether dimensionless invariants can be read off closed braids through a Markov trace. Four scope boundaries fix what is and is not claimed: every Frobenius object used in the construction has finite rank; the proton-to-electron ratio $m_{\\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes the evaluation point $q_0$, not as a derived output (the older muon relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is kept as a labelled calibration, not a derivation; <a0>which pin the numbers use</a0>); the overall magnitude of nuclear binding energies is open; and a derivation of the fermion generation count from Bring's curve is not established. How far the derived ratios agree with experiment within those boundaries is the subject of the comparison chapters.",
+   "hash": "528b8be22209283b",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثمة برنامجان لاحقان يشتركان في السياق الفئوي دون العقد. ففي نظرية الحقل الكمومي الجبرية في أربعة أبعاد زمكانية، بيّن سيرجيو دوبليكر ورودولف هاغ وجون إ. روبرتس أن قطاعات الانتقاء الفائق المحلية تشكّل فئة موترية متناظرة تتحلّل فيها :refterm[زمرة الضفائر]{#braid-group} عبر الزمرة التناظرية \\cite{doplicher-haag-roberts1971}، وأعاد سيرجيو دوبليكر وجون إ. روبرتس بناء زمرة معيارية متراصة من تلك الفئة \\cite{doplicher-roberts1989}؛ وتنشأ إحصاءات القطاعات المضفورة في بُعدين وثلاثة أبعاد زمكانية في أطر كلاوس فريدنهاغن وكارل-هينينغ ريهرن وبيرت شرور \\cite{fredenhagen-rehren-schroer1989} وفي إطار يورغ فروليش وفابريتسيو غابياني \\cite{frohlich-gabbiani1990}. وفي الميكانيكا الكمومية الفئوية، صاغ سامسون أبرامسكي وبوب كوكه \\cite{abramsky-coecke2004} وبيتر سيلينغر \\cite{selinger2007} العملياتِ الكمومية منتهية الأبعاد داخل فئات $\\dagger$-متراصة مغلقة، وفي إطارها برهن بوب كوكه ودوشكو بافلوفيتش وجيمي فيكاري أن جبور $\\dagger$-فروبينيوس الخاصة الإبدالية تقابل القواعد المتعامدة المنظَّمة \\cite{coecke-pavlovic-vicary2013}. وكلا البرنامجين يأخذ كتل الجسيمات وسائطَ خارجية. وتختلف هذه الورقة في أنها تعمل داخل فئة مضفورة مع $\\sigma_i^2 \\neq 1$ وتختبر ما إذا كان يمكن قراءة لا متغيرات لابُعدية من الضفائر المغلقة عبر أثر ماركوف. وأربعة حدود للنطاق تثبّت ما يُدَّعى وما لا يُدَّعى: كل كائن فروبينيوس مستخدم في البناء ذو رتبة منتهية؛ ونسبة البروتون إلى الإلكترون $m_{\\mathfrak{p}}/m_e$ تؤدي دور مثبِّت المعايرة الفعّال الذي يثبِّت نقطة التقييم $q_0$، لا دور مُخرَج مشتق (علاقة الميون الأقدم $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ يُحتفَظ بها معايرةً موسومة، لا اشتقاقًا؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)؛ والمقدار الإجمالي لطاقات الربط النووية مفتوح؛ واشتقاق عدد أجيال الفرميونات من منحنى برينغ غير مُرسى. وإلى أي حد تتفق النسب المشتقة مع التجربة ضمن تلك الحدود هو موضوع فصول المقارنة.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dos programas posteriores comparten el marco categórico sin los nudos. En la teoría cuántica de campos algebraica en cuatro dimensiones espacio-temporales, Sergio Doplicher, Rudolf Haag y John E. Roberts demostraron que los sectores locales de superselección forman una categoría tensorial simétrica en la que el :refterm[grupo de trenzas]{#braid-group} se factoriza a través del grupo simétrico \\cite{doplicher-haag-roberts1971}, y Sergio Doplicher y John E. Roberts reconstruyeron un grupo de gauge compacto a partir de esa categoría \\cite{doplicher-roberts1989}; las estadísticas de sectores trenzadas surgen en dos y tres dimensiones espacio-temporales en los marcos de Klaus Fredenhagen, Karl-Henning Rehren y Bert Schroer \\cite{fredenhagen-rehren-schroer1989} y de Jürg Fröhlich y Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. En la mecánica cuántica categórica, Samson Abramsky y Bob Coecke \\cite{abramsky-coecke2004} y Peter Selinger \\cite{selinger2007} formularon los procesos cuánticos de dimensión finita dentro de categorías $\\dagger$-compactas cerradas, en las que Bob Coecke, Dusko Pavlovic y Jamie Vicary demostraron que las $\\dagger$-álgebras de Frobenius especiales conmutativas se corresponden con bases ortonormales \\cite{coecke-pavlovic-vicary2013}. Ambos programas toman las masas de las partículas como parámetros externos. Este artículo se distingue por trabajar dentro de una categoría trenzada con $\\sigma_i^2 \\neq 1$ y por examinar si pueden leerse invariantes adimensionales en trenzas cerradas a través de una traza de Markov. Cuatro límites de alcance fijan lo que se afirma y lo que no: todo objeto de Frobenius empleado en la construcción tiene rango finito; el cociente protón-electrón $m_{\\mathfrak{p}}/m_e$ sirve como anclaje de calibración activo que fija el punto de evaluación $q_0$, no como resultado derivado (la relación más antigua del muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ se conserva como calibración etiquetada, no como derivación; <a0>qué anclaje usan las cifras</a0>); la magnitud global de las energías de enlace nucleares está abierta; y no está establecida una derivación del número de generaciones de fermiones a partir de la curva de Bring. Hasta qué punto los cocientes derivados concuerdan con el experimento dentro de esos límites es el objeto de los capítulos de comparación.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Deux programmes ultérieurs partagent le cadre catégorique sans les nœuds. En théorie quantique algébrique des champs en quatre dimensions d'espace-temps, Sergio Doplicher, Rudolf Haag et John E. Roberts ont montré que les secteurs de supersélection locaux forment une catégorie tensorielle symétrique dans laquelle le :refterm[groupe des tresses]{#braid-group} se factorise par le groupe symétrique \\cite{doplicher-haag-roberts1971}, et Sergio Doplicher et John E. Roberts ont reconstruit un groupe de jauge compact à partir de cette catégorie \\cite{doplicher-roberts1989} ; des statistiques de secteurs tressées apparaissent en deux et trois dimensions d'espace-temps dans les cadres de Klaus Fredenhagen, Karl-Henning Rehren et Bert Schroer \\cite{fredenhagen-rehren-schroer1989} et de Jürg Fröhlich et Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. En mécanique quantique catégorique, Samson Abramsky et Bob Coecke \\cite{abramsky-coecke2004} ainsi que Peter Selinger \\cite{selinger2007} ont formulé les processus quantiques de dimension finie au sein de catégories $\\dagger$-compactes fermées, dans lesquelles Bob Coecke, Dusko Pavlovic et Jamie Vicary ont démontré que les $\\dagger$-algèbres de Frobenius spéciales commutatives correspondent aux bases orthonormées \\cite{coecke-pavlovic-vicary2013}. Les deux programmes prennent les masses des particules comme paramètres extérieurs. Cet article s'en distingue en travaillant dans une catégorie tressée avec $\\sigma_i^2 \\neq 1$ et en examinant si des invariants sans dimension peuvent être lus sur des tresses fermées au moyen d'une trace de Markov. Quatre limites de portée fixent ce qui est revendiqué et ce qui ne l'est pas : tout objet de Frobenius utilisé dans la construction est de rang fini ; le rapport des masses du proton et de l'électron $m_{\\mathfrak{p}}/m_e$ sert d'ancrage d'étalonnage actif qui fixe le point d'évaluation $q_0$, et non de résultat dérivé (l'ancienne relation du muon $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ est conservée comme étalonnage étiqueté, et non comme dérivation ; <a0>quel ancrage les nombres utilisent</a0>) ; l'ordre de grandeur global des énergies de liaison nucléaires est ouvert ; et une dérivation du nombre de générations de fermions à partir de la courbe de Bring n'est pas établie. La mesure dans laquelle les rapports dérivés s'accordent avec l'expérience à l'intérieur de ces limites fait l'objet des chapitres de comparaison.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Две более поздние программы разделяют категорную постановку, но без узлов. В алгебраической квантовой теории поля в четырёхмерном пространстве-времени Серджо Доплихер, Рудольф Хааг и Джон Э. Робертс показали, что локальные суперотборные секторы образуют симметрическую тензорную категорию, в которой :refterm[группа кос]{#braid-group} пропускается через симметрическую группу \\cite{doplicher-haag-roberts1971}, а Серджо Доплихер и Джон Э. Робертс восстановили по этой категории компактную калибровочную группу \\cite{doplicher-roberts1989}; сплетённая статистика секторов возникает в двух- и трёхмерном пространстве-времени в подходах Клауса Фреденхагена, Карла-Хеннинга Ререна и Берта Шроера \\cite{fredenhagen-rehren-schroer1989} и Юрга Фрёлиха и Фабрицио Габбиани \\cite{frohlich-gabbiani1990}. В категорной квантовой механике Самсон Абрамский и Боб Куке \\cite{abramsky-coecke2004} и Питер Селинджер \\cite{selinger2007} сформулировали конечномерные квантовые процессы внутри $\\dagger$-компактно замкнутых категорий, в рамках которых Боб Куке, Душко Павлович и Джейми Викари доказали, что коммутативные специальные $\\dagger$-алгебры Фробениуса соответствуют ортонормированным базисам \\cite{coecke-pavlovic-vicary2013}. Обе программы рассматривают массы частиц как внешние параметры. Данная статья отличается тем, что работает внутри сплетённой категории с $\\sigma_i^2 \\neq 1$ и проверяет, можно ли считывать безразмерные инварианты с замкнутых кос через след Маркова. Четыре границы применимости фиксируют, что утверждается и что нет: каждый объект Фробениуса, используемый в построении, имеет конечный ранг; отношение масс протона и электрона $m_{\\mathfrak{p}}/m_e$ служит действующей калибровочной привязкой, фиксирующей точку вычисления $q_0$, а не выведенным результатом (прежнее соотношение для мюона $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ сохраняется как помеченная калибровка, а не вывод; <a0>какую привязку используют числа</a0>); общая величина ядерных энергий связи остаётся открытой; а вывод числа поколений фермионов из кривой Бринга не установлен. Насколько выведенные отношения согласуются с экспериментом в этих границах — предмет глав, посвящённых сравнению.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "后来的两个研究纲领共享这一范畴背景，但不涉及纽结。在四维时空的代数量子场论中，塞尔焦·多普利谢尔、鲁道夫·哈格与约翰·E. 罗伯茨证明了局部超选择扇区构成一个对称张量范畴，其中:refterm[辫群]{#braid-group}通过对称群分解\\cite{doplicher-haag-roberts1971}，而塞尔焦·多普利谢尔与约翰·E. 罗伯茨由该范畴重构出一个紧规范群\\cite{doplicher-roberts1989}；在二维与三维时空中，辫化的扇区统计出现于克劳斯·弗雷登哈根、卡尔-亨宁·雷伦与贝尔特·施罗尔的框架\\cite{fredenhagen-rehren-schroer1989}以及于尔格·弗勒利希与法布里齐奥·加比亚尼的框架\\cite{frohlich-gabbiani1990}中。在范畴量子力学中，萨姆森·阿布拉姆斯基与鲍勃·库克\\cite{abramsky-coecke2004}以及彼得·塞林格\\cite{selinger2007}在 $\\dagger$-紧闭范畴内表述了有限维量子过程，在此框架内，鲍勃·库克、杜斯科·帕夫洛维奇与杰米·维卡里证明了交换特殊 $\\dagger$-弗罗贝尼乌斯代数与标准正交基相对应\\cite{coecke-pavlovic-vicary2013}。这两个纲领都将粒子质量视为外部参数。本文的不同之处在于，它在一个满足 $\\sigma_i^2 \\neq 1$ 的辫范畴内工作，并检验无量纲不变量能否通过马尔可夫迹从闭辫上读出。四条范围界线确定了本文主张什么、不主张什么：构造中所用的每一个弗罗贝尼乌斯对象都具有有限秩；质子与电子之比 $m_{\\mathfrak{p}}/m_e$ 作为确定取值点 $q_0$ 的现行标定锚定，而非一个导出的输出（较早的 μ 子关系 $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ 作为一个带标注的标定而保留，而非一项推导；<a0>数值所用的锚定</a0>）；核结合能的总体量级尚属未决；从布林曲线导出费米子代数的推导尚未确立。在这些界线之内，导出的比值与实验符合到何种程度，是各比较章节的主题。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The :refterm[photon]{#photon} stands apart. It is not a knot but a blend of the four simplest operations,",
+   "hash": "1cb6d91f5707cf82",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": ":refterm[للفوتون]{#photon} وضع مستقل. فهو ليس عقدةً بل مزيجٌ من العمليات الأبسط الأربع،",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El :refterm[fotón]{#photon} ocupa un lugar aparte. No es un nudo, sino una combinación de las cuatro operaciones más simples,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le :refterm[photon]{#photon} occupe une place à part. Ce n'est pas un nœud, mais un mélange des quatre opérations les plus simples,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": ":refterm[Фотон]{#photon} стоит особняком. Это не узел, а смесь четырёх простейших операций,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": ":refterm[光子]{#photon}与众不同。它不是一个纽结，而是四个最简单运算的混合，",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the identity together with the elementary crossings $\\sigma_0$, $\\sigma_1$ and the pair-production vertex $\\sigma_0\\sigma_1^{-1}$. This is what lets light build matter: when two photons meet, their terms multiply out under the quadratic relation and reach every operator of a six-element basis of $H_3(q)$ (<a0>pair production</a0>). The embeddability bound on the genus-four surface keeps the operator content at exactly that six-dimensional algebra, so the list of elementary interactions is finite. <a1>Table</a1> summarises the resulting two-photon :refterm[hadron]{#hadron} and nuclear-junction invariants evaluated at $q_0$, and <a2>Table</a2> records which Eightfold Way and first-generation multiplet statements are proved over generic commutative rings and which rest on assumed or open inputs.",
+   "hash": "cf3f5a26b9f82ef0",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "العنصرُ المحايد مع التقاطعات الأولية $\\sigma_0$ و$\\sigma_1$ ورأس إنتاج الأزواج $\\sigma_0\\sigma_1^{-1}$. وهذا ما يتيح للضوء أن يبني المادة: فحين يلتقي فوتونان، تتضاعف حدودهما وفق العلاقة التربيعية وتبلغ كل مؤثر من قاعدة سداسية العناصر لـ $H_3(q)$ (<a0>إنتاج الأزواج</a0>). ويُبقي حدُّ قابلية التضمين على السطح ذي الجنس أربعة المحتوى المؤثري عند ذلك الجبر السداسي الأبعاد بالضبط، فتكون قائمة التفاعلات الأولية منتهية. ويلخّص <a1>الجدول</a1> لا متغيرات :refterm[الهادرونات]{#hadron} ووصلات التلاقي النووية الناتجة عن الفوتونين مقيَّمةً عند $q_0$، ويسجّل <a2>الجدول</a2> أي عبارات الطريقة الثمانية ومضاعفات الجيل الأول مبرهَنة على حلقات إبدالية عامة وأيها يستند إلى مدخلات مفترضة أو مفتوحة.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "la identidad junto con los cruces elementales $\\sigma_0$, $\\sigma_1$ y el vértice de producción de pares $\\sigma_0\\sigma_1^{-1}$. Esto es lo que permite que la luz construya materia: cuando dos fotones se encuentran, sus términos se multiplican según la relación cuadrática y alcanzan todos los operadores de una base de seis elementos de $H_3(q)$ (<a0>producción de pares</a0>). La cota de encajabilidad en la superficie de género cuatro mantiene el contenido de operadores exactamente en esa álgebra de seis dimensiones, de modo que la lista de interacciones elementales es finita. La <a1>tabla</a1> resume los invariantes resultantes de :refterm[hadrones]{#hadron} de dos fotones y de uniones nucleares evaluados en $q_0$, y la <a2>tabla</a2> registra qué enunciados sobre la vía óctuple y los multipletes de primera generación están demostrados sobre anillos conmutativos genéricos y cuáles descansan en entradas supuestas o abiertas.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "l'identité, ainsi que les croisements élémentaires $\\sigma_0$, $\\sigma_1$ et le sommet de création de paires $\\sigma_0\\sigma_1^{-1}$. C'est ce qui permet à la lumière de construire la matière : lorsque deux photons se rencontrent, leurs termes se développent sous la relation quadratique et atteignent chaque opérateur d'une base à six éléments de $H_3(q)$ (<a0>création de paires</a0>). La borne de plongeabilité sur la surface de genre quatre maintient le contenu en opérateurs exactement à cette algèbre de dimension six, de sorte que la liste des interactions élémentaires est finie. Le <a1>Tableau</a1> résume les invariants des :refterm[hadrons]{#hadron} et des jonctions nucléaires à deux photons qui en résultent, évalués en $q_0$, et le <a2>Tableau</a2> indique quels énoncés sur la voie octuple et sur les multiplets de la première génération sont démontrés sur des anneaux commutatifs génériques et lesquels reposent sur des données supposées ou ouvertes.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "тождественный элемент вместе с элементарными пересечениями $\\sigma_0$, $\\sigma_1$ и вершиной рождения пар $\\sigma_0\\sigma_1^{-1}$. Именно это позволяет свету строить материю: когда встречаются два фотона, их члены перемножаются согласно квадратичному соотношению и достигают каждого оператора шестиэлементного базиса $H_3(q)$ (<a0>рождение пар</a0>). Ограничение вложимости на поверхности рода четыре удерживает операторное содержание в точности в этой шестимерной алгебре, так что список элементарных взаимодействий конечен. <a1>Таблица</a1> сводит получающиеся инварианты двухфотонных :refterm[адронов]{#hadron} и ядерных сочленений, вычисленные при $q_0$, а <a2>Таблица</a2> фиксирует, какие утверждения о Восьмеричном пути и мультиплетах первого поколения доказаны над произвольными коммутативными кольцами, а какие опираются на принятые или открытые входные данные.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "即单位元，连同基本交叉 $\\sigma_0$、$\\sigma_1$ 与对产生顶点 $\\sigma_0\\sigma_1^{-1}$。正是这一点使光能够构建物质：当两个光子相遇时，它们的各项在二次关系下相乘展开，触及 $H_3(q)$ 的一个六元基中的每一个算子（<a0>对产生</a0>）。亏格四曲面上的可嵌入性界将算子内容恰好保持在这个六维代数上，因此基本相互作用的清单是有限的。<a1>表</a1>汇总了由此得到的、在 $q_0$ 处取值的双光子:refterm[强子]{#hadron}与核结点不变量，<a2>表</a2>则记录了哪些八重法与第一代多重态的命题已在一般交换环上得到证明，哪些依赖于假定的或未决的输入。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Reference apparatus. The last chapter, <a0>Notation Register, Categorical Glossary, and Index of Definitions</a0>, collects everything needed to look a symbol or a term up:",
+   "hash": "2c99bf1bb1994dd2",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجهاز المرجعي. يجمع الفصل الأخير، <a0>سجل الرموز، والمسرد الفئوي، وفهرس التعريفات</a0>، كلَّ ما يلزم للبحث عن رمز أو مصطلح:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Aparato de referencia. El último capítulo, <a0>Registro de notación, glosario categórico e índice de definiciones</a0>, reúne todo lo necesario para consultar un símbolo o un término:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Appareil de référence. Le dernier chapitre, <a0>Registre des notations, glossaire catégorique et index des définitions</a0>, rassemble tout ce qu'il faut pour retrouver un symbole ou un terme :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Справочный аппарат. Последняя глава, <a0>Реестр обозначений, категорный глоссарий и указатель определений</a0>, собирает всё необходимое, чтобы найти символ или термин:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "参考工具。最后一章<a0>记号登记册、范畴术语表与定义索引</a0>汇集了查阅符号或术语所需的一切：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>symbol register</a0>, the primary notation index, with its <a1>list of collisions</a1>;",
+   "hash": "6b54032b477b09fa",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>سجل الرموز</a0>، وهو الفهرس الأساسي للترميز، مع <a1>قائمة التصادمات</a1> الخاصة به؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el <a0>registro de símbolos</a0>, el índice principal de notación, con su <a1>lista de colisiones</a1>;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "le <a0>registre des symboles</a0>, index principal des notations, avec sa <a1>liste des collisions</a1> ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>реестр символов</a0> — основной указатель обозначений — с <a1>перечнем коллизий</a1>;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>符号登记册</a0>，即主要的记号索引，附有其<a1>冲突列表</a1>；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "<a0>where each notation is introduced</a0>: every chapter that fixes notation for its own use, grouped by volume;",
+   "hash": "8cd4bb450d86c05c",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>موضع تقديم كل ترميز</a0>: كل فصل يثبّت ترميزًا لاستعماله الخاص، مجمَّعًا بحسب المجلد؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "<a0>dónde se introduce cada notación</a0>: cada capítulo que fija notación para su propio uso, agrupado por volumen;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "<a0>où chaque notation est introduite</a0> : chaque chapitre qui fixe des notations pour son propre usage, regroupé par volume ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>где вводится каждое обозначение</a0>: все главы, фиксирующие обозначения для собственных нужд, сгруппированные по томам;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>各记号的引入位置</a0>：每一个为自身使用而规定记号的章节，按卷分组；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>glossary</a0> of the categorical, geometric and homological notions the paper relies on;",
+   "hash": "51d804854c1ad41b",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>مسرد</a0> المفاهيم الفئوية والهندسية والهومولوجية التي تعتمد عليها الورقة؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el <a0>glosario</a0> de las nociones categóricas, geométricas y homológicas en las que se apoya el artículo;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "le <a0>glossaire</a0> des notions catégoriques, géométriques et homologiques sur lesquelles s'appuie l'article ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>глоссарий</a0> категорных, геометрических и гомологических понятий, на которые опирается статья;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本文所依赖的范畴、几何与同调概念的<a0>术语表</a0>；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>index of definitions, theorems, propositions and conjectures</a0> for the whole paper;",
+   "hash": "964b9501d5785fb8",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>فهرس التعريفات والمبرهنات والقضايا والحدسيات</a0> للورقة بأكملها؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el <a0>índice de definiciones, teoremas, proposiciones y conjeturas</a0> de todo el artículo;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "l'<a0>index des définitions, théorèmes, propositions et conjectures</a0> de l'ensemble de l'article ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>указатель определений, теорем, предложений и гипотез</a0> для всей статьи;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "全文的<a0>定义、定理、命题与猜想索引</a0>；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>definition and notation indices by volume</a0>, one per volume of the planned split. Each lists the volume's definitions together with the Lean declaration that formalises each one.",
+   "hash": "bab49babd80644bb",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>فهارس التعريفات والرموز بحسب المجلد</a0>، فهرس لكل مجلد من التقسيم المزمع. ويسرد كلٌّ منها تعريفات المجلد مع تصريح Lean الذي يصوغ كلًّا منها صوريًا.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "los <a0>índices de definiciones y de notación por volumen</a0>, uno por cada volumen de la división prevista. Cada uno enumera las definiciones del volumen junto con la declaración de Lean que formaliza cada una de ellas.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "les <a0>index des définitions et des notations par volume</a0>, un par volume du découpage prévu. Chacun énumère les définitions du volume, avec la déclaration Lean qui formalise chacune d'elles.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>указатели определений и обозначений по томам</a0>, по одному на каждый том планируемого разделения. В каждом перечислены определения тома вместе с объявлением Lean, формализующим каждое из них.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>按卷编排的定义与记号索引</a0>，按计划中的分卷每卷一份。每份索引列出该卷的定义，以及将每一定义形式化的 Lean 声明。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Rendered assets. The same content is published in several forms at <a0>litlfred.github.io/qou</a0>:",
+   "hash": "ef70cb2359109e38",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأصول المعروضة. يُنشَر المحتوى نفسه بصيغ عدة على <a0>litlfred.github.io/qou</a0>:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Recursos generados. El mismo contenido se publica en varias formas en <a0>litlfred.github.io/qou</a0>:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Ressources publiées. Le même contenu est publié sous plusieurs formes à l'adresse <a0>litlfred.github.io/qou</a0> :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Опубликованные материалы. Одно и то же содержание публикуется в нескольких формах на <a0>litlfred.github.io/qou</a0>:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "渲染产物。同一内容以多种形式发布于 <a0>litlfred.github.io/qou</a0>：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>interactive paper</a0>, with every block, its sources and its QA record;",
+   "hash": "ec4654aeec548fc3",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>الورقة التفاعلية</a0>، بكل كتلة فيها ومصادرها وسجل ضمان الجودة الخاص بها؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el <a0>artículo interactivo</a0>, con cada bloque, sus fuentes y su registro de control de calidad;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "l'<a0>article interactif</a0>, avec chaque bloc, ses sources et son dossier de contrôle qualité ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>интерактивная статья</a0> — с каждым блоком, его источниками и записью контроля качества;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>交互式论文</a0>，含每一个块、其来源及其质量保证记录；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>Lean render</a0>, the formalisation of each definition and theorem, browsable by declaration;",
+   "hash": "db17084745545fbd",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>عرض Lean</a0>، أي الصياغة الصورية لكل تعريف ومبرهنة، قابلةً للتصفّح بحسب التصريح؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "la <a0>versión renderizada de Lean</a0>, la formalización de cada definición y teorema, navegable por declaración;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "le <a0>rendu Lean</a0>, la formalisation de chaque définition et de chaque théorème, consultable par déclaration ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>Lean-представление</a0> — формализация каждого определения и теоремы с навигацией по объявлениям;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>Lean 渲染</a0>，即每一定义与定理的形式化，可按声明浏览；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>knowledge graph viewer</a0>, in which every block, Lean declaration and computation is a node and every {code0} edge is a link;",
+   "hash": "09871592b1db8d68",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>عارض رسم المعرفة</a0>، الذي تكون فيه كل كتلة وكل تصريح Lean وكل حساب عقدةً، وكل حافة {code0} رابطًا؛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el <a0>visor del grafo de conocimiento</a0>, en el que cada bloque, declaración de Lean y cálculo es un nodo y cada arista {code0} es un enlace;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "le <a0>visualiseur du graphe de connaissances</a0>, dans lequel chaque bloc, chaque déclaration Lean et chaque calcul est un nœud, et chaque arête {code0} un lien ;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>просмотрщик графа знаний</a0>, в котором каждый блок, объявление Lean и вычисление является узлом, а каждое ребро {code0} — связью;",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "<a0>知识图谱查看器</a0>，其中每一个块、Lean 声明与计算都是一个节点，每一条 {code0} 边都是一条链接；",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "the <a0>PDF and other export formats</a0> of the whole paper.",
+   "hash": "94a946d6bbd9084b",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-reference-assets.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "<a0>صيغة PDF وصيغ التصدير الأخرى</a0> للورقة بأكملها.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "el <a0>PDF y otros formatos de exportación</a0> de todo el artículo.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "le <a0>PDF et les autres formats d'export</a0> de l'ensemble de l'article.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "<a0>PDF и другие форматы экспорта</a0> всей статьи.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "全文的 <a0>PDF 及其他导出格式</a0>。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Scheme-dependent $\\overline{\\mathrm{MS}}$ quark masses are not primary observables; empirical contact enters at the :refterm[hadron]{#hadron} boundary via nucleon and :refterm[meson]{#categorical-meson} closures",
+   "hash": "83b0f8dfb2219c48",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كتل الكواركات في مخطط $\\overline{\\mathrm{MS}}$ المعتمدة على المخطط ليست مرصودات أولية؛ والتماس التجريبي يدخل عند حدّ :refterm[الهادرونات]{#hadron} عبر انغلاقات النويات و:refterm[الميزونات]{#categorical-meson}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Las masas de los quarks $\\overline{\\mathrm{MS}}$, dependientes del esquema, no son observables primarios; el contacto empírico entra en la frontera :refterm[hadrónica]{#hadron} a través de los cierres de nucleones y :refterm[mesones]{#categorical-meson}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les masses de quarks $\\overline{\\mathrm{MS}}$, dépendantes du schéma, ne sont pas des observables primaires ; le contact empirique intervient à la frontière :refterm[hadronique]{#hadron}, par les fermetures des nucléons et des :refterm[mésons]{#categorical-meson}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Схемно-зависимые массы кварков в $\\overline{\\mathrm{MS}}$ не являются первичными наблюдаемыми; эмпирический контакт возникает на границе :refterm[адронов]{#hadron} через замыкания нуклонов и :refterm[мезонов]{#categorical-meson}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "依赖于方案的 $\\overline{\\mathrm{MS}}$ 夸克质量并非首要可观测量；与经验的接触通过核子与:refterm[介子]{#categorical-meson}的闭合在:refterm[强子]{#hadron}边界处发生",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": ":refterm[Neutrino]{#neutrino-knot} masses ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)",
+   "hash": "4ae0a79a27d8064a",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كتل :refterm[النيوترينوات]{#neutrino-knot} ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Masas de los :refterm[neutrinos]{#neutrino-knot} ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Masses des :refterm[neutrinos]{#neutrino-knot} ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Массы :refterm[нейтрино]{#neutrino-knot} ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": ":refterm[中微子]{#neutrino-knot}质量（$m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": ":refterm[Bar-involution]{#bar-involution} $q \\mapsto q^{-1}$ forces a real framing phase whenever the colour-singlet sector is CP-even; discharging CP-evenness requires open $\\mathrm{SU}(3)_{\\mathrm{c}}$ closure",
+   "hash": "c2fe595fd06871ad",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يفرض :refterm[التبديل الالتفافي للقضيب]{#bar-involution} $q \\mapsto q^{-1}$ طورَ تأطير حقيقيًا متى كان قطاع المفرد اللوني زوجيًا بالنسبة إلى CP؛ وإثبات الزوجية بالنسبة إلى CP يتطلب انغلاق $\\mathrm{SU}(3)_{\\mathrm{c}}$ وهو مفتوح",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La :refterm[involución de barra]{#bar-involution} $q \\mapsto q^{-1}$ fuerza una fase de enmarcado real siempre que el sector singlete de color sea CP-par; establecer la paridad CP requiere el cierre abierto de $\\mathrm{SU}(3)_{\\mathrm{c}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L':refterm[involution barre]{#bar-involution} $q \\mapsto q^{-1}$ impose une phase de cadrage réelle chaque fois que le secteur singulet de couleur est CP-pair ; établir la CP-parité exige la clôture, encore ouverte, de $\\mathrm{SU}(3)_{\\mathrm{c}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": ":refterm[Бар-инволюция]{#bar-involution} $q \\mapsto q^{-1}$ вынуждает вещественную фазу оснащения всякий раз, когда цветово-синглетный сектор CP-чётен; доказательство CP-чётности требует открытого замыкания $\\mathrm{SU}(3)_{\\mathrm{c}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "只要色单态部分是 CP 偶的，:refterm[横杠对合]{#bar-involution} $q \\mapsto q^{-1}$ 便迫使框架相位为实数；而消除 CP 偶性这一前提需要未决的 $\\mathrm{SU}(3)_{\\mathrm{c}}$ 闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "From processes to braids. A configuration of strands followed through the internal time-flow traces out a braid, and composing processes composes braids. The braiding of the category therefore gives a representation of the :refterm[braid group]{#braid-group}, and integrating it over surfaces lands in the Iwahori–Hecke algebra $H_n(q)$.",
+   "hash": "ea1020bfbe1ccaf8",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "من العمليات إلى الضفائر. ترسم تشكيلةٌ من الخيوط، متتبَّعةً عبر التدفق الزمني الداخلي، ضفيرةً، وتركيبُ العمليات يركّب الضفائر. ولذا فإن ضفر الفئة يعطي تمثيلًا لـ:refterm[زمرة الضفائر]{#braid-group}، وتكامله على السطوح يحطّ في جبر إيواهوري–هيكه $H_n(q)$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "De los procesos a las trenzas. Una configuración de hebras seguida a lo largo del flujo temporal interno traza una trenza, y componer procesos compone trenzas. El trenzado de la categoría proporciona, por tanto, una representación del :refterm[grupo de trenzas]{#braid-group}, e integrarla sobre superficies conduce al álgebra de Iwahori–Hecke $H_n(q)$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Des processus aux tresses. Une configuration de brins suivie au fil du flot temporel interne décrit une tresse, et composer des processus revient à composer des tresses. Le tressage de la catégorie fournit donc une représentation du :refterm[groupe des tresses]{#braid-group}, et son intégration sur des surfaces aboutit à l'algèbre d'Iwahori–Hecke $H_n(q)$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "От процессов к косам. Конфигурация нитей, прослеженная вдоль внутреннего потока времени, вычерчивает косу, а композиция процессов соответствует композиции кос. Поэтому сплетение в категории даёт представление :refterm[группы кос]{#braid-group}, а его интегрирование по поверхностям приводит в алгебру Ивахори–Гекке $H_n(q)$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "从过程到辫。沿内部时间流追踪的一组股线构型描画出一个辫，而过程的复合即为辫的复合。因此范畴的辫结给出:refterm[辫群]{#braid-group}的一个表示，将其在曲面上积分便落入岩堀–赫克代数 $H_n(q)$。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "From many candidates to one element. Which element of the algebra represents a given composite is not chosen by hand. Candidates are built by pair production from photons, and a semidefinite program over the :refterm[Frobenius pairing]{#frobenius-pairing} selects among them; its dual variables record which blocks the selected state saturates (<a0>confinement program</a0>). Where this selection is complete and where it is still open is recorded composite by composite in the nuclear and mass chapters.",
+   "hash": "551e23d39aedad73",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "من مرشحين كثيرين إلى عنصر واحد. لا يُختار يدويًا العنصرُ من الجبر الذي يمثّل مركّبًا معيّنًا. فالمرشحون يُبنَون بإنتاج الأزواج من الفوتونات، ويختار بينهم برنامج شبه محدد على :refterm[اقتران فروبينيوس]{#frobenius-pairing}؛ وتسجّل متغيراته الثنوية الكتلَ التي تشبعها الحالة المختارة (<a0>برنامج الحبس</a0>). وأين يكتمل هذا الانتقاء وأين لا يزال مفتوحًا مدوَّنٌ مركّبًا مركّبًا في الفصول النووية وفصول الكتلة.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "De muchos candidatos a un solo elemento. Qué elemento del álgebra representa un compuesto dado no se elige a mano. Los candidatos se construyen por producción de pares a partir de fotones, y un programa semidefinido sobre el :refterm[emparejamiento de Frobenius]{#frobenius-pairing} selecciona entre ellos; sus variables duales registran qué bloques satura el estado seleccionado (<a0>programa de confinamiento</a0>). Dónde esta selección es completa y dónde sigue abierta se registra compuesto a compuesto en los capítulos nucleares y de masas.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "De nombreux candidats à un seul élément. L'élément de l'algèbre qui représente un composé donné n'est pas choisi à la main. Des candidats sont construits par création de paires à partir de photons, et un programme semi-défini portant sur l':refterm[accouplement de Frobenius]{#frobenius-pairing} opère la sélection parmi eux ; ses variables duales enregistrent les blocs que l'état sélectionné sature (<a0>programme de confinement</a0>). Les points où cette sélection est complète et ceux où elle reste ouverte sont consignés, composé par composé, dans les chapitres consacrés aux noyaux et aux masses.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "От многих кандидатов к одному элементу. Какой элемент алгебры представляет данную составную систему, не выбирается вручную. Кандидаты строятся рождением пар из фотонов, а задача полуопределённого программирования на :refterm[спаривании Фробениуса]{#frobenius-pairing} выбирает среди них; её двойственные переменные фиксируют, какие блоки насыщает выбранное состояние (<a0>программа конфайнмента</a0>). Где этот выбор завершён, а где ещё открыт, зафиксировано для каждой составной системы в главах о ядрах и массах.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "从众多候选到单一元素。代数中哪一个元素代表给定的复合体，并非人为选定。候选者由光子通过对产生构造出来，再由一个关于:refterm[弗罗贝尼乌斯配对]{#frobenius-pairing}的半定规划从中选择；其对偶变量记录被选中的态使哪些块达到饱和（<a0>禁闭规划</a0>）。这一选择在何处已完成、在何处仍未决，在核与质量各章中逐个复合体地加以记录。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "and the parameter $q$ that labels the family is the :refterm[aether]{#aether} parameter (<a0>definition</a0>). On $\\mathrm{SU}(2)$, with left-invariant forms $\\omega_1,\\omega_2,\\omega_3$ and the Hopf fibre $S^1 \\to S^3 \\to S^2$ generated by the vector field $\\xi$ dual to $\\omega_3$, the projection $\\pi_V$ keeps only the fibre component: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>Reeb vector on $\\mathrm{SU}(2)$</a1>). At $q = 1$ the operator $d_q$ is the ordinary derivative and the classical calculus returns. Away from $q = 1$ every construction in the paper acquires a $q$-dependence, and a single small quantity,",
+   "hash": "a65c53bf482174c8",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "والوسيط $q$ الذي يعلِّم العائلة هو وسيط :refterm[الأثير]{#aether} (<a0>التعريف</a0>). وعلى $\\mathrm{SU}(2)$، مع الصيغ اللامتغيرة يسارًا $\\omega_1,\\omega_2,\\omega_3$ وليف هوبف $S^1 \\to S^3 \\to S^2$ المولَّد بالحقل المتجهي $\\xi$ الثنوي لـ $\\omega_3$، لا يُبقي الإسقاط $\\pi_V$ إلا على مركّبة الليف: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>متجه ريب على $\\mathrm{SU}(2)$</a1>). وعند $q = 1$ يكون المؤثر $d_q$ هو المشتقة العادية ويعود الحسبان الكلاسيكي. وبعيدًا عن $q = 1$ يكتسب كل بناء في الورقة اعتمادًا على $q$، وثمة كمية صغيرة واحدة،",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "y el parámetro $q$ que etiqueta la familia es el parámetro del :refterm[éter]{#aether} (<a0>definición</a0>). Sobre $\\mathrm{SU}(2)$, con las formas invariantes por la izquierda $\\omega_1,\\omega_2,\\omega_3$ y la fibración de Hopf $S^1 \\to S^3 \\to S^2$ generada por el campo vectorial $\\xi$ dual a $\\omega_3$, la proyección $\\pi_V$ conserva solo la componente de la fibra: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>vector de Reeb sobre $\\mathrm{SU}(2)$</a1>). En $q = 1$ el operador $d_q$ es la derivada ordinaria y se recupera el cálculo clásico. Fuera de $q = 1$ toda construcción del artículo adquiere una dependencia de $q$, y una única magnitud pequeña,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "et le paramètre $q$ qui indexe la famille est le paramètre d':refterm[éther]{#aether} (<a0>définition</a0>). Sur $\\mathrm{SU}(2)$, avec les formes invariantes à gauche $\\omega_1,\\omega_2,\\omega_3$ et la fibration de Hopf $S^1 \\to S^3 \\to S^2$ engendrée par le champ de vecteurs $\\xi$ dual de $\\omega_3$, la projection $\\pi_V$ ne conserve que la composante selon la fibre : $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>vecteur de Reeb sur $\\mathrm{SU}(2)$</a1>). En $q = 1$, l'opérateur $d_q$ est la dérivée ordinaire et l'on retrouve le calcul différentiel classique. Hors de $q = 1$, chaque construction de l'article acquiert une dépendance en $q$, et une seule petite quantité,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "а параметр $q$, нумерующий семейство, есть параметр :refterm[эфира]{#aether} (<a0>определение</a0>). На $\\mathrm{SU}(2)$, с левоинвариантными формами $\\omega_1,\\omega_2,\\omega_3$ и слоем Хопфа $S^1 \\to S^3 \\to S^2$, порождённым векторным полем $\\xi$, двойственным к $\\omega_3$, проекция $\\pi_V$ сохраняет только компоненту вдоль слоя: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>векторное поле Риба на $\\mathrm{SU}(2)$</a1>). При $q = 1$ оператор $d_q$ совпадает с обычной производной, и возвращается классическое исчисление. Вне точки $q = 1$ каждая конструкция статьи приобретает зависимость от $q$, и единственная малая величина,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "而标记这一族的参数 $q$ 即为:refterm[以太]{#aether}参数（<a0>定义</a0>）。在 $\\mathrm{SU}(2)$ 上，取左不变形式 $\\omega_1,\\omega_2,\\omega_3$，以及由对偶于 $\\omega_3$ 的向量场 $\\xi$ 生成的霍普夫纤维 $S^1 \\to S^3 \\to S^2$，投影 $\\pi_V$ 只保留纤维分量：$\\pi_V(df) = \\xi(f)\\,\\omega_3$（<a1>$\\mathrm{SU}(2)$ 上的里布向量</a1>）。在 $q = 1$ 处，算子 $d_q$ 即为通常的导数，经典微积分随之复现。离开 $q = 1$ 后，本文中的每一个构造都获得对 $q$ 的依赖，而一个单一的小量，",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "This changes the shape of the question the paper asks. The constants of a physical theory are usually taken as given. Here the categorical computations are carried out for every $q$ at once — the traces they produce are rational functions of $q$ with rational coefficients (<a0>derivation chain</a0>) — and only at the very end is a particular value $q_0$ substituted. The observed universe is then one member of a family of mathematically consistent universes, picked out by measurement rather than by the axioms. The measurement is the proton-to-electron mass ratio. The :refterm[proton]{#categorical-proton} pin fixes $q_0 \\approx 1.10997858$ as the root of",
+   "hash": "ba437d7cebe7a530",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وهذا يغيّر شكل السؤال الذي تطرحه الورقة. فثوابت النظرية الفيزيائية تؤخذ عادةً معطاة. أما هنا فتُجرى الحسابات الفئوية لكل قيم $q$ في آن واحد — والآثار التي تنتجها دوال كسرية في $q$ بمعاملات كسرية (<a0>سلسلة الاشتقاق</a0>) — ولا يُعوَّض بقيمة بعينها $q_0$ إلا في النهاية تمامًا. فيكون الكون المرصود حينئذ فردًا من عائلة من الأكوان المتّسقة رياضيًا، يُنتقى بالقياس لا بالمسلّمات. والقياس هو نسبة كتلة البروتون إلى كتلة الإلكترون. ويثبِّت تثبيتُ :refterm[البروتون]{#categorical-proton} $q_0 \\approx 1.10997858$ بوصفها جذرًا لـ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Esto cambia la forma de la pregunta que plantea el artículo. Las constantes de una teoría física suelen tomarse como dadas. Aquí los cálculos categóricos se llevan a cabo para todo $q$ a la vez —las trazas que producen son funciones racionales de $q$ con coeficientes racionales (<a0>cadena de derivación</a0>)— y solo al final se sustituye un valor concreto $q_0$. El universo observado es entonces un miembro de una familia de universos matemáticamente coherentes, singularizado por la medición y no por los axiomas. La medición es el cociente de masas protón-electrón. El anclaje del :refterm[protón]{#categorical-proton} fija $q_0 \\approx 1.10997858$ como la raíz de",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cela change la forme de la question que pose l'article. Les constantes d'une théorie physique sont d'ordinaire considérées comme données. Ici, les calculs catégoriques sont menés pour tout $q$ à la fois — les traces qu'ils produisent sont des fonctions rationnelles de $q$ à coefficients rationnels (<a0>chaîne de dérivation</a0>) — et ce n'est qu'à la toute fin qu'une valeur particulière $q_0$ est substituée. L'univers observé est alors un membre d'une famille d'univers mathématiquement cohérents, désigné par la mesure plutôt que par les axiomes. La mesure est le rapport des masses du proton et de l'électron. L'ancrage sur le :refterm[proton]{#categorical-proton} fixe $q_0 \\approx 1.10997858$ comme racine de",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Это меняет форму вопроса, который ставит статья. Постоянные физической теории обычно считаются заданными. Здесь же категорные вычисления выполняются сразу для всех $q$ — получаемые следы являются рациональными функциями от $q$ с рациональными коэффициентами (<a0>цепочка вывода</a0>), — и лишь в самом конце подставляется конкретное значение $q_0$. Наблюдаемая вселенная оказывается тогда одним членом семейства математически непротиворечивых вселенных, выделенным измерением, а не аксиомами. Измеряемая величина — отношение масс протона и электрона. :refterm[Протонная]{#categorical-proton} привязка фиксирует $q_0 \\approx 1.10997858$ как корень уравнения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "这改变了本文所提问题的形态。物理理论中的常数通常被视为给定的。在这里，范畴计算对所有 $q$ 同时进行——它们产生的迹是关于 $q$ 的有理系数有理函数（<a0>推导链</a0>）——只在最后才代入一个特定的值 $q_0$。于是，所观测到的宇宙是一族数学上自洽的宇宙中的一员，它是由测量而非由公理挑选出来的。这一测量就是质子与电子的质量之比。:refterm[质子]{#categorical-proton}锚定将 $q_0 \\approx 1.10997858$ 确定为下式的根",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Heisenberg observed that scientific inquiry records not \"nature in itself\" but nature exposed to a chosen \"method of questioning\" \\cite{heisenberg1958}. So the question is not what the universe is but what its mechanics do — how its processes compose and transform. Wigner famously called the effectiveness of mathematics in the natural sciences \"unreasonable\", an undeserved gift \\cite{wigner1960}. This paper takes that unreasonableness not as a mystery to be explained but as a principle to be axiomatised: it posits that the observable universe is the mathematical structure its own observations force, so that the fit between mathematics and the world is built in rather than discovered.",
+   "hash": "c6d1d94963e36e29",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لاحظ هايزنبرغ أن البحث العلمي لا يسجّل «الطبيعة في ذاتها» بل الطبيعة معرَّضةً لـ«طريقة في التساؤل» مختارة \\cite{heisenberg1958}. فالسؤال إذن ليس ما هو الكون، بل ما تفعله ميكانيكاه — كيف تتركّب عملياته وتتحوّل. ووصف فيغنر في عبارته الشهيرة فعاليةَ الرياضيات في العلوم الطبيعية بأنها «غير معقولة»، وبأنها هبة غير مستحقة \\cite{wigner1960}. وتأخذ هذه الورقة تلك اللامعقولية لا بوصفها لغزًا يُفسَّر، بل مبدأً يُصاغ في مسلّمات: فهي تفترض أن الكون القابل للرصد هو البنية الرياضية التي تفرضها أرصاده هو، بحيث يكون التلاؤم بين الرياضيات والعالم مبنيًا فيها لا مكتشَفًا.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Heisenberg observó que la investigación científica no registra «la naturaleza en sí», sino la naturaleza expuesta a un «método de interrogación» elegido \\cite{heisenberg1958}. La pregunta, pues, no es qué es el universo, sino qué hace su mecánica: cómo se componen y se transforman sus procesos. Wigner calificó célebremente de «irrazonable» la eficacia de las matemáticas en las ciencias naturales, un don inmerecido \\cite{wigner1960}. Este artículo toma esa irrazonabilidad no como un misterio que explicar, sino como un principio que axiomatizar: postula que el universo observable es la estructura matemática que sus propias observaciones imponen, de modo que la adecuación entre las matemáticas y el mundo está incorporada de partida, en lugar de descubrirse.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Heisenberg a fait observer que l'investigation scientifique n'enregistre pas « la nature elle-même », mais la nature exposée à une « méthode d'investigation » choisie \\cite{heisenberg1958}. La question n'est donc pas ce qu'est l'univers, mais ce que fait sa mécanique — comment ses processus se composent et se transforment. Wigner a qualifié, dans une formule célèbre, de « déraisonnable » l'efficacité des mathématiques dans les sciences de la nature, un don immérité \\cite{wigner1960}. Cet article prend ce caractère déraisonnable non comme un mystère à expliquer, mais comme un principe à axiomatiser : il pose que l'univers observable est la structure mathématique qu'imposent ses propres observations, de sorte que l'accord entre les mathématiques et le monde est inscrit dans la construction plutôt que découvert.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гейзенберг заметил, что научное исследование фиксирует не «природу саму по себе», а природу, подвергнутую избранному «способу постановки вопросов» \\cite{heisenberg1958}. Поэтому вопрос не в том, что такое вселенная, а в том, что делает её механика — как её процессы компонуются и преобразуются. Вигнер, как известно, назвал эффективность математики в естественных науках «непостижимой», незаслуженным даром \\cite{wigner1960}. Эта статья принимает эту непостижимость не как загадку, требующую объяснения, а как принцип, подлежащий аксиоматизации: она постулирует, что наблюдаемая вселенная есть та математическая структура, которую вынуждают её собственные наблюдения, так что соответствие между математикой и миром заложено изначально, а не открыто.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "海森堡指出，科学探究所记录的并非“自然本身”，而是暴露于某种选定的“提问方式”之下的自然\\cite{heisenberg1958}。因此问题不在于宇宙是什么，而在于其力学做了什么——它的过程如何复合与变换。维格纳有一句名言，称数学在自然科学中的有效性是“不合理的”，是一份不应得的礼物\\cite{wigner1960}。本文不把这种不合理性当作有待解释的谜团，而是当作有待公理化的原理：它设定，可观测宇宙就是其自身的观测所迫使出的那个数学结构，从而数学与世界之间的契合是内建的，而非被发现的。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

@@ -237,6 +237,11 @@
 .fa-doc .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
 .fa-doc .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
 .fa-doc .fa-contents li { margin: .1rem 0; }
+.fa-doc .fa-contents summary { cursor: pointer; }
+.fa-doc .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+.fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+.fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+.fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
 
 .fa-doc .pc-bar { position: static; background: none; }
 

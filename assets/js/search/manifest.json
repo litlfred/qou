@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "9352b8c9e9590a02c7615587400879f1733811197264fed11b985de28aed3dd2",
-    "entries": 16019,
-    "bytes": 78799589
+    "sha256": "011a53b4ddc5bc3a58ad54e72fc2863908f23a54fd365916e30a9bb1b1ffeae7",
+    "entries": 11924,
+    "bytes": 69283861
   },
   "scopes": [
     {
@@ -18,43 +18,36 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 12137,
-      "bytes": 27209677,
+      "entries": 8487,
+      "bytes": 19110275,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 77887900
+        "bytes": 52274777
       }
-    },
-    {
-      "id": "cat-harness-tools",
-      "kind": "instance",
-      "path": "assets/js/search/cat-harness-tools.json",
-      "entries": 15,
-      "bytes": 6726
     },
     {
       "id": "doc-ar-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-ar-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 235940
+      "bytes": 236799
     },
     {
       "id": "doc-ar-pl-knot-topology",
       "kind": "document",
       "path": "assets/js/search/doc-ar-pl-knot-topology.json",
       "entries": 11,
-      "bytes": 18360
+      "bytes": 19212
     },
     {
       "id": "doc-ar-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7636330,
+      "bytes": 7665039,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 22533083
+        "bytes": 22565645
       }
     },
     {
@@ -62,45 +55,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-ar-speculative-open-problems.json",
       "entries": 9,
-      "bytes": 74609
+      "bytes": 75860
     },
     {
       "id": "doc-ar-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-ar-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 26167
+      "bytes": 26848
     },
     {
       "id": "doc-ar-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-ar-visualizer.json",
       "entries": 6,
-      "bytes": 10660
+      "bytes": 10738
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 238253
+      "bytes": 238649
     },
     {
       "id": "doc-en-pl-knot-topology",
       "kind": "document",
       "path": "assets/js/search/doc-en-pl-knot-topology.json",
       "entries": 11,
-      "bytes": 19593
+      "bytes": 19717
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 298,
-      "bytes": 7692691,
+      "bytes": 7698815,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 22669556
+        "bytes": 22759971
       }
     },
     {
@@ -108,45 +101,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 9,
-      "bytes": 76363
+      "bytes": 76523
     },
     {
       "id": "doc-en-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 27150
+      "bytes": 27246
     },
     {
       "id": "doc-en-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-en-visualizer.json",
       "entries": 6,
-      "bytes": 10716
+      "bytes": 10752
     },
     {
       "id": "doc-es-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-es-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 236008
+      "bytes": 236859
     },
     {
       "id": "doc-es-pl-knot-topology",
       "kind": "document",
       "path": "assets/js/search/doc-es-pl-knot-topology.json",
       "entries": 11,
-      "bytes": 18408
+      "bytes": 19255
     },
     {
       "id": "doc-es-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7624956,
+      "bytes": 7638967,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 22812615
+        "bytes": 22968863
       }
     },
     {
@@ -154,45 +147,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-speculative-open-problems.json",
       "entries": 9,
-      "bytes": 74579
+      "bytes": 75825
     },
     {
       "id": "doc-es-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-es-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 26164
+      "bytes": 26840
     },
     {
       "id": "doc-es-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-es-visualizer.json",
       "entries": 6,
-      "bytes": 10662
+      "bytes": 10740
     },
     {
       "id": "doc-fr-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-fr-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 236058
+      "bytes": 236904
     },
     {
       "id": "doc-fr-pl-knot-topology",
       "kind": "document",
       "path": "assets/js/search/doc-fr-pl-knot-topology.json",
       "entries": 11,
-      "bytes": 18478
+      "bytes": 19326
     },
     {
       "id": "doc-fr-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7632603,
+      "bytes": 7647697,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 22799222
+        "bytes": 22951088
       }
     },
     {
@@ -200,45 +193,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-speculative-open-problems.json",
       "entries": 9,
-      "bytes": 74669
+      "bytes": 75916
     },
     {
       "id": "doc-fr-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-fr-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 26138
+      "bytes": 26815
     },
     {
       "id": "doc-fr-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-fr-visualizer.json",
       "entries": 6,
-      "bytes": 10664
+      "bytes": 10742
     },
     {
       "id": "doc-ru-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-ru-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 236849
+      "bytes": 237693
     },
     {
       "id": "doc-ru-pl-knot-topology",
       "kind": "document",
       "path": "assets/js/search/doc-ru-pl-knot-topology.json",
       "entries": 11,
-      "bytes": 18755
+      "bytes": 19613
     },
     {
       "id": "doc-ru-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7686720,
+      "bytes": 7731578,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 22537385
+        "bytes": 22575443
       }
     },
     {
@@ -246,45 +239,45 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-speculative-open-problems.json",
       "entries": 9,
-      "bytes": 74849
+      "bytes": 76106
     },
     {
       "id": "doc-ru-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-ru-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 26430
+      "bytes": 27117
     },
     {
       "id": "doc-ru-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-ru-visualizer.json",
       "entries": 6,
-      "bytes": 10724
+      "bytes": 10802
     },
     {
       "id": "doc-zh-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-zh-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 235455
+      "bytes": 236275
     },
     {
       "id": "doc-zh-pl-knot-topology",
       "kind": "document",
       "path": "assets/js/search/doc-zh-pl-knot-topology.json",
       "entries": 11,
-      "bytes": 18241
+      "bytes": 19087
     },
     {
       "id": "doc-zh-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
       "entries": 309,
-      "bytes": 7593116,
+      "bytes": 7592424,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 22493082
+        "bytes": 22471989
       }
     },
     {
@@ -292,74 +285,74 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-speculative-open-problems.json",
       "entries": 9,
-      "bytes": 74341
+      "bytes": 75586
     },
     {
       "id": "doc-zh-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-zh-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 26023
+      "bytes": 26698
     },
     {
       "id": "doc-zh-visualizer",
       "kind": "document",
       "path": "assets/js/search/doc-zh-visualizer.json",
       "entries": 6,
-      "bytes": 10642
+      "bytes": 10720
     },
     {
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 1696,
-      "bytes": 3021292,
+      "entries": 1271,
+      "bytes": 1532230,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9197914
+        "bytes": 4712708
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 7,
-      "bytes": 2623
+      "entries": 2,
+      "bytes": 477
     },
     {
       "id": "locale-ar",
       "kind": "locale",
       "path": "assets/js/search/locale-ar.json",
       "entries": 6,
-      "bytes": 133970
+      "bytes": 118076
     },
     {
       "id": "locale-es",
       "kind": "locale",
       "path": "assets/js/search/locale-es.json",
       "entries": 6,
-      "bytes": 111997
+      "bytes": 97940
     },
     {
       "id": "locale-fr",
       "kind": "locale",
       "path": "assets/js/search/locale-fr.json",
       "entries": 6,
-      "bytes": 114452
+      "bytes": 100145
     },
     {
       "id": "locale-ru",
       "kind": "locale",
       "path": "assets/js/search/locale-ru.json",
       "entries": 6,
-      "bytes": 158464
+      "bytes": 140505
     },
     {
       "id": "locale-zh",
       "kind": "locale",
       "path": "assets/js/search/locale-zh.json",
       "entries": 6,
-      "bytes": 95824
+      "bytes": 82786
     }
   ],
   "layers": [

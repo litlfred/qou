@@ -46,6 +46,19 @@
     "text": "The asymptotic series of Eichler integrals of half-integral weight cusp forms, periodic functions of Maass waveforms with s = 1/2, and the periodic function of the real- analytic Eisenstein series with s = 1/2 are modular resurgent series. Moreover, the median resummation of each of these series recovers the original function, which is a holomorphic quantum modular form. The paper is organized as ",
     "truncated": true,
     "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-2505.00799v2/corollary-1-6.png",
+    "page": 7,
+    "width": 1033,
+    "height": 728,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": false
    }
   }
  ]
