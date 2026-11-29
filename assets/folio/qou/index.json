@@ -40233,6 +40233,11 @@
           "size": "5.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftedTriangulation.lean",
+          "bytes": 6044,
+          "size": "5.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringLiftingObstructionRoutes.lean",
           "bytes": 22788,
           "size": "22.3 KB"
@@ -40256,6 +40261,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringOrbifoldSignatures.lean",
           "bytes": 9279,
           "size": "9.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringPermutohedron.lean",
+          "bytes": 3948,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringRefinementTower.lean",
@@ -49583,6 +49593,26 @@
           "size": "6.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenCharFun.lean",
+          "bytes": 17208,
+          "size": "16.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenKolmogorov.lean",
+          "bytes": 9100,
+          "size": "8.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenMarkov.lean",
+          "bytes": 10351,
+          "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltEsseenSmoothing.lean",
+          "bytes": 35827,
+          "size": "35.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovBerryEsseen.lean",
           "bytes": 2213,
           "size": "2.2 KB"
@@ -49591,6 +49621,11 @@
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantBound.lean",
           "bytes": 29390,
           "size": "28.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantSlopeSharp.lean",
+          "bytes": 25248,
+          "size": "24.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulants.lean",
