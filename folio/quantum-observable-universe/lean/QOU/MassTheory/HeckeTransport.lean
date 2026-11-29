@@ -78,4 +78,52 @@ theorem bondCubic_of_intertwine {T S X Y : Matrix n n ℝ} {c x : ℝ} (hc : c �
     false_or] at h0
   exact sub_eq_zero.mp h0
 
+/-! ### The shift `c = σ₁σ₂σ₃σ₄`
+
+From the braid and far-commutation relations alone, `c σᵢ = σᵢ₊₁ c` for `i = 1, 2, 3`, and `c` is
+invertible when each generator is. So a word in `σ₂, σ₃, σ₄` is conjugate to the same word in
+`σ₁, σ₂, σ₃`. -/
+
+section Shift
+
+variable {M : Type*} [Monoid M] {a b c d : M}
+
+theorem shift_one (hac : c * a = a * c) (had : d * a = a * d) (hab : a * b * a = b * a * b) :
+    a * b * c * d * a = b * (a * b * c * d) := by
+  calc a * b * c * d * a = a * b * c * (d * a) := by simp only [mul_assoc]
+    _ = a * b * (c * a) * d := by rw [had]; simp only [mul_assoc]
+    _ = a * b * a * c * d := by rw [hac]; simp only [mul_assoc]
+    _ = b * a * b * c * d := by rw [hab]
+    _ = b * (a * b * c * d) := by simp only [mul_assoc]
+
+theorem shift_two (hac : a * c = c * a) (hbd : d * b = b * d) (hbc : b * c * b = c * b * c) :
+    a * b * c * d * b = c * (a * b * c * d) := by
+  calc a * b * c * d * b = a * b * c * (d * b) := by simp only [mul_assoc]
+    _ = a * (b * c * b) * d := by rw [hbd]; simp only [mul_assoc]
+    _ = a * (c * b * c) * d := by rw [hbc]
+    _ = (a * c) * (b * c * d) := by simp only [mul_assoc]
+    _ = c * (a * b * c * d) := by rw [hac]; simp only [mul_assoc]
+
+theorem shift_three (had : a * d = d * a) (hbd : b * d = d * b) (hcd : c * d * c = d * c * d) :
+    a * b * c * d * c = d * (a * b * c * d) := by
+  calc a * b * c * d * c = a * b * (c * d * c) := by simp only [mul_assoc]
+    _ = a * b * (d * c * d) := by rw [hcd]
+    _ = a * (b * d) * (c * d) := by simp only [mul_assoc]
+    _ = (a * d) * (b * (c * d)) := by rw [hbd]; simp only [mul_assoc]
+    _ = d * (a * b * c * d) := by rw [had]; simp only [mul_assoc]
+
+theorem mul4_inv {a' b' c' d' : M} (ha : a * a' = 1) (hb : b * b' = 1) (hc : c * c' = 1)
+    (hd : d * d' = 1) : a * b * c * d * (d' * c' * b' * a') = 1 := by
+  calc a * b * c * d * (d' * c' * b' * a') = a * (b * (c * (d * d') * c') * b') * a' := by
+        simp only [mul_assoc]
+    _ = 1 := by rw [hd, mul_one, hc, mul_one, hb, mul_one, ha]
+
+theorem inv4_mul {a' b' c' d' : M} (ha : a' * a = 1) (hb : b' * b = 1) (hc : c' * c = 1)
+    (hd : d' * d = 1) : d' * c' * b' * a' * (a * b * c * d) = 1 := by
+  calc d' * c' * b' * a' * (a * b * c * d) = d' * (c' * (b' * (a' * a) * b) * c) * d := by
+        simp only [mul_assoc]
+    _ = 1 := by rw [ha, mul_one, hb, mul_one, hc, mul_one, hd]
+
+end Shift
+
 end QOU.Mass.HeckeTransport

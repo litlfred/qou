@@ -68,6 +68,171 @@ def nz_facts(exprs):
                    for k, s in enumerate(fs)), [f"z{k}" for k in range(len(fs))]
 
 
+def orth_section(shape, N, K, n, pairs, YP, Mn, title):
+    """The orthogonal form, the rescaling `hoefsmitD` and `orth_intertwine_k`, as Lean source."""
+    out = []
+    # ---- orthogonal form ----
+    from hecke_characters import standard_young_tableaux
+    syts, _, contents = standard_young_tableaux(shape)
+    rhos = sorted({contents[syts[i][k + 1]] - contents[syts[i][k]] for i in range(n) for k in range(1, N)})
+    brhos = sorted({r for prs in pairs for (_, _, r) in prs})
+    rr = {r: sp.factor(H.h_a(r) * H.h_a(-r) + 1) for r in brhos}
+
+    def frac(e):
+        num, den = sp.fraction(sp.factor(e))
+        if den == 1:
+            return L(num), None
+        return f"({L(num)}) / ({H.prod_str(den)})", H.pos_term(den)
+
+    nm, zi = H.nm, H.zi
+    for r in rhos:
+        for nmA, val in (("hA", H.h_a(r)), ("hA'", H.h_a(-r))):
+            fs, dp = frac(val)
+            out.append(OPTS + f"theorem {nmA}_{nm(r)} (q : ℝ) (hq : 1 < q) : {nmA} {zi(r)} q = {fs} := by\n"
+                       + NZ + (f"  rw [eq_div_iff (ne_of_gt {dp})]\n" if dp else "")
+                       + f"  simp only [{nmA}]; norm_num\n  field_simp <;> ring\n")
+    for r in brhos:
+        num, den = sp.fraction(rr[r])
+        expr = f"{H.prod_str(num)} / ({H.prod_str(den)})"
+        da, dap = frac(H.h_a(r))[1], frac(H.h_a(-r))[1]
+        out.append(OPTS + f"theorem hB_{nm(r)}_sq (q : ℝ) (hq : 1 < q) : hB {zi(r)} q ^ 2 = {expr} := by\n"
+                   + NZ + f"  have hr : hA {zi(r)} q * hA' {zi(r)} q + 1 = {expr} := by\n"
+                   f"    rw [hA_{nm(r)} q hq, hA'_{nm(r)} q hq, div_mul_div_comm,\n"
+                   f"      div_add_one (mul_ne_zero (ne_of_gt {da})\n        (ne_of_gt {dap})),\n"
+                   f"      div_eq_div_iff (mul_ne_zero (ne_of_gt {da})\n"
+                   f"        (ne_of_gt {dap})) (ne_of_gt {H.pos_term(den)})]\n    ring\n"
+                   f"  rw [hB, Real.sq_sqrt (abs_nonneg _), hr,\n"
+                   f"    abs_of_pos (div_pos {H.pos_term(num)}\n      {H.pos_term(den)})]\n")
+        out.append(f"theorem hB_{nm(r)}_pos (q : ℝ) (hq : 1 < q) : 0 < hB {zi(r)} q := by\n"
+                   f"  have h := hB_{nm(r)}_sq q hq\n"
+                   f"  have hpos : 0 < hB {zi(r)} q ^ 2 := by\n"
+                   f"    rw [h]; exact div_pos {H.pos_term(num)}\n      {H.pos_term(den)}\n"
+                   f"  have hnn : 0 ≤ hB {zi(r)} q := Real.sqrt_nonneg _\n"
+                   f"  refine lt_of_le_of_ne hnn fun h0 => ?_\n"
+                   f"  rw [← h0] at hpos; simp at hpos\n")
+    nb = len(brhos)
+    vec = {0: (0,) * nb}
+    edges = [(i, j, r) for prs in pairs for (i, j, r) in prs]
+
+    def unit(r):
+        e = [0] * nb
+        e[brhos.index(r)] = 1
+        return e
+    changed = True
+    while changed:
+        changed = False
+        for i, j, r in edges:
+            e = unit(r)
+            if j in vec and i not in vec:
+                vec[i] = tuple(a + c for a, c in zip(vec[j], e))
+                changed = True
+            elif i in vec and j not in vec:
+                vec[j] = tuple(a - c for a, c in zip(vec[i], e))
+                changed = True
+    assert len(vec) == n, shape
+    for i, j, r in edges:
+        assert vec[i] == tuple(a + c for a, c in zip(vec[j], unit(r))), "inconsistent rescaling"
+    mn = [min(v[t] for v in vec.values()) for t in range(nb)]
+    vec = {i: tuple(v[t] - mn[t] for t in range(nb)) for i, v in vec.items()}
+
+    def dstr(i):
+        fs = []
+        for t, r in enumerate(brhos):
+            k = vec[i][t]
+            if k:
+                fs.append(f"hB {zi(r)} q" + (f" ^ {k}" if k > 1 else ""))
+        return " * ".join(fs) if fs else "1"
+
+    O, vals = [], []
+    for k in range(K):
+        Ok = [["0"] * n for _ in range(n)]
+        vk = {}
+        paired = set()
+        for (i, j, r) in pairs[k]:
+            Ok[i][i], Ok[j][j] = f"hA {zi(r)} q", f"hA' {zi(r)} q"
+            Ok[i][j] = Ok[j][i] = f"hB {zi(r)} q"
+            vk[(i, i)], vk[(j, j)] = ("hA", r), ("hA'", r)
+            vk[(i, j)], vk[(j, i)] = ("one", r), ("bsq", r)
+            paired |= {i, j}
+        for i in range(n):
+            if i not in paired:
+                r = contents[syts[i][k + 2]] - contents[syts[i][k + 1]]
+                Ok[i][i] = f"hA {zi(r)} q"
+                vk[(i, i)] = ("hA", r)
+        for i in range(n):
+            for j in range(n):
+                assert (YP[k][i, j] != 0) == ((i, j) in vk)
+        O.append(Ok)
+        vals.append(vk)
+    dvec = ", ".join(dstr(i) for i in range(n))
+    dinv = ", ".join(f"({dstr(i)})⁻¹" for i in range(n))
+    out.append(f"""/-- The diagonal rescaling from Young's normalisation to Hoefsmit's orthogonal one. -/
+noncomputable def hoefsmitD (q : ℝ) : {Mn} ℝ :=
+  Matrix.diagonal ![{dvec}]
+
+/-- Its inverse. -/
+noncomputable def hoefsmitDInv (q : ℝ) : {Mn} ℝ :=
+  Matrix.diagonal ![{dinv}]
+""")
+    bnz = "".join(f"  have b{nm(r)} : hB {zi(r)} q ≠ 0 := (hB_{nm(r)}_pos q hq).ne'\n" for r in brhos)
+    for nme, lhs in (("hoefsmitD_mul_inv", "hoefsmitD q * hoefsmitDInv q"),
+                     ("hoefsmitD_inv_mul", "hoefsmitDInv q * hoefsmitD q")):
+        out.append(f"theorem {nme} (q : ℝ) (hq : 1 < q) : {lhs} = 1 := by\n" + bnz +
+                   "  rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]\n"
+                   "  congr 1; funext i; fin_cases i <;> simp <;> field_simp\n")
+    out.append(f"/-- Hoefsmit's orthogonal `σ_{{k+1}}` on `{title}`, exactly as in `hoefsmit_mpmath.py`. -/\n"
+               f"noncomputable def orth (k : Fin {K}) (q : ℝ) : {Mn} ℝ :=\n  ![" +
+               ",\n    ".join("!![" + ";\n      ".join(", ".join(O[k][i]) for i in range(n)) + "]"
+                              for k in range(K)) + "] k\n")
+    lem = {}
+    for k in range(K):
+        for (i, j), (kind, r) in vals[k].items():
+            P = YP[k][i, j]
+            key = (sp.srepr(P), kind, r)
+            if key in lem:
+                continue
+            name = f"val{len(lem)}"
+            lem[key] = name
+            if kind == "one":
+                tgt = "1"
+                prf = ("  rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), mul_one]\n"
+                       "  all_goals (simp only [dY] <;> ring)\n")
+            else:
+                if kind == "hA":
+                    tgt, pre, val = f"hA {zi(r)} q", f"hA_{nm(r)} q hq", H.h_a(r)
+                elif kind == "hA'":
+                    tgt, pre, val = f"hA' {zi(r)} q", f"hA'_{nm(r)} q hq", H.h_a(-r)
+                else:
+                    tgt, pre, val = f"hB {zi(r)} q ^ 2", f"hB_{nm(r)}_sq q hq", rr[r]
+                dp = frac(val)[1]
+                if dp:
+                    prf = (f"  rw [{pre}, eq_div_iff (ne_of_gt {dp}),\n"
+                           "    mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]\n"
+                           "  all_goals (simp only [dY] <;> ring)\n")
+                else:
+                    prf = (f"  rw [{pre}, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]\n"
+                           "  all_goals (simp only [dY] <;> ring)\n")
+            out.append(OPTS + f"theorem {name} (q : ℝ) (hq : 1 < q) :\n    (dY q)⁻¹ * ({L(P)}) = {tgt} := by\n"
+                       + prf)
+    for k in range(K):
+        cases = []
+        for i in range(n):
+            for j in range(n):
+                base = (f"  · simp [hoefsmitD, young, youngP_{k + 1}, orth, Matrix.diagonal_mul,\n"
+                        f"      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]")
+                if (i, j) in vals[k]:
+                    kind, r = vals[k][(i, j)]
+                    name = lem[(sp.srepr(YP[k][i, j]), kind, r)]
+                    base += f" <;>\n      linear_combination ({dstr(i)}) * {name} q hq"
+                cases.append(base)
+        out.append(OPTS + f"""/-- **Young to Hoefsmit**: `hoefsmitD · σ_{k + 1}^{{Young}} = σ_{k + 1}^{{orth}} · hoefsmitD`. -/
+theorem orth_intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
+    hoefsmitD q * young {k} q = orth {k} q * hoefsmitD q := by
+  ext a b; fin_cases a <;> fin_cases b
+""" + "\n".join(cases) + "\n")
+    return out
+
+
 def render(tag):
     b = BLOCKS[tag]
     shape, N, p = b["shape"], b["N"], b["p"]
@@ -180,165 +345,7 @@ theorem intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
   simp only [young, Matrix.cons_val, Matrix.smul_mul, ← h, smul_smul,
     inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
 """)
-    # ---- orthogonal form ----
-    from hecke_characters import standard_young_tableaux
-    syts, _, contents = standard_young_tableaux(shape)
-    rhos = sorted({contents[syts[i][k + 1]] - contents[syts[i][k]] for i in range(n) for k in range(1, N)})
-    brhos = sorted({r for prs in pairs for (_, _, r) in prs})
-    rr = {r: sp.factor(H.h_a(r) * H.h_a(-r) + 1) for r in brhos}
-
-    def frac(e):
-        num, den = sp.fraction(sp.factor(e))
-        if den == 1:
-            return L(num), None
-        return f"({L(num)}) / ({H.prod_str(den)})", H.pos_term(den)
-
-    nm, zi = H.nm, H.zi
-    for r in rhos:
-        for nmA, val in (("hA", H.h_a(r)), ("hA'", H.h_a(-r))):
-            fs, dp = frac(val)
-            out.append(OPTS + f"theorem {nmA}_{nm(r)} (q : ℝ) (hq : 1 < q) : {nmA} {zi(r)} q = {fs} := by\n"
-                       + NZ + (f"  rw [eq_div_iff (ne_of_gt {dp})]\n" if dp else "")
-                       + f"  simp only [{nmA}]; norm_num\n  field_simp <;> ring\n")
-    for r in brhos:
-        num, den = sp.fraction(rr[r])
-        expr = f"{H.prod_str(num)} / ({H.prod_str(den)})"
-        da, dap = frac(H.h_a(r))[1], frac(H.h_a(-r))[1]
-        out.append(OPTS + f"theorem hB_{nm(r)}_sq (q : ℝ) (hq : 1 < q) : hB {zi(r)} q ^ 2 = {expr} := by\n"
-                   + NZ + f"  have hr : hA {zi(r)} q * hA' {zi(r)} q + 1 = {expr} := by\n"
-                   f"    rw [hA_{nm(r)} q hq, hA'_{nm(r)} q hq, div_mul_div_comm,\n"
-                   f"      div_add_one (mul_ne_zero (ne_of_gt {da})\n        (ne_of_gt {dap})),\n"
-                   f"      div_eq_div_iff (mul_ne_zero (ne_of_gt {da})\n"
-                   f"        (ne_of_gt {dap})) (ne_of_gt {H.pos_term(den)})]\n    ring\n"
-                   f"  rw [hB, Real.sq_sqrt (abs_nonneg _), hr,\n"
-                   f"    abs_of_pos (div_pos {H.pos_term(num)}\n      {H.pos_term(den)})]\n")
-        out.append(f"theorem hB_{nm(r)}_pos (q : ℝ) (hq : 1 < q) : 0 < hB {zi(r)} q := by\n"
-                   f"  have h := hB_{nm(r)}_sq q hq\n"
-                   f"  have hpos : 0 < hB {zi(r)} q ^ 2 := by\n"
-                   f"    rw [h]; exact div_pos {H.pos_term(num)}\n      {H.pos_term(den)}\n"
-                   f"  have hnn : 0 ≤ hB {zi(r)} q := Real.sqrt_nonneg _\n"
-                   f"  refine lt_of_le_of_ne hnn fun h0 => ?_\n"
-                   f"  rw [← h0] at hpos; simp at hpos\n")
-    nb = len(brhos)
-    vec = {0: (0,) * nb}
-    edges = [(i, j, r) for prs in pairs for (i, j, r) in prs]
-
-    def unit(r):
-        e = [0] * nb
-        e[brhos.index(r)] = 1
-        return e
-    changed = True
-    while changed:
-        changed = False
-        for i, j, r in edges:
-            e = unit(r)
-            if j in vec and i not in vec:
-                vec[i] = tuple(a + c for a, c in zip(vec[j], e))
-                changed = True
-            elif i in vec and j not in vec:
-                vec[j] = tuple(a - c for a, c in zip(vec[i], e))
-                changed = True
-    assert len(vec) == n, tag
-    for i, j, r in edges:
-        assert vec[i] == tuple(a + c for a, c in zip(vec[j], unit(r))), "inconsistent rescaling"
-    mn = [min(v[t] for v in vec.values()) for t in range(nb)]
-    vec = {i: tuple(v[t] - mn[t] for t in range(nb)) for i, v in vec.items()}
-
-    def dstr(i):
-        fs = []
-        for t, r in enumerate(brhos):
-            k = vec[i][t]
-            if k:
-                fs.append(f"hB {zi(r)} q" + (f" ^ {k}" if k > 1 else ""))
-        return " * ".join(fs) if fs else "1"
-
-    O, vals = [], []
-    for k in range(K):
-        Ok = [["0"] * n for _ in range(n)]
-        vk = {}
-        paired = set()
-        for (i, j, r) in pairs[k]:
-            Ok[i][i], Ok[j][j] = f"hA {zi(r)} q", f"hA' {zi(r)} q"
-            Ok[i][j] = Ok[j][i] = f"hB {zi(r)} q"
-            vk[(i, i)], vk[(j, j)] = ("hA", r), ("hA'", r)
-            vk[(i, j)], vk[(j, i)] = ("one", r), ("bsq", r)
-            paired |= {i, j}
-        for i in range(n):
-            if i not in paired:
-                r = contents[syts[i][k + 2]] - contents[syts[i][k + 1]]
-                Ok[i][i] = f"hA {zi(r)} q"
-                vk[(i, i)] = ("hA", r)
-        for i in range(n):
-            for j in range(n):
-                assert (YP[k][i, j] != 0) == ((i, j) in vk)
-        O.append(Ok)
-        vals.append(vk)
-    dvec = ", ".join(dstr(i) for i in range(n))
-    dinv = ", ".join(f"({dstr(i)})⁻¹" for i in range(n))
-    out.append(f"""/-- The diagonal rescaling from Young's normalisation to Hoefsmit's orthogonal one. -/
-noncomputable def hoefsmitD (q : ℝ) : {Mn} ℝ :=
-  Matrix.diagonal ![{dvec}]
-
-/-- Its inverse. -/
-noncomputable def hoefsmitDInv (q : ℝ) : {Mn} ℝ :=
-  Matrix.diagonal ![{dinv}]
-""")
-    bnz = "".join(f"  have b{nm(r)} : hB {zi(r)} q ≠ 0 := (hB_{nm(r)}_pos q hq).ne'\n" for r in brhos)
-    for nme, lhs in (("hoefsmitD_mul_inv", "hoefsmitD q * hoefsmitDInv q"),
-                     ("hoefsmitD_inv_mul", "hoefsmitDInv q * hoefsmitD q")):
-        out.append(f"theorem {nme} (q : ℝ) (hq : 1 < q) : {lhs} = 1 := by\n" + bnz +
-                   "  rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]\n"
-                   "  congr 1; funext i; fin_cases i <;> simp <;> field_simp\n")
-    out.append(f"/-- Hoefsmit's orthogonal `σ_{{k+1}}` on `{title}`, exactly as in `hoefsmit_mpmath.py`. -/\n"
-               f"noncomputable def orth (k : Fin {K}) (q : ℝ) : {Mn} ℝ :=\n  ![" +
-               ",\n    ".join("!![" + ";\n      ".join(", ".join(O[k][i]) for i in range(n)) + "]"
-                              for k in range(K)) + "] k\n")
-    lem = {}
-    for k in range(K):
-        for (i, j), (kind, r) in vals[k].items():
-            P = YP[k][i, j]
-            key = (sp.srepr(P), kind, r)
-            if key in lem:
-                continue
-            name = f"val{len(lem)}"
-            lem[key] = name
-            if kind == "one":
-                tgt = "1"
-                prf = ("  rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), mul_one]\n"
-                       "  all_goals (simp only [dY] <;> ring)\n")
-            else:
-                if kind == "hA":
-                    tgt, pre, val = f"hA {zi(r)} q", f"hA_{nm(r)} q hq", H.h_a(r)
-                elif kind == "hA'":
-                    tgt, pre, val = f"hA' {zi(r)} q", f"hA'_{nm(r)} q hq", H.h_a(-r)
-                else:
-                    tgt, pre, val = f"hB {zi(r)} q ^ 2", f"hB_{nm(r)}_sq q hq", rr[r]
-                dp = frac(val)[1]
-                if dp:
-                    prf = (f"  rw [{pre}, eq_div_iff (ne_of_gt {dp}),\n"
-                           "    mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]\n"
-                           "  all_goals (simp only [dY] <;> ring)\n")
-                else:
-                    prf = (f"  rw [{pre}, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]\n"
-                           "  all_goals (simp only [dY] <;> ring)\n")
-            out.append(OPTS + f"theorem {name} (q : ℝ) (hq : 1 < q) :\n    (dY q)⁻¹ * ({L(P)}) = {tgt} := by\n"
-                       + prf)
-    for k in range(K):
-        cases = []
-        for i in range(n):
-            for j in range(n):
-                base = (f"  · simp [hoefsmitD, young, youngP_{k + 1}, orth, Matrix.diagonal_mul,\n"
-                        f"      Matrix.mul_diagonal, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]")
-                if (i, j) in vals[k]:
-                    kind, r = vals[k][(i, j)]
-                    name = lem[(sp.srepr(YP[k][i, j]), kind, r)]
-                    base += f" <;>\n      linear_combination ({dstr(i)}) * {name} q hq"
-                cases.append(base)
-        out.append(OPTS + f"""/-- **Young to Hoefsmit**: `hoefsmitD · σ_{k + 1}^{{Young}} = σ_{k + 1}^{{orth}} · hoefsmitD`. -/
-theorem orth_intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
-    hoefsmitD q * young {k} q = orth {k} q * hoefsmitD q := by
-  ext a b; fin_cases a <;> fin_cases b
-""" + "\n".join(cases) + "\n")
+    out += orth_section(shape, N, K, n, pairs, YP, Mn, title)
     # ---- consequences ----
     tl_list = ", ".join(f"{e} q q⁻¹" for e in tlE)
     icases = "\n".join(f"  · exact intertwine_{k + 1} q hq" for k in range(K))
