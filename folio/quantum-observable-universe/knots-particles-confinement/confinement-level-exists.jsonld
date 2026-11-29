@@ -14,12 +14,15 @@
   "label": "prop:confinement-level-exists",
   "kind": "proposition",
   "title": "Existence of the confinement level",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
   "tags": [
     "existence",
     "confinement",
     "filtration"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ConfinementLevel.nonempty",
+  "leanRef": "qou:QOU.BraidKnot.ConfinementLevel.nonempty",
   "text": "confinement-level-exists.md",
   "leanSource": "confinement-level-exists.lean",
   "provenance": "authored"

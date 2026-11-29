@@ -13,7 +13,7 @@
   ],
   "label": "tbl:braid-group-n-strand-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:braid-group-n-strand",
+  "title": "Specialisations of the $n$-strand braid interface for $n = 2, 3, 4, 6$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-braid-group-n-strand"
   ],

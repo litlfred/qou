@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "adamsloustaunau1994",
+  "type": "book",
+  "title": "An Introduction to Gröbner Bases",
+  "author": [
+    {
+      "family": "Adams",
+      "given": "W."
+    },
+    {
+      "family": "Loustaunau",
+      "given": "P."
+    }
+  ],
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "note": "Bibliographic data as printed in the bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (library/arxiv-math-0409565v2/source/e-print), which cites this work; given names are kept as the initials printed there. Not checked against a publisher record (Crossref was unreachable from the session, 2026-11-28), so no DOI or ISBN is claimed. Registered for the unital-groebner-bases restoration. The source prints the title as 'An Introduction to Grobner Bases'; the umlaut is restored."
+}

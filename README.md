@@ -113,13 +113,20 @@ and shows `—` for a chapter that has not been published.
 | 1 | Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings | [`unital-groebner-bases-chapter/`](folio/unital-groebner-bases/unital-groebner-bases-chapter/) | — |
 | 2 | Buchberger's Theorem and the PBW Corollary | [`buchberger-and-pbw/`](folio/unital-groebner-bases/buchberger-and-pbw/) | — |
 
-### Integration of Skewed-Poisson Structures on Non-commutative Formal Groups
+### Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic
 
 [`folio/leitner2005-formal-groups/`](folio/leitner2005-formal-groups/)
 
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
-| 0 | Formal Groups and the Lifting Theorem | [`formal-groups-chapter/`](folio/leitner2005-formal-groups/formal-groups-chapter/) | — |
+| 0 | Introduction | [`introduction/`](folio/leitner2005-formal-groups/introduction/) | — |
+| 1 | Deformation Theory | [`deformation-theory/`](folio/leitner2005-formal-groups/deformation-theory/) | — |
+| 2 | Gröbner–Shirshov Bases | [`groebner-shirshov-bases/`](folio/leitner2005-formal-groups/groebner-shirshov-bases/) | — |
+| 3 | Formal Groups | [`formal-groups/`](folio/leitner2005-formal-groups/formal-groups/) | — |
+| 4 | Deformations and $\mathbb{G}_a^n$ | [`deformations-and-ga/`](folio/leitner2005-formal-groups/deformations-and-ga/) | — |
+| 5 | Commutative Approximation | [`commutative-approximation/`](folio/leitner2005-formal-groups/commutative-approximation/) | — |
+| 6 | Concluding Remarks | [`concluding-remarks/`](folio/leitner2005-formal-groups/concluding-remarks/) | — |
+| 7 | Errata | [`errata/`](folio/leitner2005-formal-groups/errata/) | — |
 
 ### QOU Visualizer
 
@@ -301,6 +308,7 @@ by Lean modulo a single, named, axiomatised input.
 | `QOU.FrobeniusHopfData.*` | `3 files` |
 | `QOU.GaugeFieldFluidDynamics.*` | `1 files` |
 | `QOU.Geometry.*` | `1 files` |
+| `QOU.GrobnerShirshov.*` | `23 files` |
 | `QOU.Habiro.*` | `3 files` |
 | `QOU.HadronicMass.*` | `3 files` |
 | `QOU.Hecke.*` | `86 files` |
@@ -349,20 +357,25 @@ by Lean modulo a single, named, axiomatised input.
 
 | Module | Source |
 |--------|--------|
-| `UGB.BuchbergerPBW` | `BuchbergerPBW.lean` |
 | `UGB.GrobnerShirshov` | `GrobnerShirshov.lean` |
-| `UGB.Introduction` | `Introduction.lean` |
 | `UGB.UnitalGroebner` | `UnitalGroebner.lean` |
-| `UGB.BuchbergerPBW.*` | `3 files` |
-| `UGB.GrobnerShirshov.*` | `13 files` |
-| `UGB.Introduction.*` | `1 files` |
-| `UGB.UnitalGroebner.*` | `7 files` |
+| `UGB.GrobnerShirshov.*` | `8 files` |
+| `UGB.UnitalGroebner.*` | `1 files` |
 
 **Integration of Skewed-Poisson Structures on Non-commutative Formal Groups**
 
 | Module | Source |
 |--------|--------|
-| `Leitner2005.FormalGroups` | `FormalGroups.lean` |
+| `Leitner2005.Algebra.Lie.SkewedPoisson` | `Algebra/Lie/SkewedPoisson.lean` |
+| `Leitner2005.RingTheory.FormalGroup.DistPowCoeff` | `RingTheory/FormalGroup/DistPowCoeff.lean` |
+| `Leitner2005.RingTheory.FormalGroup.DualNumberLaws` | `RingTheory/FormalGroup/DualNumberLaws.lean` |
+| `Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity` | `RingTheory/FormalGroup/StrongMultiplicativity.lean` |
+| `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` | `RingTheory/GroebnerShirshov/LiePBW.lean` |
+| `Leitner2005.Thesis.Basic` | `Thesis/Basic.lean` |
+| `Leitner2005.Thesis.DistPresentation` | `Thesis/DistPresentation.lean` |
+| `Leitner2005.Thesis.FormalGroups` | `Thesis/FormalGroups.lean` |
+| `Leitner2005.Thesis.Items` | `Thesis/Items.lean` |
+| `Leitner2005.Thesis.Pending` | `Thesis/Pending.lean` |
 
 <!-- folio:lean-modules:end -->
 
@@ -521,7 +534,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `tools/hecke-engine-{wasm,node,r,jvm,c}/` | Multi-language bindings of `hecke-engine` |
 | `schemas/witness-schema/` | `witness-schema` PyPI + npm — cross-language `*.witness.json` schemas |
 | `blueprint/src/` | LeanBlueprint source (dependency graph) |
-| `deploy/` | Remote MCP deployment (Docker Compose, Caddy, auth) |
+| `deploy/` | Only the two owner-protected OAuth whitelists; the Hetzner deployment was retired 2026-11-29 to `fsh-guts/deprecated/hetzner-deploy/` |
 | `.github/workflows/` | CI/CD: Lean build, publish, blueprint, deploy |
 | `.claude/skills/` | AI skill definitions (local + synced packages) |
 | `scripts/` | Build, setup, and utility scripts |

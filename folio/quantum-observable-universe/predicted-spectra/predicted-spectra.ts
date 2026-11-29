@@ -286,6 +286,9 @@ export default chapter({
         "shell-structure-eigenvalues",
         "shell-structure-eigenvalues-proof",
         "shell-eigenvalue-properties",
+        "rydberg-content-ladder",
+        "rydberg-qdim-ladder-not-rydberg",
+        "rydberg-scale-balance",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-volume-derivation",
         "quantum-dilogarithm-volume-consequences",
@@ -362,6 +365,8 @@ export default chapter({
         "hydrogen-shell-writhe",
         "hydrogen-orbitals",
         "hydrogen-orbital-tables",
+        "two-component-seifert-orbital-and-spin-stats",
+        "two-component-seifert-orbital-and-spin-stats-proof",
       ],
     }),
     section({

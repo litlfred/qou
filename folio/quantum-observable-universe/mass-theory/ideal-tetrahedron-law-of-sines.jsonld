@@ -29,7 +29,7 @@
     "kummer",
     "law-of-sines"
   ],
-  "leanRef": "qou:BraidKnotOctonion.IdealTetLawOfSines.norm_eq_sin_div_sin",
+  "leanRef": "qou:QOU.Knot.IdealTet.norm_eq_sin_div_sin",
   "text": "ideal-tetrahedron-law-of-sines.md",
   "provenance": "authored"
 }

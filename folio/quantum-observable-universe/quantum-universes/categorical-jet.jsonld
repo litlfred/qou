@@ -23,7 +23,7 @@
   "defines": [
     "categorical-jet"
   ],
-  "leanRef": "qou:QOU.Core.Instanton.CategoricalJet",
+  "leanRef": "qou:QOU.CategoricalJet",
   "text": "categorical-jet.md",
   "provenance": "authored"
 }

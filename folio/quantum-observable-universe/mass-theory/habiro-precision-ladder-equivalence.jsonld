@@ -29,7 +29,7 @@
     "1ppQ",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.habiro_integral",
+  "leanRef": "qou:QOU.BraidKnot.habiro_integral",
   "text": "habiro-precision-ladder-equivalence.md",
   "leanSource": "habiro-precision-ladder-equivalence.lean",
   "provenance": "authored"

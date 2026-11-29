@@ -116,9 +116,9 @@ open QOU.BraidKnot.MuPCarrierOrderWindow
 /-! ## 1. Bar-even monomials are exactly the `w`-tower (converse half) -/
 
 /-- On `1 < q` the substrate is positive: `ℏ_q = 1 − q⁻¹ > 0`. -/
-theorem hbarGen_pos (q : ℝ) (hq : 1 < q) : (0 : ℝ) < hbarGen q := by
+theorem hbarGen_pos (q : ℝ) (hq : 1 < q) : (0 : ℝ) < MuPCarrier.hbarQ q := by
   have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  unfold hbarGen
+  unfold MuPCarrier.hbarQ
   linarith
 
 /-- **Selection rule, both halves.** Over `ℝ` with `1 < q`, the monomial
@@ -130,15 +130,15 @@ Forward direction: `hbarGen_bar` turns the left side into
 leaves `(−q)^k = q^{2m}`; taking absolute values gives `q^k = q^{2m}`, and
 `n ↦ q^n` is injective for `q > 1`. Converse: `hbarGen_monomial_bar_even`. -/
 theorem bar_even_monomial_iff (q : ℝ) (hq : 1 < q) (k m : ℕ) :
-    hbarGen q⁻¹ ^ k * (q⁻¹) ^ m = hbarGen q ^ k * q ^ m ↔ k = 2 * m := by
+    MuPCarrier.hbarQ q⁻¹ ^ k * (q⁻¹) ^ m = MuPCarrier.hbarQ q ^ k * q ^ m ↔ k = 2 * m := by
   have hpos : (0 : ℝ) < q := by linarith
   have hq0 : q ≠ 0 := hpos.ne'
-  have hh : (0 : ℝ) < hbarGen q := hbarGen_pos q hq
+  have hh : (0 : ℝ) < MuPCarrier.hbarQ q := hbarGen_pos q hq
   constructor
   · intro h
     rw [hbarGen_bar q hq0, mul_pow] at h
     -- `h : (-q) ^ k * hbarGen q ^ k * q⁻¹ ^ m = hbarGen q ^ k * q ^ m`
-    have h2 : (-q) ^ k * q⁻¹ ^ m * hbarGen q ^ k = q ^ m * hbarGen q ^ k := by
+    have h2 : (-q) ^ k * q⁻¹ ^ m * MuPCarrier.hbarQ q ^ k = q ^ m * MuPCarrier.hbarQ q ^ k := by
       linear_combination h
     have h3 : (-q) ^ k * q⁻¹ ^ m = q ^ m :=
       mul_right_cancel₀ (pow_ne_zero k hh.ne') h2
@@ -240,8 +240,8 @@ theorem no_bar_even_small_height_monomial (q c t : ℝ) (k m : ℕ)
     (hq0 : (11099 : ℝ) / 10000 ≤ q) (hq1 : q ≤ (111 : ℝ) / 100)
     (hc0 : (1 : ℝ) / 5 ≤ |c|) (hc1 : |c| ≤ 5)
     (htlo : (18 : ℝ) / 10 ^ 8 ≤ t) (hthi : t ≤ (24 : ℝ) / 10 ^ 8)
-    (hbar : hbarGen q⁻¹ ^ k * (q⁻¹) ^ m = hbarGen q ^ k * q ^ m) :
-    |c| * (hbarGen q ^ k * q ^ m) ≠ t := by
+    (hbar : MuPCarrier.hbarQ q⁻¹ ^ k * (q⁻¹) ^ m = MuPCarrier.hbarQ q ^ k * q ^ m) :
+    |c| * (MuPCarrier.hbarQ q ^ k * q ^ m) ≠ t := by
   have hq : (1 : ℝ) < q := by linarith
   have hq0' : q ≠ 0 := by
     have : (0 : ℝ) < q := by linarith
@@ -301,25 +301,25 @@ admissible carrier at any pin. (Bar-evenness at `q₀`, after cancelling
 as a member — the exclusion is the small-height bound, as designed. -/
 theorem monomial_not_admissible (c q₀ : ℝ) (k m : ℕ)
     (hc0 : (1 : ℝ) / 5 ≤ |c|) (hc1 : |c| ≤ 5) :
-    ¬ GapA4CorrectionAdmissible (fun q => c * (hbarGen q ^ k * q ^ m)) q₀ := by
+    ¬ GapA4CorrectionAdmissible (fun q => c * (MuPCarrier.hbarQ q ^ k * q ^ m)) q₀ := by
   intro hF
   obtain ⟨hq0, hq1⟩ := hF.pin_window
-  have htlo : (18 : ℝ) / 10 ^ 8 ≤ c * (hbarGen q₀ ^ k * q₀ ^ m) := hF.carries_residual.1
-  have hthi : c * (hbarGen q₀ ^ k * q₀ ^ m) ≤ (24 : ℝ) / 10 ^ 8 := hF.carries_residual.2
+  have htlo : (18 : ℝ) / 10 ^ 8 ≤ c * (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m) := hF.carries_residual.1
+  have hthi : c * (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m) ≤ (24 : ℝ) / 10 ^ 8 := hF.carries_residual.2
   have hq : (1 : ℝ) < q₀ := by linarith
   have hpos : (0 : ℝ) < q₀ := by linarith
   have hcne : c ≠ 0 := abs_pos.mp (by linarith)
-  have hb : c * (hbarGen q₀⁻¹ ^ k * (q₀⁻¹) ^ m) = c * (hbarGen q₀ ^ k * q₀ ^ m) :=
+  have hb : c * (MuPCarrier.hbarQ q₀⁻¹ ^ k * (q₀⁻¹) ^ m) = c * (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m) :=
     hF.bar_even_at_pin
-  have hbar : hbarGen q₀⁻¹ ^ k * (q₀⁻¹) ^ m = hbarGen q₀ ^ k * q₀ ^ m :=
+  have hbar : MuPCarrier.hbarQ q₀⁻¹ ^ k * (q₀⁻¹) ^ m = MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m :=
     mul_left_cancel₀ hcne hb
-  have hX : (0 : ℝ) < hbarGen q₀ ^ k * q₀ ^ m :=
+  have hX : (0 : ℝ) < MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m :=
     mul_pos (pow_pos (hbarGen_pos q₀ hq) k) (pow_pos hpos m)
-  have hFpos : (0 : ℝ) < c * (hbarGen q₀ ^ k * q₀ ^ m) := by
+  have hFpos : (0 : ℝ) < c * (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m) := by
     have h18 : (0 : ℝ) < (18 : ℝ) / 10 ^ 8 := by norm_num
     exact lt_of_lt_of_le h18 htlo
-  have hkey : |c| * (hbarGen q₀ ^ k * q₀ ^ m) = c * (hbarGen q₀ ^ k * q₀ ^ m) := by
-    have h1 := abs_mul c (hbarGen q₀ ^ k * q₀ ^ m)
+  have hkey : |c| * (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m) = c * (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m) := by
+    have h1 := abs_mul c (MuPCarrier.hbarQ q₀ ^ k * q₀ ^ m)
     rw [abs_of_pos hFpos, abs_of_pos hX] at h1
     exact h1.symm
   exact no_bar_even_small_height_monomial q₀ c _ k m hq0 hq1 hc0 hc1 htlo hthi hbar hkey

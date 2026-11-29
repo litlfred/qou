@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Energy crossover between Borromean and Hopf-diquark phases",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hopf-diquark"
+    "papers/quantum-observable-universe/blocks/def-hopf-diquark",
+    "papers/quantum-observable-universe/blocks/def-hadron"
   ],
   "tags": [
     "borromean",

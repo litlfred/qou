@@ -10,7 +10,7 @@ The table pairs each SEMF term with a channel of the Wedderburn formula term by 
 
 See [Table 2](#tbl:feynman-qou-comparison-table2-data).
 
-The $\mathfrak{m}_{\mathrm{QOU}}$ column in Table 2 records an unregenerated evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = 1/(q^{1/2}+q^{-1/2})$ ($938.910$ MeV for ${}^{1}\mathrm{H}$ and $3734.624$ MeV for ${}^{4}\mathrm{He}$, mean error $0.074\%$), whereas evaluating $\Phi_1$ at the canonical Markov parameter $z = q^{3}/(q^{2}+1)$ yields $935.352$ MeV for ${}^{1}\mathrm{H}$ and $3740.383$ MeV for ${}^{4}\mathrm{He}$, with mean error $0.183\%$ and maximum error $0.321\%$.
+The $\mathfrak{m}_{\mathrm{QOU}}$ column in Table 2 records the evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = 1/(q^{1/2}+q^{-1/2})$ ($938.910$ MeV for ${}^{1}\mathrm{H}$ and $3734.624$ MeV for ${}^{4}\mathrm{He}$, mean error $0.074\%$), whereas evaluating $\Phi_1$ at the canonical Markov parameter $z = q^{3}/(q^{2}+1)$ yields $935.352$ MeV for ${}^{1}\mathrm{H}$ and $3740.383$ MeV for ${}^{4}\mathrm{He}$, with mean error $0.183\%$ and maximum error $0.321\%$.
 
 Across $Z = 1\text{--}20$, the five-parameter SEMF achieves a mean error of $0.023\%$ using eight inputs and five fitted coefficients, while the Wedderburn formula at $z = q^3/(q^2+1)$ achieves $0.183\%$ (about $7.9\times$ the SEMF mean error) using two inputs ($q_0$, $m_e$) and zero fitted parameters.
 

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:shell-closure-normal-form-table3-data",
   "kind": "table",
-  "title": "Table 3 from prop:shell-closure-normal-form",
+  "title": "Incremental energy changes $\\Delta E$ and Hecke reduction step counts across $A = 4$ shell closure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
   ],

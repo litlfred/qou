@@ -13,9 +13,10 @@
   ],
   "label": "conj:calibration-cohomology-alignment",
   "kind": "conjecture",
-  "title": "The three calibrations are the three cohomological data of H¹(Bring)",
+  "title": "CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-prolonged-periods-fixed-depth",
+    "papers/quantum-observable-universe/blocks/thm-equivariant-hodge-moduli-three-parameters",
+    "papers/quantum-observable-universe/blocks/def-equivariant-polarised-hodge-datum",
     "papers/quantum-observable-universe/blocks/prop-sl2-prolongation-recurrence",
     "papers/quantum-observable-universe/blocks/prop-electron-period-base"
   ],

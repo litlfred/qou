@@ -18,6 +18,12 @@
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
   ],
+  "cites": [
+    "references/baez2002",
+    "references/dubois-violette2016",
+    "references/furey2016",
+    "references/dubois-violette-todorov2018"
+  ],
   "tags": [
     "appendix",
     "standard-model",

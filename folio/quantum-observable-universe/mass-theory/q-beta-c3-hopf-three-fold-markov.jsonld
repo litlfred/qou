@@ -32,7 +32,7 @@
     "track-C-formalization",
     "1ppb-roadmap"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.q_beta_c3_hopf_three_fold_markov",
+  "leanRef": "qou:QOU.BraidKnot.q_beta_c3_hopf_three_fold_markov",
   "text": "q-beta-c3-hopf-three-fold-markov.md",
   "leanSource": "q-beta-c3-hopf-three-fold-markov.lean",
   "provenance": "authored"

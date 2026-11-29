@@ -3,6 +3,7 @@ import { example } from "../../schema/builders";
 export default example({
   interprets: "def:up-quark",
   label: "ex:hydrogen-knot-structure",
+  uses: ["def:electron-knot"],
   title: "Hydrogen: the simplest atom in knot form",
   tags: [
     "hydrogen",

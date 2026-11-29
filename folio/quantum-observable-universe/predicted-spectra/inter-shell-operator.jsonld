@@ -28,7 +28,7 @@
   "defines": [
     "inter-shell-operator"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.InterShellOperator",
+  "leanRef": "qou:QOU.Archimedean.InterShellOperator",
   "text": "inter-shell-operator.md",
   "leanSource": "inter-shell-operator.lean",
   "provenance": "authored"

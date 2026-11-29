@@ -13,11 +13,13 @@
   ],
   "label": "thm:buchberger",
   "kind": "theorem",
-  "title": "Buchberger's theorem over commutative rings",
+  "title": "Theorem 8 (Buchberger)",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
+    "papers/unital-groebner-bases/blocks/def-unital",
     "papers/unital-groebner-bases/blocks/def-groebner-basis",
-    "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
+    "papers/unital-groebner-bases/blocks/def-s-polynomial",
+    "papers/unital-groebner-bases/blocks/def-division-algorithm"
   ],
   "proofs": [
     "papers/unital-groebner-bases/blocks/prf-buchberger"
@@ -27,8 +29,11 @@
     "buchberger",
     "s-polynomial"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.buchberger",
   "text": "buchberger.md",
-  "leanSource": "buchberger.lean",
+  "meta": {
+    "paperNumber": "8",
+    "paperLocation": "§2, p. 8",
+    "formalStatus": "none"
+  },
   "provenance": "authored"
 }

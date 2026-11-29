@@ -13,7 +13,7 @@
   ],
   "label": "tbl:embeddability-closure-table-data",
   "kind": "table",
-  "title": "Data table from thm:embeddability-closure",
+  "title": "Torus-knot generators and skein descendants admitted at genus four",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
   ],

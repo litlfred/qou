@@ -23,7 +23,7 @@
   "durationMs": 3,
   "computation": "keystone-valuemap-sigma345-dm6",
   "scriptFile": "keystone_valuemap_sigma345_dm6.py",
-  "scriptHash": "a78693ca630b",
+  "scriptHash": "77060c6d8c57",
   "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
   "precisionMetadata": {
     "compute_dps": 70,

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mumford1974",
+  "type": "chapter",
+  "title": "Prym Varieties I",
+  "author": [
+    {
+      "family": "Mumford",
+      "given": "David"
+    }
+  ],
+  "container-title": "Contributions to Analysis",
+  "publisher": "Academic Press",
+  "page": "325-350",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "DOI": "10.1016/B978-0-12-044850-0.50032-0",
+  "URL": "https://doi.org/10.1016/B978-0-12-044850-0.50032-0"
+}

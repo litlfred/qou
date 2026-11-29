@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "The $q$-bit: unit of $q$-deformed information",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-operational-entropy"
+    "papers/quantum-observable-universe/blocks/def-operational-entropy",
+    "papers/quantum-observable-universe/blocks/prop-skein-generation"
   ],
   "tags": [
     "glossary",

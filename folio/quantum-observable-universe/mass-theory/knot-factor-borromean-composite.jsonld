@@ -25,7 +25,7 @@
     "composite",
     "tensor-product"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.knot_factor_borromean",
+  "leanRef": "qou:QOU.BraidKnot.knot_factor_borromean",
   "text": "knot-factor-borromean-composite.md",
   "leanSource": "knot-factor-borromean-composite.lean",
   "provenance": "authored"

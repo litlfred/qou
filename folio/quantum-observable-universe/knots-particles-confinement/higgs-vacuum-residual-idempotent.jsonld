@@ -21,7 +21,7 @@
     "symmetric-monoidal",
     "frobenius-hopf-substrate"
   ],
-  "leanRef": "qou:QOU.Core.HiggsVacuumResidual.tensorResid_split",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.PointCopoint.tensorResid_split",
   "text": "higgs-vacuum-residual-idempotent.md",
   "provenance": "authored"
 }

@@ -17,9 +17,7 @@ $$
 ### canonical witness (50-digit precision)
 
 Computed via `exact algebraic structures.polylog` at `mp.dps = 50` (formalism
-the canonical formalism,
-computation record
-[GB-depth period on Bring for the figure-eight](https://github.com/litlfred/qou/blob/main/computations/gb-depth-period-bring-fig8.witness.json)):
+the canonical formalism):
 
 $$
   2\,\mathrm{Cl}_2(\pi/3)

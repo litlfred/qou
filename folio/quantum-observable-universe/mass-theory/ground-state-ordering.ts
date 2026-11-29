@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:ground-state-ordering",
   lean: { ref: "qou:QOU.MassTheory.GroundStateOrderingRefutation.prescribed_not_minimiser_A5", validation: "leanok" },
   title: "The interleaved ordering does not minimise the dilogarithm volume",
-  uses: ["def:typed-crossing-operator"],
+  uses: ["def:typed-crossing-operator", "prop:beta-decay-transfer-matrix"],
   authorNotes: [
     {
       kind: "refined-framing",

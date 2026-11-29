@@ -48,6 +48,6 @@ permissions:
 
 jobs:
   publish:
-    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@ca9508ed6526896a8555b29c5af187a8cca0496d # index.lock.json
+    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@9858a2879fe45dfe99cec32dc8675fb608a238da # index.lock.json
     with:
       plan: ${{ inputs.plan == true }}

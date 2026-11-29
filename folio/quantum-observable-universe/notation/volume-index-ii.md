@@ -7,21 +7,21 @@ This volume covers [Braids and Knots](#chap:path-integrals-braiding), [The Mass 
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
-| [def:su2-basis](#def:su2-basis) | $\mathfrak{su}(2)$ basis | Braids and Knots | `QOU.StandardModel.PathIntegrals.SU2Basis` |
-| [def:so3-generators](#def:so3-generators) | $\mathrm{SO}(3)$ generators | Braids and Knots | `QOU.StandardModel.PathIntegrals.SO3Generators` |
+| [def:su2-basis](#def:su2-basis) | $\mathfrak{su}(2)$ basis | Braids and Knots | [`QOU.PathIntegrals.SU2Basis`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PathIntegrals/QOU.PathIntegrals.SU2Basis) |
+| [def:so3-generators](#def:so3-generators) | $\mathrm{SO}(3)$ generators | Braids and Knots | [`QOU.PathIntegrals.SO3Generators`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PathIntegrals/QOU.PathIntegrals.SO3Generators) |
 | [def:su2-generators](#def:su2-generators) | $\mathrm{SU}(2)$ generators of $\mathrm{Dic}_3$ | Braids and Knots | [`QOU.StandardModel.Su2Generators`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Su2Generators) |
-| [def:q-angular-momentum](#def:q-angular-momentum) | $q$-Angular momentum from the $\mathrm{SU}_q(2)$ Casimir | q-Hyperbolic Geometry | `QOU.MassTheory.Archimedean.QAngularMomentum` |
-| [def:q-energy](#def:q-energy) | $q$-Deformed Energy | q-Hyperbolic Geometry | `QOU.MassTheory.Archimedean.QEnergy` |
+| [def:q-angular-momentum](#def:q-angular-momentum) | $q$-Angular momentum from the $\mathrm{SU}_q(2)$ Casimir | q-Hyperbolic Geometry | [`QOU.Archimedean.QAngularMomentum`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QAngularMomentum/QOU.Archimedean.QAngularMomentum) |
+| [def:q-energy](#def:q-energy) | $q$-Deformed Energy | q-Hyperbolic Geometry | [`QOU.Archimedean.QEnergy`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QEnergy/QOU.Archimedean.QEnergy) |
 | [def:q-momentum](#def:q-momentum) | $q$-Momentum from the braid writhe | q-Hyperbolic Geometry | [`QOU.MassTheory.QMomentum`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.QMomentum) |
 | [def:bar-involution](#def:bar-involution) | Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | Braids and Knots | `QOU.BraidsAndKnots.BraidKnot.BarInvolution` |
 | [def:f-bor-borromean-observable](#def:f-bor-borromean-observable) | Borromean categorical observable | Braids and Knots | [`QOU.BraidsAndKnots.F_Bor`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.FBorBorromeanObservable/QOU.BraidsAndKnots.F_Bor) |
 | [def:braid-group](#def:braid-group) | Braid group on three strands | Braids and Knots | [`QOU.BraidGroupData`](https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.BraidGroup/QOU.BraidGroupData) |
 | [def:braid-twist-flip](#def:braid-twist-flip) | Braid involutions: twist and flip | Braids and Knots | [`QOU.BraidsAndKnots.BraidTwistFlip`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.BraidTwistFlip) |
 | [def:hecke-normal-form](#def:hecke-normal-form) | Hecke normal form in $H_n(q)$ | Braids and Knots | `QOU.Braiding.HeckeNormalForm` |
-| [def:knot-operator-energy](#def:knot-operator-energy) | Knot operator energy (LP-dual shadow price) | q-Hyperbolic Geometry | `QOU.BraidsAndKnots.BraidKnot.KnotOperatorEnergy` |
-| [def:local-shadow-ordering](#def:local-shadow-ordering) | Local shadow-price ordering $\preceq_q$ | q-Hyperbolic Geometry | `QOU.BraidsAndKnots.BraidKnot.LocalShadowOrdering` |
-| [def:mass-identity](#def:mass-identity) | Mass (Frobenius form of the mass integrand) | The Mass Endomorphism | `QOU.LiftingDescent.MassTraceIdentity.massIntegrand` |
-| [def:polygonal-link-type](#def:polygonal-link-type) | Polygonal links and link types | Braids and Knots | `MathlibExt.Core.PL.PolygonalLinkType` |
+| [def:knot-operator-energy](#def:knot-operator-energy) | Knot operator energy (LP-dual shadow price) | q-Hyperbolic Geometry | [`QOU.BraidKnot.KnotOperatorEnergy`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.KnotOperatorEnergy/QOU.BraidKnot.KnotOperatorEnergy) |
+| [def:local-shadow-ordering](#def:local-shadow-ordering) | Local shadow-price ordering $\preceq_q$ | q-Hyperbolic Geometry | [`QOU.BraidKnot.LocalShadowOrdering`](https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.LocalShadowOrdering/QOU.BraidKnot.LocalShadowOrdering) |
+| [def:mass-identity](#def:mass-identity) | Mass (Frobenius form of the mass integrand) | The Mass Endomorphism | [`QOU.Torsion.MassTraceIdentity.massIntegrand`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassTraceIdentity/QOU.Torsion.MassTraceIdentity.massIntegrand) |
+| [def:polygonal-link-type](#def:polygonal-link-type) | Polygonal links and link types | Braids and Knots | [`QOU.MathlibExt.PL.PolygonalLinkType`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.PLMoiseGap/QOU.MathlibExt.PL.PolygonalLinkType) |
 | [def:quantum-su2](#def:quantum-su2) | Quantum group $\mathcal{U}_q(\mathfrak{su}(2))$ | Braids and Knots | [`QOU.QuantumSu2`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.CasimirShared/QOU.QuantumSu2) |
 | [def:kz-connection-sl2](#def:kz-connection-sl2) | The $\mathfrak{sl}_2$ Knizhnik--Zamolodchikov connection and its flatness | The Mass Endomorphism | [`QOU.Mass.KZConnectionSl2.kzResidue`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.KzConnectionSl2/QOU.Mass.KZConnectionSl2.kzResidue) |
 | [def:q-casimir](#def:q-casimir) | The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$ | Braids and Knots | [`QOU.QCasimir`](https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.CasimirShared/QOU.QCasimir) |

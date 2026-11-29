@@ -13,7 +13,7 @@
   ],
   "label": "tbl:jet-planck-steps-table1-data",
   "kind": "table",
-  "title": "Data table 1 from rem:jet-planck-steps",
+  "title": "Jet-order hierarchy of knot topologies, particle states, and mirror partners",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-jet-planck-steps"
   ],

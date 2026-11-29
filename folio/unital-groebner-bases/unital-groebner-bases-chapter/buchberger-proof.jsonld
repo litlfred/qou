@@ -13,8 +13,10 @@
   ],
   "label": "prf:buchberger",
   "kind": "proof",
+  "title": "Proof of Theorem 8",
   "uses": [
     "papers/unital-groebner-bases/blocks/thm-buchberger",
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
     "papers/unital-groebner-bases/blocks/prop-s-polynomial-decomposition"
   ],
   "text": "buchberger-proof.md",

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:b1-torus-knot-rows-theorem-table-data",
   "kind": "table",
-  "title": "Data table from prop:b1-torus-knot-rows-theorem",
+  "title": "Chern--Simons invariants of Bring-embeddable $(2, 2k+1)$ torus knots",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem"
   ],

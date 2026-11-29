@@ -15,7 +15,9 @@
   "kind": "prose",
   "title": "Interaction and decay matrices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production"
   ],
   "tags": [
     "transfer-matrix",

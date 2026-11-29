@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Crossing energy of strange quark matter is purely strong",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/prop-torus-hopf-stability"
   ],
   "tags": [
     "strangelet",

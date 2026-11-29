@@ -28,7 +28,7 @@
     "winding-exchange",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.MassTheory.MassEndomorphism.WhippleRotationIntertwining",
+  "leanRef": "qou:QOU.MassEndomorphism.WhippleRotationIntertwining",
   "text": "whipple-rotation-intertwining.md",
   "leanSource": "whipple-rotation-intertwining.lean",
   "provenance": "authored"

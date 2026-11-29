@@ -335,7 +335,8 @@ def main(argv=None):
         source="Seifert Sigma(2,3,5) star-surgery invariant from Hecke (S,T) matches BW/KM SU(2)_k gauge "
                "formula, and ell=5 [5]_zeta=0 + d_1^2=d_1+1 + Chebyshev mark polynomials hold to <1e-40.",
     )
-    out = w.save()
+    out = w.save({"q0Anchor": "independent",
+            "q0AnchorReason": "Hecke / Beasley-Witten data at roots of unity; no substrate q0 is read"})
     print(f"witness → {out}")
     if not res["all_pass"]:
         return 1

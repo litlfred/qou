@@ -24,7 +24,7 @@
   "defines": [
     "color-tube-coordinates"
   ],
-  "leanRef": "qou:QOU.ColorTubeCoordinates",
+  "leanRef": "qou:QOU.BringsSurface.ColorTubeCoordinates",
   "text": "color-tube-coordinates.md",
   "leanSource": "color-tube-coordinates.lean",
   "provenance": "authored"

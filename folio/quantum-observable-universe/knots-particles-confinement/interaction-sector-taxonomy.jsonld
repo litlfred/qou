@@ -30,7 +30,7 @@
   "defines": [
     "interaction-sector-taxonomy"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.SectorTaxonomy.Sector",
+  "leanRef": "qou:QOU.QBeta.PairReadoutTensorReduction.Sector",
   "text": "interaction-sector-taxonomy.md",
   "leanSource": "interaction-sector-taxonomy.lean",
   "provenance": "authored"
