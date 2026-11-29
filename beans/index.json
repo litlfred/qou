@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1681,
+      "count": 1615,
       "unit": "open beans"
     }
   },
@@ -4520,14 +4520,14 @@
     {
       "id": "f273",
       "title": "Compute infra: audit substrate probes for BlockCache/LaurentQ wiring + slow sympy simplify/cancel hotspots (compute-audit)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-06-28T06:54:32Z",
-      "updatedAt": "2026-10-04T15:18:00Z",
+      "updatedAt": "2026-11-29T10:08:23Z",
       "preview": "**2026-06-28:** Audit done — docs/audits/2026-06-28-substrate-probe-compute-audit.md. Findings: (1) 7 probes duplicate Young machinery → z3a2; (2) sp.simplify hotspots in lever1_lw_depth2 (6) + lever1_qinvolution (5) → simplify→cancel (queued); (3) BlockCache/LaurentQ N/A to this pure-sympy probe family (relevant to pyhecke producers — separate sub-scope, deferred).\n\n\n\n**2026-06-28 applied:** simp",
       "file": "beans/defs/f273--compute-infra-audit-substrate-probes-for-blockcach.md"
     },
@@ -10226,15 +10226,15 @@
     {
       "id": "qou-172h",
       "title": "folio-assistant: surface relevance ledger to author (route + UI card + options-to-pursue)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T15:38:26Z",
-      "updatedAt": "2026-10-04T15:19:14Z",
-      "preview": "- **Round 92 (`litlfred/qou#8416`)**: Advanced in `feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1` (Commit 1 `b85484a2b9309c11a8832becee2e728a03219677`, Commit 2 `de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9`, probe sha256 `7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9`).",
+      "updatedAt": "2026-11-29T10:08:23Z",
+      "preview": "- **Round 92 (`litlfred/qou#8416`)**: Advanced in `feat/round92-jetmono-jetsign-kzratio-kzunit-kappacorr-43c1` (Commit 1 `b85484a2b9309c11a8832becee2e728a03219677`, Commit 2 `de3ca907bd3d3c7bb260ce5aa08259ade30c6cc9`, probe sha256 `7a5dfeb80aacf1b23a7e663221ecc9f97b20abf96256db6ae736e9dd7742c6f9`).\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Rout",
       "file": "beans/defs/qou-172h--folio-assistant-surface-relevance-ledger-to-author.md"
     },
     {
@@ -11166,7 +11166,7 @@
     {
       "id": "qou-1ozb",
       "title": "W6 Joint Lepton Weight Functional (Hopf + 4_1 Loop Resolvent & mu-p 211 ppb Tension)",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "high",
       "parent": "qou-qzvs",
@@ -11177,7 +11177,7 @@
         "qou-mk7u"
       ],
       "createdAt": "2026-11-23T20:54:27Z",
-      "updatedAt": "2026-11-28T10:15:33Z",
+      "updatedAt": "2026-11-29T10:09:38Z",
       "preview": "L2 `1-ppQ` Workstream Package `Q-Gap-2` under `qou-qzvs`.\n\n- **Linked Beans:** `qou-91w7`, `qou-6gf9`, `qou-mk7u`\n- **Scope:** Joint lepton weight functional across the ruled `σ₀σ₁σ₀` Hopf electron and `4₁` figure-eight muon loop resolvent; resolve the `+211.206 ppb` μ–p anchor tension under the proton pin (`CAL-1/2/3` zero-fit, ≥80 dps `mpmath`, generic-ring Lean 4).\n\nClaimed by claude/w6-joint-l",
       "file": "beans/defs/qou-1ozb--w6-joint-lepton-weight-functional-hopf-4-1-loop-re.md"
     },
@@ -13320,14 +13320,14 @@
     {
       "id": "qou-2wtx",
       "title": "cross_check_trM_cw_seminormal_leg completes in 996s and FAILS (worst 1.91e+00) where its committed witness says allPassed — the 300s budget hid a pass-to-fail regression",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T18:49:51Z",
-      "updatedAt": "2026-10-04T15:18:31Z",
+      "updatedAt": "2026-11-29T10:08:23Z",
       "preview": "## The measurement\n\n`cross_check_trM_cw_seminormal_leg.py` was the **seventh** TIMEOUT in the q0-muon\nstaleness sweep. Measured with a generous budget, it does **not** time out —\nit **completes in 996 s (16.6 min), exit 1**:\n\n    triton    A=3  |Δ|/ref=1.20e+00  FAIL  [1s]\n    helium-3  A=3  |Δ|/ref=9.55e-01  FAIL  [1s]\n    helium-4  A=4  |Δ|/ref=1.91e+00  FAIL  [995s]\n\n    worst |Δ|/ref = 1.91e+0",
       "file": "beans/defs/qou-2wtx--cross-check-trm-cw-seminormal-leg-completes-in-996.md"
     },
@@ -13800,15 +13800,15 @@
     {
       "id": "qou-36r3",
       "title": "QA: L1 KG completeness gate on per-mimetype derived content",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T21:51:47Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
-      "preview": "## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.",
+      "updatedAt": "2026-11-29T10:09:36Z",
+      "preview": "## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.\n\n\n\n## 2026-11-29 ",
       "file": "beans/defs/qou-36r3--qa-l1-kg-completeness-gate-on-per-mimetype-derived.md"
     },
     {
@@ -14829,14 +14829,14 @@
     {
       "id": "qou-3ral",
       "title": "Every witness guard sits on ONE of WitnessBuilder's two write paths: save(extra) validates nothing, and 124 producers use only that route",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T21:23:12Z",
-      "updatedAt": "2026-10-04T15:12:30Z",
+      "updatedAt": "2026-11-29T10:08:24Z",
       "preview": "## The class\n\n`WitnessBuilder` has **two write entry points**, and every guard added to it so\nfar sits on exactly one of them:\n\n| route | what runs on it |\n|---|---|\n| `stamp_staleness_metadata(..., q0_anchor=…)` / `add_assertion(...)` | the guards — `_tolerance_literal` normalises a float tolerance to a string at `Assertion.to_dict`; `stamp_staleness_metadata` raises on `q0_anchor=True` |\n| `Witn",
       "file": "beans/defs/qou-3ral--every-witness-guard-sits-on-one-of-witnessbuilders.md"
     },
@@ -16319,14 +16319,14 @@
     {
       "id": "qou-4kc0",
       "title": "Detector-report witnesses contaminate the witness-copy index — measured, only the self case fixed",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T07:31:18Z",
-      "updatedAt": "2026-10-04T15:18:50Z",
+      "updatedAt": "2026-11-29T10:08:24Z",
       "preview": "Found by USING the audit (bean `qou-psjm`), while checking whether three values\ncopied from a retired witness had a live successor. The only \"live\" carrier\nturned out to be the audit's own report.\n\n## The premise being violated\n\n`witness_value_copy_audit`'s own docstring: *\"A producer computes a number and\nrecords it in its `*.witness.json`. A second script needs that number and, instead\nof readin",
       "file": "beans/defs/qou-4kc0--detector-report-witnesses-contaminate-the-witness.md"
     },
@@ -18534,14 +18534,14 @@
     {
       "id": "qou-5ll9",
       "title": "atomic-tr-m-helium4.witness.json is 7.55% stale — pre-dates the C→D excision",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-30T06:25:32Z",
-      "updatedAt": "2026-10-04T15:16:24Z",
+      "updatedAt": "2026-11-29T10:08:24Z",
       "preview": "Found while finishing the pin-straddle fix in `atomic_tr_m_helium4.py`\n(PR #6104, bean qou-y313). It is a DIFFERENT and OLDER defect, and the\npin-straddle fix does not touch it — recorded separately so the two are not\nconflated.\n\n## Measured\n\n    live producer output   tr_p = 1.1457596924573    tr_n = 0.98774368811581\n    committed witness      tr_p = 1.06530622861316   tr_n = 0.92323329718615\n   ",
       "file": "beans/defs/qou-5ll9--atomic-tr-m-helium4witnessjson-is-755-stale-pre-da.md"
     },
@@ -19120,6 +19120,20 @@
       "file": "beans/defs/qou-5t8y--gap-q0-anchor-manifest-misses-650-witnesses-whose.md"
     },
     {
+      "id": "qou-5tog",
+      "title": "Session: cited results in Lean (state 50 extracted, prove what can be proved)",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-28T22:49:45Z",
+      "updatedAt": "2026-11-29T10:14:02Z",
+      "preview": "Thread 'Formalize the 50 cited results in Lean', started 2026-11-28T22:44Z on owner 'y'. Follows qou-qjkc. Branch claude/cited-results-lean-2026-11-28. Ladder per skill cited-result-escalation; baseline audit on main 3f683ec: extracted 50, stated 0, proved 0. Topology results coordinate with PR 10156.\n\n2026-11-29: crossed-module Def 1.2 (i)/(ii) fix + 3 citation repoints pushed as 34813a2a0fe (PR ",
+      "file": "beans/defs/qou-5tog--session-cited-results-in-lean-state-50-extracted-p.md"
+    },
+    {
       "id": "qou-5u0i",
       "title": "DERIVED, not fitted: the Q_beta truncation rule constant 2.07 is log10(1/u) = 2.0697 (u = 0.008517234550156142). Ladder term at rung k is O(u^k) so log10(1/u) digits per rung. Closes the qou-ai9u target for this rule, CONDITIONAL on c_k = O(1)",
       "status": "todo",
@@ -19224,13 +19238,13 @@
       "title": "Stability",
       "status": "in-progress",
       "type": "milestone",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:56Z",
-      "updatedAt": "2026-11-28T17:23:42Z",
-      "preview": "qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.",
+      "updatedAt": "2026-11-29T09:59:05Z",
+      "preview": "qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.\n\n\n\n## 2026-11-29T10:05Z — takeover (cloud session, thread \"Drain the stability epic\")\nThe qou-s028 relay manager stalled (last snapshot 02:26Z). This session picks up the Stability milestone: triage of the 240 open non-epic beans (close those whose work landed on main, with evidence; fix mechan",
       "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md"
     },
     {
@@ -20055,7 +20069,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-08T06:02:23Z",
-      "updatedAt": "2026-10-04T15:14:36Z",
+      "updatedAt": "2026-11-29T10:16:05Z",
       "preview": "## UPDATE 2026-09-08: harness tasks survived a 31-min boundary\n\nRelaunched via run_in_background; re-checked 31 min later across a scheduled\ncheck-in. He4 52 -> 58 banked, triton 13 -> 19 rows, both process groups alive at\n~1870s elapsed. Under setsid the comparable gap banked ZERO. Mechanism confirmed\nas the difference.\n\nSTILL NOT the discriminating test: this boundary fired no SessionStart:resum",
       "file": "beans/defs/qou-6cm9--long-computes-launched-with-setsidnohup-die-at-ses.md"
     },
@@ -20708,14 +20722,14 @@
     {
       "id": "qou-6pk1",
       "title": "[TARGET T2] Inject Lean packages",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-ahxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:38Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-29T10:07:55Z",
       "preview": "From the TARGET migration analysis (2026-10-04), story T2. Full report: docs/audits/2026-10-04-workplan-and-migration/TARGET_report.md.\n\nT2 — Inject Lean packages. Size M. Depends on: T1. - Work: either a `contributes` call to `configureLeanPackages`, or a declarative `leanPackages` config field. The second is platform work for sci. - Done when: - `lean-file-exists` resolves through the Lake tree ",
       "file": "beans/defs/qou-6pk1--target-t2-inject-lean-packages.md"
     },
@@ -20778,14 +20792,14 @@
     {
       "id": "qou-6q7q",
       "title": "Re-measure 3 in-scope paths after rebase: they moved on main while the sweep ran",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T13:37:53Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:09:40Z",
       "preview": "## The claim that needs qualifying\n\nPR #5519 says its verdicts are measured **on main**. The branch is behind\nmain, so that is true of the tree the sweep ran against, not of main today.\nMeasured rather than assumed: of the **111** in-scope paths (55 producers +\ntheir witnesses), **108 are byte-identical to current `origin/main`** and their\nverdicts transfer unchanged. **3 do not:**\n\n| path | kind ",
       "file": "beans/defs/qou-6q7q--re-measure-3-in-scope-paths-after-rebase-they-move.md"
     },
@@ -21760,14 +21774,14 @@
     {
       "id": "qou-7br7",
       "title": "RETRACTED: pdf-structure.py IS present (find does not follow the folio-assistant symlink). Kept as: the dangling-path selector needs a symlink class.",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T23:25:01Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-29T10:09:36Z",
       "preview": "## 🛑 RETRACTED, same day, before anyone acted on it\n\n**The headline was wrong.** `scripts/pdf-structure.py` and\n`extract-candidates.py` **are** present and executable in this container:\n\n    -rwxr-xr-x  folio-assistant/scripts/pdf-structure.py       33406 bytes\n    -rwxr-xr-x  folio-assistant/scripts/extract-candidates.py  11343 bytes\n\n**Why I concluded otherwise: `folio-assistant` is a SYMLINK, ",
       "file": "beans/defs/qou-7br7--the-ingest-producer-pdf-structurepy-is-absent-from.md"
     },
@@ -22170,14 +22184,14 @@
     {
       "id": "qou-7jhl",
       "title": "GroundStateOrderingRefutation is convention-independent; qa-sweep sidecar left stale",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T21:35:46Z",
-      "updatedAt": "2026-10-04T15:20:38Z",
+      "updatedAt": "2026-11-29T10:08:24Z",
       "preview": "PR #5724, branch claude/gso-refutation-convention-d-2026-08-24.\n\nOUTCOME: convention-independent. `QOU.MassTheory.GroundStateOrderingRefutation`\nwas written in convention C (z = sqrt(q)/(q+1)); it never reads z's formula.\nz enters the readout only through c_+ = (z + 1/q)/(q + 1/q) and\nc_- = (q - z)/(q + 1/q), whose sum is 1 identically in z, and the A=5\ncomparison collapses to\n\n    gap = 2 c_+ c_-",
       "file": "beans/defs/qou-7jhl--groundstateorderingrefutation-is-convention-indepe.md"
     },
@@ -23948,14 +23962,14 @@
     {
       "id": "qou-8foz",
       "title": "Registry stale: pyhecke.gram.z migrated to D, registry still records C",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-16T12:54:16Z",
-      "updatedAt": "2026-10-04T15:23:21Z",
+      "updatedAt": "2026-11-29T10:08:25Z",
       "preview": "tools/pyhecke/python/pyhecke/gram.py:175 now reads `z = q0 ** 3 / (q0 ** 2 + 1)` (convention D), migrated 2026-08-15 per its own banner at :15/:52. But docs/coordination/trace-convention-registry.json still carries it as C in evaluators.z (:426) and in blocked_migrations (:360-371, owner_decision_required: true).\n\nThe registry's own note at :435 says a D reading there means 'something switched it ",
       "file": "beans/defs/qou-8foz--registry-stale-pyheckegramz-migrated-to-d-registry.md"
     },
@@ -25060,15 +25074,15 @@
     {
       "id": "qou-8vyi",
       "title": "Evaluate user request for mathematical derivation vs empirical fit",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-20T01:27:09Z",
-      "updatedAt": "2026-11-15T13:30:00Z",
-      "preview": "## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-5vkl`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\nIn-progress in Round 98 PR litlfred/qou#8442.",
+      "updatedAt": "2026-11-29T10:08:25Z",
+      "preview": "## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-5vkl`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\nIn-progress in Round 98 PR litlfred/qou#8442.\n\n\n\n## 2026-11-29 — closed by the Stability drain (obsolete)\nEvidence (checked on main 84c93f9fc): Body is only a reparent note ",
       "file": "beans/defs/qou-8vyi--evaluate-user-request-for-mathematical-derivation.md"
     },
     {
@@ -25552,14 +25566,14 @@
     {
       "id": "qou-969b",
       "title": "folio-assistant: two content audits are unrunnable against a multi-paper folio",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-02T21:49:25Z",
-      "updatedAt": "2026-10-04T15:19:14Z",
+      "updatedAt": "2026-11-29T10:08:25Z",
       "preview": "## What\n\n`folio-assistant/content/pipeline/conjectural-propagation-audit.ts` (line 41) and\n`conditional-class-banner-audit.ts` (line 42) both do\n\n    const ROOT = join(REPO_ROOT, \"content\", requirePaper());\n\n— calling `requirePaper()` with **no explicit argument**. `repo-root.ts:112` then returns the\nfolio's paper only when there is exactly one, and otherwise throws:\n\n    error: 5 papers found (ba",
       "file": "beans/defs/qou-969b--folio-assistant-two-content-audits-are-unrunnable.md"
     },
@@ -26658,14 +26672,14 @@
     {
       "id": "qou-9olr",
       "title": "The rendered GitHub Pages site is deprecated, docs-site is the only workflow that has ever succeeded since 2026-06-30, and AGENTS.md documented three workflows absent from the tree",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-27T07:41:07Z",
-      "updatedAt": "2026-11-27T14:30:00Z",
+      "updatedAt": "2026-11-29T10:09:37Z",
       "preview": "## 2026-09-27 — RETRACTION, and it is the third wrong answer to one question\n\nThis bean's own title says *\"AGENTS.md documented three workflows absent from\nthe tree\"*. **That claim is wrong, I pushed it to `main` in #7480, and I am the\nsecond session in two days to make it.**\n\n### The three readings, all wrong, in different ways\n\n| | claim | verdict |\n|---|---|---|\n| 2026-09-26, bean `qou-w5av`, f",
       "file": "beans/defs/qou-9olr--the-rendered-github-pages-site-is-deprecated-docs.md"
     },
@@ -27460,28 +27474,28 @@
     {
       "id": "qou-a31p",
       "title": "Witness regeneration flipped 29 assertions PASS->FAIL and every blocking gate stayed green",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T14:00:03Z",
-      "updatedAt": "2026-10-04T15:14:26Z",
+      "updatedAt": "2026-11-29T10:08:25Z",
       "preview": "## What happened\n\nCommit `a0ee2ac5e` regenerated 563 witnesses. I verified it with\n`precision-gates.sh`, saw \"All blocking precision gates green\", and shipped it.\n\nIt flipped **29 assertions from PASS to FAIL** (2 went the other way; net **-27**)\nacross 20 witnesses.\n\n## Why the gates did not catch it\n\n`scripts/precision-gates.sh:118`:\n\n    \"witness failed-assertion ratchet|computations/witness_fa",
       "file": "beans/defs/qou-a31p--witness-regeneration-flipped-29-assertions-pass-fa.md"
     },
     {
       "id": "qou-a3l1",
       "title": "[TOOLS T5] Wrap the 170 content-wired producers as Tool nodes (downstream = witness)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-k3er",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:42Z",
-      "updatedAt": "2026-11-22T11:10:00Z",
+      "updatedAt": "2026-11-29T10:08:03Z",
       "preview": "From the TOOLS migration analysis (2026-10-04), story T5. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.\n\n| T5 | Wrap the 170 content-wired producers as Tool nodes (`downstream` = witness) | one Tool per producer, generated from the block manifests rather than hand-listed; global invariant holds; T4 run on a sample of ≥10 cheap producers, each pass or unknown, zero fai",
       "file": "beans/defs/qou-a3l1--tools-t5.md"
     },
@@ -28546,14 +28560,14 @@
     {
       "id": "qou-ahbz",
       "title": "DEFECT: mba-step09b cites a producer-less witness whose numbers contradict the live pipeline by 38-226%",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-25T16:34:31Z",
-      "updatedAt": "2026-10-04T15:18:40Z",
+      "updatedAt": "2026-11-29T10:08:26Z",
       "preview": "## Verified 2026-08-25 (PR #5765)\n\n`folio/quantum-observable-universe/appendix-mass-binding-algorithms/mba-step09b-per-isotope-binding.ts`\ndeclares:\n\n    computation: { script: \"qou-mass/src/qou_mass/api.py\",\n                   witness: \"computations/canonical-mass-table-242ppb.witness.json\",\n                   status: \"experimental\" }\n\nThree separate problems, in increasing order of severity.\n\n##",
       "file": "beans/defs/qou-ahbz--defect-mba-step09b-cites-a-producer-less-witness-w.md"
     },
@@ -29591,14 +29605,14 @@
     {
       "id": "qou-au0d",
       "title": "Merge-manager handover 2026-11-25: queue state",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T16:25:54Z",
-      "updatedAt": "2026-11-25T16:26:00Z",
+      "updatedAt": "2026-11-29T10:09:39Z",
       "preview": "Merge-manager session (owner grant 2026-11-24 21:15Z, extended to 2026-11-25T22:00Z; rows in docs/coordination/owner-rulings.md). Handover state at 2026-11-25 ~16:30Z.\n\n## Merged (all verified on head; verify-merge-replay clean)\n#9401 79e3a9ce2, #9403 c8e2e7595, #9402 5b2617361 (merge commit), #9404 cf1cff868 (merge commit), #9407 327f01818, #9410 ea057313d, #9412 4c79c3302, #9398 1e75378ad, #9419",
       "file": "beans/defs/qou-au0d--merge-manager-handover-2026-11-25-queue-state.md"
     },
@@ -30127,14 +30141,14 @@
     {
       "id": "qou-b1iz",
       "title": "atomic nf witness missing hypotheses",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-iqjk",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-11T00:00:00Z",
-      "updatedAt": "2026-11-22T21:55:07Z",
+      "updatedAt": "2026-11-29T10:07:56Z",
       "preview": "File: `folio/quantum-observable-universe/lean/QOU/ParticleInteractions/atomic_nf_witness.lean`\nThe `atomic_nf_witness` theorem is unprovable. `AtomicNfWitnessContext` provides `F_Pauli`, `trAlt`, and `net` as free unconstrained variables, so `F_Pauli = |trAlt / net|` does not logically follow.\n\n\n\nAlso known as `atnw` (its former front-matter header id; the beans CLI uses the filename id `atomic_nf",
       "file": "beans/defs/qou-b1iz--atomic-nf-witness-missing-hypotheses.md"
     },
@@ -30914,14 +30928,14 @@
     {
       "id": "qou-bcuy",
       "title": "[TARGET T6] Downstream Tool discovery",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-k3er",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:40Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-29T10:07:57Z",
       "preview": "From the TARGET migration analysis (2026-10-04), story T6. Full report: docs/audits/2026-10-04-workplan-and-migration/TARGET_report.md.\n\nT6 — Downstream Tool discovery. Size M. Target: cat-harness. - Work: make `discoverTools` walk the folio root and its dependencies. - Done when qou's Tools appear in `check:tools` run from qou.\n\nOwner hard rule: no math or physics content is changed. Done-when mu",
       "file": "beans/defs/qou-bcuy--target-t6-downstream-tool-discovery.md"
     },
@@ -33028,14 +33042,14 @@
     {
       "id": "qou-cdjd",
       "title": "Sweep verdicts depend on an unrecorded environment: mpmath absent made 55 producers unrunnable and the harness did not say so",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T13:14:20Z",
-      "updatedAt": "2026-10-04T15:24:40Z",
+      "updatedAt": "2026-11-29T10:14:56Z",
       "preview": "## What happened\n\nThis container came up without `mpmath`. Every one of the 55 producers dies on\nits import line, so the sweep measured nothing — and reported 23 of 23 as\n`UNCHANGED/ASSERT-FAIL` in 54 seconds, including `alpha_5_lp_dual_crystal`,\nwhich needs more than 420s to run. The tell was the runtime, not the verdict.\n\nTwo distinct defects, only one of which is now fixed:\n\n1. **FIXED (`eec749",
       "file": "beans/defs/qou-cdjd--sweep-verdicts-depend-on-an-unrecorded-environment.md"
     },
@@ -33332,7 +33346,7 @@
     {
       "id": "qou-cfwx",
       "title": "Add the harness merge guard to qou (PR checks + merge-guard callers)",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -33341,7 +33355,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-11-27T14:19:06Z",
-      "updatedAt": "2026-11-28T17:23:42Z",
+      "updatedAt": "2026-11-29T10:14:56Z",
       "preview": "Owner card 2026-11-27 ~14:17Z: \"Yes, and plan full merge guard\" (thread 'Get QOU site running on harness', PR #9440, ruling row in docs/coordination/owner-rulings.md). SCOPE ONLY until the owner picks a tier.\n\nWhat fhir-harness has, and qou lacks:\n1. .github/workflows/harness-pr-checks.yml -> cat-harness-tools layer-pr-checks.yml (typecheck, tests no-new-failures, gates no-new-failures, index gate",
       "file": "beans/defs/qou-cfwx--add-the-harness-merge-guard-to-qou-pr-checks-merge.md"
     },
@@ -33880,14 +33894,14 @@
     {
       "id": "qou-cm7l",
       "title": "Vacuous-pass assertions: 8 producers compare two zero-initialised counters with no guard",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-26T09:37:58Z",
-      "updatedAt": "2026-10-04T15:25:26Z",
+      "updatedAt": "2026-11-29T10:14:57Z",
       "preview": "## The shape\n\n    n_pass  = 0            # zero-initialised\n    n_total = 0\n    for target in targets:\n        if <target unavailable>:\n            continue       # skips WITHOUT incrementing n_total\n        n_total += 1\n        ...\n        if ok: n_pass += 1\n\n    w.add_assertion(\"...\", computed=n_pass, expected=n_total)\n\n`n_pass == n_total` is **trivially true when both are 0**, and both are 0\nwh",
       "file": "beans/defs/qou-cm7l--vacuous-pass-assertions-8-producers-compare-two-ze.md"
     },
@@ -34510,14 +34524,14 @@
     {
       "id": "qou-cvx9",
       "title": "migrate-uploads-to-library keys on filename while pdf-structure keys on the arXiv stamp — divergence silently creates orphan doc dirs",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T13:48:45Z",
-      "updatedAt": "2026-10-04T15:14:58Z",
+      "updatedAt": "2026-11-29T10:14:57Z",
       "preview": "Found pre-merge on #6955 while probing its merge ordering against #6942. **A defect\nin the branch, not a merge artifact** — it lands orphan documents on `main` whether\nor not #6942 exists.\n\n## The two scripts disagree on what a document's identity is\n\n| script | derives doc-id from |\n|---|---|\n| `scripts/pdf-structure.py` | the **page-1 arXiv stamp** — `arxiv-1808.02836v2` |\n| `scripts/migrate-upl",
       "file": "beans/defs/qou-cvx9--migrate-uploads-to-library-keys-on-filename-while.md"
     },
@@ -34762,14 +34776,14 @@
     {
       "id": "qou-d00i",
       "title": "Probe: derivation-vs-fit scan, 0/1-param candidates miss ratio −0.1738",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-26T01:05:25Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:09:40Z",
       "preview": "## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8419, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrap",
       "file": "beans/defs/qou-d00i--probe-derivation-vs-fit-scan-01-param-candidates-m.md"
     },
@@ -35482,15 +35496,15 @@
     {
       "id": "qou-ddo8",
       "title": "INGEST: technical file metadata (size, sha256, timestamps, mimetype) for every asset",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T21:51:46Z",
-      "updatedAt": "2026-10-04T15:20:54Z",
-      "preview": "",
+      "updatedAt": "2026-11-29T10:14:57Z",
+      "preview": "## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Every library/*/structure.json (882/882, measured) carries source.{sha256,bytes,mtime,mimetype_sniffed,mimetype_source}, e.g. library/0110001v3/structure.json source = {sha256 f30f60..., bytes 148334, mtime, mimetype_sniffed application/pdf, mimetype_source magic-bytes}. Bean body is empty and tagged close",
       "file": "beans/defs/qou-ddo8--ingest-technical-file-metadata-size-sha256-timesta.md"
     },
     {
@@ -35762,6 +35776,20 @@
       "file": "beans/defs/qou-dhck--red-team-m-km-π-l2-win-fitted-em-correction-on-sc.md"
     },
     {
+      "id": "qou-dhdn",
+      "title": "GAP: state Morita 2011 Thm 1 (Hahn-Exton connection formula) in Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5tog",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T10:14:01Z",
+      "updatedAt": "2026-11-29T10:14:01Z",
+      "preview": "Cited result arxiv-1105.1998v3#theorem:1 (eq. (4), p. 3). STATE-ONLY, low priority: the corpus (mass-theory/hahn-exton-connection-prior-art.md) cites it accurately as prior art and uses no step of it, and it is proved for 0<|q|<1 while the corpus works at q>1. A faithful statement needs four new definitions from Mathlib tsum/tprod/jacobiTheta2: infinite q-Pochhammer, 1phi1, theta_p, and Zhang's p-",
+      "file": "beans/defs/qou-dhdn--gap-state-morita-2011-thm-1-hahn-exton-connection.md"
+    },
+    {
       "id": "qou-dhsi",
       "title": "[LEANNODES L8] Branch-only Lean salvage",
       "status": "todo",
@@ -35934,14 +35962,14 @@
     {
       "id": "qou-dkem",
       "title": "77 dead gh_pages_url links in proof-objects.json",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-17T23:08:25Z",
-      "updatedAt": "2026-11-27T14:30:00Z",
+      "updatedAt": "2026-11-29T10:09:40Z",
       "preview": "The gh-pages site is deprecated (owner 2026-09-27); 77 gh_pages_url fields point to pages that do not exist. Left: owner decides drop vs repoint.\n\nRecorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress",
       "file": "beans/defs/qou-dkem--77-dead-gh-pages-url-links-in-proof-objectsjson.md"
     },
@@ -38702,14 +38730,14 @@
     {
       "id": "qou-f1rs",
       "title": "5 bare producers the qou-4un2 AST migration cannot handle: 3 inline dict literals at the write site, 2 with no write call",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-28T20:19:49Z",
-      "updatedAt": "2026-10-04T15:16:05Z",
+      "updatedAt": "2026-11-29T10:14:58Z",
       "preview": "## Context\n\n`scripts/migrate_bare_producer_provenance.py` stamps provenance on the bare\nproducers by inserting, immediately before the write statement:\n\n    WitnessBuilder.stamp_staleness_metadata(\n        <payload>, script_path=__file__, q0_anchor=<None|False>)\n\nIt planned 282 of the 287 and applied them. These 5 are the remainder, held\nback deliberately rather than force-fitted.\n\n## The 5, by ca",
       "file": "beans/defs/qou-f1rs--5-bare-producers-the-qou-4un2-ast-migration-cannot.md"
     },
@@ -38828,15 +38856,15 @@
     {
       "id": "qou-f4el",
       "title": "Ledger: extend bib-qa-verifications into single source ledger (discriminated source union + relevance block)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T15:38:25Z",
-      "updatedAt": "2026-10-04T15:21:13Z",
-      "preview": "",
+      "updatedAt": "2026-11-29T10:14:57Z",
+      "preview": "## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Single source ledger exists: scripts/lib/bib_ledger.py header 'source-ledger/v1' (join + verification + relevance triage); store test/attestations/bib-verification/{reference,source}/*.attestations.json rows carry discriminated entry.source.kind (upload 374 / external 131) and a relevance{verdict,rationale",
       "file": "beans/defs/qou-f4el--ledger-extend-bib-qa-verifications-into-single-sou.md"
     },
     {
@@ -38856,14 +38884,14 @@
     {
       "id": "qou-f50c",
       "title": "Nothing at the pinned platform reads config.simulators",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-26T10:39:57Z",
-      "updatedAt": "2026-10-04T15:21:43Z",
+      "updatedAt": "2026-11-29T10:09:37Z",
       "preview": "**Measured 2026-09-26.** `folio.config.json` and `harness.config.json` both carry\na `simulators` block (`dir`, `pyodideCache`). At the pinned platform `df28d02`,\ngrepping `src/` and `schemas/` for `simulators` returns exactly **one** hit, and\nit is a **comment** in `src/tools/readme-sync.ts:4`. Nothing reads\n`config.simulators`.\n\n## What DOES consume the simulators directory\n\n`content/pipeline/rea",
       "file": "beans/defs/qou-f50c--nothing-at-the-pinned-platform-reads-configsimulat.md"
     },
@@ -44413,14 +44441,14 @@
     {
       "id": "qou-hrwd",
       "title": "Hand-rolled witness dumps are a real class (280 producers) but NOT where the q0Anchor gap lives — the canonical serializer misses 1,158",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T16:30:00Z",
-      "updatedAt": "2026-10-04T15:20:42Z",
+      "updatedAt": "2026-11-29T10:14:58Z",
       "preview": "Raised by the `qou-p77d` sibling (#5996) as a coordination comment on\n#6017:\n\n> \"two producers write their witness through a hand-rolled\n> `json.dump(witness, f, indent=2)` instead of `WitnessBuilder` … They\n> stamp provenance by calling `_WB.stamp_staleness_metadata` directly, so\n> they *look* stamped, but they bypass the canonical serializer … If you\n> are auditing for unstamped or oddly-stamped",
       "file": "beans/defs/qou-hrwd--hand-rolled-witness-dumps-are-not-where-the-q0-stamp-gap-lives.md"
     },
@@ -46423,14 +46451,14 @@
     {
       "id": "qou-ircb",
       "title": "Producers that INHERIT a q0 from another witness are stamped from a manifest that cannot know it",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T13:34:53Z",
-      "updatedAt": "2026-10-04T15:22:14Z",
+      "updatedAt": "2026-11-29T10:14:59Z",
       "preview": "## What it is\n\nA producer reads a q0 out of another producer's `*.witness.json` and computes\nwith it. Its own witness is then stamped by `witness.py` from its stem in\n`q0_anchor_manifest.json`. Those two facts are independent: the manifest says\nwhat the producer is *supposed* to be pinned at, the upstream witness carries\nwhatever it *is* pinned at today. Re-pin the upstream and the producer silent",
       "file": "beans/defs/qou-ircb--producers-that-inherit-a-q0-from-another-witness-a.md"
     },
@@ -47457,14 +47485,14 @@
     {
       "id": "qou-j9yk",
       "title": "WitnessBuilder.wrap_legacy destroys a payload 'computation' method-description (same bug already fixed one key over for assertions)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:58:35Z",
-      "updatedAt": "2026-10-04T15:25:39Z",
+      "updatedAt": "2026-11-29T10:14:59Z",
       "preview": "## The defect\n\n`WitnessBuilder.wrap_legacy` (`tools/qou-substrate/python/qou_substrate/witness.py:1069`)\nskips a payload `computation` key:\n\n```python\nelif key == \"computation\":\n    # Filename already encodes this; skip to avoid duplicate\n    continue\n```\n\n`build()` then sets `\"computation\": self.name`. So a payload whose\n`computation` field holds a **method description** rather than a name has th",
       "file": "beans/defs/qou-j9yk--witnessbuilderwrap-legacy-destroys-a-payload-compu.md"
     },
@@ -48828,14 +48856,14 @@
     {
       "id": "qou-jvav",
       "title": "witness_dependency_drift resolver missed subdirectory upstreams — 357 of 688 drift records were false",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T17:11:30Z",
-      "updatedAt": "2026-10-04T15:14:27Z",
+      "updatedAt": "2026-11-29T10:14:59Z",
       "preview": "`staleness-gates.sh` is red on `scriptHash + upstream drift`. Two findings, one\nfixed here.\n\n## 1. FIXED — the resolver reported 358 files as missing while they sat in the repo\n\n`witness_dependency_drift.py` resolved a recorded upstream by trying exactly two\nlocations:\n\n    ups_path = witness_path.parent / ups_name   # a sibling\n    if not ups_path.exists():\n        ups_path = HERE / ups_name     ",
       "file": "beans/defs/qou-jvav--witness-dependency-drift-resolver-missed-subdirect.md"
     },
@@ -49462,14 +49490,14 @@
     {
       "id": "qou-k6s6",
       "title": "Sweep guard: a witness that DEFINES an anchor is not migratable",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-19T20:54:16Z",
-      "updatedAt": "2026-10-04T15:24:40Z",
+      "updatedAt": "2026-11-29T10:14:59Z",
       "preview": "## Where this comes from\n\nThe closing line of bean `qou-m9xp`, left unclaimed:\n\n> **The general lesson for the tnjb / qou-1c4y sweeps:** a witness that\n> some piece of infrastructure reads as *the definition of an anchor* is\n> not a migratable witness. Re-pinning it does not move a value to the\n> other layer, it removes the layer. Worth an exclusion list before the\n> next batch runs.\n\n`qou-1c4y` (",
       "file": "beans/defs/qou-k6s6--sweep-guard-a-witness-that-defines-an-anchor-is-no.md"
     },
@@ -49660,14 +49688,14 @@
     {
       "id": "qou-k9yt",
       "title": "TOOL: definition-collapsed detector — vacuity the axiom audit cannot see",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T11:43:54Z",
-      "updatedAt": "2026-10-04T15:25:07Z",
+      "updatedAt": "2026-11-29T10:15:00Z",
       "preview": "## What it is\n\n[`scripts/lean-definition-collapsed-audit.py`](../scripts/lean-definition-collapsed-audit.py)\ndetects theorems made true by a *local definition* rather than by an argument —\nthe shape found in bean `qou-sk6h`, where six theorems documented as\n\"**Open input** … body is `sorry`\" contained no `sorry` and asserted nothing.\n\nTwo independent signals per theorem:\n\n- **A. COLLAPSED** — proo",
       "file": "beans/defs/qou-k9yt--tool-definition-collapsed-detector-vacuity-the-axi.md"
     },
@@ -51067,14 +51095,14 @@
     {
       "id": "qou-l2rx",
       "title": "Triage PR #8374: Blitvić negative result, Feynman fixes, general Pieri rule in Lean",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-c20n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-20T08:00:00Z",
-      "updatedAt": "2026-11-20T08:00:00Z",
+      "updatedAt": "2026-11-29T10:07:55Z",
       "preview": "Open PR #8374 (`claude/blitvic-feynman-pieri-2026-11-18`, opened 2026-11-18) had no bean: none named in its title or branch, none citing it.\nFound by the W6 session review (`docs/coordination/2026-11-20-session-review.md`).\n\n- Origin session(s): session_0151ZZJyJhwAuRPPD7LmvV61\n- Owner: W3\n- Task: give the PR a verdict (merge candidate / needs rework / port core / close as superseded) and record i",
       "file": "beans/defs/qou-l2rx--triage-pr-8374-blitvi-negative-result-feynman-fixe.md"
     },
@@ -51335,28 +51363,28 @@
     {
       "id": "qou-l7cy",
       "title": "PR-Drain-1: Salvage/Rebase Late-Nov Targeted Hygiene, Precision Gates, Library & Policy PRs (9 PRs, #8560..#9159)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-xip2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-23T20:55:51Z",
-      "updatedAt": "2026-11-27T14:18:37Z",
+      "updatedAt": "2026-11-29T10:09:41Z",
       "preview": "### Salvage, Rebase & Supersede Workflow (STRICT)\n1. Fetch the target branch explicitly: `nice -n 15 git fetch origin <headRefName>` (NEVER bare `git fetch origin`, NEVER `lake build`).\n2. Diff against `origin/main` (`git diff origin/main...origin/<headRefName> --stat`):\n   - Check every claim against `docs/coordination/owner-rulings.md` (no retired `z_C`, no trefoil primary electron, no `L±` or v",
       "file": "beans/defs/qou-l7cy--pr-drain-1-salvagerebase-late-nov-targeted-hygiene.md"
     },
     {
       "id": "qou-l7j1",
       "title": "GAP (detector): the sqrt(q)/(q+1) spelling is unseen, and a fully-C file hides its own C closed forms",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-25T01:38:04Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:09:40Z",
       "preview": "Found during the probe/derived-tower C→D drain (PR #5739), while acting on the\nwarning in `qou-4bq3` that the detector's list is a floor rather than a census.\nCompanion to `qou-4bq3` (the `re.I` `C_`→`c_` classifier collision) — that one\nis about *false skips*, this one is about *sites never listed at all*.\n\n## Two distinct blind spots, both confirmed by hand\n\n**1. The direct spelling `sqrt(q)/(q+",
       "file": "beans/defs/qou-l7j1--gap-detector-the-sqrtqq1-spelling-is-unseen-and-a.md"
     },
@@ -51377,14 +51405,14 @@
     {
       "id": "qou-l7pj",
       "title": "Bibliography: split references.ts into one CSL-JSON file per entry in a declared directory (each a Reference node), keep LaTeX/BibTeX output identical",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-5lsb",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-14T17:50:00Z",
-      "updatedAt": "2026-11-22T21:59:12Z",
+      "updatedAt": "2026-11-29T10:08:23Z",
       "preview": "## Owner ruling, 2026-10-14 (session https://claude.ai/code/session_01QHu5UpKG62GzKEgprQkzDh)\n\nAsked \"what does qou need to do to align its bibliography? … options? impact?\" and offered:\n1. keep CSL-JSON as source, generate one KG node per entry;\n2. split `references.ts` into one authored CSL-JSON file per entry;\n3. migrate authoring to Dublin Core;\n4. wait.\n\nThe owner chose **\"1 + 2\"**. Option 1 ",
       "file": "beans/defs/qou-l7pj--split-referencests-into-one-csl-json-file-per-entry.md"
     },
@@ -54059,15 +54087,15 @@
     {
       "id": "qou-mfps",
       "title": "GAP: folio-assistant checkBaseRingMinimal — union skip + algebraic gate (321->137 hits, measured)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-15T15:05:14Z",
-      "updatedAt": "2026-10-04T15:20:00Z",
-      "preview": "",
+      "updatedAt": "2026-11-29T10:14:58Z",
+      "preview": "## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): folio-assistant-sci/pipeline/qa-checkers-wall.ts:285 checkBaseRingMinimal: comment at ~:298-311 'The skip is the UNION of the two archimedean signals ... The union gives 137. See qou#4886 / qou#4901', and the bare-inverse hit is gated on isAlgebraic = ALGEBRAIC_LEAN_RE (~:321-335). Both fixes measured in d",
       "file": "beans/defs/qou-mfps--gap-folio-assistant-checkbaseringminimal-union-ski.md"
     },
     {
@@ -55631,14 +55659,14 @@
     {
       "id": "qou-n7ue",
       "title": "Two in-scope producers CRASH and cannot be regenerated — and one crashes only when it has a finding to report",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T14:55:28Z",
-      "updatedAt": "2026-10-04T15:25:14Z",
+      "updatedAt": "2026-11-29T10:15:00Z",
       "preview": "Both reproduce under a recorded environment (`mpmath 1.3.0 / sympy 1.14.0 /\nnumpy 2.4.6 / scipy 1.17.1 / pyhecke_native 0.9.0`). A third crash,\n`hadron_knot_table`, was **this container's missing `scipy`** and is not a\ncorpus defect — the CRASH count went 3 → 2 once it was installed. That\nseparation is only possible because the sweep now keeps stderr and stamps the\nenvironment.\n\nNeither of these w",
       "file": "beans/defs/qou-n7ue--two-in-scope-producers-crash-and-cannot-be-regener.md"
     },
@@ -57007,15 +57035,15 @@
     {
       "id": "qou-nvqa",
       "title": "Negative-voice & audience audit across monograph prose (qou-nvqa)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T02:26:00Z",
-      "updatedAt": "2026-11-29T02:26:00Z",
-      "preview": "## Active Lease (`qou-s028` Write-Ahead, 2026-11-29T02:26:00Z)\n- **Holder:** Coordinator (`92bff8c9`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`\n- **Branch:** `claude/qa-negative-voice-audience-audit-20261128`",
+      "updatedAt": "2026-11-29T10:09:39Z",
+      "preview": "## Active Lease (`qou-s028` Write-Ahead, 2026-11-29T02:26:00Z)\n- **Holder:** Coordinator (`92bff8c9`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/main-base`\n- **Branch:** `claude/qa-negative-voice-audience-audit-20261128`\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): PR #10260 merged (289085c9ce, 'negative-voice, audit-update & subject-audie",
       "file": "beans/defs/qou-nvqa--drain-queue-lease.md"
     },
     {
@@ -58166,14 +58194,14 @@
     {
       "id": "qou-of4i",
       "title": "GAP: why the derived log binding law overshoots the deuteron by +27.4% under convention D (E_0 scale vs p-n letter weight)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-s028",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-25T11:23:57Z",
-      "updatedAt": "2026-11-27T14:18:39Z",
+      "updatedAt": "2026-11-29T10:09:39Z",
       "preview": "Owner ruling 2026-11-25 ('3y sibling'), relayed by parent session. Derivation only; choosing d_pn or E_0 to hit AME is a fit and is forbidden. Two candidate loci per docs/audits/2026-08-08-binding-functional-attack-vectors-and-li2q-guard.md §10b: (a) E_0 as the nucleon-nucleon interface scale; (b) the p-n interface weight (1/2 - delta/4). Context bean qou-xj4p, PR #9421. Child session of the qou-x",
       "file": "beans/defs/qou-of4i--gap-why-the-derived-log-binding-law-overshoots-the.md"
     },
@@ -58222,14 +58250,14 @@
     {
       "id": "qou-og83",
       "title": "bean-dangling-path-audit: five FP classes, one of them a bug in the extractor",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-07T06:36:36Z",
-      "updatedAt": "2026-10-04T15:11:59Z",
+      "updatedAt": "2026-11-29T10:15:00Z",
       "preview": "**Unclaimed when the work was done — opened after the fact.** The script landed\n2026-09-06 with no bean, and this correction was written before anyone noticed.\nRecording that, per the work-plan policy, rather than backdating a claim.\n\n**The finding, against my own tool.** The 2026-09-06 run reported **61 dangling\npath references across 43 open beans** as if they were findings. Five further\nfalse-p",
       "file": "beans/defs/qou-og83--bean-dangling-path-audit-five-fp-classes-one-of-th.md"
     },
@@ -58980,14 +59008,14 @@
     {
       "id": "qou-os3o",
       "title": "Three .md at the paper root render nowhere — misplaced as well as unmanifested",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-24T13:26:02Z",
-      "updatedAt": "2026-10-04T15:25:03Z",
+      "updatedAt": "2026-11-29T10:09:37Z",
       "preview": "Found while closing `qou-orpc`, whose four are resolved. That bean claimed the\nclass was **bounded at four** and that \"nothing is hiding here\". Re-measured\n2026-08-24: **3571 .md, 18 with no .ts sibling.**\n\n## The 18, classified\n\n- **13** under `*/audit/` — probe write-ups, a deliberate non-block convention.\n- **1** `lean/AUDIT-REPORT.md` — generated; `qou-orpc` already excluded it.\n- **3** genuin",
       "file": "beans/defs/qou-os3o--three-md-at-the-paper-root-render-nowhere-misplace.md"
     },
@@ -59556,28 +59584,28 @@
     {
       "id": "qou-p2wv",
       "title": "Charge-Unit L_cal Route 1: Self-Consistent Size & Pre-Registered Borromean Shape Factor f (Delta_EM = alpha * m_model * f, No m_pi Unit)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-hksc",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-23T21:31:08Z",
-      "updatedAt": "2026-11-23T22:17:16Z",
+      "updatedAt": "2026-11-29T10:07:56Z",
       "preview": "Ready PR #9219 opened (Closes #9218, head 23ab7c141ec): 24 sorry-free theorems in ContinuumECatIntraNucleonEM.lean + 11/11 80-dps checks. Pre-registered Route-1 (Delta_EM = alpha_q * m_model * f, zero m_pi): f = 1/9 gives 0.7608 MeV (matching Cottingham 0.76 MeV), f = 1/(3[3]_q0) gives 0.7499 MeV, f = 1/6 gives 1.1412 MeV (+0.88 sigma vs BMW 1.00(16) MeV); honest misses recorded for 1/Vol(B_3) (0.",
       "file": "beans/defs/qou-p2wv--charge-unit-l-cal-route-1-self-consistent-size-pre.md"
     },
     {
       "id": "qou-p30w",
       "title": "P30 raw-witness-write surfaced by the #5111 gate (pre-existing, not branch-introduced)",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-15T15:56:00Z",
-      "updatedAt": "2026-10-04T15:21:57Z",
+      "updatedAt": "2026-11-29T10:15:00Z",
       "preview": "## What\n\nThe #5111 merge gate's properly-scoped `scripts/check-sidecars.sh` run also\nsurfaced a **pre-existing P30 raw-witness-write** — a producer writing a\nwitness directly instead of going through `WitnessBuilder`.\n\n**Not branch-introduced.** It predates `qou-b3nk`'s work and was correctly\nleft untouched at merge time rather than folded into an unrelated PR.\n\n## Why it matters\n\n`WitnessBuilder`",
       "file": "beans/defs/qou-p30w--p30-raw-witness-write-surfaced-by-the-5111-gate.md"
     },
@@ -61472,14 +61500,14 @@
     {
       "id": "qou-pwut",
       "title": "287 root-level ad-hoc QA writers bypass qa-agent-entry.ts and emit no field_hash",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-25T06:14:19Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:09:41Z",
       "preview": "## What\n\n`content/pipeline/qa-agent-entry.ts` is the documented, canonical writer for\nagent QA verdicts. It has **one caller in the whole repo** — a line in\n`.claude/skills/local/language-trap-agent-audit.md`.\n\nMeanwhile **287 tracked, root-level ad-hoc Python scripts** (`review_next_*.py`,\n`review_batch*.py`, `run_qa.py`, `info_seq*.py`) write QA entries directly:\n\n- **none of the 287 emits `fiel",
       "file": "beans/defs/qou-pwut--287-root-level-ad-hoc-qa-writers-bypass-qa-agent-e.md"
     },
@@ -62392,14 +62420,14 @@
     {
       "id": "qou-q7lf",
       "title": "hadron_knot_table crashes: mpmath dtype=object reaches scipy.sparse (qou-5qwb class)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T08:10:16Z",
-      "updatedAt": "2026-10-04T15:20:41Z",
+      "updatedAt": "2026-11-29T10:15:01Z",
       "preview": "Found while sampling the convention-C witness backlog (`qou-z11r`, PR #5510).\n`computations/hadron_knot_table.py` does not run to completion on main.\n\n## Two failures, in order\n\n1. `ModuleNotFoundError: No module named 'scipy'` -- environment only. Per\n   AGENTS.md (\"if this container is simply missing a library, install it and\n   re-run rather than committing the weaker record\") I installed scipy",
       "file": "beans/defs/qou-q7lf--hadron-knot-table-crashes-mpmath-dtypeobject-reach.md"
     },
@@ -63847,7 +63875,7 @@
     {
       "id": "qou-qqlr",
       "title": "W4 Many-Body 6q-12q Colour-Reconnection Nuclear Carrier & Delta_lambda Stokes A_omega=3",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-qzvs",
@@ -63858,8 +63886,8 @@
         "qou-v2om"
       ],
       "createdAt": "2026-11-23T20:54:27Z",
-      "updatedAt": "2026-11-23T22:19:37Z",
-      "preview": "Ready PR #9221 opened (Refs #9220, head cc9bf82aa8b): ColourReconnectionStokesAssembly.lean (820 lines, 0 sorry) + 6/6 80-dps checks. Proved GGM Stokes identity S_01 + S_10 = 3 S_00 (A_omega = 3, raising T5 ceiling to 0.01414 > S_mu = 0.00968) and exact 6q/9q/12q SU(3)_c-singlet dimensions (5, 42, 462); G2__V2 in E_osc chart gives 2.2648 MeV at 2H (+1.81% vs 2.2246 MeV) and 14.488 MeV at 4He.",
+      "updatedAt": "2026-11-29T10:09:38Z",
+      "preview": "Ready PR #9221 opened (Refs #9220, head cc9bf82aa8b): ColourReconnectionStokesAssembly.lean (820 lines, 0 sorry) + 6/6 80-dps checks. Proved GGM Stokes identity S_01 + S_10 = 3 S_00 (A_omega = 3, raising T5 ceiling to 0.01414 > S_mu = 0.00968) and exact 6q/9q/12q SU(3)_c-singlet dimensions (5, 42, 462); G2__V2 in E_osc chart gives 2.2648 MeV at 2H (+1.81% vs 2.2246 MeV) and 14.488 MeV at 4He.\n\n\n\n#",
       "file": "beans/defs/qou-qqlr--w4-many-body-6q-12q-colour-reconnection-nuclear-ca.md"
     },
     {
@@ -64865,14 +64893,14 @@
     {
       "id": "qou-r4w5",
       "title": "hadron_knot_table: the cost is brute-force SYT enumeration in hecke_core_legacy._count_syts_by_12_relation, and chi_lambda(sigma_1) has a closed form",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T06:51:25Z",
-      "updatedAt": "2026-10-13T18:40:00Z",
+      "updatedAt": "2026-11-29T10:15:01Z",
       "preview": "Measured 2026-08-29 (PR #5962, item 6 of the q0 drain backlog). The backlog\nsaid: do not sink a session into this producer; if you can cheaply establish\n*why* it is slow, that is worth more than a completed run.\n\n## Method — a stack sampler, not a profiler\n\n`faulthandler.dump_traceback_later(25, repeat=True, exit=False)` over a 200 s\nbounded run. Needs no completion, no instrumentation, and costs ",
       "file": "beans/defs/qou-r4w5--hadron-knot-table-the-cost-is-brute-force-syt-enum.md"
     },
@@ -65243,14 +65271,14 @@
     {
       "id": "qou-rc0b",
       "title": "6_1 probe: VOL_6_1 is defined to 46 digits and never read — the strongest available anchor is unused",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T20:52:43Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:09:41Z",
       "preview": "Found while fixing a LOSSY module-const in that file during prepare-merge on\nPR #5382 (bean qou-irzg). The dps fix is on #5382; **this finding is not, and\nbelongs to the qou-6ort arc that owns the probe.**\n\n## The observation\n\n`computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:166` defines\n\n    VOL_6_1 = mp.mpf(\"3.163963228883143983991757529167384812325703962\")\n\nand **nothing reads it** — no",
       "file": "beans/defs/qou-rc0b--6-1-probe-vol-6-1-is-defined-to-46-digits-and-neve.md"
     },
@@ -65820,14 +65848,14 @@
     {
       "id": "qou-rj0m",
       "title": "detectSelfAssuming has no pattern for a bare applied field projection (+27 CRITICAL)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T21:07:51Z",
-      "updatedAt": "2026-11-15T13:30:00Z",
+      "updatedAt": "2026-11-29T10:15:01Z",
       "preview": "Split out of `qou-tmmt` on 2026-09-04. Measured, not proposed.\n\n`detectSelfAssuming` in `content/pipeline/lean-vacuity-axiom-audit.ts` has four\nprojection patterns. `PROJECTION_BODY` (line 753) and `EXACT_PROJECTION` (756)\nboth anchor `\\s*$` immediately after the field name, so they match\n`inst.identity` and reject `inst.identity data`. `APPLIED_TUPLE_PROJECTION`\n(773) handles applied projections ",
       "file": "beans/defs/qou-rj0m--detectselfassuming-has-no-pattern-for-a-bare-appli.md"
     },
@@ -67126,14 +67154,14 @@
     {
       "id": "qou-s6r1",
       "title": "Provenance: 50 open batch PRs carry PR-body session links that are not claude.ai session ids",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "normal",
       "parent": "qou-c20n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-20T09:30:00Z",
-      "updatedAt": "2026-11-20T09:30:00Z",
+      "updatedAt": "2026-11-29T10:07:56Z",
       "preview": "Found by the 2026-11-20 session review (W6, `docs/coordination/2026-11-20-session-review.md`).\n\nMeasured from the open-PR list (412 open, REST, 2026-11-20 08:13Z): the `claude.ai/code/session_…` link in the body of\n**48** open batch PRs (#8157 … #8510, heads `feat/qou-*` and `claude/qou-rtxm-*`) is `session_01E667391F74184786BF4B9D`,\nand #8144 (`claude/round46-q-10v9-4`) carries `session_012EE9075",
       "file": "beans/defs/qou-s6r1--provenance-50-open-prs-carry-non-session-ids.md"
     },
@@ -67650,14 +67678,14 @@
     {
       "id": "qou-shdv",
       "title": "MEASURED: the 3-branch stack shares 24 files; 2 have diverged, both benign, both invisible to per-PR CI",
-      "status": "in-progress",
+      "status": "scrapped",
       "type": "task",
       "priority": "medium",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T16:00:00Z",
-      "updatedAt": "2026-10-04T15:26:08Z",
+      "updatedAt": "2026-11-29T10:15:01Z",
       "preview": "## Why this exists\n\n**Files duplicated across a stack are invisible to per-PR CI by construction.**\nEach PR's checks run against its own tree, so a file that two branches both\ncarry is validated twice against two possibly-different contents, and *neither*\nrun can see the difference. This has already bitten twice this session — the\n`lean-content-siblings.yml` workflow diverged, and one copy was tex",
       "file": "beans/defs/qou-shdv--the-three-branch-stack-shares-files-and-two-have-diverged.md"
     },
@@ -68226,14 +68254,14 @@
     {
       "id": "qou-sof3",
       "title": "The SDP producer's primal_obj/duality_gap are the arithmetic floor, not a measurement — they track prec_bits",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T09:11:29Z",
-      "updatedAt": "2026-10-04T15:25:00Z",
+      "updatedAt": "2026-11-29T10:15:02Z",
       "preview": "Found by the FIRST real application of the certified-residual check\n(`qou-fr4d`, PR #6609) to a producer. This is what the check was built to\nsurface, and it fired immediately.\n\n## The observation\n\n`qbeta_symbolic_sdp_strict_complementarity` publishes\n\n    primal_obj    3.9236357001094877985864428332117651675847334372542e-44\n    dual_obj     -2.6702701055721053455736631999011159472425342975215e-46",
       "file": "beans/defs/qou-sof3--the-sdp-producers-primal-objduality-gap-are-the-ar.md"
     },
@@ -68284,14 +68312,14 @@
     {
       "id": "qou-sp88",
       "title": "Anti-fit identifiability cert: (s,t)↦(3s−t,6s−4t) linear iso det=−6",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-trd0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-26T01:05:25Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:09:41Z",
       "preview": "## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8419, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrap",
       "file": "beans/defs/qou-sp88--anti-fit-identifiability-cert-st3st6s4t-linear-iso.md"
     },
@@ -68704,14 +68732,14 @@
     {
       "id": "qou-sxyr",
       "title": "Beans citing a Lean declaration go stale silently: 6 of 10 in sp00 were open while proved",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-06T10:27:08Z",
-      "updatedAt": "2026-10-04T15:11:59Z",
+      "updatedAt": "2026-11-29T10:07:53Z",
       "preview": "Found while planning attacks on `sp08` (Okounkov–Vershik) and the Specht standard\nbasis. Both were already proved. So were four of their siblings.\n\n## The measurement\n\n`sp00` is a ten-brick epic, phase-ordered, each brick naming one Lean declaration.\nRe-measured 2026-09-06 with `#print axioms` against freshly-rebuilt oleans:\n**all ten are proved and axiom-clean**, and **six were recorded `todo`** ",
       "file": "beans/defs/qou-sxyr--beans-citing-a-lean-declaration-go-stale-silently.md"
     },
@@ -70542,6 +70570,20 @@
       "file": "beans/defs/qou-tnho--v4-is-the-whole-y-programme-blocked-upstream-by-n2.md"
     },
     {
+      "id": "qou-tnjl",
+      "title": "GAP: state Ram 1991 Thm 4.14 (Hecke Frobenius formula) in Lean; exponent illegible in OCR",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5tog",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T10:14:01Z",
+      "updatedAt": "2026-11-29T10:14:01Z",
+      "preview": "Cited result ram1991-frobenius-formula#theorem:4.14 (p. 475). STATE-ONLY, blocked on reading the PDF: the exponent of q in q_r(x;q) is illegible in OCR (q^{r-l(lambda)} passes the r=2 check but is unconfirmed), and Ram's normalisation (g_i-q)(g_i+1)=0 differs from the corpus sigma^2=(q-q^{-1})sigma+1, so a rescaling of seminormalRep is needed. Ingredients present: seminormalRep (SeminormalRep.lean",
+      "file": "beans/defs/qou-tnjl--gap-state-ram-1991-thm-414-hecke-frobenius-formula.md"
+    },
+    {
       "id": "qou-tnvz",
       "title": "GAP: A=3 Delta_lambda magnitude 1.585x lives OUTSIDE the finite-type filtration of the single Borromean deficit",
       "status": "in-progress",
@@ -70558,14 +70600,14 @@
     {
       "id": "qou-toi3",
       "title": "GAP: regenerate y-lambda-wenzl-bridge-symbolic-witness under D; 3 consumers still sympify its C strings past the gate",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T13:42:48Z",
-      "updatedAt": "2026-10-04T15:20:21Z",
+      "updatedAt": "2026-11-29T10:07:53Z",
       "preview": "Surfaced closing qou-eea0 pass 2 (PR #4929).\n\n`y-lambda-wenzl-bridge-symbolic-witness.json` is convention C — its entries\ncarry `sqrt(q)`, `q**(3/2)`, `q**(5/2)`, the half-argument variable of\n`z = 1/(q^{1/2}+q^{-1/2})`. D cannot produce those; D stays inside ℚ(q).\n\n`y_lambda_wenzl_bridge._cached_symbolic_agrees` (qou-wgta item 3) already\nguards it — re-checks the cached string against the live nu",
       "file": "beans/defs/qou-toi3--gap-regenerate-y-lambda-wenzl-bridge-symbolic-witn.md"
     },
@@ -71340,15 +71382,15 @@
     {
       "id": "qou-u0qy",
       "title": "Skill: local/paper-relevance-triage (per-paper relevance + key results + linkage options + auto-beans)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T15:38:26Z",
-      "updatedAt": "2026-10-04T15:24:26Z",
-      "preview": "",
+      "updatedAt": "2026-11-29T10:07:53Z",
+      "preview": "## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): skills/local/paper-relevance-triage.md exists on main and is cited by skills/local/evidence-gathering-and-provenance.md and owner ruling 2026-11-28 (owner-rulings.md:26, step 4).\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4",
       "file": "beans/defs/qou-u0qy--skill-localpaper-relevance-triage-per-paper-releva.md"
     },
     {
@@ -71648,14 +71690,14 @@
     {
       "id": "qou-u5zz",
       "title": "JSON-LD nodes for 8 docs (generator absent at pin 428ca5c)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:10:23Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-29T10:09:37Z",
       "preview": "Extracted 2026-10-04 from the prose of session log `qou-m6sp` (work had no bean).\n\n\n## Progress 2026-11-16 (Round 49 verification — kept `in-progress` per owner closure rule)\n\n- **Verified on `origin/main` (`dc12b128cc`):**\n  - All 8 owner-uploaded library documents from `qou-m6sp` now carry complete JSON-LD graph nodes (`manifest.jsonld`, `sections/*.jsonld`, `blocks/*.jsonld`) on `origin/main` (",
       "file": "beans/defs/qou-u5zz--json-ld-nodes-for-8-docs-generator-absent-at-pin-4.md"
     },
@@ -74298,14 +74340,14 @@
     {
       "id": "qou-veu1",
       "title": "Regenerating a witness can DROP its q0Anchor stamp, removing it from the audit's scope",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-23T13:44:57Z",
-      "updatedAt": "2026-10-04T15:23:20Z",
+      "updatedAt": "2026-11-29T10:07:54Z",
       "preview": "## The measurement\n\nThe staleness sweep now records *which* fields move on a SUBSTANTIVE verdict.\nThe first one it measured, `cyclic_intertwiner_verify.py`, reports:\n\n```\nallPassed\nassertions.0.computed\nassertions.0.passed\ndata.h6_all_lambda6.max_abs_residual\ndata.q0\nq0Anchor  (removed)\nq0Value   (removed)\nscriptHash\n```\n\nThe committed witness carries `q0Anchor: \"muon\"` and\n`q0Value: \"1.1099785955",
       "file": "beans/defs/qou-veu1--regenerating-a-witness-can-drop-its-q0anchor-stamp.md"
     },
@@ -75560,6 +75602,20 @@
       "file": "beans/defs/qou-w14g--gap-rep-su2-existence-proof-vs-axiom-1.md"
     },
     {
+      "id": "qou-w14u",
+      "title": "GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-satisfies-blitvic-hypothesis misreading",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5tog",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-11-29T10:14:01Z",
+      "updatedAt": "2026-11-29T10:14:01Z",
+      "preview": "Cited result arxiv-1205.4003v1#theorem:2. STATE-ONLY: the theorem is almost-sure over i.i.d. random coefficients mu(i,j), so a faithful statement needs a probability space over sequences plus Condition 2 (1)-(5) and the pair-partition sum (13). Proof out of reach now.\n\nCorpus defect found (needs owner, not rewritten): hecke-satisfies-blitvic-hypothesis.md:11, its -proof.md:26 and lean/HeckeTemperl",
+      "file": "beans/defs/qou-w14u--gap-state-blitvic-2012-thm-2-two-parameter-clt-in.md"
+    },
+    {
       "id": "qou-w16s",
       "title": "GAP: borromean_per_lambda_fr_probe B_tower moved 3.3x on re-run — cause unidentified, witness held back",
       "status": "completed",
@@ -75916,14 +75972,14 @@
     {
       "id": "qou-w5av",
       "title": "Deprecate qou's own rendering in favour of folio-assistant justthepages",
-      "status": "in-progress",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-n4r9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-26T11:21:37Z",
-      "updatedAt": "2026-11-24T19:46:52Z",
+      "updatedAt": "2026-11-29T10:09:38Z",
       "preview": "## 🟩 UNBLOCKED 2026-09-26 — the owner answered: \"just the docs rendering pipeline\"\n\n**`justthepages` is not a repo. It is literal: the `just-the-docs` Jekyll theme**, i.e. the\nplatform's docs rendering pipeline. Confirmed at platform main `42ccfb38b63`:\n\n    cat-harness/docs/_config.yml:\n      remote_theme: just-the-docs/just-the-docs@v0.12.0     # PINNED\n      title: folio-assistant\n      baseur",
       "file": "beans/defs/qou-w5av--deprecate-qous-own-rendering-in-favour-of-folio-as.md"
     },
@@ -77168,7 +77224,7 @@
     {
       "id": "qou-wsha",
       "title": "Witness provenance: scriptCommitSha dies on every rebase-merge — key staleness detection on scriptHash instead",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-5vkl",
@@ -77177,7 +77233,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-10T03:45:00Z",
-      "updatedAt": "2026-11-27T14:18:50Z",
+      "updatedAt": "2026-11-29T10:07:54Z",
       "preview": "Small, verified, and cheap to act on. Found while landing PR #4883.\n\n## The mechanism\n\nA witness records two provenance fields for its producer:\n\n| field | what it is | survives rebase-merge? |\n|---|---|---|\n| `scriptHash` | 12-char SHA-256 prefix of the **producer file content** | ✅ **yes** |\n| `scriptCommitSha` | `git log -1 --format=%H -- <producer>` | ❌ **no** |\n\nAGENTS.md §\"Branch + PR workfl",
       "file": "beans/defs/qou-wsha--scriptcommitsha-dies-on-every-rebase-merge-key-staleness-on-scripthash.md"
     },
@@ -78947,7 +79003,7 @@
     {
       "id": "qou-xo43",
       "title": "W2 All-q H_7/H_8 Pair Identities, Quark Hypercharge Slope 1/2 & Z-Removal",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-qzvs",
@@ -78958,7 +79014,7 @@
         "qou-vudb"
       ],
       "createdAt": "2026-11-23T20:54:27Z",
-      "updatedAt": "2026-11-23T20:55:43Z",
+      "updatedAt": "2026-11-29T10:09:38Z",
       "preview": "L2 `1-ppQ` Workstream Package `Q-Gap-3` under `qou-qzvs`.\n\n- **Linked Beans:** `qou-20sx`, `qou-vudb`, `qou-fbrp`\n- **Scope:** Prove all-`q` `H_7(q)` / `H_8(q)` pair identities over `ℚ(q)`, derive the quark hypercharge slope `1/2` orthogonal to generation winding, and eliminate explicit `Z`-input dependence in favour of categorical strand operators (`0` fits, ≥80 dps `mpmath`).\n\nClaimed by claude/",
       "file": "beans/defs/qou-xo43--w2-all-q-h-7h-8-pair-identities-quark-hypercharge.md"
     },
@@ -80417,14 +80473,14 @@
     {
       "id": "qou-y98b",
       "title": "Gate the q0Anchor refill: ~50% of newly-added witnesses land unstamped",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-28T15:24:07Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-11-29T10:07:54Z",
       "preview": "Claimed by branch `claude/q0-anchor-refill-gate-2026-08-28`, PR #5891.\n\n## The refill is measured on ARRIVALS, not on the standing count\n\nStanding counts move for two reasons at once (drains and arrivals), which is\nwhy two endpoint readings mislead. Measured instead on witness files *added*\nbetween two revs, reading blobs out of git:\n\n    ADDED origin/main~500..HEAD   n=101   unstamped=60  (59.4%)",
       "file": "beans/defs/qou-y98b--gate-the-q0anchor-refill-50-of-newly-added-witness.md"
     },
@@ -82956,14 +83012,14 @@
     {
       "id": "qou-zk51",
       "title": "q0 gates are blind to witnesses that consume the anchor but record only derived numbers",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T08:24:15Z",
-      "updatedAt": "2026-10-04T15:13:35Z",
+      "updatedAt": "2026-11-29T10:08:03Z",
       "preview": "## The gap, measured\n\nThe 2026-08-22 muon-anchor re-pin (`fca08de7d2`, owner ruling: A → CODATA\n2022) is drained under `qou-3f7a` through two gates. **Both key on a q₀\nliteral or stamp being PRESENT in the witness:**\n\n- the **anchor-flip** gate reads the `q0Anchor` / `q0Value` pair;\n- the **value-drift** gate reads q₀ literals appearing anywhere in the file.\n\nNeither can see a witness that carries",
       "file": "beans/defs/qou-zk51--q0-gates-are-blind-to-witnesses-that-consume-the-a.md"
     },
@@ -83546,14 +83602,14 @@
     {
       "id": "qou-zs4r",
       "title": "[TOOLS T4] Parity harness: witness-parity Tool",
-      "status": "todo",
+      "status": "completed",
       "type": "feature",
       "priority": "normal",
       "parent": "qou-k3er",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:42Z",
-      "updatedAt": "2026-11-21T13:00:00Z",
+      "updatedAt": "2026-11-29T10:07:57Z",
       "preview": "From the TOOLS migration analysis (2026-10-04), story T4. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.\n\n| T4 | Parity harness: `witness-parity` Tool | Given a producer, it records the env from the witness, re-runs it in a scratch copy, compares with `_EPHEMERAL_META_FIELDS` stripped, and reports pass/fail/unknown (unknown when the env cannot be matched). Calibration:",
       "file": "beans/defs/qou-zs4r--tools-t4.md"
     },
@@ -86230,14 +86286,14 @@
     {
       "id": "vwarn",
       "title": "The 4 remaining validate warnings are content gaps, not metadata defects — and the tempting fix would manufacture vacuity",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "medium",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T17:10:00Z",
-      "updatedAt": "2026-10-04T15:26:09Z",
+      "updatedAt": "2026-11-29T10:07:55Z",
       "preview": "`✓ Valid — 5 issue(s)`, down from `✗ Invalid — 32`. Every cross-reference\nwarning is gone. What is left is four, in two classes, and **neither is fixable\nby editing metadata.**\n\n## Three propositions with no Lean declaration\n\n`provable-lean-warning` (`schemas/constraints.ts:874`) warns for any\ntheorem/lemma/proposition/corollary carrying no `lean` field. Exactly three fire\ncorpus-wide:\n\n    prop:m",
       "file": "beans/defs/vwarn--the-four-remaining-validate-warnings-are-real-gaps-not-metadata.md"
     },
@@ -88719,12 +88775,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-0c19",
-      "blocks": "qou-qqlr",
-      "detail": "blocks `qou-qqlr` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-0uga",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -88737,12 +88787,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-20sx",
-      "blocks": "qou-xo43",
-      "detail": "blocks `qou-xo43` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-35a8",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -88752,18 +88796,6 @@
       "bean": "qou-4f8t",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-6gf9",
-      "blocks": "qou-1ozb",
-      "detail": "blocks `qou-1ozb` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-91w7",
-      "blocks": "qou-1ozb",
-      "detail": "blocks `qou-1ozb` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
     },
     {
       "kind": "blocked-without-expiry",
@@ -88899,12 +88931,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-gpb5",
-      "blocks": "qou-qqlr",
-      "detail": "blocks `qou-qqlr` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-kdh5",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -88977,12 +89003,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-v2om",
-      "blocks": "qou-qqlr",
-      "detail": "blocks `qou-qqlr` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-vo9t",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -89043,15 +89063,15 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-fbrp",
-      "blocks": "qou-h72x",
-      "detail": "is completed but still blocks `qou-h72x`, which is todo"
+      "bean": "qou-cfwx",
+      "blocks": "qou-s028",
+      "detail": "is completed but still blocks `qou-s028`, which is in-progress"
     },
     {
       "kind": "blocker-closed",
       "bean": "qou-fbrp",
-      "blocks": "qou-xo43",
-      "detail": "is completed but still blocks `qou-xo43`, which is in-progress"
+      "blocks": "qou-h72x",
+      "detail": "is completed but still blocks `qou-h72x`, which is todo"
     },
     {
       "kind": "blocker-closed",
@@ -89082,12 +89102,6 @@
       "bean": "qou-htk4",
       "blocks": "qou-pvu4",
       "detail": "is completed but still blocks `qou-pvu4`, which is todo"
-    },
-    {
-      "kind": "blocker-closed",
-      "bean": "qou-mk7u",
-      "blocks": "qou-1ozb",
-      "detail": "is completed but still blocks `qou-1ozb`, which is in-progress"
     },
     {
       "kind": "blocker-closed",
@@ -89133,9 +89147,9 @@
     },
     {
       "kind": "blocker-closed",
-      "bean": "qou-vudb",
-      "blocks": "qou-xo43",
-      "detail": "is completed but still blocks `qou-xo43`, which is in-progress"
+      "bean": "qou-wsha",
+      "blocks": "qou-s028",
+      "detail": "is completed but still blocks `qou-s028`, which is in-progress"
     },
     {
       "kind": "blocker-closed",
@@ -89256,18 +89270,18 @@
         "status": "in-progress",
         "epics": 14,
         "total": 545,
-        "closed": 282,
-        "open": 263,
-        "inProgress": 152,
-        "todo": 109,
+        "closed": 352,
+        "open": 193,
+        "inProgress": 106,
+        "todo": 85,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.5174311926605505
+        "share": 0.6458715596330276
       }
     ],
-    "orphanOpen": 57,
-    "openTotal": 1681,
-    "coveredOpen": 1617,
+    "orphanOpen": 61,
+    "openTotal": 1615,
+    "coveredOpen": 1547,
     "duplicateIds": 0
   }
 }
