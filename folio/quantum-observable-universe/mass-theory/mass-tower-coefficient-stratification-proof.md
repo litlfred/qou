@@ -1,4 +1,6 @@
-*Proof.* By the spectral-sequence collapse
+**Proof sketch.** The argument is conditional on [the unified mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture, for the identification of each Bethe--Weizsäcker term with its stratum; the completeness of the Wedderburn enumeration is not given a source; and neither the uniqueness of each scalar $\alpha_k$ nor the absence of a fitted prefactor is argued.
+
+By the spectral-sequence collapse
 ([spectral-sequence collapse](#prop:spectral-sequence-collapse)) and
 its confinement reading
 ([confinement = collapse](#prop:confinement-categorical)), every

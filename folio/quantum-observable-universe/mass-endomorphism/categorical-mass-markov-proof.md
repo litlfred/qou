@@ -1,4 +1,4 @@
-## Proof
+**Proof sketch.** What is missing, mathematically, is the hypothesis of the statement itself: for $n \geq 3$ the pairing $(x, y) \mapsto \int_A xy$ is degenerate on $H_n(R, q)$ (Scope, item 1), so $(H_n(R,q), \int_A)$ is not a Frobenius algebra, and Step 1 further needs the Frobenius form to be the counit (Scope, item 2), which is not proved. Granted those, the chain below is complete.
 
 The chain has three steps.
 

@@ -1,10 +1,12 @@
+**Proof sketch.** Three steps are incomplete. Part (1) is taken from the constituent-composite agreement lemma, which assumes the braid word is generator-monotone, a hypothesis absent from the statement. Part (2) uses invariance of $\mathrm{tr}_M$ under isotopy of closures, but the unnormalised Markov trace is multiplied by $z$ or $z_{-}$ under positive or negative stabilisation, so it is invariant only after the writhe-dependent normalisation or for braids related by conjugation alone. In part (3), the claim that two PawLei embeddings differ by an element of the Hecke centraliser and that this leaves the trace unchanged is not argued, and the hypothesis on crystal-graph realisation is not used.
+
 **(1) Constituent-composite agreement.**
 By
 ([constituent-composite agreement](#lem:tmli-constituent-composite-agreement)),
 the constituent product $\prod \hat{V}_i^{\mathrm{const}}$ equals the
 composite Markov trace
 $\mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = P_{K_{\mathfrak{H}}}(q)$
-as exact elements of $H_N(q)$.
+as exact elements of the coefficient ring.
 
 **(2) Path independence on $\mathcal{S}_p$.**
 All braiding takes place within the :refterm[exceptional divisor]{#exceptional-divisor}

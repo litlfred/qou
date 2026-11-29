@@ -1,4 +1,4 @@
-**Step 1 (decompose the :refterm[bi-filtration]{#hq-bi-filtration} cell).**  Every element
+**Proof sketch.** **Step 1 (decompose the :refterm[bi-filtration]{#hq-bi-filtration} cell).**  Every element
 $\alpha \in \mathcal{H}_q^{(n, K)}$ admits a canonical factorisation:
 
 $$
@@ -57,4 +57,6 @@ $$
 $$
 
 Both expressions equal $e_{\lambda_K'} \cdot g(g_{\mathrm{mot}}(z_K))$.
-**Joint commutativity holds.** $\square$
+**Joint commutativity holds,** given the two inputs below.
+
+Two inputs are assumed rather than proved: that every $\alpha \in \mathcal{H}_q^{(n,K)}$ factors as $e_{\lambda_K}\cdot g(z_K)$ with $g(z_K)$ a scalar multiple of the identity in each block, and that the braid action $\beta\cdot\alpha$ of the statement is conjugation $\beta\alpha\beta^{-1}$. Without the first, centrality of $e_{\lambda_K}$ alone does not make the braid action trivial; without the second, the computation in Step 1 is not the action in the statement.

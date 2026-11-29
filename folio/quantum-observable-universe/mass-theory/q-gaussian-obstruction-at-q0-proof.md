@@ -25,8 +25,10 @@ three-term recurrence $x\,p_k = p_{k+1} + [k]_{q}\, p_{k-1}$ with
 $[k]_q = 1 + q + \cdots + q^{k-1}$ (the Touchard–Riordan expansion of the
 $q$-Hermite moments). For $q_0 > 1$ every coefficient $[k]_{q_0}$ is positive, so
 the Hankel determinants equal $\prod_{k=1}^{n-1}[k]_{q_0}^{\,n-k} > 0$ and, by
-Favard's theorem, probability measures with moments $T_n(q_0)$ exist (for
-example $\det H_3 = 1 + q_0$). By
-Step 2 none of them has a finite moment-generating function. The obstruction
+Favard's theorem (equivalently, the solvability of the Hamburger moment problem for a positive-definite sequence \cite{simon1998}), probability measures with moments $T_n(q_0)$ exist (for
+example $\det H_3 = 1 + q_0$). None of them has a finite moment-generating function: if
+$\mathbb{E}\,e^{t|x|} < \infty$ for some $t > 0$, then
+$T_n = \mathbb{E}\,x^{2n} \le (2n)!\,t^{-2n}\,\mathbb{E}\,e^{t|x|} = \exp(O(n \ln n))$,
+contradicting the quadratic exponent of Step 2. The obstruction
 is therefore to the Fock-space construction, not to the existence of a
 measure. $\square$

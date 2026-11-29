@@ -1,3 +1,5 @@
+**Proof sketch.** What is missing, mathematically: that $S^2 V$ is simple, so that $c_{V,V}$ acts on it by a scalar (Step 1); that the positive-definite dagger structure forces $q \in \mathbb{R}_{>0}$ (Step 3); the characterisation of $q$ by faithfulness of $H_n(q)$ on $V^{\otimes n}$ (Step 4); and, for the archimedean clause, that the extracted value satisfies $q \geq 1$ rather than $q \leq 1$.
+
 The braiding $c_{V,V} \colon V \otimes V \to V \otimes V$ of the QOU
 provides the :refterm[aether parameter]{#aether-parameter} categorically — no external choice is
 needed.
@@ -21,8 +23,8 @@ $(T - q)(T + q^{-1}) = 0$
 **Step 3 (non-degeneracy).** The QOU assumption
 $c_{V,V}^2 \neq \mathrm{id}$ ensures $q \neq \pm 1$.  The
 positive-definite dagger structure forces $q \in \mathbb{R}_{>0}$,
-and the non-root-of-unity condition $q \notin \mu_\infty(k)$ follows
-from transcendence over $\mathbb{Q}$ in the archimedean realisation.
+and a positive real $q \neq 1$ is not a root of unity, since
+$q^m = 1$ with $q > 0$ forces $q = 1$; hence $q \notin \mu_\infty(k)$.
 
 **Step 4 (agreement with $d_q$).** The categorical $q$ extracted from
 the braiding coincides with the interpolation parameter in

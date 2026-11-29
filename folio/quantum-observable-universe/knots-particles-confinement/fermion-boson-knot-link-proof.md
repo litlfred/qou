@@ -1,3 +1,5 @@
+**Proof sketch.** Only the component count $\gcd(2, n)$ is established below. The link between component count and the vertical projection $\pi_V$ is asserted: for $n$ odd the non-vanishing of $\pi_V(\alpha)$ is not derived, and for $n$ even the two components of $T(2,n)$ are parallel $(1, n/2)$ curves, which carry the same orientation in the standard orientation of a torus link, so their vertical windings are not opposite without a further choice. The spin statements are likewise asserted rather than derived.
+
 The torus knot $T(2,n)$ on :refterm[Bring's surface]{#brings-surface} wraps $2$ times around the meridian and $n$ times around the longitude. The number of connected components is $\gcd(2, n)$.
 
 **Case $n$ odd** ($\gcd(2,n) = 1$): $T(2,n)$ is a knot with one connected component. This single component winds around the Reeb direction ([categorical Reeb](#def:categorical-reeb)) with nonzero winding number. In the :refterm[weight decomposition]{#weight-decomposition}, the vertical projection $\pi_V$ detects this winding: $\pi_V(\alpha) \neq 0$. The particle is a **fermion**.

@@ -1,3 +1,5 @@
+**Proof sketch.** The argument below does not establish the stated result: it identifies a coefficient $u_\lambda^* = C_\lambda S_\lambda$ rather than the stated weight $u_\lambda = w_\lambda/d_\lambda - 1/[k]_q!$, it never accounts for the resolvent factor $\varrho_\lambda(s_\ast)$ in $B_\lambda$, and it does not prove that $1/[k]_q! = \min_\lambda w_\lambda/d_\lambda$ with the minimum attained exactly at $(k)$ and $(1^k)$; the $(2,1)$ volume, surface and Coulomb decomposition is likewise left open.
+
 By [Frobenius shadow-price mass coefficients](#prop:mass-coefficient-shadow-price),
 the BW coefficient of partition $\lambda$ is the LP-dual variable
 $u_\lambda^* = C_\lambda \cdot S_\lambda(Z, N, A)$.  The
