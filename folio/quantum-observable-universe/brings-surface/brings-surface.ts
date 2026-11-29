@@ -277,6 +277,7 @@ export default chapter({
         "annulus-index-classification",
         "annulus-index-classification-proof",
         "lepton-ladder-annulus-index",
+        "lepton-ladder-confinement-chirality",
         "annulus-index-generation-count",
       ],
     }),
