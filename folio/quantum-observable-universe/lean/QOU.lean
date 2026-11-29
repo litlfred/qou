@@ -2010,6 +2010,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.HeckeStrands
 import QOU.MassTheory.LagrangianKZInputs
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.Transcendental.MassTheory.BridgeADeligneKZ
+import QOU.Transcendental.MassTheory.BridgeAMultiplicativeIntegral
 import QOU.Transcendental.MassTheory.BridgeAStokesNBody
 import QOU.Transcendental.MassTheory.BridgeAColourSplit
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
