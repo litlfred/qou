@@ -246,7 +246,6 @@ export default chapter({
       blocks: [
         "algebraic-substrate-intro",
         "substrate-preamble",
-        "frobenius-hopf-substrate",
         "frobenius-hopf-substrate-remark",
         "brings-coordinate-ring",
         "brings-coordinate-ring-remark",

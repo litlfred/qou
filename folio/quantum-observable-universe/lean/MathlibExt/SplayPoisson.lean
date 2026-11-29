@@ -37,7 +37,7 @@ What is formalised, by paper reference:
 Not formalised here: that `U` is the distribution algebra of a formal group (the content of
 Thm. 3.7) and strong multiplicativity (Def. 1.11, which needs the symmetrised product
 `· : T ⊗ T → T` through `S X`). Elsewhere: the PBW theorem in the form Thm. 3.7 uses is
-`UGB.GrobnerShirshov.BlockSplay.Model.normalFormBasis` (package `ugb`), the descent of the
+`QOU.GrobnerShirshov.BlockSplay.Model.normalFormBasis` (package `qou`), the descent of the
 coproduct is `CoproductDescent.lean`, and the formal group law given a PBW basis is
 `PBWAssembly.lean`. Identifying UGB's presented algebra with `IntegrationQuotient` is not
 yet done.

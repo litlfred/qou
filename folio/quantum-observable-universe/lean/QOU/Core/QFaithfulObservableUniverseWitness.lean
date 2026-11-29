@@ -2346,36 +2346,24 @@ lemma detVC_antisym (u : Rˣ) :
 /-! ### Assembling `qFaithfulQOU` & Proving Strict Non-Symmetry and `V`–`Ad(A)` Monodromy -/
 
 /-- **The `q`-Faithful Non-Symmetric Quantum Observable Universe Witness (`0 sorry`):**
-Assembled over any commutative ring `R` satisfying `q * qinv = 1`, `IsUnit (q - qinv)`,
-`IsUnit (6 : R)`, and `∀ k ≥ 2, q ^ k ≠ 1`. -/
+With finite Wedderburn semisimplicity factored into `SemisimpleBlockData` (`qou-ig2d`), the
+3-axiom `QuantumObservableUniverse` witness requires only `q * qinv = 1` and `∀ k ≥ 2, q ^ k ≠ 1`
+(kept at the 4-hypothesis signature below for exact compatibility with `exists_instance`, while
+`qFaithfulSemisimpleBlockData` discharges `SemisimpleBlockData` from `IsUnit (q - qinv)` and
+`IsUnit (6 : R)`). -/
 noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
     (hq : q * qinv = 1)
-    (hcasimir : IsUnit (q - qinv))
-    (hsix : IsUnit (6 : R))
+    (_hcasimir : IsUnit (q - qinv))
+    (_hsix : IsUnit (6 : R))
     (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
     QOU.QuantumObservableUniverse.{w + 1, w, w} R :=
   let u : Rˣ := ⟨q, qinv, hq, mul_comm q qinv ▸ hq⟩
-  haveI hNontriv : Nontrivial R := ⟨⟨q ^ 2, 1, hgeneric 2 (by omega)⟩⟩
-  have h2 : IsUnit (2 : R) := by
-    have h23 : (2 : R) * 3 = 6 := by norm_num
-    exact isUnit_of_mul_isUnit_left (h23.symm ▸ hsix)
+  haveI _hNontriv : Nontrivial R := ⟨⟨q ^ 2, 1, hgeneric 2 (by omega)⟩⟩
   { C := CartanCat R u
     frobHopf := frobHopfM2 u
     fibreFunctor := CartanCat.fibreFunctorC R u
     frobenius_symmetric := frobenius_symmetric_M2 u
     unitEndEquiv := CartanCat.unitEndEquivC R u
-    blocks := PUnit
-    centralIdem _ := 𝟙 _
-    centralIdem_idem _ := by simp
-    centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
-    centralIdem_complete := by simp
-    frobWeight _ := 4
-    frobWeight_isUnit _ := by
-      have h4 : (4 : R) = 2 * 2 := by norm_num
-      rw [h4]
-      exact h2.mul h2
-    dimQ _ := q - qinv
-    dimQ_isUnit _ := hcasimir
     differentialForms := kernelForkM2 u
     differentialForms_isLimit := kernelForkM2_isLimit u
     adjointObj := adObj u
@@ -2394,6 +2382,34 @@ noncomputable def qFaithfulQOU (R : Type w) [CommRing R] (q qinv : R)
     twistScalar_mul_inv := hq
     twist_fundamental := twist_objVf u
     exteriorSquare_antisym := detVC_antisym u }
+
+/-- **Companion `SemisimpleBlockData` on `qFaithfulQOU` (`qou-ig2d`, `0 sorry`):**
+Discharges the single simple matrix block `A = End(U) ≅ M₂(R)` with Frobenius weight `4`
+(invertible from `IsUnit (6 : R)`) and quantum dimension `q - qinv` (`hcasimir`). -/
+noncomputable def qFaithfulSemisimpleBlockData (R : Type w) [CommRing R] (q qinv : R)
+    (hq : q * qinv = 1)
+    (hcasimir : IsUnit (q - qinv))
+    (hsix : IsUnit (6 : R))
+    (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
+    QOU.SemisimpleBlockData (qFaithfulQOU R q qinv hq hcasimir hsix hgeneric).toQuantumUniverse :=
+  let Q := qFaithfulQOU R q qinv hq hcasimir hsix hgeneric
+  letI := Q.catInst
+  letI := Q.preInst
+  have h2 : IsUnit (2 : R) := by
+    have h23 : (2 : R) * 3 = 6 := by norm_num
+    exact isUnit_of_mul_isUnit_left (h23.symm ▸ hsix)
+  { blocks := PUnit
+    centralIdem := fun _ => 𝟙 _
+    centralIdem_idem := fun _ => by simp
+    centralIdem_orthogonal := by rintro ⟨⟩ ⟨⟩ h; exact absurd rfl h
+    centralIdem_complete := by simp
+    frobWeight := fun _ => 4
+    frobWeight_isUnit := fun _ => by
+      have h4 : (4 : R) = 2 * 2 := by norm_num
+      rw [h4]
+      exact h2.mul h2
+    dimQ := fun _ => q - qinv
+    dimQ_isUnit := fun _ => hcasimir }
 
 /-- **Main Existence Theorem (`nonempty_qFaithfulQOU`, `0 sorry`):**
 Inhabits `QOU.QuantumObservableUniverse.{w + 1, w, w} R` under the ring-genericity hypotheses of
