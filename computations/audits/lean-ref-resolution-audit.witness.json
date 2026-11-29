@@ -62,19 +62,19 @@
     },
     "rows": [
       {
-        "path": "folio/fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.ts",
-        "ref": "fred2005:Fred2005.CommutativeFormalGroup",
+        "path": "folio/leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.ts",
+        "ref": "leitner2005:Leitner2005.CommutativeFormalGroup",
         "kind": "definition",
-        "pkg": "fred2005",
-        "decl_path": "Fred2005.CommutativeFormalGroup",
+        "pkg": "leitner2005",
+        "decl_path": "Leitner2005.CommutativeFormalGroup",
         "sibling_exists": true,
         "sibling_declares": true,
         "lake_root_exists": false,
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/fred2005-formal-groups/formal-groups-chapter/commutative-formal-group.lean",
-          "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean"
+          "folio/leitner2005-formal-groups/formal-groups-chapter/commutative-formal-group.lean",
+          "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -82,7 +82,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/fred2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.ts",
+        "path": "folio/leitner2005-formal-groups/formal-groups-chapter/grobner-shirshov-basis.ts",
         "ref": "ugb:UGB.GrobnerShirshov.NormalFormBasis",
         "kind": "definition",
         "pkg": "ugb",
@@ -101,19 +101,19 @@
         "resolved_via": "grep_under_lake_root"
       },
       {
-        "path": "folio/fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.ts",
-        "ref": "fred2005:Fred2005.NoncommutativeFormalGroup",
+        "path": "folio/leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.ts",
+        "ref": "leitner2005:Leitner2005.NoncommutativeFormalGroup",
         "kind": "definition",
-        "pkg": "fred2005",
-        "decl_path": "Fred2005.NoncommutativeFormalGroup",
+        "pkg": "leitner2005",
+        "decl_path": "Leitner2005.NoncommutativeFormalGroup",
         "sibling_exists": true,
         "sibling_declares": true,
         "lake_root_exists": false,
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/fred2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.lean",
-          "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean"
+          "folio/leitner2005-formal-groups/formal-groups-chapter/non-commutative-formal-group.lean",
+          "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -121,19 +121,19 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.ts",
-        "ref": "fred2005:Fred2005.integration_commutator",
+        "path": "folio/leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.ts",
+        "ref": "leitner2005:Leitner2005.integration_commutator",
         "kind": "theorem",
-        "pkg": "fred2005",
-        "decl_path": "Fred2005.integration_commutator",
+        "pkg": "leitner2005",
+        "decl_path": "Leitner2005.integration_commutator",
         "sibling_exists": true,
         "sibling_declares": true,
         "lake_root_exists": false,
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/fred2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.lean",
-          "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean"
+          "folio/leitner2005-formal-groups/formal-groups-chapter/skew-poisson-integrates.lean",
+          "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -141,19 +141,19 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.ts",
-        "ref": "fred2005:Fred2005.SkewedPoissonStructure",
+        "path": "folio/leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.ts",
+        "ref": "leitner2005:Leitner2005.SkewedPoissonStructure",
         "kind": "definition",
-        "pkg": "fred2005",
-        "decl_path": "Fred2005.SkewedPoissonStructure",
+        "pkg": "leitner2005",
+        "decl_path": "Leitner2005.SkewedPoissonStructure",
         "sibling_exists": true,
         "sibling_declares": true,
         "lake_root_exists": false,
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/fred2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.lean",
-          "folio/fred2005-formal-groups/lean/Fred2005/FormalGroups.lean"
+          "folio/leitner2005-formal-groups/formal-groups-chapter/skewed-poisson-structure.lean",
+          "folio/leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,
@@ -161,11 +161,11 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/fred2005-formal-groups/formal-groups-chapter/strong-multiplicativity.ts",
-        "ref": "fred2005:Fred2005.StrongMult.IsStronglyMultiplicative",
+        "path": "folio/leitner2005-formal-groups/formal-groups-chapter/strong-multiplicativity.ts",
+        "ref": "leitner2005:Leitner2005.StrongMult.IsStronglyMultiplicative",
         "kind": "definition",
-        "pkg": "fred2005",
-        "decl_path": "Fred2005.StrongMult.IsStronglyMultiplicative",
+        "pkg": "leitner2005",
+        "decl_path": "Leitner2005.StrongMult.IsStronglyMultiplicative",
         "sibling_exists": true,
         "sibling_declares": false,
         "lake_root_exists": false,
@@ -173,7 +173,7 @@
         "lake_parent_declares": false,
         "grep_hits": [
           "folio/quantum-observable-universe/lean/QOU/FormalGroups/CoproductDescent.lean",
-          "folio/fred2005-formal-groups/lean/Fred2005/StrongMultiplicativity.lean"
+          "folio/leitner2005-formal-groups/lean/Leitner2005/StrongMultiplicativity.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": true,

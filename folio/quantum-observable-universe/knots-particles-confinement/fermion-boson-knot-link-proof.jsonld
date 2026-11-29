@@ -13,7 +13,7 @@
   ],
   "label": "prf:fermion-boson-knot-link",
   "kind": "proof",
-  "title": "Proof of fermion boson knot link",
+  "title": "Proof of Fermions are knots, bosons are links",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
   ],

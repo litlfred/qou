@@ -1,7 +1,7 @@
 *The discrete color symmetry $\mathrm{PSL}(2,7)$ arises from the octonionic
 automorphism group $G_2$ via the Fano plane, whose incidence structure
-encodes the octonion multiplication table.  The octonion algebra is taken
-as an external input: it is not constructed from the categorical aether,
+encodes the octonion multiplication table.  The :refterm[octonion algebra]{#octonion-algebra} is taken
+as an external input: it is not constructed from the categorical :refterm[aether]{#aether},
 and the attempt to connect the two --- the bridge group
 $S_4 \subset S_5 \cap \mathrm{PSL}(2,7)$ carrying local Fano data from the
 Bring surface to the Klein quartic --- is refuted below.*
@@ -129,7 +129,7 @@ earlier failures it bears on the conjecture rather than on an argument
 for it.
 
 What remains are the escapes, named precisely.  A
-*hyperelliptic* genus-3 normalization is not excluded: its canonical map
+*:refterm[hyperelliptic]{#hyperelliptic-quintic}* genus-3 normalization is not excluded: its canonical map
 is $2$-to-$1$ onto a conic, so its automorphisms do not act through
 $\mathrm{PGL}_3$ in the manner above, and such curves admitting $S_4$ do
 exist.  The Klein quartic is not hyperelliptic, so that escape does not

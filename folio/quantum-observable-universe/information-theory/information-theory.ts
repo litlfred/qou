@@ -278,6 +278,8 @@ section({
         "horizon-functor",
         "horizon-functor-remark",
         "cmb-functor",
+        "graded-observational-completeness",
+        "graded-observational-completeness-proof",
         "aeon-boundary-generates-chart",
         "horizon-conformal-invariance",
         "horizon-conformal-invariance-proof",

@@ -35,7 +35,7 @@
     "open-conjecture",
     "phase-3"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.LeptonMassTowerCanonical.lepton_mass_ratio",
+  "leanRef": "qou:QOU.BraidKnot.LeptonMassTowerCanonical.lepton_mass_ratio",
   "text": "lepton-mass-tower-canonical.md",
   "leanSource": "lepton-mass-tower-canonical.lean",
   "provenance": "authored"

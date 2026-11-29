@@ -5,9 +5,21 @@ in `.github/workflows/lp-dual-gate.yml` (TOOLS T7, bean `qou-4dj1`) so the
 compute-QA runner can call it by name. The code is unchanged; only its home
 moved.
 """
-import numpy as np
-from pyhecke import gram
-from pyhecke.lp_dual_solver import solve_operator_selection_lp
+import sys
+from pathlib import Path
+
+# The workflow job set PYTHONPATH for this code; compute-qa.py runs the script
+# bare (`python3 scripts/lp-dual-backend-check.py`), so pyhecke did not import
+# and the gate could not start. Put the same paths on sys.path here.
+_ROOT = Path(__file__).resolve().parents[1]
+for _p in ("computations", "tools/pyhecke/python", "tools/qou-substrate/python",
+           "computations/substrate"):
+    if str(_ROOT / _p) not in sys.path:
+        sys.path.insert(0, str(_ROOT / _p))
+
+import numpy as np  # noqa: E402
+from pyhecke import gram  # noqa: E402
+from pyhecke.lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 t = np.array(gram.TR_M, dtype=float)
 G = np.array(gram.gram_matrix(), dtype=float)
 d = solve_operator_selection_lp(t, G, 1.0).to_dict()

@@ -19,6 +19,11 @@
     "papers/quantum-observable-universe/blocks/ex-reeb-decomposition"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
+  "cites": [
+    "references/boyer-galicki1999",
+    "references/dragomir-tomassini2006",
+    "references/mckay1980graphs"
+  ],
   "tags": [
     "ale",
     "orbifold",

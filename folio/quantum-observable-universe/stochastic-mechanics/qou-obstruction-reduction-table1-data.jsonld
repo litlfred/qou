@@ -13,7 +13,7 @@
   ],
   "label": "tbl:qou-obstruction-reduction-table1-data",
   "kind": "table",
-  "title": "Table 1 from thm:qou-obstruction-reduction",
+  "title": "Adjoint Hochschild cohomology dimensions with and without observability",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
   ],

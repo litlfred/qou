@@ -31,7 +31,7 @@
     "integrality",
     "termination"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.habiro_expansion_atomic",
+  "leanRef": "qou:QOU.BraidKnot.habiro_expansion_atomic",
   "text": "habiro-expansion-atomic.md",
   "leanSource": "habiro-expansion-atomic.lean",
   "provenance": "authored"

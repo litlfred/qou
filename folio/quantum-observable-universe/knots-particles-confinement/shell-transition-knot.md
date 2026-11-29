@@ -1,5 +1,5 @@
 **Proposition (conditional on the Borromean quark hypothesis).**
-The stability pairs $\{2, 8, 20, 28, 50, 82, 126\}$ arise from the harmonic oscillator shell structure of nucleons in the nuclear mean field, corrected by the spin-orbit coupling of the Borromean baryon's 3 internal crossings.
+The stability pairs $\{2, 8, 20, 28, 50, 82, 126\}$ arise from the harmonic oscillator shell structure of nucleons in the nuclear mean field, corrected by the spin-orbit coupling of the :refterm[Borromean baryon]{#borromean-baryon}'s 3 internal crossings.
 
 **1. Harmonic oscillator levels.**
 Each nucleon (a Borromean baryon $\mathcal{B}_3$) vibrates in the nuclear mean field created by all other nucleons. The 3D harmonic oscillator has shell sizes

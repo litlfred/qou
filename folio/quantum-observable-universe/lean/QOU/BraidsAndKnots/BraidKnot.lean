@@ -165,6 +165,7 @@ import QOU.BraidsAndKnots.ShellClosureStability
 import BraidKnotOctonion.ShellNeutrality
 import BraidKnotOctonion.MathlibBridge
 import QOU.BraidsAndKnots.ConfinementPhaseStratification
+import QOU.BraidsAndKnots.RigidMonoidalStructuralGapInvariance
 import BraidKnotOctonion.ThreeCalibrationInputs
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.ChiralityWritheRibbon

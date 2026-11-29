@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pemantle-wilson-melczer2024",
+  "library": {
+    "docId": "acsv231201",
+    "dir": "library/acsv231201",
+    "pdf": "library/acsv231201/ACSV231201.pdf",
+    "stage": "candidates",
+    "pages": 589,
+    "sections": 100
+  },
+  "type": "book",
+  "title": "Analytic Combinatorics in Several Variables",
+  "author": [
+    {
+      "family": "Pemantle",
+      "given": "Robin"
+    },
+    {
+      "family": "Wilson",
+      "given": "Mark C."
+    },
+    {
+      "family": "Melczer",
+      "given": "Stephen"
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1017/9781108874144",
+  "URL": "https://doi.org/10.1017/9781108874144",
+  "note": "Verified DOI 10.1017/9781108874144. Held at library/acsv231201/. Rated supporting in bean qou-xjfp non-arXiv library triage (multivariate saddle-point asymptotics for rational/holonomic generating functions)."
+}

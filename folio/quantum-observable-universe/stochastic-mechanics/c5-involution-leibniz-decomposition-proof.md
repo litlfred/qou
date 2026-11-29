@@ -168,8 +168,8 @@ $[2]_q^2 = h^2 + 4$ where $h = q - q^{-1}$.
 ### Factorization through $h^2$
 
 **Theorem.** $c_5(h) = c_5\text{OfHSquared}(h^2)$.
-*Proof.* By definition both unfold to $-3/2 + 1/(h^2 + 4)$. $\square$
+*Proof.* By definition both unfold to $-3/2 + 1/(h^2 + 4)$.
 
 Categorical reading: $c_5$ factors as
 $$h \xrightarrow{\text{squaring}} h^2 \xrightarrow{\text{rational fn}} c_5$$
-where the first arrow is the canonical anti-sym $\to$ sym projection and the second is a bar-symmetric-preserving function. This makes the bar-symmetric structure of $c_5$ explicit at the level of function composition.
+where the first arrow is the canonical anti-sym $\to$ sym projection and the second is a bar-symmetric-preserving function. This makes the bar-symmetric structure of $c_5$ explicit at the level of function composition. $\square$

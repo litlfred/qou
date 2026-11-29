@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "quillen1968",
+  "type": "article-journal",
+  "title": "On the associated graded ring of a group ring",
+  "author": [
+    {
+      "family": "Quillen",
+      "given": "Daniel G."
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "10",
+  "issue": "4",
+  "page": "411-418",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "DOI": "10.1016/0021-8693(68)90069-0",
+  "URL": "https://doi.org/10.1016/0021-8693(68)90069-0",
+  "note": "Isomorphism between the associated graded algebra of a group ring k[G] with respect to augmentation powers and the restricted/ordinary universal enveloping algebra of the lower-central-series Lie ring (Pillar 5, bean qou-oaex). Automated PDF fetch from ScienceDirect encountered HTTP 403 gating on 2026-11-28 and was halted per anti-bot policy; CSL-only."
+}

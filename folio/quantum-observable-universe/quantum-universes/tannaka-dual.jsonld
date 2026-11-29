@@ -17,6 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-tannaka-dual-su2"
+  ],
   "cites": [
     "references/saavedra-rivano1972",
     "references/deligne1990"
@@ -26,6 +29,9 @@
     "tannaka-krein",
     "gauge-group",
     "fibre-functor"
+  ],
+  "defines": [
+    "tannaka-dual"
   ],
   "leanRef": "qou:QOU.TannakaDual",
   "text": "tannaka-dual.md",

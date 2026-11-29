@@ -7,7 +7,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 1. **From processes to braids.** A configuration of strands followed
    through the internal time-flow traces out a braid, and composing
    processes composes braids. The braiding of the category therefore
-   gives a representation of the braid group, and integrating it over
+   gives a representation of the :refterm[braid group]{#braid-group}, and integrating it over
    surfaces lands in the Iwahori–Hecke algebra $H_n(q)$.
 
 2. **From braids to knots.** Joining the ends of a braid closes it
@@ -29,7 +29,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 4. **From many candidates to one element.** Which element of the
    algebra represents a given composite is not chosen by hand.
    Candidates are built by pair production from photons, and a
-   semidefinite program over the Frobenius pairing selects among them;
+   semidefinite program over the :refterm[Frobenius pairing]{#frobenius-pairing} selects among them;
    its dual variables record which blocks the selected state saturates
    ([confinement program](#prop:confinement-sdp)). Where this selection
    is complete and where it is still open is recorded composite by
@@ -53,7 +53,7 @@ algorithm ([derivation chain](#prose:pre-archimedean-derivation-chain)).
 >    coefficients in $\mathbb{Z}[q, q^{-1}]$.
 > 2. *Trace.* The Markov trace sends these six elements to
 >    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to
->    $$\mathrm{tr}_M(V^3) = \frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$
+>    $\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$.
 > 3. *Blocks.* The same rational function is
 >    $\sum_\lambda y_\lambda\chi_\lambda$ over
 >    $\lambda = (3), (2,1), (1^3)$, with

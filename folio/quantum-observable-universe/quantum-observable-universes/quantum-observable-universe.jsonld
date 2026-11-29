@@ -31,6 +31,9 @@
     "observable",
     "category-theory"
   ],
+  "defines": [
+    "quantum-observable-universe"
+  ],
   "leanRef": "qou:QOU.Core.QuantumObservableUniverse",
   "text": "quantum-observable-universe.md",
   "leanSource": "quantum-observable-universe.lean",

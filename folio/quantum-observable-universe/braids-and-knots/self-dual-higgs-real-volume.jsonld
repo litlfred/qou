@@ -22,7 +22,8 @@
     "references/nguyen-tran-2021",
     "references/koelink-stokman-2003",
     "references/kashaev1997",
-    "references/murakami-murakami2001"
+    "references/murakami-murakami2001",
+    "references/murakami-murakami-okamoto-takata-yokota2002"
   ],
   "tags": [
     "figure-eight",
@@ -35,7 +36,7 @@
     "askey-wilson",
     "keystone"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FigureEightSelfDuality.higgs_complex_volume_real",
+  "leanRef": "qou:QOU.Knot.SelfDuality.higgs_complex_volume_real",
   "text": "self-dual-higgs-real-volume.md",
   "provenance": "authored"
 }

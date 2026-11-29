@@ -27,7 +27,7 @@
     "generator-volume",
     "nuclear"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.Hecke.markov_trace_product",
+  "leanRef": "qou:QOU.Hecke.markov_trace_product",
   "text": "markov-trace-factorization.md",
   "leanSource": "markov-trace-factorization.lean",
   "provenance": "authored"

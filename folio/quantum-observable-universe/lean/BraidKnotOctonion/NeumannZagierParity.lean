@@ -10,7 +10,7 @@ meridian log-holonomy `u`, Neumann–Zagier prove the longitude log-holonomy
 (with `v = ∂Φ/∂u` up to normalisation) and the complex-volume expansion
 `CVol(u) = Vol(0) − (τ/4)u² + …` are EVEN in `u`.
 
--- Ref: [neumann-zagier1985] Volumes of hyperbolic three-manifolds — see folio/schema/references.ts
+-- Ref: [neumann-zagier1985] Neumann & Zagier, Volumes of hyperbolic three-manifolds, Topology 24 (1985), 307–332, §4, Lemma 4.1(b)
 
 **Physical consequence (the prune this file certifies):** the geometric NZ
 series contains NO odd-order term — in particular no `u³` rung.  Any
@@ -72,7 +72,7 @@ theorem two_torsion_free_of_noZeroDivisors [NoZeroDivisors R] [NeZero (2 : R)]
     The single field is NZ85's parity result for the chosen truncation: the
     potential is even as a function.  An instance for a specific manifold is
     supplied by the NZ theorem (v(u) odd); we do not fabricate one here. -/
--- Ref: [neumann-zagier1985] (v(u) is odd in u; the potential is even)
+-- Ref: [neumann-zagier1985] §4, Lemma 4.1(b) (τ_i(u) = v_i/u_i is even in each u_j, so v(u) is odd in u and the potential is even)
 class NeumannZagierEvenPotential (R : Type*) [CommRing R] where
   /-- A finite truncation of the NZ potential series in the deformation
       variable `u`. -/

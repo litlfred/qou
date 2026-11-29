@@ -7,6 +7,12 @@ export default theorem({
   lean: { ref: "qou:QOU.BringsSurface.qou_obstruction_reduction",
     validation: "not_checked",
   },
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/uq_sl2_hochschild_obstruction_probe.py",
+    witness: "computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json",
+    status: "verified",
+  },
   uses: [
     "conj:wigner-axiom",
     "def:classical-limit-obstruction",

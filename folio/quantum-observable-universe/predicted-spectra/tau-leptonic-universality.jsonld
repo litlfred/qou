@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "Lepton universality from the $T_{3,5}$ weak vertex",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lepton-continuant-recurrence"
+    "papers/quantum-observable-universe/blocks/prop-lepton-continuant-recurrence",
+    "papers/quantum-observable-universe/blocks/rem-force-knot-identification"
   ],
   "tags": [
     "tau-decay",

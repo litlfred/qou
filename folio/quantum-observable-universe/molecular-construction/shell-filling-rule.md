@@ -1,4 +1,4 @@
-*The ground-state electron configuration of atom $(Z, N)$ is the assignment of $Z$ electron trefoils to bonding sites that minimises the total $\Phi_1$ of the atomic braid, reproducing the aufbau principle. The LP dual of the electron assignment problem is:*
+*The ground-state :refterm[electron]{#electron-knot} configuration of atom $(Z, N)$ is the assignment of $Z$ electron trefoils to bonding sites that minimises the total $\Phi_1$ of the :refterm[atomic braid]{#atomic-braid}, reproducing the aufbau principle. The LP dual of the electron assignment problem is:*
 
 $$
   \max_{y} \; Z \cdot y_0

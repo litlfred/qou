@@ -14,6 +14,9 @@
   "label": "rem:knot-particle-generation-interpretation",
   "kind": "remark",
   "title": "Hopf linking, color-tube threading, and Skein crossing change operations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-color-tube-interpretation"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
   "tags": [
     "knot",

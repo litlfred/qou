@@ -15,7 +15,10 @@
   "kind": "theorem",
   "title": "Energy as a Gröbner--Shirshov invariant of the nuclear braid",
   "uses": [
-    "papers/unital-groebner-bases/blocks/thm-ugb-main"
+    "papers/unital-groebner-bases/blocks/thm-ugb-main",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/quantum-observable-universe/blocks/def-habiro-ring",
+    "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "tags": [
     "groebner-shirshov",

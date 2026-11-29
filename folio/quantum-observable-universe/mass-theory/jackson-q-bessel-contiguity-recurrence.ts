@@ -9,6 +9,8 @@ export default proposition({
     validation: "validated",
   },
   uses: ["rem:brings-curve"],
+  proofs: ["prf:jackson-q-bessel-contiguity"],
+  cites: ["jackson1905"],
   tags: ["q-bessel", "su-q-1-1", "contiguity-recurrence", "fibre-level"],
   authorNotes: [
     {

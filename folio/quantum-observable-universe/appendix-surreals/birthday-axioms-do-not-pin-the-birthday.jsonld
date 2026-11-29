@@ -29,7 +29,7 @@
     "hyperreals",
     "mixin"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.birthdayFaithful_independent_witnessed",
+  "leanRef": "qou:QOU.AppendixSurreals.birthdayFaithful_independent_witnessed",
   "text": "birthday-axioms-do-not-pin-the-birthday.md",
   "provenance": "authored"
 }

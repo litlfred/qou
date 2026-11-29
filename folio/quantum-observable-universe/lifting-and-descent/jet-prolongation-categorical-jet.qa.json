@@ -37,7 +37,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "voice-status-leak": [
@@ -192,7 +192,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -265,7 +265,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -1208,7 +1208,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "fit-section-chapter": [
@@ -1274,7 +1274,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "wall-side-statement": [
@@ -1311,7 +1311,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "wall-side-proof": [
@@ -1348,7 +1348,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -1381,7 +1381,7 @@
         "reviewed_at": "2026-11-15T22:00:13.610Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
-        "evidence": "[sidecar review 2026-11-15, issue #8030] sibling `def jp_categorical_jet : Nonempty C := ⟨fhd.obj⟩` (vacuous). Library ref returns the class field `antipode_involutive` (S'²=id), which is not in the statement and is false for general Hopf algebras. S↔P: Step 2 asserts that Δ restricts to Δ' : J¹→J¹⊗J¹ \"by the Frobenius relation\" with no computation; Step 1's \"ε∘m non-degenerate ⇒ Ω¹ is a direct summand of A⊗A\" needs a splitting of m (special/separable Frobenius), not stated; the char-p paragraph cites [fred2005] for a different construction (Dist(G))"
+        "evidence": "[sidecar review 2026-11-15, issue #8030] sibling `def jp_categorical_jet : Nonempty C := ⟨fhd.obj⟩` (vacuous). Library ref returns the class field `antipode_involutive` (S'²=id), which is not in the statement and is false for general Hopf algebras. S↔P: Step 2 asserts that Δ restricts to Δ' : J¹→J¹⊗J¹ \"by the Frobenius relation\" with no computation; Step 1's \"ε∘m non-degenerate ⇒ Ω¹ is a direct summand of A⊗A\" needs a splitting of m (special/separable Frobenius), not stated; the char-p paragraph cites [leitner2005] for a different construction (Dist(G))"
       },
       {
         "field_hash": {
@@ -1399,7 +1399,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands. Earlier verdict carried: [sidecar review 2026-11-15, issue #8030] sibling `def jp_categorical_jet : Nonempty C := ⟨fhd.obj⟩` (vacuous). Library ref returns the class field `antipode_involutive` (S'²=id), which is not in the statement and is false for general Hopf algebras. S↔P: Step 2 asserts that Δ restricts to Δ' : J¹→J¹⊗J¹ \"by the Frobenius relation\" with no computation; Step 1's \"ε∘m non-degenerate ⇒ Ω¹ is a direct summand of A⊗A\" needs a splitting of m (special/separable Frobenius), not stated; the char-p paragraph cites [fred2005] for a different construction (Dist(G))"
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands. Earlier verdict carried: [sidecar review 2026-11-15, issue #8030] sibling `def jp_categorical_jet : Nonempty C := ⟨fhd.obj⟩` (vacuous). Library ref returns the class field `antipode_involutive` (S'²=id), which is not in the statement and is false for general Hopf algebras. S↔P: Step 2 asserts that Δ restricts to Δ' : J¹→J¹⊗J¹ \"by the Frobenius relation\" with no computation; Step 1's \"ε∘m non-degenerate ⇒ Ω¹ is a direct summand of A⊗A\" needs a splitting of m (special/separable Frobenius), not stated; the char-p paragraph cites [leitner2005] for a different construction (Dist(G))"
       },
       {
         "field_hash": {
@@ -1450,7 +1450,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -1501,7 +1501,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-rater-novelty": [
@@ -1536,7 +1536,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -1584,7 +1584,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -1616,7 +1616,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-no-trivial-true": [
@@ -1648,7 +1648,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-no-false-premise": [
@@ -1680,7 +1680,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-no-unused-hypotheses": [
@@ -1712,7 +1712,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "proof-no-decide-masking": [
@@ -1744,7 +1744,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "da-false-claim": [
@@ -1795,7 +1795,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -1862,7 +1862,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -1929,7 +1929,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -1995,7 +1995,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2062,7 +2062,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2129,7 +2129,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2195,7 +2195,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2230,7 +2230,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.685684Z",
         "reviewed_sha": "bb6eddc5d435a9d43aba4bab47b860d9da907600",
-        "notes": "Citations to fred2005 are correct and contextually appropriate.",
+        "notes": "Citations to leitner2005 are correct and contextually appropriate.",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet.ts:1"
       },
@@ -2262,7 +2262,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2329,7 +2329,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2396,7 +2396,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2463,7 +2463,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2530,7 +2530,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2598,7 +2598,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -2672,7 +2672,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "expo-milnor-clarity": [
@@ -2704,7 +2704,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "milnor-brevity": [
@@ -2736,7 +2736,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       }
     ],
     "voice-probe-narrative": [
@@ -2968,7 +2968,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3019,7 +3019,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3070,7 +3070,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3121,7 +3121,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3172,7 +3172,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3223,7 +3223,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3274,7 +3274,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3325,7 +3325,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {
@@ -3379,7 +3379,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "minor",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands. Earlier verdict carried: Lemma STATEMENT reads 'acts as an object of the ambient rigid monoidal category and strictly inherits a Frobenius-Hopf structure' — 'acts as' weakens the actual claim (it IS an object; cf. the proof: 'is again an object of the ambient category') and 'strictly' is unearned."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands. Earlier verdict carried: Lemma STATEMENT reads 'acts as an object of the ambient rigid monoidal category and strictly inherits a Frobenius-Hopf structure' — 'acts as' weakens the actual claim (it IS an object; cf. the proof: 'is again an object of the ambient category') and 'strictly' is unearned."
       },
       {
         "field_hash": {
@@ -3430,7 +3430,7 @@
         },
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
-        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [fred2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
+        "evidence": "Re-read at c8da524af60 (8c79befddc4..c8da524af60). Only the .ts changed (cites: [leitner2005] dropped); statement .md and Lean unchanged. Earlier verdict stands."
       },
       {
         "field_hash": {

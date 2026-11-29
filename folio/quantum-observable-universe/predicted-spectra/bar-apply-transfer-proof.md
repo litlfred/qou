@@ -1,8 +1,8 @@
 (1) Assume $\forall q > a,\, P(q)$. Let $q < a^{-1}$ with $q > 0$. Then $q^{-1} > a$, so $P(q^{-1})$ holds, which implies $P(q)$ by bar-invariance. The reverse implication is dual. 
 (3) Negate (1). 
-(2) This is false in general. For example, $P(q) = \mathbf{1}_{q \in (a, a^{-1})}$ is bar-invariant on $(a, a^{-1})$ but false outside. Under continuity, every limit point of $\{q : P(q)\}$ is bar-conjugate to a limit point of $\neg P$, forcing the symmetric extension. $\square$
+(2) This is false in general. For example, $P(q) = \mathbf{1}_{q \in (a, a^{-1})}$ is bar-invariant on $(a, a^{-1})$ but false outside. Under continuity, every limit point of $\{q : P(q)\}$ is bar-conjugate to a limit point of $\neg P$, forcing the symmetric extension.
 
-The bar-transfer principle establishes that a one-sided aether bound for a bar-invariant property yields the bar-conjugate bound. If one proves 
+The bar-transfer principle establishes that a one-sided :refterm[aether]{#aether} bound for a bar-invariant property yields the bar-conjugate bound. If one proves 
 
 $$
   q_0 > 1/\varphi^2 \quad\Rightarrow\quad
@@ -29,3 +29,5 @@ with a bar-invariant stability condition requires proving only one inequality. T
 - Slater-strict feasibility of the confinement SDP formulated $\iota$-equivariantly in $q$.
 - Markov-trace positivity on the Hecke algebra ($\sigma_i \leftrightarrow \sigma_i^{-1}$).
 - $j$-invariant finiteness of the Descartes elliptic curve.
+
+$\square$

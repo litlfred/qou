@@ -1,4 +1,4 @@
-*The confinement level $\ell(K, q) = \min\{\ell : T_w \in J^\ell(q)\}$ is unique: any two confinement levels for the same braid at the same $q$ are equal.*
+*The :refterm[confinement level]{#confinement-level} $\ell(K, q) = \min\{\ell : T_w \in J^\ell(q)\}$ is unique: any two confinement levels for the same braid at the same $q$ are equal.*
 
 *The argument is antisymmetry. If $\ell_1$ and $\ell_2$ are both least elements of $\{\ell : T_w \in J^\ell(q)\}$, then each is valid and each bounds the other below, so $\ell_1 \le \ell_2$ and $\ell_2 \le \ell_1$.*
 

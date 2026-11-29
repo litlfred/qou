@@ -13,7 +13,7 @@
   ],
   "label": "prf:knot-factor-spectral-form",
   "kind": "proof",
-  "title": "Proof of knot factor spectral derivation",
+  "title": "Proof of Knot factor $a_K$ as a central Gram pairing",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form"
   ],

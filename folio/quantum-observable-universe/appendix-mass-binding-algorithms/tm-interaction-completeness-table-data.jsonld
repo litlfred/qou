@@ -13,7 +13,7 @@
   ],
   "label": "tbl:tm-interaction-completeness-table-data",
   "kind": "table",
-  "title": "Data table from tm-interaction-completeness",
+  "title": "Seven-process single-crossing interaction catalogue on transfer matrices",
   "uses": [
     "papers/quantum-observable-universe/blocks/tm-interaction-completeness"
   ],

@@ -12,7 +12,7 @@ $$
 where $V_\lambda$ is the irreducible $\mathrm{SU}_q(2)$-module of spin
 $j = (\lambda_1 - \lambda_2)/2$ and $S_\lambda$ is the irreducible
 $H_n(R, q)$-module.  The braid $\beta \in B_n$ acts on $V^{\otimes n}$
-via the braid group representation
+via the :refterm[braid group]{#braid-group} representation
 $\rho_n \colon B_n \to \mathrm{Aut}(V^{\otimes n})$, and on each
 $S_\lambda$ via the quotient map $B_n \to H_n(R, q)$.
 

@@ -34,7 +34,7 @@
     "kernel-invariant",
     "open-rd"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate",
+  "leanRef": "qou:QOU.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate",
   "text": "q-beta-radius-of-convergence-gate.md",
   "leanSource": "q-beta-radius-of-convergence-gate.lean",
   "provenance": "authored"

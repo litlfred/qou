@@ -1,4 +1,4 @@
-| Quantity | Proton anchor $q_0$ (primary) | Muon anchor $q_0^{(\mu)}$ (comparison) |
+| Quantity | :refterm[Proton]{#categorical-proton} anchor $q_0$ (primary) | Muon anchor $q_0^{(\mu)}$ (comparison) |
 |---|---:|---:|
 | $q$ | $1.1099785828$ | $1.1099785956$ |
 | $h = q - q^{-1}$ | $0.20906030$ | $0.20906032$ |

@@ -13,7 +13,7 @@
   ],
   "label": "prf:markov-trace-product",
   "kind": "proof",
-  "title": "Proof of markov trace product",
+  "title": "Proof of Product factorization of the Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product"
   ],

@@ -23,6 +23,9 @@
     "observation",
     "quantum"
   ],
+  "defines": [
+    "observation"
+  ],
   "leanRef": "qou:QOU.Core.Intent",
   "text": "observation.md",
   "leanSource": "observation.lean",

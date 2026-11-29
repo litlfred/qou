@@ -14,6 +14,9 @@
   "label": "def:dressed-particle",
   "kind": "definition",
   "title": "Dressed particle via shell-attachment morphism",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-confinement-category"
+  ],
   "tags": [
     "morphism",
     "dressing",
@@ -21,6 +24,9 @@
     "confinement-category",
     "atom",
     "noble-gas"
+  ],
+  "defines": [
+    "dressed-particle"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.DressedParticle",
   "text": "dressed-particle.md",

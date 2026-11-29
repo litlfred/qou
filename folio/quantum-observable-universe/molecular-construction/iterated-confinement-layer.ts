@@ -6,10 +6,11 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:iterated-confinement-layer",
+  defines: ["iterated-confinement-layer"],
   title:
     "Confinement layer, confined motif, and functorial column promotion",
   lean: {
-    ref: "qou:ToricConicOpt.ConfinementLayerTower.ConfinementLayer",
+    ref: "qou:QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer",
     validation: "not_checked",
   },
   uses: [

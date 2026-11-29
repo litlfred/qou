@@ -27,7 +27,10 @@
     "H1",
     "derived-functor"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.LocalCohomologyGroup",
+  "defines": [
+    "local-cohomology-group"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.LocalCohomologyGroup",
   "text": "local-cohomology-group.md",
   "leanSource": "local-cohomology-group.lean",
   "provenance": "authored"

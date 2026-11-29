@@ -25,7 +25,7 @@ is reported as a finding.
 Libraries (none is a default target, so a plain `lake build` is unchanged):
   QOUBlocks       folio/quantum-observable-universe/lean   chapters of the QOU paper
   UGBBlocks       folio/unital-groebner-bases/lean         chapters of the UGB paper
-  Fred2005Blocks  folio/fred2005-formal-groups/lean        chapters of Fred2005
+  Leitner2005Blocks  folio/leitner2005-formal-groups/lean        chapters of Leitner2005
   QOUAudits       ./ (the root package `folio`)            docs/audits/**/*.lean
 
 Do NOT add an aggregator root module: siblings share declaration names, so
@@ -88,7 +88,7 @@ def build_libs() -> list[Lib]:
     for paper, name in [
         ("quantum-observable-universe", "QOUBlocks"),
         ("unital-groebner-bases", "UGBBlocks"),
-        ("fred2005-formal-groups", "Fred2005Blocks"),
+        ("leitner2005-formal-groups", "Leitner2005Blocks"),
     ]:
         pre = f"folio/{paper}/"
         pkg = ROOT / "folio" / paper / "lean"

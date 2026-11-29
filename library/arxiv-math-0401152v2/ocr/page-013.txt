@@ -1,0 +1,54 @@
+13
+
+On résoud facilement (18). Premièrement notons que si tous les À; sont égaux ou
+même seulement de signes différents les trois équations sont vérifiées à la fois pour
+k = At = X = M. Autrement si on note S = A} + AZ + A? les A? doivent d’abord tous
+vérifier la méme équation du second ordre
+
+2a? — Sx —k' =0
+
+Puis supposons que À et A} soient deux racines distinctes et, par exemple, À? = A3.
+Alors XX? vaut le produit des racines : -4 et l'équation (£8), i = 2 implique k = 0, ce
+qui signifierait que w est dégénérée. Par conséquent toutes les valeurs diagonales sont
+égales au signe prés.
+
+Il reste à trancher cette ambiguïté. On le fait en introduisant pour la première fois la
+métrique, en demandant qu'elle soit positive.
+
+Remarquons premièrement que les cas où les trois signes sont positifs ou où seulement
+un signe sur trois l’est sont identiques, à une rotation d’angle 7 près. De même les deux
+cas restant.
+
+Effectivement, si on étudie la forme quadratique X > w(JX, X), on voit qu’elle est
+soit définie positive si le déterminant de C est positif, soit définie négative dans le cas
+contraire.
+
+Proposition 3.8. Soit w une 2-forme différentielle sur S° x SŸ vérifiant l'équation
+différentielle (1). Il existe un co-repère circulaire tel que w est un multiple de la 2-
+forme canonique. Il est strictement positif si et seulement si w représente une variété
+riemannienne NK.
+
+Démonstration. Pour tout à dans Z/3Z
+
+2 . 2
+w(Je;, e) = Tite w(fi,e1) = TA
+
+1
+w(Je;, fi) = <M — Yu — XV)
+
+La forme quadratique X ++ w(JX, X) est la somme de trois formes quadratiques de
+degré 2,
+Ai ae? — (02 — 02, — 0? Nar2y2), i=1,2
+di = —( in iAigat; — (Ap — À — Po) diÿi + At ur), i=1,2,3
+
+dont le discriminant est c?, positif, et les coefficients des termes carrés ont le signe de
+det C. Oo
+
+Ceci achève en même temps la preuve de la proposition B.1]
+
+4. ESPACES HOMOGENES QUOTIENTS DE GROUPES PRODUITS DES SPHERES
+
+Soit (g, 6) un couple d’algèbres de Lie admis dans la liste du lemme.) On cherche les
+plongements de b dans g. En travaillant avec les algèbres de Lie on écarte provisoirement
+la question des quotients finis des groupes. Cependant si G est de la forme ($1)? x G’/T
+et H = (S')? x H’/S où T et ¥ sont des groupes finis et G’ et H’ sont simplement

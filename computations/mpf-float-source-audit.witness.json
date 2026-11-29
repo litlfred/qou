@@ -68,7 +68,7 @@
       },
       {
         "file": "computations/deltalambda/he4_binding_k_presentation_correction_probe.py",
-        "line": 169,
+        "line": 175,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "delta = mp.mpf(float(_avg_color_delta()))",
@@ -294,10 +294,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "c4888b0e524235b23cdb51520a0887669e8a7554",
-  "commitSha": "afd5b4e6b89a9993097f6d310b7e07a2163452ca",
+  "scriptCommitSha": "ca4360044b50340702c59c2bf527fe754599c076",
+  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
   "engine": "python",
-  "computedAt": "2026-11-28T02:22:34.378712+00:00",
+  "computedAt": "2026-11-28T21:43:30.460040+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

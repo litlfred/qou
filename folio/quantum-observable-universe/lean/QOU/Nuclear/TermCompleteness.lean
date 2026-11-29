@@ -57,10 +57,10 @@ two-row braid weight, the braid channel's rank `0` at **every** `n` (`isEndo_lis
 consequence that one word cannot split `n` from `p` (`braid_channel_has_no_np_split`).
 
 The rank caps of `flavour` (`≤ 1`) and `em` (`≤ 2`) are derived from the block index set at
-level `2·body` (`maxRank_eq_bodyRanks`, `bodyRank_qdim`). That derivation rests on one cited
-standard input, `V^* ≅ V` for the fundamental of `U_q(sl₂)` (so
-`End(V^{⊗b}) ≅ V^{⊗2b}` under the adjoint action), and on Clebsch–Gordan for the cap `r ≤ 2T`.
-Neither isomorphism is proved here. The per-formula audit is
+level `2·body` (`maxRank_eq_bodyRanks`, `bodyRank_qdim`). That derivation uses `V^* ≅ V` for the
+fundamental of `U_q(sl₂)` (so `End(V^{⊗b}) ≅ V^{⊗2b}` under the adjoint action) and
+Clebsch–Gordan for the cap `r ≤ 2T`; both are proved constructively over `[CommRing R]` in
+`QOU.Nuclear.TermCompletenessClebschGordan`. The per-formula audit is
 `docs/audits/2026-11-27-term-completeness-ledger.md`.
 -/
 
@@ -257,16 +257,19 @@ end BraidRankZero
 
 A `b`-body operator lives in `End(V^{⊗b}) ≅ V^{⊗b} ⊗ (V^{⊗b})^* ≅ V^{⊗2b}` as a module for the
 adjoint action of `U_q(sl₂)`. The first `≅` is linear algebra. The second uses `V^* ≅ V` for
-the fundamental, which is standard and **cited here, not proved** ([kassel1995] VII). So the
-ranks a `b`-body operator can carry are the spins of `V^{⊗2b}`. Those are the two-row blocks
-of level `2b`, with `T = b − k`. This is the same block index set as above, one level up:
-`{0, …, b}` (`bodyRanks_eq`). With `b = 1` for `flavour` and `b = 2` for `em`, this is
-`Channel.maxRank` (`maxRank_eq_bodyRanks`). The quantum dimensions balance, by the corpus's
-general-`n` normalisation: `Σ_r d(2b, b−r)·[2r+1]_q = [2]_q^{2b}` (`bodyRank_qdim`).
+the fundamental ([kassel1995] VII; proved over `[CommRing R]` as `fund_selfDual_iso`,
+`endFund_iso_fundTensorFund`, and `twoBodyEnd_iso_powFour` in
+`QOU.Nuclear.TermCompletenessClebschGordan`). So the ranks a `b`-body operator can carry are the
+spins of `V^{⊗2b}`. Those are the two-row blocks of level `2b`, with `T = b − k`. This is the
+same block index set as above, one level up: `{0, …, b}` (`bodyRanks_eq`). With `b = 1` for
+`flavour` and `b = 2` for `em`, this is `Channel.maxRank` (`maxRank_eq_bodyRanks`). The quantum
+dimensions balance, by the corpus's general-`n` normalisation:
+`Σ_r d(2b, b−r)·[2r+1]_q = [2]_q^{2b}` (`bodyRank_qdim`).
 
 The cap `r ≤ 2T` inside a multiplet is the same argument for one spin-`T` irrep:
-`End(V_T) ≅ V_T ⊗ V_T ≅ ⊕_{r=0}^{2T} V_r` (Clebsch–Gordan, cited). Its dimension check is
-`multiplet_rank_count`. -/
+`End(V_T) ≅ V_T ⊗ V_T ≅ ⊕_{r=0}^{2T} V_r` (proved over `[CommRing R]` as
+`multiplet_end_cg_decomp` and `multiplet_rank_cap_unique` in
+`QOU.Nuclear.TermCompletenessClebschGordan`). Its dimension check is `multiplet_rank_count`. -/
 
 section RankCaps
 

@@ -14,6 +14,10 @@
   "label": "prop:graded-markov-trace-from-gs-filtration",
   "kind": "proposition",
   "title": "Graded Markov trace as the induced trace on $J^\\ell / J^{\\ell+1}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
+    "papers/quantum-observable-universe/blocks/prop-confinement-level-exists"
+  ],
   "cites": [
     "references/kassel1995",
     "references/geckpfeiffer2000",

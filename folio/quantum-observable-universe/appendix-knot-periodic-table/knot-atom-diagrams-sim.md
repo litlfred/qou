@@ -9,4 +9,4 @@ Rendering atoms as knots explicitly details their particle content and internal 
 - **Closed sub-shells**: colored borders (green = $1s^2$, blue = $2s^2$, brown = nuclear).
 - **Borromean structure** $\mathcal{B}_3$: present for $Z \geq 3$.
 
-See [knot atom diagrams](#rem:knot-atom-diagrams) for complete notation and transfer matrix data.
+See [knot atom diagrams](#rem:knot-atom-diagrams) for complete notation and :refterm[transfer matrix]{#transfer-matrix-operator} data.

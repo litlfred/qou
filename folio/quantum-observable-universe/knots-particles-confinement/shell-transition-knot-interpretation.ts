@@ -11,5 +11,5 @@ export default remark({
     "crossing-number",
     "spin-orbit",
   ],
-  uses: ["conj:shell-transition-knot"],
+  uses: ["conj:shell-transition-knot", "def:borromean-baryon"],
 });

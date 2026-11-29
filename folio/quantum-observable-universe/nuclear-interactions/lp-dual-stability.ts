@@ -24,6 +24,11 @@ export default proposition({
   },
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-11-28",
+      body: "Resolved `qou-9b3p` / `qou-etfq`: aligned `QOU.Confinement.lp_dual_stability` namespace with `lean.ref` (retaining `QOU.ParticleInteractions` exports), added `[CommRing R]` radical-quotient invariance `lpStable_radical_invariant`, glossed `t_i = tr_M(b_i)` explicitly in prose, and updated `tbl:lp-dual-stability-table-data` to Convention-D proton-pin values.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` inhabits unparameterised `LpDualStabilityContext` on one channel with `x_star = 1`, `x_partial = -1`.",

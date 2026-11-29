@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Habiro coefficient $a_8(X)$ partition-function identity: $a_8(X) = \\sum_{n=1}^{5} p(n)\\,X^{5-n}$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.A8Partition.a_8_eq_partition_sum",
+    ref: "qou:QOU.BraidKnot.A8Partition.a_8_eq_partition_sum",
   },
   uses: [
     "prop:cyclotomic-strand-doubling",
@@ -21,6 +21,7 @@ export default proposition({
     "draft",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-11-28", body: "Producer convention detail relocated from prose (`s8ho`): extracted in the Habiro-witness full inter-strand mode (`include_inter=True`)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): - Sibling Lean identity (cyclotomic strand-doubling): [`cyclotomic-strand-doubling.md`](https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/cyclotomic-strand-doubling.md)" },
   ],
 });

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-response-determines-q",
   title: "The one-photon Markov-trace response determines $q$ under convention D",
-  lean: { ref: "qou:QOU.StandardModel.PhotonJet.audible_q" },
+  lean: { ref: "qou:QOU.PhotonJet.audible_q" },
   uses: ["def:photon"],
   cites: ["kassel2008"],
   tags: ["photon", "markov-trace", "convention-d", "spectral-rigidity", "isospectral"],

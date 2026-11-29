@@ -1,4 +1,4 @@
-Table 8 records the transfer matrices attached to the two daughter crossings of the ${}^3\mathrm{He}$ daughter nucleus in the tritium $\beta$-decay worked example, keyed by the daughter type of each crossing. Each row names a crossing, identifies the daughter nucleon pair it produces, and gives the associated transfer matrix.
+Table 8 records the transfer matrices attached to the two daughter crossings of the ${}^3\mathrm{He}$ daughter :refterm[nucleus]{#stable-nucleus} in the tritium $\beta$-decay worked example, keyed by the daughter type of each crossing. Each row names a crossing, identifies the daughter nucleon pair it produces, and gives the associated :refterm[transfer matrix]{#transfer-matrix-operator}.
 
 | Crossing | Daughter type | Matrix |
 |----------|-------------|--------|

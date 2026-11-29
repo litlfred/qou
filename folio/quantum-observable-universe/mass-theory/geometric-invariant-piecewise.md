@@ -1,4 +1,4 @@
-The categorical action $S = \mathrm{tr}(\Phi)$
+The :refterm[categorical action]{#categorical-action} $S = \mathrm{tr}(\Phi)$
 ([topological mass](#conj:topological-mass)) evaluates differently
 depending on the geometry of the knot complement $S^3 \setminus K$.
 The piecewise geometric invariant
@@ -54,7 +54,7 @@ represent massive, localised "bulk" particles where $\hbar_q^2$
 suppresses the volume, torus knots represent boundary/phase states
 where $\hbar_q^2$ amplifies the Chern--Simons phase.
 
-**4. Self-duality and the Frobenius pairing.**
+**4. Self-duality and the :refterm[Frobenius pairing]{#frobenius-pairing}.**
 The $\mathrm{Vol}/\hbar_q^2$ vs $\mathrm{CS} \cdot \hbar_q^2$ duality
 is the Frobenius pairing of the knot with its dual in the Hecke
 algebra.  For a hyperbolic knot $K$, the dual $K^*$ (mirror image)
@@ -69,7 +69,7 @@ $$
   = 1.
 $$
 
-For torus knots (which are self-dual under the descent involution),
+For torus knots (which are self-dual under the :refterm[descent involution]{#descent-involution}),
 the pairing goes through the CS functional, and $\hbar_q^2$ appears
 multiplicatively because the torus knot's phase *is* the pairing.
 

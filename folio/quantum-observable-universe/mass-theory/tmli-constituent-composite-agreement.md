@@ -1,4 +1,4 @@
-*For a hadron $\mathfrak{H} \hookrightarrow V^{\otimes N}$ with
+*For a :refterm[hadron]{#hadron} $\mathfrak{H} \hookrightarrow V^{\otimes N}$ with
 $N = 2(j_1 + \cdots + j_n)$ and braid word
 $\beta_{\mathfrak{H}} \in B_N$, suppose $\beta_{\mathfrak{H}}$ is
 generator-monotone, or a cyclic rotation of a generator-monotone word

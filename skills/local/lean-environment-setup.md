@@ -248,13 +248,13 @@ elan / cache hosts are network-restricted.
 > preferring `lean`-direct.
 >
 > The eviction, measured 2026-08-15 (bean `qou-r13s`) running
-> `lake build QOU UGB Fred2005` from the root against an **untraced** restore:
+> `lake build QOU UGB Leitner2005` from the root against an **untraced** restore:
 >
 > | | before | during (10 min) | after kill |
 > |---|---|---|---|
 > | root `mathlib` oleans | **6990** | — | **334** |
 > | oleans written | — | 536 (520 of them mathlib/aesop/batteries) | — |
-> | `QOU`/`UGB`/`Fred2005` oleans written | — | **0** | — |
+> | `QOU`/`UGB`/`Leitner2005` oleans written | — | **0** | — |
 >
 > Ten minutes, zero paper-library progress, cache destroyed, and **silently** —
 > the output reads as ordinary build progress, so a generous `timeout` will
@@ -1024,7 +1024,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 
 > **🗄️ RESEEDED 2026-09-06 — this is the current production seed.**
 > `lake-cache/qou-v4-24-0` @ `1c496980587`, seeded from a full
-> **`lake build QOU UGB Fred2005`** at the workspace root (6484 jobs, **0
+> **`lake build QOU UGB Leitner2005`** at the workspace root (6484 jobs, **0
 > errors**), so every olean carries the `.trace` Lake needs to honour it:
 >
 > | | oleans | traces |
@@ -1032,7 +1032,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > | mathlib | 3471 | **3471** |
 > | QOU | 2702 | **2702** |
 > | UGB | 28 | 28 |
-> | Fred2005 | 1 | 1 |
+> | Leitner2005 | 1 | 1 |
 >
 > 32 416 files, 20 parts (~1.8 GB), **100 % trace coverage**.
 >
@@ -1045,7 +1045,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > **How to reproduce it:**
 >
 > ```bash
-> lake build QOU UGB Fred2005                                  # traced tree
+> lake build QOU UGB Leitner2005                                  # traced tree
 > scripts/lean-content-mathlib-gap.sh --build                  # ← do not skip
 > # measure the OUTGOING branch first — there is no flag for this, and once
 > # you force-push, its head is unreachable (GitHub refuses arbitrary-sha
@@ -1060,7 +1060,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > ```
 >
 > **🛑 The gap step is not optional, and a seed without it is structurally
-> incomplete.** `lake build QOU UGB Fred2005` builds the dependency cone of the
+> incomplete.** `lake build QOU UGB Leitner2005` builds the dependency cone of the
 > three *libraries*. Content-block `.lean` files live **outside** the package,
 > so anything they import and the libraries do not is never built, never in the
 > tree, and therefore never in the cache — a restoring agent's content sweep
@@ -1071,7 +1071,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > `Analysis.Complex.UpperHalfPlane.Basic`, `Analysis.Real.Pi.Bounds`,
 > `RingTheory.HopfAlgebra.Basic`, `Topology.FiberBundle.Basic` — and those 4
 > accounted for **all 8 REDs** of a 938-file sweep. The reseed earlier that same
-> day inherited the gap, because its recipe was `lake build QOU UGB Fred2005`
+> day inherited the gap, because its recipe was `lake build QOU UGB Leitner2005`
 > and nothing else. `lean-content-mathlib-gap.sh` closes it, and goes through
 > `lake` rather than `lean -o` so the oleans carry the `.trace` the coverage
 > guard needs.
@@ -1119,7 +1119,7 @@ working tree files would be overwritten" on switch-back; Copilot #1857).
 > **Reseeded 2026-07-02:** `lake-cache/qou-v4-24-0` then held a near-complete
 > library build @ main `c3a94315` — **859 QOU oleans (96% of the library;
 > the ~38 misses are the known pre-existing red files + their dependents),
-> 19 UGB, 1 Fred2005, and 2962 mathlib oleans (the RepThy/Wedderburn addon
+> 19 UGB, 1 Leitner2005, and 2962 mathlib oleans (the RepThy/Wedderburn addon
 > is folded in — the separate addon branch above is now redundant, per
 > bean `bnyo`)**. 10 chunks (~930 MB), restore-checked in a clean temp dir.
 > Built lean-direct (topological orchestrator, no lake — this sandbox's git
@@ -1257,7 +1257,7 @@ Never silently rebuild Mathlib and throw the oleans away.
 >   `LEAN_PATH` consumer needs. Bean `02kc`'s finding was that such a cache
 >   *"only ever worked for direct `lean` + LEAN_PATH invocations"* — a
 >   limitation on the consumer, not a prohibition on seeding.
-> * Paper (`QOU`/`UGB`/`Fred2005`) oleans are excluded from the **monolithic**
+> * Paper (`QOU`/`UGB`/`Leitner2005`) oleans are excluded from the **monolithic**
 >   branch by default, valid there only right after `lake build QOU` at the
 >   pinned rev (`SEED_PAPER=1`). The addon route carries them fine.
 >

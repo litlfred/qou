@@ -1,0 +1,1 @@
+With one slit open, single-slit diffraction is observed (P1, P2). Because the mask and double slit are a finite distance apart, weak double-slit diffraction appears in the negative first order of P1 and in the positive first order of P2.

@@ -60,7 +60,7 @@ def main() -> int:
     rows = []
     for ref, tsfiles in refs.items():
         decl = ref.split(":", 1)[1] if ":" in ref else ref
-        # strip the library root namespace (`QOU.`, `Fred2005.`, `UGB.`) and
+        # strip the library root namespace (`QOU.`, `Leitner2005.`, `UGB.`) and
         # any chapter namespace, then require the REMAINING suffix to match a
         # candidate's fully-qualified name exactly.
         for name, locs in cands.items():

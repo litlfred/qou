@@ -1,4 +1,4 @@
-| Nucleus | $\log ft$ | Classification | $\lvert\mathcal{M}\rvert^2$ |
+| :refterm[Nucleus]{#stable-nucleus} | $\log ft$ | Classification | $\lvert\mathcal{M}\rvert^2$ |
 |---------|-----------|----------------|-------------------|
 | ${}^{3}\mathrm{H}$ | 3.05 | Superallowed | $\sim 6$ |
 | ${}^{14}\mathrm{C}$ | 9.04 | Hindered allowed | $\sim 10^{-6}$ |

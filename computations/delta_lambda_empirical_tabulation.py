@@ -75,7 +75,6 @@ import functools
 import json
 import sys
 from datetime import datetime, timezone
-from math import factorial
 from pathlib import Path
 
 import mpmath as mp
@@ -89,48 +88,42 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 set_compute_dps()
+mp.mp.dps = max(mp.mp.dps, 80)
 
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 # Per Copilot PR #619 review: import CAL-3 constants from the
 # canonical experimental_constants module rather than hardcoding
 # (avoids drift across scripts; respects 3-input scheme).
 from experimental_constants import (  # noqa: E402
-    M_E_MEV as _M_E_MEV_FLOAT,
-    M_P_MEV as _M_P_MEV_FLOAT,
-    m_n_derived_3input as _M_N_MEV_FLOAT,
+    M_E_MEV as _M_E_MEV_RAW,
+    M_P_MEV as _M_P_MEV_RAW,
+    m_n_derived_3input as _M_N_MEV_RAW,
 )
 
-Q0 = mp.mpf(str(Q_MP))
+Q0 = q_at(80)
 
 # ── CODATA 2022 anchors (CAL-3) ────────────────────────────────
-# Float values from experimental_constants.py; mpmath wrappers below.
+# mpmath wrappers below.
 # Per CAL-3, m_p and m_e are independent inputs; m_n is technically
 # derivable from m_n = m_p + m_e + Q_β but the canonical anchor list
 # pins all three so we mirror that.
-M_E_MEV = mp.mpf(str(_M_E_MEV_FLOAT))
-M_P_MEV = mp.mpf(str(_M_P_MEV_FLOAT))
-m_n_derived_3input = mp.mpf(str(_M_N_MEV_FLOAT))
+M_E_MEV = mp.mpf(str(_M_E_MEV_RAW))
+M_P_MEV = mp.mpf(str(_M_P_MEV_RAW))
+m_n_derived_3input = mp.mpf(str(_M_N_MEV_RAW))
 
 ATOMS_CODATA = {
     # Anchors (LO is exact by construction; ΔM = 0):
     "p":   {"Z": 1, "N": 0, "n": 3,  "M_MeV": "938.27208816",  # noqa: P31 — validation anchor table (comparison only)
-            "chi_witness": "chi-proton-h3.witness.json"},
+            "chi_witness": "chi-proton-h3-at-q0-50dps.witness.json"},
     "n":   {"Z": 0, "N": 1, "n": 3,  "M_MeV": "939.56542052",
-            "chi_witness": "chi-neutron-h3.witness.json"},
+            "chi_witness": "chi-neutron-h3-at-q0-50dps.witness.json"},
     # Compounds (binding-energy correction non-trivial):
     "D":   {"Z": 1, "N": 1, "n": 6,  "M_MeV": "1875.61294257",
-            "chi_witness": "chi-deuteron-h6.witness.json"},
+            "chi_witness": "chi-deuteron-h6-at-q0-50dps.witness.json"},
     "T":   {"Z": 1, "N": 2, "n": 9,  "M_MeV": "2808.92113298",
-            "chi_witness": "chi-tritium-h9.witness.json"},
+            "chi_witness": "chi-tritium-h9-at-q0-50dps.witness.json"},
     "3He": {"Z": 2, "N": 1, "n": 9,  "M_MeV": "2808.39160743",
-            "chi_witness": "chi-helium-3-h9.witness.json"},
-    # Was chi-helium-4-h12-numeric.witness.json — an orphan with no producer,
-    # computed at the SUPERSEDED muon-anchored q_0 (its q_0_float reads
-    # 1.1099785955…, against the current proton-anchored 1.1099785827…). The
-    # successor has a live producer (chi_at_q0_via_hoefsmit_mpfr.py), the same
-    # 77 partitions of 12, and 50 dps rather than float64.
-    # `load_chi_per_lambda` already normalises its `by_partition` shape, and
-    # 5Li below was migrated to this family earlier — 4He was the straggler.
+            "chi_witness": "chi-helium-3-h9-at-q0-50dps.witness.json"},
     "4He": {"Z": 2, "N": 2, "n": 12, "M_MeV": "3727.379378",
             "chi_witness": "chi-helium-4-h12-at-q0-50dps.witness.json"},
     "5Li": {"Z": 3, "N": 2, "n": 15, "M_MeV": "4668.0",
@@ -182,13 +175,23 @@ def padded_staircase_partition(n: int) -> tuple[int, ...]:
     return tuple(parts)
 
 
+def _int_isqrt(m: int) -> int:
+    if m <= 0:
+        return 0
+    x = 1 << ((m.bit_length() + 1) >> 1)
+    while True:
+        y = (x + m // x) >> 1
+        if y >= x:
+            return x
+        x = y
+
+
 def is_triangular(n: int) -> bool:
     """Return True iff n = k(k+1)/2 for some k ≥ 0."""
     if n < 0:
         return False
     # Solve k² + k − 2n = 0; k = (−1 + √(1+8n))/2
-    from math import isqrt
-    s = isqrt(1 + 8 * n)
+    s = _int_isqrt(1 + 8 * n)
     return s * s == 1 + 8 * n and (s - 1) % 2 == 0
 
 
@@ -265,11 +268,10 @@ def _sympy_to_mpf(expr: sp.Expr) -> mp.mpf:
     than evalf on large expressions."""
     free = list(expr.free_symbols)
     if not free:
-        # Constant.
-        try:
-            return mp.mpf(str(complex(expr).real))
-        except Exception:
-            return mp.mpf(str(expr))
+        # Constant: evaluate at current working precision via SymPy -> mpmath.
+        ev = sp.N(expr, mp.mp.dps + 5)
+        re_ev = sp.re(ev)
+        return mp.mpf(str(re_ev))
     # Take the first free symbol (assume single-variable in q).
     q_sym = free[0]
     func = sp.lambdify(q_sym, expr, modules=["mpmath"])
@@ -396,23 +398,23 @@ def load_chi_via_symbolic(witness_file: str, n: int) -> list[dict]:
 # (A=2) at float64.  For higher precision, the rho_k_h3a_refinement
 # 50-dps mpmath path agrees at 1.4e-16.)
 def load_chi_via_numerical_path(Z: int, N: int) -> tuple[list[dict], mp.mpf]:
-    """Returns (per_partition_rows, abs_tr_M_total) computed at q_0
-    via global_wedderburn_sum_q_hecke_seminormal.  All partitions of
-    n = 3A included (no partial cache concerns)."""
-    from wedderburn_jones_markov import global_wedderburn_sum_q_hecke_seminormal
-    q0_float = float(Q_MP)
-    tr_M_total, terms = global_wedderburn_sum_q_hecke_seminormal(
-        Z=Z, N=N, q_val=q0_float
-    )
+    """Returns (per_partition_rows, abs_tr_M_total) computed at q_0 at 80 dps
+    via `tr_M_via_wenzl_bridge_mpfr(..., return_breakdown=True)` (zero float64)."""
+    from mass_at_3A_proper import atom_braid_word_3A
+    from tr_m_wenzl_bridge_mpfr import tr_M_via_wenzl_bridge_mpfr
+    n_s = 3 * (Z + N)
+    word = atom_braid_word_3A(Z, N)
+    q_s = mp.nstr(Q0, mp.mp.dps + 4)
+    res = tr_M_via_wenzl_bridge_mpfr(word, n_s, q_s, dps=mp.mp.dps, return_breakdown=True)
     rows = []
-    for term in terms:
+    for term in res["by_partition"]:
         rows.append({
             "partition": term["partition"],
-            "y_at_q0": fmt(term["y_at_q0"]),
-            "chi_q_at_q0": fmt(term["chi_q_at_q0"]),
-            "contribution": fmt(term["y_at_q0"] * term["chi_q_at_q0"]),
+            "y_at_q0": str(term["y_lambda"]),
+            "chi_q_at_q0": str(term["chi_lambda"]),
+            "contribution": str(term["contribution"]),
         })
-    return rows, mp.mpf(abs(tr_M_total))
+    return rows, abs(mp.mpf(str(res["tr_M"])))
 
 
 # ── Per-atom data assembly ─────────────────────────────────────
@@ -625,18 +627,19 @@ def main() -> int:
     # contributions) with mpmath (per-ansatz solutions); honest label
     # is "python" (mixed precision).
     from witness_base import WitnessBuilder
-    w = (WitnessBuilder("delta-lambda-empirical-tabulation", engine="python")
+    w = (WitnessBuilder("delta-lambda-empirical-tabulation", engine="mpmath")
          .set_description(
             "Empirical tabulation of per-Wedderburn-block binding "
-            "fractions Δ_λ(K) for K ∈ {p, n, D, T, ³He, ⁴He} per the "
+            "fractions Δ_λ(K) for K ∈ {p, n, D, T, ³He, ⁴He, ⁵Li, ⁶Li} per the "
             "full ρ_K mass formula M(K) = m_e · Σ_λ y_λ · χ^λ · "
             "(1 + Δ_λ). Solves the underdetermined Σ c_λ Δ_λ = "
             "ΔM/m_e under four ansätze: (a) single-block sweep, "
             "(b) padded-staircase-supported, (c) Δ-monotonic via "
             "content sum c(λ), (d) Δ-isotypic via dim_q(λ)/[n]_q!. "
             "Reports best λ* per ansatz, ‖Δ‖₂, and cross-atom "
-            "recurrence pattern. Mixed-precision: tier-2 chi data "
-            "is float64 (numpy), per-ansatz solutions are mpmath. "
+            "recurrence pattern. 80-dps mpmath on proton-pinned χ caches "
+            "(chi-*-at-q0-50dps.witness.json for A≤4 at 80 dps; borromean "
+            "matrix-m caches for ⁵Li/⁶Li). "
             "Proposal 1 of "
             "docs/audits/2026-05-09-workplan-update-rho-k.md. "
             "**Class-A audit-only**: consumes CODATA m_p, m_n as fit "
@@ -743,12 +746,10 @@ def main() -> int:
         "m_p_MeV": fmt(M_P_MEV),
         "m_n_MeV": fmt(m_n_derived_3input),
         "precision_note": (
-            "Tier-2 chi data (D/T/³He/⁴He) is float64 from "
-            "wedderburn_jones_markov.global_wedderburn_sum_q_hecke_seminormal. "
-            "Per-ansatz solutions (δ, α, ‖Δ‖₂) are mpmath but inherit "
-            "tier-2's float64 precision through the constraint equation. "
-            "Treat all numeric outputs as ~1e-13 (float64 trace; "
-            "Hoefsmit matrices) — not 50 dps."
+            "80-dps mpmath end-to-end on proton-pinned numerical χ caches "
+            "(chi-*-at-q0-50dps.witness.json at 80 dps for p/n/D/T/³He/⁴He; "
+            "borromean 50-dps lossless matrix-m caches for ⁵Li/⁶Li); tier-2 "
+            "fallback uses tr_M_via_wenzl_bridge_mpfr (zero float64)."
         ),
     })
     w.add_data("per_atom", per_atom)

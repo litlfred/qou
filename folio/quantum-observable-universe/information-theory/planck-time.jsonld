@@ -24,6 +24,9 @@
     "reeb-flow",
     "information-theory"
   ],
+  "defines": [
+    "planck-time"
+  ],
   "leanRef": "qou:QOU.planckTime",
   "text": "planck-time.md",
   "leanSource": "planck-time.lean",

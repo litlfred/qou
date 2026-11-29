@@ -1,10 +1,10 @@
-On an instanton background, the curvature is $\star_q$-self-dual. The Bogomolny decomposition yields
+On an :refterm[instanton]{#categorical-instanton} background, the curvature is $\star_q$-self-dual. The Bogomolny decomposition yields
 
 $$
   \lVert F_\nabla \rVert^2 = c_2(A) + 2\lVert F_\nabla^- \rVert^2.
 $$
 
-The instanton condition forces $F_\nabla^- = 0$, reducing the gauge sector to the topological term $\mathcal{D}_\nabla^{2} = c_2(A)$. The categorical Lagrangian simplifies on-shell to
+The instanton condition forces $F_\nabla^- = 0$, reducing the gauge sector to the topological term $\mathcal{D}_\nabla^{2} = c_2(A)$. The :refterm[categorical Lagrangian]{#categorical-lagrangian} simplifies on-shell to
 
 $$
   \mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\nabla\psi.

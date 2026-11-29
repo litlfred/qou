@@ -13,7 +13,7 @@
   ],
   "label": "prf:hoefsmit-seminormal-form",
   "kind": "proof",
-  "title": "Proof of hoefsmit seminormal form",
+  "title": "Proof of Hoefsmit seminormal matrices as $R$-matrix evaluations in $H_n(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],

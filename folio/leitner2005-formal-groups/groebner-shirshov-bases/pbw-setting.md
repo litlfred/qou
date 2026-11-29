@@ -1,0 +1,1 @@
+We now illustrate the connection between Gröbner–Shirshov bases and the Jacobi identity (c.f. \cite{mora1994}). For this section, we shall assume that $k$ is a field of zero characteristic. Again, all algebras are associative with unity.

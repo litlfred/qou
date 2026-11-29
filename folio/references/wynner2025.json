@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wynner2025",
+  "library": {
+    "docId": "arxiv-2501.03424v1",
+    "dir": "library/arxiv-2501.03424v1",
+    "pdf": "library/arxiv-2501.03424v1/2501.03424v1.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 55,
+    "arxiv": "2501.03424v1"
+  },
+  "type": "article",
+  "title": "Soergel bimodules and Kazhdan-Lusztig polynomials",
+  "author": [
+    {
+      "family": "Wynner",
+      "given": "Ethan Eugene"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2501.03424",
+  "note": "arXiv:2501.03424 [math.RT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2501.03424v1/. Rated supporting in the bean qou-jl8h library relevance triage (exposition of Soergel bimodules and Kazhdan-Lusztig)."
+}

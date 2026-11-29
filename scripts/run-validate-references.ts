@@ -32,7 +32,7 @@
  *
  * A SECOND blocker sits behind the first, so `--paper` is not optional here:
  * past the registry, the checker throws again at validate-references.ts:133 --
- * "5 papers found (bach2013-double-slit, fred2005-formal-groups,
+ * "5 papers found (bach2013-double-slit, leitner2005-formal-groups,
  * quantum-observable-universe, unital-groebner-bases, visualizer) -- name one
  * explicitly." Pass `--paper quantum-observable-universe`.
  *

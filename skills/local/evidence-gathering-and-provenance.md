@@ -38,6 +38,7 @@ Use every bibliographic, preprint, and reference database available to the agent
 | **Semantic Scholar / OpenAlex / Google Scholar** | Forward/backward citation traversal, theorem-statement discovery across adjacent subfields, and interdisciplinary literature search. |
 | **PubMed / PMC** | Biophysics, molecular/chemical spectroscopy, radiobiology, and WHO/clinical reference literature where applicable. |
 | **CODATA / PDG / AME2020** | Authoritative experimental comparison-boundary datasets (`library/` reference datasets & `computations/codata_constants.py` — never inline raw magic numbers). |
+| **OEIS / KnotInfo / LinkInfo / SnapPy / Regina / LMFDB** | Mandatory natural-unit rescaling + five-transform OEIS JSON API sweeps (logged cumulants $\leftrightarrow$ unlogged exponentials, factorial/$24^k$ clearing), knot/manifold censuses, number fields & $L$-values, and `>= 80 dps` PSLQ constant recognition — see [`online-sequence-and-knot-databases.md`](online-sequence-and-knot-databases.md). |
 
 *Boundary rule:* Never bypass CAPTCHAs, paywalls, or anti-bot gates; if a shortlisted source is gated, record the exact DOI/citation and ask the user via a structured card (`AskUserQuestion`, `🟡` + chat mirror) whether they wish to drop the PDF into `uploads/`.
 
@@ -69,4 +70,4 @@ Literature and data provenance is an integral part of document authoring:
 2. **Formal & prose links (`cites`, markdown citations, Lean `-- Ref:`):**
    - Declare every cited key in the block manifest's `cites: ["<key>", ...]` array.
    - Cite it in `<block>.md` prose (`\cite{<key>}` / `[<key>](#cite:<key>)`) at the exact sentence or comparison point where it bears, respecting [`one-voice-style-guide.md`](one-voice-style-guide.md) and [`md-authoring.md`](md-authoring.md).
-   - Where a Lean declaration or temporary `sorry` relies on a classical mathematical theorem pending formalization in `QOU/MathlibExt/`, cite `-- Ref: [<key>] Theorem X.Y, p. Z` in the `.lean` docstring.
+   - Cite the result, not the paper: `-- Ref: [<key>] Theorem X.Y, p. Z` in Lean, `\cite[Thm. X.Y]{<key>}` in prose. A Lean declaration that relies on a cited theorem not yet proved takes it as a named hypothesis whose doc comment says `Cited result: <claim_id>` (never a `sorry`); proving it is the goal ([`cited-result-escalation`](../../folio-assistant-sci/skills/content/folio-paper-adapter/cited-result-escalation.md)).

@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:categorical-hamiltonian",
+  defines: ["categorical-hamiltonian"],
   title: "Categorical Hamiltonian and phase-space Legendre transform",
   tags: [
     "hamiltonian",

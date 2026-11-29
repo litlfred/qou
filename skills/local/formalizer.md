@@ -104,7 +104,7 @@ cd content && bun run migrate-lean-refs
 When authoring the `.ts` manifest for a new block, set
 `lean: { ref: "<pkg>:<Decl>" }` (never the legacy `decl:` / `file:`
 shape). Use `<pkg>` from `LEAN_PACKAGES` in
-[`schemas/lean-packages.ts`](../../schemas/lean-packages.ts) (`qou`, `ugb`, `fred2005`,
+[`schemas/lean-packages.ts`](../../schemas/lean-packages.ts) (`qou`, `ugb`, `leitner2005`,
 …).
 
 ### Subgraph placement & Two-Tier Reservoir rule (MANDATORY)
@@ -396,7 +396,7 @@ Based on the glossary types, import the correct Mathlib modules:
 ## Lean Output Structure
 
 The Lean source tree lives **per paper** under `folio/<paper>/lean/` (e.g. `folio/quantum-observable-universe/lean/`),
-with the repo's root [`/lakefile.toml`](../../lakefile.toml) aggregating every package (`qou`, `ugb`, `fred2005`). Do **not**
+with the repo's root [`/lakefile.toml`](../../lakefile.toml) aggregating every package (`qou`, `ugb`, `leitner2005`). Do **not**
 create a top-level `lean/` directory.
 
 ## Proven Patterns
@@ -615,7 +615,7 @@ the new resolution also fails.
 
 The repo is a **single Lake workspace** rooted at [`/lakefile.toml`](../../lakefile.toml)
 with one [`/lean-toolchain`](../../lean-toolchain) at the root. Every paper is a Lake
-**package** (`qou`, `ugb`, `fred2005`) mapped in [`schemas/lean-packages.ts`](../../schemas/lean-packages.ts).
+**package** (`qou`, `ugb`, `leitner2005`) mapped in [`schemas/lean-packages.ts`](../../schemas/lean-packages.ts).
 
 > **CRITICAL (`lean-build-hygiene.md`):** Bare `lake build` at the root builds **0 targets**, and running `lake build` against a restored `.olean` tree can evict cached Mathlib `.olean`s! Always verify single-threaded via `scripts/lean-overlay-env.sh`, `scripts/lean-direct-cone.sh -j 1`, or `scripts/lean-verify.sh` with `LEAN_NUM_THREADS=1 nice -n 15`.
 
@@ -746,7 +746,7 @@ iterative proof development.
 
 ## QOU tactic ladder (QS18)
 
-When filling a `sorry` in `QOU/` (or `UGB/`, `Fred2005/`), attempt
+When filling a `sorry` in `QOU/` (or `UGB/`, `Leitner2005/`), attempt
 these tactics in order via `lean_multi_attempt` before reaching
 for hand-written proof structure.  Empirically derived from ~30
 sorry-closing commits on `main`; reorders the generic Lean

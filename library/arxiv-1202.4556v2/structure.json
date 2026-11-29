@@ -1,0 +1,195 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1202.4556v2",
+ "source": {
+  "file": "1202.4556v2.pdf",
+  "sha256": "2d8e7860e6847c4bc9fdc2a342981638bdeee61b55d6521aade802ae270dd633",
+  "bytes": 356377,
+  "pages": 4,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:25Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1202.4556",
+   "version": "2",
+   "primary_class": "physics.ins-det",
+   "stamp_date": "2 Apr 2012"
+  },
+  "doi": null,
+  "title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+  "authors_raw": "Maxim Goryachev,1, 2 Daniel L. Creedon,1 Eugene N. Ivanov,1 Serge Galliou,2 Roger Bourquin,2 and Michael E",
+  "title_lines": [
+   "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave",
+   "Resonator at Millikelvin Temperature"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.12",
+   "Creator": "TeX",
+   "CreationDate": "D:20181106025054Z"
+  },
+  "title_raw": "Extremely low-loss acoustic phonons in a quartz bulk acoustic wave resonator at millikelvin temperature",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+   "text": "Extremely low-loss acoustic phonons in a quartz bulk acoustic wave resonator at millikelvin temperature",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+   "page": 1,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Temperature (K)",
+   "page": 3,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": "3"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Schematic of the quartz Bulk Acoustic Wave (BAW) resonator manufactured by BVA Industries with noncontacting electrodes",
+   "page": 2,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Frequency o\ufb00set versus input power, f (Pin), at 18",
+   "page": 2,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Q-factor and frequency o\ufb00set versus temperature,",
+   "page": 3,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "3"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-000-extremely-low-loss-acoustic-phonons-in-a-quartz",
+   "number": null,
+   "title": "Extremely Low-Loss Acoustic Phonons in a Quartz Bulk Acoustic Wave Resonator at Millikelvin Temperature",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 9971,
+   "n_words": 1584,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-temperature-k",
+   "number": null,
+   "title": "Temperature (K)",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 8305,
+   "n_words": 1358,
+   "label_start": "3",
+   "label_end": "4"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 2,
+  "toc_inferred_entries": 2,
+  "toc_inferred_mean_confidence": 0.6,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 3,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 2,
+  "chars_total": 18276,
+  "furniture_lines_stripped": 3
+ }
+}

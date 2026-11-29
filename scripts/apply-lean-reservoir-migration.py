@@ -304,8 +304,8 @@ def _update_paper_lakefile(lakefile_path: Path, apply_changes: bool) -> bool:
     if 'name = "HeckeTemperleyLieb"' in orig and 'name = "MathlibExt"' in orig:
         return False
 
-    # Extract everything from `# NOTE: Fred2005` (or first `[[require]]`) to EOF verbatim
-    marker = "# NOTE: Fred2005"
+    # Extract everything from `# NOTE: Leitner2005` (or first `[[require]]`) to EOF verbatim
+    marker = "# NOTE: Leitner2005"
     idx = orig.find(marker)
     if idx < 0:
         idx = orig.find("[[require]]")

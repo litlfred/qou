@@ -41,7 +41,7 @@ $$
 Here $\mathcal{F}_i^{\mathrm{self}}$ derives strictly from the geometry of filament $\varrho_i$ (the writhe contribution), while $\mathcal{F}_{ij}^{\mathrm{mutual}}$ originates from the relative position of filaments $\varrho_i$ and $\varrho_j$ (the linking contribution).
 
 **Categorical interpretation.**
-The [braid--fluid correspondence](#rem:braid-fluid) maps the fundamental group $\pi_1(\mathcal{M}_{j,K})$ to a quotient of the braid group $B_n$. Traversing a closed loop in moduli space — enacting an adiabatic exchange of two vortex filaments — integrates the Berry phase
+The [braid--fluid correspondence](#rem:braid-fluid) maps the fundamental group $\pi_1(\mathcal{M}_{j,K})$ to a quotient of the :refterm[braid group]{#braid-group} $B_n$. Traversing a closed loop in moduli space — enacting an adiabatic exchange of two vortex filaments — integrates the Berry phase
 
 $$
   \Phi_{\mathrm{Berry}}(\sigma_i)
@@ -81,4 +81,4 @@ $$
 $$
 
 **Anyonic statistics.**
-For generic $q$ (not a root of unity), the Berry phase $\Phi_{\mathrm{Berry}}(\sigma_i)$ resolves to an irrational multiple of $\pi$. The vortex filaments behave as **anyons** — functioning as neither strict bosons nor strict fermions. At a root of unity $q = e^{i\pi/\kappa}$ with $\kappa \in \mathbb{Z}$, the representations of $B_n$ factor through the Iwahori--Hecke algebra $H_n(q)$ and the statistics lock to rational values. The physical anchor $q \approx 1.110$ remains distinct from a root of unity, but its offset from $q = 1$ (the bosonic pole) is small: $\Phi_+ \approx 0.03\pi$. This generates the spin-statistics connection observed near the classical limit — particles behave as "nearly bosonic" or "nearly fermionic" depending on which R-matrix eigenvalue dominates, and the $q \to 1$ collapse snaps the statistics definitively to $0$ or $\pi$.
+For generic $q$ (not a root of unity), the Berry phase $\Phi_{\mathrm{Berry}}(\sigma_i)$ resolves to an irrational multiple of $\pi$. The vortex filaments behave as **anyons** — functioning as neither strict bosons nor strict fermions. At a root of unity $q = e^{i\pi/\kappa}$ with $\kappa \in \mathbb{Z}$, the representations of $B_n$ factor through the Iwahori--Hecke algebra $H_n(q)$ and the statistics lock to rational values. The physical anchor $q \approx 1.110$ remains distinct from a root of unity, but its offset from $q = 1$ (the bosonic pole) is small: $\Phi_+ \approx 0.03\pi$. This generates the spin-statistics connection observed near the :refterm[classical limit]{#classical-limit-functor} — particles behave as "nearly bosonic" or "nearly fermionic" depending on which R-matrix eigenvalue dominates, and the $q \to 1$ collapse snaps the statistics definitively to $0$ or $\pi$.

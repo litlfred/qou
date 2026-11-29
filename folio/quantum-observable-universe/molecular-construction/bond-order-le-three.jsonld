@@ -24,7 +24,7 @@
     "p-block",
     "sigma-pi"
   ],
-  "leanRef": "qou:QOU.Observations.EmbeddableKnotOperator.orthogonal_channels_le_dim",
+  "leanRef": "qou:QOU.Molecular.orthogonal_channels_le_dim",
   "text": "bond-order-le-three.md",
   "provenance": "authored"
 }

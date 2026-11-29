@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "laurence-stredulinsky2000cras",
+  "type": "article-journal",
+  "title": "A lower bound for the energy of magnetic fields supported in linked tori",
+  "author": [
+    {
+      "family": "Laurence",
+      "given": "Peter"
+    },
+    {
+      "family": "Stredulinsky",
+      "given": "Edward"
+    }
+  ],
+  "container-title": "Comptes Rendus de l'Académie des Sciences - Series I - Mathematics",
+  "volume": "331",
+  "issue": "3",
+  "page": "201-206",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1016/S0764-4442(00)01598-6",
+  "URL": "https://doi.org/10.1016/S0764-4442(00)01598-6",
+  "note": "Registered 2026-11-28 (bean qou-hrz3); Crossref-verified C. R. Acad. Sci. Paris Sér. I Math. 331(3), 201-206 (2000), DOI 10.1016/S0764-4442(00)01598-6. Companion to [laurence-stredulinsky2000]; cited as [@Laurence-Stredulinsky00a] in [komendarczyk2008] §6 (library/arxiv-0808.1533v1/sections/sec-005-energy-bound.md:63) for the Massey-product lower bound on magnetic energy in Borromean linked tori (proved there for a special class of fields, extended to general divergence-free fields on unlinked handlebodies in ℝ³ by [komendarczyk2010] Thm. 2.6)."
+}

@@ -52,7 +52,7 @@ $$
 | Golden threshold | $\varphi^2 \approx 2.618$ | $\approx 0.618 = 1/\varphi$ | Sub-luminal; spatial coupling suppressed |
 | The observed universe | $q_0$ | $\approx 9.093$ | ${\sim}9$ fibres correlated per Reeb phase advance |
 | Near-classical | $1.01$ | $100$ | Fast spatial propagation; nearly continuous |
-| Classical limit | $q \to 1^+$ | $\to \infty$ | Instantaneous spatial coupling; the $q$-connection reduces to $A$ |
+| :refterm[Classical limit]{#classical-limit-functor} | $q \to 1^+$ | $\to \infty$ | Instantaneous spatial coupling; the $q$-connection reduces to $A$ |
 
 At $q = q_0$, the speed of light is $c \approx 9.093$ in units
 where one Reeb phase advance $= 1$. This is **not** $1$. The
@@ -63,17 +63,17 @@ temporal ticks and spatial couplings are measured on the same
 footing), $c$ is $q$-dependent and equals $1/(q-1)$.
 
 **Consistency: $c$ diverges at the classical limit.**
-As $q \to 1$, the $q$-connection $A_q \to A$ (the full instanton
+As $q \to 1$, the $q$-connection $A_q \to A$ (the full :refterm[instanton]{#categorical-instanton}
 connection): the horizontal component dominates, spatial correlations
 propagate instantly relative to the Reeb tick, and smooth
 Riemannian geometry with $c = \infty$ (instantaneous spatial
 coupling) emerges. This is the Newtonian limit. To recover finite
-$c$ in SI units, one rescales by the Planck time
+$c$ in SI units, one rescales by the :refterm[Planck time]{#planck-time}
 $t_P^{\mathrm{SI}} = \sqrt{\hbar G / c_{\mathrm{SI}}^5}$, which
 absorbs the divergence into the ratio of human-scale seconds to
 Reeb ticks.
 
-**Connection to the contact affine chart.**
+**Connection to the :refterm[contact affine chart]{#contact-affine-chart}.**
 The light cone of an affine chart
 ([light cone](#rem:light-cone-affine)) is the locus $|Z| = c_q$:
 the boundary where horizontal diffusion exactly matches vertical

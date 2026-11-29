@@ -1,0 +1,735 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:7
+msgid "\\Delta m_{31}^2"
+msgstr "\\Delta m_{31}^2"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:85
+msgid "<a0>$q$-Geometric Langlands</a0> connects the framework to the geometric Langlands programme. Taking Weil's functional-equation pairing and Castelnuovo–Severi inequality as hypotheses yields the modulus bound $|\\alpha_i| = q^{1/2}$ for the local zeta function of Bring's curve over $\\mathbb{F}_q$, verified directly via Hasse's inequality on Cremona $50\\mathrm{a}1$ for small primes."
+msgstr "يربط <a0>لانغلاندز الهندسي-$q$</a0> الإطارَ ببرنامج لانغلاندز الهندسي. فاتخاذ اقتران المعادلة الدالية لفايل ومتباينة كاستيلنوفو–سيفيري فرضيتين يُفضي إلى حدّ المقياس $|\\alpha_i| = q^{1/2}$ لدالة زيتا المحلية لمنحنى برينغ على $\\mathbb{F}_q$، وهو ما يُتحقَّق منه مباشرةً عبر متباينة هاسه على منحنى كريمونا $50\\mathrm{a}1$ للأعداد الأولية الصغيرة."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:57
+msgid "<a0>$q$-Hyperbolic Geometry</a0> connects the algebraic trace to hyperbolic complement geometry and $q$-deformed kinematics. It constructs the categorical Möbius self-avoidance energy, the crossing-energy decomposition and skein bar-antisymmetry, Lagrange resolvents and $q$-momentum, knot-operator energy, and the spectral filter governing admissible braidings. For a knot $K$ with complement volume $\\mathrm{Vol}(K)$ and per-block density $\\rho(K)$, the dimensionless mass ratio is the volume–density product:"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:49
+msgid "<a0>Bring's Surface</a0> develops the geometry of the genus-four curve $\\Sigma_4$ with $\\chi_{\\mathrm{eu}} = -6$, first Betti number $b_1 = 8$, hyperbolic Gauss–Bonnet area $12\\pi$ under its $(2,4,5)$ tiling, and maximal automorphism group $S_5$. Its colour tubes provide coordinates for spacetime and electromagnetic fields, while embeddable torus knots span the homology basis and saturate at genus four."
+msgstr "يطوِّر <a0>سطح برينغ</a0> هندسةَ المنحنى ذي الجنس أربعة $\\Sigma_4$، الذي له $\\chi_{\\mathrm{eu}} = -6$، وعدد بيتي الأول $b_1 = 8$، ومساحة غاوس–بونيه الزائدية $12\\pi$ تحت تبليطه $(2,4,5)$، وزمرة التشاكلات الذاتية العظمى $S_5$. وتوفّر أنابيبه اللونية إحداثياتٍ للزمكان وللحقول الكهرمغناطيسية، بينما تولِّد العقد الطوقية القابلة للتضمين قاعدةَ التماثل وتتشبّع عند الجنس أربعة."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:67
+msgid "<a0>Gravity and Spacetime Emergence</a0> extracts long-range gravity from the Frobenius–Ricci trace term $\\mathrm{tr}(q \\cdot R_{\\int})$, showing how contact geometry and the Madelung transform generate the macroscopic spacetime arena."
+msgstr "يستخرج <a0>الجاذبية وانبثاق الزمكان</a0> الجاذبيةَ بعيدة المدى من حدّ أثر فروبينيوس–ريتشي $\\mathrm{tr}(q \\cdot R_{\\int})$، مبيِّنًا كيف تولِّد هندسة التماس وتحويل مادلونغ الحلبةَ الزمكانية العيانية."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:81
+msgid "<a0>Information-Theoretic Perspectives</a0> frames QOU mechanics as Turing-complete. Confluent reductions govern the logic. The Reeb flow builds a fractal event horizon. From the derived causal-cone speed $c_q = 1/(q - 1)$ (<a1>information speed of light</a1>), the worldline Legendre transform derives rest energy $E(0) = m_{\\mathrm{in}} c_q^{2}$ unconditionally and $\\mathfrak{E}(\\beta) = \\mathfrak{m}(\\beta) c_q^{2}$ conditionally on equating kinematic inertia with static holonomy mass (<a2>mass--energy equivalence</a2>)."
+msgstr "يصوغ <a0>المنظورات المعلوماتية</a0> ميكانيكا QOU بوصفها تامة بمعنى تورنغ. فالاختزالات المتلاقية تحكم المنطق. ويبني تدفق ريب أفق حدثٍ كسيريًا. ومن سرعة المخروط السببي المشتقة $c_q = 1/(q - 1)$ (<a1>السرعة المعلوماتية للضوء</a1>)، يشتق تحويل لوجاندر على الخط العالمي طاقةَ السكون $E(0) = m_{\\mathrm{in}} c_q^{2}$ دون شرط، ويشتق $\\mathfrak{E}(\\beta) = \\mathfrak{m}(\\beta) c_q^{2}$ بشرط مساواة القصور الحركي بكتلة الهولونومي الساكنة (<a2>تكافؤ الكتلة والطاقة</a2>)."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:51
+msgid "<a0>Knots, Particles, and Confinement</a0> establishes the knot–particle dictionary used throughout the monograph: pairwise braiding from the hexagon identities, quark and nucleon derivation from pair production, the hadron algebra and its knot factorisation, the Borromean baryon $(6_3^2)$ whose stability is invariant under the three Reidemeister moves, the electroweak and Higgs sector as the even-twist torus-link triplet $\\{T(2,4), T(2,6), T(2,8)\\}$ whose Seifert genera sum to $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$, and the confinement hierarchy culminating in atomic and isotopic shells."
+msgstr "يرسي <a0>العقد والجسيمات والحبس</a0> قاموسَ العقد–الجسيمات المستخدم في أرجاء هذه الدراسة: الضفر الزوجي انطلاقًا من متطابقات السداسي، واشتقاق الكواركات والنويات من إنتاج الأزواج، وجبر الهادرونات وتحليله إلى عقد، والباريون البوروميّ $(6_3^2)$ الذي يبقى استقراره لا متغيرًا تحت حركات رايدمايستر الثلاث، والقطاع الكهروضعيف وقطاع هيغز بوصفهما ثلاثية الوصلات الطوقية ذات الالتواء الزوجي $\\{T(2,4), T(2,6), T(2,8)\\}$ التي مجموع أجناس سايفرت لها $1 + 2 + 3 = 6 = -\\chi(\\Sigma_4)$، وتراتبية الحبس التي تبلغ ذروتها في القشرات الذرية والنظائرية."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:34
+msgid "<a0>Lifting and Descent</a0> resolves global extensions of local categorical data. The quantum lifting condition states that an object admits a lift if and only if its obstruction class $\\kappa(x) \\in H^2(S, B)$ vanishes. The descent involution $\\hat{\\tau}$ decomposes the algebra into observable (descended) and pre-observable (transient) modes. The lifting obstructions reduce to the genus of the base curve: $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ with $g \\geq 1$, and the Descartes condition fixes $g = 4$. The Kummer exact sequence filtrates the obstruction space, revealing an obstruction that vanishes at the levels $n \\mid \\chi(A)$ and persists at every other level."
+msgstr "يحلّ <a0>الرفع والنزول</a0> مسألةَ التمديدات الشاملة للمعطيات الفئوية المحلية. فشرط الرفع الكمومي ينص على أن الكائن يقبل رفعًا إذا وفقط إذا انعدم صنف عائقه $\\kappa(x) \\in H^2(S, B)$. ويفكِّك التبديل الالتفافي للنزول $\\hat{\\tau}$ الجبرَ إلى أنماط قابلة للرصد (نازلة) وأنماط سابقة للرصد (عابرة). وتؤول عوائق الرفع إلى جنس منحنى القاعدة: $\\chi_{\\mathrm{eu}}(M_0) = 2 - 2g$ مع $g \\geq 1$، ويثبِّت شرطُ ديكارت $g = 4$. ويُرشِّح متتالية كومر التامة فضاءَ العوائق، كاشفًا عن عائق ينعدم عند المستويات $n \\mid \\chi(A)$ ويستمر عند كل مستوى آخر."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:63
+msgid "<a0>Mass Analysis</a0> unites the geometric and Archimedean faces into a single computational pipeline. Every elementary-particle, gauge-boson, hadron, and nuclear mass ratio derives from three calibration inputs over $\\mathbb{Q}(q)$ without empirical curve-fitting."
+msgstr "يوحِّد <a0>تحليل الكتلة</a0> الوجهين الهندسي والأرخميدي في مسار حسابي واحد. فكل نسبة كتلة لجسيم أولي، ولبوزون معياري، ولهادرون، ولنواة، تُشتَق من ثلاثة مدخلات معايرة على $\\mathbb{Q}(q)$ دون أي ملاءمة تجريبية للمنحنيات."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:83
+msgid "<a0>Measurement and Observation</a0> internalizes the observer. Observation acts as an open braid map, depositing energy equivalents into the colour fibre upon measurement."
+msgstr "يُدخِل <a0>القياس والرصد</a0> الراصدَ في البنية. فالرصد يعمل بوصفه تطبيق ضفيرة مفتوحة، يودِع مكافئات للطاقة في الليف اللوني عند القياس."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:32
+msgid "<a0>Models of QOUs</a0> examines concrete archimedean, $p$-adic, and finite-field realisations. The archimedean model maps directly to physical reality; non-archimedean models supply arithmetic analogues. This establishes the genus-four state space—Bring's surface."
+msgstr "يتناول <a0>نماذج QOU</a0> تحقيقاتٍ ملموسة أرخميدية، و$p$-أدية، وعلى حقول منتهية. فالنموذج الأرخميدي يقابل الواقع الفيزيائي مباشرة؛ والنماذج غير الأرخميدية تقدّم نظائر حسابية. وبهذا يُرسى فضاء الحالات ذو الجنس أربعة — سطح برينغ."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:74
+msgid "<a0>Molecular Construction from Nucleon Braids</a0> and <a1>Organic Chemistry from Hopf Chains</a1> extend the formalism to molecular chemistry. Water's $104.5^\\circ$ bond angle emerges from topological relaxation. Benzene's ring closure derives from the $T(2,6)$ Alexander polynomial, predicting its closure barrier from knot invariants."
+msgstr "يمدّ <a0>البناء الجزيئي من ضفائر النويات</a0> و<a1>الكيمياء العضوية من سلاسل هوبف</a1> الصياغةَ إلى الكيمياء الجزيئية. فزاوية الرابطة في الماء $104.5^\\circ$ تنبثق من الاسترخاء الطوبولوجي. وانغلاق حلقة البنزين يُشتَق من كثيرة حدود ألكسندر لـ $T(2,6)$، فيُتنبَّأ بحاجز انغلاقها من لا متغيرات العقد."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:65
+msgid "<a0>Nuclear Interactions and Binding</a0> develops the many-body interaction and operator-selection mechanism. Confluent Gröbner–Shirshov reduction in $H_n(q)$ normalises composite nuclear braids, and a semidefinite program selects the transfer operator minimising the categorical action at each vertex within the six-dimensional Bring-embeddable basis of $H_3(q)$."
+msgstr "يطوِّر <a0>التفاعلات النووية والربط</a0> آليةَ التفاعل متعدد الأجسام وانتقاء المؤثرات. فاختزال غروبنر–شيرشوف المتلاقي في $H_n(q)$ يضع الضفائر النووية المركّبة في صيغتها الناظمية، ويختار برنامجٌ شبه محدد مؤثرَ النقل الذي يصغِّر الفعل الفئوي عند كل رأس ضمن القاعدة السداسية الأبعاد القابلة للتضمين في برينغ لـ $H_3(q)$."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:72
+msgid "<a0>Physical Observations</a0> sets the framework against measured reality. Exactly three physical inputs calibrate the three degrees of freedom of $H^1 = 2W$: the scale ($m_e$), the modulus ($m_{\\mathfrak{p}}/m_e$, fixing $q_0 \\approx 1.10997858$ while the figure-eight muon-ratio pin is held on hold for rederivation; <a1>which pin the numbers use</a1>), and the orthogonal meson class ($m_{\\pi^\\pm}$). From these inputs the framework computes mass ratios, binding energies, decay $Q$-values, and the proton–neutron splitting, together with the fine-structure constant ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$), with no empirical nuclear tuning. That chapter reports the residual on each against the framework's own target of one hundredth of the experimental uncertainty: the scan-selected kaon-to-pion mass ratio meets that threshold numerically, the fine-structure constant misses by a factor of $238$ in its one-loop Schwinger form and rests on two unproved kernel premises, the muon-to-electron ratio misses by $970$, and the $\\beta$-decay $Q$-value and the neutron quantities derived from it miss by seven orders of magnitude."
+msgstr "يضع <a0>الأرصاد الفيزيائية</a0> الإطارَ في مواجهة الواقع المقيس. فثلاثة مدخلات فيزيائية بالضبط تعاير درجات الحرية الثلاث لـ $H^1 = 2W$: المقياس ($m_e$)، والمعامل ($m_{\\mathfrak{p}}/m_e$، الذي يثبِّت $q_0 \\approx 1.10997858$ بينما يبقى تثبيت نسبة الميون عبر عقدة الرقم ثمانية معلَّقًا بانتظار إعادة الاشتقاق؛ <a1>أي تثبيت تستخدمه الأرقام</a1>)، وصنف الميزونات المتعامد ($m_{\\pi^\\pm}$). ومن هذه المدخلات يحسب الإطار نسب الكتل، وطاقات الربط، وقيم $Q$ للاضمحلال، والانشطار بين البروتون والنيوترون، إلى جانب ثابت البنية الدقيقة ($1/\\alpha_{\\mathrm{EM}} \\approx 137.0360$)، دون أي ضبط نووي تجريبي. ويعرض ذلك الفصل البواقي في كلٍّ منها مقابل الهدف الذي يضعه الإطار لنفسه، وهو جزء من مئة من اللايقين التجريبي: فنسبة كتلة الكاوون إلى البيون المنتقاة بالمسح تستوفي تلك العتبة عدديًا، وثابت البنية الدقيقة يخطئها بمعامل $238$ في صيغة شفينغر ذات الحلقة الواحدة ويستند إلى مقدمتين نواتيتين غير مبرهنتين، ونسبة الميون إلى الإلكترون تخطئها بمعامل $970$، وقيمة $Q$ لاضمحلال $\\beta$ والكميات النيوترونية المشتقة منها تخطئها بسبع مراتب عشرية."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:10
+msgid "<a0>Quantum Observable Universes</a0> imposes exactly three cohomological constraints—observability, measurability, and volume—promoting the QU to a quantum observable universe (QOU). The volume axiom formalises size: the non-degenerate trace $\\int_A$ provides a volume form, so volume is not an external assumption. Self-duality within this constrained space forces the gauge group $G = \\mathrm{SU}_2(R)$, a coordinate $q$, and an ordering direction; the genus of the state space is then fixed at four by the Descartes condition rather than forced by self-duality. The QOU manifests as the archimedean tuple"
+msgstr "يفرض <a0>الأكوان الكمومية القابلة للرصد</a0> ثلاثة قيود كوهومولوجية بالضبط — قابلية الرصد، وقابلية القياس، والحجم — فيرقّي QU إلى كون كمومي قابل للرصد (QOU). وتصوغ مسلّمة الحجم مفهومَ الحجم صوريًا: فالأثر غير المتحلِّل $\\int_A$ يوفّر صيغة حجم، فلا يكون الحجم افتراضًا خارجيًا. ويفرض التناظر الذاتي (الثنوية الذاتية) ضمن هذا الفضاء المقيَّد الزمرةَ المعيارية $G = \\mathrm{SU}_2(R)$، وإحداثيًا $q$، واتجاهَ ترتيب؛ ثم يُثبَّت جنس فضاء الحالات عند أربعة بشرط ديكارت لا بفعل الثنوية الذاتية. ويتجلّى QOU في الصفّ الأرخميدي"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:4
+msgid "<a0>Quantum Universes</a0> introduces the quantum universe (QU): the algebraic skeleton encoded in the rigid triple"
+msgstr "يقدّم <a0>الأكوان الكمومية</a0> الكونَ الكمومي (QU): الهيكل الجبري المرمَّز في الثلاثية الصلبة"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:79
+msgid "<a0>Stochastic Mechanics</a0> translates the Markov trace into a stochastic process, linking the categorical aether to quantum diffusion."
+msgstr "يترجم <a0>الميكانيكا العشوائية</a0> أثرَ ماركوف إلى عملية عشوائية، رابطًا الأثيرَ الفئوي بالانتشار الكمومي."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:53
+msgid "<a0>The Eightfold Way and Flavor Structure</a0> examines how these braid configurations assemble into meson and baryon multiplets. It separates two distinct objects that share the root type $A_2$: the Coxeter quotient $W(A_2) \\cong S_3$ of three-strand braiding $H_3(q)$, which holds unconditionally by construction, and the flavour Lie algebra $\\mathfrak{sl}_3$, which enters through quantum Schur–Weyl duality only when the fibre dimension equals $N = 3$. The chapter derives the meson octet, the Borromean decuplet, the $U$-spin Coleman–Glashow and $\\Lambda$–$\\Sigma^0$ relations, and the octonionic stabilizer chain $G_2 = \\mathrm{Aut}(\\mathbb{O}) \\supset \\mathrm{SU}(3)_{\\mathrm{c}}$ that splits $\\mathrm{Im}(\\mathbb{O}) \\cong \\mathbb{R}^7$ into $1 \\oplus 3 \\oplus \\bar{3}$."
+msgstr "يتناول <a0>الطريقة الثمانية وبنية النكهة</a0> كيفية تجمّع تشكيلات الضفائر هذه في مضاعفات الميزونات والباريونات. ويفصل بين كائنين متمايزين يشتركان في نمط الجذور $A_2$: خارج قسمة كوكستر $W(A_2) \\cong S_3$ للضفر الثلاثي الخيوط $H_3(q)$، الذي يتحقق دون شرط بحكم البناء، وجبر لي للنكهة $\\mathfrak{sl}_3$، الذي لا يدخل عبر ثنوية شور–فايل الكمومية إلا حين يساوي بُعد الليف $N = 3$. ويشتق الفصل ثمانيةَ الميزونات، والعشارية البوروميّة، وعلاقات كولمان–غلاشو لـ $U$-سبين وعلاقات $\\Lambda$–$\\Sigma^0$، وسلسلة المثبِّتات الثُّمانية (الأوكتونيونية) $G_2 = \\mathrm{Aut}(\\mathbb{O}) \\supset \\mathrm{SU}(3)_{\\mathrm{c}}$ التي تجزّئ $\\mathrm{Im}(\\mathbb{O}) \\cong \\mathbb{R}^7$ إلى $1 \\oplus 3 \\oplus \\bar{3}$."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:55
+msgid "<a0>The Mass Endomorphism</a0> extracts mass from the spectral data of a single categorical endomorphism $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. Mass is a categorical invariant given by the Jones–Markov trace $\\mathrm{tr}_M$ of the Hecke mass element $\\Phi_{\\mathrm{mass}}(\\beta)$ at the Markov parameter $z = q^3/(q^2+1)$ (where the three-row weight $y_{(1^3)}$ vanishes and is resolved by the Geer–Patureau-Mirand–Turaev modified trace), paired with the complex volume $\\mathfrak{V}$ that separates binding energy ($\\mathrm{Re}\\,\\mathfrak{V}$) from the $\\beta$-decay $Q$-value ($\\mathrm{Im}\\,\\mathfrak{V}$)."
+msgstr "يستخرج <a0>تشاكل الكتلة الذاتي</a0> الكتلةَ من المعطيات الطيفية لتشاكل ذاتي فئوي واحد $\\mathcal{M}(K) \\in \\mathrm{End}_{\\mathbf{C}}(X_K)$. فالكتلة لا متغير فئوي يعطيه أثر جونز–ماركوف $\\mathrm{tr}_M$ لعنصر الكتلة الهيكي $\\Phi_{\\mathrm{mass}}(\\beta)$ عند وسيط ماركوف $z = q^3/(q^2+1)$ (حيث ينعدم وزن الصفوف الثلاثة $y_{(1^3)}$ ويُعالَج بالأثر المعدَّل لغير–باتورو-ميران–تورايف)، مقرونًا بالحجم العقدي $\\mathfrak{V}$ الذي يفصل طاقة الربط ($\\mathrm{Re}\\,\\mathfrak{V}$) عن قيمة $Q$ لاضمحلال $\\beta$ ($\\mathrm{Im}\\,\\mathfrak{V}$)."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:7
+msgid "$ open"
+msgstr "$ مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:10
+msgid "$\\alpha_{\\mathrm{EM}}^{-1} = 137.035999127$ ($-0.365\\;\\mathrm{ppb}$, $-2.38\\,\\sigma$ Form B; $-0.024\\;\\mathrm{ppb}$, $-0.16\\,\\sigma$ Form C vs CODATA 2022); $\\alpha_s(M_Z)$ open"
+msgstr "$\\alpha_{\\mathrm{EM}}^{-1} = 137.035999127$ ($-0.365\\;\\mathrm{ppb}$، $-2.38\\,\\sigma$ الصيغة B؛ $-0.024\\;\\mathrm{ppb}$، $-0.16\\,\\sigma$ الصيغة C مقابل CODATA 2022)؛ $\\alpha_s(M_Z)$ مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:10
+msgid "$\\alpha_{\\mathrm{EM}}$ Conditional ($2$ kernel premises); $\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ Proved ($M_Z$ running Conjectural); $\\alpha_s$ Open"
+msgstr "$\\alpha_{\\mathrm{EM}}$ مشروط ($2$ مقدمتان نواتيتان)؛ $\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ مبرهَن (الجريان إلى $M_Z$ حدسي)؛ $\\alpha_s$ مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:7
+msgid "$\\Delta m_{21}^2,"
+msgstr "$\\Delta m_{21}^2,"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
+msgid "$\\gamma_+\\gamma_-$ spans the six-element basis of $H_3(q)$ (<a0>pair production</a0>)"
+msgstr "$\\gamma_+\\gamma_-$ يولِّد القاعدة السداسية العناصر لـ $H_3(q)$ (<a0>إنتاج الأزواج</a0>)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:8
+msgid "$\\mathcal{B}_3(\\mathfrak{u}\\mathfrak{u}\\mathfrak{d})$ and $\\mathcal{B}_3(\\mathfrak{u}\\mathfrak{d}\\mathfrak{d})$"
+msgstr "$\\mathcal{B}_3(\\mathfrak{u}\\mathfrak{u}\\mathfrak{d})$ و$\\mathcal{B}_3(\\mathfrak{u}\\mathfrak{d}\\mathfrak{d})$"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:8
+msgid "$\\mathrm{net}(\\mathfrak{p}) = +0.9991$, $\\mathrm{net}(\\mathfrak{n}) = +0.8108$ ($\\Delta\\mathrm{net} = -0.1883$; <a0>typed crossings</a0>) | $m_{\\mathfrak{p}}/m_e$ modulus pin; $\\Delta m_{np}$ conditional ($-35.33\\%$)"
+msgstr "$\\mathrm{net}(\\mathfrak{p}) = +0.9991$، $\\mathrm{net}(\\mathfrak{n}) = +0.8108$ ($\\Delta\\mathrm{net} = -0.1883$؛ <a0>التقاطعات المنمَّطة</a0>) | $m_{\\mathfrak{p}}/m_e$ مثبِّت المعامل؛ $\\Delta m_{np}$ مشروط ($-35.33\\%$)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "$\\mathrm{tr}_M(V^3) = 0.998562\\ldots$; unique feasible neutral word up to $10$ crossings (<a0>Borromean baryon</a0>)"
+msgstr "$\\mathrm{tr}_M(V^3) = 0.998562\\ldots$؛ الكلمة المحايدة الممكنة الوحيدة حتى $10$ تقاطعات (<a0>الباريون البوروميّ</a0>)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+msgid "$\\sigma_0^2 \\in B_2$ (Hopf class); $(3,4)$ fusion channel"
+msgstr "$\\sigma_0^2 \\in B_2$ (صنف هوبف)؛ قناة الاندماج $(3,4)$"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:12
+msgid "$|\\theta_{\\mathrm{QCD}}| < 10^{-10}$ open"
+msgstr "$|\\theta_{\\mathrm{QCD}}| < 10^{-10}$ مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:5
+msgid "$1$ Calibration pin ($m_e$); $1$ Conditional ($m_\\tau/m_e$); $1$ On hold / Open ($m_\\mu/m_e$)"
+msgstr "$1$ مثبِّت معايرة ($m_e$)؛ $1$ مشروط ($m_\\tau/m_e$)؛ $1$ معلَّق / مفتوح ($m_\\mu/m_e$)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:6
+msgid "$2$ Calibration pins ($m_{\\mathfrak{p}}/m_e$, $m_{\\pi^\\pm}$); $2$ Selected / Conditional ($m_{K^\\pm}/m_{\\pi^\\pm}$, $\\Delta m_{np}$); Lagrangian and $c, b, t$ Open"
+msgstr "$2$ مثبِّتا معايرة ($m_{\\mathfrak{p}}/m_e$، $m_{\\pi^\\pm}$)؛ $2$ مُنتقى / مشروط ($m_{K^\\pm}/m_{\\pi^\\pm}$، $\\Delta m_{np}$)؛ اللاغرانجي و$c, b, t$ مفتوحة"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:13
+msgid "$3$ calibration pins, $0$ fitted parameters"
+msgstr "$3$ مثبِّتات معايرة، $0$ وسائط ملاءَمة"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+msgid "$B = 0$ quark--antiquark closure"
+msgstr "انغلاق كوارك–مضاد كوارك بـ $B = 0$"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:6
+msgid "$m_{\\mathfrak{p}}/m_e$ (input $2$, pins $q_0^{(p)}$); $m_{\\pi^\\pm}$ (input $3$); $m_{K^\\pm}/m_{\\pi^\\pm}$ $+51.4\\;\\mathrm{ppb}$ ($< 0.002\\,\\sigma$, selected $(3,4)$ pair); $\\Delta m_{np}$ $-35.33\\%$; $c, b, t$ open"
+msgstr "$m_{\\mathfrak{p}}/m_e$ (المُدخَل $2$، يثبِّت $q_0^{(p)}$)؛ $m_{\\pi^\\pm}$ (المُدخَل $3$)؛ $m_{K^\\pm}/m_{\\pi^\\pm}$ $+51.4\\;\\mathrm{ppb}$ ($< 0.002\\,\\sigma$، الزوج $(3,4)$ المنتقى)؛ $\\Delta m_{np}$ $-35.33\\%$؛ $c, b, t$ مفتوحة"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+msgid "$m_{\\pi^\\pm}$ fixes meson scale; $m_{K^\\pm}/m_{\\pi^\\pm} = 3.5371186$ ($+51.4\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>hadron spectrum</a0>)"
+msgstr "$m_{\\pi^\\pm}$ يثبِّت مقياس الميزونات؛ $m_{K^\\pm}/m_{\\pi^\\pm} = 3.5371186$ ($+51.4\\;\\mathrm{ppb}$، $< 0.002\\,\\sigma$؛ <a0>طيف الهادرونات</a0>)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+msgid "$m_{\\pi^\\pm}$ scale pin; $m_{K^\\pm}/m_{\\pi^\\pm}$ selected / conditional"
+msgstr "$m_{\\pi^\\pm}$ مثبِّت المقياس؛ $m_{K^\\pm}/m_{\\pi^\\pm}$ مُنتقى / مشروط"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:5
+msgid "$m_e$ exact (input $1$); $m_\\tau/m_e = 3477.44$ ($+61.1\\;\\mathrm{ppm}$, $+0.92\\,\\sigma$ CODATA / $+0.44\\,\\sigma$ PDG); $m_\\mu$ $+211.2\\;\\mathrm{ppb}$ ($+9.70\\,\\sigma$; <a0>pin status</a0>)"
+msgstr "$m_e$ دقيق (المُدخَل $1$)؛ $m_\\tau/m_e = 3477.44$ ($+61.1\\;\\mathrm{ppm}$، $+0.92\\,\\sigma$ CODATA / $+0.44\\,\\sigma$ PDG)؛ $m_\\mu$ $+211.2\\;\\mathrm{ppb}$ ($+9.70\\,\\sigma$؛ <a0>حالة التثبيت</a0>)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:5
+msgid "$m_e$ sets energy unit; quadratic Koide resolvent under singlet--doublet equipartition gives $m_\\tau/m_e$; $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ held for rederivation on the two-component link ladder ($e = \\sigma_0\\sigma_1\\sigma_0$, $\\mu = \\sigma_0^4\\sigma_1^{-1}$, $\\tau = \\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:11
+msgid "$v_{\\mathrm{weak}} = 246.21964\\;\\mathrm{GeV}$ ($-29.4\\;\\mathrm{ppb}$, $-0.11\\,\\sigma$ vs $G_F$); $m_H \\approx 125.1\\text{--}125.5\\;\\mathrm{GeV}$ (prefactor open)"
+msgstr "$v_{\\mathrm{weak}} = 246.21964\\;\\mathrm{GeV}$ ($-29.4\\;\\mathrm{ppb}$، $-0.11\\,\\sigma$ مقابل $G_F$)؛ $m_H \\approx 125.1\\text{--}125.5\\;\\mathrm{GeV}$ (المعامل المسبق مفتوح)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:11
+msgid "$v_{\\mathrm{weak}}$ Conditional; $m_H$ Conjectural / Open"
+msgstr "$v_{\\mathrm{weak}}$ مشروط؛ $m_H$ حدسي / مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+msgid "$V(k)^3 = (\\sigma_k\\sigma_{k+1}^{-1})^3$; at most $3\\lfloor A/2 \\rfloor$ pair bonds"
+msgstr "$V(k)^3 = (\\sigma_k\\sigma_{k+1}^{-1})^3$؛ على الأكثر $3\\lfloor A/2 \\rfloor$ رابطة زوجية"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$ inside $\\gamma_+\\gamma_-$"
+msgstr "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$ داخل $\\gamma_+\\gamma_-$"
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:49
+msgid "1. Braid to algebra. Replacing each $\\sigma_1^{-1}$ by $\\sigma_1 - h$    and reducing with $\\sigma_i^2 = h\\sigma_i + 1$ leaves a combination of    the six basis elements $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ of $H_3(q)$ with    coefficients in $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. The Markov trace sends these six elements to    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to    $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. Blocks. The same rational function is    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ over    $\\lambda = (3), (2,1), (1^3)$, with    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ and $y_{(1^3)} = 0$. The sign    block carries no weight: this is the trace radical of $H_3(q)$    (<a0>Gram degeneracy</a0>) seen in one    line. 4. Number. Substituting $q_0$ gives $0.998562\\ldots$. This is the    rational function through which the proton-to-electron ratio pins    $q_0$ (<a1>which pin the numbers use</a1>)."
+msgstr "1. من الضفيرة إلى الجبر. باستبدال كل $\\sigma_1^{-1}$ بـ $\\sigma_1 - h$    والاختزال باستخدام $\\sigma_i^2 = h\\sigma_i + 1$ يتبقّى تركيب من    عناصر القاعدة الستة $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ لـ $H_3(q)$ بمعاملات    في $\\mathbb{Z}[q, q^{-1}]$. 2. الأثر. يرسل أثر ماركوف هذه العناصر الستة إلى    $1, z, z, z^2, z^2, z(hz+1)$، ويؤول المجموع إلى    $$\\mathrm{tr}_M(V^3) = \\frac{4 + h^2 - 3h^4 - h^6}{h^2 + 4}.$$ 3. الكتل. الدالة الكسرية نفسها هي    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ على    $\\lambda = (3), (2,1), (1^3)$، مع    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$،    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ و$y_{(1^3)} = 0$. فكتلة الإشارة    لا تحمل أي وزن: وهذا هو جذر الأثر لـ $H_3(q)$    (<a0>تحلّل غرام</a0>) مرئيًا في سطر    واحد. 4. العدد. بالتعويض بـ $q_0$ نحصل على $0.998562\\ldots$. وهذه هي    الدالة الكسرية التي تثبِّت عبرها نسبةُ البروتون إلى الإلكترون    $q_0$ (<a1>أي تثبيت تستخدمه الأرقام</a1>)."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:43
+msgid "A worked miniature. Write $h = q - q^{-1}$, so that the quadratic relation reads $\\sigma_i^2 = h\\sigma_i + 1$ and $\\sigma_i^{-1} = \\sigma_i - h$, and let $z = q^3/(q^2+1)$ be the Markov parameter. Take the three-strand word $V^3 = (\\sigma_0\\sigma_1^{-1})^3$, the core of the Borromean rings, and follow it along the route above."
+msgstr "مثال مصغَّر محلول. لنكتب $h = q - q^{-1}$، بحيث تصير العلاقة التربيعية $\\sigma_i^2 = h\\sigma_i + 1$ و$\\sigma_i^{-1} = \\sigma_i - h$، وليكن $z = q^3/(q^2+1)$ وسيط ماركوف. لنأخذ الكلمة ثلاثية الخيوط $V^3 = (\\sigma_0\\sigma_1^{-1})^3$، نواة حلقات بوروميو، ونتتبّعها على المسار المذكور أعلاه."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:47
+msgid "Active computations fix the aether modulus $q_0 \\approx 1.10997858$ solely on the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$. The figure-eight relation above is held on hold as an open rederivation target on the two-component link ladder, so evaluating $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ against the measured $m_\\mu/m_e$ serves as a forward comparison ($+211.2\\;\\mathrm{ppb}$, corresponding to an $11.6\\;\\mathrm{ppb}$ shift in $q_0$; <a0>which pin the numbers use</a0>)."
+msgstr "تثبِّت الحسابات الجارية معاملَ الأثير $q_0 \\approx 1.10997858$ استنادًا حصرًا إلى نسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$. أما علاقة عقدة الرقم ثمانية المذكورة أعلاه فمعلَّقة بوصفها هدفًا مفتوحًا لإعادة الاشتقاق على سلَّم الوصلات ذات المركّبتين، ولذا فإن تقييم $\\mathrm{Vol}(4_1)/\\hbar_{q_0}^{2}$ مقابل القيمة المقيسة لـ $m_\\mu/m_e$ يؤدي دور مقارنة استشرافية ($+211.2\\;\\mathrm{ppb}$، بما يقابل إزاحة قدرها $11.6\\;\\mathrm{ppb}$ في $q_0$؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
+msgid "Algebra proved; photon weights $\\pm q^{\\pm 1}h$ ruled"
+msgstr "الجبر مبرهَن؛ أوزان الفوتون $\\pm q^{\\pm 1}h$ معتمدة"
+
+#: folio/quantum-observable-universe/introduction/intro-substrate-parameter.md:10
+msgid "and the parameter $q$ that labels the family is the aether parameter (<a0>definition</a0>). On $\\mathrm{SU}(2)$, with left-invariant forms $\\omega_1,\\omega_2,\\omega_3$ and the Hopf fibre $S^1 \\to S^3 \\to S^2$ generated by the vector field $\\xi$ dual to $\\omega_3$, the projection $\\pi_V$ keeps only the fibre component: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>Reeb vector on $\\mathrm{SU}(2)$</a1>). At $q = 1$ the operator $d_q$ is the ordinary derivative and the classical calculus returns. Away from $q = 1$ every construction in the paper acquires a $q$-dependence, and a single small quantity,"
+msgstr "والوسيط $q$ الذي يعلِّم العائلة هو وسيط الأثير (<a0>التعريف</a0>). وعلى $\\mathrm{SU}(2)$، مع الصيغ اللامتغيرة يسارًا $\\omega_1,\\omega_2,\\omega_3$ وليف هوبف $S^1 \\to S^3 \\to S^2$ المولَّد بالحقل المتجهي $\\xi$ الثنوي لـ $\\omega_3$، لا يُبقي الإسقاط $\\pi_V$ إلا على مركّبة الليف: $\\pi_V(df) = \\xi(f)\\,\\omega_3$ (<a1>متجه ريب على $\\mathrm{SU}(2)$</a1>). وعند $q = 1$ يكون المؤثر $d_q$ هو المشتقة العادية ويعود الحسبان الكلاسيكي. وبعيدًا عن $q = 1$ يكتسب كل بناء في الورقة اعتمادًا على $q$، وثمة كمية صغيرة واحدة،"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:6
+msgid "Antisymmetric pair wedge $\\Lambda^2\\mathbf{5}$ and cubic anomaly"
+msgstr "الإسفين الزوجي المتناظر تضادًا $\\Lambda^2\\mathbf{5}$ والشذوذ التكعيبي"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:3
+msgid "Assumed input or open obligation (Assumed / Open)"
+msgstr "مُدخَل مفترَض أو التزام مفتوح (مفترَض / مفتوح)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:12
+msgid "Bar-involution $q \\mapsto q^{-1}$ forces a real framing phase whenever the colour-singlet sector is CP-even; discharging CP-evenness requires open $\\mathrm{SU}(3)_{\\mathrm{c}}$ closure"
+msgstr "يفرض التبديل الالتفافي للقضيب $q \\mapsto q^{-1}$ طورَ تأطير حقيقيًا متى كان قطاع المفرد اللوني زوجيًا بالنسبة إلى CP؛ وإثبات الزوجية بالنسبة إلى CP يتطلب انغلاق $\\mathrm{SU}(3)_{\\mathrm{c}}$ وهو مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:3
+msgid "Braid or Hecke datum"
+msgstr "معطى ضفيرة أو هيكه"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:10
+msgid "Bring--Schwinger fixed point $1/\\alpha = q[9]_q[10]_q + \\tfrac{2g}{4\\pi(g-1)} + \\alpha H(1 - h^2\\alpha) + \\Delta_2$ with one-loop $(1 - h^2\\alpha)$ proved (<a0>EM fixed point</a0>); neutral-lepton hypercharge theorem; <a1>categorical $\\theta_W$</a1>"
+msgstr "نقطة برينغ–شفينغر الثابتة $1/\\alpha = q[9]_q[10]_q + \\tfrac{2g}{4\\pi(g-1)} + \\alpha H(1 - h^2\\alpha) + \\Delta_2$ مع إثبات حدّ الحلقة الواحدة $(1 - h^2\\alpha)$ (<a0>النقطة الثابتة الكهرمغناطيسية</a0>)؛ مبرهنة الشحنة الفائقة للبتون المحايد؛ <a1>$\\theta_W$ الفئوية</a1>"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:92
+msgid "Calibration. The three calibration inputs and the standard against which every comparison is judged are stated in <a0>Mathematics and measurement</a0> above; every other mass ratio, binding energy, and coupling is computed rather than fitted."
+msgstr "المعايرة. مدخلات المعايرة الثلاثة والمعيار الذي يُحكَم به على كل مقارنة مذكورة في <a0>الرياضيات والقياس</a0> أعلاه؛ وكل نسبة كتلة أخرى، وطاقة ربط، وثابت اقتران، محسوبة لا ملاءَمة."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:5
+msgid "Categorical separation of the two $\\mathrm{U}(1)$ factors and scale running from $\\tfrac{3}{8}$ to $M_Z$ (Conditional / Open)."
+msgstr "الفصل الفئوي بين عاملَي $\\mathrm{U}(1)$ وجريان المقياس من $\\tfrac{3}{8}$ إلى $M_Z$ (مشروط / مفتوح)."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
+msgid "Central $\\mathrm{U}(1)$ neutral generator"
+msgstr "المولِّد المحايد المركزي لـ $\\mathrm{U}(1)$"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:5
+msgid "Charged lepton masses ($m_e, m_\\mu, m_\\tau$)"
+msgstr "كتل اللبتونات المشحونة ($m_e, m_\\mu, m_\\tau$)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
+msgid "Chiral four-term photons $\\gamma_\\pm$"
+msgstr "فوتونات رباعية الحدود يدوية $\\gamma_\\pm$"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:8
+msgid "CKM quark mixing ($\\theta_{12}, \\theta_{23}, \\theta_{13}, \\delta_{\\mathrm{CKM}}$)"
+msgstr "مزج الكواركات CKM ($\\theta_{12}, \\theta_{23}, \\theta_{13}, \\delta_{\\mathrm{CKM}}$)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:8
+msgid "Colour-singlet $B = 1$ closure"
+msgstr "انغلاق مفرد لوني بـ $B = 1$"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:3
+msgid "Comparison at $q = q_0^{(p)}$"
+msgstr "المقارنة عند $q = q_0^{(p)}$"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:8
+msgid "comprising a rigid monoidal category $\\mathbf{C}$, a Frobenius–Hopf object $A$, and a fibre functor $\\tau$. The Frobenius trace $\\int_A \\colon A \\to \\mathbf{1}$ acts as categorical integration, assigning a scalar to each algebra element. Coupled with Kähler differentials, it supplies the algebra with both integration and differentiation. The Frobenius self-duality $A \\cong A^{\\vee}$ guarantees their compatibility: integrating then differentiating agrees with differentiating then integrating. Information is conserved. From this triple come the Frobenius relation, the dagger involution, and the Tannaka–Krein reconstruction of the symmetry group."
+msgstr "المؤلَّفة من فئة أحادية الشكل صلبة $\\mathbf{C}$، وكائن فروبينيوس–هوبف $A$، ودالّي الألياف $\\tau$. ويعمل أثر فروبينيوس $\\int_A \\colon A \\to \\mathbf{1}$ بوصفه تكاملًا فئويًا، يسند قيمة قياسية إلى كل عنصر من عناصر الجبر. وباقترانه بتفاضليات كيلر، يزوِّد الجبرَ بالتكامل والتفاضل معًا. وتضمن الثنوية الذاتية لفروبينيوس $A \\cong A^{\\vee}$ توافقهما: فالتكامل ثم التفاضل يتفق مع التفاضل ثم التكامل. والمعلومات محفوظة. ومن هذه الثلاثية تنشأ علاقة فروبينيوس، والتبديل الالتفافي الخنجري، وإعادة بناء زمرة التناظر وفق تاناكا–كرين."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:3
+msgid "Count"
+msgstr "العدد"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:9
+msgid "Coxeter quotient $W(A_2) \\cong S_3$ of $H_3(q)$ holds unconditionally; first-order Gell-Mann--Okubo, Coleman--Glashow, and decuplet equal-spacing linear combinations vanish identically for any one-spurion $\\mathbf{1} \\oplus \\mathbf{8}$ breaking (<a0>Eightfold Way</a0>)."
+msgstr "خارج قسمة كوكستر $W(A_2) \\cong S_3$ لـ $H_3(q)$ يتحقق دون شرط؛ والتراكيب الخطية من الرتبة الأولى لغيل-مان–أوكوبو، وكولمان–غلاشو، والتباعد المتساوي في العشارية، تنعدم تطابقيًا لأي كسر بمحفِّز زائف واحد $\\mathbf{1} \\oplus \\mathbf{8}$ (<a0>الطريقة الثمانية</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:6
+msgid "Decomposition $\\mathbf{5} = C \\oplus V$ into colour triplet plus weak doublet is taken as the starting module; Fermi antisymmetry on matter pairs is a hypothesis; vector-like $\\mathbf{5} \\oplus \\mathbf{\\bar 5}$ also cancels the cubic trace and is not yet excluded beyond a single-parity slice."
+msgstr "يؤخذ التفكيك $\\mathbf{5} = C \\oplus V$ إلى ثلاثية لونية زائد مزدوجة ضعيفة بوصفه الوحدة (المودول) الابتدائية؛ والتناظر المضاد لفيرمي على أزواج المادة فرضية؛ والتمثيل الشبيه بالمتجهي $\\mathbf{5} \\oplus \\mathbf{\\bar 5}$ يلغي هو أيضًا الأثر التكعيبي ولم يُستبعَد بعد فيما يتجاوز شريحة أحادية الزوجية."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:9
+msgid "Derivation of the rank-$3$ flavour module $W$ without postulating its dimension; strange mass scale and second-order $\\mathcal{O}(\\varepsilon^2)$ multiplet splittings (Open)."
+msgstr "اشتقاق وحدة النكهة $W$ ذات الرتبة $3$ دون افتراض بُعدها؛ ومقياس كتلة الكوارك الغريب وانشطارات المضاعفات من الرتبة الثانية $\\mathcal{O}(\\varepsilon^2)$ (مفتوح)."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:3
+msgid "Derivation status"
+msgstr "حالة الاشتقاق"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:1
+msgid "Each row separates algebraic identities established unconditionally over a generic commutative ring from structural definitions or hypotheses that are assumed as inputs or open (<a0>The Eightfold Way and Flavor Structure</a0>; <a1>Standard Model Realisation</a1>)."
+msgstr "يفصل كل صف بين المتطابقات الجبرية المُثبتة دون شرط على حلقة إبدالية عامة، والتعريفات أو الفرضيات البنيوية المفترضة مدخلاتٍ أو التي لا تزال مفتوحة (<a0>الطريقة الثمانية وبنية النكهة</a0>؛ <a1>تحقيق النموذج القياسي</a1>)."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:9
+msgid "Eightfold multiplets and first-order mass relations"
+msgstr "مضاعفات الطريقة الثمانية وعلاقات الكتلة من الرتبة الأولى"
+
+#: folio/quantum-observable-universe/introduction/intro.md:37
+msgid "Einstein taught that geometry and mass are bound together: spacetime is not a passive stage on which matter performs, but a participant shaped by the matter it contains. The motivating hope here is that a similar bond holds one level down, between the algebra of processes and the mass and interactions of what those processes describe. The algebraic counterpart of curvature is torsion — the failure of two operations to commute — and the paper asks how much of the structure of particles that failure can carry. Gravity itself is taken up in its own chapter (<a0>Gravity and Spacetime Emergence</a0>)."
+msgstr "علّمنا أينشتاين أن الهندسة والكتلة مترابطتان: فالزمكان ليس مسرحًا سلبيًا تؤدي عليه المادة دورها، بل مشاركٌ تشكّله المادة التي يحتويها. والأمل الدافع هنا أن رابطة مماثلة تقوم على مستوى أعمق، بين جبر العمليات وبين كتلة ما تصفه تلك العمليات وتفاعلاته. والنظير الجبري للانحناء هو الالتواء — إخفاق عمليتين في التبادل — والورقة تتساءل عن مقدار ما يستطيع ذلك الإخفاق حمله من بنية الجسيمات. أما الجاذبية نفسها فتُتناوَل في فصلها الخاص (<a0>الجاذبية وانبثاق الزمكان</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:11
+msgid "Electroweak scale and Higgs mass ($v_{\\mathrm{weak}}, m_H$)"
+msgstr "المقياس الكهروضعيف وكتلة هيغز ($v_{\\mathrm{weak}}, m_H$)"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:10
+msgid "Essentiality of $\\partial F$ is a topological stability premise; complement involution $k \\mapsto 4 - k$ pairs $3 \\leftrightarrow 7$ into $\\lfloor g/2 \\rfloor = 2$ unoriented curve types unless Seifert-side orientation is fixed, and $T(3,4)$ also passes the curve filter (Conditional / Open)."
+msgstr "جوهرية $\\partial F$ مقدمة استقرار طوبولوجية؛ والتبديل الالتفافي المتمِّم $k \\mapsto 4 - k$ يزاوج $3 \\leftrightarrow 7$ في $\\lfloor g/2 \\rfloor = 2$ من أنماط المنحنيات غير الموجَّهة ما لم يُثبَّت التوجيه من جهة سايفرت، كما أن $T(3,4)$ يجتاز مرشِّح المنحنيات أيضًا (مشروط / مفتوح)."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:3
+msgid "Established over generic commutative rings (Proved)"
+msgstr "مُثبَت على حلقات إبدالية عامة (مبرهَن)"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:7
+msgid "Even exterior algebra $\\Lambda^{\\mathrm{even}}K^5 = \\Lambda^0 \\oplus \\Lambda^2 \\oplus \\Lambda^4$ has dimension $1 + 10 + 5 = 16$ and Hodge-identifies $\\Lambda^4 K^5 \\cong \\mathbf{\\bar 5}$, assembling one chiral generation with $\\nu_R$ (<a0>even-strand generation</a0>)."
+msgstr "للجبر الخارجي الزوجي $\\Lambda^{\\mathrm{even}}K^5 = \\Lambda^0 \\oplus \\Lambda^2 \\oplus \\Lambda^4$ البُعد $1 + 10 + 5 = 16$، ويطابق وفق هودج $\\Lambda^4 K^5 \\cong \\mathbf{\\bar 5}$، فيجمِّع جيلًا يدويًا واحدًا مع $\\nu_R$ (<a0>جيل الخيوط الزوجية</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:7
+msgid "Even-strand chiral generation $\\mathbf{1} \\oplus \\Lambda^2\\mathbf{5} \\oplus \\mathbf{\\bar 5}$"
+msgstr "الجيل اليدوي ذو الخيوط الزوجية $\\mathbf{1} \\oplus \\Lambda^2\\mathbf{5} \\oplus \\mathbf{\\bar 5}$"
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:1
+msgid "Everything described so far is mathematics. The words electron, proton, mass and binding energy name constructions inside the model, and a statement about them is a statement about those constructions. The physical content of the paper is located in one place: where a quantity computed in the model is set beside a measured one — the CODATA fundamental constants, the Particle Data Group tables, the AME2020 atomic-mass evaluation. Those comparisons are the empirical claims, and the <a0>Physical Observations</a0> chapter collects them."
+msgstr "كل ما وُصف حتى الآن رياضيات. فكلمات الإلكترون، والبروتون، والكتلة، وطاقة الربط تسمّي إنشاءات داخل النموذج، والعبارة عنها عبارةٌ عن تلك الإنشاءات. أما المحتوى الفيزيائي للورقة فيقع في موضع واحد: حيث توضع كمية محسوبة في النموذج إلى جانب كمية مقيسة — الثوابت الأساسية في CODATA، وجداول مجموعة بيانات الجسيمات (Particle Data Group)، وتقييم الكتل الذرية AME2020. وتلك المقارنات هي الادعاءات التجريبية، ويجمعها فصل <a0>الأرصاد الفيزيائية</a0>."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:5
+msgid "Existence of one electrically neutral lepton forces $Q = T_3 + \\tfrac{1}{6}Y_0$, quark charges $(+\\tfrac{2}{3}, -\\tfrac{1}{3})$, and $\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ (<a0>neutral lepton fixes charges</a0>)."
+msgstr "وجود لبتون واحد محايد كهربائيًا يفرض $Q = T_3 + \\tfrac{1}{6}Y_0$، وشحنات الكواركات $(+\\tfrac{2}{3}, -\\tfrac{1}{3})$، و$\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ (<a0>اللبتون المحايد يثبِّت الشحنات</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:8
+msgid "First-generation quark state separation ($8$ states)"
+msgstr "فصل حالات كواركات الجيل الأول ($8$ حالات)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:3
+msgid "Framework status"
+msgstr "حالة الإطار"
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:13
+msgid "From braids to knots. Joining the ends of a braid closes it into a knot or link. A theorem of Jones and Ocneanu gives a unique normalised trace on $H_n(q)$ compatible with closing, the Markov trace $\\mathrm{tr}_M$, and evaluated on a closed braid it is the Jones polynomial $J_K(q)$ (<a0>Markov trace</a0>). Each knot thus receives a rational function of $q$."
+msgstr "من الضفائر إلى العقد. يؤدي وصل طرفَي ضفيرة إلى إغلاقها في عقدة أو وصلة. وتعطي مبرهنةٌ لجونز وأوكنيانو أثرًا مُنظَّمًا وحيدًا على $H_n(q)$ متوافقًا مع الإغلاق، هو أثر ماركوف $\\mathrm{tr}_M$، وعند تقييمه على ضفيرة مغلقة يكون كثيرةَ حدود جونز $J_K(q)$ (<a0>أثر ماركوف</a0>). وبهذا تتلقى كل عقدة دالة كسرية في $q$."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:29
+msgid "From many candidates to one element. Which element of the algebra represents a given composite is not chosen by hand. Candidates are built by pair production from photons, and a semidefinite program over the Frobenius pairing selects among them; its dual variables record which blocks the selected state saturates (<a0>confinement program</a0>). Where this selection is complete and where it is still open is recorded composite by composite in the nuclear and mass chapters."
+msgstr "من مرشحين كثيرين إلى عنصر واحد. لا يُختار يدويًا العنصرُ من الجبر الذي يمثّل مركّبًا معيّنًا. فالمرشحون يُبنَون بإنتاج الأزواج من الفوتونات، ويختار بينهم برنامج شبه محدد على اقتران فروبينيوس؛ وتسجّل متغيراته الثنوية الكتلَ التي تشبعها الحالة المختارة (<a0>برنامج الحبس</a0>). وأين يكتمل هذا الانتقاء وأين لا يزال مفتوحًا مدوَّنٌ مركّبًا مركّبًا في الفصول النووية وفصول الكتلة."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:20
+msgid "From one trace to finitely many pieces. The algebra $H_n(q)$ splits into matrix blocks indexed by the partitions $\\lambda$ of $n$, exactly as $\\mathbb{C}[S_n]$ does at $q = 1$. On each block the trace is an ordinary matrix trace, the character $\\chi_\\lambda$, so the Markov trace becomes a finite weighted sum $\\mathrm{tr}_M = \\sum_\\lambda y_\\lambda \\chi_\\lambda$ — the Fourier decomposition of the trace over the irreducible blocks (<a0>Wedderburn decomposition</a0>)."
+msgstr "من أثر واحد إلى قطع منتهية العدد. ينقسم الجبر $H_n(q)$ إلى كتل مصفوفية مفهرسة بتجزئات $\\lambda$ لـ $n$، تمامًا كما ينقسم $\\mathbb{C}[S_n]$ عند $q = 1$. وعلى كل كتلة يكون الأثر أثرًا مصفوفيًا عاديًا، هو الحرف (الشخصية) $\\chi_\\lambda$، فيصير أثر ماركوف مجموعًا موزونًا منتهيًا $\\mathrm{tr}_M = \\sum_\\lambda y_\\lambda \\chi_\\lambda$ — وهو تفكيك فورييه للأثر على الكتل غير القابلة للاختزال (<a0>تفكيك ويدربيرن</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:7
+msgid "From processes to braids. A configuration of strands followed through the internal time-flow traces out a braid, and composing processes composes braids. The braiding of the category therefore gives a representation of the braid group, and integrating it over surfaces lands in the Iwahori–Hecke algebra $H_n(q)$."
+msgstr "من العمليات إلى الضفائر. ترسم تشكيلةٌ من الخيوط، متتبَّعةً عبر التدفق الزمني الداخلي، ضفيرةً، وتركيبُ العمليات يركّب الضفائر. ولذا فإن ضفر الفئة يعطي تمثيلًا لزمرة الضفائر، وتكامله على السطوح يحطّ في جبر إيواهوري–هيكه $H_n(q)$."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:38
+msgid "From rational functions to numbers. Everything up to this point is algebra in the variable $q$. The last step is the archimedean realisation: substitute the measured value $q_0$ and multiply by a single unit of scale (<a0>archimedean functor</a0>)."
+msgstr "من الدوال الكسرية إلى الأعداد. كل ما سبق حتى هذه النقطة جبرٌ في المتغير $q$. والخطوة الأخيرة هي التحقيق الأرخميدي: التعويض بالقيمة المقيسة $q_0$ والضرب في وحدة مقياس واحدة (<a0>الدالّي الأرخميدي</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:13
+msgid "Full ledger in <a0>Standard Model Realisation</a0> and <a1>Physical Observations</a1>"
+msgstr "السجل الكامل في <a0>تحقيق النموذج القياسي</a0> و<a1>الأرصاد الفيزيائية</a1>"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:10
+msgid "Gauge couplings ($\\alpha_{\\mathrm{EM}}, \\sin^2\\theta_W, \\alpha_s$)"
+msgstr "ثوابت الاقتران المعيارية ($\\alpha_{\\mathrm{EM}}, \\sin^2\\theta_W, \\alpha_s$)"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:10
+msgid "Generation windings on Bring's surface $\\Sigma_4$"
+msgstr "لفّات الأجيال على سطح برينغ $\\Sigma_4$"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:6
+msgid "Gröbner normal-form net $+0.7912$; elementary confinement step"
+msgstr "صافي الصيغة الناظمية لغروبنر $+0.7912$؛ خطوة الحبس الأولية"
+
+#: folio/quantum-observable-universe/introduction/intro.md:48
+msgid "Heisenberg wrote that \"what we observe is not nature in itself but nature exposed to our method of questioning\" \\cite{heisenberg1958}. So the question is not what the universe is but what its mechanics do — how its processes compose and transform. Wigner found the effectiveness of mathematics in describing nature \"unreasonable\", a \"wonderful gift which we neither understand nor deserve\" \\cite{wigner1960}. The approach of this paper is to take that unreasonableness not as a mystery to be explained but as a principle to be axiomatised: the paper posits that the observable universe is the mathematical structure its own observations force, so that the fit between mathematics and the world is built in rather than discovered."
+msgstr "كتب هايزنبرغ أن «ما نرصده ليس الطبيعة في ذاتها، بل الطبيعة معرَّضةً لطريقتنا في التساؤل» \\cite{heisenberg1958}. فالسؤال إذن ليس ما هو الكون، بل ما تفعله ميكانيكاه — كيف تتركّب عملياته وتتحوّل. ووجد فيغنر أن فعالية الرياضيات في وصف الطبيعة «غير معقولة»، وأنها «هبة رائعة لا نفهمها ولا نستحقها» \\cite{wigner1960}. ونهج هذه الورقة هو أن تأخذ تلك اللامعقولية لا بوصفها لغزًا يُفسَّر، بل مبدأً يُصاغ في مسلّمات: فالورقة تفترض أن الكون القابل للرصد هو البنية الرياضية التي تفرضها أرصاده هو، بحيث يكون التلاؤم بين الرياضيات والعالم مبنيًا فيها لا مكتشَفًا."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:30
+msgid "Here $R_{\\int}$ denotes the Frobenius–Ricci endomorphism, $F_\\nabla$ denotes the connection curvature, and $\\psi^{\\ast}$ is the Frobenius adjoint. Varying $\\mathfrak{S}_q$ recovers quantum analogues of the Einstein, Yang–Mills, and Dirac equations."
+msgstr "هنا يرمز $R_{\\int}$ إلى تشاكل فروبينيوس–ريتشي الذاتي، ويرمز $F_\\nabla$ إلى انحناء الاتصال، و$\\psi^{\\ast}$ هو المرافق الفروبينيوسي. وبتغيير $\\mathfrak{S}_q$ نستعيد النظائر الكمومية لمعادلات أينشتاين ويانغ–ميلز وديراك."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:5
+msgid "Hypercharge mix and unrenormalised $\\sin^2\\theta_W(0)$"
+msgstr "مزج الشحنة الفائقة و$\\sin^2\\theta_W(0)$ غير المُعاد تنظيمها"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:14
+msgid "In this language, a Lagrangian forms a categorical trace. Every <a0>categorical action</a0> equals the trace of a single Lagrangian endomorphism $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ dictating the dynamics:"
+msgstr "في هذه اللغة، يشكّل اللاغرانجي أثرًا فئويًا. فكل <a0>فعل فئوي</a0> يساوي أثر تشاكل ذاتي لاغرانجي واحد $\\Phi \\in \\mathrm{End}_{\\mathbf{C}}(A)$ يملي الديناميكا:"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:3
+msgid "Invariant or comparison ($q = q_0^{(p)}$)"
+msgstr "لا متغير أو مقارنة ($q = q_0^{(p)}$)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:7
+msgid "Leading $0$ structural; mass splittings Open"
+msgstr "الرتبة الأولى $0$ بنيويًا؛ انشطارات الكتلة مفتوحة"
+
+#: folio/quantum-observable-universe/introduction/intro-substrate-parameter.md:25
+msgid "measures how far a given member of the family sits from the classical one. The same quantity reappears as the size of the commutator of position and momentum: the uncertainty relation is the measurement of a displacement along the internal time-flow, which vanishes at $q = 1$ (<a0>Heisenberg commutator</a0>)."
+msgstr "تقيس مدى بُعد فرد معيّن من العائلة عن الفرد الكلاسيكي. وتعود الكمية نفسها للظهور بوصفها مقدار مبدِّل الموضع والزخم: فعلاقة اللايقين هي قياس لإزاحة على امتداد التدفق الزمني الداخلي، وهي تنعدم عند $q = 1$ (<a0>مبدِّل هايزنبرغ</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:6
+msgid "Neutral pair-production step $V$"
+msgstr "خطوة إنتاج الأزواج المحايدة $V$"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:3
+msgid "Neutrality and positivity"
+msgstr "الحياد والموجبية"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "Neutrality proved; uniqueness enumerated ($\\le 10$ crossings)"
+msgstr "الحياد مبرهَن؛ الوحدانية مُحصاة ($\\le 10$ تقاطعات)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:7
+msgid "Neutrino masses ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)"
+msgstr "كتل النيوترينوات ($m_{\\nu_1}, m_{\\nu_2}, m_{\\nu_3}$)"
+
+#: folio/quantum-observable-universe/introduction/intro.md:140
+msgid "Noether taught that every continuous symmetry of a physical system yields a conserved quantity: invariance under rotation gives angular momentum, under translation in time gives energy, under a change of gauge gives charge. Her theorem is the bridge from the symmetries that are observed to the quantities that are measured, and it suggests why a trace should be the notion of integration here: a trace is a device for extracting one number from a symmetric process. Once the structure is deformed by the parameter of the next section, the bridge bends rather than breaks: the conserved quantities acquire corrections, and some identities that held exactly become approximate ones (<a0>Noether's theorem in the $q$-deformed setting</a0>)."
+msgstr "علّمتنا نويثر أن كل تناظر متصل لنظام فيزيائي يُنتج كميةً محفوظة: فاللاتغير تحت الدوران يعطي الزخم الزاوي، وتحت الإزاحة في الزمن يعطي الطاقة، وتحت تغيير المعيار يعطي الشحنة. ومبرهنتها هي الجسر من التناظرات المرصودة إلى الكميات المقيسة، وهي توحي بالسبب الذي يجعل الأثرَ مفهومَ التكامل هنا: فالأثر أداةٌ لاستخراج عدد واحد من عملية متناظرة. وحين تُشوَّه البنية بوسيط القسم التالي، ينحني الجسر ولا ينكسر: إذ تكتسب الكميات المحفوظة تصحيحات، وتصير بعض المتطابقات التي كانت تتحقق تمامًا متطابقاتٍ تقريبية (<a0>مبرهنة نويثر في السياق المشوَّه-$q$</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:8
+msgid "Not yet computed"
+msgstr "لم يُحسَب بعد"
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:28
+msgid "Nothing else is fitted. In particular no object — a knot, a partition, a truncation order — is chosen because it reproduces a measured value; such a choice would be a fourth calibration in disguise (<a0>calibration discipline</a0>; <a1>epistemic status of the calibrations</a1>). Because $m_e$ sets the unit by fiat, an absolute mass in MeV carries no information beyond the dimensionless ratio behind it, so the comparisons are made on ratios, binding energies, decay $Q$-values and mass splittings; the same boundary separates dimensionless $\\mathbb{Q}(q)$ clock grains and state-space moduli from empirical Compton and SI Planck length bridges (<a2>stratified spacetime, length, and distance scales</a2>)."
+msgstr "لا شيء آخر ملاءَم. وعلى وجه الخصوص، لا يُختار أي كائن — عقدة، أو تجزئة، أو رتبة بتر — لأنه يعيد إنتاج قيمة مقيسة؛ فمثل هذا الاختيار سيكون معايرةً رابعة متنكّرة (<a0>انضباط المعايرة</a0>؛ <a1>الوضع المعرفي للمعايرات</a1>). ولأن $m_e$ يحدد الوحدة بحكم الاصطلاح، فإن الكتلة المطلقة بوحدة MeV لا تحمل أي معلومة تتجاوز النسبة اللابُعدية التي وراءها، ولذا تُجرى المقارنات على النسب، وطاقات الربط، وقيم $Q$ للاضمحلال، وانشطارات الكتلة؛ والحدّ نفسه يفصل حبيبات الساعة اللابُعدية في $\\mathbb{Q}(q)$ ومعاملات فضاء الحالات عن الجسور التجريبية إلى طول كومبتون وطول بلانك في النظام الدولي للوحدات (<a2>مقاييس الزمكان والطول والمسافة الطبقية</a2>)."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:1
+msgid "Numerical columns are evaluated at $q_0^{(p)} = 1.1099785827513808\\ldots$, fixed by the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ with $h = q - q^{-1}$ and Markov parameter $z = q^3/(q^2 + 1)$ (<a0>hadron spectrum</a0>; <a1>reference atlas</a1>)."
+msgstr "تُقيَّم الأعمدة العددية عند $q_0^{(p)} = 1.1099785827513808\\ldots$، المثبَّت بنسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$، مع $h = q - q^{-1}$ ووسيط ماركوف $z = q^3/(q^2 + 1)$ (<a0>طيف الهادرونات</a0>؛ <a1>الأطلس المرجعي</a1>)."
+
+#: folio/quantum-observable-universe/introduction/intro.md:28
+msgid "One assumption is deliberately left out: that the constants of nature are constant. A physical theory usually takes its constants as fixed numbers, measured once and then held still. If they are allowed to vary — not arbitrarily, but in a controlled, algebraic way — how does that change the mechanics, or more precisely the mechanics of observation? That is the question the paper asks, and the <a0>aether parameter</a0> below is the form it takes."
+msgstr "ثمة افتراض واحد يُستبعَد عمدًا: أن ثوابت الطبيعة ثابتة. فالنظرية الفيزيائية تأخذ عادةً ثوابتها أعدادًا مثبَّتة، تُقاس مرة ثم تُترَك ساكنة. فإذا سُمح لها بأن تتغير — لا اعتباطيًا، بل بطريقة جبرية مضبوطة — فكيف يغيّر ذلك الميكانيكا، أو بعبارة أدق ميكانيكا الرصد؟ ذلك هو السؤال الذي تطرحه الورقة، و<a0>وسيط الأثير</a0> أدناه هو الصورة التي يتخذها."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:120
+msgid "One object recurs at the framework's hardest edges: an obstruction class, the precise measure of when local data fails to extend globally (<a0>lifting condition</a0>). In the $q$-deformed settings of the later chapters, questions about the smoothness of a fluid, about shortcuts in a computation and about the zeros of a zeta function are each translated into a question about a class of this kind. The translations are where the open content lies, and sharing a class does not by itself make the answers agree."
+msgstr "ثمة كائن واحد يتكرّر عند أصعب حواف الإطار: صنف العائق، وهو القياس الدقيق لمتى تُخفق المعطيات المحلية في الامتداد شاملًا (<a0>شرط الرفع</a0>). وفي السياقات المشوَّهة-$q$ في الفصول اللاحقة، تُترجَم أسئلةٌ عن نعومة مائع، وعن الاختصارات في حساب، وعن أصفار دالة زيتا، كلٌّ منها إلى سؤال عن صنف من هذا النوع. وفي هذه الترجمات يكمن المحتوى المفتوح، واشتراكها في صنف واحد لا يجعل أجوبتها متفقة في حد ذاته."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:8
+msgid "Open"
+msgstr "مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+msgid "Orthogonal meson and strange fusion ($\\pi^\\pm, K^\\pm$)"
+msgstr "الميزون المتعامد والاندماج الغريب ($\\pi^\\pm, K^\\pm$)"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:1
+msgid "Part I: Foundations. This paper's destination is a concise table of dimensionless quantities set against measured constants—lepton and meson mass ratios, the electroweak scale, the fine-structure constant—each computed from one algebraic skeleton and a single aether parameter (<a0>Table</a0>). That skeleton is the subject of Part I."
+msgstr "الجزء الأول: الأسس. وجهة هذه الورقة جدولٌ موجز لكميات لابُعدية موضوعة في مقابل الثوابت المقيسة — نسب كتل اللبتونات والميزونات، والمقياس الكهروضعيف، وثابت البنية الدقيقة — كلٌّ منها محسوب من هيكل جبري واحد ووسيط أثير واحد (<a0>الجدول</a0>). وذلك الهيكل هو موضوع الجزء الأول."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:36
+msgid "Part II: Structural Mechanics. <a0>Braids and Knots</a0> replaces continuum path integrals with discrete braid-group representations inside the Iwahori–Hecke algebra $H_n(q)$. The aether parameter $q$ fixes the crossing energy:"
+msgstr "الجزء الثاني: الميكانيكا البنيوية. يستبدل <a0>الضفائر والعقد</a0> بتكاملات المسارات المتصلة تمثيلاتٍ منفصلة لزمرة الضفائر داخل جبر إيواهوري–هيكه $H_n(q)$. ويثبِّت وسيط الأثير $q$ طاقةَ التقاطع:"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:69
+msgid "Part III: Physical Realization. <a0>Predicted Particle Spectra</a0> assigns fundamental fermions to specific knots and constructs mesons, nucleons, and the atomic shell structure from algebraic necessity."
+msgstr "الجزء الثالث: التحقيق الفيزيائي. يسند <a0>أطياف الجسيمات المتنبَّأ بها</a0> الفرميوناتِ الأساسية إلى عقد بعينها، ويبني الميزونات والنويات وبنية القشرات الذرية بمقتضى الضرورة الجبرية."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:76
+msgid "Part IV: Dynamics, Information, Emergence. <a0>Fluid Dynamics of the Brane</a0> recovers a $q$-deformed Navier–Stokes equation. Stable vortices braid as knot operators, unifying fluid and algebraic dynamics. The obstruction to blow-up collapses to a single cohomology class."
+msgstr "الجزء الرابع: الديناميكا والمعلومات والانبثاق. يستعيد <a0>ديناميكا موائع الغشاء</a0> معادلة نافييه–ستوكس مشوَّهةً-$q$. فالدوامات المستقرة تتضافر بوصفها مؤثرات عقد، موحِّدةً ديناميكا الموائع والديناميكا الجبرية. ويؤول عائق الانفجار إلى صنف كوهومولوجي واحد."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:11
+msgid "Particles are modelled as knots and links in this setting. The dictionary is a naming convention for constructions inside the model, in the way a topologist calls a particular knot \"the trefoil\": a loop with no crossings is the lightest, most elusive particle, the neutrino; a single over–under knot, the trefoil, is the electron; two loops linked once, the Hopf link, is the strong binding of quarks; three loops linked so that no two are directly joined, the Borromean rings, is the proton or neutron. The same objects can be read as vortex lines in a fluid, and the later chapters use both pictures."
+msgstr "تُنمذَج الجسيمات في هذا السياق بوصفها عقدًا ووصلات. والقاموس اصطلاح تسمية لإنشاءات داخل النموذج، على نحو ما يسمّي الطوبولوجي عقدةً بعينها «العقدة ثلاثية الفصوص»: فالحلقة الخالية من التقاطعات هي أخف الجسيمات وأكثرها مراوغة، النيوترينو؛ والعقدة ذات التقاطع الفوقي–التحتي البسيط، العقدة ثلاثية الفصوص، هي الإلكترون؛ وحلقتان متشابكتان مرة واحدة، وصلة هوبف، هما الربط القوي للكواركات؛ وثلاث حلقات متشابكة بحيث لا تتصل أي حلقتين منها مباشرةً، حلقات بوروميو، هي البروتون أو النيوترون. ويمكن قراءة الكائنات نفسها بوصفها خطوط دوامات في مائع، والفصول اللاحقة تستخدم الصورتين كلتيهما."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:9
+msgid "PMNS lepton mixing ($\\theta_{12}^\\ell, \\theta_{23}^\\ell, \\theta_{13}^\\ell, \\delta_{\\mathrm{CP}}^\\ell$)"
+msgstr "مزج اللبتونات PMNS ($\\theta_{12}^\\ell, \\theta_{23}^\\ell, \\theta_{13}^\\ell, \\delta_{\\mathrm{CP}}^\\ell$)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:6
+msgid "Proved"
+msgstr "مبرهَن"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:6
+msgid "Quark masses ($m_u, m_d, m_s, m_c, m_b, m_t$)"
+msgstr "كتل الكواركات ($m_u, m_d, m_s, m_c, m_b, m_t$)"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:89
+msgid "Reading routes. Readers mainly interested in particle and nuclear computations and their comparison with experiment can read <a0>Braids and Knots</a0>, the <a1>mass chapters</a1> and <a2>Physical Observations</a2> first, taking the axioms of Part I through the concrete dictionary $\\mathcal{C} = \\mathrm{Rep}(U_q(\\mathfrak{sl}_2))$, $A = \\mathcal{O}_q(\\mathrm{SU}(2))$. Readers interested in the axiomatics read Part I in order."
+msgstr "مسارات القراءة. يمكن للقرّاء المهتمين أساسًا بحسابات الجسيمات والنوى ومقارنتها بالتجربة أن يقرؤوا أولًا <a0>الضفائر والعقد</a0>، و<a1>فصول الكتلة</a1>، و<a2>الأرصاد الفيزيائية</a2>، متناولين مسلّمات الجزء الأول عبر القاموس الملموس $\\mathcal{C} = \\mathrm{Rep}(U_q(\\mathfrak{sl}_2))$، $A = \\mathcal{O}_q(\\mathrm{SU}(2))$. أما القرّاء المهتمون بالبناء المسلّماتي فيقرؤون الجزء الأول بالترتيب."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:12
+msgid "Reality $\\theta_{\\mathrm{QCD}} \\in \\{0, \\pi\\}$ Proved conditionally; $|\\theta_{\\mathrm{QCD}}| < 10^{-10}$ Open"
+msgstr "الحقيقية $\\theta_{\\mathrm{QCD}} \\in \\{0, \\pi\\}$ مبرهَنة شرطيًا؛ $|\\theta_{\\mathrm{QCD}}| < 10^{-10}$ مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:8
+msgid "Requires a derived three-generation flavour basis and Yukawa misalignment across generations"
+msgstr "يتطلب قاعدة نكهة مشتقة للأجيال الثلاثة وعدم انطباق يوكاوا عبر الأجيال"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:9
+msgid "Requires the same three-generation flavour basis plus a derived neutrino mass operator"
+msgstr "يتطلب قاعدة النكهة نفسها للأجيال الثلاثة زائد مؤثر كتلة نيوترينو مشتق"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:10
+msgid "Requiring the minimal Seifert surface $F \\subset \\Sigma_4$ ($g = 4$) of $T(2,n)$ to have essential separating boundary ($0 < g(F) < 4$) removes $n = 1$ and $n = 9$, leaving odd windings $n \\in \\{3, 5, 7\\}$ of count $g - 1 = 3$."
+msgstr "اشتراط أن يكون لسطح سايفرت الأصغري $F \\subset \\Sigma_4$ ($g = 4$) لـ $T(2,n)$ حدٌّ فاصل جوهري ($0 < g(F) < 4$) يستبعد $n = 1$ و$n = 9$، فيُبقي اللفّات الفردية $n \\in \\{3, 5, 7\\}$ وعددها $g - 1 = 3$."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+msgid "Ruled trace deuteron bond $6.36\\;\\mathrm{keV}$ ($-99.7\\%$); pair-bond saturation $4.293\\;\\mathrm{MeV}/A$ ($\\approx 52\\%$ of heavy $B/A$)"
+msgstr "رابطة الديوترون وفق الأثر المعتمد $6.36\\;\\mathrm{keV}$ ($-99.7\\%$)؛ تشبّع الروابط الزوجية $4.293\\;\\mathrm{MeV}/A$ ($\\approx 52\\%$ من $B/A$ للنوى الثقيلة)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:6
+msgid "Scheme-dependent $\\overline{\\mathrm{MS}}$ quark masses are not primary observables; empirical contact enters at the hadron boundary via nucleon and meson closures"
+msgstr "كتل الكواركات في مخطط $\\overline{\\mathrm{MS}}$ المعتمدة على المخطط ليست مرصودات أولية؛ والتماس التجريبي يدخل عند حدّ الهادرونات عبر انغلاقات النويات والميزونات"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:13
+msgid "Scored across all categories in <a0>Physical Observations</a0>"
+msgstr "مقيَّم عبر جميع الفئات في <a0>الأرصاد الفيزيائية</a0>"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:3
+msgid "Sector (parameters)"
+msgstr "القطاع (الوسائط)"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:3
+msgid "Sector / object"
+msgstr "القطاع / الكائن"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:7
+msgid "Selection of even over odd strand-count parity and dynamical exclusion of mirror-conjugate generations (Assumed / Open)."
+msgstr "انتقاء زوجية عدد الخيوط الزوجية على الفردية، والاستبعاد الديناميكي للأجيال المرافقة المرآوية (مفترَض / مفتوح)."
+
+#: folio/quantum-observable-universe/introduction/intro.md:12
+msgid "Some observations run deeper. Observers measure, record, and compare, and the comparisons are consistent: there is a pairing between what is observed and the instruments used. Smooth change is the rule across scales, so linear approximation describes the world from planetary orbits to particle scattering, with integration and differentiation as its native operations. Things occupy space, and that space can be measured — the universe has volume. There is the experience of choice: an observer decides what to measure and when, and the decision shapes what is recorded. Whether that experience reflects something in the structure of the world, or only ignorance of it, is a question rather than a premise; the paper returns to it when observation is treated as a process inside the structure (<a0>Measurement and Observation</a0>). Even the capacity for computation — to reason, count, and calculate — seems woven into the fabric rather than added on."
+msgstr "وبعض الأرصاد أعمق غورًا. فالراصدون يقيسون ويسجّلون ويقارنون، ومقارناتهم متّسقة: ثمة اقتران بين ما يُرصَد وبين الأدوات المستخدمة. والتغيّر السلس هو القاعدة عبر المقاييس، ولذا يصف التقريبُ الخطي العالمَ من مدارات الكواكب إلى تشتت الجسيمات، والتكامل والتفاضل عمليتاه الأصيلتان. والأشياء تشغل حيّزًا، وذلك الحيّز قابل للقياس — فللكون حجم. وثمة تجربة الاختيار: إذ يقرّر الراصد ماذا يقيس ومتى، والقرار يشكّل ما يُسجَّل. وهل تعكس تلك التجربة شيئًا في بنية العالم، أم مجرد الجهل بها، هو سؤال لا مقدمة؛ وتعود إليه الورقة حين يُعامَل الرصد بوصفه عمليةً داخل البنية (<a0>القياس والرصد</a0>). بل إن القدرة على الحوسبة نفسها — على الاستدلال والعدّ والحساب — تبدو منسوجة في النسيج لا مضافةً إليه."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:41
+msgid "Specific braids and link closures map to particle identities: the unknot $0_1$ models the neutrino, the three-strand braid $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$ closing to the positive Hopf link $T(2,2)$ models the electron (with the two-strand left trefoil $T_{2,3} = 3_1$ retained as the single-component alternative), and the least-crossing two-component three-strand links $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) and $\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (the Whitehead link), alongside the odd $(2,n)$ torus knots, model the heavier leptons. The photon is a four-term Hecke element $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. Two-photon products generate the massive spectrum. In the topological volume model, the figure-eight knot volume enters the muon-to-electron mass candidate through"
+msgstr "تقابل ضفائرُ بعينها وانغلاقات وصلات بعينها هوياتِ الجسيمات: فالعقدة البديهية $0_1$ تنمذج النيوترينو، والضفيرة ثلاثية الخيوط $\\sigma_0\\sigma_1\\sigma_0 \\in B_3$ التي تنغلق إلى وصلة هوبف الموجبة $T(2,2)$ تنمذج الإلكترون (مع الإبقاء على العقدة ثلاثية الفصوص اليسرى ثنائية الخيوط $T_{2,3} = 3_1$ بديلًا ذا مركّبة واحدة)، والوصلات ثلاثية الخيوط ذات المركّبتين والأقل تقاطعًا $\\sigma_0^4\\sigma_1^{-1}$ ($T(2,4)$) و$\\sigma_0^2\\sigma_1^{-1}\\sigma_0\\sigma_1^{-1}$ (وصلة وايتهيد)، إلى جانب العقد الطوقية الفردية $(2,n)$، تنمذج اللبتونات الأثقل. والفوتون عنصر هيكي رباعي الحدود $\\gamma = \\mathbf{1} + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$. وتولِّد حواصل ضرب الفوتونين الطيفَ الكتلي. وفي نموذج الحجم الطوبولوجي، يدخل حجمُ عقدة الرقم ثمانية في مرشَّح نسبة كتلة الميون إلى الإلكترون عبر"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:8
+msgid "Strand labels separate $\\bar{\\mathfrak{u}}$ from $\\mathfrak{d}$; colour triality $\\mathbb{Z}/3$ lies in the colour centre and supplies no flavour phase; strand slot plus dual helicity flag separates all $8$ first-generation quark states with colour-independent charges (<a0>strand-slot separation</a0>)."
+msgstr "تفصل تسميات الخيوط $\\bar{\\mathfrak{u}}$ عن $\\mathfrak{d}$؛ وثلاثية اللون $\\mathbb{Z}/3$ تقع في المركز اللوني ولا تقدّم طور نكهة؛ وموضع الخيط زائد علَم الحلزونية الثنوي يفصل جميع حالات كواركات الجيل الأول البالغة $8$ بشحنات مستقلة عن اللون (<a0>الفصل بموضع الخيط</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:12
+msgid "Strong CP angle ($\\theta_{\\mathrm{QCD}}$)"
+msgstr "زاوية CP القوية ($\\theta_{\\mathrm{QCD}}$)"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:3
+msgid "Structural ingredient"
+msgstr "المكوّن البنيوي"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:3
+msgid "Structural mechanism or observable boundary"
+msgstr "الآلية البنيوية أو حدّ المرصود"
+
+#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md:33
+msgid "Taking the real numbers as the stage is therefore a physical assumption, not a neutral convention: it asserts that every quantity has infinitely many correct digits. No finite observation can justify that assertion. Nature may be finite and bounded, with some very large $N$, or it may not. The paper does not decide this, and its models are built to work either way. A model is required to give the same answers whether it is read in a continuum or in a finite setting, as it would be on a computer, and the agreement between the two readings has to be a theorem rather than a hope. That requirement is what the extra formalism of the paper buys. The categorical computations are carried out over a general ring, and an archimedean realisation is applied only at the very end. Every number compared with experiment is reported as a cut."
+msgstr "إن اتخاذ الأعداد الحقيقية مسرحًا هو إذن افتراض فيزيائي لا اصطلاح محايد: فهو يؤكد أن لكل كمية عددًا لا نهائيًا من الأرقام الصحيحة. ولا يمكن لأي رصد منتهٍ أن يسوّغ ذلك التأكيد. فقد تكون الطبيعة منتهية ومحدودة، مع عدد $N$ كبير جدًا، وقد لا تكون. والورقة لا تحسم ذلك، ونماذجها مبنية لتعمل على أي من الوجهين. ويُشترَط في النموذج أن يعطي الأجوبة نفسها سواء قُرئ في متّصل أم في سياق منتهٍ، كما يكون على حاسوب، وأن يكون الاتفاق بين القراءتين مبرهنةً لا أملًا. وهذا الاشتراط هو ما تشتريه الصياغة الإضافية في الورقة. فالحسابات الفئوية تُجرى على حلقة عامة، ولا يُطبَّق التحقيق الأرخميدي إلا في النهاية تمامًا. وكل عدد يُقارَن بالتجربة يُعرَض بوصفه قطعًا."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:87
+msgid "The <a0>Master Reference Atlas</a0> and the <a1>Notation, Glossary, and Index of Definitions</a1> supply the formal reference data. Speculative dictionary formulations of classical open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, $\\mathrm{P}$ versus $\\mathrm{NP}$, and Collatz) are separated into a companion paper so that proved algebra in this monograph is kept distinct from unproved analogies."
+msgstr "يقدّم <a0>الأطلس المرجعي الرئيسي</a0> و<a1>الترميز والمسرد وفهرس التعريفات</a1> المعطياتِ المرجعية الصورية. أما الصياغات القاموسية التخمينية للمسائل الكلاسيكية المفتوحة (يانغ–ميلز، وفرضية ريمان، وبيرش وسوينرتون-داير، و$\\mathrm{P}$ مقابل $\\mathrm{NP}$، وكولاتز) فمفصولة في ورقة مرافقة كي يبقى الجبر المبرهَن في هذه الدراسة متمايزًا عن المماثلات غير المبرهنة."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:81
+msgid "The algebra that describes how such strands cross is the Iwahori–Hecke algebra $H_n(q)$. Its generator $\\sigma_i$ crosses strand $i$ over strand $i+1$, and the only rule beyond the braid relations is one quadratic equation,"
+msgstr "الجبر الذي يصف كيف تتقاطع هذه الخيوط هو جبر إيواهوري–هيكه $H_n(q)$. ومولِّده $\\sigma_i$ يمرّر الخيط $i$ فوق الخيط $i+1$، والقاعدة الوحيدة فيما يتجاوز علاقات الضفائر معادلةٌ تربيعية واحدة،"
+
+#: folio/quantum-observable-universe/introduction/intro.md:130
+msgid "The categorical language then recovers, as internal pieces of the structure, the concepts that describe a universe's mechanics. The Lagrangian is a trace and the action is an integral (<a0>categorical action</a0>); curvature, the gauge field, and the matter current are specific processes in the category; the Dirac operator is a connection twisted by the system's own internal time-flow (<a1>categorical Dirac operator</a1>). Each is a construction the axioms allow, not an entry borrowed from the classical dictionary."
+msgstr "ثم تستعيد اللغة الفئوية، بوصفها قطعًا داخلية من البنية، المفاهيمَ التي تصف ميكانيكا الكون. فاللاغرانجي أثر والفعل تكامل (<a0>الفعل الفئوي</a0>)؛ والانحناء، والحقل المعياري، وتيار المادة عملياتٌ بعينها في الفئة؛ ومؤثر ديراك اتصالٌ ملتوٍ بالتدفق الزمني الداخلي للنظام نفسه (<a1>مؤثر ديراك الفئوي</a1>). وكلٌّ منها إنشاءٌ تسمح به المسلّمات، لا مدخلٌ مستعار من القاموس الكلاسيكي."
+
+#: folio/quantum-observable-universe/introduction/intro.md:73
+msgid "The central thesis is that the everyday observations above, once stated carefully, single out one kind of structure: a category of processes rich enough to integrate, to differentiate, and to be measured against. Each observation becomes one ingredient. Duality — every process has a reverse — is the rigidity of the category. Consistent measurement is a fibre functor $\\tau$, which sends each object to the vector space an instrument reads. Integration is a trace: on the $\\mathrm{SU}(2)$ example it is exactly the Haar integral over the group (<a0>Frobenius pairing on $\\mathrm{SU}(2)$</a0>). Volume is the requirement that this trace be non-degenerate. A structure that meets all of these requirements, including that its states be observable and its measurements consistent, is called a quantum observable universe (QOU) (<a1>definition</a1>). The force of the thesis is that the observations determine the ingredients; nothing else is added by hand."
+msgstr "الأطروحة المركزية هي أن الأرصاد اليومية أعلاه، متى صيغت بعناية، تعيّن نوعًا واحدًا من البنى: فئةً من العمليات غنيةً بما يكفي للتكامل، وللتفاضل، وللقياس عليها. ويصير كل رصد مكوِّنًا واحدًا. فالثنوية — لكل عملية عكسٌ — هي صلابة الفئة. والقياس المتّسق دالّي الألياف $\\tau$، يرسل كل كائن إلى الفضاء المتجهي الذي تقرؤه الأداة. والتكامل أثرٌ: وفي مثال $\\mathrm{SU}(2)$ هو بالضبط تكامل هار على الزمرة (<a0>اقتران فروبينيوس على $\\mathrm{SU}(2)$</a0>). والحجم هو اشتراط أن يكون هذا الأثر غير متحلِّل. والبنية التي تستوفي جميع هذه الاشتراطات، بما فيها أن تكون حالاتها قابلة للرصد وقياساتها متّسقة، تُسمّى كونًا كموميًا قابلًا للرصد (QOU) (<a1>التعريف</a1>). وقوة الأطروحة أن الأرصاد تعيّن المكوّنات؛ ولا يُضاف شيء آخر يدويًا."
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:25
+msgid "the charged-pion mass $m_{\\pi^\\pm}$ fixes the one remaining orthogonal class, the meson scale."
+msgstr "كتلة البيون المشحون $m_{\\pi^\\pm}$ تثبِّت الصنف المتعامد الوحيد المتبقي، مقياس الميزونات."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:18
+msgid "The dynamics enters through the categorical Dirac operator, blending the connection $\\nabla$ with its projection onto the internal time-flow (the Reeb derivation $\\xi$):"
+msgstr "تدخل الديناميكا عبر مؤثر ديراك الفئوي، الذي يمزج الاتصال $\\nabla$ بإسقاطه على التدفق الزمني الداخلي (اشتقاق ريب $\\xi$):"
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:17
+msgid "the electron mass $m_e$ fixes the unit of mass, the scale;"
+msgstr "كتلة الإلكترون $m_e$ تثبِّت وحدة الكتلة، أي المقياس؛"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:61
+msgid "The electron mass fixes the unit, so the formula is evaluated through dimensionless mass ratios and binding energies rather than absolute masses in MeV. The volume factor $\\mathrm{Vol}(K)/\\hbar_q^{2}$ is the <a0>topological mass formula</a0> for hyperbolic knots, acting as a finite-dimensional regularised path integral."
+msgstr "تثبِّت كتلة الإلكترون الوحدة، ولذا تُقيَّم الصيغة عبر نسب كتل لابُعدية وطاقات ربط لا عبر كتل مطلقة بوحدة MeV. والعامل الحجمي $\\mathrm{Vol}(K)/\\hbar_q^{2}$ هو <a0>صيغة الكتلة الطوبولوجية</a0> للعقد الزائدية، ويعمل بوصفه تكامل مسارات منتهي الأبعاد مُنظَّمًا."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:69
+msgid "The first three steps of the miniature are identities in $\\mathbb{Q}(q)$ and involve no measurement. The figure-eight word $V^2$ gives $(h^4 + 3h^2 + 1)/(h^2+4)$ by the same route. Every value above is obtained by exact rational arithmetic in $\\mathbb{Q}(q)$ specialised at $q_0$."
+msgstr "الخطوات الثلاث الأولى من المثال المصغَّر متطابقات في $\\mathbb{Q}(q)$ ولا تنطوي على أي قياس. وكلمة عقدة الرقم ثمانية $V^2$ تعطي $(h^4 + 3h^2 + 1)/(h^2+4)$ بالمسار نفسه. وكل قيمة أعلاه تُنال بحساب كسري دقيق في $\\mathbb{Q}(q)$ مخصَّصًا عند $q_0$."
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:8
+msgid "The Georgi--Glashow slot map from states to strand slots is given by definition; uniqueness of that assignment from the categorical axioms is open."
+msgstr "تطبيق جورجي–غلاشو الذي يرسل الحالات إلى مواضع الخيوط معطى بالتعريف؛ ووحدانية ذلك الإسناد انطلاقًا من المسلّمات الفئوية مفتوحة."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:21
+msgid "The idea that particles are knots has a history. Helmholtz proved in 1858 that in an ideal fluid a vortex tube moves with the flow and keeps its strength \\cite{helmholtz1858}, so a knotted vortex ring keeps its knot type. In 1867 William Thomson, later Lord Kelvin, proposed that atoms are knotted and linked vortex rings in the ether, one knot type for each element \\cite{thomson1867vortexatoms}. Maxwell took the idea seriously and recorded Gauss's integral for the linking number of two closed curves \\cite{maxwell1873treatise2}, and Tait's tables of knots, begun to give the vortex atoms a periodic table, started knot theory as a subject \\cite{tait1877knots}. The vortex atom was abandoned by about 1900 \\cite{kragh2002vortexatom}, but knotted particles have returned: as knotted solitons in field theory in the work of Ludvig Faddeev and Antti J. Niemi \\cite{faddeevniemi1997}, in the $\\mathrm{SU}_q(2)$ quantum-knot representation model of Robert J. Finkelstein \\cite{finkelstein2007,finkelstein2008}, in the three-strand braided-ribbon preon models of Sundance Bilson-Thompson \\cite{bilson-thompson2005}, of Sundance Bilson-Thompson, Fotini Markopoulou, and Lee Smolin \\cite{bilsonthompson2007}, and of Sundance Bilson-Thompson, Jonathan Hackett, and Louis H. Kauffman \\cite{bilson-thompson-hackett-kauffman2009}, and in Joel Avrin's band model, where the unknot and the trefoil bound the surfaces that model the elementary fermions \\cite{avrin-2012}. This paper keeps the combinatorics of that lineage — knot and braid types and the algebra of their crossings — rather than the ether or ribbon-twist preon assignments; the chapter on knots and particles gives a fuller account (<a0>Knots, Particles, and Confinement</a0>)."
+msgstr "لفكرة أن الجسيمات عقدٌ تاريخ. فقد برهن هلمهولتز سنة 1858 أن أنبوب الدوامة في مائع مثالي يتحرك مع الجريان ويحتفظ بشدته \\cite{helmholtz1858}، فتحتفظ حلقة الدوامة المعقودة بنمط عقدتها. وفي سنة 1867 اقترح وليام طومسون، الذي صار لاحقًا اللورد كلفن، أن الذرات حلقات دوامية معقودة ومتشابكة في الأثير، لكل عنصر نمط عقدة \\cite{thomson1867vortexatoms}. وأخذ ماكسويل الفكرة مأخذ الجد ودوّن تكامل غاوس لعدد التشابك بين منحنيين مغلقين \\cite{maxwell1873treatise2}، وجداول العقد لتيت، التي بدأها ليمنح ذرات الدوامات جدولًا دوريًا، أطلقت نظرية العقد بوصفها علمًا قائمًا بذاته \\cite{tait1877knots}. وقد هُجرت ذرة الدوامة نحو سنة 1900 \\cite{kragh2002vortexatom}، لكن الجسيمات المعقودة عادت: بوصفها سوليتونات معقودة في نظرية الحقل في أعمال لودفيغ فادييف وأنتي ج. نييمي (Antti J. Niemi) \\cite{faddeevniemi1997}، وفي نموذج التمثيل الكمومي للعقد $\\mathrm{SU}_q(2)$ لروبرت ج. فينكلشتاين (Robert J. Finkelstein) \\cite{finkelstein2007,finkelstein2008}، وفي نماذج البريونات ذات الشرائط المضفورة ثلاثية الخيوط لساندانس بيلسون-طومسون (Sundance Bilson-Thompson) \\cite{bilson-thompson2005}، ولساندانس بيلسون-طومسون وفوتيني ماركوبولو ولي سمولين \\cite{bilsonthompson2007}، ولساندانس بيلسون-طومسون وجوناثان هاكيت ولويس ه. كاوفمان \\cite{bilson-thompson-hackett-kauffman2009}، وفي نموذج الأشرطة لجويل أفرين (Joel Avrin)، حيث تحدّ العقدةُ البديهية والعقدة ثلاثية الفصوص السطوحَ التي تنمذج الفرميونات الأولية \\cite{avrin-2012}. وتحتفظ هذه الورقة بتوافقيات ذلك النسب — أنماط العقد والضفائر وجبر تقاطعاتها — دون الأثير أو إسنادات البريونات القائمة على التواء الشرائط؛ ويقدّم الفصل الخاص بالعقد والجسيمات عرضًا أوفى (<a0>العقد والجسيمات والحبس</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:106
+msgid "the identity together with the elementary crossings $\\sigma_0$, $\\sigma_1$ and the pair-production vertex $\\sigma_0\\sigma_1^{-1}$. This is what lets light build matter: when two photons meet, their terms multiply out under the quadratic relation and reach every operator of a six-element basis of $H_3(q)$ (<a0>pair production</a0>). The embeddability bound on the genus-four surface keeps the operator content at exactly that six-dimensional algebra, so the list of elementary interactions is finite. <a1>Table</a1> summarises the resulting two-photon hadron and nuclear-junction invariants evaluated at $q_0$, and <a2>Table</a2> records which Eightfold Way and first-generation multiplet statements are proved over generic commutative rings and which rest on assumed or open inputs."
+msgstr "العنصرُ المحايد مع التقاطعات الأولية $\\sigma_0$ و$\\sigma_1$ ورأس إنتاج الأزواج $\\sigma_0\\sigma_1^{-1}$. وهذا ما يتيح للضوء أن يبني المادة: فحين يلتقي فوتونان، تتضاعف حدودهما وفق العلاقة التربيعية وتبلغ كل مؤثر من قاعدة سداسية العناصر لـ $H_3(q)$ (<a0>إنتاج الأزواج</a0>). ويُبقي حدُّ قابلية التضمين على السطح ذي الجنس أربعة المحتوى المؤثري عند ذلك الجبر السداسي الأبعاد بالضبط، فتكون قائمة التفاعلات الأولية منتهية. ويلخّص <a1>الجدول</a1> لا متغيرات الهادرونات ووصلات التلاقي النووية الناتجة عن الفوتونين مقيَّمةً عند $q_0$، ويسجّل <a2>الجدول</a2> أي عبارات الطريقة الثمانية ومضاعفات الجيل الأول مبرهَنة على حلقات إبدالية عامة وأيها يستند إلى مدخلات مفترضة أو مفتوحة."
+
+#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md:6
+msgid "The mathematical reason. Every construction in the paper is algebraic: braids, Hecke algebras, Markov traces, Frobenius pairings and characters are all defined by finitely many polynomial identities. Identities of this kind hold over every commutative ring at once, so a proof carried out over a general $R$ proves the statement over $\\mathbb{Z}[q, q^{-1}]$, over $\\mathbb{Q}(q)$, over a finite field, over the $h$-adic power series and over $\\mathbb{R}$ or $\\mathbb{C}$, all at the same time (<a0>base-field independence</a0>; <a1>generic ground ring</a1>). Specialising to $\\mathbb{R}$ early would add nothing to such a proof and would hide which hypotheses it actually uses. Where a hypothesis on $R$ is needed, for example that $q^2 - 1$ be invertible, the ring makes it visible as an explicit unit condition rather than leaving it implicit in \"$q \\neq 1$\"."
+msgstr "السبب الرياضي. كل بناء في الورقة جبري: فالضفائر، وجبور هيكه، وآثار ماركوف، واقترانات فروبينيوس، والحروف (الشخصيات) معرَّفة جميعها بعدد منتهٍ من المتطابقات كثيرة الحدود. والمتطابقات من هذا النوع تتحقق على كل حلقة إبدالية في آن واحد، ولذا فإن برهانًا يُجرى على حلقة عامة $R$ يبرهن العبارة على $\\mathbb{Z}[q, q^{-1}]$، وعلى $\\mathbb{Q}(q)$، وعلى حقل منتهٍ، وعلى متسلسلات القوى $h$-الأدية، وعلى $\\mathbb{R}$ أو $\\mathbb{C}$، كلّها في الوقت نفسه (<a0>الاستقلال عن حقل القاعدة</a0>؛ <a1>الحلقة الأرضية العامة</a1>). والتخصيص إلى $\\mathbb{R}$ مبكرًا لن يضيف شيئًا إلى مثل هذا البرهان، وسيُخفي الفرضيات التي يستخدمها فعلًا. وحيث تلزم فرضية على $R$، كأن يكون $q^2 - 1$ قابلًا للعكس مثلًا، تجعلها الحلقة مرئيةً بوصفها شرطَ وحدةٍ صريحًا بدلًا من أن تتركها ضمنيةً في «$q \\neq 1$»."
+
+#: folio/quantum-observable-universe/introduction/intro.md:58
+msgid "The natural home for such a structure is category theory, the study of how processes combine. A category records objects and the processes (morphisms) between them, and says how processes compose; a :refterm[monoidal category]{#monoidal-category} also says how two processes run side by side. The language describes structure and transformation without committing to any picture of what the underlying objects \"really are\". The guiding example is familiar from a first course on Lie groups: the finite-dimensional representations of $\\mathrm{SU}(2)$, with their tensor products, duals, and the forgetful map that remembers only the underlying vector space. From that data alone the Tannaka–Krein theorem reconstructs the group itself (<a0>Tannaka–Krein reconstruction</a0>); the symmetry is recovered from how its representations compose rather than assumed in advance."
+msgstr "الموطن الطبيعي لمثل هذه البنية هو نظرية الفئات، أي دراسة كيفية تركّب العمليات. فالفئة تسجّل الكائنات والعمليات (الأسهم) بينها، وتبيّن كيف تتركّب العمليات؛ و:refterm[الفئة أحادية الشكل]{#monoidal-category} تبيّن أيضًا كيف تجري عمليتان جنبًا إلى جنب. وتصف اللغة البنيةَ والتحوّل دون الالتزام بأي تصوّر لما «تكونه حقًا» الكائنات الكامنة. والمثال الهادي مألوف من مقرر أول في زمر لي: التمثيلات منتهية الأبعاد لـ $\\mathrm{SU}(2)$، مع جداءاتها الموترية، وثنوياتها، والتطبيق النسّاء الذي لا يتذكّر إلا الفضاء المتجهي الكامن. ومن هذه المعطيات وحدها تعيد مبرهنة تاناكا–كرين بناء الزمرة نفسها (<a0>إعادة البناء وفق تاناكا–كرين</a0>)؛ فالتناظر يُستعاد من كيفية تركّب تمثيلاته بدلًا من أن يُفترَض مسبقًا."
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:1
+msgid "The nineteen parameters of the massless-neutrino Standard Model plus seven massive-neutrino masses and mixing angles give $26$ parameters in total ($3 + 6 + 3 + 4 + 4 + 3 + 2 + 1 = 26$). Exactly three physical measurements calibrate the framework ($m_e$, $m_{\\mathfrak{p}}/m_e$ fixing $q_0^{(p)}$, and $m_{\\pi^\\pm}$); zero parameters are fitted (<a0>three-calibration discipline</a0>; <a1>Standard Model parameter ledger</a1>)."
+msgstr "الوسائط التسعة عشر للنموذج القياسي ذي النيوترينوات عديمة الكتلة، زائد سبع كتل وزوايا مزج للنيوترينوات ذات الكتلة، تعطي $26$ وسيطًا إجمالًا ($3 + 6 + 3 + 4 + 4 + 3 + 2 + 1 = 26$). وثلاثة قياسات فيزيائية بالضبط تعاير الإطار ($m_e$، و$m_{\\mathfrak{p}}/m_e$ الذي يثبِّت $q_0^{(p)}$، و$m_{\\pi^\\pm}$)؛ ولا يُلاءَم أي وسيط (<a0>انضباط المعايرات الثلاث</a0>؛ <a1>سجل وسائط النموذج القياسي</a1>)."
+
+#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md:20
+msgid "The observational reason. An observer learns about nature by building instruments with an intent and using them to make observations. The more energy goes into building and running an instrument, the finer the observation it returns. No observation so far has met a floor: the resolution of nature appears to be unbounded. The capacity to resolve it, however, is always finite, and it grows with the energy invested in the measurement. An observation is therefore never a real number. It is a pair of bounds, \"larger than this and smaller than that\", and a more expensive instrument narrows the window. In mathematical terms an observation is a cut: a located pair of lower and upper bounds, in the sense of Dedekind and Lawvere, and the completed real line is the idealisation reached only in the limit of unlimited energy."
+msgstr "السبب الرصدي. يتعلّم الراصد عن الطبيعة ببناء أدوات ذات قصد واستخدامها لإجراء أرصاد. وكلما بُذلت طاقة أكبر في بناء الأداة وتشغيلها، كان الرصد الذي تعيده أدق. ولم يصطدم أي رصد حتى الآن بقاع: فدقة تمييز الطبيعة تبدو غير محدودة. غير أن القدرة على تمييزها منتهية دائمًا، وتنمو مع الطاقة المستثمرة في القياس. ولذا فالرصد ليس عددًا حقيقيًا قط. بل هو زوج من الحدود، «أكبر من هذا وأصغر من ذاك»، والأداة الأغلى تضيّق النافذة. وبعبارات رياضية، الرصد قطع: زوجٌ محدَّد الموضع من حدّ أدنى وحدّ أعلى، بمعنى ديدكند ولوفير، والخط الحقيقي المكتمل هو المثال المجرد الذي لا يُبلَغ إلا في نهاية طاقة غير محدودة."
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:74
+msgid "The order matters. The categorical steps fix shapes — which knots, which blocks, which weights — without reference to any measurement; the measured world enters only at step five, in the three numbers described next."
+msgstr "للترتيب أهمية. فالخطوات الفئوية تثبّت الأشكال — أي العقد، وأي الكتل، وأي الأوزان — دون الرجوع إلى أي قياس؛ ولا يدخل العالم المقيس إلا عند الخطوة الخامسة، في الأعداد الثلاثة الموصوفة تاليًا."
+
+#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md:1
+msgid "The paper works over a commutative ring $R$ and not over the real numbers. Two reasons lead there. The first is mathematical and holds independently of any physical reading. The second concerns what can actually be observed."
+msgstr "تعمل الورقة على حلقة إبدالية $R$ لا على الأعداد الحقيقية. وثمة سببان يقودان إلى ذلك. الأول رياضي ويتحقق مستقلًا عن أي قراءة فيزيائية. والثاني يتعلق بما يمكن رصده فعلًا."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:99
+msgid "The photon stands apart. It is not a knot but a blend of the four simplest operations,"
+msgstr "للفوتون وضع مستقل. فهو ليس عقدةً بل مزيجٌ من العمليات الأبسط الأربع،"
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:18
+msgid "the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ fixes the aether parameter $q_0 \\approx 1.10997858$, the modulus (the figure-eight muon-ratio relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is held on hold pending rederivation on the two-component lepton link ladder, so $m_\\mu/m_e$ is scored as a forward comparison at $q_0$; <a0>which pin the numbers use</a0>);"
+msgstr "نسبة كتلة البروتون إلى كتلة الإلكترون $m_{\\mathfrak{p}}/m_e$ تثبِّت وسيط الأثير $q_0 \\approx 1.10997858$، أي المعامل (علاقة نسبة الميون عبر عقدة الرقم ثمانية $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ معلَّقة بانتظار إعادة الاشتقاق على سلَّم الوصلات اللبتونية ذات المركّبتين، ولذا تُقيَّم $m_\\mu/m_e$ بوصفها مقارنة استشرافية عند $q_0$؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)؛"
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:1
+msgid "The route from the axioms to a number that can be compared with experiment passes through a short sequence of steps, each of them a standard construction applied to the structure above. They are stated here in words; the mass-analysis chapter records each step with its algorithm (<a0>derivation chain</a0>)."
+msgstr "يمرّ الطريق من المسلّمات إلى عدد يمكن مقارنته بالتجربة عبر متتالية قصيرة من الخطوات، كلٌّ منها بناءٌ معياري مطبَّق على البنية أعلاه. وهي مذكورة هنا بالكلمات؛ ويدوّن فصل تحليل الكتلة كل خطوة مع خوارزميتها (<a0>سلسلة الاشتقاق</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:40
+msgid "The standard applied to each comparison is strict: a prediction is counted as meeting its target only when its residual is below one hundredth of the experimental uncertainty. The observations chapter reports every residual against that standard, including the misses, which at present are the majority. A derived quantity that misses is reported as a miss rather than tuned away, because only an untuned model can be corrected by what its errors teach. <a0>Table</a0> groups all twenty-six parameters of the Standard Model (including massive neutrinos) against these three calibration pins, recording which relations are proved algebraically, which are conditional on named hypotheses, and which are open."
+msgstr "المعيار المطبَّق على كل مقارنة صارم: لا يُعَدّ التنبؤ مستوفيًا لهدفه إلا حين يكون باقيه دون جزء من مئة من اللايقين التجريبي. ويعرض فصل الأرصاد كل باقٍ مقابل ذلك المعيار، بما في ذلك الإخفاقات، وهي في الوقت الحاضر الأغلبية. والكمية المشتقة التي تُخفق تُعرَض بوصفها إخفاقًا لا تُضبَط لإزالته، لأن النموذج غير المضبوط وحده هو الذي يمكن تصويبه بما تعلّمه أخطاؤه. ويجمع <a0>الجدول</a0> وسائطَ النموذج القياسي الستة والعشرين كلها (بما فيها النيوترينوات ذات الكتلة) مقابل مثبِّتات المعايرة الثلاثة هذه، مسجِّلًا أي العلاقات مبرهَن جبريًا، وأيها مشروط بفرضيات مسمّاة، وأيها مفتوح."
+
+#: folio/quantum-observable-universe/introduction/intro.md:1
+msgid "The starting point is a collection of observations about how an observer interacts with the world. Colours are seen, and three of them mix to produce white. An observer moves around, rotates, and looks from different angles, yet the things measured do not depend on where the observer stands or which way it faces. Time flows in one direction, and observers are carried along with it. Three-fold structure recurs throughout nature — three colours, three generations of matter, three-fold chirality — too insistently to be coincidence; it asks for explanation rather than stipulation. Multiple observers share the same world; they do not each illuminate a private universe but navigate a common landscape."
+msgstr "نقطة الانطلاق مجموعة من الأرصاد عن كيفية تفاعل الراصد مع العالم. فالألوان تُرى، وثلاثة منها تمتزج لتنتج الأبيض. ويتحرك الراصد ويدور وينظر من زوايا مختلفة، ومع ذلك لا تعتمد الأشياء المقيسة على موضع وقوف الراصد أو الجهة التي يواجهها. والزمن يجري في اتجاه واحد، والراصدون محمولون معه. والبنية الثلاثية تتكرر في أرجاء الطبيعة — ثلاثة ألوان، وثلاثة أجيال من المادة، ويدوانية ثلاثية — بإلحاح يمنع أن تكون مصادفة؛ فهي تستدعي تفسيرًا لا اشتراطًا. والراصدون المتعددون يتقاسمون العالم نفسه؛ فلا يضيء كلٌّ منهم كونًا خاصًا، بل يجوبون مشهدًا مشتركًا."
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:1
+msgid "The state space on which all of this lives is not free to take any shape. It is a compact Riemann surface, and its Euler characteristic $\\chi = 2 - 2g$ records its genus $g$. The lifting obstructions of the foundational chapters force $g \\geq 1$; the Descartes condition $\\chi = -6$ fixes $g = 4$. Among the universes satisfying that condition one surface is terminal: Bring's curve of genus four, whose automorphism group is the symmetric group $S_5$ (<a0>Descartes theorem</a0>; <a1>Bring's surface</a1>)."
+msgstr "فضاء الحالات الذي يحيا عليه كل هذا ليس حرًا في اتخاذ أي شكل. فهو سطح ريمان متراص، ومميز أويلر له $\\chi = 2 - 2g$ يسجّل جنسه $g$. وتفرض عوائقُ الرفع في الفصول التأسيسية $g \\geq 1$؛ ويثبِّت شرط ديكارت $\\chi = -6$ القيمة $g = 4$. ومن بين الأكوان المستوفية لهذا الشرط ثمة سطح واحد نهائي: منحنى برينغ ذو الجنس أربعة، الذي زمرة تشاكلاته الذاتية هي الزمرة التناظرية $S_5$ (<a0>مبرهنة ديكارت</a0>؛ <a1>سطح برينغ</a1>)."
+
+#: folio/quantum-observable-universe/introduction/intro-substrate-parameter.md:1
+msgid "The structure does not come alone; it comes as a family. The everyday operations of calculus have a deformation: the full derivative and its projection onto the internal time-flow combine into a one-parameter family of first-order operators,"
+msgstr "البنية لا تأتي منفردة؛ بل تأتي عائلةً. فلعمليات الحسبان اليومية تشويه: إذ تتّحد المشتقة الكاملة وإسقاطها على التدفق الزمني الداخلي في عائلة أحادية الوسيط من المؤثرات من الرتبة الأولى،"
+
+#: folio/quantum-observable-universe/introduction/intro-substrate-parameter.md:31
+msgid "This changes the shape of the question the paper asks. The constants of a physical theory are usually taken as given. Here the categorical computations are carried out for every $q$ at once — the traces they produce are rational functions of $q$ with rational coefficients (<a0>derivation chain</a0>) — and only at the very end is a particular value $q_0$ substituted. The observed universe is then one member of a family of mathematically consistent universes, picked out by measurement rather than by the axioms. Which member, and how it is picked out, is the subject of the calibration discussed below."
+msgstr "وهذا يغيّر شكل السؤال الذي تطرحه الورقة. فثوابت النظرية الفيزيائية تؤخذ عادةً معطاة. أما هنا فتُجرى الحسابات الفئوية لكل قيم $q$ في آن واحد — والآثار التي تنتجها دوال كسرية في $q$ بمعاملات كسرية (<a0>سلسلة الاشتقاق</a0>) — ولا يُعوَّض بقيمة بعينها $q_0$ إلا في النهاية تمامًا. فيكون الكون المرصود حينئذ فردًا من عائلة من الأكوان المتّسقة رياضيًا، يُنتقى بالقياس لا بالمسلّمات. وأيّ فرد هو، وكيف يُنتقى، هو موضوع المعايرة التي تُناقَش أدناه."
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:22
+msgid "This reduces to the standard covariant derivative at $q = 1$. Coupling the Dirac operator to a state $\\psi \\colon \\mathbf{1} \\to A$ gives the Lagrangian endomorphism of a QOU, the <a0>categorical Lagrangian</a0>"
+msgstr "يؤول هذا إلى المشتقة المتغايرة المعيارية عند $q = 1$. وباقتران مؤثر ديراك بحالة $\\psi \\colon \\mathbf{1} \\to A$ نحصل على التشاكل الذاتي اللاغرانجي لـ QOU، أي <a0>اللاغرانجي الفئوي</a0>"
+
+#: folio/quantum-observable-universe/introduction/intro.md:90
+msgid "This starting point is relational in the sense Gottfried Wilhelm Leibniz set out in his 1715--1716 correspondence with Samuel Clarke \\cite{leibniz-clarke1717,earman1989}: sequential composition ($\\circ$) records the chronological order of successions, the monoidal product and braiding ($\\otimes, \\sigma$) record the order of coexistences, and the Principle of the Identity of Indiscernibles equates processes that agree on every closed trace pairing. On the $n$-strand Iwahori--Hecke braid algebra $H_n(q)$ equipped with the Jones--Markov trace $\\tau_q$ at parameter $z = q^3/(q^2 + 1)$, the trace radical $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ vanishes for $n \\le 2$ and is nonzero for every $n \\ge 3$, where three-strand antisymmetrisation annihilates all trace pairings and blocks any finite spectral distance on $H_n(q)$ (<a0>Gram degeneracy</a0>). Quotienting by that null ideal in the algebraic sense of Israel M. Gelfand, Mark A. Naimark, and Irving E. Segal \\cite{gelfand-naimark1943,segal1947} yields, for nonzero $q \\in \\mathbb{C}$ with $q^k \\neq 1$ ($k \\ge 1$), the planar Temperley--Lieb algebra $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>Temperley--Lieb trace-radical quotient</a1>), on whose faithful state space Marc A. Rieffel's compact quantum metric seminorms \\cite{rieffel1999} induce a finite Kantorovich--Rubinstein transport metric (<a2>Rieffel quotient faithfulness</a2>). Unlike the classical relational mechanics of Julian B. Barbour and Bruno Bertotti \\cite{barbour-bertotti1982}, which quotients a pre-existing Euclidean configuration space $\\mathbb{R}^{3N}$ by rigid motions, and unlike Carlo Rovelli's relational quantum mechanics \\cite{rovelli1996}, which indexes Hilbert-space state vectors to pairs of observers while leaving the spacetime metric external, a quantum observable universe posits no spatial manifold at the outset and enforces inter-observer consistency through the shared fibre functor $\\tau$. Downstream, this relational chain yields strictly pseudoconvex contact Cauchy--Riemann three-manifolds whose canonical circle bundle carries Charles L. Fefferman's kinematic $(3, 1)$ Lorentzian metric, while dynamical Einstein field equations on that four-manifold remain conjectural (<a3>Lorentzian circle-bundle lift</a3>, <a4>Gravity and Spacetime Emergence</a4>)."
+msgstr "نقطة الانطلاق هذه علائقية بالمعنى الذي عرضه غوتفريد فيلهلم لايبنتس في مراسلاته مع صموئيل كلارك في 1715--1716 \\cite{leibniz-clarke1717,earman1989}: فالتركيب المتتابع ($\\circ$) يسجّل الترتيب الزمني للتعاقبات، والجداء أحادي الشكل والضفر ($\\otimes, \\sigma$) يسجّلان ترتيب التعايشات، ومبدأ هوية اللامتمايزات يساوي بين العمليات التي تتفق في كل اقتران أثري مغلق. وعلى جبر الضفائر لإيواهوري--هيكه ذي $n$ خيطًا $H_n(q)$ المزوَّد بأثر جونز--ماركوف $\\tau_q$ عند الوسيط $z = q^3/(q^2 + 1)$، ينعدم جذر الأثر $\\mathrm{rad}\\,\\tau_q = \\{a \\in H_n(q) : \\tau_q(a b) = 0 \\text{ for all } b\\}$ من أجل $n \\le 2$ ويكون غير صفري من أجل كل $n \\ge 3$، حيث يُعدِم التناظرُ المضاد ثلاثي الخيوط جميعَ الاقترانات الأثرية ويحول دون أي مسافة طيفية منتهية على $H_n(q)$ (<a0>تحلّل غرام</a0>). وبأخذ خارج القسمة على ذلك المثالي الصفري بالمعنى الجبري لإسرائيل م. غلفاند ومارك أ. نايمارك وإرفينغ إ. سيغال \\cite{gelfand-naimark1943,segal1947} نحصل، من أجل $q \\in \\mathbb{C}$ غير صفري مع $q^k \\neq 1$ ($k \\ge 1$)، على جبر تمبرلي--ليب المستوي $H_n(q)/\\mathrm{rad}\\,\\tau_q \\cong TL_n(q + q^{-1})$ (<a1>خارج قسمة تمبرلي--ليب على جذر الأثر</a1>)، الذي تستحث على فضاء حالاته الأمين أنصافُ النظيمات المترية الكمومية المتراصة لمارك أ. ريفل \\cite{rieffel1999} مترًا نقليًا منتهيًا من نوع كانتوروفيتش--روبنشتاين (<a2>أمانة خارج القسمة وفق ريفل</a2>). وخلافًا للميكانيكا العلائقية الكلاسيكية لجوليان ب. باربور وبرونو بيرتوتي \\cite{barbour-bertotti1982}، التي تأخذ خارج قسمة فضاء تشكيلات إقليدي قائم مسبقًا $\\mathbb{R}^{3N}$ على الحركات الصلبة، وخلافًا للميكانيكا الكمومية العلائقية لكارلو روفيلي \\cite{rovelli1996}، التي تفهرس متجهات حالات فضاء هلبرت بأزواج من الراصدين مع ترك المتر الزمكاني خارجيًا، فإن الكون الكمومي القابل للرصد لا يفترض أي متعدد شعب مكاني في البدء، ويفرض الاتساق بين الراصدين عبر دالّي الألياف المشترك $\\tau$. وفي المراحل اللاحقة، تُفضي هذه السلسلة العلائقية إلى متعددات شعب ثلاثية الأبعاد من نوع كوشي--ريمان التماسية المحدّبة زائفًا تحدّبًا صارمًا، تحمل حزمةُ الدائرة القانونية عليها المترَ اللورنتزي الحركي $(3, 1)$ لتشارلز ل. فيفرمان، بينما تبقى معادلات حقل أينشتاين الديناميكية على ذلك المتعدد الرباعي الأبعاد حدسية (<a3>الرفع اللورنتزي لحزمة الدائرة</a3>، <a4>الجاذبية وانبثاق الزمكان</a4>)."
+
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.md:11
+msgid "Three measured numbers are admitted, and only three. They are the calibration inputs, and they match one for one the three real degrees of freedom of the first cohomology of the genus-four state space (<a0>calibration–cohomology alignment</a0>; <a1>three calibration inputs</a1>):"
+msgstr "تُقبَل ثلاثة أعداد مقيسة، وثلاثة فقط. وهي مدخلات المعايرة، وتطابق واحدًا لواحد درجات الحرية الحقيقية الثلاث للكوهومولوجيا الأولى لفضاء الحالات ذي الجنس أربعة (<a0>تطابق المعايرة مع الكوهومولوجيا</a0>؛ <a1>مدخلات المعايرة الثلاثة</a1>):"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.ts:15
+#. Title of table block "tbl:intro-eightfold-status"
+msgctxt "title"
+msgid "Derivation status of the Eightfold Way and first-generation multiplet structure"
+msgstr "حالة اشتقاق الطريقة الثمانية وبنية مضاعفات الجيل الأول"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts:15
+#. Title of table block "tbl:intro-gg-hadron-highlights"
+msgctxt "title"
+msgid "Highlights of the two-photon hadron and nuclear junction datum"
+msgstr "أبرز معطيات الهادرونات ووصلات التلاقي النووية الناتجة عن الفوتونين"
+
+#: folio/quantum-observable-universe/introduction/introduction.ts:25
+#. Title of chapter block "chap:introduction"
+msgctxt "title"
+msgid "Introduction"
+msgstr "مقدمة"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts:16
+#. Title of table block "tbl:intro-sm-26-parameters"
+msgctxt "title"
+msgid "Summary of the 26 Standard Model parameters (including massive neutrinos)"
+msgstr "ملخّص وسائط النموذج القياسي الستة والعشرين (بما فيها النيوترينوات ذات الكتلة)"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:11
+msgid "Torus-link triplet $\\{T(2,4), T(2,6), T(2,8)\\}$ (<a0>electroweak triplet</a0>): conditional Bring--Schwinger fixed point $v_{\\mathrm{weak}} = N_v m_{\\mathfrak{p}}$ (competing Sweedler jet $-18.1\\%$); Plancherel ratio for $m_H$"
+msgstr "ثلاثية الوصلات الطوقية $\\{T(2,4), T(2,6), T(2,8)\\}$ (<a0>الثلاثية الكهروضعيفة</a0>): نقطة برينغ–شفينغر الثابتة المشروطة $v_{\\mathrm{weak}} = N_v m_{\\mathfrak{p}}$ (نفث سويدلر المنافس $-18.1\\%$)؛ نسبة بلانشريل لـ $m_H$"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:13
+msgid "Total"
+msgstr "المجموع"
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:48
+msgid "Two later programmes share the categorical setting without the knots. In algebraic quantum field theory in four spacetime dimensions, Sergio Doplicher, Rudolf Haag, and John E. Roberts showed that the local superselection sectors form a symmetric tensor category in which the braid group factors through the symmetric group \\cite{doplicher-haag-roberts1971}, and Sergio Doplicher and John E. Roberts reconstructed a compact gauge group from that category \\cite{doplicher-roberts1989}; braided sector statistics arise in two and three spacetime dimensions in the frameworks of Klaus Fredenhagen, Karl-Henning Rehren, and Bert Schroer \\cite{fredenhagen-rehren-schroer1989} and of Jürg Fröhlich and Fabrizio Gabbiani \\cite{frohlich-gabbiani1990}. In categorical quantum mechanics, Samson Abramsky and Bob Coecke \\cite{abramsky-coecke2004} and Peter Selinger \\cite{selinger2007} formulated finite-dimensional quantum processes inside $\\dagger$-compact closed categories, within which Bob Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special $\\dagger$-Frobenius algebras correspond to orthonormal bases \\cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses as external parameters. This paper differs in working inside a braided category with $\\sigma_i^2 \\neq 1$ and testing whether dimensionless invariants can be read off closed braids through a Markov trace. Four scope boundaries fix what is and is not claimed: every Frobenius object used in the construction has finite rank; the proton-to-electron ratio $m_{\\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes the evaluation point $q_0$, not as a derived output (the figure-eight muon-ratio relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ is held on hold pending rederivation on the two-component lepton link ladder; <a0>which pin the numbers use</a0>); the overall magnitude of nuclear binding energies is open; and a derivation of the fermion generation count from Bring's curve is not established. How far the derived ratios agree with experiment within those boundaries is the subject of the comparison chapters."
+msgstr "ثمة برنامجان لاحقان يشتركان في السياق الفئوي دون العقد. ففي نظرية الحقل الكمومي الجبرية في أربعة أبعاد زمكانية، بيّن سيرجيو دوبليكر ورودولف هاغ وجون إ. روبرتس أن قطاعات الانتقاء الفائق المحلية تشكّل فئة موترية متناظرة تتحلّل فيها زمرة الضفائر عبر الزمرة التناظرية \\cite{doplicher-haag-roberts1971}، وأعاد سيرجيو دوبليكر وجون إ. روبرتس بناء زمرة معيارية متراصة من تلك الفئة \\cite{doplicher-roberts1989}؛ وتنشأ إحصاءات القطاعات المضفورة في بُعدين وثلاثة أبعاد زمكانية في أطر كلاوس فريدنهاغن وكارل-هينينغ ريهرن وبيرت شرور \\cite{fredenhagen-rehren-schroer1989} وفي إطار يورغ فروليش وفابريتسيو غابياني \\cite{frohlich-gabbiani1990}. وفي الميكانيكا الكمومية الفئوية، صاغ سامسون أبرامسكي وبوب كوكه \\cite{abramsky-coecke2004} وبيتر سيلينغر \\cite{selinger2007} العملياتِ الكمومية منتهية الأبعاد داخل فئات $\\dagger$-متراصة مغلقة، وفي إطارها برهن بوب كوكه ودوشكو بافلوفيتش وجيمي فيكاري أن جبور $\\dagger$-فروبينيوس الخاصة الإبدالية تقابل القواعد المتعامدة المنظَّمة \\cite{coecke-pavlovic-vicary2013}. وكلا البرنامجين يأخذ كتل الجسيمات وسائطَ خارجية. وتختلف هذه الورقة في أنها تعمل داخل فئة مضفورة مع $\\sigma_i^2 \\neq 1$ وتختبر ما إذا كان يمكن قراءة لا متغيرات لابُعدية من الضفائر المغلقة عبر أثر ماركوف. وأربعة حدود للنطاق تثبّت ما يُدَّعى وما لا يُدَّعى: كل كائن فروبينيوس مستخدم في البناء ذو رتبة منتهية؛ ونسبة البروتون إلى الإلكترون $m_{\\mathfrak{p}}/m_e$ تؤدي دور مثبِّت المعايرة الفعّال الذي يثبِّت نقطة التقييم $q_0$، لا دور مُخرَج مشتق (علاقة نسبة الميون عبر عقدة الرقم ثمانية $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ معلَّقة بانتظار إعادة الاشتقاق على سلَّم الوصلات اللبتونية ذات المركّبتين؛ <a0>أي تثبيت تستخدمه الأرقام</a0>)؛ والمقدار الإجمالي لطاقات الربط النووية مفتوح؛ واشتقاق عدد أجيال الفرميونات من منحنى برينغ غير مُرسى. وإلى أي حد تتفق النسب المشتقة مع التجربة ضمن تلك الحدود هو موضوع فصول المقارنة."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+msgid "Two-nucleon $H_6(q)$ junction and valence cap"
+msgstr "وصلة تلاقي النويتين $H_6(q)$ وسقف التكافؤ"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "Two-photon Borromean core $\\beta_{\\mathrm{Bor}}$"
+msgstr "النواة البوروميّة ثنائية الفوتون $\\beta_{\\mathrm{Bor}}$"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:8
+msgid "Typed nucleon normal forms ($\\mathfrak{p}, \\mathfrak{n}$)"
+msgstr "الصيغ الناظمية المنمَّطة للنويات ($\\mathfrak{p}, \\mathfrak{n}$)"
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:6
+msgid "Under Fermi antisymmetry $f(j,i) = -f(i,j)$, strand pairs occupy $\\Lambda^2\\mathbf{5}$ rather than $\\mathrm{Sym}^2\\mathbf{5}$ (which would introduce a charge-$2$ colour singlet), splitting $10 = 3 \\oplus 6 \\oplus 1$; cubic $Y_0$ trace cancels on $a\\,\\mathbf{\\bar 5} \\oplus c\\,\\Lambda^2\\mathbf{5}$ iff $a = c$ (<a0>Fermi pair wedge</a0>)."
+msgstr "تحت التناظر المضاد لفيرمي $f(j,i) = -f(i,j)$، تشغل أزواج الخيوط $\\Lambda^2\\mathbf{5}$ بدلًا من $\\mathrm{Sym}^2\\mathbf{5}$ (التي كانت ستُدخِل مفردًا لونيًا بشحنة $2$)، فتنقسم $10 = 3 \\oplus 6 \\oplus 1$؛ وأثر $Y_0$ التكعيبي يُلغى على $a\\,\\mathbf{\\bar 5} \\oplus c\\,\\Lambda^2\\mathbf{5}$ إذا وفقط إذا $a = c$ (<a0>إسفين أزواج فيرمي</a0>)."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+msgid "Unique Frobenius-positive interface bond; proper colouring"
+msgstr "رابطة واجهة وحيدة موجبة وفق فروبينيوس؛ تلوين سليم"
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:7
+msgid "Unknot carrier $0_1$ has $\\mathrm{Vol}(0_1) = 0$ at leading order; sub-eV mass generation from neutral multi-loop channels is open"
+msgstr "لحامل العقدة البديهية $0_1$ الحجم $\\mathrm{Vol}(0_1) = 0$ في الرتبة الأولى؛ وتوليد كتلة دون الإلكترون-فولت من القنوات المحايدة متعددة الحلقات مفتوح"
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+msgid "Valence cap proved; nuclear binding magnitude conditional / open"
+msgstr "سقف التكافؤ مبرهَن؛ مقدار الربط النووي مشروط / مفتوح"
+
+#: folio/quantum-observable-universe/introduction/chapter-overview.md:26
+msgid "where $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ is the adjoint section. It exists and is unique once $\\nabla$, $\\psi$, $q$ and $\\xi$ are chosen. Its first summand is bosonic: the square $\\mathcal{D}_\\nabla^{2}$ decomposes—forced by the Frobenius–Hopf structure—into two curvature terms, spatial curvature (Ricci) and internal gauge curvature (Yang–Mills). Its second summand, the coupling of the matter state $\\psi$, supplies the third. The categorical action $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ sums these three components:"
+msgstr "حيث $\\psi^{\\ast} = \\int_A \\circ S(\\psi)$ هو المقطع المرافق. وهو موجود ووحيد متى اختيرت $\\nabla$ و$\\psi$ و$q$ و$\\xi$. وحدّه الأول بوزوني: فالمربّع $\\mathcal{D}_\\nabla^{2}$ يتفكّك — بما تفرضه بنية فروبينيوس–هوبف — إلى حدّي انحناء، الانحناء المكاني (ريتشي) والانحناء المعياري الداخلي (يانغ–ميلز). وحدّه الثاني، اقتران حالة المادة $\\psi$، يقدّم الثالث. والفعل الفئوي $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$ يجمع هذه المركّبات الثلاث:"
+
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.md:90
+msgid "which says that a crossing has exactly two eigenvalues, $q$ and $-q^{-1}$. At $q = 1$ the equation reads $\\sigma_i^2 = 1$ and the algebra is the group algebra $\\mathbb{C}[S_n]$ of the symmetric group, which a first course in representation theory splits into matrix blocks, one for each irreducible representation. For $n = 3$ the splitting is $\\mathbb{C}[S_3] \\cong \\mathbb{C} \\oplus \\mathbb{C} \\oplus M_2(\\mathbb{C})$, of total dimension six; the deformation keeps this shape."
+msgstr "التي تنص على أن للتقاطع قيمتين ذاتيتين بالضبط، $q$ و$-q^{-1}$. وعند $q = 1$ تصير المعادلة $\\sigma_i^2 = 1$ ويكون الجبر هو جبر الزمرة $\\mathbb{C}[S_n]$ للزمرة التناظرية، الذي يقسمه مقرر أول في نظرية التمثيلات إلى كتل مصفوفية، كتلة لكل تمثيل غير قابل للاختزال. ومن أجل $n = 3$ يكون التقسيم $\\mathbb{C}[S_3] \\cong \\mathbb{C} \\oplus \\mathbb{C} \\oplus M_2(\\mathbb{C})$، ببُعد إجمالي قدره ستة؛ والتشويه يحفظ هذا الشكل."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "Whole-word linking neutral; Frobenius positive on $(3), (2,1)$"
+msgstr "التشابك على مستوى الكلمة كاملةً محايد؛ موجب وفق فروبينيوس على $(3), (2,1)$"
+
+#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md:47
+msgid "Why the surreal numbers. The usual $\\varepsilon$–$\\delta$ analysis treats an error as a small real number and forgets where it came from. That forgets too much. An error term in this paper is typically a $q$-series, a cyclotomic expansion or an element of a Bloch group, and its algebraic and number-theoretic structure is exactly what later arguments use. The algebraic route to the volume conjecture shows this. There the asymptotics of the Kashaev invariant are tracked through its Habiro expansion and through the Bloch group, rather than through a limit of real numbers (<a0>Habiro ring</a0>; <a1>Kashaev volume conjecture</a1>). Conway's surreal numbers give a field large enough to name infinitesimal and infinite errors as genuine elements, ordered and with arithmetic. In them the error of an approximation keeps its algebraic form instead of collapsing to a single real bound. The <a2>surreal appendix</a2> develops this, and the classical statements are recovered from it by taking standard parts."
+msgstr "لماذا الأعداد السريالية. يعامل تحليل $\\varepsilon$–$\\delta$ المعتاد الخطأَ بوصفه عددًا حقيقيًا صغيرًا وينسى مصدره. وهذا يُنسي أكثر مما ينبغي. فحدّ الخطأ في هذه الورقة يكون عادةً متسلسلة-$q$، أو منشورًا دائريًا (سيكلوتوميًا)، أو عنصرًا من زمرة بلوخ، وبنيته الجبرية وبنيته في نظرية الأعداد هي بالضبط ما تستخدمه الحجج اللاحقة. ويبيّن ذلك المسارُ الجبري إلى حدسية الحجم. فهناك تُتتبَّع مقاربات لا متغير كاشاييف عبر منشور هابيرو الخاص به وعبر زمرة بلوخ، لا عبر نهاية لأعداد حقيقية (<a0>حلقة هابيرو</a0>؛ <a1>حدسية حجم كاشاييف</a1>). وتعطي أعداد كونواي السريالية حقلًا واسعًا بما يكفي لتسمية الأخطاء اللامتناهية الصغر واللامتناهية بوصفها عناصر حقيقية فيه، مرتّبة وذات حساب. وفيها يحتفظ خطأ التقريب بصورته الجبرية بدلًا من أن يتقلّص إلى حدّ حقيقي واحد. ويطوّر <a2>الملحق السريالي</a2> ذلك، وتُستعاد العبارات الكلاسيكية منه بأخذ الأجزاء القياسية."
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:6
+msgid "Writhe $0$; neutral crossing pair"
+msgstr "الالتواء الذاتي $0$؛ زوج تقاطعات محايد"

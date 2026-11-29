@@ -1,0 +1,194 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-11-28T21:02:37.659823+00:00",
+  "commitSha": "2604c75c6de72d6b67438e4f26ef5a37c01a0bb4",
+  "assertions": [
+    {
+      "name": "abel_kato_commring_identity_and_window_saturation_85dps",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Abel-Kato identity max err 5.993e-95, boundary-cancel err 1.272e-86, saturation 2(k+1)>N=>V=0 & critical pulse=1 verified."
+    },
+    {
+      "name": "binomial_boundary_smoothing_power_laws_verified",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Binomial boundary smoothing suppresses leakage monotonically with empirical exponents m=0..2 matching 2(m+1) = (2, 4, 6)."
+    },
+    {
+      "name": "gevrey_stokes_optimal_truncation_and_reeb_horizon",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Gevrey-1 Stokes sequence decreases strictly for k+1 < Lambda=8, plateaus at k*=7 (0.00240326), and diverges factorially above."
+    },
+    {
+      "name": "h3_photon_berry_curvature_laurent_identity_and_floor",
+      "computed": "PASS",
+      "expected": "PASS",
+      "passed": true,
+      "tolerance": "0",
+      "source": "H_3(q_0^(p)) Berry floor ||[w_1,w_2]||_F^2 = 0.0116283740401 matches 2(q_0-q_0^-1)^4(q_0^2+1+q_0^-2) to 0.0 and bounds total uncertainty at all N."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "adiabatic-boundary-observational-uncertainty-probe",
+  "scriptFile": "adiabatic_boundary_observational_uncertainty_probe.py",
+  "scriptHash": "d8cebdcc0f96",
+  "scriptCommitSha": "2604c75c6de72d6b67438e4f26ef5a37c01a0bb4",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/adiabatic_boundary_observational_uncertainty_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/adiabatic_boundary_observational_uncertainty_probe.py"
+  },
+  "description": "85-dps proton-pinned verification of Priority Bean qou-adbu (Lean companion QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean, Ch 20 theorem thm:adiabatic-boundary-observational-uncertainty): (1) [CommRing R] discrete Abel-Kato summation-by-parts identity and sharp finite-tick window saturation 2(k+1) > N => V = 0 across N = 4..64 and k = 0..8; (2) binomial boundary-smoothing power laws N^{-2(m+1)} vs rectangular boxcar N^{-2}; (3) Gevrey-1 / factorial optimal truncation at k* = Lambda - 1 and Reeb q_0^{-N} horizon; (4) non-abelian H_3(q_0^{(p)}) photon-probe Berry curvature floor ||[w_1, w_2]||_F^2 = 2(q_0 - q_0^{-1})^4 (q_0^2 + 1 + q_0^{-2}) > 0.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_anchor": "proton",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "h_aether_q_minus_qinv": "0.209060298795639315430846213129674943859757495263024555381696",
+    "delta_e_colour_q_plus_qinv": "2.01089686670712229975249197809186281588924074848413291676393",
+    "lean_module": "QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean"
+  },
+  "data": {
+    "check_1_abel_kato_telescoping_and_window_saturation": {
+      "abel_kato_max_abs_err": "5.99254573400601385875948724973910600949122987365655464491156e-95",
+      "boundary_cancellation_max_abs_err": "1.27171924762538605003165926834516541039021531545713354855947e-86",
+      "oversmoothed_saturation_and_critical_pulse_verified": true
+    },
+    "check_2_binomial_boundary_power_laws": {
+      "m_0": {
+        "boundary_zeros_per_endpoint": 0,
+        "theoretical_power_law_exponent": 2,
+        "empirical_exponent_128_to_256": "1.99872274983474504811237566451302404772539114238940083135254",
+        "period_avg_p_dyn_Neff_127_5": "0.000325035968165592331666910060900469216085338268820755675179184",
+        "period_avg_p_dyn_Neff_255_5": "0.0000845717101732520123127442855418218391565501729801946565392690"
+      },
+      "m_1": {
+        "boundary_zeros_per_endpoint": 1,
+        "theoretical_power_law_exponent": 4,
+        "empirical_exponent_128_to_256": "4.01050920850079129265211213233697191966626201323837260952376",
+        "period_avg_p_dyn_Neff_127_5": "0.00000191387395416877956137835030951686827444705443009374389938738",
+        "period_avg_p_dyn_Neff_255_5": "0.000000128433718343022775316733575524599897488152764924513674460865"
+      },
+      "m_2": {
+        "boundary_zeros_per_endpoint": 2,
+        "theoretical_power_law_exponent": 6,
+        "empirical_exponent_128_to_256": "6.01622286800799771510976641917939937112162697624019529935086",
+        "period_avg_p_dyn_Neff_127_5": "0.0000000315862237848323622941095898103187084257500236201196495223024",
+        "period_avg_p_dyn_Neff_255_5": "0.000000000548923725220354021917532297371292396332191689185606027000093"
+      },
+      "m_3": {
+        "boundary_zeros_per_endpoint": 3,
+        "theoretical_power_law_exponent": 8,
+        "empirical_exponent_128_to_256": "8.07006772134354505823157642642513098643830276931316562549585",
+        "period_avg_p_dyn_Neff_127_5": "0.00000000107126849210582822354618113134009515740289789898606338601358",
+        "period_avg_p_dyn_Neff_255_5": "0.00000000000466746314459101311941033745014520803135790194539292026910083"
+      },
+      "m_4": {
+        "boundary_zeros_per_endpoint": 4,
+        "theoretical_power_law_exponent": 10,
+        "empirical_exponent_128_to_256": "10.0900818660223751886213124598746634378204766664764528732523",
+        "period_avg_p_dyn_Neff_127_5": "0.0000000000569862750041796696002332489416600238857937834339374332709671",
+        "period_avg_p_dyn_Neff_255_5": "0.0000000000000636821828716211419613786974688019670827567048666134856260745"
+      }
+    },
+    "check_3_stokes_optimal_truncation_and_reeb_horizon": {
+      "lambda_action_example": 8,
+      "optimal_k_star": 7,
+      "stokes_floor_at_k_star": "0.00240325927734375000000000000000000000000000000000000000000000",
+      "strict_decrease_below_k_star": true,
+      "plateau_at_k_star": true,
+      "strict_increase_above_k_star": true,
+      "reeb_tick_horizon_table": {
+        "N_8": {
+          "max_admissible_k_saturation": 2,
+          "best_tested_m_zeros": 0,
+          "min_p_dyn_k_le_8": "0.789072862124961205815727751425042025105337465427415952193554",
+          "reeb_horizon_q0_pow_neg_N": "0.433993482378239907693723547213248507434654590285024184657554"
+        },
+        "N_16": {
+          "max_admissible_k_saturation": 6,
+          "best_tested_m_zeros": 0,
+          "min_p_dyn_k_le_8": "0.352106913688134445018892513708374625942097399733325800092104",
+          "reeb_horizon_q0_pow_neg_N": "0.188350342746791633285780771373094741990288075408239389306071"
+        },
+        "N_32": {
+          "max_admissible_k_saturation": 14,
+          "best_tested_m_zeros": 0,
+          "min_p_dyn_k_le_8": "0.00407226951189426423043511666197377817167741756023151246414148",
+          "reeb_horizon_q0_pow_neg_N": "0.0354758516128338836219285275959364754536418379192102083196924"
+        },
+        "N_48": {
+          "max_admissible_k_saturation": 22,
+          "best_tested_m_zeros": 1,
+          "min_p_dyn_k_le_8": "0.00360262524801128139291205233481688648723955197533626553711216",
+          "reeb_horizon_q0_pow_neg_N": "0.00668188881051158273753065281903614715539802001223203529406495"
+        },
+        "N_64": {
+          "max_admissible_k_saturation": 30,
+          "best_tested_m_zeros": 3,
+          "min_p_dyn_k_le_8": "0.000685762141296150108182421338459550319256590333193801676817507",
+          "reeb_horizon_q0_pow_neg_N": "0.00125853604765580846181112247042109963429301448360464890667973"
+        }
+      }
+    },
+    "check_4_h3_photon_berry_curvature_floor": {
+      "h3_hoefsmit_braid_relation_err": "2.68941831103451253927725193847658288103434475557927395816911e-96",
+      "berry_commutator_frob_norm_sq": "0.0116283740400718265436012639625665998217208349763703306343421",
+      "berry_laurent_closed_form": "0.0116283740400718265436012639625665998217208349763703306343421",
+      "berry_laurent_abs_err": "0.0",
+      "parallelogram_o_h3_remainder_frob": "0.0242712908464769915472317476124810485459346796186566326906850",
+      "total_uncertainty_budget_table": {
+        "N_8": {
+          "p_dyn_min": "0.789072862124961205815727751425042025105337465427415952193554",
+          "berry_commutator_floor_sq": "0.0116283740400718265436012639625665998217208349763703306343421",
+          "total_obs_uncertainty_sq": "0.800701236165033032359329015387608624927058300403786282827896"
+        },
+        "N_16": {
+          "p_dyn_min": "0.352106913688134445018892513708374625942097399733325800092104",
+          "berry_commutator_floor_sq": "0.0116283740400718265436012639625665998217208349763703306343421",
+          "total_obs_uncertainty_sq": "0.363735287728206271562493777670941225763818234709696130726446"
+        },
+        "N_32": {
+          "p_dyn_min": "0.00407226951189426423043511666197377817167741756023151246414148",
+          "berry_commutator_floor_sq": "0.0116283740400718265436012639625665998217208349763703306343421",
+          "total_obs_uncertainty_sq": "0.0157006435519660907740363806245403779933982525366018430984836"
+        },
+        "N_64": {
+          "p_dyn_min": "0.000685762141296150108182421338459550319256590333193801676817507",
+          "berry_commutator_floor_sq": "0.0116283740400718265436012639625665998217208349763703306343421",
+          "total_obs_uncertainty_sq": "0.0123141361813679766517836853010261501409774253095641323111596"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

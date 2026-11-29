@@ -13,7 +13,7 @@
   ],
   "label": "prf:meson-kaon-pion-hecke-seifert",
   "kind": "proof",
-  "title": "Proof of meson kaon pion hecke seifert",
+  "title": "Proof of Kaon-to-pion mass ratio from Hecke characters and Seifert volumes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-meson-kaon-pion-hecke-seifert"
   ],

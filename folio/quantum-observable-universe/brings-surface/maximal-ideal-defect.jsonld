@@ -23,7 +23,10 @@
     "defect",
     "singularity"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.MaximalIdealDefect",
+  "defines": [
+    "maximal-ideal-defect"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.MaximalIdealDefect",
   "text": "maximal-ideal-defect.md",
   "leanSource": "maximal-ideal-defect.lean",
   "provenance": "authored"

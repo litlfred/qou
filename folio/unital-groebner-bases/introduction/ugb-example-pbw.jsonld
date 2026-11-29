@@ -13,12 +13,20 @@
   ],
   "label": "ex:ugb-pbw-motivation",
   "kind": "example",
-  "title": "Universal enveloping algebra",
+  "title": "Example 1.2",
+  "cites": [
+    "references/mora1994",
+    "references/degraaf2000"
+  ],
   "tags": [
     "groebner-basis",
-    "lie-algebra",
+    "motivating-example",
     "pbw"
   ],
   "text": "ugb-example-pbw.md",
+  "meta": {
+    "paperNumber": "1.2",
+    "paperLocation": "§1, pp. 1–2"
+  },
   "provenance": "authored"
 }

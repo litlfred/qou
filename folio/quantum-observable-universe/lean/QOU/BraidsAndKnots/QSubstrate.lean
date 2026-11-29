@@ -90,16 +90,15 @@ theorem c_q_pos : 0 < c_q := by
   unfold c_q
   exact div_pos one_pos q_0_sub_one_pos
 
-/-- **Planck constant in cat units**: `ℏ_q := (q_0 - 1) / q_0`. -/
-noncomputable def hbarQ : ℝ := (q_0 - 1) / q_0
+/-- **Planck constant in cat units**: `ℏ_q := 1 - q_0⁻¹` (`qou-6bla`). -/
+noncomputable def hbarQ : ℝ := 1 - q_0⁻¹
 
 /-- `ℏ_q > 0`. -/
 theorem hbarQ_pos : 0 < hbarQ := by
   unfold hbarQ
-  exact div_pos q_0_sub_one_pos (lt_trans one_pos q_0_gt_one)
+  linarith [inv_lt_one_of_one_lt₀ q_0_gt_one]
 
-/-- `c_q · ℏ_q = 1 / q_0`.  Identity `(1 / (q_0 - 1)) · ((q_0 - 1) /
-    q_0) = 1 / q_0`. -/
+/-- `c_q · ℏ_q = 1 / q_0`.  Identity `(1 / (q_0 - 1)) · (1 - q_0⁻¹) = 1 / q_0`. -/
 theorem c_q_mul_hbar_q : c_q * hbarQ = 1 / q_0 := by
   unfold c_q hbarQ
   field_simp [ne_of_gt q_0_sub_one_pos, q_0_ne_zero]

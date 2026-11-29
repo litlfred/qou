@@ -89,7 +89,7 @@ $$
 \qquad \text{for } \varphi^{-1} < q < \varphi .
 $$
 
-This interval contains the classical point $q = 1$ and the aether regime.
+This interval contains the classical point $q = 1$ and the :refterm[aether]{#aether} regime.
 
 **Step 5: Unit-modulus eigenvalues.** $M_{4_1}$ is a real $2 \times 2$ matrix with $\det M_{4_1} = 1$ and real trace $t = \mathrm{tr}(M_{4_1})$, so its eigenvalues are the roots of $\lambda^{2} - t\lambda + 1 = 0$. By Step 4 the discriminant $t^{2} - 4$ is strictly negative on the golden interval, so the roots form a complex-conjugate pair $\lambda_{4_1} = e^{\pm i\theta}$ with
 

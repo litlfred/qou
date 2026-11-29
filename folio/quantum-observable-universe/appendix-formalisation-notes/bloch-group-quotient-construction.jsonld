@@ -26,7 +26,7 @@
     "pentagon-relation",
     "lean-construction"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.BlochQuotient.BlochGroup",
+  "leanRef": "qou:QOU.Archimedean.PreArchimedeanBloch.BlochGroup",
   "text": "bloch-group-quotient-construction.md",
   "leanSource": "bloch-group-quotient-construction.lean",
   "provenance": "authored"

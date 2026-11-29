@@ -5,12 +5,13 @@ export default proposition({
   title:
     "Convention-independence of the structural gap: the brane-tower factors through the rigid monoidal Markov trace on the Type-B-folded Hecke category",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BraidKnot.RigidMonoidalStructuralGapInvariance",
+    ref: "qou:QOU.BraidKnot.RigidMonoidalStructuralGapInvariance",
     validation: "not_checked",
   },
   uses: [
     "prop:spin-involution-lp-dual-invariance",
     "conj:brane-tower-z-habiro",
+    "prop:operator-selection-lp",
   ],
   computation: {
     engine: "python",

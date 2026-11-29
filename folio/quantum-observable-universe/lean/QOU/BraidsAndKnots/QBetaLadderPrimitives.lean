@@ -24,8 +24,8 @@ LaTeX label: `prop:q-beta-categorical-precision-ladder`
 
 namespace QOU.BraidKnot
 
-/-- Quantum Planck constant `ℏ_q = (q − 1) / q`. -/
-noncomputable def hbarQ' (q : ℝ) : ℝ := (q - 1) / q
+/-- Quantum Planck constant `ℏ_q = 1 − q⁻¹` (canonical division-free form, `qou-6bla`). -/
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
 /-- Markov-Jones parameter in **convention D**, `z = q³/(q² + 1)`.
 
@@ -120,8 +120,8 @@ noncomputable instance qBetaPrecisionLadderCoeffsCanonical :
   c_7_eq := fun _ => rfl
 
 /-- `ℏ_q = (q−1)/q` vanishes at the classical point `q = 1`. -/
-theorem hbarQ_one : hbarQ' 1 = 0 := by
-  unfold hbarQ'; norm_num
+theorem hbarQ_one : hbarQ 1 = 0 := by
+  unfold hbarQ; norm_num
 
 /-- `h = q − q⁻¹` vanishes at `q = 1`. -/
 theorem heckeH_one : heckeH' 1 = 0 := by

@@ -1,0 +1,122 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-11-28T21:43:07.598816+00:00",
+  "commitSha": "622d65b23de5cf9dd5d1beea3a079de0d144ee77",
+  "assertions": [
+    {
+      "name": "symm_group_drinfeld_kohno_jm_and_casimir_n3_4_5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.KnotTheory.Vassiliev.{symmGroupChord_drinfeldKohno,jucysMurphyChord_commute,totalChordCasimir_central}"
+    },
+    {
+      "name": "bar_natan_4t_ranks_and_320_cyclic_closure_span",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.KnotTheory.Vassiliev.{FourTermRelation,cyclicClosureDK3_012_eq_fourTermRelator,cyclicClosureDK3_mem_fourTermSubmodule}"
+    },
+    {
+      "name": "canonical_braid_words_e1_to_e5_4_1_and_borromean_jets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.KnotTheory.Vassiliev.{chordJet1_electronWord,chordJet1_fullTwist3,chordJet1_figureEightWord,chordJet1_borromeanWord,chordJet2_borromeanWord_coeff_threeCycle}"
+    },
+    {
+      "name": "holonomy_degree1_and_pure_braid_4t_cubic_cancellation_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.KnotTheory.Vassiliev.pureBraidJet2_artin_triple_iff_fourTerm"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2,
+  "computation": "drinfeld-kohno-braid-to-chord-jet",
+  "scriptFile": "drinfeld_kohno_braid_to_chord_jet_probe.py",
+  "scriptHash": "afc6fde75c67",
+  "scriptCommitSha": "ba17978236a4bd34187314749b1e88145ea78716",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/drinfeld_kohno_braid_to_chord_jet_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/drinfeld_kohno_braid_to_chord_jet_probe.py"
+  },
+  "description": "Exact symbolic and 85-dps mpmath verification for bean qou-bgq9 (math-only scope per Issue #8810: 4T relations, Drinfeld-Kohno infinitesimal braid algebra t_n, and the [CommRing R] braid-to-chord jet in BraidKnotOctonion/Vassiliev/DrinfeldKohnoBraidToChordJet.lean). Verifies: (1) exact Z[S_n] locality, 4T, Jucys-Murphy commutativity [Y_k, Y_m]=0, and Casimir centrality [Omega_n, t_ab]=0 for n=3,4,5; (2) Bar-Natan FourTermRelation.lean dimensions dim A_1..A_5 = [0,1,1,3,4] and 320/320 cyclic-closure 4T membership tests; (3) degree-1 and degree-2 semidirect braid-word jets across e_1..e_5, figure-eight 4_1, and Borromean B_3 (jet_1(B_3)=0, jet_2(B_3)=3*(0 1 2)-3*(0 2 1)); and (4) 85-dps holonomy jet residuals at h=10^-30 (O(h^2) ~ 4.5e-60 on e^- and O(h^3) ~ 3.3e-90 on the pure-braid 4T triple).",
+  "data": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "dk_symm_group_summaries": [
+      {
+        "n": 3,
+        "locality_checks": 18,
+        "locality_fail": 0,
+        "four_term_checks": 6,
+        "four_term_fail": 0,
+        "jm_checks": 9,
+        "jm_fail": 0,
+        "casimir_checks": 9,
+        "casimir_fail": 0
+      },
+      {
+        "n": 4,
+        "locality_checks": 84,
+        "locality_fail": 0,
+        "four_term_checks": 24,
+        "four_term_fail": 0,
+        "jm_checks": 16,
+        "jm_fail": 0,
+        "casimir_checks": 16,
+        "casimir_fail": 0
+      },
+      {
+        "n": 5,
+        "locality_checks": 260,
+        "locality_fail": 0,
+        "four_term_checks": 60,
+        "four_term_fail": 0,
+        "jm_checks": 25,
+        "jm_fail": 0,
+        "casimir_checks": 25,
+        "casimir_fail": 0
+      }
+    ],
+    "bar_natan_dim_A_1_to_5": [
+      0,
+      1,
+      1,
+      3,
+      4
+    ],
+    "cyclic_closure_4t_tested": 320,
+    "cyclic_closure_4t_bad": 0,
+    "borromean_deg1_support_size": 0,
+    "borromean_deg2_three_cycle_pos_coeff": 3,
+    "borromean_deg2_three_cycle_neg_coeff": -3,
+    "holonomy_electron_deg1_residual_h1e_minus_30_85dps": "2.000000000000000000000000000000000000000000000000000000000001666666666666666666666667e-60",
+    "pure_braid_4t_cubic_residual_h1e_minus_30_85dps": "1.000000000000000000000000000000000000318668655879817004959609998313302032689844817738e-90"
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact braid-to-chord jet algebra; no substrate q0 is read"
+}

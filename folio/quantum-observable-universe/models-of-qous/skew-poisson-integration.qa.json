@@ -625,7 +625,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Declarative scholarly register."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Declarative scholarly register."
       },
       {
         "field_hash": {
@@ -901,7 +901,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No filler, hype or stock AI phrasing."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No filler, hype or stock AI phrasing."
       },
       {
         "field_hash": {
@@ -4435,7 +4435,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. The statement carries the claim; no interpretive asides."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. The statement carries the claim; no interpretive asides."
       },
       {
         "field_hash": {
@@ -4570,7 +4570,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Placement unchanged and fits the section."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Placement unchanged and fits the section."
       },
       {
         "field_hash": {
@@ -4675,7 +4675,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Wall side of the statement unchanged by this edit."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Wall side of the statement unchanged by this edit."
       },
       {
         "field_hash": {
@@ -4780,7 +4780,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Wall side of the proof unchanged by this edit."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Wall side of the proof unchanged by this edit."
       },
       {
         "field_hash": {
@@ -4916,7 +4916,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Self-assuming projection removed. The library context is opaque types and maps with no formal-group, Dist or deformation structure, so the sorry cannot be discharged as stated (the docstring and authorNote say so). .md item 2 still calls the bialgebra compatibility \"the Frobenius relation (Id(x)m)(Delta(x)Id) = Delta m\", which fails for any Hopf algebra with a nonzero primitive (a = 1, b = x); the new authorNote flags this but the .md is unchanged. The content-block sibling skew-poisson-integration.lean holds unrelated arithmetic lemmas, not this claim.",
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Self-assuming projection removed. The library context is opaque types and maps with no formal-group, Dist or deformation structure, so the sorry cannot be discharged as stated (the docstring and authorNote say so). .md item 2 still calls the bialgebra compatibility \"the Frobenius relation (Id(x)m)(Delta(x)Id) = Delta m\", which fails for any Hopf algebra with a nonzero primitive (a = 1, b = x); the new authorNote flags this but the .md is unchanged. The content-block sibling skew-poisson-integration.lean holds unrelated arithmetic lemmas, not this claim.",
         "severity": "major"
       },
       {
@@ -4936,7 +4936,7 @@
         "reviewed_sha": "d8c74f6949d",
         "severity": "major",
         "evidence": "Re-read at d8c74f6949d. ce19621f deletes the shadowing content sibling models-of-qous/skew-poisson-integration.lean (Bool-flag structures plus small arithmetic lemmas; no consumers of its QOU.Archimedean declarations, checked by git grep) and drops leanSource. lean.ref now resolves to lean/QOU/Archimedean/skew_poisson_integration.lean: sorry over SkewPoissonIntegrationContext, opaque types and maps (H, G, G_mod_p, DistG, DistH, deformation, Frob_LHS, Frob_RHS) with no formal-group, Dist or deformation axioms. #print axioms [sorryAx]. The statement is false for a generic instance (e.g. Frob_LHS != Frob_RHS, or a non-injective deformation), as the docstring concedes. .md unchanged. The finding is unchanged at this head.",
-        "notes": "Carried forward from the earlier agent review: Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Self-assuming projection removed. The library context is opaque types and maps with no formal-group, Dist or deformation structure, so the sorry cannot be discha"
+        "notes": "Carried forward from the earlier agent review: Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Self-assuming projection removed. The library context is opaque types and maps with no formal-group, Dist or deformation structure, so the sorry cannot be discha"
       },
       {
         "field_hash": {
@@ -6149,7 +6149,7 @@
         "reviewed_at": "2026-11-21T20:30:00.000Z",
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
-        "evidence": "Re-read at c8da524af60. Item 3 is stated without the strong-multiplicativity hypothesis. Thm 3.7 of arXiv:math/0602138 (library sec-002) assumes pi strongly filtered AND strongly multiplicative; without it Delta need not descend (item 2 is itself conditional), so U need not be a bialgebra, let alone Dist(G). As written, item 3 claims more than the source proves. The fred2005 chapter's thm:skew-poisson-integrates states the hypothesis correctly."
+        "evidence": "Re-read at c8da524af60. Item 3 is stated without the strong-multiplicativity hypothesis. Thm 3.7 of arXiv:math/0602138 (library sec-002) assumes pi strongly filtered AND strongly multiplicative; without it Delta need not descend (item 2 is itself conditional), so U need not be a bialgebra, let alone Dist(G). As written, item 3 claims more than the source proves. The leitner2005 chapter's thm:skew-poisson-integrates states the hypothesis correctly."
       },
       {
         "field_hash": {
@@ -7258,7 +7258,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Flow of the block unchanged in structure; the edit adds scope text in place."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. Flow of the block unchanged in structure; the edit adds scope text in place."
       },
       {
         "field_hash": {
@@ -8472,7 +8472,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -8591,7 +8591,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -8710,7 +8710,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -8829,7 +8829,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -8948,7 +8948,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -9067,7 +9067,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -9187,7 +9187,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -9306,7 +9306,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -9425,7 +9425,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {
@@ -9544,7 +9544,7 @@
         },
         "reviewed_at": "2026-11-21T15:50:01.000Z",
         "reviewed_sha": "80343b17f5eb4b7602b01d951ca3a83583167b1e",
-        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [fred2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
+        "evidence": "Re-review after #8888 commit 5e50a2e4 (C17): the three claim fields of SkewPoissonIntegrationContext deleted; library skew_poisson_integration now sorry with -- Ref: [leitner2005] (lean-direct exit 0; axioms [sorryAx]). The .md is unchanged. No instance of this pattern."
       },
       {
         "field_hash": {

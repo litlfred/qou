@@ -13,7 +13,7 @@
   ],
   "label": "tbl:sdp-regime-switch-table-data",
   "kind": "table",
-  "title": "Data table from prop:sdp-regime-switch",
+  "title": "Cross-channel semidefinite-program coupling coefficients across ${}^2\\mathrm{H}$, ${}^3\\mathrm{H}$, and ${}^3\\mathrm{He}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sdp-regime-switch"
   ],

@@ -6,6 +6,10 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot.exists",
     validation: "not_checked",
   },
-  uses: [],
+  uses: [
+    "def:atom-knot",
+    "def:borromean-baryon",
+    "def:atomic-braid",
+  ],
   tags: ["existence", "atom-knot", "borromean"],
 });

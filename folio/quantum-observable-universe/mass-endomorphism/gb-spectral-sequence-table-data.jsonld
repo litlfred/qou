@@ -13,7 +13,7 @@
   ],
   "label": "tbl:gb-spectral-sequence-table-data",
   "kind": "table",
-  "title": "Data table from prop:gb-spectral-sequence",
+  "title": "Contributions of Hochschild length-filtration $E_\\infty^{p,*}$ pages to the mass-formula terms",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],

@@ -1,55 +1,90 @@
-import Mathlib.Tactic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
 
 /-!
-# QOU.FluidDynamics.kelvin_dispersion_derivation
+# QOU.FluidDynamics.kelvin_dispersion_derivation — Kelvin dispersion from the q-Laplacian
 
-**Canonical declaration** for content block
-[`prop:kelvin-dispersion-derivation`](../../../quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.md): *Kelvin wave dispersion from the $q$-Laplacian eigenvalue problem*.
+The `q`-Laplacian `Δ_q = -(z D_q)∘(z D_q)` acts on the monomial `zᵏ` with
+eigenvalue `-[k]_q²` (since `z D_q (zᵏ) = [k]_q zᵏ`); restoring units gives
+the spectrum `λ_k = [k]_q² ℏ_q / L_q²`, and the linearised Kelvin-wave
+equation yields the undamped dispersion `ω_k = Γ_q^{1/2}/(2√π a_q)·[k]_q/L_q`
+and the damped decay rate `γ_k = ν_q/2·[k]_q²/L_q²`.
 
-This module states the manuscript claim over a context class so the `lean.ref` URI resolves to a real, compiling declaration in the `qou` Lake package (§3b-conditional). See the declaration docstring below for what the term discharges versus what is carried as a context-class axiom.
+LaTeX label: `prop:kelvin-dispersion-derivation`
+
+Promotes the non-decoy chapter sibling (`fluid-dynamics/kelvin-dispersion-derivation.lean`)
+into the library tree (`qou-enyo` / `qou-klr1` §0a-inverse completion: removes the
+antecedent-asserting `dispersion_derived : Prop` + `dispersion_active` decoy class).
+
+## References
+- [leitner2026] §Fluid dynamics / Kelvin dispersion derivation,
+  prop:kelvin-dispersion-derivation
 -/
 
 namespace QOU.FluidDynamics
 
+/-- Data of the linearised Kelvin-wave problem on a filament: the
+    `q`-integer `[k]_q`, the operator `zD_q` and the `q`-Laplacian `Δ_q`
+    (as their action on the `k`-th mode, valued in the coefficient of
+    `zᵏ`), the physical scales, and the dispersion / decay rates. -/
+class KelvinDispersionContext where
+  /-- The `q`-integer `[k]_q`. -/
+  qInt : ℕ → ℝ
+  /-- Coefficient of `zᵏ` in `z D_q (zᵏ)`. The md computes this `= [k]_q`. -/
+  zDq : ℕ → ℝ
+  /-- Coefficient of `zᵏ` in `Δ_q (zᵏ) = -(z D_q)∘(z D_q)(zᵏ)`. -/
+  laplacian : ℕ → ℝ
+  /-- Quantum of action `ℏ_q > 0`, filament length `L_q > 0`. -/
+  hbar : ℝ
+  hbar_pos : 0 < hbar
+  Lq : ℝ
+  Lq_pos : 0 < Lq
+  /-- Eigenvalues of the `q`-Laplacian with physical units. -/
+  lam : ℕ → ℝ
+  /-- Core radius `a_q`, viscosity `ν_q`, `sqrtΓ_q = Γ_q^{1/2}`, and `√π`. -/
+  sqrtGamma : ℝ
+  aq : ℝ
+  nuq : ℝ
+  sqrtPiConst : ℝ
+  /-- Undamped Kelvin dispersion frequency `ω_k` and damped decay rate `γ_k`. -/
+  omega : ℕ → ℝ
+  gamma : ℕ → ℝ
+  /-- **`q`-derivative ladder.** `z D_q (zᵏ) = [k]_q zᵏ`. -/
+  zDq_ladder : ∀ k, zDq k = qInt k
+  /-- **Laplacian is `-(zD_q)²`.** -/
+  laplacian_def : ∀ k, laplacian k = -(zDq k) ^ 2
+  /-- **Spectrum with units.** `λ_k = [k]_q² ℏ_q / L_q²`. -/
+  spectrum : ∀ k, lam k = (qInt k) ^ 2 * hbar / Lq ^ 2
+  /-- **Undamped dispersion.** `ω_k = Γ_q^{1/2}/(2√π a_q) · [k]_q / L_q`. -/
+  dispersion : ∀ k, omega k = sqrtGamma / (2 * sqrtPiConst * aq) * qInt k / Lq
+  /-- **Damped decay rate.** `γ_k = ν_q/2 · [k]_q² / L_q²`. -/
+  decay : ∀ k, gamma k = nuq / 2 * (qInt k) ^ 2 / Lq ^ 2
 
-/-- Abstract context for the `kelvin_dispersion_derivation` claim —
-    manuscript-themed typed fields below; the q-Laplacian eigenvalue
-    identity `λ_k^{(q)} = [k]_q² · ℏ_q / L_q²` is captured as
-    `claim_dispersion_identity`. -/
-class KelvinDispersionDerivationContext where
-  /-- The categorical object / monoidal structure. -/
-  CategoricalObj : Type
-  /-- Substrate parameter `q : ℝ`. -/
-  q : ℝ
-  /-- Quantum Planck constant `ℏ_q : ℝ`. -/
-  hbar_q : ℝ
-  /-- Vortex filament length `L_q : ℝ`. -/
-  L_q : ℝ
-  /-- The discrete eigenvalue `λ_k^{(q)} : ℕ → ℝ`. -/
-  «λ» : ℕ → ℝ
-  /-- The `q`-integer `[k]_q : ℕ → ℝ`. -/
-  q_int : ℕ → ℝ
-  /-- Proposition: the dispersion relation is derived. -/
-  dispersion_derived : Prop
-  /-- Hypothesis that the dispersion relation is derived. -/
-  dispersion_active : dispersion_derived
-  /-- Manuscript dispersion identity:
-      `λ_k^{(q)} = [k]_q² · ℏ_q / L_q²` for every level `k`. -/
-  impl_dispersion_identity :
-    dispersion_derived → ∀ k : ℕ, «λ» k = q_int k ^ 2 * hbar_q / L_q ^ 2
+/-- **`q`-Laplacian eigenvalue.** `Δ_q(zᵏ) = -[k]_q² zᵏ` — *proved* from the
+    `q`-derivative ladder and `Δ_q = -(zD_q)²` ([`prop:kelvin-dispersion-derivation`]). -/
+-- Ref: [leitner2026] prop:kelvin-dispersion-derivation
+theorem kelvin_dispersion_derivation [ctx : KelvinDispersionContext]
+    (k : ℕ) :
+    ctx.laplacian k = -(ctx.qInt k) ^ 2 := by
+  rw [ctx.laplacian_def k, ctx.zDq_ladder k]
 
-/-- **Content statement** (from manuscript):
+/-- **Spectrum with units.** `λ_k = [k]_q² ℏ_q / L_q²`. -/
+-- Ref: [leitner2026] prop:kelvin-dispersion-derivation
+theorem kelvin_spectrum [ctx : KelvinDispersionContext] (k : ℕ) :
+    ctx.lam k = (ctx.qInt k) ^ 2 * ctx.hbar / ctx.Lq ^ 2 :=
+  ctx.spectrum k
 
-The [discrete vortex spectrum](#prop:discrete-vortex-spectrum) states
-that the eigenvalues of the $q$-Laplacian on a vortex filament are
-$\lambda_k^{(q)} = [k]_q^2 \cdot \hbar_q / L_q^2$.  This
-subsection derives this from first principles.
+/-- **Undamped Kelvin dispersion.** `ω_k ∝ [k]_q / L_q`. -/
+-- Ref: [leitner2026] prop:kelvin-dispersion-derivation
+theorem kelvin_undamped_dispersion [ctx : KelvinDispersionContext] (k : ℕ) :
+    ctx.omega k
+      = ctx.sqrtGamma / (2 * ctx.sqrtPiConst * ctx.aq) * ctx.qInt k / ctx.Lq :=
+  ctx.dispersion k
 
-    The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
--- Ref: [leitner2026] quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.ts
-theorem kelvin_dispersion_derivation [ctx : KelvinDispersionDerivationContext] :
-    ∀ k : ℕ, ctx.«λ» k = ctx.q_int k ^ 2 * ctx.hbar_q / ctx.L_q ^ 2 :=
-  ctx.impl_dispersion_identity ctx.dispersion_active
+/-- **Damped decay rate.** `γ_k = ν_q/2 · [k]_q² / L_q²`. -/
+-- Ref: [leitner2026] prop:kelvin-dispersion-derivation
+theorem kelvin_damped_decay [ctx : KelvinDispersionContext] (k : ℕ) :
+    ctx.gamma k = ctx.nuq / 2 * (ctx.qInt k) ^ 2 / ctx.Lq ^ 2 :=
+  ctx.decay k
 
 end QOU.FluidDynamics

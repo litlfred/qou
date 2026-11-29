@@ -1,0 +1,487 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1205.4003v1",
+ "source": {
+  "file": "arxiv-1205.4003v1.pdf",
+  "sha256": "2c7376be07762b150e68aa01aaa6675947a30b8c89311d9630391bb9365b0f14",
+  "bytes": 776189,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:35:02Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1205.4003",
+   "version": "1",
+   "primary_class": "math.PR",
+   "stamp_date": "17 May 2012"
+  },
+  "doi": null,
+  "title": "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM",
+  "authors_raw": "NATASHA BLITVI\u0106",
+  "title_lines": [
+   "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM"
+  ],
+  "abstract": "The non-commutative Central Limit Theorem (CLT) introduced by Speicher in 1992 states that given a sequence (bi)i\u22651 of non-commutative random variables satisfying the commuta- tion relation b\u03f5 ib\u03f5\u2032 j = s(j, i) b\u03f5\u2032 j b\u03f5 i, s(j, i) \u2208{\u22121, 1}, the \u2217-moments of the normalized partial sum SN = (b1 + . . . + bN)/ \u221a N are given by a Wick-type formula re\ufb01ned to count the number of crossings in the underlying pair-partitions. When coupled with explicit matrix models, the theorem yields random matrix models for creation and annihilation operators on the q-Fock space of Bo\u02d9zejko and Speicher. In this paper, we derive a non-commutative CLT when the commutation relation is generalized to b\u03f5 ib\u03f5\u2032 j = \u00b5\u03f5\u2032,\u03f5(j, i) b\u03f5\u2032 j b\u03f5 i, \u00b5\u03f5\u2032,\u03f5(j, i) \u2208R. The statistics of the limiting random variable are a second-parameter re\ufb01nement of those above, jointly indexing the number of crossings and nestings in the underlying pair-partitions. Coupled with analogous matrix constructions, the theorem yields random matrix models for creation and annihilation operators on the recently introduced (q, t)-Fock space.",
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.12",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20211108220709Z"
+  },
+  "title_raw": "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM 1. Introduction In non-commutative probability , probabilistic interpretations of operator algebraic frameworks give rise to non-commutative analogues of classical results in probability theory. The general setting is that of a non-commutative prob",
+   "outline": "1. Introduction",
+   "text": "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "Main Results",
+   "page": 3,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Preliminaries",
+   "page": 5,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Partitions",
+   "page": 5,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Operators on the (q,t)-Fock space",
+   "page": 6,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "The Extended Non-commutative Central Limit Theorem",
+   "page": 7,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Stochastic Interpolation",
+   "page": 12,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Random Matrix Models",
+   "page": 15,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 16,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Two elements of [N]r (for N = 10, r = 6) that belong to the same equivalence class, where the latter is represented as the corresponding partition V \u2208P(r) given by V = {(1, 2, 4), (3, 5), (6)}",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "An example of a crossing [left] and nesting [right] of a pair partition V = {(e1, z1), . . . , (en, zn)} of [2n]",
+   "page": 6,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Example of three pair partitions on [2n] = {1, . . . , 6}: cross(V1) = 3, nest(V1)",
+   "page": 6,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The process of bringing a mixed moment into a naturally-ordered form involves commuting all the inversions and all the nestings in each of the underlying pair partitions",
+   "page": 11,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "11"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "The process of bringing a mixed moment into a naturally-ordered form involves commuting all the inversions and all the nestings in each of the underlying pair partitions",
+   "page": 11,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "11"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1169,
+   "n_words": 185,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 6268,
+   "n_words": 1140,
+   "label_start": "1",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-11-main-results",
+   "number": "1.1",
+   "title": "Main Results",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 5302,
+   "n_words": 1011,
+   "label_start": "3",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-002-2-preliminaries",
+   "number": "2",
+   "title": "Preliminaries",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 290,
+   "n_words": 45,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-21-partitions",
+   "number": "2.1",
+   "title": "Partitions",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 2802,
+   "n_words": 583,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-004-22-operators-on-the-qt-fock-space",
+   "number": "2.2",
+   "title": "Operators on the (q,t)-Fock space",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2530,
+   "n_words": 496,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-005-3-the-extended-non-commutative-central-limit-the",
+   "number": "3",
+   "title": "The Extended Non-commutative Central Limit Theorem",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 12,
+   "n_chars": 14500,
+   "n_words": 2703,
+   "label_start": "7",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-006-4-stochastic-interpolation",
+   "number": "4",
+   "title": "Stochastic Interpolation",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 15,
+   "n_chars": 9692,
+   "n_words": 1734,
+   "label_start": "12",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-007-5-random-matrix-models",
+   "number": "5",
+   "title": "Random Matrix Models",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 3693,
+   "n_words": 699,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-008-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 1389,
+   "n_words": 192,
+   "label_start": "16",
+   "label_end": "16"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 9,
+  "toc_inferred_entries": 0,
+  "figure_entries": 5,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 10,
+  "chars_total": 47635,
+  "furniture_lines_stripped": 0
+ }
+}

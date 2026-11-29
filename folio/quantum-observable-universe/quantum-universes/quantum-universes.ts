@@ -44,6 +44,7 @@ export default chapter({
       label: "sec:quantum-universe",
       blocks: [
         "quantum-universe-intro",
+        "frobenius-hopf-substrate",
         "quantum-universe",
         // Light-touch physical motivation for each axiom, and the
         // foreshadow of ch:knots-particles-confinement §1 (the braiding's
@@ -74,8 +75,10 @@ export default chapter({
         "fundamental-object-explication",
         "fundamental-object",
         "fundamental-object-remark",
+        "fundamental-object-su2",
         "tannaka-dual",
         "tannaka-dual-remark",
+        "tannaka-dual-su2",
         "simple-objects-V",
         "unit-simplicity",
         "hochschild-homology",

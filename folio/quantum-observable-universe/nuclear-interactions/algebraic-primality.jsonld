@@ -21,7 +21,10 @@
     "confinement-sdp",
     "naming"
   ],
-  "leanRef": "qou:QOU.Confinement.AlgebraicPrimality.IsAlgebraicallyPrime",
+  "defines": [
+    "algebraic-primality"
+  ],
+  "leanRef": "qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",
   "text": "algebraic-primality.md",
   "leanSource": "algebraic-primality.lean",
   "provenance": "authored"

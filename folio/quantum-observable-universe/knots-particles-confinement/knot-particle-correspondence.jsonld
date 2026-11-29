@@ -15,7 +15,9 @@
   "kind": "proposition",
   "title": "Knot--particle correspondence via $q$-Schur--Weyl duality",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hadron"
+    "papers/quantum-observable-universe/blocks/def-hadron",
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/def-localized-knot"
   ],
   "cites": [
     "references/jones1987"

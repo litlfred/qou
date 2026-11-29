@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jaco-et-al2019",
+  "library": {
+    "docId": "arxiv-1808.02836v2",
+    "dir": "library/arxiv-1808.02836v2",
+    "pdf": "library/arxiv-1808.02836v2/1808.02836v2.pdf",
+    "stage": "candidates",
+    "pages": 34,
+    "sections": 24,
+    "arxiv": "1808.02836v2"
+  },
+  "type": "article-journal",
+  "title": "On minimal ideal triangulations of cusped hyperbolic 3-manifolds",
+  "author": [
+    {
+      "family": "Jaco",
+      "given": "William"
+    },
+    {
+      "family": "Rubinstein",
+      "given": "Hyam"
+    },
+    {
+      "family": "Spreer",
+      "given": "Jonathan"
+    },
+    {
+      "family": "Tillmann",
+      "given": "Stephan"
+    }
+  ],
+  "container-title": "Journal of Topology",
+  "volume": "13",
+  "issue": "1",
+  "page": "308-342",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1112/topo.12127",
+  "URL": "https://doi.org/10.1112/topo.12127",
+  "note": "arXiv:1808.02836 [math.GT]. Crossref-verified DOI 10.1112/topo.12127. Held at library/arxiv-1808.02836v2/. Rated supporting in the bean qou-jl8h library relevance triage (minimal ideal triangulations of cusped hyperbolic 3-manifolds)."
+}
