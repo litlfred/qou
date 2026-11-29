@@ -6,7 +6,7 @@ No candidate is selected; every row is reported. No measured value is used excep
 CAL-2 (q0) for the evaluation column.
 """
 import sympy as sp
-from mpmath import mp, mpf, nstr
+from mpmath import mp, mpf, nstr  # noqa: F401
 
 mp.dps = 60
 Q0 = mpf("1.1099785827513808075916690956107688798744991218736")  # proton pin (2026-11-28 audit)
@@ -40,6 +40,8 @@ rows = [
     ("D3 reported hbar^2 decay of Delta^(n): 1/(1-hbar^4)", 1 / (1 - hbv**4)),
     ("D4 Sym rank 3 (O(SU(2)))", 1 / (1 - hbv**2) ** 3),
     ("D4 Sym rank 0 (H2 etale) = order zero", mpf(1)),
+    ("L1 Legendre E/(-L) at beta=hbar (per proper tick)", 1 / (1 - (Q0**-1 * (Q0 - 1))**2)),
+    ("L2 Legendre E(v)/E(0) at beta=hbar (per coordinate tick)", 1 / mp.sqrt(1 - hbv**2)),
     ("D5 two-label grading total / E0", (1 / (2 * Q0)) / ((1 - 1 / (2 * Q0)) * (1 - 1 / Q0)) * Q0 * (Q0 - 1)),
 ]
 print(f"\nq0 = {nstr(Q0, 30)}   hbar_q^2 = {nstr(hbv**2, 20)}   chi_q = {nstr(1/(2*Q0-1), 20)}")
