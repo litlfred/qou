@@ -25,3 +25,15 @@ Predictions:
 Method: exact positive-definiteness by Sylvester leading minors over ℤ at rational q,
 then bisection to relative width 1e-12. Comparison value: Q_50_DIGIT_STR (proton pin),
 used only to place the window.
+
+## Result (2026-11-29, recorded after the run)
+
+Exact dyadic evaluation (PBITS 48), bisection to t0/2^40, all 27 states that pass at q0.
+Output: `confinement_window.json`.
+
+- **P8a holds.** q0 is strictly inside W.
+- **Lower side.** No state fails on the scan down to t = 0.1·t0 (q ≈ 1.011). The lower edge of W was not located; it lies below q ≈ 1.011.
+- **Upper side.** Every state has an upper threshold. The binding one is (6,6,6;2,2) at t ≈ 0.18640 (q ≈ 1.18640), which is t0·(1 + 0.695). The loosest is (0,0,0;2,2) at t ≈ 0.35435. The thresholds fall monotonically as the k_i grow.
+- **P8b verdict: wide window, scope-(a) negative.** On its own, the reading-2 matrix test at these 27 states does not pin q0. It allows roughly q in (< 1.011, 1.186), a relative width of order 1. This says nothing about other ingredients in combination (see the AGENTS.md refutation-scope rule).
+- Not checked here: whether states that fail at q0 begin to pass inside W, or whether the minimizer changes inside W.
+- No experimental value was used. The comparison point q0 is the 50-digit pin, used only as the centre of the scan.
