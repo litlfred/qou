@@ -1,0 +1,17 @@
+---
+# qou-sbgk
+title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
+status: todo
+type: task
+priority: normal
+created_at: 2026-11-29T23:15:00Z
+updated_at: 2026-11-29T23:15:00Z
+parent: qou-10v9
+---
+
+Exact over ℚ(q) (neutron-weak-vertex/ PREREG + results): T(3,5)V³ gives R(1)=0, e⁻V³ 1/4, W* loop 3/4 (unchanged), nucleon⊔electron 3/32; N-strand bound C(N,j)/2^N ≤ 3/8 for N≥3. Also record in ACCURACY.md §3.4. The log cell 2E₀ ln q is element-independent (link qou-91w7).
+
+Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.
+
+## Done when
+Bound and W*-invariance proved in Lean; ACCURACY note added.

@@ -1,0 +1,17 @@
+---
+# qou-o2fv
+title: 'Coulomb ρ_A: shape factor and more mirror quartets'
+status: todo
+type: task
+priority: normal
+created_at: 2026-11-29T23:15:00Z
+updated_at: 2026-11-29T23:15:00Z
+parent: qou-qdpz
+---
+
+Proved in #10474: (A−1)|c|/ΔB = 1 for a uniform-sphere term at every radius. Comparison at A=9 (only quartet with analogue-state data in repo) gives 1.139, outside 0.5 %. Needs a derived shape factor and more A.
+
+Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.
+
+## Done when
+Shape factor derived or the uniform-sphere Coulomb term retired, with more quartets compared.

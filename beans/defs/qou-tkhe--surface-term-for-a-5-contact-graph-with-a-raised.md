@@ -1,0 +1,17 @@
+---
+# qou-tkhe
+title: 'Surface term for A ≥ 5: contact graph with a raised cap, or an α-cluster inter-quartet bond word'
+status: todo
+type: task
+priority: normal
+created_at: 2026-11-29T23:15:00Z
+updated_at: 2026-11-29T23:15:00Z
+parent: qou-qdpz
+---
+
+Shell words, transfer matrix and T3 bond counting are proved to give no A^{2/3} surface term (#10474). Only a contact cap near the close-packing degree, or an α-cluster superstructure (needs an inter-quartet bond word, none exists), remain. Pre-register before any comparison.
+
+Source: thread "Map the open problems behind the accuracy gap" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.
+
+## Done when
+One route carried to a pre-registered chart-free test, or both closed.
