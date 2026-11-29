@@ -2115,6 +2115,7 @@ import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.PhotonVertexCubic
 import QOU.Confinement.PhotonVertexSiteRule
+import QOU.Confinement.ElectronHalfTwistDressing
 import QOU.Confinement.GamowTellerSpin
 import QOU.Confinement.HyperchargeGradingNoGo
 import QOU.Confinement.IsospinRaisingRoundTrip
