@@ -1,0 +1,1 @@
+At the aether parameter $q_0$ the closed form of [the centred Hecke variance](#prop:centered-hecke-variance-positive) evaluates to $\mathrm{Var}(\sigma_i) = 0.75270211325196540159$, just above the lower bound $3/4$.

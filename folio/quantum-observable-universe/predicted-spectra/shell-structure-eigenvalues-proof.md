@@ -34,7 +34,7 @@ $$
   \cdot \lambda_+^n \cdot (\lambda_+ - 1)
 $$
 
-In the regime $\lambda_+ = 1 + \epsilon$ with $\epsilon = \lambda_+ - 1$ small (at the aether parameter $q$, $\epsilon = 0.1073$), for low shells ($n = 1, 2, 3, \ldots$):
+In the regime $\lambda_+ = 1 + \epsilon$ with $\epsilon = \lambda_+ - 1$ small, for low shells ($n = 1, 2, 3, \ldots$):
 
 $$
   \lambda_+^n \approx e^{n\epsilon}
@@ -53,6 +53,6 @@ $$
   e^{-n\epsilon}
 $$
 
-This ladder is **geometric**: $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) = \lambda_+^{-(n-1)}$. It is not the Rydberg ladder $1/n^2$. No geometric ladder $r^{\,n-1}$ equals $1/n^2$ for all $n \ge 1$. At the :refterm[aether parameter]{#aether-parameter} the ratios for $n = 2, 3, 4$ are $0.901, 0.812, 0.731$, against $0.25, 0.111, 0.0625$. A derived $1/n^2$ ladder is open.
+This ladder is **geometric**: $\mathfrak{E}_{\mathrm{bind}}(n)/\mathfrak{E}_{\mathrm{bind}}(1) = \lambda_+^{-(n-1)}$. It is not the Rydberg ladder $1/n^2$. No geometric ladder $r^{\,n-1}$ equals $1/n^2$ for all $n \ge 1$. A derived $1/n^2$ ladder is open.
 
 The entire shell structure is encoded in the eigenvalues of $T_{\gamma e}(q)$, a $2 \times 2$ matrix with polynomial entries in $q$. $\square$

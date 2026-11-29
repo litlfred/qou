@@ -44,10 +44,4 @@ On $V_{(2,1)}$ an even word has $\lambda_1\lambda_2 = 1$, so its eigenvalues are
 either a conjugate pair on the unit circle (a rotation by $\theta$ with
 $2\cos\theta = \chi_{(2,1)}$) or a real pair $\lambda, \lambda^{-1}$ (growth).
 Which case occurs depends on the word and on $q$. The outer channels $(3)$ and
-$(1^3)$ are one-dimensional and carry $q^{w}$ and $(-q)^{-w}$-type growth.
-
-The earlier "baryon--meson duality" in this section rested on
-$\theta_{\mathrm{Bor}} = \pi$. Since $\chi_{(2,1)}(\beta_{\mathrm{Bor}}) \approx +1.994$
-at $q_0$, the Borromean $(2,1)$ channel contributes with positive sign there,
-and the claimed origin of the factor $\dim V_{(2,1)} = 2$ in the proton
-aether identity as a subtracted channel does not hold. $\square$
+$(1^3)$ are one-dimensional and carry $q^{w}$ and $(-q)^{-w}$-type growth. $\square$

@@ -43,5 +43,5 @@ $q + q^{-1}$ in the colour fibre.
 
 See [Table](#tbl:sorting-color-energy-table-data).
 
-At $q = q_0$: sorting three fully reversed socks costs
-$3 \times 2.011 = 6.033$ action units in the colour fibre. $\square$
+Sorting three fully reversed socks, with $\mathrm{inv}(\pi) = 3$, costs
+$3(q + q^{-1})$ action units in the colour fibre. $\square$

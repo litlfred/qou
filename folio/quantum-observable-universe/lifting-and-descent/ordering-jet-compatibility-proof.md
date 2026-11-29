@@ -1,7 +1,7 @@
 (1) **Extension.**  At level $n$, the Hecke basis of $A_n$
 is a monomial basis $B_n$ in the generators
 $\sigma_1^{(n)}, \ldots, \sigma_{d_n - 1}^{(n)}$.  The jet
-prolongation $A_{n+1} = A_n \otimes \Omega^1(A_n)$ introduces
+prolongation $A_{n+1} = J^1(A_n) = A_n \oplus \Omega^1_{A_n}$ introduces
 $\dim(\Omega^1) = 3$ new directions (in the $\mathrm{SU}(2)$
 case: $\omega_1, \omega_2, \omega_3$).  Define $\prec_{n+1}$
 by degree-lexicographic extension: monomials in $B_n$ keep
@@ -36,12 +36,4 @@ whether computed in $B_n$ or in $B_m$ for any $m \geq n$ —
 the embedding $\ell_n$ preserves leading monomials.  The
 Gröbner--Shirshov reduction algorithm applied to $a$ in $A_n$
 terminates by (3); the same reduction is valid in
-$\mathcal{A}_\infty$.
-
-**Consequence for time.**  The braiding-induced ordering $\prec_c$ on
-$A_0$ propagates through the entire jet tower.  At every
-:refterm[brane]{#brane} level, "forward time" (Gröbner--Shirshov reduction, braiding)
-and "backward time" (anti-involution, unbraiding) are
-well-defined and compatible with the algebraic structure.
-The arrow of time is inherited from the initial ordering;
-it does not need to be re-imposed at each level. $\square$
+$\mathcal{A}_\infty$. $\square$

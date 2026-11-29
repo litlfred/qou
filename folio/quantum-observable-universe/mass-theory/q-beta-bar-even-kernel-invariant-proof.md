@@ -9,10 +9,9 @@ $$
 $$
 
 This is a polynomial identity in any commutative ring containing $b$ and
-$\hbar_q$. Both factors are bar-even at the Taylor level: $b^2(q)$ is a
-manifest q-rational that satisfies $b^2(q^{-1}) = b^2(q)$ exactly
-(verified in the canonical formalism
-chain), and $\hbar_q^4$ is even in $t$ to leading order
+$\hbar_q$. Both factors are bar-even at the Taylor level: $b^2(q) = [3]_q/[2]_q^2 = (q^4 + q^2 + 1)/(q^2 + 1)^2$
+satisfies $b^2(q^{-1}) = b^2(q)$ exactly, because the symmetric
+$q$-integers $[n]_q$ are invariant under $q \mapsto q^{-1}$, and $\hbar_q^4$ is even in $t$ to leading order
 ($\hbar_q = t - t^2 + O(t^3)$, so $\hbar_q^2 = t^2 - 2t^3 + O(t^4)$ and
 $\hbar_q^4 = t^4 + O(t^5)$ — the odd-in-$t$ content sits at orders $t^5$
 and higher, which the bar-even ladder absorbs trivially).

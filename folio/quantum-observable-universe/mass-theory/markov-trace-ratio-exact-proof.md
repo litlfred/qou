@@ -9,20 +9,4 @@ applied post-hoc without affecting the Gram-matrix or LP structure.
 
 The ratio $J_1/J_2 = C \cdot \mathrm{tr}_1 / (C \cdot \mathrm{tr}_2)
 = \mathrm{tr}_1 / \mathrm{tr}_2$ is immediate from cancellation of
-the common factor $C$.
-
-**Consequence for the HOMFLYPT engine.** The
-the canonical formalism
-returns Markov-trace-normalised values at SU(2) (row 3 of
-[Per-structure action of the archimedean realisation $\tau$](#rem:archimedean-image-table)), which
-are proportional to the Jones polynomial. For all optimisation
-consumers — the canonical formalism,
-the canonical formalism,
-the canonical formalism — the
-ratios are exact and the LP shadow prices, Gram inverse, and Frobenius
-duals are normalisation-independent.
-
-At SU($N > 2$), the engine uses the quantum Schur function weights,
-which give a DIFFERENT invariant (the SU($N$) quantum invariant, row 5
-of the Archimedean-image table). The same ratio-exactness holds within
-each $N$-channel: the normalisation factor $C_N(n, q)$ cancels in ratios. $\square$
+the common factor $C$. $\square$

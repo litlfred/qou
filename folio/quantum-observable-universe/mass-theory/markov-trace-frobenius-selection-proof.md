@@ -70,8 +70,7 @@ $$
 where $c(x)$ and $h(x)$ are the content and hook length of the cell
 $x$ and $z_{-} = z - (q - q^{-1})$ is the negative-crossing loop
 value ([Markov axioms](#rem:markov-axioms-primitive)). This is the
-Ocneanu weight formula at framing ratio $a^2 = z/z_{-}$, verified
-exactly as a rational identity in $(q, z)$ for every $\lambda \vdash n \leq 5$.
+Ocneanu weight formula at framing ratio $a^2 = z/z_{-}$ \cite{jones1987}.
 
 A numerator factor vanishes exactly when $z/z_{-} = q^{-2c(x)}$. The
 argument that this fails at generic $q$ is a statement about generic
@@ -211,15 +210,12 @@ $z$, so the $n = 3$ system already pins the parameter for the whole
 tower, and the Ocneanu formula then returns
 $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$.
 
-*Status.* The elimination above is proved division-free, over a
-commutative domain, together with the spurious branch and the
-fibre-side antecedent. The
-general-$n$ closed form is *not* proved by induction: what is
-proved is the recursion $[m+2]_q + [m]_q = [2]_q [m+1]_q$ behind it
- plus fixed-$n$
-instances at $n = 3, 4$; the closed form itself is verified against
-every partition of $n \leq 7$ to a worst residual of
-$1.34 \times 10^{-51}$.
+*Scope.* The elimination above is division-free and holds over any
+commutative domain, as does the exclusion of the spurious branch. The
+closed form $y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}$ for general $n$
+is not proved here: for $n = 3$ it is the elimination above, for
+$n = 4$ it follows from the recursion $[m+2]_q + [m]_q = [2]_q [m+1]_q$,
+and no induction on $n$ is given.
 
 **Step 4: block-wise identification and selection.**
 Since $\tau = \mathrm{tr}_M$ as functionals, the uniqueness of the

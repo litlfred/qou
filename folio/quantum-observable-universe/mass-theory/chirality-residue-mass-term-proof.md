@@ -6,8 +6,7 @@ beyond the unified-formula proposition.
 
 **The chirality marker $c_\lambda = 0$.**
 
-*By the q-Dirac operator construction
-(cite q-Dirac scanner witness), the q-deformed second-order
+*The q-deformed second-order
 Dirac operator $D_q$ acts on the centre $Z(H_n(R, q)) =
 \bigoplus_\lambda R \cdot e_\lambda$ with eigenvalues*
 
@@ -20,26 +19,6 @@ By [confinement-categorical](#prop:confinement-categorical), this
 kernel is the gauge-invariant background that survives the
 GB-filtration spectral-sequence collapse — the categorical analogue
 of the gluon-condensate vacuum.*
-
-**canonical witness (atomic :refterm[isotopes]{#isotope-knot}).**
-
-*The q-deformed Wedderburn-weighted character contribution from
-chirality cells is computed in
-the formal derivation.
-For $\mathcal{T} = 1$ (total mass), the chirality contribution to the
-binding energy via $\alpha = m_e \cdot 8G$ is:*
-
-| Isotope | $\alpha\,\mathfrak{m}^{\mathrm{chir}}$ (MeV) | $B_\mathrm{nucl}$ (MeV) | Ratio |
-|---|---|---|---|
-| ${}^{2}\mathrm{H}$ | $\approx$ 0.000 | 2.225 | < 0.01% |
-| ${}^{3}\mathrm{H}$ (T) | +0.072 | 8.482 | 0.85% |
-| ${}^{3}\mathrm{He}$ | +0.067 | 8.597 | 0.78% |
-| ${}^{4}\mathrm{He}$ | +0.872 | 29.327 | **2.97%** |
-
-*Chirality cells are 4–7% of the total partition count but contribute
-disproportionately at deep strata: for $^4$He at depth $k = 4$ the
-chirality channel dominates with ratio $-26.6$ relative to the total
-$\Phi_4$.*
 
 **Relation to the mass-tower coefficient stratification.**
 
@@ -70,10 +49,6 @@ $\mathfrak{m}^{\mathrm{chir}, (k)}$ inherits this boundedness, and
 the cumulative chirality contribution
 $\mathfrak{m}^{\mathrm{chir}}_{q,\mathcal{K}}$ is convergent.*
 
-*Remark.* This proposition is a structural refinement of the unified mass formula. No new analytic content is added; the split exists by inspection.  The canonical witness shows that the chirality channel
-is small in absolute terms (~3% of $B_\mathrm{nucl}$ at $^4$He) but
-is the dominant contribution at deep :refterm[curvature-rank]{#curvature-rank} strata.  This
-provides direct empirical access to the $D_q^2 = 0$ kernel from
-nuclear binding data, and supplies the constructive form for the
+*Remark.* This proposition is a structural refinement of the unified mass formula. No new analytic content is added; the split exists by inspection.  It supplies the constructive form for the
 $\lambda_{\mathrm{Wigner}}$ Bethe--Weizsäcker coefficient via
 [mass-tower-coefficient-stratification](#prop:mass-tower-coefficient-stratification).* $\square$
