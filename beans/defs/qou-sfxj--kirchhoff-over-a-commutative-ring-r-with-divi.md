@@ -4,7 +4,7 @@ title: 'Kirchhoff over a commutative ring R with divided powers (algebraic half)
 status: in-progress
 type: task
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-11-29T18:10:00Z
+updated_at: 2026-11-29T18:21:00Z
 parent: qou-tpzf
 ---
 
@@ -14,3 +14,4 @@ A RingKirchhoff.lean over CommRing R with these statements, and the ordered-fiel
 
 ## Progress 2026-11-29
 Merged in #10410 (`RingKirchhoff.lean`): RNetwork over CommRing, kcl, sum_lap, green, green_symm (no 1/2), green_self_order, green_self_dpow (gamma_2 via Mathlib DividedPowers), starMesh_lap (unit pivot), ofNetwork. Remaining: Foster given a Green function, solutions affine / Dirichlet with unit reduced Laplacian, matrix-tree link.
+- 2026-11-29: Merged #10414 (RingFoster: solutions_affine, foster_grounded, foster_of_unit with redLap/greenGround). Remaining: matrix-tree identification det(redLap) = spanning-tree polynomial.
