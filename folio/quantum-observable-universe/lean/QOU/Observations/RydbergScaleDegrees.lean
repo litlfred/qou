@@ -137,4 +137,54 @@ theorem virial_at_min {F : Type*} [Field F] (K κ : F) (hK : K ≠ 0) (hκ : κ 
     2 * (K / (2 * K / κ) ^ 2) = κ / (2 * K / κ) := by
   field_simp
 
+/-! ## Round 2: what the Hecke side does and does not force
+
+**The ratio 2 is forced for an element and its square, and only there.**  If the full twist
+`Δ² = half * half` (definitional, `MurphyProductTwist.fullTwist`) acts on a block by
+`q ^ (2c)` (`murphyProd_twoRow_pauli`), then every eigenvalue of the half twist on that block
+is `± q ^ c` (`halfTwist_eigen_of_fullTwist`).  The `q`-exponent of the half twist is exactly
+half that of the full twist, on every block, even where the half twist is not a scalar
+(on `V_(2,1)` it has eigenvalues `+1` and `-1`: `ElectronHalfTwistBlock.trace_halfTwist`,
+`det_halfTwist`).  So the degree ratio `a = 2b` follows once the kinetic term is assigned to
+an element and the Coulomb term to its square root, and the `s`-degree is read as the
+`q`-exponent (`doubled_degree_of_square`).  That assignment is NOT derived here: it is the
+remaining input.
+
+**The `+1` in `K = τ (4C + 1)` is a normalisation at the Weyl dot-fixed point.**  As a function
+of the highest weight `m = a - b`, any affine function of the content sum at fixed `k` has the
+form `α (m² + 2m) + β` (by `four_contentSum_two_row`).  It is a constant multiple of
+`(m + 1)²` exactly when `β = α` (`affine_casimir_eq_sq_iff`), i.e. when it vanishes at the
+fixed point `m = -1` of the dot action `m ↦ -m - 2`.  So input (2) reduces to: the kinetic
+coefficient is affine in the full-twist exponent and vanishes at the singular weight. -/
+
+/-- On a block where the full twist acts by `q ^ (2c)`, every half-twist eigenvalue is
+`± q ^ c`.  Generic field. -/
+theorem halfTwist_eigen_of_fullTwist {R : Type*} [Field R] (q μ : R) (c : ℤ)
+    (h : μ ^ 2 = q ^ (2 * c)) : μ = q ^ c ∨ μ = -q ^ c := by
+  have hsq : q ^ (2 * c) = (q ^ c) ^ 2 := by
+    rw [mul_comm, zpow_mul]; norm_cast
+  rw [hsq] at h
+  exact sq_eq_sq_iff_eq_or_eq_neg.mp h
+
+/-- An additive degree on a monoid sends a square to twice the degree: if the kinetic term
+carries the degree of `y = x * x` and the Coulomb term that of `x`, then `a = 2 b`. -/
+theorem doubled_degree_of_square {M : Type*} [Monoid M] (deg : M →* Multiplicative ℕ)
+    (x y : M) (hy : y = x * x) (a b : ℕ)
+    (ha : a = Multiplicative.toAdd (deg y)) (hb : b = Multiplicative.toAdd (deg x)) :
+    a = 2 * b := by
+  subst hy; rw [ha, hb, map_mul, toAdd_mul]; ring
+
+/-- An affine function `α (m² + 2m) + β` of the highest weight is `α (m + 1)²` for every `m`
+iff `β = α`, i.e. iff it vanishes at the dot-fixed point `m = -1`. -/
+theorem affine_casimir_eq_sq_iff {F : Type*} [Field F] (α β : F) :
+    (∀ m : F, α * (m ^ 2 + 2 * m) + β = α * (m + 1) ^ 2) ↔ β = α := by
+  constructor
+  · intro h; have := h (-1); linear_combination this
+  · intro h m; rw [h]; ring
+
+/-- Equivalently: it is `α (m+1)²` iff its value at the singular weight `m = -1` is zero. -/
+theorem affine_casimir_vanishes_iff {F : Type*} [Field F] (α β : F) :
+    α * ((-1 : F) ^ 2 + 2 * (-1)) + β = 0 ↔ β = α := by
+  constructor <;> intro h <;> linear_combination h
+
 end QOU.Observations.RydbergScaleDegrees
