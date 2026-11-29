@@ -265,7 +265,6 @@ by Lean modulo a single, named, axiomatised input.
 | `QOU.QuaternionicSpectralResolvents` | `QuaternionicSpectralResolvents.lean` |
 | `QOU.RepresentationTheory` | `RepresentationTheory.lean` |
 | `QOU.Resurgence` | `Resurgence.lean` |
-| `QOU.scratch_matrix` | `scratch_matrix.lean` |
 | `QOU.SelectionRules` | `SelectionRules.lean` |
 | `QOU.Shared` | `Shared.lean` |
 | `QOU.SkeinResolutionObstruction` | `SkeinResolutionObstruction.lean` |
