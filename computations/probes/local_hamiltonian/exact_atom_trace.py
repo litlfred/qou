@@ -167,9 +167,21 @@ def slot_expectation(ps, g):
     return num / den
 
 
+def tower_li2q(V):
+    """The paper's tower (prop:mass-endomorphism-tower; the default term of
+    mass_at_3A_proper.mass_from_tower_safe): |prod V| + sum T(|V_i|) + z^2 sum_{i<j} T(|V_i V_j|),
+    with T(x) = -Li_2^q(-x) (tower_term_li2q). No clip enters."""
+    n = len(V)
+    single = mp.fsum(M.tower_term_li2q(float(abs(v))) for v in V)
+    cross = mp.fsum(M.tower_term_li2q(float(abs(V[i] * V[j])))
+                    for i in range(n) for j in range(i + 1, n))
+    return float(abs(mp.fprod(V)) + single + z ** 2 * cross)
+
+
 def tower(V, cap=0.98):
-    """Production tower M = |prod V| + sum Phi_q(|V_i|) + z^2 sum_{i<j} Phi_q(|V_i V_j|), with
-    Phi_q clipped at cap * q (mass_at_3A_proper.phi_q_safe, cross_mode="full")."""
+    """HISTORICAL Phi_q form (term="phi_q", not the paper's): |prod V| + sum Phi_q(|V_i|)
+    + z^2 sum_{i<j} Phi_q(|V_i V_j|), Phi_q clipped at cap * q (phi_q_safe). Kept to show
+    that in this form the clip sets the binding."""
     f = [float(v) for v in V]
     phi = lambda u: M.phi_q_safe(u, q=float(q), cap_frac=cap)
     single = sum(phi(abs(v)) for v in f)
@@ -226,7 +238,7 @@ def row(Z, N):
         Vhat = [tr_word(by[g], 2) if g in by else mp.mpf(1) for g in gens]
         prodV = mp.fprod(Vhat)
         out[tag] = dict(tr=tr, trp=trp, sumP=mp.fsum(P), P=P, gens=gens, prodV=prodV,
-                        npieces=len(ps), Vhat=Vhat, tower=tower(Vhat),
+                        npieces=len(ps), Vhat=Vhat, tower=tower(Vhat), li2q=tower_li2q(Vhat),
                         pole=sum(1 for v in Vhat if abs(v) >= q))
     return out
 
@@ -240,17 +252,19 @@ def main():
         print(f"  Z={Z} N={N}: {mp.nstr(a, 3)}  {mp.nstr(b, 3)}  {mp.nstr(c, 3)}")
     print()
     print(" nucleus  pieces  slots>=q  tr/prodV     dlnTr(x^dag x)/A  dSum<P->/A"
-          "    dTower/A (clip .98)   B/A ref")
-    cand = {"lnpair": {}, "P": {}, "tower": {}}
+          "  dTower/A Li2q (paper)  dTower/A Phi_q clip .98 (historical)   B/A ref")
+    cand = {"lnpair": {}, "P": {}, "towerLi2q": {}, "towerPhiClip": {}}
     for name, Z, N in NUCLEI:
         r = row(Z, N); A = Z + N
         a, f = r["atom"], r["free"]
         dl = (mp.log(a["trp"]) - mp.log(f["trp"])) / A
         dP = (a["sumP"] - f["sumP"]) / A
         dT = (f["tower"] - a["tower"]) / A
-        cand["lnpair"][name] = float(dl); cand["P"][name] = float(dP); cand["tower"][name] = dT
+        dL = (f["li2q"] - a["li2q"]) / A
+        cand["lnpair"][name] = float(dl); cand["P"][name] = float(dP)
+        cand["towerLi2q"][name] = dL; cand["towerPhiClip"][name] = dT
         print(f"  {name:>4}   {a['npieces']:>4}   {a['pole']:>4}    {mp.nstr(a['tr'] / a['prodV'], 6):>10}"
-              f"   {mp.nstr(dl, 6):>12}   {mp.nstr(dP, 6):>12}   {dT:>16.6g}   {BA_REF[name]:>6}")
+              f"   {mp.nstr(dl, 6):>12}   {mp.nstr(dP, 6):>12}   {dL:>14.6g}   {dT:>16.6g}   {BA_REF[name]:>6}")
     print("Spearman rank correlation with B/A ref (11 nuclei):",
           "  ".join(f"{k} {spearman(v, BA_REF):+.3f}" for k, v in cand.items()))
     print()
