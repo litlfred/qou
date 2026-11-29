@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "lp-dual-backend",
+  "node": "Task_LpDual",
+  "title": "Confirm CI solves at 50 dps, not float64",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 1.2,
+  "output_sha256": "36be68599743bec5afc1bd7679f129e8505fc2ccc4c10eb67153354310042488",
+  "output_head": "backend='scipy-highs' precision_bits=53\nprimal_obj=1.0662e-10\n/home/claude/qou/scripts/lp-dual-backend-check.py:25: RuntimeWarning: clarabel-MPFR unavailable \u2014 falling back to scipy float64. Duals will carry ~16 digits instead of ~46, and the witness will record backend=\"scipy-highs\". Build the binary, or set QOU_REQUIRE_CLARABEL=1 to make this an error. Cause: FileNotFoundError('clarabel-operator-selection-lp not found. Build it via\\n  cargo build --release -p hecke-engine --features clarabel-mpfr --bin clarabel-operator-selection-lp\\nor set $QOU_CLARABEL_LP_BIN.')\n  d = solve_operator_selection_lp(t, G, 1.0).to_dict()\nTraceback (most recent call last):\n  File \"/home/claude/qou/scripts/lp-dual-backend-check.py\", line 28, in <module>\n    assert d.get(\"backend\") == \"clarabel-mpfr\", (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: CI solved with 'scipy-highs' \u2014 the MPFR binary did not take effect, so every witness this job could produce would be f64",
+  "counts": {
+    "fail": 1
+  }
+}
