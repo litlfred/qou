@@ -1,7 +1,7 @@
 ---
 # qou-w5av
 title: Deprecate qou's own rendering in favour of folio-assistant justthepages
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - platform
     - reorg-2026-10-04
 created_at: 2026-09-26T11:21:37Z
-updated_at: 2026-11-24T19:46:52Z
+updated_at: 2026-11-29T10:09:38Z
 parent: qou-n4r9
 ---
 
@@ -182,3 +182,9 @@ Owner, 2026-11-24: "i expected https://litlfred.github.io/qou/ to have the use f
 
 ## 2026-11-24 — fence crossed again on an owner ruling (litlfred/qou#9396)
 Owner ruling 2026-11-24, "1 qou is platform later" (recorded in docs/coordination/owner-rulings.md). PR #9396 makes qou a platform layer as dth-hrh is: index.config.json (site.landing "qou") + index.lock.json mounting the layers at the root, workspaces package.json, and the site built by cat-harness-tools build-instance-site.ts (Documents landing with the LHS navbar, papers at en/<slug>/, LaTeX PDF and Word as export links). It edits the fenced build-site.sh and publish-main-local.sh (both now run the platform route) and replaces #9383's build-site-landing.py with scripts/site-extras.py; README.md, CONTRIBUTING.md, CONTRIBUTORS.md and the authors' note are NOT touched. The owner ruled this directly, so the fence is crossed knowingly. #9383 is superseded (its commits are rebased into #9396); closing it is the owner's call. No gh-pages deploy was run.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Done by #9396 (merged 2026-11-25; qou is a platform layer, index.config.json site landing 'qou') and #9440 (merged; site-publish.yml canonical). Owner-rulings rows 182 and 216. Interim PR #9383 is still OPEN.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

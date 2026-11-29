@@ -1,13 +1,13 @@
 ---
 # qou-of4i
 title: 'GAP: why the derived log binding law overshoots the deuteron by +27.4% under convention D (E_0 scale vs p-n letter weight)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-25T11:23:57Z
-updated_at: 2026-11-27T14:18:39Z
+updated_at: 2026-11-29T10:09:39Z
 parent: qou-s028
 ---
 
@@ -39,3 +39,9 @@ OPTION 1, switch all four to qbeta_e0.tower_summed_scaled. Means: one E0 across 
 OPTION 2, leave them, labelled. Means: add a comment in each saying it is order-zero by design or by history. Cost: 4 comment lines. Risk: two E0 forms stay live on the binding surface, which is the inconsistency card 4 just closed for the producer. Commits to nothing.
 DEFAULT (no answer): nothing changes; the four keep order-zero; no witness is affected.
 RECOMMENDATION (my judgement): option 1, since no witness depends on them and one scale on the binding surface is what card 4 asked for. Record the 3.0075 -> 2.978 move next to the audit so the 'factor 3' near-match is not quoted on the old scale.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Owner rulings applied: binding_log_free_energy.py and the four log-law probes all use qbeta_e0.tower_summed_scaled on main (grep); owner-rulings rows 205-206; UniversalScaleMinimax.lean and BondScaleUniversality.lean on main (via salvage #9490; #9424 closed). The open deuteron question belongs to qou-brng.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

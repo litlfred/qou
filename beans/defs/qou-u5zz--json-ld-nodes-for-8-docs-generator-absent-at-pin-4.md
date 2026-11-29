@@ -1,12 +1,13 @@
 ---
 # qou-u5zz
 title: JSON-LD nodes for 8 docs (generator absent at pin 428ca5c)
-status: todo
+status: completed
 type: task
+priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:23Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-29T10:09:37Z
 parent: qou-n4r9
 ---
 
@@ -36,3 +37,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8167, closed o
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): All 8 library entries carry .jsonld on main (git ls-files counts): 1210.5756v1 43, 1610.02592v3 252, 0902.0350v1 93, 2605.20846v1 80, qt2pf5d0mn 77, 2601.07906v2 70, 2501.00914v2 66, 2305.07425v1 33.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

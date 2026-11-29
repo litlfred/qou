@@ -1,13 +1,13 @@
 ---
 # qou-7br7
 title: 'RETRACTED: pdf-structure.py IS present (find does not follow the folio-assistant symlink). Kept as: the dangling-path selector needs a symlink class.'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T23:25:01Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-29T10:09:36Z
 parent: qou-n4r9
 ---
 
@@ -94,3 +94,9 @@ selector worth keeping. The original claim is dead.
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - The original claim is retracted (title says so). What is left is the selector improvement (resolve symlinks before calling a path missing). Not started.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Surviving ask (symlink-hidden class for dangling-path selector) is implemented: scripts/bean-dangling-path-audit.py:24 documents SYMLINK-HIDDEN and :188-189 returns 'symlink-hidden' via os.path.exists under folio-assistant/.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

@@ -1,13 +1,13 @@
 ---
 # qou-l7j1
 title: 'GAP (detector): the sqrt(q)/(q+1) spelling is unseen, and a fully-C file hides its own C closed forms'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T01:38:04Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-29T10:09:40Z
 parent: qou-trd0
 ---
 
@@ -80,3 +80,9 @@ running against it live.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): scripts/convention-c-producer-audit.py:1454 adds 'Blind spelling #15 z = sqrt(q)/(q+1) (bean qou-l7j1)' and :587-600 adds the c_files second-tier bucket; the nuclear_quotient probe docstring (:16) now says convention D is canonical.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

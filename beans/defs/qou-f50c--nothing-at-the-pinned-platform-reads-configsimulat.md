@@ -1,7 +1,7 @@
 ---
 # qou-f50c
 title: Nothing at the pinned platform reads config.simulators
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - platform
     - reorg-2026-10-04
 created_at: 2026-09-26T10:39:57Z
-updated_at: 2026-10-04T15:21:43Z
+updated_at: 2026-11-29T10:09:37Z
 parent: qou-n4r9
 ---
 
@@ -45,3 +45,9 @@ same commit that bumps.
 
 No config change is proposed. The keys are harmless where they are, and removing
 a key that main may read would be the wrong direction.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Platform now reads the key: cat-harness-tools/pipeline/readme-sections.ts:365 `if (parsed.simulators?.dir) dir = parsed.simulators.dir` via readEffectiveConfig; qou.config.json:29-31 declares simulators.dir. (pyodideCache still unread, which the bean called harmless.)
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

@@ -1,13 +1,13 @@
 ---
 # qou-9olr
 title: The rendered GitHub Pages site is deprecated, docs-site is the only workflow that has ever succeeded since 2026-06-30, and AGENTS.md documented three workflows absent from the tree
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T07:41:07Z
-updated_at: 2026-11-27T14:30:00Z
+updated_at: 2026-11-29T10:09:37Z
 parent: qou-n4r9
 ---
 
@@ -93,3 +93,9 @@ to it. Keeping it as the record of the retraction, cross-referenced both ways.
 
 ## 2026-11-27 — site state re-measured (thread "Get QOU site running on harness", PR #9440)
 The gh-pages site is NOT deprecated any more: since #9396 (owner ruling 2026-11-24, "1 qou is platform later") the root is the platform Documents landing built by cat-harness-tools build-instance-site.ts. Live on 2026-11-27: landing, 5 papers under en/, /accuracy/, /lean/ load; /qa/ and /beans/ absent (cat-harness-tools #2511/#2512 still draft; site-step.sh skips them). Last publish 2026-11-25 17:18Z by publish-main-local.sh from 9686001, 3 commits behind main. PR #9440 makes site-publish.yml the canonical caller (publish on push to main, owner decision pending) and fixes Paper PDF (0/100 green: latexpand missing, exit 127 after a clean 1064-page build).
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): Premise superseded: site is live as a platform layer since #9396 (merged), and #9440 (merged) makes site-publish.yml canonical (.github/workflows/site-publish.yml present); owner-rulings row 216. Retraction already in body; live carrier was qou-w5av.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

@@ -1,13 +1,13 @@
 ---
 # qou-l7cy
 title: 'PR-Drain-1: Salvage/Rebase Late-Nov Targeted Hygiene, Precision Gates, Library & Policy PRs (9 PRs, #8560..#9159)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:51Z
-updated_at: 2026-11-27T14:18:37Z
+updated_at: 2026-11-29T10:09:41Z
 parent: qou-xip2
 ---
 
@@ -47,3 +47,9 @@ Audited all 9 legacy PRs in `PR-Drain-1` against `origin/main` (`e330ab6aa04`):
 - **Documented Blockers / Gated Holdouts (2 PRs kept open untouched):**
   - **`#9095`** (`claude/knots-particles-prior-art-2026-11-22`, `DRAFT=true`): Explicitly marked in PR body *"This is a proposal; do not merge without the owner's go"*; overlaps `finkelstein2008.json` / `references.ts` in active `needs-owner-ok` sibling bean `qou-cvu9` and adds 5 `library/` PDFs (`arxiv-2501.03260v1`, `1507.06276v2`, `1711.09011v1`, `1803.02202v2`, `math-0103228v2`). Hold until owner approves Ch. 9 proposal + `qou-cvu9`.
   - **`#8560` Part C** (`claude/uic-scoping-kjik-banner-reland-2026-11-20`): 961-file branch (588 Python files patched `mpf(Q_50_DIGIT_STR) -> Q_MP`, 14 files diverged with `origin/main`, and 47 witness re-runs still unfinished in-flight when its cloud session paused). Requires a dedicated witness-refresh sweep rather than blind cherry-pick.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): All 9 PRs resolved: #8560 merged; #9159 #9157 #9105 #9095 #9045 #8896 #8751 #8741 closed; consolidating #9237 merged. BHK 2009 is in folio/schema/references.ts (2 hits); library/arxiv-2501.03260v1 has sections/blocks.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

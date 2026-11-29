@@ -1,13 +1,13 @@
 ---
 # qou-rc0b
 title: '6_1 probe: VOL_6_1 is defined to 46 digits and never read — the strongest available anchor is unused'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T20:52:43Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-29T10:09:41Z
 parent: qou-trd0
 ---
 
@@ -84,3 +84,9 @@ constant is unread. That was verified before the fix, not assumed.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8407, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): computations/qbeta/qbeta_ohtsuki_sixone_kappa_series.py:375-390 adds the [2b] volume-conjecture cross-check reading VOL_6_1 (2pi Re sigma vs SnapPy Vol); lambda_scale_rd4_k_p_search.py:82 VOL_6_1 is now 3.16396322888314398399101471597 (the short wrong value is gone).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

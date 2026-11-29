@@ -1,13 +1,13 @@
 ---
 # qou-os3o
 title: Three .md at the paper root render nowhere — misplaced as well as unmanifested
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T13:26:02Z
-updated_at: 2026-10-04T15:25:03Z
+updated_at: 2026-11-29T10:09:37Z
 parent: qou-n4r9
 ---
 
@@ -56,3 +56,9 @@ because publishing a stale derivation is worse than leaving it unrendered.
 content-block class really is small, but it **refills**, and a bean that says
 "nothing is hiding here" invites nobody to look again. Whoever closes this one
 should say when it was measured, not that it is bounded.
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): None of the three files exists any more: git ls-files finds no PieceACornerInduction.md, PieceASpechtCharacter.md or bring_tetraplectic.md, and there is no .md at folio/quantum-observable-universe/ top level (only lean/BraidKnotOctonion/PieceA*.lean).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

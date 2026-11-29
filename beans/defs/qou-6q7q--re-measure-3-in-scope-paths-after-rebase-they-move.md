@@ -1,13 +1,13 @@
 ---
 # qou-6q7q
 title: 'Re-measure 3 in-scope paths after rebase: they moved on main while the sweep ran'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:37:53Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-29T10:09:40Z
 parent: qou-trd0
 ---
 
@@ -218,3 +218,9 @@ measurement before anyone treats it as one.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8396, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Body records that the only real path re-measured UNCHANGED via --resume and the other two were never in the sweep. docs/audits/2026-08-23-q0-muon-staleness-sweep.json present (partial, 62/142). Nothing left in this bean's scope.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4
