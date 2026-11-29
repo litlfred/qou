@@ -5,14 +5,15 @@
   "title": "Lie Algebras: Theory and Algorithms",
   "author": [
     {
-      "family": "de Graaf",
-      "given": "W."
+      "family": "Graaf",
+      "given": "Willem A.",
+      "non-dropping-particle": "de"
     }
   ],
-  "collection-title": "North-Holland Mathematical Library",
-  "collection-number": "56",
-  "publisher": "North-Holland Publishing Co.",
+  "publisher": "North-Holland",
   "publisher-place": "Amsterdam",
+  "collection-title": "North-Holland Mathematical Library",
+  "collection-number": 56,
   "issued": {
     "date-parts": [
       [
@@ -20,5 +21,5 @@
       ]
     ]
   },
-  "note": "Bibliographic data as printed in the bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (library/arxiv-math-0409565v2/source/e-print), which cites this work; given names are kept as the initials printed there. Not checked against a publisher record (Crossref was unreachable from the session, 2026-11-28), so no DOI or ISBN is claimed. Registered for the unital-groebner-bases restoration."
+  "note": "Cited as [7] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
 }
