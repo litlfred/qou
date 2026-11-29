@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:aeon",
+  defines: ["aeon"],
   title: "Aeon",
   tags: [
     "aeon", "jet-horizon", "affine-chart",
@@ -13,5 +14,6 @@ export default definition({
   uses: [
     "def:observable-subcategory",
     "def:jet-horizon",
+    "def:big-bang-state",
   ],
 });

@@ -1,6 +1,6 @@
 The traced volume $\hat V_i(q) = z(q)\,a_i(q) + b_i(q)$ is, by
 construction
-([def:algebraic-quantum-volume §partial-product expansion](#def:algebraic-quantum-volume)),
+([algebraic quantum volume $\mathrm{Vol}_q(K)$](#def:algebraic-quantum-volume), partial-product expansion),
 an element of the **commutative** Laurent polynomial ring
 $\mathbb{Z}[q^{\pm 1/2}, z]$ — the coefficients $a_i, b_i$ are
 polynomials in $q^{\pm 1/2}$ and $z$ is a single transcendental
@@ -16,9 +16,9 @@ $$
 
 Applying $\mathrm{tr}_M$ (which is $\mathbb{Z}[q^{\pm 1/2}, z]$-
 linear) and invoking the pair Markov-trace identity
-([prop:markov-pair-z2](#prop:markov-pair-z2)) gives the second
+([the all-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$](#prop:markov-pair-z2)) gives the second
 equality $\mathrm{tr}_M(\hat V_i \hat V_j) = z^2$ for **all**
-$i, j$ — adjacent or not. $\square$
+$i, j$ — adjacent or not.
 
 ## Validity of the pentagon ascension
 
@@ -59,7 +59,7 @@ operator identity on $\hat V$'s.
 ## Operator lift (where pentagon would apply)
 
 For completeness: the $q$-deformed brane tower
-([def:recursive-brane-tower](../lifting-and-descent/recursive-brane-tower.md))
+([the recursive brane tower](../lifting-and-descent/recursive-brane-tower.md))
 admits a non-commutative quantization in which the level-shift
 operator $\hat\tau_n$ supplies the canonical pair $u, v$
 satisfying $uv = q\,vu$. Specifically, if $\widehat U_i$ and
@@ -83,4 +83,4 @@ and the pentagon collapses to a tautology.
 The apparent tension is therefore resolved as follows: the pentagon
 identity is a feature of the **operator lift** (between adjacent
 jet levels), not of the scalar $\hat V_i$'s within a single jet
-level.
+level. $\square$

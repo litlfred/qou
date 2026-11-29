@@ -4,6 +4,6 @@ $$
   = 
   \mathcal{R}_{23}\mathcal{R}_{13}\mathcal{R}_{12}.
 $$
-The braid operator $\check{R} = P \circ \mathcal{R}$ (with $P$ the tensor swap) furnishes a representation of the braid group on any tensor product of finite-dimensional $\mathcal{U}_q(\mathfrak{su}(2))$-modules.
+The braid operator $\check{R} = P \circ \mathcal{R}$ (with $P$ the tensor swap) furnishes a representation of the :refterm[braid group]{#braid-group} on any tensor product of finite-dimensional $\mathcal{U}_q(\mathfrak{su}(2))$-modules.
 
 The underlying $R$-matrix theory is standard; the eigenvalues $q$ and $-q^{-1}$ (the Hecke channels) provide the tie-in to the physical observable structure.

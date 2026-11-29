@@ -30,7 +30,7 @@
     "anti-self-reciprocal",
     "closed-form"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.markovTraceAntipodePolynomialSymmetry",
+  "leanRef": "qou:QOU.BraidKnot.markovTraceAntipodePolynomialSymmetry",
   "text": "markov-trace-antipode-polynomial-symmetry.md",
   "leanSource": "markov-trace-antipode-polynomial-symmetry.lean",
   "provenance": "authored"

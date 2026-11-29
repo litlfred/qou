@@ -1,6 +1,6 @@
 The statement records that for $n \geq 4$ the Hecke algebra carries irreducible
 representations beyond the three extremal ones, and that the invariants they
-produce are not captured by the $2 \times 2$ transfer matrix. That is a
+produce are not captured by the $2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator}. That is a
 statement about the *count of blocks*. It is not a statement that the
 transfer-matrix construction is complete below $n = 4$, and reading it as one
 overstates the theorem.

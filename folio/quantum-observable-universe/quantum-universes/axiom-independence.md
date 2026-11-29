@@ -1,4 +1,4 @@
-Are the four axioms of a quantum universe independent?
+Are the four axioms of a :refterm[quantum universe]{#quantum-universe} independent?
 
 **Temporal braiding.** Over a characteristic-zero field, Deligne's theorem shows every symmetric :refterm[monoidal category]{#monoidal-category} admits a fibre functor. Only a braiding is required, and only over a commutative ring, so no fibre functor is supplied. The braiding axiom is independent of the fibre functor.
 

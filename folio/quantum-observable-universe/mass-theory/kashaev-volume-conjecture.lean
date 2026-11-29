@@ -26,6 +26,7 @@ etc.) where the conjecture is actually proved.
   https://doi.org/10.1007/BF02392716
 - [leitner2026] Ch 3 §sec:calibration-algebraic-mass /
   kashaev-volume-conjecture
+- [thurston1978] https://library.slmath.org/books/gt3m/
 -/
 
 namespace QOU.Kashaev
@@ -97,6 +98,7 @@ class VolumeConjecture (q : ℝ) where
     kashaevInvariant borromeanBraid = QOU.Knot.FigureEightVolume.borromeanKashaev
   /-- **Anchor (4₁).** The hyperbolic volume of the figure-eight complement is
       `VOL_4_1 = 2·Cl₂(π/3)` (Thurston; corpus definition). -/
+  -- Ref: [thurston1978] §3.1, §4.3, and Ch. 7 (two-tetrahedra hyperbolic structure and Lobachevsky volume 2·Cl₂(π/3) of the figure-eight knot complement) — held copy, library/thurston
   hypVolume_fourOne : hypVolume fourOneBraid = QOU.Knot.FigureEightVolume.VOL_4_1
   /-- **Anchor (𝓑₃).** The hyperbolic volume of the Borromean complement is
       `Vol_Borromean = 8·Cl₂(π/2)` (corpus definition). -/

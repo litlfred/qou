@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "barnatan1995",
+  "library": {
+    "docId": "bar-natan-1995-vassiliev",
+    "dir": "library/bar-natan-1995-vassiliev",
+    "pdf": "library/bar-natan-1995-vassiliev/bar-natan-1995-vassiliev.pdf",
+    "stage": "candidates",
+    "pages": 52,
+    "sections": 50
+  },
   "type": "article-journal",
   "title": "On the Vassiliev knot invariants",
   "author": [
@@ -21,6 +29,6 @@
   "issue": "2",
   "page": "423-472",
   "DOI": "10.1016/0040-9383(95)93237-2",
-  "URL": "https://doi.org/10.1016/0040-9383(95)93237-2",
-  "note": "Foundational finite-type (Vassiliev) invariant paper: chord diagrams, the one-term (framing) and four-term (4T) relations, the algebra of weight systems, and Kontsevich's universality (the symbol of a finite-type invariant is a weight system, and every weight system is realized). Literature input for the QOU/KnotTheory/Vassiliev finite-type scaffold (ChordDiagram/FourTermRelation/WeightSystem/FiniteTypeInvariant) and the SymbolIsWeightSystem conjecture class in MilnorVassilievBridge.lean. Added 2026-08-01 (Vassiliev-infra scaffold for the #4471 exact-order Milnor bridge)."
+  "URL": "https://www.math.toronto.edu/~drorbn/papers/OnVassiliev/OnVassiliev.pdf",
+  "note": "PDF library/bar-natan-1995-vassiliev/ — Author open-access PDF (math.toronto.edu/~drorbn/papers/OnVassiliev/OnVassiliev.pdf). Foundational finite-type (Vassiliev) invariant paper: chord diagrams, the one-term (framing) and four-term (4T) relations, the algebra of weight systems, and Kontsevich's universality via iterated-integral monodromy of the KZ connection (Pillar 2, bean qou-oaex; literature input for QOU/KnotTheory/Vassiliev and MilnorVassilievBridge.lean)."
 }

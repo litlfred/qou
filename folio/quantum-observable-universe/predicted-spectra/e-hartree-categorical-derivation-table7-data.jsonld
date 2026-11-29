@@ -13,7 +13,7 @@
   ],
   "label": "tbl:e-hartree-categorical-derivation-table7-data",
   "kind": "table",
-  "title": "Data table 7 from conj:e-hartree-categorical-derivation",
+  "title": "Characters $\\chi_\\lambda$ and normalized Wedderburn contributions $w_\\lambda \\chi_\\lambda / f^\\lambda$ on $H_4(q_0)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-e-hartree-categorical-derivation"
   ],

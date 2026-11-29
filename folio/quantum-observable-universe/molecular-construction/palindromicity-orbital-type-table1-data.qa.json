@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read of the block. Table-data block: rows are labels/relations/values only, no connective prose in which the construction could occur. Read for aloud-parseability; no noun-chain that stalls when spoken."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "d46d19d204c0",
+          "ts": "7035838c60f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:55:41.727Z",
+        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
+        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T07:00:56.837Z"
+  "updated_at": "2026-11-28T22:55:41.727Z"
 }

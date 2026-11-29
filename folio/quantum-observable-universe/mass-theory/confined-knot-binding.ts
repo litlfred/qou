@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:confined-knot-binding",
   title:
     "Confined knot binding mechanism: character ratio decomposition per jet level",
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.confined_knot_weighted_cancellation",
+  lean: { ref: "qou:QOU.BraidKnot.confined_knot_weighted_cancellation",
     validation: "not_checked",
   },
   // conj:nuclear-knot-classification dropped from uses[] 2026-11-20 (bean
@@ -13,7 +13,7 @@ export default proposition({
   // chi_sym + chi_alt = 0 and the standard-channel volume z - h_A/2 follow
   // from the H_3 characters and the transfer matrix. The edge put 47 provable
   // blocks downstream of that conjecture, 20 of them through it alone.
-  uses: [],
+  uses: ["prop:three-parameters-wedderburn", "def:atomic-braid"],
   tags: [
     "binding-mechanism",
     "character-ratio",

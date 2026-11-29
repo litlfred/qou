@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:horizon-functor",
+  defines: ["horizon-functor"],
   title: "Horizon functor",
   tags: [
     "horizon-functor", "aeon", "jet-horizon",

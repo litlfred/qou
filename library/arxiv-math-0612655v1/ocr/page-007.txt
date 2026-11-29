@@ -1,0 +1,52 @@
+An almost Hermitian manifold is said quasi-Kahler or (2,1)-symplectic iff
+dw has type (3,0)+(0,3) or equivalently 7 (or VJ) is a section of At @u(M)+9
+[A?°] @TM where [A] C A? is the bundle of real 2-forms of type (2,0) +-(0,2).
+
+Proof. By lemma[L.6] (6) is equivalent to
+T(mt,mt) cm, F(m-,m-) cmt, F(mt,m-) = {0}
+Rom*, mt) = R(m-,m-) = {0}
+
+The first line implies that 7 = V — Vere u(M)+ (for a metric connection,
+the torsion and the difference with the Levi-Civita connection are in one-to-
+one correspondance), i.e. V is the canonical Hermitian connection. It also
+implies that 1 = 7 € [A*°] @ TM (note that the bundles u(M)+ ~ [A”"] are
+isomorphic through the operation of raising, or lowering, indices). The second
+line is automatically satisfied for a quasi-Kahler manifold, see [17]. Oo
+
+There is also a local version of proposition [I.7] announced in the middle of
+
+this section.
+
+Theorem 1.8. An almost Hermitian manifold M is locally 3-symmetric if and
+only if it is quasi-Kéhler and the torsion and the curvature of the intrinsic
+connection V satisfy
+
+VT=0 and VR=0
+
+The definition of a locally 3-symmetric space given in relates to the
+existence of a family of local cubic isometries (8x)cem such that, for all « € M,
+zx is an isolated fixed point of s, (for a 3-symmetric space, the automorphism s
+provides such a family, moreover the isometries are globally defined).
+
+Then, the requirement that M, the Riemannian 3-symmetric space, is a
+nearly Kahler manifold (which is more restrictive than quasi-Kahler) translates
+to a structural condition on the homogeneous space.
+
+Definition 1.9. A reductive Riemannian homogeneous space is called naturally
+reductive iff the scalar product g on m representing the metric satisfies
+
+VX,Y,Zem, g([X,Y],Z) = —g([X, Z],Y)
+
+Equivalently, the torsion T of the normal connection is totally skew-symmetric.
+Now, for a 3-symmetric space, the intrinsic connection coincides with the normal
+connection, by proposition
+
+Proposition 1.10. A Riemannian 3-symmetric space equipped with its canon-
+ical almost complex structure is nearly Kahler if and only if it is naturally re-
+ductive.
+
+Remark. Let M = G/H be a compact, inner 3-symmetric space such that G
+is compact, simple. The Killing form B of G is negative definite so it induces
+a scalar product q= —B ong. Then, the summand m, associated to the eigen-
+decomposition of ds = Ad(h), is orthogonal to h and the restriction of q to m
+defines a naturally reductive metric that makes M a nearly Kahler manifold.

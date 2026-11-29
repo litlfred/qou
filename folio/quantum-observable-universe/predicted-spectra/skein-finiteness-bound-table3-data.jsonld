@@ -13,7 +13,7 @@
   ],
   "label": "tbl:skein-finiteness-bound-table3-data",
   "kind": "table",
-  "title": "Table 3 from prop:skein-finiteness-bound",
+  "title": "Destructive interference $|P| / \\sum |c_w|$ in nuclear Skein polynomials as $A$ increases",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound"
   ],

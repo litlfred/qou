@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with recursive brane tower $\{A_n\}_{n \ge 0}$. For every $n \ge 0$, the [quantum characteristic class](#def:quantum-characteristic-classes)
+Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](#def:quantum-observable-universe) with :refterm[recursive brane tower]{#recursive-brane-tower} $\{A_n\}_{n \ge 0}$. For every $n \ge 0$, the [quantum characteristic class](#def:quantum-characteristic-classes)
 $$
   \kappa_n \in H^2(\mathcal{S}, \mathcal{B})
 $$

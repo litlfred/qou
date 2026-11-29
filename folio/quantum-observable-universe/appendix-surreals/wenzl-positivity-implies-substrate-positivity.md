@@ -1,4 +1,4 @@
-**Archimedean specialisation.** The companion conjecture [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb) isolates a single aether hypothesis for Euclidean reflection positivity: $C^*$-Frobenius positivity of the QOU Frobenius--Hopf aether at $q = q_0$. This conjecture posits that this hypothesis is **derivable** from Wenzl's positivity criterion for $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ at $q_0 \in \mathbb{R}_{>1}$.
+**Archimedean specialisation.** The companion conjecture [Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$](#conj:os-reflection-positivity-from-reeb) isolates a single :refterm[aether]{#aether} hypothesis for Euclidean reflection positivity: $C^*$-Frobenius positivity of the QOU Frobenius--Hopf aether at $q = q_0$. This conjecture posits that this hypothesis is **derivable** from Wenzl's positivity criterion for $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ at $q_0 \in \mathbb{R}_{>1}$.
 
 **Conjecture (Wenzl positivity at $q_0$ implies aether
 $C^*$-Frobenius positivity).** *Wenzl's positivity criterion for the
@@ -10,7 +10,7 @@ aether $C^*$-Frobenius positivity axiom of*
 *Equivalently, the Müger $C^*$-norm on the
 [Frobenius–Hopf aether](#def:frobenius-hopf-aether)
 $A$ at $q_0$, induced by the categorical trace of $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$,
-makes the antipode-twisted Frobenius pairing $\langle\theta(\cdot),
+makes the antipode-twisted :refterm[Frobenius pairing]{#frobenius-pairing} $\langle\theta(\cdot),
 \cdot\rangle_F$ positive-definite on the positive-time Reeb half.*
 
 Here $\theta$ is the Reeb reflection (the antipodal

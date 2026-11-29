@@ -303,18 +303,18 @@ noncomputable def ewHabiroNorm (q : ℝ) : ℝ :=
   qIntBal q 2 / (8 * Real.pi)
 
 /-- The Habiro deformation parameter `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def ewHbarQ (q : ℝ) : ℝ := 1 - q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 
 /-- **Electroweak self-consistency (fixed-point) relation** for the inverse weak-scale crossing
 count `α_v = 1 / N_v = m_p / v` at substrate parameter `q`:
 `1 / α_v = T_EW(q) - α_v · H · (1 - ℏ_q² · α_v)`. -/
 def IsElectroweakVevFixedPoint (q α_v : ℝ) : Prop :=
-  1 / α_v = ewFixedPointConst q - α_v * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * α_v)
+  1 / α_v = ewFixedPointConst q - α_v * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * α_v)
 
 /-- The characteristic electroweak cubic
 `P_EW(α_v) = ℏ_q² · H · α_v³ - H · α_v² + T_EW · α_v - 1`. -/
 noncomputable def ewFixedPointCubic (q α_v : ℝ) : ℝ :=
-  (ewHbarQ q) ^ 2 * ewHabiroNorm q * α_v ^ 3 - ewHabiroNorm q * α_v ^ 2
+  (hbarQ q) ^ 2 * ewHabiroNorm q * α_v ^ 3 - ewHabiroNorm q * α_v ^ 2
     + ewFixedPointConst q * α_v - 1
 
 /-- **Genuine algebraic derivation (sorry-free):** For any nonzero `α_v`, the electroweak

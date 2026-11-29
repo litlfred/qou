@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:covalent-bond-types",
+  defines: ["covalent-bond-types"],
   title: "Covalent bond (shared Hopf links)",
   tags: [
     "covalent-bond",

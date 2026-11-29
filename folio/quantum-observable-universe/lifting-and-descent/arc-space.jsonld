@@ -23,7 +23,10 @@
     "brane-tower",
     "motivic"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.LiftingDescentRoot.ArcSpace",
+  "defines": [
+    "arc-space"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.ArcSpace",
   "text": "arc-space.md",
   "leanSource": "arc-space.lean",
   "provenance": "authored"

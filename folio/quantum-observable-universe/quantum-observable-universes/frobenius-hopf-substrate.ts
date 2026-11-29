@@ -2,9 +2,10 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:frobenius-hopf-aether",
+  defines: ["frobenius-hopf-aether"],
   renamedFrom: ["def:frobenius-hopf-substrate"],
   title: "The quantum vacuum as a Frobenius--Hopf algebra",
-  lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.FrobeniusHopfAether",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.FrobeniusHopfAether",
     validation: "not_checked",
   },
   uses: ["def:frobenius-pairing"],

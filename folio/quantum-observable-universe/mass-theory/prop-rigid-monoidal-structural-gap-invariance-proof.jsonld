@@ -13,7 +13,7 @@
   ],
   "label": "prf:rigid-monoidal-structural-gap-invariance",
   "kind": "proof",
-  "title": "Proof of prop rigid monoidal structural gap invariance",
+  "title": "Proof of Convention-independence of the structural gap",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rigid-monoidal-structural-gap-invariance"
   ],

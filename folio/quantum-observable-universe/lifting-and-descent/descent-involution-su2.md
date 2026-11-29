@@ -8,4 +8,4 @@ One constructs the [descent involution](#def:descent-involution) on $\mathrm{End
 $$
   \hat{\tau}_1(\phi)(f \otimes \omega_a) = \frac{1}{2\pi} \int_0^{2\pi} \phi\bigl(e^{i\varTheta} \cdot (f \otimes \omega_a)\bigr) d\varTheta,
 $$
-where $e^{i\varTheta}$ acts via the maximal torus $\mathrm{U}(1) \hookrightarrow \mathrm{SU}(2)$. The fixed-point set $\mathrm{End}_{\mathbf{C}}(A_1)^{\hat{\tau}_1}$ contains exactly the $\mathrm{U}(1)$-equivariant endomorphisms.
+where $e^{i\varTheta}$ acts via the :refterm[maximal torus]{#maximal-torus} $\mathrm{U}(1) \hookrightarrow \mathrm{SU}(2)$. The fixed-point set $\mathrm{End}_{\mathbf{C}}(A_1)^{\hat{\tau}_1}$ contains exactly the $\mathrm{U}(1)$-equivariant endomorphisms.

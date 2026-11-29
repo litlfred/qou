@@ -162,8 +162,6 @@ theorem no_schur3_v4_over_v3_eq_3x4 (l1 l2 l3 : ℕ)
   have h1_int := huniv ℤ (1 : ℤˣ)
   rw [qBalU_one, qBalU_one, qBalU_one, qBalU_one, qBalU_one, qBalU_one] at h1_int
   have h1_nat : (l1 + 3) * (l2 + 2) * (l3 + 1) = 72 := by
-    have hrhs : (2 : ℤ) * (3 : ℤ) ^ 2 * 4 = 72 := by norm_num
-    rw [hrhs] at h1_int
     exact_mod_cast h1_int
   let q2 : ℚˣ := Units.mk0 (2 : ℚ) (by norm_num)
   have h2_rat := huniv ℚ q2
@@ -171,8 +169,7 @@ theorem no_schur3_v4_over_v3_eq_3x4 (l1 l2 l3 : ℕ)
     ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
     ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
   · dsimp only [q2] at h2_rat
-    rw [qBalU_two_rat, qBalU_two_rat, qBalU_two_rat,
-        qBalU_two_rat 2, qBalU_two_rat 3, qBalU_two_rat 4] at h2_rat
+    simp only [qBalU_two_rat] at h2_rat
     norm_num at h2_rat
 
 end SchurRatioExclusion

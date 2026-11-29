@@ -147,8 +147,13 @@ def _mass_ratio_p_e():
     import sys as _s
     from pathlib import Path as _P
     try:
-        _pkg = _P(__file__).resolve().parent.parent / "tools" / "qou-substrate" / "python"
-        if _pkg.is_dir() and str(_pkg) not in _s.path:
+        # Upward search, not a fixed count: the repo root is `.parent.parent` of
+        # computations/x.py but five levels above the vendored copy at
+        # qou-mass/src/qou_mass/_internal/x.py, so a fixed count is wrong there.
+        _pkg = next((_a / "tools" / "qou-substrate" / "python"
+                     for _a in _P(__file__).resolve().parents
+                     if (_a / "tools" / "qou-substrate" / "python").is_dir()), None)
+        if _pkg is not None and str(_pkg) not in _s.path:
             _s.path.insert(0, str(_pkg))
         from qou_substrate.constants import MASS_RATIO_P_E_STR
         return _load_mpf(MASS_RATIO_P_E_STR)

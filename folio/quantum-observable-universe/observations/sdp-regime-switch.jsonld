@@ -16,7 +16,8 @@
   "title": "Discrete regime switches in SDP cross-channel couplings across isotopes",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-unified-iterative-correction",
-    "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
+    "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl",
+    "papers/quantum-observable-universe/blocks/prop-wigner-2-coefficient"
   ],
   "tags": [
     "sdp",

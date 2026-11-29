@@ -1,6 +1,6 @@
 The [categorical transfer matrix](#def:categorical-transfer-matrix)
 $\mathcal{T}(\mathfrak{H})$ arises from a configuration-space picture
-of the constituent insertion points, a bi-filtration on the interaction
+of the constituent insertion points, a :refterm[bi-filtration]{#hq-bi-filtration} on the interaction
 structure, and the two levels at which a braiding operation may act.
 The well-definedness of the equivalence class, and its categorification
 to a Lusztig canonical-basis vector, are spelled out below.
@@ -18,7 +18,7 @@ each factoring through a tensor power of $V$
 $K_i \hookrightarrow V^{\otimes 2j_i}$ via the PawLei embedding
 $\iota_{j_i}$.  The index $i$ labels the **constituent slot**,
 not the knot type: several slots may carry the same simple object
-(e.g. a proton's two up quarks occupy two slots carrying the same simple object, the unknot strand of $\mathcal{B}_3$).
+(e.g. a :refterm[proton]{#categorical-proton}'s two up quarks occupy two slots carrying the same simple object, the unknot strand of $\mathcal{B}_3$).
 Each constituent has a
 [vertex operator](#def:vertex-operator) $Y(K_i, z_i)$ inserted at
 a point $z_i \in \mathcal{S}_p$.  The $n$-tuple of insertion points
@@ -51,7 +51,7 @@ $z_i \to z_j$.
 The configuration space algebra carries a **bi-filtration** reflecting
 the two sources of structure in the Reeb flow:
 
-1. **Ascending (jet prolongation).**  The brane tower
+1. **Ascending (jet prolongation).**  The :refterm[brane]{#brane} tower
    $A_0 \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$
    ([jet prolongation](#prop:jet-prolongation)) grows with each
    Planck step.  At step $k$, the configuration space lifts to
@@ -87,14 +87,14 @@ A braiding operation on $\mathfrak{H}$ can be described at two levels:
    $(z_1, \ldots, z_n)$ individually.  A crossing
    between $K_i$ and $K_j$ applies the vertex operator
    $Y(\sigma_k, z_k)$ at the relevant generator $\sigma_k$,
-   producing a transfer matrix
+   producing a :refterm[transfer matrix]{#transfer-matrix-operator}
    $T_{K_i, K_j}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$
    that acts on the Hecke chain at $\sigma_k$.
 
 2. **Composite level.**  Operate on the single insertion point
    $z_H$ of the composite knot
    $K_{\mathfrak{H}} = \hat{\beta}_{\mathfrak{H}}$ (the closure of the
-   hadron braid word).  The Markov trace of the full braid
+   :refterm[hadron]{#hadron} braid word).  The Markov trace of the full braid
    word factors as a product of vertex volumes
    ([Markov trace product](#thm:markov-trace-product)):
    $\mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = \prod_i \hat{V}_i(q)$.

@@ -22,7 +22,7 @@ LaTeX label: `conj:topological-mass-formula`
 
 - [leitner2026] §4/topological-mass-formula
 - [kock2004] https://doi.org/10.1017/CBO9780511615443
-- [thurston1978] https://doi.org/10.1007/978-1-4612-9903-6
+- [thurston1978] https://library.slmath.org/books/gt3m/
 
 **Ground ring**: this is the *archimedean* (post-fibre-functor)
 realisation, so every quantity is a real number. The substrate ground

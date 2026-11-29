@@ -16,7 +16,7 @@ the per-derivation reading above:
   per [categorical mass, Markov](#prop:categorical-mass-markov)
   reads $T_1$ in cat units.  The binding contribution is the
   bound–free differential.
-- *$T_2 + T_3$ binding (brane tower):* per
+- *$T_2 + T_3$ binding (:refterm[brane]{#brane} tower):* per
   the *atomic-braid mass formula* in the Particles chapter, the binding
   correction is $\alpha \cdot \sum_i \ln\lvert \hat V_i \rvert$
   where $\alpha = m_e \cdot 8G$ is the
@@ -58,7 +58,7 @@ the formal derivation
 as `assemble_per_derivation_weights(Z, N)` with hardcoded
 constants $E_{0,\beta} = 0.78233341$ MeV (CODATA β-decay $Q$),
 $\alpha = m_e \cdot 8G = 3.74446989$ MeV, $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$.
-Across the proton..${}^{9}$Be spectrum (12 atoms):
+Across the :refterm[proton]{#categorical-proton}..${}^{9}$Be spectrum (12 atoms):
 
 See [Table 3](#tbl:six-term-per-derivation-weights-table3-data).
 

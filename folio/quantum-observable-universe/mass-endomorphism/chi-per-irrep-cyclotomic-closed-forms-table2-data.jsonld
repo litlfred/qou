@@ -13,7 +13,7 @@
   ],
   "label": "tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:chi-per-irrep-cyclotomic-closed-forms",
+  "title": "Equivalence of factored cyclotomic and expanded polynomial forms on $V_{(3)}, V_{(2,1)}, V_{(1,1,1)}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-chi-per-irrep-cyclotomic-closed-forms"
   ],

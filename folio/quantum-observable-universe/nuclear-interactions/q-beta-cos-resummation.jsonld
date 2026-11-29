@@ -27,7 +27,7 @@
     "1ppb-roadmap",
     "prediction"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.q_beta_cos_resummation",
+  "leanRef": "qou:QOU.Interactions.q_beta_cos_resummation",
   "text": "q-beta-cos-resummation.md",
   "leanSource": "q-beta-cos-resummation.lean",
   "provenance": "authored"

@@ -1,6 +1,6 @@
 This section records which periods appear, where, how they relate, and whether their post-archimedean relations are forced by pre-archimedean $q$-rational structure or are archimedean accidents.
 
-A relation $R(\alpha_1, \ldots, \alpha_m) = 0$ in $\mathbb{Z}[q^{\pm 1}]$ on the algebraic side survives under the archimedean realization functor $\tau_{\mathrm{arch}}$ if and only if it is a $q$-polynomial identity. A relation that holds only among the archimedean values $\tau_{\mathrm{arch}}(\alpha_i) \in \mathbb{R}$ but not among the $\alpha_i \in \mathbb{Z}[q^{\pm 1}]$ is an archimedean accident. The 5-term Bloch–Wigner relation among hyperbolic volumes is a typical example.
+A relation $R(\alpha_1, \ldots, \alpha_m) = 0$ in $\mathbb{Z}[q^{\pm 1}]$ on the algebraic side survives under the :refterm[archimedean realization functor]{#archimedean-realization-functor} $\tau_{\mathrm{arch}}$ if and only if it is a $q$-polynomial identity. A relation that holds only among the archimedean values $\tau_{\mathrm{arch}}(\alpha_i) \in \mathbb{R}$ but not among the $\alpha_i \in \mathbb{Z}[q^{\pm 1}]$ is an archimedean accident. The 5-term Bloch–Wigner relation among hyperbolic volumes is a typical example.
 
 The graded-Mikusiński correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)) predicts the origin of each relation by depth. The table below operationalises this for every period in the QOU paper.
 

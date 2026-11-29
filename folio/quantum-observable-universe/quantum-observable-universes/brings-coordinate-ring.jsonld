@@ -26,7 +26,7 @@
   "defines": [
     "brings-coordinate-ring"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.BringsCoordinateRing",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.BringsCoordinateRing",
   "text": "brings-coordinate-ring.md",
   "leanSource": "brings-coordinate-ring.lean",
   "provenance": "authored"

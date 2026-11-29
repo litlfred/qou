@@ -1,4 +1,4 @@
-Let $(Z, N)$ and $(N, Z)$ be a mirror pair at fixed mass number $A = Z + N$, with crossing statistics of the atomic braid word
+Let $(Z, N)$ and $(N, Z)$ be a mirror pair at fixed mass number $A = Z + N$, with crossing statistics of the :refterm[atomic braid]{#atomic-braid} word
 
 $$
 \sigma + \sigma^{-1} = 10A - 2, \qquad \mathrm{avg} = 2A + 1, \qquad w = \sigma - \sigma^{-1} = 4Z.

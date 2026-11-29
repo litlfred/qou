@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-tower-coefficient-stratification-table1-data",
   "kind": "table",
-  "title": "Data table 1 from prop:mass-tower-coefficient-stratification",
+  "title": "Correspondence between Bethe–Weizsäcker coefficients and curvature-rank Wedderburn strata $\\Lambda_k$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification"
   ],

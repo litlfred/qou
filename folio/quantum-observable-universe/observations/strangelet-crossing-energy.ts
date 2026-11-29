@@ -8,7 +8,7 @@ export default proposition({
   // Clause 1 asserts this charge vanishes per baryon-number unit.
   // def:crossing-energy, which clause 2 reduces at Q = 0, is NOT listed:
   // it is reached through def:coulomb-charge.
-  uses: ["def:coulomb-charge"],
+  uses: ["def:coulomb-charge", "prop:torus-hopf-stability"],
   tags: [
     "strangelet",
     "strange-quark-matter",

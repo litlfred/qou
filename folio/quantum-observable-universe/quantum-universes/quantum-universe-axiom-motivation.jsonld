@@ -13,7 +13,7 @@
   ],
   "label": "rem:quantum-universe-axiom-motivation",
   "kind": "remark",
-  "title": "What each axiom buys",
+  "title": "Physical motivation for the quantum-universe axioms",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],

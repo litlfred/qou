@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garoufalidis-goerner-zickert2015",
+  "library": {
+    "docId": "arxiv-1401.5542v1",
+    "dir": "library/arxiv-1401.5542v1",
+    "pdf": "library/arxiv-1401.5542v1/1401.5542v1.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 26,
+    "arxiv": "1401.5542v1"
+  },
+  "type": "article-journal",
+  "title": "The Ptolemy field of $3$-manifold-representations",
+  "author": [
+    {
+      "family": "Garoufalidis",
+      "given": "Stavros"
+    },
+    {
+      "family": "Goerner",
+      "given": "Matthias"
+    },
+    {
+      "family": "Zickert",
+      "given": "Christian K."
+    }
+  ],
+  "container-title": "Algebraic &amp; Geometric Topology",
+  "volume": "15",
+  "issue": "1",
+  "page": "371-397",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.2140/agt.2015.15.371",
+  "URL": "https://doi.org/10.2140/agt.2015.15.371",
+  "note": "arXiv:1401.5542 [math.GT]. Crossref-verified DOI 10.2140/agt.2015.15.371. Held at library/arxiv-1401.5542v1/. Rated supporting in the bean qou-jl8h library relevance triage (Ptolemy field equals trace field of PSL(2,C) reps)."
+}

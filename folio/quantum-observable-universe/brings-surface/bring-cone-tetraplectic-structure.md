@@ -1,5 +1,5 @@
 Let $\mathcal{B} \subset \mathbb{P}^4$ be
-[Bring's surface](#def:brings-surface). Its **affine cone** is the affine variety
+[Bring's surface](#def:brings-surface). Its **:defterm[affine cone]{#bring-cone-tetraplectic-structure}** is the affine variety
 
 $$
   C(\mathcal{B})

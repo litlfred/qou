@@ -27,7 +27,7 @@
     "pair-factorization",
     "jet-tower"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.Hecke.markov_pair_z2",
+  "leanRef": "qou:QOU.Hecke.markov_pair_z2",
   "text": "markov-pair-z2.md",
   "provenance": "authored"
 }

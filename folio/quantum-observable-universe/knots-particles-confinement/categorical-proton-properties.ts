@@ -93,5 +93,6 @@ export default remark({
     },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):  ([gluon ledger](#rem:gluon-stabiliser-ledger))" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):  ([gluon ledger](#rem:gluon-stabiliser-ledger))" },
+    { kind: "status", date: "2026-11-28", body: "Resolved `qou-jqjx` in prose + Lean (`QOU.Confinement.NucleonConventionDPositivity`) + 85-dps proton-pinned witness (`computations/probes/nucleon-lp-convention-probe.witness.json`): removed corpus-history/ruling phrasing from prose and distinguished the zero-crossing / single-`sigma_0` LP optima from the adopted 11-crossing construction." },
   ],
 });

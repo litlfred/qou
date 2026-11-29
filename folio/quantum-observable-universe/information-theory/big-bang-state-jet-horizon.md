@@ -1,5 +1,5 @@
-**Relation to the jet horizon.**
-A big bang state is algebraically identical to the data on one side of a jet horizon . Both are characterised by the vanishing of $A_0$. The difference is purely contextual:
+**Relation to the :refterm[jet horizon]{#jet-horizon}.**
+A :refterm[big bang state]{#big-bang-state} is algebraically identical to the data on one side of a jet horizon . Both are characterised by the vanishing of $A_0$. The difference is purely contextual:
 
 | Concept | Algebraic condition | Role |
 |:--------|:---:|:---|

@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:mass-endomorphism-tower",
-  title: "Proof of mass endomorphism tower",
+  title: "Proof of Proton--electron mass endomorphism tower ($z = q^3/(q^2+1)$, $\\mathrm{Li}_2^q$)",
   uses: ["prop:mass-endomorphism-tower"],
   authorNotes: [
     {

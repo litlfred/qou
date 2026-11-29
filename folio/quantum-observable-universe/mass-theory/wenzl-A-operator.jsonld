@@ -29,7 +29,10 @@
     "sub-lemma-2-1",
     "section-3b-cond"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.WenzlAOperator",
+  "defines": [
+    "wenzl-a-operator"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator",
   "text": "wenzl-A-operator.md",
   "leanSource": "wenzl-A-operator.lean",
   "provenance": "authored"

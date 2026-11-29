@@ -26,7 +26,7 @@
     "trace-collapse",
     "semisimplicity"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.trace_collapse",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.trace_collapse",
   "text": "feynman-trace-collapse.md",
   "provenance": "authored"
 }

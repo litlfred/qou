@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:crystal-isospin-degeneracy",
-  title: "Proof of crystal isospin degeneracy",
+  title: "Proof of Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
   uses: ["prop:crystal-isospin-degeneracy"],
   computation: {
     engine: "sympy",

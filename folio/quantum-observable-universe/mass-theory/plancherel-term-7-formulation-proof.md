@@ -6,8 +6,8 @@ $\mathrm{depth}(\lambda)$ — **assumed, not established; see the gap note
 below** — so binning
 $\sum_\lambda w_\lambda(q) \cdot
 \log|\int_{A_\lambda} \rho(\beta_\mathcal{K}) \cdot \mathcal{T}|$ by
-$\mathrm{depth}(\lambda)$ is the canonical curvature-rank
-decomposition of the (logarithmic) Frobenius pairing.  The threshold
+$\mathrm{depth}(\lambda)$ is the canonical :refterm[curvature-rank]{#curvature-rank}
+decomposition of the (logarithmic) :refterm[Frobenius pairing]{#frobenius-pairing}.  The threshold
 $k \geq 4$ is determined by which strata of $Z(H_n(R, q))$ still carry
 a distinguished knot ideal — empirically $k_* = 4$.
 
@@ -15,13 +15,13 @@ The total sum is bounded: $\sum_{\lambda \vdash n} w_\lambda(q)$
 is finite for every $n$ and equals $1$ exactly at $q = 1$; at
 $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) it deviates from $1$ — categorically
 $\sum w_\lambda(q) \approx 1.51$ at $n = 12$
-([prop:plancherel-weight-boundedness](#prop:plancherel-weight-boundedness)
+([boundedness and normalization of Plancherel weights](#prop:plancherel-weight-boundedness)
 remark on q-deformed alternative). Boundedness of $\Phi_k$ follows
 from finiteness of the $w_\lambda(q)$ together with finiteness
 of the per-block log-Frobenius pairings; the absolute-convergence
 constant is $\sup_\lambda w_\lambda(q) \cdot \#\Lambda_k \cdot
 \sup_\lambda |\log|\!\int||$, not $1$ as for the classical
-Plancherel measure. $\square$
+Plancherel measure.
 
 **Logarithmic control of scale.** *The bare Wedderburn-weighted
 character sum $\sum_\lambda w_\lambda(q) \cdot
@@ -55,7 +55,7 @@ deformation with $\dim_{\mathbb{Q}(q)} H_n = n!$ and Wedderburn–Artin
 gives the classical Plancherel identity
 $\sum_\lambda (\dim V_\lambda)^2 = n!$, whose Plancherel weight is
 $w_\lambda(1) := (\dim V_\lambda)^2/n!$
-([prop:plancherel-weight-boundedness](#prop:plancherel-weight-boundedness)).
+([boundedness and normalization of Plancherel weights](#prop:plancherel-weight-boundedness)).
 The current proposition uses $w_\lambda(q)$ as the
 q-deformed Wedderburn-block weight, not the Plancherel measure;
 they coincide at $q = 1$.*
@@ -72,13 +72,15 @@ the Coulomb-subtracted binding computation.
 
 > **Open step (centre grading versus word filtration).** The step above reads a grading of the **centre** by
 > *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
-> curvature rank of **words**. That identification is not stated in the cited
-> proposition, and the three readings of $J^\bullet$ present in the corpus are
+> :refterm[curvature rank]{#curvature-rank} of **words**. That identification is not stated in the cited
+> proposition, and the three readings of $J^\bullet$ considered in the framework are
 > each excluded: the ideal-power reading is provably $\bot$ above degree $0$
 >; the Coxeter-length reading
 > fails a dimension count at $n \leq 3$; and the rewrite-depth reading is
 > identically zero once the [Hecke normal form](#def:hecke-normal-form) fixes $T_w$ as the unique
 > normal-form basis indexed by $S_n$.
-> **Not claimed:** that this block's conclusion is false — only that the step
+> **Not claimed:** that the proposition's conclusion is false — only that the step
 > it rests on is unestablished, and that the obvious ways to establish it do
 > not work.
+
+$\square$

@@ -24,6 +24,9 @@
     "hopf-fibration",
     "blow-up"
   ],
+  "defines": [
+    "reeb-bundle"
+  ],
   "leanRef": "qou:QOU.ReebBundle",
   "text": "reeb-bundle.md",
   "leanSource": "reeb-bundle.lean",

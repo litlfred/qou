@@ -28,7 +28,7 @@
     "sliding-photon",
     "gamma-gamma"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonStoppingDepth.depth_lower_bound",
+  "leanRef": "qou:QOU.PhotonStoppingDepth.depth_lower_bound",
   "text": "photon-filtration-depth-bounds.md",
   "provenance": "authored"
 }

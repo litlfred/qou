@@ -1,6 +1,6 @@
-The bar involution swaps $L_+ \leftrightarrow L_-$ and $q
+The :refterm[bar involution]{#bar-involution} swaps $L_+ \leftrightarrow L_-$ and $q
 \leftrightarrow q^{-1}$ while fixing $L_0$.  Direct substitution
-gives both equalities above. $\square$
+gives both equalities above.
 
 **Corollary (case-split collapse).**
 
@@ -25,4 +25,4 @@ $\overline{\,\cdot\,} \colon H_n(q) \to H_n(q^{-1})^{\mathrm{op}}$
 sending each generator $\sigma_i$ to $\sigma_i^{-1}$ in the opposite
 algebra.  The Skein relation is the assertion that this functor
 intertwines the two crossing types, with the sign flip in (S)
-encoding the antisymmetry.
+encoding the antisymmetry. $\square$

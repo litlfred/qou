@@ -33,7 +33,7 @@
     "khovanov-rozansky",
     "klr-canonical-basis"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.QBetaCKClosedForms",
+  "leanRef": "qou:QOU.BraidKnot.QBetaCKClosedForms",
   "text": "conj-qbeta-c-k-closed-forms.md",
   "leanSource": "conj-qbeta-c-k-closed-forms.lean",
   "provenance": "authored"

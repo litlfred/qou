@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:skein-binding-lagrangian",
+  defines: ["skein-binding-lagrangian"],
   title: "Skein binding Lagrangian for multi-nucleon links",
   tags: [
     "lagrangian",
@@ -15,7 +16,14 @@ export default definition({
   lean: { ref: "qou:QOU.Braiding.SkeinBindingLagrangian",
     validation: "not_checked",
   },
-  uses: ["def:mass-identity", "def:categorical-hamiltonian", "prop:qou-canonical-action", "def:coulomb-charge", "conj:weinberg-angle-categorical"],
+  uses: [
+    "def:mass-identity",
+    "def:categorical-hamiltonian",
+    "prop:qou-canonical-action",
+    "def:coulomb-charge",
+    "conj:weinberg-angle-categorical",
+    "rem:skein-crossing-asymmetry",
+  ],
   authorNotes: [
     {
       kind: "note",

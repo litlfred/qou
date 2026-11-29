@@ -11,7 +11,7 @@
 > content alone, and must not be cited as an ab-initio prediction.
 
 Applying the activation gate to the light $\alpha$-conjugate (and
-$\alpha + \text{light-remainder}$) isotopes, with cluster decompositions
+$\alpha + \text{light-remainder}$) :refterm[isotopes]{#isotope-knot}, with cluster decompositions
 $^6\mathrm{Li} = \alpha + d$, $^7\mathrm{Li} = \alpha + t$,
 $^8\mathrm{Be} = 2\alpha$, $^9\mathrm{Be} = 2\alpha + n$, $^{12}\mathrm{C} = 3\alpha$,
 $^{16}\mathrm{O} = 4\alpha$, the model reads

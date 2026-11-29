@@ -39,6 +39,14 @@
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj)."
     },
     {
+      "id": "glossary",
+      "path": "glossary/",
+      "graphTypologies": [
+        "glossary"
+      ],
+      "description": "Glossary schemes (folio-glossary/v1, SKOS). build-glossary writes paper-quantum-observable-universe.glossary.json from every block's defines[]; glossary:pot extracts its authored terms to translations/<locale>/glossary/ for translation ahead of the narrative (owner, 2026-11-28)."
+    },
+    {
       "id": "computations",
       "path": "computations/",
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",

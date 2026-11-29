@@ -27,7 +27,7 @@
     "iron-56",
     "lead-208"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.knot_factor_shell_closed",
+  "leanRef": "qou:QOU.BraidKnot.knot_factor_shell_closed",
   "text": "knot-factor-shell-closed.md",
   "leanSource": "knot-factor-shell-closed.lean",
   "provenance": "authored"

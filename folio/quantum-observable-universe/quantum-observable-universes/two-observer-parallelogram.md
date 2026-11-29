@@ -1,4 +1,4 @@
-Let $p \colon \mathbf{1} \to A$ be a categorical point. Consider two independent observations at $p$ with probe directions $w_1, w_2 \in h\,W_1[[h]]$ acting on a fermion $\alpha$. To first order their discrepancy is
+Let $p \colon \mathbf{1} \to A$ be a :refterm[categorical point]{#categorical-point}. Consider two independent observations at $p$ with probe directions $w_1, w_2 \in h\,W_1[[h]]$ acting on a fermion $\alpha$. To first order their discrepancy is
 
 $$
   [w_1, w_2] \cdot (\alpha_V)_p.

@@ -29,6 +29,9 @@
     "regularisation",
     "named-infinity"
   ],
+  "defines": [
+    "surreal-blowup-calculus"
+  ],
   "leanRef": "qou:QOU.Observations.BlowupCalculus",
   "text": "surreal-blowup-calculus.md",
   "provenance": "authored"

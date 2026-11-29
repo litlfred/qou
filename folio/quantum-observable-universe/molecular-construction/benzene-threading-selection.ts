@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:benzene-threading-emergence",
   label: "rem:benzene-threading-selection",
-  title: "Why the threading link is LP-optimal, and the resonance energy",
+  title: "Linear-programming optimality of the $T(2,6)$ threading link and benzene resonance",
   uses: ["def:benzene-molecular-braid"],
   tags: ["benzene", "threading-link", "resonance", "LP-dual"],
   computation: {

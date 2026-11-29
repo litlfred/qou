@@ -25,7 +25,10 @@
     "lp-dual",
     "energy-functional"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.KnotOperatorEnergy",
+  "defines": [
+    "knot-operator-energy"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.KnotOperatorEnergy",
   "text": "knot-operator-energy.md",
   "leanSource": "knot-operator-energy.lean",
   "provenance": "authored"

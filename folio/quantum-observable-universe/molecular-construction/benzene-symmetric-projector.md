@@ -1,3 +1,3 @@
-*Benzene is the special case $\lambda = (2,2,2)$ of the assembly projector: three acetylene sub-units, each contributing two carbons, give six carbon strands. The projector $e_{(2,2,2),(6)}$ projects the six $\pi$-electrons onto the symmetric Wedderburn block $\mu = (6)$.*
+*Benzene is the special case $\lambda = (2,2,2)$ of the :refterm[assembly projector]{#molecular-assembly-projector}: three acetylene sub-units, each contributing two carbons, give six carbon strands. The projector $e_{(2,2,2),(6)}$ projects the six $\pi$-electrons onto the symmetric Wedderburn block $\mu = (6)$.*
 
 Projection onto $\mu = (6)$ is the categorical content of aromaticity. The shared $\pi$-content is spread symmetrically over all six carbons. The partition $\lambda = (2,2,2)$ is forced by the assembly of three two-carbon units. The symmetric block is selected by the binding LP only when the geometry supports delocalisation.

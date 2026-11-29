@@ -14,6 +14,11 @@
   "label": "prop:atom-knot-exists",
   "kind": "proposition",
   "title": "Existence of the atom-knot for any (Z, N)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-atom-knot",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
   "tags": [
     "existence",
     "atom-knot",

@@ -1,6 +1,6 @@
 By \[Theorem 1.1, yekutieli2010], a weak equivalence of central
 extensions of gerbes induces an isomorphism on the category of global
-objects up to isomorphism.  In the brane tower, the coface maps (jet
+objects up to isomorphism.  In the :refterm[brane]{#brane} tower, the coface maps (jet
 prolongation) and codegeneracy maps (:refterm[descent]{#descent}) compose to give the :refterm[descent]{#descent}
 involution $\hat{\tau}_n$ ([:refterm[descent]{#descent} involution](#def:descent-involution)), which is
 idempotent.  The image $\mathcal{A}_{n+1}^{\mathrm{desc}}$
@@ -31,5 +31,5 @@ inner product $\langle [a], [b] \rangle = \tau(a^* b)$ is unchanged by
 the weak equivalence because $\tau$ is invariant.  The cyclic vector
 $\Omega = [1]$ generates the same representation regardless of the brane
 level at which it is evaluated, so the physical states (vectors in
-$\mathcal{H}_\tau$) are insensitive to the aether parameter
+$\mathcal{H}_\tau$) are insensitive to the :refterm[aether parameter]{#aether-parameter}
 fluctuations across the tower.

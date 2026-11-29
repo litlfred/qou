@@ -1,5 +1,5 @@
 *Step 1 — the cluster sub-braid sits at its jet degree.* The canonical
-atomic braid word builds $\mathcal{B}_K$ by concatenating one
+:refterm[atomic braid]{#atomic-braid} word builds $\mathcal{B}_K$ by concatenating one
 $3$-strand block per nucleon and inserting the inter-nucleon crossings. Adding
 a nucleon to an $(n-1)$-cluster appends its block and the crossings binding it
 to the cluster, raising the Gröbner--Shirshov normal-form length by a fixed
@@ -8,7 +8,7 @@ this length through the jet-prefix order
 ([Jet-level prefix formula via Gröbner–Shirshov filtration (candidate Term 6)](#conj:jet-prefix-gb-filtration)) places the
 $n$-nucleon cluster sub-word at jet vertical degree $n$.
 
-*Step 2 — the graded component is the cluster term.* The standard basis
+*Step 2 — the graded component is the cluster term.* The :refterm[standard basis]{#su2-basis}
 splits the length filtration, so the associated graded $\mathrm{gr}_n$ is
 spanned by exactly the normal forms of filtration degree $n$, i.e. the $n$-nucleon cluster contributions. No
 contribution escapes a finite cluster degree (every sub-word has finite GS

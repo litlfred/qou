@@ -13,7 +13,7 @@
   ],
   "label": "prf:residue-at-root",
   "kind": "proof",
-  "title": "Proof of residue at root",
+  "title": "Proof of Cyclotomic residues of $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — algebraic definition",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-residue-at-root"
   ],

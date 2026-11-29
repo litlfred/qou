@@ -18,7 +18,7 @@ $$
   \end{pmatrix}.
 $$
 
-**Crossing energy.**
+**:refterm[Crossing energy]{#crossing-energy}.**
 The chain has 5 bonds, giving $\mathfrak{E}_{\mathrm{cross}}(\mathrm{C}_6^{\mathrm{chain}}) = 5 \cdot E_{\mathrm{bond}}(1)$.
 
 **Spring behaviour.**

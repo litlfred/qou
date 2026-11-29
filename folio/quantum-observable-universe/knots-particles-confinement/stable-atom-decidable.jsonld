@@ -23,7 +23,7 @@
     "ilp",
     "atom"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.StableAtom.decidable",
+  "leanRef": "qou:QOU.BraidKnot.StableAtom.decidable",
   "text": "stable-atom-decidable.md",
   "leanSource": "stable-atom-decidable.lean",
   "provenance": "authored"

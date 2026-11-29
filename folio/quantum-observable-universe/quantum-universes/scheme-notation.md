@@ -9,12 +9,12 @@ base ring $R$ explicit:
 | Object                                                        | Notation                       | Over $\mathbb{C}$         |
 | ------------------------------------------------------------- | ------------------------------ | ------------------------- |
 | Special unitary group                                         | $\mathrm{SU}_2(R)$             | $\mathrm{SU}(2)$          |
-| Maximal torus / :refterm[Reeb gauge group]{#reeb-gauge-group} | $U_1(R)$                       | $U(1)$                    |
+| :refterm[Maximal torus]{#maximal-torus} / :refterm[Reeb gauge group]{#reeb-gauge-group} | $U_1(R)$                       | $U(1)$                    |
 | Projective line                                               | $\mathbb{P}^1(R)$              | $\mathbb{CP}^1 \cong S^2$ |
 | Multiplicative group                                          | $\mathbb{G}_m(R) = R^{\times}$ | $\mathbb{C}^{\times}$     |
 
 When the base ring is clear from context,
 $\mathrm{SU}_2$ abbreviates $\mathrm{SU}_2(R)$ and $\mathbb{P}^1$
 abbreviates $\mathbb{P}^1(R)$.  The category-theoretic definitions of
-this chapter and the next — the quantum universe and the quantum
+this chapter and the next — the :refterm[quantum universe]{#quantum-universe} and the quantum
 observable universe — are stated at this level of generality.

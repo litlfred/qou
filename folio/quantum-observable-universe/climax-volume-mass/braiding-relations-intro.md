@@ -1,1 +1,1 @@
-The categorical axioms of a quantum observable universe impose polynomial relations on the Iwahori–Hecke generators beyond the bare braid and quadratic relations, acting as a cohomological spectral filter on candidate closed braids.
+The categorical axioms of a :refterm[quantum observable universe]{#quantum-observable-universe} impose polynomial relations on the Iwahori–Hecke generators beyond the bare braid and quadratic relations, acting as a cohomological spectral filter on candidate closed braids.

@@ -1,4 +1,4 @@
-Let $K = \hat{\beta}$ be a knot/link with braid representative $\beta \in B_n$. The **$q$-angular momentum** is the eigenvalue of the $q$-Casimir element $C_q$ (the [$q$-Casimir element](#def:q-casimir)) on the spin-$j$ irreducible of $\mathrm{SU}_q(2)$:
+Let $K = \hat{\beta}$ be a knot/link with braid representative $\beta \in B_n$. The **:defterm[$q$-angular momentum]{#q-angular-momentum}** is the eigenvalue of the $q$-Casimir element $C_q$ (the [$q$-Casimir element](#def:q-casimir)) on the spin-$j$ irreducible of $\mathrm{SU}_q(2)$:
 
 $$
   J_q^2(K) =  [j]_q  [j+1]_q

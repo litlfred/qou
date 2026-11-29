@@ -23,6 +23,9 @@
     "nucleon-pair",
     "conditional-class"
   ],
+  "defines": [
+    "nucleon-pair-isospin-channel"
+  ],
   "leanRef": "qou:QOU.BraidsAndKnots.ColorFlavorIsospinSelection.select",
   "text": "nucleon-pair-isospin-channel.md",
   "provenance": "authored"

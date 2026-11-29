@@ -24,6 +24,9 @@
     "molecular-braid",
     "prototype"
   ],
+  "defines": [
+    "h2-molecular-braid"
+  ],
   "leanRef": "qou:QOU.Molecular.H2Braid",
   "text": "h2-molecular-braid.md",
   "leanSource": "h2-molecular-braid.lean",

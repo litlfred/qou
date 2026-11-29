@@ -1,7 +1,7 @@
 *The [atomic crossing table](#def:atomic-braid) governs
 intra-atomic interactions (strong + EM).  For inter-atomic
 crossings, only electromagnetic interactions remain — the strong
-force is confined within each nucleus.  The inter-atomic crossing
+force is confined within each :refterm[nucleus]{#stable-nucleus}.  The inter-atomic crossing
 coefficients are:*
 
 See [Table](#tbl:molecular-crossing-table-table-data).
@@ -16,10 +16,10 @@ differences from the intra-atomic table:*
   are identity — neutrons from different atoms do not interact
   electromagnetically.*
 - *$\mathfrak{p}_ie_j$ retains the EM attraction — this is the
-  **covalent bond channel**.  An electron from atom $j$ attracted
-  to proton $i$ creates the shared-electron Hopf link.*
+  **:refterm[covalent bond]{#covalent-bond-types} channel**.  An :refterm[electron]{#electron-knot} from atom $j$ attracted
+  to :refterm[proton]{#categorical-proton} $i$ creates the shared-electron Hopf link.*
 
-*The transfer matrix for inter-atomic crossing
+*The :refterm[transfer matrix]{#transfer-matrix-operator} for inter-atomic crossing
 $\sigma_g$ between strands $s$ (atom $i$) and $t$ (atom $j$) is:*
 
 $$

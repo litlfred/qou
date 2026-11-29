@@ -13,7 +13,7 @@
   ],
   "label": "tbl:qou-obstruction-reduction-table2-data",
   "kind": "table",
-  "title": "Table 2 from thm:qou-obstruction-reduction",
+  "title": "Twisted Hochschild cohomology degrees and structural sources",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
   ],

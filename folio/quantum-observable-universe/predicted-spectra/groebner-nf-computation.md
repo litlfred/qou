@@ -1,4 +1,4 @@
-The Gröbner--Shirshov normal form $\mathcal{N}(Z, N)$ of a nucleus in $H_A(q)$ is a formal sum over reduced braid words:
+The Gröbner--Shirshov normal form $\mathcal{N}(Z, N)$ of a :refterm[nucleus]{#stable-nucleus} in $H_A(q)$ is a formal sum over reduced braid words:
 
 $$
   \mathcal{N}(Z, N)
@@ -6,7 +6,7 @@ $$
   \sum_{w \in \mathrm{supp}} c_w \cdot w.
 $$
 
-Each amplitude $c_w \in \mathbb{Z}[q^{1/2}, q^{-1/2}]$ is an exact Laurent polynomial in the aether parameter $q$. The support $\mathrm{supp} \subset S_A$ consists of reduced words in the symmetric group.
+Each amplitude $c_w \in \mathbb{Z}[q^{1/2}, q^{-1/2}]$ is an exact Laurent polynomial in the :refterm[aether parameter]{#aether-parameter} $q$. The support $\mathrm{supp} \subset S_A$ consists of reduced words in the symmetric group.
 
 ## Content of the NF
 

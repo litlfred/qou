@@ -9,6 +9,7 @@ export default proposition({
     // for the cascade-depth bound. It reaches the substrate parameter, the
     // block's other prose citation, so that one stays undeclared.
     "rem:planck-reynolds",
+    "prop:discrete-vortex-spectrum",
   ],
   tags: ["turbulence", "kolmogorov", "energy-cascade", "fluid-dynamics", "prediction"],
   authorNotes: [

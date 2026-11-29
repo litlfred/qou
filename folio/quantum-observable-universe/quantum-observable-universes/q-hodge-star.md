@@ -1,4 +1,4 @@
-The **$q$-Hodge star** is the deformed involution $\star_q \colon \Omega^k(A) \to \Omega^{n-k}(A)$, defined by:
+The **:defterm[$q$-Hodge star]{#q-hodge-star}** is the deformed involution $\star_q \colon \Omega^k(A) \to \Omega^{n-k}(A)$, defined by:
 
 $$
   \alpha \wedge_q \star_q \beta

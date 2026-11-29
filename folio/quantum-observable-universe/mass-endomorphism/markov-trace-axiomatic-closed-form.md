@@ -12,7 +12,7 @@ $$
   \mathrm{tr}_M(\alpha\beta) = \mathrm{tr}_M(\beta\alpha),
 $$
 
-*with $z = q^{3}/(q^{2}+1)$. Then for the proton's atomic-braid word $\sigma_1^7 \sigma_2^4 \in H_3(q)$, the Markov trace admits the closed-form expression:*
+*with $z = q^{3}/(q^{2}+1)$. Then for the :refterm[proton]{#categorical-proton}'s atomic-braid word $\sigma_1^7 \sigma_2^4 \in H_3(q)$, the Markov trace admits the closed-form expression:*
 
 $$
   \mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(q)

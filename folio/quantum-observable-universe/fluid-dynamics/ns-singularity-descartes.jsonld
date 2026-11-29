@@ -23,7 +23,7 @@
     "descartes",
     "categorical"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.ns_singularity_descartes.descartes_kummer_root_levels",
+  "leanRef": "qou:QOU.FluidDynamics.descartes_kummer_root_levels",
   "text": "ns-singularity-descartes.md",
   "provenance": "authored"
 }

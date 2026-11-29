@@ -19,6 +19,9 @@
     "hopf-algebra",
     "su2"
   ],
+  "defines": [
+    "quantum-su2"
+  ],
   "leanRef": "qou:QOU.QuantumSu2",
   "text": "quantum-su2.md",
   "leanSource": "quantum-su2.lean",
