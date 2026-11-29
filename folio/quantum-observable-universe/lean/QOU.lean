@@ -2329,3 +2329,5 @@ import QCalculus.FigureEightRotated3DIndexConvention
 import MathlibExt.HochschildChainComplexAndHKR
 import HeckeTemperleyLieb.FramedTangleAndReshetikhinTuraevFunctor
 import QOU.Nuclear.EpCanonicalB3HeckeObstruction
+import MathlibExt.MultiplicativeEllipticLiouville
+import QOU.Nuclear.C1ConnectionAnalyticDischarge
