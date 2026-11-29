@@ -1,5 +1,6 @@
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 
 /-!
@@ -56,5 +57,39 @@ theorem z5_automorphism (p : ℂ × ℂ)
   simp only [mul_pow]
   rw [zeta5_pow_five, one_mul]
   exact hp
+
+/-- The map `φ₅ (x, y) = (ζ₅ x, y)` on `ℂ²`. -/
+noncomputable def phi5 (p : ℂ × ℂ) : ℂ × ℂ := (zeta5 * p.1, p.2)
+
+/-- **`φ₅` is an automorphism of `𝒳₅` of order exactly `5`.** It maps `𝒳₅` to itself,
+    its fifth iterate is the identity (so `φ₅⁴` is its inverse and it is a bijection of
+    `𝒳₅`), and for `0 < k < 5` its `k`-th iterate moves the point `(1, 0) ∈ 𝒳₅`.
+    Hence `⟨φ₅⟩ ≅ ℤ/5` acting on `𝒳₅`. -/
+-- Ref: [bolza1887] https://doi.org/10.2307/2369402
+theorem z5_automorphism_order_five :
+    (∀ p, HyperellipticQuintic p → HyperellipticQuintic (phi5 p)) ∧
+    (∀ p, phi5^[5] p = p) ∧
+    HyperellipticQuintic ((1 : ℂ), (0 : ℂ)) ∧
+    (∀ k : ℕ, 0 < k → k < 5 → phi5^[k] ((1 : ℂ), (0 : ℂ)) ≠ ((1 : ℂ), (0 : ℂ))) := by
+  have hiter : ∀ (k : ℕ) (p : ℂ × ℂ), phi5^[k] p = (zeta5 ^ k * p.1, p.2) := by
+    intro k
+    induction k with
+    | zero => intro p; simp
+    | succ n ih =>
+      intro p
+      rw [Function.iterate_succ_apply', ih]
+      simp only [phi5, pow_succ]
+      ext <;> simp; ring
+  have hprim : IsPrimitiveRoot zeta5 5 := by
+    have := Complex.isPrimitiveRoot_exp 5 (by norm_num)
+    simpa [zeta5] using this
+  refine ⟨fun p hp => z5_automorphism p hp, ?_, ?_, ?_⟩
+  · intro p; rw [hiter, zeta5_pow_five, one_mul]
+  · unfold HyperellipticQuintic; norm_num
+  · intro k hk hk5 h
+    rw [hiter] at h
+    have h1 : zeta5 ^ k = 1 := by
+      have := congrArg Prod.fst h; simpa using this
+    exact hprim.pow_ne_one_of_pos_of_lt (Nat.pos_iff_ne_zero.mp hk) hk5 h1
 
 end QOU.X5Z5

@@ -11,6 +11,7 @@ export default proposition({
     "prop:frobenius-s-classification",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration derivedLightIsotopeFormula is a definition of the formula as a real-valued function of supplied parameters and functionals; the derivation of each term and the agreement with the light isotopes are not formalised." },
     {
       kind: "note",
       date: "2026-08-08",

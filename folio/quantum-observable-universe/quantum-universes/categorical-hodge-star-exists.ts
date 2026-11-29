@@ -12,4 +12,7 @@ export default proposition({
   ],
   proofs: ["prf:categorical-hodge-star-exists"],
   tags: ["existence", "hodge-star"],
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalHodgeStar.exists proves only that an involution on an object exists, witnessed by the identity; the Hodge star $\\Omega^k(A) \\to \\Omega^{n-k}(A)$ built from the volume form, with $\\star^2 = \\mathrm{id}$, is not formalised." },
+  ],
 });

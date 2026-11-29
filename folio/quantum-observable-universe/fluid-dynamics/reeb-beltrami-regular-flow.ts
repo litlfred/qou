@@ -14,6 +14,11 @@ export default proposition({
   cites: ["ebin-marsden1970", "etnyre-ghrist2000"],
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration deformation_V and its companions (curl_V, curl_curl_V, ric_V, rough_V, V_killing, nab_VV) prove the frame identities of items 1 and 2 on the left-invariant Lie algebra; the descent to $M = \\Gamma\\backslash\\mathrm{PSL}_2(\\mathbb{R})$ and the Navier--Stokes solutions of item 3 are not formalised.",
+    },
+    {
       kind: "note",
       date: "2026-11-28",
       body:

@@ -1,6 +1,9 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration figure_eight_branching_rule states a reflexive identity $X = X$ and carries no content; the expression of $\\chi(4_1, \\lambda)$ through the skew counts $f^{\\lambda/\\mu}$ is not formalised." },
+  ],
   label: "prop:figure-eight-branching-rule",
   title:
     "Figure-eight character from Young's lattice branching multiplicities",

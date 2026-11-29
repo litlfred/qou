@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration CategoricalReeb.not_unique_unconstrained proves that uniqueness fails without the vertical-generator, normalisation and Maurer--Cartan conditions; uniqueness under those conditions is not formalised.",
+    },
+    {
+      kind: "caveat",
       date: "2026-11-15",
       body:
         "The Lean link previously pointed at `CategoricalReeb.unique`, a wrapper around an axiom that was false: " +

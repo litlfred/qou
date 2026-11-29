@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration b1_soft_sharpness proves only depth_Mikusinski ≤ depth_Goncharov, obtained from a Borel-regulator non-vanishing that is a hypothesis field of B1SoftSharpnessContext; the non-vanishing of τ_arch(Li_n^q(z_K)) modulo P_{n−1} for every n ≥ 2 is not formalised." },
     {
       kind: "note",
       date: "2026-08-08",

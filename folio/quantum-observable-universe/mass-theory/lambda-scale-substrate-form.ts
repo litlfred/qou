@@ -71,6 +71,7 @@ export default proposition({
     "non-smooth-in-q",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration lambdaA_qForm_eq_hForm proves $(3q^2 + 4 + 3q^{-2})/4 = 5/2 + \\tfrac34 h^2$; that the left side equals $\\tfrac14 \\sum_{\\lambda \\vdash 4} \\dim_q V_\\lambda$ is not formalised." },
     {
       kind: "note",
       date: "2026-11-24",

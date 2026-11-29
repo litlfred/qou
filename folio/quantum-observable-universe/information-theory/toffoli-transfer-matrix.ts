@@ -21,6 +21,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration toffoli_transfer_matrix returns the type-dependence of $\\hat V_1$, the classical limit and the diagonal formula as fields of its context; none of the three, nor the distinctness of the three target-flip amplitudes, is derived.",
+    },
+    {
+      kind: "caveat",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-z9ws`): `2026-08-30-context-classes-hand-adjudicated.lean` inhabits `ToffoliTransferMatrixContext` at `q_real = 1` with `P_flip = 0` and `P_7_7 = 1/2`.",
       see: "docs/audits/2026-08-30-context-classes-hand-adjudicated.lean",

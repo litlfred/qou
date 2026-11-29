@@ -17,6 +17,7 @@ export default proposition({
   ],
   proofs: ["prf:transfer-matrix-level-independence"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration transfer_matrix_level_independence_of_derived proves that configurations with equal constituent polynomials have equal composite, given that the composite is the product of the constituents (a field of DerivedComposite); the derivation of the composite Markov trace from the constituent insertion points is not formalised." },
     {
       kind: "caveat",
       date: "2026-11-24",

@@ -64,4 +64,29 @@ theorem lambdaSym_at_isospin_symmetric (q : ℝ) (Z : ℕ) (_h_q_pos : 0 < q) :
   have h_zero : ((Z : ℝ) - Z) * (((Z : ℝ) + Z) - 1) / 2 = 0 := by ring
   rw [h_zero, Real.rpow_zero, one_mul]
 
+/-- **Logarithmic four-term expansion** ([`prop:eigenvalue-product-expansion`]), for
+    `q > 0` and `Z ≥ N`, with `ℓ = ln q`, `ℓ₂ = ln([2]_q/2)`, `A = Z + N` and
+    `T = (Z − N)/2`:
+    `ln|Λ_sym| = ℓ₂·A²/4 + ℓ·T·A − ℓ·T − ℓ₂·T²`.
+    For `Z < N` the two terms linear in `ℓ` change sign, so the hypothesis `N ≤ Z`
+    cannot be dropped when `T` is read as `|Z − N|/2`. -/
+-- Ref: [leitner2026] quantum-observable-universe/braids-and-knots/eigenvalue-product-expansion.md
+theorem log_lambdaSym_expansion (q : ℝ) (hq : 0 < q) (Z N : ℕ) :
+    let A : ℝ := (Z : ℝ) + N
+    let T : ℝ := ((Z : ℝ) - N) / 2
+    Real.log |lambdaSym q Z N|
+      = Real.log (qInt2 q / 2) * A ^ 2 / 4 + Real.log q * T * A
+          - Real.log q * T - Real.log (qInt2 q / 2) * T ^ 2 := by
+  intro A T
+  have h2 : 0 < qInt2 q / 2 := by unfold qInt2; positivity
+  have hpos : 0 < lambdaSym q Z N := by
+    unfold lambdaSym; exact mul_pos (Real.rpow_pos_of_pos hq _) (pow_pos h2 _)
+  rw [abs_of_pos hpos]
+  unfold lambdaSym
+  rw [Real.log_mul (Real.rpow_pos_of_pos hq _).ne' (pow_pos h2 _).ne',
+    Real.log_rpow hq, Real.log_pow]
+  simp only [A, T]
+  push_cast
+  ring
+
 end QOU.BraidKnot

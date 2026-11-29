@@ -19,4 +19,7 @@ export default corollary({
     "iron-56",
     "lead-208",
   ],
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_factor_shell_closed proves that the knot factor equals the trivial-partition weight under the hypothesis MarkovEquilibrium, which encodes the projection onto the trivial idempotent; the cancellation of the pp and nn character shifts for $Z = N$ even-even nuclei, which yields that hypothesis and $a_\\mathcal{K} = 1$, is not formalised." },
+  ],
 });

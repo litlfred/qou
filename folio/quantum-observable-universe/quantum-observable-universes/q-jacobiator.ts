@@ -12,5 +12,11 @@ export default proposition({
   rendered: [
     { mime: "image/svg+xml", url: "rendered/q-jacobiator-0.svg", blockIndex: 0, hash: "1aac21e2c547" },
   ],
-
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration jacobiator_nonzero proves that $-q^{-1}(1 - q^{-1})\\,c \\neq 0$ for $q \\neq 1$ and $c \\neq 0$ in a domain; the Jacobiator formula for horizontal vector fields, the non-degeneracy of the Levi form and the Leibniz-algebra conclusion are not formalised.",
+    },
+  ],
 });

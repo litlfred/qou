@@ -9,6 +9,7 @@ export default proposition({
   uses: ["def:quantum-observable-universe", "def:categorical-jet"],
   proofs: ["prf:jet-prolongation"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration JetProlongation is a structure whose fields record base and jet Frobenius–Hopf objects with maps $\\ell$, $r$ and $r \\circ \\ell = \\mathrm{id}$; the tangent algebra $T(A) = \\mathrm{Sym}_A(\\Omega^1_{A/R})$ and its Hopf structure are not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-22",

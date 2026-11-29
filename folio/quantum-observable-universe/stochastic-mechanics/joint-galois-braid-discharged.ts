@@ -20,6 +20,7 @@ export default proposition({
     "theorem-level",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration joint_action_discharged proves the commutation from an injective product decomposition on which the two actions move separate factors, carried as fields of JointGaloisBraidDecomposition; the existence of that decomposition for H_q^(n,K) is not formalised." },
     {
       kind: "note",
       date: "2026-11-28",

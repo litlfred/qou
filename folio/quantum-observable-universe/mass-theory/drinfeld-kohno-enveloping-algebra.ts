@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:drinfeld-kohno-enveloping-algebra",
   title: "The enveloping algebra of the Drinfeld-Kohno Lie algebra has the universal property of its relations",
-  lean: { ref: "qou:QOU.QFTMath.InfPureBraid.lift_unique" },
+  lean: { ref: "qou:QOU.QFTMath.InfPureBraid.enveloping_universal" },
   uses: ["prop:kz-flat-every-n"],
   cites: ["kohno1987"],
   tags: ["drinfeld-kohno", "lie-algebra", "enveloping-algebra", "pure-braid"],
