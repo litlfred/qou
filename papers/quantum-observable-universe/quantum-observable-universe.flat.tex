@@ -1364,52 +1364,81 @@ The Frobenius data is geometric. On $A$, the calculus $\Omega^1(A)$ is different
 
 The \refterm{fundamental-object}{fundamental object} and higher-form complex follow. On $\mathcal{O}(\mathrm{SU}(2))$, the left-invariant calculus is $\Omega^1(A) =\allowbreak{} \mathrm{span}\{\omega_1, \omega_2, \omega_3\}$. The de Rham complex $\Omega^k(A) =\allowbreak{} \bigwedge_A^k \Omega^1(A)$ follows, with $d^2 = 0$. The rank-$2$ generator $V$ plays a central role under the fibre functor and Tannaka--Krein reconstruction. The simplicity of the unit object $\mathbf{1}$ forces the uniqueness of the volume form.
 
-\begin{definition}[{Quantum Universe}]
-  \label{def:quantum-universe}
-  \blockannot[compiled]{def:quantum-universe}{QOU.QuantumUniverse}{quantum-observable-universe/quantum-universes/quantum-universe.md}
-  \uses{def:rigid-monoidal-category}
-A \textbf{\defterm{quantum-universe}{quantum universe}} is a tuple $(\mathbf{C}, A, \tau)$ consisting of:
+\begin{definition}[{The quantum vacuum as a Frobenius--Hopf algebra}]
+  \label{def:frobenius-hopf-aether}
+  \blockannot[compiled]{def:frobenius-hopf-aether}{QOU.AlgebraicSubstrate.FrobeniusHopfAether}{quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md}
+  \uses{def:snake-identity}
+Let $\mathbf{C}$ be a \refterm{braided-monoidal-category}{braided monoidal category}, with braiding $\beta$. A \textbf{\defterm{frobenius-hopf-aether}{Frobenius--Hopf aether}} is a sextuple $(A, \mu, \eta, \Delta, \varepsilon, S)$ in $\mathbf{C}$ equipped with a Frobenius form $\lambda \colon A \to \mathbf{1}$ satisfying the following axioms:
 
 \begin{enumerate}
-  \item an $R$-linear braided \hyperref[def:rigid-monoidal-category]{monoidal category} $\mathbf{C}$ over a commutative ring $R$, whose unit endomorphisms recover the ground ring: $R \xrightarrow{\ \sim\ } \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, $r \mapsto\allowbreak{} r \cdot \mathrm{id}_{\mathbf{1}}$,
-  \item a distinguished object $A \in \mathrm{Ob}(\mathbf{C})$ equipped with a Frobenius–Hopf algebra structure, spelled out in axiom 2,
-  \item an $R$-linear faithful monoidal fibre functor $\tau \colon \mathbf{C} \to\allowbreak{} R\text{-}\mathbf{Mod}$, the \textbf{transcription functor}, which transcribes each object of $\mathbf{C}$ into an $R$-module,
-\end{enumerate}
-
-satisfying the following four axioms:
-
-\begin{enumerate}
-  \item \textbf{(Temporal braiding)} The ordering $\prec_c$ induced by the braiding $c_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V$ on the basis of $A$ indexed by braid words is well-founded.
-  \item \textbf{(Frobenius--Hopf)} $A$ carries compatible associative multiplication $\mu$, co-multiplication $\Delta$, unit $\eta$, co-unit $\varepsilon$, and antipode $S$. The space $A$ acts on every $V \in \mathbf{C}$ via a categorical representation $\rho_V \colon A \otimes V \to V$.
-  \item \textbf{(Symmetric Frobenius)} The left and right categorical traces on $\mathrm{End}(A)$ coincide. These traces are defined by the self-duality of $A$, which the snake identities for the pairing $\int_A \circ\, \mu$ supply in axiom 2. (This equality specifies the untwisted $\nu = \mathrm{id}_A$ specialization, realized on $\mathcal{O}(G)$ at the symmetric point and on weight-centralizer endomorphism algebras; when the Haar state on a quantised coordinate ring carries a non-trivial modular Nakayama automorphism $\nu$, one has $\mathrm{tr}_L(f) =\allowbreak{} \mathrm{tr}_R(f \circ \nu)$ on $\mathrm{End}(A)$, while categorical traces on representations remain untwisted via the balancing twist.)
-  \item \textbf{(Wedderburn semisimplicity)} $A$ is semisimple, with a finite index set $\widehat{A}$ of blocks. Each block $\lambda \in \widehat{A}$ carries a central idempotent $p_\lambda$, and these
+  \item \textbf{Algebra structure:} The morphisms $\mu \colon A \otimes A \to A$ and $\eta \colon \mathbf{1} \to A$ make $A$ an associative unital algebra object in $\mathbf{C}$.
+  \item \textbf{Coalgebra structure and antipode:} The morphisms $\Delta \colon A \to A \otimes A$ and $\varepsilon \colon A \to \mathbf{1}$ make $A$ a coassociative counital coalgebra object.
+The antipode $S \colon A \to A$ is an \emph{involutive anti-automorphism of the whole structure}:
 \end{enumerate}
 
 \[
 \begin{aligned}
-\text{do not mix:} && p_\lambda \circ p_\mu &= 0 && (\lambda \neq \mu), \\
-\text{and span:}   && \textstyle\sum_{\lambda \in \widehat{A}} p_\lambda &= \mathrm{id}_A. &&
+  S \circ \mu &= \mu \circ \beta_{A,A} \circ (S \otimes S),
+  &\qquad \Delta \circ S &= (S \otimes S) \circ \beta_{A,A} \circ \Delta, \\
+  S \circ \eta &= \eta,
+  &\qquad \varepsilon \circ S &= \varepsilon, \\
+  S \circ S &= \mathrm{id}_A,
+  &\qquad \lambda \circ S &= \lambda.
 \end{aligned}
 \]
 
-Each block further carries a Frobenius weight $\int_A p_\lambda$ invertible in $R$, and a quantum dimension $\dim_q(\lambda)$ invertible in $R$.
+\begin{enumerate}
+  \item \textbf{Frobenius relation:} The Frobenius form $\lambda$ satisfies $\mu \circ \Delta =\allowbreak{} (\Delta \otimes \mathrm{id}) \circ \alpha \circ (\mathrm{id} \otimes \mu)$, where $\alpha$ is the associator in $\mathbf{C}$.
+  \item \textbf{Non-degeneracy:} Write $\mathrm{ev} =\allowbreak{} \lambda \circ \mu \colon A \otimes A \to\allowbreak{} \mathbf{1}$ for the bilinear pairing $\langle a, b \rangle_F =\allowbreak{} \lambda(\mu(a \otimes b))$. There is a morphism $\mathrm{coev} \colon \mathbf{1} \to\allowbreak{} A \otimes A$ satisfying both \hyperref[def:snake-identity]{snake identities}:
+\end{enumerate}
 
-Rigidity of $\mathbf{C}$ is not required here. It is imposed one level up, on a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[chap:qou]{Quantum Observable Universes}), where duals carry the antiparticles.
+\[
+\begin{aligned}
+(\mathrm{id}_A \otimes \mathrm{ev}) \circ (\mathrm{coev} \otimes \mathrm{id}_A) &= \mathrm{id}_A, \\
+(\mathrm{ev} \otimes \mathrm{id}_A) \circ (\mathrm{id}_A \otimes \mathrm{coev}) &= \mathrm{id}_A,
+\end{aligned}
+\]
+each read modulo the unitors and the associator of $\mathbf{C}$.
 
-\textbf{On the transcription functor.} Item 3 is the bridge from the \refterm{aether} to mathematics: $\tau$ transcribes each system of $\mathbf{C}$ into an $R$-module and each process into a linear map, faithfully and compatibly with composition of systems. The other items describe the aether; this one describes how it is written down. It does not transcribe the braiding, which reappears as structure on the coend $A$ of $\tau$; why the item is there and what the choice of $\tau$ costs is explained in the remark that follows.
+\begin{enumerate}
+  \item \textbf{Self-duality:} The pair $(\mathrm{ev}, \mathrm{coev})$ \emph{exhibits} $A$ as its own dual.
+\end{enumerate}
+\end{definition}
 
-\textbf{On the ground ring.} $R$ is a commutative ring, not a field, and "invertible in $R$" in axiom 4 is strictly stronger than "nonzero" once $R$ has non-units. The two clauses coincide only over a field.
+\begin{definition}[{Quantum Universe}]
+  \label{def:quantum-universe}
+  \blockannot[compiled]{def:quantum-universe}{QOU.QuantumUniverse}{quantum-observable-universe/quantum-universes/quantum-universe.md}
+  \uses{def:rigid-monoidal-category, def:frobenius-hopf-aether}
+A \textbf{\defterm{quantum-universe}{quantum universe}} is a tuple $(\mathbf{C}, A, \tau)$ consisting of:
 
-\textbf{On the \refterm{aether-parameter}{aether parameter}.} The axioms ask of $R$ only that it be a commutative ring. No deformation parameter appears among the data: the balancing twist supplied by the tensor product and the braiding determines one on the defining representation, it lands in $\mathrm{End}(\mathbf{1}) \cong R$, and \hyperref[chap:qou]{Quantum Observable Universes} reads it off there. The invertibility in axiom 4 is quantified over \emph{this} universe's own blocks, so it constrains the pair $(R, \mathbf{C})$ and not $R$ alone. A ring therefore limits which decompositions it can carry rather than being admissible or not. Which rings carry the non-degenerate decompositions the later chapters use is settled in \hyperref[chap:qou]{Quantum Observable Universes}, once the parameter is available, and the answer is a property of a construction of a quantum universe, not an extra axiom of the definition.
+\begin{enumerate}
+  \item an $R$-linear \refterm{braided-monoidal-category}{braided monoidal category} $\mathbf{C}$ over a commutative ring $R$ (\hyperref[def:rigid-monoidal-category]{monoidal category}), equipped with a balancing twist $\theta_X \colon X \xrightarrow{\sim} X$ and whose unit endomorphisms recover the ground ring: $R \xrightarrow{\ \sim\ } \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, $r \mapsto\allowbreak{} r \cdot \mathrm{id}_{\mathbf{1}}$,
+  \item a distinguished \hyperref[def:frobenius-hopf-aether]{Frobenius--Hopf aether} object $A \in \mathrm{Ob}(\mathbf{C})$ equipped with universal first-order differential forms $\Omega^1(A) =\allowbreak{} \ker(\mu \colon A \otimes A \to\allowbreak{} A)$,
+  \item an $R$-linear faithful monoidal fibre functor $\tau \colon \mathbf{C} \to\allowbreak{} R\text{-}\mathbf{Mod}$, the \textbf{transcription functor}, which transcribes each object of $\mathbf{C}$ into an $R$-module,
+\end{enumerate}
 
-The identification $R \cong\allowbreak{} \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ in item 1 is a genuine hypothesis and not a consequence of $R$-linearity. Linearity supplies only the ring map $r \mapsto\allowbreak{} r \cdot \mathrm{id}_{\mathbf{1}}$; its bijectivity is the statement that $\mathbf{1}$ is simple, and it is what licenses reading the block data $\int_A p_\lambda$ and $\dim_q(\lambda)$ as elements of $R$ rather than as endomorphisms of the unit. It is stated here because the rest of the paper uses it silently — for instance in reading the aether parameter as an element of $\mathrm{End}(\mathbf{1})$.
+satisfying the following three axioms:
+
+\begin{enumerate}
+  \item \textbf{(Temporal braiding)} The ordering $\prec_c$ induced by the braiding $c_{V,W} \colon V \otimes W \xrightarrow{\sim} W \otimes V$ on the basis of $A$ indexed by braid words is well-founded.
+  \item \textbf{(Frobenius--Hopf action)} $A$ carries the associative multiplication $\mu$, co-multiplication $\Delta$, unit $\eta$, co-unit $\varepsilon$, antipode $S$, and non-degenerate Frobenius form $\int_A$ of a \refterm{frobenius-hopf-aether}{Frobenius--Hopf aether}, together with a universal first-order differential calculus $\Omega^1(A) = \ker \mu$, and acts on every $V \in \mathbf{C}$ via a categorical representation $\rho_V \colon A \otimes V \to V$.
+  \item \textbf{(Symmetric Frobenius)} The left and right categorical traces on $\mathrm{End}(A)$ coincide. These traces are defined by the self-duality of $A$, which the \hyperref[def:snake-identity]{snake identities} for the pairing $\int_A \circ\, \mu$ supply in item 2. (This equality specifies the untwisted $\nu = \mathrm{id}_A$ specialization, realized on $\mathcal{O}(G)$ at the symmetric point and on weight-centralizer endomorphism algebras; when the Haar state on a quantised coordinate ring carries a non-trivial modular Nakayama automorphism $\nu$, one has $\mathrm{tr}_L(f) =\allowbreak{} \mathrm{tr}_R(\nu \circ f)$ on $\mathrm{End}(A)$, while categorical traces on representations remain untwisted via the balancing twist.)
+\end{enumerate}
+
+Rigidity of $\mathbf{C}$ is not required here. Duals for arbitrary objects of $\mathbf{C}$ are imposed one level up, on a \refterm{quantum-observable-universe}{quantum observable universe}, where they carry antiparticles and allow braid strands to close into links.
+
+\textbf{On the transcription functor.} Item 3 is the bridge from the \refterm{aether} to module theory: $\tau$ transcribes each system of $\mathbf{C}$ into an $R$-module and each process into an $R$-linear map, faithfully and compatibly with tensor composition. It does not transcribe the braiding, which reappears as structure on the coend $A$ of $\tau$.
+
+\textbf{On the ground ring.} The axioms require of $R$ only that it be a commutative ring, with no field assumption and no distinguished parameter carried as primitive data. On the defining representation, the balancing twist determines a scalar in $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong\allowbreak{} R$ rather than taking one as input. Likewise, no global finite semisimplicity is imposed on $A$: infinite Peter--Weyl coordinate algebras such as $\mathcal{O}(\mathrm{SU}(2))$ and nilpotent jet thickenings satisfy the three axioms directly, whereas finite orthogonal block decompositions enter only on finite-dimensional semisimple quotients whose block dimensions are units in $R$.
+
+The identification $R \xrightarrow{\sim} \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ in item 1 is an explicit hypothesis and not a consequence of $R$-linearity alone: linearity supplies the ring map $r \mapsto\allowbreak{} r \cdot \mathrm{id}_{\mathbf{1}}$, and its bijectivity expresses simplicity of the monoidal unit $\mathbf{1}$, licensing scalar invariants of closed morphisms to be read directly in $R$.
 \end{definition}
 
 \phantomsection\label{rem:quantum-universe-axiom-motivation}\begin{proposition}[{Existence of quantum universes}]
   \label{prop:quantum-universe-exists}
   \blockannot[compiled]{prop:quantum-universe-exists}{QOU.QuantumUniverse.exists_instance}{quantum-observable-universe/quantum-universes/quantum-universe-exists.md}
   \uses{def:quantum-universe, ex:rigid-monoidal-vect}
-The four \hyperref[def:quantum-universe]{quantum universe} axioms are jointly satisfiable. There exists a triple $(\mathbf{C}, A, \tau)$ satisfying them.
+The three \hyperref[def:quantum-universe]{quantum universe} axioms are jointly satisfiable: over every commutative ring $R$, there exists a triple $(\mathbf{C}, A, \tau)$ satisfying them.
 \end{proposition}
 
 \begin{proof}[{Proof of existence of quantum universes}]
@@ -1758,35 +1787,35 @@ The \textbf{\defterm{grothendieck-group}{Grothendieck group}} $K_0(\mathbf{C})$ 
   \label{def:chern-character}
   \blockannot[compiled]{def:chern-character}{QOU.GrothendieckChern.chernCharacter}{quantum-observable-universe/quantum-universes/chern-character.md}
   \uses{def:grothendieck-group-of-a-qou, def:hochschild-homology, def:rigid-monoidal-category}
-Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-universe}{quantum universe} over $R$, with \hyperref[def:grothendieck-group-of-a-qou]{Grothendieck group} $K_0(\mathbf{C})$ and degree-zero \hyperref[def:hochschild-homology]{Hochschild homology} $HH_0(\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the relations $fg = gf$.
+Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-universe}{quantum universe} over $R$, with \hyperref[def:grothendieck-group-of-a-qou]{Grothendieck group} $K_0(\mathbf{C})$ and degree-zero \hyperref[def:hochschild-homology]{Hochschild homology} $HH_0(\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the commutator relations $fg = gf$ \cite{loday-1998}.
 
-The \textbf{\defterm{chern-character}{Chern character}} of $\mathbf{C}$ is the homomorphism
+The \textbf{\defterm{chern-character}{Chern character}} of $\mathbf{C}$ is the group homomorphism
 
 \[
   \mathrm{ch} \colon K_0(\mathbf{C}) \longrightarrow HH_0(\mathbf{C}), \qquad [X] \longmapsto [\mathrm{id}_X],
 \]
-sending the class of an object to the Hochschild class of its identity morphism. It is well defined because $\mathrm{id}_{X \oplus Y} =\allowbreak{} \mathrm{id}_X \oplus\allowbreak{} \mathrm{id}_Y$ and the two summands are orthogonal, so $[\mathrm{id}_{X \oplus Y}] =\allowbreak{} [\mathrm{id}_X] +\allowbreak{} [\mathrm{id}_Y]$ \cite{bghl-2017}.
+sending the isomorphism class of an object to the cocenter class of its identity endomorphism. It is well defined on every additive $R$-linear category because $\mathrm{id}_{X \oplus Y} =\allowbreak{} \mathrm{id}_X \oplus\allowbreak{} \mathrm{id}_Y$ decomposes into orthogonal summand projections, giving $[\mathrm{id}_{X \oplus Y}] =\allowbreak{} [\mathrm{id}_X] +\allowbreak{} [\mathrm{id}_Y]$ in $HH_0(\mathbf{C})$ \cite{bghl-2017}.
 
-\textbf{The block presentation.} By Wedderburn semisimplicity the central idempotents $p_\lambda \in \operatorname{End}(A)$, one per block $\lambda \in \widehat{A}$, span $HH_0(\mathbf{C})$: every endomorphism of a simple object is a scalar, every object is a sum of simple ones, and morphisms between different blocks contribute nothing to the cocenter. So $HH_0(\mathbf{C}) \cong\allowbreak{} R^{\widehat{A}}$, spanned by the classes $[p_\lambda] =\allowbreak{} [\mathrm{id}_{V_\lambda}]$, and in this basis
-
-\[
-  \mathrm{ch}\Bigl(\sum_\lambda n_\lambda [V_\lambda]\Bigr) \;=\; \sum_\lambda n_\lambda\, [p_\lambda] \;=\; (n_\lambda)_{\lambda \in \widehat{A}} .
-\]
-
-The Chern character is therefore the map $\mathbb{Z}^{\widehat{A}} \to\allowbreak{} R^{\widehat{A}}$ induced by the ring map $\mathbb{Z} \to R$: injective when $R$ has characteristic zero, and in every case an isomorphism after tensoring with $R$.
-
-\textbf{The factorisation of the quantum dimension.} The rigid trace $\mathrm{tr} \colon \operatorname{End}(X) \to\allowbreak{} \operatorname{End}(\mathbf{1}) =\allowbreak{} R$ of a \hyperref[def:rigid-monoidal-category]{rigid monoidal category} satisfies $\mathrm{tr}(fg) = \mathrm{tr}(gf)$, so it descends to a linear map
+\textbf{The factorisation of the quantum dimension.} Whenever $\mathbf{C}$ is a \hyperref[def:rigid-monoidal-category]{rigid monoidal category} with $\mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong\allowbreak{} R$, the categorical trace $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(X) \to\allowbreak{} \mathrm{End}_{\mathbf{C}}(\mathbf{1}) \cong\allowbreak{} R$ is cyclic, $\mathrm{tr}(fg) = \mathrm{tr}(gf)$, on all composable morphisms $f \colon X \to Y$ and $g \colon Y \to X$. Cyclicity annihilates all categorical commutators, so $\mathrm{tr}$ descends to an $R$-linear evaluation functional
 
 \[
-  \mathrm{ev} \colon HH_0(\mathbf{C}) \longrightarrow R, \qquad \mathrm{ev}[p_\lambda] = \dim_q(V_\lambda),
+  \mathrm{ev} \colon HH_0(\mathbf{C}) \longrightarrow R, \qquad \mathrm{ev}[f] = \mathrm{tr}(f),
 \]
-and the quantum dimension on $K_0(\mathbf{C})$ is the composite
+and the quantum dimension $\dim_q(X) =\allowbreak{} \mathrm{tr}(\mathrm{id}_X)$ on $K_0(\mathbf{C})$ factors as the composite
 
 \[
   K_0(\mathbf{C}) \xrightarrow{\ \mathrm{ch}\ } HH_0(\mathbf{C}) \xrightarrow{\ \mathrm{ev}\ } R, \qquad \dim_q = \mathrm{ev} \circ \mathrm{ch}.
 \]
 
-The factorisation holds on all of $K_0(\mathbf{C})$, because both sides are additive and they agree on each generator $[V_\lambda]$. Its content is a separation of roles: the Chern character records \emph{which} simple constituents an object has and how many times, an integer datum independent of the deformation; the evaluation records \emph{what the trace assigns to each block}, which is where the deformation enters. A quantum dimension is one number obtained from the whole character by one evaluation — for the group $\mathrm{SU}(2)$, the evaluation at the pivotal element of a Laurent polynomial whose evaluation at $1$ is the ordinary dimension, as the next example makes explicit. It is not itself an Euler characteristic of anything, and the base curve's Euler characteristic, which is an alternating sum over \emph{all} the Hochschild degrees of a different object, is not obtained from it.
+\textbf{The semisimple block presentation.} On any finite split-semisimple sector indexed by a finite block set $\Lambda$ with pairwise orthogonal central idempotents $\{p_\lambda\}_{\lambda \in \Lambda}$ and simple objects $\{V_\lambda\}_{\lambda \in \Lambda}$, endomorphisms of each simple object are scalars and morphisms between distinct blocks vanish in the cocenter. The classes $[p_\lambda] =\allowbreak{} [\mathrm{id}_{V_\lambda}]$ therefore form an $R$-basis of the sector's degree-zero Hochschild module $HH_0 \cong R^{\Lambda}$, in which
+
+\[
+  \mathrm{ch}\Bigl(\sum_{\lambda \in \Lambda} n_\lambda [V_\lambda]\Bigr) \;=\; \sum_{\lambda \in \Lambda} n_\lambda\, [p_\lambda] \;=\; (n_\lambda)_{\lambda \in \Lambda},
+  \qquad
+  \mathrm{ev}(\varphi) \;=\; \sum_{\lambda \in \Lambda} \varphi(\lambda)\,\dim_q(V_\lambda).
+\]
+
+This factorisation separates two distinct pieces of data: $\mathrm{ch}$ records the integral multiplicity vector $(n_\lambda) \in \mathbb{Z}^{\Lambda}$ of constituents, whereas $\mathrm{ev}$ supplies the trace weights $\dim_q(V_\lambda) \in R$ assigned by the rigid duality and balancing structure. For $\mathbf{Rep}(\mathrm{SU}(2))$, $[V_j] \mapsto [\mathrm{id}_{V_j}]$ records the spin-$j$ multiplicity while $\mathrm{ev}[\mathrm{id}_{V_j}] =\allowbreak{} 2j +\allowbreak{} 1$ recovers the representation dimension.
 \end{definition}
 
 \section{Consequences of the QU axioms}
@@ -3797,47 +3826,6 @@ Self-duality is the principle that closes the construction. The \refterm{rigid-d
 \textbf{Algebraic and geometric precedent on $\mathcal{O}_q(\mathrm{SU}(2))$.} Two structural distinctions separate the infinite-dimensional coordinate algebra $\mathcal{O}_q(\mathrm{SU}(2))$ from the finite-rank Frobenius towers used later in this paper. By the theorem of Richard G. Larson and Moss E. Sweedler \cite{larson-sweedler1969}, every finite-dimensional Hopf algebra over a field carries a Frobenius form supplied by a nonzero integral; conversely, Bertrand I-peng Lin \cite{lin1977} proved that an infinite-dimensional coalgebra or Hopf algebra admits no nonzero integral of finite dual rank, so $\mathcal{O}_q(\mathrm{SU}(2))$ as a whole is not a unital Frobenius algebra. Infinite-dimensional group and quantum-group coordinate algebras instead form multiplier Hopf algebras in the sense of Alfons Van Daele \cite{vandaele1994}, or nonunital and $H^*$-Frobenius structures in the infinite-dimensional categorical quantum mechanics of Samson Abramsky and Chris Heunen \cite{abramsky-heunen2012}. In this paper, genuine Frobenius objects enter only at finite rank: either on finite-dimensional truncations or along the finite-level Iwahori--Hecke and Temperley--Lieb centralizer tower, which forms a tower of Frobenius extensions in the sense of Lars Kadison \cite{kadison1999} whose convention-D Markov trace has subfactor index $[2]_q^2 \ge 4$ in the positive range of Vaughan F. R. Jones \cite{jones1983}. Moreover, on $\mathcal{O}_q(\mathrm{SU}(2))$ at $q \neq \pm 1$, the Haar state constructed by Stanisław Lech Woronowicz \cite{woronowicz1987} is non-tracial and carries a nontrivial modular automorphism $\vartheta$ satisfying $h(ab) = h(b\,\vartheta(a))$; that modular automorphism of the coordinate algebra is \textbf{not} the Nakayama twist of the finite Iwahori--Hecke / Temperley--Lieb tower, where the Markov trace on the semisimple Temperley--Lieb quotient is symmetric ($\mathrm{tr}_M(xy) =\allowbreak{} \mathrm{tr}_M(yx)$) and the tower therefore has trivial Nakayama automorphism $\nu = \mathrm{id}$.
 
 The differential, bundle, and Hodge ingredients assembled on the $\mathrm{SU}_q(2)$ model likewise rest on established noncommutative geometry. Woronowicz constructed the three-dimensional left-covariant differential calculus on $\mathcal{O}_q(\mathrm{SU}(2))$ \cite{woronowicz1987-twisted-su2} and the general theory of bicovariant differential calculi on compact matrix pseudogroups \cite{woronowicz1989}, while Piotr Stachura \cite{stachura1992} and Konrad Schmüdgen and Axel Schüler \cite{schmudgen-schuler1995} classified the four-dimensional bicovariant calculi on $\mathcal{O}_q(\mathrm{SU}(2))$ and $\mathcal{O}_q(\mathrm{SL}(N))$. Over the quantum two-spheres introduced by Piotr Podleś \cite{podles1987}, Tomasz Brzeziński and Shahn Majid \cite{brzezinski-majid1993} developed quantum principal bundles and the $q$-monopole connection, Shahn Majid \cite{majid1995,majid2002,majid2005} formulated braided and noncommutative Riemannian and spin geometry on the standard $q$-sphere, Réamonn Ó Buachalla \cite{obuachalla2016} constructed noncommutative complex structures on quantum homogeneous spaces, Giovanni Landi and Alessandro Zampini \cite{landi-zampini2011} studied differential calculi, Hodge operators, and Laplacians on the quantum Hopf fibration, and Partha Sarathi Chakraborty and Arupkumar Pal \cite{chakraborty-pal2003} together with Ludwik Dąbrowski, Giovanni Landi, Andrzej Sitarz, Walter van Suijlekom, and Joseph C. Várilly \cite{dabrowski-landi-sitarz-vansuijlekom-varilly2005} constructed equivariant spectral triples and the Dirac operator on $\mathrm{SU}_q(2)$. No new differential calculus on $\mathcal{O}_q(\mathrm{SU}(2))$ is claimed here; the chapter organises the three-dimensional left-covariant contact and Reeb datum into the \refterm{categorical-action}{categorical action} functional used downstream.
-
-\begin{definition}[{The quantum vacuum as a Frobenius--Hopf algebra}]
-  \label{def:frobenius-hopf-aether}
-  \blockannot[compiled]{def:frobenius-hopf-aether}{QOU.AlgebraicSubstrate.FrobeniusHopfAether}{quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate.md}
-  \uses{def:frobenius-pairing}
-Let $\mathbf{C}$ be a \refterm{braided-monoidal-category}{braided monoidal category}, with braiding $\beta$. A \textbf{\defterm{frobenius-hopf-aether}{Frobenius--Hopf aether}} is a sextuple $(A, \mu, \eta, \Delta, \varepsilon, S)$ in $\mathbf{C}$ equipped with a Frobenius form $\lambda \colon A \to \mathbf{1}$ satisfying the following axioms:
-
-\begin{enumerate}
-  \item \textbf{Algebra structure:} The morphisms $\mu \colon A \otimes A \to A$ and $\eta \colon \mathbf{1} \to A$ make $A$ an associative unital algebra object in $\mathbf{C}$.
-  \item \textbf{Coalgebra structure and antipode:} The morphisms $\Delta \colon A \to A \otimes A$ and $\varepsilon \colon A \to \mathbf{1}$ make $A$ a coassociative counital coalgebra object.
-The antipode $S \colon A \to A$ is an \emph{involutive anti-automorphism of the whole structure}:
-\end{enumerate}
-
-\[
-\begin{aligned}
-  S \circ \mu &= \mu \circ \beta_{A,A} \circ (S \otimes S),
-  &\qquad \Delta \circ S &= (S \otimes S) \circ \beta_{A,A} \circ \Delta, \\
-  S \circ \eta &= \eta,
-  &\qquad \varepsilon \circ S &= \varepsilon, \\
-  S \circ S &= \mathrm{id}_A,
-  &\qquad \lambda \circ S &= \lambda.
-\end{aligned}
-\]
-
-\begin{enumerate}
-  \item \textbf{Frobenius relation:} The Frobenius form $\lambda$ satisfies $\mu \circ \Delta =\allowbreak{} (\Delta \otimes \mathrm{id}) \circ \alpha \circ (\mathrm{id} \otimes \mu)$, where $\alpha$ is the associator in $\mathbf{C}$.
-  \item \textbf{Non-degeneracy:} Write $\mathrm{ev} =\allowbreak{} \lambda \circ \mu \colon A \otimes A \to\allowbreak{} \mathbf{1}$ for the \refterm{frobenius-pairing}{Frobenius pairing} $\langle a, b \rangle_F =\allowbreak{} \lambda(\mu(a \otimes b))$. There is a morphism $\mathrm{coev} \colon \mathbf{1} \to\allowbreak{} A \otimes A$ such that both snake identities hold:
-\end{enumerate}
-
-\[
-\begin{aligned}
-(\mathrm{id}_A \otimes \mathrm{ev}) \circ (\mathrm{coev} \otimes \mathrm{id}_A) &= \mathrm{id}_A, \\
-(\mathrm{ev} \otimes \mathrm{id}_A) \circ (\mathrm{id}_A \otimes \mathrm{coev}) &= \mathrm{id}_A,
-\end{aligned}
-\]
-each read modulo the unitors and the associator of $\mathbf{C}$.
-
-\begin{enumerate}
-  \item \textbf{Self-duality:} The pair $(\mathrm{ev}, \mathrm{coev})$ \emph{exhibits} $A$ as its own dual.
-\end{enumerate}
-\end{definition}
 
 \phantomsection\label{rem:frobenius-hopf-aether-remark}\begin{definition}[{Non-commutative coordinate ring of Bring's curve}]
   \label{def:brings-coordinate-ring}
@@ -7761,7 +7749,7 @@ The vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) =\allowbreak{}
 \phantomsection\label{rem:global-gluing-interpretation}\begin{proposition}[{The admissible ordering extends through the jet tower}]
   \label{prop:ordering-jet-compatibility}
   \blockannot[compiled]{prop:ordering-jet-compatibility}{QOU.Torsion.degLex_wellFounded}{quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.md}
-  \uses{def:direct-limit-algebra, unital-groebner-bases:def:jet-stratified-reduction}
+  \uses{def:direct-limit-algebra, def:jet-stratified-reduction}
 \emph{Let $(\mathbf{C}, A, \tau)$ be a quantum observable universe with braiding-induced ordering $\prec_c$ on the Hecke basis of $A$ (\hyperref[def:quantum-observable-universe]{temporal braiding}, axiom 5). Let $A_0 =\allowbreak{} A \hookrightarrow A_1 \hookrightarrow A_2 \hookrightarrow \cdots$ be the recursive brane tower (\hyperref[def:recursive-brane-tower]{recursive brane tower}), with $A_{n+1} = J^1(A_n)$ (\hyperref[prop:jet-prolongation]{jet prolongation}). One has:}
 
 \begin{enumerate}
@@ -7832,7 +7820,173 @@ The arrow of time is inherited from the initial ordering;
 it does not need to be re-imposed at each level. $\square$
 \end{proof}
 
-\section{Mass in the Brane Tower}
+\begin{definition}[{Jet-stratified Gröbner--Shirshov reduction}]
+  \label{def:jet-stratified-reduction}
+  \blockannot[compiled]{def:jet-stratified-reduction}{QOU.GrobnerShirshov.jet_stratified_correct}{quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md}
+  \uses{unital-groebner-bases:def:division-algorithm, unital-groebner-bases:def:groebner-basis, unital-groebner-bases:def:admissible-system, unital-groebner-bases:thm:buchberger, unital-groebner-bases:cor:pbw}
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra
+with admissible system $(B, <)$, and
+$\{A_n\}_{n \geq 0}$ a jet tower with
+$A_{n+1} = A_n \otimes \Omega^1(A_n)$.  At each level, the jet
+prolongation introduces $k$ new generators (the Kähler
+directions).  Let $\Sigma_n$ be the defining relations of $A_n$
+and suppose $\Sigma_n$ is a
+Gröbner--Shirshov basis for the ideal
+it generates.
+
+The \textbf{jet-stratified reduction algorithm} exploits two
+structural features of the jet tower to reduce the cost of
+verifying and applying the GS basis at level $n+1$:
+
+\begin{enumerate}
+  \item \textbf{Descended/transient splitting.} The descent involution
+$\hat{\tau}_n$ classifies each relation in $\Sigma_{n+1}$ as
+\emph{descended} (inherited from level $n$) or \emph{transient} (new at
+level $n+1$).  Descended $S$-polynomials are already resolved.
+  \item \textbf{Degree bucketing.} The deg-lex order compares by word
+length first.  A monomial of degree $d$ can only be reduced
+by a rule whose leading monomial has degree $\leq d$.
+\end{enumerate}
+
+\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
+
+\paragraph{Algorithm 1: Jet-Stratified GS Verification}
+
+\textbf{Input:} Rewriting system $\Sigma_{n+1}$ at level $n+1$,
+partitioned as $\Sigma_{n+1} =\allowbreak{} \Sigma_n^{\mathrm{desc}} \cup \Sigma_{n+1}^{\mathrm{trans}}$; proof that $\Sigma_n$ is a GS
+basis.
+
+\textbf{Output:} Decision whether $\Sigma_{n+1}$ is a GS basis.
+
+\begin{enumerate}
+  \item \textbf{Inherit.} Accept all $\binom{\vert \Sigma_n\vert }{2}$ descended
+$\times$ descended $S$-polynomial pairs as resolved (by the
+level-$n$ GS property).
+  \item \textbf{For each} pair $(g_i, g_j)$ with at least one rule
+transient:
+a. Compute the overlap compositions $S(g_i, g_j)$.
+b. Reduce $S(g_i, g_j)$ to normal form using the
+division algorithm applied to
+$\Sigma_{n+1}$ (full system).
+c. \textbf{If} the remainder is nonzero, \textbf{return} "not a GS
+basis".
+  \item \textbf{Return} "$\Sigma_{n+1}$ is a GS basis".
+\end{enumerate}
+
+\textbf{Pair count.} Let $m =\allowbreak{} \vert \Sigma_n^{\mathrm{desc}}\vert$ and
+$k =\allowbreak{} \vert \Sigma_{n+1}^{\mathrm{trans}}\vert$.  Step 2 processes
+$m \cdot k + \binom{k}{2}$ pairs (excluding self-compositions).
+The savings over naive Buchberger are $\binom{m}{2}$ skipped
+pairs.
+
+\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
+
+\paragraph{Algorithm 2: Degree-Bucketed Division}
+
+\textbf{Input:} Element $f \in A_{n+1}$, GS basis $\Sigma_{n+1}$
+partitioned into degree buckets $B_0, B_1, B_2, \ldots$ where
+$B_d$ contains rules whose leading monomial has degree $d$.
+
+\textbf{Output:} Normal form $\mathrm{NF}(f)$.
+
+\begin{enumerate}
+  \item Set $r := 0$, $h := f$.
+  \item \textbf{While} $h \neq 0$:
+a. Let $d := \deg(\mathrm{LM}(h))$.
+b. Scan only buckets $B_0, B_1, \ldots, B_d$ for a rule $g$
+with $\mathrm{LM}(g) \mid \mathrm{LM}(h)$.
+c. \textbf{If} no such $g$ exists: set
+$r := r + \mathrm{LT}(h)$, $h := h - \mathrm{LT}(h)$.
+d. \textbf{Else}: choose $g \in B_{\leq d}$ with
+$\mathrm{LM}(g) \mid \mathrm{LM}(h)$; choose
+$\lambda \in R^*$, $u, v \in B$ with
+$\lambda\,\mathrm{LT}(u \cdot g \cdot v) =\allowbreak{} \mathrm{LT}(h)$;
+set $h :=\allowbreak{} h -\allowbreak{} \lambda\, u \cdot g \cdot v$.
+  \item \textbf{Return} $r$.
+\end{enumerate}
+
+\textbf{Per-step cost.} At degree $d$, the scan in step 2b examines
+$\vert B_{\leq d}\vert $ rules instead of $\vert \Sigma_{n+1}\vert $.  For the
+Hecke algebra, $\vert B_2\vert  = O(n)$ (Hecke + far-commutativity) and
+$\vert B_3\vert  = O(n)$ (Yang--Baxter), so most reductions scan $O(n)$
+rules instead of $O(n^2)$.
+
+\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
+
+\paragraph{Algorithm 3: Combined Jet-Stratified + Degree-Bucketed Reduction}
+
+\textbf{Input:} Element $f \in A_{n+1}$; jet-stratified system
+$(\Sigma_n^{\mathrm{desc}}, \Sigma_{n+1}^{\mathrm{trans}})$;
+degree buckets $B_0, \ldots, B_D$; normal-form cache
+$\mathsf{C}$ from level $n$.
+
+\textbf{Output:} Normal form $\mathrm{NF}(f)$.
+
+\begin{enumerate}
+  \item \textbf{Decompose.}  Write $f =\allowbreak{} f^{\mathrm{desc}} +\allowbreak{} f^{\mathrm{trans}}$ where $f^{\mathrm{desc}}$ contains only
+descended monomials and $f^{\mathrm{trans}}$ contains at least
+one transient generator per monomial.
+  \item \textbf{Cache lookup.}  For each descended monomial $m$ in
+$f^{\mathrm{desc}}$:
+a. \textbf{If} $m \in \mathsf{C}$: replace $m$ by
+$\mathsf{C}[m]$.
+b. \textbf{Else}: reduce $m$ using degree-bucketed division
+(Algorithm 2) restricted to $\Sigma_n^{\mathrm{desc}}$;
+store result in $\mathsf{C}$.
+  \item \textbf{Reduce transient part.}  Apply degree-bucketed division
+(Algorithm 2) to $f^{\mathrm{trans}}$ using the full system
+$\Sigma_{n+1}$.
+  \item \textbf{Combine.}  Set $h :=\allowbreak{} \mathsf{C}[f^{\mathrm{desc}}] +\allowbreak{} \mathrm{NF}(f^{\mathrm{trans}})$.
+  \item \textbf{Final pass.}  Apply degree-bucketed division to $h$ using
+$\Sigma_{n+1}$ (cross-terms between descended and transient
+parts may create new reducible monomials).
+  \item \textbf{Return} $\mathrm{NF}(h)$.
+\end{enumerate}
+
+\textbf{Correctness.}  By the composition lemma
+(Buchberger's theorem), the normal form is
+unique.  Each sub-step computes a partial normal form; the
+final pass resolves cross-terms.  The cache is valid because
+the descended subsystem's normal forms are stable under
+extension by transient rules (the leading monomials of transient
+rules involve new generators that cannot appear in descended
+monomials).
+
+\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
+
+\paragraph{Complexity summary}\mbox{}\par
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.352\linewidth}l>{\raggedright\arraybackslash}p{0.317\linewidth}}
+\toprule
+ & Naive Buchberger & Jet-stratified \\
+\midrule
+\textbf{GS verification} (S-poly pairs) & $\binom{m+k}{2} \approx O((m+k)^2)$ & $mk +\allowbreak{} \binom{k}{2} \approx\allowbreak{} O(mk +\allowbreak{} k^2)$ \\
+\textbf{Per-reduction scan} & $O(m + k)$ rules & $O(\vert B_{\leq d}\vert )$ rules \\
+\textbf{Normal-form cache} & None & $O(m)$ cache hits per element \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+For $\mathrm{SU}(2)$ at level $n$: $m \sim 3n$, $k = O(1)$.
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l}
+\toprule
+ & Naive & Jet-stratified \\
+\midrule
+S-poly pairs per level & $O(n^2)$ & $O(n)$ \\
+Per-step rule scan & $O(n^2)$ & $O(n)$ \\
+\textbf{Total per level} & $O(n^4)$ & $O(n^2)$ \\
+\textbf{Cumulative through level $N$} & $O(N^5)$ & $O(N^3)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+A benchmark of the pair counts on the Hecke tower is recorded separately, in the \hyperref[rem:jet-stratified-benchmark]{benchmark remark}; it is a measurement and is not part of this definition.
+\end{definition}
+
+\phantomsection\label{rem:jet-stratified-benchmark}\section{Mass in the Brane Tower}
 \label{sec:mass-brane}
 \sectionannot{sec:mass-brane}
 \phantomsection\label{sec:mass-brane-intro}
@@ -32461,33 +32615,66 @@ prefactor.
 $\qquad\blacksquare$
 \end{proof}
 
-\phantomsection\label{rem:electron-period-base-cohomology}\begin{conjecture}[{The three calibrations are the three cohomological data of H¹(Bring)}]
-  \label{conj:calibration-cohomology-alignment}
-  \blockannot[drafted]{conj:calibration-cohomology-alignment}{}{quantum-observable-universe/mass-theory/calibration-cohomology-alignment.md}
-  \uses{prop:prolonged-periods-fixed-depth, prop:sl2-prolongation-recurrence, prop:electron-period-base}
-Bring's curve has first cohomology
+\phantomsection\label{rem:electron-period-base-cohomology}\begin{definition}[{Equivariant polarised weight-one Hodge datum on two copies of the standard representation}]
+  \label{def:equivariant-polarised-hodge-datum}
+  \blockannot[compiled]{def:equivariant-polarised-hodge-datum}{MathlibExt.HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum}{quantum-observable-universe/mass-theory/equivariant-polarised-hodge-datum.md}
+Let $W$ be the \textbf{\defterm{standard-representation-of-s5}{standard representation of $S_5$}}: the real $4$-dimensional quotient of the permutation representation $\mathbb{R}^5$ by the line of constant vectors. It is absolutely irreducible, so every $S_5$-equivariant endomorphism of $W$ is a real scalar, and every $S_5$-invariant bilinear form on $W$ is a real multiple of one fixed positive-definite form $g$.
+
+Write $V = \mathbb{R}^2 \otimes W$, with $S_5$ acting on the second factor. The same construction with $W \otimes \mathrm{sgn}$ in place of $W$ gives the real $S_5$-module that carries the first cohomology of Bring's curve.
+
+An \textbf{\defterm{equivariant-polarised-hodge-datum}{equivariant polarised Hodge datum}} on $V$ is a pair $(J, Q)$ where
+
+\begin{enumerate}
+  \item $J \colon V \to V$ is a complex structure, $J^2 = -1$, that commutes with every $\sigma \in S_5$;
+  \item $Q$ is an $S_5$-invariant alternating bilinear form on $V$ with $Q(Jv, Jw) = Q(v, w)$;
+  \item $Q(v, Jv) > 0$ for every $v \neq 0$.
+\end{enumerate}
+
+This is the data of a polarised weight-one Hodge structure on $V$ whose Hodge decomposition is respected by $S_5$. No rational lattice is fixed, so the definition records the real period data only.
+\end{definition}
+
+\begin{theorem}[{Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family}]
+  \label{thm:equivariant-hodge-moduli-three-parameters}
+  \blockannot[compiled]{thm:equivariant-hodge-moduli-three-parameters}{MathlibExt.HodgeTheory.EquivariantPolarisedPlane.equiv}{quantum-observable-universe/mass-theory/equivariant-hodge-moduli-three-parameters.md}
+  \uses{def:equivariant-polarised-hodge-datum}
+\textbf{Theorem.} \emph{The \refterm{equivariant-polarised-hodge-datum}{equivariant polarised Hodge data} on $\mathbb{R}^2 \otimes W$ are in bijection with $\mathbb{R}^{\times} \times \mathbb{H}$, where $\mathbb{H}$ is the upper half-plane. The bijection sends $(\lambda, \tau)$, $\tau = x + iy$, to}
 
 \[
-  H^1 = 2W, \qquad \mathrm{rank}\,H^1 = 8, \qquad \dim_{\mathbb{C}} W = 4,
+  Q = \lambda\,\varepsilon \otimes g, \qquad
+  J = \operatorname{sgn}(\lambda)\, j_\tau \otimes 1, \qquad
+  j_\tau = \frac{1}{y}\begin{pmatrix} -x & -(x^2 + y^2) \\ 1 & x \end{pmatrix},
 \]
-two copies of the irreducible $4$-dimensional $S_5$ representation $W$ (\hyperref[prop:prolonged-periods-fixed-depth]{A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)}). It is conjectured that applying the archimedean realisation $\tau$ leaves exactly three real degrees of freedom in its polarised Hodge structure:
+
+\emph{where $\varepsilon$ is the standard symplectic form on $\mathbb{R}^2$ and $g$ is the invariant form on the \refterm{standard-representation-of-s5}{standard representation of $S_5$}. So the family has exactly three real parameters: the scale $\vert \lambda\vert $ and the two real coordinates $(x, y)$ of the period $\tau$.}
+
+\emph{The same holds with $W$ replaced by $W \otimes \mathrm{sgn}$. If in addition $J$ is required to anticommute with the real structure $r \otimes 1$, $r = \mathrm{diag}(1, -1)$, the family is cut down to $x = 0$, which leaves two parameters.}
+
+\textbf{Proof.} Every $S_5$-equivariant endomorphism of $\mathbb{R}^2 \otimes W$ has the form $A \otimes 1$, and every invariant bilinear form has the form $B \otimes g$, because the commutant of $W$ is $\mathbb{R}$ and its invariant forms are multiples of $g$. So $J = j \otimes 1$ with $j^2 = -1$, and $Q = \lambda\,\varepsilon \otimes g$ with $\lambda \neq 0$, since $Q$ is alternating and $g$ is symmetric. The conditions $Q(J\cdot, J\cdot) = Q$ and $Q(v, Jv) > 0$ reduce to $\det j = 1$ and positive-definiteness of $\lambda\,\varepsilon j$. A real $2 \times 2$ matrix with $j^2 = -1$ and $\det j = 1$ is $\pm j_\tau$ for a unique $\tau \in \mathbb{H}$, and positivity fixes the sign to $\operatorname{sgn}(\lambda)$. For the last claim, $j_\tau r = -r j_\tau$ holds exactly when the diagonal entries of $j_\tau$ vanish, that is, when $x = 0$. ∎
+\end{theorem}
+
+\begin{conjecture}[{CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)}]
+  \label{conj:calibration-cohomology-alignment}
+  \blockannot[drafted]{conj:calibration-cohomology-alignment}{}{quantum-observable-universe/mass-theory/calibration-cohomology-alignment.md}
+  \uses{thm:equivariant-hodge-moduli-three-parameters, def:equivariant-polarised-hodge-datum, prop:sl2-prolongation-recurrence, prop:electron-period-base}
+By \hyperref[thm:equivariant-hodge-moduli-three-parameters]{Equivariant polarised Hodge data on 2W and on 2(W ⊗ sgn) form a three-parameter family}, the \refterm{equivariant-polarised-hodge-datum}{equivariant polarised Hodge data} on the first real cohomology of Bring's curve form a three-parameter family $\mathbb{R}^{\times} \times \mathbb{H}$: a scale $\vert \lambda\vert $ and the two real coordinates of one period $\tau$. If the real structure is fixed as well, $\operatorname{Re}\tau = 0$ and two parameters remain.
+
+It is conjectured that two of the three calibrations are Hodge data of this family:
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.364\linewidth}>{\raggedright\arraybackslash}p{0.364\linewidth}l}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.791\linewidth}}
 \toprule
-cohomological datum & calibration & channel \\
+Hodge datum & calibration \\
 \midrule
-\textbf{scale} of the rank-2 $W$-Hodge plane $= a_D^{(e)}$ & CAL-1 $m_e$ (\hyperref[prop:electron-period-base]{CAL-1 (m\_e) is the n=0 base period of the prolongation tower}) & $h^0$ prefactor \\
-\textbf{modulus} of that plane $=$ SL$_2$ trace $\tau = 2\cosh\theta$ & CAL-2 $q_0$ (\hyperref[prop:sl2-prolongation-recurrence]{Symplectic prolongation (det B = 1) gives a one-parameter recurrence}) & cosh / bar-even \\
-\textbf{scale} of the $\mathrm{Vol}(\mathrm{Hopf})=0$ \refterm{categorical-meson}{meson} sector & CAL-3 $m_\pi$ & orthogonal class \\
+the scale $\vert \lambda\vert $ & CAL-1 $m_e$, the base period (\hyperref[prop:electron-period-base]{CAL-1 (m\_e) is the n=0 base period of the prolongation tower}) \\
+the period $\tau$ & CAL-2 $q_0$, through the $\mathrm{SL}_2$ trace of the prolongation (\hyperref[prop:sl2-prolongation-recurrence]{Symplectic prolongation (det B = 1) gives a one-parameter recurrence}) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The rank-2 $W$-Hodge plane carries a scale and a modulus. The meson sector, having no geometric scale derivable from $(m_e, q_0)$ due to its zero hyperbolic volume, contributes an orthogonal scale. The count $2 + 1 = 3$ matches the three calibrations. These form the choice of units forced at the algebraic-to-archimedean wall.
+The third calibration, CAL-3 $m_\pi$, is not a datum of this family. The remaining parameter of the family is $\operatorname{Re}\tau$, and nothing in the first cohomology supplies a separate \refterm{categorical-meson}{meson} scale. So the count of three calibrations agrees with the count of Hodge parameters, but the two sets of three are not matched term by term.
 \end{conjecture}
 
-\phantomsection\label{rem:calibration-cohomology-alignment-sketch}\begin{lemma}[{Even/odd decomposition under a linear involution}]
+\phantomsection\label{rem:calibration-cohomology-alignment-sketch}\phantomsection\label{rem:equivariant-hodge-moduli-calibration-reading}\begin{lemma}[{Even/odd decomposition under a linear involution}]
   \label{lem:bar-involution-parity-decomposition}
   \blockannot[compiled]{lem:bar-involution-parity-decomposition}{QOU.Mass.evenPart_add_oddPart}{quantum-observable-universe/mass-theory/bar-involution-parity-decomposition.md}
   \uses{def:bar-involution}
@@ -49351,7 +49538,7 @@ The inductive method systematically reduces $\sim 10^{10}$ unreduced terms to at
 \begin{proposition}[{Nucleon-level ordering factorization via jet-descended confinement}]
   \label{prop:nucleon-ordering-factorization}
   \blockannot[compiled]{prop:nucleon-ordering-factorization}{QOU.Confinement.nucleon_ordering_factorization}{quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.md}
-  \uses{prop:confinement-topological, prop:ordering-jet-compatibility, unital-groebner-bases:def:jet-stratified-reduction}
+  \uses{prop:confinement-topological, prop:ordering-jet-compatibility, def:jet-stratified-reduction}
 The Wedderburn--Artin decomposition of $H_3(q)$, combined with jet-descended confinement, factorizes the nuclear Markov trace. This factorization renders the ground-state ordering search trivial in two of the three channels.
 
 \paragraph{Statement}
@@ -49438,7 +49625,7 @@ level:
   \item Descended $\times$ descended = intra-nucleon reductions (cached)
   \item Transient = inter-nucleon crossings (simple $2 \times 2$ matrices)
   \item Mixed = cross-terms (resolved by the final pass of Algorithm 3
-in jet-stratified-reduction)
+in \hyperref[def:jet-stratified-reduction]{jet-stratified-reduction})
 \end{itemize}
 
 The inter-nucleon crossing matrices follow from the crossing
@@ -58549,7 +58736,7 @@ has exactly one root $q > 1$, namely $q = 1/(1 - \sqrt{r})$. The \textbf{calibra
 
 This is the definition of $q_0$ in the ideal layer. In all active Physical-Observations evaluations, $q_0$ is pinned on the \refterm{categorical-proton}{proton} ratio $m_p/m_e$ (which is measured more precisely), while the muon-ratio pin remains on hold pending rederivation of the $4_1$ Higgs period coupling from the three-strand muon word $\sigma_0^4\sigma_1^{-1} \to T(2,4)$. That anchor substitution introduces no fourth calibration and turns $m_\mu =\allowbreak{} m_e\,\mathrm{Vol}(4_1)/\hbar_{q_0}^2$ into a $+211.21\;\mathrm{ppb}$ forward prediction.
 
-The definition makes no claim about how masses depend on the three inputs. The claim that every hadronic mass factors as $m_e^{a}\,m_\pi^{c}\,Q_X(q_0)$ with $Q_X \in \mathbb{Q}(q)$ is the conjecture \hyperref[conj:three-calibration-inputs]{Exactly three calibration inputs}. The claim that the three inputs are the three real moduli of the polarised Hodge structure on $H^1(\text{Bring}) = 2W$ is the conjecture \hyperref[conj:calibration-cohomology-alignment]{The three calibrations are the three cohomological data of H¹(Bring)}.
+The definition makes no claim about how masses depend on the three inputs. The claim that every hadronic mass factors as $m_e^{a}\,m_\pi^{c}\,Q_X(q_0)$ with $Q_X \in \mathbb{Q}(q)$ is the conjecture \hyperref[conj:three-calibration-inputs]{Exactly three calibration inputs}. The claim that the three inputs are the three real moduli of the polarised Hodge structure on $H^1(\text{Bring}) = 2W$ is the conjecture \hyperref[conj:calibration-cohomology-alignment]{CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring)}.
 \end{definition}
 
 \phantomsection\label{rem:three-calibration-discipline}\phantomsection\label{rem:three-calibration-discipline-discussion}\section{Particle Identification Conjectures}
@@ -81340,7 +81527,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:proton-normaliser-kl-coordinate]{conj} & The proton normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate & Ch 6 & — \\
 \hyperref[conj:qdifference-kernel-prolongation-symbol]{conj} & The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Mass.\allowbreak{}QDifference\allowbreak{}Kernel\allowbreak{}Is\allowbreak{}Prolongation\allowbreak{}Symbol} \\
 \hyperref[conj:shell-space-is-self-square]{conj} & The shell state space is the self-square of the angular object & Ch 17 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Molecular.\allowbreak{}Shell\allowbreak{}Space\allowbreak{}Is\allowbreak{}Self\allowbreak{}Square} \\
-\hyperref[conj:calibration-cohomology-alignment]{conj} & The three calibrations are the three cohomological data of H¹(Bring) & Ch 12 & — \\
+\hyperref[conj:calibration-cohomology-alignment]{conj} & CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring) & Ch 12 & — \\
 \hyperref[conj:defect-legendrian-knot]{conj} & The unit defect as a Legendrian knot & Ch 7 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Core.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}defect\_\allowbreak{}legendrian\_\allowbreak{}knot} \\
 \hyperref[conj:wigner-axiom]{conj} & The Wigner axiom: a one-dimensional classical-limit obstruction & Ch 20 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Wigner\allowbreak{}Axiom} \\
 \hyperref[conj:t-from-trace-cyclicity]{conj} & Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) & Ch 13 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}TFrom\allowbreak{}Trace\allowbreak{}Cyclicity} \\
@@ -83729,7 +83916,7 @@ Carlo Rovelli.
 \bibitem{rucker2012}
 Rudy Rucker.
 \newblock {Gnarly SF}.
-\newblock In {\em Collected Essays}. Transreal Books, Los Gatos, CA, 2012.
+\newblock In {\em Collected Essays}. Transreal Books, 2012.
 
 \bibitem{rutherford1948}
 Daniel~Edwin Rutherford.
@@ -84148,7 +84335,7 @@ R{\'{e}}amonn Ó~Buachalla.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (277 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (279 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -84238,6 +84425,7 @@ Every definition in the text, alphabetically (277 entries). Each term links to i
 \hangindent=1em\hyperref[def:electron-knot]{Electron}\dotfill\ref{def:electron-knot}, p.\,\pageref{def:electron-knot}\,\folioleanhref{QOU.Archimedean.Electron}{$\forall$}\par
 \hangindent=1em\hyperref[def:electron-shell-braid-capacity]{Electron shell as braid bonding capacity}\dotfill\ref{def:electron-shell-braid-capacity}, p.\,\pageref{def:electron-shell-braid-capacity}\,\folioleanhref{QOU.Molecular.ElectronShell}{$\forall$}\par
 \hangindent=1em\hyperref[def:embeddable-knot-operator]{Embeddable knot operator with geometric overlap weight}\dotfill\ref{def:embeddable-knot-operator}, p.\,\pageref{def:embeddable-knot-operator}\,\folioleanhref{QOU.Molecular.embeddableBinding}{$\forall$}\par
+\hangindent=1em\hyperref[def:equivariant-polarised-hodge-datum]{Equivariant polarised weight-one Hodge datum on two copies of the standard representation}\dotfill\ref{def:equivariant-polarised-hodge-datum}, p.\,\pageref{def:equivariant-polarised-hodge-datum}\,\folioleanhref{MathlibExt.HodgeTheory.EquivariantPolarisedPlane.PolarisedHodgeDatum}{$\forall$}\par
 \hangindent=1em\hyperref[def:exceptional-divisor]{Exceptional divisor at $p$}\dotfill\ref{def:exceptional-divisor}, p.\,\pageref{def:exceptional-divisor}\,\folioleanhref{QOU.ExceptionalDivisor}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
 \hangindent=1em\hyperref[def:fermion-boson-decomposition]{Fermion--Boson decomposition}\dotfill\ref{def:fermion-boson-decomposition}, p.\,\pageref{def:fermion-boson-decomposition}\,\folioleanhref{QOU.Fermion}{$\forall$}\par
@@ -84276,6 +84464,7 @@ Every definition in the text, alphabetically (277 entries). Each term links to i
 \hangindent=1em\hyperref[def:bundle-isotopy-equivalence]{Isotopy equivalence of bundle initial conditions}\dotfill\ref{def:bundle-isotopy-equivalence}, p.\,\pageref{def:bundle-isotopy-equivalence}\,\folioleanhref{QOU.BundleIsotopyEquiv}{$\forall$}\par
 \par\medskip{\bfseries J}\par\nopagebreak
 \hangindent=1em\hyperref[def:jet-horizon]{Jet horizon (degree-$0$ vanishing locus)}\dotfill\ref{def:jet-horizon}, p.\,\pageref{def:jet-horizon}\,\folioleanhref{QOU.InformationTheory.JetHorizon}{$\forall$}\par
+\hangindent=1em\hyperref[def:jet-stratified-reduction]{Jet-stratified Gröbner--Shirshov reduction}\dotfill\ref{def:jet-stratified-reduction}, p.\,\pageref{def:jet-stratified-reduction}\,\folioleanhref{QOU.GrobnerShirshov.jet_stratified_correct}{$\forall$}\par
 \par\medskip{\bfseries K}\par\nopagebreak
 \hangindent=1em\hyperref[def:knot-operator-energy]{Knot operator energy (LP-dual shadow price)}\dotfill\ref{def:knot-operator-energy}, p.\,\pageref{def:knot-operator-energy}\,\folioleanhref{QOU.BraidKnot.KnotOperatorEnergy}{$\forall$}\par
 \hangindent=1em\hyperref[def:hq-bi-filtration]{Knot-indexed bi-filtration $\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra}\dotfill\ref{def:hq-bi-filtration}, p.\,\pageref{def:hq-bi-filtration}\,\folioleanhref{QOU.BringsSurface.HqBiFiltration.BiFiltration}{$\forall$}\par
