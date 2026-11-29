@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLMoveVertexGlue
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexGlue
 
 set_option autoImplicit false
 
