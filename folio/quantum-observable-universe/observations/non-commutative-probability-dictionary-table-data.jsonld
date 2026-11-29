@@ -17,6 +17,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary"
   ],
+  "cites": [
+    "references/bozejko-speicher1991",
+    "references/marsh2006"
+  ],
   "tags": [
     "extracted-table"
   ],
