@@ -3777,7 +3777,7 @@ The Heisenberg commutator $[\hat{p}, \hat{q}] = -i\hbar$ emerges from the fibre 
 
 \begin{definition}[{$q$-deformed commutator $[\hat{X}, \hat{P}]_q$}]
   \label{def:q-deformed-commutator}
-  \blockannot[compiled]{def:q-deformed-commutator}{QOU.BraidsKnots.NsiQDeformedKernelContext.qDeformedCommutator}{quantum-observable-universe/quantum-observable-universes/q-deformed-commutator.md}
+  \blockannot[compiled]{def:q-deformed-commutator}{QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator}{quantum-observable-universe/quantum-observable-universes/q-deformed-commutator.md}
   \uses{def:quantum-planck-constant, def:aether-parameter}
 Let $\hat{X}, \hat{P}$ be the position and momentum observables on the fibre $\mathbb{P}^1(\mathbb{C})$. Let $J \colon H \to H$ be the complex structure on the Levi distribution ($J^2 = -\mathrm{Id}$). Let $q \in \mathrm{End}(\mathbf{1})$ be the \refterm{aether-parameter}{aether parameter}. The \textbf{\defterm{q-deformed-commutator}{$q$-deformed commutator}} of $\hat{X}$ and $\hat{P}$ at a point $p \in M$ is
 
@@ -14194,6 +14194,8 @@ satisfying the \textbf{stability condition}:
 The subscript $p$ specifies the localization point. The operator $\oplus$ denotes linking.
 
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. Categorical identities hold over an abstract coefficient ring; only their archimedean realisation is specialised here.
+
+\textbf{Scope.} The stability condition is not met by the Borromean braid model of the nucleons. The word $(\sigma_0\sigma_1^{-1})^3$ of def has three positive and three negative crossings, so $\mathfrak{E}_{\mathrm{cross}} =\allowbreak{} 3(q -\allowbreak{} q^{-1}) >\allowbreak{} 0$ for $q > 1$, and the same holds for the neutron. Whether the stability condition should be replaced by a confinement criterion, so that the Borromean nucleons are hadrons in the sense of this definition, is open.
 \end{definition}
 
 \begin{definition}[{Proton (categorical)}]
@@ -52979,12 +52981,14 @@ Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) < 0
 \]
 and is therefore a \refterm{hadron}.
+
+\textbf{Scope.} The statement concerns the torus-knot-and-Hopf-link composite model. It does not extend to the Borromean braid model of def, for which $\mathfrak{E}_{\mathrm{cross}} =\allowbreak{} 3(q -\allowbreak{} q^{-1}) >\allowbreak{} 0$ when $q > 1$; how the two models of the nucleon are to be reconciled is open.
 \end{proposition}
 
 \begin{proof}[{Proof of Torus knot composites on Bring's surface are stable hadrons}]
   \label{prf:torus-hopf-stability}
   \blockannot[drafted]{prf:torus-hopf-stability}{}{quantum-observable-universe/predicted-spectra/torus-hopf-stability-proof.md}
-  \uses{prop:torus-hopf-stability}
+  \uses{prop:torus-hopf-stability, rem:borromean-topological-confinement}
 \textbf{Proof sketch.} Step 2 is not derived: the bound $\vert Q(\mathfrak{H})\vert  \leq 1$ is attributed to the genus constraint without an argument, and the remaining steps depend on it.
 
 The \refterm{torus-knot-generators}{torus knot generators} $T_{m,n} \in \mathcal{G}$ have meridional winding $m \in \{2, 3\}$, forced by the genus-4 bound. For any triple $[K_1, K_2, K_3]_p \oplus\allowbreak{} \mathcal{L}_H$ drawn from $\mathcal{G}$:
@@ -52998,11 +53002,11 @@ The \refterm{torus-knot-generators}{torus knot generators} $T_{m,n} \in \mathcal
 In particular:
 
 \begin{itemize}
-  \item \textbf{\refterm{categorical-proton}{Proton}} $\mathfrak{p} =\allowbreak{} [T_{2,3}, T_{2,3}, T_{2,3}^{\sigma}]_p \oplus\allowbreak{} \mathcal{L}_H$: The \refterm{coulomb-charge}{Coulomb charge} is $Q(\mathfrak{p}) = +1$. The positive Coulomb correction reduces binding but does not overcome it, leaving $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) <\allowbreak{} 0$.
+  \item \textbf{\refterm{categorical-proton}{Proton}}: the argument does not cover it. The proton is the Borromean braid $(\sigma_0\sigma_1^{-1})^3$, with three positive and three negative crossings, so $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) =\allowbreak{} 3(q -\allowbreak{} q^{-1}) >\allowbreak{} 0$ for $q > 1$. Crossing energy does not bind the proton; its stability rests on the Brunnian property of the Borromean link (\hyperref[rem:borromean-topological-confinement]{topological confinement}).
   \item \textbf{\refterm{categorical-neutron}{Neutron}} $\mathfrak{n} =\allowbreak{} [T_{2,3}, T_{2,3}^{\sigma}, T_{2,3}^{\sigma}]_p \oplus\allowbreak{} \mathcal{L}_H$: The Coulomb charge is $Q(\mathfrak{n}) = 0$. The strong baseline binding is undiminished.
 \end{itemize}
 
-Both are stable hadrons. $\square$
+The neutron composite is a stable hadron. $\square$
 \end{proof}
 
 \phantomsection\label{rem:torus-hopf-stability-comparison}\phantomsection\label{rem:torus-knot-prime-powers}\phantomsection\label{rem:force-knot-identification}\begin{proposition}[{The weak vertex insertion is proportional to the left projector}]
@@ -56049,31 +56053,7 @@ Let shell $\ell$ contain $n_s$ nucleons and be closed. The \textbf{\defterm{inte
 where $(c_{n_s}, d_{n_s})$ are the \hyperref[def:chebyshev-torus-coefficients]{Chebyshev crossing coefficients} of $T_{2, n_s}$, and $r(\cdot, G)$ denotes the Gröbner--Shirshov division algorithm.
 \end{definition}
 
-\phantomsection\label{rem:inter-shell-operator-remark}\begin{proposition}[{Withdrawn: shell binding from the torus knot hierarchy: $T_{2,3} \to T_{2,5} \to T_{2,7} \to T_{2,9}$}]
-  \label{prop:torus-knot-shell-binding}
-  \blockannot[compiled]{prop:torus-knot-shell-binding}{QOU.MassTheory.torus_knot_shell_binding}{quantum-observable-universe/predicted-spectra/torus-knot-shell-binding.md}
-  \uses{def:inter-shell-operator, def:chebyshev-torus-coefficients, def:transfer-matrix-operator, prop:torus-knot-generators}
-\textbf{Withdrawn.} The shell-size rule used here, that a closing shell of size $n_s$ is bound by the torus knot $T_{2,n_s}$, is withdrawn. Its basis was a mislabel: $(\sigma_0\sigma_1)^2\sigma_0$ closes to $T(2,4)$, not to the cinquefoil $T(2,5)$. The rule stays withdrawn until it is derived. The statement is retained only as an archival record of the withdrawn proposal.
-
-Let $q > 1$, and build the \refterm{stable-nucleus}{nucleus} by inductive Gröbner--Shirshov reduction, each shell-boundary crossing mediated by the inter-shell torus-knot operator $\Phi_{\mathrm{shell}}^{(\ell)}$ (Chebyshev \refterm{chebyshev-torus-coefficients}{crossing coefficients} of $T_{2, n_s}$). A shell closes exactly when the word-length histogram of $\bar{\mathcal{N}}(p, n)$ is palindromic, at nucleon count $A_{\mathrm{close}}$, and the closing shell of size $n_s =\allowbreak{} A_{\mathrm{close}} -\allowbreak{} A_{\mathrm{prev}}$ is bound by $T_{2, n_s}$. Each embeddable torus knot $T_{r,s}$ on the Bring surface assigns a \refterm{electron-shell-braid-capacity}{shell capacity}
-
-\[
-  \bigl|\mathrm{shell}(T_{r,s})\bigr| = r \times s
-\]
-
-(see \hyperref[tbl:torus-knot-shell-binding-table2-data]{Table 2}). The construction is \textbf{proposed} to reproduce the experimental magic numbers
-
-\[
-  \{2,\, 8,\, 20,\, 28,\, 50,\, 82,\, 126\}
-\]
-as cumulative same-type shell occupancies (see \hyperref[tbl:torus-knot-shell-binding-table3-data]{Table 3}). Closing the full sequence as a from-$q$ derivation — in particular reconciling the $r\times s$ shell capacities with the Table-3 occupancies — is the \textbf{key open problem}, not established here. The Hecke energy gap at a shell boundary scales as $\vert \lambda_+\allowbreak{}(T_{2,n_s})/\lambda_-\allowbreak{}(T_{2,n_s})\vert =\allowbreak{} q^{2 n_s}$; for the first shell closure (He-4 $\to$ Li-5),
-
-\[
-  \frac{\Delta E_5}{\Delta E_4} \approx \frac{1.409}{0.095} = 14.8 .
-\]
-\end{proposition}
-
-\begin{table}[htbp]
+\phantomsection\label{rem:inter-shell-operator-remark}\phantomsection\label{rem:torus-knot-shell-binding}\begin{table}[htbp]
   \centering
   \caption{Withdrawn proposal: torus-knot winding pairs $(r, s)$, Seifert genera, and shell indices}
   \label{tbl:torus-knot-shell-binding-table2-data}
@@ -56114,55 +56094,7 @@ $3d\text{-}4s$ & $T_{2,9} + T_{3,5}$ & $44$ & $126$ & $\mathbf{126}$ \\
 \end{adjustbox}
 \end{table}
 
-\begin{proof}[{Proof of shell binding from the torus knot hierarchy}]
-  \label{prf:torus-knot-shell-binding}
-  \blockannot[drafted]{prf:torus-knot-shell-binding}{}{quantum-observable-universe/predicted-spectra/torus-knot-shell-binding-proof.md}
-  \uses{prop:torus-knot-shell-binding, def:inter-shell-operator, def:chebyshev-torus-coefficients}
-\textbf{Proof sketch.} Steps (i) and (v) use the rule that a closing shell of size $n_s$ is bound by the torus knot $T_{2,n_s}$, which has no derivation (the word $(\sigma_0\sigma_1)^2\sigma_0$ closes to $T(2,4)$, not to $T(2,5)$), so the argument does not establish the \hyperref[prop:torus-knot-shell-binding]{proposition}.
-
-The construction proceeds by induction on nucleon count, with shell closures detected by palindromic word-length histograms.
-
-\textbf{(i) Shell closure triggers the \refterm{inter-shell-operator}{inter-shell operator}.}
-When the word-length histogram of $\bar{\mathcal{N}}(p, n)$ is palindromic at nucleon count $A = A_{\mathrm{close}}$, the next nucleon crosses the closed shell via $\Phi_{\mathrm{shell}}^{(\ell)}$ with the torus knot $T_{2, n_s}$, where $n_s =\allowbreak{} A_{\mathrm{close}} -\allowbreak{} A_{\mathrm{prev}}$ is the size of the closing shell.
-
-\textbf{(ii) Normalization is preserved across shell boundaries.}
-The inter-shell operator $\Phi_{\mathrm{shell}}^{(\ell)}$ produces a Gröbner--Shirshov normal form. As in the intra-shell step, the Chebyshev crossing element $(c_{n_s}\sigma + d_{n_s})$ is linear in $\sigma$, and the division algorithm produces a unique normal form remainder. The palindromic structure of the previous shell is preserved: the new nucleon's generators act on strands $A, A+1, \ldots$, which are disjoint from the closed shell's generators $0, \ldots, A_{\mathrm{close}} - 1$.
-
-\textbf{(iii) Shell capacities from the six embeddable torus knots.}
-The embeddable torus knots on the Bring surface assign shell sizes via their $r \times s$ products.
-
-See \hyperref[tbl:torus-knot-shell-binding-table2-data]{Table 2}.
-
-The \refterm{electron-shell-braid-capacity}{shell capacity} is the number of nucleon pairs that the torus knot can bind. Each torus knot $T_{r,s}$ mediates a shell of size $r \times s$ nucleon crossings. The actual shell occupancy is the number of nucleon pairs (\refterm{categorical-proton}{proton} + \refterm{categorical-neutron}{neutron}) that fill the shell before palindromic closure.
-
-The degree-1 knots ($T_{2,n}$, single-strand meridional winding) establish the primary shell sequence. The degree-2 knots ($T_{2,9}$, $T_{3,4}$) provide sub-shell splittings that refine the primary shells.
-
-\textbf{(iv) The cumulative magic number sequence.}
-The magic numbers are the cumulative sums of shell occupancies. Each shell closes when same-type nucleons fill all available crossings:
-
-See \hyperref[tbl:torus-knot-shell-binding-table3-data]{Table 3}.
-
-A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — is open and is not established by the induction above. The comparison with the observed magic numbers is in \hyperref[rem:torus-knot-shell-binding-comparison]{the comparison remark}.
-
-\textbf{(v) Energy gap at shell boundaries.}
-The Hecke energy $\Delta E$ jumps by a factor $\sim \vert \lambda_+\allowbreak{}(T_{2,n_s})/\lambda_-\allowbreak{}(T_{2,n_s})\vert$ at each shell boundary. The ratio $\Delta E_{A_{\mathrm{close}}+1}/\Delta E_{A_{\mathrm{close}}}$ defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio $\vert \lambda_+\allowbreak{}/\lambda_-\allowbreak{}\vert =\allowbreak{} q^{2n_s}$ increases exponentially.
-
-\paragraph{Gröbner--Shirshov preservation across all shells (inductive summary)}
-
-The full inductive argument for the construction of any nucleus $\mathcal{A}(Z, N)$ proceeds as follows:
-
-\begin{enumerate}
-  \item \textbf{Base.} $\bar{\mathcal{N}}(1, 0) =\allowbreak{} \mathbf{1}$, which is in normal form by definition.
-  \item \textbf{Intra-shell step.} Given $\bar{\mathcal{N}}_A$ in normal form within shell $\ell$, the next nucleon crosses via the bare transfer matrix $(c_j\sigma_j + d_j)$. Gröbner--Shirshov division ensures the result is in normal form.
-  \item \textbf{Shell closure detection.} After each step, the word-length histogram is checked. If it is palindromic, the shell is closed.
-  \item \textbf{Inter-shell step.} After a shell closure, the next nucleon crosses the closed shell via the Chebyshev crossing element $(c_{n_s}\sigma + d_{n_s})$ of $T_{2, n_s}$. Because this element is linear in $\sigma$, it enters the Gröbner--Shirshov division exactly like an intra-shell crossing. The algorithm produces a normal form.
-  \item \textbf{Repeat} until $A = Z + N$ nucleons are linked.
-\end{enumerate}
-
-At every step, the Gröbner--Shirshov division algorithm produces a unique normal form. The inter-shell step differs only in the magnitude of the crossing coefficients, not in algebraic structure. Normalization preservation follows from the same theorem used for intra-shell steps.
-\end{proof}
-
-\phantomsection\label{rem:torus-knot-shell-binding-comparison}\phantomsection\label{rem:torus-knot-shell-binding-interpretation}\phantomsection\label{rem:hopf-link-non-magic}\section{Skein finiteness and shell construction}
+\phantomsection\label{rem:torus-knot-shell-binding-construction}\phantomsection\label{rem:torus-knot-shell-binding-comparison}\phantomsection\label{rem:torus-knot-shell-binding-interpretation}\phantomsection\label{rem:hopf-link-non-magic}\section{Skein finiteness and shell construction}
 \label{sec:atomic-shells-foundations-skein-finiteness-bound}
 \sectionannot{sec:atomic-shells-foundations-skein-finiteness-bound}
 \phantomsection\label{sec:atomic-shells-foundations-skein-finiteness-bound-preamble}
@@ -56579,217 +56511,7 @@ $\tau(3,4) = t = \tau(3,2^2)$ & $3$ & $4$ & $2$ & $6$ & $0.91725$ & $0$ \\
 Traces evaluate the Markov trace ($z = q^3/(q^2+1)$) at the proton-anchored $q_0$, with $T_\beta = \sigma_0\sigma_1^{-1}$; the Pauli column is $\vert \mathrm{tr}_M(e_{(1^3)}\,\tau\,T_\beta\,e_{(1^3)})\vert /\vert \mathrm{tr}_M(T_\beta)\vert $, which vanishes identically because the Ocneanu weight $y_{(1^3)}$ is zero at $z = q^3/(q^2+1)$.
 \end{table}
 
-\phantomsection\label{rem:spectral-decomposition-qvalue-interpretation}\phantomsection\label{rem:spectral-decomposition-qvalue-geometric}\phantomsection\label{rem:rj-inner-product-interpretation}\begin{remark}[{Construction rules for nuclear shells from the torus knot hierarchy}]
-  \label{rem:shell-construction-rules}
-  \blockannot[drafted]{rem:shell-construction-rules}{}{quantum-observable-universe/predicted-spectra/shell-construction-rules.md}
-  \uses{cor:spectral-decomposition-qvalue}
-The $Q$-value for any $\beta^-$ decay $\mathcal{N}(Z, N) \to\allowbreak{} \mathcal{N}(Z\!+\allowbreak{}\!1, N\!-\allowbreak{}\!1)$ is computed by the following algorithm. The inputs are the \refterm{aether-parameter}{aether parameter} $q$ and the nucleon counts $(Z, N)$. No external nuclear physics data is used.
-
-\paragraph{Proven facts used by the algorithm}
-
-\textbf{(P1)} The Gröbner--Shirshov reduction of the nuclear braid has zero Yang–Baxter steps and zero far-commutativity steps. This is verified for $A \leq 6$ and proven inductively for all $A$. Therefore the per-generator transfer matrix chain is the exact Gröbner--Shirshov normal form.
-
-\textbf{(P2)} The transfer matrix at each generator $\sigma_i$ is $T(c, d) =\allowbreak{} \bigl(\begin{smallmatrix}c(q-q^{-1})+d&c \\ c&d\end{smallmatrix}\bigr)$. The crossing coefficient $(c, d)$ is determined by the nucleon pair type (pp, nn, or mix).
-
-\textbf{(P3)} The five embeddable torus knots $T_{2,n}$ for $n = 3, 5, 7, 9$ each reduce to $c_n \sigma + d_n$ in $H_2(q)$ via the Chebyshev recurrence. These are exact polynomials in $q$.
-
-\textbf{(P4)} Shell closures occur when the word-length histogram is palindromic. This is the Poincaré polynomial of $S_{n_s}$.
-
-\textbf{(P5)} The finiteness bound $[n_s - 1]_q! > [2]_q^{n_s - 1}$ crosses at $n_s = 5$.
-
-\textbf{(P6)} $T_{2,9} \cdot T_{2,9}^{-1} =\allowbreak{} \mathbf{1}$ (verified). Conjugation by $T_{2,9}$ preserves chirality. All same-sign crossings commute with the crossing reversal involution.
-
-\paragraph{Conjectured (used but not yet proven)}
-
-\textbf{(C1)} The magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ emerge from the palindromic closure pattern. This is currently observed but not derived in closed form from $q$.
-
-\textbf{(C2)} The dominant binding operator for a shell of size $n_s$ is the largest $T_{2,n}$ with $n \leq n_s$.
-
-\textbf{(C3)} Inner shell dressing by $T_{2,9}$ conjugation cancels in the $Q$-value. The inner shells are the same in parent and daughter.
-
-\paragraph{Algorithm}
-
-\textbf{Input:} $(Z, N)$ with $N \geq 1$. The parent has at least one neutron to convert.
-
-\textbf{Output:} $Q(Z, N)$ in MeV.
-
-\subparagraph{Step 0: Magic number table}
-
-\[
-  \mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}
-\]
-
-For nucleon count $X$, define:
-
-\begin{itemize}
-  \item $m_{\leq}(X) =\allowbreak{} \max\{m \in \mathcal{M} : m \leq\allowbreak{} X\}$. This is the largest magic number $\leq X$.
-  \item $m_{<}(X) =\allowbreak{} \max\{m \in \mathcal{M} : m <\allowbreak{} X\}$. This is the largest magic number strictly below $X$.
-  \item $n_{\mathrm{out}}(X) =\allowbreak{} X -\allowbreak{} m_{\leq}(X)$. This is the nucleon count in the outermost open shell. It is zero if $X$ is magic.
-  \item $n_{\mathrm{shell}}(X) =\allowbreak{} m_{\leq}(X) -\allowbreak{} m_{<}(X)$. This is the size of the shell containing $X$, even if not fully occupied.
-\end{itemize}
-
-\textbf{Special case:} If $X \in \mathcal{M}$ (magic), then $n_{\mathrm{out}}(X) = 0$ and the outermost shell is closed. The relevant shell size for the closure is $n_{\mathrm{shell}}(X)$.
-
-\subparagraph{Step 1: Outer shell occupancies}
-
-Compute for parent and daughter:
-
-\[
-  n_p^{\mathrm{par}} = n_{\mathrm{out}}(Z), \qquad
-  n_n^{\mathrm{par}} = n_{\mathrm{out}}(N)
-\]
-
-\[
-  n_p^{\mathrm{dau}} = n_{\mathrm{out}}(Z + 1), \qquad
-  n_n^{\mathrm{dau}} = n_{\mathrm{out}}(N - 1)
-\]
-
-If any of these are zero (magic closure), the corresponding shell is closed. The shell size is $n_{\mathrm{shell}}(X)$ instead.
-
-\subparagraph{Step 2: Torus knot traces}
-
-For each outer shell occupancy $n_{\mathrm{out}}$, compute the Markov trace of $T_{2,n_{\mathrm{out}}} =\allowbreak{} \sigma^{n_{\mathrm{out}}}$ in $H_2(q)$:
-
-\[
-  \tau(n) = \mathrm{tr}_{\mathrm{Markov}}(\sigma^n, 2)
-\]
-
-If $n = 0$ (magic closure), use $\tau(n_{\mathrm{shell}})$ instead. This is the trace of the full closed shell.
-
-The traces are computed from the Chebyshev recurrence. No numerical reduction is needed.
-
-\subparagraph{Step 3: Bare Skein polynomial ratio}
-
-Compute the Level 0 transfer matrix Skein polynomials $P_{\mathrm{par}}(q)$ and $P_{\mathrm{dau}}(q)$. Use the naive ordering $[\underbrace{p \cdots p}_{Z} \underbrace{n \cdots n}_{N}]$ with bare crossing coefficients:
-
-\[
-  \text{pp}: (c, d) = (1, 0), \qquad
-  \text{nn}: (c, d) = (1, -(q - q^{-1})), \qquad
-  \text{mix}: (c, d) = (1, -\tfrac{1}{2}(q - q^{-1}))
-\]
-
-The bare ratio in $\log_q$:
-
-\[
-  R_{\mathrm{bare}} = \log_q(P_{\mathrm{dau}} / P_{\mathrm{par}})
-\]
-
-\subparagraph{Step 4: Outer shell correction}
-
-The bare computation does not account for the torus knot binding within shells. The correction is:
-
-\[
-  \Delta_{\mathrm{shell}}
-  = 
-  \underbrace{
-    \log_q \tau(n_p^{\mathrm{dau}})
-    - \log_q \tau(n_p^{\mathrm{par}})
-  }_{\text{proton shell change}}
-  + 
-  \underbrace{
-    \log_q \tau(n_n^{\mathrm{dau}})
-    - \log_q \tau(n_n^{\mathrm{par}})
-  }_{\text{neutron shell change}}
-\]
-
-This captures two effects. First, the shell closure gain. When $n^{\mathrm{dau}}$ hits a magic number, $\tau(n_{\mathrm{shell}}) >\allowbreak{} \tau(n^{\mathrm{par}})$. Therefore $\Delta > 0$. The daughter is more bound, and $Q$ decreases. Second, the shell opening cost. When the parent has a magic closure that the daughter breaks, $\Delta < 0$. Therefore $Q$ increases.
-
-\subparagraph{Step 5: Weak vertex}
-
-The $T_{3,5}$ weak vertex contributes:
-
-\[
-  \Delta_{T_{3,5}} = \log_q \mathrm{tr}_{\mathrm{Markov}}(T_{3,5}, 3) = -3.370
-\]
-
-\subparagraph{Step 6: Inner shell dressing}
-
-The inner closed shells are shared between parent and daughter. They are conjugated by $T_{2,9}$:
-
-\[
-  \Delta_{\mathrm{inner}} = 0
-  \qquad\text{(cancels: same shells on both sides)}
-\]
-
-This uses conjecture (C3).
-
-\subparagraph{Step 7: $Q$-value}
-
-\[
-  \boxed{
-    Q(Z, N)
-    = 
-    \bigl|
-      R_{\mathrm{bare}}
-      + \Delta_{\mathrm{shell}}
-      + \Delta_{T_{3,5}}
-    \bigr|
-     \times 
-    \hbar_q \cdot E_{\times}(q) \cdot \mu_0
-  }
-\]
-
-Here $\hbar_q = 1 - q^{-1}$, $E_{\times} =\allowbreak{} \frac{1}{2}(q -\allowbreak{} q^{-1})$, and $\mu_0 = m_e / (3 E_{\times})$.
-
-\paragraph{Worked example: ${}^{60}\mathrm{Co}$ ($Z = 27, N = 33$)}
-
-\textbf{Step 0:}
-
-\begin{itemize}
-  \item $m_{\leq}(27) = 20$, $m_{\leq}(33) = 28$
-  \item $m_{\leq}(28) = 28$, $m_{\leq}(32) = 28$
-\end{itemize}
-
-\textbf{Step 1:}
-
-\begin{itemize}
-  \item $n_p^{\mathrm{par}} = 27 - 20 = 7$ (open, size-8 shell)
-  \item $n_n^{\mathrm{par}} = 33 - 28 = 5$ (open, size-22 shell)
-  \item $n_p^{\mathrm{dau}} = 28 - 28 = 0$ (magic)
-Use $n_{\mathrm{shell}}(28) =\allowbreak{} 28 -\allowbreak{} 20 =\allowbreak{} 8$.
-  \item $n_n^{\mathrm{dau}} = 32 - 28 = 4$ (open)
-\end{itemize}
-
-\textbf{Step 2:}
-
-\begin{itemize}
-  \item $\tau(7) =\allowbreak{} \mathrm{tr}(T_{2,7}) \approx\allowbreak{} 1.299$, $\log_q = +2.51$
-  \item $\tau(5) =\allowbreak{} \mathrm{tr}(T_{2,5}) \approx\allowbreak{} 0.993$, $\log_q = -0.07$
-  \item $\tau(8) =\allowbreak{} \mathrm{tr}(T_{2,8}) \approx\allowbreak{} 1.736$, $\log_q = +5.29$ (for the closed proton shell)
-  \item $\tau(4) =\allowbreak{} \mathrm{tr}(T_{2,4}) \approx\allowbreak{} 1.257$, $\log_q = +2.19$
-\end{itemize}
-
-\textbf{Step 3:}
-$R_{\mathrm{bare}} = -32.09$
-
-\textbf{Step 4:}
-
-\[
-  \Delta_{\mathrm{shell}}
-  = (\log_q \tau(8) - \log_q \tau(7))
-  + (\log_q \tau(4) - \log_q \tau(5))
-  = (5.29 - 2.51) + (2.19 - (-0.07))
-  \approx 2.78 + 2.26 = +5.04
-\]
-
-\textbf{Step 5:}
-$\Delta_{T_{3,5}} = -3.37$
-
-\textbf{Step 7:}
-
-\[
-  Q = |{-32.09 + 5.04 + (-3.37)}|
-  \times 0.0991 \times 0.1045 \times 1.630
-  \approx 30.42 \times 0.01688
-  \approx 0.513 \text{ MeV}
-\]
-
-Then $\mathcal{Q}_{\mathrm{exp}} \approx\allowbreak{} 0.318 \pm\allowbreak{} 0.0001$ MeV. The error is $+61\%$.
-
-\textbf{Coverage.} The algorithm produces a definite answer for any $(Z, N)$ from $q$ alone. The $+61\%$ error for ${}^{60}$Co indicates the shell correction (Step 4) is not yet capturing the full structure. The conjectures (C1)–(C3) require verification. The magic number derivation (C1) from $q$ remains the key open problem.
-\end{remark}
-
-\section{Atomic shells: per-element instances}
+\phantomsection\label{rem:spectral-decomposition-qvalue-interpretation}\phantomsection\label{rem:spectral-decomposition-qvalue-geometric}\phantomsection\label{rem:rj-inner-product-interpretation}\phantomsection\label{rem:shell-construction-rules}\section{Atomic shells: per-element instances}
 \label{sec:atomic-shells-element-instances}
 \sectionannot{sec:atomic-shells-element-instances}
 \phantomsection\label{sec:atomic-shells-element-instances-preamble}
@@ -59486,7 +59208,7 @@ $^{208}\mathrm{Pb}$ & $(82, 126)$ & ✓ & rigid LR fusion at $A = 208$ (predicte
 \begin{conjecture}[{Empirical double-magic isotopes satisfy $|\Delta i| \leq 1$ across Bring shell indices}]
   \label{conj:double-magic-delta-i-bound}
   \blockannot[spec]{conj:double-magic-delta-i-bound}{QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture}{quantum-observable-universe/observations/double-magic-delta-i-bound.md}
-  \uses{conj:diagrammatic-double-magic-lr-fusion, prop:torus-knot-shell-binding}
+  \uses{conj:diagrammatic-double-magic-lr-fusion, rem:torus-knot-shell-binding}
 \emph{Let $(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}$ be the Bring shell indices of an isotope's \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} magic numbers. Define $\Delta i := i_N - i_Z$. Then every empirically observed doubly-magic isotope has}
 
 \[
@@ -59510,7 +59232,7 @@ Per \hyperref[conj:diagrammatic-double-magic-lr-fusion]{diagrammatic double-magi
   \;\hookrightarrow\;
   H_A(q_0)
 \]
-to have a dominant rank-1 component $V_{\lambda_A}$ that is self-conjugate and gapless. This combines with the Bring-shell-binding picture (\hyperref[prop:torus-knot-shell-binding]{Shell binding from the torus knot hierarchy: $T_{2,3} \to\allowbreak{} T_{2,5} \to\allowbreak{} T_{2,7} \to\allowbreak{} T_{2,9}$}).
+to have a dominant rank-1 component $V_{\lambda_A}$ that is self-conjugate and gapless. Compare the Bring-shell-binding picture of the \hyperref[rem:torus-knot-shell-binding]{withdrawn torus-knot shell-binding proposal}, whose shell-size rule has no derivation.
 
 See \hyperref[tbl:double-magic-delta-i-bound-table2-data]{Table 2}.
 
@@ -67747,7 +67469,7 @@ For every real $q > 1$, $[n]_q! =\allowbreak{} q^{\binom{n}{2}}\, [n]_{q^{-1}}!$
 
 \phantomsection\label{rem:q-exponential-taylor-comparison}\begin{proposition}[{Reeb-invariant $q$-Gaussian solves the $q$-heat equation (archimedean)}]
   \label{prop:q-gaussian-solves-q-heat}
-  \blockannot[drafted]{prop:q-gaussian-solves-q-heat}{QOU.qGaussianSolvesQHeat}{quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.md}
+  \blockannot[compiled]{prop:q-gaussian-solves-q-heat}{QOU.qGaussianSolvesQHeat}{quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.md}
   \uses{prop:q-exponential-taylor}
 Over $\mathbb{R}^n$ with the archimedean realisation of the $q$-Laplacian, the Reeb-invariant $q$-Gaussian
 
@@ -79536,7 +79258,7 @@ This identity defines the polynomial projection $\pi_z \colon R_z \times G_z \ti
 \label{sec:definition-index}
 \sectionannot{sec:definition-index}
 \phantomsection\label{prose:definition-index}
-\textbf{1375} indexed entries across 7 categories.
+\textbf{1374} indexed entries across 7 categories.
 
 \paragraph{Definitions}\mbox{}\par
 
@@ -79551,7 +79273,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:so3-generators]{def} & $\mathrm{SO}(3)$ generators & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PathIntegrals/QOU.PathIntegrals.SO3Generators}{\texttt{QOU.\allowbreak{}Path\allowbreak{}Integrals.\allowbreak{}SO3\allowbreak{}Generators}} \\
 \hyperref[def:su2-generators]{def} & $\mathrm{SU}(2)$ generators of $\mathrm{Dic}_3$ & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Su2Generators}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Su2\allowbreak{}Generators}} \\
 \hyperref[def:q-angular-momentum]{def} & $q$-Angular momentum from the $\mathrm{SU}_q(2)$ Casimir & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QAngularMomentum/QOU.Archimedean.QAngularMomentum}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}QAngular\allowbreak{}Momentum}} \\
-\hyperref[def:q-deformed-commutator]{def} & $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ & Ch 3 & \texttt{QOU.\allowbreak{}Braids\allowbreak{}Knots.\allowbreak{}Nsi\allowbreak{}QDeformed\allowbreak{}Kernel\allowbreak{}Context.\allowbreak{}q\allowbreak{}Deformed\allowbreak{}Commutator} \\
+\hyperref[def:q-deformed-commutator]{def} & $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ & Ch 3 & \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Nsi\allowbreak{}QDeformed\allowbreak{}Kernel\allowbreak{}Context.\allowbreak{}q\allowbreak{}Deformed\allowbreak{}Commutator} \\
 \hyperref[def:q-energy]{def} & $q$-Deformed Energy & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QEnergy/QOU.Archimedean.QEnergy}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}QEnergy}} \\
 \hyperref[def:q-navier-stokes]{def} & $q$-deformed Navier--Stokes equation & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.QNavierStokes/QNavierStokes}{\texttt{QNavier\allowbreak{}Stokes}} \\
 \hyperref[def:double-slit-q-phase]{def} & $q$-deformed path phase & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.DoubleSlitQPhase/QOU.Experimental.double_slit_q_phase}{\texttt{QOU.\allowbreak{}Experimental.\allowbreak{}double\_\allowbreak{}slit\_\allowbreak{}q\_\allowbreak{}phase}} \\
@@ -80536,7 +80258,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:wigner-coefficient-derivation]{prop} & Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WignerCoefficientDerivation/QOU.BraidKnot.wigner_coefficient}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}wigner\_\allowbreak{}coefficient}} \\
 \hyperref[prop:wigner-np-pairing]{prop} & Wigner energy from $T{=}0$ np pairing: $(2,2)$ partition at $k{=}4$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ConfinedKnotBinding/QOU.Archimedean.ConfinedKnotBinding.wigner_energy_from_22}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Confined\allowbreak{}Knot\allowbreak{}Binding.\allowbreak{}wigner\_\allowbreak{}energy\_\allowbreak{}from\_\allowbreak{}22}} \\
 \hyperref[prop:wigner-2-coefficient]{prop} & Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \cdot h/2$ from self-conjugate trace pairing & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.Wigner2Coefficient/QOU.BraidKnot.self_conjugate_trace}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}self\_\allowbreak{}conjugate\_\allowbreak{}trace}} \\
-\hyperref[prop:torus-knot-shell-binding]{prop} & Withdrawn: shell binding from the torus knot hierarchy: $T_{2,3} \to\allowbreak{} T_{2,5} \to\allowbreak{} T_{2,7} \to\allowbreak{} T_{2,9}$ & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.torus_knot_shell_binding}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}torus\_\allowbreak{}knot\_\allowbreak{}shell\_\allowbreak{}binding}} \\
 \hyperref[prop:torus-knot-delta-q-writhe]{prop} & Writhe exponent of the torus-knot $\delta_q$ decoration: $\delta^{\mathrm{top}}_q(T_{m,p}) =\allowbreak{} h\,[(m-\allowbreak{}1)p]_q$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.TorusKnotDeltaQWrithe/QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket}{\texttt{QOU.\allowbreak{}Torus\allowbreak{}Knot\allowbreak{}Delta\allowbreak{}Q.\allowbreak{}torus\_\allowbreak{}delta\allowbreak{}Q\_\allowbreak{}eq\_\allowbreak{}h\_\allowbreak{}qbracket}} \\
 \hyperref[prop:r-matrix-braiding-structure]{prop} & Yang--Baxter equation and braid operator from the $R$-matrix & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.r_matrix_braiding_structure}{\texttt{Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}r\_\allowbreak{}matrix\_\allowbreak{}braiding\_\allowbreak{}structure}} \\
 \hyperref[prop:alpha-decay-gamow-tunneling]{prop} & Zero-parameter Gamow--Gurney--Condon $\alpha$-decay tunneling and the $N=126$ shell-closure hindrance & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.AlphaDecayGamowTunneling/QOU.Observations.alpha_decay_gamow_tunneling}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}alpha\_\allowbreak{}decay\_\allowbreak{}gamow\_\allowbreak{}tunneling}} \\
@@ -81002,7 +80723,7 @@ This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:qou]{Qu
 \toprule
 Definition & Title & Chapter & Lean \\
 \midrule
-\hyperref[def:q-deformed-commutator]{def} & $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ & Quantum Observable Universes & \texttt{QOU.\allowbreak{}Braids\allowbreak{}Knots.\allowbreak{}Nsi\allowbreak{}QDeformed\allowbreak{}Kernel\allowbreak{}Context.\allowbreak{}q\allowbreak{}Deformed\allowbreak{}Commutator} \\
+\hyperref[def:q-deformed-commutator]{def} & $q$-deformed commutator $[\hat{X}, \hat{P}]_q$ & Quantum Observable Universes & \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Nsi\allowbreak{}QDeformed\allowbreak{}Kernel\allowbreak{}Context.\allowbreak{}q\allowbreak{}Deformed\allowbreak{}Commutator} \\
 \hyperref[def:q-dilogarithm]{def} & $q$-Dilogarithm (iterated primitive, categorical) & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QDilogarithm}{\texttt{QOU.\allowbreak{}QDilogarithm}} \\
 \hyperref[def:q-exponential]{def} & $q$-Exponential (grouplike) & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QExponential}{\texttt{QOU.\allowbreak{}QExponential}} \\
 \hyperref[def:q-heat-equation]{def} & $q$-Heat equation & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QAnalysis/QOU.QHeatEquation}{\texttt{QOU.\allowbreak{}QHeat\allowbreak{}Equation}} \\
@@ -83919,7 +83640,7 @@ Every definition in the text, alphabetically (282 entries). Each term links to i
 \par\medskip{\bfseries Q}\par\nopagebreak
 \hangindent=1em\hyperref[def:qz-bicompletion]{$(q, z)$-bicompletion $\widehat{\mathbb{Z}[q^{\pm 1}, z]}_{q,z}$}\dotfill\ref{def:qz-bicompletion}, p.\,\pageref{def:qz-bicompletion}\,\folioleanhref{QOU.HabiroRing.QZBicompletionElement}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-angular-momentum]{$q$-Angular momentum from the $\mathrm{SU}_q(2)$ Casimir}\dotfill\ref{def:q-angular-momentum}, p.\,\pageref{def:q-angular-momentum}\,\folioleanhref{QOU.Archimedean.QAngularMomentum}{$\forall$}\par
-\hangindent=1em\hyperref[def:q-deformed-commutator]{$q$-deformed commutator $[\hat{X}, \hat{P}]_q$}\dotfill\ref{def:q-deformed-commutator}, p.\,\pageref{def:q-deformed-commutator}\,\folioleanhref{QOU.BraidsKnots.NsiQDeformedKernelContext.qDeformedCommutator}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-deformed-commutator]{$q$-deformed commutator $[\hat{X}, \hat{P}]_q$}\dotfill\ref{def:q-deformed-commutator}, p.\,\pageref{def:q-deformed-commutator}\,\folioleanhref{QOU.BraidsAndKnots.NsiQDeformedKernelContext.qDeformedCommutator}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-energy]{$q$-Deformed Energy}\dotfill\ref{def:q-energy}, p.\,\pageref{def:q-energy}\,\folioleanhref{QOU.Archimedean.QEnergy}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-navier-stokes]{$q$-deformed Navier--Stokes equation}\dotfill\ref{def:q-navier-stokes}, p.\,\pageref{def:q-navier-stokes}\,\folioleanhref{QNavierStokes}{$\forall$}\par
 \hangindent=1em\hyperref[def:double-slit-q-phase]{$q$-deformed path phase}\dotfill\ref{def:double-slit-q-phase}, p.\,\pageref{def:double-slit-q-phase}\,\folioleanhref{QOU.Experimental.double_slit_q_phase}{$\forall$}\par
