@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.KZHolonomy.BraidRep
+import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep
 import Mathlib.Analysis.Normed.Ring.Units
 
 /-!

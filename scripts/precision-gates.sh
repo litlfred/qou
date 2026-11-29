@@ -69,6 +69,13 @@ GATES=(
   # safe: it is green at its own baseline, so it can only ever fire on a new
   # regression. Bean qou-y98b.
   "q0-anchor refill ratchet|computations/audits/q0_anchor_ratchet.py|--strict|yes|yes"
+  # The q0 DATAFLOW ratchet: a witness whose value was computed from a
+  # muon-anchored input but carries no anchor stamp is invisible to the two
+  # gates above. The detector shipped with --strict and a 12-entry baseline
+  # (q0-dataflow-unstamped-baseline.json) and its bean called the class GATED,
+  # but it was in no array, so nothing ran it (bean qou-zk51; the qou-j6gb
+  # lesson again). Green at its baseline on main 84c93f9fc (2026-11-29).
+  "q0 dataflow unstamped ratchet|computations/audits/muon_anchor_reader_invisible_staleness_audit.py|--strict|no|yes"
   "mpf(<float>) source|computations/mpf_float_source_audit.py|--strict|yes|yes"
   "import-time dps ratchet|computations/mpf_import_time_dps_audit.py|--strict|yes|yes"
   "never-raises-dps ratchet|computations/never_raises_dps_audit.py|--strict|yes|yes"

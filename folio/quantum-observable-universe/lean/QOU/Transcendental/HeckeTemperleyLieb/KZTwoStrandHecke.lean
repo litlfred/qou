@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.KZHolonomy.BraidRep
+import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep
 import HeckeTemperleyLieb.BraidHeckeFactor
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FieldSimp
