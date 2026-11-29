@@ -108,7 +108,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "117b1f2894e71a088872b1a662a3bdb88c561610",
+          "ref": "e786e302bdc6780578f470c5c8e3866b4c928eb4",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -130,8 +130,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "117b1f2894e71a088872b1a662a3bdb88c561610",
-              "evidence": "owner approved re-pin (merge-all-green window)"
+              "ref": "e786e302bdc6780578f470c5c8e3866b4c928eb4",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 12:45Z \"merge all green and ready\". Pass 12: folio-assistant-core#902 (e786e30), cat-harness-tools#2562 (86c274e)."
             }
           }
         }
@@ -170,7 +170,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "72cb97861e7b3f205dfc73976c8bf9deaf9e7996",
+          "ref": "86c274e7cd6c2cbceffc58900797a1c0a44f44d8",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -189,8 +189,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "72cb97861e7b3f205dfc73976c8bf9deaf9e7996",
-              "evidence": "owner approved re-pin (merge-all-green window)"
+              "ref": "86c274e7cd6c2cbceffc58900797a1c0a44f44d8",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 12:45Z \"merge all green and ready\". Pass 12: folio-assistant-core#902 (e786e30), cat-harness-tools#2562 (86c274e)."
             }
           }
         }
