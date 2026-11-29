@@ -229,12 +229,12 @@
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/DistPresentation.lean",
-          "bytes": 40265,
-          "size": "39.3 KB"
+          "bytes": 40313,
+          "size": "39.4 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/FormalGroups.lean",
-          "bytes": 9914,
+          "bytes": 9962,
           "size": "9.7 KB"
         },
         {
@@ -2234,8 +2234,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.ts",
-          "bytes": 4638,
-          "size": "4.5 KB"
+          "bytes": 4679,
+          "size": "4.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-heavy-atom-examples-intro.jsonld",
@@ -2464,8 +2464,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interaction-completeness-table-data.md",
-          "bytes": 1459,
-          "size": "1.4 KB"
+          "bytes": 1539,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interaction-completeness-table-data.qa.json",
@@ -2564,8 +2564,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions-table3-data.md",
-          "bytes": 804,
-          "size": "804 B"
+          "bytes": 905,
+          "size": "905 B"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions-table3-data.qa.json",
@@ -2579,13 +2579,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions.jsonld",
-          "bytes": 753,
-          "size": "753 B"
+          "bytes": 896,
+          "size": "896 B"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions.md",
-          "bytes": 3710,
-          "size": "3.6 KB"
+          "bytes": 4440,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions.qa.json",
@@ -2594,8 +2594,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-interactions.ts",
-          "bytes": 316,
-          "size": "316 B"
+          "bytes": 823,
+          "size": "823 B"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs-intro.jsonld",
@@ -2699,13 +2699,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs.jsonld",
-          "bytes": 844,
-          "size": "844 B"
+          "bytes": 904,
+          "size": "904 B"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs.md",
-          "bytes": 6061,
-          "size": "5.9 KB"
+          "bytes": 5684,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs.qa.json",
@@ -2714,8 +2714,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-knot-pairs.ts",
-          "bytes": 1495,
-          "size": "1.5 KB"
+          "bytes": 1943,
+          "size": "1.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tm-notation-intro.jsonld",
@@ -15324,7 +15324,7 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations.lean",
-          "bytes": 11381,
+          "bytes": 11401,
           "size": "11.1 KB"
         },
         {
@@ -15409,8 +15409,8 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.lean",
-          "bytes": 17548,
-          "size": "17.1 KB"
+          "bytes": 17568,
+          "size": "17.2 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.md",
@@ -20079,13 +20079,13 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory-intro.jsonld",
-          "bytes": 549,
-          "size": "549 B"
+          "bytes": 595,
+          "size": "595 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory-intro.md",
-          "bytes": 1216,
-          "size": "1.2 KB"
+          "bytes": 1755,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory-intro.qa.json",
@@ -20094,8 +20094,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory-intro.ts",
-          "bytes": 142,
-          "size": "142 B"
+          "bytes": 312,
+          "size": "312 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory.ts",
@@ -25439,8 +25439,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts",
-          "bytes": 16410,
-          "size": "16.0 KB"
+          "bytes": 16631,
+          "size": "16.2 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knotted-particles-history.jsonld",
@@ -25863,6 +25863,66 @@
           "size": "513 B"
         },
         {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-cubic-proof.jsonld",
+          "bytes": 661,
+          "size": "661 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-cubic-proof.md",
+          "bytes": 1361,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-cubic-proof.ts",
+          "bytes": 214,
+          "size": "214 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-cubic.jsonld",
+          "bytes": 918,
+          "size": "918 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-cubic.md",
+          "bytes": 1340,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-cubic.ts",
+          "bytes": 442,
+          "size": "442 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-polygon.jsonld",
+          "bytes": 1175,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-polygon.md",
+          "bytes": 3086,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-polygon.ts",
+          "bytes": 1012,
+          "size": "1012 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.jsonld",
+          "bytes": 907,
+          "size": "907 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.md",
+          "bytes": 803,
+          "size": "803 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.ts",
+          "bytes": 475,
+          "size": "475 B"
+        },
+        {
           "path": "quantum-observable-universe/knots-particles-confinement/pion-mass-hyperbolic-threshold.jsonld",
           "bytes": 1063,
           "size": "1.0 KB"
@@ -25881,6 +25941,51 @@
           "path": "quantum-observable-universe/knots-particles-confinement/pion-mass-hyperbolic-threshold.ts",
           "bytes": 1723,
           "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular-proof.jsonld",
+          "bytes": 666,
+          "size": "666 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular-proof.md",
+          "bytes": 368,
+          "size": "368 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular-proof.ts",
+          "bytes": 209,
+          "size": "209 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular.jsonld",
+          "bytes": 900,
+          "size": "900 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular.md",
+          "bytes": 468,
+          "size": "468 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal-perpendicular.ts",
+          "bytes": 422,
+          "size": "422 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal.jsonld",
+          "bytes": 865,
+          "size": "865 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal.md",
+          "bytes": 353,
+          "size": "353 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/q-normal.ts",
+          "bytes": 415,
+          "size": "415 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/quantum-dilogarithm-disambiguation.jsonld",
@@ -30918,6 +31023,11 @@
           "size": "62.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/GeneralNOcneanuMarkovTraceTower.lean",
+          "bytes": 83430,
+          "size": "81.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/Generators.lean",
           "bytes": 2763,
           "size": "2.7 KB"
@@ -33813,9 +33923,19 @@
           "size": "7.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/HochschildChainComplexAndHKR.lean",
+          "bytes": 94226,
+          "size": "92.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/HodgeGramLift.lean",
           "bytes": 5842,
           "size": "5.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/HodgeTheory/EquivariantPolarisedPlane.lean",
+          "bytes": 19920,
+          "size": "19.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/HomogeneousCoordinates.lean",
@@ -34266,6 +34386,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/RepresentationCharacter.lean",
           "bytes": 15828,
           "size": "15.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/RepresentationTheory/SymFiveStandard.lean",
+          "bytes": 8110,
+          "size": "7.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Ribbon.lean",
@@ -34868,6 +34993,11 @@
           "size": "3.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QCalculus/FigureEightRotated3DIndexConvention.lean",
+          "bytes": 28210,
+          "size": "27.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QCalculus/FiveTwoComplexPentagon.lean",
           "bytes": 96623,
           "size": "94.4 KB"
@@ -35139,8 +35269,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 129922,
-          "size": "126.9 KB"
+          "bytes": 130194,
+          "size": "127.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/AJMinimality.lean",
@@ -35674,8 +35804,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GSNormalForm.lean",
-          "bytes": 9047,
-          "size": "8.8 KB"
+          "bytes": 9065,
+          "size": "8.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GSReductionOrder.lean",
@@ -37394,13 +37524,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/QGenericBase.lean",
-          "bytes": 7694,
-          "size": "7.5 KB"
+          "bytes": 7811,
+          "size": "7.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/QGenericBaseReal.lean",
-          "bytes": 1863,
-          "size": "1.8 KB"
+          "bytes": 2869,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/QRHExplicitFormulaAndReebPeriodicity.lean",
@@ -37601,6 +37731,16 @@
           "path": "quantum-observable-universe/lean/QOU/Confinement/CentralElement.lean",
           "bytes": 5316,
           "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/ChainLocalDP.lean",
+          "bytes": 12554,
+          "size": "12.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/ChainTransfer.lean",
+          "bytes": 4015,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Confinement/ChannelSeparation.lean",
@@ -37936,6 +38076,11 @@
           "path": "quantum-observable-universe/lean/QOU/Confinement/PhotonPairNormalForm.lean",
           "bytes": 33305,
           "size": "32.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Confinement/PhotonPairPolygon.lean",
+          "bytes": 12990,
+          "size": "12.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Confinement/ProtonTrefoilSign.lean",
@@ -38284,8 +38429,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CategoricalFoundations.lean",
-          "bytes": 44102,
-          "size": "43.1 KB"
+          "bytes": 42785,
+          "size": "41.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CategoricalHamiltonianLegendre.lean",
@@ -38464,8 +38609,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/GrothendieckChern.lean",
-          "bytes": 4478,
-          "size": "4.4 KB"
+          "bytes": 4626,
+          "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/GrothendieckPeriodConjecture.lean",
@@ -38769,8 +38914,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QFaithfulObservableUniverseWitness.lean",
-          "bytes": 126645,
-          "size": "123.7 KB"
+          "bytes": 127831,
+          "size": "124.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QGaussianMoments.lean",
@@ -38934,8 +39079,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/TrivialWitness.lean",
-          "bytes": 5699,
-          "size": "5.6 KB"
+          "bytes": 6321,
+          "size": "6.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/TwistedFrobeniusTower.lean",
@@ -38994,8 +39139,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/Z2Witness.lean",
-          "bytes": 32185,
-          "size": "31.4 KB"
+          "bytes": 32545,
+          "size": "31.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/ZPowFinsetProd.lean",
@@ -39803,6 +39948,121 @@
           "size": "5.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/BlockSplayPBW.lean",
+          "bytes": 19604,
+          "size": "19.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/FilteredSplayPBW.lean",
+          "bytes": 30225,
+          "size": "29.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/Flatness.lean",
+          "bytes": 7178,
+          "size": "7.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean",
+          "bytes": 16537,
+          "size": "16.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeChainNormalForm.lean",
+          "bytes": 17306,
+          "size": "16.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeCompletion.lean",
+          "bytes": 1028904,
+          "size": "1004.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeGS.lean",
+          "bytes": 44121,
+          "size": "43.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeGSThree.lean",
+          "bytes": 31744,
+          "size": "31.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/HeckeReducedCost.lean",
+          "bytes": 9728,
+          "size": "9.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/JetOrder.lean",
+          "bytes": 25534,
+          "size": "24.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/LiePBW.lean",
+          "bytes": 16390,
+          "size": "16.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/LocalConfluenceRefutation.lean",
+          "bytes": 8351,
+          "size": "8.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/LocalConfluenceSupportRefutation.lean",
+          "bytes": 4850,
+          "size": "4.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/NormalFormExistsRefutation.lean",
+          "bytes": 6618,
+          "size": "6.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/QSerreCriticalPairs.lean",
+          "bytes": 16447,
+          "size": "16.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/QSerreGS.lean",
+          "bytes": 14836,
+          "size": "14.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/QSerrePBW.lean",
+          "bytes": 10269,
+          "size": "10.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/QSerreStandard.lean",
+          "bytes": 14096,
+          "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/QuadraticPBW.lean",
+          "bytes": 12142,
+          "size": "11.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/SplayIntegration.lean",
+          "bytes": 25126,
+          "size": "24.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/SplayPBW.lean",
+          "bytes": 18101,
+          "size": "17.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/StrongMultiplicativity.lean",
+          "bytes": 8184,
+          "size": "8.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/GrobnerShirshov/UqSu2PBWCorollary.lean",
+          "bytes": 6094,
+          "size": "6.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean",
           "bytes": 35376,
           "size": "34.5 KB"
@@ -40334,17 +40594,17 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/PBWFilteredData.lean",
-          "bytes": 9414,
+          "bytes": 9462,
           "size": "9.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/PBWFormalGroup.lean",
-          "bytes": 6765,
-          "size": "6.6 KB"
+          "bytes": 6813,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/PBWIntegration.lean",
-          "bytes": 10630,
+          "bytes": 10678,
           "size": "10.4 KB"
         },
         {
@@ -45358,6 +45618,11 @@
           "size": "6.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/RibbonTwistSpinOrbitShapeAndWindow.lean",
+          "bytes": 51798,
+          "size": "50.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/RouteANewtonPolygonDT.lean",
           "bytes": 18028,
           "size": "17.6 KB"
@@ -46991,6 +47256,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TorusLinkElectroweakSchurRatio.lean",
           "bytes": 12599,
           "size": "12.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/TransferMatrixLie.lean",
+          "bytes": 13443,
+          "size": "13.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TwistBatteryVacuity.lean",
@@ -50833,6 +51103,46 @@
           "size": "274 B"
         },
         {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-benchmark.jsonld",
+          "bytes": 873,
+          "size": "873 B"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-benchmark.md",
+          "bytes": 1599,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-benchmark.ts",
+          "bytes": 618,
+          "size": "618 B"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.jsonld",
+          "bytes": 1139,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.lean",
+          "bytes": 3603,
+          "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md",
+          "bytes": 5923,
+          "size": "5.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.qa.json",
+          "bytes": 40676,
+          "size": "39.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.ts",
+          "bytes": 989,
+          "size": "989 B"
+        },
+        {
           "path": "quantum-observable-universe/lifting-and-descent/jet-tower-splitting-bring.jsonld",
           "bytes": 846,
           "size": "846 B"
@@ -50909,8 +51219,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts",
-          "bytes": 9256,
-          "size": "9.0 KB"
+          "bytes": 9404,
+          "size": "9.2 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/lifting-intro.jsonld",
@@ -51119,8 +51429,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.jsonld",
-          "bytes": 991,
-          "size": "991 B"
+          "bytes": 997,
+          "size": "997 B"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.lean",
@@ -51139,8 +51449,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/ordering-jet-compatibility.ts",
-          "bytes": 482,
-          "size": "482 B"
+          "bytes": 460,
+          "size": "460 B"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/outro-lifting-and-descent.jsonld",
@@ -55868,6 +56178,21 @@
           "size": "3.6 KB"
         },
         {
+          "path": "quantum-observable-universe/mass-theory/baxterised-hecke-ybe.jsonld",
+          "bytes": 1065,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/baxterised-hecke-ybe.md",
+          "bytes": 1534,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/baxterised-hecke-ybe.ts",
+          "bytes": 1378,
+          "size": "1.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/mass-theory/beta-decay-transfer-matrix-proof.jsonld",
           "bytes": 707,
           "size": "707 B"
@@ -57014,8 +57339,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/calibration-cohomology-alignment-proof.md",
-          "bytes": 1613,
-          "size": "1.6 KB"
+          "bytes": 1831,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/calibration-cohomology-alignment-proof.qa.json",
@@ -57029,12 +57354,12 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/calibration-cohomology-alignment.jsonld",
-          "bytes": 894,
-          "size": "894 B"
+          "bytes": 995,
+          "size": "995 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/calibration-cohomology-alignment.md",
-          "bytes": 1370,
+          "bytes": 1353,
           "size": "1.3 KB"
         },
         {
@@ -57044,8 +57369,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/calibration-cohomology-alignment.ts",
-          "bytes": 1034,
-          "size": "1.0 KB"
+          "bytes": 1546,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/calibration-inputs.jsonld",
@@ -59878,6 +60203,21 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/mass-theory/drinfeld-kohno-enveloping-algebra.jsonld",
+          "bytes": 962,
+          "size": "962 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/drinfeld-kohno-enveloping-algebra.md",
+          "bytes": 997,
+          "size": "997 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/drinfeld-kohno-enveloping-algebra.ts",
+          "bytes": 1076,
+          "size": "1.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace.jsonld",
           "bytes": 952,
           "size": "952 B"
@@ -60086,6 +60426,51 @@
           "path": "quantum-observable-universe/mass-theory/em-spectral-completeness.ts",
           "bytes": 721,
           "size": "721 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-hodge-moduli-calibration-reading.jsonld",
+          "bytes": 960,
+          "size": "960 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-hodge-moduli-calibration-reading.md",
+          "bytes": 1557,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-hodge-moduli-calibration-reading.ts",
+          "bytes": 372,
+          "size": "372 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-hodge-moduli-three-parameters.jsonld",
+          "bytes": 985,
+          "size": "985 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-hodge-moduli-three-parameters.md",
+          "bytes": 1893,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-hodge-moduli-three-parameters.ts",
+          "bytes": 485,
+          "size": "485 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-polarised-hodge-datum.jsonld",
+          "bytes": 957,
+          "size": "957 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-polarised-hodge-datum.md",
+          "bytes": 1189,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/equivariant-polarised-hodge-datum.ts",
+          "bytes": 512,
+          "size": "512 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/exceptional-divisor-reeb-intro.jsonld",
@@ -64638,6 +65023,21 @@
           "size": "556 B"
         },
         {
+          "path": "quantum-observable-universe/mass-theory/kz-flat-every-n.jsonld",
+          "bytes": 1063,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/kz-flat-every-n.md",
+          "bytes": 1434,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/kz-flat-every-n.ts",
+          "bytes": 1151,
+          "size": "1.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/mass-theory/lambda-scale-substrate-form-proof.jsonld",
           "bytes": 724,
           "size": "724 B"
@@ -64766,6 +65166,21 @@
           "path": "quantum-observable-universe/mass-theory/level-zero-discards-braid-noncommutativity.ts",
           "bytes": 454,
           "size": "454 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/lie-transfer-integrated.jsonld",
+          "bytes": 1905,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/lie-transfer-integrated.md",
+          "bytes": 3224,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/lie-transfer-integrated.ts",
+          "bytes": 1676,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/lifted-crossing-locality.jsonld",
@@ -65949,8 +66364,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 48825,
-          "size": "47.7 KB"
+          "bytes": 49367,
+          "size": "48.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-proof.jsonld",
@@ -67461,6 +67876,51 @@
           "path": "quantum-observable-universe/mass-theory/phi-q-wkb-greens-function.ts",
           "bytes": 1058,
           "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-cube-commutator.jsonld",
+          "bytes": 1038,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-cube-commutator.md",
+          "bytes": 1628,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-cube-commutator.ts",
+          "bytes": 1263,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-lie-invisible.jsonld",
+          "bytes": 978,
+          "size": "978 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-lie-invisible.md",
+          "bytes": 1572,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-lie-invisible.ts",
+          "bytes": 1053,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-sl2.jsonld",
+          "bytes": 907,
+          "size": "907 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-sl2.md",
+          "bytes": 1645,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/photon-vertex-sl2.ts",
+          "bytes": 1100,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/piece-a-corner-removal-obligation-proof.jsonld",
@@ -69241,6 +69701,21 @@
           "path": "quantum-observable-universe/mass-theory/quantum-dilogarithm-stratified.ts",
           "bytes": 2013,
           "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/quantum-torus-q-difference-kernel.jsonld",
+          "bytes": 860,
+          "size": "860 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/quantum-torus-q-difference-kernel.md",
+          "bytes": 984,
+          "size": "984 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/quantum-torus-q-difference-kernel.ts",
+          "bytes": 942,
+          "size": "942 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/qz-bicompletion-properties.jsonld",
@@ -71728,6 +72203,21 @@
           "size": "1.4 KB"
         },
         {
+          "path": "quantum-observable-universe/mass-theory/transfer-matrix-difference-equation.jsonld",
+          "bytes": 962,
+          "size": "962 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/transfer-matrix-difference-equation.md",
+          "bytes": 1219,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/transfer-matrix-difference-equation.ts",
+          "bytes": 973,
+          "size": "973 B"
+        },
+        {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-identities-context.jsonld",
           "bytes": 912,
           "size": "912 B"
@@ -71854,13 +72344,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.jsonld",
-          "bytes": 1091,
-          "size": "1.1 KB"
+          "bytes": 1234,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.md",
-          "bytes": 6869,
-          "size": "6.7 KB"
+          "bytes": 6700,
+          "size": "6.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.qa.json",
@@ -71869,8 +72359,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator-properties.ts",
-          "bytes": 1652,
-          "size": "1.6 KB"
+          "bytes": 2250,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/transfer-matrix-operator.jsonld",
@@ -77114,7 +77604,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 275855,
+          "bytes": 275858,
           "size": "269.4 KB"
         },
         {
@@ -80834,7 +81324,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-proof.md",
-          "bytes": 2841,
+          "bytes": 2818,
           "size": "2.8 KB"
         },
         {
@@ -80849,7 +81339,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.jsonld",
-          "bytes": 1105,
+          "bytes": 1111,
           "size": "1.1 KB"
         },
         {
@@ -80864,7 +81354,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.ts",
-          "bytes": 1176,
+          "bytes": 1154,
           "size": "1.1 KB"
         },
         {
@@ -86689,7 +87179,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/three-calibration-discipline-discussion.md",
-          "bytes": 4250,
+          "bytes": 4253,
           "size": "4.2 KB"
         },
         {
@@ -86734,7 +87224,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/three-calibration-discipline.md",
-          "bytes": 2577,
+          "bytes": 2580,
           "size": "2.5 KB"
         },
         {
@@ -98138,31 +98628,6 @@
           "size": "449 B"
         },
         {
-          "path": "quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate.jsonld",
-          "bytes": 914,
-          "size": "914 B"
-        },
-        {
-          "path": "quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate.lean",
-          "bytes": 8264,
-          "size": "8.1 KB"
-        },
-        {
-          "path": "quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate.md",
-          "bytes": 2056,
-          "size": "2.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate.qa.json",
-          "bytes": 88083,
-          "size": "86.0 KB"
-        },
-        {
-          "path": "quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate.ts",
-          "bytes": 13910,
-          "size": "13.6 KB"
-        },
-        {
           "path": "quantum-observable-universe/quantum-observable-universes/frobenius-integration.jsonld",
           "bytes": 802,
           "size": "802 B"
@@ -99719,13 +100184,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-generic-ground-ring.md",
-          "bytes": 2287,
-          "size": "2.2 KB"
+          "bytes": 2413,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-generic-ground-ring.ts",
-          "bytes": 774,
-          "size": "774 B"
+          "bytes": 761,
+          "size": "761 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/q-harmonic-analysis-intro.jsonld",
@@ -101009,8 +101474,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.lean",
-          "bytes": 24033,
-          "size": "23.5 KB"
+          "bytes": 20522,
+          "size": "20.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md",
@@ -101049,8 +101514,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 24536,
-          "size": "24.0 KB"
+          "bytes": 24500,
+          "size": "23.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-planck-constant.jsonld",
@@ -102589,8 +103054,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/axiom-independence.md",
-          "bytes": 1747,
-          "size": "1.7 KB"
+          "bytes": 2022,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/axiom-independence.qa.json",
@@ -102909,12 +103374,17 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/chern-character.jsonld",
-          "bytes": 1218,
+          "bytes": 1258,
           "size": "1.2 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-universes/chern-character.lean",
+          "bytes": 1081,
+          "size": "1.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-universes/chern-character.md",
-          "bytes": 3225,
+          "bytes": 3187,
           "size": "3.1 KB"
         },
         {
@@ -102924,8 +103394,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/chern-character.ts",
-          "bytes": 1282,
-          "size": "1.3 KB"
+          "bytes": 1128,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/dagger-notation.jsonld",
@@ -102966,6 +103436,31 @@
           "path": "quantum-observable-universe/quantum-universes/frobenius-geometric-role.ts",
           "bytes": 301,
           "size": "301 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.jsonld",
+          "bytes": 911,
+          "size": "911 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.lean",
+          "bytes": 8264,
+          "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.md",
+          "bytes": 2044,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.qa.json",
+          "bytes": 88083,
+          "size": "86.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/frobenius-hopf-substrate.ts",
+          "bytes": 13907,
+          "size": "13.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/frobenius-pairing-exists-proof.jsonld",
@@ -103244,8 +103739,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou-remark.md",
-          "bytes": 1751,
-          "size": "1.7 KB"
+          "bytes": 2225,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou-remark.ts",
@@ -103254,8 +103749,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.jsonld",
-          "bytes": 1274,
-          "size": "1.2 KB"
+          "bytes": 1326,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.lean",
+          "bytes": 1292,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.md",
@@ -103269,8 +103769,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.ts",
-          "bytes": 2101,
-          "size": "2.1 KB"
+          "bytes": 2203,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/higher-forms-su2.jsonld",
@@ -103604,8 +104104,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md",
-          "bytes": 6845,
-          "size": "6.7 KB"
+          "bytes": 4499,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.qa.json",
@@ -103649,8 +104149,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.md",
-          "bytes": 146,
-          "size": "146 B"
+          "bytes": 180,
+          "size": "180 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-exists.qa.json",
@@ -103749,18 +104249,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.jsonld",
-          "bytes": 898,
-          "size": "898 B"
+          "bytes": 973,
+          "size": "973 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.lean",
-          "bytes": 16907,
-          "size": "16.5 KB"
+          "bytes": 13396,
+          "size": "13.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.md",
-          "bytes": 4941,
-          "size": "4.8 KB"
+          "bytes": 4027,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.qa.json",
@@ -103769,8 +104269,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe.ts",
-          "bytes": 1663,
-          "size": "1.6 KB"
+          "bytes": 830,
+          "size": "830 B"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes-intro.jsonld",
@@ -103794,8 +104294,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universes.ts",
-          "bytes": 4231,
-          "size": "4.1 KB"
+          "bytes": 4267,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-universes/rendered/categorical-action-0.svg",
@@ -106188,6 +106688,11 @@
           "size": "480 B"
         },
         {
+          "path": "references/adamsloustaunau1994.json",
+          "bytes": 931,
+          "size": "931 B"
+        },
+        {
           "path": "references/aganagic2018.json",
           "bytes": 608,
           "size": "608 B"
@@ -107951,6 +108456,11 @@
           "path": "references/debroglie1925.json",
           "bytes": 870,
           "size": "870 B"
+        },
+        {
+          "path": "references/degraaf2000.json",
+          "bytes": 861,
+          "size": "861 B"
         },
         {
           "path": "references/dehornoy2015.json",
@@ -110609,8 +111119,8 @@
         },
         {
           "path": "references/leitnerpawloski2004.json",
-          "bytes": 1694,
-          "size": "1.7 KB"
+          "bytes": 21658,
+          "size": "21.2 KB"
         },
         {
           "path": "references/lenstra1983.json",
@@ -110681,6 +111191,11 @@
           "path": "references/li2000.json",
           "bytes": 766,
           "size": "766 B"
+        },
+        {
+          "path": "references/li2002.json",
+          "bytes": 853,
+          "size": "853 B"
         },
         {
           "path": "references/li2023.json",
@@ -110866,6 +111381,11 @@
           "path": "references/madison2000.json",
           "bytes": 672,
           "size": "672 B"
+        },
+        {
+          "path": "references/madlenerreinert1993.json",
+          "bytes": 997,
+          "size": "997 B"
         },
         {
           "path": "references/magnus1954.json",
@@ -111221,6 +111741,11 @@
           "path": "references/moore-seiberg1989.json",
           "bytes": 524,
           "size": "524 B"
+        },
+        {
+          "path": "references/mora1994.json",
+          "bytes": 817,
+          "size": "817 B"
         },
         {
           "path": "references/morita-t2011.json",
@@ -112208,6 +112733,11 @@
           "size": "638 B"
         },
         {
+          "path": "references/rucker2012.json",
+          "bytes": 1109,
+          "size": "1.1 KB"
+        },
+        {
           "path": "references/ruelle1982.json",
           "bytes": 451,
           "size": "451 B"
@@ -112381,6 +112911,11 @@
           "path": "references/seregin2012.json",
           "bytes": 889,
           "size": "889 B"
+        },
+        {
+          "path": "references/serre1965.json",
+          "bytes": 805,
+          "size": "805 B"
         },
         {
           "path": "references/serre1977.json",
@@ -113399,8 +113934,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 130994,
-          "size": "127.9 KB"
+          "bytes": 131417,
+          "size": "128.3 KB"
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/adelic-tate-bsd-reduction.jsonld",
@@ -114153,124 +114688,19 @@
           "size": "339 B"
         },
         {
-          "path": "unital-groebner-bases/buchberger-and-pbw/buchberger-and-pbw.ts",
-          "bytes": 1033,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/buchberger-theorem.jsonld",
-          "bytes": 944,
-          "size": "944 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/buchberger-theorem.lean",
-          "bytes": 551,
-          "size": "551 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/buchberger-theorem.md",
-          "bytes": 1112,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/buchberger-theorem.qa.json",
-          "bytes": 45167,
-          "size": "44.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/buchberger-theorem.ts",
-          "bytes": 424,
-          "size": "424 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.jsonld",
-          "bytes": 1133,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.lean",
-          "bytes": 3528,
-          "size": "3.4 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.md",
-          "bytes": 7072,
-          "size": "6.9 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.qa.json",
-          "bytes": 40655,
-          "size": "39.7 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.ts",
-          "bytes": 565,
-          "size": "565 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.jsonld",
-          "bytes": 923,
-          "size": "923 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.lean",
-          "bytes": 550,
-          "size": "550 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.md",
-          "bytes": 1094,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.qa.json",
-          "bytes": 92375,
-          "size": "90.2 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.ts",
-          "bytes": 423,
-          "size": "423 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-s-polynomial-decomposition.jsonld",
-          "bytes": 829,
-          "size": "829 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-s-polynomial-decomposition.lean",
-          "bytes": 570,
-          "size": "570 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-s-polynomial-decomposition.md",
-          "bytes": 863,
-          "size": "863 B"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-s-polynomial-decomposition.qa.json",
-          "bytes": 51692,
-          "size": "50.5 KB"
-        },
-        {
-          "path": "unital-groebner-bases/buchberger-and-pbw/ugb-s-polynomial-decomposition.ts",
-          "bytes": 341,
-          "size": "341 B"
-        },
-        {
           "path": "unital-groebner-bases/introduction/introduction.ts",
-          "bytes": 593,
-          "size": "593 B"
+          "bytes": 847,
+          "size": "847 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-pbw.jsonld",
-          "bytes": 606,
-          "size": "606 B"
+          "bytes": 751,
+          "size": "751 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-pbw.md",
-          "bytes": 896,
-          "size": "896 B"
+          "bytes": 973,
+          "size": "973 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-pbw.qa.json",
@@ -114279,18 +114709,18 @@
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-pbw.ts",
-          "bytes": 216,
-          "size": "216 B"
+          "bytes": 734,
+          "size": "734 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-polynomial.jsonld",
-          "bytes": 610,
-          "size": "610 B"
+          "bytes": 678,
+          "size": "678 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-polynomial.md",
-          "bytes": 601,
-          "size": "601 B"
+          "bytes": 355,
+          "size": "355 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-polynomial.qa.json",
@@ -114299,18 +114729,33 @@
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-example-polynomial.ts",
-          "bytes": 212,
-          "size": "212 B"
+          "bytes": 689,
+          "size": "689 B"
+        },
+        {
+          "path": "unital-groebner-bases/introduction/ugb-intro-discussion.jsonld",
+          "bytes": 597,
+          "size": "597 B"
+        },
+        {
+          "path": "unital-groebner-bases/introduction/ugb-intro-discussion.md",
+          "bytes": 935,
+          "size": "935 B"
+        },
+        {
+          "path": "unital-groebner-bases/introduction/ugb-intro-discussion.ts",
+          "bytes": 641,
+          "size": "641 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-intro.jsonld",
-          "bytes": 522,
-          "size": "522 B"
+          "bytes": 611,
+          "size": "611 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-intro.md",
-          "bytes": 896,
-          "size": "896 B"
+          "bytes": 593,
+          "size": "593 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-intro.qa.json",
@@ -114319,23 +114764,18 @@
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-intro.ts",
-          "bytes": 139,
-          "size": "139 B"
+          "bytes": 635,
+          "size": "635 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-main-theorem-statement.jsonld",
-          "bytes": 889,
-          "size": "889 B"
-        },
-        {
-          "path": "unital-groebner-bases/introduction/ugb-main-theorem-statement.lean",
-          "bytes": 589,
-          "size": "589 B"
+          "bytes": 955,
+          "size": "955 B"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-main-theorem-statement.md",
-          "bytes": 514,
-          "size": "514 B"
+          "bytes": 1055,
+          "size": "1.0 KB"
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-main-theorem-statement.qa.json",
@@ -114344,38 +114784,33 @@
         },
         {
           "path": "unital-groebner-bases/introduction/ugb-main-theorem-statement.ts",
-          "bytes": 395,
-          "size": "395 B"
+          "bytes": 1404,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "unital-groebner-bases/introduction/ugb-remark-left-ideals.jsonld",
+          "bytes": 954,
+          "size": "954 B"
+        },
+        {
+          "path": "unital-groebner-bases/introduction/ugb-remark-left-ideals.md",
+          "bytes": 527,
+          "size": "527 B"
+        },
+        {
+          "path": "unital-groebner-bases/introduction/ugb-remark-left-ideals.ts",
+          "bytes": 819,
+          "size": "819 B"
         },
         {
           "path": "unital-groebner-bases/lean/UGB.lean",
-          "bytes": 102,
-          "size": "102 B"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/BuchbergerPBW.lean",
-          "bytes": 133,
-          "size": "133 B"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/BuchbergerPBW/buchberger_theorem.lean",
-          "bytes": 3360,
-          "size": "3.3 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/BuchbergerPBW/s_poly_decomposition.lean",
-          "bytes": 5045,
-          "size": "4.9 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/BuchbergerPBW/ugb_pbw_corollary.lean",
-          "bytes": 5646,
-          "size": "5.5 KB"
+          "bytes": 53,
+          "size": "53 B"
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov.lean",
-          "bytes": 4174,
-          "size": "4.1 KB"
+          "bytes": 2510,
+          "size": "2.5 KB"
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/AlgOps.lean",
@@ -114386,11 +114821,6 @@
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/Basic.lean",
           "bytes": 60974,
           "size": "59.5 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/BlockSplayPBW.lean",
-          "bytes": 19559,
-          "size": "19.1 KB"
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/CompositionLemma.lean",
@@ -114408,104 +114838,14 @@
           "size": "22.1 KB"
         },
         {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/FilteredSplayPBW.lean",
-          "bytes": 30079,
-          "size": "29.4 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/Flatness.lean",
-          "bytes": 7153,
-          "size": "7.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeChainEveryPath.lean",
-          "bytes": 16464,
-          "size": "16.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeChainNormalForm.lean",
-          "bytes": 17233,
-          "size": "16.8 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeCompletion.lean",
-          "bytes": 1028879,
-          "size": "1004.8 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeGS.lean",
-          "bytes": 44076,
-          "size": "43.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeGSThree.lean",
-          "bytes": 31719,
-          "size": "31.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/HeckeReducedCost.lean",
-          "bytes": 9683,
-          "size": "9.5 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/JetOrder.lean",
-          "bytes": 25470,
-          "size": "24.9 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/LiePBW.lean",
-          "bytes": 16345,
-          "size": "16.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/LocalConfluenceRefutation.lean",
-          "bytes": 8351,
-          "size": "8.2 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/LocalConfluenceSupportRefutation.lean",
-          "bytes": 4805,
-          "size": "4.7 KB"
-        },
-        {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/NormalFormBasisProof.lean",
           "bytes": 11262,
           "size": "11.0 KB"
         },
         {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/NormalFormExistsRefutation.lean",
-          "bytes": 6618,
-          "size": "6.5 KB"
-        },
-        {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/NormalForms.lean",
-          "bytes": 30585,
+          "bytes": 30598,
           "size": "29.9 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerreCriticalPairs.lean",
-          "bytes": 16422,
-          "size": "16.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerreGS.lean",
-          "bytes": 14766,
-          "size": "14.4 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerrePBW.lean",
-          "bytes": 10244,
-          "size": "10.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/QSerreStandard.lean",
-          "bytes": 14071,
-          "size": "13.7 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/QuadraticPBW.lean",
-          "bytes": 12097,
-          "size": "11.8 KB"
         },
         {
           "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/Quotient.lean",
@@ -114513,69 +114853,14 @@
           "size": "14.1 KB"
         },
         {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/SplayIntegration.lean",
-          "bytes": 24789,
-          "size": "24.2 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/SplayPBW.lean",
-          "bytes": 18056,
-          "size": "17.6 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/GrobnerShirshov/StrongMultiplicativity.lean",
-          "bytes": 8159,
-          "size": "8.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/Introduction.lean",
-          "bytes": 47,
-          "size": "47 B"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/Introduction/main_theorem_statement.lean",
-          "bytes": 4740,
-          "size": "4.6 KB"
-        },
-        {
           "path": "unital-groebner-bases/lean/UGB/UnitalGroebner.lean",
-          "bytes": 324,
-          "size": "324 B"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/UnitalGroebnerBasis.lean",
-          "bytes": 547,
-          "size": "547 B"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/buchberger.lean",
-          "bytes": 3763,
-          "size": "3.7 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/generator_choice.lean",
-          "bytes": 3377,
-          "size": "3.3 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/lemma_generator_choice.lean",
-          "bytes": 3548,
-          "size": "3.5 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/pbw_corollary.lean",
-          "bytes": 4149,
-          "size": "4.1 KB"
+          "bytes": 53,
+          "size": "53 B"
         },
         {
           "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/s_polynomial_decomposition.lean",
           "bytes": 4509,
           "size": "4.4 KB"
-        },
-        {
-          "path": "unital-groebner-bases/lean/UGB/UnitalGroebner/unital_groebner_decomposition.lean",
-          "bytes": 3982,
-          "size": "3.9 KB"
         },
         {
           "path": "unital-groebner-bases/lean/lake-manifest.json",
@@ -114584,8 +114869,8 @@
         },
         {
           "path": "unital-groebner-bases/lean/lakefile.toml",
-          "bytes": 1613,
-          "size": "1.6 KB"
+          "bytes": 1572,
+          "size": "1.5 KB"
         },
         {
           "path": "unital-groebner-bases/lean/lean-toolchain",
@@ -114593,14 +114878,9 @@
           "size": "25 B"
         },
         {
-          "path": "unital-groebner-bases/lean/test.lean",
-          "bytes": 87,
-          "size": "87 B"
-        },
-        {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.jsonld",
-          "bytes": 802,
-          "size": "802 B"
+          "bytes": 918,
+          "size": "918 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.lean",
@@ -114609,8 +114889,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.md",
-          "bytes": 769,
-          "size": "769 B"
+          "bytes": 134,
+          "size": "134 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.qa.json",
@@ -114619,18 +114899,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.ts",
-          "bytes": 351,
-          "size": "351 B"
+          "bytes": 1210,
+          "size": "1.2 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.jsonld",
-          "bytes": 624,
-          "size": "624 B"
+          "bytes": 719,
+          "size": "719 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md",
-          "bytes": 1344,
-          "size": "1.3 KB"
+          "bytes": 3176,
+          "size": "3.1 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.qa.json",
@@ -114639,23 +114919,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.ts",
-          "bytes": 178,
-          "size": "178 B"
+          "bytes": 942,
+          "size": "942 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger.jsonld",
-          "bytes": 986,
-          "size": "986 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger.lean",
-          "bytes": 516,
-          "size": "516 B"
+          "bytes": 1087,
+          "size": "1.1 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger.md",
-          "bytes": 438,
-          "size": "438 B"
+          "bytes": 521,
+          "size": "521 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger.qa.json",
@@ -114664,13 +114939,48 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/buchberger.ts",
-          "bytes": 440,
-          "size": "440 B"
+          "bytes": 1399,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/divisibility.jsonld",
+          "bytes": 928,
+          "size": "928 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/divisibility.lean",
+          "bytes": 2059,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/divisibility.md",
+          "bytes": 373,
+          "size": "373 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/divisibility.ts",
+          "bytes": 1219,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm-remark.jsonld",
+          "bytes": 974,
+          "size": "974 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm-remark.md",
+          "bytes": 679,
+          "size": "679 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm-remark.ts",
+          "bytes": 840,
+          "size": "840 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.jsonld",
-          "bytes": 842,
-          "size": "842 B"
+          "bytes": 1008,
+          "size": "1008 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.lean",
@@ -114679,8 +114989,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.md",
-          "bytes": 1061,
-          "size": "1.0 KB"
+          "bytes": 1330,
+          "size": "1.3 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.qa.json",
@@ -114689,18 +114999,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.ts",
-          "bytes": 348,
-          "size": "348 B"
+          "bytes": 1312,
+          "size": "1.3 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.jsonld",
-          "bytes": 579,
-          "size": "579 B"
+          "bytes": 786,
+          "size": "786 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md",
-          "bytes": 1018,
-          "size": "1018 B"
+          "bytes": 3245,
+          "size": "3.2 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.qa.json",
@@ -114709,23 +115019,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.ts",
-          "bytes": 142,
-          "size": "142 B"
+          "bytes": 701,
+          "size": "701 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.jsonld",
-          "bytes": 950,
-          "size": "950 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.lean",
-          "bytes": 569,
-          "size": "569 B"
+          "bytes": 1086,
+          "size": "1.1 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.md",
-          "bytes": 450,
-          "size": "450 B"
+          "bytes": 501,
+          "size": "501 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.qa.json",
@@ -114734,13 +115039,13 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.ts",
-          "bytes": 397,
-          "size": "397 B"
+          "bytes": 1464,
+          "size": "1.4 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.jsonld",
-          "bytes": 961,
-          "size": "961 B"
+          "bytes": 950,
+          "size": "950 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.lean",
@@ -114749,8 +115054,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md",
-          "bytes": 674,
-          "size": "674 B"
+          "bytes": 1056,
+          "size": "1.0 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.qa.json",
@@ -114759,33 +115064,13 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.ts",
-          "bytes": 617,
-          "size": "617 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/introduction.jsonld",
-          "bytes": 515,
-          "size": "515 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/introduction.md",
-          "bytes": 756,
-          "size": "756 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/introduction.qa.json",
-          "bytes": 31508,
-          "size": "30.8 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/introduction.ts",
-          "bytes": 134,
-          "size": "134 B"
+          "bytes": 1336,
+          "size": "1.3 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.jsonld",
-          "bytes": 856,
-          "size": "856 B"
+          "bytes": 928,
+          "size": "928 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.lean",
@@ -114794,8 +115079,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.md",
-          "bytes": 444,
-          "size": "444 B"
+          "bytes": 855,
+          "size": "855 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.qa.json",
@@ -114804,108 +115089,13 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.ts",
-          "bytes": 388,
-          "size": "388 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-terms.jsonld",
-          "bytes": 762,
-          "size": "762 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-terms.lean",
-          "bytes": 1871,
-          "size": "1.8 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-terms.md",
-          "bytes": 602,
-          "size": "602 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-terms.qa.json",
-          "bytes": 43129,
-          "size": "42.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/leading-terms.ts",
-          "bytes": 327,
-          "size": "327 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/lemma-generator-choice.jsonld",
-          "bytes": 857,
-          "size": "857 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/lemma-generator-choice.lean",
-          "bytes": 573,
-          "size": "573 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/lemma-generator-choice.md",
-          "bytes": 1076,
-          "size": "1.1 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/lemma-generator-choice.qa.json",
-          "bytes": 48114,
-          "size": "47.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/lemma-generator-choice.ts",
-          "bytes": 350,
-          "size": "350 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem-proof.jsonld",
-          "bytes": 738,
-          "size": "738 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem-proof.md",
-          "bytes": 778,
-          "size": "778 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem-proof.qa.json",
-          "bytes": 30963,
-          "size": "30.2 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem-proof.ts",
-          "bytes": 235,
-          "size": "235 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem.jsonld",
-          "bytes": 1075,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem.lean",
-          "bytes": 597,
-          "size": "597 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem.md",
-          "bytes": 573,
-          "size": "573 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem.qa.json",
-          "bytes": 48093,
-          "size": "47.0 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/main-theorem.ts",
-          "bytes": 506,
-          "size": "506 B"
+          "bytes": 1260,
+          "size": "1.2 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.jsonld",
-          "bytes": 678,
-          "size": "678 B"
+          "bytes": 886,
+          "size": "886 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.lean",
@@ -114914,8 +115104,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.md",
-          "bytes": 832,
-          "size": "832 B"
+          "bytes": 337,
+          "size": "337 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.qa.json",
@@ -114924,38 +115114,48 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.ts",
-          "bytes": 298,
-          "size": "298 B"
+          "bytes": 1221,
+          "size": "1.2 KB"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/motivating-examples.jsonld",
-          "bytes": 627,
-          "size": "627 B"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.jsonld",
+          "bytes": 943,
+          "size": "943 B"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/motivating-examples.md",
-          "bytes": 1305,
-          "size": "1.3 KB"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.md",
+          "bytes": 476,
+          "size": "476 B"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/motivating-examples.qa.json",
-          "bytes": 30959,
-          "size": "30.2 KB"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.ts",
+          "bytes": 1397,
+          "size": "1.4 KB"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/motivating-examples.ts",
-          "bytes": 232,
-          "size": "232 B"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial.jsonld",
+          "bytes": 743,
+          "size": "743 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial.md",
+          "bytes": 533,
+          "size": "533 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/monomial.ts",
+          "bytes": 1174,
+          "size": "1.1 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.jsonld",
-          "bytes": 589,
-          "size": "589 B"
+          "bytes": 754,
+          "size": "754 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.md",
-          "bytes": 825,
-          "size": "825 B"
+          "bytes": 775,
+          "size": "775 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.qa.json",
@@ -114964,23 +115164,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.ts",
-          "bytes": 134,
-          "size": "134 B"
+          "bytes": 665,
+          "size": "665 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.jsonld",
-          "bytes": 1004,
-          "size": "1004 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.lean",
-          "bytes": 547,
-          "size": "547 B"
+          "bytes": 903,
+          "size": "903 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md",
-          "bytes": 681,
-          "size": "681 B"
+          "bytes": 474,
+          "size": "474 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.qa.json",
@@ -114989,13 +115184,13 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.ts",
-          "bytes": 470,
-          "size": "470 B"
+          "bytes": 1534,
+          "size": "1.5 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.jsonld",
-          "bytes": 867,
-          "size": "867 B"
+          "bytes": 944,
+          "size": "944 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.lean",
@@ -115004,8 +115199,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.md",
-          "bytes": 661,
-          "size": "661 B"
+          "bytes": 627,
+          "size": "627 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.qa.json",
@@ -115014,43 +115209,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.ts",
-          "bytes": 379,
-          "size": "379 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.jsonld",
-          "bytes": 854,
-          "size": "854 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.lean",
-          "bytes": 1481,
-          "size": "1.4 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.md",
-          "bytes": 622,
-          "size": "622 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.qa.json",
-          "bytes": 42233,
-          "size": "41.2 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.ts",
-          "bytes": 367,
-          "size": "367 B"
+          "bytes": 1285,
+          "size": "1.3 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.jsonld",
-          "bytes": 614,
-          "size": "614 B"
+          "bytes": 651,
+          "size": "651 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md",
-          "bytes": 414,
-          "size": "414 B"
+          "bytes": 1241,
+          "size": "1.2 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.qa.json",
@@ -115059,23 +115229,18 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.ts",
-          "bytes": 163,
-          "size": "163 B"
+          "bytes": 668,
+          "size": "668 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.jsonld",
-          "bytes": 1003,
-          "size": "1003 B"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.lean",
-          "bytes": 617,
-          "size": "617 B"
+          "bytes": 1037,
+          "size": "1.0 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.md",
-          "bytes": 636,
-          "size": "636 B"
+          "bytes": 629,
+          "size": "629 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.qa.json",
@@ -115084,13 +115249,13 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.ts",
-          "bytes": 435,
-          "size": "435 B"
+          "bytes": 1323,
+          "size": "1.3 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.jsonld",
-          "bytes": 861,
-          "size": "861 B"
+          "bytes": 948,
+          "size": "948 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.lean",
@@ -115099,8 +115264,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md",
-          "bytes": 480,
-          "size": "480 B"
+          "bytes": 677,
+          "size": "677 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.qa.json",
@@ -115109,8 +115274,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.ts",
-          "bytes": 368,
-          "size": "368 B"
+          "bytes": 1326,
+          "size": "1.3 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.jsonld",
@@ -115119,8 +115284,8 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.md",
-          "bytes": 776,
-          "size": "776 B"
+          "bytes": 1165,
+          "size": "1.1 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.qa.json",
@@ -115129,53 +115294,58 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.ts",
-          "bytes": 274,
-          "size": "274 B"
+          "bytes": 729,
+          "size": "729 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-standing-hypothesis.jsonld",
+          "bytes": 630,
+          "size": "630 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-standing-hypothesis.md",
+          "bytes": 453,
+          "size": "453 B"
+        },
+        {
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/ugb-standing-hypothesis.ts",
+          "bytes": 639,
+          "size": "639 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-bases-chapter.ts",
-          "bytes": 2391,
-          "size": "2.3 KB"
+          "bytes": 1858,
+          "size": "1.8 KB"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-basis.jsonld",
-          "bytes": 886,
-          "size": "886 B"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.jsonld",
+          "bytes": 970,
+          "size": "970 B"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-basis.lean",
-          "bytes": 5594,
-          "size": "5.5 KB"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.md",
+          "bytes": 831,
+          "size": "831 B"
         },
         {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-basis.md",
-          "bytes": 1615,
-          "size": "1.6 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-basis.qa.json",
-          "bytes": 42259,
-          "size": "41.3 KB"
-        },
-        {
-          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-basis.ts",
-          "bytes": 387,
-          "size": "387 B"
+          "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital-remark.ts",
+          "bytes": 834,
+          "size": "834 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital.jsonld",
-          "bytes": 835,
-          "size": "835 B"
+          "bytes": 896,
+          "size": "896 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital.lean",
-          "bytes": 1418,
-          "size": "1.4 KB"
+          "bytes": 5781,
+          "size": "5.6 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital.md",
-          "bytes": 644,
-          "size": "644 B"
+          "bytes": 349,
+          "size": "349 B"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital.qa.json",
@@ -115184,12 +115354,12 @@
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases-chapter/unital.ts",
-          "bytes": 360,
-          "size": "360 B"
+          "bytes": 1575,
+          "size": "1.5 KB"
         },
         {
           "path": "unital-groebner-bases/unital-groebner-bases.ts",
-          "bytes": 1852,
+          "bytes": 1867,
           "size": "1.8 KB"
         },
         {

@@ -15,7 +15,7 @@
   "kind": "definition",
   "title": "The quantum vacuum as a Frobenius--Hopf algebra",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "tags": [
     "frobenius",

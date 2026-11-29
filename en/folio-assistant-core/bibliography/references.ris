@@ -380,6 +380,16 @@ EP  - 606
 DO  - 10.2307/2045438
 ER  - 
 
+TY  - BOOK
+ID  - adamsloustaunau1994
+AU  - Adams, W.
+AU  - Loustaunau, P.
+TI  - An Introduction to Gröbner Bases
+PY  - 1994
+DA  - 1994
+PB  - American Mathematical Society
+ER  - 
+
 TY  - JOUR
 ID  - aganagic2018
 AU  - Aganagic, Mina
@@ -6676,6 +6686,15 @@ SP  - 22
 EP  - 128
 DO  - 10.1051/anphys/192510030022
 UR  - https://doi.org/10.1051/anphys/192510030022
+ER  - 
+
+TY  - BOOK
+ID  - degraaf2000
+AU  - de Graaf, W.
+TI  - Lie Algebras: Theory and Algorithms
+PY  - 2000
+DA  - 2000
+PB  - North-Holland Publishing Co.
 ER  - 
 
 TY  - BOOK
@@ -16632,6 +16651,15 @@ PY  - 2025
 DA  - 2025
 ER  - 
 
+TY  - BOOK
+ID  - li2002
+AU  - Li, H.
+TI  - Noncommutative Gröbner Bases and Filtered-Graded Transfer
+PY  - 2002
+DA  - 2002
+PB  - Springer-Verlag
+ER  - 
+
 TY  - JOUR
 ID  - li-wang2006
 AU  - Li, Weiping
@@ -17208,6 +17236,16 @@ SP  - 806
 EP  - 809
 DO  - 10.1103/PhysRevLett.84.806
 UR  - https://arxiv.org/abs/cond-mat/9912015
+ER  - 
+
+TY  - RPRT
+ID  - madlenerreinert1993
+AU  - Madlener, K.
+AU  - Reinert, B.
+TI  - On Gröbner Bases in Monoid and Group Rings
+PY  - 1993
+DA  - 1993
+PB  - SEKI, University of Kaiserslautern
 ER  - 
 
 TY  - JOUR
@@ -18523,6 +18561,18 @@ IS  - 2
 SP  - 177
 EP  - 254
 DO  - 10.1007/BF01238857
+ER  - 
+
+TY  - JOUR
+ID  - mora1994
+AU  - Mora, T.
+TI  - An Introduction to Commutative and Noncommutative Gröbner Bases
+T2  - Theoretical Computer Science
+PY  - 1994
+DA  - 1994
+VL  - 134
+SP  - 131
+EP  - 173
 ER  - 
 
 TY  - JOUR
@@ -22019,6 +22069,18 @@ SP  - 55
 DO  - 10.3390/quantum7040055
 ER  - 
 
+TY  - CHAP
+ID  - rucker2012
+AU  - Rucker, Rudy
+TI  - Gnarly SF
+T2  - Collected Essays
+PY  - 2012
+DA  - 2012
+PB  - Transreal Books
+SN  - 978-0-9847585-2-4
+UR  - https://www.rudyrucker.com/transrealbooks/collectedessays/
+ER  - 
+
 TY  - JOUR
 ID  - ruelle1982
 AU  - Ruelle, David
@@ -22736,6 +22798,15 @@ T2  - Communications in Mathematical Physics
 PY  - 2012
 DA  - 2012
 UR  - https://arxiv.org/abs/1101.1869
+ER  - 
+
+TY  - BOOK
+ID  - serre1965
+AU  - Serre, J-P.
+TI  - Lie Algebras and Lie Groups: 1964 Lectures Given at Harvard University
+PY  - 1965
+DA  - 1965
+PB  - W. A. Benjamin, Inc.
 ER  - 
 
 TY  - BOOK

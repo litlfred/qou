@@ -13,17 +13,21 @@
   ],
   "label": "def:admissible-system",
   "kind": "definition",
-  "title": "Monomial ordering and admissible system",
+  "title": "Definition 3.5 (admissible system)",
   "uses": [
-    "papers/unital-groebner-bases/blocks/def-monomial-basis"
+    "papers/unital-groebner-bases/blocks/def-monomial-ordering"
   ],
   "tags": [
     "groebner-basis",
-    "ordering",
-    "admissible"
+    "admissible-system"
   ],
   "leanRef": "ugb:UGB.GrobnerShirshov.AdmissibleOrder",
   "text": "admissible-system.md",
   "leanSource": "admissible-system.lean",
+  "meta": {
+    "paperNumber": "3.5",
+    "paperLocation": "§2, p. 4",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

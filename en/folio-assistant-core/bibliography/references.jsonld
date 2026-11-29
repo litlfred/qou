@@ -592,6 +592,20 @@
       "bibo:doi": "10.2307/2045438"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/adamsloustaunau1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "An Introduction to Gröbner Bases",
+      "dcterms:creator": [
+        "Adams, W.",
+        "Loustaunau, P."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:publisher": "American Mathematical Society"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/aganagic2018",
       "@type": [
         "fabio:Work",
@@ -9483,6 +9497,19 @@
       "bibo:pages": "22-128",
       "bibo:doi": "10.1051/anphys/192510030022",
       "dcterms:identifier": "https://doi.org/10.1051/anphys/192510030022"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/degraaf2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Lie Algebras: Theory and Algorithms",
+      "dcterms:creator": [
+        "de Graaf, W."
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:publisher": "North-Holland Publishing Co."
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/deloera-hemmecke-koeppe2013",
@@ -23423,6 +23450,19 @@
       "dcterms:issued": "2025"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/li2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Noncommutative Gröbner Bases and Filtered-Graded Transfer",
+      "dcterms:creator": [
+        "Li, H."
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:publisher": "Springer-Verlag"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/li-wang2006",
       "@type": [
         "fabio:Work",
@@ -24252,6 +24292,20 @@
       "bibo:pages": "806-809",
       "bibo:doi": "10.1103/PhysRevLett.84.806",
       "dcterms:identifier": "https://arxiv.org/abs/cond-mat/9912015"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/madlenerreinert1993",
+      "@type": [
+        "fabio:Work",
+        "bibo:Report"
+      ],
+      "dcterms:title": "On Gröbner Bases in Monoid and Group Rings",
+      "dcterms:creator": [
+        "Madlener, K.",
+        "Reinert, B."
+      ],
+      "dcterms:issued": "1993",
+      "dcterms:publisher": "SEKI, University of Kaiserslautern"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/magnus1954",
@@ -26169,6 +26223,21 @@
       "bibo:issue": "2",
       "bibo:pages": "177-254",
       "bibo:doi": "10.1007/BF01238857"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mora1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An Introduction to Commutative and Noncommutative Gröbner Bases",
+      "dcterms:creator": [
+        "Mora, T."
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Theoretical Computer Science",
+      "bibo:volume": "134",
+      "bibo:pages": "131-173"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9308276v1",
@@ -31207,6 +31276,22 @@
       "bibo:doi": "10.3390/quantum7040055"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/rucker2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Gnarly SF",
+      "dcterms:creator": [
+        "Rucker, Rudy"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:publisher": "Transreal Books",
+      "dcterms:isPartOf": "Collected Essays",
+      "bibo:isbn": "978-0-9847585-2-4",
+      "dcterms:identifier": "https://www.rudyrucker.com/transrealbooks/collectedessays/"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ruelle1982",
       "@type": [
         "fabio:Work",
@@ -32289,6 +32374,19 @@
       "dcterms:issued": "2012",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "dcterms:identifier": "https://arxiv.org/abs/1101.1869"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/serre1965",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Lie Algebras and Lie Groups: 1964 Lectures Given at Harvard University",
+      "dcterms:creator": [
+        "Serre, J-P."
+      ],
+      "dcterms:issued": "1965",
+      "dcterms:publisher": "W. A. Benjamin, Inc."
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/serre1977",

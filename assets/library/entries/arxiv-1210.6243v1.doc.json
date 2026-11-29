@@ -856,7 +856,7 @@
     },
     {
       "label": "Figure 3e profile, digitised",
-      "caption": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis: the physical scattering angle is theta_sim / 5 (bean qou-4qxj; +-0.51168 mrad at the ends). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
+      "caption": "A 150-bin intensity profile digitised from figure 3e (6235 electrons, central five orders) by threshold-based bright-pixel extraction from the arXiv PDF, central peak normalised to 1. This is a digitisation made for this corpus, not data the paper tabulates. The angle column is the digitisation's own axis. The paper prints no scale for this zoomed image, so the factor to a physical angle is a property of the digitisation: about 5 (bean qou-4qxj), and 5.15 when the five peaks of the smoothed profile are matched to lambda/d (bach2013_double_slit_reproduction). The same 150 bins are held in simulators/double_slit_simulator.html (BACH_DATA) and crates/qou-visualizer-core/src/double_slit.rs (BACH_FIG3E_150_BINS).",
       "pages": [
         8
       ],

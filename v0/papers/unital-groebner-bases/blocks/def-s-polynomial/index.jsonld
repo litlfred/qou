@@ -13,13 +13,10 @@
   ],
   "label": "def:s-polynomial",
   "kind": "definition",
-  "title": "$S$-polynomial",
+  "title": "Definition 5.3 (S-polynomial)",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
     "papers/unital-groebner-bases/blocks/def-leading-term-data"
-  ],
-  "cites": [
-    "references/leitnerpawloski2004"
   ],
   "tags": [
     "groebner-basis",
@@ -28,5 +25,10 @@
   "leanRef": "ugb:UGB.UnitalGroebner.sPolynomial",
   "text": "s-polynomial.md",
   "leanSource": "s-polynomial.lean",
+  "meta": {
+    "paperNumber": "5.3",
+    "paperLocation": "§2, p. 5",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }
