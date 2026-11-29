@@ -15769,13 +15769,13 @@ Having classified individual leptons, mesons, Borromean baryons, and the electro
   \label{def:photon-pair-transfer}
   \blockannot[compiled]{def:photon-pair-transfer}{QOU.Confinement.PhotonPairPolygon.photonTransfer}{quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.md}
   \uses{def:photon}
-Let $R$ be a commutative ring and $x \in R$. The \emph{photon-pair coefficient triple} $(A_k, B_k, C_k) \in R^3$, for $k \geq 0$, is defined by $(A_0, B_0, C_0) = (1, 0, 0)$ and
+Let $R$ be a commutative ring and $x \in R$. The \defterm{photon-pair-coefficient-triple}{photon-pair coefficient triple} $(A_k, B_k, C_k) \in R^3$, for $k \geq 0$, is defined by $(A_0, B_0, C_0) = (1, 0, 0)$ and
 
 \[
   (A_{k+1}, B_{k+1}, C_{k+1}) = (C_k,\; A_k + x\,C_k,\; B_k - x\,C_k).
 \]
 
-The \emph{photon-pair transfer matrix} is
+The \defterm{photon-pair-transfer-matrix}{photon-pair transfer matrix} is
 
 \[
   T_x = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & x \\ 0 & 1 & -x \end{pmatrix},
@@ -15823,7 +15823,7 @@ which is the recurrence defining the triple.
   \label{def:q-normal}
   \blockannot[compiled]{def:q-normal}{QOU.Confinement.PhotonPairPolygon.qNormal}{quantum-observable-universe/knots-particles-confinement/q-normal.md}
   \uses{def:photon, prop:photon-pair-cubic}
-For an invertible endomorphism $T$ of a finite-dimensional vector space, the \emph{q-normal} of $T$ is
+For an invertible endomorphism $T$ of a finite-dimensional vector space, the \defterm{q-normal} of $T$ is
 
 \[
   N(T) = T - T^{-1}.
@@ -52466,7 +52466,67 @@ This section formulates the symmetric-crystal pair-production mechanism and the 
 \emph{The Type B folding of $\mathfrak{sl}_n$ Kashiwara crystals into $\mathfrak{so}_{2n+1}$ symmetric crystals is established at the level of generic quantum-group representations. The bar-involution is intrinsic to the KLR canonical basis. The conjecture is that the folded operators on the cyclotomic quotient realising $H_n(R, q)$ realise exactly the matter/antimatter pairing of the topological ansatz. The bar-conjugate pair on a single Type B crystal node corresponds to a CPT pair of QOU particles. The empirical evidence is the $\det \rho_\lambda(w) \cdot \det \rho_{\lambda'}(w) =\allowbreak{} \pm 1$ identity for every conjugate-partition pair $(\lambda, \lambda')$. This identity is the bar-involution acting on Wedderburn blocks.}
 \end{conjecture}
 
-\phantomsection\label{rem:two-photon-pair-production}\begin{conjecture}[{Iwahori–Hecke algebra is the anyon algebra: every QOU particle is anyonic before observation}]
+\phantomsection\label{rem:two-photon-pair-production}\begin{proposition}[{Iterated $\gamma\gamma$ tower descent, linking-neutral chiral-vertex reduction, and the $H_{12} \to H_6 \to H_3$ two-nucleon Ocneanu factorisation}]
+  \label{prop:gamma-gamma-two-nucleon-tower-vertex}
+  \blockannot[compiled]{prop:gamma-gamma-two-nucleon-tower-vertex}{QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.two_nucleon_H12_to_H6_descent}{quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.md}
+  \uses{def:aether-parameter, def:bar-involution, def:braid-group, def:photon, prop:borromean-two-photon-factorisation, prop:h3-markov-wenzl-weights, conj:symmetric-crystal-pair-production}
+Let $R$ be a commutative ring equipped with an invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$, Hecke difference $h = q - q^{-1}$, and \refterm{bar-involution}{bar involution} $q \mapsto q^{-1}$. On $N \ge 3$ strands, let
+
+\[
+\gamma_i(\varphi_0, \varphi_1, \varphi_{01}) \;=\; \mathbf{1} + \varphi_0\,\sigma_i + \varphi_1\,\sigma_{i+1} + \varphi_{01}\,V_i,
+\qquad
+V_i \;=\; \sigma_i\sigma_{i+1}^{-1}
+\qquad (0 \le i \le N - 3)
+\]
+denote the four-term \refterm{photon} placed on the adjacent strand triple $(i, i+1, i+2)$ \cite{jones1985,jones1987}. Multi-strand pair-creation products and their Jones--Ocneanu conditional expectations across the twelve-, six-, and three-strand Hecke tower satisfy four exact identities:
+
+\begin{enumerate}
+  \item \textbf{Arbitrary-strand linking-neutral reduction and cabled climbing exclusion.} Expanding a product $\gamma_{i_1}\cdots\gamma_{i_m}$ in the \refterm{braid-group}{braid group} algebra yields monomials whose total writhe equals the number of factors contributing $\sigma_i$ or $\sigma_{i+1}$. Because total writhe is the sum of self-writhes and pairwise crossing counts over all $\binom{N+1}{2}$ unordered closure-component pairs, every linking-neutral monomial has writhe $0$ and therefore belongs to the submonoid generated solely by the chiral vertices $\{V_0, \dots, V_{N-3}\}$. Conversely, in the four-strand cabled family $(q\mathbf{1} -\allowbreak{} \sigma_0)(q\mathbf{1} -\allowbreak{} \sigma_2)\,\Sigma_1^c$ with $\Sigma_1 =\allowbreak{} \sigma_1\sigma_0\sigma_2\sigma_1$, every support word has writhe in $[4c, 4c + 2]$, so no support word has writhe $0$ for any $c \ge 1$.
+  \item \textbf{Upward $+1$-staircase telescoping.} In any group with generators $\{g_j\}_{j \ge 0}$, the rigid single-strand shift $W_k^{(+1)} =\allowbreak{} \prod_{j=0}^{k-1} (g_j g_{j+1}^{-1})$ telescopes for every $k \ge 1$ to the two-crossing endpoint element
+\[
+\prod_{j=0}^{k-1} \bigl(g_j g_{j+1}^{-1}\bigr) \;=\; g_0\,g_k^{-1}.
+\]
+  \item \textbf{Three-strand Hecke vertex trace and quark-parity decomposition.} In any $R$-algebra generated by $s_1, s_2$ satisfying the quadratic Hecke relation $s_a^2 = h\,s_a + \mathbf{1}$ (so that $s_a^{-1} = s_a - h\,\mathbf{1}$) and equipped with the six-word normal-form Markov functional $\mathrm{tr}_{H_3} : \{\mathbf{1}, s_1, s_2, s_1 s_2, s_2 s_1, s_1 s_2 s_1\} \to\allowbreak{} \{1, z, z, z^2, z^2, h z^2 +\allowbreak{} z\}$ \cite{jones1987,wenzl1988,hoefsmit1974}, the chiral vertex expands as $V = s_1 s_2^{-1} = s_1 s_2 - h\,s_1$ with
+\[
+\mathrm{tr}_{H_3}(V) \;=\; z^2 - h z,
+\]
+while the three single-generator quark-parity letters $\sigma_g$, $\sigma_g^{-1} =\allowbreak{} \sigma_g -\allowbreak{} h\,\mathbf{1}$, and $\sigma_g +\allowbreak{} \sigma_g^{-1} =\allowbreak{} 2\sigma_g -\allowbreak{} h\,\mathbf{1}$ satisfy $\sigma_g -\allowbreak{} \sigma_g^{-1} =\allowbreak{} h\,\mathbf{1}$.
+  \item \textbf{Iterated $H_{12} \to H_6 \to H_3$ two-nucleon Ocneanu factorisation.} Let $B_3 \subseteq B_6 \subseteq B_9 \subseteq A$ be $R$-subalgebras representing the three-, six-, nine-, and twelve-strand tower levels, equipped with shifted three-strand generator pairs $(s_3, s_4)$ (strands $3..5$, inside $B_6$), $(s_6, s_7)$ (strands $6..8$, inside $B_9$), and $(s_9, s_{10})$ (strands $9..11$, inside $A$) satisfying $s_3^2 = h\,s_3 + \mathbf{1}$, $s_6^2 = h\,s_6 + \mathbf{1}$, $s_9^2 = h\,s_9 + \mathbf{1}$, together with two-step $R$-linear Ocneanu conditional expectations $\mathcal{P}_{12 \to 9}, \mathcal{P}_{9 \to 6}, \mathcal{P}_{6 \to 3} : A \to\allowbreak{} A$ at Markov parameter $z \in R$. Then for every six-strand two-nucleon element $w_{12} \in B_6$ (including two \hyperref[prop:borromean-two-photon-factorisation]{Borromean photon-factorised cores} dressed by arbitrary quark-parity tails and an internucleon chiral vertex word on strands $0..5$) and every pair of shifted three-strand elements $y^{(3)} \in \mathrm{span}_R(\mathrm{word}(s_6, s_7)) \subseteq B_9$, $y^{(4)} \in \mathrm{span}_R(\mathrm{word}(s_9, s_{10}))$,
+\[
+\mathcal{P}_{9 \to 6}\!\bigl(\mathcal{P}_{12 \to 9}(w_{12}\,y^{(3)}\,y^{(4)})\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,w_{12} \;\in\; B_6.
+\]
+When $w_{12} = x_1\,y^{(2)}$ factors into $x_1 \in B_3$ and a disjoint second-block element $y^{(2)} \in \mathrm{span}_R(\mathrm{word}(s_3, s_4)) \subseteq B_6$ under \hyperref[prop:h3-markov-wenzl-weights]{two-row Markov weights} and \hyperref[conj:symmetric-crystal-pair-production]{symmetric-crystal pairing}, full descent to $B_3$ yields
+\[
+\mathcal{P}_{6 \to 3}\!\bigl(\mathcal{P}_{9 \to 6}(\mathcal{P}_{12 \to 9}(x_1\,y^{(2)}\,y^{(3)}\,y^{(4)}))\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(2)})\,\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,x_1 \;\in\; B_3.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of linking-neutral chiral-vertex reduction, staircase telescoping, and $H_{12} \to H_6 \to H_3$ Ocneanu factorisation}]
+  \label{prf:gamma-gamma-two-nucleon-tower-vertex}
+  \blockannot[drafted]{prf:gamma-gamma-two-nucleon-tower-vertex}{}{quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex-proof.md}
+  \uses{prop:gamma-gamma-two-nucleon-tower-vertex}
+For assertion (1), each factor in $\gamma_{i_1}\cdots\gamma_{i_m}$ contributes one of four braid words: $\mathbf{1}$ (writhe $0$), $\sigma_i$ (writhe $+1$), $\sigma_{i+1}$ (writhe $+1$), or $V_i = \sigma_i\sigma_{i+1}^{-1}$ (writhe $+1 - 1 = 0$). By additivity of writhe on word concatenation, the total writhe of any monomial word equals the non-negative count of factors choosing $\sigma_i$ or $\sigma_{i+1}$. Partitioning the crossings of the braid closure by unordered pairs $\{C, D\}$ of closure components expresses total writhe as the sum of all self-writhes ($C = D$) and pairwise crossing counts ($C < D$); when every component count vanishes, total writhe is $0$, forcing the single-crossing count to vanish so every factor chose $\mathbf{1}$ or $V_i$. For $(q\mathbf{1} -\allowbreak{} \sigma_0)(q\mathbf{1} -\allowbreak{} \sigma_2)\,\Sigma_1^c$, the four prefix terms $\mathbf{1}, \sigma_0, \sigma_2, \sigma_0\sigma_2$ carry writhes $0, 1, 1, 2$, while $\Sigma_1 =\allowbreak{} \sigma_1\sigma_0\sigma_2\sigma_1$ carries writhe $4$, placing every support writhe in $[4c, 4c + 2]$, which excludes $0$ whenever $c \ge 1$.
+
+Assertion (2) follows by induction on $k$: the base $k = 0$ gives $g_0 g_0^{-1} = 1$, and multiplying the inductive product $g_0 g_k^{-1}$ on the right by $g_k g_{k+1}^{-1}$ cancels $g_k^{-1} g_k = 1$ in any group.
+
+For assertion (3), multiplying $s_2^2 = h\,s_2 + \mathbf{1}$ by $s_2 - h\,\mathbf{1}$ verifies $(s_2 -\allowbreak{} h\,\mathbf{1})\,s_2 =\allowbreak{} s_2\,(s_2 -\allowbreak{} h\,\mathbf{1}) =\allowbreak{} \mathbf{1}$, whence $V =\allowbreak{} s_1(s_2 -\allowbreak{} h\,\mathbf{1}) =\allowbreak{} s_1 s_2 -\allowbreak{} h\,s_1$. Evaluating $\mathrm{tr}_{H_3}$ linearly on the six-word normal-form basis $\{1, s_1, s_2, s_1 s_2, s_2 s_1, s_1 s_2 s_1\}$ sends $s_1 s_2 \mapsto z^2$ and $s_1 \mapsto z$, giving $\mathrm{tr}_{H_3}(V) = z^2 - h z$. The single-generator relations $\sigma_g -\allowbreak{} (\sigma_g -\allowbreak{} h\,\mathbf{1}) =\allowbreak{} h\,\mathbf{1}$ and $\sigma_g +\allowbreak{} (\sigma_g -\allowbreak{} h\,\mathbf{1}) =\allowbreak{} 2\sigma_g -\allowbreak{} h\,\mathbf{1}$ hold identically in the module structure.
+
+For assertion (4), fix an Ocneanu block step $\mathcal{P} = E_1 \circ E_2$ from $A$ onto $B \subseteq A_1 \subseteq A$ along generators $s_a \in A_1$ ($s_a^2 = h\,s_a + \mathbf{1}$) and $s_b \in A$, where $E_2$ fixes $A_1$ and satisfies $E_2(u\,s_b\,v) = z\,u v$ for $u, v \in A_1$, while $E_1$ fixes $B$ and satisfies $E_1(u\,s_a\,v) = z\,u v$ for $u, v \in B$. For any $u \in B \subseteq A_1$, evaluating $E_1(E_2(u\,w))$ on each of the six basis words $w \in \{\mathbf{1}, s_a, s_b, s_a s_b, s_b s_a, s_a s_b s_a\}$ yields:
+
+\begin{itemize}
+  \item $w =\allowbreak{} \mathbf{1} \mapsto\allowbreak{} E_1(E_2(u)) =\allowbreak{} u$;
+  \item $w = s_a \mapsto E_1(u\,s_a) = z\,u$;
+  \item $w = s_b \mapsto E_1(z\,u) = z\,u$;
+  \item $w =\allowbreak{} s_a s_b \mapsto\allowbreak{} E_1(E_2((u\,s_a)\,s_b)) =\allowbreak{} z\,E_1(u\,s_a) =\allowbreak{} z^2\,u$;
+  \item $w =\allowbreak{} s_b s_a \mapsto\allowbreak{} E_1(E_2(u\,s_b\,s_a)) =\allowbreak{} z\,E_1(u\,s_a) =\allowbreak{} z^2\,u$;
+  \item $w =\allowbreak{} s_a s_b s_a \mapsto\allowbreak{} E_1(E_2((u\,s_a)\,s_b\,s_a)) =\allowbreak{} z\,E_1(u\,s_a^2) =\allowbreak{} z\,E_1(h\,u\,s_a +\allowbreak{} u) =\allowbreak{} (h z^2 +\allowbreak{} z)\,u$.
+\end{itemize}
+
+By $R$-linearity, $\mathcal{P}(u\,y) =\allowbreak{} \mathrm{tr}_{H_3}(y)\,u \in B$ for every $y = \sum_{r=0}^5 c_r\,w_r$. Applying $\mathcal{P}_{12 \to 9}$ with $u = w_{12}\,y^{(3)} \in B_9$ pulls out $\mathrm{tr}_{H_3}(y^{(4)})$, then applying $\mathcal{P}_{9 \to 6}$ with $u = w_{12} \in B_6$ pulls out $\mathrm{tr}_{H_3}(y^{(3)})$, proving the $H_{12} \to H_6$ identity. Specialising $w_{12} = x_1\,y^{(2)}$ with $x_1 \in B_3$ and applying $\mathcal{P}_{6 \to 3}$ once more pulls out $\mathrm{tr}_{H_3}(y^{(2)})$, completing the $H_{12} \to H_3$ factorisation.
+\end{proof}
+
+\phantomsection\label{rem:gamma-gamma-two-nucleon-tower-scope}\begin{conjecture}[{Iwahori–Hecke algebra is the anyon algebra: every QOU particle is anyonic before observation}]
   \label{conj:hecke-anyonic-aether}
   \blockannot[spec]{conj:hecke-anyonic-aether}{QOU.BraidsAndKnots.HeckeAnyonicSubstrate}{quantum-observable-universe/nuclear-interactions/hecke-anyonic-substrate.md}
   \uses{def:hecke-normal-form, def:observation}
