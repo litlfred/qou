@@ -1,55 +1,34 @@
 /-
-# The geometric representation, tier 2 — general bond orders and FULL simple-injectivity
+# The geometric representation, tier 2 — general bond orders and full simple-injectivity
 
-The Chebyshev leg, closing the last stated-open piece of the tier-1
-geometric representation (#4308): the Coxeter relations hold in the
-reflection representation at EVERY bond order, so the Tits residue
-`σᵢ ≠ σⱼ` is discharged for EVERY Coxeter system — no simply-laced
-hypothesis, no per-system decidability, nothing:
+This module proves that the Coxeter relations hold in the cyclotomic reflection
+representation over `GeomField = AlgebraicClosure ℚ` at every bond order, so
+simple-generator injectivity `σᵢ ≠ σⱼ` holds unconditionally for every Coxeter
+system:
 
-* **`reflEnd_pair_apply` / `formLin_i_pair` / `formLin_j_pair`** — the
-  composite `g = fᵢfⱼ` acts by an affine correction supported on the two
-  roots, and the scalar pair `(⟨αᵢ,·⟩, ⟨αⱼ,·⟩)` transforms by the
-  explicit 2×2 recursion with `c = B(αᵢ, αⱼ)`.
-* **`periodic_of_two_step`** — the trig engine: any real sequence
-  satisfying `u(k+2) = 2cos φ · u(k+1) − u(k)` agrees with
-  `α sin(kφ) + β cos(kφ)` (two-step induction), hence returns to its
-  initial value when `mφ = 2π`. The only trigonometry is the angle
-  -addition recursion and `sin 2π = 0, cos 2π = 1`.
-* **`reflEnd_pair_pow_eq_one`** — `(fᵢfⱼ)^m = 1` at every `m ≥ 3`:
-  the scalar sequences are `m`-periodic with `φ = 2π/m` (the composite
-  trace identity `4c² − 2 = 2cos φ` is the double-angle formula), and
-  periodicity alone forces both accumulated root-coefficient sums to
-  vanish (`2Sx = 2c·Sy` and `(2c² − 2)Sy = 0` with `c² < 1`) — no
-  closed-form summation is ever computed.
-* **`reflEnd_isLiftable`** — the Coxeter relations for EVERY matrix
-  (m = 0 free by `pow_zero`, m = 1 impossible off-diagonal, m = 2 the
-  tier-1 commutation, m ≥ 3 above).
-* **`geomRepFull` / `simple_injective`** — THE PAYOFF: the simple map
-  of EVERY Coxeter system is injective. Tits faithfulness at the level
-  the transversal program needs, with no residue anywhere.
+* **`reflEnd_pair_apply` / `formLin_i_pair` / `formLin_j_pair`** — the composite
+  `g = fᵢfⱼ` acts by an affine correction supported on `{αᵢ, αⱼ}`, and the
+  scalar pair `(⟨αᵢ, ·⟩, ⟨αⱼ, ·⟩)` transforms by the 2×2 recursion with
+  `c = B(αᵢ, αⱼ)`.
+* **`periodic_of_two_step_laurent`** — the Laurent periodicity engine: for any
+  `ω ∈ GeomField` with `ω ≠ 0`, `ω - ω⁻¹ ≠ 0`, and `ω ^ m = 1`, every sequence
+  satisfying `u(k + 2) = (ω + ω⁻¹) u(k + 1) - u(k)` expands as
+  `A ω^k + B (ω⁻¹)^k` and therefore satisfies `u m = u 0`.
+* **`reflEnd_pair_pow_eq_one`** — `(fᵢfⱼ)^m = 1` at every `m ≥ 3`: with
+  `ζ = ζ_{2m}` and `ω = ζ²`, the trace `4c² - 2 = ω + ω⁻¹` drives the two-step
+  recursion, `ω^m = 1` forces `m`-periodicity, and `2 - 2c² = -(ζ - ζ⁻¹)² / 2 ≠ 0`
+  forces both accumulated root-coefficient sums to vanish.
+* **`reflEnd_isLiftable` / `geomRepFull` / `simple_injective`** — liftability
+  for every `CoxeterMatrix B` and injectivity of `cs.simple` for every
+  `CoxeterSystem M W`.
 * **`isReduced_iji_unconditional` / `braid_at_pair_unconditional` /
-  `far_commute_at_pair_unconditional`** — cell faithfulness and the
-  presentation laws on the length-rule module at every applicable pair
-  of every Coxeter system, hypothesis-free. Supersedes the simply-laced
-  tier-1 wrappers and the A₃ instantiation.
+  `far_commute_at_pair_unconditional`** — unconditional presentation laws on
+  the `[CommRing R]` length-rule module at every `m = 2, 3` pair.
 
-HONESTY (STRICT): sorry-free, hypothesis-free. What this does NOT
-prove: full Tits faithfulness (`ℓ` of arbitrary words / the order of
-`σᵢσⱼ` being exactly `mᵢⱼ`) — only simple-injectivity, which is all the
-transversal program consumes.
+Exact dihedral order (`(σᵢσⱼ)^k ≠ 1` for `0 < k < mᵢⱼ`) is proved in
+`HeckeTemperleyLieb.CoxeterDihedralOrder`.
 
-✅ UPDATE (2026-09-07): the second of those two — **the order of `σᵢσⱼ`
-being exactly `mᵢⱼ`** — is now proved, in
-`QOU.Machinery.CoxeterDihedralOrder.dihedralExact_full`, off the scalar
-recursion in this file. It needs *less* than `reflEnd_pair_pow_eq_one`
-does, not more: tracking `⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩` alone gives `cos (k·2π/m)`
-with no sine and no invertibility, so `m ≥ 2` suffices where the forward
-direction needs `m ≥ 3`. The FIRST half — `ℓ` of arbitrary words — is
-still not proved here. Pair-canonicity of the τ-assignment
-functor remains the one open item of the program. Base ring: `ℝ` by
-necessity (§7c); the module payoffs stay generic `[CommRing R]`.
-
+-- Ref: [humphreys1990] Reflection Groups and Coxeter Groups, §5.3–5.4
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
@@ -65,7 +44,7 @@ variable {B : Type*} {M : CoxeterMatrix B}
 
 /-! ## The composite action and the scalar recursion, general form -/
 
-lemma reflEnd_pair_apply (M : CoxeterMatrix B) (i j : B) (w : B →₀ ℝ) :
+lemma reflEnd_pair_apply (M : CoxeterMatrix B) (i j : B) (w : B →₀ GeomField) :
     (reflEnd M i * reflEnd M j) w
       = w - Finsupp.single j (2 * formLin M j w)
           - Finsupp.single i
@@ -77,14 +56,14 @@ lemma reflEnd_pair_apply (M : CoxeterMatrix B) (i j : B) (w : B →₀ ℝ) :
   congr 2
   ring
 
-lemma formLin_i_pair (M : CoxeterMatrix B) (i j : B) (w : B →₀ ℝ) :
+lemma formLin_i_pair (M : CoxeterMatrix B) (i j : B) (w : B →₀ GeomField) :
     formLin M i ((reflEnd M i * reflEnd M j) w)
       = -(formLin M i w) + 2 * bilinCoeff M i j * formLin M j w := by
   rw [reflEnd_pair_apply, map_sub, map_sub, formLin_single, formLin_single,
     bilinCoeff_diag]
   ring
 
-lemma formLin_j_pair (M : CoxeterMatrix B) (i j : B) (w : B →₀ ℝ) :
+lemma formLin_j_pair (M : CoxeterMatrix B) (i j : B) (w : B →₀ GeomField) :
     formLin M j ((reflEnd M i * reflEnd M j) w)
       = -(2 * bilinCoeff M i j) * formLin M i w
         + (4 * bilinCoeff M i j ^ 2 - 1) * formLin M j w := by
@@ -92,23 +71,9 @@ lemma formLin_j_pair (M : CoxeterMatrix B) (i j : B) (w : B →₀ ℝ) :
     bilinCoeff_diag, bilinCoeff_symm M j i]
   ring
 
-/-! ## The trig engine -/
+/-! ## The cyclotomic Laurent periodicity engine -/
 
-private lemma sin_two_step (a f : ℝ) :
-    Real.sin (a + 2 * f)
-      = 2 * Real.cos f * Real.sin (a + f) - Real.sin a := by
-  rw [show a + 2 * f = a + f + f from by ring, Real.sin_add (a + f) f,
-    Real.sin_add a f, Real.cos_add a f]
-  linear_combination (-Real.sin a) * Real.sin_sq_add_cos_sq f
-
-private lemma cos_two_step (a f : ℝ) :
-    Real.cos (a + 2 * f)
-      = 2 * Real.cos f * Real.cos (a + f) - Real.cos a := by
-  rw [show a + 2 * f = a + f + f from by ring, Real.cos_add (a + f) f,
-    Real.cos_add a f, Real.sin_add a f]
-  linear_combination (-Real.cos a) * Real.sin_sq_add_cos_sq f
-
-private lemma two_step_eq (T : ℝ) (u v : ℕ → ℝ)
+private lemma two_step_eq (T : GeomField) (u v : ℕ → GeomField)
     (hu : ∀ k, u (k + 2) = T * u (k + 1) - u k)
     (hv : ∀ k, v (k + 2) = T * v (k + 1) - v k)
     (h0 : u 0 = v 0) (h1 : u 1 = v 1) : ∀ k, u k = v k := by
@@ -120,99 +85,81 @@ private lemma two_step_eq (T : ℝ) (u v : ℕ → ℝ)
     | 1 => exact h1
     | (k + 2) => rw [hu, hv, ih (k + 1) (by omega), ih k (by omega)]
 
-/-- **The periodicity engine**: a sequence obeying the Chebyshev
-recursion at angle `φ` returns to its initial value after `m` steps
-whenever `mφ` is a full turn. -/
-private lemma periodic_of_two_step (φ : ℝ) (hs : Real.sin φ ≠ 0) (m : ℕ)
-    (hsin : Real.sin (m * φ) = 0) (hcos : Real.cos (m * φ) = 1)
-    (u : ℕ → ℝ)
-    (hu : ∀ k, u (k + 2) = 2 * Real.cos φ * u (k + 1) - u k) :
+/-- **Laurent periodicity engine**: any sequence obeying the Chebyshev recursion
+`u(k + 2) = (ω + ω⁻¹) u(k + 1) - u(k)` with `ω ≠ 0`, `ω - ω⁻¹ ≠ 0`, and `ω^m = 1`
+returns to `u 0` at step `m`. -/
+private lemma periodic_of_two_step_laurent (ω : GeomField)
+    (hω0 : ω ≠ 0) (hdiff : ω - ω⁻¹ ≠ 0) (m : ℕ) (hωm : ω ^ m = 1)
+    (u : ℕ → GeomField)
+    (hu : ∀ k, u (k + 2) = (ω + ω⁻¹) * u (k + 1) - u k) :
     u m = u 0 := by
-  set α := (u 1 - u 0 * Real.cos φ) / Real.sin φ with hα
-  set v : ℕ → ℝ :=
-    fun k => α * Real.sin (k * φ) + u 0 * Real.cos (k * φ) with hv
-  have hvrec : ∀ k, v (k + 2) = 2 * Real.cos φ * v (k + 1) - v k := by
+  have hinv : ω * ω⁻¹ - 1 = 0 := sub_eq_zero.mpr (mul_inv_cancel₀ hω0)
+  set A := (u 1 - u 0 * ω⁻¹) / (ω - ω⁻¹) with hA
+  set B := (ω * u 0 - u 1) / (ω - ω⁻¹) with hB
+  set v : ℕ → GeomField := fun k => A * ω ^ k + B * (ω⁻¹) ^ k with hv
+  have hvrec : ∀ k, v (k + 2) = (ω + ω⁻¹) * v (k + 1) - v k := by
     intro k
-    show α * Real.sin ((↑(k + 2) : ℝ) * φ)
-        + u 0 * Real.cos ((↑(k + 2) : ℝ) * φ) = _
-    push_cast
-    rw [show ((k : ℝ) + 2) * φ = k * φ + 2 * φ from by ring,
-      sin_two_step, cos_two_step,
-      show (k : ℝ) * φ + φ = ((k : ℝ) + 1) * φ from by ring]
-    show _ = 2 * Real.cos φ
-        * (α * Real.sin ((↑(k + 1) : ℝ) * φ)
-          + u 0 * Real.cos ((↑(k + 1) : ℝ) * φ))
-      - (α * Real.sin ((k : ℝ) * φ) + u 0 * Real.cos ((k : ℝ) * φ))
-    push_cast
-    ring
+    simp only [hv, pow_add, pow_one]
+    linear_combination -(A * ω ^ k + B * (ω⁻¹) ^ k) * hinv
   have h0 : u 0 = v 0 := by
-    show u 0 = α * Real.sin ((0 : ℕ) * φ) + u 0 * Real.cos ((0 : ℕ) * φ)
-    simp
-  have h1 : u 1 = v 1 := by
-    show u 1 = α * Real.sin ((1 : ℕ) * φ) + u 0 * Real.cos ((1 : ℕ) * φ)
-    push_cast
-    rw [one_mul, hα, div_mul_cancel₀ _ hs]
+    simp only [hv, pow_zero, mul_one, hA, hB]
+    rw [← add_div, eq_div_iff hdiff]
     ring
-  have hall := two_step_eq (2 * Real.cos φ) u v hu hvrec h0 h1
-  rw [hall m]
-  show α * Real.sin ((m : ℝ) * φ) + u 0 * Real.cos ((m : ℝ) * φ) = u 0
-  rw [hsin, hcos]
-  ring
+  have h1 : u 1 = v 1 := by
+    simp only [hv, pow_one, hA, hB]
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hdiff]
+    ring
+  have hall := two_step_eq (ω + ω⁻¹) u v hu hvrec h0 h1
+  rw [hall m, h0]
+  simp only [hv, pow_zero, inv_pow, hωm, inv_one, mul_one]
 
 /-! ## The order-`m` relation at every `m ≥ 3` -/
 
-/-- **`(fᵢfⱼ)^m = 1` at every bond order `m ≥ 3`.** The scalar pair is
-`m`-periodic at angle `φ = 2π/m`, and periodicity alone forces the
-accumulated root-coefficient sums to vanish. -/
+/-- **`(fᵢfⱼ)^m = 1` at every bond order `m ≥ 3`.** With `ζ = ζ_{2m}` and
+`ω = ζ²`, the scalar pair is `m`-periodic under `ω + ω⁻¹ = 4c² - 2`, and
+non-vanishing of `2 - 2c² = -(ζ - ζ⁻¹)² / 2` forces both accumulated sums to
+vanish. -/
 theorem reflEnd_pair_pow_eq_one {i j : B} (hij : i ≠ j) {m : ℕ}
     (hm : M i j = m) (hm3 : 3 ≤ m) :
     (reflEnd M i * reflEnd M j) ^ m = 1 := by
-  have hc : bilinCoeff M i j = -Real.cos (Real.pi / m) := by
-    unfold bilinCoeff
-    rw [if_neg hij, hm]
+  set ζ := primRootTwoMul m
+  have hζ : IsPrimitiveRoot ζ (2 * m) := primRootTwoMul_isPrimitiveRoot (by omega : 1 ≤ m)
+  have hζ0 : ζ ≠ 0 := hζ.ne_zero (by omega)
+  have hζinv : ζ * ζ⁻¹ - 1 = 0 := sub_eq_zero.mpr (mul_inv_cancel₀ hζ0)
+  set ω := ζ ^ 2 with hω_def
+  have hω0 : ω ≠ 0 := pow_ne_zero 2 hζ0
+  have hωinv : ω * ω⁻¹ - 1 = 0 := sub_eq_zero.mpr (mul_inv_cancel₀ hω0)
+  have hωm : ω ^ m = 1 := by
+    rw [hω_def, ← pow_mul, hζ.pow_eq_one]
+  have hω1 : ω ≠ 1 := by
+    rw [hω_def]
+    exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega)
+  have hω2 : ω ^ 2 ≠ 1 := by
+    rw [hω_def, ← pow_mul]
+    exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega)
+  have hdiff : ω - ω⁻¹ ≠ 0 := fun h =>
+    hω2 (by linear_combination ω * h + hωinv)
   set c := bilinCoeff M i j with hcdef
-  set φ := 2 * Real.pi / m with hφ
-  have hm0 : (m : ℝ) ≠ 0 := by
-    have : (3 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm3
-    linarith
-  have hφpos : 0 < φ := by
-    rw [hφ]
-    positivity
-  have hφlt : φ < Real.pi := by
-    rw [hφ, div_lt_iff₀ (by positivity)]
-    have h3 : (3 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm3
-    nlinarith [Real.pi_pos]
-  have hs : Real.sin φ ≠ 0 :=
-    ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hφpos hφlt)
-  have hT : 4 * c ^ 2 - 2 = 2 * Real.cos φ := by
-    rw [hc, hφ]
-    have : 2 * Real.pi / m = 2 * (Real.pi / m) := by ring
-    rw [this, Real.cos_two_mul]
-    ring
-  have hsq : c ^ 2 < 1 := by
-    have hpyth := Real.sin_sq_add_cos_sq (Real.pi / m)
-    have hsinpos : 0 < Real.sin (Real.pi / m) := by
-      apply Real.sin_pos_of_pos_of_lt_pi
-      · positivity
-      · rw [div_lt_iff₀ (by positivity)]
-        have h3 : (3 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm3
-        nlinarith [Real.pi_pos]
-    rw [hc]
-    nlinarith [hsinpos]
-  have hsinm : Real.sin ((m : ℝ) * φ) = 0 := by
-    rw [hφ, show (m : ℝ) * (2 * Real.pi / m) = 2 * Real.pi from by
-      rw [mul_comm, div_mul_cancel₀ _ hm0]]
-    exact Real.sin_two_pi
-  have hcosm : Real.cos ((m : ℝ) * φ) = 1 := by
-    rw [hφ, show (m : ℝ) * (2 * Real.pi / m) = 2 * Real.pi from by
-      rw [mul_comm, div_mul_cancel₀ _ hm0]]
-    exact Real.cos_two_pi
+  have hc : c = -(ζ + ζ⁻¹) / 2 := by
+    rw [hcdef]
+    unfold bilinCoeff
+    rw [if_neg hij, hm, if_neg (by omega : m ≠ 0)]
+  have hT : 4 * c ^ 2 - 2 = ω + ω⁻¹ := by
+    rw [hc, hω_def, ← inv_pow]
+    linear_combination 2 * hζinv
+  have h2c : 2 - 2 * c ^ 2 ≠ 0 := by
+    intro h0
+    have hsq0 : (ζ - ζ⁻¹) ^ 2 = 0 := by
+      rw [hc] at h0
+      linear_combination -2 * h0 - 4 * hζinv
+    have hsub : ζ - ζ⁻¹ = 0 := pow_eq_zero hsq0
+    exact hω1 (by rw [hω_def]; linear_combination ζ * hsub + hζinv)
   set g := reflEnd M i * reflEnd M j with hg
   apply LinearMap.ext
   intro w
-  show (g ^ m) w = (1 : Module.End ℝ (B →₀ ℝ)) w
-  set X : ℕ → ℝ := fun k => formLin M i ((g ^ k) w) with hX
-  set Y : ℕ → ℝ := fun k => formLin M j ((g ^ k) w) with hY
+  show (g ^ m) w = (1 : Module.End GeomField (B →₀ GeomField)) w
+  set X : ℕ → GeomField := fun k => formLin M i ((g ^ k) w)
+  set Y : ℕ → GeomField := fun k => formLin M j ((g ^ k) w)
   have hpow : ∀ k, (g ^ (k + 1)) w = g ((g ^ k) w) := by
     intro k
     rw [pow_succ']
@@ -227,14 +174,14 @@ theorem reflEnd_pair_pow_eq_one {i j : B} (hij : i ≠ j) {m : ℕ}
     show formLin M j ((g ^ (k + 1)) w) = _
     rw [hpow, hg]
     exact formLin_j_pair M i j _
-  have hX2 : ∀ k, X (k + 2) = 2 * Real.cos φ * X (k + 1) - X k := by
+  have hX2 : ∀ k, X (k + 2) = (ω + ω⁻¹) * X (k + 1) - X k := by
     intro k
     have e1 : X (k + 2) = -(X (k + 1)) + 2 * c * Y (k + 1) := hXrec (k + 1)
     have e2 : Y (k + 1) = -(2 * c) * X k + (4 * c ^ 2 - 1) * Y k := hYrec k
     have e3 : X (k + 1) = -(X k) + 2 * c * Y k := hXrec k
     rw [← hT, e1, e2, e3]
     ring
-  have hY2 : ∀ k, Y (k + 2) = 2 * Real.cos φ * Y (k + 1) - Y k := by
+  have hY2 : ∀ k, Y (k + 2) = (ω + ω⁻¹) * Y (k + 1) - Y k := by
     intro k
     have e1 : Y (k + 2) = -(2 * c) * X (k + 1) + (4 * c ^ 2 - 1) * Y (k + 1) :=
       hYrec (k + 1)
@@ -242,21 +189,20 @@ theorem reflEnd_pair_pow_eq_one {i j : B} (hij : i ≠ j) {m : ℕ}
     have e3 : X (k + 1) = -(X k) + 2 * c * Y k := hXrec k
     rw [← hT, e1, e2, e3]
     ring
-  have hXper : X m = X 0 := periodic_of_two_step φ hs m hsinm hcosm X hX2
-  have hYper : Y m = Y 0 := periodic_of_two_step φ hs m hsinm hcosm Y hY2
-  -- the accumulated sums vanish
+  have hXper : X m = X 0 := periodic_of_two_step_laurent ω hω0 hdiff m hωm X hX2
+  have hYper : Y m = Y 0 := periodic_of_two_step_laurent ω hω0 hdiff m hωm Y hY2
   set Sx := ∑ k ∈ Finset.range m, X k with hSx
   set Sy := ∑ k ∈ Finset.range m, Y k with hSy
   have hshiftX : ∑ k ∈ Finset.range m, X (k + 1) = Sx + X m - X 0 := by
     have h1 := Finset.sum_range_succ' X m
     have h2 := Finset.sum_range_succ X m
-    rw [h2] at h1
-    linarith [h1]
+    rw [h2, ← hSx] at h1
+    linear_combination -h1
   have hshiftY : ∑ k ∈ Finset.range m, Y (k + 1) = Sy + Y m - Y 0 := by
     have h1 := Finset.sum_range_succ' Y m
     have h2 := Finset.sum_range_succ Y m
-    rw [h2] at h1
-    linarith [h1]
+    rw [h2, ← hSy] at h1
+    linear_combination -h1
   have hsumX : ∑ k ∈ Finset.range m, X (k + 1) = -Sx + 2 * c * Sy := by
     rw [Finset.sum_congr rfl (fun k _ => hXrec k), Finset.sum_add_distrib,
       Finset.sum_neg_distrib, ← Finset.mul_sum]
@@ -275,12 +221,9 @@ theorem reflEnd_pair_pow_eq_one {i j : B} (hij : i ≠ j) {m : ℕ}
   have hSy0 : Sy = 0 := by
     have hfinal : (2 - 2 * c ^ 2) * Sy = 0 := by
       linear_combination E2 - c * E1
-    rcases mul_eq_zero.mp hfinal with h | h
-    · exact absurd h (ne_of_gt (by nlinarith [hsq]))
-    · exact h
+    exact (mul_eq_zero.mp hfinal).resolve_left h2c
   have hSx0 : Sx = 0 := by
-    linear_combination (1 / 2 : ℝ) * E1 + c * hSy0
-  -- the accumulated action formula
+    linear_combination (1 / 2 : GeomField) * E1 + c * hSy0
   have hform : ∀ k, (g ^ k) w
       = w - Finsupp.single j (2 * ∑ r ∈ Finset.range k, Y r)
           - Finsupp.single i
@@ -308,8 +251,8 @@ theorem reflEnd_pair_pow_eq_one {i j : B} (hij : i ≠ j) {m : ℕ}
 
 /-! ## Full liftability and the payoff -/
 
-/-- **The Coxeter relations hold in the geometric representation of
-EVERY Coxeter matrix.** -/
+/-- **The Coxeter relations hold in the cyclotomic geometric representation of
+every Coxeter matrix.** -/
 theorem reflEnd_isLiftable (M : CoxeterMatrix B) :
     M.IsLiftable (reflEnd M) := by
   intro i j
@@ -329,17 +272,17 @@ theorem reflEnd_isLiftable (M : CoxeterMatrix B) :
 
 variable {W : Type*} [Group W]
 
-/-- The geometric representation of an arbitrary Coxeter system. -/
+/-- The cyclotomic geometric representation of an arbitrary Coxeter system. -/
 noncomputable def geomRepFull (cs : CoxeterSystem M W) :
-    W →* Module.End ℝ (B →₀ ℝ) :=
+    W →* Module.End GeomField (B →₀ GeomField) :=
   cs.lift ⟨reflEnd M, reflEnd_isLiftable M⟩
 
 @[simp] lemma geomRepFull_simple (cs : CoxeterSystem M W) (i : B) :
     geomRepFull cs (cs.simple i) = reflEnd M i :=
   cs.lift_apply_simple (reflEnd_isLiftable M) i
 
-/-- **THE TITS RESIDUE, DISCHARGED IN FULL**: the simple map of every
-Coxeter system is injective. -/
+/-- **Simple-generator injectivity in full generality**: `cs.simple` is
+injective for every Coxeter system. -/
 theorem simple_injective (cs : CoxeterSystem M W) :
     Function.Injective cs.simple := by
   intro i j h
@@ -347,7 +290,7 @@ theorem simple_injective (cs : CoxeterSystem M W) :
   have happ := congrArg (geomRepFull cs) h
   rw [geomRepFull_simple, geomRepFull_simple] at happ
   have hv := congrArg
-    (fun F : Module.End ℝ (B →₀ ℝ) => (F (Finsupp.single i 1)) i) happ
+    (fun F : Module.End GeomField (B →₀ GeomField) => (F (Finsupp.single i 1)) i) happ
   simp only [reflEnd_apply, formLin_single, bilinCoeff_diag,
     Finsupp.sub_apply, Finsupp.single_eq_same] at hv
   rw [Finsupp.single_eq_of_ne hij] at hv
@@ -371,8 +314,8 @@ theorem isReduced_ij_unconditional (cs : CoxeterSystem M W) {i j : B}
     (simple_ne_full cs
       (fun he => by subst he; exact absurd (M.diagonal i ▸ hm) (by norm_num)))
 
-/-- **Braid on the length-rule module at every `M i j = 3` pair of every
-Coxeter system — NO hypothesis.** -/
+/-- **Braid relation on the length-rule module at every `M i j = 3` pair of
+every Coxeter system.** -/
 theorem braid_at_pair_unconditional {R : Type*} [CommRing R]
     (cs : CoxeterSystem M W) {i j : B} (hm : M i j = 3) (h : R)
     (v : W → R) :
@@ -381,8 +324,7 @@ theorem braid_at_pair_unconditional {R : Type*} [CommRing R]
       = mulStep S.Dj h (mulStep S.Di h (mulStep S.Dj h v)) :=
   DihedralCosetStructure.braid_of_dihedral _ h v
 
-/-- **Far commutation at every `M i j = 2` pair of every Coxeter system —
-NO hypothesis.** -/
+/-- **Far commutation at every `M i j = 2` pair of every Coxeter system.** -/
 theorem far_commute_at_pair_unconditional {R : Type*} [CommRing R]
     (cs : CoxeterSystem M W) {i j : B} (hm : M i j = 2) (h : R)
     (v : W → R) :

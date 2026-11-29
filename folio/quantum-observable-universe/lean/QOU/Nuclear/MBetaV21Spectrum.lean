@@ -220,21 +220,19 @@ def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- **`z_D` IS the seminormal `σ₂` diagonal entry `d₁`** — the same rational
 function, not a numerical coincidence at one anchor. -/
-theorem zD_eq_seminormal_d1 (q : ℝ) : zD q = Seminormal.d1 q := rfl
+theorem zD_eq_seminormal_d1 (q : K) : zD q = Seminormal.d1 q := rfl
 
 /-- **Convention D splits the Hecke differential across the `V_(2,1)` diagonal**:
 `z_D + d₂ = h`.  The two seminormal diagonal entries of `σ₂` are `z_D` and
 `h − z_D`. -/
 theorem zD_add_d2_eq_h {q : ℝ} (hq0 : 0 < q) : zD q + Seminormal.d2 q = hq q := by
   rw [zD_eq_seminormal_d1, hq]
-  rw [add_comm] at *
-  have := Seminormal.d1_add_d2 hq0
-  linarith [this]
+  exact Seminormal.d1_add_d2 (ne_of_gt hq0) (by positivity)
 
 /-- **Convention C does not have that property.**  At `q = 4`,
 `z_C = √4/(4+1) = 2/5` while `d₁ = 64/17`. -/
 theorem zC_ne_seminormal_d1_at_four :
-    Real.sqrt 4 / (4 + 1) ≠ Seminormal.d1 4 := by
+    Real.sqrt 4 / (4 + 1) ≠ Seminormal.d1 (4 : ℝ) := by
   have h4 : Real.sqrt 4 = 2 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [h4, Seminormal.d1]
@@ -242,38 +240,38 @@ theorem zC_ne_seminormal_d1_at_four :
 
 /-! ## §6  The braid image does supply a `q`-dependent eigenphase — a different one -/
 
-/-- The explicit inverse of `σ₂` (built from `det σ₂ = −1`, so no `Matrix.inv`). -/
-noncomputable def sigma2inv (q : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  !![-Seminormal.d1 q, Seminormal.bCoupling q;
-     Seminormal.bCoupling q, -Seminormal.d2 q]
+/-- The explicit inverse of `σ₂` (built from `det σ₂ = −1`, so no `Matrix.inv`),
+parameterised by any coupling root `b : K` with `Seminormal.HoefsmitCouplingSq q b`. -/
+def sigma2inv (q b : K) : Matrix (Fin 2) (Fin 2) K :=
+  !![-Seminormal.d1 q, b;
+     b, -Seminormal.d2 q]
 
 /-- It really is the inverse. -/
-theorem sigma2_mul_sigma2inv {q : ℝ} (hq0 : 0 < q) :
-    Seminormal.sigma2 q * sigma2inv q = 1 := by
-  have hb : Seminormal.bCoupling q * Seminormal.bCoupling q
-      = Seminormal.d1 q * Seminormal.d2 q + 1 := by
-    rw [← sq]; exact Seminormal.bCoupling_sq hq0
+theorem sigma2_mul_sigma2inv {q b : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hb : Seminormal.HoefsmitCouplingSq q b) :
+    Seminormal.sigma2 q b * sigma2inv q b = 1 := by
+  have hb' : b * b = Seminormal.d1 q * Seminormal.d2 q + 1 := by
+    rw [← sq]; exact Seminormal.bCoupling_sq hq0 hq2 hb
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Seminormal.sigma2, sigma2inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    nlinarith [hb]
+    simp [Seminormal.sigma2, sigma2inv, Matrix.mul_apply, Fin.sum_univ_two, hb'] <;>
+    ring
 
 /-- `det (σ₁σ₂⁻¹) = 1`: an even-length word, so it meets the determinant half. -/
-theorem det_sigma1_mul_sigma2inv {q : ℝ} (hq0 : 0 < q) :
-    (Seminormal.sigma1 q * sigma2inv q).det = 1 := by
-  have h1 : q ≠ 0 := ne_of_gt hq0
-  have hb : Seminormal.bCoupling q * Seminormal.bCoupling q
-      = Seminormal.d1 q * Seminormal.d2 q + 1 := by
-    rw [← sq]; exact Seminormal.bCoupling_sq hq0
+theorem det_sigma1_mul_sigma2inv {q b : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hb : Seminormal.HoefsmitCouplingSq q b) :
+    (Seminormal.sigma1 q * sigma2inv q b).det = 1 := by
+  have hb' : b * b = Seminormal.d1 q * Seminormal.d2 q + 1 := by
+    rw [← sq]; exact Seminormal.bCoupling_sq hq0 hq2 hb
   rw [Matrix.det_mul, Seminormal.det_sigma1 hq0]
   simp only [sigma2inv, Matrix.det_fin_two_of]
-  nlinarith [hb]
+  linear_combination hb'
 
 /-- The explicit product `σ₁σ₂⁻¹`, mirroring `Seminormal.sigma1_mul_sigma2_eq`. -/
-theorem sigma1_mul_sigma2inv_eq (q : ℝ) :
-    Seminormal.sigma1 q * sigma2inv q
-      = !![q * -Seminormal.d1 q, q * Seminormal.bCoupling q;
-           -q⁻¹ * Seminormal.bCoupling q, -q⁻¹ * -Seminormal.d2 q] := by
+theorem sigma1_mul_sigma2inv_eq (q b : K) :
+    Seminormal.sigma1 q * sigma2inv q b
+      = !![q * -Seminormal.d1 q, q * b;
+           -q⁻¹ * b, -q⁻¹ * -Seminormal.d2 q] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Seminormal.sigma1, sigma2inv, Matrix.mul_apply, Fin.sum_univ_two]
@@ -281,10 +279,8 @@ theorem sigma1_mul_sigma2inv_eq (q : ℝ) :
 /-- **`trace (σ₁σ₂⁻¹) = −1 − h²`** — a genuinely `q`-dependent character, so the
 representation is not short of oscillatory phases.  It is elliptic exactly when
 `h² ≤ 1`. -/
-theorem trace_sigma1_mul_sigma2inv {q : ℝ} (hq0 : 0 < q) :
-    (Seminormal.sigma1 q * sigma2inv q).trace = -1 - hq q ^ 2 := by
-  have h1 : q ≠ 0 := ne_of_gt hq0
-  have h2 : (q ^ 2 + 1) ≠ 0 := by positivity
+theorem trace_sigma1_mul_sigma2inv {q : K} (b : K) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+    (Seminormal.sigma1 q * sigma2inv q b).trace = -1 - hq q ^ 2 := by
   rw [sigma1_mul_sigma2inv_eq, Matrix.trace_fin_two_of,
     Seminormal.d1, Seminormal.d2, hq]
   field_simp
