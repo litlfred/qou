@@ -2113,6 +2113,7 @@ import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.ChainTransfer
 import QOU.Confinement.ChainLocalDP
+import QOU.Confinement.BondRuleGeneralN
 import QOU.Confinement.GamowTellerSpin
 import QOU.Confinement.HyperchargeGradingNoGo
 import QOU.Confinement.IsospinRaisingRoundTrip
