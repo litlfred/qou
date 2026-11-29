@@ -10,4 +10,4 @@ coordinate of the :refterm[Briggs--Klein affine chart]{#briggs-klein-chart} yiel
 \end{equation}
 ```
 
-where $\ln_q(1+t) = \sum_{n=1}^\infty (-1)^{n+1} \frac{t^n}{[n]_q}$ governs the continuous Reeb flow. The integration introduces the factor of $n$ in the denominator, elevating the 1-dimensional path propagation to a geometric volume measure trapping the topological charge.
+where $\ln_q(1+t) = \sum_{n=1}^\infty (-1)^{n+1} \frac{t^n}{[n]_q}$ governs the continuous Reeb flow. Termwise integration of $t^{n-1}$ from $0$ to $z_i$ gives the factor $1/n$.

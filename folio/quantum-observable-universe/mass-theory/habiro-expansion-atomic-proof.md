@@ -50,11 +50,9 @@ at the smallest $m$ where $a_m \neq a_m'$ the polynomial
 $a_m - a_m'$ would be divisible by $1 - u^{m+1}$, but
 $\deg(a_m - a_m') \leq m < m+1 = \deg(1 - u^{m+1})$ — contradiction.
 
-## Computational verification
+## Examples
 
-The symbolic pipeline the formal derivation implements
-the cyclotomic-division algorithm and verifies the corollary for
-the smallest atomic braids:
+For the smallest atomic braids the algorithm gives:
 
 | Braid | $\deg_u p(u)$ | # Habiro terms | $m_{\max}$ | $\sqrt{2 d}$ bound |
 |:------|:-:|:-:|:-:|:-:|
@@ -62,15 +60,9 @@ the smallest atomic braids:
 | neutron $(Z{=}0, N{=}1)$  | $40$  | $9$  | $8$  | $\lceil \sqrt{80} \rceil = 9$   |
 | deuteron $(Z{=}1, N{=}1)$ | $104$ | $14$ | $13$ | $\lceil \sqrt{208} \rceil = 15$ |
 
-Observed $m_{\max}$ saturates the Step-3 bound to within one step,
+In these examples the number of Habiro terms is within one of the Step-3 bound,
 consistent with the cyclotomic structure of $p(u)$ inherited from
-Markov–Jones integrality. Pointwise agreement with the
-canonical-interpolation pipeline at $q_0 \approx 1.1100$ to 50
-decimal digits cross-validates the two paths:
-
-- $\mathrm{tr}_M(\mathrm{proton}, q_0) = 2.12258250945\ldots$
-- $\mathrm{tr}_M(\mathrm{neutron}, q_0) = 1.58939344595\ldots$
-- $\mathrm{tr}_M(\mathrm{deuteron}, q_0) = 0.17743692421\ldots$
+Markov–Jones integrality.
 
 These finite Habiro expansions realise the atomic-braid Markov
 trace as the **finitely-supported** elements of the Habiro ring

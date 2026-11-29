@@ -47,36 +47,7 @@ contributions pair with rank-$(N - \ell)$ contributions under the
 Frobenius integral.  The chirality stratum (S-anti-invariant rank
 $\geq 2$) is self-dual under combined S-reversal and rank inversion.*
 
-> **Refuted on the centre.** The sentence above
-> transports the annihilator duality from $A$ to the *strata*, and the
-> paragraph below reads those strata off the central idempotents
-> $e_\lambda$. On that basis the pairing is **diagonal**, not
-> anti-diagonal, so distinct strata pair to **zero**: for any linear
-> functional $\varphi$,
-> $\varphi(e_\lambda e_\mu) = \varphi(\delta_{\lambda\mu} e_\lambda)$.
-> Measured exactly in $\mathbb{Q}(q)$ at $n = 3$ on the explicit $H_3(q)$
-> central idempotents — all six off-diagonal entries identically $0$, diagonal
-> $\mathrm{diag}(\tau(e_\lambda))$ nonzero, completeness self-test
-> $\sum_\lambda \tau(e_\lambda) = 1$.
-> So each stratum is **self**-dual and the annihilator of a stratum
-> within $Z$ is the span of the *complementary* idempotents — a set
-> complement, not a rank-reindexed stratum. The asserted pairing is
-> identically zero exactly where it claims to be perfect, whenever
-> $\ell \neq N - \ell$.
->
-> **Structural invariant:** this exclusion rests on — mutual annihilation of
-> distinct central primitive idempotents — which holds for *every*
-> linear functional and every $n$. So no choice of filtration and no
-> choice of Frobenius form restores a cross-stratum pairing here, and
-> **supplying the missing $J^\bullet$ bridge would not repair it**:
-> this defect is independent of the Gap note below.
->
-> **Not refuted:** $(J^\ell)^\perp = J^{N - \ell}$ as a statement about
-> the filtration of $A$ itself, which is a different claim and is
-> untouched here; and the *Practical consequence* below, which uses the
-> Wedderburn sum and not this duality. Same defect as
-> [Partial argument for the stratified quantum dilogarithm](#rem:quantum-dilogarithm-stratified-partial-argument)
-> Step 1.
+The duality of strata fails on the centre; see [the remark on strata duality](#rem:spectral-sequence-collapse-strata).
 
 **Practical consequence.**
 *categorical derivation steps need only enumerate central idempotents $e_\lambda$,
@@ -88,17 +59,6 @@ $Z(A) = E_\infty^{0,0}$, so no page of the spectral sequence is
 needed. That is not because the differentials $d_r$ vanish, which
 is not shown.*
 
-> **Gap.** The step above reads a grading of the **centre** by
-> *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
-> :refterm[curvature rank]{#curvature-rank} of **words**. That identification is not stated in the cited
-> proposition, and the three readings of $J^\bullet$ considered in the framework are
-> each excluded: the ideal-power reading is provably $\bot$ above degree $0$
->; the Coxeter-length reading
-> fails a dimension count at $n \leq 3$; and the rewrite-depth reading is
-> identically zero once the [Hecke normal form](#def:hecke-normal-form) fixes $T_w$ as the unique
-> normal-form basis indexed by $S_n$.
-> **Not claimed:** that the proposition's conclusion is false — only that the step
-> it rests on is unestablished, and that the obvious ways to establish it do
-> not work.
+The grading of the centre by partition depth used in this step is not established; see [the remark on strata duality](#rem:spectral-sequence-collapse-strata).
 
 $\square$

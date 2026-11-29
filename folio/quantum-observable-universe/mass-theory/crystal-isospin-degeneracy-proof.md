@@ -61,10 +61,9 @@ $$
 per partition.  Summing against the (sign-independent) Plancherel
 weight $w_\lambda(q = 1) = (f^\lambda)^2 / (3A)!$ yields the claim.
 
-**Conditional corollary (legacy disjoint-product convention).**
+**Conditional corollary (disjoint-product convention).**
 *Suppose tritium and helium-3 are presented by the simplified
-disjoint-product words used by
-the canonical formalism*
+disjoint-product words*
 
 $$
   \tilde\beta_T = \sigma_1\sigma_2\sigma_1^{-1}\sigma_4\sigma_5^{-1}\sigma_4
@@ -81,15 +80,14 @@ $$
   S_{\mathrm{crystal}}(\tilde\beta_T) \;=\; S_{\mathrm{crystal}}(\tilde\beta_{{}^3\mathrm{He}}),
 $$
 
-*matching the fifty-digit evaluation $0.0020612874779541296$ for both channels.*
+*and both sides equal $0.0020612874779541296\ldots$.*
 
 **Caveat — this corollary is *not* a statement about physical
-${}^3\mathrm{H}$ vs. ${}^3\mathrm{He}$.** Under the canonical
-$\bowtie_K$-coupled convention
-the canonical formalism,
+${}^3\mathrm{H}$ vs. ${}^3\mathrm{He}$.** Under the
+$\bowtie_K$-coupled convention,
 ${}^3\mathrm{H}$ has interface types $(pn{=}\bowtie_K,\;nn{=}\sigma^{-1})$
 while ${}^3\mathrm{He}$ has $(pp{=}\sigma,\;pn{=}\bowtie_K)$ — the
 words differ in *interface type*, not just generator signs, so the
-sign-flip proposition does not apply directly.  The legacy
-disjoint-product computation
-artificially erases this isospin asymmetry. $\square$
+sign-flip proposition does not apply directly.  The
+disjoint-product words
+erase this isospin asymmetry. $\square$

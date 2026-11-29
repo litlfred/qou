@@ -20,7 +20,7 @@ product; part 2 gives a *separate squeeze at each prime*.
 local orders $\ordw_v$ land in one common value group $\Gamma$ is not free: it
 is the requirement that the per-place surreal orders be **commensurable** — a
 single coherent birthday filtration spanning every prime and the archimedean
-place $v = \infty$ simultaneously. Without it the sum $\sum_v \ordw_v(f_v)$ does
-not even typecheck. This shared $\Gamma$ is the genuine additional structure the
+place $v = \infty$ simultaneously. Without it the sum $\sum_v \ordw_v(f_v)$ is
+not defined. This shared $\Gamma$ is the genuine additional structure the
 adelic lift exposes
 (a linearly ordered abelian group). $\square$

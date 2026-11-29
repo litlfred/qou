@@ -1,16 +1,15 @@
 *Part (1).*  When $q$ is not a root of unity, the Iwahori--Hecke algebra
 $H_n(R, q)$ is isomorphic to $\mathbb{C}[S_n]$ as an abstract algebra
-(Jimbo's theorem), hence semisimple.  By $q$-Schur--Weyl duality
+(Jimbo's theorem; see \cite{geckpfeiffer2000}), hence semisimple.  By $q$-Schur--Weyl duality \cite{jimbo1986}
 the image of $H_n(R, q)$ in $\mathrm{End}(V^{\otimes n})$ is the
 commutant of $\mathrm{SU}_q(2)$, which is the Temperley--Lieb
 quotient $\mathrm{TL}_n(q)$; the decomposition of $V^{\otimes n}$ is
-the standard result for $\mathrm{SU}_q(2)$, see e.g. Chari--Pressley,
-Chapter 10.  The
+the standard result for $\mathrm{SU}_q(2)$ \cite[Chapter~10]{chari1994guide}.  The
 restriction to partitions with at most two parts reflects
 $\mathrm{rank}(\mathrm{SU}(2)) = 1$: the Young diagrams are at most
 two-rowed.
 
-*Part (2).*  Alexander's theorem guarantees surjectivity of the
+*Part (2).*  Alexander's theorem \cite{alexander1923} guarantees surjectivity of the
 braid closure map $\beta \mapsto \hat{\beta}$.  The Markov trace on
 $H_n(R, q)$ is the unique trace satisfying the Markov property
 $\mathrm{tr}_M(x \sigma_n) = z\,\mathrm{tr}_M(x)$ for

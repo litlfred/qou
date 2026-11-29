@@ -3,7 +3,8 @@ $\delta\mathfrak{S}_q = 0$ with respect to the indicated variable, using
 the non-degeneracy of $\int_A$.
 
 *Item (1): Vary $\int_A$.*
-The gravity term $\mathrm{tr}(q \cdot R_{\int})$ depends on $\int_A$
+The statement takes the categorical Einstein equation as a hypothesis;
+the following variation indicates where it comes from.  The gravity term $\mathrm{tr}(q \cdot R_{\int})$ depends on $\int_A$
 through the Frobenius--Ricci endomorphism $R_{\int}$.  Varying
 $\int_A \mapsto \int_A + \delta\!\int_A$ and requiring
 $\delta\mathfrak{S}_q = 0$ for all $\delta\!\int_A$ gives, by

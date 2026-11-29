@@ -1,6 +1,6 @@
 Write $R = \sum_{i<r} \lambda_i$ for the cells in the rows strictly
 above the corner and $C = \sum_{j<s} \mathrm{colLen}(j)$ for the cells in the
-columns strictly left of it. The argument runs through five steps.
+columns strictly left of it. The argument runs through six steps.
 
 **(L1) The corner's column has height $r+1$.**
 $\mathrm{colLen}(s) = \#\{i : \lambda_i > s\} = \#\{i : \lambda_i \geq

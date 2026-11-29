@@ -1,0 +1,1 @@
+This remark evaluates [the brane-tower decay bound](#prop:brane-tower-q-laplacian-decay) at the aether parameter. At $q_0 \approx 1.110$, $\hbar_q \approx 0.099$ and $q^{-2} \approx 0.812$. Therefore, the geometric ratio $q^{-2} \hbar_q^2 \approx 0.008 \ll 1$. The single-jet term dominates the tower at the $\approx 1\%$ level. Three jet levels suffice for sub-ppm precision.

@@ -21,7 +21,7 @@ of color coordinates
 ([color sector coords](#def:color-sector-coords)), and conjugation by
 elements of $S_5 \setminus S_3$ permutes these copies.
 
-*Item (4)*: the braided monoidal structure of
+*Ground ring.* The braided monoidal structure of
 $\mathrm{Rep}(\mathrm{SU}_q(2))$ is defined over $R[q, q^{-1}]$
 with $30 \in R^{\times}$
 ([Bring's surface is QOU](#prop:brings-is-qou)(1)), and

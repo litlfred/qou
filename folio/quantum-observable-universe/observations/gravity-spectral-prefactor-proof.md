@@ -7,7 +7,7 @@ The remarks [Gravity emergent](#rem:gravity-emergent) and [GR aether geometry](#
 **Corollaries.**
 
 1. *No fitting.* The :refterm[gravitational constant]{#gravitational-constant} $G$ is not an independent parameter. It is strictly the prefactor $\alpha/8m_e$ from the spectral tail. Its numerical value is fixed by Planck-unit normalisation.
-2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#prop:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ must vary identically. At $q_0$, the universal residue must reproduce the empirical Newton constant. This provides a rigid cross-check between the cosmological and microscopic sectors.
+2. *$q$-dependence.* If the residual cyclotomic pole structure ([full pole structure](#prop:full-pole-structure-mass-trace)) varies with $q$, then $G_q$ must vary identically.
 3. *Falsifiability.* Any deviation of the deep-tower mass from $\alpha \cdot \sum_{k \geq 4} \Phi_k$ implies either a new stratum prefactor or a violation of Plancherel completeness.
 
 $\square$

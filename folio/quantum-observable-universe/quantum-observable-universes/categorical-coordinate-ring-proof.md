@@ -1,5 +1,7 @@
-Existence: $S = R[q, q^{-1}][i]/(i^2+1)$ visibly satisfies (1) by
-construction of the Laurent polynomial ring and (2) via $i = $ image
+Existence: $S = R[q, q^{-1}][i]/(i^2+1)$ visibly satisfies the two
+requirements of the proposition — (1) the chart-transition coefficient
+$q^{-1}$ is a unit, by construction of the Laurent polynomial ring, and
+(2) $\rho_p(\iota) = -1$ admits a square root, namely $i$, the image
 of the polynomial generator.  The semidirect-product factorisation
 follows from $\iota \cdot z \cdot \iota^{-1} = z^{-1}$ on
 $\mathbb{G}_m$, which transports through the quantum-plane relation

@@ -18,7 +18,5 @@ The factor $-2$ arises from two sources:
    compensates this doubling in the alternating channel.
 
 At $q = q_0$: $[3]_q \approx 3.044$, giving
-$\beta_2 \approx -6.087$.  The degree-2 binding scale is
-$|\beta_2| \cdot \alpha \approx 6.09 \times 3.74 \approx 22.8$
-MeV, consistent with the strong-force binding energy scale.
+$\beta_2 \approx -6.087$.
 $\square$

@@ -126,6 +126,7 @@ export default chapter({
         "feynman-qou-comparison-table1-data",
         "neutron-proton-mass-splitting",
         "neutron-proton-mass-splitting-proof",
+        "neutron-proton-mass-splitting-comparison",
         "photon-channel-wedderburn-chain",
         "mass-formula-validation",
 
@@ -317,6 +318,7 @@ export default chapter({
         "color-superconductivity-borromean",
         "eos-borromean-cfl",
         "eos-borromean-cfl-proof",
+        "eos-borromean-cfl-comparison",
         "eos-borromean-cfl-table-data",
 
         // — Observable signatures
@@ -363,6 +365,7 @@ export default chapter({
         "entropic-gravity-data",
         "local-substrate-q",
         "local-substrate-q-proof",
+        "local-aether-q-comparison",
         "w-boson-mass-discrepancy",
         "w-boson-mass-discrepancy-table1-data",
         "w-boson-mass-discrepancy-table2-data",
@@ -448,10 +451,12 @@ export default chapter({
         "centered-hecke-variance-positive-interpretation",
         "centered-hecke-variance-positive-table-data",
         "centered-hecke-variance-positive-proof",
+        "centered-hecke-variance-positive-comparison",
         "archimedean-macroscopic-washout",
         "brane-tower-q-laplacian-decay",
         "brane-tower-q-laplacian-decay-interpretation",
         "brane-tower-q-laplacian-decay-proof",
+        "brane-tower-q-laplacian-decay-comparison",
         "cfs-comparison-summary",
       ],
     }),

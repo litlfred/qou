@@ -19,15 +19,4 @@ construction: at each nucleon addition, the pn crossings project
 onto the $(2,2)$ partition, accumulating the Wigner energy step
 by step from $A = 1$.  The Féray–Méliot $q$-Plancherel CLT
 \cite{feray-meliot2012} gives the asymptotic convergence rate
-$O(1/\sqrt{k})$ of the accumulator across Hecke levels.
-
-**Mass table improvement** (N=Z atoms):
-
-| Atom | Before | After | Change |
-|:-----|-------:|------:|-------:|
-| ${}^{10}$B | $+0.012\%$ | $+0.007\%$ | $43\%$ better |
-| ${}^{12}$C | $+0.010\%$ | $+0.006\%$ | $44\%$ better |
-| ${}^{16}$O | $+0.007\%$ | $+0.004\%$ | $47\%$ better |
-| ${}^{40}$Ca | $+0.002\%$ | $+0.001\%$ | $69\%$ better |
-
-$\square$
+$O(1/\sqrt{k})$ of the accumulator across Hecke levels. $\square$

@@ -36,10 +36,4 @@ $\sum_{w} q^{2\,\mathrm{maj}(w) + \mathrm{content}(\lambda(w))}
 = \sum_{\lambda \vdash n} q^{\mathrm{content}(\lambda)} \tilde f^{\lambda}(q^2)
 = q^{n(n-1)/2} S^{\mathrm{bal}}(n; q)$. The $q = 1$ specialisation counts the
 standard Young tableaux, $\sum_{\lambda \vdash n} f^{\lambda} = I(n)$ with
-$f^{\lambda} = \tilde f^{\lambda}(1)$ their number per shape.
-
-**Verification.** For $n = 3, 4$ the identity is also proved by deciding
-the exponent multisets from the computable RSK insertion; exact symbolic verification for $n \leq 8$ (all
-$764$ involutions at $n = 8$) has been carried out, and
-the transfer-operator reconstruction extends the exact cross-checks to
-$n \leq 16$ (hook side) and $n \leq 24$ (at $q = 1$). $\blacksquare$
+$f^{\lambda} = \tilde f^{\lambda}(1)$ their number per shape. $\blacksquare$

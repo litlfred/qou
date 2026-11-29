@@ -8,32 +8,19 @@ $\sum_\lambda w_\lambda(q) \cdot
 \log|\int_{A_\lambda} \rho(\beta_\mathcal{K}) \cdot \mathcal{T}|$ by
 $\mathrm{depth}(\lambda)$ is the canonical :refterm[curvature-rank]{#curvature-rank}
 decomposition of the (logarithmic) :refterm[Frobenius pairing]{#frobenius-pairing}.  The threshold
-$k \geq 4$ is determined by which strata of $Z(H_n(R, q))$ still carry
-a distinguished knot ideal — empirically $k_* = 4$.
+$k \geq 4$ is part of the definition of $\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}$
+and is not derived here.
 
 The total sum is bounded: $\sum_{\lambda \vdash n} w_\lambda(q)$
-is finite for every $n$ and equals $1$ exactly at $q = 1$; at
-$q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) it deviates from $1$ — categorically
-$\sum w_\lambda(q) \approx 1.51$ at $n = 12$
-([boundedness and normalization of Plancherel weights](#prop:plancherel-weight-boundedness)
-remark on q-deformed alternative). Boundedness of $\Phi_k$ follows
+is finite for every $n$ and equals $1$ exactly at $q = 1$; for
+$q \neq 1$ it need not equal $1$
+([boundedness and normalization of Plancherel weights](#prop:plancherel-weight-boundedness),
+remark on the $q$-deformed alternative). Boundedness of $\Phi_k$ follows
 from finiteness of the $w_\lambda(q)$ together with finiteness
 of the per-block log-Frobenius pairings; the absolute-convergence
 constant is $\sup_\lambda w_\lambda(q) \cdot \#\Lambda_k \cdot
 \sup_\lambda |\log|\!\int||$, not $1$ as for the classical
 Plancherel measure.
-
-**Logarithmic control of scale.** *The bare Wedderburn-weighted
-character sum $\sum_\lambda w_\lambda(q) \cdot
-\chi_\lambda(\beta) / \dim_q V_\lambda$ is bounded by a finite
-constant (canonical $\lesssim 2$ at $q_0$ for $n \leq 12$), giving
-a similarly small MeV-scale ceiling — too small for MeV-scale
-binding gaps. Replacing $\chi_\lambda$ with
-$\log|\!\int_{A_\lambda}\!\cdot|$ keeps the Wedderburn weighting
-bounded but lets each block contribute $O(\log|\chi|)$, which can
-be large.  This is how the formula reaches $\sim 30$ MeV
-${}^4\mathrm{He}$ binding from a bounded measure: logarithmic
-unbounding of bounded characters.*
 
 **Comparison with the deprecated bare hook product.**
 *An older form of "Term 7" used the Hopf hook polynomial
@@ -59,16 +46,6 @@ $w_\lambda(1) := (\dim V_\lambda)^2/n!$
 The current proposition uses $w_\lambda(q)$ as the
 q-deformed Wedderburn-block weight, not the Plancherel measure;
 they coincide at $q = 1$.*
-
-**canonical witness.**
-the formal derivation computes
-$\Phi_k$ for D, T, ${}^3\mathrm{He}$, ${}^4\mathrm{He}$, evaluating
-$\chi_\lambda(\beta_\mathrm{atom})$ via Hoefsmit seminormal form
-characters at $q_0$ and summing with the q-deformed Wedderburn weights
-$w_\lambda(q)$.  Compares $\alpha \cdot
-\mathfrak{m}^{\geq 4}_{q,\mathcal{K}}$ to the Coulomb-corrected
-nuclear binding $B_\mathrm{nucl}$ from
-the Coulomb-subtracted binding computation.
 
 > **Open step (centre grading versus word filtration).** The step above reads a grading of the **centre** by
 > *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
