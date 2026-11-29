@@ -93,3 +93,12 @@ The owner's design: the ball grows by one prism shell per tick (R_k = q^k R_0), 
 - **Next:**
   - (e): the c = 2 crossing eigenvalue −q⁻² < 0 is the first counterexample to check against the bond-rule ILP; note the ILP is about chain-word characters.
   - G: capped snub = GC(2,1).
+
+## Progress 20:30Z: #10449 and #10450 merged; first pass on (e)
+- **Merged by rebase:** #10449 (04b9b0d) and #10450 (61eed81).
+- **(e) first pass: ILP versus face positivity.** The two conditions concern different objects.
+  - **QTet face admissibility** is local and carries no sign: triangle inequalities, even perimeter, and Δ_c > 0 for q > 1.
+  - **The #10301 bond-rule ILP** is global: it asks for non-negative two-row Hecke characters of whole chain words. Its feasibility facts come from a probe evaluated at a fixed q pin; they enter only as named hypotheses and must stay out of proofs.
+  - **One direction is shown:** a single photon crossing on c = 2 has eigenvalue −q⁻² < 0 on an admissible face. So face admissibility does not imply a non-negative word character. The same already happens on H_2, where the sign block gives σ ↦ −q⁻¹. Odd powers are negative and even powers positive. [L, elementary]
+  - **Converse untested:** whether every ILP-feasible chain word gives admissible QTet faces needs the word-to-triangulation map. Nobody has defined that map yet; it is the real open step.
+  - **[S] claim:** "ILP coincides with face positivity on even-clasp words" is unproved and is not implied by the eigenvalue signs. A trace mixes channels.
