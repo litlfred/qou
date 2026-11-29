@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T01:42:54Z
-updated_at: 2026-11-29T02:37:23Z
+updated_at: 2026-11-29T03:11:51Z
 ---
 
 Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We should keep an audit of the algorithms that are not linear ... part of a bean to be worked on for computational bottleneck." And: "nature is linear ... It's a rule. That rule may depend on q value, but it is something that can be executed in linear time."
@@ -37,3 +37,9 @@ Owner, 2026-11-29 (thread "Try polytope methods for three particles"): "We shoul
 - Lean QOU.Confinement.ChainLocalDP (a597ba20c): 2-local chain ILP min = left-to-right DP, N|alpha|^2 pair evals; bond rule = 2-state automaton. Sorry-free.
 - B+C (q-simplex + h-adic vertex certificates) at N=3: correct but 188,319 vertex evals vs 15,552 plain (1367 nodes, orders to 20) -- negative cost result, scope (a).
 - OPEN: N=4 rule (exact run in progress), general-N proof, closed form for c(m0,m1), Pb-scale accuracy scaling.
+
+
+## 2026-11-29 correction: the N=3 adjacent-pair bond rule does NOT persist to N=4
+- Thread 'Prove the bond rule for any number of particles' (arb 400-bit, all 432 states): N=4 feasibility is k-independent, but feasible bond patterns are not 'one of each adjacent pair is 2'; (1,1,1) feasible; infeasible = (1,1,3),(1,3,1),(1,3,3),(3,1,2),(3,1,3),(3,3,1),(3,3,3); not mirror-symmetric, not 2-local; ILP optimum 36 at (3,3,3,3;1,1,1).
+- Independent exact cross-check here (rational TL characters at 50-digit q0, /tmp/poly/n4spot.py): 8/8 states agree.
+- So the N=3 2-state rule is a small-N accident (the chi_(5,4) zero on class (3,2,2,1,1) is special to n=9). ChainLocalDP (Lean) still holds as maths, but the physical ILP is NOT shown chain-local for N>=4. OPEN: whether the bond-pattern set is recognised by any bounded-memory automaton (linear time) as N grows.
