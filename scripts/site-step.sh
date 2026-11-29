@@ -48,7 +48,9 @@
 #              cited-result-audit.py --realisations; skill realisation-layers in
 #              folio-assistant-core). Routes match this site: a block at
 #              en/<paper>/#<label>, a Lean declaration at
-#              en/lean/<package>/#/m/<module>/<name>. Skipped, and said, when
+#              en/lean/<package>/#/m/<module>/<name>. Each quoted statement
+#              also gets a PNG snapshot, cropped from its source page (a held
+#              PDF, else the open arXiv copy). Skipped, and said, when
 #              the mounted folio-assistant-sci has no --realisations.
 #   papers     (site) /papers/<slug>/ -> the paper's page en/<slug>/, keeping
 #              ?query#fragment. Files already on gh-pages under papers/ are
@@ -268,7 +270,11 @@ realisations)
   fi
   OUT="$DIR/assets/library/realisations"
   mkdir -p "$OUT"
-  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' >/dev/null
+  # Each quoted statement as printed, a PNG cropped from its source page, when
+  # the mounted audit can (--snapshots): from a PDF the library holds, else the
+  # entry's open arXiv copy, fetched once into build/library-pdf/.
+  SNAP=(); grep -q -- '--snapshots' "$AUDIT" && SNAP=(--snapshots --fetch-open "$ROOT/build/library-pdf")
+  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" >/dev/null
   echo "== site-step realisations: $(find "$OUT" -name '*.json' | wc -l) realisation file(s) -> assets/library/realisations/"
   ;;
 papers)
