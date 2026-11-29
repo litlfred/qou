@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T19:35:04Z
+updated_at: 2026-11-29T19:37:52Z
 parent: qou-e1uf
 ---
 
@@ -60,3 +60,11 @@ STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin
 
 ## Update 2026-11-29 (sharp rate proved)
 - QCltEsseenSharp*.lean: Esseen smoothing inequality; d_Kol ≤ 15·C0 = O(n^{−1/2}) for lawS, Jones δ ≥ 2 and 2cos(π/k), no cited hypothesis. In FMN normalisation constant 120e³ ≈ 2410 vs FMN 76.36; FMNCorollary30 itself still cited (gap is in charFun estimate radius 2eDA, and local-MGF hypothesis).
+
+## Update 2026-11-29 (C1: paper proof, partial Lean)
+Paper proof (agent, not yet formalised), β = 1 − δ⁻², ε = 1/δ, pair word w on window 1..k, χ_i(w)=1 iff chords i, i+1 cross:
+- (A) τ(X_w) = β ∏_{i<k}(β − χ_i) — via conditional expectations F_m (p y p = F(y) p, F(y p z) = θ yz), chord cut/remove expansion.
+- (B) cum(w) = (−1)^{k−1} β ∏ χ_i — partition formula + exponential formula on a path.
+- (C) W_{2k}(k) = (−1)^{k−1} β N_k, N_k = # crossing chains (Lean: topWindow_eq_pairWindow reduces to pair words).
+- (D) N_k = k T_{2k−1}/2^{k−1} — random chords on circle, kernel min(x,y), alternating-volume E_{2k−1}/(2k−1)!. Exact check k ≤ 11 (tl_top_window_crossing_probe.py).
+Lean gaps: conditional expectation on TLFin for (A); partition/Möbius formula for cum for (B); discrete bijection for (D). C2 not attempted.
