@@ -8,9 +8,9 @@ Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}. T
 
 2. **Gauge (vary $\nabla$)**: $\delta\mathfrak{S}_q / \delta\nabla = 0$ yields the *categorical Yang--Mills equation*:
    $$
-     \nabla \star_q F_\nabla + q \cdot [F_\nabla, \star_q F_\nabla] =  J_\psi,
+     d_\nabla \star_q F_\nabla =  \star_q J_\psi,
    $$
-   where $J_\psi = \psi^* \otimes D_\nabla\psi - D_\nabla\psi^* \otimes \psi$ is the matter current.
+   an equation between $\mathrm{End}(A)$-valued $(n-1)$-forms, where $d_\nabla$ is the covariant exterior derivative and the matter current $J_\psi \in \Omega^1(A)$ is defined by $\delta_\nabla \int_A(\psi^* \cdot D_\nabla\psi) = \int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$. In the abelian case it is $d \star F = \star J$, the Ampère--Maxwell law.
 
 3. **Matter (vary $\psi$)**: $\delta\mathfrak{S}_q / \delta\psi = 0$ yields the *:refterm[categorical transport equation]{#categorical-transport}*:
    $$
