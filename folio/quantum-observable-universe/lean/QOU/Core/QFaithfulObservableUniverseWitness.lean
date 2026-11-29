@@ -2121,6 +2121,9 @@ lemma offKL_comp_incKL : offKL ∘ₗ (incKL : (KerIdx → R) →ₗ[R] _) = Lin
   change offKL (secAL (mulAL (eb pq.1.1 ⊗ₜ[R] eb pq.1.2))) = 0 at hz
   rw [hz, sub_zero, offKL_eb_tmul, dif_neg pq.2]
 
+set_option maxHeartbeats 800000 in
+-- The 16-case `forall_fin4` split of the 4x4 basis needs more than the default
+-- 200000 heartbeats; it times out deterministically at the default.
 lemma split_M2 :
     (incKL : (KerIdx → R) →ₗ[R] _) ∘ₗ offKL + secAL ∘ₗ mulAL = LinearMap.id := by
   apply eq_of_eb_tmul; intro i j
