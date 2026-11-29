@@ -25,6 +25,14 @@
      data (exact Laurent-polynomial characters, thread "Prove the bond rule for
      any number of particles") and appear here only as hypotheses.
 
+  4. *One level up.*  With `k ∈ {3, 6}`, a state that is not all-minimal costs at
+     least the floor plus `4` (`floor_add_four_le_cost`).  So if the all-minimal
+     state is infeasible and some state of cost floor `+ 4` (all `k = 3`, one
+     `m = 2`) is feasible, the optimum is `10N` (`isLeast_of_next_level`).  At
+     `N = 5` and `N = 6` the computed feasible sets at `q₀` have this shape,
+     giving `50` and `60` (`optimum_five_of_next_level`,
+     `optimum_six_of_next_level`; computed facts as hypotheses).
+
   General mathematics only: no measured number enters any statement.
 
   Ref: [leitner2026] thread "Prove the bond rule for any number of particles";
@@ -33,6 +41,9 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Order.Bounds.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.BigOperators.Ring.List
 import QOU.Confinement.ChainLocalDP
 
 namespace QOU.Confinement.ChainILPOptimum
@@ -224,5 +235,64 @@ theorem optimum_four_of_minimal_feasible (Feas : List ℕ → List ℕ → Prop)
   isLeast_of_minimal_feasible Feas 4 hrange hmin
 
 end Instances
+
+section NextLevel
+
+/-- **Gap above the floor.**  With every `k ∈ {3, 6}` and every `m ≥ 1`, a state
+that is not all-minimal costs at least `6 · |ks| + 4 · |ms| + 4`. -/
+theorem floor_add_four_le_cost (ks ms : List ℕ) (hk : ∀ k ∈ ks, k = 3 ∨ k = 6)
+    (hm : ∀ m ∈ ms, 1 ≤ m) (hnot : ¬ ((∀ k ∈ ks, k = 3) ∧ (∀ m ∈ ms, m = 1))) :
+    6 * ks.length + 4 * ms.length + 4 ≤ cost ks ms := by
+  have hk3 : ∀ k ∈ ks, 3 ≤ k := fun k h => by rcases hk k h with rfl | rfl <;> omega
+  have h1 := mul_length_le_sum 3 ks hk3
+  have h2 := mul_length_le_sum 1 ms hm
+  have hdvd : 3 ∣ ks.sum :=
+    List.dvd_sum (fun k h => by rcases hk k h with rfl | rfl <;> norm_num)
+  have hne : cost ks ms ≠ 6 * ks.length + 4 * ms.length := fun h =>
+    hnot ((cost_eq_floor_iff ks ms hk3 hm).mp h)
+  unfold cost at hne ⊢
+  omega
+
+/-- **The optimum one level above the floor.**  If every feasible state has
+`k ∈ {3, 6}` and `m ≥ 1`, the all-minimal state is infeasible, and some state of
+cost `6N + 4(N - 1) + 4` is feasible, then the optimum is `6N + 4(N - 1) + 4`,
+that is `10N` for `N ≥ 1`. -/
+theorem isLeast_of_next_level (Feas : List ℕ → List ℕ → Prop) (N : ℕ)
+    (hrange : ∀ ks ms, Feas ks ms → (∀ k ∈ ks, k = 3 ∨ k = 6) ∧ (∀ m ∈ ms, 1 ≤ m))
+    (hnotmin : ¬ Feas (List.replicate N 3) (List.replicate (N - 1) 1))
+    (ks₀ ms₀ : List ℕ) (hks₀ : ks₀.length = N) (hms₀ : ms₀.length = N - 1)
+    (hF₀ : Feas ks₀ ms₀) (hc₀ : cost ks₀ ms₀ = 6 * N + 4 * (N - 1) + 4) :
+    IsLeast (feasibleCosts Feas N) (6 * N + 4 * (N - 1) + 4) := by
+  refine ⟨⟨ks₀, ms₀, hks₀, hms₀, hF₀, hc₀.symm⟩, ?_⟩
+  rintro c ⟨ks, ms, hks, hms, hF, rfl⟩
+  obtain ⟨hk, hm⟩ := hrange ks ms hF
+  have hnot : ¬ ((∀ k ∈ ks, k = 3) ∧ (∀ m ∈ ms, m = 1)) := by
+    rintro ⟨hk3, hm1⟩
+    apply hnotmin
+    rw [List.eq_replicate_iff.mpr ⟨hks, hk3⟩, List.eq_replicate_iff.mpr ⟨hms, hm1⟩] at hF
+    exact hF
+  simpa [hks, hms] using floor_add_four_le_cost ks ms hk hm hnot
+
+/-- **Five particles.**  Given the computed facts (as hypotheses) that the
+all-minimal state is infeasible at `q₀` and `(3,3,3,3,3; 2,1,1,1)` is feasible,
+the optimum is `50`. -/
+theorem optimum_five_of_next_level (Feas : List ℕ → List ℕ → Prop)
+    (hrange : ∀ ks ms, Feas ks ms → (∀ k ∈ ks, k = 3 ∨ k = 6) ∧ (∀ m ∈ ms, 1 ≤ m))
+    (hnotmin : ¬ Feas [3, 3, 3, 3, 3] [1, 1, 1, 1])
+    (hF : Feas [3, 3, 3, 3, 3] [2, 1, 1, 1]) :
+    IsLeast (feasibleCosts Feas 5) 50 :=
+  isLeast_of_next_level Feas 5 hrange hnotmin _ _ rfl rfl hF (by decide)
+
+/-- **Six particles.**  Given the computed facts (as hypotheses) that the
+all-minimal state is infeasible at `q₀` and `(3,…,3; 2,1,1,1,1)` is feasible,
+the optimum is `60`. -/
+theorem optimum_six_of_next_level (Feas : List ℕ → List ℕ → Prop)
+    (hrange : ∀ ks ms, Feas ks ms → (∀ k ∈ ks, k = 3 ∨ k = 6) ∧ (∀ m ∈ ms, 1 ≤ m))
+    (hnotmin : ¬ Feas [3, 3, 3, 3, 3, 3] [1, 1, 1, 1, 1])
+    (hF : Feas [3, 3, 3, 3, 3, 3] [2, 1, 1, 1, 1]) :
+    IsLeast (feasibleCosts Feas 6) 60 :=
+  isLeast_of_next_level Feas 6 hrange hnotmin _ _ rfl rfl hF (by decide)
+
+end NextLevel
 
 end QOU.Confinement.ChainILPOptimum
