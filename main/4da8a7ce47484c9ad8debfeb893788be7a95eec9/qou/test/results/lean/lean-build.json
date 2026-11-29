@@ -1,0 +1,10 @@
+{
+  "schema": "qou-lean-build/v1",
+  "source": "lean/data/index.json",
+  "notBuilt": [],
+  "counts": {
+    "fail": 0,
+    "warn": 0,
+    "pass": 4627
+  }
+}
