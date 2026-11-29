@@ -12,7 +12,7 @@
   ],
   "label": "rem:trace-locality-product-factorisation-check",
   "kind": "remark",
-  "title": "Product factorisation over the normal form: what has been checked",
+  "title": "Product factorisation over the normal form: what is known",
   "interprets": "papers/quantum-observable-universe/blocks/prop-trace-locality-meets-gs-non-locality",
   "cites": [
     "references/wenzl1988"
