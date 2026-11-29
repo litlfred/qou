@@ -52,6 +52,8 @@ EW_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/ElectroweakB
 SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
+MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
+MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 
 # row id -> (status, basis file, verbatim excerpt that must occur in the basis file, gloss)
 ROWS: dict[str, tuple[str, str, str, str]] = {
@@ -59,14 +61,19 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "m_e": ("Calibration", PER_OBS, "CAL-1 anchor", "calibration input 1"),
     "m_p": ("Calibration", PER_OBS, "CAL-2 numerical anchor", "q0 pin; not scored"),
     "m_pi": ("Calibration", "AGENTS.md", "m_π (PDG)", "CAL-3 proxy; calibration input 3"),
-    "m_mu": ("Derived", PER_OBS, '"role": "validation"',
-             "proton-pinned q0 evaluated at the muon; scored as validation, no outstanding hypothesis"),
+    # 2026-11-29: m_mu = m_e Vol(4_1)/hbar_q^2 is CAL-2, which the owner ruled a calibration
+    # (#9952; level one excluded by MuonLevelRatio.level_one_ne_cal2). So the row is not Derived.
+    "m_mu": ("Conditional", MUON_RELATION, "CAL-2 is a calibration (#9952)",
+             "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
+             "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
+             "identity's residual (the 12 would need to be 11.99955)"),
     "m_tau_over_m_e": ("Conditional", KOIDE, "Koide",
                        "conditional on KoideTopologicalProtectionHypothesis"),
     "mk_over_mpi": ("Selected", MK_AUDIT, "selected",
                     "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived "
                     "from meson braid words"),
-    "m_k": ("Selected", MK_AUDIT, "selected", "m_K = (m_K/m_pi) x m_pi pin; inherits the selection"),
+    "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
+                    "m_K/m_pi error; inherits the selection"),
     "m_n": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
             "m_p + m_e + Q_beta; Q_beta conditional on C1-C3"),
     "delta_m_np": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
@@ -99,14 +106,19 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "alpha_legacy_cs": ("Unclassified", "ACCURACY.md", "legacy Witten",
                         "legacy baseline; no corpus artefact classifies it"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                       "(1/2) m_e alpha^2 with Form B alpha; inherits its conditional additive form"),
+                       "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
+                       "-2x the alpha^-1 error; inherits its conditional additive form"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
-                       "(1/2) m_e alpha^2 with Form C alpha; inherits its hypothesis"),
+                       "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
+                       "-2x the alpha^-1 error; inherits its hypothesis"),
     "coulomb_3h_3he": ("Unclassified", "ACCURACY.md", "Bare topological",
                        "nuclear-geometry factor open; not yet classified"),
     "mirror_coulomb": ("Unclassified", "ACCURACY.md", "Mirror-nuclei Coulomb",
                        "not yet classified"),
-    "vsepr": ("Unclassified", "ACCURACY.md", "VSEPR", "Table 3.3b rows; not yet classified"),
+    "vsepr": ("Unclassified", MASTER_ATLAS, 'mpf("458.9")',
+              "Table 3.3b rows; not yet classified. CH4, CO2 and H2S are the fixed angles arccos(-1/3), "
+              "180 and 90 degrees with no q (H2S uses 90 although H2O uses the q-weighted AX2E2 model); "
+              "L_vap uses the empirical literal E_OH = 458.9 kJ/mol"),
     # Table 3.4a
     "beta_tm_rows": ("Unclassified", "ACCURACY.md", "Bare monotone transfer-matrix",
                      "zero-fit proxy; not yet classified"),

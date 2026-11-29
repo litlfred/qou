@@ -548,7 +548,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     elem_rows = [
         _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input 1"),
-        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " (proton $q_0$)"),
+        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (ruled a calibration, #9952) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)"),
         (
             f"| Tau/electron $m_\\tau / m_e$ | `{_fmt_fixed(mtau_pred, 6)}` | "
             f"`{_fmt_fixed(mtau_exp_cod, 2)} ± {_fmt_fixed(mtau_sig_cod, 2)}` | "
@@ -559,7 +559,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)"),
-        _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (inherits $m_K/m_\\pi$; `< 0.002σ`)"),
+        _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)"),
         _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$)"),
         _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`)"),
@@ -727,7 +727,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')}: 4-topology `(1 - h_A^2 α)` loop factor proved; value conditional on `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` |"
+            f"{_st('alpha_form_b')} on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology `(1 - h_A^2 α)` loop factor are proved, and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
@@ -751,13 +751,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Rydberg constant $R_\\infty h c$ (Schwinger Form B) | `{_fmt_fixed(_m(ry_fb['pred']), 9)} eV` | "
             f"`{_fmt_fixed(_m(ry_fb['exp']), 9)} ± 1.5e-11 eV` | `{_fmt_fixed(ry_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(ry_fb_ppb / TEN_9)}` | `{_fmt_fixed(ry_fb_zcomb, 2, signed=True)}σ` ($z_{{\\mathrm{{comb}}}}$) | "
-            f"{_st('rydberg_form_b')}: $\\tfrac{{1}}{{2}}m_e c^2 \\alpha_{{\\mathrm{{EM}}}}^2$ with Form B $\\alpha$ ($\\sigma_{{\\mathrm{{pred}}}} = 0.313\\;\\mathrm{{ppb}}$ from $m_e$) |"
+            f"{_st('rydberg_form_b')}: dependent row, not an independent test (error is $-2\\times$ the Form B $\\alpha^{{-1}}$ error); $\\tfrac{{1}}{{2}}m_e c^2 \\alpha_{{\\mathrm{{EM}}}}^2$ with Form B $\\alpha$ ($\\sigma_{{\\mathrm{{pred}}}} = 0.313\\;\\mathrm{{ppb}}$ from $m_e$) |"
         ),
         (
             f"| Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(ry_fc['pred']), 9)} eV` | "
             f"`{_fmt_fixed(_m(ry_fc['exp']), 9)} ± 1.5e-11 eV` | `{_fmt_fixed(ry_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(ry_fc_ppb / TEN_9)}` | **`{_fmt_fixed(ry_fc_zcomb, 2, signed=True)}σ`** ($z_{{\\mathrm{{comb}}}}$) | "
-            f"{_st('rydberg_form_c')}: two-loop Bloch-$B_3$ Rydberg (within $1\\sigma_{{\\mathrm{{comb}}}}$!) |"
+            f"{_st('rydberg_form_c')}: dependent row, not an independent test (error is $-2\\times$ the Form C $\\alpha^{{-1}}$ error); two-loop Bloch-$B_3$ Rydberg (within $1\\sigma_{{\\mathrm{{comb}}}}$!) |"
         ),
         (
             f"| Bare topological ${{}}^3\\mathrm{{H}}\\text{{--}}{{}}^3\\mathrm{{He}}$ Coulomb | `{_fmt_fixed(coul_dhe, 4)} MeV` | "
@@ -773,13 +773,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
 
     mol_specs = [
-        ("$\\theta(\\mathrm{CH_4})$", "Exact $T_d$ tetrahedral ($4$ single bonds)", "theta_ch4_deg", "°"),
-        ("$\\theta(\\mathrm{CO_2})$", "Exact $D_{\\infty h}$ linear ($2$ double bonds)", "theta_co2_deg", "°"),
+        ("$\\theta(\\mathrm{CH_4})$", "Fixed $T_d$ angle $\\arccos(-1/3)$, no $q$", "theta_ch4_deg", "°"),
+        ("$\\theta(\\mathrm{CO_2})$", "Fixed $D_{\\infty h}$ angle $180°$, no $q$", "theta_co2_deg", "°"),
         ("$\\theta(\\mathrm{NH_3})$", "$C_{3v}$ $AX_3E_1$ ($q$ bond vs $q^3$ lone pair)", "theta_nh3_deg", "°"),
         ("$\\theta(\\mathrm{H_2O})$", "$C_{2v}$ $AX_2E_2$ ($2\\times q$ vs $2\\times q^3$)", "theta_h2o_deg", "°"),
         ("$\\theta(\\mathrm{C_2H_4})$", "$C_{2v}$ planar $AX_3$ ($q^2$ double vs $q$ single)", "theta_c2h4_deg", "°"),
-        ("$\\theta(\\mathrm{H_2S})$", "Orthogonal $p$-orbital baseline", "theta_h2s_deg", "°"),
-        ("$L_{\\mathrm{vap}}(\\mathrm{H_2O})$", "Hydrogen-bond $q$-plaquette enthalpy", "L_h2o_kJmol", " kJ/mol"),
+        ("$\\theta(\\mathrm{H_2S})$", "Fixed $90°$, no $q$ (not the $AX_2E_2$ model used for $\\mathrm{H_2O}$)", "theta_h2s_deg", "°"),
+        ("$L_{\\mathrm{vap}}(\\mathrm{H_2O})$", "$2h_A^2 E_{\\mathrm{OH}}$ ($h_A = q - q^{-1}$) with empirical $E_{\\mathrm{OH}} = 458.9\\;\\mathrm{kJ/mol}$", "L_h2o_kJmol", " kJ/mol"),
     ]
     mol_rows: list[str] = []
     mol_1s = 0
@@ -980,6 +980,29 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(rel_fcc)}` | Gamow sensitivity `{_fmt_fixed(_m(hc['d_log10_T_d_Qalpha_dex_per_MeV']), 2)} dex/MeV` |"
         )
 
+    # ── Pin sensitivity (3.6a): error at the held muon pin, from pred_at_muon_pin ──
+    pin_specs = [
+        ("Muon $m_\\mu$", "m_mu_MeV", "the muon pin itself; $0$ by construction"),
+        ("Proton $m_p$", "m_p_MeV", "the proton pin itself; $0$ at the active pin"),
+        ("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "independent row"),
+        ("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", "dependent: same error as $m_K/m_\\pi$"),
+        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form B)", "alpha_em_inv_form_b", "independent row"),
+        ("$\\alpha_{\\mathrm{EM}}^{-1}$ (Form C)", "alpha_em_inv_form_c_bloch_b3", "Form B plus the two-loop Bloch-$B_3$ term"),
+        ("$R_\\infty h c$ (Form B)", "rydberg_form_b_eV", "dependent: $-2\\times$ the Form B $\\alpha^{-1}$ error"),
+        ("$R_\\infty h c$ (Form C)", "rydberg_form_c_eV", "dependent: $-2\\times$ the Form C $\\alpha^{-1}$ error"),
+        ("$v_{\\mathrm{weak}}$", "v_ew_GeV", "independent row"),
+    ]
+    pin_rows: list[str] = []
+    for p_lbl, p_key, p_note in pin_specs:
+        po_ = obs[p_key]
+        p_exp = _m(po_["exp"])
+        ppb_proton = (_m(po_["pred"]) - p_exp) / p_exp * TEN_9
+        ppb_muon = (_m(po_["pred_at_muon_pin"]) - p_exp) / p_exp * TEN_9
+        pin_rows.append(
+            f"| {p_lbl} | `{_fmt_fixed(ppb_proton, 3, signed=True)} ppb` | `{_fmt_fixed(ppb_muon, 1, signed=True)} ppb` | "
+            f"`{_fmt_fixed(ppb_muon - ppb_proton, 1, signed=True)} ppb` | {p_note} |"
+        )
+
     # ── Section 2: Executive Scorecard Rows ───────────────────────────────────
     all_m_rels = [x["m_rel"] for x in nuclide_records]
     all_b_rels = [x["b_rel"] for x in nuclide_records]
@@ -1053,7 +1076,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`0` ($Q$), `-0.365 ppb` (Form B) / `-0.024 ppb` (Form C), `+0.725 ppb` ($R_\\infty$) | `0.20%` (across non-exact) | "
             f"`0` ($Q$), `{_fmt_ppq(alpha_fc_ppb / TEN_9)}` (Form C), `{_fmt_ppq(alpha_fb_ppb / TEN_9)}` (Form B) | "
             f"`{3 + mol_1s} / 22` ($Q$, Form C $\\alpha_{{\\mathrm{{EM}}}}$, Form C $R_\\infty$, $\\mathrm{{CH_4, CO_2}}$) | `{5 + mol_3s} / 22` (+ Form B $\\alpha_{{\\mathrm{{EM}}}} \\& R_\\infty$) | "
-            f"**Exact** $Q$; **proved 4-topo Form B** (`-2.38σ`), **cond. Form C** (`-0.16σ`), **Seifert CS** (`-24.5 ppb`), **$R_\\infty$** (`+0.725 ppb`) | "
+            f"**Exact** $Q$; **cond. Form B** (`-2.38σ`, 4-topo loop factor proved), **cond. Form C** (`-0.16σ`), **Seifert CS** (`-24.5 ppb`), **$R_\\infty$** (`+0.725 ppb`) | "
             f"$Q$ exact (`0 ppQ`); Form B `3.65e5 ppQ`, Form C `2.41e4 ppQ` | {_group(cat3_pairs)}; 1-loop $h_A^2$ factor proved |"
         ),
         (
@@ -1070,7 +1093,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_median(dex_open), 2)} dex` (`+0.044 dex` ${{}}^{{210}}\\mathrm{{Po}}$ MJ); `{_fmt_fixed(_median(all_alpha_rels) * HUNDRED, 1)}%` ($Q_\\alpha$) | `{_fmt_ppq(_median(all_alpha_rels))}` | "
             f"`0 / {len(alpha_records)}` | `0 / {len(alpha_records)}` | "
             f"**Strong WKB + $N=126$ preformation** (`10.6%` $T_{{1/2}}$); **derived heavy $Q_\\alpha$ open** (`3–48 dex`) | "
-            f"**Not at `1 ppQ`** | Derived WKB/MJ; Open heavy $Q_\\alpha$ |"
+            f"**Not at `1 ppQ`** | WKB/MJ at measured $Q_\\alpha^{{\\mathrm{{AME}}}}$ (input, not derived); Open heavy $Q_\\alpha$ |"
         ),
     ]
     _exec_derived = [
@@ -1155,6 +1178,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "VEW_REL_PPB": _fmt_fixed(vew_ppb, 2, signed=True),
         "VEW_PULL": _fmt_fixed(vew_pull, 2, signed=True),
         "ALPHA_GAMOW_ROWS": "\n".join(alpha_gamow_rows),
+        "PIN_SENSITIVITY_ROWS": "\n".join(pin_rows),
         "N_ALPHA_TOTAL": f"{len(alpha_records):,}",
         "ALPHA_DERIVED_ROWS": "\n".join(alpha_derived_rows),
         "N_TOTAL_ISOTOPES": f"{int(mt['summary']['total_isotopes']):,}",

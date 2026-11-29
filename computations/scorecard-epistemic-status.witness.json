@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T01:25:36.236428+00:00",
-  "commitSha": "151957d3b03354a5b1d44baadca57bb361359acd",
+  "computedAt": "2026-11-29T10:17:14.543986+00:00",
+  "commitSha": "84c93f9fc7625c50e92a43f91feb37a0a3e76926",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "cad1da3ab8bf",
-  "scriptCommitSha": "405c56708499c1521378491d2f0d7ac992f8b8ee",
+  "scriptHash": "138af5b3c0d0",
+  "scriptCommitSha": "84c93f9fc7625c50e92a43f91feb37a0a3e76926",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -68,10 +68,10 @@
         "gloss": "CAL-3 proxy; calibration input 3"
       },
       "m_mu": {
-        "status": "Derived",
-        "basis": "computations/per-observable-100x-status.witness.json",
-        "basis_excerpt": "\"role\": \"validation\"",
-        "gloss": "proton-pinned q0 evaluated at the muon; scored as validation, no outstanding hypothesis"
+        "status": "Conditional",
+        "basis": "docs/audits/2026-11-28-muon-mass-relation.md",
+        "basis_excerpt": "CAL-2 is a calibration (#9952)",
+        "gloss": "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that identity's residual (the 12 would need to be 11.99955)"
       },
       "m_tau_over_m_e": {
         "status": "Conditional",
@@ -89,7 +89,7 @@
         "status": "Selected",
         "basis": "docs/audits/2026-11-20-mk-mpi-derivation-status.md",
         "basis_excerpt": "selected",
-        "gloss": "m_K = (m_K/m_pi) x m_pi pin; inherits the selection"
+        "gloss": "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the m_K/m_pi error; inherits the selection"
       },
       "m_n": {
         "status": "Conditional",
@@ -155,13 +155,13 @@
         "status": "Conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "(1/2) m_e alpha^2 with Form B alpha; inherits its conditional additive form"
+        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; inherits its conditional additive form"
       },
       "rydberg_form_c": {
         "status": "Conditional",
         "basis": "computations/alpha-em-schwinger-ladder.witness.json",
         "basis_excerpt": "AlphaEmTwoLoopBlochSchwingerClass",
-        "gloss": "(1/2) m_e alpha^2 with Form C alpha; inherits its hypothesis"
+        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is -2x the alpha^-1 error; inherits its hypothesis"
       },
       "coulomb_3h_3he": {
         "status": "Unclassified",
@@ -177,9 +177,9 @@
       },
       "vsepr": {
         "status": "Unclassified",
-        "basis": "ACCURACY.md",
-        "basis_excerpt": "VSEPR",
-        "gloss": "Table 3.3b rows; not yet classified"
+        "basis": "computations/master_atlas_jacobian_80dps.py",
+        "basis_excerpt": "mpf(\"458.9\")",
+        "gloss": "Table 3.3b rows; not yet classified. CH4, CO2 and H2S are the fixed angles arccos(-1/3), 180 and 90 degrees with no q (H2S uses 90 although H2O uses the q-weighted AX2E2 model); L_vap uses the empirical literal E_OH = 458.9 kJ/mol"
       },
       "beta_tm_rows": {
         "status": "Unclassified",
@@ -202,9 +202,9 @@
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 2,
+      "Derived": 1,
       "Selected": 3,
-      "Conditional": 11,
+      "Conditional": 12,
       "Unclassified": 6
     }
   },
