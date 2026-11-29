@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
-updated_at: 2026-11-29T15:26:26Z
+updated_at: 2026-11-29T15:35:31Z
 ---
 
 Found in thread 'Model JWST little red dots as aeon relics' (2026-11-28). predicted-spectra/shell-structure-eigenvalues-proof.md says binding ∝ λ₊^{-n} = q^{-n} 'approximates 1/n² over n = 1..7' and 'reproduces the Rydberg formula to the precision of low-n hydrogen spectroscopy'. At the proton pin q0 = 1.10997858…, the ratios E_bind(n)/E_bind(1) = q^{-(n-1)} are 0.901, 0.812, 0.731, 0.659, 0.594, 0.535 for n = 2..7, against Rydberg 0.25, 0.111, 0.0625, 0.04, 0.0278, 0.0204 (mpmath). An exponential cannot match a power law over that range. No QA sidecar entry flags it. Content change needs owner approval (2026-09-07 ask-first rule). Blocks any 'what does hydrogen at another q look like' comparison.
@@ -25,3 +25,7 @@ Survey 2026-11-28: three routes disagree. R1 (T^n, q^{-n}) claim false; R2 (Seif
 
 ## 2026-11-29 — gap drain partial (branch claude/gap-ezhl-rydberg-2026-11-29, 67fcd723afd)
 RydbergScaleDegrees.lean (sorry-free, lean-direct exit 0): the degree inputs −2/−1 reduce to the ratio a = 2b, which is proved equivalent to Pauli's reciprocal law (reciprocal_forces_doubled_degree); for a = 2b the minimum is −κ²/(4τn²) independent of b (rydberg_doubled_degree). Still open: (1) derive the reciprocal law / ratio 2 from the Hecke algebra (Garside half-twist reading rejected as a fit); (2) why the kinetic coefficient is K = τ(4C+1). Report: /mnt/project-files/gap-drain-2026-11-29/qou-ezhl/report.md.
+
+
+## 2026-11-29 round 2 (merged in #10351, d76147237bb)
+halfTwist_eigen_of_fullTwist, doubled_degree_of_square, affine_casimir_eq_sq_iff, affine_casimir_vanishes_iff (RydbergScaleDegrees.lean). Ratio 2 is forced iff Coulomb term = square root of the kinetic full twist and s-degree = q-exponent (still a choice). The +1 in K = τ(4C+1) is the normalisation vanishing at the dot-action fixed point m = −1. Next: (i) is the half twist the unique non-central square root of the full twist per block (start V_(2,1))? (ii) a q-grading giving the kinetic element degree 2; (iii) does K ≥ 0 with equality off the dominant chamber force vanishing at m = −1. Report: /mnt/project-files/gap-drain-2026-11-29/qou-ezhl/report-round2.md.
