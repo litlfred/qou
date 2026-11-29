@@ -405,7 +405,8 @@ theorem sum_sq_finrank_hwSpace_le (q : L) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0
     intro μ
     by_cases h : IsDom μ.1
     · simp only [g, dif_pos h]
-      rw [partitionShape_toRowCap, ← Nat.card_eq_fintype_card]
+      rw [partitionShape_toRowCap, ← Nat.card_eq_fintype_card,
+        ← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
       exact Nat.pow_le_pow_left (finrank_hwSpace_le_numSYT q hq hq2 hgen m μ.1 h) 2
     · simp only [g, dif_neg h]
       have : hwSpace q m μ.1 = ⊥ := by

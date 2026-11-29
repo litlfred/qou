@@ -167,7 +167,7 @@ noncomputable def sytEquiv (μ : YoungDiagram) : SYTe μ ≃ StandardYoungTablea
 /-- The number of `SYTe μ` is the corpus's `#SYT(μ)`. -/
 theorem card_SYTe (μ : YoungDiagram) :
     Fintype.card (SYTe μ) = numStandardYoungTableaux μ := by
-  rw [numStandardYoungTableaux, ← Nat.card_eq_fintype_card]
+  rw [numStandardYoungTableaux_eq_natCard, ← Nat.card_eq_fintype_card]
   exact Nat.card_congr (sytEquiv μ)
 
 /-- **`maj` generating function at `q = 1`:** `∑_{T ∈ SYT(μ)} 1^{maj T} = #SYT(μ)`. -/

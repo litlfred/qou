@@ -872,7 +872,7 @@ theorem numSYT_le_finrank_seminormalSpan {k : Type} [Field k] [CharZero k] (μ :
   have hcard : Module.finrank k (Submodule.span k (Set.range (fun T => (b T).v)))
       = Fintype.card (QOU.BraidKnot.StandardYoungTableau μ) := finrank_span_eq_card hb
   have hnum : numSYT μ = Fintype.card (QOU.BraidKnot.StandardYoungTableau μ) := by
-    rw [numSYT, Nat.card_eq_fintype_card]
+    rw [numSYT_eq_natCard, Nat.card_eq_fintype_card]
   rw [hnum, ← hcard]
   exact Submodule.finrank_mono hsub
 

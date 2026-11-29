@@ -89,7 +89,8 @@ noncomputable def dLambda {n : ℕ} (lam : Partition n) : ℕ := Fintype.card (S
 (`QOU.Mathlib`'s `Nat.card`).  `Nat.card` and `Fintype.card` coincide on a `Fintype`. -/
 theorem numSYT_eq_numStandardYoungTableaux (μ : YoungDiagram) :
     numSYT μ = numStandardYoungTableaux μ := by
-  unfold numSYT numStandardYoungTableaux
+  rw [QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
+  unfold numSYT
   exact (Nat.card_eq_fintype_card).symm
 
 /-- `dLambda λ` (this file's `Fintype.card`) equals `QOU.Mathlib.dimSYT λ` (its `Nat.card`), so the

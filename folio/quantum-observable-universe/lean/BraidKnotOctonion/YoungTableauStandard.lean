@@ -607,7 +607,7 @@ theorem skew_le_straight (k : ℕ) :
       ≤ (∑ p : Nat.Partition k, dimSYT p) := by
   refine Finset.sum_le_sum (fun p _ => ?_)
   by_cases h : mu21 ≤ partitionShape p
-  · rw [fDimSkew_of_le h]
+  · rw [fDimSkew_of_le h, dimSYT, QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
     exact card_skew_le_card_straight h
   · rw [fDimSkew_of_not_le h]
     exact Nat.zero_le _

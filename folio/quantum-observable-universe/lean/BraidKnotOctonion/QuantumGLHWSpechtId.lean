@@ -61,7 +61,7 @@ theorem trace_seminormalRep_test (q : L) (hq : q ≠ 0)
   rw [hW, AlgEquiv.apply_symm_apply, ← hlam]
   by_cases h : lam = ν
   · subst h
-    rw [Pi.single_eq_same, Matrix.trace_one, if_pos rfl, numStandardYoungTableaux,
+    rw [Pi.single_eq_same, Matrix.trace_one, if_pos rfl, numStandardYoungTableaux_eq_natCard,
       Nat.card_eq_fintype_card]
   · rw [Pi.single_eq_of_ne h, Matrix.trace_zero,
       if_neg fun e => h (partitionShape_injective e)]
@@ -779,7 +779,7 @@ theorem exists_hwSpace_equiv_specht (q : L) (hq : q ≠ 0)
   have hdim : Module.finrank L (hwSpace q m μ)
       = Module.finrank L (StandardYoungTableau (rowDiagram μ hμ) → L) := by
     rw [finrank_hwSpace_eq_numSYT q hq hgen m μ hμ hs, Module.finrank_fintype_fun_eq_card,
-      numStandardYoungTableaux, Nat.card_eq_fintype_card]
+      numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
   have h₂ : Function.Surjective ρ₂ := by
     intro M
     have : LinearMap.toMatrix' M ∈ ρ.range := by
