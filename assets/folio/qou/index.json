@@ -40448,6 +40448,11 @@
           "size": "9.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/GluedSphereKnotsTransfer.lean",
+          "bytes": 16023,
+          "size": "15.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/HqBiFiltration/BiFiltration.lean",
           "bytes": 5201,
           "size": "5.1 KB"
@@ -40466,6 +40471,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/IcosahedralExtensions.lean",
           "bytes": 2066,
           "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/IcosahedronFrames.lean",
+          "bytes": 5591,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/IdentityTheorem.lean",
