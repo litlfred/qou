@@ -52,6 +52,8 @@ export default chapter({
         "calibration-algebraic-mass-intro",
         "mass-element-nf",
         "calibration-inputs",
+        "rem-cal2-carrier-stokes-relation",
+        "rem-vol41-from-connector",
         "three-calibration-inputs",
         "three-parameters-wedderburn",
         "three-parameters-wedderburn-context",
