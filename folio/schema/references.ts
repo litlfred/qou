@@ -413,6 +413,28 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "leitner2005" },
   { id: "leitner2006" },
   { id: "luweinstein1990" },
+  // the dissertation's own bibliography, [1]-[24] (2026-11-28)
+  { id: "abe1977" },
+  { id: "cannasdasilvaweinstein1999" },
+  { id: "cortinas2000" },
+  { id: "demazuregabriel1980" },
+  { id: "dieudonne1973" },
+  { id: "frohlich1968" },
+  { id: "degraaf2000" },
+  { id: "gerstenhaber1964" },
+  { id: "gerstenhaberschack1988" },
+  { id: "gerstenhaberschack1992" },
+  { id: "gerstenhaber1963" },
+  { id: "helsloot1991" },
+  { id: "jantzen2003" },
+  { id: "korogodskisoibelman1998" },
+  { id: "lazard1975" },
+  { id: "li2002" },
+  { id: "manin1963" },
+  { id: "mora1994" },
+  { id: "serre1965" },
+  { id: "sweedler1969" },
+  { id: "yekutieli2003" },
 
   // ── Schrijver 1986 ────────────────────────────────────────────
   { id: "schrijver1986theory" },
@@ -2124,7 +2146,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Bokut & Shiao — GS bases for Coxeter groups ───────────────
   // Added 2026-08-09: this refid was DANGLING. `[bokut2001]` is cited at
   // QOU/Archimedean/MassGapGm.lean:46 and the work is named in the
-  // References block of UGB/GrobnerShirshov/HeckeGS.lean, with no entry
+  // References block of QOU/GrobnerShirshov/HeckeGS.lean, with no entry
   // here. Bibliographic data taken from three independent bibliographies
   // in the 2026-08-09 upload batch (library/arxiv-0910.0096v1/0910.0096v1.pdf ref [4],
   // library/arxiv-1808.05026v1/1808.05026v1.pdf ref [3], library/fd58d8e18…pdf ref [3]),
@@ -3128,6 +3150,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "abel1823" },
   { id: "beem-dimofte-pasquetti2014" },
   { id: "garoufalidis-kashaev2017" },
+  // The bibliography of Leitner & Pawloski, arXiv:math/0409565v2 (the
+  // unital-groebner-bases paper), restored 2026-11-28.
+  { id: "adamsloustaunau1994" },
+  { id: "madlenerreinert1993" },
   { id: "goedel1930" },
   { id: "loeb1955" },
   { id: "lawvere1969" },
@@ -3350,6 +3376,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cui2016thesis" },
   { id: "blatt-vorderobermeier2019" },
   { id: "silliman1963" },
+
+  // ── Literary epigraphs (enter no proof) ──────────────────────
+  { id: "rucker2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

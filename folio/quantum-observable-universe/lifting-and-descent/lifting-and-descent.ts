@@ -134,6 +134,9 @@ export default chapter({
         "global-gluing-interpretation",
         "ordering-jet-compatibility",
         "ordering-jet-compatibility-proof",
+        // Moved here from unital-groebner-bases (owner ruling 2026-11-28).
+        "jet-stratified-reduction",
+        "jet-stratified-benchmark",
       ],
     }),
 

@@ -13,9 +13,13 @@
   ],
   "label": "sec:ugb-motivation",
   "kind": "prose",
+  "cites": [
+    "references/adamsloustaunau1994"
+  ],
   "text": "ugb-intro.md",
   "meta": {
-    "position": "opening"
+    "position": "opening",
+    "paperLocation": "§1, p. 1"
   },
   "provenance": "authored"
 }

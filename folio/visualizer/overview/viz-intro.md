@@ -25,5 +25,4 @@ cross-references and renders them through specialized visualization modes:
   1673 cycloid tautochrone with evolute cheek constraints.
 
 - **Dependency graph** — the content-object DAG, showing how definitions,
-  theorems, and conjectures depend on each other, with formalization status
-  overlaid from the Lean build.
+  theorems, and conjectures depend on each other, with formal verification status overlaid on each node.

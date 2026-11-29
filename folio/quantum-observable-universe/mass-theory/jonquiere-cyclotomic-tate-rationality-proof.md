@@ -95,8 +95,7 @@ $$
 
 ### canonical structural verification at 50 dps
 
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/jonquiere-cyclotomic-general.witness.json):
+the canonical formalism:
 
 Verified at $n \in \{2, 3, 4, 5\}$ and $K \in \{3, 4, 5, 6, 7\}$ —
 20 combinations.  Max residual $4.0 \times 10^{-51}$. $\square$
