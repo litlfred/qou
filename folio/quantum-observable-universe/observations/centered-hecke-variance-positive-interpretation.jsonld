@@ -13,7 +13,7 @@
   ],
   "label": "rem:centered-hecke-variance-positive-interpretation",
   "kind": "remark",
-  "title": "Non-degeneracy of the q-CLT limit from positive centred variance",
+  "title": "Non-degeneracy of the fluctuation limit from positive centred variance",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-centered-hecke-variance-positive"
   ],

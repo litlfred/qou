@@ -1356,6 +1356,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Féray-Méliot 2012 (q-Plancherel CLT) ──────────────────────
   { id: "feray-meliot2012" },
+  { id: "feray-meliot-nikeghbali2019" },
 
   // ── Satuła et al. 1997 (Wigner energy in nuclei) ──────────────
   { id: "satula1997" },
@@ -3380,6 +3381,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cui2016thesis" },
   { id: "blatt-vorderobermeier2019" },
   { id: "silliman1963" },
+
+  // ── Quantum Berry–Esseen and concentration for lattice states (cited results, 2026-11-29) ──
+  { id: "brandao-cramer2015" },
+  { id: "anshu2016" },
+  { id: "kuwahara-saito2020" },
 
   // ── Literary epigraphs (enter no proof) ──────────────────────
   { id: "rucker2012" },
