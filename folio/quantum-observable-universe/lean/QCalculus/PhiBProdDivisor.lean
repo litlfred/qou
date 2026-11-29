@@ -1,4 +1,4 @@
-import QCalculus.PhiBProd
+import QOU.Transcendental.QCalculus.PhiBProd
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 /-!

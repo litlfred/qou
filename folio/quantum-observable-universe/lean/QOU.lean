@@ -87,7 +87,9 @@ import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QuantumDilogarithmInfinite
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral
-import QCalculus.PhiBProd
+import QCalculus.ModularDoubleShiftCocycle
+import QOU.Transcendental.QCalculus.PhiBProd
+import QOU.Transcendental.MathlibExt.PolylogarithmReal
 import QCalculus.PhiBFibreExtension
 import MathlibExt.YekutieliIntegration
 import CompactQuantumMetrics.SDP
@@ -150,7 +152,7 @@ import QOU.MassTheory.StrandEndMergeCeiling
 -- infrastructure that closes PI-2 of QOU.Mathlib.HadamardFactorization.
 -- Sorry-free, so it is wired here for CI type-checking (unlike
 -- HadamardFactorization itself, which still carries PI-3 / the full theorem).
-import MathlibExt.WeierstrassFactorEstimate
+import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 -- Algebraic skeleton of the Dimofte-Garoufalidis 1-loop invariant: the shape
 -- identity ζ+ζ'+ζ''=0, the CUSP-NUMBER-FREE degeneracy of the edge rows, the
 -- lattice-basis determinant lemmas, and the proof that the per-cusp factor
@@ -160,11 +162,11 @@ import MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
 -- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
-import MathlibExt.BorelCaratheodory
+import QOU.Transcendental.MathlibExt.BorelCaratheodory
 -- Scoping check for the Hadamard chain: phiBProd is a RATIO whose denominator
 -- factor vanishes at an explicit point for every b /= 0, so it is not entire and
 -- IsEntireOfOrderLE cannot be assumed for it. Sorry-free.
-import QCalculus.HadamardApplicability
+import QOU.Transcendental.QCalculus.HadamardApplicability
 -- Littlewood-Richardson coefficients c^nu_{lambda mu} as a count of LR tableaux
 -- (decidable; small values by kernel `decide`). Sorry-free.
 import MathlibExt.LittlewoodRichardson
@@ -1091,7 +1093,7 @@ import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly
 import MathlibExt.FiveTwoSaddleSumRule
-import QCalculus.FiveTwoComplexPentagon
+import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
 import QOU.Transcendental.Nuclear.FiveTwoFlattenedPentagon
 import QOU.Nuclear.FiveTwoOhtsukiCriticalPoint
 import QOU.Nuclear.FiveTwoDTSpectrumSplit
@@ -1398,25 +1400,25 @@ import MathlibExt.QGevreyOrder
 -- Elliptic divisor-degree scaffold (epic qou-lbth / bean qou-toqt, brick PI-2):
 -- Liouville's third theorem (Σ ord = 0) stated open; f'/f-periodicity + divisor-
 -- lattice-periodicity bricks proved sorry-free.
-import MathlibExt.EllipticDivisorDegree
-import MathlibExt.EllipticAnnulusDescent
-import MathlibExt.ArgumentPrincipleAnnulus
-import MathlibExt.EllipticAnnulusWinding
-import MathlibExt.LiouvilleThird
-import MathlibExt.HadamardFactorization
-import MathlibExt.JensenZeroCounting
-import MathlibExt.ExponentOfConvergence
-import MathlibExt.HadamardZeroFree
+import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
+import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
+import QOU.Transcendental.MathlibExt.ArgumentPrincipleAnnulus
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.LiouvilleThird
+import QOU.Transcendental.MathlibExt.HadamardFactorization
+import QOU.Transcendental.MathlibExt.JensenZeroCounting
+import QOU.Transcendental.MathlibExt.ExponentOfConvergence
+import QOU.Transcendental.MathlibExt.HadamardZeroFree
 import MathlibExt.C1GevreyLinearCoeff
-import QCalculus.CanonicalProductGrowth
-import QCalculus.HadamardQuotient
-import QCalculus.HadamardMinimumModulus
-import QCalculus.HadamardAssembly
+import QOU.Transcendental.QCalculus.CanonicalProductGrowth
+import QOU.Transcendental.QCalculus.HadamardQuotient
+import QOU.Transcendental.QCalculus.HadamardMinimumModulus
+import QOU.Transcendental.QCalculus.HadamardAssembly
 -- Argument-principle scaffold (epic qou-lbth / bean qou-bmyx, brick PI-3):
 -- (1/2πi)∮ f'/f = #zeros − #poles stated open (residue-of-logDeriv = order is the
 -- Mathlib gap); #zeros−#poles=Σ ord counting brick + 2πi≠0 proved sorry-free.
 -- lean-direct exit 0 (3 intended sorries on the deep theorems); lake build QOU is CI gate.
-import MathlibExt.ArgumentPrinciple
+import QOU.Transcendental.MathlibExt.ArgumentPrinciple
 -- Identity-I / RSK infrastructure (verified library files; wired in for CI build coverage).
 import HeckeTemperleyLieb.PartitionListBridge
 import BraidKnotOctonion.PartitionsOfBridge
@@ -1674,7 +1676,7 @@ import MathlibExt.RothHeightBound
 -- single root, connecting Mathlib's circleAverage_log_norm_sub_const_eq_posLog to
 -- mahlerMeasure.  Cornerstone of the Jensen form, and the measurement that reversed this
 -- arc's recommendation from "bare-hands Gelfond" to "fill the bridge upstream".
-import MathlibExt.MahlerJensen
+import QOU.Transcendental.MathlibExt.MahlerJensen
 -- Heights of a disjoint-variable product.  For separated variables the coefficients of a
 -- product ARE the products of the coefficients, so the height is exactly multiplicative —
 -- which makes the height half of Roth's induction step elementary rather than a Gelfond

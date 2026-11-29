@@ -114,7 +114,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Degree.Definitions
-import MathlibExt.WeierstrassFactorEstimate
+import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 
 namespace QOU.Mathlib.HadamardFactorization
 
