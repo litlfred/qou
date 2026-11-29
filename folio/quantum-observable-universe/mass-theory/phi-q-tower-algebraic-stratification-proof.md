@@ -1,9 +1,19 @@
-1. **Algebraic stratification exists.** For each $S$, $\beta_S$ is
-   a well-defined element of the :refterm[braid group]{#braid-group} $B_n$ (skein-smoothing
-   commutes with the braid-group structure). The image
-   $\rho(\beta_S)$ in $H_n(R, q)$ is an explicit Laurent polynomial
-   in the Hecke generators. *Direct from the definition of
-   skein smoothing.*
+Throughout, $\Phi_q$ denotes the quantum dilogarithm of the
+[mass endomorphism tower](#prop:mass-endomorphism-tower),
+$\Phi_q(x) = \prod_{k \geq 1} (1 - q^{-k} x)^{-1}$, read as a formal
+power series in $x$.
+
+1. **Algebraic stratification exists.** Fix a braid word for $\beta$
+   and, for a set $S$ of its letters, let $\beta_S$ be the word obtained
+   by the oriented skein smoothing $L_\pm \mapsto L_0$ at the crossings
+   in $S$. In a braid diagram both strands at a crossing
+   $\sigma_i^{\pm 1}$ run downward, so the oriented smoothing replaces
+   the letter by two vertical strands, that is, deletes it. Hence
+   $\beta_S$ is again a word in the generators of the
+   :refterm[braid group]{#braid-group} $B_n$, and its image
+   $\rho(\beta_S)$ in $H_n(R, q)$ is the corresponding product of
+   Hecke generators and their inverses, an explicit element of
+   $H_n(R, q)$.
 
 2. **The mass formula sums over levels.** Per the
    [mass endomorphism tower](#prop:mass-endomorphism-tower)
@@ -23,18 +33,22 @@
    or pair. Iteration covers all higher orders.
    *This step is an argument, not a proof: it is the hypothesis of the
    proposition, expressed algebraically as a regrouping in which the level-$\geq 3$ sum, minus
-   the lower-stratum corrections, lies in the next-jet-level submodule $J$. The truncated product
-   $\Phi_q(x) = \prod_m (1 - q^m x)$ vanishes only where $q^m x = 1$ for some
-   $m$, so ascension cannot mean that the
+   the lower-stratum corrections, lies in the next-jet-level submodule $J$. Every truncation
+   $\prod_{k=1}^{K} (1 - q^{-k} x)^{-1}$ of $\Phi_q$ is nowhere zero
+   where it is defined, so ascension cannot mean that the
    level-$\geq 3$ summands are identically zero.*
 
 4. **Each summand is in $\mathbb{Z}[q^{\pm 1/2}]$.** $\hat V_S$ is a
    Laurent polynomial in $q^{1/2}$ with integer coefficients
-   ([algebraic quantum volume](#def:algebraic-quantum-volume)); the
-   quantum dilogarithm $\Phi_q$ is given as a formal product
-   $\prod_{n \geq 0} (1 - q^n \cdot x)$ in $\mathbb{Z}[q]\![[x]\!]$
-   and reduces to a polynomial when truncated at the GB-filtration
-   level appropriate for the partition data. **No convergence
+   ([algebraic quantum volume](#def:algebraic-quantum-volume)); each factor
+   $(1 - q^{-k}x)^{-1} = \sum_{j \geq 0} q^{-kj} x^j$ has coefficients in
+   $\mathbb{Z}[q^{-1}]$, so truncating the product at $k \leq K$ and the
+   $x$-expansion at degree $\leq D$, at the GB-filtration level
+   appropriate for the partition data, gives a polynomial in $x$ with
+   coefficients in $\mathbb{Z}[q^{-1}]$, whose value at an element of
+   $\mathbb{Z}[q^{\pm 1/2}]$ lies in $\mathbb{Z}[q^{\pm 1/2}]$. The
+   untruncated series does not: its coefficient of $x$ is
+   $\sum_{k \geq 1} q^{-k}$. **No convergence
    condition on $|q|$ is required for the algebraic-side statement.**
 
 ## Relation to the JSJ archimedean bridge

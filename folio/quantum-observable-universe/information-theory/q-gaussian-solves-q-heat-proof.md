@@ -36,4 +36,4 @@ $$
 
 Multiplying the second equation by $q^{-2}$ yields the first. Hence $\partial_t G_q = -\Delta_q G_q$. The initial-data condition $G_q(t,\cdot) \to \delta_0$ as $t \downarrow 0$ follows from standard properties of the Gaussian heat kernel.
 
-**Existence at arbitrary $q > 0$.** The formula for $G_q$ defines a classical Gaussian with variance $\sigma^2 = t/q^2$. It is convergent and strictly positive for every $q > 0$ and $t > 0$. $\square$
+**Existence at arbitrary $q > 0$.** The formula for $G_q$ defines a classical Gaussian, $\exp(-q^2|x|^2/4t) = \exp(-|x|^2/2\sigma^2)$, with variance $\sigma^2 = 2t/q^2$ in each coordinate. It is convergent and strictly positive for every $q > 0$ and $t > 0$. $\square$

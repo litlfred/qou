@@ -16,7 +16,7 @@ $\mathrm{tr}_M$ via $q$-hook products
 $[k]_q = (q^k - q^{-k})/(q - q^{-1})$, also cyclotomic in $u$.
 Markov–Jones integrality \cite{jones1987} Thm 3 gives
 $\mathrm{tr}_M(T_w, q) \in \mathbb{Z}[u, u^{-1}] \cdot D(u)^{-1}$;
-multiplying by $D(u)$ yields $p(u) \in \mathbb{Z}[u, u^{-1}]$.
+multiplying by $D(u)$ yields a Laurent polynomial in $\mathbb{Z}[u, u^{-1}]$, and multiplying further by a suitable power $u^{e}$ clears its negative powers. We write $p(u) \in \mathbb{Z}[u]$ for the resulting polynomial and $d := \deg p$.
 
 ### Step 2: Sequential cyclotomic division
 
@@ -35,12 +35,14 @@ gives **integrality** and the **degree bound**.
 
 ### Step 3: Termination
 
-At each step $\deg p_{m+1} = \deg p_m - (m+1) + \deg a_m \leq
-\deg p_m - 1$, so $\deg p_m$ is strictly decreasing in any step
-producing a nonzero $a_m$. The process terminates after finitely
-many steps. The total degree gain $\sum_{k=0}^m (k+1) =
-\binom{m+2}{2}$ then gives $m_{\max} \leq \lceil \sqrt{2d} \rceil$
-where $d = \deg p$.
+If $\deg p_m \leq m$, then $a_m = p_m$ and $p_{m+1} = 0$, so the
+recursion stops. If $\deg p_m > m$, then $\deg(p_m - a_m) = \deg p_m$
+because $\deg a_m \leq m$, and therefore
+$\deg p_{m+1} = \deg p_m - (m+1)$. Hence, as long as the recursion
+runs, $\deg p_m = d - \sum_{k=0}^{m-1}(k+1) = d - \binom{m+1}{2}$,
+which is strictly decreasing, and the process terminates after finitely
+many steps. Since $\binom{m+1}{2} \leq d$ for every step that is
+reached, $m_{\max} \leq \lceil \sqrt{2d} \rceil$.
 
 ### Step 4: Reconstruction and uniqueness
 

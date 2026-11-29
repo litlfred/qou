@@ -1,8 +1,14 @@
-The feasible set is non-empty: any element $\Phi_0$ with
-$\mathrm{tr}_M(\Phi_0) > 0$ can be rescaled to satisfy the net constraint,
-and the Frobenius positivity constraints admit interior points (the identity
-$\gamma = \mathbf{1}$ satisfies $G \cdot e_1 > 0$ componentwise for
-generic $q$).  The boundedness constraint $x_i \geq -M$, together with the net
+The feasible set is non-empty whenever $t_j \geq 0$ for every $j$.
+Indeed, since $b_1 = \mathbf{1}$ one has $G_{i1} = \mathrm{tr}_M(b_i) = t_i$,
+so the point $x = n_{\mathrm{target}}\, e_1$ (the operator
+$\Phi = n_{\mathrm{target}} \cdot \mathbf{1}$) satisfies the net constraint,
+the box $x_i \geq -M$, and $(Gx)_i = n_{\mathrm{target}}\, t_i \geq 0$.
+The sign condition holds when the basis consists of positive words and
+$q \geq 1$, $z \geq 0$: the Markov property and the relation
+$\sigma_i^2 = (q - q^{-1})\sigma_i + 1$ express each $\mathrm{tr}_M(b_j)$
+as a polynomial in $z$ and $q - q^{-1}$ with non-negative integer
+coefficients. For a basis containing words with $\mathrm{tr}_M(b_j) < 0$,
+non-emptiness of the feasible set is an additional hypothesis.  The boundedness constraint $x_i \geq -M$, together with the net
 constraint, gives $-M \leq x_i \leq n_{\mathrm{target}} + (d-1)M$, so the
 feasible polyhedron is bounded.  By the LP strong duality theorem
 (no duality gap for feasible, bounded linear programs), the primal

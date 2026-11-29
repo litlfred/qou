@@ -30,10 +30,11 @@ take as hypothesis that the canonical $N = 3$ correction has, in the
 :refterm[classical limit]{#classical-limit-functor}, the value of the Jones polynomial of the Hopf link;
 for $q \ne 1$ the coefficient is only a near-match, and that is not used
 here. It remains to evaluate $J_{\mathrm{Hopf}}(1)$. Work in the normalization
-$J_{\mathrm{unknot}} = 1$ with the skein relation
-$J_{L_+} - J_{L_-} = (q - q^{-1})\,J_{L_0}$.
+$J_{\mathrm{unknot}} = 1$ with the Jones skein relation
+$q^{-1} J_{L_+} - q\, J_{L_-} = (q^{1/2} - q^{-1/2})\,J_{L_0}$.
 
-1. At $q = 1$ the right-hand side vanishes, so
+1. At $q = 1$ the right-hand side vanishes and both coefficients on
+   the left equal $1$, so
    $J_{L_+}(1) = J_{L_-}(1)$: the evaluation at $q = 1$ is invariant
    under crossing changes.
 2. Crossing changes transform any diagram of an $n$-component link

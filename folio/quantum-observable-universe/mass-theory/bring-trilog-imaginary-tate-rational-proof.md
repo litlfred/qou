@@ -41,4 +41,9 @@ $$
 $$
 
 *Combine.* $2 i\,S_3(2\pi/5) = 8 i \pi^3 / 125$, so
-$S_3(2\pi/5) = 4 \pi^3 / 125$. $\square$
+$S_3(2\pi/5) = 4 \pi^3 / 125$.
+
+*Tate-rationality.* Since $(2\pi i)^3 = -8 \pi^3 i$,
+$$
+  i\,\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) \;=\; \frac{4 \pi^3 i}{125} \;=\; -\frac{(2\pi i)^3}{250} \;\in\; (2\pi i)^3 \cdot \mathbb{Q}. \qquad \square
+$$

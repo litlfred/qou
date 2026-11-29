@@ -179,7 +179,7 @@ The partition counts:
 |----:|-------:|------------:|-----------:|-------------------|
 | $3$ | $3$ | $1$ | $1$ ((2,1)) | $\mathfrak{p}, \mathfrak{n}$ (single-vortex) |
 | $6$ | $11$ | $5$ | $1$ ((3,2,1)) | ${}^{4}$He (H_{12} block; ) |
-| $7$ | $15$ | $7$ | $1$ ((4,2,1)) | A $\ge$ 5 nuclei |
+| $7$ | $15$ | $7$ | $1$ ((4,1,1,1)) | A $\ge$ 5 nuclei |
 | $8$ | $22$ | $10$ | $2$ ((4,2,1,1), (3,3,2)) | ${}^4$He / ${}^{16}$O / ${}^{20}$Ne |
 
 Each closure follows the same proof scheme: (i) a decomposition of the
