@@ -18,6 +18,8 @@ replaces `76.36·A³/(√(v/12))³·√(12/n)`, and is `O(n^{−1/6})`.
 * `kolmogorov_graph_proved`, **`jones_kolmogorov_root_proved`**: `δ = 2cos(π/k)`, `k ≥ 4`
   (counterparts of `QCltMarkovJonesRoot.kolmogorov_graph`, `jones_kolmogorov_root`).
 
+The `n^{−1/2}` versions (`*_sharp`, bound `kolBoundSharp`) are in `QCltEsseenSharpMarkov`.
+
 No `sorry`, no axiom, no empirical input.
 
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127

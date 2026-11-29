@@ -24,6 +24,10 @@ window `[−L, L]` replaces Esseen's smoothing inequality. `FMNCorollary30` itse
 proved here, and it is not derivable from `kolmogorov_atomic` (the rates differ). Only finitely
 supported laws are covered; this is every law used downstream.
 
+**Sharp rate:** `QCltEsseenSharp.kolmogorov_sharp` / `kolmogorov_atomic_sharp` prove
+`d_Kol ≤ 15·C₀` (rate `N^{−1/2}`) by Esseen's smoothing inequality; in the normalisation of
+`FMNCorollary30` that is the constant `120e³ ≈ 2410` (`QCltEsseenSharp.fmn_sharp`).
+
 No `sorry`, no axiom, no empirical input.
 -/
 
