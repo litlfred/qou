@@ -29,6 +29,7 @@ theorem prop_2_2_5 [Invertible (2 : k)] (br : σ → σ → MvPolynomial σ k)
     (hskew : ∀ α β, br β α = -br α β) (n : ℕ∞) :
     (∃ D : Deformation k (MvPolynomial σ k) n, D.star 1 = (⅟2 : k) • PoissonAlgebra.kksBracketBilin br) ↔
       (∃ E : Deformation k (MvPolynomial σ k) n, E.star 1 = PoissonAlgebra.skewedBracketBilin br) := by
+  -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Prop. 2.2.5 (no proof printed; erratum E2.9)
   sorry
 
 end Leitner2005.Thesis
