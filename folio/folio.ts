@@ -56,11 +56,11 @@ export default folio({
     }),
     paperRef({
       dir: "leitner2005-formal-groups",
-      title: "Integration of Skewed-Poisson Structures on Non-commutative Formal Groups",
+      title: "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
       description:
-        "Skew-Poisson integration on formal groups over Z_p: " +
-        "lifts commutative formal groups to non-commutative ones via " +
-        "Gröbner-Shirshov deformation and strong multiplicativity.",
+        "F. C. Leitner's 2005 thesis, chapter by chapter with errata: " +
+        "a 1-geometric formal group in characteristic p is the weak " +
+        "deformation of a commutative one by a skewed-Poisson structure.",
       tags: ["formal-groups", "skew-poisson", "formalization"],
       url: "/viewer/#/view/leitner2005-formal-groups",
     }),

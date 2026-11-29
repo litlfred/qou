@@ -48,7 +48,7 @@ off at a point past which every summand starts above `t^k`
 
 No measured value enters. No fit.
 
--- Ref: [garoufalidis2016-3d-index] Garoufalidis 1208.1663 (eq ID, Lemma lem.degID, Prop prop.S3)
+-- Ref: [garoufalidis2012] Garoufalidis 1208.1663 (eq ID, Lemma lem.degID, Prop prop.S3)
 -- Ref: [dimofte-gaiotto-gukov2013] DGG 1112.5179 (eq 4.18)
 -/
 

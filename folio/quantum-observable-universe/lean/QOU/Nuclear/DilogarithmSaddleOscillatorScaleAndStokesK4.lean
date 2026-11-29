@@ -70,7 +70,7 @@ zero empirical floating-point literals, and strict `[CommRing R]` / `[Group G]` 
   `N * t rStar ≤ ∑ r, t r * x r`, with exact equality, dual feasibility, and complementary slackness
   attained at the pure channel `xStar r := if r = rStar then N else 0` (`y_0^{*,quot} = min_r |c_r|`).
 
--- Ref: [yekutieli2016] https://doi.org/10.1142/S0129055X16500161
+-- Ref: [yekutieli2015] Yekutieli (2015), Nonabelian Multiplicative Integration on Surfaces, https://doi.org/10.1142/9537 (arXiv:1007.1250)
 -- Ref: [kogut-susskind1975] https://doi.org/10.1103/PhysRevD.11.395
 -- Ref: [probe] computations/probes/nuclear_binding_triangulation_stokes_probe.py
 -/

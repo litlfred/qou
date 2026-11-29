@@ -48,8 +48,8 @@ export default definition({
   title:
     "Two-row Wedderburn stratum $\\Lambda^2(n) := \\{\\lambda \\vdash n : \\ell(\\lambda) \\le 2\\}$",
   defines: ["two-row-stratum"],
-  uses: ["prop:wedderburn-weight-canonical"],
-  lean: { ref: "qou:BraidKnotOctonion.TwoRowStratum.TwoRowStratum" },
+  uses: ["prop:wedderburn-weight-canonical", "thm:jones-markov-trace"],
+  lean: { ref: "qou:QOU.BraidKnot.TwoRowStratum.TwoRowStratum" },
   tags: [
     "wedderburn-decomposition",
     "su2-schur-weyl",

@@ -88,6 +88,9 @@ COMPUTATIONS_ROOT = HERE.parent
 TENSION_WITNESS = COMPUTATIONS_ROOT / "mu-substrate-tension-audit-100dps.witness.json"
 
 # Historical CODATA-2018 residual quoted in bean qou-6gf9 header (+209.755 ppb)
+# witness-copy-intentional: the superseded CODATA-2018 residual, quoted from the
+# bean on purpose to compare against the live residual read from TENSION_WITNESS;
+# no producer on main computes it (mu-p-cyclotomic-ladder-magnitude only quotes it).
 T_CODATA_2018 = mp.mpf("2.09754920524e-7")
 WINDOW_LO = mp.mpf("1.8e-7")
 WINDOW_HI = mp.mpf("2.4e-7")

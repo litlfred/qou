@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:infinitesimal-frobenius",
   title:
     "Infinitesimal Frobenius pairing: $\\int_A \\circ \\mu = \\mathrm{id} + O(\\varepsilon)$",
-  lean: { ref: "qou:QOU.Observations.AppendixSurreals.InfinitesimalFrobenius", validation: "stub" },
+  lean: { ref: "qou:QOU.AppendixSurreals.InfinitesimalFrobenius", validation: "stub" },
   tags: [
     "archimedean-bridge",
     "tier:P",
@@ -14,7 +14,7 @@ export default conjecture({
     "axiom-relaxation",
     "open-problem",
   ],
-  uses: ["conj:archimedean-stpart"],
+  uses: ["conj:archimedean-stpart", "def:standard-part-functor"],
   cites: ["robinson1966"],
   authorNotes: [
     {

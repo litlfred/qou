@@ -17,7 +17,7 @@
   "durationMs": 7,
   "computation": "keystone-valuemap-genuine-smatrix-s013",
   "scriptFile": "keystone_valuemap_genuine_smatrix_s013.py",
-  "scriptHash": "0e028e1e1c3c",
+  "scriptHash": "b1332a63297b",
   "scriptCommitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
   "precisionMetadata": {
     "compute_dps": 70,

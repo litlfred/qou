@@ -1,6 +1,6 @@
 **Sketch.**
-Using the spherical parametrisation of
-[def:exceptional-divisor](#def:exceptional-divisor), the
+Using the spherical parametrisation of the
+[exceptional divisor](#def:exceptional-divisor), the
 $\mathrm{U}(1)$ action is $\psi \mapsto \psi + \alpha$, leaving $\phi$
 fixed.  Quotienting by $\psi$ identifies orbits with $\phi \in [0,\pi]$;
 the two fixed points $\phi = 0, \pi$ (the poles) collapse the $\psi$

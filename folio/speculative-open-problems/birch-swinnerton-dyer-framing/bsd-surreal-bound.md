@@ -1,4 +1,4 @@
-**Status: heuristic surreal translation, not a proof.** Let $\varepsilon > 0$ be the positive infinitesimal in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$ \cite{conway1976} with $q = 1 + \varepsilon$. To mirror the order-of-vanishing clause of [the $q$-BSD conjecture](#conj:q-birch-swinnerton-dyer) in surreal notation, one posits that for an infinitesimal or standard-real offset $\delta$ near $s = 1$ and integer $r \ge 0$,
+**Heuristic surreal translation (not a proof).** Let $\varepsilon > 0$ be the positive infinitesimal in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$ \cite{conway1976} with $q = 1 + \varepsilon$. To mirror the order-of-vanishing clause of [the $q$-BSD conjecture](#conj:q-birch-swinnerton-dyer) in surreal notation, one posits that for an infinitesimal or standard-real offset $\delta$ near $s = 1$ and integer $r \ge 0$,
 
 $$
 L(\mathcal{E}_q, 1 + \delta) \asymp c \cdot \delta^r \qquad (c \in \mathbb{R} \setminus \{0\}),

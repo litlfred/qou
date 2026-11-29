@@ -25,7 +25,7 @@
     "substrate-parameter",
     "valley-of-stability"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.hadron_half_life",
+  "leanRef": "qou:QOU.Archimedean.hadron_half_life",
   "text": "hadron-half-life.md",
   "leanSource": "hadron-half-life.lean",
   "provenance": "authored"

@@ -45,7 +45,7 @@ this proposition:
 What is established is the *qualitative* extensivity: given non-negative period and
 weight data, the body-order binding grows with $A$.
 
-**Status of (1)–(3) elsewhere in the corpus.** Being carried as a hypothesis *here*
+**Status of hypotheses (1)–(3).** Being carried as a hypothesis *here*
 is not the same as being open, and only one of the three now is. Item (2) is open:
 it is stated as a conjecture and remains unproved. Item (1) is settled as a **growth class** — the period is
 super-exponential by the $\surd$-branch argument of the colour cubic, confirmed
@@ -55,9 +55,7 @@ remains open there is the exact *q*-statistic, for which no *q*-holonomic
 recurrence exists at low depth. Note in particular that the falling factorial
 $(1/2)_n$ is **not** a closed form for $\mathrm{lw}$ — it outgrows it, and no
 constant geometric factor absorbs the difference. Item (3) is excluded rather than
-open: $w_3$ is a required boundary condition of a rank-2 problem, a scope-(b)
-result with its invariant cited.
+open: $w_3$ is a required boundary condition of a rank-2 problem, an unconditional Newton-slope requirement.
 
 The magnitude that matches experiment therefore depends on (1)–(3) as *inputs*, of
-which (2) is the one still to be derived. See
-[the record of the three inputs](../../../docs/audits/2026-08-29-jet-filtration-three-inputs-corpus-grep.md).
+which (2) is the one still to be derived.

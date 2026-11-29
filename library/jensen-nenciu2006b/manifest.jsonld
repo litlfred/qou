@@ -1,0 +1,49 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/jensen-nenciu2006b/manifest.jsonld",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "jensen-nenciu2006b",
+  "contains": [
+    "library/jensen-nenciu2006b/sections/page-001",
+    "library/jensen-nenciu2006b/sections/page-002",
+    "library/jensen-nenciu2006b/sections/page-003",
+    "library/jensen-nenciu2006b/sections/page-004",
+    "library/jensen-nenciu2006b/sections/page-005",
+    "library/jensen-nenciu2006b/sections/page-006",
+    "library/jensen-nenciu2006b/sections/page-007",
+    "library/jensen-nenciu2006b/sections/page-008",
+    "library/jensen-nenciu2006b/sections/page-009",
+    "library/jensen-nenciu2006b/sections/page-010",
+    "library/jensen-nenciu2006b/sections/page-011",
+    "library/jensen-nenciu2006b/sections/page-012",
+    "library/jensen-nenciu2006b/sections/page-013",
+    "library/jensen-nenciu2006b/sections/page-014"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "ON THE FERMI GOLDEN RULE: DEGENERATE EIGENVALUES — We review and further develop the framework in [10] of the sta- tionary theory of resonances, arising by perturbation of either threshold, or\n\n**ON THE FERMI GOLDEN RULE: DEGENERATE EIGENVALUES**\n\n*ARNE JENSEN AND GHEORGHE NENCIU*\n\n14 pp, 14 sections.\n\n**Abstract.** We review and further develop the framework in [10] of the sta- tionary theory of resonances, arising by perturbation of either threshold, or embedded in the continuum, eigenvalues. While in [10] only non-degenerate eigenvalues were considered, here we add some results for the degenerate case.\n\n**Outline.** Page 1; Page 2; Page 3; Page 4; Page 5; Page 6; Page 7; Page 8; Page 9; Page 10; Page 11; Page 12; Page 13; Page 14\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1: Assume G(z) ∈Cn,θ(Da(E0)). Assume N = 1 and n + θ > 0. Write F(x + i0, ε) = (R(x, ε) + iI(x, ε))P0.\n- Theorem 3: Suppose (A1)–(A5) in Assumption 2 hold true. Then for suﬃciently small ε > 0 we have |⟨Ψ0, e−itH(ε)Ψ0⟩−e−it(x0(ε)−iΓ(ε))| ≤Cεp(ν).\n- Theorem 4: Assume N ≥2 and G(z) ∈Cn,θ(Da(E0)) with n + θ ≥2. Assume there exists γ > 0 such that Im P0A∗DG(E0 + i0)DAP0 ≥γP0.\n- Theorem 5: For suﬃciently small ε > 0 we have the following results: (i) For t > 0 we have |⟨Ψ+, e−itH(ε)Ψ+⟩−e−it(x+(ε)−iΓ(ε))| ≤Cε1/2.\n- Definition 2: (A1) There exists a > 0, such that (−a, 0) ⊂ρ(H) and [0, a] ⊂ σess(H).\n- Lemma 7: For x ∈(E0 −a, E0 + a) we have ∥F(x, ε)−1∥≤ C max{d(x, ε), ε2}, (3.5) where d(x, ε) = dist(x, σ(E0 + εP0WP0)). (3.6)",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "jensen-nenciu2006b",
+    "source_file": "jensen-nenciu2006b.pdf",
+    "source_sha256": "e167aa00d301a375a70976c9b6eb47ed7c4c0600dc1c6948cb16b5db2253feaf",
+    "granularity": "page",
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

@@ -13,7 +13,7 @@
   ],
   "label": "tbl:knot-operator-basis-table-table1-data",
   "kind": "table",
-  "title": "Data table 1 from rem:knot-operator-basis-table",
+  "title": "Multiplication table of the six-element $H_3(q)$ normal-form basis",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-operator-basis-table"
   ],

@@ -362,6 +362,8 @@ export default chapter({
         "hydrogen-shell-writhe",
         "hydrogen-orbitals",
         "hydrogen-orbital-tables",
+        "two-component-seifert-orbital-and-spin-stats",
+        "two-component-seifert-orbital-and-spin-stats-proof",
       ],
     }),
     section({

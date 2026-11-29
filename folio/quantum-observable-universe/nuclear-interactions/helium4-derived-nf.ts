@@ -15,5 +15,6 @@ export default example({
   uses: [
     "prop:confinement-operator-selection",
     "rem:helium-hopf-diagram",
+    "def:categorical-neutron",
   ],
 });

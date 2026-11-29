@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-comparison-table-table2-data",
   "kind": "table",
-  "title": "Table 2 from rem:mass-comparison-table",
+  "title": "Leading-order baryon mass outputs compared with CODATA values",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
   ],

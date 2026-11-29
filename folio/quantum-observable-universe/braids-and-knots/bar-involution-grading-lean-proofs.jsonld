@@ -13,7 +13,7 @@
   ],
   "label": "rem:bar-involution-grading-lean-proofs",
   "kind": "remark",
-  "title": "The $\\mathbb{Z}/2\\mathbb{Z}$ bar-grading: Lean $\\leftrightarrow$ paper proof bridge",
+  "title": "Algebraic identities of the $\\mathbb{Z}/2\\mathbb{Z}$ bar-grading and its projections",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],

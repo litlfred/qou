@@ -26,7 +26,7 @@
   "defines": [
     "q-navier-stokes"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QNavierStokes",
+  "leanRef": "qou:QNavierStokes",
   "text": "q-navier-stokes.md",
   "leanSource": "q-navier-stokes.lean",
   "provenance": "authored"

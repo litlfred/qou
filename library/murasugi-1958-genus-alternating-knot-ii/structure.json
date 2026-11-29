@@ -1,0 +1,212 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "murasugi-1958-genus-alternating-knot-ii",
+ "source": {
+  "file": "murasugi-1958-genus-alternating-knot-ii.pdf",
+  "sha256": "80f82feebab34b2462b31fd9d8289e6eb6d65a9eb40a49eca47a829b83b661de",
+  "bytes": 1212124,
+  "pages": 14,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:35:25Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "On the genus of the alternating knot, II",
+  "authors_raw": "By Kunio MURASUGI",
+  "title_lines": [
+   "On the",
+   "genus",
+   "of the",
+   "alternating"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "e.Typist v.11.0 for Windows",
+   "Creator": "e.Typist v.11.0 for Windows",
+   "CreationDate": "D:20060609103154+09'00'"
+  },
+  "title_raw": "On the genus of the alternating knot, II",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "Journal of the Mathematical Society of Japan Vol. 10, No. 3, July, 1958 On the genus of the alternating knot II. By Kunio MURASUGI (Received Oct. 25, 1957) (Revised May 12, 1958) Let k be a knot and let G(k) be the genus of k as defined by Seif ert [6]. Let 4(x)=ao+alx+a2x2+\u2022\"+a2tx2t be the Alexande",
+   "text": "On the genus of the alternating knot, II",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [],
+ "toc_source": "none",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": "239",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "240",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "241",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "242",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "243",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "244",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "245",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-000-document",
+   "number": null,
+   "title": "Document",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 14,
+   "n_chars": 33869,
+   "n_words": 5765,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 3,
+  "toc_inferred_mean_confidence": 0.6,
+  "toc_inferred_empty_share": 0.667,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 1,
+  "chars_total": 33869,
+  "furniture_lines_stripped": 4,
+  "headings_tidied": [
+   {
+    "title": "for j=1,\u2022, \u2022m, and M01 contains C1, and (Ul M,2)",
+    "page": 11,
+    "action": "dropped",
+    "why": "opens in lower case"
+   },
+   {
+    "title": "fl MJA",
+    "page": 11,
+    "action": "dropped",
+    "why": "opens in lower case"
+   },
+   {
+    "title": "must contain at least",
+    "page": 11,
+    "action": "dropped",
+    "why": "opens in lower case"
+   }
+  ]
+ }
+}

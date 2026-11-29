@@ -29,7 +29,7 @@
   "defines": [
     "categorical-meson"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.CategoricalMeson",
+  "leanRef": "qou:QOU.Torsion.CategoricalMeson",
   "text": "categorical-meson.md",
   "leanSource": "categorical-meson.lean",
   "provenance": "authored"

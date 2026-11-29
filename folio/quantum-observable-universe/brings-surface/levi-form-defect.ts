@@ -4,7 +4,7 @@ export default definition({
   label: "def:levi-form-defect",
   defines: ["levi-form-defect"],
   title: "Matter as Frobenius failure via the Levi form",
-  lean: { ref: "qou:QOU.Core.AlgebraicSubstrate.LeviFormDefect",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.LeviFormDefect",
     validation: "not_checked",
   },
   uses: ["def:frobenius-hopf-aether"],

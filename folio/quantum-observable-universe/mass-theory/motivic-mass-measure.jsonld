@@ -15,7 +15,9 @@
   "kind": "definition",
   "title": "Motivic mass measure $\\mu$ on the brane arc space",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-motivic-base-ring",
+    "papers/quantum-observable-universe/blocks/def-arc-space"
   ],
   "cites": [
     "references/kontsevich1995",

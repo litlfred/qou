@@ -13,7 +13,7 @@
   ],
   "label": "tbl:mass-formula-validation-table7-data",
   "kind": "table",
-  "title": "Data table 7 from rem:mass-formula-validation",
+  "title": "Hecke normal-form basis coefficients and sign pattern of the proton state",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-mass-formula-validation"
   ],

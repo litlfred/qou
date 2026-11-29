@@ -14,4 +14,4 @@ $$
 
 *since the $(0,0)$ entries differ: $-1$ on the left and $2q^2$ on the right.*
 
-*This inequality is the only part proved. It is offered as evidence for the confinement linear program of [prop:confinement-lp](#prop:confinement-lp); the claims that the program over the Gram matrix of $H_3(q)$ at $q_0$ has optimal value $0$, that its optimum lies outside the image of $B_3$, and that $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ is the unique braid of length $\le 6$ hitting $n_{\mathrm{target}}$ for both nucleons, are not part of this statement.*
+*This inequality is the only part proved. It is offered as evidence for the confinement linear program of [the Hecke normal-form confinement linear program](#prop:confinement-lp); the claims that the program over the Gram matrix of $H_3(q)$ at $q_0$ has optimal value $0$, that its optimum lies outside the image of $B_3$, and that $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ is the unique braid of length $\le 6$ hitting $n_{\mathrm{target}}$ for both nucleons, are not part of this statement.*

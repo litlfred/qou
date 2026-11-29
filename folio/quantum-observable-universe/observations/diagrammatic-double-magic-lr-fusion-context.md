@@ -4,7 +4,7 @@ A nuclide is double-magic when its :refterm[proton]{#categorical-proton} and :re
 
 ## Setup
 
-Let $Z, N \in \mathbb{N}$ with $A = Z + N$. The atomic-knot framework ([prop:recursive-atom-knot-atlas](../appendix-knot-periodic-table/recursive-atom-knot-atlas.md)) constructs the nuclide knot $\mathfrak{H}(Z, N)$ as a fused product of the $Z$-block (proton braid word at level $Z$) and the $N$-block (neutron braid word at level $N$). On the Hecke side, fusion executes the LR product
+Let $Z, N \in \mathbb{N}$ with $A = Z + N$. The atomic-knot framework ([the recursive atom-knot atlas](../appendix-knot-periodic-table/recursive-atom-knot-atlas.md)) constructs the nuclide knot $\mathfrak{H}(Z, N)$ as a fused product of the $Z$-block (proton braid word at level $Z$) and the $N$-block (neutron braid word at level $N$). On the Hecke side, fusion executes the LR product
 
 $$
   V_\lambda(Z) \otimes V_\mu(N)

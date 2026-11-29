@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jensen-nenciu2006b",
+  "library": {
+    "docId": "jensen-nenciu2006b",
+    "dir": "library/jensen-nenciu2006b",
+    "pdf": "library/jensen-nenciu2006b/jensen-nenciu2006b.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 14
+  },
+  "type": "chapter",
+  "title": "On the Fermi Golden Rule: Degenerate Eigenvalues",
+  "author": [
+    {
+      "family": "Jensen",
+      "given": "Arne"
+    },
+    {
+      "family": "Nenciu",
+      "given": "Gheorghe"
+    }
+  ],
+  "container-title": "Perspectives in Operator Algebras and Mathematical Physics",
+  "collection-title": "Theta Series in Advanced Mathematics",
+  "collection-number": "8",
+  "publisher": "The Theta Foundation",
+  "publisher-place": "Bucharest",
+  "page": "91-103",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157",
+  "note": "Published in Perspectives in Operator Algebras and Mathematical Physics, Theta Ser. Adv. Math. 8, The Theta Foundation, Bucharest (2008), pp. 91-103 (Aalborg University VBN record); open-access 2006 preprint mp_arc 06-157 held at library/jensen-nenciu2006b/jensen-nenciu2006b.pdf (bean qou-oars)."
+}

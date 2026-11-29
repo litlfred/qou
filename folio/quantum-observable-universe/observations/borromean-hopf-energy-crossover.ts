@@ -19,5 +19,5 @@ export default proposition({
   lean: { ref: "qou:QOU.MassTheory.borromean_hopf_energy_crossover",
     validation: "not_checked",
   },
-  uses: ["def:hopf-diquark"],
+  uses: ["def:hopf-diquark", "def:hadron"],
 });

@@ -15,7 +15,9 @@
   "kind": "definition",
   "title": "Breit--Wheeler pair production (categorical)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
   "tags": [
     "breit-wheeler",

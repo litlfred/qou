@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tegmark2000",
+  "library": {
+    "docId": "arxiv-quant-ph-9907009v2",
+    "dir": "library/arxiv-quant-ph-9907009v2",
+    "pdf": "library/arxiv-quant-ph-9907009v2/9907009v2.pdf",
+    "stage": "candidates",
+    "pages": 15,
+    "sections": 15,
+    "arxiv": "quant-ph/9907009v2"
+  },
+  "type": "article-journal",
+  "title": "Importance of quantum decoherence in brain processes",
+  "author": [
+    {
+      "family": "Tegmark",
+      "given": "Max"
+    }
+  ],
+  "container-title": "Physical Review E",
+  "volume": "61",
+  "issue": "4",
+  "page": "4194-4206",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevE.61.4194",
+  "URL": "https://arxiv.org/abs/quant-ph/9907009",
+  "note": "Held at library/arxiv-quant-ph-9907009v2/ — arXiv:quant-ph/9907009v2; thermal and collisional decoherence timescale bounds for ionic and microtubule degrees of freedom (bean qou-oamr)."
+}

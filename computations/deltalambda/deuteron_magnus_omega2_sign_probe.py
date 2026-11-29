@@ -68,7 +68,7 @@ import datetime as _dt
 import json
 import os
 import sys
-from math import prod
+from typing import Iterable
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "hecke"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "substrate"))
@@ -98,6 +98,23 @@ EPS = mp.mpf(10) ** -50
 
 PARTITIONS_6 = [(6,), (5, 1), (4, 2), (4, 1, 1), (3, 3), (3, 2, 1),
                 (3, 1, 1, 1), (2, 2, 2), (2, 2, 1, 1), (2, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1)]
+
+DIAGNOSTIC_FRAME = (
+    "TWO-ROW (Temperley-Lieb) DIAGNOSTIC. Owner ruling 2026-10-12 (qou-uir6, "
+    "options ii+iii): the convention-D values in this witness (P_total_wenzl, "
+    "z = q^3/(q^2+1)) are evaluated OUTSIDE the faithful window 0 <= z <= h, "
+    "where every three-row weight vanishes, so they see only the two-row quotient. "
+    "They are kept unchanged as a two-row diagnostic. THE result is the "
+    "faithful-window scan, computations/deltalambda/magnus-omega2-markov-window-scan.witness.json. "
+    "Emitted directly by the producer per qou-uir6; no number changed."
+)
+
+
+def prod(vals: Iterable[mp.mpf]) -> mp.mpf:
+    acc = mp.mpf(1)
+    for v in vals:
+        acc *= v
+    return acc
 
 
 def comm(A, B):
@@ -362,6 +379,7 @@ def main() -> None:
             f"decision 1, still open.")
 
     witness = {
+        "diagnostic_frame": DIAGNOSTIC_FRAME,
         "computation": "deuteron-magnus-omega2-sign",
         "scriptFile": "deuteron_magnus_omega2_sign_probe.py",
         "computedAt": _dt.datetime.now(_dt.timezone.utc).isoformat(),
@@ -438,9 +456,9 @@ def main() -> None:
                   "pairing escapes that non-negativity."),
     }
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from witness_base import WitnessBuilder as _WB
     witness.setdefault("scriptFile", os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor=None)
+    _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
 
     out = os.path.join(os.path.dirname(__file__), "deuteron-magnus-omega2-sign.witness.json")
     with open(out, "w", encoding="utf-8") as fh:

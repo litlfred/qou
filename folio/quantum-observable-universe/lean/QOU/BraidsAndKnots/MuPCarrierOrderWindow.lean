@@ -65,9 +65,8 @@ open QOU.BraidKnot.MuPCarrier
 
 /-- The generic `ℏ` of `MuPCarrierBarParity` agrees with the production `hbarQ`
 on `ℝ`, so the parity results there apply verbatim to the definitions below. -/
-theorem hbarGen_eq_hbarQ (q : ℝ) (hq : q ≠ 0) : hbarGen q = hbarQ q := by
-  unfold hbarGen hbarQ hbarQ'
-  field_simp
+theorem hbarGen_eq_hbarQ (q : ℝ) (_hq : q ≠ 0) :
+    MuPCarrier.hbarQ q = QOU.BraidKnot.hbarQ q := rfl
 
 /-! ## 2. The corpus's own m_μ rungs are bar-mixed
 
@@ -83,7 +82,7 @@ that concrete. -/
 At the substrate pin the violation is not marginal — the probe measures
 `δ_R9(1/q₀)/δ_R9(q₀) = 1.5180`. -/
 theorem delta_R9_not_bar_even : delta_R9 ((2 : ℝ)⁻¹) ≠ delta_R9 (2 : ℝ) := by
-  unfold delta_R9 hbarQ hbarQ'
+  unfold delta_R9 QOU.BraidKnot.hbarQ
   norm_num
 
 /-- **`delta_V9` is not bar-even.** Witness `q = 2`:
@@ -91,7 +90,7 @@ theorem delta_R9_not_bar_even : delta_R9 ((2 : ℝ)⁻¹) ≠ delta_R9 (2 : ℝ)
 
 Probe measures `δ_V9(1/q₀)/δ_V9(q₀) = 2.3042`. -/
 theorem delta_V9_not_bar_even : delta_V9 ((2 : ℝ)⁻¹) ≠ delta_V9 (2 : ℝ) := by
-  unfold delta_V9 quantumInt hbarQ hbarQ'
+  unfold delta_V9 quantumInt QOU.BraidKnot.hbarQ
   norm_num
 
 /-! ## 3. Order window -/

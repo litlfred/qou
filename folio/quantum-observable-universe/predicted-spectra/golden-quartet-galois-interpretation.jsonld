@@ -13,7 +13,7 @@
   ],
   "label": "rem:golden-quartet-galois-interpretation",
   "kind": "remark",
-  "title": "Novelty of the real quartet-orbit refactoring",
+  "title": "Galois structure of the real quartet-orbit decomposition",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-golden-quartet-galois"
   ],

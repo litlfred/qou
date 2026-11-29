@@ -1,0 +1,50 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "murakami-murakami-okamoto-takata-yokota2002",
+  "library": {
+    "docId": "0803219",
+    "dir": "library/0803219",
+    "pdf": "library/0803219/0803219.pdf",
+    "stage": "candidates",
+    "pages": 35,
+    "sections": 6
+  },
+  "type": "article-journal",
+  "title": "Kashaev's Conjecture and the Chern-Simons Invariants of Knots and Links",
+  "author": [
+    {
+      "family": "Murakami",
+      "given": "Hitoshi"
+    },
+    {
+      "family": "Murakami",
+      "given": "Jun"
+    },
+    {
+      "family": "Okamoto",
+      "given": "Miyuki"
+    },
+    {
+      "family": "Takata",
+      "given": "Toshie"
+    },
+    {
+      "family": "Yokota",
+      "given": "Yoshiyuki"
+    }
+  ],
+  "container-title": "Experimental Mathematics",
+  "volume": "11",
+  "issue": "3",
+  "page": "427-435",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "DOI": "10.1080/10586458.2002.10504485",
+  "URL": "https://arxiv.org/abs/math/0108087",
+  "note": "Experiment. Math. 11 (2002), no. 3, 427-435; arXiv:math/0108087. Formulates the Complexified Volume Conjecture 2*pi * lim_{N->inf} log J_N(K; exp(2*pi*i/N)) / N = Vol(K) + i*CS(K) (cited as [49] in murakami2008-acta-vietnam Conjecture 2.2), complementing the real-modulus Conjecture 5.1 of murakami-murakami2001. Verified via Crossref API & library/0803219 (2026-11-28). Held at library/0803219/."
+}

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:balanced-holonomy-exclusion",
   renamedFrom: ["prop:collatz-no-cycles"],
   lean: {
-    ref: "qou:QOU.Core.AlgebraicSubstrate.balanced_holonomy_excluded",
+    ref: "qou:QOU.AlgebraicSubstrate.balanced_holonomy_excluded",
     validation: "leanok",
   },
   title:

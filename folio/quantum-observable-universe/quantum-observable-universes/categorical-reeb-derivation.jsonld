@@ -30,7 +30,7 @@
   "defines": [
     "categorical-reeb-derivation"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.CategoricalReebDerivation",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation",
   "text": "categorical-reeb-derivation.md",
   "leanSource": "categorical-reeb-derivation.lean",
   "provenance": "authored"

@@ -14,7 +14,12 @@ export default remark({
     "obstruction",
   ],
   interprets: "def:quantum-observable-universe",
-  uses: ["def:ecalle-borel-resummation"],
+  uses: [
+    "def:ecalle-borel-resummation",
+    "def:birthday-grading",
+    "def:classical-limit-functor",
+    "rem:kashaev-volume-density",
+  ],
   cites: [
     "alling1987",
     "conway1976",

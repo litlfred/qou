@@ -20,6 +20,10 @@
     "papers/quantum-observable-universe/blocks/prop-variational-equations"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+  "cites": [
+    "references/dragomir-tomassini2006",
+    "references/webster1978"
+  ],
   "tags": [
     "archimedean",
     "realisations"
