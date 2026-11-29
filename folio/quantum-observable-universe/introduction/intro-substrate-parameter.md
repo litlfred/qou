@@ -37,18 +37,33 @@ only at the very end is a particular value $q_0$ substituted. The observed
 universe is then one member of a family of mathematically consistent
 universes, picked out by measurement rather than by the axioms. The
 measurement is the proton-to-electron mass ratio. The **:refterm[proton]{#categorical-proton} pin**
-fixes $q_0 \approx 1.10997858$ as the root of
+fixes $q_0 \approx 1.11002690$ as the root of
 
 $$
   \frac{m_{\mathfrak{p}}}{m_e}
-  = \frac{2\,\mathrm{Vol}(4_1)}{\hbar_q^{2}}\,F_{\mathrm{Bor}}(q) - 12,
+  = 2\,\mathrm{Vol}(4_1)\,\frac{q}{(\ln q)^{2}}\,F_{\mathrm{Bor}}(q) - 12,
 $$
 
 where $\mathrm{Vol}(4_1)$ is the hyperbolic volume of the
 figure-eight knot complement and $F_{\mathrm{Bor}}$ is the Borromean
 observable of the proton's braid word
-([Borromean observable](#def:f-bor-borromean-observable)). The older
-relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is kept as a
-labelled alternative calibration, not a derivation
-([calibration inputs](#rem:calibration-inputs)). The calibration is
-discussed below.
+([Borromean observable](#def:f-bor-borromean-observable)). The factor
+$\mathrm{Vol}(4_1)\,q/(\ln q)^2$ is the **quantum-dilogarithm (Stokes)
+form** of the figure-eight carrier. If the leading term of the partition
+function is $\ln Z \sim \mathrm{Vol}(4_1)/\ln q$, the carrier is
+$M = -\partial \ln Z/\partial \hbar_q$. Since
+$d\ln q/d\hbar_q = q$, this gives the factor
+$q/(\ln q)^2 = \hbar_q^{-2} + \tfrac{1}{12} + O(\hbar_q)$. The same
+carrier gives the muon–electron relation
+$m_\mu/m_e = \mathrm{Vol}(4_1)\,q/(\ln q)^{2}$. It replaces the older
+leading-order form $\mathrm{Vol}(4_1)/\hbar_q^{2}$, which drops the
+Bernoulli term $\tfrac{1}{12}$. The choice of carrier is a ruling on how
+$q_0$ is read off the calibration, not a derivation of $q_0$
+([calibration inputs](#rem:calibration-inputs)).
+
+This is a comparison point, and under the Stokes form it is worse, not
+better. The proton pin moves by $+43.5$ ppm. The muon ratio then misses
+CODATA by $1.2\times10^{-4}$, and no compared observable meets the
+hundredfold-precision target. The constant $12$ is carried over from the
+leading-order identity: under the new carrier it is not yet derived.
+The calibration is discussed below.
