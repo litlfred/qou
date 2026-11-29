@@ -70,7 +70,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "cf3f44230ef5775c988a53896c179bd2879f35d9",
+          "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -94,9 +94,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-11-28",
-              "ref": "cf3f44230ef5775c988a53896c179bd2879f35d9",
-              "evidence": "litlfred 2026-11-28T22:39:06Z, project thread \"Deepen literature ingestion for cited results\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgPiiyZFJir7C33BCkMGTK17): \"ok merge\", after the thread asked to merge folio-assistant-sci#240, re-pin it in qou and merge qou#10206. Re-pin: folio-assistant-sci main cf3f442 (#240 cited-result escalation)."
+              "on": "2026-11-29",
+              "ref": "9343649909f21cff8880272ce65b0911d07bb6c0",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
             }
           }
         }
@@ -141,7 +141,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "811175e0088e59f834783e30ac876af4dace1ec7",
+          "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -157,8 +157,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "811175e0088e59f834783e30ac876af4dace1ec7",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 7: cat-harness#1425 (811175e), folio-assistant-core#898 (6a0ccb0)."
+              "ref": "aff2e90ef85c6656abf033e0c283e85b8049f7da",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 9: cat-harness#1427 (aff2e90)."
             }
           }
         }
@@ -169,7 +169,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409",
+          "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -188,8 +188,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409",
-              "evidence": "litlfred 2026-11-29T01:48:37Z, decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqg4Trizh4fQCmEuQjxuZRfGC in project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgEayA7Xdne3BYHUVL8UAdRG: chose \"Yes, open, merge, republish\" on \"Re-pin qou again so the template-link fix reaches the qou site?\" (cat-harness-tools#2558, merged as a3ede22)."
+              "ref": "9858a2879fe45dfe99cec32dc8675fb608a238da",
+              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"merge all green and ready across siblings. repin as needed. +24hr window\". Pass 8: cat-harness-tools#2559 (9858a28), folio-assistant-sci#247 (9343649)."
             }
           }
         }

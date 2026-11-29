@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLIsotopy
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.EMetricSpace.Lipschitz
 
@@ -10,23 +10,6 @@ set_option autoImplicit false
 
 /-!
 # PL maps are Lipschitz (issue #8902, stage 2: towards PL isotopy ⇒ Δ-equivalence)
-
-## What is a THEOREM here
-
-* `IsPL.norm_sub_le` — if `f` agrees with the affine map `A i` on the polyhedron `K i`, the
-  `K i` cover the space, and every linear part has norm `≤ C`, then `‖f y - f x‖ ≤ C ‖y - x‖`.
-  Proof by real induction along the segment `[x, y]`: near any point of the segment, some piece
-  contains points of the segment arbitrarily close on the right, and (being closed) the point
-  itself.
-* `IsPL.lipschitz` — **a PL map is Lipschitz.**
-* `AmbientIsotopy.exists_lipschitz_H` — the homeomorphisms `H t` of a PL ambient isotopy are
-  Lipschitz with **one constant for all `t`**.
-* `AmbientIsotopy.exists_lipschitz_H_symm` — the same for their inverses, in finite dimension.
-
-## What is NOT proved here
-
-* The converse of `DeltaEquiv.plAmbientIsotopic` (PL ambient isotopy ⇒ Δ-equivalence). These
-  uniform bounds are the input that keeps inscribed polygons of the moving link simple.
 -/
 
 namespace QOU.MathlibExt.PL
@@ -38,10 +21,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace IsPL
 
-/-- **The segment bound for a PL decomposition.** -/
-theorem norm_sub_le {f : E → F} {ι : Type} [Fintype ι] (K : ι → Set E) (A : ι → E →ᴬ[ℝ] F)
-    (hK : ∀ i, IsPolyhedron (K i)) (hKu : (⋃ i, K i) = univ) (hfA : ∀ i, EqOn f (A i) (K i))
-    {C : ℝ} (hC : ∀ i, ‖(A i).contLinear‖ ≤ C) (x y : E) :
+/-- **The segment bound for a PL decomposition** (finite dimension). -/
+theorem norm_sub_le [FiniteDimensional ℝ E] {f : E → F} {ι : Type} [Fintype ι] (K : ι → Set E)
+    (A : ι → E →ᵃ[ℝ] F) (hK : ∀ i, IsPolyhedron ℝ (K i)) (hKu : (⋃ i, K i) = univ)
+    (hfA : ∀ i, EqOn f (A i) (K i))
+    {C : ℝ} (hC : ∀ i, ‖LinearMap.toContinuousLinearMap (A i).linear‖ ≤ C) (x y : E) :
     ‖f y - f x‖ ≤ C * ‖y - x‖ := by
   have hcont : Continuous f := IsPL.continuous ⟨ι, inferInstance, K, A, hK, hKu, hfA⟩
   set g : ℝ → E := fun s => x + s • (y - x) with hg
@@ -69,20 +53,27 @@ theorem norm_sub_le {f : E → F} {ι : Type} [Fintype ι] (K : ι → Set E) (A
         mem_closure_iff_frequently.2 (hi.filter_mono nhdsWithin_le_nhds)
       rw [hTc.closure_eq] at hcl
       exact hcl
-    have hev : ∀ᶠ s in 𝓝[>] s0, s ∈ Ioo s0 (min u 1) :=
+    have hev : ∀ᶠ s in 𝓝[>] s0, s ∈ Ioo s0 (Min.min u 1) :=
       Ioo_mem_nhdsGT (lt_min hu hs0.2.2)
     obtain ⟨s1, hs1K, hs1⟩ := (hi.and_eventually hev).exists
     refine ⟨s1, ?_, hs1.1, (hs1.2.trans_le (min_le_left _ _)).le⟩
-    have hdiff : f (g s1) - f (g s0) = (A i).contLinear ((s1 - s0) • (y - x)) := by
-      rw [hfA i hs1K, hfA i hs0K, ← vsub_eq_sub, ← (A i).contLinear_map_vsub, vsub_eq_sub]
+    set L := LinearMap.toContinuousLinearMap (A i).linear
+    have hdiff : f (g s1) - f (g s0) = L ((s1 - s0) • (y - x)) := by
+      rw [hfA i hs1K, hfA i hs0K, affine_apply_eq ℝ (A i) (g s1), affine_apply_eq ℝ (A i) (g s0)]
+      have hsub : (A i).linear (g s1) + A i 0 - ((A i).linear (g s0) + A i 0) =
+          (A i).linear (g s1 - g s0) := by
+        rw [map_sub]
+        abel
+      rw [hsub]
+      change (A i).linear (g s1 - g s0) = (A i).linear ((s1 - s0) • (y - x))
       congr 1
       simp only [g]
       module
     have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC i)
     have hstep : ‖f (g s1) - f (g s0)‖ ≤ C * (s1 - s0) * ‖y - x‖ := by
       rw [hdiff]
-      calc ‖(A i).contLinear ((s1 - s0) • (y - x))‖
-          ≤ ‖(A i).contLinear‖ * ‖(s1 - s0) • (y - x)‖ := (A i).contLinear.le_opNorm _
+      calc ‖L ((s1 - s0) • (y - x))‖
+          ≤ ‖L‖ * ‖(s1 - s0) • (y - x)‖ := L.le_opNorm _
         _ ≤ C * ‖(s1 - s0) • (y - x)‖ := by gcongr; exact hC i
         _ = C * (s1 - s0) * ‖y - x‖ := by
           rw [norm_smul, Real.norm_of_nonneg (by linarith [hs1.1]), mul_assoc]
@@ -96,13 +87,13 @@ theorem norm_sub_le {f : E → F} {ι : Type} [Fintype ι] (K : ι → Set E) (A
   have h1 := key ⟨zero_le_one, le_rfl⟩
   simpa [S, g] using h1
 
-/-- **A PL map is Lipschitz.** -/
-theorem lipschitz {f : E → F} (hf : IsPL f) : ∃ K, LipschitzWith K f := by
+/-- **A PL map in finite dimension is Lipschitz.** -/
+theorem lipschitz [FiniteDimensional ℝ E] {f : E → F} (hf : IsPL ℝ f) : ∃ K, LipschitzWith K f := by
   obtain ⟨ι, _, K, A, hK, hKu, hfA⟩ := hf
-  set C : ℝ := ∑ i, ‖(A i).contLinear‖
-  have hC : ∀ i, ‖(A i).contLinear‖ ≤ C := fun i =>
-    Finset.single_le_sum (f := fun i => ‖(A i).contLinear‖) (fun _ _ => norm_nonneg _)
-      (Finset.mem_univ i)
+  set C : ℝ := ∑ i, ‖LinearMap.toContinuousLinearMap (A i).linear‖
+  have hC : ∀ i, ‖LinearMap.toContinuousLinearMap (A i).linear‖ ≤ C := fun i =>
+    Finset.single_le_sum (f := fun i => ‖LinearMap.toContinuousLinearMap (A i).linear‖)
+      (fun _ _ => norm_nonneg _) (Finset.mem_univ i)
   have hC0 : 0 ≤ C := Finset.sum_nonneg fun _ _ => norm_nonneg _
   refine ⟨C.toNNReal, LipschitzWith.of_dist_le_mul fun x y => ?_⟩
   rw [Real.coe_toNNReal _ hC0, dist_eq_norm, dist_eq_norm]
@@ -114,9 +105,9 @@ variable {L L' : PolygonalLink E}
 
 namespace AmbientIsotopy
 
-/-- **The homeomorphisms of a PL ambient isotopy are uniformly Lipschitz.** -/
-theorem exists_lipschitz_H (I : AmbientIsotopy L L') (h : IsPL I.track) :
-    ∃ K, ∀ t, LipschitzWith K (I.H t) := by
+/-- **The homeomorphisms of a PL ambient isotopy are uniformly Lipschitz** (finite dimension). -/
+theorem exists_lipschitz_H [FiniteDimensional ℝ E] (I : AmbientIsotopy L L')
+    (h : IsPL ℝ I.track) : ∃ K, ∀ t, LipschitzWith K (I.H t) := by
   obtain ⟨K, hK⟩ := h.lipschitz
   refine ⟨K, fun t => LipschitzWith.of_dist_le_mul fun x y => ?_⟩
   have := hK.dist_le_mul ((t : ℝ), x) ((t : ℝ), y)
@@ -124,7 +115,7 @@ theorem exists_lipschitz_H (I : AmbientIsotopy L L') (h : IsPL I.track) :
 
 /-- **The inverses of a PL ambient isotopy are uniformly Lipschitz** (finite dimension). -/
 theorem exists_lipschitz_H_symm [FiniteDimensional ℝ E] (I : AmbientIsotopy L L')
-    (h : IsPL I.track) : ∃ K, ∀ t, LipschitzWith K (I.H t).symm := by
+    (h : IsPL ℝ I.track) : ∃ K, ∀ t, LipschitzWith K (I.H t).symm := by
   obtain ⟨K, hK⟩ := (I.isPL_trackInv h).lipschitz
   refine ⟨K, fun t => LipschitzWith.of_dist_le_mul fun x y => ?_⟩
   have := hK.dist_le_mul ((t : ℝ), x) ((t : ℝ), y)

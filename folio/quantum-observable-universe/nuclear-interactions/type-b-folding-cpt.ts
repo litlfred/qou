@@ -12,7 +12,7 @@ export default conjecture({
     "conj:cpt-d6-d7-d8-closure",
     "conj:c-from-color-flavor-swap",
     "conj:p-from-braid-mirror",
-    "conj:t-from-trace-cyclicity",
+    "prop:t-from-trace-cyclicity",
     "rem:breit-wheeler-vertex",
     "conj:symmetric-crystal-pair-production",
   ],

@@ -2,27 +2,28 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import BraidKnotOctonion.PLLipschitz
-import BraidKnotOctonion.PLPrismPush
 import BraidKnotOctonion.PLTriangulation
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.IntervalCases
 
 set_option autoImplicit false
 
 /-!
-# PL slicing: planar time slices and hyperplane slices of simplicial complexes (#8902)
+# PL slicing: planar time slices and hyperplane slices of simplicial complexes over an ordered field
+(issue #8902, `qou-dk7p`)
 
-Consolidates both slicing foundations of the piecewise-linear knot-topology build:
+Both slicing foundations of piecewise-linear geometry over any strict ordered field
+`[Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]`:
 
-1. **Time slices of a planar polyhedron** (Stage 2, PL isotopy ⇒ Δ-equivalence, consumed by
-   `PLTies.lean`):
-   * `AmbientIsotopy.isPL_edgeTrack` — `(t, s) ↦ H_t (a + s • (b - a))` is PL.
-   * `slice_mem_iff`, `isPL_sliceLo`, `isPL_sliceHi` — strip slices of `polySet φ r` have PL
-     endpoints in `t`.
-2. **Hyperplane slices of simplices and 2-dimensional complexes** (Moise Part A, `#9072`):
-   * `crossPt`, `crossSet`, `convexHull_inter_hyperplane` — a hyperplane missing the vertices of
-     `s` cuts `convexHull ℝ s` in `convexHull ℝ (crossSet ψ c s)`.
+1. **Time slices of a planar polyhedron**:
+   * `slice_mem_iff`, `isPL_sliceLo`, `isPL_sliceHi` — strip slices of `polySet φ r` in `𝕜 × 𝕜`
+     have piecewise-linear endpoints in `t`.
+   * (The topological `AmbientIsotopy.isPL_edgeTrack` wrapper lives in
+     `QOU/Transcendental/BraidKnotOctonion/PLTies.lean`.)
+2. **Hyperplane slices of simplices and `≤ 2`-dimensional complexes**:
+   * `crossPt`, `crossSet`, `convexHull_inter_hyperplane` — a hyperplane `{ψ = c}` missing the
+     vertices of `s` cuts `convexHull 𝕜 s` in `convexHull 𝕜 (crossSet ψ c s)`.
    * `sliceComplex`, `sliceComplex_space`, `sliceComplex_vertex`, `sliceComplex_edge` — slicing a
      simplicial complex of dimension `≤ 2` yields a `≤ 1`-dimensional simplicial complex.
 -/
@@ -33,57 +34,41 @@ section TimeSlice
 
 open Set
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-namespace AmbientIsotopy
-
-variable {L L' : PolygonalLink E}
-
-/-- **The edge track is PL**: `(t, s) ↦ H_t (a + s • (b - a))`. -/
-theorem isPL_edgeTrack (I : AmbientIsotopy L L') (h : IsPL I.track) (a b : E) :
-    IsPL (fun p : ℝ × ℝ => I.track (p.1, a + p.2 • (b - a))) := by
-  have hin : IsPL (fun p : ℝ × ℝ => (p.1, a + p.2 • (b - a))) :=
-    IsPL.fst.prodMk ((IsPL.const a).add (IsPL.snd.smul_const (b - a)))
-  exact h.comp hin
-
-end AmbientIsotopy
-
-/-! ### Slices -/
-
-variable {ι : Type} [Fintype ι] (φ : ι → ℝ × ℝ →L[ℝ] ℝ) (r : ι → ℝ)
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {ι : Type} [Fintype ι] (φ : ι → 𝕜 × 𝕜 →ₗ[𝕜] 𝕜) (r : ι → 𝕜)
 
 /-- Time coefficient of a constraint. -/
-def tc (i : ι) : ℝ := φ i (1, 0)
+def tc (i : ι) : 𝕜 := φ i (1, 0)
 
 /-- Space coefficient of a constraint. -/
-def sc (i : ι) : ℝ := φ i (0, 1)
+def sc (i : ι) : 𝕜 := φ i (0, 1)
 
-omit [Fintype ι] in
-lemma apply_eq (i : ι) (t s : ℝ) : φ i (t, s) = tc φ i * t + sc φ i * s := by
-  have : ((t, s) : ℝ × ℝ) = t • ((1 : ℝ), (0 : ℝ)) + s • ((0 : ℝ), (1 : ℝ)) := by
+omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Fintype ι] in
+lemma apply_eq (i : ι) (t s : 𝕜) : φ i (t, s) = tc φ i * t + sc φ i * s := by
+  have : ((t, s) : 𝕜 × 𝕜) = t • ((1 : 𝕜), (0 : 𝕜)) + s • ((0 : 𝕜), (1 : 𝕜)) := by
     ext <;> simp
   rw [this, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, tc, sc, mul_comm t,
     mul_comm s]
 
 /-- Lower bound coming from constraint `i` (`0` if it gives none). -/
-noncomputable def loTerm (i : ι) (t : ℝ) : ℝ :=
+noncomputable def loTerm (i : ι) (t : 𝕜) : 𝕜 :=
   if sc φ i < 0 then (r i - tc φ i * t) / sc φ i else 0
 
 /-- Upper bound coming from constraint `i` (`1` if it gives none). -/
-noncomputable def hiTerm (i : ι) (t : ℝ) : ℝ :=
+noncomputable def hiTerm (i : ι) (t : 𝕜) : 𝕜 :=
   if 0 < sc φ i then (r i - tc φ i * t) / sc φ i else 1
 
 /-- **Lower slice endpoint** in the strip `0 ≤ s ≤ 1`. -/
-noncomputable def sliceLo (t : ℝ) : ℝ := Finset.univ.fold max 0 (fun i => loTerm φ r i t)
+noncomputable def sliceLo (t : 𝕜) : 𝕜 := Finset.univ.fold max 0 (fun i => loTerm φ r i t)
 
 /-- **Upper slice endpoint** in the strip `0 ≤ s ≤ 1`. -/
-noncomputable def sliceHi (t : ℝ) : ℝ := Finset.univ.fold min 1 (fun i => hiTerm φ r i t)
+noncomputable def sliceHi (t : 𝕜) : 𝕜 := Finset.univ.fold min 1 (fun i => hiTerm φ r i t)
 
 /-- The time-only conditions (constraints not involving `s`). -/
-def timeOK (t : ℝ) : Prop := ∀ i, sc φ i = 0 → tc φ i * t ≤ r i
+def timeOK (t : 𝕜) : Prop := ∀ i, sc φ i = 0 → tc φ i * t ≤ r i
 
 omit [Fintype ι] in
-lemma constraint_iff (i : ι) {t s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+lemma constraint_iff (i : ι) {t s : 𝕜} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     φ i (t, s) ≤ r i ↔
       (sc φ i = 0 → tc φ i * t ≤ r i) ∧ loTerm φ r i t ≤ s ∧ s ≤ hiTerm φ r i t := by
   rw [apply_eq]
@@ -101,8 +86,9 @@ lemma constraint_iff (i : ι) {t s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
     · rintro ⟨-, -, h⟩; linarith
 
 /-- **The slice of a polyhedron in the strip.** -/
-theorem slice_mem_iff (t s : ℝ) :
-    ((t, s) ∈ polySet φ r ∧ 0 ≤ s ∧ s ≤ 1) ↔ timeOK φ r t ∧ sliceLo φ r t ≤ s ∧ s ≤ sliceHi φ r t := by
+theorem slice_mem_iff (t s : 𝕜) :
+    ((t, s) ∈ polySet φ r ∧ 0 ≤ s ∧ s ≤ 1) ↔
+      timeOK φ r t ∧ sliceLo φ r t ≤ s ∧ s ≤ sliceHi φ r t := by
   unfold sliceLo sliceHi timeOK polySet
   rw [Finset.fold_max_le, Finset.le_fold_min]
   simp only [Finset.mem_univ, forall_const, mem_setOf_eq]
@@ -114,40 +100,36 @@ theorem slice_mem_iff (t s : ℝ) :
     exact ⟨fun i => (constraint_iff φ r i hs0 hs1).2 ⟨ht i, hlo i, hhi i⟩, hs0, hs1⟩
 
 omit [Fintype ι] in
-lemma isPL_ratio (i : ι) : IsPL (fun t : ℝ => (r i - tc φ i * t) / sc φ i) := by
-  have h := (IsPL.const (E := ℝ) (r i / sc φ i)).add (IsPL.id.smul_const (-(tc φ i) / sc φ i))
+lemma isPL_ratio (i : ι) : IsPL 𝕜 (fun t : 𝕜 => (r i - tc φ i * t) / sc φ i) := by
+  have h := (IsPL.const 𝕜 (E := 𝕜) (r i / sc φ i)).add
+    ((IsPL.id 𝕜).smul_const (-(tc φ i) / sc φ i))
   convert h using 1
   funext t
   simp only [id, smul_eq_mul]
   ring
 
 /-- **The lower slice endpoint is PL in time.** -/
-theorem isPL_sliceLo : IsPL (sliceLo φ r) := by
+theorem isPL_sliceLo : IsPL 𝕜 (sliceLo φ r) := by
   refine IsPL.fold_max _ _ (fun i => ?_)
   unfold loTerm
   split_ifs
   · exact isPL_ratio φ r i
-  · exact IsPL.const 0
+  · exact IsPL.const 𝕜 0
 
 omit [Fintype ι] in
-/-- A finite `fold min` of real PL functions is PL. -/
-lemma isPL_fold_min {κ : Type*} (S : Finset κ) (c : ℝ) {h : κ → ℝ → ℝ} (hh : ∀ i, IsPL (h i)) :
-    IsPL (fun x => S.fold min c (fun i => h i x)) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simpa using IsPL.const (E := ℝ) c
-  | insert a S ha ih =>
-    simp only [Finset.fold_insert ha]
-    exact (hh a).min ih
+/-- A finite `fold min` of scalar PL functions is PL. -/
+lemma isPL_fold_min {κ : Type*} (S : Finset κ) (c : 𝕜) {h : κ → 𝕜 → 𝕜}
+    (hh : ∀ i, IsPL 𝕜 (h i)) :
+    IsPL 𝕜 (fun x => S.fold min c (fun i => h i x)) :=
+  IsPL.fold_min S c hh
 
 /-- **The upper slice endpoint is PL in time.** -/
-theorem isPL_sliceHi : IsPL (sliceHi φ r) := by
+theorem isPL_sliceHi : IsPL 𝕜 (sliceHi φ r) := by
   refine isPL_fold_min _ _ (fun i => ?_)
   unfold hiTerm
   split_ifs
   · exact isPL_ratio φ r i
-  · exact IsPL.const 1
-
+  · exact IsPL.const 𝕜 1
 
 end TimeSlice
 
@@ -155,7 +137,8 @@ section HyperplaneSlice
 
 open Set Geometry
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (ψ : E →L[ℝ] ℝ) (c : ℝ)
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E] (ψ : E →ₗ[𝕜] 𝕜) (c : 𝕜)
 
 /-- The point of the line through `u` and `v` where `ψ = c`. -/
 noncomputable def crossPt (u v : E) : E :=
@@ -167,6 +150,7 @@ noncomputable def crossSet [DecidableEq E] (s : Finset E) : Finset E :=
 
 variable {ψ c}
 
+omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
 lemma map_crossPt {u v : E} (h : ψ u ≠ ψ v) : ψ (crossPt ψ c u v) = c := by
   have h' : ψ v - ψ u ≠ 0 := sub_ne_zero.mpr (Ne.symm h)
   simp only [crossPt, map_smul, map_sub, smul_eq_mul]
@@ -174,7 +158,7 @@ lemma map_crossPt {u v : E} (h : ψ u ≠ ψ v) : ψ (crossPt ψ c u v) = c := b
   ring
 
 lemma crossPt_mem_segment {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
-    crossPt ψ c u v ∈ segment ℝ u v := by
+    crossPt ψ c u v ∈ segment 𝕜 u v := by
   have hd : 0 < ψ v - ψ u := by linarith
   refine ⟨(ψ v - c) / (ψ v - ψ u), (c - ψ u) / (ψ v - ψ u), div_nonneg (by linarith) hd.le,
     div_nonneg (by linarith) hd.le, by field_simp; ring, ?_⟩
@@ -182,7 +166,7 @@ lemma crossPt_mem_segment {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
   module
 
 lemma crossSet_subset [DecidableEq E] (s : Finset E) :
-    (crossSet ψ c s : Set E) ⊆ convexHull ℝ ↑s ∩ {x | ψ x = c} := by
+    (crossSet ψ c s : Set E) ⊆ convexHull 𝕜 ↑s ∩ {x | ψ x = c} := by
   intro x hx
   simp only [crossSet, Finset.coe_image, mem_image, Finset.mem_coe, Finset.mem_product,
     Finset.mem_filter] at hx
@@ -192,7 +176,7 @@ lemma crossSet_subset [DecidableEq E] (s : Finset E) :
 
 /-- **The slice of a simplex** by a hyperplane missing its vertices. -/
 theorem convexHull_inter_hyperplane [DecidableEq E] (s : Finset E) (hgen : ∀ v ∈ s, ψ v ≠ c) :
-    convexHull ℝ ↑s ∩ {x | ψ x = c} = convexHull ℝ ↑(crossSet ψ c s) := by
+    convexHull 𝕜 ↑s ∩ {x | ψ x = c} = convexHull 𝕜 ↑(crossSet ψ c s) := by
   apply Subset.antisymm
   · rintro x ⟨hx, hψ⟩
     obtain ⟨w, hw0, hw1, rfl⟩ := Finset.mem_convexHull'.mp hx
@@ -204,7 +188,7 @@ theorem convexHull_inter_hyperplane [DecidableEq E] (s : Finset E) (hgen : ∀ v
       constructor
       · intro h; exact lt_of_le_of_ne (not_lt.mp h) (hgen v hv).symm
       · intro h; exact not_lt.mpr h.le
-    have hsplit : ∀ f : E → ℝ, ∑ v ∈ s, f v = ∑ u ∈ N, f u + ∑ v ∈ P, f v := fun f => by
+    have hsplit : ∀ f : E → 𝕜, ∑ v ∈ s, f v = ∑ u ∈ N, f u + ∑ v ∈ P, f v := fun f => by
       rw [← Finset.sum_filter_add_sum_filter_not s (fun v => ψ v < c), hP]
     have hsplitE : ∀ f : E → E, ∑ v ∈ s, f v = ∑ u ∈ N, f u + ∑ v ∈ P, f v := fun f => by
       rw [← Finset.sum_filter_add_sum_filter_not s (fun v => ψ v < c), hP]
@@ -239,10 +223,9 @@ theorem convexHull_inter_hyperplane [DecidableEq E] (s : Finset E) (hgen : ∀ v
         rcases mul_eq_zero.mp this with h' | h'
         · exact h'
         · linarith [(Finset.mem_filter.mp hu).2]
-      rw [hsplit, Finset.sum_eq_zero hN0, Finset.sum_eq_zero hP0] at hw1
-      norm_num at hw1
-    -- weights on pairs
-    let μ : E × E → ℝ := fun p => w p.1 * w p.2 * (ψ p.2 - ψ p.1) / A
+      rw [hsplit, Finset.sum_eq_zero hN0, Finset.sum_eq_zero hP0, add_zero] at hw1
+      exact zero_ne_one hw1
+    let μ : E × E → 𝕜 := fun p => w p.1 * w p.2 * (ψ p.2 - ψ p.1) / A
     have hμ0 : ∀ p ∈ N ×ˢ P, 0 ≤ μ p := by
       rintro ⟨u, v⟩ hp
       obtain ⟨hu, hv⟩ := Finset.mem_product.mp hp
@@ -287,14 +270,15 @@ theorem convexHull_inter_hyperplane [DecidableEq E] (s : Finset E) (hgen : ∀ v
       · exact Finset.sum_congr rfl fun u _ => by rw [div_mul_cancel₀ _ hApos.ne']
       · exact Finset.sum_congr rfl fun v _ => by rw [div_mul_cancel₀ _ hApos.ne']
     rw [← hcomb, ← Finset.centerMass_eq_of_sum_1 _ _ hμ1]
-    refine Finset.centerMass_mem_convexHull _ hμ0 (by rw [hμ1]; exact one_pos) fun p hp => ?_
+    refine Finset.centerMass_mem_convexHull _ hμ0 (by rw [hμ1]; exact zero_lt_one) fun p hp => ?_
     simp only [crossSet, Finset.coe_image]
     exact mem_image_of_mem _ hp
   · refine convexHull_min (crossSet_subset s) ?_
-    exact (convex_convexHull ℝ _).inter (convex_hyperplane ψ.isLinear c)
+    exact (convex_convexHull 𝕜 _).inter (convex_hyperplane ψ.isLinear c)
 
 /-! ### Combinatorics of `crossSet` -/
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma mem_crossSet [DecidableEq E] {s : Finset E} {x : E} :
     x ∈ crossSet ψ c s ↔ ∃ u ∈ s, ∃ v ∈ s, ψ u < c ∧ c < ψ v ∧ crossPt ψ c u v = x := by
   simp only [crossSet, Finset.mem_image, Finset.mem_product, Finset.mem_filter, Prod.exists]
@@ -304,12 +288,14 @@ lemma mem_crossSet [DecidableEq E] {s : Finset E} {x : E} :
   · rintro ⟨u, hu, v, hv, hu', hv', rfl⟩
     exact ⟨u, v, ⟨⟨hu, hu'⟩, hv, hv'⟩, rfl⟩
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma crossSet_mono [DecidableEq E] {s t : Finset E} (h : s ⊆ t) :
     crossSet ψ c s ⊆ crossSet ψ c t := by
   intro x hx
   obtain ⟨u, hu, v, hv, hu', hv', rfl⟩ := mem_crossSet.mp hx
   exact mem_crossSet.mpr ⟨u, h hu, v, h hv, hu', hv', rfl⟩
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma crossSet_pair [DecidableEq E] {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
     crossSet ψ c {u, v} = {crossPt ψ c u v} := by
   ext x
@@ -325,6 +311,7 @@ lemma crossSet_pair [DecidableEq E] {u v : E} (hu : ψ u < c) (hv : c < ψ v) :
   · rintro rfl
     exact ⟨u, by simp, v, by simp, hu, hv, rfl⟩
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma card_filter_add_le (s : Finset E) :
     (s.filter fun u => ψ u < c).card + (s.filter fun v => c < ψ v).card ≤ s.card := by
   classical
@@ -335,11 +322,13 @@ lemma card_filter_add_le (s : Finset E) :
       exact ⟨hx.1, not_lt.mpr hx.2.le⟩
   omega
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma card_crossSet_le_mul [DecidableEq E] (s : Finset E) :
     (crossSet ψ c s).card ≤
       (s.filter fun u => ψ u < c).card * (s.filter fun v => c < ψ v).card :=
   Finset.card_image_le.trans (Finset.card_product _ _).le
 
+omit [IsStrictOrderedRing 𝕜] in
 /-- A face with at most three vertices crosses a hyperplane in at most two points. -/
 lemma card_crossSet_le_two [DecidableEq E] {s : Finset E} (hs : s.card ≤ 3) :
     (crossSet ψ c s).card ≤ 2 := by
@@ -351,6 +340,7 @@ lemma card_crossSet_le_two [DecidableEq E] {s : Finset E} (hs : s.card ≤ 3) :
     interval_cases a <;> omega
   exact h1.trans (key _ _ (h2.trans hs))
 
+omit [IsStrictOrderedRing 𝕜] in
 /-- Two crossing points need at least three vertices. -/
 lemma three_le_card_of_card_crossSet [DecidableEq E] {s : Finset E}
     (hs : 2 ≤ (crossSet ψ c s).card) : 3 ≤ s.card := by
@@ -363,15 +353,17 @@ lemma three_le_card_of_card_crossSet [DecidableEq E] {s : Finset E}
     interval_cases a <;> omega
   exact (key _ _ (hs.trans h1)).trans h2
 
-/-- A finite set of at most two points is affinely independent. -/
-lemma affineIndependent_of_card_le_two {t : Finset E} (ht : t.card ≤ 2) :
-    AffineIndependent ℝ ((↑) : t → E) := by
+omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] in
+/-- A finite set of at most two points is affinely independent over any field `𝕜`. -/
+lemma affineIndependent_of_card_le_two (𝕜 : Type*) [Field 𝕜] {E : Type*} [AddCommGroup E]
+    [Module 𝕜 E] {t : Finset E} (ht : t.card ≤ 2) :
+    AffineIndependent 𝕜 ((↑) : t → E) := by
   classical
   rcases Nat.lt_or_ge t.card 2 with h | h
   · haveI : Subsingleton t := Finset.card_le_one_iff_subsingleton_coe.mp (by omega)
-    exact affineIndependent_of_subsingleton ℝ _
+    exact affineIndependent_of_subsingleton 𝕜 _
   · obtain ⟨a, b, hab, rfl⟩ := Finset.card_eq_two.mp (le_antisymm ht h)
-    refine (affineIndependent_of_ne ℝ hab).range.mono ?_
+    refine (affineIndependent_of_ne 𝕜 hab).range.mono ?_
     intro x hx
     have hx' : x ∈ ({a, b} : Finset E) := hx
     rw [Finset.mem_insert, Finset.mem_singleton] at hx'
@@ -381,16 +373,15 @@ lemma affineIndependent_of_card_le_two {t : Finset E} (ht : t.card ≤ 2) :
 
 /-! ### The slice of a complex of dimension at most two -/
 
-/-- **The slice complex**: the faces are the crossing sets of the faces of `K`. For `K` of
-dimension at most two (faces with at most three vertices) these are points and segments. -/
-noncomputable def sliceComplex [DecidableEq E] (K : SimplicialComplex ℝ E)
+/-- **The slice complex**: the faces are the crossing sets of the faces of `K`. -/
+noncomputable def sliceComplex [DecidableEq E] (K : SimplicialComplex 𝕜 E)
     (hdim : ∀ s ∈ K.faces, s.card ≤ 3) (hgen : ∀ s ∈ K.faces, ∀ v ∈ s, ψ v ≠ c) :
-    SimplicialComplex ℝ E where
+    SimplicialComplex 𝕜 E where
   faces := {σ | ∃ τ ∈ K.faces, crossSet ψ c τ = σ ∧ σ.Nonempty}
   empty_notMem := fun ⟨_, _, _, h⟩ => Finset.not_nonempty_empty h
   indep := by
     rintro σ ⟨τ, hτ, rfl, -⟩
-    exact affineIndependent_of_card_le_two (card_crossSet_le_two (hdim τ hτ))
+    exact affineIndependent_of_card_le_two 𝕜 (card_crossSet_le_two (hdim τ hτ))
   down_closed := by
     rintro σ t ⟨τ, hτ, rfl, hne⟩ hts ht
     by_cases heq : t = crossSet ψ c τ
@@ -411,7 +402,7 @@ noncomputable def sliceComplex [DecidableEq E] (K : SimplicialComplex ℝ E)
     rintro x ⟨⟨hx, hxψ⟩, hx', -⟩
     have hint := K.inter_subset_convexHull hτ hτ' ⟨hx, hx'⟩
     rw [← Finset.coe_inter] at hint
-    have h2 : x ∈ convexHull ℝ ↑(crossSet ψ c (τ ∩ τ')) := by
+    have h2 : x ∈ convexHull 𝕜 ↑(crossSet ψ c (τ ∩ τ')) := by
       rw [← convexHull_inter_hyperplane _ fun v hv => hgen τ hτ v (Finset.mem_inter.mp hv).1]
       exact ⟨hint, hxψ⟩
     refine convexHull_mono ?_ h2
@@ -421,7 +412,7 @@ noncomputable def sliceComplex [DecidableEq E] (K : SimplicialComplex ℝ E)
 
 section sliceComplex
 
-variable [DecidableEq E] {K : SimplicialComplex ℝ E} {hdim : ∀ s ∈ K.faces, s.card ≤ 3}
+variable [DecidableEq E] {K : SimplicialComplex 𝕜 E} {hdim : ∀ s ∈ K.faces, s.card ≤ 3}
   {hgen : ∀ s ∈ K.faces, ∀ v ∈ s, ψ v ≠ c}
 
 lemma mem_sliceComplex_faces {σ : Finset E} :
@@ -448,7 +439,7 @@ theorem sliceComplex_space :
     rw [← convexHull_inter_hyperplane τ (hgen τ hτ)] at hx
     exact ⟨⟨τ, hτ, hx.1⟩, hx.2⟩
   · rintro ⟨⟨τ, hτ, hx⟩, hψ⟩
-    have hmem : x ∈ convexHull ℝ ↑(crossSet ψ c τ) := by
+    have hmem : x ∈ convexHull 𝕜 ↑(crossSet ψ c τ) := by
       rw [← convexHull_inter_hyperplane τ (hgen τ hτ)]
       exact ⟨hx, hψ⟩
     refine ⟨crossSet ψ c τ, ⟨τ, hτ, rfl, ?_⟩, hmem⟩
@@ -466,18 +457,16 @@ theorem sliceComplex_vertex {x : E} (hx : {x} ∈ (sliceComplex K hdim hgen).fac
   exact ⟨u, v, K.down_closed hτ (Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
     (by simp), hu', hv', hx.symm⟩
 
-/-- **Each edge of the slice lies in a triangle of `K`**: it is the crossing set of a face of
-`K` with three vertices. -/
+/-- **Each edge of the slice lies in a triangle of `K`**. -/
 theorem sliceComplex_edge {σ : Finset E} (hσ : σ ∈ (sliceComplex K hdim hgen).faces)
     (h2 : σ.card = 2) : ∃ τ ∈ K.faces, τ.card = 3 ∧ crossSet ψ c τ = σ ∧
-      convexHull ℝ (σ : Set E) ⊆ convexHull ℝ (τ : Set E) := by
+      convexHull 𝕜 (σ : Set E) ⊆ convexHull 𝕜 (τ : Set E) := by
   obtain ⟨τ, hτ, rfl, -⟩ := hσ
   refine ⟨τ, hτ, le_antisymm (hdim τ hτ) (three_le_card_of_card_crossSet h2.ge), rfl, ?_⟩
   rw [← convexHull_inter_hyperplane τ (hgen τ hτ)]
   exact inter_subset_left
 
 end sliceComplex
-
 
 end HyperplaneSlice
 
