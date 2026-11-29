@@ -118,5 +118,12 @@ export default chapter({
         "fivetwo-discriminant-vanishes",
       ],
     }),
+    section({
+      title: "Collision-height semidefinite certificates",
+      label: "sec:collision-height-sdp",
+      blocks: [
+        "collision-height-sdp-certificate",
+      ],
+    }),
   ],
 });
