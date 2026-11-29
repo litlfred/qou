@@ -2048,6 +2048,17 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "zhao2010-standard-relations" },
 
+  // ── Gröbner–Shirshov / Rota–Baxter, quasi-shuffle, double shuffle, motivic MZV, symbol
+  //    (metadata-only registration 2026-11-29; full text not reachable from the sandbox) ──
+  { id: "bokut-chen-qiu2010" },
+  { id: "guo-keigher2000" },
+  { id: "hoffman2000" },
+  { id: "racinet2002" },
+  { id: "ihara-kaneko-zagier2006" },
+  { id: "furusho2011" },
+  { id: "brown2012-mtm-over-z" },
+  { id: "goncharov-spradlin-vergu-volovich2010" },
+
   // ── Bugeaud 2011 (RSZ's [14]: NON-INTEGRAL slopes — the case §3.3 excludes) ──
   { id: "bugeaud2011" },
 
