@@ -44,8 +44,7 @@ giving the boxed sum identity.
 
 ### canonical structural verification at 50 dps
 
-the canonical formalism,
-[witness](https://github.com/litlfred/qou/blob/main/computations/cl3-zeta5-orbit-sum.witness.json):
+the canonical formalism (evaluated to 50 decimal places):
 
 | Quantity | Value (50 dps) |
 |---|---|

@@ -31,15 +31,15 @@ open QOU.MathlibExt
 variable {K : Type*} [Field K]
 
 /-- `[3]_q = 1 + q + q²` (sorry-free). -/
-theorem qInt_three (q : K) : qInt q 3 = 1 + q + q ^ 2 := by
-  simp [qInt, Finset.sum_range_succ]
+theorem qInt_three (q : K) : qIntGeo q 3 = 1 + q + q ^ 2 := by
+  simp [qIntGeo, Finset.sum_range_succ]
 
 /-- `[3]_q! = (1 + q)(1 + q + q²)` (sorry-free). -/
 theorem qFactorial_three (q : K) :
     qFactorial q 3 = (1 + q) * (1 + q + q ^ 2) := by
   rw [qFactorial, Finset.prod_range_succ, Finset.prod_range_succ,
     Finset.prod_range_succ, Finset.prod_range_zero]
-  simp only [qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  simp only [qIntGeo, Finset.sum_range_succ, Finset.sum_range_zero]
   ring
 
 /-- **`[3]_q!` in expanded form (sorry-free):** `1 + 2q + 2q² + q³`. -/

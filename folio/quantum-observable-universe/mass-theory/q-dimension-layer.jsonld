@@ -27,7 +27,7 @@
   "defines": [
     "q-dimension-layer"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.qDimensionLayer",
+  "leanRef": "qou:QOU.BraidKnot.qDimensionLayer",
   "text": "q-dimension-layer.md",
   "leanSource": "q-dimension-layer.lean",
   "provenance": "authored"

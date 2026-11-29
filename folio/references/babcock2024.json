@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "babcock2024",
+  "library": {
+    "docId": "arxiv-2302.01469v1",
+    "dir": "library/arxiv-2302.01469v1",
+    "pdf": "library/arxiv-2302.01469v1/2302.01469v1.pdf",
+    "stage": "candidates",
+    "pages": 45,
+    "sections": 10,
+    "arxiv": "2302.01469v1"
+  },
+  "type": "article-journal",
+  "title": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",
+  "author": [
+    {
+      "family": "Babcock",
+      "given": "N. S."
+    },
+    {
+      "family": "Montes-Cabrera",
+      "given": "G."
+    },
+    {
+      "family": "Oberhofer",
+      "given": "K. E."
+    },
+    {
+      "family": "Chergui",
+      "given": "M."
+    },
+    {
+      "family": "Celardo",
+      "given": "G. L."
+    },
+    {
+      "family": "Kurian",
+      "given": "P."
+    }
+  ],
+  "container-title": "The Journal of Physical Chemistry B",
+  "volume": "128",
+  "issue": "17",
+  "page": "4035-4046",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1021/acs.jpcb.3c07936",
+  "URL": "https://arxiv.org/abs/2302.01469",
+  "note": "Held at library/arxiv-2302.01469v1/ — arXiv:2302.01469v1 [physics.bio-ph] (PMC11075083); measured and modelled UV tryptophan superradiance in microtubule and biological architectures (bean qou-oamr)."
+}

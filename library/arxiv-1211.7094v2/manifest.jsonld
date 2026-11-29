@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1211.7094v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1211.7094v2",
+  "contains": [
+    "library/arxiv-1211.7094v2/sections/page-001",
+    "library/arxiv-1211.7094v2/sections/page-002",
+    "library/arxiv-1211.7094v2/sections/page-003",
+    "library/arxiv-1211.7094v2/sections/page-004",
+    "library/arxiv-1211.7094v2/sections/page-005"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Solid-state electronic spin coherence time approaching one second — 5 sections: Page 1; Page 2; Page 3\n\n**Solid-state electronic spin coherence time approaching one second**\n\n*N. Bar-Gill,1, 2 L. M. Pham,3 A. Jarmola,4 D. Budker,4, 5 and R. L. Walsworth1, 2*\n\n5 pp, 5 sections.\n\n**Outline.** Page 1; Page 2; Page 3; Page 4; Page 5",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-1211.7094v2",
+    "source_file": "1211.7094v2.pdf",
+    "source_sha256": "49c79a7359d7a6b8991aaaf7dbf5aa1841f50336ee14eddc842bb03cc807ea45",
+    "granularity": "page",
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

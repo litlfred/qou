@@ -13,7 +13,7 @@
   ],
   "label": "tbl:bar-involution-table8-data",
   "kind": "table",
-  "title": "Data table 8 from def:bar-involution",
+  "title": "Summary of bar-involution and projection notation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],

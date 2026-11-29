@@ -13,7 +13,7 @@ $$
   \end{pmatrix}
 $$
 
-where the **crossing coefficients** $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
+where the **:refterm[crossing coefficients]{#chebyshev-torus-coefficients}** $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]^2$
 are determined by the knot types:
 
 $$

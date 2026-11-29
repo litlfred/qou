@@ -21,7 +21,7 @@
     "millennium-problem",
     "classical-limit"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.surreal_squeeze",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_squeeze",
   "text": "surreal-squeeze.md",
   "leanSource": "surreal-squeeze.lean",
   "provenance": "authored"

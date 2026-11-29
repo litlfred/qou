@@ -17,7 +17,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spectral-chart-correspondence",
     "papers/quantum-observable-universe/blocks/rem-i-as-braiding-orientation",
-    "papers/quantum-observable-universe/blocks/rem-braiding-unit-circle-convention"
+    "papers/quantum-observable-universe/blocks/rem-braiding-unit-circle-convention",
+    "papers/quantum-observable-universe/blocks/def-commutative-qou",
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-projective-line-object",
   "tags": [

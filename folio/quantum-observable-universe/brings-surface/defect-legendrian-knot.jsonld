@@ -18,13 +18,16 @@
     "papers/quantum-observable-universe/blocks/def-unit-particle-state",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
   ],
+  "cites": [
+    "references/geiges2008"
+  ],
   "tags": [
     "legendrian",
     "knot",
     "contact-geometry",
     "torsion-leaf"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.defect_legendrian_knot",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.defect_legendrian_knot",
   "text": "defect-legendrian-knot.md",
   "leanSource": "defect-legendrian-knot.lean",
   "provenance": "authored"

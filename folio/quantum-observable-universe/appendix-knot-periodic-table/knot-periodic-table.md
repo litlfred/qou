@@ -9,7 +9,7 @@ $$
 $$
 
 where $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_H$ is the
-proton (color-linked quark triple), $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus \mathcal{L}_H$ is the neutron, $e^-$ is the electron, the closure of the word $\sigma_0\sigma_1\sigma_0 \in B_3$ (the positive Hopf link $T(2,2)$; the trefoil $T_{2,3}$ is the single-component alternative model), and $\oplus$ denotes Hopf linking.
+:refterm[proton]{#categorical-proton} (color-linked quark triple), $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus \mathcal{L}_H$ is the :refterm[neutron]{#categorical-neutron}, $e^-$ is the :refterm[electron]{#electron-knot}, the closure of the word $\sigma_0\sigma_1\sigma_0 \in B_3$ (the positive Hopf link $T(2,2)$; the trefoil $T_{2,3}$ is the single-component alternative model), and $\oplus$ denotes Hopf linking.
 Here $Z$ is the atomic number (proton count) and $N$ is the
 neutron count, with $A = Z + N$ the mass number.
 Throughout, fraktur letters name particles ($\mathfrak{p}$ the
@@ -49,7 +49,7 @@ The binding energy $B/A$ and the nuclear Skein polynomial
 $P_{\mathcal{N}}(q)$ are computed via transfer matrices
 ([transfer matrix operator](#def:transfer-matrix-operator)).
 Each nucleon pair $(i, j)$ contributes a $2 \times 2$ transfer
-matrix $T_{ij}(q)$ with crossing coefficients determined by the
+matrix $T_{ij}(q)$ with :refterm[crossing coefficients]{#chebyshev-torus-coefficients} determined by the
 pair type ($\mathfrak{p}$-$\mathfrak{p}$,
 $\mathfrak{n}$-$\mathfrak{n}$, or mixed).  The nuclear Skein
 polynomial in factored form
@@ -76,21 +76,21 @@ all evaluated in milliseconds.
 The orbital shells in the table arise from the eigenvalues of the
 photon-electron transfer matrix $T_{\gamma e}(q)$
 ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)).
-At the aether parameter $q$, the dominant eigenvalue
+At the :refterm[aether parameter]{#aether-parameter} $q$, the dominant eigenvalue
 $\lambda_+ = 1.1073$ governs shell energy scaling via the
 Chebyshev recurrence
 $\hat{V}(n+1, q) = (q - q^{-1}) \hat{V}(n, q) + \hat{V}(n-1, q)$,
-reproducing the Rydberg formula $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n} \approx 1/n^2$ for low shells.  Sub-shell
+giving the geometric ladder $\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}$, which is not the Rydberg ladder $1/n^2$.  Sub-shell
 structure ($s, p, d, f$ with capacities $2, 6, 10, 14$) is formulated on the single-component $T_{2,3}$ normal-bundle model
 ([normal-bundle orbital space](#conj:orbital-space-normal-bundle)); on the primary two-component $T(2,2)$ closure of the stabilised electron braids $e_n \in B_{n+2}$
 ([shell--writhe correspondence](#conj:hydrogen-shell-writhe)), the corresponding two-component orbital multiplicity and $1/n^2$ energy derivations remain open.
 
-**Beta decay universality.**
+**:refterm[Beta decay]{#beta-decay-skein} universality.**
 
 Beta transitions between table entries are governed by a single
 universal matrix $\Delta_\beta(q)$
 ([beta decay matrix](#prop:beta-decay-transfer-matrix)):
-the same $2 \times 2$ perturbation for every nucleus, regardless
+the same $2 \times 2$ perturbation for every :refterm[nucleus]{#stable-nucleus}, regardless
 of partner nucleon type.  The $Q$-value of any decay
 is the difference of parent and daughter Skein polynomials,
 concentrated at the converting nucleon's generators.
@@ -112,7 +112,7 @@ with anomalously high $B/A$.
 $2, 8, 20, 28, 50, 82, 126$ (neutrons).
 
 **Input parameters** (legacy atlas evaluation):
-The monograph's primary aether anchor is the proton-pinned $q_0 = 1.109978582751381\ldots$ (from $m_{\mathfrak{p}}/m_e$); the legacy element rows below were evaluated at the muon-pinned $q_0^{(\mu)} = 1.109978595642739\ldots$ (16 dps) and inject empirical CODATA nucleon masses and AME2020 $B/A$ values into the constituent-sum mass formula above:
+The monograph's primary :refterm[aether]{#aether} anchor is the proton-pinned $q_0 = 1.109978582751381\ldots$ (from $m_{\mathfrak{p}}/m_e$); the legacy element rows below were evaluated at the muon-pinned $q_0^{(\mu)} = 1.109978595642739\ldots$ (16 dps) and inject empirical CODATA nucleon masses and AME2020 $B/A$ values into the constituent-sum mass formula above:
 $\hbar_q = 1 - q_0^{-1} \approx 0.09908$,
 $\mathfrak{E}_{\times} = \tfrac{1}{2}(q_0 - q_0^{-1}) \approx 0.10453$,
 $m_{\mathfrak{p}} \approx {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$,
@@ -129,7 +129,7 @@ $m_e \approx 0.51100$ MeV.
 | $[2]_{q_0}$ | $q_0 + q_0^{-1}$ | $\approx 2.01090$ |
 
 **Knot-particle identification.** The torus-family constituents are
-classified by the fermion--boson decomposition
+classified by the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition}
 ([fermions are knots, bosons are links](#prop:fermion-boson-knot-link)).
 Proton and neutron quarks are Borromean-linked unknot strands
 ([Borromean baryon](#def:borromean-baryon)), and nuclear binding comes from Hopf link

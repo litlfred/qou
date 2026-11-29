@@ -7,7 +7,7 @@ Two kinds are virtual for every set of observables:
 1. *Pair creation*: $x = y\,y^{-1}$.
 2. *Emission and reabsorption*: a loop $y\,w\,y^{-1}$ around a word $w$ satisfies $f(y\,w\,y^{-1}) = f(w)$ for every observable $f$.
 
-A virtual subword is part of the word but changes no observable. Nothing in this definition calls it a particle, so it carries no propagator.
+A :refterm[virtual subword]{#virtual-subword} is part of the word but changes no observable. Nothing in this definition calls it a particle, so it carries no propagator.
 
 **Entanglement across a cut.** Every crossing of $w$ is counted in exactly one of $c_A(w)$ and $s_A(w)$, so
 
@@ -39,4 +39,4 @@ $$
   = -\tfrac{3}{4} (\log t)^4 + O\big((\log t)^6\big).
 $$
 
-This is exact over $\mathbb{Z}[t^{\pm 1/2}]$. It vanishes at $t = 1$, so the classical limit cannot see the three-party entanglement, and it is nonzero for every $t > 0$ with $t \neq 1$.
+This is exact over $\mathbb{Z}[t^{\pm 1/2}]$. It vanishes at $t = 1$, so the :refterm[classical limit]{#classical-limit-functor} cannot see the three-party entanglement, and it is nonzero for every $t > 0$ with $t \neq 1$.

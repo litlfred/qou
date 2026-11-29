@@ -36,7 +36,7 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
    $$
 
  where $S$ is the modular $S$-matrix, yielding a modular tensor category at level $\kappa$.
-3. **$q = 1$ (classical limit).**
+3. **$q = 1$ (:refterm[classical limit]{#classical-limit-functor}).**
  Contains infinitely many simple objects with $[k]_1 = k$ (polynomial scaling); both the root-of-unity truncation and the exponential $q > 1$ damping disappear.
 
 **Finite-dimensionality at each root of unity.**

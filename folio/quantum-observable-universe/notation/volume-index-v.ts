@@ -4,6 +4,6 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:volume-index-v",
   title: "Volume V: Nuclei, Atoms and Molecules",
-  tags: ["notation", "index", "generated", "meqow-volume"],
+  tags: ["notation", "index", "generated", "meqou-volume"],
   meta: { indexType: "volume", volume: "V" },
 });

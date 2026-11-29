@@ -17,7 +17,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian",
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
-    "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition"
+    "papers/quantum-observable-universe/blocks/prop-pairwise-interaction-decomposition",
+    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding"
   ],
   "tags": [
     "crossing",

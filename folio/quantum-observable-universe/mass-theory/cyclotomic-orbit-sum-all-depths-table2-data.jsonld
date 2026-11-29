@@ -13,7 +13,7 @@
   ],
   "label": "tbl:cyclotomic-orbit-sum-all-depths-table2-data",
   "kind": "table",
-  "title": "Table 2 from prop:cyclotomic-orbit-sum-all-depths",
+  "title": "Tate collapse and primitive cyclotomic period dimensions by weight parity at prime $K$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-orbit-sum-all-depths"
   ],

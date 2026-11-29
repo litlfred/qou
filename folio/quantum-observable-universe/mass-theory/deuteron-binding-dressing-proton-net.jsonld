@@ -26,7 +26,7 @@
     "conditional",
     "observation-tier"
   ],
-  "leanRef": "qou:QOU.MassTheory.DeuteronBindingDressing.binding_dressing_eq_qbeta_over_h",
+  "leanRef": "qou:QOU.Mass.binding_dressing_eq_qbeta_over_h",
   "text": "deuteron-binding-dressing-proton-net.md",
   "provenance": "authored"
 }

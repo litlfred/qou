@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-27T19:59:36.711189+00:00",
-  "commitSha": "9726daf1f3bf1e462ae131588290630cb1c77837",
+  "computedAt": "2026-11-28T21:24:14.806348+00:00",
+  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
   "assertions": [
     {
       "name": "primary_is_positive_and_finite",
@@ -18,7 +18,7 @@
   "computation": "coulomb-radius-from-model-separation-probe",
   "scriptFile": "coulomb_radius_from_model_separation_probe.py",
   "scriptHash": "0c32261c25cf",
-  "scriptCommitSha": "9726daf1f3bf1e462ae131588290630cb1c77837",
+  "scriptCommitSha": "85dd7485b0fde82f14ffcbf8bdd3d61b4d3cc91b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,8 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -73,5 +74,7 @@
       "dEC_MeV": "0.8474218392918698241778962921671663655993492336363122968843858945242658"
     },
     "comparison_target_MeV": "0.76375488"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

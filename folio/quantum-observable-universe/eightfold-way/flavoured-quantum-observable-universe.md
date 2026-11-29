@@ -13,7 +13,7 @@ is kept unchanged for the fundamental $V$.*
 
 > **Scope.** This is an **axiom datum**, not a derivation. Nothing in the framework produces
 > $W$; the block postulates it. Every flavour-$\mathrm{SU}(3)$ statement proved from it ---
-> the meson octet, the baryon octet and decuplet, the split-bundle hypercharge relations ---
+> the :refterm[meson]{#categorical-meson} octet, the baryon octet and decuplet, the split-bundle hypercharge relations ---
 > is a consequence of the *extended* axioms, and is labelled that way.
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
@@ -22,8 +22,8 @@ $\dim V = 2$; the two constraints cannot hold on one fibre, so $V$ and $W$ are d
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
 self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Clause 3 excludes it, and since
-every $\mathrm{SU}(2)$ irrep is self-dual it excludes every object of the single-fibre
-category ([the Schur--Weyl proposition](#prop:schur-weyl-eightfold)). So the datum asks for
+every $\mathrm{SU}(2)$ irrep is self-dual, it excludes every object of the single-fibre
+category. So the datum asks for
 genuinely new structure, which is the content of the $N = 3$ problem.
 
 **A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear
@@ -73,7 +73,7 @@ on $V$ lifts to one on $W$ because $1 + 1 + 1 = 0$. This works for every $V$, in
 $V = \mathbb{1}$: a one-dimensional $W$ satisfies both flavour conditions. So
 $\Lambda^3 W \cong \mathbb{1}$ together with non-self-duality does not force $\dim W = 3$ or a
 flavour $\mathrm{SU}(3)$; those need further axioms. The label here is put in by hand, and
-deriving it from the aether is still open.
+deriving it from the :refterm[aether]{#aether} is still open.
 
 **Where the dimension comes from.** At a fibre where the exterior cube is $\Lambda^3$ of an
 $N$-dimensional space, $\Lambda^3 W \cong \mathbb{1}$ says $\binom{N}{3} = 1$, and that holds

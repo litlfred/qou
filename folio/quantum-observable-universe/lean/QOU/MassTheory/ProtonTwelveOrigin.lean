@@ -55,7 +55,7 @@ variable {K : Type*} [Field K] [CharZero K]
 def hq (q : K) : K := q - q⁻¹
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbar (q : K) : K := 1 - q⁻¹
+def hbarQ (q : K) : K := 1 - q⁻¹
 
 /-- The Lean-proved Borromean Markov trace, convention D
 (`BorromeanMarkovTrace.lean`, `PoincareCenteringOfQ3.trMBorromean`). -/
@@ -89,7 +89,7 @@ omit [CharZero K] in
 theorem hq_one : hq (1 : K) = 0 := by simp [hq]
 
 omit [CharZero K] in
-theorem hbar_one : hbar (1 : K) = 0 := by simp [hbar]
+theorem hbar_one : hbarQ (1 : K) = 0 := by simp [hbarQ]
 
 /-- **`F_Bor(1) = 6`.** -/
 theorem fBor_one : fBor (1 : K) = 6 := by
@@ -120,9 +120,9 @@ theorem twelve_readings :
 
 /-- **The identity in the tower's own scale.** With `m_μ = m_e·Vol/ℏ_q²`,
 `2 m_μ F_Bor(q) − 12 m_e = 2 m_μ (F_Bor(q) − ℏ_q²·F_Bor(1)/Vol)`. -/
-theorem identity_in_tower_scale (q me vol : K) (hv : vol ≠ 0) (hh : hbar q ≠ 0) :
-    2 * (me * vol / hbar q ^ 2) * fBor q - 12 * me =
-      2 * (me * vol / hbar q ^ 2) * (fBor q - hbar q ^ 2 * fBor 1 / vol) := by
+theorem identity_in_tower_scale (q me vol : K) (hv : vol ≠ 0) (hh : hbarQ q ≠ 0) :
+    2 * (me * vol / hbarQ q ^ 2) * fBor q - 12 * me =
+      2 * (me * vol / hbarQ q ^ 2) * (fBor q - hbarQ q ^ 2 * fBor 1 / vol) := by
   rw [fBor_one]
   field_simp
   ring
@@ -131,7 +131,7 @@ theorem identity_in_tower_scale (q me vol : K) (hv : vol ≠ 0) (hh : hbar q ≠
 `q = 1` while `ℏ_q²·(tower/m_e) = 2·Vol·F_Bor(q)` equals `12·Vol`, which is
 nonzero for `Vol ≠ 0`. -/
 theorem tower_has_double_pole (vol : K) (hv : vol ≠ 0) :
-    hbar (1 : K) = 0 ∧ 2 * vol * fBor (1 : K) = 12 * vol ∧ 12 * vol ≠ 0 := by
+    hbarQ (1 : K) = 0 ∧ 2 * vol * fBor (1 : K) = 12 * vol ∧ 12 * vol ≠ 0 := by
   refine ⟨hbar_one, ?_, ?_⟩
   · rw [fBor_one]; ring
   · exact mul_ne_zero (by norm_num) hv

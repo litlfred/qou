@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rodejohann2011",
+  "type": "article-journal",
+  "title": "Extension of an empirical charged lepton mass relation to the neutrino sector",
+  "author": [
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    },
+    {
+      "family": "Zhang",
+      "given": "He"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "698",
+  "issue": "2",
+  "page": "152-156",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2011.03.007",
+  "URL": "https://doi.org/10.1016/j.physletb.2011.03.007"
+}

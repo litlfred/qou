@@ -13,18 +13,22 @@
   ],
   "label": "def:remainder-module",
   "kind": "definition",
-  "title": "Remainder modules $O(I)$ and $\\tilde{O}(I)$",
+  "title": "Definition 4",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
-    "papers/unital-groebner-bases/blocks/def-monomial-basis"
+    "papers/unital-groebner-bases/blocks/def-leading-term-data"
   ],
   "tags": [
     "groebner-basis",
-    "remainder",
-    "free-module"
+    "remainder"
   ],
   "leanRef": "ugb:UGB.GrobnerShirshov.isNormalForm",
   "text": "remainder-module.md",
   "leanSource": "remainder-module.lean",
+  "meta": {
+    "paperNumber": "4",
+    "paperLocation": "§2, p. 4",
+    "formalStatus": "related-different-statement"
+  },
   "provenance": "authored"
 }

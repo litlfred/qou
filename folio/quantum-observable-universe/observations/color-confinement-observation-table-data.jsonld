@@ -13,7 +13,7 @@
   ],
   "label": "tbl:color-confinement-observation-table-data",
   "kind": "table",
-  "title": "Data table from rem:color-confinement-observation",
+  "title": "Correspondence between perceptual three-primary colour geometry and $q$-chromaticity confinement",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-color-confinement-observation"
   ],

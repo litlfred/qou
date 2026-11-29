@@ -1,4 +1,4 @@
-| Length $\ell$ | Physical meaning | Role in the nucleus |
+| Length $\ell$ | Physical meaning | Role in the :refterm[nucleus]{#stable-nucleus} |
 |:---:|---|---|
 | $0$ | Identity $\mathbf{1}$ — no crossings active | The bare, unperturbed configuration |
 | $1$ | Single $\sigma_i$ — one crossing active | A single nucleon-pair interaction |

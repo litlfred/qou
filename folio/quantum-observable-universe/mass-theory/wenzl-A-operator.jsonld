@@ -32,7 +32,7 @@
   "defines": [
     "wenzl-a-operator"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.WenzlAOperator",
+  "leanRef": "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator",
   "text": "wenzl-A-operator.md",
   "leanSource": "wenzl-A-operator.lean",
   "provenance": "authored"

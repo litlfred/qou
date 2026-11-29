@@ -25,7 +25,7 @@
     "quantum-group",
     "markov-trace"
   ],
-  "leanRef": "qou:BraidKnotOctonion.HopfColourTensorBraid.singlet_rescale",
+  "leanRef": "qou:QOU.Braiding.HopfColourTensorBraid.singlet_rescale",
   "text": "colour-singlet-flavour-generator.md",
   "provenance": "authored"
 }

@@ -14,6 +14,11 @@
   "label": "thm:wedderburn-mass-formula",
   "kind": "theorem",
   "title": "Three-invariant atomic mass formula",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
+    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf",
+    "papers/quantum-observable-universe/blocks/def-atomic-braid"
+  ],
   "leanRef": "qou:QOU.WedderburnMass.atomicMass",
   "text": "wedderburn-mass-formula.md",
   "leanSource": "wedderburn-mass-formula.lean",

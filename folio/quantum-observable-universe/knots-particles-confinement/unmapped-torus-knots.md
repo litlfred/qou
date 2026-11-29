@@ -1,17 +1,17 @@
-The particle dictionary assigns physical identities to five of the seven torus knot generators. Two remain unassigned:
+The particle dictionary assigns physical identities to five of the seven :refterm[torus knot generators]{#torus-knot-generators}. Two remain unassigned:
 
 | Generator | Knot | Genus | Crossings | Assignment |
 |-----------|------|-------|-----------|------------|
 | $T_{2,9}$ | $9_1$ | $4$ | $9$ | **?** |
 | $T_{3,5}$ | $10_{124}$ | $4$ | $10$ | **?** |
 
-Both saturate the Seifert genus limit of Bring's surface. Their crossing numbers maximize complexity within $\mathcal{G}$.
+Both saturate the Seifert genus limit of :refterm[Bring's surface]{#brings-surface}. Their crossing numbers maximize complexity within $\mathcal{G}$.
 
 **The assignment gap.**
 Within the Bring-surface torus-knot generator set $\mathcal{G}$ (which supplies the quark-generation winding partners and the two-strand backup lepton tower alongside the primary three-strand charged-lepton link ladder $2^2_1, 4^2_1, 5^2_1$), the mapping uses:
 
-- $T_{1,0}$: neutrino $\nu$ (genus 0)
-- $T_{2,3}$: winding partner of the up quark $\mathfrak{u}$; two-strand backup $e^-$ (primary $e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, genus 1)
+- $T_{1,0}$: :refterm[neutrino]{#neutrino-knot} $\nu$ (genus 0)
+- $T_{2,3}$: winding partner of the :refterm[up quark]{#up-quark} $\mathfrak{u}$; two-strand backup $e^-$ (primary $e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, genus 1)
 - $T_{2,5}$: winding partner of the charm quark $\mathfrak{c}$; two-strand backup $\mu^-$ (primary $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, genus 2)
 - $T_{2,7}$: winding partner of $\mathfrak{b}^{\sigma}$; two-strand backup $\tau^-$ (primary $\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$, genus 3)
 - $T_{3,4}$: Hopf${}^2$ color binding (genus 3, force carrier)
@@ -31,7 +31,7 @@ The longitudinal winding number of $T_{2,9}$ factors as $9 = 3 \times 3$. This f
 
 On the torus, $T_{2,9}$ traces the trefoil pattern three times around the longitude. It is the unique three-fold cover of $T_{2,3}$ within $\mathcal{G}$. The knot group relation $x^2 = y^9 = (y^3)^3$ reflects this factorization: the longitudinal generator $y$ completes three $T_{2,3}$ periods before closing.
 
-This three-fold structure aligns with the three color tubes. Each color fiber carries one copy of the trefoil pattern. $T_{2,9}$ wraps once through each color tube per longitudinal period, interpolating all three simultaneously.
+This three-fold structure aligns with the three color tubes. Each color fiber carries one copy of the trefoil pattern. $T_{2,9}$ wraps once through each :refterm[color tube]{#color-tube-fibers} per longitudinal period, interpolating all three simultaneously.
 
 **Force interpretation.**
 The Standard Model matter/force distinction aligns with winding numbers:
@@ -45,7 +45,7 @@ $$
   T_{2,9} \longleftrightarrow \text{strong force (gluonic binding)}.
 $$
 
-The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per color tube. In the Borromean baryon, the three color fibers thread the three quark components. As their three-fold cover, $T_{2,9}$ supplies the topological rigidity that holds the configuration together. The zero hyperbolic volume of $T_{2,9}$ aligns with massless gluons.
+The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per color tube. In the :refterm[Borromean baryon]{#borromean-baryon}, the three color fibers thread the three quark components. As their three-fold cover, $T_{2,9}$ supplies the topological rigidity that holds the configuration together. The zero hyperbolic volume of $T_{2,9}$ aligns with massless gluons.
 
 **The structure of $T_{3,5}$.**
 

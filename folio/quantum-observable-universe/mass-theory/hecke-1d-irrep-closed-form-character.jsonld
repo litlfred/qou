@@ -33,7 +33,7 @@
     "tau-M-decomposition",
     "1ppb-roadmap"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.Hecke1dIrrep.hecke_1d_irrep_closed_form_character",
+  "leanRef": "qou:QOU.BraidKnot.Hecke1dIrrep.hecke_1d_irrep_closed_form_character",
   "text": "hecke-1d-irrep-closed-form-character.md",
   "leanSource": "hecke-1d-irrep-closed-form-character.lean",
   "provenance": "authored"

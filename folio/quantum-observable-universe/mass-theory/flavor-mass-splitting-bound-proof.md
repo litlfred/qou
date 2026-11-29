@@ -2,7 +2,7 @@
 
 Two ingredients:
 
-1. **Positivity** (lower bound). By aether construction,
+1. **Positivity** (lower bound). By :refterm[aether]{#aether} construction,
  $q > 1$ implies $(q-1)^2 > 0$ and $1 - q^{-4} > 0$. Their
  product is positive; division by $3$ preserves the sign. By
  [Aether-pure derivation of the dressed-quark mass splitting](flavor-dressed-mass-from-substrate-split.md)

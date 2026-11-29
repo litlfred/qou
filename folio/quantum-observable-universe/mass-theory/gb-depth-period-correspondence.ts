@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   lean: {
-    ref: "qou:QOU.Core.AlgebraicSubstrate.GBDepthPeriodCorrespondence",
+    ref: "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence",
     validation: "not_checked",
   },
   uses: [

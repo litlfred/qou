@@ -83,7 +83,7 @@ export function leanRegenCheckTool(baseUrl?: string): ToolDefinition {
     description:
       "Regenerate the machine-written Lean in memory with `scripts/gen-gluing-lean.py` (every knot block of " +
       "`QOU/Knot/GeneratedGluing.lean`) and `scripts/gen-hecke-corner-column.py 3` (`BokutShiaoCornerDepth3` in " +
-      "`UGB/GrobnerShirshov/HeckeCompletion.lean`), and diff each against the committed text. Exit 0 identical, " +
+      "`QOU/GrobnerShirshov/HeckeCompletion.lean`), and diff each against the committed text. Exit 0 identical, " +
       "1 drift (with a unified diff), 2 unknown when a generator cannot run — never reported as a pass. Writes nothing.",
     install: { none: true },
     invoke: { shell: "python3 scripts/check-generated-lean.py" },

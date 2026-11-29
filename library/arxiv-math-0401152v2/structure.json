@@ -1,0 +1,550 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0401152v2",
+ "source": {
+  "file": "0401152v2.pdf",
+  "sha256": "7cac3fb9925c754a7049fce5d922c9d82be65839ac8b1f81f6ecd4eea22070db",
+  "bytes": 335091,
+  "pages": 22,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:57:55Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes",
+  "ocr_pages": [
+   {
+    "page": 1,
+    "reason": "61 of 617 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 2,
+    "reason": "31 of 704 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 3,
+    "reason": "43 of 668 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 4,
+    "reason": "37 of 536 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 5,
+    "reason": "10 words mix Greek and Latin letters (\"\u03a3M\") in a fr, en text: accents mapped through the wrong code page"
+   },
+   {
+    "page": 6,
+    "reason": "28 of 549 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 7,
+    "reason": "31 of 482 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 8,
+    "reason": "37 of 609 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 9,
+    "reason": "23 of 514 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 10,
+    "reason": "34 of 551 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 11,
+    "reason": "12 of 473 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 12,
+    "reason": "11 of 316 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 13,
+    "reason": "10 words mix Greek and Latin letters (\"\u03bbi\") in a fr, en text: accents mapped through the wrong code page"
+   },
+   {
+    "page": 14,
+    "reason": "39 of 547 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 15,
+    "reason": "52 of 726 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 16,
+    "reason": "27 of 413 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 17,
+    "reason": "38 of 529 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 18,
+    "reason": "24 of 545 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 19,
+    "reason": "35 of 643 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 20,
+    "reason": "33 of 576 words are a stray single letter: the text layer splits words"
+   },
+   {
+    "page": 21,
+    "reason": "7 words mix Greek and Latin letters (\"d\u03c9\") in a fr, en text: accents mapped through the wrong code page"
+   },
+   {
+    "page": 22,
+    "reason": "14 of 451 words are a stray single letter: the text layer splits words"
+   }
+  ],
+  "languages": [
+   "fr",
+   "en"
+  ]
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0401152",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "15 Jan 2004"
+  },
+  "doi": null,
+  "title": "Classification des vari\u00e9t\u00e9s approximativement k\u00e4hleriennes homog\u00e8nes",
+  "authors_raw": "Jean-Baptiste Butruillef",
+  "title_lines": [
+   "Classification des vari\u00e9t\u00e9s approximativement k\u00e4hleriennes",
+   "homog\u00e8nes"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20210914080108-04'00'"
+  },
+  "title_raw": "Classification des vari\u00e9t\u00e9s approximativement k\u00e4hleriennes homog\u00e8nes",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "K\u00e4hler \u03c9",
+   "outline": "1. Introduction",
+   "text": "Classification des vari\u00e9t\u00e9s approximativement k\u00e4hleriennes homog\u00e8nes",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "Pr\u00e9liminaires",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Le groupe de Lie S3 S3",
+   "page": 8,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Espaces homog\u00e8nes quotients de groupes produits des sph\u00e8res",
+   "page": 13,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "L'espace des drapeaux",
+   "page": 15,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "L'espace projectif complexe de dimension 3",
+   "page": 19,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 1,
+   "title": "La sph\u00e8re de dimension six",
+   "page": 20,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 1,
+   "title": "R\u00e9f\u00e9rences",
+   "page": 22,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1150,
+   "n_words": 158,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 2758,
+   "n_words": 450,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-2-pr\u00e9liminaires",
+   "number": "2",
+   "title": "Pr\u00e9liminaires",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 8,
+   "n_chars": 15129,
+   "n_words": 2711,
+   "label_start": "2",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-002-3-le-groupe-de-lie-s3-s3",
+   "number": "3",
+   "title": "Le groupe de Lie S3 S3",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 13,
+   "n_chars": 10624,
+   "n_words": 2011,
+   "label_start": "8",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-003-4-espaces-homog\u00e8nes-quotients-de-groupes-produit",
+   "number": "4",
+   "title": "Espaces homog\u00e8nes quotients de groupes produits des sph\u00e8res",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 3674,
+   "n_words": 670,
+   "label_start": "13",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-004-5-lespace-des-drapeaux",
+   "number": "5",
+   "title": "L'espace des drapeaux",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 19,
+   "n_chars": 8240,
+   "n_words": 1515,
+   "label_start": "15",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-005-6-lespace-projectif-complexe-de-dimension-3",
+   "number": "6",
+   "title": "L'espace projectif complexe de dimension 3",
+   "level": 1,
+   "page_start": 19,
+   "page_end": 20,
+   "n_chars": 4534,
+   "n_words": 825,
+   "label_start": "19",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-006-7-la-sph\u00e8re-de-dimension-six",
+   "number": "7",
+   "title": "La sph\u00e8re de dimension six",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 3999,
+   "n_words": 712,
+   "label_start": "20",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-007-r\u00e9f\u00e9rences",
+   "number": null,
+   "title": "R\u00e9f\u00e9rences",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 22,
+   "n_chars": 1786,
+   "n_words": 270,
+   "label_start": "22",
+   "label_end": "22"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 8,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 9,
+  "chars_total": 51894,
+  "furniture_lines_stripped": 0
+ }
+}

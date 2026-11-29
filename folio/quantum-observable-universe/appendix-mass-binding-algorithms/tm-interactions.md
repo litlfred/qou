@@ -28,25 +28,17 @@ $$
   \Delta_{\beta^+}(q) = -\Delta_\beta(q)
 $$
 
-## 3. Photon absorption (Reidemeister I move)
+## 3. Photon absorption
 
-Photon absorption appends a new transfer matrix factor $T_{\gamma e}$ to the chain at the absorbing generator:
+Photon absorption multiplies the word by the [photon](#def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Its operator is left multiplication $L_\gamma$ on $H_3(q)$, not a $2 \times 2$ factor at one generator: the vertex $\sigma_0\sigma_1^{-1}$ uses two adjacent generators, so it cannot be grouped into the per-generator chain $M_i$ ([factorization caveat](#thm:markov-trace-factorization)). On the blocks of $H_3(q)$, $L_\gamma$ acts as in [the photon's action](#rem:transfer-matrix-operator-properties).
 
-$$
-  M_i^{(n+1)}(q) = T_{\gamma e}(q) \cdot M_i^{(n)}(q) = T_{pp}(q) \cdot M_i^{(n)}(q)
-$$
-
-The energy change for shell $n \to n+1$ is $\Delta E_{n \to n+1} = \hat{V}(M_i^{(n+1)}) - \hat{V}(M_i^{(n)})$. For hydrogen, the transfer matrix at shell $n$ is $T_{pp}^n$, and the energy scales as $\lambda_+^n$.
+Appending one generator $\sigma_i$ to the chain, $M_i^{(n+1)} = T_{pp}\,M_i^{(n)}$, is a different operation. Its powers solve the [transfer-matrix difference equation](#prop:transfer-matrix-difference-equation), with characteristic roots $q$ and $-q^{-1}$.
 
 ## 4. Pair creation ($\gamma\gamma \to e^- e^+$)
 
-Pair creation is a chirality-changing crossing replacement of the same form as $\beta^+$. Its transfer-matrix difference is:
+Pair creation is not a crossing replacement. Two photons fuse by the product $\gamma(\varphi)\,\gamma(\psi)$ in $H_3(q)$ ([Breit--Wheeler process](#def:breit-wheeler-pair-production)). The operator is $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$. The coefficient of the electron word $e^- = \sigma_0\sigma_1\sigma_0$ in the product is $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$, so pair creation needs the vertex term of at least one photon.
 
-$$
-  \Delta_{\mathrm{pair}}(q) = T_{e^- e^+}(q) - T_{\gamma\gamma}(q) = T_{\mathrm{mix}}(q) - T_{pp}(q) = -\Delta_\beta(q)
-$$
-
-It consumes a two-photon crossing and produces a particle–antiparticle crossing. A single photon cannot pair-produce in vacuum. The matrix change equals $\beta^+$ decay.
+The initial state carries no crossing matrix (§3), so a difference $T_{e^-e^+} - T_{\gamma\gamma}$ is not defined. The identity $T_{\mathrm{mix}} - T_{pp} = -\Delta_\beta$ still holds between crossing matrices. It compares the $e^-e^+$ crossing with a same-chirality crossing, and it is not the pair-creation operator.
 
 ## 5. Double beta decay ($2\beta$)
 

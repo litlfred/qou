@@ -5,5 +5,5 @@ export default example({
   title: "Hydrogen: full normal form from pair production",
   interprets: "conj:four-term-pair-nucleon",
   tags: ["hydrogen", "atom", "normal-form", "derived", "hopf-link"],
-  uses: ["prop:frobenius-gram-matrix"],
+  uses: ["prop:frobenius-gram-matrix", "def:categorical-proton"],
 });

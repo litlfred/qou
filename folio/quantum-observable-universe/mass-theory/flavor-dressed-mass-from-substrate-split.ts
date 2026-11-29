@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:flavor-dressed-mass-from-aether-split",
   renamedFrom: ["prop:flavor-dressed-mass-from-substrate-split"],
-  lean: { ref: "qou:QOU.Confinement.FlavorDressing.dressed_mass_from_substrate_split",
+  lean: { ref: "qou:QOU.FlavorDressing.dressed_mass_from_substrate_split",
     validation: "not_checked",
   },
   title: "Aether-pure derivation of the dressed-quark mass splitting",

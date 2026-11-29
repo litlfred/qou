@@ -14,6 +14,10 @@
   "label": "prop:frobenius-self-duality-forces-lp-dual-extraction",
   "kind": "proposition",
   "title": "Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+  ],
   "tags": [
     "frobenius-self-duality",
     "lp-duality",

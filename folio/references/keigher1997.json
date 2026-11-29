@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "keigher1997",
+  "type": "article-journal",
+  "title": "On the ring of Hurwitz series",
+  "author": [
+    {
+      "family": "Keigher",
+      "given": "William F."
+    }
+  ],
+  "container-title": "Communications in Algebra",
+  "volume": "25",
+  "issue": "6",
+  "page": "1845-1859",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1080/00927879708825957",
+  "URL": "https://doi.org/10.1080/00927879708825957"
+}

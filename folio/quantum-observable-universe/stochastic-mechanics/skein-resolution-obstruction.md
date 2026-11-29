@@ -8,7 +8,7 @@ $$
    \;\in\; 
   H^2(\mathcal{R}, \mathbb{G}_m).
 $$
-This class is proportional to the spectral, collision, and elliptic restrictions. Under the axiom a single integer, $\chi_{\mathrm{eu}}(M_0) = -6$, controls whether these computational problems persist through the classical limit.
+This class is proportional to the spectral, collision, and elliptic restrictions. Under the axiom a single integer, $\chi_{\mathrm{eu}}(M_0) = -6$, controls whether these computational problems persist through the :refterm[classical limit]{#classical-limit-functor}.
 
 The Kummer filtration gives:
 $$

@@ -15,7 +15,8 @@
   "kind": "remark",
   "title": "Calculus survives up to $\\varepsilon$: derivatives, integrals, limits",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-classical-limit-functor"
+    "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
   "cites": [

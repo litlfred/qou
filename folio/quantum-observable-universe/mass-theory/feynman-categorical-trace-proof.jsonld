@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/lem-feynman-markov-identification",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
   ],
-  "leanRef": "qou:QOU.StandardModel.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace",
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace",
   "text": "feynman-categorical-trace-proof.md",
   "provenance": "authored"
 }

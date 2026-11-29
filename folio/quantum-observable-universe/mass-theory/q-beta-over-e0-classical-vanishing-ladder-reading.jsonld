@@ -13,7 +13,7 @@
   ],
   "label": "rem:q-beta-over-e0-classical-vanishing-ladder-reading",
   "kind": "remark",
-  "title": "What the vanishing $S(1) = 0$ means for the $c_k$ ladder",
+  "title": "Consequences of the classical vanishing $S(1) = 0$ for the $c_k$ precision ladder",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-over-e0-classical-vanishing"
   ],

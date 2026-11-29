@@ -1,6 +1,6 @@
 | atom | $(Z, N)$ | $n$ | predicted shift | crystal-Path-A | match |
 |------|--------|-----|---:|---:|:---:|
-| proton    | $(1, 0)$ | 3  | $19$  | $19$  | ✓ |
+| :refterm[proton]{#categorical-proton}    | $(1, 0)$ | 3  | $19$  | $19$  | ✓ |
 | deuteron  | $(1, 1)$ | 6  | $40$  | $40$  | ✓ |
 | tritium   | $(1, 2)$ | 9  | $61$  | $61$  | ✓ |
 | ${}^3\mathrm{He}$ | $(2, 1)$ | 9  | $58$  | $58$  | ✓ |

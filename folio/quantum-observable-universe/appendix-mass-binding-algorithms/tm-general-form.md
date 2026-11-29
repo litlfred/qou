@@ -1,10 +1,10 @@
-A general form collapses every crossing type into a single two-parameter family. The three nuclear crossings and the connected-sum case become special points of one matrix. Every transfer matrix has the same $2 \times 2$ structure, parameterized by two crossing coefficients $(c, d)$:
+A general form collapses every crossing type into a single two-parameter family. The three nuclear crossings and the connected-sum case become special points of one matrix. Every :refterm[transfer matrix]{#transfer-matrix-operator} has the same $2 \times 2$ structure, parameterized by two :refterm[crossing coefficients]{#chebyshev-torus-coefficients} $(c, d)$:
 
 $$
   T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix}
 $$
 
-The coefficients $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]$ depend on how the two knots interact. For knots meeting via connected sum, the Jones polynomial satisfies $J_{K_1 \# K_2} = J_{K_1} \cdot J_{K_2}$, giving $c = 1$ and $d = 0$. For knots meeting via the Hecke product (the physically relevant case for nucleon crossings), the coefficients are determined by the representation-theoretic structure of the crossing. They do not reduce to connected-sum formulas. The three nuclear crossing types have specific $(c, d)$ values listed in the [knot-pair catalogue](#tm-knot-pairs).
+The coefficients $(c, d) \in \mathbb{Z}[q^{\pm 1/2}]$ depend on how the two knots interact. For knots meeting via connected sum, the Jones polynomial satisfies $J_{K_1 \# K_2} = J_{K_1} \cdot J_{K_2}$, giving $c = 1$ and $d = 0$. For knots meeting via the Hecke product (the physically relevant case for nucleon crossings), the coefficients are determined by the representation-theoretic structure of the crossing. They do not reduce to connected-sum formulas. The three nuclear crossing types (Types I, II, and III) carry distinct $(c, d)$ values determined by relative strand chirality.
 
 The transfer matrix acts on a Iwahori--Hecke algebra element $a\sigma_i + b$ by left multiplication and Hecke reduction ($T^2 = (q - q^{-1})T + 1$):
 

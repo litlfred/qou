@@ -14,7 +14,7 @@ The $(0,1)$ entry vanishes: $h + (-h) = 0$.
 The reverse product $T_{nn} \cdot T_{pp}$ is identical by
 the same computation.
 
-This is the transfer matrix expression of the Hecke
+This is the :refterm[transfer matrix]{#transfer-matrix-operator} expression of the Hecke
 relation: $T_{pp}$ encodes $\sigma$ (crossing coefficient
 $d = 0$) and $T_{nn}$ encodes $\sigma^{-1}$ (coefficient
 $d = -h$), so $T_{pp} \cdot T_{nn} = \sigma \cdot \sigma^{-1} = \mathbf{1}$.

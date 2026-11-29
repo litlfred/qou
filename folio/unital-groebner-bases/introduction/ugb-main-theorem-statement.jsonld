@@ -13,18 +13,25 @@
   ],
   "label": "thm:ugb-main",
   "kind": "theorem",
-  "title": "Freeness of quotient by unital Gröbner--Shirshov basis",
+  "title": "Theorem 2",
   "uses": [
     "papers/unital-groebner-bases/blocks/def-admissible-system",
-    "papers/unital-groebner-bases/blocks/def-unital-groebner-basis"
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
+    "papers/unital-groebner-bases/blocks/def-unital"
+  ],
+  "proofs": [
+    "papers/unital-groebner-bases/blocks/prf-ugb-main"
   ],
   "tags": [
     "groebner-basis",
     "freeness",
     "main-result"
   ],
-  "leanRef": "ugb:UGB.Introduction.main_theorem_statement",
   "text": "ugb-main-theorem-statement.md",
-  "leanSource": "ugb-main-theorem-statement.lean",
+  "meta": {
+    "paperNumber": "2",
+    "paperLocation": "§1, p. 2",
+    "formalStatus": "none"
+  },
   "provenance": "authored"
 }

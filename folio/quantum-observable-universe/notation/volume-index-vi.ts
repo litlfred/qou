@@ -4,6 +4,6 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:volume-index-vi",
   title: "Volume VI: Dynamics, Information and Emergence",
-  tags: ["notation", "index", "generated", "meqow-volume"],
+  tags: ["notation", "index", "generated", "meqou-volume"],
   meta: { indexType: "volume", volume: "VI" },
 });

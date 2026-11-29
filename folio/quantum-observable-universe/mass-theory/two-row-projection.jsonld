@@ -27,7 +27,7 @@
   "defines": [
     "two-row-projection"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TwoRowStratum.HasTwoRowProjection",
+  "leanRef": "qou:QOU.BraidKnot.TwoRowStratum.HasTwoRowProjection",
   "text": "two-row-projection.md",
   "leanSource": "two-row-projection.lean",
   "provenance": "authored"

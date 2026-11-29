@@ -26,7 +26,7 @@
   "defines": [
     "unit-particle-state"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.UnitParticleState",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.UnitParticleState",
   "text": "unit-particle-state.md",
   "leanSource": "unit-particle-state.lean",
   "provenance": "authored"

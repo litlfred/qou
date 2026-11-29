@@ -1,6 +1,6 @@
 These corollaries replace empirical per-isotope fits with derived expressions:
 
-| Nucleus | Knot family | Empirical $a$ | Spectral derivation |
+| :refterm[Nucleus]{#stable-nucleus} | Knot family | Empirical $a$ | Spectral derivation |
 |---|---|---|---|
 | ${}^3\mathrm{H},\ {}^3\mathrm{He}$ | $4_1$ figure-eight | $1 - h^2$ | Amphicheiral self-pairing on $e_{(1^n)}$ |
 | ${}^4\mathrm{He}$ | Borromean-$2$ | $(1 - h^2)^2$ | Independent product of two figure-eight pairings |

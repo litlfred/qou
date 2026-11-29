@@ -27,7 +27,7 @@
   "defines": [
     "spin-involution"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.SpinInvolution",
+  "leanRef": "qou:QOU.BraidKnot.SpinInvolution",
   "text": "spin-involution.md",
   "leanSource": "spin-involution.lean",
   "provenance": "authored"

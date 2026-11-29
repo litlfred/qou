@@ -13,7 +13,7 @@
   ],
   "label": "tbl:two-filtration-bridge-general-table-data",
   "kind": "table",
-  "title": "Data table from conj:two-filtration-bridge-general",
+  "title": "Classification of partitions of $n$ into self-conjugate singletons and transpose chiral pairs",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general"
   ],

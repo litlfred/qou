@@ -25,13 +25,13 @@ $\sum w_\lambda(q) \neq 1$ at $q \neq 1$ in general (cf.
 for the classical Plancherel measure $w_\lambda(1) = (\dim V_\lambda)^2/n!$
 that does sum to $1$).  Binning by GB-depth
 ([curvature-rank stratification](#conj:curvature-rank-gb-stratification))
-gives the curvature-rank decomposition
+gives the :refterm[curvature-rank]{#curvature-rank} decomposition
 $\mathfrak{m}_{q,\mathcal{K}} = \sum_k \alpha_k \cdot
 \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1)$
 ([unified mass formula](#conj:unified-curvature-rank-mass-formula)).*
 
 **Frobenius duality of strata.**
-*The Frobenius pairing $\langle a, b \rangle = \int_A a \cdot b$ gives
+*The :refterm[Frobenius pairing]{#frobenius-pairing} $\langle a, b \rangle = \int_A a \cdot b$ gives
 a self-duality $A \cong A^{\vee}$
 ([Yekutieli rigidity](#prop:vol-through-tau)).
 Under this duality the GB filtration
@@ -47,15 +47,15 @@ contributions pair with rank-$(N - \ell)$ contributions under the
 Frobenius integral.  The chirality stratum (S-anti-invariant rank
 $\geq 2$) is self-dual under combined S-reversal and rank inversion.*
 
-> **Refuted on the centre, scope (b).** The sentence above
+> **Refuted on the centre.** The sentence above
 > transports the annihilator duality from $A$ to the *strata*, and the
 > paragraph below reads those strata off the central idempotents
 > $e_\lambda$. On that basis the pairing is **diagonal**, not
 > anti-diagonal, so distinct strata pair to **zero**: for any linear
 > functional $\varphi$,
 > $\varphi(e_\lambda e_\mu) = \varphi(\delta_{\lambda\mu} e_\lambda)$.
-> Measured exactly in $\mathbb{Q}(q)$ at $n = 3$ on the corpus's own
-> idempotents — all six off-diagonal entries identically $0$, diagonal
+> Measured exactly in $\mathbb{Q}(q)$ at $n = 3$ on the explicit $H_3(q)$
+> central idempotents — all six off-diagonal entries identically $0$, diagonal
 > $\mathrm{diag}(\tau(e_\lambda))$ nonzero, completeness self-test
 > $\sum_\lambda \tau(e_\lambda) = 1$.
 > So each stratum is **self**-dual and the annihilator of a stratum
@@ -64,7 +64,7 @@ $\geq 2$) is self-dual under combined S-reversal and rank inversion.*
 > identically zero exactly where it claims to be perfect, whenever
 > $\ell \neq N - \ell$.
 >
-> **Scope (b)** rests on a proved invariant — mutual annihilation of
+> **Structural invariant:** this exclusion rests on — mutual annihilation of
 > distinct central primitive idempotents — which holds for *every*
 > linear functional and every $n$. So no choice of filtration and no
 > choice of Frobenius form restores a cross-stratum pairing here, and
@@ -90,14 +90,14 @@ is not shown.*
 
 > **Gap.** The step above reads a grading of the **centre** by
 > *partition* depth off a proposition that stratifies $H_n(R,q)$ by the
-> curvature rank of **words**. That identification is not stated in the cited
-> proposition, and the three readings of $J^\bullet$ present in the corpus are
+> :refterm[curvature rank]{#curvature-rank} of **words**. That identification is not stated in the cited
+> proposition, and the three readings of $J^\bullet$ considered in the framework are
 > each excluded: the ideal-power reading is provably $\bot$ above degree $0$
 >; the Coxeter-length reading
 > fails a dimension count at $n \leq 3$; and the rewrite-depth reading is
 > identically zero once the [Hecke normal form](#def:hecke-normal-form) fixes $T_w$ as the unique
 > normal-form basis indexed by $S_n$.
-> **Not claimed:** that this block's conclusion is false — only that the step
+> **Not claimed:** that the proposition's conclusion is false — only that the step
 > it rests on is unestablished, and that the obvious ways to establish it do
 > not work.
 

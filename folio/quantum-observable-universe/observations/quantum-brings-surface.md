@@ -1,4 +1,4 @@
-This is an advanced interactive simulator of quantum Bring's surface.
+This is an advanced interactive simulator of quantum :refterm[Bring's surface]{#brings-surface}.
 
 This extends the basic simulator with multi-canvas analysis panels:
 
