@@ -14,7 +14,7 @@ updated_at: 2026-11-29T17:05:00Z
 
 Owner request (litlfred, 2026-11-29, dictated, verbatim): "Also, I expected on the beans work plan page to see the milestones for a strangulation of the constructivist side of things as well. In there, I think there should be some epics related to things like sorens, Loma and axiom of choice. We need to do a scan of lean to see what we can isolate." (Read as: Zorn's lemma.)
 
-Sibling of qou-dk7p (analytic / transcendental strangulation) and qou-b86f (divided powers over a commutative ring R). That pair removes analysis and factorial denominators. This one removes LOGICAL strength: every declaration gets a stratum, S0 no axioms, S1 propext and Quot.sound only, S2 Classical.choice, S3 Zorn. Then the cheap S3 and S2 users are moved down.
+Sibling of qou-dk7p (analytic / transcendental stratification) and qou-b86f (divided powers over a commutative ring R). That pair removes analysis and factorial denominators. This one removes LOGICAL strength: every declaration gets a stratum, S0 no axioms, S1 propext and Quot.sound only, S2 Classical.choice, S3 Zorn. Then the cheap S3 and S2 users are moved down.
 
 ## Baseline (2026-11-29, main b5e77eea4, 6,968 of 7,062 built library modules, 79,060 declarations)
 - S0 8,539 (10.8%), S1 8,631 (10.9%), S2 45,141 (57.1%), S3 16,732 (21.2%). 17 depend on one of 9 project axioms. None reaches sorryAx.

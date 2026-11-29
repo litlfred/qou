@@ -1,6 +1,6 @@
 ---
 # qou-dk7p
-title: Analytic / transcendental strangulation
+title: Analytic / transcendental stratification
 status: in-progress
 type: milestone
 priority: high

@@ -13,7 +13,7 @@ updated_at: 2026-11-29T14:24:07Z
 
 Owner request (litlfred, 2026-11-29, verbatim): "also plan to see what this lets us move from \R real, \Q k field to R comm ring. it is another stranflation milestone with worktiems i want under beans dashboard show". Earlier the same day: "for reader should often put divided powers then exp() version so they are more comfortable" and "move as much as possible to commm ring R pre archmedian".
 
-Sibling of milestone qou-dk7p (analytic / transcendental strangulation). That one replaces analytic arguments. This one replaces factorial denominators: a statement over ℚ or ℝ that holds because 1/n! exists is restated over any commutative ring A with a divided-power ideal (Mathlib DividedPowers), with a bridge lemma showing it is the exp() statement over a ℚ-algebra.
+Sibling of milestone qou-dk7p (analytic / transcendental stratification). That one replaces analytic arguments. This one replaces factorial denominators: a statement over ℚ or ℝ that holds because 1/n! exists is restated over any commutative ring A with a divided-power ideal (Mathlib DividedPowers), with a bridge lemma showing it is the exp() statement over a ℚ-algebra.
 
 Toolkit (landed on PR #10335, MathlibExt/RingTheory/DividedPowers/ExpLog.lean, no sorry): dpSeries, dpSeries_mul (binomial convolution), derivative_dpSeries, dpSeries_eq_egf and exp_eq_rescale_exp (ℚ bridge), moment_cumulant_ode, involution_ode, todd_mul_oneSubExpNeg, pdLog_ode, mul_oneSubExpNeg_sq_eq_iff (muon carrier cleared). Earlier: MathlibExt/DividedPowerHurwitzRing.lean (qou-dfrg).
 

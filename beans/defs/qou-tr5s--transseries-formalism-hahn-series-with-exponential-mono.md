@@ -11,7 +11,7 @@ updated_at: 2026-11-28T21:55:00Z
 parent: qou-dk7p
 ---
 
-Owner request 2026-11-28T19:51Z, thread "Assess alien calculus for open gaps", verbatim: "Add transseroes formalism.  I bet we need for.polylogarithm work". Related: option 7 of the strangulation discussion (qou-134z, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.
+Owner request 2026-11-28T19:51Z, thread "Assess alien calculus for open gaps", verbatim: "Add transseroes formalism.  I bet we need for.polylogarithm work". Related: option 7 of the stratification discussion (qou-134z, h-adic 7.1 / Q((eps)) 7.2); this is a fourth option there, and Q((eps)) is its Gamma = Z special case.
 
 ## Why
 
