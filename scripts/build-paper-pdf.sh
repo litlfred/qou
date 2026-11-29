@@ -155,9 +155,12 @@ python3 -I - "$OUT/main.tex" "$BUILD_DATE" <<'PY2'
 import re, sys
 p, d = sys.argv[1], sys.argv[2]
 s = open(p, encoding="utf-8").read()
-s, n1 = re.subn(r"\\date\{[^}]*\}", lambda m: "\\date{%s}" % d, s, count=1)
-s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}(\})",
-                lambda m: m.group(1) + d + m.group(2), s, count=1, flags=re.S)
+# Only the date itself is replaced: since cat-harness-tools#2593 the line
+# goes on to a linked commit, "\\date{2026-11-29 (commit \\href{..}{\\texttt{..}})}",
+# and matching up to the first "}" cut it mid-group and broke every PDF.
+s, n1 = re.subn(r"(\\date\{)\d{4}-\d{2}-\d{2}", lambda m: m.group(1) + d, s, count=1)
+s, n2 = re.subn(r"(\\begin\{titlepage\}.*?\{\\large )\d{4}-\d{2}-\d{2}",
+                lambda m: m.group(1) + d, s, count=1, flags=re.S)
 # The template reads the per-render flag with \IfFileExists{print-mode.tex}
 # {\input{print-mode.tex}}{}. latexpand (publish-paper-pdf.sh,
 # paper-diff-pdf.sh) does not understand the test, tries to inline the
