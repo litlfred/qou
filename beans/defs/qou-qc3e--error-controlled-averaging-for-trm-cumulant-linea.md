@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T12:00:00Z
+updated_at: 2026-11-29T13:45:00Z
 parent: qou-e1uf
 ---
 
@@ -18,3 +18,11 @@ Mirror of issue #10323 (owner pick A + B + D, "lean all you can", 2026-11-29). B
 - D: probe nuclear braid words for bounded-depth translation-invariant structure (transfer matrix).
 
 Open: general-r cumulant linearity (needs the conditional expectation e x e = E(x) e); the analytic bounds T2-T5 need an Archimedean field. Do not close while those stay open.
+
+## 2026-11-29 update (PR #10327)
+Proved in Lean, sorry-free: kappa3..kappa6 affine with explicit slopes; Markov-trace uniqueness `tau_ext`; shift invariance `tau_sh`; gap-1 factorisation `tau_up_mul_sh`; and `kap_affine` (QCltMarkovCumulantsAllOrders.lean): every classical cumulant of S_n is affine in n for n >= r-1, any TL MarkovTower. FMN Corollary 30 stated as a cited hypothesis (QCltBerryEsseenCited.lean).
+
+STILL OPEN (do not close):
+1. A classical random variable / spectral measure realising the Markov trace on S_n.
+2. The uniform bound |kappa_r| <= N r^(r-2) (2D)^(r-1) A^r that FMN Corollary 30 needs.
+3. Sharp threshold and closed-form slope for general r.
