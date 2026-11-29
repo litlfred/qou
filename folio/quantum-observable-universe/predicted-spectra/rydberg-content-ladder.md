@@ -23,6 +23,8 @@ $$
 
 since $L_{m+1}$ commutes with every $\sigma_i$ for $i < m$. By induction $\Delta_k^2 = L_0 L_1 \cdots L_k$.
 
+The full twist is central. The braid relation gives $\sigma_{i+1}(\sigma_0 \cdots \sigma_{m-1}) = (\sigma_0 \cdots \sigma_{m-1})\,\sigma_i$, and from it $\sigma_i \Delta_m = \Delta_m \sigma_{m-1-i}$ for $i < m$. Applying this twice, $\Delta_m^2$ commutes with $\sigma_i$. Since the $\sigma_i$ generate $H_n(q)$, $\Delta_n^2$ lies in the centre, so it acts by a scalar on every irreducible module. The content sum $c$ is that scalar's exponent.
+
 For the two-row diagram the first row has contents $0, 1, \ldots, a-1$ and the second row has contents $-1, 0, \ldots, b-2$. Hence
 
 $$

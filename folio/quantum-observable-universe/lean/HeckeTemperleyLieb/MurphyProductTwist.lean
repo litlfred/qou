@@ -201,6 +201,103 @@ theorem fullTwist_eq_murphyProd : ∀ k : ℕ, k ≤ n → fullTwist K q qi n k 
   | (k + 1), hk => by
       rw [fullTwist_succ K q qi n hk, fullTwist_eq_murphyProd k (by omega), murphyProd]
 
+/-! ## The full twist is central
+
+The half twist conjugates `σ_i` to `σ_{m-1-i}`, so its square commutes with every generator. -/
+
+theorem g_comm_up {j : ℕ} : ∀ m : ℕ, m + 1 ≤ j → Commute (g K q qi n j) (up K q qi n m)
+  | 0, _ => Commute.one_right _
+  | (m + 1), h => by
+      rw [up]
+      exact (g_comm_up m (by omega)).mul_right (g_comm_far K q qi n (by omega))
+
+theorem g_braid {j : ℕ} (h : j + 1 < n) :
+    g K q qi n j * g K q qi n (j + 1) * g K q qi n j
+      = g K q qi n (j + 1) * g K q qi n j * g K q qi n (j + 1) := by
+  rw [g_of_lt K q qi n (by omega : j < n), g_of_lt K q qi n h]
+  exact σ_braid K q qi n ⟨j, by omega⟩ h
+
+/-- `σ_{i+1} (σ_0 ⋯ σ_{m-1}) = (σ_0 ⋯ σ_{m-1}) σ_i`. -/
+theorem g_succ_mul_up : ∀ m : ℕ, m ≤ n → ∀ i : ℕ, i + 1 < m →
+    g K q qi n (i + 1) * up K q qi n m = up K q qi n m * g K q qi n i
+  | 0, _, _, h => absurd h (by omega)
+  | (m + 1), hm, i, h => by
+      rcases Nat.lt_or_ge (i + 1) m with h' | h'
+      · have hc := (g_comm_far K q qi n (i := i) (j := m) (by omega)).eq
+        rw [up, ← mul_assoc, g_succ_mul_up m (by omega) i h', mul_assoc, ← hc, mul_assoc]
+      · obtain rfl : m = i + 1 := by omega
+        have hc := (g_comm_up K q qi n (j := i + 1) i (by omega)).eq
+        have hb := g_braid K q qi n (j := i) (by omega)
+        simp only [up]
+        calc g K q qi n (i + 1) * (up K q qi n i * g K q qi n i * g K q qi n (i + 1))
+            = (g K q qi n (i + 1) * up K q qi n i) * (g K q qi n i * g K q qi n (i + 1)) := by
+              simp only [mul_assoc]
+          _ = up K q qi n i * (g K q qi n (i + 1) * g K q qi n i * g K q qi n (i + 1)) := by
+              rw [hc]; simp only [mul_assoc]
+          _ = up K q qi n i * g K q qi n i * g K q qi n (i + 1) * g K q qi n i := by
+              rw [← hb]; simp only [mul_assoc]
+
+/-- `(σ_{m-1} ⋯ σ_0) σ_{i+1} = σ_i (σ_{m-1} ⋯ σ_0)`. -/
+theorem down_mul_g_succ : ∀ m : ℕ, m ≤ n → ∀ i : ℕ, i + 1 < m →
+    down K q qi n m * g K q qi n (i + 1) = g K q qi n i * down K q qi n m
+  | 0, _, _, h => absurd h (by omega)
+  | (m + 1), hm, i, h => by
+      rcases Nat.lt_or_ge (i + 1) m with h' | h'
+      · have hc := (g_comm_far K q qi n (i := i) (j := m) (by omega)).eq
+        rw [down, mul_assoc, down_mul_g_succ m (by omega) i h', ← mul_assoc, hc, mul_assoc]
+      · obtain rfl : m = i + 1 := by omega
+        have hc := (g_comm_down K q qi n (j := i + 1) i (by omega)).eq
+        have hb := g_braid K q qi n (j := i) (by omega)
+        simp only [down]
+        calc g K q qi n (i + 1) * (g K q qi n i * down K q qi n i) * g K q qi n (i + 1)
+            = g K q qi n (i + 1) * g K q qi n i * (down K q qi n i * g K q qi n (i + 1)) := by
+              simp only [mul_assoc]
+          _ = (g K q qi n (i + 1) * g K q qi n i * g K q qi n (i + 1)) * down K q qi n i := by
+              rw [← hc]; simp only [mul_assoc]
+          _ = g K q qi n i * (g K q qi n (i + 1) * (g K q qi n i * down K q qi n i)) := by
+              rw [← hb]; simp only [mul_assoc]
+
+/-- **The half twist reverses the generators**: `σ_i Δ_m = Δ_m σ_{m-1-i}` for `i < m`. -/
+theorem g_mul_half : ∀ m : ℕ, m ≤ n → ∀ i : ℕ, i < m →
+    g K q qi n i * half K q qi n m = half K q qi n m * g K q qi n (m - 1 - i)
+  | 0, _, _, h => absurd h (by omega)
+  | (m + 1), hm, i, h => by
+      rcases i with _ | i
+      · rcases Nat.eq_zero_or_pos m with rfl | hm0
+        · simp [half, down]
+        · rw [half, ← mul_assoc, g_mul_half m (by omega) 0 hm0, mul_assoc]
+          have hd := down_mul_g_succ K q qi n (m + 1) hm (m - 1) (by omega)
+          rw [show m - 1 + 1 = m by omega] at hd
+          simp only [Nat.sub_zero, Nat.add_sub_cancel]
+          rw [← hd, mul_assoc]
+      · rw [half_succ_left, ← mul_assoc, g_succ_mul_up K q qi n (m + 1) hm i (by omega),
+          mul_assoc, g_mul_half m (by omega) i (by omega), ← mul_assoc,
+          show m + 1 - 1 - (i + 1) = m - 1 - i by omega]
+
+/-- The full twist `Δ_m²` commutes with `σ_i` for every `i ≠ m`. -/
+theorem g_comm_fullTwist {m : ℕ} (hm : m ≤ n) {i : ℕ} (hi : i ≠ m) :
+    Commute (g K q qi n i) (fullTwist K q qi n m) := by
+  rcases Nat.lt_or_gt_of_ne hi with h | h
+  · show g K q qi n i * (half K q qi n m * half K q qi n m)
+      = half K q qi n m * half K q qi n m * g K q qi n i
+    rw [← mul_assoc, g_mul_half K q qi n m hm i h, mul_assoc,
+      g_mul_half K q qi n m hm (m - 1 - i) (by omega), ← mul_assoc,
+      show m - 1 - (m - 1 - i) = i by omega]
+  · exact (g_comm_half K q qi n m (by omega)).mul_right (g_comm_half K q qi n m (by omega))
+
+/-- **The full twist `Δ_n²` is central in `H_n(q)`.** -/
+theorem fullTwist_central (x : Hecke K q qi n) : Commute (fullTwist K q qi n n) x := by
+  obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective (S := K) (s := HeckeRel K q qi n) x
+  induction y using FreeAlgebra.induction with
+  | grade0 r => rw [AlgHom.commutes]; exact Algebra.commute_algebraMap_right r _
+  | grade1 i =>
+      have := (g_comm_fullTwist K q qi n (m := n) le_rfl (i := i) (by omega)).symm
+      rw [g_of_lt K q qi n i.isLt] at this
+      exact this
+  | mul a b ha hb => rw [map_mul]; exact ha.mul_right hb
+  | add a b ha hb => rw [map_add]; exact ha.add_right hb
+
+
 end QOU.SchurWeyl.FullTwist
 
 namespace QOU.SchurWeyl.SeminormalRep
