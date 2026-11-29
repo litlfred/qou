@@ -20,7 +20,7 @@ the list cannot silently break the pointers.
 | $\dim V = N = 3$ for the flavour fundamental | **postulated**: the framework supplies $\dim V = 2$ and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
 | No object of the single-fibre category reaches $\dim W = 3$ through the $\mathrm{Sym}^2$ gate | **proved**, and at *object* level rather than only for irreducible summands: the Frobenius--Schur count forces a passing $W$ to be a sum of pairwise *distinct* even-dimensional irreps, so $\dim W$ is even, and $3$ is odd | item *The $N = 3$ problem* |
 | Inequivalent fibre functors of the single-fibre category | **standard** \cite{bichon2003}: they exist at every dimension $n \ge 2$ and are real at $q_0$; and **proved** that none of them supplies a one-dimensional summand of $V^{\otimes 3}$ --- the spin-$0$ object is absent by Clebsch--Gordan parity, so the fusion rules, which every fibre functor preserves, exclude $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ at every $n$ | item *The $N = 3$ problem* |
-| Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the ruled nucleon word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
+| Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
 | Hypercharge $Y$ and split-bundle $F = V_2 \oplus W_3^*$ coupling | **conditionally coupled** to $N = 3$: single-fibre writhe map falsified ($p$, $n$ share $Y = +1$); on $F = V_2 \oplus W_3^*$ ($z_3 = q^3/[3]_q$), tracelessness $2y_2 + 3y_3 = 0 \iff y_3 = -\tfrac{2}{3}y_2$ is **proved** (fixing doublet $y_2 + y_3 = +\tfrac{1}{3}$, Killing Weinberg ratio $3/8$, and separating $\bar u = -\tfrac{2}{3}$ from $d = -\tfrac{1}{3}$); and, given the postulated $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe), the hypercharge generator is **unique up to scale**: a traceless operator on $V \oplus W^*$ commuting with $\mathfrak{sl}(V)$ and $\mathfrak{sl}(W^*)$ is a multiple of $\mathrm{diag}(3,3,-2,-2,-2)$, tracelessness coming from $\Lambda^5 F \cong \Lambda^2 V \otimes \Lambda^3 W^* \cong \mathbf{1}$; **open**: categorical construction of $W_3$, the scale, and the crossing-invariant route | [flavour charges](#rem:flavor-charge-assignments), item *Hypercharge $Y$* |
 | Baryon octet weight degeneracy and $H_3(q)$ $S^{(2,1)}$ diquark split | **proved** (exclusion + operator split), **open** (scale): weight-only formulas give $m_\Lambda = m_{\Sigma^0}$ (excluded at $77\;\mathrm{MeV}$), while internal $S^{(2,1)}$ diquark projectors $P_\Lambda, P_{\Sigma^0}$ give $\mathrm{tr}(P_\Lambda V^3) - \mathrm{tr}(P_{\Sigma^0} V^3) = (q - q^{-1})^3(q^2 + q^{-2})[3]_q/[2]_q \neq 0$ ($31.5\;\mathrm{MeV}$ at $q_0$ vs empirical $77.0\;\mathrm{MeV}$) | [baryon octet](#prop:baryon-octet-decomposition) |
 | Ordered 3-strand gluon clasp $\beta_{\mathrm{clasp}}(n_1, n_2)$ on neutral mesons | **proved** (invariants), **open** (absolute mass scale): $\mathrm{SL}_2(\mathbb{Z})$ trace $2n_1n_2 + n_1 + n_2 + 3 \ge 27 > 2$ across $\{3,5,7\}^2$, separating $\bar D^0 = (-5,+3)$ from $K^0 = (+3,-5)$ in both $z_2$ and $z_3$ Markov traces | [meson mass splitting](#rem:meson-mass-splitting), [dictionary supplement](#rem:dictionary-flavor-layer) |
@@ -60,7 +60,7 @@ Gell-Mann--Nishijima relation.
    (the alternating channel
    $\binom{N}{3}$ vanishes iff $N < 3$, and the decuplet dimension forces
    $N = 3$) --- so the obstruction is settled and only the construction is
-   missing.  **Owner ruling 2026-11-27:** the flavour fundamental is now
+   missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the flavour fundamental is
    *postulated* as the axiom datum $W$ of
    [the flavoured definition](#def:flavoured-quantum-observable-universe), with
    condition (iii) kept for $V$; results that use $W$ are consequences of the
@@ -177,7 +177,7 @@ Gell-Mann--Nishijima relation.
    assignment (:refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} share $Y = +1$ while their writhes
    differ).  *Open:* identify a second crossing invariant
    independent of the writhe.
-   Battery (exploratory, not wired): of $10{,}000$ helon-style
+   Combinatorial count: of $10{,}000$ helon-style
    assignments, $4$ survive
  --- but that ratio
    carries *no* corroboration, and is not a $2500\!:\!1$ filter.

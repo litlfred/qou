@@ -22,6 +22,7 @@ import {
 import { configureLeanPackages } from "../folio-assistant/folio-assistant-sci/pipeline/lean-formal-ref";
 import { LEAN_PACKAGES } from "../schemas/lean-packages";
 import { validateObjects } from "../folio-assistant/cat-harness-tools/pipeline/validate";
+import { scanNarrativeBlock, walkNarrativeMarkdowns } from "../folio/pipeline/negative-voice-audience-audit";
 
 // Inject the domain-specific registries into the generic platform.
 configureValueRegistry({
@@ -157,6 +158,22 @@ try {
 }
 
 const result = await validateObjects(dir, { strict });
+
+// Run subject-matter audience + negative-voice + audit-update warning pass on `dir` (Bean qou-nvqa).
+const narrativeFiles: string[] = [];
+walkNarrativeMarkdowns(dir, narrativeFiles);
+for (const nf of narrativeFiles) {
+  for (const h of scanNarrativeBlock(nf)) {
+    const level = h.result === "fail" ? "error" : "warning";
+    if (level === "error") result.valid = false;
+    result.issues.push({
+      level,
+      block: nf.split("/").pop()?.replace(/\.md$/, "") ?? nf,
+      file: `${nf}:${h.line}`,
+      message: `[${h.criterion}:${h.sub} (${h.audience.join("+")})] ${h.text}`,
+    });
+  }
+}
 
 for (const issue of result.issues) {
   const icon = issue.level === "error" ? "✗" : issue.level === "warning" ? "⚠" : "ℹ";
