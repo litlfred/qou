@@ -26,7 +26,7 @@
     "shell-closure",
     "regime-transition"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.nuclearOperatorRegimes",
+  "leanRef": "qou:QOU.Interactions.nuclearOperatorRegimes",
   "text": "nuclear-operator-regimes.md",
   "leanSource": "nuclear-operator-regimes.lean",
   "provenance": "authored"

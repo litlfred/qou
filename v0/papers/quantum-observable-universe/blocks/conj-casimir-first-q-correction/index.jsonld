@@ -32,7 +32,7 @@
     "skein-expansion",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Observations.AppendixSurreals.FirstInteractingCasimirCorrection",
+  "leanRef": "qou:QOU.AppendixSurreals.FirstInteractingCasimirCorrection",
   "text": "casimir-first-q-correction.md",
   "provenance": "authored"
 }

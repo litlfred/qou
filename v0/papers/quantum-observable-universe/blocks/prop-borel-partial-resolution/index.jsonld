@@ -27,7 +27,7 @@
     "graded-mikusinski",
     "explicit-dimensions"
   ],
-  "leanRef": "qou:QOU.Observations.BorelPartialResolution.borel_partial",
+  "leanRef": "qou:QOU.AppendixSurreals.BorelPartialResolution.borel_partial",
   "text": "borel-partial-resolution.md",
   "provenance": "authored"
 }

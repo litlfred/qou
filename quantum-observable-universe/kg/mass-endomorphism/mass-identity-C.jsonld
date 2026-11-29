@@ -30,7 +30,7 @@
     "multiplicative-integral",
     "yekutieli"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.MassIdentityC",
+  "leanRef": "qou:QOU.Torsion.MassIdentityC",
   "text": "mass-identity-C.md",
   "leanSource": "mass-identity-C.lean",
   "provenance": "authored"

@@ -27,7 +27,7 @@
     "open-conjecture",
     "phase-3"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ImQPhysicalRole",
+  "leanRef": "qou:QOU.BraidKnot.ImQPhysicalRole",
   "text": "conj-im-q-physical-role.md",
   "leanSource": "conj-im-q-physical-role.lean",
   "provenance": "authored"

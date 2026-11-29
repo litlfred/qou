@@ -17,7 +17,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition",
     "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
-    "papers/quantum-observable-universe/blocks/rem-markov-trace-product-interpretation"
+    "papers/quantum-observable-universe/blocks/rem-markov-trace-product-interpretation",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition",
   "cites": [

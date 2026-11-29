@@ -30,7 +30,7 @@
   "defines": [
     "frobenius-dual-h3"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.frobeniusDual",
+  "leanRef": "qou:QOU.Archimedean.frobeniusDual",
   "text": "frobenius-dual-h3.md",
   "leanSource": "frobenius-dual-h3.lean",
   "provenance": "authored"

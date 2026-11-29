@@ -28,7 +28,7 @@
     "deuteron",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.Nuclear.InterfaceScalar.mu_singlet_lt_mu_triplet",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet",
   "text": "isospin-singlet-binds-more.md",
   "provenance": "authored"
 }

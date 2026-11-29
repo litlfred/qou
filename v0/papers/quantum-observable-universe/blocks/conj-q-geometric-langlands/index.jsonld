@@ -28,7 +28,7 @@
     "q-deformation",
     "main-conjecture"
   ],
-  "leanRef": "qou:QOU.InformationTheory.QGeometricLanglands.QGeometricLanglandsConjecture",
+  "leanRef": "qou:QOU.QGeometricLanglands.QGeometricLanglandsConjecture",
   "text": "q-gl-conjecture.md",
   "provenance": "authored"
 }

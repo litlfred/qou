@@ -24,7 +24,7 @@
     "markov-invariance",
     "parity"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.qMomentumP_additive",
+  "leanRef": "qou:QOU.Archimedean.qMomentumP_additive",
   "text": "q-momentum-properties.md",
   "leanSource": "q-momentum-properties.lean",
   "provenance": "authored"

@@ -22,7 +22,7 @@
     "radical-quotient",
     "temperley-lieb"
   ],
-  "leanRef": "qou:QOU.Nuclear.GramSignature.finite_distance_forces_trivial_kernel",
+  "leanRef": "qou:QOU.QBeta.GramSignature.finite_distance_forces_trivial_kernel",
   "text": "finite-connes-forces-trivial-kernel.md",
   "provenance": "authored"
 }

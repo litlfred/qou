@@ -26,7 +26,7 @@
     "substrate-parameter",
     "hecke-bar"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate",
+  "leanRef": "qou:QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate",
   "text": "bar-t-duality-substrate.md",
   "leanSource": "bar-t-duality-substrate.lean",
   "provenance": "authored"

@@ -16,7 +16,8 @@
   "title": "LP-dual stability of the $q$-Toffoli braid and the golden-ratio threshold",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
-    "papers/quantum-observable-universe/blocks/prop-lp-dual-stability"
+    "papers/quantum-observable-universe/blocks/prop-lp-dual-stability",
+    "papers/quantum-observable-universe/blocks/def-hecke-mass-element"
   ],
   "tags": [
     "toffoli",

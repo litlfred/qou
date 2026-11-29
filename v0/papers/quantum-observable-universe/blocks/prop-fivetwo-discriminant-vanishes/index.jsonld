@@ -26,7 +26,7 @@
     "grid-artifact",
     "refutation"
   ],
-  "leanRef": "qou:QOU.Nuclear.FiveTwoDiscriminant.exists_unit_circle_disc_zero",
+  "leanRef": "qou:QOU.QBeta.FiveTwoDiscriminant.exists_unit_circle_disc_zero",
   "text": "fivetwo-discriminant-vanishes.md",
   "provenance": "authored"
 }

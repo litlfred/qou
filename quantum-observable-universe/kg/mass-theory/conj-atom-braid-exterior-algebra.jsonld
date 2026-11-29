@@ -25,7 +25,7 @@
     "R5-full",
     "open-conjecture"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AtomBraidExteriorAlgebra.AtomBraidExteriorAlgebraStructure",
+  "leanRef": "qou:QOU.BraidKnot.AtomBraidExteriorAlgebra.AtomBraidExteriorAlgebraStructure",
   "text": "conj-atom-braid-exterior-algebra.md",
   "leanSource": "conj-atom-braid-exterior-algebra.lean",
   "provenance": "authored"

@@ -27,7 +27,7 @@
     "borromean",
     "vol-density-refinement"
   ],
-  "leanRef": "qou:BraidKnotOctonion.S4S3HalfSymmetricProjection.s4_s3_half_symmetric_projection",
+  "leanRef": "qou:QOU.BraidsAndKnots.s4_s3_half_symmetric_projection",
   "text": "s4-s3-half-symmetric-projection.md",
   "provenance": "authored"
 }

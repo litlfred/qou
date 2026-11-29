@@ -15,7 +15,8 @@
   "kind": "conjecture",
   "title": "Mass-volume factorization of the categorical mass endomorphism",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
+    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
   ],
   "cites": [
     "references/thurston1978",

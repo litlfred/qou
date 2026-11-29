@@ -16,7 +16,8 @@
   "title": "Asymptotic skeleton of the q-Plancherel measure $\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
-    "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding"
+    "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-formulation"
   ],
   "cites": [
     "references/vershik-kerov1977",

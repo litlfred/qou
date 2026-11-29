@@ -32,7 +32,7 @@
     "non-trivial-markov-machinery",
     "1ppb-roadmap"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.hoefsmit_V21_cos_symmetrization",
+  "leanRef": "qou:QOU.BraidKnot.hoefsmit_V21_cos_symmetrization",
   "text": "hoefsmit-V21-cos-symmetrization.md",
   "provenance": "authored"
 }

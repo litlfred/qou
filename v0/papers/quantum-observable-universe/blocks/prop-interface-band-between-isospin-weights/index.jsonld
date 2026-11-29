@@ -25,7 +25,7 @@
     "deuteron",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.Nuclear.GramSignature.band_strictly_between",
+  "leanRef": "qou:QOU.QBeta.GramSignature.band_strictly_between",
   "text": "interface-band-between-isospin-weights.md",
   "provenance": "authored"
 }

@@ -40,7 +40,7 @@
     "scaffolding",
     "categorical-derivation"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.CKRecursion.CKRecursion",
+  "leanRef": "qou:QOU.QBeta.CKRecursion.CKRecursion",
   "text": "q-beta-c-k-recursion-from-habiro-q-difference.md",
   "leanSource": "q-beta-c-k-recursion-from-habiro-q-difference.lean",
   "provenance": "authored"

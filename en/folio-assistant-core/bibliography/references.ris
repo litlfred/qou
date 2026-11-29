@@ -2212,6 +2212,22 @@ AB  - This paper is a study of monoidal categories with duals where the ten- sor
 ER  - 
 
 TY  - JOUR
+ID  - barrett-westbury1996
+AU  - Barrett, John W.
+AU  - Westbury, Bruce W.
+TI  - Invariants of piecewise-linear 3-manifolds
+T2  - Transactions of the American Mathematical Society
+PY  - 1996
+DA  - 1996
+VL  - 348
+IS  - 10
+SP  - 3997
+EP  - 4022
+DO  - 10.1090/S0002-9947-96-01660-1
+UR  - https://doi.org/10.1090/S0002-9947-96-01660-1
+ER  - 
+
+TY  - JOUR
 ID  - barrett1993
 AU  - Barrett, John W.
 AU  - Westbury, Bruce W.
@@ -3376,6 +3392,22 @@ DO  - 10.1007/BF01231296
 ER  - 
 
 TY  - JOUR
+ID  - birman-menasco1993-iii
+AU  - Birman, Joan S.
+AU  - Menasco, William W.
+TI  - Studying links via closed braids. III. Classifying links which are closed 3-braids
+T2  - Pacific Journal of Mathematics
+PY  - 1993
+DA  - 1993
+VL  - 161
+IS  - 1
+SP  - 25
+EP  - 113
+DO  - 10.2140/pjm.1993.161.25
+UR  - https://doi.org/10.2140/pjm.1993.161.25
+ER  - 
+
+TY  - JOUR
 ID  - birman-menasco2006
 AU  - Birman, Joan S.
 AU  - Menasco, William W.
@@ -3451,6 +3483,16 @@ TI  - A STATE-SUM FORMULA FOR THE ALEXANDER POLYNOMIAL
 DA  - D:20210921
 UR  - https://arxiv.org/abs/1002.4860
 AB  - We develop a diagrammatic formalism for calculating the Alexander polynomial of the closure of a braid as a state-sum. Our main tools are the Markov trace formulas for the HOMFLY-PT polynomial and Young’s semi-normal repre- sentations of the Iwahori-Hecke algebras of type A.
+ER  - 
+
+TY  - THES
+ID  - black2010thesis
+AU  - Black, Samson
+TI  - Representations of Hecke Algebras and the Alexander Polynomial
+PY  - 2010
+DA  - 2010
+PB  - University of Oregon
+UR  - https://scholarsbank.uoregon.edu/xmlui/handle/1794/10644
 ER  - 
 
 TY  - JOUR
@@ -3627,6 +3669,21 @@ UR  - https://arxiv.org/abs/1905.06064
 ER  - 
 
 TY  - JOUR
+ID  - blatt-vorderobermeier2019
+AU  - Blatt, Simon
+AU  - Vorderobermeier, Nicole
+TI  - On the analyticity of critical points of the Möbius energy
+T2  - Calculus of Variations and Partial Differential Equations
+PY  - 2019
+DA  - 2019
+VL  - 58
+IS  - 1
+SP  - 16
+DO  - 10.1007/s00526-018-1443-6
+UR  - https://doi.org/10.1007/s00526-018-1443-6
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1202.5426v2
 AU  - Blatt∗, S.
 TI  - Hard analysis meets critical knots
@@ -3765,6 +3822,21 @@ TI  - Concentration of empirical distribution functions with applications to non
 DA  - D:20101116
 DO  - 10.3150/10-BEJ254
 UR  - https://doi.org/10.3150/10-BEJ254
+ER  - 
+
+TY  - JOUR
+ID  - boden-shimoda2023
+AU  - Boden, Hans U.
+AU  - Shimoda, Matthew
+TI  - Braid representatives minimizing the number of simple walks
+T2  - Ars Mathematica Contemporanea
+PY  - 2023
+DA  - 2023
+VL  - 23
+IS  - 1
+SP  - P1.10
+DO  - 10.26493/1855-3974.2730.6ac
+UR  - https://doi.org/10.26493/1855-3974.2730.6ac
 ER  - 
 
 TY  - JOUR
@@ -4265,6 +4337,23 @@ SP  - 3090
 EP  - 3103
 DO  - 10.1103/PhysRevD.22.3090
 UR  - https://doi.org/10.1103/PhysRevD.22.3090
+ER  - 
+
+TY  - JOUR
+ID  - bravyi-gosset-havlicek-schatzki2025
+AU  - Bravyi, Sergey
+AU  - Gosset, David
+AU  - Havlíček, Vojtěch
+AU  - Schatzki, Louis
+TI  - Classical and Quantum Algorithms for Characters of the Symmetric Group
+T2  - PRX Quantum
+PY  - 2025
+DA  - 2025
+VL  - 6
+IS  - 3
+SP  - 030323
+DO  - 10.1103/bq28-r2r7
+UR  - https://doi.org/10.1103/bq28-r2r7
 ER  - 
 
 TY  - JOUR
@@ -5406,6 +5495,22 @@ UR  - https://arxiv.org/abs/0910.0096
 ER  - 
 
 TY  - JOUR
+ID  - chen-chen-zhong2010
+AU  - Chen, Yuqun
+AU  - Chen, Yongshan
+AU  - Zhong, Chanyan
+TI  - Composition-diamond lemma for modules
+T2  - Czechoslovak Mathematical Journal
+PY  - 2010
+DA  - 2010
+VL  - 60
+IS  - 1
+SP  - 59
+EP  - 76
+UR  - https://dml.cz/handle/10338.dmlcz/140549
+ER  - 
+
+TY  - JOUR
 ID  - chenier2026
 AU  - Chénier, A.
 AU  - d'Aligny, B.
@@ -5471,6 +5576,23 @@ SP  - 358
 EP  - 365
 DO  - 10.1007/BF02940687
 UR  - https://doi.org/10.1007/BF02940687
+ER  - 
+
+TY  - JOUR
+ID  - chinta-jorgenson-karlsson-smajlovic2025
+AU  - Chinta, Gautam
+AU  - Jorgenson, Jay
+AU  - Karlsson, Anders
+AU  - Smajlović, Lejla
+TI  - The discrete analogue of the Gaussian
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2025
+DA  - 2025
+VL  - 58
+IS  - 3
+SP  - 035203
+DO  - 10.1088/1751-8121/ada64b
+UR  - https://doi.org/10.1088/1751-8121/ada64b
 ER  - 
 
 TY  - BOOK
@@ -6279,6 +6401,16 @@ IS  - 12
 SP  - 2172
 EP  - 2179
 DO  - 10.2514/3.6083
+ER  - 
+
+TY  - THES
+ID  - cui2016thesis
+AU  - Cui, Shawn Xingshan
+TI  - Higher Categories and Topological Quantum Field Theories
+PY  - 2016
+DA  - 2016
+PB  - University of California, Santa Barbara
+UR  - https://escholarship.org/uc/item/2pf5d0mn
 ER  - 
 
 TY  - ELEC
@@ -8240,6 +8372,9 @@ PY  - 2007
 DA  - 2007
 VL  - 231
 IS  - 2
+SP  - 361
+EP  - 399
+DO  - 10.2140/pjm.2007.231.361
 ER  - 
 
 TY  - JOUR
@@ -8748,6 +8883,20 @@ SP  - 887
 EP  - 906
 DO  - 10.4007/annals.2011.173.2.6
 UR  - https://doi.org/10.4007/annals.2011.173.2.6
+ER  - 
+
+TY  - CPAPER
+ID  - feray-sniady2011zonal
+AU  - Féray, Valentin
+AU  - Śniady, Piotr
+TI  - Dual combinatorics of zonal polynomials
+T2  - Discrete Mathematics and Theoretical Computer Science Proceedings (FPSAC 2011)
+PY  - 2011
+DA  - 2011
+VL  - AO
+SP  - 317
+EP  - 328
+UR  - https://hal.science/hal-01215114
 ER  - 
 
 TY  - JOUR
@@ -9675,6 +9824,20 @@ PY  - 1997
 DA  - 1997
 PB  - Cambridge University Press
 SN  - 978-0-521-56724-4
+ER  - 
+
+TY  - CPAPER
+ID  - funaba-ohara2014
+AU  - Funaba, H.
+AU  - O'Hara, Jun
+TI  - Möbius invariant energy of tori of revolution
+T2  - Journal of Physics: Conference Series
+PY  - 2014
+DA  - 2014
+VL  - 544
+SP  - 012019
+DO  - 10.1088/1742-6596/544/1/012019
+UR  - https://doi.org/10.1088/1742-6596/544/1/012019
 ER  - 
 
 TY  - JOUR
@@ -11464,6 +11627,18 @@ DA  - 2019
 UR  - https://arxiv.org/abs/1901.01312
 ER  - 
 
+TY  - CPAPER
+ID  - gresnigt2019sedenions
+AU  - Gresnigt, Niels G.
+TI  - Sedenions, the Clifford algebra Cl(8), and three fermion generations
+T2  - Proceedings of European Physical Society Conference on High Energy Physics — PoS(EPS-HEP2019)
+PY  - 2020
+DA  - 2020
+SP  - 615
+DO  - 10.22323/1.364.0615
+UR  - https://doi.org/10.22323/1.364.0615
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1711.09011v1
 AU  - Gresnigt∗†, Niels G.
@@ -12162,6 +12337,21 @@ VL  - 5
 SP  - e2
 DO  - 10.1017/fmp.2017.1
 UR  - https://arxiv.org/abs/1501.02155
+ER  - 
+
+TY  - JOUR
+ID  - halverson1995
+AU  - Halverson, Tom
+TI  - A q-rational Murnaghan-Nakayama rule
+T2  - Journal of Combinatorial Theory, Series A
+PY  - 1995
+DA  - 1995
+VL  - 71
+IS  - 1
+SP  - 1
+EP  - 18
+DO  - 10.1016/0097-3165(95)90013-6
+UR  - https://doi.org/10.1016/0097-3165(95)90013-6
 ER  - 
 
 TY  - JOUR
@@ -14362,6 +14552,24 @@ DA  - 2007
 UR  - https://arxiv.org/abs/quant-ph/0606114
 ER  - 
 
+TY  - JOUR
+ID  - mfo2012-knot-invariants
+AU  - Kauffman, Louis H.
+AU  - Lück, Wolfgang
+AU  - Ohtsuki, Tomotada
+AU  - Sossinsky, Alexei B.
+TI  - Invariants in Low-Dimensional Topology and Knot Theory (Oberwolfach Report No. 28/2012)
+T2  - Oberwolfach Reports
+PY  - 2012
+DA  - 2012
+VL  - 9
+IS  - 2
+SP  - 1687
+EP  - 1758
+DO  - 10.4171/OWR/2012/28
+UR  - https://doi.org/10.4171/OWR/2012/28
+ER  - 
+
 TY  - CPAPER
 ID  - kauffman-lomonaco-2016
 AU  - Kauffman, Louis H.
@@ -14728,6 +14936,22 @@ AU  - Kim, Denise
 AU  - Kusner, Rob
 TI  - Torus Knots Extremizing the Möbius Energy
 DA  - D:20250905
+ER  - 
+
+TY  - JOUR
+ID  - kim-kusner1993
+AU  - Kim, Denise
+AU  - Kusner, Rob
+TI  - Torus Knots Extremizing the Möbius Energy
+T2  - Experimental Mathematics
+PY  - 1993
+DA  - 1993
+VL  - 2
+IS  - 1
+SP  - 1
+EP  - 9
+DO  - 10.1080/10586458.1993.10504264
+UR  - https://doi.org/10.1080/10586458.1993.10504264
 ER  - 
 
 TY  - JOUR
@@ -15721,6 +15945,19 @@ PB  - Springer
 DO  - 10.1007/978-1-4613-0041-0
 ER  - 
 
+TY  - CPAPER
+ID  - langeloh2024
+AU  - Langeloh, Gabriel Mattos
+TI  - Exploring the Geometric Buchberger Algorithm in Integer Programming
+T2  - Proceedings of the 2024 International Symposium on Symbolic and Algebraic Computation
+PY  - 2024
+DA  - 2024
+SP  - 334
+EP  - 341
+DO  - 10.1145/3666000.3669706
+UR  - https://doi.org/10.1145/3666000.3669706
+ER  - 
+
 TY  - JOUR
 ID  - larson-sweedler1969
 AU  - Larson, Richard G.
@@ -16388,6 +16625,14 @@ UR  - https://arxiv.org/abs/1903.10084
 ER  - 
 
 TY  - JOUR
+ID  - li2025braid
+AU  - Li, Eddy
+TI  - Knot polynomials on braid closures
+PY  - 2025
+DA  - 2025
+ER  - 
+
+TY  - JOUR
 ID  - li-wang2006
 AU  - Li, Weiping
 AU  - Wang, Qingxue
@@ -16454,6 +16699,7 @@ VL  - 159
 IS  - 2
 SP  - 337
 EP  - 349
+DO  - 10.2140/pjm.1993.159.337
 ER  - 
 
 TY  - BOOK
@@ -19641,6 +19887,20 @@ DO  - 10.1142/S0218216596000084
 UR  - https://doi.org/10.1142/S0218216596000084
 ER  - 
 
+TY  - JOUR
+ID  - ohtsuki2002problems
+AU  - Ohtsuki, Tomotada
+TI  - Problems on invariants of knots and 3-manifolds
+T2  - Geometry & Topology Monographs
+PY  - 2002
+DA  - 2002
+VL  - 4
+SP  - 377
+EP  - 572
+DO  - 10.2140/gtm.2002.4.377
+UR  - https://doi.org/10.2140/gtm.2002.4.377
+ER  - 
+
 TY  - BOOK
 ID  - ohtsuki2002
 AU  - Ohtsuki, Tomotada
@@ -20182,6 +20442,19 @@ EP  - 307
 UR  - https://www.sciencedirect.com/science/article/pii/S0021904585711227
 ER  - 
 
+TY  - BOOK
+ID  - pemantle-wilson-melczer2024
+AU  - Pemantle, Robin
+AU  - Wilson, Mark C.
+AU  - Melczer, Stephen
+TI  - Analytic Combinatorics in Several Variables
+PY  - 2024
+DA  - 2024
+PB  - Cambridge University Press
+DO  - 10.1017/9781108874144
+UR  - https://doi.org/10.1017/9781108874144
+ER  - 
+
 TY  - CHAP
 ID  - pena2022
 AU  - Peña
@@ -20347,13 +20620,14 @@ ID  - pimsner-popa-1986
 AU  - Pimsner, Mihai
 AU  - Popa, Sorin
 TI  - Entropy and index for subfactors
-T2  - Annales scientifiques de l'École Normale Supérieure
+T2  - Annales scientifiques de l'École normale supérieure
 PY  - 1986
 DA  - 1986
 VL  - 19
 IS  - 1
 SP  - 57
 EP  - 106
+DO  - 10.24033/asens.1504
 UR  - http://www.numdam.org/item?id=ASENS_1986_4_19_1_57_0
 ER  - 
 
@@ -20686,6 +20960,7 @@ VL  - 92
 IS  - 2
 SP  - 307
 EP  - 332
+DO  - 10.1007/BF01404455
 ER  - 
 
 TY  - JOUR
@@ -21078,9 +21353,15 @@ ID  - rawdon-simon2001
 AU  - Rawdon, Eric J.
 AU  - Simon, Jonathan
 TI  - Moebius energy of thick knots
-PY  - 2001
-DA  - 2001
-UR  - https://arxiv.org/abs/math/0108215
+T2  - Topology and its Applications
+PY  - 2002
+DA  - 2002
+VL  - 125
+IS  - 1
+SP  - 97
+EP  - 109
+DO  - 10.1016/S0166-8641(01)00263-2
+UR  - https://doi.org/10.1016/S0166-8641(01)00263-2
 ER  - 
 
 TY  - JOUR
@@ -22570,6 +22851,21 @@ UR  - https://arxiv.org/abs/2211.13362
 AB  - The double-slit experiment is one of the quintessential quantum experiments. However, it tends to be overlooked that a theoretical account of this experiment requires the specification of the joint position and time distribution of detection at the screen, whose position marginal yields the famous interference pattern. The difficulty then arises what this distribution should be. While there exists a variety of proposals for a quantum mechanical time observable, there is no consensus about the right choice. Here, we consider Bohmian mechanics, which allows for a natural and practical approach to this problem. We simulate this distribution in the case of an initial Gaussian wave packet passing through a double-slit potential. We also consider a more challenging setup in which one of the slits is shut during flight. To experimentally probe the quantum nature of the time distribution, a sufficient longitudinal spread of the initial wave packet is required, which has not been achieved so far. Without sufficient spread, the temporal aspect of the distribution can be treated classically. We illustrate this for the case of the double-slit experiment with helium atoms by Kurtsiefer et al. Nature 386, 150 (1997), which reports the joint position and time distribution.
 ER  - 
 
+TY  - JOUR
+ID  - silliman1963
+AU  - Silliman, Robert H.
+TI  - William Thomson: Smoke Rings and Nineteenth-Century Atomism
+T2  - Isis
+PY  - 1963
+DA  - 1963
+VL  - 54
+IS  - 4
+SP  - 461
+EP  - 474
+DO  - 10.1086/349764
+UR  - https://doi.org/10.1086/349764
+ER  - 
+
 TY  - GEN
 ID  - silliman1963-smoke-rings
 TI  - silliman1963-smoke-rings
@@ -23967,9 +24263,13 @@ ID  - tolmachov-zhylinskyi2025
 AU  - Tolmachov, Kostiantyn
 AU  - Zhylinskyi, Heorhii
 TI  - Generalized Markov traces and Jucys-Murphy elements
+T2  - Glasgow Mathematical Journal
 PY  - 2025
 DA  - 2025
-UR  - https://arxiv.org/abs/2507.19896
+SP  - 1
+EP  - 10
+DO  - 10.1017/S0017089526101050
+UR  - https://doi.org/10.1017/S0017089526101050
 ER  - 
 
 TY  - JOUR

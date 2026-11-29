@@ -14,7 +14,8 @@
   "kind": "simulator",
   "title": "Beta-Decay Half-Life Simulator",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue"
+    "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [
     "beta-decay",

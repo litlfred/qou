@@ -20,7 +20,7 @@
   "cites": [
     "references/leitner2006"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.PBWFormalGroup.formalGroup_of_splay",
+  "leanRef": "qou:QOU.FormalGroups.PBW.formalGroup_of_splay",
   "text": "skew-poisson-integration.md",
   "provenance": "authored"
 }

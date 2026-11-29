@@ -29,7 +29,7 @@
     "inductive",
     "appendix"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.GSNormalForm.hecke_linear_mul",
+  "leanRef": "qou:QOU.TransferMatrices.GSNormalForm.hecke_linear_mul",
   "text": "tm-gs-normal-form.md",
   "provenance": "authored"
 }

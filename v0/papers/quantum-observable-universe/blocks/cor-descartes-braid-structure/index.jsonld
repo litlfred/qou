@@ -30,7 +30,7 @@
     "braid-group",
     "dic3"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.descartes_braid_structure",
+  "leanRef": "qou:QOU.Archimedean.descartes_braid_structure",
   "text": "descartes-braid-structure.md",
   "leanSource": "descartes-braid-structure.lean",
   "provenance": "authored"
