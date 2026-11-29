@@ -243,6 +243,7 @@ export default chapter({
       label: "sec:hoefsmit-convergence-construction",
       blocks: [
         "intro-hoefsmit-convergence-atomic",
+        "waist-pairing-bridge",
         "operator-selection-lp",
         "operator-selection-lp-proof",
         "operator-selection-lp-interpretation",
