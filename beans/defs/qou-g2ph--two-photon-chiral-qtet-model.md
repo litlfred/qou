@@ -7,7 +7,7 @@ priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-11-29T20:10:00Z
+updated_at: 2026-11-29T20:12:00Z
 parent: qou-tpzf
 ---
 
@@ -47,3 +47,9 @@ Interface for item (f), from the Kirchhoff thread: MathlibExt.Electrical TriLeve
 - **Overstated [S].**
   - "The 3-sheeted Bring cover IS a 3-strand braid state": its monodromy is an S3-valued permutation representation of the 12-punctured sphere. A lift to B3, and hence to the photon, is not canonical.
   - The links between the number 7 and Bring's spectrum are numerology.
+
+## Progress 20:12Z (owner: A and B)
+All in QOU/BraidsAndKnots/QSphereChiralPatch.lean, which builds.
+- **A. Proved.** The GC(2,1) coarse pattern z Z[w], with z = 2 + w, is invariant under 60-degree rotation (`rotation_invariant`). Reflection maps it to the mirror pattern zbar Z[w] (`conj_maps_to_mirror`) and never to itself (`not_self_mirror`), so the patch is chiral and matches facet for facet only its mirror. Concentric GC(2,1) and GC(1,2) share only the coarse lattice (`concentric_only_coarse`). Also `seven_split`: 7 = (2+w)(3-w).
+- **B. Answered: midpoint 1->4 is NOT Kron-exact.** For two unit triangles sharing an edge, eliminating the 5 midpoints gives the coupling -2/21 between the two non-adjacent apices (`midpoint_leak`, an exact rational certificate for unit weights). For general positive weights the same holds by M-matrix positivity of the inverse [L, cited]. Use 1->3 face centres or 1->4 cell centroids, whose new vertices are pairwise non-adjacent.
+- **Photon matrix without division.** `M_sq`: M^2 = ((d^2-1)(d^2-2))^2 times I, and `M_selfadjoint`: M D = D M^T. Both hold over any CommRing.
