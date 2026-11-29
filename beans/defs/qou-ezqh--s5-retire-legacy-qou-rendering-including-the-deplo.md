@@ -1,13 +1,13 @@
 ---
 # qou-ezqh
 title: S5 Retire legacy QOU rendering, including the deploy/ viewer
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:16Z
-updated_at: 2026-11-29T10:28:04Z
+updated_at: 2026-11-29T10:30:36Z
 parent: qou-n4r9
 ---
 
@@ -19,3 +19,6 @@ Owner hard rule: no math or physics content is changed. Every story ends with a 
 
 ## 2026-11-29 — owner card: not in use, retire
 Owner tapped "Not in use, retire". Moving deploy/ and .github/workflows/deploy-folio.yml to fsh-guts/deprecated (thread "Drain the stability epic").
+
+
+Merged in #10311 (cd03011).

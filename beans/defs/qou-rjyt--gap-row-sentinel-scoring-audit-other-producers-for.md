@@ -1,13 +1,13 @@
 ---
 # qou-rjyt
 title: 'GAP-row sentinel scoring: audit other producers for the 0.0-means-no-prediction pattern'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:31:33Z
-updated_at: 2026-11-29T10:24:25Z
+updated_at: 2026-11-29T10:31:03Z
 parent: qou-5vkl
 ---
 
@@ -38,3 +38,8 @@ NOT yet checked: `binding_link_volumes.py`, `magic_A_formula.py`,
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-11-29 — checked, closed (Stability drain)
+None of the 4 named producers scores a sentinel: binding_link_volumes, magic_A_formula, per_atom_rho_deviation and canonical_mass_table_extended all use None or filter rows first. In sweeps/: low_isotope_binding_sweep.py writes err_pct=0.0 for 1H (no prediction), but its summary excludes it, so stats_by_strategy is unaffected; fixing the row would change a witness, so it is left as is. Latent defect: mass_table_bring_phi_q_h4_sweep.py:189-192 averages over len(out_rows) while summing only finite improvement_factor rows. It is dormant because the committed witness has isotope_rows: []. Filed as a note here, not fixed.

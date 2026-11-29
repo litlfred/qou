@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - qa-sidecar
 created_at: 2026-08-22T07:30:00Z
-updated_at: 2026-11-29T10:25:57Z
+updated_at: 2026-11-29T10:31:03Z
 parent: qou-5vkl
 ---
 
@@ -189,3 +189,8 @@ audit that happened to notice them.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-11-29 — re-measured (Stability drain)
+scripts/qa-duplicate-verdict-check.py now reports 41 slots, not 28. For the original population (e00 23, r01 1, g01 2), the schema rule (most recent reviewed_at at the present field_hash) already picks the noted fail or a later entry, never the un-noted default, so no --resolve is needed for those. The 15 newer slots (sidecar-review-2026-11-15, qa-refresh-2026-11-21, pq_08) don't fit the under-5 s rule. Proposal, not applied: have the checker compute the schema-current verdict and flag only (1) a tie on the max reviewed_at at the present hash, (2) a current un-noted entry within 5 s of a contradicting noted one, and (3, advisory) array order that disagrees with reviewed_at order (seen in frobenius-relation.qa.json).
