@@ -1,13 +1,13 @@
 ---
 # qou-g1gz
 title: 'TRAP: y_lambda_at returns sympy Float for exact Rational input -- zero-tests on it are normalisation-dependent'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T15:34:11Z
-updated_at: 2026-11-29T10:31:02Z
+updated_at: 2026-11-29T10:31:35Z
 parent: qou-nu9d
 ---
 
@@ -62,3 +62,6 @@ Trap recorded in `compute-precision-auditor/MEMORY.md` via PR #8812 (merged f9fa
 
 ## 2026-11-29 — fix in PR #10312 (Stability drain)
 https://github.com/litlfred/qou/pull/10312
+
+
+Merged in #10312.

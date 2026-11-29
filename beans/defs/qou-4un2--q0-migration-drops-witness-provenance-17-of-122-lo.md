@@ -1,14 +1,14 @@
 ---
 # qou-4un2
 title: 'q0 migration DROPS witness provenance: 17 of 122 lost scriptFile/commitSha, and the audit is blind to it by construction'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T14:08:26Z
-updated_at: 2026-11-29T10:31:02Z
+updated_at: 2026-11-29T10:31:35Z
 parent: qou-5vkl
 ---
 
@@ -221,3 +221,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-11-29 — fix in PR #10312 (Stability drain)
 https://github.com/litlfred/qou/pull/10312
+
+
+Merged in #10312.
