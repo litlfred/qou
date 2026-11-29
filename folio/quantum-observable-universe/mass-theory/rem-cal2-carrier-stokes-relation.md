@@ -96,6 +96,34 @@ must sum to almost zero. The comparison points constrain this claim:
 - With the Stokes form, the proton and muon pins move by $43$–$50$ ppm,
   and no calibration reconciles them with the fine-structure value.
 
+**A one-loop test.** Write
+$\log Z = \mathrm{Vol}(4_1)/t - \kappa\log t + a_1 t + O(t^{2})$. Then
+
+$$
+  M = \frac{\mathrm{Vol}(4_1)}{\hbar_q^{2}} + \frac{\kappa}{\hbar_q}
+    + \Bigl(\frac{\mathrm{Vol}(4_1)}{12} + \frac{\kappa}{2} - a_1\Bigr)
+    + O(\hbar_q),
+$$
+
+so the carrier of record is exact through order $\hbar_q^{0}$ only if
+$\kappa = 0$ and $a_1 = \mathrm{Vol}(4_1)/12 \approx 0.16916$. Neither
+natural figure-eight partition function meets both conditions:
+
+- The Kashaev invariant has $\kappa = \tfrac{3}{2}$, so it fails already at
+  order $\hbar_q^{-1}$.
+- The Andersen–Kashaev state integral has $\kappa = 0$. After the formal
+  rotation $i\,\mathrm{Vol} \to \mathrm{Vol}$ its first coefficient is
+  $a_1 = 11/(72\sqrt{3}) \approx 0.08821$, about half the required value.
+  At $q_0$ it moves $M$ by $4.1\times 10^{-4}$ relative to the carrier,
+  against $9.1\times 10^{-4}$ for the Stokes form.
+
+The Bernoulli factors in the expansions of $(x;q)_\infty$ (Todd) and of
+the Faddeev dilogarithm ($\widehat{A}$) act as operators on
+$\mathrm{Li}_2$ and feed into $a_1$; they do not reparametrise $t$ as
+$\hbar_q$. So this mass functional, with these two partition functions,
+does not supply the $\widehat{A}^{2}$ dressing. Other functionals and
+other choices of $Z$ are not excluded.
+
 **What remains to be derived.** The relation above is mathematics. That
 $\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the right truncation is an open
 derivation, not a fact. It needs three things.
