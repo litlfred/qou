@@ -7,7 +7,7 @@ priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-11-29T20:05:00Z
+updated_at: 2026-11-29T20:10:00Z
 parent: qou-tpzf
 ---
 
@@ -33,3 +33,17 @@ Interface for item (f), from the Kirchhoff thread: MathlibExt.Electrical TriLeve
 
 ## Progress 20:05Z
 - (a) proved, PR #10439: QOU/BraidsAndKnots/PhotonSixJ.lean. `F_sq` shows the rational conjugate F = D^(1/2) U D^(-1/2) satisfies F*F = 1 over any field with d^2-1 and d^2-2 nonzero. `F_twentytwo_zero`: the self-exchange entry is zero iff d^2 = 3. Probe: computations/probes/photon_6j/photon_channels_6j.py. Deep link until per-bean IRIs exist: https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2ph--two-photon-chiral-qtet-model.md
+
+## Review of second external analysis (q-sphere triangulations, owner-forwarded 20:01Z)
+- **Correct.**
+  - GC(a,b) counts: T = a²+ab+b², V = 10T+2, E = 30T, F = 20T. Chiral iff a ≠ b with b > 0.
+  - 7 = (2+ω)(3−ω) with ω = e^{iπ/3}, and the two factors are coprime conjugates.
+  - **Case A** is right once scaled: fine vertices are (1/z)ℤ[ω] for GC(z) and (1/z̄)ℤ[ω] for GC(z̄). Their intersection is (1/zz̄)(zℤ[ω] ∩ z̄ℤ[ω]) = ℤ[ω], so concentric chiral and mirror spheres share only the 12 icosahedral vertices, with no fine vertex, edge or facet. [L, elementary]
+- **Case B is correct and is the key point.** Suppose two balls meet on a flat face whose fine pattern is chiral in the plane, that is, has no line-reflection symmetry. An isometry that swaps the two sides of the plane restricts to the plane either preserving its orientation (then the 3D map has det −1, so the second ball is the MIRROR) or reversing it (a 3D rotation, which mirrors the planar pattern, so the faces mismatch). Exact facet contact between chiral GC balls therefore forces chiral against anti-chiral, a geometric version of the orientation rule in #10435. For achiral patterns (1→3, 1→4 towers) both cases are allowed. To prove: a 2D lemma on the GC(2,1) face patch.
+- **Wrong.**
+  - "GC(2,1) is the snub dodecahedron triangulation" is false. The snub dodecahedron has 60 vertices, 150 edges, 92 faces; the T = 7 geodesic sphere has 72 vertices, 210 edges, 140 triangles (its dual is the Goldberg GP(2,1)).
+  - The "1→4" of #10438 is the CELL centroid split, not the face-midpoint split (Loop subdivision). The midpoint split joins new midpoints to each other, and it is not known to be Kron-exact; check before use.
+  - The twist θ2 = q² again uses a variable equal to q² in the QOU convention; see the Conventions section of the options doc.
+- **Overstated [S].**
+  - "The 3-sheeted Bring cover IS a 3-strand braid state": its monodromy is an S3-valued permutation representation of the 12-punctured sphere. A lift to B3, and hence to the photon, is not canonical.
+  - The links between the number 7 and Bring's spectrum are numerology.
