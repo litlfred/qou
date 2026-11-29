@@ -189,3 +189,17 @@ Lean file: QOU/BringsSurface/GluedSphereKnotsTransfer.lean.
   - The 1->3 boundary split coned to the apex has new vertex neighbours {A,u,v,w}, a K4 clique, so `stellar_tet_exact` applies. This holds before gluing only: a split of a glued face sees both apexes, which are not adjacent, so it leaks.
   - The terminal-facet resistance on the coned icosahedron, uncompensated, at d = 0..5: 0.2765, 0.2742, 0.2846, 0.3221, 0.3290, 0.3352 (probe narrow.py). It rises as the contact shrinks.
 - **Still open:** choice of knot model; the converse in (e); a full refinement no-go; positivity of word characters on Hermitian squares; the Gresnigt citation; a variational selection model with a perimeter cost, which is [S] until the cost is defined.
+
+## Progress 21:40Z: frames, hourglass, both knot models (PR #10456)
+Lean: QOU/BringsSurface/IcosahedronFrames.lean, QOU/BringsSurface/GluedKnotModels.lean.
+- **Solved.**
+  - Icosahedron frames: the 30 edges split into 5 frames, each a perfect matching, closed under the antipode and A5-equivariant (`frames_perfect_matchings`, `frames_antipodal`, `frames_equivariant`).
+  - Hourglass: the owner's predicted monotone climb fails on the icosahedron at d = 1 (`ico_narrow_one`: 18377/67019 < 60/217). On Bring it rises at every step computed (d = 0..3: 0.15955, 0.18174, 0.24179, 0.29304; probe narrow_bring.py).
+  - Model A: glued icosahedra give 7 (m=1) and 6 (m=2) components (`ico_glued_m1/m2`). The glued-tetrahedra knot has det 75 (`bipyramid_det`).
+  - Model B with the hinge-twist convention (Gemini, 21:22Z). Twist weight w on the one m=2 hinge closes to the (2,w) torus link: w=1 unknot, w=2 Hopf link, w=3 trefoil (`unknot_det`, `hopf_det`, `trefoil_det`). With 0/1 crossings per interior edge the trefoil needs m ≥ 4 in a strip (`strip_interior_edges`). Two twist regions [2,2] give the figure-eight, det 5.
+- **Open.**
+  - Formal trefoil as a *knot* (not just det 3): needs a Lean link-diagram model; the identification is cited.
+  - E converse: claim [C] (Gemini) that for real q > 1, H_n(q) is split semisimple with positive Gram forms, so χ_λ(w w*) ≥ 0. Unproved here.
+  - ED (exceptional divisor = terminal Planck facet at the hourglass waist): an analogy [S]. Checkable: θ exponents c(c+2)/2 = 0, 4, 12. Undefined: Reeb phase velocity along ED, and the m ≥ 2 divisor chain.
+  - Full refinement no-go; Gresnigt citation.
+- **Next.** (a) m ≥ 2 divisor chain: Kron transfer of two adjacent terminal facets refined together. (b) E converse for Hermitian squares on weight one (s1, s2, s3 are symmetric). (c) wrap up G.
