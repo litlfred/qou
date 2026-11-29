@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-11-29T14:14:17Z
+updated_at: 2026-11-29T14:18:23Z
 parent: qou-8lxd
 ---
 
@@ -36,3 +36,7 @@ The tie-break reports, a ruling row names K5, K7 or "two-way open", and the coup
 
 ## 2026-11-29 T2 reported: no separation
 Arm A (photon twice) is inadmissible: μ fails at its own J point. Arm B (one shared e/μ/x photon state) rejects all 7 K5 rotations and the K7 J-survivors: scope (a), at three q, exact over ℚ. S9 cannot separate, proved scope (b). S12 was not run. Report: /mnt/project-files/lepton-ratio-2026-11-29/tau-tiebreak/report-T2.md. Post-hoc diagnostic, not used: every B survivor of length ≤ 6 has writhe 3. τ stays two-way open unless T1 (Front D) passes exactly one class.
+
+
+## 2026-11-29 T1 (Front D) reported: no separation, so τ is two-way open
+T1 passes both K5 and K7 on G1 (charge class), G2 (prime non-split closure) and G3 (J). Under prereg-tiebreak, neither T1 nor T2 separates them, so τ stays two-way open between K5 and K7. Coupling table filled: /mnt/project-files/lepton-ratio-2026-11-29/tau-sm/report-D.md §3. Gauge numbers live off the word (module or slots), so they are generation-blind and cannot pick τ. Charge = writhe is excluded, scope (b): w = 2lk + s plus the MFW bound. Collision found: μ closes to T(2,4) = W carrier and τ to T(2,6) = Z carrier in electroweak-higgs-torus-link-triplet; the Higgs is assigned both 4₁ and T(2,8). No corpus statement found that the invariants number 8. Owner decision pending on options A/D/E.
