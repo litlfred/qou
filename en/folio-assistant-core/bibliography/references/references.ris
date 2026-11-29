@@ -9460,6 +9460,20 @@ PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511623646
 ER  - 
 
+TY  - JOUR
+ID  - hurwitz1892
+AU  - Hurwitz, A.
+TI  - Ueber algebraische Gebilde mit eindeutigen Transformationen in sich
+T2  - Mathematische Annalen
+PY  - 1892
+DA  - 1892
+VL  - 41
+IS  - 3
+SP  - 403
+EP  - 442
+DO  - 10.1007/BF01443420
+ER  - 
+
 TY  - BOOK
 ID  - huygens1673
 AU  - Huygens, Christiaan
@@ -12402,6 +12416,20 @@ DA  - 1971
 PB  - Springer
 DO  - 10.1007/978-1-4757-4721-8
 UR  - https://doi.org/10.1007/978-1-4757-4721-8
+ER  - 
+
+TY  - JOUR
+ID  - macbeath1961
+AU  - Macbeath, A. M.
+TI  - On a Theorem of Hurwitz
+T2  - Proceedings of the Glasgow Mathematical Association
+PY  - 1961
+DA  - 1961
+VL  - 5
+IS  - 2
+SP  - 90
+EP  - 96
+DO  - 10.1017/S2040618500034365
 ER  - 
 
 TY  - BOOK

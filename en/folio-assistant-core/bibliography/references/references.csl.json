@@ -19327,6 +19327,29 @@
     "note": "Added 2026-10-05 (C9, issue #7528). Verified 2026-11-24 against Cambridge University Press publisher metadata (qou-b4fe): Cambridge Studies in Advanced Mathematics 29 (1990), DOI 10.1017/CBO9780511623646; §2.8 covers crystallographic reflection groups and lattice-stabilisation restrictions."
   },
   {
+    "id": "hurwitz1892",
+    "type": "article-journal",
+    "title": "Ueber algebraische Gebilde mit eindeutigen Transformationen in sich",
+    "author": [
+      {
+        "family": "Hurwitz",
+        "given": "A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1892
+        ]
+      ]
+    },
+    "container-title": "Mathematische Annalen",
+    "volume": "41",
+    "issue": "3",
+    "page": "403-442",
+    "DOI": "10.1007/BF01443420"
+  },
+  {
     "id": "huygens1673",
     "type": "book",
     "title": "Horologium Oscillatorium sive de motu pendulorum ad horologia aptato demonstrationes geometricae",
@@ -26969,6 +26992,29 @@
     "URL": "https://doi.org/10.1007/978-1-4757-4721-8",
     "collection-title": "Graduate Texts in Mathematics",
     "collection-number": 5
+  },
+  {
+    "id": "macbeath1961",
+    "type": "article-journal",
+    "title": "On a Theorem of Hurwitz",
+    "author": [
+      {
+        "family": "Macbeath",
+        "given": "A. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1961
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Glasgow Mathematical Association",
+    "volume": "5",
+    "issue": "2",
+    "page": "90-96",
+    "DOI": "10.1017/S2040618500034365"
   },
   {
     "id": "macdonald1995",

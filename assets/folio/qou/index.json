@@ -27554,8 +27554,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.md",
-          "bytes": 803,
-          "size": "803 B"
+          "bytes": 882,
+          "size": "882 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/photon-pair-transfer.ts",
@@ -27619,8 +27619,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/q-normal.md",
-          "bytes": 353,
-          "size": "353 B"
+          "bytes": 372,
+          "size": "372 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/q-normal.ts",
@@ -36914,8 +36914,18 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 130260,
-          "size": "127.2 KB"
+          "bytes": 130521,
+          "size": "127.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
+          "bytes": 37,
+          "size": "37 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidKnot.lean",
+          "bytes": 46,
+          "size": "46 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/AJMinimality.lean",
@@ -38984,8 +38994,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringSymmetryQuotientGenus.lean",
-          "bytes": 10715,
-          "size": "10.5 KB"
+          "bytes": 11195,
+          "size": "10.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringTetraplecticMotivicBridge.lean",
@@ -41708,6 +41718,16 @@
           "size": "6.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/GrothendieckChern.lean",
+          "bytes": 34,
+          "size": "34 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Hecke.lean",
+          "bytes": 35,
+          "size": "35 B"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean",
           "bytes": 35376,
           "size": "34.5 KB"
@@ -42026,6 +42046,11 @@
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/toffoli_transfer_matrix.lean",
           "bytes": 7672,
           "size": "7.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Interactions.lean",
+          "bytes": 37,
+          "size": "37 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/ArchimedeanMassIdentity.lean",
@@ -45803,6 +45828,21 @@
           "size": "15.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MathlibExt/OctonionDerivations.lean",
+          "bytes": 45,
+          "size": "45 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MathlibExt/PL.lean",
+          "bytes": 36,
+          "size": "36 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MathlibInfra/ConfinementLayerTower.lean",
+          "bytes": 43,
+          "size": "43 B"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Molecular/AtomicBraidTraceFactorization.lean",
           "bytes": 35780,
           "size": "34.9 KB"
@@ -46406,6 +46446,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/EntangledLeptonPairTrace.lean",
           "bytes": 4100,
           "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/EpCanonicalB3HeckeObstruction.lean",
+          "bytes": 29262,
+          "size": "28.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/EvenFaceMassShadow.lean",
@@ -48288,6 +48333,11 @@
           "size": "2.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Photon.lean",
+          "bytes": 32,
+          "size": "32 B"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/QGeometricLanglands/QOperHeckeCommRingAndSkyscraper.lean",
           "bytes": 21848,
           "size": "21.3 KB"
@@ -48329,8 +48379,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringPrymRiemannRochGenerations.lean",
-          "bytes": 62530,
-          "size": "61.1 KB"
+          "bytes": 97529,
+          "size": "95.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringRealStructureTransport.lean",
@@ -48839,8 +48889,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/StrandCountFromBring.lean",
-          "bytes": 3352,
-          "size": "3.3 KB"
+          "bytes": 3441,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/StrandsAreBringEllipticQuotients.lean",
@@ -81718,6 +81768,71 @@
           "size": "446 B"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-scope.jsonld",
+          "bytes": 1393,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-scope.md",
+          "bytes": 4555,
+          "size": "4.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-scope.qa.json",
+          "bytes": 39244,
+          "size": "38.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-scope.ts",
+          "bytes": 679,
+          "size": "679 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex-proof.jsonld",
+          "bytes": 903,
+          "size": "903 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex-proof.md",
+          "bytes": 3418,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex-proof.qa.json",
+          "bytes": 37197,
+          "size": "36.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex-proof.ts",
+          "bytes": 472,
+          "size": "472 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.jsonld",
+          "bytes": 1810,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.lean",
+          "bytes": 18743,
+          "size": "18.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.md",
+          "bytes": 4618,
+          "size": "4.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.qa.json",
+          "bytes": 47198,
+          "size": "46.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.ts",
+          "bytes": 1405,
+          "size": "1.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/garside-gram-intro.jsonld",
           "bytes": 502,
           "size": "502 B"
@@ -82879,8 +82994,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 11098,
-          "size": "10.8 KB"
+          "bytes": 11247,
+          "size": "11.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -111918,6 +112033,11 @@
           "size": "774 B"
         },
         {
+          "path": "references/hurwitz1892.json",
+          "bytes": 456,
+          "size": "456 B"
+        },
+        {
           "path": "references/huygens1673.json",
           "bytes": 787,
           "size": "787 B"
@@ -113061,6 +113181,11 @@
           "path": "references/lv2026.json",
           "bytes": 744,
           "size": "744 B"
+        },
+        {
+          "path": "references/macbeath1961.json",
+          "bytes": 451,
+          "size": "451 B"
         },
         {
           "path": "references/macdonald1971.json",
@@ -115664,7 +115789,7 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 131974,
+          "bytes": 132025,
           "size": "128.9 KB"
         },
         {

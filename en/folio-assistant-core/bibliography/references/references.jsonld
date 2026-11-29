@@ -12081,6 +12081,23 @@
       "bibo:doi": "10.1017/CBO9780511623646"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hurwitz1892",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Ueber algebraische Gebilde mit eindeutigen Transformationen in sich",
+      "dcterms:creator": [
+        "Hurwitz, A."
+      ],
+      "dcterms:issued": "1892",
+      "dcterms:isPartOf": "Mathematische Annalen",
+      "bibo:volume": "41",
+      "bibo:issue": "3",
+      "bibo:pages": "403-442",
+      "bibo:doi": "10.1007/BF01443420"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/huygens1673",
       "@type": [
         "fabio:Work",
@@ -15867,6 +15884,23 @@
       "dcterms:publisher": "Springer",
       "bibo:doi": "10.1007/978-1-4757-4721-8",
       "dcterms:identifier": "https://doi.org/10.1007/978-1-4757-4721-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/macbeath1961",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On a Theorem of Hurwitz",
+      "dcterms:creator": [
+        "Macbeath, A. M."
+      ],
+      "dcterms:issued": "1961",
+      "dcterms:isPartOf": "Proceedings of the Glasgow Mathematical Association",
+      "bibo:volume": "5",
+      "bibo:issue": "2",
+      "bibo:pages": "90-96",
+      "bibo:doi": "10.1017/S2040618500034365"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/macdonald1995",
