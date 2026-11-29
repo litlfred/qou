@@ -18,6 +18,12 @@ and then:
   3. transfer evaluator: tr_M(W) = prod_k tr_M(B_k) * prod_k (c_k z + d_k),
      z = q^3/(q^2+1), against brute force on (C^2)^{3A} for A = 1, 2, 3.
 
+The product formula in step 3 is a theorem, not only a check: Lean
+`QOU.Mass.AtomTraceFactorisation.tr_atomWord` (and `tr_atomWord_colimit` on the
+Hecke colimit), bean qou-5zl1, proves it for every Markov trace on a braided
+tower, sorry-free. This probe confirms the Lean word matches what
+`atom_braid_word_3A` builds, which the Lean file says it does not check.
+
 No float64: the repo builder is called at an 80-dps mpf q; the only reason
 `allow_float64=True` is passed is that its float64 guard round-trips the value
 through `float` and so cannot tell an exact sweep value like 11/10 from a
