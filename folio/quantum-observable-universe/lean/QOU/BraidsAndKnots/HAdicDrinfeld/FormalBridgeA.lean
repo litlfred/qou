@@ -34,13 +34,19 @@ and `Φ(B, A) = Φ(A, B)⁻¹` for a rational associator (Drinfeld's (5.12)). Ji
   `massClass` normalises; the right side is built from the rational associator alone.
 * `drinfeldJimboConj_one` — the hypothesis at `N = 1` (the `q = 1` base point), for every
   `phiPoly r`.
+* `drinfeldJimboConj_three` — **the hypothesis at `N = 3` for `Φ = 1 + [X, Y]/24`, proved**, by
+  an explicit integer conjugator `F = 1 + d A₁ + d² A₂` at `c = 24 d`. This is the first level at
+  which the associator enters; with `Φ = 1` no conjugator exists.
+* `electron_trace_three`, `muon_trace_three` — the owner-ruled electron `σ₀σ₁σ₀` and muon
+  `σ₀⁴σ₁⁻¹` site-weighted traces from Jimbo's R-matrix equal those from the Drinfeld braiding of
+  `Φ = 1 + [X, Y]/24`, modulo `c³`, unconditionally. The Jimbo side contains no associator.
 
 ## Not proved here
 
-* `DrinfeldJimboConj 3 (phiPoly (1/24))`, the first level at which the associator enters, is
-  verified in exact arithmetic (sympy; an explicit `F = 1 + c X₁ + c² X₂` exists with `X₁, X₂`
-  weight-preserving and rational), and without the associator (`Φ = 1`) no `F` exists at all,
-  since the braid relation then fails at order `c²`. Its Lean proof is not written yet.
+* `DrinfeldJimboConj N Φ` for `N ≥ 4`. From `c³` on, `Φ` has degree-3 terms with `ζ(3)`-type
+  coefficients in the KZ associator; a rational `Φ` must be chosen there, and the statement that
+  the traces do not depend on that choice is not proved here. The `N = 3` traces above use the
+  stage-1 `Φ = 1 + [X, Y]/24` of `RationalAssociator`, and only that `Φ`.
 * `n` strands for `n ≥ 4` needs the Drinfeld braid action on `V^{⊗n}` from the associator
   (`HAdicDrinfeld.ModuleHexagon` gives the braided category, not the action on a fixed tensor
   power).
@@ -54,7 +60,7 @@ and `Φ(B, A) = Φ(A, B)⁻¹` for a rational associator (Drinfeld's (5.12)). Ji
 namespace QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
 
 open QOU.IwahoriHecke.RMatrix
-open QOU.BraidsAndKnots.RationalAssociator (eval phiPoly eval_phiPoly phi)
+open QOU.BraidsAndKnots.RationalAssociator (eval eval_X eval_Y phiPoly eval_phiPoly phi)
 
 /-- The basis of `V^{⊗3}`, `V = k²`. -/
 abbrev T : Type := Fin 2 × Fin 2 × Fin 2
@@ -198,5 +204,323 @@ theorem drinfeldJimboConj_one (r : ℚ) : DrinfeldJimboConj 1 (phiPoly r) := by
     ?_, ?_⟩
   · simp [dSigma1, qh, qhInv, expHalfT_one, rc1_one_one]
   · simp [dSigma2, qh, qhInv, expHalfT_one, rc2_one_one, eval_phiPoly, phi]
+
+/-! ## The first level at which the associator enters, `N = 3`
+
+Write `c = 24 d`. Then `q = 1 + 12d + 72d²`, `q⁻¹ = 1 − 12d + 72d²`,
+`Φ(c P₁₂, c P₂₃) = 1 + 24d² C` with `C = P₁₂P₂₃ − P₂₃P₁₂`, and every matrix below has integer
+entries. The conjugator is `F = 1 + d A₁ + d² A₂`, found in exact arithmetic by
+`computations/probes/formal_bridge_a_three_strand_conj_probe.py` (`A₁ = 24 X₁`, `A₂ = 576 X₂`);
+`G = 1 − d A₁ + d² (A₁² − A₂)` is its inverse and `F' = F · Φ(c P₂₃, c P₁₂) = 1 + d A₁ + d² B₂`. -/
+
+section Three
+
+omit [Algebra ℚ k] in
+theorem p12_mul_self : (p12 : Matrix T T k) * p12 = 1 := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [p12, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+      Prod.ext_iff]
+
+omit [Algebra ℚ k] in
+theorem p23_mul_self : (p23 : Matrix T T k) * p23 = 1 := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [p23, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+      Prod.ext_iff]
+
+theorem expHalfT_three {R : Type*} [Ring R] [Algebra ℚ R] (x : R) :
+    expHalfT 3 x = 1 + (2⁻¹ : ℚ) • x + (8⁻¹ : ℚ) • x ^ 2 := by
+  simp only [expHalfT, Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero,
+    pow_one, Nat.factorial_zero, Nat.factorial_one, Nat.factorial_two]
+  norm_num
+
+theorem s_half (d : k) : (2⁻¹ : ℚ) • ((24 : ℚ) • d) = 12 * d := by
+  have h : (2⁻¹ * 24 : ℚ) = 12 := by norm_num
+  rw [smul_smul, h, Algebra.smul_def, map_ofNat]
+
+theorem s_eighth (d : k) : (8⁻¹ : ℚ) • ((24 : ℚ) • d) ^ 2 = 72 * d ^ 2 := by
+  have h : (8⁻¹ * 24 ^ 2 : ℚ) = 72 := by norm_num
+  rw [smul_pow, smul_smul, h, Algebra.smul_def, map_ofNat]
+
+theorem s_phi (d : k) : (1 / 24 : ℚ) • (((24 : ℚ) • d) * ((24 : ℚ) • d)) = 24 * d ^ 2 := by
+  have h : (1 / 24 * (24 * 24) : ℚ) = 24 := by norm_num
+  rw [smul_mul_smul_comm, smul_smul, h, Algebra.smul_def, map_ofNat, sq]
+
+theorem qh_three (d : k) : qh 3 ((24 : ℚ) • d) = 1 + 12 * d + 72 * d ^ 2 := by
+  rw [qh, expHalfT_three, s_half, s_eighth]
+
+theorem qhInv_three (d : k) : qhInv 3 ((24 : ℚ) • d) = 1 - 12 * d + 72 * d ^ 2 := by
+  rw [qhInv, expHalfT_three, smul_neg, s_half, neg_sq, s_eighth]
+  ring
+
+theorem mul_expHalfT_three (d : k) (P : Matrix T T k) (hP : P * P = 1) :
+    P * expHalfT 3 (((24 : ℚ) • d) • P) = P + (12 * d) • 1 + (72 * d ^ 2) • P := by
+  rw [expHalfT_three, smul_pow, sq P, hP, ← smul_assoc (2⁻¹ : ℚ) ((24 : ℚ) • d) P,
+    ← smul_assoc (8⁻¹ : ℚ) (((24 : ℚ) • d) ^ 2) (1 : Matrix T T k), s_half, s_eighth]
+  simp only [mul_add, mul_one, Matrix.mul_smul, hP]
+
+theorem phi_three (d : k) (A B : Matrix T T k) :
+    eval (((24 : ℚ) • d) • A) (((24 : ℚ) • d) • B) (phiPoly (1 / 24)) =
+      1 + (24 * d ^ 2) • (A * B - B * A) := by
+  rw [eval_phiPoly, phi, smul_mul_smul_comm ((24 : ℚ) • d) A ((24 : ℚ) • d) B,
+    smul_mul_smul_comm ((24 : ℚ) • d) B ((24 : ℚ) • d) A, ← smul_sub, ← smul_assoc, s_phi]
+
+/-- The integer matrix `A₁ = 24 X₁` of the `N = 3` conjugator. -/
+def conjA1 : Matrix T T k :=
+  Matrix.of fun a b =>
+    if a = (0, 0, 1) ∧ b = (0, 1, 0) then (6 : k) else
+    if a = (0, 0, 1) ∧ b = (1, 0, 0) then (6 : k) else
+    if a = (0, 1, 0) ∧ b = (0, 0, 1) then (-6 : k) else
+    if a = (0, 1, 0) ∧ b = (1, 0, 0) then (6 : k) else
+    if a = (0, 1, 1) ∧ b = (0, 1, 1) then (4 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 0, 1) then (6 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 1, 0) then (6 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 0, 1) then (-6 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 1, 0) then (-6 : k) else
+    if a = (1, 0, 1) ∧ b = (0, 1, 1) then (-6 : k) else
+    if a = (1, 0, 1) ∧ b = (1, 0, 1) then (4 : k) else
+    if a = (1, 0, 1) ∧ b = (1, 1, 0) then (6 : k) else
+    if a = (1, 1, 0) ∧ b = (0, 1, 1) then (-6 : k) else
+    if a = (1, 1, 0) ∧ b = (1, 0, 1) then (-6 : k) else
+    if a = (1, 1, 0) ∧ b = (1, 1, 0) then (4 : k) else
+    0
+
+/-- The integer matrix `A₂ = 576 X₂` of the `N = 3` conjugator. -/
+def conjA2 : Matrix T T k :=
+  Matrix.of fun a b =>
+    if a = (0, 0, 1) ∧ b = (0, 1, 0) then (24 : k) else
+    if a = (0, 0, 1) ∧ b = (1, 0, 0) then (24 : k) else
+    if a = (0, 1, 0) ∧ b = (0, 0, 1) then (-24 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 0, 1) then (24 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 1, 0) then (72 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 0, 1) then (48 : k) else
+    if a = (1, 0, 1) ∧ b = (0, 1, 1) then (-24 : k) else
+    0
+
+/-- The integer matrix `B₂ = A₂ − 24 C` of the `N = 3` conjugator. -/
+def conjB2 : Matrix T T k :=
+  Matrix.of fun a b =>
+    if a = (0, 0, 1) ∧ b = (1, 0, 0) then (48 : k) else
+    if a = (0, 1, 0) ∧ b = (1, 0, 0) then (-24 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 0, 1) then (48 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 1, 0) then (48 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 0, 1) then (24 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 1, 0) then (24 : k) else
+    if a = (1, 0, 1) ∧ b = (0, 1, 1) then (-48 : k) else
+    if a = (1, 0, 1) ∧ b = (1, 1, 0) then (24 : k) else
+    if a = (1, 1, 0) ∧ b = (0, 1, 1) then (24 : k) else
+    if a = (1, 1, 0) ∧ b = (1, 0, 1) then (-24 : k) else
+    0
+
+/-- The integer matrix `A₁² − A₂` of the `N = 3` conjugator. -/
+def conjG2 : Matrix T T k :=
+  Matrix.of fun a b =>
+    if a = (0, 0, 1) ∧ b = (0, 0, 1) then (-72 : k) else
+    if a = (0, 0, 1) ∧ b = (0, 1, 0) then (-60 : k) else
+    if a = (0, 0, 1) ∧ b = (1, 0, 0) then (12 : k) else
+    if a = (0, 1, 0) ∧ b = (0, 0, 1) then (-12 : k) else
+    if a = (0, 1, 0) ∧ b = (0, 1, 0) then (-72 : k) else
+    if a = (0, 1, 0) ∧ b = (1, 0, 0) then (-36 : k) else
+    if a = (0, 1, 1) ∧ b = (0, 1, 1) then (-56 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 0, 1) then (-12 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 1, 0) then (12 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 0, 1) then (-12 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 1, 0) then (-36 : k) else
+    if a = (1, 0, 0) ∧ b = (1, 0, 0) then (-72 : k) else
+    if a = (1, 0, 1) ∧ b = (0, 1, 1) then (-60 : k) else
+    if a = (1, 0, 1) ∧ b = (1, 0, 1) then (-56 : k) else
+    if a = (1, 0, 1) ∧ b = (1, 1, 0) then (12 : k) else
+    if a = (1, 1, 0) ∧ b = (0, 1, 1) then (-12 : k) else
+    if a = (1, 1, 0) ∧ b = (1, 0, 1) then (-84 : k) else
+    if a = (1, 1, 0) ∧ b = (1, 1, 0) then (-56 : k) else
+    0
+
+/-- The commutator `C = P₁₂P₂₃ − P₂₃P₁₂`, written out. -/
+def commP : Matrix T T k :=
+  Matrix.of fun a b =>
+    if a = (0, 0, 1) ∧ b = (0, 1, 0) then (1 : k) else
+    if a = (0, 0, 1) ∧ b = (1, 0, 0) then (-1 : k) else
+    if a = (0, 1, 0) ∧ b = (0, 0, 1) then (-1 : k) else
+    if a = (0, 1, 0) ∧ b = (1, 0, 0) then (1 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 0, 1) then (-1 : k) else
+    if a = (0, 1, 1) ∧ b = (1, 1, 0) then (1 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 0, 1) then (1 : k) else
+    if a = (1, 0, 0) ∧ b = (0, 1, 0) then (-1 : k) else
+    if a = (1, 0, 1) ∧ b = (0, 1, 1) then (1 : k) else
+    if a = (1, 0, 1) ∧ b = (1, 1, 0) then (-1 : k) else
+    if a = (1, 1, 0) ∧ b = (0, 1, 1) then (-1 : k) else
+    if a = (1, 1, 0) ∧ b = (1, 0, 1) then (1 : k) else
+    0
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+theorem comm12 : (p12 : Matrix T T k) * p23 - p23 * p12 = commP := by
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [p12, p23, commP, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+      Matrix.sub_apply, Prod.ext_iff]
+
+omit [Algebra ℚ k] in
+theorem comm21 : (p23 : Matrix T T k) * p12 - p12 * p23 = -commP := by
+  rw [← comm12, neg_sub]
+
+/-- The conjugator `F = 1 + d A₁ + d² A₂`. -/
+def conjF (d : k) : Matrix T T k := 1 + d • conjA1 + d ^ 2 • conjA2
+
+/-- Its inverse modulo `d³`, `G = 1 − d A₁ + d² (A₁² − A₂)`. -/
+def conjG (d : k) : Matrix T T k := 1 - d • conjA1 + d ^ 2 • conjG2
+
+/-- `F' = F · Φ(c P₂₃, c P₁₂)` modulo `d³`. -/
+def conjF' (d : k) : Matrix T T k := 1 + d • conjA1 + d ^ 2 • conjB2
+
+omit [Algebra ℚ k] in
+theorem d_pow_four {d : k} (hd : d ^ 3 = 0) : d ^ 4 = 0 := by
+  rw [pow_succ, hd, zero_mul]
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+theorem conjF_mul_conjG {d : k} (hd : d ^ 3 = 0) : conjF d * conjG d = 1 := by
+  have hd4 := d_pow_four hd
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [conjF, conjG, conjA1, conjA2, conjG2, Matrix.mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply,
+      Prod.ext_iff] <;>
+    (try ring_nf) <;> (try simp only [hd, hd4, zero_mul, add_zero, sub_zero])
+    <;> (try ring_nf)
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+theorem conjG_mul_conjF {d : k} (hd : d ^ 3 = 0) : conjG d * conjF d = 1 := by
+  have hd4 := d_pow_four hd
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [conjF, conjG, conjA1, conjA2, conjG2, Matrix.mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Matrix.add_apply, Matrix.sub_apply, Matrix.one_apply,
+      Prod.ext_iff] <;>
+    (try ring_nf) <;> (try simp only [hd, hd4, zero_mul, add_zero, sub_zero])
+    <;> (try ring_nf)
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+theorem conjF_weightPreserving (d : k) : WeightPreserving (conjF d) := by
+  intro a b
+  fin_cases a <;> fin_cases b <;>
+    simp [wt, conjF, conjA1, conjA2, Matrix.add_apply,
+      Prod.ext_iff]
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+/-- `F` carries the first Drinfeld generator to `Ř₁`. -/
+theorem conjF_sigma1 {d : k} (hd : d ^ 3 = 0) :
+    conjF d * (p12 + (12 * d) • 1 + (72 * d ^ 2) • p12) =
+      rc1 (1 + 12 * d + 72 * d ^ 2) (1 - 12 * d + 72 * d ^ 2) * conjF d := by
+  have hd4 := d_pow_four hd
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [conjF, conjA1, conjA2, p12, rc1, rCheck, Matrix.mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Prod.ext_iff] <;>
+    (try ring_nf) <;> (try simp only [hd, hd4, zero_mul, add_zero, sub_zero])
+    <;> (try ring_nf)
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+/-- `F'` carries the bare second generator `P₂₃ E(c P₂₃)` to `Ř₂`. -/
+theorem conjF'_sigma2 {d : k} (hd : d ^ 3 = 0) :
+    conjF' d * (p23 + (12 * d) • 1 + (72 * d ^ 2) • p23) =
+      rc2 (1 + 12 * d + 72 * d ^ 2) (1 - 12 * d + 72 * d ^ 2) * conjF' d := by
+  have hd4 := d_pow_four hd
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [conjF', conjA1, conjB2, p23, rc2, rCheck, Matrix.mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Prod.ext_iff] <;>
+    (try ring_nf) <;> (try simp only [hd, hd4, zero_mul, add_zero, sub_zero])
+    <;> (try ring_nf)
+
+set_option maxHeartbeats 8000000 in
+omit [Algebra ℚ k] in
+/-- `F · Φ(c P₂₃, c P₁₂) = F'` modulo `d³`. -/
+theorem conjF_mul_phiInv {d : k} (hd : d ^ 3 = 0) :
+    conjF d * (1 + (24 * d ^ 2) • -commP) = conjF' d := by
+  have hd4 := d_pow_four hd
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    simp [conjF, conjF', conjA1, conjA2, conjB2, commP, Matrix.mul_apply, Fintype.sum_prod_type,
+      Fin.sum_univ_two, Matrix.add_apply, Matrix.one_apply,
+      Prod.ext_iff] <;>
+    (try ring_nf) <;> (try simp only [hd, hd4, zero_mul, add_zero, sub_zero])
+    <;> (try ring_nf)
+
+omit [Algebra ℚ k] in
+/-- `Φ(c P₂₃, c P₁₂) · Φ(c P₁₂, c P₂₃) = 1` modulo `d³`. -/
+theorem phiInv_mul_phi {d : k} (hd : d ^ 3 = 0) :
+    (1 + (24 * d ^ 2) • -commP) * (1 + (24 * d ^ 2) • (commP : Matrix T T k)) = 1 := by
+  have hd4 := d_pow_four hd
+  have h : (24 * d ^ 2) * (24 * d ^ 2) = 0 := by
+    rw [show (24 * d ^ 2) * (24 * d ^ 2) = 576 * d ^ 4 by ring, hd4, mul_zero]
+  rw [add_mul, one_mul, mul_add, mul_one, smul_mul_smul_comm, h, zero_smul, add_zero,
+    smul_neg, add_neg_cancel_right]
+
+/-- **The Drinfeld–Kohno comparison at `N = 3` for the stage-1 rational associator, proved.**
+`DrinfeldJimboConj 3 (phiPoly (1/24))` holds: on `V^{⊗3}`, modulo `c³`, the Drinfeld braiding of
+`Φ = 1 + [X, Y]/24` is conjugate to Jimbo's by a weight-preserving `F`. This is the first order at
+which the associator enters, and it is needed there: with `Φ = 1` no conjugator exists. -/
+theorem drinfeldJimboConj_three : DrinfeldJimboConj 3 (phiPoly (1 / 24)) := by
+  intro K _ _ c hc
+  obtain ⟨d, rfl⟩ : ∃ d : K, c = (24 : ℚ) • d :=
+    ⟨(24 : ℚ)⁻¹ • c, by rw [smul_smul]; norm_num⟩
+  have hd : d ^ 3 = 0 := by
+    calc d ^ 3 = ((24 : ℚ)⁻¹) ^ 3 • (((24 : ℚ) • d) ^ 3) := by rw [smul_pow, smul_smul]; norm_num
+      _ = 0 := by rw [hc, smul_zero]
+  refine ⟨conjF d, conjG d, conjF_mul_conjG hd, conjG_mul_conjF hd, conjF_weightPreserving d,
+    ?_, ?_⟩
+  · rw [dSigma1, mul_expHalfT_three d p12 p12_mul_self, qh_three, qhInv_three]
+    exact conjF_sigma1 hd
+  · rw [dSigma2, phi_three, phi_three, mul_expHalfT_three d p23 p23_mul_self, qh_three,
+      qhInv_three, comm12, comm21]
+    calc conjF d * ((1 + (24 * d ^ 2) • -commP) * (p23 + (12 * d) • 1 + (72 * d ^ 2) • p23) *
+          (1 + (24 * d ^ 2) • commP))
+        = conjF d * (1 + (24 * d ^ 2) • -commP) * (p23 + (12 * d) • 1 + (72 * d ^ 2) • p23) *
+          (1 + (24 * d ^ 2) • commP) := by simp only [mul_assoc]
+      _ = rc2 (1 + 12 * d + 72 * d ^ 2) (1 - 12 * d + 72 * d ^ 2) * conjF d *
+          ((1 + (24 * d ^ 2) • -commP) * (1 + (24 * d ^ 2) • commP)) := by
+        rw [conjF_mul_phiInv hd, conjF'_sigma2 hd, ← conjF_mul_phiInv hd]
+        simp only [mul_assoc]
+      _ = rc2 (1 + 12 * d + 72 * d ^ 2) (1 - 12 * d + 72 * d ^ 2) * conjF d := by
+        rw [phiInv_mul_phi hd, mul_one]
+
+/-! ## The lepton traces at `N = 3`
+
+The owner-ruled electron `σ₀σ₁σ₀` and muon `σ₀⁴σ₁⁻¹`, with `σ₀ ↦ Ř₁`, `σ₁ ↦ Ř₂` on Jimbo's side
+and `σ₀ ↦ dσ₁`, `σ₁ ↦ dσ₂` on Drinfeld's. The inverse is written through the Hecke relation,
+`σ⁻¹ = σ − (q − q⁻¹)`, on both sides with the same scalar `q − q⁻¹ ∈ K`. -/
+
+/-- **The electron trace at `N = 3` is the same computed from Jimbo's R-matrix and from the
+Drinfeld braiding of `Φ = 1 + [X, Y]/24`**, for every site weight, modulo `c³`. -/
+theorem electron_trace_three (K : Type) [CommRing K] [Algebra ℚ K] (c : K) (hc : c ^ 3 = 0)
+    (w : Fin 2 → K) :
+    Matrix.trace (siteWeight3 w * (rc1 (qh 3 c) (qhInv 3 c) * rc2 (qh 3 c) (qhInv 3 c) *
+        rc1 (qh 3 c) (qhInv 3 c))) =
+      Matrix.trace (siteWeight3 w * (dSigma1 3 c * dSigma2 3 (phiPoly (1 / 24)) c *
+        dSigma1 3 c)) := by
+  have h := formalBridgeA drinfeldJimboConj_three K c hc w
+    (FreeAlgebra.ι ℚ 0 * FreeAlgebra.ι ℚ 1 * FreeAlgebra.ι ℚ 0)
+  simpa only [map_mul, eval_X, eval_Y] using h
+
+/-- **The muon trace at `N = 3`**, the same comparison for `σ₀⁴σ₁⁻¹`. -/
+theorem muon_trace_three (K : Type) [CommRing K] [Algebra ℚ K] (c : K) (hc : c ^ 3 = 0)
+    (w : Fin 2 → K) :
+    Matrix.trace (siteWeight3 w * (rc1 (qh 3 c) (qhInv 3 c) ^ 4 *
+        (rc2 (qh 3 c) (qhInv 3 c) - (qh 3 c - qhInv 3 c) • 1))) =
+      Matrix.trace (siteWeight3 w * (dSigma1 3 c ^ 4 *
+        (dSigma2 3 (phiPoly (1 / 24)) c - (qh 3 c - qhInv 3 c) • 1))) := by
+  have h1 := formalBridgeA drinfeldJimboConj_three K c hc w
+    (FreeAlgebra.ι ℚ 0 ^ 4 * FreeAlgebra.ι ℚ 1)
+  have h2 := formalBridgeA drinfeldJimboConj_three K c hc w (FreeAlgebra.ι ℚ 0 ^ 4)
+  simp only [map_mul, map_pow, eval_X, eval_Y] at h1 h2
+  simp only [mul_sub, Matrix.mul_smul, mul_one, Matrix.trace_sub, Matrix.trace_smul, h1, h2]
+
+end Three
 
 end QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
