@@ -5,7 +5,7 @@ status: in-progress
 type: bug
 priority: normal
 created_at: 2026-11-28T22:04:32Z
-updated_at: 2026-11-28T22:16:23Z
+updated_at: 2026-11-29T10:36:00Z
 ---
 
 Found in thread 'Model JWST little red dots as aeon relics' (2026-11-28). predicted-spectra/shell-structure-eigenvalues-proof.md says binding ∝ λ₊^{-n} = q^{-n} 'approximates 1/n² over n = 1..7' and 'reproduces the Rydberg formula to the precision of low-n hydrogen spectroscopy'. At the proton pin q0 = 1.10997858…, the ratios E_bind(n)/E_bind(1) = q^{-(n-1)} are 0.901, 0.812, 0.731, 0.659, 0.594, 0.535 for n = 2..7, against Rydberg 0.25, 0.111, 0.0625, 0.04, 0.0278, 0.0204 (mpmath). An exponential cannot match a power law over that range. No QA sidecar entry flags it. Content change needs owner approval (2026-09-07 ask-first rule). Blocks any 'what does hydrogen at another q look like' comparison.
@@ -19,3 +19,5 @@ Survey 2026-11-28: three routes disagree. R1 (T^n, q^{-n}) claim false; R2 (Seif
 2026-11-28 (cont.): owner card "Prove the full-twist step in Lean". Proved seminormalRep_murphyProd (L_0..L_n acts by q^{2 sum content} on every seminormal rep) in HeckeTemperleyLieb/MurphyProductTwist.lean, twoRow_content_sum, and murphyProd_twoRow_pauli joining it to 4C+1=n^2. Axioms: propext, Classical.choice, Quot.sound. Paper blocks prop:rydberg-content-ladder and prop:rydberg-qdim-ladder-not-rydberg added (branch d59f26b63). Not proved: Murphy product = braid word Delta^2. Open: the Pauli relation. PR awaits owner OK.
 
 2026-11-28 (cont. 2): full twist = Murphy product proved (fullTwist_eq_murphyProd, f638e32c1). Pauli route: Pauli's constraints L.M=0, L^2+M^2+1=n^2 are identities of the self-square End(V_j) (selfSquare_LdotM_zero, selfSquare_LsqMsq); Pauli's relation follows from minimising K/s^2 - kappa/s with K = tau(4C+1) (rydberg_of_scale_balance). Remaining inputs: the degrees -2,-1 and K = tau(L^2+M^2+1). Literature (Kibler-Negadi 1991; Castro-Kullock 2015) postulates Pauli; ingestion running on branch claude/library-q-hydrogen-2026-11-28. PR #10213.
+
+2026-11-29: PR #10213 merged by owner. Landed: full-twist exponent n^2, Pauli conditional, q-dim and Kibler-Negadi no-gos, self-square on End_k(R) + spin-1/2 instance, scale balance, Fock reading, full twist central. Still open: derive the scale-balance inputs (degrees -2/-1, K = tau(4C+1)) from the Hecke algebra.
