@@ -4,51 +4,34 @@ import HeckeTemperleyLieb.CoxeterRankTwo
 /-!
 # `σᵢσⱼ` has order exactly `M i j` — `DihedralExact`, for every Coxeter system
 
-`QOU.Machinery.CoxeterGeometricRepresentationFull` closes with an explicit HONESTY note listing
-what it does **not** prove: *"full Tits faithfulness (`ℓ` of arbitrary words / the order of `σᵢσⱼ`
-being exactly `mᵢⱼ`)"*. This file proves the second half of that.
+This module proves that for every Coxeter system `(M, W)` and distinct simple
+generators `i ≠ j`:
+1. **`dihedralExact_full`**: no positive power `(σᵢσⱼ)^k` with `0 < k < M i j`
+   is equal to `1` (`QOU.Machinery.CoxeterRankTwo.DihedralExact`).
+2. **`bond_ne_zero_of_pow_eq_one`**: if `(σᵢσⱼ)^k = 1` for some `k > 0`, then
+   `M i j ≠ 0` (at an infinite bond `M i j = 0`, `fᵢfⱼ` acts as an unipotent
+   shear of infinite order in characteristic zero).
 
-`QOU.Machinery.CoxeterRankTwo.DihedralExact` is the predicate — no positive power below `M i j`
-is trivial — and it used to gate the whole Matsumoto/Bruhat arc: Matsumoto, the `T_w` basis, the
-subword property, transitivity, lifting and the two Bruhat-order equivalences were hypothesis-free
-only on **type `A`**, where `dihedralExact_le_three` discharges it. `dihedralExact_full` below
-discharges it for **every** Coxeter system, and `bond_ne_zero_of_pow_eq_one` disposes of the
-companion `M i j ≠ 0`; `CoxeterDihedralDescent` spends both, so no statement anywhere in that arc
-carries either hypothesis any more.
+## Cyclotomic Chebyshev Orbit Identity
 
-## The proof, and why it is shorter than the one already here
+Along the orbit `xSeq k = ⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩` in `GeomField = AlgebraicClosure ℚ`,
+eliminating `ySeq` from `formLin_i_pair` and `formLin_j_pair` yields the
+two-step Chebyshev recursion
 
-`reflEnd_pair_pow_eq_one` proves `(fᵢfⱼ)^m = 1` by showing the scalar pair is `m`-periodic and
-then arguing that periodicity forces two accumulated sums to vanish. That needs `sin φ ≠ 0`, hence
-`m ≥ 3`, and a real-analysis argument at the end.
+    x (k + 2) = (4c² - 2) · x (k + 1) - x k.
 
-The **converse** turns out to need less, not more. Track a single scalar along the orbit of one
-root:
+At finite off-diagonal bond order `m ≥ 2`, `c = -(ζ + ζ⁻¹) / 2` where `ζ` is a
+primitive `(2m)`-th root of unity and `ω = ζ²` is a primitive `m`-th root of
+unity. Since `4c² - 2 = ω + ω⁻¹`, `x 0 = 1 = (ω⁰ + ω⁻⁰) / 2`, and
+`x 1 = 2c² - 1 = (ω + ω⁻¹) / 2`, two-step uniqueness gives
 
-    x k = ⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩.
+    xSeq k = (ω^k + (ω⁻¹)^k) / 2   for every k : ℕ.
 
-`formLin_i_pair` and `formLin_j_pair` — already in that file — give the 2×2 recursion, and
-eliminating the other coordinate leaves the Chebyshev two-step recursion
-`x (k+2) = (4c² − 2)·x (k+1) − x k` with `c = B(αᵢ,αⱼ) = −cos(π/m)`.
+If `(fᵢfⱼ)^k = 1`, then `xSeq k = 1`, hence `(ω^k - 1)² = 0` and `ω^k = 1`,
+which is impossible for `0 < k < m` because `ζ^(2k) ≠ 1` for `0 < 2k < 2m`.
 
-The **initial data is what makes this work**: `x 0 = 1` and `x 1 = 2c² − 1 = cos φ`, where
-`φ = 2π/m`. Those are exactly `cos 0` and `cos φ`, so matching against `k ↦ cos (kφ)` — same
-recursion, same first two terms — gives
-
-    x k = cos (k φ)   for every k,
-
-with **no** sine anywhere and no invertibility hypothesis. So `m ≥ 2` suffices, where the forward
-direction needed `m ≥ 3`.
-
-Then `(fᵢfⱼ)^k = 1` forces `x k = x 0 = 1`, i.e. `cos (kφ) = 1`; and for `0 < k < m` we have
-`0 < kφ < 2π`, where `Real.cos_eq_one_iff_of_lt_of_lt` says the cosine is `1` only at `0`.
-
-Transporting back to the group is `geomRepFull`, a monoid hom, so a trivial power upstairs would
-give a trivial power downstairs.
-
--- Ref: [bourbaki1968] Groupes et algèbres de Lie, Ch. V §4 (the dihedral case of the geometric rep)
+-- Ref: [bourbaki1968] Groupes et algèbres de Lie, Ch. V §4
 -- Ref: [humphreys1990] Reflection Groups and Coxeter Groups, §5.3–5.4
--- Ref: [leitner2026] bean qou-1u90
 -/
 
 namespace QOU.Machinery.CoxeterDihedralOrder
@@ -61,7 +44,7 @@ variable {B : Type*} {M : CoxeterMatrix B}
 
 /-! ## A two-step recursion is determined by its first two terms -/
 
-private theorem two_step_eq' (T : ℝ) (u v : ℕ → ℝ)
+private theorem two_step_eq' (T : GeomField) (u v : ℕ → GeomField)
     (hu : ∀ k, u (k + 2) = T * u (k + 1) - u k)
     (hv : ∀ k, v (k + 2) = T * v (k + 1) - v k)
     (h0 : u 0 = v 0) (h1 : u 1 = v 1) : ∀ k, u k = v k := by
@@ -73,22 +56,16 @@ private theorem two_step_eq' (T : ℝ) (u v : ℕ → ℝ)
     | 1 => exact h1
     | (k + 2) => rw [hu, hv, ih (k + 1) (by omega), ih k (by omega)]
 
-private theorem cos_two_step' (a f : ℝ) :
-    Real.cos (a + 2 * f) = 2 * Real.cos f * Real.cos (a + f) - Real.cos a := by
-  rw [show a + 2 * f = a + f + f from by ring, Real.cos_add (a + f) f,
-    Real.cos_add a f, Real.sin_add a f]
-  linear_combination (-Real.cos a) * Real.sin_sq_add_cos_sq f
-
 /-! ## The scalar pair along the orbit of `αᵢ` -/
 
 variable (M) in
-/-- `xSeq i j k = ⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩`. -/
-noncomputable def xSeq (i j : B) (k : ℕ) : ℝ :=
+/-- `xSeq i j k = ⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩` in `GeomField`. -/
+noncomputable def xSeq (i j : B) (k : ℕ) : GeomField :=
   formLin M i (((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1))
 
 variable (M) in
-/-- `ySeq i j k = ⟨αⱼ, (fᵢfⱼ)^k αᵢ⟩`. -/
-noncomputable def ySeq (i j : B) (k : ℕ) : ℝ :=
+/-- `ySeq i j k = ⟨αⱼ, (fᵢfⱼ)^k αᵢ⟩` in `GeomField`. -/
+noncomputable def ySeq (i j : B) (k : ℕ) : GeomField :=
   formLin M j (((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1))
 
 theorem xSeq_succ (i j : B) (k : ℕ) :
@@ -105,8 +82,8 @@ theorem ySeq_succ (i j : B) (k : ℕ) :
   rw [pow_succ']
   exact formLin_j_pair M i j _
 
-/-- **The Chebyshev recursion.** Eliminating `ySeq` between the two first-order relations leaves a
-single two-step recursion with `T = 4c² − 2`, which is `2 cos φ`. -/
+/-- **The Chebyshev recursion.** Eliminating `ySeq` between the two first-order
+relations leaves a single two-step recursion with `T = 4c² - 2`. -/
 theorem xSeq_two_step (i j : B) (k : ℕ) :
     xSeq M i j (k + 2)
       = (4 * bilinCoeff M i j ^ 2 - 2) * xSeq M i j (k + 1) - xSeq M i j k := by
@@ -136,38 +113,39 @@ theorem xSeq_one (i j : B) : xSeq M i j 1 = 2 * bilinCoeff M i j ^ 2 - 1 := by
   rw [h]
   ring
 
-/-! ## `xSeq` is a cosine -/
+/-! ## `xSeq` is the cyclotomic Chebyshev sequence `(ω^k + ω⁻ᵏ) / 2` -/
 
-/-- **`⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩ = cos (k · 2π/m)`.**
-
-The whole content is that the initial data matches: `x 0 = 1 = cos 0` and, because
-`c = −cos(π/m)`, `x 1 = 2c² − 1 = 2cos²(π/m) − 1 = cos(2π/m)` by the double-angle formula. No
-sine, no invertibility, and `m ≥ 2` rather than `m ≥ 3`. -/
-theorem xSeq_eq_cos {i j : B} (hij : i ≠ j) {m : ℕ} (hm : M i j = m) (k : ℕ) :
-    xSeq M i j k = Real.cos (k * (2 * Real.pi / m)) := by
-  have hc : bilinCoeff M i j = -Real.cos (Real.pi / m) := by
+/-- **`⟨αᵢ, (fᵢfⱼ)^k αᵢ⟩ = (ω^k + (ω⁻¹)^k) / 2`** where `ω = (primRootTwoMul m)²`
+is the primitive `m`-th root of unity associated with `M i j = m ≥ 1`. -/
+theorem xSeq_eq_chebyshev {i j : B} (hij : i ≠ j) {m : ℕ} (hm : M i j = m)
+    (hm1 : 1 ≤ m) (k : ℕ) :
+    let ω := (primRootTwoMul m) ^ 2
+    xSeq M i j k = (ω ^ k + (ω⁻¹) ^ k) / 2 := by
+  set ζ := primRootTwoMul m
+  have hζ : IsPrimitiveRoot ζ (2 * m) := primRootTwoMul_isPrimitiveRoot hm1
+  have hζ0 : ζ ≠ 0 := hζ.ne_zero (by omega)
+  have hζinv : ζ * ζ⁻¹ - 1 = 0 := sub_eq_zero.mpr (mul_inv_cancel₀ hζ0)
+  set ω := ζ ^ 2 with hω_def
+  have hω0 : ω ≠ 0 := pow_ne_zero 2 hζ0
+  have hωinv : ω * ω⁻¹ - 1 = 0 := sub_eq_zero.mpr (mul_inv_cancel₀ hω0)
+  have hc : bilinCoeff M i j = -(ζ + ζ⁻¹) / 2 := by
     unfold bilinCoeff
-    rw [if_neg hij, hm]
-  set φ := 2 * Real.pi / m with hφ
-  have hcosφ : Real.cos φ = 2 * bilinCoeff M i j ^ 2 - 1 := by
-    have h2 : φ = 2 * (Real.pi / m) := by rw [hφ]; ring
-    rw [h2, Real.cos_two_mul, hc]
-    ring
+    rw [if_neg hij, hm, if_neg (by omega : m ≠ 0)]
+  have hT : 4 * bilinCoeff M i j ^ 2 - 2 = ω + ω⁻¹ := by
+    rw [hc, hω_def, ← inv_pow]
+    linear_combination 2 * hζinv
+  show xSeq M i j k = (ω ^ k + (ω⁻¹) ^ k) / 2
   refine two_step_eq' (4 * bilinCoeff M i j ^ 2 - 2) (xSeq M i j)
-    (fun n => Real.cos (n * φ)) (xSeq_two_step i j) ?_ ?_ ?_ k
+    (fun n => (ω ^ n + (ω⁻¹) ^ n) / 2) (xSeq_two_step i j) ?_ ?_ ?_ k
   · intro n
-    simp only
-    push_cast
-    rw [show ((n : ℝ) + 2) * φ = (n : ℝ) * φ + 2 * φ from by ring, cos_two_step',
-      show (n : ℝ) * φ + φ = ((n : ℝ) + 1) * φ from by ring, hcosφ]
-    ring
-  · show xSeq M i j 0 = Real.cos ((0 : ℕ) * φ)
+    simp only [hT, pow_add, pow_one]
+    linear_combination -((ω ^ n + (ω⁻¹) ^ n) / 2) * hωinv
+  · dsimp only
     rw [xSeq_zero]
     norm_num
-  · show xSeq M i j 1 = Real.cos ((1 : ℕ) * φ)
-    rw [xSeq_one]
-    push_cast
-    rw [one_mul, hcosφ]
+  · dsimp only
+    rw [xSeq_one, pow_one, pow_one]
+    linear_combination (1 / 2 : GeomField) * hT
 
 /-! ## The order is exactly `M i j` -/
 
@@ -176,69 +154,34 @@ theorem reflEnd_pair_pow_ne_one {i j : B} (hij : i ≠ j) {m : ℕ} (hm : M i j 
     {k : ℕ} (hk : 0 < k) (hkm : k < m) :
     (reflEnd M i * reflEnd M j) ^ k ≠ 1 := by
   intro hpow
-  have hm2 : (0 : ℝ) < m := by
-    have : (0 : ℕ) < m := by omega
-    exact_mod_cast this
-  set φ := 2 * Real.pi / m with hφ
-  -- A trivial power fixes `αᵢ`, so the scalar returns to its initial value.
+  have hm1 : 1 ≤ m := by omega
+  set ζ := primRootTwoMul m
+  have hζ : IsPrimitiveRoot ζ (2 * m) := primRootTwoMul_isPrimitiveRoot hm1
+  have hζ0 : ζ ≠ 0 := hζ.ne_zero (by omega)
+  set ω := ζ ^ 2 with hω_def
+  have hω0 : ω ≠ 0 := pow_ne_zero 2 hζ0
   have hx : xSeq M i j k = 1 := by
     have h0 : ((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1) = Finsupp.single i 1 := by
       rw [hpow]; rfl
     show formLin M i (((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1)) = 1
     rw [h0, formLin_single, bilinCoeff_diag, mul_one]
-  rw [xSeq_eq_cos hij hm] at hx
-  -- But `0 < k·φ < 2π`, where the cosine is `1` only at `0`.
-  have hpos : 0 < (k : ℝ) * φ := by
-    have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-    have : 0 < φ := by rw [hφ]; positivity
-    positivity
-  have hlt : (k : ℝ) * φ < 2 * Real.pi := by
-    rw [hφ, mul_div_assoc']
-    rw [div_lt_iff₀ hm2]
-    have hkm' : (k : ℝ) < m := by exact_mod_cast hkm
-    nlinarith [Real.pi_pos]
-  have := (Real.cos_eq_one_iff_of_lt_of_lt (by linarith [Real.pi_pos]) hlt).mp hx
-  linarith
+  have hcheb : xSeq M i j k = (ω ^ k + (ω⁻¹) ^ k) / 2 := xSeq_eq_chebyshev hij hm hm1 k
+  rw [hcheb] at hx
+  have hu_inv : ω ^ k * (ω⁻¹) ^ k - 1 = 0 := by
+    rw [← mul_pow, mul_inv_cancel₀ hω0, one_pow, sub_self]
+  have hsq : (ω ^ k - 1) ^ 2 = 0 := by
+    linear_combination 2 * ω ^ k * hx - hu_inv
+  have hωk : ω ^ k = 1 := sub_eq_zero.mp (pow_eq_zero hsq)
+  have hζ2k : ζ ^ (2 * k) = 1 := by
+    rwa [hω_def, ← pow_mul] at hωk
+  exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega) hζ2k
 
-/-! ## The infinite-bond case: the order is genuinely infinite
+/-! ## The infinite-bond case: unipotent shear of infinite order -/
 
-`DihedralExact` is vacuous at `M i j = 0` — there is no `k` with `0 < k < 0` — so the theorems
-above already cover it. But the *stronger* statement is true and is what the descent lemma needs:
-at an infinite bond **no** positive power of `fᵢfⱼ` is the identity.
-
-🛑 **The cosine argument cannot prove this, and it is worth saying why rather than trying.** At
-`m = 0` the convention `π/0 = 0` gives `c = −1`, so the Gram matrix `[[1,c],[c,1]]` is singular and
-the pair `(⟨αᵢ,v⟩, ⟨αⱼ,v⟩)` collapses onto the line `(1,−1)`: `xSeq` and `ySeq` are **constantly**
-`1` and `−1`, for every `k`. They cannot distinguish anything — correctly, since the infinite
-dihedral group has no relation to detect.
-
-What does work is the **coefficient**, not the form value. The composite acts as a shear, and
-
-    (fᵢfⱼ)^k αᵢ = (1 + 2k)·αᵢ + 2k·αⱼ,
-
-so the `αᵢ`-coefficient is `1 + 2k` and is `1` only at `k = 0`.
-
-## What this unlocks, and why it is NOT spent here
-
-`hfin : ∀ i j, i ≠ j → M i j ≠ 0` is the last hypothesis on the Matsumoto/Bruhat arc. It enters at
-one place — `CoxeterDihedralDescent.alternatingWord_reduced_of_both_descents`, which needs
-`M i j ≠ 0` for `not_isReduced_alternatingWord`. `reflEnd_pair_pow_ne_one_of_infinite` **removes
-that need**: the descent lemma already derives `(σᵢσⱼ)^k = 1` with `k ≥ 1`, and at `M i j = 0` that
-is now impossible, so the `m = 0` branch is refuted rather than excluded.
-
-**Measured cost of doing it: 17 theorem signatures and 79 call sites across five merged files**, one
-of which a sibling session is actively extending. **Measured benefit: none today** — every Coxeter
-matrix in this corpus is `CoxeterMatrix.Aₙ`, and a grep finds no infinite bond anywhere. So the
-refactor is left as a deliberate, separately-reviewable change rather than folded in here. The
-input it needs is proved and sitting in this file; bean `qou-1u90`. -/
-
-/-- At an infinite bond the scalar pair is constant, hence blind. -/
+/-- At an infinite bond (`M i j = 0`) the scalar pair is constant `(1, -1)`. -/
 theorem xSeq_ySeq_of_infinite {i j : B} (hij : i ≠ j) (hm : M i j = 0) :
     ∀ k : ℕ, xSeq M i j k = 1 ∧ ySeq M i j k = -1 := by
-  have hc : bilinCoeff M i j = -1 := by
-    unfold bilinCoeff
-    rw [if_neg hij, hm]
-    norm_num
+  have hc : bilinCoeff M i j = -1 := bilinCoeff_of_eq_zero hij hm
   intro k
   induction k with
   | zero => exact ⟨xSeq_zero i j, by rw [ySeq_zero, hc]⟩
@@ -252,10 +195,7 @@ theorem orbit_succ_of_infinite {i j : B} (hij : i ≠ j) (hm : M i j = 0) (k : �
     ((reflEnd M i * reflEnd M j) ^ (k + 1)) (Finsupp.single i 1)
       = ((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1)
         + Finsupp.single i 2 + Finsupp.single j 2 := by
-  have hc : bilinCoeff M i j = -1 := by
-    unfold bilinCoeff
-    rw [if_neg hij, hm]
-    norm_num
+  have hc : bilinCoeff M i j = -1 := bilinCoeff_of_eq_zero hij hm
   obtain ⟨hx, hy⟩ := xSeq_ySeq_of_infinite hij hm k
   rw [pow_succ', Module.End.mul_apply, reflEnd_pair_apply]
   have hxv : formLin M i (((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1)) = 1 := hx
@@ -266,15 +206,14 @@ theorem orbit_succ_of_infinite {i j : B} (hij : i ≠ j) (hm : M i j = 0) (k : �
 
 /-- **The `αᵢ`-coefficient along the orbit is `1 + 2k`.** -/
 theorem orbit_coeff_of_infinite {i j : B} (hij : i ≠ j) (hm : M i j = 0) (k : ℕ) :
-    (((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1)) i = 1 + 2 * k := by
+    (((reflEnd M i * reflEnd M j) ^ k) (Finsupp.single i 1)) i = 1 + 2 * (k : GeomField) := by
   induction k with
   | zero => simp
   | succ k ih =>
     rw [orbit_succ_of_infinite hij hm k]
     simp only [Finsupp.add_apply, Finsupp.single_eq_same, ih]
-    have hzero : (Finsupp.single j (2 : ℝ)) i = 0 := by
-      apply Finsupp.single_eq_of_ne
-      exact hij
+    have hzero : (Finsupp.single j (2 : GeomField)) i = 0 :=
+      Finsupp.single_eq_of_ne hij
     rw [hzero]
     push_cast
     ring
@@ -287,15 +226,15 @@ theorem reflEnd_pair_pow_ne_one_of_infinite {i j : B} (hij : i ≠ j) (hm : M i 
     rw [hpow]; rfl
   have h1 := orbit_coeff_of_infinite hij hm k
   rw [h0, Finsupp.single_eq_same] at h1
-  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-  linarith
+  have h2k : (2 : GeomField) * (k : GeomField) = 0 := by linear_combination -h1
+  have hk0 : (k : GeomField) = 0 :=
+    (mul_eq_zero.mp h2k).resolve_left (by norm_num : (2 : GeomField) ≠ 0)
+  exact (Nat.ne_of_gt hk) (Nat.cast_eq_zero.mp hk0)
 
 /-! ## `DihedralExact`, in general -/
 
 variable {W : Type*} [Group W]
 
-/-- Transport a trivial power of `σᵢσⱼ` along `geomRepFull` into the reflection representation.
-Both results below turn on this one step. -/
 private theorem reflEnd_pow_eq_one_of_simple (cs : CoxeterSystem M W) {i j : B} {k : ℕ}
     (hpow : (cs.simple i * cs.simple j) ^ k = 1) :
     (reflEnd M i * reflEnd M j) ^ k = 1 := by
@@ -303,22 +242,12 @@ private theorem reflEnd_pow_eq_one_of_simple (cs : CoxeterSystem M W) {i j : B} 
   rw [map_pow, map_mul, geomRepFull_simple, geomRepFull_simple, map_one] at h
   exact h
 
-/-- **`σᵢσⱼ` has order exactly `M i j`, in every Coxeter system.**
-
-This is the second half of what `CoxeterGeometricRepresentationFull`'s HONESTY note excludes from
-its own scope, and it discharges `CoxeterRankTwo.DihedralExact` unconditionally — so Matsumoto,
-the `T_w` basis, the subword property, Bruhat transitivity, lifting and the order equivalences hold
-for every Coxeter system, not only type `A`. -/
+/-- **`σᵢσⱼ` has order exactly `M i j`, in every Coxeter system.** -/
 theorem dihedralExact_full (cs : CoxeterSystem M W) : DihedralExact cs :=
   fun _ _ hij _ hk hkm hpow =>
     reflEnd_pair_pow_ne_one hij rfl hk hkm (reflEnd_pow_eq_one_of_simple cs hpow)
 
-/-- **A trivial positive power of `σᵢσⱼ` forces the bond order to be finite.**
-
-The companion of `dihedralExact_full` at the other end of the range, and the input that lets the
-descent lemma *derive* `M i j ≠ 0` instead of assuming it: at `M i j = 0` the rotation `fᵢfⱼ` is a
-shear of infinite order (`reflEnd_pair_pow_ne_one_of_infinite`), so no positive power of `σᵢσⱼ`
-can be trivial. -/
+/-- **A trivial positive power of `σᵢσⱼ` forces the bond order to be finite.** -/
 theorem bond_ne_zero_of_pow_eq_one (cs : CoxeterSystem M W) {i j : B} (hij : i ≠ j)
     {k : ℕ} (hk : 0 < k) (hpow : (cs.simple i * cs.simple j) ^ k = 1) : M i j ≠ 0 :=
   fun h0 =>
