@@ -74,7 +74,7 @@ theorem swap_pow_of_odd {D : Type*} [DecidableEq D] (a b : D) {m : ℕ} (hm : Od
   rw [pow_add, pow_one, swap_pow_of_even a b (even_two_mul k), one_mul]
 
 /-- Right-multiplying `π` by an even-multiplicity interface `(swap a b)^m` preserves `numCycles`. -/
-theorem numCycles_mul_swap_pow_of_even {D : Type*} [DecidableEq D]
+theorem numCycles_mul_swap_pow_of_even {D : Type*} [Fintype D] [DecidableEq D]
     (π : Perm D) (a b : D) {m : ℕ} (hm : Even m) :
     numCycles (π * (swap a b) ^ m) = numCycles π := by
   rw [swap_pow_of_even a b hm, mul_one]

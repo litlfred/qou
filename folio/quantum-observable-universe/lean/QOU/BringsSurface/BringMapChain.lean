@@ -96,9 +96,9 @@ theorem sameCycle_mulRight_iff {G : Type*} [Group G] (g x y : G) :
     exact mul_inv_cancel_left x y
 
 /-- **The cycles of `(· * g)` are the left cosets of `⟨g⟩`.** -/
-theorem numCycles_mulRight {G : Type*} [Group G] (g : G) :
+theorem numCycles_mulRight {G : Type*} [Group G] [Fintype G] [DecidableEq G] (g : G) :
     numCycles (Equiv.mulRight g) = (Subgroup.zpowers g).index := by
-  rw [Subgroup.index_eq_card, numCycles]
+  rw [Subgroup.index_eq_card, numCycles_eq_natCard]
   exact Nat.card_congr (Quotient.congr (Equiv.refl G) (sameCycle_mulRight_iff g))
 
 theorem orderOf_AS : orderOf (A * S) = 5 := orderOf_eq_prime (by decide) (by decide)
