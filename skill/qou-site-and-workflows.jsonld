@@ -1,0 +1,19 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-site-and-workflows.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-site-and-workflows",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-site-and-workflows",
+      "title": "QOU site and GitHub workflows",
+      "description": "\"The deprecated gh-pages site, what each GitHub workflow on qou actually does (all dispatch-only), what is on the gh-pages branch, and where the retired workflows went.\"",
+      "instructionsPath": "skills/local/qou-site-and-workflows.md",
+      "instructionLines": 120,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

@@ -66,21 +66,21 @@
        "entries": 53,
        "translated": 53,
        "fuzzy": 0,
-       "hash": "795d6d22112ebae8"
+       "hash": "8d85a2ab7b28f454"
       },
       "es": {
        "state": "machine",
        "entries": 53,
        "translated": 53,
        "fuzzy": 0,
-       "hash": "2ff9f4077d401e8a"
+       "hash": "5041ca478917f6d7"
       },
       "fr": {
        "state": "machine",
        "entries": 53,
        "translated": 53,
        "fuzzy": 0,
-       "hash": "887ee85eefad52c6"
+       "hash": "bdbfad30ed674428"
       },
       "qa": {
        "state": "none",
@@ -93,14 +93,14 @@
        "entries": 53,
        "translated": 53,
        "fuzzy": 0,
-       "hash": "962a988b31ee4d0c"
+       "hash": "3851b6d01cbb4400"
       },
       "zh": {
        "state": "machine",
        "entries": 53,
        "translated": 53,
        "fuzzy": 0,
-       "hash": "fad71107f3f1e237"
+       "hash": "a9600976b396f0a6"
       }
      },
      "strings": "qou/authors-note.json"
@@ -268,71 +268,6 @@
     }
    ],
    "templatesOnly": 0
-  },
-  {
-   "name": "folio-assistant-sci",
-   "repository": "litlfred/folio-assistant-sci",
-   "translations": "translations",
-   "locales": [
-    "ar",
-    "es",
-    "fr",
-    "ru",
-    "zh"
-   ],
-   "rows": [
-    {
-     "catalogue": "block-kinds",
-     "sources": [
-      "folio-assistant-sci/block-kinds/conjecture.json",
-      "folio-assistant-sci/block-kinds/corollary.json",
-      "folio-assistant-sci/block-kinds/definition.json",
-      "folio-assistant-sci/block-kinds/lemma.json",
-      "folio-assistant-sci/block-kinds/proof.json",
-      "folio-assistant-sci/block-kinds/proposition.json",
-      "folio-assistant-sci/block-kinds/theorem.json"
-     ],
-     "cells": {
-      "ar": {
-       "state": "machine",
-       "entries": 7,
-       "translated": 7,
-       "fuzzy": 0,
-       "hash": "51618f529bd6ce74"
-      },
-      "es": {
-       "state": "machine",
-       "entries": 7,
-       "translated": 7,
-       "fuzzy": 0,
-       "hash": "faf1f2852af3265e"
-      },
-      "fr": {
-       "state": "machine",
-       "entries": 7,
-       "translated": 7,
-       "fuzzy": 0,
-       "hash": "5677b36e3e7fbcd1"
-      },
-      "ru": {
-       "state": "machine",
-       "entries": 7,
-       "translated": 7,
-       "fuzzy": 0,
-       "hash": "582701730fdf3de3"
-      },
-      "zh": {
-       "state": "machine",
-       "entries": 7,
-       "translated": 7,
-       "fuzzy": 0,
-       "hash": "a86f7d96e3794cb1"
-      }
-     },
-     "strings": "folio-assistant-sci/block-kinds.json"
-    }
-   ],
-   "templatesOnly": 4
   },
   {
    "name": "cat-harness",
@@ -1053,6 +988,71 @@
     }
    ],
    "templatesOnly": 103
+  },
+  {
+   "name": "folio-assistant-sci",
+   "repository": "litlfred/folio-assistant-sci",
+   "translations": "translations",
+   "locales": [
+    "ar",
+    "es",
+    "fr",
+    "ru",
+    "zh"
+   ],
+   "rows": [
+    {
+     "catalogue": "block-kinds",
+     "sources": [
+      "folio-assistant-sci/block-kinds/conjecture.json",
+      "folio-assistant-sci/block-kinds/corollary.json",
+      "folio-assistant-sci/block-kinds/definition.json",
+      "folio-assistant-sci/block-kinds/lemma.json",
+      "folio-assistant-sci/block-kinds/proof.json",
+      "folio-assistant-sci/block-kinds/proposition.json",
+      "folio-assistant-sci/block-kinds/theorem.json"
+     ],
+     "cells": {
+      "ar": {
+       "state": "machine",
+       "entries": 7,
+       "translated": 7,
+       "fuzzy": 0,
+       "hash": "51618f529bd6ce74"
+      },
+      "es": {
+       "state": "machine",
+       "entries": 7,
+       "translated": 7,
+       "fuzzy": 0,
+       "hash": "faf1f2852af3265e"
+      },
+      "fr": {
+       "state": "machine",
+       "entries": 7,
+       "translated": 7,
+       "fuzzy": 0,
+       "hash": "5677b36e3e7fbcd1"
+      },
+      "ru": {
+       "state": "machine",
+       "entries": 7,
+       "translated": 7,
+       "fuzzy": 0,
+       "hash": "582701730fdf3de3"
+      },
+      "zh": {
+       "state": "machine",
+       "entries": 7,
+       "translated": 7,
+       "fuzzy": 0,
+       "hash": "a86f7d96e3794cb1"
+      }
+     },
+     "strings": "folio-assistant-sci/block-kinds.json"
+    }
+   ],
+   "templatesOnly": 4
   },
   {
    "name": "folio-assistant-core",

@@ -76,8 +76,10 @@ the commands you ran:
 content validator for <code>.ts</code>/<code>.md</code> blocks;</li>
 <li>introduce no new <code>sorry</code> without a <code>-- Ref:</code>
 citation, no <code>: True</code> placeholder, and no fitted constant
-(see <a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a>, §"NO FITTING" and
-§"Strict Lean Discipline").</li>
+(see <a
+href="https://github.com/litlfred/qou/blob/main/skills/local/calibration-and-fitting.md"><code>calibration-and-fitting</code></a>
+and <a
+href="https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/lean-discipline.md"><code>lean-discipline</code></a>).</li>
 </ol>
 <p>The knowledge-graph tooling, schemas and the validation rules that
 content blocks must satisfy live in <a
@@ -302,22 +304,19 @@ through the files.</p>
 <tr class="odd">
 <td>Paper content (definitions, theorems, proofs)</td>
 <td><a
-href="https://github.com/litlfred/qou/blob/main/.github/copilot-instructions.md"><code>.github/copilot-instructions.md</code></a>
-§"Content-object architecture" + <a
-href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a> §"Content-object
-architecture"</td>
+href="https://github.com/litlfred/qou/blob/main/skills/local/qou-content-architecture.md"><code>qou-content-architecture</code></a></td>
 </tr>
 <tr class="even">
 <td>A Lean formalization</td>
-<td><a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a> §"Writing
-<code>.lean</code> proofs — rules for agents" + <a
-href="https://github.com/litlfred/qou/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a> §"Lean
-workspace"</td>
+<td><a
+href="https://github.com/litlfred/qou/blob/main/skills/local/qou-lean-rules.md"><code>qou-lean-rules</code></a> +
+<a href="https://github.com/litlfred/qou/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>
+§"Lean workspace"</td>
 </tr>
 <tr class="odd">
 <td>A new compute script</td>
-<td><a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a> §"LP / SDP duals —
-first-class infra" +
+<td><a href="https://github.com/litlfred/qou/blob/main/skills/local/qou-qa-gates.md"><code>qou-qa-gates</code></a>
+§"LP / SDP duals" +
 <code>.claude/skills/local/compute-author.md</code></td>
 </tr>
 <tr class="even">
@@ -334,8 +333,9 @@ href="https://github.com/litlfred/qou/blob/main/docs/workplans/2026-05-24-publis
 </tbody>
 </table>
 <h2 id="branching--commits">Branching + commits</h2>
-<p>Per <a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a> §"Branch + PR
-workflow" (<strong>STRICT</strong>):</p>
+<p>Per <a
+href="https://github.com/litlfred/qou/blob/main/skills/local/qou-merge-workflow.md"><code>qou-merge-workflow</code></a>
+§"Branch + PR workflow" (<strong>STRICT</strong>):</p>
 <ul>
 <li><strong>Always create a branch + PR at the start of every work
 tranche.</strong> No commits direct to <code>main</code>.</li>
@@ -347,7 +347,7 @@ commits (1 logical unit per commit) so cherry-pick, bisect, and focused
 review work cleanly.</li>
 <li><strong>Default merge method: rebase-merge</strong> (preserves the
 per-commit structure). The skill docs say "merge-commit" but
-<code>AGENTS.md</code> §"Branch + PR workflow" rule 7 overrides
+<code>qou-merge-workflow</code> §"Branch + PR workflow" rule 7 overrides
 that.</li>
 <li><strong>Don't squash</strong> unless the branch has noisy
 <code>wip</code> / <code>oops</code> commits the owner explicitly asks
@@ -442,7 +442,7 @@ detangler)</td>
 </tbody>
 </table>
 <p>Full routing table is in <a
-href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a> §"Skill routing".</p>
+href="https://github.com/litlfred/qou/blob/main/skills/local/qou-skill-routing.md"><code>qou-skill-routing</code></a>.</p>
 <h2 id="code-style">Code style</h2>
 <table>
 <thead>
@@ -476,8 +476,8 @@ default builds are mpfr-on</td>
 <td>Lean</td>
 <td><code>lake build</code> + <code>lake test</code></td>
 <td>Always carries <code>-- Ref:</code> citation on every
-<code>sorry</code>; see <a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a>
-§"Writing <code>.lean</code> proofs"</td>
+<code>sorry</code>; see <a
+href="https://github.com/litlfred/qou/blob/main/skills/local/qou-lean-rules.md"><code>qou-lean-rules</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -487,8 +487,8 @@ default builds are mpfr-on</td>
 href="https://github.com/litlfred/qou/issues">https://github.com/litlfred/qou/issues</a></li>
 <li>See <a href="https://github.com/litlfred/qou/blob/main/docs/"><code>docs/</code></a> for design docs, audits,
 workplans</li>
-<li>Check <a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a> for the
-comprehensive agent / contributor guide (it's exhaustive)</li>
+<li>Check <a href="https://github.com/litlfred/qou/blob/main/AGENTS.md"><code>AGENTS.md</code></a>, the index of
+every agent and contributor rule and the skill that holds it</li>
 </ul>
 
 </main></body>

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "authors-note",
  "hashes": {
-  "ar": "795d6d22112ebae8",
-  "es": "2ff9f4077d401e8a",
-  "fr": "887ee85eefad52c6",
-  "ru": "962a988b31ee4d0c",
-  "zh": "fad71107f3f1e237"
+  "ar": "8d85a2ab7b28f454",
+  "es": "5041ca478917f6d7",
+  "fr": "bdbfad30ed674428",
+  "ru": "3851b6d01cbb4400",
+  "zh": "a9600976b396f0a6"
  },
  "strings": [
   {
@@ -520,38 +520,38 @@
    }
   },
   {
-   "msgid": "Corrections and contributions are welcome through the repository. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's contributing guide. A contributor whose pull request is merged into the paper's source is listed among its authors.",
-   "hash": "25e45798577170d4",
+   "msgid": "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors.",
+   "hash": "1b51eeaa3c4d8c38",
    "sources": [
     "folio/quantum-observable-universe/authors-note/authors-note-contributions.md"
    ],
    "locales": {
     "ar": {
-     "text": "التصويبات والمساهمات مرحَّب بها عبر المستودع. وحرصًا على أن تبقى البلاغات قابلة للتحقق، يجب أن يتضمن كل بلاغ مثالًا مضادًا في Lean، أو اختبارًا فاشلًا في Python، أو استشهادًا يسمّي مبرهنة أو معادلة وصفحة؛ والسياسة مبيَّنة في دليل المساهمة الخاص بالمستودع. ويُدرَج ضمن مؤلفي الورقة كلُّ مساهم يُدمَج طلب السحب الخاص به في مصدرها.",
+     "text": "التصويبات والمساهمات مرحَّب بها عبر <a0>المستودع</a0>. وحرصًا على أن تبقى البلاغات قابلة للتحقق، يجب أن يتضمن كل بلاغ مثالًا مضادًا في Lean، أو اختبارًا فاشلًا في Python، أو استشهادًا يسمّي مبرهنة أو معادلة وصفحة؛ والسياسة مبيَّنة في <a1>دليل المساهمة</a1> الخاص بالمستودع. ويُدرَج ضمن مؤلفي الورقة كلُّ مساهم يُدمَج طلب السحب الخاص به في مصدرها.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Las correcciones y contribuciones son bienvenidas a través del repositorio. Para que los informes sean verificables, una incidencia debe aportar un contraejemplo en Lean, una prueba de Python que falle o una cita que indique un teorema o una ecuación y una página; la política se expone en la guía de contribución del repositorio. Quien contribuya con una solicitud de incorporación (pull request) que se fusione en la fuente del artículo figura entre sus autores.",
+     "text": "Las correcciones y contribuciones son bienvenidas a través del <a0>repositorio</a0>. Para que los informes sean verificables, una incidencia debe aportar un contraejemplo en Lean, una prueba de Python que falle o una cita que indique un teorema o una ecuación y una página; la política se expone en la <a1>guía de contribución</a1> del repositorio. Quien contribuya con una solicitud de incorporación (pull request) que se fusione en la fuente del artículo figura entre sus autores.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Les corrections et contributions sont les bienvenues par l'intermédiaire du dépôt. Afin que les signalements restent vérifiables, un ticket doit comporter un contre-exemple en Lean, un test Python en échec, ou une citation désignant un théorème ou une équation ainsi qu'une page ; la politique correspondante est exposée dans le guide de contribution du dépôt. Tout contributeur dont la demande de fusion (pull request) est intégrée à la source de l'article figure parmi ses auteurs.",
+     "text": "Les corrections et contributions sont les bienvenues par l'intermédiaire du <a0>dépôt</a0>. Afin que les signalements restent vérifiables, un ticket doit comporter un contre-exemple en Lean, un test Python en échec, ou une citation désignant un théorème ou une équation ainsi qu'une page ; la politique correspondante est exposée dans le <a1>guide de contribution</a1> du dépôt. Tout contributeur dont la demande de fusion (pull request) est intégrée à la source de l'article figure parmi ses auteurs.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Исправления и дополнения принимаются через репозиторий. Чтобы сообщения можно было проверить, обращение (issue) должно содержать контрпример на Lean, падающий тест на Python или ссылку с указанием теоремы или уравнения и страницы; эта политика изложена в руководстве для участников репозитория. Участник, чей запрос на слияние (pull request) принят в исходный текст статьи, включается в число её авторов.",
+     "text": "Исправления и дополнения принимаются через <a0>репозиторий</a0>. Чтобы сообщения можно было проверить, обращение (issue) должно содержать контрпример на Lean, падающий тест на Python или ссылку с указанием теоремы или уравнения и страницы; эта политика изложена в <a1>руководстве для участников</a1> репозитория. Участник, чей запрос на слияние (pull request) принят в исходный текст статьи, включается в число её авторов.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "欢迎通过代码仓库提交更正与贡献。为使报告可供核查，每个议题（issue）必须附有一个 Lean 反例、一个失败的 Python 测试，或一条注明定理或方程编号及页码的引文；相关政策载于代码仓库的贡献指南。其拉取请求（pull request）被合并入本文源文件的贡献者，将列为本文作者之一。",
+     "text": "欢迎通过<a0>代码仓库</a0>提交更正与贡献。为使报告可供核查，每个议题（issue）必须附有一个 Lean 反例、一个失败的 Python 测试，或一条注明定理或方程编号及页码的引文；相关政策载于代码仓库的<a1>贡献指南</a1>。其拉取请求（pull request）被合并入本文源文件的贡献者，将列为本文作者之一。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
