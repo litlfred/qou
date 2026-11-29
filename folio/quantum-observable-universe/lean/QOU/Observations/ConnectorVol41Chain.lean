@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import QOU.Observations.ConnectingBraidCatMap
 import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.MassTheory.FigureEightGluingFromMonodromy
 
 /-!
 # From the ruled lepton words to `Vol(4₁) = 2·Cl₂(π/3)`: what is proved, what is cited
@@ -36,6 +37,14 @@ The connecting braid is `g = μ e⁻¹`.
    positive angle structure maximising the volume functional gives the complete
    hyperbolic structure, so the hyperbolic volume equals that maximum.
    Also cited, but **not used** by the volume theorem: (C0) the `RL` bundle is `S³ ∖ 4₁`.
+   **Status of (C2), checked 2026-11-29.** `QOU.Mass.FigureEightGluingFromMonodromy`
+   (bean `qou-n2cl`) proves the algebraic identities of the monodromy derivation: its
+   Stallings monodromy `R·L` is this file's `RL` (`RL_eq_stallings_monodromy`), and the edge
+   equation `z₀ z₁ (1 − z₀)(1 − z₁) = 1` it derives is, after the shape relabelling
+   `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, the inverse of edge 0 of `m004GluingData`
+   (`m004_edge0_eq_monodromy_edge_inv`). It does **not** prove the topological statement
+   (C2) asserts — that the layered ideal triangulation of the bundle *has* this gluing —
+   which that file itself leaves to the Python probe. So (C2) stays a cited field.
 5. **Conditional theorem** (`vol_bundle_g` and twins): under (C1)–(C3),
    `vol (bundle (ρ g)) = 2·Cl₂(π/3)`; likewise for `g⁻¹` and `e⁻¹μ`.
 
@@ -323,6 +332,34 @@ theorem m004_edge_equations_regular {K : Type*} [Field K] (z : K) (hz : z ^ 2 - 
   fin_cases k <;>
     simp [Fin.prod_univ_two, Fin.prod_univ_three, m004GluingData, h1, h2] <;>
     (rw [← h6]; ring)
+
+/-! ### Cross-check against the monodromy derivation (`qou-n2cl`) -/
+
+/-- The cat map here is the Stallings monodromy `R·L` of `FigureEightGluingFromMonodromy`. -/
+theorem RL_eq_stallings_monodromy :
+    (RL : Matrix (Fin 2) (Fin 2) ℤ) =
+      QOU.Mass.FigureEightGluingFromMonodromy.R * QOU.Mass.FigureEightGluingFromMonodromy.L := by
+  rw [coe_RL, QOU.Mass.FigureEightGluingFromMonodromy.stallings_monodromy_eq]
+
+/-- Rect form of edge 0 of `m004GluingData` at shapes `a`, `b`, with the shape-parameter
+convention `(z, 1/(1−z), 1 − 1/z)` of `m004_edge_equations_regular`. -/
+theorem m004_edge0_rect {K : Type*} [Field K] (a b : K) :
+    ∏ i : Fin 2, ∏ j : Fin 3,
+      (![![a, (1 - a)⁻¹, 1 - a⁻¹], ![b, (1 - b)⁻¹, 1 - b⁻¹]] i j) ^ (m004GluingData.exp 0 i j)
+      = a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2) := by
+  simp [Fin.prod_univ_two, Fin.prod_univ_three, m004GluingData]
+
+/-- **Edge 0 of `m004GluingData` is the inverse of the monodromy-derived edge equation**
+`z₀ z₁ (1 − z₀)(1 − z₁)` at `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, for all shapes
+`a ∉ {0, 1}`, `b ∉ {0, 1}`. So the two edge-0 equations have the same solution set. -/
+theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [Field K] {a b : K}
+    (ha0 : a ≠ 0) (ha1 : a ≠ 1) (hb0 : b ≠ 0) (hb1 : b ≠ 1) :
+    (a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2)) *
+      ((1 - a⁻¹) * (1 - b)⁻¹ * (1 - (1 - a⁻¹)) * (1 - (1 - b)⁻¹)) = 1 := by
+  have h1a : (1 : K) - a ≠ 0 := sub_ne_zero.mpr (Ne.symm ha1)
+  have h1b : (1 : K) - b ≠ 0 := sub_ne_zero.mpr (Ne.symm hb1)
+  field_simp
+  ring
 
 /-! ### Cited topology, as named hypotheses -/
 
