@@ -4,7 +4,7 @@ $$
   \beta_\mathcal{K}^* \;=\; w\,\beta_\mathcal{K}\, w^{-1}.
 $$
 
-*The knot factor is therefore a sum of positive squares weighted by Plancherel weights:*
+*The knot factor is therefore a sum of squares weighted by Plancherel weights, each summand non-negative when $R = \mathbb{R}$ and $q > 0$:*
 
 $$
   a_\mathcal{K} \;=\;

@@ -7,6 +7,7 @@ export default remark({
   uses: [
     "prop:crossing-energy-decomposition",
     "rem:mass-comparison-table",
+    "rem:borromean-topological-confinement",
   ],
   tags: [
     "crossing-energy", "strong-force", "coulomb",

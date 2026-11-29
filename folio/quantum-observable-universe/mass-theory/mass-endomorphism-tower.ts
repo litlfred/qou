@@ -23,6 +23,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration mass_endomorphism_positive proves that the three-term mass expression is positive when its $q$-dilogarithm sums are non-positive and the product term is positive; that this expression evaluates the mass of a vortex is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-20",

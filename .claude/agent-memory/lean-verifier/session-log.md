@@ -536,3 +536,6 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
   Also an EMPTY `<scratch>/out/QOU` first on LEAN_PATH shadows every `QOU.*` module ("object file ... does not exist").
 - TRAP (repo): ACCURACY.md is GENERATED (scripts/generate-accuracy-scorecard.py, labels from
   computations/scorecard_epistemic_status.py); a hand edit there is reverted on regeneration.
+## 2026-11-29 — PhotonVertexSiteRule (branch claude/polytope-four-particle-2026-11-29)
+- PhotonVertexCubic had NO olean anywhere; built it into a scratch root (`lean -o`, ~2 min cold) and put that root FIRST on LEAN_PATH (only QOU/ dir there — no shadowing, since no other QOU oleans were on the path). Mathlib-only cone, so no shadow needed.
+- Authoring: after `interval_cases k`, `simp only [show (3=3 ∨ 3=6) by decide, iff_true]` left goal `False`; use `exact iff_of_true (by nlinarith) (by decide)` for the true branches.

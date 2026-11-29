@@ -1,6 +1,9 @@
 (1) $\hbar_q = 1 - q^{-1}$ is strictly increasing in $q$
 for $q > 0$.  Its derivative $d\hbar_q/dq = q^{-2} > 0$.
-Hence $\delta q > 0$ implies $\delta\hbar_q > 0$.
+Directly,
+$\hbar_{q+\delta q} - \hbar_q = q^{-1} - (q + \delta q)^{-1}
+  = \delta q / \bigl(q(q + \delta q)\bigr)$,
+which is positive for $q > 0$ and $\delta q > 0$.
 
 (2) Direct Taylor expansion of $\mathfrak{S}_{q'}$ about $q$.
 

@@ -41,4 +41,4 @@ The antisymmetric channel carries roughly $10\%$ of the symmetric channel's magn
 | Pair net energy | $n_c(q - q^{-1})$ | $3(q - q^{-1})$ | $0.630$ |
 | Channel ratio | $\tanh(\ln q)$ | $\tanh(\ln q)$ | $0.104$ |
 
-By [Hopf stability](#prop:torus-hopf-stability), $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$. The strong symmetric channel dominates the Coulomb antisymmetric channel, ensuring :refterm[proton]{#categorical-proton} stability.
+For the :refterm[proton]{#categorical-proton} braid word $(\sigma_0\sigma_1^{-1})^3$, with $p = m = 3$, the [decomposition](#prop:crossing-energy-decomposition) gives $E_{\mathrm{sym}}(\mathfrak{p}) = 0$ and $E_{\mathrm{asym}}(\mathfrak{p}) = 6\sinh\lambda$, so $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) = 3(q - q^{-1}) > 0$ for $q > 1$. The crossing energy does not bind the proton. Its stability rests on the Brunnian property of the Borromean link ([topological confinement](#rem:borromean-topological-confinement)).

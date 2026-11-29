@@ -17,21 +17,21 @@ $$
 
 *Peel 2 (inner generator).* The remaining element $\sigma_i$
 lives in $H_j(q)$. Repeatedly apply Markov closure to reduce
-to the minimal embedding $\sigma_i \in H_{i+2}(q)$:
+to the minimal embedding $\sigma_i \in H_{i+1}(q)$:
 
 $$
   \mathrm{tr}_M^{H_j}\!(\sigma_i)
   \;=\; \mathrm{tr}_M^{H_{j-1}}\!(\sigma_i)
   \;=\; \cdots \;=\;
-  \mathrm{tr}_M^{H_{i+2}}\!(\sigma_i).
+  \mathrm{tr}_M^{H_{i+1}}\!(\sigma_i).
 $$
 
-In $H_{i+2}(q)$, $\sigma_i$ itself is the rightmost generator.
+In $H_{i+1}(q)$, $\sigma_i$ itself is the rightmost generator.
 Apply the Markov axiom once more:
 
 $$
-  \mathrm{tr}_M^{H_{i+2}}\!(\sigma_i)
-  \;=\; z \cdot \mathrm{tr}_M^{H_{i+1}}\!(1)
+  \mathrm{tr}_M^{H_{i+1}}\!(\sigma_i)
+  \;=\; z \cdot \mathrm{tr}_M^{H_{i}}\!(1)
   \;=\; z.
 $$
 

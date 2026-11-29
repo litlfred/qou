@@ -24,6 +24,7 @@ export default proposition({
     "no-ad-hoc-fits",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_factor_spectral_form holds by definition of the knot factor as a weighted sum over partitions; the identification of that sum with $\\tau(\\pi(\\beta_\\mathcal{K})\\beta_\\mathcal{K}^*)/\\tau(\\mathbf{1})$ through the central projection is not formalised." },
     {
       kind: "caveat",
       date: "2026-11-16",

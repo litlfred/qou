@@ -50,5 +50,23 @@ observable of the proton's braid word
 ([Borromean observable](#def:f-bor-borromean-observable)). The older
 relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$ is kept as a
 labelled alternative calibration, not a derivation
-([calibration inputs](#rem:calibration-inputs)). The calibration is
+([calibration inputs](#rem:calibration-inputs)). The volume comes from the connector
+$g = \mu e^{-1}$, the braid that turns the electron into the muon. Used as
+the gluing map of a once-punctured torus carried around a circle, $g$
+wraps up into the figure-eight knot complement, because $g$ is conjugate
+to the photon-pair vertex $\sigma_0\sigma_1^{-1}$, which acts on the torus
+as the cat map. The reverse connector $g^{-1}$ gives the same manifold
+with the opposite orientation, so it has the same volume
+([why $\mathrm{Vol}(4_1)$](#rem:vol41-from-connector)). The factor
+$1/\hbar_q^{2}$ comes from the Stokes picture instead: the two ideal
+tetrahedra give the volume, and the quantum-dilogarithm asymptotics give
+$\mathrm{Vol}(4_1)/s$ with a derivative $\mathrm{Vol}(4_1)/s^{2}$. The carrier
+$\mathrm{Vol}(4_1)/\hbar_q^{2}$ is the leading term of the figure-eight
+action in the step $\hbar_q$ of the $q$-difference. Written instead in
+$\ln q$, the same leading term is the quantum-dilogarithm (Stokes) form
+$\mathrm{Vol}(4_1)\,q/(\ln q)^{2}$. The carrier sums the same data over the
+lattice of steps, the Stokes form integrates it, and the two differ by the
+Euler–Maclaurin factor $\widehat{A}(\ln q)^{2}$, whose first term is
+$\tfrac{1}{12}$. Which of them truncates cleanly is an open derivation
+([two carriers](#rem:cal2-carrier-stokes-relation)). The calibration is
 discussed below.

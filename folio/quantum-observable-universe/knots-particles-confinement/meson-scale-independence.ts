@@ -24,4 +24,11 @@ export default proposition({
     "sdp",
     "calibration",
   ],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration meson_scale_independence proves that the Hopf-link complement volume is $0$, that the Borromean complement volume is positive, and that $m_e \\cdot 0 \\cdot \\hbar_q^{-2} = 0$; the independence of $m_\\pi$ from $(m_e, q_0)$ is not formalised.",
+    },
+  ],
 });

@@ -10,4 +10,4 @@ $$
    \otimes\, \mathrm{id}_{\mathbf{V}^{\otimes (n - i - 1)}},
 $$
 
-of the [Artin braid group](#def:braid-group) $B_n$ on the tensor power $\mathbf{V}^{\otimes n}$. This representation does not factor through the symmetric-group quotient $B_n \twoheadrightarrow S_n$.
+of the [Artin braid group](#def:braid-group) $B_n$ on the tensor power $\mathbf{V}^{\otimes n}$. If moreover $c_{\mathbf{V},\mathbf{V}}^{\,2} \neq \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}$, this representation does not factor through the symmetric-group quotient $B_n \twoheadrightarrow S_n$. The hypothesis cannot be dropped: a simple current with $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}$ gives a representation that factors through $S_n$.

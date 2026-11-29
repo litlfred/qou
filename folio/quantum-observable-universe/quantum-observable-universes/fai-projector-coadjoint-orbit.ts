@@ -10,6 +10,7 @@ export default lemma({
   uses: ["def:involutive-structure"],
   proofs: ["prf:fai-projector-coadjoint-orbit"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `fai_projector_coadjoint_orbit` proves only that an idempotent $\\rho$ satisfies $(2\\rho - 1)^2 = 1$; the orbit half is the separate theorem `fai_projector_coadjoint_orbit_orbit` (for Hermitian rank-1 projectors on $\\mathbb{C}^2$, $\\sigma(\\rho)$ is unitarily conjugate to $\\tfrac12\\mathrm{diag}(1,-1)$), and the identification $\\mathbb{P}(V) \\cong G/T$ with a closed coadjoint orbit in $\\mathrm{Ad}(A)$ is not formalised." },
     {
       kind: "note",
       date: "2026-08-08",

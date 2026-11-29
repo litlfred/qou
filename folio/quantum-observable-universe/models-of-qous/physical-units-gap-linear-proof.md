@@ -12,5 +12,4 @@ $\Delta_q / \hbar_q^2
 A mass gap in physical units is therefore a first-order-in-$h$
 phenomenon, in agreement with the first-order Reeb coupling
 $(1 - q^{-1})$ of the
-[categorical Dirac operator](#def:categorical-dirac-operator).  The
-identity is verified numerically to fifty digits. $\square$
+[categorical Dirac operator](#def:categorical-dirac-operator). $\square$

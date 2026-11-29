@@ -24,7 +24,7 @@ A pull request must:
 
 1. reference an issue that meets the policy above (or open one);
 2. pass the validation the change touches, stated in the PR body with the commands you ran: `lean -DautoImplicit=false -s 65536 <file>` (exit 0, `#print axioms` shows no `sorryAx`) for Lean; `scripts/precision-gates.sh --changed` for compute; the content validator for `.ts`/`.md` blocks;
-3. introduce no new `sorry` without a `-- Ref:` citation, no `: True` placeholder, and no fitted constant (see [`AGENTS.md`](AGENTS.md), §"NO FITTING" and §"Strict Lean Discipline").
+3. introduce no new `sorry` without a `-- Ref:` citation, no `: True` placeholder, and no fitted constant (see [`calibration-and-fitting`](skills/local/calibration-and-fitting.md) and [`lean-discipline`](https://github.com/litlfred/folio-assistant-sci/blob/main/skills/content/authoring-math/lean-discipline.md)).
 
 The knowledge-graph tooling, schemas and the validation rules that content blocks must satisfy live in [**litlfred/folio-assistant-core**](https://github.com/litlfred/folio-assistant-core). Read its README before editing a content block.
 
@@ -120,20 +120,20 @@ The easiest way in is to fork the repository and explore it with the language mo
 
 | If you're working on… | Start here |
 |---|---|
-| Paper content (definitions, theorems, proofs) | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) §"Content-object architecture" + [`AGENTS.md`](AGENTS.md) §"Content-object architecture" |
-| A Lean formalization | [`AGENTS.md`](AGENTS.md) §"Writing `.lean` proofs — rules for agents" + [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §"Lean workspace" |
-| A new compute script | [`AGENTS.md`](AGENTS.md) §"LP / SDP duals — first-class infra" + `.claude/skills/local/compute-author.md` |
+| Paper content (definitions, theorems, proofs) | [`qou-content-architecture`](skills/local/qou-content-architecture.md) |
+| A Lean formalization | [`qou-lean-rules`](skills/local/qou-lean-rules.md) + [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §"Lean workspace" |
+| A new compute script | [`qou-qa-gates`](skills/local/qou-qa-gates.md) §"LP / SDP duals" + `.claude/skills/local/compute-author.md` |
 | A pyhecke / hecke-engine change | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §"Tools packages" |
 | A CI / publish workflow change | [`docs/workplans/2026-05-24-publish-yml-parallelization-plan.md`](docs/workplans/2026-05-24-publish-yml-parallelization-plan.md) (the current plan) |
 
 ## Branching + commits
 
-Per [`AGENTS.md`](AGENTS.md) §"Branch + PR workflow" (**STRICT**):
+Per [`qou-merge-workflow`](skills/local/qou-merge-workflow.md) §"Branch + PR workflow" (**STRICT**):
 
 - **Always create a branch + PR at the start of every work tranche.** No commits direct to `main`.
 - **Branch naming**: `claude/<theme>-<utc-ymd>` (e.g. `claude/lean-cache-hybrid-2026-05-24`).
 - **Commit early + commit often**: small structured commits (1 logical unit per commit) so cherry-pick, bisect, and focused review work cleanly.
-- **Default merge method: rebase-merge** (preserves the per-commit structure). The skill docs say "merge-commit" but `AGENTS.md` §"Branch + PR workflow" rule 7 overrides that.
+- **Default merge method: rebase-merge** (preserves the per-commit structure). The skill docs say "merge-commit" but `qou-merge-workflow` §"Branch + PR workflow" rule 7 overrides that.
 - **Don't squash** unless the branch has noisy `wip` / `oops` commits the owner explicitly asks to collapse.
 
 ## CI gates
@@ -175,7 +175,7 @@ The high-leverage ones for contributors:
 | `/code-review` | Review the current diff |
 | `/verify` | Run the app and verify a change works |
 
-Full routing table is in [`AGENTS.md`](AGENTS.md) §"Skill routing".
+Full routing table is in [`qou-skill-routing`](skills/local/qou-skill-routing.md).
 
 ## Code style
 
@@ -184,10 +184,10 @@ Full routing table is in [`AGENTS.md`](AGENTS.md) §"Skill routing".
 | Python | `ruff` (recommended), `black` style | Substrate-precision discipline: prefer `mpmath.mpf("...")` / `Decimal("...")` over bare `float` — see `.claude/skills/local/compute-author.md` |
 | Rust | `cargo fmt` + `cargo clippy` | `hecke-engine`'s `mpfr` feature gates rug; default builds are mpfr-on |
 | TypeScript | Bun's default (tab=2-space) | Content pipeline + assistant UI |
-| Lean | `lake build` + `lake test` | Always carries `-- Ref:` citation on every `sorry`; see [`AGENTS.md`](AGENTS.md) §"Writing `.lean` proofs" |
+| Lean | `lake build` + `lake test` | Always carries `-- Ref:` citation on every `sorry`; see [`qou-lean-rules`](skills/local/qou-lean-rules.md) |
 
 ## Questions?
 
 - Open an issue: https://github.com/litlfred/qou/issues
 - See [`docs/`](docs/) for design docs, audits, workplans
-- Check [`AGENTS.md`](AGENTS.md) for the comprehensive agent / contributor guide (it's exhaustive)
+- Check [`AGENTS.md`](AGENTS.md), the index of every agent and contributor rule and the skill that holds it

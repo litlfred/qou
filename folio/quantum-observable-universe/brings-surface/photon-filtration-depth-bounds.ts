@@ -8,6 +8,7 @@ export default proposition({
   cites: ["iwahori1964", "kassel2008"],
   tags: ["photon", "hecke-algebra", "filtration", "sliding-photon", "gamma-gamma"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration depth_lower_bound proves, for an abstract multiplicative filtration $C_\\bullet$ with $F_1 \\subseteq C_2$ and an element outside $C_{N-1}$, that membership in $F_1^k$ forces $N \\le 2k$; the Iwahori–Matsumoto facts about $H_n(q)$ enter as hypotheses, and the upper bound $L(n) \\le \\lfloor n^2/4 \\rfloor$ is not formalised beyond the identity $\\sum_j \\lceil j/2 \\rceil = \\lfloor n^2/4 \\rfloor$." },
     {
       kind: "status",
       date: "2026-11-25",

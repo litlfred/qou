@@ -209,6 +209,7 @@ export default chapter({
         "lepton-meson-parallel",
         "lepton-meson-torus-knot-dictionary",
         "lepton-meson-torus-knot-dictionary-proof",
+        "lepton-meson-torus-knot-dictionary-comparison",
         "c-equals-bar-iff-all-1dim",
         "c-equals-bar-iff-all-1dim-proof",
       ],

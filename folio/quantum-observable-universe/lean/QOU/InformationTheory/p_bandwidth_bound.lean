@@ -2,7 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-# QOU.Information.p_bandwidth_bound — P-time iff bandwidth-bounded Skein
+# QOU.InformationTheory.p_bandwidth_bound — P-time iff bandwidth-bounded Skein
 
 **Proposition** ([`prop:p-bandwidth-bound`](../../../quantum-observable-universe/information-theory/p-bandwidth-bound.md)).
 
@@ -24,7 +24,7 @@ computational data, plus the bandwidth function `𝓑(q)`.
 -- Ref: [leitner2026] quantum-observable-universe/information-theory/p-bandwidth-bound.md
 -/
 
-namespace QOU.Information
+namespace QOU.InformationTheory
 
 /-- The information bandwidth per Planck time:
     `𝓑(q) = q · η_q / (q − 1)²` (where `η_q` is the entropy
@@ -113,4 +113,4 @@ theorem p_bandwidth_bound [ctx : PBandwidthContext] :
     ctx.inP ↔ ctx.bandwidthBounded :=
   ⟨ctx.p_to_bandwidth, ctx.bandwidth_to_p⟩
 
-end QOU.Information
+end QOU.InformationTheory

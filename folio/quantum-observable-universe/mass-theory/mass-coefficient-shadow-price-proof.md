@@ -1,3 +1,5 @@
+**Proof sketch.** What follows sets up a partition-indexed program and its dual, but three steps are asserted rather than derived: the factorisation $u_\lambda^\ast = C_\lambda S_\lambda(Z,N,A)$ and the classification of $S_\lambda$ by the sign of the content, which require solving the dual for the nuclear operator; the linear independence of the scaling functions, which orthogonality of the Wedderburn blocks does not give; and the identification of each mass-formula coefficient with one $u_\lambda^\ast$. The program must also be the partition-indexed one of the statement, not the NF-indexed program of the operator-selection LP, whose net-constraint dual vanishes.
+
 The [operator selection LP](#prop:operator-selection-lp) at
 Hecke level $k$ selects the nuclear operator
 $\Phi = \sum_i x_i b_i \in H_k(R, q)$ by:

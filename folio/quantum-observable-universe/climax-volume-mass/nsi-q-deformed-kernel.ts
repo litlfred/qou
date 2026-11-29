@@ -10,6 +10,7 @@ export default lemma({
   uses: ["def:q-hodge-star"],
   proofs: ["prf:nsi-q-deformed-kernel"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `nsi_q_deformed_kernel` proves the hard singularity of $[2]_q/(r^2 - \\hbar_q^2)$ at $r = \\hbar_q$, and obtains the kernel identification from an assumed context field equating the categorical-mass kernel with the $q$-deformed commutator; that the categorical mass of a vortex filament inherits this kernel is not formalised." },
     {
       kind: "note",
       date: "2026-08-07",

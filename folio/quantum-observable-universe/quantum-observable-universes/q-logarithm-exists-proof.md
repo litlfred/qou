@@ -1,16 +1,1 @@
-By Milnor--Moore, $\mathrm{Prim}(\mathcal{H}_q)$ is the Lie algebra
-of the grouplike group $G(\mathcal{H}_q)$, so the formal inverse of
-$\exp_q$ exists as a primitive whenever $\exp_q$ is bijective onto
-its image.  Explicitly, over
-$R = \mathbb{Z}[q, q^{-1}]\bigl[\tfrac{1}{[n]_q} : n \ge 1\bigr]$
-
-$$
-  \log_q(1 + x) \;=\; \sum_{n \ge 1} \frac{(-1)^{n-1}  x^n}{[n]_q}
-$$
-
-is primitive (verified by $\Delta_q(x^n)$ and cancellation) and
-inverse to $\exp_q$ (verified by the $q$-binomial inversion).  Over
-$\mathbb{C}$ this recovers the convergent series
-([$q$-logarithm](#def:q-logarithm)).  Over $\mathbb{F}_p$,
-$\mathbb{Q}_p$, $\mathbb{C}_p$ existence follows from the
-corresponding $\exp_q$ existence via the Milnor--Moore adjunction.
+**Proof.** Write $e(x) := \exp_q(x) - 1 = x + \sum_{n \geq 2} e_n x^n$ with $e_n = 1/[n]_q! \in R$. A series $\ell(y) = y + \sum_{m \geq 2} \ell_m y^m$ satisfies $e(\ell(y)) = y$ if and only if, for each $m \geq 2$, the coefficient of $y^m$ in $\ell(y) + \sum_{n=2}^{m} e_n\,\ell(y)^n$ vanishes. That coefficient is $\ell_m + P_m(\ell_2, \ldots, \ell_{m-1})$, where $P_m$ is a polynomial with coefficients in $R$ in the earlier coefficients, because $\ell(y)^n$ for $n \geq 2$ has $y^m$-coefficient depending only on $\ell_1 = 1, \ell_2, \ldots, \ell_{m-1}$. So $\ell_m = -P_m(\ell_2, \ldots, \ell_{m-1})$ is forced, and recursion determines a unique $\ell$; put $\log_q(1 + y) := \ell(y)$. The leading coefficient of $\ell$ is the unit $1$, so $\ell$ itself has a right compositional inverse $f \in x\,R[[x]]$ by the same argument, and $e = e \circ (\ell \circ f) = (e \circ \ell) \circ f = f$; hence $\ell \circ e = \ell \circ f = \mathrm{id}$, that is, $\log_q(\exp_q(x)) = x$. The displayed coefficients follow from the recursion: at order $2$, $\ell_2 + e_2 = 0$ gives $\ell_2 = -1/[2]_q$; at order $3$, $\ell_3 + 2e_2\ell_2 + e_3 = 0$. $\square$

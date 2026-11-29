@@ -1,3 +1,5 @@
+**Proof sketch.** The finiteness of the number of irreducible summands of $V^{\otimes n}$ is proved by semisimplicity; the collapse itself is not, since it requires a definition of the path-integral measure $\mathcal{D}\phi$ on paths valued in $V_{\mathrm{phys}}$ and a proof that this measure is supported on, and factors through, the irreducible summands $V_\lambda \otimes S_\lambda$.
+
 In Feynman's formulation, the transition amplitude between initial state
 $|\psi_i\rangle$ and final state $|\psi_f\rangle$ is
 

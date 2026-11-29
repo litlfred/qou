@@ -38,8 +38,38 @@ $\sum_{w} q^{2\,\mathrm{maj}(w) + \mathrm{content}(\lambda(w))}
 standard Young tableaux, $\sum_{\lambda \vdash n} f^{\lambda} = I(n)$ with
 $f^{\lambda} = \tilde f^{\lambda}(1)$ their number per shape.
 
-**Verification.** For $n = 3, 4$ the identity is also proved by deciding
-the exponent multisets from the computable RSK insertion; exact symbolic verification for $n \leq 8$ (all
-$764$ involutions at $n = 8$) has been carried out, and
-the transfer-operator reconstruction extends the exact cross-checks to
-$n \leq 16$ (hook side) and $n \leq 24$ (at $q = 1$). $\blacksquare$
+**Step 4 (polynomiality and degree).** $\tilde f^{\lambda}(q)$ has
+non-negative coefficients, lowest exponent $b(\lambda)$ (the quotient
+$[n]_q!/\prod_c[h(c)]_q$ is a polynomial with constant term $1$), and degree
+$b(\lambda) + \binom{n}{2} - \sum_c (h(c)-1) = b(\lambda) + \binom{n+1}{2} - \sum_c h(c)$.
+Hence the summand $q^{\mathrm{content}(\lambda)}\tilde f^{\lambda}(q^2)$ has
+lowest exponent $\mathrm{content}(\lambda) + 2b(\lambda) = b(\lambda) + b(\lambda') \geq 0$,
+so the common value is a polynomial, and highest exponent
+$$
+b(\lambda') - b(\lambda) + 2b(\lambda) + n(n+1) - 2\sum_c h(c) = n^2 - \sum_c h(c),
+$$
+using $\sum_c h(c) = b(\lambda) + b(\lambda') + n$. All coefficients are
+non-negative, so no cancellation occurs and the degree is
+$\max_\lambda\bigl(n^2 - \sum_c h(c)\bigr) = n^2 - H_{\min}(n)$.
+
+**Step 5 (the minimum).** The same identity gives
+$\sum_c h(c) = \sum_{(i,j)\in\lambda}(i + j - 1)$. Call $i+j-1$ the level of
+the cell $(i,j)$; the plane holds exactly $d$ cells of level $d$, hence at most
+$T_d$ cells of level $\leq d$. Listing the cells of any $\lambda \vdash n$ in
+increasing level, the $m$-th has level at least $\ell(m) = \min\{d : T_d \geq m\}$,
+so $\sum_c h(c) \geq \sum_{m=1}^{n}\ell(m)$. Equality holds for the diagram
+consisting of all cells of level $\leq k$ (the staircase $(k, \dots, 1)$,
+$T_k \leq n$ maximal) together with any $n - T_k$ cells of level $k+1$, which is
+again a Young diagram. Therefore
+$$
+H_{\min}(n) = \sum_{m=1}^{n}\ell(m) = \sum_{d \geq 1}\#\{m \leq n : \ell(m) \geq d\}
+= \sum_{k \geq 0,\; T_k \leq n-1}(n - T_k),
+$$
+since $\ell(m) \geq d$ exactly when $m > T_{d-1}$. The terms $k = 0, 1$ give
+$n + (n-1) = 2n - 1$ (for $n = 1$ only $k = 0$ occurs and the value $1$ agrees),
+which is the stated closed form. When $n = T_k$ the minimiser is the staircase
+and $H_{\min}(n) = \sum_{d=1}^{k} d\cdot d = k(k+1)(2k+1)/6$. Finally, with
+$K = \max\{k : T_k \leq n-1\} = \sqrt{2n} + O(1)$,
+$\sum_{k \leq K}(n - T_k) = nK - K^3/6 + O(K^2)$; the function $nK - K^3/6$
+has derivative $n - K^2/2 = O(\sqrt n)$ at $K = \sqrt{2n} + O(1)$, so the sum is
+$\sqrt{2}\,n^{3/2} - \tfrac{\sqrt 2}{3}n^{3/2} + O(n) = \tfrac{2\sqrt 2}{3}n^{3/2} + O(n)$. $\blacksquare$

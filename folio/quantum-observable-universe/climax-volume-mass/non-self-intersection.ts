@@ -7,6 +7,7 @@ export default corollary({
   },
   title: "Obstruction to self-intersection",
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration non_self_intersection returns the divergence of the Möbius energy as the field claim_energy_diverges of the context class NonSelfIntersectionContext, so it assumes the conclusion; a derivation of the divergence from the non-cocommutativity of the Hopf structure at $q \\neq 1$ is not formalised." },
     {
       kind: "note",
       date: "2026-08-23",

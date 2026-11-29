@@ -3050,6 +3050,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "earman1989" },
   { id: "fefferman1976" },
   { id: "lee1986" },
+  { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).

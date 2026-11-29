@@ -9,6 +9,7 @@ export default proposition({
   },
   uses: ["thm:wedderburn-mass-formula", "prop:confined-knot-binding"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `frobenius_s_classification` checks the products of $S$-eigenvalue tags $(+1)(+1)$, $(+1)(+1)$ and $(+1)(-1)$ on an enumerated type; that $\\Phi_2$, $\\Phi_3$ and $\\Phi_1^{+}$ have these eigenvalues under the antipode $S\\colon\\sigma \\leftrightarrow \\sigma^{-1}$ is not formalised by it." },
     {
       kind: "refined-framing",
       date: "2026-10-10",
