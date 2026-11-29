@@ -1,0 +1,11 @@
+---
+# qou-dhdn
+title: 'GAP: state Morita 2011 Thm 1 (Hahn-Exton connection formula) in Lean'
+status: todo
+type: task
+created_at: 2026-11-29T10:14:01Z
+updated_at: 2026-11-29T10:14:01Z
+parent: qou-5tog
+---
+
+Cited result arxiv-1105.1998v3#theorem:1 (eq. (4), p. 3). STATE-ONLY, low priority: the corpus (mass-theory/hahn-exton-connection-prior-art.md) cites it accurately as prior art and uses no step of it, and it is proved for 0<|q|<1 while the corpus works at q>1. A faithful statement needs four new definitions from Mathlib tsum/tprod/jacobiTheta2: infinite q-Pochhammer, 1phi1, theta_p, and Zhang's p-Laplace sum over a spiral. Proof is analytic (Borel-Laplace summation), out of reach. Note the extracted statement in library candidates.json drops the 1/(.)_inf prefactors and theta quotients. Full triage: /mnt/project-files/cited-results-lean-2026-11-28/triage-group1.md section 22.
