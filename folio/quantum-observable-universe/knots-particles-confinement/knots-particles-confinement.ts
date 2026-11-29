@@ -268,6 +268,13 @@ export default chapter({
         "dressed-particle",
         "dressed-particle-examples",
         "dressed-particle-properties",
+        "photon-pair-transfer",
+        "photon-pair-cubic",
+        "photon-pair-cubic-proof",
+        "q-normal",
+        "q-normal-perpendicular",
+        "q-normal-perpendicular-proof",
+        "photon-pair-polygon",
       ],
     }),
 

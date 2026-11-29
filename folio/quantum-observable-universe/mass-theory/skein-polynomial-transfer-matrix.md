@@ -1,6 +1,6 @@
-The aether parameter $q$ acts as the variable of the nuclear Skein polynomial. The transfer matrix product computes this polynomial in factored form without expansion.
+The :refterm[aether parameter]{#aether-parameter} $q$ acts as the variable of the nuclear Skein polynomial. The :refterm[transfer matrix]{#transfer-matrix-operator} product computes this polynomial in factored form without expansion.
 
-*Let $\mathcal{N}(Z, N)$ be a nucleus with $A = Z + N$ nucleons.
+*Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#stable-nucleus} with $A = Z + N$ nucleons.
 The Markov trace
 ([factorization theorem](#thm:markov-trace-factorization))*
 

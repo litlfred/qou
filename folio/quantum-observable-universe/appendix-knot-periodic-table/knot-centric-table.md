@@ -1,4 +1,4 @@
-The standard periodic table organizes elements by electron
+The standard periodic table organizes elements by :refterm[electron]{#electron-knot}
 configuration (rows = periods, columns = groups).  A
 **knot-centric periodic table** reorganizes by the underlying
 knot topology: nuclear Borromean shell structure and the electron
@@ -13,7 +13,7 @@ off an empirical table.
    ([shell-transition knot](#conj:shell-transition-knot)).
    Each row boundary is a magic number (stability pair).
 
-2. **Columns**: proton sub-shell filling order
+2. **Columns**: :refterm[proton]{#categorical-proton} sub-shell filling order
    (Mayer--Jensen), left to right, with sub-shells
    separated by gaps and elements filling sequentially
    by $Z$ within each sub-shell (the left-to-right
@@ -28,12 +28,12 @@ off an empirical table.
    eigenvalues of the photon-electron transfer matrix
    $T_{\gamma e}(q)$
    ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)):
-   at the aether parameter $q$, the larger eigenvalue
+   at the :refterm[aether parameter]{#aether-parameter} $q$, the larger eigenvalue
    $\lambda_+ \approx 1.1073$ governs shell energy scaling via a
    Chebyshev recurrence.
 
 3. **Color coding**: $k_\alpha$ (number of $\alpha$ sub-links
-   in the nucleus), magic-receptive status (whether the element
+   in the :refterm[nucleus]{#stable-nucleus}), magic-receptive status (whether the element
    is in a spin-orbit magic shell).
 
 **Row structure (nuclear side).**
@@ -75,7 +75,7 @@ The nuclear Skein polynomial
 $P_{\mathcal{N}}(q) = \prod_i \hat{V}_i(q)$
 ([Skein polynomial](#prop:skein-polynomial-transfer-matrix))
 is computed in factored form by $\binom{A}{2}$ matrix
-multiplications.  Beta decay shifts each crossing by the
+multiplications.  :refterm[Beta decay]{#beta-decay-skein} shifts each crossing by the
 universal matrix $\Delta_\beta(q)$
 ([beta decay matrix](#prop:beta-decay-transfer-matrix)),
 independent of partner nucleon type.
@@ -97,14 +97,14 @@ Each element displays:
 - **Symbol** and atomic number
 - **Nuclear knot**: $Z\mathcal{B}_3 \oplus N\mathcal{B}_3$
   with $k_\alpha$ sub-links highlighted
-- **Electron knot**: the level word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$
+- **:refterm[Electron knot]{#electron-knot}**: the level word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$
   of the outermost occupied shell, whose writhe $n + 2$ gives the shell $n$
 - **Transfer matrix data**: $\binom{A}{2}$ steps,
   $\deg P_{\mathcal{N}} \leq A^2 - 1$
 - **Shell eigenvalues**: dominant $\lambda_+^n$ and Chebyshev
   index at the element's outermost shell
 - **$N_{\mathrm{pred}}$ vs $N_{\mathrm{obs}}$**: predicted
-  and observed neutron number
+  and observed :refterm[neutron]{#categorical-neutron} number
 - **Magic-receptive indicator**: a row labelled
   *(magic-receptive)* indicates the element is in a
   spin-orbit magic shell

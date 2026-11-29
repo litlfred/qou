@@ -14,6 +14,9 @@
   "label": "def:hopf-diquark",
   "kind": "definition",
   "title": "Hopf diquark",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+  ],
   "tags": [
     "diquark",
     "hopf",
@@ -21,7 +24,10 @@
     "color-superconductivity",
     "color-antitriplet"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.HopfDiquark",
+  "defines": [
+    "hopf-diquark"
+  ],
+  "leanRef": "qou:QOU.Archimedean.HopfDiquark",
   "text": "hopf-diquark.md",
   "leanSource": "hopf-diquark.lean",
   "provenance": "authored"

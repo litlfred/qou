@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:q-reeb-flow-on-color-coords",
+  defines: ["q-reeb-flow-on-color-coords"],
   lean: {
     ref: "qou:QOU.Core.QReebFlowOnColorCoords",
     validation: "not_checked",

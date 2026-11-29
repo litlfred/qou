@@ -30,7 +30,7 @@
     "nv-1",
     "provable"
   ],
-  "leanRef": "qou:QOU.Core.WeakSpectralCompleteness.weak_spectral_completeness",
+  "leanRef": "qou:QOU.Conjectures.weak_spectral_completeness",
   "text": "weak-spectral-completeness.md",
   "provenance": "authored"
 }

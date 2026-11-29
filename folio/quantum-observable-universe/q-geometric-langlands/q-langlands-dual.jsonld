@@ -23,6 +23,9 @@
     "langlands-dual",
     "quantum-group"
   ],
+  "defines": [
+    "q-langlands-dual"
+  ],
   "leanRef": "qou:QOU.QLanglandsDual",
   "text": "q-langlands-dual.md",
   "leanSource": "q-langlands-dual.lean",

@@ -1,5 +1,5 @@
-The proton possesses quark content $\mathfrak{u}\mathfrak{u}\mathfrak{d}$;
-the neutron possesses $\mathfrak{u}\mathfrak{d}\mathfrak{d}$. At the quark
+The :refterm[proton]{#categorical-proton} possesses quark content $\mathfrak{u}\mathfrak{u}\mathfrak{d}$;
+the :refterm[neutron]{#categorical-neutron} possesses $\mathfrak{u}\mathfrak{d}\mathfrak{d}$. At the quark
 level, the crossing types evaluate as:
 
 - $\mathfrak{u}\mathfrak{u}$: same-type $\to \sigma$ (eigenvalue $q$).
@@ -29,7 +29,7 @@ $$
   \Delta m \approx 3.7445 \times 0.281509 \approx 1.0541 \;\mathrm{MeV}.
 $$
 
-$(\mathrm{H}_\alpha)$ is an assumption of this block; no derivation of it is on record. The corpus's derived hadronic scale $E_0 = m_e/(q(q-1))$, applied linearly to the restricted trace of the $\gamma\gamma$ nucleon, gives a different value.
+$(\mathrm{H}_\alpha)$ is an unproved hypothesis here; the derived hadronic scale $E_0 = m_e/(q(q-1))$, applied linearly to the restricted trace of the $\gamma\gamma$ nucleon, gives a different value.
 
 **Comparison with measurement.** The CODATA value is
 $m_{\mathfrak{n}} - m_{\mathfrak{p}} \approx 1.2933$ MeV, so the all-pairs model value at $z = q^3/(q^2+1)$ sits about $18.5\%$ below measurement (pairing adjacent strands only at $z = q^3/(q^2+1)$ gives a $-2.87\%$ residual instead; the all-pairs pairing is the construction stated above). $\square$

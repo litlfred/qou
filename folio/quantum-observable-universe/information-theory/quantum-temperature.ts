@@ -6,6 +6,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:quantum-temperature",
+  defines: ["quantum-temperature"],
   title: "Quantum temperature",
   tags: [
     "temperature",

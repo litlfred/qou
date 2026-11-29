@@ -1,4 +1,4 @@
-The **Breit-Wheeler process** ($\gamma\gamma \to e^-e^+$) creates an electron-positron pair from two real photons. The QOU encodes this vertex entirely within the Iwahori-Hecke algebra $H_n(R, q)$ acting on the exceptional divisor $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$.
+The **Breit-Wheeler process** ($\gamma\gamma \to e^-e^+$) creates an electron-positron pair from two real photons. The QOU encodes this vertex entirely within the Iwahori-Hecke algebra $H_n(R, q)$ acting on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$.
 
 ## Polarisation states as Hecke generators
 

@@ -25,7 +25,7 @@
     "linking-number",
     "back-reaction"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.hadron_q_self_correction",
+  "leanRef": "qou:QOU.Archimedean.hadron_q_self_correction",
   "text": "hadron-q-self-correction.md",
   "leanSource": "hadron-q-self-correction.lean",
   "provenance": "authored"

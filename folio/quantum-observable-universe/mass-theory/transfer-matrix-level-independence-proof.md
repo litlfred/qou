@@ -7,7 +7,7 @@ $\mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = P_{K_{\mathfrak{H}}}(q)$
 as exact elements of $H_N(q)$.
 
 **(2) Path independence on $\mathcal{S}_p$.**
-All braiding takes place within the exceptional divisor
+All braiding takes place within the :refterm[exceptional divisor]{#exceptional-divisor}
 ([vertex operators factor through $\mathcal{S}_p$](#prop:vertex-is-exceptional-divisor)).
 Two braiding operations $T_1, T_2$ that produce isotopy-equivalent
 configurations have braid words $\beta_1, \beta_2$ whose closures

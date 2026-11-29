@@ -1064,7 +1064,24 @@
         "severity": "minor",
         "evidence": "Full read (4-row Hecke-product table). Recomputed: terms (2), (3), (4) are products with the identity and reduce to their second factor unchanged - all correct."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "49572de62621",
+          "ts": "37ca17e04f69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:58.156Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:36:02.304Z"
+  "updated_at": "2026-11-28T22:22:58.156Z"
 }

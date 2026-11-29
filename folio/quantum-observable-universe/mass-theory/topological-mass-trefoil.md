@@ -1,5 +1,5 @@
 **Remark (topological mass evaluation).**
-*The two mass scales attached to the trefoil $\tau(2,3)$ (electron knot) and the figure-eight $4_1$ (Higgs knot) are evaluated.*
+*The two mass scales attached to the trefoil $\tau(2,3)$ (:refterm[electron knot]{#electron-knot}) and the figure-eight $4_1$ (Higgs knot) are evaluated.*
 
 The trefoil is a non-hyperbolic torus knot: its complement is Seifert-fibered, so its hyperbolic volume — and with it any volume-route mass — vanishes ([torus-knot zero volume via Reeb](#rem:torus-knot-zero-volume-via-reeb)). The exclusion is not merely geometric. The colored Jones asymptotics of a torus knot contain no volume-type limit at all: the Kashaev-point growth is polynomial, and the deformed limit degenerates to the inverse Alexander polynomial on one side of the real axis and a pure Chern–Simons phase on the other \cite{murakami2004a}. The quantum-dilogarithm value
 
@@ -7,7 +7,7 @@ $$
   \frac{\mathrm{Li}_2(q^{-2})}{\hbar_q^{2}} \approx 112
 $$
 
-is therefore not an analytic continuation of the volume. It survives only as the natural-units rendering of the electron mass unit (CAL-1): the electron scale is a calibration input, not a trefoil volume prediction.
+is therefore not an analytic continuation of the volume. It survives only as the natural-units rendering of the :refterm[electron]{#electron-knot} mass unit (CAL-1): the electron scale is a calibration input, not a trefoil volume prediction.
 
 The figure-eight is hyperbolic, and its volume mass is genuine:
 

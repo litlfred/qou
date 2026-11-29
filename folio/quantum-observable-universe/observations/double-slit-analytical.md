@@ -1,9 +1,9 @@
 This analytical plotter evaluates the interference intensity envelope for the $q$-deformed double-slit geometry across two scattering modes:
 
 1. **Mode 1 (Massive particle)**: $q$-harmonic form scattering.
-2. **Mode 2 (Photon)**: Julia-set envelope scattering.
+2. **Mode 2 (:refterm[Photon]{#photon})**: Julia-set envelope scattering.
 
-**Default view and parameter-free vacuum prediction**: Extending earlier electrostatic-biprism single-electron buildup demonstrations by Pier Giorgio Merli, Gian Franco Missiroli, and Giulio Pozzi \cite{merli-missiroli-pozzi1976} and by Akira Tonomura, Junji Endo, Tsuyoshi Matsuda, Takeshi Kawasaki, and Hiroshi Ezawa \cite{tonomura1989}, the $600\;\mathrm{eV}$ electron diffraction experiment of Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan \cite{bach2013} combines nano-fabricated gold-coated silicon double slits with single-electron recording. Across the slit aperture, the [local aether $q$](#prop:local-aether-q) profile relaxes to $q_{\mathrm{local}}(y) \to 1$ in exterior vacuum and departs from unity only within the evanescent Yukawa or Compton boundary layers of the two slit walls at $y = \pm a / 2$:
+**Default view and parameter-free vacuum prediction**: Extending earlier electrostatic-biprism single-electron buildup demonstrations by Pier Giorgio Merli, Gian Franco Missiroli, and Giulio Pozzi \cite{merli-missiroli-pozzi1976} and by Akira Tonomura, Junji Endo, Tsuyoshi Matsuda, Takeshi Kawasaki, and Hiroshi Ezawa \cite{tonomura1989}, the $600\;\mathrm{eV}$ :refterm[electron]{#electron-knot} diffraction experiment of Roger Bach, Damian Pope, Sy-Hwang Liou, and Herman Batelaan \cite{bach2013} combines nano-fabricated gold-coated silicon double slits with single-electron recording. Across the slit aperture, the [local aether $q$](#prop:local-aether-q) profile relaxes to $q_{\mathrm{local}}(y) \to 1$ in exterior vacuum and departs from unity only within the evanescent Yukawa or Compton boundary layers of the two slit walls at $y = \pm a / 2$:
 
 $$
   q_{\mathrm{local}}(y) - 1
@@ -32,7 +32,7 @@ with electromagnetic vertex projection reducing the electronic tail further to $
 
 **Parameters**:
 
-- $q$ --- aether parameter ($q = 1$ in exterior vacuum; slider explores illustrative $q > 1$ deformations)
+- $q$ --- :refterm[aether parameter]{#aether-parameter} ($q = 1$ in exterior vacuum; slider explores illustrative $q > 1$ deformations)
 - $a$ --- slit width
 - $d$ --- slit separation
 - $\lambda$ --- de Broglie wavelength

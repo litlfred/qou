@@ -1,0 +1,24 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "161008425v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "852de8cbbb9af0dd6a828157e9420a18d772dfce1f5c7fb8527a1fb984a0c7bc",
+  "file": "1610.08425v1.pdf"
+ },
+ "provenance": {
+  "title": "Nature does not rely on long-lived electronic quantum coherence for photosynthetic energy transfer",
+  "authors": null,
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

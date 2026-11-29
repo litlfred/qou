@@ -200,8 +200,8 @@ theorem coloredJonesTrefoil_one {w : K} (hw : w ≠ 0) (h4 : w ^ 4 ≠ 1) :
       simp only [inv_mul_cancel₀ hw2] at this
       exact this
     rw [← this]; ring
-  have hq1 : qInt (w ^ 2) 1 = 1 := by
-    rw [qInt, pow_one]; exact div_self hv
+  have hq1 : qIntBal (w ^ 2) 1 = 1 := by
+    rw [qIntBal, pow_one]; exact div_self hv
   simp [coloredJonesTrefoil, twistEigenvalue, hq1]
 
 open QCalculus.HabiroSeries in

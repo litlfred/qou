@@ -36,7 +36,7 @@
     "axiom-class",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.Kashaev.VolumeConjecture",
+  "leanRef": "qou:QOU.Kashaev.VolumeConjecture",
   "text": "kashaev-volume-conjecture.md",
   "leanSource": "kashaev-volume-conjecture.lean",
   "provenance": "authored"

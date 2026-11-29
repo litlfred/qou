@@ -1,4 +1,4 @@
-At the aether level, the spectral and automorphic sides of the
+At the :refterm[aether]{#aether} level, the spectral and automorphic sides of the
 Langlands correspondence are tied together by a single chain of
 constructions.  The mutant-Jones / Bloch-group bridge carries the
 aether side into the cyclotomic $L$-value decomposition, which

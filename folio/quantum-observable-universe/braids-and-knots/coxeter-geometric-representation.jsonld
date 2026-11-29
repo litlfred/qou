@@ -29,7 +29,7 @@
     "chebyshev",
     "hecke-algebra"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.CoxeterGeometricRepresentationFull.simple_injective",
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.simple_injective",
   "text": "coxeter-geometric-representation.md",
   "provenance": "authored"
 }

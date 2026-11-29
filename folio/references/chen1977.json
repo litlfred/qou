@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen1977",
+  "library": {
+    "docId": "chen-1977-iterated-path-integrals",
+    "dir": "library/chen-1977-iterated-path-integrals",
+    "pdf": "library/chen-1977-iterated-path-integrals/chen-1977-iterated-path-integrals.pdf",
+    "stage": "candidates",
+    "pages": 49,
+    "sections": 9
+  },
+  "type": "article-journal",
+  "title": "Iterated path integrals",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Kuo-Tsai"
+    }
+  ],
+  "container-title": "Bulletin of the American Mathematical Society",
+  "volume": "83",
+  "issue": "5",
+  "page": "831-879",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9904-1977-14320-6",
+  "URL": "https://www.ams.org/journals/bull/1977-83-05/S0002-9904-1977-14320-6/S0002-9904-1977-14320-6.pdf",
+  "note": "PDF library/chen-1977-iterated-path-integrals/ — AMS open-access survey of iterated path integrals, shuffle Hopf algebras, formal power series connections (transport = iterated-integral exponential of a Lie-valued 1-form), and loop-space cohomology (Pillar 1, bean qou-oaex)."
+}

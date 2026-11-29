@@ -10,4 +10,5 @@ export default example({
     "ex:reeb-decomposition",
     "def:categorical-instanton",
   ],
+  cites: ["dragomir-tomassini2006", "boyer-galicki1999"],
 });

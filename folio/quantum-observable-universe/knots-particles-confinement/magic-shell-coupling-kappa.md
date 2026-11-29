@@ -1,4 +1,4 @@
-*Let $q$ be an aether parameter and $m_e$ a mass scale. The **expression $\kappa_{\mathrm{closed}}$** is*
+*Let $q$ be an :refterm[aether parameter]{#aether-parameter} and $m_e$ a mass scale. The **:defterm[expression $\kappa_{\mathrm{closed}}$]{#magic-shell-coupling-kappa}** is*
 
 $$
   \kappa_{\mathrm{closed}}(q, m_e)

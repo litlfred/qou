@@ -27,7 +27,10 @@
     "bar-involution",
     "sector"
   ],
-  "leanRef": "qou:QOU.Confinement.Interactions.SectorTaxonomy.Sector",
+  "defines": [
+    "interaction-sector-taxonomy"
+  ],
+  "leanRef": "qou:QOU.QBeta.PairReadoutTensorReduction.Sector",
   "text": "interaction-sector-taxonomy.md",
   "leanSource": "interaction-sector-taxonomy.lean",
   "provenance": "authored"

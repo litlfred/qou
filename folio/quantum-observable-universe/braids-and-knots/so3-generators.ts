@@ -2,7 +2,8 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:so3-generators",
-  lean: { ref: "qou:QOU.StandardModel.PathIntegrals.SO3Generators", validation: "not_checked" },
+  defines: ["so3-generators"],
+  lean: { ref: "qou:QOU.PathIntegrals.SO3Generators", validation: "not_checked" },
   title: "$\\mathrm{SO}(3)$ generators",
   tags: ["so3", "rotation-group"],
   uses: ["def:su2-generators"],

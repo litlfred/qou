@@ -7,13 +7,13 @@ export default proposition({
   uses: [],
   defines: [],
   tags: ["normalization", "no-fitting", "uniqueness", "binding", "alpha-shift"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.BraidKnot.binding_unique_via_alpha_shift" },
+  lean: { ref: "qou:QOU.BraidKnot.binding_unique_via_alpha_shift" },
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): *formula (`prop:alpha-shift-torus-knot`).*\n\nrationale, the Lean structure, and the remaining open math" },
     {
       kind: "deprecated",
       date: "2026-09-05",
-      body: "Retired as a knot-selection route by owner ruling 2026-09-05. See docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md.",
+      body: "Retired as a knot-selection route by owner ruling 2026-09-05 (kept for the historical record, not as a live binding route; editorial status banner relocated from prose on 2026-11-28 per `s8ho` / one-voice rules). See docs/audits/2026-09-05-binding-route-consolidation-no-knot-selection.md.",
     },
     {
       kind: "status",

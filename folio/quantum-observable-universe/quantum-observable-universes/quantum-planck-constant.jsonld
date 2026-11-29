@@ -21,6 +21,9 @@
     "planck",
     "deformation"
   ],
+  "defines": [
+    "quantum-planck-constant"
+  ],
   "leanRef": "qou:QOU.quantumPlanckConstant",
   "text": "quantum-planck-constant.md",
   "leanSource": "quantum-planck-constant.lean",

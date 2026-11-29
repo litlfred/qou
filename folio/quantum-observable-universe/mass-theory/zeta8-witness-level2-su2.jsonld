@@ -32,7 +32,7 @@
     "1ppQ",
     "categorical-witness"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.Zeta8Witness.qInt_four_eq_zero",
+  "leanRef": "qou:QOU.BraidKnot.Zeta8Witness.qInt_four_eq_zero",
   "text": "zeta8-witness-level2-su2.md",
   "leanSource": "zeta8-witness-level2-su2.lean",
   "provenance": "authored"

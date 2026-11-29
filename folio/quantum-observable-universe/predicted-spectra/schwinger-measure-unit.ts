@@ -19,6 +19,7 @@ import { definition } from "../../schema/builders";
  */
 export default definition({
   label: "def:schwinger-measure-unit",
+  defines: ["schwinger-measure-unit"],
   title: "Schwinger proper-time measure and its unit $\\varsigma$",
   lean: {
     ref: "qou:QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density",

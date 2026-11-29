@@ -16,6 +16,7 @@ export default proposition({
     "def:demand-profile",
     "prop:torus-embeddable-complete",
     "def:crossing-energy",
+    "prop:operator-selection-lp",
   ],
   computation: {
     engine: "python+mpmath",

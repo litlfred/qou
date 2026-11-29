@@ -9,6 +9,7 @@ export default definition({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:co-molecular-braid",
+  defines: ["co-molecular-braid"],
   title: "Carbon monoxide $CO$ as a molecular braid",
   lean: { ref: "qou:QOU.Molecular.COBraid",
     validation: "not_checked",

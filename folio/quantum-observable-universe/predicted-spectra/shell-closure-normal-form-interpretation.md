@@ -1,4 +1,4 @@
-The Gröbner--Shirshov normal form $\mathcal{N}(p, n)$ of a nucleus built by sequential Hopf linking ([nuclear Gröbner--Shirshov reduction](#prop:nuclear-groebner-reduction)) exhibits a **shell closure signature** for doubly-magic configurations.
+The Gröbner--Shirshov normal form $\mathcal{N}(p, n)$ of a :refterm[nucleus]{#stable-nucleus} built by sequential Hopf linking ([nuclear Gröbner--Shirshov reduction](#prop:nuclear-groebner-reduction)) exhibits a **shell closure signature** for doubly-magic configurations.
 
 The Poincaré palindrome at $(p, p)$ nuclei forces the Gröbner--Shirshov normal form to fill the **entire Bruhat lattice of $S_{2p}$ symmetrically**. Every reduced word of length $\ell$ pairs with a reduced word of length $L - \ell$ having matching coefficient magnitude. This forms the algebraic signature of **complete shell filling**. All available crossing configurations within the shell are occupied. The structure is invariant under the Bruhat duality $w \mapsto w_0 w$, where $w_0$ is the longest element of $S_{2p}$.
 

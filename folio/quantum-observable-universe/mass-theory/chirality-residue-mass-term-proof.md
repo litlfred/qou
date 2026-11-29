@@ -21,7 +21,7 @@ kernel is the gauge-invariant background that survives the
 GB-filtration spectral-sequence collapse — the categorical analogue
 of the gluon-condensate vacuum.*
 
-**canonical witness (atomic isotopes).**
+**canonical witness (atomic :refterm[isotopes]{#isotope-knot}).**
 
 *The q-deformed Wedderburn-weighted character contribution from
 chirality cells is computed in
@@ -53,7 +53,7 @@ with the **Wigner $np$-pairing** Bethe--Weizsäcker term
 ([Wigner $np$ pairing](#prop:wigner-np-pairing)).
 This proposition therefore makes the
 $\lambda_{\mathrm{Wigner}}$ contribution constructible from the
-q-deformed Wedderburn-weighted character data of an atomic braid,
+q-deformed Wedderburn-weighted character data of an :refterm[atomic braid]{#atomic-braid},
 with no fitting input.*
 
 **Plancherel-boundedness of the chirality sub-sum.**
@@ -72,7 +72,7 @@ $\mathfrak{m}^{\mathrm{chir}}_{q,\mathcal{K}}$ is convergent.*
 
 *Remark.* This proposition is a structural refinement of the unified mass formula. No new analytic content is added; the split exists by inspection.  The canonical witness shows that the chirality channel
 is small in absolute terms (~3% of $B_\mathrm{nucl}$ at $^4$He) but
-is the dominant contribution at deep curvature-rank strata.  This
+is the dominant contribution at deep :refterm[curvature-rank]{#curvature-rank} strata.  This
 provides direct empirical access to the $D_q^2 = 0$ kernel from
 nuclear binding data, and supplies the constructive form for the
 $\lambda_{\mathrm{Wigner}}$ Bethe--Weizsäcker coefficient via

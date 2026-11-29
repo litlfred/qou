@@ -13,7 +13,7 @@
   ],
   "label": "tbl:w-boson-mass-discrepancy-table4-data",
   "kind": "table",
-  "title": "Data table 4 from rem:w-boson-mass-discrepancy",
+  "title": "Collider $W$-boson mass measurements across $p\\bar{p}$ and $pp$ experiments",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-w-boson-mass-discrepancy"
   ],

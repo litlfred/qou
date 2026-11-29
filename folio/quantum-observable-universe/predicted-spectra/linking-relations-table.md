@@ -1,4 +1,4 @@
-Three operations construct every particle from the seven torus knot generators: Hopf linking ($\oplus$), Skein crossing change ($\sigma$), and color-tube linking ($[\cdot]_p$). This table records the result of each operation applied to pairs of building block knots.
+Three operations construct every particle from the seven :refterm[torus knot generators]{#torus-knot-generators}: Hopf linking ($\oplus$), Skein crossing change ($\sigma$), and color-tube linking ($[\cdot]_p$). This table records the result of each operation applied to pairs of building block knots.
 
 ## Table 1: Hopf linking $K_1 \oplus K_2$
 

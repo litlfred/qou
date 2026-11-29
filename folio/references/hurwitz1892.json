@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hurwitz1892",
+  "type": "article-journal",
+  "title": "Ueber algebraische Gebilde mit eindeutigen Transformationen in sich",
+  "author": [
+    {
+      "family": "Hurwitz",
+      "given": "A."
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "issued": {
+    "date-parts": [
+      [
+        1892
+      ]
+    ]
+  },
+  "volume": "41",
+  "issue": "3",
+  "page": "403-442",
+  "DOI": "10.1007/BF01443420"
+}

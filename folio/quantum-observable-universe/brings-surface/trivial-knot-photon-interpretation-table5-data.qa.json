@@ -1063,7 +1063,24 @@
         "severity": "minor",
         "evidence": "Full read (6-row channel-summary table). All six channel coefficients re-derived by expanding the full product of the two 4-term photon states and collecting: gamma = 1 + phi_0 psi_0 + phi_1 psi_1; sigma_0 = phi_0 + psi_0 + phi_0 psi_0 h + phi_01 psi_1; sigma_1 = phi_1 + psi_1 + phi_1 psi_1 h + phi_0 psi_01; L_+ = phi_01 + psi_01 + phi_0 psi_1 + h(phi_0 psi_01 + phi_01 psi_1); L_- = phi_1 psi_0 + phi_01 psi_01; e^- = phi_01 psi_0 + phi_1 psi_01 + phi_01 psi_01 h. Every coefficient AND every contributing-term list matches. No prose trap constructions."
       }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "4f03b7a80979",
+          "ts": "5a72d3994d77"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:58.386Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
     ]
   },
-  "updated_at": "2026-08-22T06:36:03.859Z"
+  "updated_at": "2026-11-28T22:22:58.386Z"
 }

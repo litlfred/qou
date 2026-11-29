@@ -10,6 +10,7 @@ export default definition({
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): *The threading link of step 5 emerges from the LP dual as the optimal configuration for the remaining 6 electrons, rather than being postulated.*" },
   ],
   label: "def:benzene-molecular-braid",
+  defines: ["benzene-molecular-braid"],
   title: "Benzene $C_6H_6$ as a molecular braid",
   lean: { ref: "qou:QOU.Molecular.BenzeneBraid",
     validation: "not_checked",

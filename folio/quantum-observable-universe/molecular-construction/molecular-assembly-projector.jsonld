@@ -26,6 +26,9 @@
     "delocalization",
     "q-young-symmetrizer"
   ],
+  "defines": [
+    "molecular-assembly-projector"
+  ],
   "leanRef": "qou:QOU.Molecular.AssemblyProjector",
   "text": "molecular-assembly-projector.md",
   "leanSource": "molecular-assembly-projector.lean",

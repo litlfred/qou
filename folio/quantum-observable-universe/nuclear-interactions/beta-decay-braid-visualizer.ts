@@ -15,7 +15,7 @@ export default simulator({
     "skein-relation",
     "interactive",
   ],
-  uses: ["def:categorical-neutron"],
+  uses: ["def:categorical-neutron", "def:transfer-matrix-operator"],
   html: "simulators/beta_decay_braid.html",
   defaultView: {
     name: "default",

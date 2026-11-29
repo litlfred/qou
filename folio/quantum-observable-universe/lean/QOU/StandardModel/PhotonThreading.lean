@@ -1,6 +1,6 @@
 import QOU.Core.Basic
 import QOU.Core.QuantumObservableUniverse
-import UGB.GrobnerShirshov.HeckeGS
+import QOU.GrobnerShirshov.HeckeGS
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
@@ -40,7 +40,7 @@ is defined by the GS normal form, not by the witness.
 namespace QOU.PhotonThreading
 
 open QOU
-open UGB.GrobnerShirshov.Hecke
+open QOU.GrobnerShirshov.Hecke
 
 /-! ## Braid word -/
 

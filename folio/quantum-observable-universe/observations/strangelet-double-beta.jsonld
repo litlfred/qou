@@ -27,7 +27,7 @@
     "electromagnetic-signature",
     "falsifiability"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.strangelet_double_beta",
+  "leanRef": "qou:QOU.Archimedean.strangelet_double_beta",
   "text": "strangelet-double-beta.md",
   "leanSource": "strangelet-double-beta.lean",
   "provenance": "authored"

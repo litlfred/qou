@@ -18,7 +18,7 @@ W_{\mathrm{alt}} \cdot \chi_{\mathrm{alt}}
 = W_{\mathrm{sym}}(\chi_{\mathrm{sym}} + \chi_{\mathrm{alt}}) = 0$.
 
 The standard-representation volume $z - h_{\mathrm{A}}/2$ follows from the
-transfer matrix with initial condition $(a_0, b_0) = (0, 1)$:
+:refterm[transfer matrix]{#transfer-matrix-operator} with initial condition $(a_0, b_0) = (0, 1)$:
 $(a, b) = (1, -h_{\mathrm{A}}/2)$, giving
 $\chi_{\mathrm{std}} = z \cdot 1 + (-h_{\mathrm{A}}/2) = z - h_{\mathrm{A}}/2$.
 

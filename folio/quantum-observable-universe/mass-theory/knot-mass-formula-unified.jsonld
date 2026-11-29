@@ -16,7 +16,8 @@
   "title": "Unified mass formula: tower + Frobenius co-Casimir correction",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",
-    "papers/quantum-observable-universe/blocks/conj-knot-factor-frobenius-pairing"
+    "papers/quantum-observable-universe/blocks/conj-knot-factor-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/prop-atomic-mass-gb-nf"
   ],
   "cites": [
     "references/kassel1995"

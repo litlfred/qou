@@ -14,7 +14,7 @@ $$
   |\mathrm{Branch}(\pi)| = 2g(X) + 2.
 $$
 
-The size is even. Condition (ii) forces $g \geq 2$. A sphere has $\mathrm{Aut}(\mathbb{P}^1) = \mathrm{PGL}_2$ which admits $\mathbb{Z}_5$, but a sphere is excluded from the hyperelliptic indexing $g \geq 2$. Thus, the size is at least 6. The smallest admissible $|\mathrm{Branch}(\pi)|$ in the list that is even and at least 6 is exactly 6. This implies $g = 2$.
+The size is even. Condition (ii) forces $g \geq 2$. A sphere has $\mathrm{Aut}(\mathbb{P}^1) = \mathrm{PGL}_2$ which admits $\mathbb{Z}_5$, but a sphere is excluded from the :refterm[hyperelliptic]{#hyperelliptic-quintic} indexing $g \geq 2$. Thus, the size is at least 6. The smallest admissible $|\mathrm{Branch}(\pi)|$ in the list that is even and at least 6 is exactly 6. This implies $g = 2$.
 
 A $\bar\phi$-invariant set of size 6 decomposes uniquely into one size-5 orbit and one fixed point. (No other solution to $6 = 5a + b$ exists for $a, b \geq 0$ and $b \leq 2$.) The branch divisor is therefore:
 

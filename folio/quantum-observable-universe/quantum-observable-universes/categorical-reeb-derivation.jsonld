@@ -27,7 +27,10 @@
     "observer-drift",
     "contact-geometry"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.CategoricalReebDerivation",
+  "defines": [
+    "categorical-reeb-derivation"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation",
   "text": "categorical-reeb-derivation.md",
   "leanSource": "categorical-reeb-derivation.lean",
   "provenance": "authored"

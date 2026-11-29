@@ -1,7 +1,7 @@
 The grouplike $\exp_q(-s\cdot) \in G(\mathcal{H}_q)$ exists by
 (existence of $\exp_q$, proved later in this chapter).  The Markov
 trace $\mathrm{tr}_M \colon \mathrm{End}_{\mathbf{C}}(A) \to \mathbf{1}$
-exists by the rigid structure and Frobenius pairing.  For each $s$,
+exists by the rigid structure and :refterm[Frobenius pairing]{#frobenius-pairing}.  For each $s$,
 the morphism
 $\mathcal{L}[f](s) = \mathrm{tr}_M(\exp_q(-s\cdot) \cdot f)$ is
 therefore a well-defined element of $\mathrm{Hom}(\mathbf{1}, A)$.

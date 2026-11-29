@@ -26,6 +26,9 @@
     "circulant",
     "cyclic"
   ],
+  "defines": [
+    "molecular-hopf-ring"
+  ],
   "leanRef": "qou:QOU.Organic.MolecularHopfRing",
   "text": "molecular-hopf-ring.md",
   "leanSource": "molecular-hopf-ring.lean",

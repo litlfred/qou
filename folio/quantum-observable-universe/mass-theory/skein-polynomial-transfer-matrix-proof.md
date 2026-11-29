@@ -19,7 +19,7 @@ $\det T = -1$ is a theorem (consequence of the Hecke relation
 $\sigma^2 = (q - q^{-1})\sigma + 1$, which forces eigenvalues
 $q, -q^{-1}$ with product $-1$), not an assumption.
 
-The transfer matrix at each crossing:
+The :refterm[transfer matrix]{#transfer-matrix-operator} at each crossing:
 
 $$
   T_j(q) = 
@@ -88,7 +88,7 @@ The parameter $q$ plays three roles simultaneously:
 |------|-------------|
 | Algebraic | Deformation parameter of $H_A(q)$: $T^2 = (q - q^{-1})T + 1$ |
 | Topological | Variable of the Skein polynomial $P_{\mathcal{N}}(q)$ |
-| Physical | Aether parameter $q$ from $\chi_{\mathrm{eu}}(M_0) = -6$ |
+| Physical | :refterm[Aether parameter]{#aether-parameter} $q$ from $\chi_{\mathrm{eu}}(M_0) = -6$ |
 
 These are not three different objects — they are the **same $q$**.
 The Hecke relation generates the polynomial; the Markov trace
@@ -97,7 +97,7 @@ topological invariant to the physical energy.
 
 **Degree bounds for specific nuclei.**
 
-| Nucleus | $A$ | $\binom{A}{2}$ steps | $\operatorname{span} N_{\mathcal{N}} \leq$ |
+| :refterm[Nucleus]{#stable-nucleus} | $A$ | $\binom{A}{2}$ steps | $\operatorname{span} N_{\mathcal{N}} \leq$ |
 |---------|-----|:---:|:---:|
 | ${}^{2}\mathrm{H}$ | 2 | 1 | 5 |
 | ${}^{3}\mathrm{H}$ | 3 | 3 | 12 |
@@ -109,7 +109,7 @@ topological invariant to the physical energy.
 
 All evaluated in milliseconds.
 
-**Consequence for beta decay.**
+**Consequence for :refterm[beta decay]{#beta-decay-skein}.**
 
 The $Q$-value is the ratio
 of two Skein polynomials evaluated at the aether parameter $q$:

@@ -1781,6 +1781,16 @@
       "scriptExists": true
     },
     {
+      "script": "computations/probes/uq_sl2_hochschild_obstruction_probe.py",
+      "witnesses": [
+        "computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json"
+      ],
+      "blocks": [
+        "folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.ts"
+      ],
+      "scriptExists": true
+    },
+    {
       "script": "computations/probes/w6_inhomogeneous_lepton_resolvent/w6_inhomogeneous_lepton_resolvent_probe.py",
       "witnesses": [
         "computations/per-observable-100x-status.witness.json",

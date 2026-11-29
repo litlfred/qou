@@ -17,7 +17,7 @@ $\mathfrak{s} \leftarrow T_{2,5}^{\sigma}$, $\mathfrak{c} \leftarrow T_{2,5}$,
 $\mathfrak{b} \leftarrow T_{2,7}^{\sigma}$, $\mathfrak{t} \leftarrow T_{3,4}$.
 
 **Nucleon shorthand.** 
-The proton and neutron are color-tube-linked triples bound by Hopf links:
+The :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} are color-tube-linked triples bound by Hopf links:
 
 $$
   \mathfrak{p} =  [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus \mathcal{L}_H,
@@ -26,7 +26,7 @@ $$
 $$
 
 **Nuclear composites.**
-Nuclear composites are iterated Hopf linkings of nucleons. For a nucleus with $Z$ protons and $N$ neutrons:
+Nuclear composites are iterated Hopf linkings of nucleons. For a :refterm[nucleus]{#stable-nucleus} with $Z$ protons and $N$ neutrons:
 
 $$
   {}^A_Z\!\mathcal{K}
@@ -55,11 +55,11 @@ This table lists each particle's knot content in the compact notation. The conte
 See [Table 2](#tbl:knot-formula-table-table2-data).
 
 *Fundamental bosons* (links, 2 components).
-The fermion--boson decomposition assigns bosons to the even-$n$ members of the $T(2,n)$ family:
+The :refterm[fermion--boson decomposition]{#fermion-boson-decomposition} assigns bosons to the even-$n$ members of the $T(2,n)$ family:
 
 See [Table 3](#tbl:knot-formula-table-table3-data).
 
-The Higgs *field* (mass mechanism) is the figure-eight knot $4_1$ ($\mathrm{Vol} = 2.0299$, amphichiral: $H = H^{\sigma}$). The Higgs *boson* excitation ($\approx 125$ GeV) is the torus link $T(2,8)$. This link is the unique genus-$3$ link spanning all three exceptional divisors on Bring's surface.
+The Higgs *field* (mass mechanism) is the figure-eight knot $4_1$ ($\mathrm{Vol} = 2.0299$, amphichiral: $H = H^{\sigma}$). The Higgs *boson* excitation ($\approx 125$ GeV) is the torus link $T(2,8)$. This link is the unique genus-$3$ link spanning all three exceptional divisors on :refterm[Bring's surface]{#brings-surface}.
 
 *Hadrons.*
 

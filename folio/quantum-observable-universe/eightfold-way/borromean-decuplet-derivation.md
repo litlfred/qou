@@ -34,7 +34,7 @@ $e_{(3)} = \sum_{\sigma \in S_3} T_\sigma$, which --- once normalized ---
 projects onto the subspace where all three strands are interchangeable.
 The normalization is not bookkeeping: $e_{(3)}$ satisfies
 $e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{\ell(\sigma)}$,
-equal to $|S_3| = 6$ in the classical limit, so $e_{(3)}$ is idempotent
+equal to $|S_3| = 6$ in the :refterm[classical limit]{#classical-limit-functor}, so $e_{(3)}$ is idempotent
 only after division by $c$ and the symmetric channel is identifiable with
 $\mathrm{Sym}^3$ only where $c$ is invertible.  In characteristic $2$ or
 $3$ it is not, and the identification fails.
@@ -67,7 +67,7 @@ selection rule.  This is recorded as an open item in
 
 **Octet versus decuplet and quantum dimension balance.**
 The mixed partition $\lambda = (2,1)$ gives the $8$-dimensional
-baryon octet (proton, neutron, $\Sigma$, $\Lambda$, $\Xi$).  The
+baryon octet (:refterm[proton]{#categorical-proton}, :refterm[neutron]{#categorical-neutron}, $\Sigma$, $\Lambda$, $\Xi$).  The
 antisymmetric partition $\lambda = (1^3)$ gives the singlet.  The
 distinction between octet and decuplet is entirely carried by the
 Hecke module: the $S^{(3)}$ projector (one-dimensional) selects the

@@ -59,7 +59,7 @@ numerical identification and live outside this file; the regulator belongs under
 dropped and which cusp curve is added); the class `∑ [z_i]` does not. That the
 `Φ_b` state integral has the saddle equations `1 − z = z^{−B⁻¹A}` is cited, not proved.
 
--- Ref: [dimofte-garoufalidis2013] Dimofte, Garoufalidis, The quantum content of the gluing equations, Geom. Topol. 17 (2013) 1253-1315.
+-- Ref: [dimofte-garoufalidis-2013] Dimofte, Garoufalidis, The quantum content of the gluing equations, Geom. Topol. 17 (2013) 1253-1315, Defn. 1.1 & §§2.2–2.3.
 -- Ref: [andersen-kashaev2014] Andersen, Kashaev, A TQFT from quantum Teichmüller theory, Comm. Math. Phys. 330 (2014) 887-934.
 -- Ref: [gueritaud2006] Guéritaud, On canonical triangulations of once-punctured torus bundles and two-bridge link complements, Geom. Topol. 10 (2006) 1239-1284.
 -- Ref: [nahm2007] Nahm, Conformal field theory and torsion elements of the Bloch group, in Frontiers in Number Theory, Physics and Geometry II (2007) 67-132.

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "walls1995",
+  "library": {
+    "docId": "nist-1086-walls1995",
+    "dir": "library/nist-1086-walls1995",
+    "pdf": "library/nist-1086-walls1995/nist-1086-walls1995.pdf",
+    "stage": "candidates",
+    "pages": 20,
+    "sections": 20
+  },
+  "type": "paper-conference",
+  "title": "The quest to understand and reduce 1/f noise in amplifiers and BAW quartz oscillators",
+  "author": [
+    {
+      "family": "Walls",
+      "given": "Fred L."
+    }
+  ],
+  "container-title": "Proceedings of the 9th European Frequency and Time Forum (EFTF)",
+  "page": "227-240",
+  "publisher": "National Institute of Standards and Technology",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "URL": "https://tf.nist.gov/general/pdf/1086.pdf",
+  "note": "Held at library/nist-1086-walls1995/ — US Government open-access NIST Time and Frequency Paper 1086 (verified directly from PDF title/author: Fred L. Walls, NIST Boulder, 1995, distinct from Vig & Walls 1995 IEEE UFFC survey; bean qou-oamr)."
+}

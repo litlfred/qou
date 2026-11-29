@@ -1,0 +1,303 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-cond-mat-0407325v1",
+ "source": {
+  "file": "0407325v1.pdf",
+  "sha256": "0ec28195e5ddb1cd46e6982f6a0f35a4eac2efe2bd2e06aecd257f3cffa82aa4",
+  "bytes": 655175,
+  "pages": 8,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-11-28T21:38:52Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "cond-mat/0407325",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "13 Jul 2004"
+  },
+  "doi": null,
+  "title": "arXiv:cond-mat/0407325v1 [cond-mat.mes-hall] 13 Jul 2004",
+  "authors_raw": "A. Wallraff, D. Schuster, A. Blais, L. Frunzio, R.-S. Huang,\u2217J. Majer, S. Kumar, S. M. Girvin, and R. J. Schoelkopf",
+  "title_lines": [
+   "Circuit Quantum Electrodynamics:",
+   "Coherent Coupling of a Single Photon to a Cooper Pair Box"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Title": "arXiv:cond-mat/0407325v1  [cond-mat.mes-hall]  13 Jul 2004",
+   "Producer": "GPL Ghostscript 10.01.2",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20241202162052-05'00'"
+  },
+  "title_raw": "Strong coupling of a single photon to a superconducting qubit using circuit quantum electrodynamics",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:cond-mat/0407325v1 [cond-mat.mes-hall] 13 Jul 2004",
+   "heading": "Circuit Quantum Electrodynamics: Coherent Coupling of a Single Photon to a Cooper Pair Box",
+   "text": "Strong coupling of a single photon to a superconducting qubit using circuit quantum electrodynamics",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [],
+ "toc_source": "undetermined",
+ "toc_undetermined_reason": "26 inferred entries, 96% of them starting on page(s) 7, 8 of 8 \u2014 a list found ON a page, not the document's structure",
+ "granularity": "page",
+ "structure_note": "No outline, and no inferred contents could be trusted (26 inferred entries, 96% of them starting on page(s) 7, 8 of 8 \u2014 a list found ON a page, not the document's structure): one section per page.",
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Integrated circuit for cavity QED. a The superconducting niobium coplanar waveguide resonator is fabricated on an",
+   "page": 2,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Measurement scheme, resonator and Cooper pair box. a The resonator with e\ufb00ective inductance L and capacitance C coupled through the capacitor Cg to the Cooper pair box with junction capacitance CJ and Josephson energy EJ forms the circuit QED system which is coupled through Cin/out to the input/oupu",
+   "page": 4,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "3a",
+   "title": "As a result, the measured phase shift \u03c6 is maximum for the smallest detuning \u2206at ng = 1 and gets",
+   "page": 4,
+   "confidence": 0.6,
+   "evidence": [
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Strong coupling circuit QED in the dispersive regime. a Calculated level separation \u03bda = \u03c9a/2\u03c0 = Ea/h between ground |\u2193\u27e9and excited state |\u2191\u27e9of qubit for two values of \ufb02ux bias \u03a6b = 0.8 (orange line) and \u03a6b = 0.35 (green line). The resonator frequency \u03bdr = \u03c9r/2\u03c0 is shown by a blue line. Resonance oc",
+   "page": 5,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Vacuum Rabi mode splitting. a Measured transmission T 2 (blue line) versus microwave probe frequency \u03bdRF for large",
+   "page": 7,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "page-001",
+   "number": null,
+   "title": "Page 1",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 5533,
+   "n_words": 890,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "page-002",
+   "number": null,
+   "title": "Page 2",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 3720,
+   "n_words": 644,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "page-003",
+   "number": null,
+   "title": "Page 3",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 5774,
+   "n_words": 1021,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "page-004",
+   "number": null,
+   "title": "Page 4",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 3827,
+   "n_words": 669,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "page-005",
+   "number": null,
+   "title": "Page 5",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 2262,
+   "n_words": 428,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "page-006",
+   "number": null,
+   "title": "Page 6",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 5825,
+   "n_words": 998,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "page-007",
+   "number": null,
+   "title": "Page 7",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 3571,
+   "n_words": 574,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "page-008",
+   "number": null,
+   "title": "Page 8",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 5376,
+   "n_words": 853,
+   "label_start": "8",
+   "label_end": "8"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 26,
+  "toc_inferred_mean_confidence": 0.0,
+  "toc_inferred_empty_share": 0.038,
+  "toc_inferred_method": "regex",
+  "figure_entries": 5,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 8,
+  "chars_total": 35888,
+  "furniture_lines_stripped": 7
+ }
+}

@@ -25,6 +25,9 @@
     "involution",
     "idempotent"
   ],
+  "defines": [
+    "descent-involution"
+  ],
   "leanRef": "qou:QOU.DescentInvolution",
   "text": "descent-involution.md",
   "leanSource": "descent-involution.lean",

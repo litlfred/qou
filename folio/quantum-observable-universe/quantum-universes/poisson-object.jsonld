@@ -27,6 +27,9 @@
     "pullback",
     "differential-calculus"
   ],
+  "defines": [
+    "poisson-object"
+  ],
   "leanRef": "qou:QOU.PoissonObject",
   "text": "poisson-object.md",
   "leanSource": "poisson-object.lean",

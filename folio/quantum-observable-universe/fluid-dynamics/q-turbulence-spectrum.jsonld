@@ -15,7 +15,8 @@
   "kind": "proposition",
   "title": "$q$-deformed energy cascade and modified Kolmogorov spectrum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-planck-reynolds"
+    "papers/quantum-observable-universe/blocks/rem-planck-reynolds",
+    "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum"
   ],
   "tags": [
     "turbulence",

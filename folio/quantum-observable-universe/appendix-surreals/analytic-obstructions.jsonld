@@ -15,7 +15,10 @@
   "kind": "remark",
   "title": "Analytic obstructions: what breaks under surreal replacement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation"
+    "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
+    "papers/quantum-observable-universe/blocks/def-birthday-grading",
+    "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
+    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [

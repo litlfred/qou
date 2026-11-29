@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:linking-relations-table-table5-data",
-  title: "Data table 5 from rem:linking-relations-table",
+  title: "Crossing smoothings $L_0^{\\pm}$ in baryon braid words and weak-decay final states",
   uses: ["rem:linking-relations-table"],
   tags: ["extracted-table"],
   authorNotes: [

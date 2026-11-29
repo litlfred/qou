@@ -7,17 +7,17 @@ theorem.  The Markov trace projects onto each component with
 weight $d_\lambda(q)$ by Schur orthogonality
 ([RJ inner product](#prop:rj-canonical-inner-product)).
 
-**(ii)** The categorical action
+**(ii)** The :refterm[categorical action]{#categorical-action}
 $\mathfrak{S} = \mathrm{ev}_A \circ (\mathrm{id}_{A^\vee} \otimes \Phi) \circ \mathrm{coev}_A = \mathrm{tr}(\Phi)$
 is linear in $\Phi$.  Substituting the spectral decomposition
 (i) and using the identification
 $\mathrm{tr} = \mathrm{tr}_M$ (archimedean :refterm[descent]{#descent})
 gives the stated sum over channels.
 
-**(iii)** The Frobenius pairing
+**(iii)** The :refterm[Frobenius pairing]{#frobenius-pairing}
 $\langle a, b \rangle_F = \int_A \mu(a \otimes b) = \mathrm{tr}_M(\rho(\hat\beta_a) \cdot \rho(\hat\beta_b))$
 is the categorical inner product.  Non-degeneracy (QUO-1) means
-every element has a unique Frobenius dual.  In the NF basis,
+every element has a unique :refterm[Frobenius dual]{#frobenius-dual-h3}.  In the NF basis,
 this identifies positive coefficients with morphisms
 $\mathbf{1} \to A$ (supply, via coevaluation) and negative
 coefficients with morphisms $A \to \mathbf{1}$ (demand, via

@@ -1,4 +1,4 @@
-The contour integral defining the modes $a_m$ traces a fibre of the Reeb bundle $\mathcal{R}_p$.
+The contour integral defining the modes $a_m$ traces a fibre of the :refterm[Reeb bundle]{#reeb-bundle} $\mathcal{R}_p$.
 
 When insertion points $z$ and $w$ collide on $\mathcal{S}_p$, the operator product expansion
 

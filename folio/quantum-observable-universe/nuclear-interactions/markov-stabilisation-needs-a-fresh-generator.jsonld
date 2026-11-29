@@ -23,7 +23,7 @@
     "convention-d",
     "deuteron"
   ],
-  "leanRef": "qou:QOU.Nuclear.InterfaceScalar.markov_stabilisation_fails_on_repeat",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.markov_stabilisation_fails_on_repeat",
   "text": "markov-stabilisation-needs-a-fresh-generator.md",
   "provenance": "authored"
 }

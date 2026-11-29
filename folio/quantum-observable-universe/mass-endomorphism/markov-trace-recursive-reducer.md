@@ -124,7 +124,7 @@ $z = q^{3}/(q^{2}+1)$. They are *not* nucleon mass inputs: these braid words are
 not the canonical nucleon words, so the values must not be used for mass
 predictions.
 
-The producer additionally checks the closed forms the Markov axioms force —
+Direct evaluation also confirms the closed forms forced by the Markov axioms —
 $\mathrm{tr}_M(\sigma_i) = z$, $\mathrm{tr}_M(\sigma_1\sigma_2) = z^2$,
 $\mathrm{tr}_M(\sigma_1^2) = hz + 1$, and $z^3$, $z^4$ on the $H_4$ and $H_5$
 chains — together with the disjoint-product identity above, evaluated as

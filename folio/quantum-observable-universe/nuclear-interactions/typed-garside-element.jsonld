@@ -16,7 +16,8 @@
   "title": "Typed Garside element of the nuclear braid",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering"
+    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
   ],
   "tags": [
     "garside-element",
@@ -26,6 +27,9 @@
     "braid-word",
     "normal-form",
     "staircase"
+  ],
+  "defines": [
+    "typed-garside-element"
   ],
   "leanRef": "qou:QOU.MassTheory.TypedGarsideElement",
   "text": "typed-garside-element.md",

@@ -26,7 +26,7 @@
     "binding",
     "q-hook-product"
   ],
-  "leanRef": "qou:QOU.MassTheory.ConfinedKnotBinding.wigner_energy_from_22",
+  "leanRef": "qou:QOU.Archimedean.ConfinedKnotBinding.wigner_energy_from_22",
   "text": "wigner-np-pairing.md",
   "provenance": "authored"
 }

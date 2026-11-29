@@ -270,18 +270,18 @@ theorem qDelta_ne_zero {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 
 
 /-- The balanced quantum integer, division-free: `[0] = 0`, `[n+1] = ζⁿ + ζ⁻¹·[n]`, so
 `[n] = ζ^{n−1} + ζ^{n−3} + ⋯ + ζ^{1−n}`. -/
-def qInt (ζ : Rˣ) : ℕ → R
+def qIntBal (ζ : Rˣ) : ℕ → R
   | 0 => 0
-  | n + 1 => ((ζ ^ (n : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qInt ζ n
+  | n + 1 => ((ζ ^ (n : ℤ) : Rˣ) : R) + ((ζ⁻¹ : Rˣ) : R) * qIntBal ζ n
 
 omit [IsDomain R] in
 /-- `(ζ − ζ⁻¹)·[n] = ζⁿ − ζ⁻ⁿ`. -/
 theorem qDelta_mul_qInt (ζ : Rˣ) (n : ℕ) :
-    qDelta ζ * qInt ζ n = ((ζ ^ (n : ℤ) : Rˣ) : R) - ((ζ ^ (-(n : ℤ)) : Rˣ) : R) := by
+    qDelta ζ * qIntBal ζ n = ((ζ ^ (n : ℤ) : Rˣ) : R) - ((ζ ^ (-(n : ℤ)) : Rˣ) : R) := by
   induction n with
-  | zero => simp [qInt]
+  | zero => simp [qIntBal]
   | succ n ih =>
-    simp only [qInt]
+    simp only [qIntBal]
     have hz : (ζ : R) = ((ζ ^ (1 : ℤ) : Rˣ) : R) := by rw [zpow_one]
     have hzi : ((ζ⁻¹ : Rˣ) : R) = ((ζ ^ (-1 : ℤ) : Rˣ) : R) := by rw [zpow_neg_one]
     rw [mul_add, mul_left_comm, ih]
@@ -293,13 +293,13 @@ theorem qDelta_mul_qInt (ζ : Rˣ) (n : ℕ) :
 
 omit [IsDomain R] in
 theorem tildeS_eq_qDelta_mul_qInt (ζ : Rˣ) (a b : ℕ) :
-    tildeS ζ a b = qDelta ζ * qInt ζ (a * b) := by
+    tildeS ζ a b = qDelta ζ * qIntBal ζ (a * b) := by
   rw [qDelta_mul_qInt]; unfold tildeS; push_cast; rfl
 
 /-- The **modular `S`-matrix** of the level-`k` quotient, `S_{ij} = [(i+1)(j+1)]`, on the simples
 `f_0, …, f_k` (Hopf-link normalisation, `S_{00} = 1`). -/
 def sMatrix (ζ : Rˣ) (k : ℕ) : Matrix (Fin (k + 1)) (Fin (k + 1)) R :=
-  fun i j => qInt ζ ((i.val + 1) * (j.val + 1))
+  fun i j => qIntBal ζ ((i.val + 1) * (j.val + 1))
 
 /-- **`S² = D²·1`, cleared of denominators:** `(ζ − ζ⁻¹)²·S² = −2(k+2)·1`. Charge conjugation is
 trivial for type `A₁`, so this is the full `S² = D²·C` relation. -/
@@ -310,10 +310,10 @@ theorem sMatrix_mul_self {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k 
   simp only [Matrix.smul_apply, Matrix.mul_apply, Matrix.one_apply, smul_eq_mul, sMatrix,
     mul_sum]
   have key := tildeS_mul_tildeS k hζ (Nat.lt_succ_iff.mp i.isLt) (Nat.lt_succ_iff.mp m.isLt)
-  rw [Fin.sum_univ_eq_sum_range (fun j => qDelta ζ ^ 2 * (qInt ζ ((i.val + 1) * (j + 1)) *
-      qInt ζ ((j + 1) * (m.val + 1)))) (k + 1)]
-  have hsum : ∑ j ∈ range (k + 1), qDelta ζ ^ 2 * (qInt ζ ((i.val + 1) * (j + 1)) *
-      qInt ζ ((j + 1) * (m.val + 1))) =
+  rw [Fin.sum_univ_eq_sum_range (fun j => qDelta ζ ^ 2 * (qIntBal ζ ((i.val + 1) * (j + 1)) *
+      qIntBal ζ ((j + 1) * (m.val + 1)))) (k + 1)]
+  have hsum : ∑ j ∈ range (k + 1), qDelta ζ ^ 2 * (qIntBal ζ ((i.val + 1) * (j + 1)) *
+      qIntBal ζ ((j + 1) * (m.val + 1))) =
       ∑ j ∈ range (k + 1), tildeS ζ (i.val + 1) (j + 1) * tildeS ζ (j + 1) (m.val + 1) := by
     apply sum_congr rfl; intro j _
     rw [tildeS_eq_qDelta_mul_qInt, tildeS_eq_qDelta_mul_qInt]; ring
@@ -326,11 +326,11 @@ theorem sMatrix_mul_self {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k 
 /-- **Global dimension in closed form:** `(ζ − ζ⁻¹)²·Σ_{j=0}^{k} [j+1]² = −2(k+2)`. This is the
 `(0,0)` entry of `S² = D²·1`, since `S_{0j} = [j+1]` is the quantum dimension of `f_j`. -/
 theorem globalDimSq_eq {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
-    qDelta ζ ^ 2 * ∑ j ∈ range (k + 1), qInt ζ (j + 1) ^ 2 = -(2 * ((k : R) + 2)) := by
+    qDelta ζ ^ 2 * ∑ j ∈ range (k + 1), qIntBal ζ (j + 1) ^ 2 = -(2 * ((k : R) + 2)) := by
   have h := congrFun (congrFun (sMatrix_mul_self k hζ) 0) 0
   simp only [Matrix.smul_apply, Matrix.mul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
     sMatrix, Fin.val_zero, zero_add, one_mul] at h
-  rw [← h, Fin.sum_univ_eq_sum_range (fun j => qInt ζ (j + 1) * qInt ζ (j + 1))]
+  rw [← h, Fin.sum_univ_eq_sum_range (fun j => qIntBal ζ (j + 1) * qIntBal ζ (j + 1))]
   congr 1; apply sum_congr rfl; intro j _; ring
 
 /-- **Modularity (nondegeneracy).** `det S ≠ 0` for every level `k`, over every domain holding a
@@ -569,12 +569,12 @@ theorem tInvMatrix_mul_tMatrix (ω : Rˣ) (k : ℕ) : tInvMatrix ω k * tMatrix 
 `δ²·Σ_j [a(j+1)]·ω^{(j+1)²}·[(j+1)b] = −G·ω^{−a²}·ω^{−b²}·δ·[ab]`, `δ = ζ − ζ⁻¹`. -/
 theorem qInt_twist_qInt {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2))) (a b : ℕ) :
     qDelta (ω ^ 2) * (qDelta (ω ^ 2) * ∑ j ∈ range (k + 1),
-        qInt (ω ^ 2) (a * (j + 1)) * thetaW ω (j + 1) * qInt (ω ^ 2) ((j + 1) * b)) =
+        qIntBal (ω ^ 2) (a * (j + 1)) * thetaW ω (j + 1) * qIntBal (ω ^ 2) ((j + 1) * b)) =
       qDelta (ω ^ 2) * (-gaussSum ω (2 * (k + 2)) *
-        (thetaInv ω a * qInt (ω ^ 2) (a * b) * thetaInv ω b)) := by
+        (thetaInv ω a * qIntBal (ω ^ 2) (a * b) * thetaInv ω b)) := by
   have key := tildeS_twist_tildeS k hω a b
   have hsum : qDelta (ω ^ 2) * (qDelta (ω ^ 2) * ∑ j ∈ range (k + 1),
-        qInt (ω ^ 2) (a * (j + 1)) * thetaW ω (j + 1) * qInt (ω ^ 2) ((j + 1) * b)) =
+        qIntBal (ω ^ 2) (a * (j + 1)) * thetaW ω (j + 1) * qIntBal (ω ^ 2) ((j + 1) * b)) =
       ∑ j ∈ range (k + 1),
         tildeS (ω ^ 2) a (j + 1) * thetaW ω (j + 1) * tildeS (ω ^ 2) (j + 1) b := by
     rw [mul_sum, mul_sum]; apply sum_congr rfl; intro j _
@@ -595,8 +595,8 @@ theorem sMatrix_twist {ω : Rˣ} (k : ℕ) (hω : IsPrimitiveRoot ω (4 * (k + 2
   rw [Matrix.mul_apply]
   simp only [Matrix.mul_diagonal, sMatrix]
   apply mul_left_cancel₀ hδ
-  rw [Fin.sum_univ_eq_sum_range (fun j => qInt (ω ^ 2) ((i.val + 1) * (j + 1)) *
-      thetaW ω (j + 1) * qInt (ω ^ 2) ((j + 1) * (m.val + 1))) (k + 1)]
+  rw [Fin.sum_univ_eq_sum_range (fun j => qIntBal (ω ^ 2) ((i.val + 1) * (j + 1)) *
+      thetaW ω (j + 1) * qIntBal (ω ^ 2) ((j + 1) * (m.val + 1))) (k + 1)]
   exact qInt_twist_qInt k hω (i.val + 1) (m.val + 1)
 
 /-- **The modular relation** `δ·(ST)³ = −G·S²`, every level: with `S² = D²·1` this is

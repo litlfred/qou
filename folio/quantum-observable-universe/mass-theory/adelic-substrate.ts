@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:adelic-base-ring",
+  defines: ["adelic-base-ring"],
   renamedFrom: ["def:adelic-substrate"],
   title: "Adelic base ring $\\mathbb{A}$",
   tags: ["adeles", "macroscopic-limit", "global", "non-archimedean"],
@@ -11,7 +12,7 @@ export default definition({
   ],
   cites: ["tate1967"],
   lean: {
-    ref: "qou:QOU.BringsSurface.AdelicBaseRing",
+    ref: "qou:QOU.AlgebraicSubstrate.AdelicBaseRing",
     validation: "not_checked",
   },
 });

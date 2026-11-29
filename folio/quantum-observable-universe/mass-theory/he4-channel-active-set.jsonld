@@ -28,7 +28,7 @@
     "deuteron-pairing",
     "verified-empirically"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet",
+  "leanRef": "qou:QOU.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet",
   "text": "he4-channel-active-set.md",
   "leanSource": "he4-channel-active-set.lean",
   "provenance": "authored"
