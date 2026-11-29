@@ -13,6 +13,9 @@
   "label": "prose:accuracy-dashboard",
   "kind": "prose",
   "title": "Accuracy dashboard",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-estimate-status"
+  ],
   "text": "accuracy-dashboard.md",
   "provenance": "authored"
 }

@@ -9,4 +9,5 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:accuracy-dashboard",
   title: "Accuracy dashboard",
+  uses: ["rem:glossary-estimate-status"],
 });
