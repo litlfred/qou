@@ -21,4 +21,6 @@ Owner go (litlfred, 2026-11-29, verbatim): "Then clear the cheap ones. Make sure
 ## Progress (2026-11-29)
 - Roots: the 896 come from 340 declarations in 147 modules that cite a Zorn-reaching Mathlib declaration directly. By entry point: Module.finrank 184, instIsSimpleModule 73, Nat.card 68 (+ Nat.card_eq_fintype_card 21, Nat.card_congr 14), Module.instFiniteDimensionalOfIsReflexive 66, Module.free_of_finite_type_torsion_free' 66, Module.Free.of_divisionRing 56. List: /mnt/project-files/constructive-strata-2026-11-29/zorn-algebraic-roots.json
 - Slice 1 (cycle counting): PR https://github.com/litlfred/qou/pull/10413 (issue #10412). numCycles is now Fintype.card (computable). 20 declarations go from S3 to S2.
-- Next cheap slice: Nat.card in SYT / Young-tableau counting (59 roots in BraidKnotOctonion and HeckeTemperleyLieb). Then finrank over matrix and Hecke algebras with a standard basis.
+- Slice 1 merged.
+- Slice A (Young-tableau counts): PR https://github.com/litlfred/qou/pull/10417 (issue #10415), branch claude/project-thread-7tjf9f. numStandardYoungTableaux and numSYT are now Fintype.card over Fintype.ofFinite, with *_eq_natCard bridges. 82 cone modules build. Zorn without ℝ/ℂ over the rebuilt modules: 388 → 362. Lower the ratchet baseline from the post-merge census.
+- Next: fDimSkew (skew count, same pattern), then finrank over matrix and Hecke algebras with a standard basis.
