@@ -42,6 +42,16 @@
 #              (qou.json `lean-docs`), so the site never builds Lean. With
 #              QOU_LEAN_RENDERER=verso, the Verso tool once it exists (owner
 #              ruling 2026-11-24, "2 verso"; route verso/<package>/).
+#   realisations (site) each library entry's cited results beside their L2 and
+#              L3 forms, assets/library/realisations/<doc-id>.json, which the
+#              library entry pages and the bibliography read (folio-assistant-sci
+#              cited-result-audit.py --realisations; skill realisation-layers in
+#              folio-assistant-core). Routes match this site: a block at
+#              en/<paper>/#<label>, a Lean declaration at
+#              en/lean/<package>/#/m/<module>/<name>. Each quoted statement
+#              also gets a PNG snapshot, cropped from its source page (a held
+#              PDF, else the open arXiv copy). Skipped, and said, when
+#              the mounted folio-assistant-sci has no --realisations.
 #   papers     (site) /papers/<slug>/ -> the paper's page en/<slug>/, keeping
 #              ?query#fragment. Files already on gh-pages under papers/ are
 #              not this build's to touch: papers/ is in site.build.keep
@@ -258,6 +268,21 @@ HTML
     ;;
   *) echo "site-step lean: unknown QOU_LEAN_RENDERER=$QOU_LEAN_RENDERER (store|verso)" >&2; exit 2 ;;
   esac
+  ;;
+realisations)
+  AUDIT="$PLAT/folio-assistant-sci/scripts/cited-result-audit.py"
+  if [ ! -f "$AUDIT" ] || ! grep -q -- '--realisations' "$AUDIT"; then
+    echo "== site-step realisations SKIPPED: the mounted folio-assistant-sci has no cited-result-audit.py --realisations (folio-assistant-sci#242; re-pin), so library pages show no Lean forms."
+    exit 0
+  fi
+  OUT="$DIR/assets/library/realisations"
+  mkdir -p "$OUT"
+  # Each quoted statement as printed, a PNG cropped from its source page, when
+  # the mounted audit can (--snapshots): from a PDF the library holds, else the
+  # entry's open arXiv copy, fetched once into build/library-pdf/.
+  SNAP=(); grep -q -- '--snapshots' "$AUDIT" && SNAP=(--snapshots --fetch-open "$ROOT/build/library-pdf")
+  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" >/dev/null
+  echo "== site-step realisations: $(find "$OUT" -name '*.json' | wc -l) realisation file(s) -> assets/library/realisations/"
   ;;
 papers)
   python3 -I scripts/site-extras.py --redirects "$DIR"
