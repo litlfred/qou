@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KohnoWeighted
+import QOU.Transcendental.MassTheory.KohnoWeightedClass
 import QOU.LiftingDescent.ChenMultiplicativeIntegralBridge
 
 /-!
@@ -38,14 +38,18 @@ This file joins them.
   per-crossing scalar and `E_N(j)` the `N`-step multiplicative integral of the KZ connection along
   `γ_j`. The left side is algebraic (Laurent polynomials in `q` evaluated at `q`); the right side
   is the path-ordered integral.
+* `heckeWord_eq` — the Hecke word `x_ℓ` is `skeinCoxAEquiv.symm (heckeRep β_ℓ)`, `β_ℓ` the Artin
+  braid of `ℓ` (`artinWord`).
+* `tendsto_massClass` — **Bridge A, braid-class form.** `massClass` of the class of `β_ℓ` is the
+  limit of the normalised multiplicative-integral trace
+  `strand^{m+1} · writhe^{wr(β_ℓ)} · (w_i^{m+1} · Tr(K^{⊗(m+1)} · ∏ (s · ρ(s_j) · E_N(j))^{±1}))`;
+  `exists_tendsto_massClass` gives it for every braid `β : BraidGroupN m`.
 
 ## What this does not give
 
 * It is the analytic (transcendental) form of Bridge A, so it lives under `QOU/Transcendental/`.
   The algebraic form (formal KZ over `ℚ⟨⟨t_ij⟩⟩`, a rational associator, `q = e^{h/2}` in
   `ℚ[[h]]`) is bean `qou-5ufw`, option 1.2, which awaits the owner.
-* The Hecke word `x_ℓ` here is the product of `σ_j` and `σ_j⁻¹ = σ_j − (q − q⁻¹)`. Identifying it
-  with the image `skeinCoxAEquiv.symm (heckeRep β)` used by `massClass_kz` is not done here.
 * It says nothing about the corpus's own (Lagrangian) connection: that it is KZ is Bridge A2
   (beans `qou-d0qq`; the `FundamentalSolution` packaging does not pin the monodromy,
   `BridgeADeligneTrivialCover`).
@@ -267,5 +271,120 @@ theorem tendsto_siteWeight_trace (hκ : GenericParameter.NotRootOfUnity (qC κ))
   exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
 
 end Jimbo
+
+/-! ## The braid-class mass as a limit of multiplicative integrals -/
+
+section MassClass
+
+open QOU.Mass.KohnoAssembly QOU.SchurWeyl Complex
+open QOU.IwahoriHecke.BraidGroup QOU.IwahoriHecke.Balanced QOU.IwahoriHecke.TensorEmbed
+open QOU.IwahoriHecke.JonesNormalisation QOU.Torsion.MassTraceMarkovClass
+
+attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
+
+variable {m : ℕ} (c κ : ℂ)
+
+/-- A letter of a signed word in the Artin group `BraidGroupN m = Art(coxA m)`. -/
+def artinLetter (p : Fin m × Bool) : BraidGroupN m :=
+  if p.2 then braidGen (coxA m) p.1 else (braidGen (coxA m) p.1)⁻¹
+
+/-- The Artin braid of a signed word. -/
+def artinWord (ℓ : List (Fin m × Bool)) : BraidGroupN m := (ℓ.map artinLetter).prod
+
+/-- Every braid in `BraidGroupN m` is the braid of a signed word. -/
+theorem exists_artinWord (β : BraidGroupN m) : ∃ ℓ : List (Fin m × Bool), artinWord ℓ = β := by
+  have hcl : β ∈ Subgroup.closure (Set.range (braidGen (coxA m))) := by
+    rw [show Subgroup.closure (Set.range (braidGen (coxA m))) = ⊤ from
+      PresentedGroup.closure_range_of _]
+    exact Subgroup.mem_top β
+  induction hcl using Subgroup.closure_induction with
+  | mem x hx =>
+      obtain ⟨j, rfl⟩ := hx
+      exact ⟨[(j, true)], by simp [artinWord, artinLetter]⟩
+  | one => exact ⟨[], by simp [artinWord]⟩
+  | mul x y _ _ hx hy =>
+      obtain ⟨ℓ₁, rfl⟩ := hx
+      obtain ⟨ℓ₂, rfl⟩ := hy
+      exact ⟨ℓ₁ ++ ℓ₂, by simp [artinWord]⟩
+  | inv x _ hx =>
+      obtain ⟨ℓ, rfl⟩ := hx
+      refine ⟨(ℓ.map fun p => (p.1, !p.2)).reverse, ?_⟩
+      simp only [artinWord, List.map_reverse, List.map_map, List.prod_inv_reverse]
+      congr 2
+      refine List.map_congr_left fun p _ => ?_
+      rcases p with ⟨j, _ | _⟩ <;> simp [artinLetter]
+
+/-- The Hecke image of a signed Artin word, read through `skeinCoxAEquiv`, is the Hecke word. -/
+theorem skeinCoxAEquiv_heckeWord (ℓ : List (Fin m × Bool)) :
+    JimboActionKernel.skeinCoxAEquiv (qC κ) (qC_ne_zero κ) m (heckeWord κ ℓ) =
+      ((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) coxA_symm (artinWord ℓ) :
+        (BalancedHecke (coxA m) (qC κ))ˣ) : BalancedHecke (coxA m) (qC κ)) := by
+  induction ℓ with
+  | nil => simp [heckeWord, artinWord]
+  | cons p ℓ ih =>
+      simp only [heckeWord, artinWord, List.map_cons, List.prod_cons, map_mul,
+        Units.val_mul] at ih ⊢
+      rw [ih]
+      congr 1
+      rcases p with ⟨j, _ | _⟩
+      · simp only [heckeLetter, artinLetter, Bool.false_eq_true, ↓reduceIte, map_sub, map_smul,
+          map_one, JimboActionKernel.skeinCoxAEquiv_σ, map_inv]
+        have hS : sigma (coxA m) (qC κ) (qC κ)⁻¹ j *
+            ((((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) coxA_symm
+              (braidGen (coxA m) j))⁻¹ : (BalancedHecke (coxA m) (qC κ))ˣ)) :
+              BalancedHecke (coxA m) (qC κ)) = 1 := by
+          rw [← heckeRep_braidGen_val (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) coxA_symm j,
+            ← Units.val_mul, mul_inv_cancel, Units.val_one]
+        have h := sigma_sub_inv (M := coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) j hS
+        rw [Algebra.algebraMap_eq_smul_one] at h
+        rw [← h]
+        abel
+      · simp only [heckeLetter, artinLetter, ↓reduceIte, JimboActionKernel.skeinCoxAEquiv_σ,
+          heckeRep_braidGen_val]
+
+theorem heckeWord_eq (ℓ : List (Fin m × Bool)) :
+    heckeWord κ ℓ = (JimboActionKernel.skeinCoxAEquiv (qC κ) (qC_ne_zero κ) m).symm
+      ((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) coxA_symm (artinWord ℓ) :
+        (BalancedHecke (coxA m) (qC κ))ˣ) : BalancedHecke (coxA m) (qC κ)) := by
+  rw [← skeinCoxAEquiv_heckeWord, AlgEquiv.symm_apply_apply]
+
+/-- **Bridge A on braid classes (`𝔤𝔩₂` fundamental, every number of strands).** For
+`q = e^{2πiκ}` not a root of unity and the Jones weights `w = (1, q²)`, the mass of the class of
+the braid of a signed word `ℓ` is the limit of the framing-corrected site-weighted traces of the
+`N`-step multiplicative integrals of the Hecke-normalised KZ connection along `ℓ`. -/
+theorem tendsto_massClass (hκ : GenericParameter.NotRootOfUnity (qC κ))
+    (w : Fin 2 → ℂ) (wi : ℂ) (hw : (1 + qC κ ^ 2) * wi = 1) (h0 : w 0 = 1)
+    (h1 : w 1 = qC κ ^ 2) (ℓ : List (Fin m × Bool)) :
+    Tendsto (fun N =>
+        ((strandFactor (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) hw ^ (m + 1) : ℂˣ) : ℂ)
+        * ((writheFactor (qC κ) (qC κ)⁻¹ (mul_inv_cancel₀ (qC_ne_zero κ))
+            ^ braidWritheZ (artinWord ℓ) : ℂˣ) : ℂ)
+        * (wi ^ (m + 1) * (QOU.IwahoriHecke.QuantumTrace.siteWeight w *
+            scaledMultInt c κ N ℓ).trace))
+      atTop
+      (𝓝 (massClass (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) w hw h0 h1
+        (QOU.MathlibExt.MarkovMoves.classOf artinTower ⟨m, artinWord ℓ⟩))) := by
+  rw [QOU.Mass.KohnoWeightedClass.massClass_kz c κ hκ w wi hw h0 h1, ← heckeWord_eq]
+  refine tendsto_const_nhds.mul (tendsto_const_nhds.mul ?_)
+  exact ((continuous_trace_mul _).tendsto _).comp (tendsto_scaledMultInt c κ ℓ)
+
+/-- Every braid on `m + 1` strands is covered: its class mass is such a limit along some signed
+word representing it. -/
+theorem exists_tendsto_massClass (hκ : GenericParameter.NotRootOfUnity (qC κ))
+    (w : Fin 2 → ℂ) (wi : ℂ) (hw : (1 + qC κ ^ 2) * wi = 1) (h0 : w 0 = 1)
+    (h1 : w 1 = qC κ ^ 2) (β : BraidGroupN m) :
+    ∃ ℓ : List (Fin m × Bool), artinWord ℓ = β ∧ Tendsto (fun N =>
+        ((strandFactor (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) hw ^ (m + 1) : ℂˣ) : ℂ)
+        * ((writheFactor (qC κ) (qC κ)⁻¹ (mul_inv_cancel₀ (qC_ne_zero κ))
+            ^ braidWritheZ β : ℂˣ) : ℂ)
+        * (wi ^ (m + 1) * (QOU.IwahoriHecke.QuantumTrace.siteWeight w *
+            scaledMultInt c κ N ℓ).trace))
+      atTop
+      (𝓝 (massClass (qC κ) (qC κ)⁻¹ wi (mul_inv_cancel₀ (qC_ne_zero κ)) w hw h0 h1
+        (QOU.MathlibExt.MarkovMoves.classOf artinTower ⟨m, β⟩))) := by
+  obtain ⟨ℓ, rfl⟩ := exists_artinWord β
+  exact ⟨ℓ, rfl, tendsto_massClass c κ hκ w wi hw h0 h1 ℓ⟩
+
+end MassClass
 
 end QOU.Mass.BridgeAMultiplicativeIntegral
