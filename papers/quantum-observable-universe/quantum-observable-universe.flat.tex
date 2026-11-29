@@ -14467,14 +14467,14 @@ A \textbf{\defterm{borromean-baryon}{Borromean baryon}} is a \refterm{hadron} wh
 \]
 \end{definition}
 
-\phantomsection\label{rem:borromean-topological-confinement}\begin{conjecture}[{Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink}]
-  \label{conj:brunnian-property-of-borromean}
-  \blockannot[spec]{conj:brunnian-property-of-borromean}{QOU.KnotTheory.Brunnian.borromean_brunnian}{quantum-observable-universe/knots-particles-confinement/brunnian-property-of-borromean.md}
+\phantomsection\label{rem:borromean-topological-confinement}\begin{proposition}[{Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink}]
+  \label{prop:brunnian-property-of-borromean}
+  \blockannot[compiled]{prop:brunnian-property-of-borromean}{QOU.KnotTheory.Brunnian.borromean_brunnian}{quantum-observable-universe/knots-particles-confinement/brunnian-property-of-borromean.md}
   \uses{def:borromean-baryon, rem:borromean-topological-confinement}
 \emph{Let $\mathcal{B}_3 \subset \mathbb{R}^3$ be the standard Borromean link, presented as the closed braid $\overline{(\sigma_0\sigma_1^{-1})^3}$ in $B_3$. For each $i \in \{0, 1, 2\}$, let $\mathcal{B}_3 \setminus K_i$ denote the two-component sub-link obtained by removing the $i$-th component. Then $\mathcal{B}_3 \setminus K_i$ is topologically equivalent to the trivial two-component unlink $U_2$.}
 
-This formalizes the confinement mechanism. Removing any single component dissolves the binding between the remaining two. This is the defining property of Brunnian links \cite{kawauchi1996}. The three-component binding is invisible pairwise: all three pairwise linking numbers of $\mathcal{B}_3$ vanish, while Milnor's triple linking number is $\mu_{123} = \pm 1$, since one delta move turns the three-component unlink into $\mathcal{B}_3$ and raises $\mu$ by $1$. For such links $2\mu$ equals Pontryagin's $\nu$-invariant of the characteristic map $T^3 \to S^2$, an honest integer when the pairwise linking numbers vanish \cite[Thm. A, §4]{dgkmsv2009}. Naive strand-deletion at the braid word level does not immediately yield the empty braid. Deleting any one strand from $(\sigma_0\sigma_1^{-1})^3 \in B_3$ removes the four crossings that strand participates in and leaves two crossings of opposite sign, $\sigma^{+}\sigma^{-}$, with exponent sum $0$. The closure therefore has two components, and the opposite-sign pair cancels under a single R2 move, giving $U_2$ directly. The three deletions are related by the cyclic symmetry of the word, so the same count holds for each.
-\end{conjecture}
+This establishes the topological confinement mechanism. Removing any single component dissolves the binding between the remaining two. This is the defining property of Brunnian links \cite{kawauchi1996}. The three-component binding is invisible pairwise: all three pairwise linking numbers of $\mathcal{B}_3$ vanish, while Milnor's triple linking number is $\mu_{123} = \pm 1$, since one delta move turns the three-component unlink into $\mathcal{B}_3$ and raises $\mu$ by $1$. For such links $2\mu$ equals Pontryagin's $\nu$-invariant of the characteristic map $T^3 \to S^2$, an honest integer when the pairwise linking numbers vanish \cite[Thm. A, §4]{dgkmsv2009}. Naive strand-deletion at the braid word level does not immediately yield the empty braid. Deleting any one strand from $(\sigma_0\sigma_1^{-1})^3 \in B_3$ removes the four crossings that strand participates in and leaves two crossings of opposite sign, $\sigma^{+}\sigma^{-}$, with exponent sum $0$. The closure therefore has two components, and the opposite-sign pair cancels under a single R2 move, giving $U_2$ directly. The three deletions are related by the cyclic symmetry of the word, so the same count holds for each.
+\end{proposition}
 
 \phantomsection\label{rem:figure-8-muon-mass-cross-check}\begin{definition}[{Typed crossing operator}]
   \label{def:typed-crossing-operator}
@@ -49876,7 +49876,7 @@ Evaluate nine candidate confinement operators by applying each to the typed cros
 
 \textbf{Naive ranking.} Minimising demand channels and then $\mathfrak{E}_\times$ selects $L_+$. $L_+$ represents a pairwise binding. An operator-space cost-minimisation falls into this channel, which the Brunnian requirement excludes.
 
-\textbf{Topological selection.} The closure of $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is the Borromean rings: three components, all pairwise linking numbers zero, and every two-component sublink the unlink, so it is a nontrivial Brunnian link \cite{kawauchi1996}. (The braid-level form of this statement is \hyperref[conj:brunnian-property-of-borromean]{the Brunnian Borromean conjecture}.) No three-strand braid with fewer than six crossings closes to a nontrivial three-component Brunnian link. The closure of such a braid is a three-component link of crossing number at most five. In the Rolfsen table every prime link with three components has at least six crossings \cite{rolfsen}, so the closure is split or composite. A Brunnian link has every proper sublink trivial. A split three-component link that is not the unlink has a nontrivial proper sublink: a knotted component, or a split-off linked pair. A composite three-component link of crossing number at most five is the connected sum of two Hopf links, and its two end components form a Hopf link. In neither case is the link nontrivially Brunnian. This selection uses no physical input; the comparison of $\mathrm{net}$ values with physical data lies outside the proof (see the physical-interpretation remark following this proof).
+\textbf{Topological selection.} The closure of $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is the Borromean rings: three components, all pairwise linking numbers zero, and every two-component sublink the unlink, so it is a nontrivial Brunnian link \cite{kawauchi1996}. (The braid-level form of this statement is \hyperref[prop:brunnian-property-of-borromean]{the Brunnian property of $\mathcal{B}_3$}.) No three-strand braid with fewer than six crossings closes to a nontrivial three-component Brunnian link. The closure of such a braid is a three-component link of crossing number at most five. In the Rolfsen table every prime link with three components has at least six crossings \cite{rolfsen}, so the closure is split or composite. A Brunnian link has every proper sublink trivial. A split three-component link that is not the unlink has a nontrivial proper sublink: a knotted component, or a split-off linked pair. A composite three-component link of crossing number at most five is the connected sum of two Hopf links, and its two end components form a Hopf link. In neither case is the link nontrivially Brunnian. This selection uses no physical input; the comparison of $\mathrm{net}$ values with physical data lies outside the proof (see the physical-interpretation remark following this proof).
 \end{proof}
 
 \phantomsection\label{rem:confinement-operator-selection-interpretation}\begin{table}[htbp]
@@ -51917,11 +51917,11 @@ $C$ acts on color-sheet flavor labels and not on Hecke generators, so on a braid
 \textbf{qCPT (proved).} CPT becomes a symmetry of the Markov trace once the parameter moves with it. With $a = q - q^{-1}$, the trace at $(q, z)$ of $\mathrm{CPT}(\beta)$ equals the trace at $(q^{-1}, z - a)$ of $\beta$, for every braid and every number of strands. For the writhe-normalised (HOMFLY-type) invariant $\mu^{e(\beta)}\,\mathrm{tr}(\beta)$, where $\mu$ is a unit with $\mu^2 z = z - a$, the shift of $z$ is absorbed. The mirror data are normalised by $\mu^{-1}$ with the same loop value $D = \mu z$, and the normalised invariant of $\mathrm{CPT}(\beta)$ at $(q, \mu)$ equals that of $\beta$ at $(q^{-1}, \mu^{-1})$.
 \end{conjecture}
 
-\begin{conjecture}[{Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)}]
-  \label{conj:t-from-trace-cyclicity}
-  \blockannot[spec]{conj:t-from-trace-cyclicity}{QOU.BraidsAndKnots.TFromTraceCyclicity}{quantum-observable-universe/nuclear-interactions/t-from-trace-cyclicity.md}
+\begin{proposition}[{Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)}]
+  \label{prop:t-from-trace-cyclicity}
+  \blockannot[compiled]{prop:t-from-trace-cyclicity}{QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_timeReversal}{quantum-observable-universe/nuclear-interactions/t-from-trace-cyclicity.md}
   \uses{conj:cpt-d6-d7-d8-closure, def:bar-involution, conj:cpt-orbit-closure-density, thm:jones-markov-trace}
-\emph{Within the QOU framework, time-reversal $T$ acts as \textbf{word reversal on braid words at the Markov-trace level}:}
+\emph{Time-reversal $T$ acts as \textbf{word reversal on braid words at the Markov-trace level}:}
 
 \[
   T \;:\;
@@ -51930,19 +51930,21 @@ $C$ acts on color-sheet flavor labels and not on Hecke generators, so on a braid
   \sigma_{i_\ell}^{\epsilon_\ell} \cdots \sigma_{i_1}^{\epsilon_1}.
 \]
 
-\emph{By the Markov trace cyclicity axiom $\mathrm{tr}_M(ab) =\allowbreak{} \mathrm{tr}_M(ba)$, word reversal is trace-invariant for the Markov closure. The Jones polynomial of $K$ and of its time-reversed counterpart $K^T$ coincide. The operator $T$ is an involution ($T^2 = \mathrm{id}$). It preserves $q$, color-sheet flavors, and Hecke generator signs. It acts purely on the ordering of crossings.}
+\emph{Under the generator-fixing anti-involution of $H_n(q)$ combined with trace cyclicity $\mathrm{tr}_M(ab) =\allowbreak{} \mathrm{tr}_M(ba)$, word reversal preserves every trace functional on $H_n(q)$ and in particular the Markov closure trace. Consequently, the Jones polynomial of $K$ and of its reversed-word closure $K^T$ coincide. The operator $T$ is an involution ($T^2 = \mathrm{id}$) preserving $q$, color-sheet flavors, and Hecke generator signs while reversing crossing order.}
 
-For a braid word $\beta$, define $\beta^T$ as the reversed word. Trace cyclicity gives $\mathrm{tr}_M(\beta) =\allowbreak{} \mathrm{tr}_M(\beta^T)$. The reversed word produces the mirror-orientation link, which has the same Jones polynomial as the original. $T$ alone is the trace-cyclicity dual. Composed with $C$ and $P$, it recovers the \refterm{bar-involution} = $CPT$ composite.
+For a braid word $\beta$, write $\beta^T$ for the reversed word. Reversal produces the orientation-reversed link closure, which shares the Jones polynomial of the original link. Composed with $C$ and $P$, the involution $T$ supplies the order-reversing factor of the \refterm{bar-involution} = $CPT$ composite.
 
 \paragraph{Proof of word-reversal invariance}
 
-The invariance $\mathrm{tr}(\beta^T) =\allowbreak{} \mathrm{tr}(\beta)$ is a theorem, for every number of strands, over any commutative ring and any Hecke quadratic. Two remarks on the argument above. Cyclicity alone gives invariance under rotation of a word, not under reversal. What does give reversal is the anti-involution $\iota$ of $H_n(q)$ that fixes every generator, $\iota(\sigma_{i_1}\cdots\sigma_{i_\ell}) =\allowbreak{} \sigma_{i_\ell}\cdots\sigma_{i_1}$.
+Let $A$ be an associative algebra over a commutative ring generated by a type-$A$ Hecke family $\sigma_0, \dots, \sigma_{n-2}$, and let $\iota : A \to A^{\mathrm{op}}$ be the unique algebra anti-involution fixing every generator, $\iota(\sigma_{i_1}\cdots\sigma_{i_\ell}) =\allowbreak{} \sigma_{i_\ell}\cdots\sigma_{i_1}$. Every cyclic linear functional $\mathrm{tr} : A \to R$ satisfies $\mathrm{tr}(\iota(x)) =\allowbreak{} \mathrm{tr}(x)$ for all $x \in A$:
 
 \begin{itemize}
-  \item Every trace on $H_n(q)$ satisfies $\mathrm{tr}\circ\iota = \mathrm{tr}$. This covers every representation character, not only the Markov trace. The proof is an induction along $H_1 \subset H_2 \subset \cdots$ that uses only the double-coset decomposition $H_{k+1} = H_k + H_k\,\sigma_k\,H_k$. It yields an instance of the conjecture's carrier class for every $n$ and $d$.
-  \item For the Markov trace there is a second proof through Markov uniqueness, applied in the opposite algebra.
+  \item By induction along the tower $H_1 \subset H_2 \subset \cdots \subset H_n$, using the double-coset decomposition $H_{k+1} =\allowbreak{} H_k +\allowbreak{} H_k\,\sigma_{k-1}\,H_k$: for $a, b \in H_k$, cyclicity and the induction hypothesis give
+$\mathrm{tr}\bigl(\iota(a\,\sigma_{k-1}\,b)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\iota(b)\,\sigma_{k-1}\,\iota(a)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\sigma_{k-1}\,\iota(a)\,\iota(b)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\sigma_{k-1}\,\iota(ba)\bigr) =\allowbreak{} \mathrm{tr}\bigl(\iota(\sigma_{k-1})\,\iota(ba)\bigr).$
+Applying the anti-homomorphism identity $\iota(ba\,\sigma_{k-1}) =\allowbreak{} \iota(\sigma_{k-1})\,\iota(ba)$ and reducing $ba \in H_k$ to the $(k+1)$-strand trace via the $H_k$-module spanning set yields $\mathrm{tr}(\beta^T) =\allowbreak{} \mathrm{tr}(\beta)$ for every representation character and every Markov trace across all strand counts $n$.
+  \item Independently, for the Ocneanu–Markov trace on $H_n(q)$, precomposing $\mathrm{tr}_M$ with $\iota$ satisfies trace cyclicity and the Markov stabilization rule in the opposite multiplication order, matching $\mathrm{tr}_M$ by uniqueness of the Markov trace \cite{jones1987,kassel1995,wenzl1988}.
 \end{itemize}
-\end{conjecture}
+\end{proposition}
 
 \begin{conjecture}[{Parity $P$ as mirror reflection of the braid diagram (writhe sign flip)}]
   \label{conj:p-from-braid-mirror}
@@ -51962,7 +51964,7 @@ simultaneously (= composite CPT);}
   \item \emph{charge conjugation \hyperref[conj:c-from-color-flavor-swap]{Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$},
 which acts on color-sheet flavor labels with no Hecke-
 generator action;}
-  \item \emph{time-reversal \hyperref[conj:t-from-trace-cyclicity]{Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)},
+  \item \emph{time-reversal \hyperref[prop:t-from-trace-cyclicity]{Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)},
 which reverses the braid word at the Markov-trace level.}
 \end{itemize}
 
@@ -52093,7 +52095,7 @@ What the mirror does instead is change parameters. The inverses $\sigma_i^{-1}$ 
 \begin{conjecture}[{Type-B Coxeter folding realises CPT via Hecke-algebra $\mathbb{Z}/2$ fixed points}]
   \label{conj:type-b-folding-cpt}
   \blockannot[spec]{conj:type-b-folding-cpt}{QOU.BraidsAndKnots.TypeBFoldingCpt}{quantum-observable-universe/nuclear-interactions/type-b-folding-cpt.md}
-  \uses{conj:cpt-d6-d7-d8-closure, conj:c-from-color-flavor-swap, conj:p-from-braid-mirror, conj:t-from-trace-cyclicity, rem:breit-wheeler-vertex, conj:symmetric-crystal-pair-production}
+  \uses{conj:cpt-d6-d7-d8-closure, conj:c-from-color-flavor-swap, conj:p-from-braid-mirror, prop:t-from-trace-cyclicity, rem:breit-wheeler-vertex, conj:symmetric-crystal-pair-production}
 \emph{The involution $\iota: s_i \leftrightarrow s_{n-i}$ of the Coxeter diagram folds the Weyl group $S_n$ into a Coxeter group of type $\mathrm{B}_{\lfloor n/2 \rfloor}$ (of type $\mathrm{A}_1$ at $n = 3$), and the canonical atomic-braid Hecke algebra $H_n(q)$ folds to the Hecke algebra of that group with the weight function below, in Lusztig's quasisplit sense \cite[Sec. 16.2]{lusztig2003}. The folded algebra carries the \refterm{bar-involution}{bar involution} and canonical basis of this weight function, and its GS normal forms are \refterm{bar-involution} invariant by construction. Stable matter = the elements of $H_n(q)$ fixed by the algebra involution $\theta(\sigma_i) = \sigma_{n-i}$ that lifts $\iota$; antimatter = the elements $\theta$ moves. Under this folding, the composite CPT operator decomposes naturally as a tensor of:}
 
 \begin{itemize}
@@ -67320,7 +67322,7 @@ The full AJ-conjecture statement, the significance of the unified context-sortin
 
 \phantomsection\label{rem:phi-q-aj-machinery-identification-details}\begin{conjecture}[{Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment)}]
   \label{conj:reverse-limit-q-to-infinity}
-  \blockannot[spec]{conj:reverse-limit-q-to-infinity}{QOU.IwahoriHecke.TypeA.ReverseLimitQToInfinity}{quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md}
+  \blockannot[spec]{conj:reverse-limit-q-to-infinity}{HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv}{quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md}
   \uses{def:bar-involution, prop:crystal-isospin-degeneracy}
 \emph{The Kashiwara crystal limit $q \to 0$ (\hyperref[prop:crystal-isospin-degeneracy]{Crystal-limit isospin degeneracy}) has a structural counterpart at $q \to \infty$, related to the $q \to 0$ limit by the bar involution $q \mapsto q^{-1}$ (\hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}, D1).}
 
@@ -81341,7 +81343,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:phi-q-categorical-truncation]{conj} & Brane-tower truncation depth = NF support depth (centre stratification) & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Wedderburn\allowbreak{}Mass.\allowbreak{}phi\_\allowbreak{}q\_\allowbreak{}categorical\_\allowbreak{}truncation} \\
 \hyperref[conj:bring-figure-eight-depth-2-witness]{conj} & Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness) & Ch 12 & \texttt{qou:\allowbreak{}Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}Bring\allowbreak{}Figure\allowbreak{}Eight\allowbreak{}Depth2\allowbreak{}Witness} \\
 \hyperref[conj:bring-trilog-depth-3-witness]{conj} & Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness) & Ch 12 & \texttt{qou:\allowbreak{}Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}Bring\allowbreak{}Trilog\allowbreak{}Depth3\allowbreak{}Witness} \\
-\hyperref[conj:brunnian-property-of-borromean]{conj} & Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Brunnian.\allowbreak{}borromean\_\allowbreak{}brunnian} \\
+\hyperref[prop:brunnian-property-of-borromean]{prop} & Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink & Ch 8 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Knot\allowbreak{}Theory.\allowbreak{}Brunnian.\allowbreak{}borromean\_\allowbreak{}brunnian} \\
 \hyperref[conj:isospin-from-canonical-bowtie]{conj} & Canonical $\mathrm{SU}(2)_I$ isospin from the operator-valued $\bowtie_K$ interface (regularised crystal extension) & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Isospin\allowbreak{}From\allowbreak{}Canonical\allowbreak{}Bowtie} \\
 \hyperref[conj:atom-braid-exterior-algebra]{conj} & Canonical $3A$-strand atom braid in $H_{3A}(q)$ generates a shifted exterior subalgebra $\Lambda^*(\mathbb{C}^{3A-Z})$ & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Atom\allowbreak{}Braid\allowbreak{}Exterior\allowbreak{}Algebra.\allowbreak{}Atom\allowbreak{}Braid\allowbreak{}Exterior\allowbreak{}Algebra\allowbreak{}Structure} \\
 \hyperref[conj:canonical-knot-id-sdp]{conj} & Canonical knot identification for ${}^2$H, ${}^3$H, ${}^3$He from the confinement SDP & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Canonical\allowbreak{}Knot\allowbreak{}Id\allowbreak{}SDP} \\
@@ -81476,7 +81478,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:reidemeister-mass-invariance]{conj} & Reidemeister invariance of mass and binding energy & Ch 12 & \texttt{qou:\allowbreak{}identity\_\allowbreak{}preserved\_\allowbreak{}by\_\allowbreak{}shell\_\allowbreak{}transition} \\
 \hyperref[conj:root-of-unity-truncation]{conj} & Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation & Ch 19 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}root\_\allowbreak{}of\_\allowbreak{}unity\_\allowbreak{}truncation\_\allowbreak{}conditional} \\
 \hyperref[conj:stokes-dt-bps-bridge]{conj} & Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV) & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Nuclear.\allowbreak{}Stokes\allowbreak{}DTBPSBridge} \\
-\hyperref[conj:reverse-limit-q-to-infinity]{conj} & Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment) & Ch 20 & \texttt{qou:\allowbreak{}Hecke\allowbreak{}Temperley\allowbreak{}Lieb.\allowbreak{}Type\allowbreak{}A.\allowbreak{}Reverse\allowbreak{}Limit\allowbreak{}QTo\allowbreak{}Infinity} \\
+\hyperref[conj:reverse-limit-q-to-infinity]{conj} & Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment) & Ch 20 & \texttt{qou:\allowbreak{}Hecke\allowbreak{}Temperley\allowbreak{}Lieb.\allowbreak{}Hecke\allowbreak{}Reverse\allowbreak{}Limit\allowbreak{}Zero\allowbreak{}Hecke\allowbreak{}Duality.\allowbreak{}eval\allowbreak{}At\allowbreak{}Infty\_\allowbreak{}comp\_\allowbreak{}poly\allowbreak{}To\allowbreak{}Inv\allowbreak{}Poly\allowbreak{}Equiv} \\
 \hyperref[conj:ring-closure-barrier]{conj} & Ring-closure energy barrier from braid rearrangement & Ch 18 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Organic.\allowbreak{}alexander\allowbreak{}Weight\allowbreak{}Difference} \\
 \hyperref[conj:q-integer-mass-formula]{conj} & Seven-term atomic mass formula with $q$-integer coefficients & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Confinement.\allowbreak{}QInteger\allowbreak{}Mass\allowbreak{}Formula} \\
 \hyperref[conj:shared-denominator-cusp-holonomy]{conj} & Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}QPochhammer.\allowbreak{}shared\_\allowbreak{}denominator\_\allowbreak{}cusp\_\allowbreak{}holonomy} \\
@@ -81514,7 +81516,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:calibration-cohomology-alignment]{conj} & CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring) & Ch 12 & — \\
 \hyperref[conj:defect-legendrian-knot]{conj} & The unit defect as a Legendrian knot & Ch 7 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Core.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}defect\_\allowbreak{}legendrian\_\allowbreak{}knot} \\
 \hyperref[conj:wigner-axiom]{conj} & The Wigner axiom: a one-dimensional classical-limit obstruction & Ch 20 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Wigner\allowbreak{}Axiom} \\
-\hyperref[conj:t-from-trace-cyclicity]{conj} & Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) & Ch 13 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}TFrom\allowbreak{}Trace\allowbreak{}Cyclicity} \\
+\hyperref[prop:t-from-trace-cyclicity]{prop} & Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) & Ch 13 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}TFrom\allowbreak{}Trace\allowbreak{}Cyclicity\allowbreak{}All.\allowbreak{}markov\allowbreak{}Trace\_\allowbreak{}time\allowbreak{}Reversal} \\
 \hyperref[conj:topological-mass]{conj} & Topological Decomposition of Mass & Ch 10 & — \\
 \hyperref[conj:topological-mass-formula]{conj} & Topological mass formula (Archimedean) & Ch 12 & \texttt{qou:\allowbreak{}QOU.\allowbreak{}Lifting\allowbreak{}Descent.\allowbreak{}Torsion.\allowbreak{}Archimedean\allowbreak{}Mass\allowbreak{}Formula} \\
 \hyperref[conj:active-set-trace-concentration]{conj} & Trace concentration via Littlewood--Richardson fusion of nucleon ground states & Ch 12 & — \\
