@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-collision-height-sdp-certificate",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:collision-height-sdp-certificate",
+  "kind": "algorithm",
+  "title": "Rigorous Bounds for the Matrix-Test Collision Height: Factored Word Basis, Chained Relaxation and Exact Rational Cut",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-collision-no-metastability",
+    "papers/quantum-observable-universe/blocks/def-collision-transition",
+    "papers/quantum-observable-universe/blocks/alg-rationalized-dual-slack-certificate"
+  ],
+  "cites": [
+    "references/zhao2004",
+    "references/lasserre2001",
+    "references/laurent2003",
+    "references/simmons-duffin2015",
+    "references/goulart-chen2024"
+  ],
+  "tags": [
+    "mba",
+    "sdp-dual",
+    "collision-height",
+    "seminormal-congruence",
+    "exact-certificate"
+  ],
+  "leanRef": "qou:QOU.Confinement.CollisionSDP.weak_duality",
+  "text": "collision-height-sdp-certificate.md",
+  "provenance": "authored"
+}

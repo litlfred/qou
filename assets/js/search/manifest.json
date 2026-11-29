@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "6e17160ccb46597a160ea6349a3180749f9754a0693ce4b41d443c6212f43351",
-    "entries": 15821,
-    "bytes": 78213275
+    "sha256": "7420a723be98e640f4a198eefb713947b798f9475506b0c9c3750fe5f4c3f90a",
+    "entries": 10880,
+    "bytes": 67912364
   },
   "scopes": [
     {
@@ -12,32 +12,25 @@
       "kind": "platform",
       "path": "assets/js/search/_platform.json",
       "entries": 3,
-      "bytes": 1672
+      "bytes": 1546
     },
     {
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 12080,
-      "bytes": 27025309,
+      "entries": 7443,
+      "bytes": 17897005,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 77339014
+        "bytes": 49332488
       }
-    },
-    {
-      "id": "cat-harness-tools",
-      "kind": "instance",
-      "path": "assets/js/search/cat-harness-tools.json",
-      "entries": 15,
-      "bytes": 6726
     },
     {
       "id": "doc-ar-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-ar-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 235966
+      "bytes": 235940
     },
     {
       "id": "doc-ar-pl-knot-topology",
@@ -50,11 +43,11 @@
       "id": "doc-ar-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ar-quantum-observable-universe.json",
-      "entries": 308,
-      "bytes": 7593848,
+      "entries": 309,
+      "bytes": 7630281,
       "index": {
         "path": "assets/js/search/doc-ar-quantum-observable-universe.idx.json",
-        "bytes": 22410575
+        "bytes": 22511379
       }
     },
     {
@@ -83,7 +76,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 238251
+      "bytes": 238225
     },
     {
       "id": "doc-en-pl-knot-topology",
@@ -96,11 +89,11 @@
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
-      "entries": 297,
-      "bytes": 7648996,
+      "entries": 298,
+      "bytes": 7685823,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 22549937
+        "bytes": 22649266
       }
     },
     {
@@ -129,7 +122,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-es-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 236034
+      "bytes": 236008
     },
     {
       "id": "doc-es-pl-knot-topology",
@@ -142,11 +135,11 @@
       "id": "doc-es-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-es-quantum-observable-universe.json",
-      "entries": 308,
-      "bytes": 7582019,
+      "entries": 309,
+      "bytes": 7618460,
       "index": {
         "path": "assets/js/search/doc-es-quantum-observable-universe.idx.json",
-        "bytes": 22698996
+        "bytes": 22797359
       }
     },
     {
@@ -175,7 +168,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-fr-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 236084
+      "bytes": 236058
     },
     {
       "id": "doc-fr-pl-knot-topology",
@@ -188,11 +181,11 @@
       "id": "doc-fr-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-fr-quantum-observable-universe.json",
-      "entries": 308,
-      "bytes": 7589828,
+      "entries": 309,
+      "bytes": 7626272,
       "index": {
         "path": "assets/js/search/doc-fr-quantum-observable-universe.idx.json",
-        "bytes": 22683235
+        "bytes": 22761830
       }
     },
     {
@@ -221,7 +214,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-ru-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 236875
+      "bytes": 236849
     },
     {
       "id": "doc-ru-pl-knot-topology",
@@ -234,11 +227,11 @@
       "id": "doc-ru-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-ru-quantum-observable-universe.json",
-      "entries": 308,
-      "bytes": 7644694,
+      "entries": 309,
+      "bytes": 7681307,
       "index": {
         "path": "assets/js/search/doc-ru-quantum-observable-universe.idx.json",
-        "bytes": 22416292
+        "bytes": 22515065
       }
     },
     {
@@ -267,7 +260,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-zh-leitner2005-formal-groups.json",
       "entries": 19,
-      "bytes": 235481
+      "bytes": 235455
     },
     {
       "id": "doc-zh-pl-knot-topology",
@@ -280,11 +273,11 @@
       "id": "doc-zh-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-zh-quantum-observable-universe.json",
-      "entries": 308,
-      "bytes": 7549926,
+      "entries": 309,
+      "bytes": 7586279,
       "index": {
         "path": "assets/js/search/doc-zh-quantum-observable-universe.idx.json",
-        "bytes": 22368709
+        "bytes": 22467855
       }
     },
     {
@@ -312,54 +305,54 @@
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 1561,
-      "bytes": 2902887,
+      "entries": 1271,
+      "bytes": 1532235,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 8819129
+        "bytes": 4712792
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 7,
-      "bytes": 2623
+      "entries": 2,
+      "bytes": 477
     },
     {
       "id": "locale-ar",
       "kind": "locale",
       "path": "assets/js/search/locale-ar.json",
       "entries": 6,
-      "bytes": 128114
+      "bytes": 118076
     },
     {
       "id": "locale-es",
       "kind": "locale",
       "path": "assets/js/search/locale-es.json",
       "entries": 6,
-      "bytes": 106571
+      "bytes": 97940
     },
     {
       "id": "locale-fr",
       "kind": "locale",
       "path": "assets/js/search/locale-fr.json",
       "entries": 6,
-      "bytes": 109090
+      "bytes": 100145
     },
     {
       "id": "locale-ru",
       "kind": "locale",
       "path": "assets/js/search/locale-ru.json",
       "entries": 6,
-      "bytes": 152214
+      "bytes": 140505
     },
     {
       "id": "locale-zh",
       "kind": "locale",
       "path": "assets/js/search/locale-zh.json",
       "entries": 6,
-      "bytes": 90595
+      "bytes": 82786
     }
   ],
   "layers": [

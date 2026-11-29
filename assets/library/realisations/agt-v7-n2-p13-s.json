@@ -1,0 +1,53 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "agt-v7-n2-p13-s",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "agt-v7-n2-p13-s#theorem:6.4",
+   "kind": "theorem",
+   "number": "6.4",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Mass.BaseilhacBenedetti.BaseilhacBenedettiThm64",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/BaseilhacBenedettiSurgery.lean",
+      "line": 162
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.BaseilhacBenedettiSurgery",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.BaseilhacBenedettiSurgery/QOU.Mass.BaseilhacBenedetti.BaseilhacBenedettiThm64",
+     "description": {
+      "layer": "L2",
+      "text": "**Baseilhac–Benedetti, Thm 6.4 (cusped manifold surgery formula)**, relative to the setting\n`S`: `H_N(W, L, ρ) =_N H_N(𝒯'')`, and\n`H_N(W, L, ρ) =_N Σ_s ∏_Δ R_N(Δ, b, w', f', c)_s ∏_j Λ^j_N(𝒯'')(s)`."
+     },
+     "usedBy": [
+      {
+       "label": "conj:binding-qbeta-complex-volume",
+       "title": "Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:binding-qbeta-complex-volume"
+      }
+     ]
+    }
+   ],
+   "name": "Cusped manifold surgery formula",
+   "pages": "52-64",
+   "section": "Invariants of cusped manifolds and surgery formulas",
+   "sectionFile": "sections/sec-021-62-invariants-of-cusped-manifolds-and-surgery-fo.md",
+   "block": "thm-sec-021-03",
+   "excerpt": {
+    "text": "Let .W; L/ be obtained by com- pletion of a small deformation z0 of z0, and T 0, T 00 be associated triangulations. Algebraic & Geometric Topology, Volume 7 (2007) Quantum hyperbolic geometry Denote by \u001a the hyperbolic holonomy of W . Then we have HN .W; L; \u001a/ DN HN .T 00/. Moreover, associated to each cusp Cj of M there is an explicitly known map ƒj N .T 00/W fN \u0000 states of Tg ! C such that the f",
+    "truncated": true,
+    "layer": "L1"
+   }
+  }
+ ]
+}

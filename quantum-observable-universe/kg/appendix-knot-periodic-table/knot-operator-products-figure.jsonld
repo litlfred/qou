@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-knot-operator-products",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:knot-operator-products",
+  "kind": "diagram",
+  "title": "Products of the six basis operators of $H_3(q)$, drawn as braids",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-operator-basis-table",
+    "papers/quantum-observable-universe/blocks/tbl-knot-operator-basis-table-table1-data"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "hecke-algebra",
+    "operator-basis"
+  ],
+  "text": "knot-operator-products-figure.md",
+  "meta": {
+    "file": "figures/braid-closures/fig-operator-products.pdf",
+    "altFile": "figures/braid-closures/fig-operator-products.svg",
+    "generator": "computations/figures/braid_closures/draw_operators.py"
+  },
+  "provenance": "authored"
+}

@@ -2680,6 +2680,21 @@ UR  - https://arxiv.org/abs/1502.06472
 ER  - 
 
 TY  - JOUR
+ID  - bokut-chen-qiu2010
+AU  - Bokut, Leonid A.
+AU  - Chen, Yuqun
+AU  - Qiu, Jianjun
+TI  - Gröbner–Shirshov bases for associative algebras with multiple operators and free Rota–Baxter algebras
+T2  - Journal of Pure and Applied Algebra
+PY  - 2010
+DA  - 2010
+VL  - 214
+SP  - 89
+EP  - 100
+UR  - https://arxiv.org/abs/0805.0640
+ER  - 
+
+TY  - JOUR
 ID  - boldo-lelay-melquiond2015
 AU  - Boldo, Sylvie
 AU  - Lelay, Catherine
@@ -3099,6 +3114,21 @@ ID  - brown-motivic-p1-three-points
 AU  - Brown, Francis
 TI  - Motivic periods and P^1 minus 3 points
 UR  - https://arxiv.org/abs/1407.5165
+ER  - 
+
+TY  - JOUR
+ID  - brown2012-mtm-over-z
+AU  - Brown, Francis
+TI  - Mixed Tate motives over Z
+T2  - Annals of Mathematics
+PY  - 2012
+DA  - 2012
+VL  - 175
+IS  - 2
+SP  - 949
+EP  - 976
+DO  - 10.4007/annals.2012.175.2.10
+UR  - https://arxiv.org/abs/1102.1312
 ER  - 
 
 TY  - JOUR
@@ -7067,6 +7097,21 @@ DO  - 10.4007/annals.2010.171.545
 UR  - https://arxiv.org/abs/math/0702128
 ER  - 
 
+TY  - JOUR
+ID  - furusho2011
+AU  - Furusho, Hidekazu
+TI  - Double shuffle relation for associators
+T2  - Annals of Mathematics
+PY  - 2011
+DA  - 2011
+VL  - 174
+IS  - 1
+SP  - 341
+EP  - 360
+DO  - 10.4007/annals.2011.174.1.9
+UR  - https://arxiv.org/abs/0808.0319
+ER  - 
+
 TY  - CHAP
 ID  - futer-gueritaud-angled
 AU  - Futer, David
@@ -8047,6 +8092,23 @@ DO  - 10.1112/blms.12445
 UR  - https://doi.org/10.1112/blms.12445
 ER  - 
 
+TY  - JOUR
+ID  - goncharov-spradlin-vergu-volovich2010
+AU  - Goncharov, Alexander B.
+AU  - Spradlin, Marcus
+AU  - Vergu, Cristian
+AU  - Volovich, Anastasia
+TI  - Classical polylogarithms for amplitudes and Wilson loops
+T2  - Physical Review Letters
+PY  - 2010
+DA  - 2010
+VL  - 105
+IS  - 15
+SP  - 151605
+DO  - 10.1103/PhysRevLett.105.151605
+UR  - https://arxiv.org/abs/1006.5703
+ER  - 
+
 TY  - BOOK
 ID  - gonshor1986
 AU  - Gonshor, Harry
@@ -8594,6 +8656,20 @@ SP  - 68
 EP  - 73
 DO  - 10.1038/s41586-025-09659-8
 UR  - https://www.nature.com/articles/s41586-025-09659-8
+ER  - 
+
+TY  - JOUR
+ID  - guo-keigher2000
+AU  - Guo, Li
+AU  - Keigher, William
+TI  - Baxter algebras and shuffle products
+T2  - Advances in Mathematics
+PY  - 2000
+DA  - 2000
+VL  - 150
+SP  - 117
+EP  - 149
+UR  - https://arxiv.org/abs/math/0407155
 ER  - 
 
 TY  - JOUR
@@ -9341,6 +9417,21 @@ UR  - https://doi.library.ubc.ca/10.14288/1.0080112
 ER  - 
 
 TY  - JOUR
+ID  - hoffman2000
+AU  - Hoffman, Michael E.
+TI  - Quasi-shuffle products
+T2  - Journal of Algebraic Combinatorics
+PY  - 2000
+DA  - 2000
+VL  - 11
+IS  - 1
+SP  - 49
+EP  - 68
+DO  - 10.1023/A:1008791603281
+UR  - https://arxiv.org/abs/math/9907173
+ER  - 
+
+TY  - JOUR
 ID  - horn-jackson1972
 AU  - Horn, Friedrich J. M.
 AU  - Jackson, Roy
@@ -9545,6 +9636,22 @@ PY  - 1690
 DA  - 1690
 PB  - Pieter van der Aa
 UR  - https://gallica.bnf.fr/ark:/12148/bpt6k94887w
+ER  - 
+
+TY  - JOUR
+ID  - ihara-kaneko-zagier2006
+AU  - Ihara, Kentaro
+AU  - Kaneko, Masanobu
+AU  - Zagier, Don
+TI  - Derivation and double shuffle relations for multiple zeta values
+T2  - Compositio Mathematica
+PY  - 2006
+DA  - 2006
+VL  - 142
+SP  - 307
+EP  - 338
+DO  - 10.1112/S0010437X0500182X
+UR  - https://doi.org/10.1112/S0010437X0500182X
 ER  - 
 
 TY  - ELEC
@@ -11619,6 +11726,20 @@ UR  - https://arxiv.org/abs/2202.06733
 ER  - 
 
 TY  - JOUR
+ID  - lasserre2001
+AU  - Lasserre, Jean B.
+TI  - Global Optimization with Polynomials and the Problem of Moments
+T2  - SIAM Journal on Optimization
+PY  - 2001
+DA  - 2001/01
+VL  - 11
+IS  - 3
+SP  - 796
+EP  - 817
+DO  - 10.1137/S1052623400366802
+ER  - 
+
+TY  - JOUR
 ID  - lasy2012
 AU  - Lasy, Trafim
 TI  - Markov property and Khovanov-Rozansky homology: Coxeter case
@@ -11680,6 +11801,21 @@ SP  - 3170
 EP  - 3191
 DO  - 10.1063/1.533299
 UR  - https://doi.org/10.1063/1.533299
+ER  - 
+
+TY  - JOUR
+ID  - laurent2003
+AU  - Laurent, Monique
+TI  - A Comparison of the Sherali-Adams, Lovász-Schrijver, and Lasserre Relaxations for 0–1 Programming
+T2  - Mathematics of Operations Research
+PY  - 2003
+DA  - 2003/08
+VL  - 28
+IS  - 3
+SP  - 470
+EP  - 496
+DO  - 10.1287/moor.28.3.470.16391
+UR  - https://optimization-online.org/2001/06/354/
 ER  - 
 
 TY  - CHAP
@@ -12983,6 +13119,19 @@ DA  - 1955
 PB  - Wiley
 ER  - 
 
+TY  - JOUR
+ID  - mazziotti2004
+AU  - Mazziotti, David A.
+TI  - Realization of Quantum Chemistry without Wave Functions through First-Order Semidefinite Programming
+T2  - Physical Review Letters
+PY  - 2004
+DA  - 2004/11/15
+VL  - 93
+IS  - 21
+SP  - 213001
+DO  - 10.1103/PhysRevLett.93.213001
+ER  - 
+
 TY  - CPAPER
 ID  - mckay1980graphs
 AU  - McKay, John
@@ -13999,6 +14148,25 @@ SP  - 67
 EP  - 132
 DO  - 10.1007/978-3-540-30308-4_2
 UR  - https://doi.org/10.1007/978-3-540-30308-4_2
+ER  - 
+
+TY  - JOUR
+ID  - nakata2001
+AU  - Nakata, Maho
+AU  - Nakatsuji, Hiroshi
+AU  - Ehara, Masahiro
+AU  - Fukuda, Mitsuhiro
+AU  - Nakata, Kazuhide
+AU  - Fujisawa, Katsuki
+TI  - Variational calculations of fermion second-order reduced density matrices by semidefinite programming algorithm
+T2  - The Journal of Chemical Physics
+PY  - 2001
+DA  - 2001/05/15
+VL  - 114
+IS  - 19
+SP  - 8282
+EP  - 8292
+DO  - 10.1063/1.1360199
 ER  - 
 
 TY  - JOUR
@@ -15337,6 +15505,20 @@ UR  - https://doi.org/10.1016/0021-8693(68)90069-0
 ER  - 
 
 TY  - JOUR
+ID  - racinet2002
+AU  - Racinet, Georges
+TI  - Doubles mélanges des polylogarithmes multiples aux racines de l'unité
+T2  - Publications Mathématiques de l'IHÉS
+PY  - 2002
+DA  - 2002
+VL  - 95
+SP  - 185
+EP  - 231
+DO  - 10.1007/s102400200004
+UR  - https://arxiv.org/abs/math/0202142
+ER  - 
+
+TY  - JOUR
 ID  - ram1991
 AU  - Ram, Arun
 TI  - A Frobenius formula for the characters of the Hecke algebras
@@ -16361,6 +16543,21 @@ SP  - 1951
 EP  - 1953
 DO  - 10.1103/PhysRevLett.53.1951
 UR  - https://doi.org/10.1103/PhysRevLett.53.1951
+ER  - 
+
+TY  - JOUR
+ID  - sherali-adams1990
+AU  - Sherali, Hanif D.
+AU  - Adams, Warren P.
+TI  - A Hierarchy of Relaxations between the Continuous and Convex Hull Representations for Zero-One Programming Problems
+T2  - SIAM Journal on Discrete Mathematics
+PY  - 1990
+DA  - 1990/08
+VL  - 3
+IS  - 3
+SP  - 411
+EP  - 430
+DO  - 10.1137/0403036
 ER  - 
 
 TY  - JOUR
@@ -18870,6 +19067,25 @@ VL  - 107
 SP  - 096013
 DO  - 10.1103/PhysRevD.107.096013
 UR  - https://arxiv.org/abs/2304.04367
+ER  - 
+
+TY  - JOUR
+ID  - zhao2004
+AU  - Zhao, Zhengji
+AU  - Braams, Bastiaan J.
+AU  - Fukuda, Mituhiro
+AU  - Overton, Michael L.
+AU  - Percus, Jerome K.
+TI  - The reduced density matrix method for electronic structure calculations and the role of three-index representability conditions
+T2  - The Journal of Chemical Physics
+PY  - 2004
+DA  - 2004/02/01
+VL  - 120
+IS  - 5
+SP  - 2095
+EP  - 2104
+DO  - 10.1063/1.1636721
+UR  - https://cs.nyu.edu/overton/papers/pdffiles/rdm3index.pdf
 ER  - 
 
 TY  - JOUR

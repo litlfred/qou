@@ -22,20 +22,27 @@
     "additionalProperty": {
       "@type": "PropertyValue",
       "name": "pinnedCommit",
-      "value": "0eef887fdcc2d1d2af3631eedf2fa26855b70a48"
+      "value": "6894ad2988eb8e91be064dfb212894413b09ade3"
     },
     "keywords": [
       "paper"
-    ]
+    ],
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
+      "@type": "Dataset",
+      "name": "folio-assistant-sci knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
   },
   "isPartOf": {
     "@id": "https://litlfred.github.io/qou/",
     "name": "Quantum Observable Universe"
   },
   "significantLink": [
+    "https://litlfred.github.io/folio-assistant/folio-assistant-sci/folio-assistant-sci.jsonld",
     "https://litlfred.github.io/folio-assistant/folio-assistant-sci/",
-    "https://github.com/litlfred/folio-assistant-sci/tree/0eef887fdcc2d1d2af3631eedf2fa26855b70a48",
-    "https://github.com/litlfred/folio-assistant-sci/blob/0eef887fdcc2d1d2af3631eedf2fa26855b70a48/README.md",
-    "https://github.com/litlfred/folio-assistant-sci/blob/0eef887fdcc2d1d2af3631eedf2fa26855b70a48/AGENTS.md"
+    "https://github.com/litlfred/folio-assistant-sci/tree/6894ad2988eb8e91be064dfb212894413b09ade3",
+    "https://github.com/litlfred/folio-assistant-sci/blob/6894ad2988eb8e91be064dfb212894413b09ade3/README.md",
+    "https://github.com/litlfred/folio-assistant-sci/blob/6894ad2988eb8e91be064dfb212894413b09ade3/AGENTS.md"
   ]
 }

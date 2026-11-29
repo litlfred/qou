@@ -5386,6 +5386,37 @@
     "note": "arXiv:1502.06472v1 [math.RA], 13 pp., survey. YEAR CAVEAT: the arXiv banner rendered on p. 1 reads '8 Nov 2014' but the 1502.* identifier is a February 2015 posting; recorded as 2015 with the printed banner date noted here. No DOI or journal line on the preprint; no published version sought. Read 2026-08-09 for §3.7 (p. 6), verified in the PDF: Shirshov 1953 and Cartier 1958 give counterexamples to PBW for Lie algebras over a commutative algebra, and Cohn's 1963 family L_p = Lie_K(x₁,x₂,x₃ | y₃x₃ = y₂x₂ + y₁x₁) over K = k[y₁,y₂,y₃ | yᵢᵖ = 0] is proved not to embed in its universal enveloping algebra for p = 2, 3, 5 (Bokut–Chen–Chen, J. Algebra 337 (2011) 82-102). That paragraph is why cor:pbw / cor:ugb-pbw cannot drop the 'free as an R-module' hypothesis their proofs use (bean qou-pwd4). §3.7 REPORTS those counterexamples and proves none of them — the primaries have not been read and are not in this file, so cite this entry as the collecting source, not as the proof."
   },
   {
+    "id": "bokut-chen-qiu2010",
+    "type": "article-journal",
+    "title": "Gröbner–Shirshov bases for associative algebras with multiple operators and free Rota–Baxter algebras",
+    "author": [
+      {
+        "family": "Bokut",
+        "given": "Leonid A."
+      },
+      {
+        "family": "Chen",
+        "given": "Yuqun"
+      },
+      {
+        "family": "Qiu",
+        "given": "Jianjun"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "214",
+    "page": "89-100",
+    "URL": "https://arxiv.org/abs/0805.0640",
+    "note": "arXiv:0805.0640 (v1 only, 2008-05-06, math.RA): title, authors, date checked on the arXiv abstract page. Journal volume and pages from reference [25] of the held survey library/arxiv-1502.06472v1 (bokutchen2015pbw); DOI not checked. Proves a Composition-Diamond lemma for associative Ω-algebras (algebras with several linear operators) and uses it to give Gröbner–Shirshov bases and linear bases of free Rota–Baxter algebras of weight λ, λ-differential and λ-differential Rota–Baxter algebras, recovering the Ebrahimi-Fard–Guo Rota–Baxter-word basis. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
     "id": "boldo-lelay-melquiond2015",
     "type": "article-journal",
     "title": "Coquelicot: A user-friendly library of real analysis for Coq",
@@ -6281,6 +6312,31 @@
     ],
     "URL": "https://arxiv.org/abs/1407.5165",
     "note": "Registered 2026-08-08. PDF library/motivicperiodsandp1minus3pointsv3/MotivicPeriodsandP1minus3pointsv3.pdf (identified from first-page text). Review of the motivic fundamental groupoid of the projective line minus three points and its relation to multiple zeta values; MSC 11M32, 14C15; keywords Belyi's theorem, MZVs, mixed Tate motives, modular forms. The CLASSICAL side of the {0,1,∞} configuration — iterated integrals of a KZ-type connection with singularities at 0, 1, ∞."
+  },
+  {
+    "id": "brown2012-mtm-over-z",
+    "type": "article-journal",
+    "title": "Mixed Tate motives over Z",
+    "author": [
+      {
+        "family": "Brown",
+        "given": "Francis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "175",
+    "issue": "2",
+    "page": "949-976",
+    "DOI": "10.4007/annals.2012.175.2.10",
+    "URL": "https://arxiv.org/abs/1102.1312",
+    "note": "Journal, volume, issue, pages and DOI checked on the Annals of Mathematics page; arXiv:1102.1312. Thm 1.1: the motivic MZVs ζ^m(n_1,…,n_r) with all n_i ∈ {2,3} form a basis of the motivic MZVs (Hoffman's conjecture); consequently the motivic fundamental group of P^1 minus {0,1,∞} generates MT(Z). The coaction Δ of eq. (1.5) (Goncharov's formula) is the decomposition tool. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
   },
   {
     "id": "brown-zhang-2008",
@@ -14379,6 +14435,31 @@
     "note": "arXiv:math/0702128 (v3 ingested as library/arxiv-math-0702128v3). The arXiv text is verified against the owner's upload; the journal volume, pages and DOI were not checkable from the sandbox."
   },
   {
+    "id": "furusho2011",
+    "type": "article-journal",
+    "title": "Double shuffle relation for associators",
+    "author": [
+      {
+        "family": "Furusho",
+        "given": "Hidekazu"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "174",
+    "issue": "1",
+    "page": "341-360",
+    "DOI": "10.4007/annals.2011.174.1.9",
+    "URL": "https://arxiv.org/abs/0808.0319",
+    "note": "Journal, volume, issue, pages and DOI checked on the Annals of Mathematics page; arXiv:0808.0319. Proves that Drinfeld's pentagon equation implies the generalised (regularised) double shuffle relation, giving an embedding GRT_1 into Racinet's DMR_0; the gamma factorisation formula follows. Companion of the held furusho2010 (pentagon implies hexagon). Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
     "id": "futer-gueritaud-angled",
     "type": "chapter",
     "title": "From angled triangulations to hyperbolic structures",
@@ -16457,6 +16538,43 @@
     "note": "arXiv:1904.12095 [math.GT]. Crossref-verified DOI 10.1112/blms.12445. Held at library/arxiv-1904.12095v2/. Rated supporting in the bean qou-jl8h library relevance triage (verified hyperbolic structures on closed triangulations (interval arithmetic))."
   },
   {
+    "id": "goncharov-spradlin-vergu-volovich2010",
+    "type": "article-journal",
+    "title": "Classical polylogarithms for amplitudes and Wilson loops",
+    "author": [
+      {
+        "family": "Goncharov",
+        "given": "Alexander B."
+      },
+      {
+        "family": "Spradlin",
+        "given": "Marcus"
+      },
+      {
+        "family": "Vergu",
+        "given": "Cristian"
+      },
+      {
+        "family": "Volovich",
+        "given": "Anastasia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "105",
+    "issue": "15",
+    "page": "151605",
+    "DOI": "10.1103/PhysRevLett.105.151605",
+    "URL": "https://arxiv.org/abs/1006.5703",
+    "note": "Journal, volume, issue and DOI checked on the OSTI record 21467010; article number 151605 not shown there. arXiv:1006.5703. §III.2 eqs. (10)-(14): the symbol of a weight-k iterated integral of dlog R_i is R_1 ⊗ … ⊗ R_k; eq. (16): symbol of Li_k(z) is -(1-z) ⊗ z ⊗ … ⊗ z; §III.3 eq. (17): the symmetry condition on the symbol. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
     "id": "gonshor1986",
     "type": "book",
     "title": "An Introduction to the Theory of Surreal Numbers",
@@ -17579,6 +17697,33 @@
     "page": "68-73",
     "DOI": "10.1038/s41586-025-09659-8",
     "URL": "https://www.nature.com/articles/s41586-025-09659-8"
+  },
+  {
+    "id": "guo-keigher2000",
+    "type": "article-journal",
+    "title": "Baxter algebras and shuffle products",
+    "author": [
+      {
+        "family": "Guo",
+        "given": "Li"
+      },
+      {
+        "family": "Keigher",
+        "given": "William"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "150",
+    "page": "117-149",
+    "URL": "https://arxiv.org/abs/math/0407155",
+    "note": "arXiv:math/0407155 (v1, 2004-07-09): title and authors checked on the arXiv abstract page. Journal (Adv. Math. 150 (2000) 117-149) from the bibliography of Guo's arXiv:math/0506418 (ref. [23], which spells the title 'Free Baxter algebras and shuffle products'); DOI not checked. Thm 4.1: the mixable shuffle product algebra on a C-algebra A is the free Baxter (Rota–Baxter) algebra of weight λ on A; mixable shuffles are Def. 3.2(3) / 3.4(2). Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
   },
   {
     "id": "haag-kastler1964",
@@ -19078,6 +19223,31 @@
     "genre": "PhD thesis"
   },
   {
+    "id": "hoffman2000",
+    "type": "article-journal",
+    "title": "Quasi-shuffle products",
+    "author": [
+      {
+        "family": "Hoffman",
+        "given": "Michael E."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "container-title": "Journal of Algebraic Combinatorics",
+    "volume": "11",
+    "issue": "1",
+    "page": "49-68",
+    "DOI": "10.1023/A:1008791603281",
+    "URL": "https://arxiv.org/abs/math/9907173",
+    "note": "arXiv:math/9907173 (v1, 1999-07-27): checked on the arXiv abstract page. Pages and DOI checked on the EMIS JACO Volume 11(1) page; journal, volume and issue confirmed by Guo's arXiv:math/0506418 ref. [26]. Defines the quasi-shuffle (stuffle) product on words over a graded commutative semigroup alphabet, its Hopf structure, the exp isomorphism with the shuffle Hopf algebra over Q, and a q-deformation. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
     "id": "horn-jackson1972",
     "type": "article-journal",
     "title": "General mass action kinetics",
@@ -19527,6 +19697,38 @@
     "URL": "https://gallica.bnf.fr/ark:/12148/bpt6k94887w",
     "publisher-place": "Leiden",
     "note": "Pieter van der Aa, Leiden (1690; completed 1678). Formulates Huygens's wavefront envelope construction from spherical and spheroidal secondary wavelets, including double refraction in Iceland spar; grounds the classical limit of `ex:photon-wavefront` and `rem:wavefront-propagation`."
+  },
+  {
+    "id": "ihara-kaneko-zagier2006",
+    "type": "article-journal",
+    "title": "Derivation and double shuffle relations for multiple zeta values",
+    "author": [
+      {
+        "family": "Ihara",
+        "given": "Kentaro"
+      },
+      {
+        "family": "Kaneko",
+        "given": "Masanobu"
+      },
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "container-title": "Compositio Mathematica",
+    "volume": "142",
+    "page": "307-338",
+    "DOI": "10.1112/S0010437X0500182X",
+    "URL": "https://doi.org/10.1112/S0010437X0500182X",
+    "note": "Journal, volume, pages and DOI checked on the Cambridge Core PDF. Thm 1 (§2): shuffle-regularised and harmonic(stuffle)-regularised MZV polynomials are related by ρ, ρ(e^{Tu}) = A(u) e^{Tu} with A(u) = exp(Σ_{n≥2} (-1)^n ζ(n) u^n / n). Thm 2 (§3) and Thm 3 (§6): equivalent forms of extended double shuffle, including the derivation relations (Cor. 6). Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
   },
   {
     "id": "iau2024",
@@ -23583,6 +23785,31 @@
     "note": "arXiv:2202.06733 [physics.gen-ph]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-2202.06733v1/. Rated supporting in the bean qou-jl8h library relevance triage (SU(3) and octonions in geometric algebra (division-algebra Standard Model background))."
   },
   {
+    "id": "lasserre2001",
+    "type": "article-journal",
+    "title": "Global Optimization with Polynomials and the Problem of Moments",
+    "author": [
+      {
+        "family": "Lasserre",
+        "given": "Jean B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          1
+        ]
+      ]
+    },
+    "container-title": "SIAM Journal on Optimization",
+    "volume": 11,
+    "issue": 3,
+    "page": "796-817",
+    "DOI": "10.1137/S1052623400366802",
+    "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
+  },
+  {
     "id": "lasy2012",
     "type": "article",
     "title": "Markov property and Khovanov-Rozansky homology: Coxeter case",
@@ -23704,6 +23931,32 @@
     "DOI": "10.1063/1.533299",
     "URL": "https://doi.org/10.1063/1.533299",
     "note": "Registered 2026-11-28 (bean qou-hrz3); Crossref-verified J. Math. Phys. 41(5), 3170-3191 (2000), DOI 10.1063/1.533299. Closed-access AIP article (verified CLOSED in OpenAlex and Semantic Scholar). Establishes existence and induced-current line-integral / Arnold-type ergodic formulation of the third-order asymptotic Massey product (equivalently Berger's third-order helicity H_{123}) for divergence-free fields on Borromean solid tori; verified against held [khesin2003] Rem. 3.4 p. 995 (library/helicity03mmj/), [komendarczyk2008] §7 ref. [25] (library/arxiv-0808.1533v3/), and [komendarczyk2010] §1 & Rem. 2.4 (library/arxiv-0906.3494v2/). Companion energy-bound announcement: [laurence-stredulinsky2000cras]."
+  },
+  {
+    "id": "laurent2003",
+    "type": "article-journal",
+    "title": "A Comparison of the Sherali-Adams, Lovász-Schrijver, and Lasserre Relaxations for 0–1 Programming",
+    "author": [
+      {
+        "family": "Laurent",
+        "given": "Monique"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003,
+          8
+        ]
+      ]
+    },
+    "container-title": "Mathematics of Operations Research",
+    "volume": 28,
+    "issue": 3,
+    "page": "470-496",
+    "DOI": "10.1287/moor.28.3.470.16391",
+    "URL": "https://optimization-online.org/2001/06/354/",
+    "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
   },
   {
     "id": "laurent2009",
@@ -28134,6 +28387,32 @@
     "publisher-place": "New York"
   },
   {
+    "id": "mazziotti2004",
+    "type": "article-journal",
+    "title": "Realization of Quantum Chemistry without Wave Functions through First-Order Semidefinite Programming",
+    "author": [
+      {
+        "family": "Mazziotti",
+        "given": "David A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          15
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": 93,
+    "issue": 21,
+    "page": "213001",
+    "DOI": "10.1103/PhysRevLett.93.213001",
+    "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
+  },
+  {
     "id": "mckay1980graphs",
     "type": "paper-conference",
     "title": "Graphs, singularities, and finite groups",
@@ -30085,6 +30364,52 @@
     "DOI": "10.1007/978-3-540-30308-4_2",
     "URL": "https://doi.org/10.1007/978-3-540-30308-4_2",
     "note": "In Frontiers in Number Theory, Physics, and Geometry II, Springer, Berlin, Heidelberg (2007), 67-132; arXiv:hep-th/0404120. Verified via Crossref REST API (DOI 10.1007/978-3-540-30308-4_2) (2026-11-28). Formulates Nahm's conjecture relating modularity of q-hypergeometric characters to torsion in the Bloch group B(C); resolves lean-ref [nahm2007] in NahmBlochBridge.lean and TwistKnotNahm.lean."
+  },
+  {
+    "id": "nakata2001",
+    "type": "article-journal",
+    "title": "Variational calculations of fermion second-order reduced density matrices by semidefinite programming algorithm",
+    "author": [
+      {
+        "family": "Nakata",
+        "given": "Maho"
+      },
+      {
+        "family": "Nakatsuji",
+        "given": "Hiroshi"
+      },
+      {
+        "family": "Ehara",
+        "given": "Masahiro"
+      },
+      {
+        "family": "Fukuda",
+        "given": "Mitsuhiro"
+      },
+      {
+        "family": "Nakata",
+        "given": "Kazuhide"
+      },
+      {
+        "family": "Fujisawa",
+        "given": "Katsuki"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          5,
+          15
+        ]
+      ]
+    },
+    "container-title": "The Journal of Chemical Physics",
+    "volume": 114,
+    "issue": 19,
+    "page": "8282-8292",
+    "DOI": "10.1063/1.1360199",
+    "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
   },
   {
     "id": "nakayama1939",
@@ -32724,6 +33049,30 @@
     "note": "Isomorphism between the associated graded algebra of a group ring k[G] with respect to augmentation powers and the restricted/ordinary universal enveloping algebra of the lower-central-series Lie ring (Pillar 5, bean qou-oaex). Automated PDF fetch from ScienceDirect encountered HTTP 403 gating on 2026-11-28 and was halted per anti-bot policy; CSL-only."
   },
   {
+    "id": "racinet2002",
+    "type": "article-journal",
+    "title": "Doubles mélanges des polylogarithmes multiples aux racines de l'unité",
+    "author": [
+      {
+        "family": "Racinet",
+        "given": "Georges"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Publications Mathématiques de l'IHÉS",
+    "volume": "95",
+    "page": "185-231",
+    "DOI": "10.1007/s102400200004",
+    "URL": "https://arxiv.org/abs/math/0202142",
+    "note": "arXiv:math/0202142 (v1, 2002-02-15): checked on the arXiv abstract page. Journal, volume, pages and DOI checked on the Numdam record PMIHES_2002__95__185_0. Shows the regularised double shuffle relations define a pro-unipotent group torsor (DMR), that associator/motivic relations imply them, and extends to multiple polylogarithms at N-th roots of unity. Full text NOT ingested into library/: arxiv.org, export.arxiv.org, doi.org and the publisher hosts return 403 from this session's agent proxy (2026-11-29). Metadata checked through the web-search route only."
+  },
+  {
     "id": "ram1991",
     "type": "article-journal",
     "title": "A Frobenius formula for the characters of the Hecke algebras",
@@ -34735,6 +35084,35 @@
     "page": "1951-1953",
     "DOI": "10.1103/PhysRevLett.53.1951",
     "URL": "https://doi.org/10.1103/PhysRevLett.53.1951"
+  },
+  {
+    "id": "sherali-adams1990",
+    "type": "article-journal",
+    "title": "A Hierarchy of Relaxations between the Continuous and Convex Hull Representations for Zero-One Programming Problems",
+    "author": [
+      {
+        "family": "Sherali",
+        "given": "Hanif D."
+      },
+      {
+        "family": "Adams",
+        "given": "Warren P."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990,
+          8
+        ]
+      ]
+    },
+    "container-title": "SIAM Journal on Discrete Mathematics",
+    "volume": 3,
+    "issue": 3,
+    "page": "411-430",
+    "DOI": "10.1137/0403036",
+    "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
   },
   {
     "id": "shi2002",
@@ -39573,6 +39951,49 @@
     "DOI": "10.1103/PhysRevD.107.096013",
     "URL": "https://arxiv.org/abs/2304.04367",
     "note": "arXiv:2304.04367. Ingested 2026-11-15 and held at library/arxiv-2304.04367v1/ (epic qou-s4ws). Full 6-author list verified against APS / arXiv record. HUMAN-REVIEW: unreviewed."
+  },
+  {
+    "id": "zhao2004",
+    "type": "article-journal",
+    "title": "The reduced density matrix method for electronic structure calculations and the role of three-index representability conditions",
+    "author": [
+      {
+        "family": "Zhao",
+        "given": "Zhengji"
+      },
+      {
+        "family": "Braams",
+        "given": "Bastiaan J."
+      },
+      {
+        "family": "Fukuda",
+        "given": "Mituhiro"
+      },
+      {
+        "family": "Overton",
+        "given": "Michael L."
+      },
+      {
+        "family": "Percus",
+        "given": "Jerome K."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          2,
+          1
+        ]
+      ]
+    },
+    "container-title": "The Journal of Chemical Physics",
+    "volume": 120,
+    "issue": 5,
+    "page": "2095-2104",
+    "DOI": "10.1063/1.1636721",
+    "URL": "https://cs.nyu.edu/overton/papers/pdffiles/rdm3index.pdf",
+    "note": "Bibliographic metadata verified against Crossref (api.crossref.org) on 2026-11-29. Full text not yet in library/."
   },
   {
     "id": "zhedanov1991",

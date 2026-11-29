@@ -24,7 +24,13 @@
     "additionalProperty": {
       "@type": "PropertyValue",
       "name": "pinnedCommit",
-      "value": "62ebd333946897992483c2691812199b0290564d"
+      "value": "984f05cc55316a5a5372cb9eb47e7433cf306baf"
+    },
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/cat-harness-tools/cat-harness-tools.jsonld",
+      "@type": "Dataset",
+      "name": "C@T Harness Tools knowledge graph",
+      "encodingFormat": "application/ld+json"
     }
   },
   "isPartOf": {
@@ -32,9 +38,10 @@
     "name": "Quantum Observable Universe"
   },
   "significantLink": [
+    "https://litlfred.github.io/folio-assistant/cat-harness-tools/cat-harness-tools.jsonld",
     "https://litlfred.github.io/folio-assistant/cat-harness-tools/",
-    "https://github.com/litlfred/cat-harness-tools/tree/62ebd333946897992483c2691812199b0290564d",
-    "https://github.com/litlfred/cat-harness-tools/blob/62ebd333946897992483c2691812199b0290564d/README.md",
-    "https://github.com/litlfred/cat-harness-tools/blob/62ebd333946897992483c2691812199b0290564d/AGENTS.md"
+    "https://github.com/litlfred/cat-harness-tools/tree/984f05cc55316a5a5372cb9eb47e7433cf306baf",
+    "https://github.com/litlfred/cat-harness-tools/blob/984f05cc55316a5a5372cb9eb47e7433cf306baf/README.md",
+    "https://github.com/litlfred/cat-harness-tools/blob/984f05cc55316a5a5372cb9eb47e7433cf306baf/AGENTS.md"
   ]
 }
