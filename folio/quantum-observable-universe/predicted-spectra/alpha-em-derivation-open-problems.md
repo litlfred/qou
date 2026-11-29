@@ -1,4 +1,4 @@
-The bare singlet derivation ([prop:em-coupling-projection](#prop:em-coupling-projection)) gives
+The bare singlet derivation ([electromagnetic coupling from antisymmetric braiding](#prop:em-coupling-projection)) gives
 
 $$
   \frac{1}{\alpha_{\text{bare}}} \;=\; q\cdot[9]_q\cdot[10]_q

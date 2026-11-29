@@ -293,12 +293,12 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
 by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴` inside the `EwVevGaps` loop assembly. -/
 theorem ewVev_sweedler_loop_shift_eq (q α_v : ℝ) (hfp : IsElectroweakVevFixedPoint q α_v) :
     (ewFixedPointConst q - (q ^ 2 - 1) ^ 4 * ewHabiroNorm q *
-        (1 - (ewHbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
+        (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
       -ewHabiroNorm q * ((q ^ 2 - 1) ^ 4 - α_v) *
-        (1 - (ewHbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
+        (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
   rw [hfp]
   exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConst q) (ewHabiroNorm q) ((ewHbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
+    (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
 
 end SweedlerBridge
 

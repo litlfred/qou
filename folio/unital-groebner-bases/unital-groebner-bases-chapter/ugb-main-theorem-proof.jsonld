@@ -13,15 +13,12 @@
   ],
   "label": "prf:ugb-main",
   "kind": "proof",
-  "title": "Proof of the main theorem",
+  "title": "Proof of Theorem 2",
   "uses": [
     "papers/unital-groebner-bases/blocks/thm-ugb-main",
-    "papers/unital-groebner-bases/blocks/lem-ugb-generator-choice",
-    "papers/unital-groebner-bases/blocks/def-remainder-modules"
-  ],
-  "tags": [
-    "groebner-basis",
-    "freeness"
+    "papers/unital-groebner-bases/blocks/def-division-algorithm",
+    "papers/unital-groebner-bases/blocks/def-remainder-module",
+    "papers/unital-groebner-bases/blocks/lem-generator-choice"
   ],
   "text": "ugb-main-theorem-proof.md",
   "provenance": "authored"

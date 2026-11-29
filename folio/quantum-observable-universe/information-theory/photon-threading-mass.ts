@@ -29,5 +29,5 @@ export default proposition({
     "yekutieli",
     "speed-of-light",
   ],
-  uses: ["def:mass-identity"],
+  uses: ["def:mass-identity", "thm:groebner-shirshov-energy"],
 });

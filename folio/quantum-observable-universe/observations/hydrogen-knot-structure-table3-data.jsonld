@@ -13,7 +13,7 @@
   ],
   "label": "tbl:hydrogen-knot-structure-table3-data",
   "kind": "table",
-  "title": "Data table 3 from ex:hydrogen-knot-structure",
+  "title": "Principal Lyman and Balmer transition energies and wavelengths in atomic hydrogen",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-hydrogen-knot-structure"
   ],

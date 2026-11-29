@@ -37,7 +37,7 @@
     "stokes-sandwich",
     "resurgence"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.FiveTwoStokes.Splus0_transpose_mul_Sminus0",
+  "leanRef": "qou:QOU.QBeta.FiveTwoStokes.Splus0_transpose_mul_Sminus0",
   "text": "fivetwo-stokes-unimodular.md",
   "provenance": "authored"
 }

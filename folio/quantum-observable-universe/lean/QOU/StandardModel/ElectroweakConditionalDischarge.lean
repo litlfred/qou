@@ -695,7 +695,7 @@ class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
       treeK q 1 +
       perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
       signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-        α_v * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * α_v)
+        α_v * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * α_v)
 
 /-- **Master Conditional Reduction Theorem (`MinimalElectroweakVevBridgeClass` ⇒ all 3 EW classes):**
 Under `[MinimalElectroweakVevBridgeClass q Nv α_v]`, `EwVevReducedHypotheses`, `EwVevHypotheses`,
@@ -706,11 +706,11 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
     EwVevReducedHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
       (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      ((ewHbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
+      ((hbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 ∧
     EwVevHypotheses
       q Nv (treeK q 1) (perCarrierZeroMode 3 4)
       (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-      ((ewHbarQ q) ^ 2) α_v ∧
+      ((hbarQ q) ^ 2) α_v ∧
     ElectroweakVevFixedPointClass q α_v ∧
     ewFixedPointCubic q α_v = 0 := by
   have hg4 : ((bringMapBettiOne / 2 : ℤ) : ℝ) = 4 := by
@@ -720,7 +720,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
       EwVevReducedHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
         (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        ((ewHbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
+        ((hbarQ q) ^ 2) α_v (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) 1 :=
     { Nv_pos := inst.Nv_pos
       assembly := by rw [← hg4]; exact inst.su2_vev_assembly
       tree := rfl
@@ -734,7 +734,7 @@ theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
       EwVevHypotheses
         q Nv (treeK q 1) (perCarrierZeroMode 3 4)
         (signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)))
-        ((ewHbarQ q) ^ 2) α_v :=
+        ((hbarQ q) ^ 2) α_v :=
     @ewVevReduced_imp_hypotheses _ _ _ _ _ _ _ _ 1 hred
   have hcls : ElectroweakVevFixedPointClass q α_v :=
     @ewVevHypotheses_imp_class _ _ _ _ _ _ _ hhyp
@@ -770,7 +770,7 @@ noncomputable def trivialModelMinimalEwBridge :
     rw [hH_z']
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
-    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (ewHbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (hbarQ q)) hHT
   have hα_pos : 0 < α_v := hα_in.1
   have hα_ne : α_v ≠ 0 := ne_of_gt hα_pos
   have hfp : IsElectroweakVevFixedPoint q α_v := by
@@ -868,7 +868,7 @@ theorem electroweakDressingFactor_iff_half_qInt2 (q : ℝ) (hq : 1 < q) (D : ℝ
     have htarget : 2 * q * (qIntBal q 2 / 2) = 1 + q ^ 2 := by
       rw [hb2]; linear_combination hqq
     have hdiff : (2 * q) * (D - qIntBal q 2 / 2) = 0 := by
-      linear_combination hlin + htarget
+      linear_combination hlin - htarget
     have h2q_ne : 2 * q ≠ 0 := by linarith
     rcases mul_eq_zero.mp hdiff with h1 | h2
     · exact absurd h1 h2q_ne
@@ -909,7 +909,7 @@ class BringZeroModeScaleIdentification (q Nv : ℝ) : Prop where
         ewBareCrossingComplexity q * D +
         perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
         signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-          (1 / Nv) * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * (1 / Nv))
+          (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv))
 
 /-- **Master Single-Premise Reduction (`BringZeroModeScaleIdentification` ⇒ all EW VEV classes):**
 Under the single premise `[BringZeroModeScaleIdentification q Nv]`, `ElectroweakDressingFactor`
@@ -931,7 +931,7 @@ theorem bringZeroModeScale_discharges_all_ew_classes (q Nv : ℝ)
         treeK q 1 +
         perCarrierZeroMode 3 ((bringMapBettiOne / 2 : ℤ) : ℝ) +
         signRule (oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)) *
-          (1 / Nv) * ewHabiroNorm q * (1 - (ewHbarQ q) ^ 2 * (1 / Nv)) := by
+          (1 / Nv) * ewHabiroNorm q * (1 - (hbarQ q) ^ 2 * (1 / Nv)) := by
     rw [treeK_one]
     exact inst.scale_fixed_point (qIntBal q 2 / 2) hdress
   have hmin : MinimalElectroweakVevBridgeClass q Nv (1 / Nv) :=
@@ -968,7 +968,7 @@ noncomputable def trivialModelBringZeroModeScale :
     rw [hH_z']
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
-    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (ewHbarQ q)) hHT
+    ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (sq_nonneg (hbarQ q)) hHT
   have hα_pos : 0 < α_v := hα_in.1
   have hα_ne : α_v ≠ 0 := ne_of_gt hα_pos
   have hfp : IsElectroweakVevFixedPoint q α_v := by

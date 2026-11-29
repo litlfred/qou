@@ -14,7 +14,7 @@
 | 4 | 1.504 | 1.296 | 1.232 | 0.063 |
 | 5 | 1.665 | 1.418 | 1.348 | 0.040 |
 
-The binding energy $\mathfrak{E}_{\mathrm{bind}}(n) = E_\infty - E_n \propto 1/\lambda_+^n$ yields the characteristic Rydberg ratios for low $n$.
+The binding energy $\mathfrak{E}_{\mathrm{bind}}(n) = E_\infty - E_n \propto 1/\lambda_+^n$ gives a geometric ladder in $n$. The last two columns show that it does not reproduce the Rydberg ratios $1/n^2$; a derived $1/n^2$ ladder is open.
 
 ## Sub-shell structure from multi-electron tensor products
 

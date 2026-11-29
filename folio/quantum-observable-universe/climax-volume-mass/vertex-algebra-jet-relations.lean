@@ -1,4 +1,4 @@
-import UGB.GrobnerShirshov.HeckeGS
+import QOU.GrobnerShirshov.HeckeGS
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
@@ -31,8 +31,8 @@ with the same `q`-data; `q ↦ q₀ ∈ ℝ` is the numerical evaluation.
 
 namespace QOU.VertexAlgebra.JetRelations
 
-open UGB.GrobnerShirshov
-open UGB.GrobnerShirshov.Hecke
+open UGB.GrobnerShirshov QOU.GrobnerShirshov
+open QOU.GrobnerShirshov.Hecke
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Level-indexed Hecke algebra

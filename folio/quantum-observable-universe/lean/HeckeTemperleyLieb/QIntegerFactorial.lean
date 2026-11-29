@@ -34,7 +34,7 @@ section Field
 variable {K : Type*} [Field K]
 
 /-- The **quantum integer** `[n]_q = 1 + q + ⋯ + q^{n-1} = ∑_{i<n} q^i`. -/
-def qInt (q : K) (n : ℕ) : K := ∑ i ∈ range n, q ^ i
+def qIntGeo (q : K) (n : ℕ) : K := ∑ i ∈ range n, q ^ i
 
 /-- **Bridge to the canonical geometric bracket.**
 
@@ -42,21 +42,21 @@ def qInt (q : K) (n : ℕ) : K := ∑ i ∈ range n, q ^ i
 `rw [qInt, geom_sum_eq hq]`, which needs the `Finset.sum` to be the literal
 body. The two are definitionally the same object, so the consolidation here is
 this equation — checked, not asserted. -/
-theorem qInt_eq_canonical (q : K) (n : ℕ) : qInt q n = QOU.QInteger.qIntGeo q n := rfl
+theorem qInt_eq_canonical (q : K) (n : ℕ) : qIntGeo q n = QOU.QInteger.qIntGeo q n := rfl
 
-@[simp] theorem qInt_zero (q : K) : qInt q 0 = 0 := by simp [qInt]
+@[simp] theorem qInt_zero (q : K) : qIntGeo q 0 = 0 := by simp [qIntGeo]
 
-@[simp] theorem qInt_one (q : K) : qInt q 1 = 1 := by simp [qInt]
+@[simp] theorem qInt_one (q : K) : qIntGeo q 1 = 1 := by simp [qIntGeo]
 
 /-- Closed form `[n]_q = (q^n - 1)/(q - 1)` for `q ≠ 1`. -/
 theorem qInt_eq_div {q : K} (hq : q ≠ 1) (n : ℕ) :
-    qInt q n = (q ^ n - 1) / (q - 1) := by
-  rw [qInt, geom_sum_eq hq]
+    qIntGeo q n = (q ^ n - 1) / (q - 1) := by
+  rw [qIntGeo, geom_sum_eq hq]
 
 /-- **Vanishing of a quantum integer.**  For `q ≠ 1`,
     `[k]_q = 0 ⟺ q^k = 1` — i.e. `q` is a `k`-th root of unity. -/
 theorem qInt_eq_zero_iff {q : K} (hq : q ≠ 1) (k : ℕ) :
-    qInt q k = 0 ↔ q ^ k = 1 := by
+    qIntGeo q k = 0 ↔ q ^ k = 1 := by
   rw [qInt_eq_div hq, div_eq_zero_iff, sub_eq_zero, sub_eq_zero]
   constructor
   · rintro (h | h)
@@ -65,12 +65,12 @@ theorem qInt_eq_zero_iff {q : K} (hq : q ≠ 1) (k : ℕ) :
   · intro h; exact Or.inl h
 
 /-- **Quantum-integer recursion** `[n+1]_q = [n]_q + q^n` (sorry-free). -/
-theorem qInt_succ (q : K) (n : ℕ) : qInt q (n + 1) = qInt q n + q ^ n := by
-  rw [qInt, qInt, Finset.sum_range_succ]
+theorem qInt_succ (q : K) (n : ℕ) : qIntGeo q (n + 1) = qIntGeo q n + q ^ n := by
+  rw [qIntGeo, qIntGeo, Finset.sum_range_succ]
 
 /-- The **quantum factorial** `[n]_q! = ∏_{k=1}^{n} [k]_q` — the Poincaré
     polynomial of the Iwahori–Hecke algebra `H_n(q)`. -/
-def qFactorial (q : K) (n : ℕ) : K := ∏ k ∈ range n, qInt q (k + 1)
+def qFactorial (q : K) (n : ℕ) : K := ∏ k ∈ range n, qIntGeo q (k + 1)
 
 @[simp] theorem qFactorial_zero (q : K) : qFactorial q 0 = 1 := by
   simp [qFactorial]
@@ -82,7 +82,7 @@ def qFactorial (q : K) (n : ℕ) : K := ∏ k ∈ range n, qInt q (k + 1)
     (sorry-free) — the induction step for Schur-element / Gram
     computations over `H_n(q)`. -/
 theorem qFactorial_succ (q : K) (n : ℕ) :
-    qFactorial q (n + 1) = qFactorial q n * qInt q (n + 1) := by
+    qFactorial q (n + 1) = qFactorial q n * qIntGeo q (n + 1) := by
   rw [qFactorial, qFactorial, Finset.prod_range_succ]
 
 /-- **Parameter genericity** (field form of `WenzlSchurElement.WenzlGeneric`):
@@ -119,8 +119,8 @@ section Real
 
 /-- **Quantum integers are positive for `q > 0` (sorry-free).**  `[n]_q`
     is a sum of positive powers, hence strictly positive for `n ≥ 1`. -/
-theorem qInt_pos {q : ℝ} (hq : 0 < q) {n : ℕ} (hn : 0 < n) : 0 < qInt q n := by
-  rw [qInt]
+theorem qInt_pos {q : ℝ} (hq : 0 < q) {n : ℕ} (hn : 0 < n) : 0 < qIntGeo q n := by
+  rw [qIntGeo]
   apply Finset.sum_pos
   · intro i _; exact pow_pos hq i
   · exact ⟨0, mem_range.mpr hn⟩

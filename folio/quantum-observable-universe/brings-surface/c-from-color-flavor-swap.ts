@@ -11,7 +11,7 @@ export default conjecture({
         "when this block was rewritten from a branch work plan into a paper " +
         "section: this is D6 of the duality tracker (`docs/duality-tracker.md` " +
         "§1, and §2 Cluster A for the D5 -> D6 + D7 + D8 CPT decomposition); " +
-        "D7 = `conj:p-from-braid-mirror`, D8 = `conj:t-from-trace-cyclicity` " +
+        "D7 = `conj:p-from-braid-mirror`, D8 = `prop:t-from-trace-cyclicity` " +
         "-- both now authored. Type-B folding for chirality/CPT is D22 " +
         "(AGENTS.md §7b, `conj:type-b-folding-cpt`). Upstream " +
         "`conj:inter-nucleon-channel-color-tube` landed in PR #1111; its own " +

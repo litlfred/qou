@@ -54,7 +54,7 @@ No measured value enters. No fit.
 
 -- Ref: [garoufalidis-gu-marino2023peacock] GGM 2012.00062 (eq Sp-52, WW52, S0px52)
 -- Ref: [garoufalidis-hodgson-rubinstein-segerman2015] GHRS 1303.5278 (§4)
--- Ref: [garoufalidis2016-3d-index] Garoufalidis 1208.1663 (eq ID, Lemma lem.degID)
+-- Ref: [garoufalidis2012] Garoufalidis 1208.1663 (eq ID, Lemma lem.degID)
 -/
 
 namespace QOU.QBeta.FiveTwoIndex

@@ -1,4 +1,4 @@
-*The phase-boundary conjecture ([conj:confinement-phase-boundaries](#conj:confinement-phase-boundaries)) proposes the scope caveat attached to every statement in the confinement framework. Any formal statement about a :refterm[confined particle]{#confined-particle} $P$, its :refterm[electron]{#electron-knot} shell, a dressing morphism, or a trace-class invariant $\mathcal{F}(P)$ includes the implicit quantifier:*
+*The phase-boundary conjecture ([confinement phase boundaries](#conj:confinement-phase-boundaries)) proposes the scope caveat attached to every statement in the confinement framework. Any formal statement about a :refterm[confined particle]{#confined-particle} $P$, its :refterm[electron]{#electron-knot} shell, a dressing morphism, or a trace-class invariant $\mathcal{F}(P)$ includes the implicit quantifier:*
 
 $$
   \forall\, q \in \Omega_\alpha(P),

@@ -89,8 +89,8 @@ variable {R : Type*} [Field R]
 /-- `c_q = 1/(q−1)`, the substrate speed of information (`rem:energy-scale-planck`). -/
 def cQ (q : R) : R := 1 / (q - 1)
 
-/-- `ℏ_q = (q−1)/q = 1 − q⁻¹`, the substrate Planck parameter. -/
-def hbarQ (q : R) : R := (q - 1) / q
+/-- `ℏ_q = 1 − q⁻¹`, the substrate Planck parameter (`qou-6bla`). -/
+def hbarQ (q : R) : R := 1 - q⁻¹
 
 /-- Quantum integer `[2]_q = q + q⁻¹`. -/
 def quantumTwo (q : R) : R := q + q⁻¹
@@ -163,8 +163,8 @@ section Tower
 theorem hbarQ_sq_lt_one (q : ℝ) (hq : 1 < q) : hbarQ q ^ 2 < 1 := by
   unfold hbarQ
   have h0 : 0 < q := by linarith
-  have h1 : 0 ≤ (q - 1) / q := div_nonneg (by linarith) h0.le
-  have h2 : (q - 1) / q < 1 := by rw [div_lt_one h0]; linarith
+  have h1 : 0 < q⁻¹ := inv_pos.mpr h0
+  have h2 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   nlinarith
 
 /-- **The tower-summed scale is the geometric series.** For `1 < q`,

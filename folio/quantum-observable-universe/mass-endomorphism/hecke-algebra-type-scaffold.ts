@@ -4,7 +4,7 @@ export default remark({
   label: "rem:hecke-algebra-type-scaffold",
   interprets: "rem:braid-group-n-strand",
   title:
-    "Iwahori-Hecke algebra $H_n(R, q)$: the Lean type and its defining relations",
+    "Algebraic carrier and defining relations of the Iwahori–Hecke algebra $H_n(R, q)$",
   uses: ["rem:h3-hecke-idempotents"],
   cites: [
     "kassel1995",

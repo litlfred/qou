@@ -45,13 +45,12 @@ of particles that failure can carry. Gravity itself is taken up in
 its own chapter
 ([Gravity and Spacetime Emergence](#chap:gravity-spacetime-emergence)).
 
-Heisenberg wrote that "what we observe is not nature in itself but
-nature exposed to our method of questioning" \cite{heisenberg1958}.
+Heisenberg observed that scientific inquiry records not "nature in itself"
+but nature exposed to a chosen "method of questioning" \cite{heisenberg1958}.
 So the question is not what
 the universe *is* but what its mechanics *do* — how its processes
-compose and transform. Wigner found the effectiveness of mathematics
-in describing nature "unreasonable", a "wonderful gift which we
-neither understand nor deserve" \cite{wigner1960}. This paper takes
+compose and transform. Wigner famously called the effectiveness of mathematics
+in the natural sciences "unreasonable", an undeserved gift \cite{wigner1960}. This paper takes
 that unreasonableness not as a mystery to be explained but as a
 principle to be *axiomatised*: it posits that the observable universe
 *is* the mathematical structure its own observations force, so that

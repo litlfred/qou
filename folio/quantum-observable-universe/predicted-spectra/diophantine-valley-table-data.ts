@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:diophantine-valley-table-data",
-  title: "Data table from rem:diophantine-valley",
+  title: "Elements where the empirical valley-of-stability neutron-to-proton ratio $N/Z$ crosses rational thresholds",
   uses: ["rem:diophantine-valley"],
   tags: ["extracted-table"],
 });

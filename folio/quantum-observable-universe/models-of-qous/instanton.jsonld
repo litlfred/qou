@@ -19,6 +19,11 @@
     "papers/quantum-observable-universe/blocks/def-categorical-instanton"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-instanton",
+  "cites": [
+    "references/tanaka1975",
+    "references/webster1978",
+    "references/dragomir-tomassini2006"
+  ],
   "tags": [
     "instanton",
     "archimedean"

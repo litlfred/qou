@@ -30,7 +30,7 @@
     "gap-a",
     "audit"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.CanonicalKnotIdSDP",
+  "leanRef": "qou:QOU.BraidKnot.CanonicalKnotIdSDP",
   "text": "conj-canonical-knot-id-sdp.md",
   "leanSource": "conj-canonical-knot-id-sdp.lean",
   "provenance": "authored"

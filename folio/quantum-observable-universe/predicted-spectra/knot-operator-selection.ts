@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:knot-operator-selection",
   lean: { ref: "qou:QOU.MassTheory.knot_operator_selection", validation: "not_checked" },
   title: "Knot operator selection via Frobenius dual",
-  uses: ["prop:rj-canonical-inner-product"],
+  uses: ["prop:rj-canonical-inner-product", "def:breit-wheeler-pair-production"],
   authorNotes: [
     {
       kind: "caveat",

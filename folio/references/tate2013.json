@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tate2013",
+  "library": {
+    "docId": "arxiv-1303.6444v3",
+    "dir": "library/arxiv-1303.6444v3",
+    "pdf": "library/arxiv-1303.6444v3/1303.6444v3.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 14,
+    "arxiv": "1303.6444v3"
+  },
+  "type": "article-journal",
+  "title": "Virial Expansion Bounds",
+  "author": [
+    {
+      "family": "Tate",
+      "given": "Stephen James"
+    }
+  ],
+  "container-title": "Journal of Statistical Physics",
+  "volume": "153",
+  "issue": "2",
+  "page": "325-338",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10955-013-0831-8",
+  "URL": "https://doi.org/10.1007/s10955-013-0831-8",
+  "note": "arXiv:1303.6444 [math-ph]. Crossref-verified DOI 10.1007/s10955-013-0831-8. Held at library/arxiv-1303.6444v3/. Rated supporting in the bean qou-jl8h library relevance triage (virial-expansion bounds from cluster expansions (Mayer/Ursell b3 work))."
+}

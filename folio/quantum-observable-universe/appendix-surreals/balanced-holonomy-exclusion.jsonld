@@ -23,7 +23,7 @@
     "coprimality",
     "q-integer"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.balanced_holonomy_excluded",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.balanced_holonomy_excluded",
   "text": "balanced-holonomy-exclusion.md",
   "provenance": "authored"
 }

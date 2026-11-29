@@ -25,7 +25,7 @@
     "deformed-saddle",
     "non-vacuity"
   ],
-  "leanRef": "qou:QOU.Nuclear.FiveTwoDeformedSaddle.envelopeS_total",
+  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelopeS_total",
   "text": "fivetwo-envelope-transport.md",
   "provenance": "authored"
 }

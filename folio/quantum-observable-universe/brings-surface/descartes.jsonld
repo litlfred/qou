@@ -26,7 +26,7 @@
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.descartes",
+  "leanRef": "qou:QOU.Archimedean.descartes",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"

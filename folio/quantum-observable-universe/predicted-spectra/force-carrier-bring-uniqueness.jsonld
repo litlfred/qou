@@ -25,7 +25,7 @@
     "uniqueness",
     "number-theoretic"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.force_carrier_bring_uniqueness",
+  "leanRef": "qou:QOU.Archimedean.force_carrier_bring_uniqueness",
   "text": "force-carrier-bring-uniqueness.md",
   "provenance": "authored"
 }

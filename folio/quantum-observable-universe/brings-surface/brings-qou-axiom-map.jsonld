@@ -22,6 +22,10 @@
     "papers/quantum-observable-universe/blocks/lem-volume-from-rigidity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+  "cites": [
+    "references/dragomir-tomassini2006",
+    "references/seiberg1994"
+  ],
   "text": "brings-qou-axiom-map.md",
   "provenance": "authored"
 }

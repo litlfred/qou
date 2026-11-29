@@ -29,7 +29,7 @@
     "graded-mikusinski",
     "theorem-level"
   ],
-  "leanRef": "qou:QOU.Observations.Depth2IdentificationBlochSuslin.depth_2_identification",
+  "leanRef": "qou:QOU.AppendixSurreals.Depth2IdentificationBlochSuslin.depth_2_identification",
   "text": "depth-2-identification-bloch-suslin.md",
   "provenance": "authored"
 }

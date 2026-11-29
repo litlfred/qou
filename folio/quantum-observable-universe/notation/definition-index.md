@@ -1105,7 +1105,7 @@
 | [conj:phi-q-categorical-truncation](#conj:phi-q-categorical-truncation) | Brane-tower truncation depth = NF support depth (centre stratification) | Ch 12 | `qou:QOU.WedderburnMass.phi_q_categorical_truncation` |
 | [conj:bring-figure-eight-depth-2-witness](#conj:bring-figure-eight-depth-2-witness) | Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness) | Ch 12 | `qou:BraidKnotOctonion.BringFigureEightDepth2Witness` |
 | [conj:bring-trilog-depth-3-witness](#conj:bring-trilog-depth-3-witness) | Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness) | Ch 12 | `qou:BraidKnotOctonion.BringTrilogDepth3Witness` |
-| [conj:brunnian-property-of-borromean](#conj:brunnian-property-of-borromean) | Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink | Ch 8 | `qou:QOU.BraidsAndKnots.Brunnian.borromean_brunnian` |
+| [prop:brunnian-property-of-borromean](#prop:brunnian-property-of-borromean) | Brunnian property of $\mathcal{B}_3$: every two-component sub-link is the unlink | Ch 8 | `qou:QOU.KnotTheory.Brunnian.borromean_brunnian` |
 | [conj:isospin-from-canonical-bowtie](#conj:isospin-from-canonical-bowtie) | Canonical $\mathrm{SU}(2)_I$ isospin from the operator-valued $\bowtie_K$ interface (regularised crystal extension) | Ch 12 | `qou:QOU.BraidsAndKnots.IsospinFromCanonicalBowtie` |
 | [conj:atom-braid-exterior-algebra](#conj:atom-braid-exterior-algebra) | Canonical $3A$-strand atom braid in $H_{3A}(q)$ generates a shifted exterior subalgebra $\Lambda^*(\mathbb{C}^{3A-Z})$ | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.AtomBraidExteriorAlgebra.AtomBraidExteriorAlgebraStructure` |
 | [conj:canonical-knot-id-sdp](#conj:canonical-knot-id-sdp) | Canonical knot identification for ${}^2$H, ${}^3$H, ${}^3$He from the confinement SDP | Ch 12 | `qou:QOU.BraidsAndKnots.BraidKnot.CanonicalKnotIdSDP` |
@@ -1240,7 +1240,7 @@
 | [conj:reidemeister-mass-invariance](#conj:reidemeister-mass-invariance) | Reidemeister invariance of mass and binding energy | Ch 12 | `qou:identity_preserved_by_shell_transition` |
 | [conj:root-of-unity-truncation](#conj:root-of-unity-truncation) | Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation | Ch 19 | `qou:QOU.FluidDynamics.root_of_unity_truncation_conditional` |
 | [conj:stokes-dt-bps-bridge](#conj:stokes-dt-bps-bridge) | Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV) | Ch 12 | `qou:QOU.Nuclear.StokesDTBPSBridge` |
-| [conj:reverse-limit-q-to-infinity](#conj:reverse-limit-q-to-infinity) | Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment) | Ch 20 | `qou:HeckeTemperleyLieb.TypeA.ReverseLimitQToInfinity` |
+| [conj:reverse-limit-q-to-infinity](#conj:reverse-limit-q-to-infinity) | Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment) | Ch 20 | `qou:HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv` |
 | [conj:ring-closure-barrier](#conj:ring-closure-barrier) | Ring-closure energy barrier from braid rearrangement | Ch 18 | `qou:QOU.Organic.alexanderWeightDifference` |
 | [conj:q-integer-mass-formula](#conj:q-integer-mass-formula) | Seven-term atomic mass formula with $q$-integer coefficients | Ch 12 | `qou:QOU.Confinement.QIntegerMassFormula` |
 | [conj:shared-denominator-cusp-holonomy](#conj:shared-denominator-cusp-holonomy) | Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness | Ch 12 | `qou:QOU.QPochhammer.shared_denominator_cusp_holonomy` |
@@ -1275,10 +1275,10 @@
 | [conj:proton-normaliser-kl-coordinate](#conj:proton-normaliser-kl-coordinate) | The proton normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate | Ch 6 | — |
 | [conj:qdifference-kernel-prolongation-symbol](#conj:qdifference-kernel-prolongation-symbol) | The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module | Ch 12 | `qou:QOU.Mass.QDifferenceKernelIsProlongationSymbol` |
 | [conj:shell-space-is-self-square](#conj:shell-space-is-self-square) | The shell state space is the self-square of the angular object | Ch 17 | `qou:QOU.Molecular.ShellSpaceIsSelfSquare` |
-| [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment) | The three calibrations are the three cohomological data of H¹(Bring) | Ch 12 | — |
+| [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment) | CAL-1 and CAL-2 are the scale and period of the Hodge data on H¹(Bring) | Ch 12 | — |
 | [conj:defect-legendrian-knot](#conj:defect-legendrian-knot) | The unit defect as a Legendrian knot | Ch 7 | `qou:QOU.Core.AlgebraicSubstrate.defect_legendrian_knot` |
 | [conj:wigner-axiom](#conj:wigner-axiom) | The Wigner axiom: a one-dimensional classical-limit obstruction | Ch 20 | `qou:QOU.BringsSurface.WignerAxiom` |
-| [conj:t-from-trace-cyclicity](#conj:t-from-trace-cyclicity) | Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) | Ch 13 | `qou:QOU.BraidsAndKnots.TFromTraceCyclicity` |
+| [prop:t-from-trace-cyclicity](#prop:t-from-trace-cyclicity) | Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual) | Ch 13 | `qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_timeReversal` |
 | [conj:topological-mass](#conj:topological-mass) | Topological Decomposition of Mass | Ch 10 | — |
 | [conj:topological-mass-formula](#conj:topological-mass-formula) | Topological mass formula (Archimedean) | Ch 12 | `qou:QOU.LiftingDescent.Torsion.ArchimedeanMassFormula` |
 | [conj:active-set-trace-concentration](#conj:active-set-trace-concentration) | Trace concentration via Littlewood--Richardson fusion of nucleon ground states | Ch 12 | — |

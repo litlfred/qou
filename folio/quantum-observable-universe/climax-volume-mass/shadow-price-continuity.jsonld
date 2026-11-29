@@ -23,7 +23,7 @@
     "rational-function",
     "generic-locus"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.ShadowPriceContinuity",
+  "leanRef": "qou:QOU.BraidKnot.ShadowPriceContinuity",
   "text": "shadow-price-continuity.md",
   "leanSource": "shadow-price-continuity.lean",
   "provenance": "authored"

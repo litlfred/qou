@@ -15,7 +15,8 @@
   "kind": "definition",
   "title": "Bundle initial conditions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-hadron"
+    "papers/quantum-observable-universe/blocks/def-hadron",
+    "papers/quantum-observable-universe/blocks/def-localized-knot"
   ],
   "tags": [
     "bundle",

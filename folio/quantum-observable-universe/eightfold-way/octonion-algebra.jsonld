@@ -28,7 +28,7 @@
   "defines": [
     "octonion-algebra"
   ],
-  "leanRef": "qou:BraidKnotOctonion.OctonionDerivations.octMul",
+  "leanRef": "qou:QOU.MathlibExt.OctonionDerivations.octMul",
   "text": "octonion-algebra.md",
   "provenance": "authored"
 }

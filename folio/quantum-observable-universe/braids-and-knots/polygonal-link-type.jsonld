@@ -29,7 +29,7 @@
     "polygonal-link",
     "link-type"
   ],
-  "leanRef": "qou:MathlibExt.Core.PL.PolygonalLinkType",
+  "leanRef": "qou:QOU.MathlibExt.PL.PolygonalLinkType",
   "text": "polygonal-link-type.md",
   "provenance": "authored"
 }

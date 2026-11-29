@@ -83,7 +83,7 @@ Cross-check (both natural "keystone S-matrix" readings miss b₁ = 8):
   * n=5 Hecke hook-content pseudo-dims at observable q₀ (#3853): D ≈ 11.357.
 Neither equals 8 nor 8π — a robust double-negative on the value axis.
 
-# Ref: [hikami2005brieskorn] https://doi.org/10.1063/1.1834694  (math-ph/0405028;
+# Ref: [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004  (math-ph/0405028;
 #      eqs. 2.11, 3.8, Cor. 12, Thm 14 — the genuine Σ(2,3,5) S-matrix)
 # Ref: [lawrence-zagier-1999] https://doi.org/10.4310/AJM.1999.v3.n1.a5
 """

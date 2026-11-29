@@ -16,7 +16,8 @@
   "title": "Feynman vs QOU: term-by-term atomic mass comparison",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-atom-mass-full-hecke",
-    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/def-algebraic-quantum-volume"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-atom-mass-full-hecke",
   "cites": [

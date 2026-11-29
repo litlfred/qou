@@ -4,7 +4,7 @@ $Y_0 = (-2,-2,-2,3,3)$:
 1. $Q(-\alpha)_S = -Q(\alpha)_{s(S)}$, where $s$ swaps the two isospin strands; hence the
    even part at $-\alpha$ has the charge spectrum of the odd part at $\alpha$. The two open
    signs, which part is matter and which root $\alpha = \pm 1/6$ of
-   [`prop:neutral-lepton-fixes-charges`](neutral-lepton-fixes-charges.md), are one sign:
+   [the neutral-lepton charge proposition](neutral-lepton-fixes-charges.md), are one sign:
    only their product is physical;
 2. at $\alpha = 1/6$ strand $4$ is neutral, and $S \mapsto S \,\triangle\, \{4\}$ is a
    bijection from the even part to the odd part that preserves electric charge and fixes
@@ -16,7 +16,7 @@ So the chirality sign is the sign of hypercharge relative to the matter part. It
 weak-sector datum, as expected: the strong and electromagnetic sectors are vector-like.
 
 **Proof.** Item 1 is the single-strand identity $Q(-\alpha)_i = -Q(\alpha)_{s(i)}$ summed over $S$, then reindexing by $s$ and the
-complement bijection of [`prop:even-strand-generation`](even-strand-generation.md).
+complement bijection of [the even-strand generation proposition](even-strand-generation.md).
 Item 2: adding or removing a neutral strand does not change the charge, and toggling one
 strand flips parity. Item 3 is a count over the thirty-two subsets.
 

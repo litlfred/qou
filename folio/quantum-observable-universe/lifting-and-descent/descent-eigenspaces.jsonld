@@ -30,7 +30,7 @@
     "bosonic",
     "fermionic"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Torsion.EigenspaceDecomposition",
+  "leanRef": "qou:QOU.Torsion.EigenspaceDecomposition",
   "text": "descent-eigenspaces.md",
   "leanSource": "descent-eigenspaces.lean",
   "provenance": "authored"
