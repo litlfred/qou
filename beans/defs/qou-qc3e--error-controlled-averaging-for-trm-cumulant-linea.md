@@ -7,7 +7,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-11-29T18:00:06Z
+updated_at: 2026-11-29T18:28:49Z
 parent: qou-e1uf
 ---
 
@@ -39,3 +39,7 @@ STILL OPEN: (1) hann/hpos for n >= 2 (needs finite-dim + star structure on TLFin
 ## Update 2026-11-29 (PR #10406)
 - lawS identified with the spin-chain law (`lawS_eq_specMeasure_jones`, `lawS_eq_jones`); Λ-independence (`lawS_indep`); `lawS_kolmogorov_jones'`: under hann, lawS is a probability law with the 1/√n bound, conditional on FMN Cor 30.
 - Next: δ = 2cos(π/k) positivity (owner card "Then A").
+
+## Update 2026-11-29 (δ = 2cos(π/k))
+- `jones_kolmogorov_root` (k ≥ 4): same 1/√n Kolmogorov bound at δ = 2cos(π/k), ε = 1/δ, via path rep on A_{k−1} (QCltMarkovJonesRoot*.lean). Conditional only on FMN Cor 30.
+- Open: hann in TLFin (faithfulness), FMN Cor 30 cited, sharp threshold / closed-form slope. (Other δ ∈ (1,2): Jones trace not positive, no law expected.)
