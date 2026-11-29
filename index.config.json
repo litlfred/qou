@@ -168,7 +168,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "f00d12407f1a12049c99dad55f40e804482ac1be",
+          "ref": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -187,8 +187,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "f00d12407f1a12049c99dad55f40e804482ac1be",
-              "evidence": "litlfred 2026-11-29T00:52:55Z, message cmsg_01H9cBvdoT3vcjHkS7QAyTqgQ9pqyt1bf9nEuKDfZBPMJJ: \"merge what green and ready across sibligns\", inside the window to 2026-11-29T22:50Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU, \"repin as needed\"). Re-pin 6: cat-harness main f88bf87 (#1415 lint-report Tool), cat-harness-tools main f00d124 (#2556 voice QA criteria, #2553 lint counts in layer-qa-publish)."
+              "ref": "a3ede22317e32ac02a4cf07f1bd76075dd6b2409",
+              "evidence": "litlfred 2026-11-29T01:48:37Z, decision card cmsg_01H9cBvdoT3vcjHkS7QAyTqg4Trizh4fQCmEuQjxuZRfGC in project thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgEayA7Xdne3BYHUVL8UAdRG: chose \"Yes, open, merge, republish\" on \"Re-pin qou again so the template-link fix reaches the qou site?\" (cat-harness-tools#2558, merged as a3ede22)."
             }
           }
         }
