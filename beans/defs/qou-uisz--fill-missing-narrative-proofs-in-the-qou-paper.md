@@ -7,7 +7,7 @@ priority: high
 tags:
     - narrative-proof
 created_at: 2026-11-29T14:51:08Z
-updated_at: 2026-11-29T14:51:08Z
+updated_at: 2026-11-29T15:41:11Z
 ---
 
 305 of 804 provables (theorem/lemma/proposition/corollary) have no narrative Markdown proof. Detected by the platform rule provable-narrative-proof (litlfred/folio-assistant-sci#252, warning level). Inventory: /mnt/project-files/narrative-proofs-2026-11-29/report.md and gaps.tsv. Rule: no empirical or numerical claim may enter a proof; a provable whose only support is a comparison with measurement is reclassified, not given a proof. A Lean proof does not stand in for the narrative one. Requested by litlfred 2026-11-29.
@@ -29,3 +29,10 @@ If this thread stops before pushing: re-run the fix swarm from the voice-review 
 
 ## checkpoint: qou-uisz 2026-11-29T15:35Z
 Voice-fix swarm finished; all 8 batches recorded in /mnt/project-files/narrative-proofs-2026-11-29/fix/. Pushed as qou PR #10349 (draft, branch claude/project-thread-n8icnu, head ea0a5c6). Owner items (58 math-error, 111 not-a-proof, 11 empirical-needed, 11 citation, 392 misalignment) in /mnt/project-files/narrative-proofs-2026-11-29/owner-items.md; next work is per-item maths fixes (owner allowed auto PRs until 2026-11-30 03:20Z).
+
+
+## Checkpoint 2026-11-29 15:45Z (swarm manager, session_01Qmmkt7CWw3hexY4H7eEsjK)
+#10349 merged (b5e77ee). In flight: batch 1 maths errors, bean qou-yt3w.
+Dispatch lines: Do bean qou-yt3w on branch claude/narrative-proof-mathfix-2026-11-29 of repo litlfred/qou. (4 agents, math-1..4)
+Next: batch 2 (111 non-proofs), batch 3 (statement + Lean mismatches). Excluded routes: no .lean edits in batch 1/2; no empirical values in proofs.
+Lease: qou-yt3w held by this session until 2026-11-29 19:45Z.
