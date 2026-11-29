@@ -53,7 +53,8 @@
             "site:qa",
             "site:lean",
             "site:papers",
-            "site:repo-files"
+            "site:repo-files",
+            "site:simulations"
           ],
           "links": "report",
           "coverage": "report",

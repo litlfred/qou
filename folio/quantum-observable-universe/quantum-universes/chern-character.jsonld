@@ -38,5 +38,6 @@
   ],
   "leanRef": "qou:QOU.GrothendieckChern.chernCharacter",
   "text": "chern-character.md",
+  "leanSource": "chern-character.lean",
   "provenance": "authored"
 }
