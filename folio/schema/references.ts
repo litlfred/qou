@@ -3379,6 +3379,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Literary epigraphs (enter no proof) ──────────────────────
   { id: "rucker2012" },
+  { id: "hurwitz1892" },
+  { id: "macbeath1961" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
