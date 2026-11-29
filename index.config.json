@@ -170,7 +170,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "15c13ea79c483e208853aa484ddbfc2cc19bb122",
+          "ref": "417bf1177601317f98c52fc5315420f9c86e6373",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -189,8 +189,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-11-29",
-              "ref": "15c13ea79c483e208853aa484ddbfc2cc19bb122",
-              "evidence": "Owner standing approval (litlfred 2026-11-28T22:50Z, cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU): \"repin as needed\", and 13:55Z \"Merge what is green and ready\". Pass 14: mains moved during the pass."
+              "ref": "417bf1177601317f98c52fc5315420f9c86e6373",
+              "evidence": "Owner approved 14:28Z order, within 13:55Z \"Merge what is green and ready\" and standing \"repin as needed\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgMUP9Y4vm34BrJxpje5jieU). Pass 14: cat-harness-tools#2569 (417bf11)."
             }
           }
         }
