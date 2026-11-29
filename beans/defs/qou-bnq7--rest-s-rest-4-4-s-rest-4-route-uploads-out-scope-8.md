@@ -8,7 +8,7 @@ tags:
     - migration
     - rest
 created_at: 2026-10-04T16:35:59Z
-updated_at: 2026-11-21T13:30:00Z
+updated_at: 2026-11-29T10:28:04Z
 parent: qou-n4r9
 ---
 
@@ -35,3 +35,8 @@ Traced every PDF that was in `uploads/` on 2026-10-04 (40 files):
 - **8 agentic-SE / MCDM arXiv PDFs**: removed in `a0fbe79bf0` (2026-11-15; owner asked to move them to folio-assistant for redistribution, not to the cat-harness library). The receiving PR **litlfred/folio-assistant#3149 is still OPEN and draft** (mergeable_state unstable, last update 2026-11-15). The git blob shas of all 10 files on that PR equal the qou blobs at `a0fbe79bf0^` (measured today), so the bytes are identical and safe on that branch and in qou history, but no destination record holds them yet.
 
 **Done-when not met** until folio-assistant#3149 merges. Nothing is left to do on the qou side.
+
+
+
+## 2026-11-29 — owner card: destination is qou-private
+Owner tapped "Yes, qou-private" (thread "Drain the stability epic"). The 8 agentic-SE / MCDM PDFs go to litlfred/qou-private, as with the 11-25 rulings; done-when is restated as: PDFs in qou-private, listed in uploads/PDFS-IN-QOU-PRIVATE.md.
