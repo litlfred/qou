@@ -2110,6 +2110,7 @@ import QOU.Confinement.BetaEntangledSectorTrace
 import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.DecayGammaGammaFourStrand
+import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.GamowTellerSpin
 import QOU.Confinement.HyperchargeGradingNoGo
 import QOU.Confinement.IsospinRaisingRoundTrip
