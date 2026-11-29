@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "752c0f42d3f7043b2964a54b291ec811b6d98f1198c89a6558a7819f324d0767",
-    "entries": 10868,
-    "bytes": 66934065
+    "sha256": "988dedbff1b5a98a4d9fe634a25d96e0e88889af2886b55996114c5d94b951b1",
+    "entries": 15815,
+    "bytes": 77419741
   },
   "scopes": [
     {
@@ -18,12 +18,19 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 7443,
-      "bytes": 17895808,
+      "entries": 12080,
+      "bytes": 26995784,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 49332557
+        "bytes": 77259563
       }
+    },
+    {
+      "id": "cat-harness-tools",
+      "kind": "instance",
+      "path": "assets/js/search/cat-harness-tools.json",
+      "entries": 15,
+      "bytes": 6726
     },
     {
       "id": "doc-ar-leitner2005-formal-groups",
@@ -305,54 +312,54 @@
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 1271,
-      "bytes": 1531648,
+      "entries": 1561,
+      "bytes": 2896606,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 4713285
+        "bytes": 8809351
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 2,
-      "bytes": 477
+      "entries": 7,
+      "bytes": 2623
     },
     {
       "id": "locale-ar",
       "kind": "locale",
       "path": "assets/js/search/locale-ar.json",
       "entries": 6,
-      "bytes": 118076
+      "bytes": 128114
     },
     {
       "id": "locale-es",
       "kind": "locale",
       "path": "assets/js/search/locale-es.json",
       "entries": 6,
-      "bytes": 97940
+      "bytes": 106571
     },
     {
       "id": "locale-fr",
       "kind": "locale",
       "path": "assets/js/search/locale-fr.json",
       "entries": 6,
-      "bytes": 100145
+      "bytes": 109090
     },
     {
       "id": "locale-ru",
       "kind": "locale",
       "path": "assets/js/search/locale-ru.json",
       "entries": 6,
-      "bytes": 140505
+      "bytes": 152214
     },
     {
       "id": "locale-zh",
       "kind": "locale",
       "path": "assets/js/search/locale-zh.json",
       "entries": 6,
-      "bytes": 82786
+      "bytes": 90595
     }
   ],
   "layers": [
