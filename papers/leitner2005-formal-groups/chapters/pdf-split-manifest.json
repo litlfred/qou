@@ -1,22 +1,76 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 7,
+  "total_pages": 45,
   "outputs": [
     {
-      "slug": "formal-groups-chapter",
-      "title": "Non-commutative Formal Groups in Positive Characteristic",
+      "slug": "introduction",
+      "title": "Introduction",
       "pages": [
-        3,
-        3
+        2,
+        7
       ],
-      "path": "formal-groups-chapter.pdf"
+      "path": "introduction.pdf"
+    },
+    {
+      "slug": "deformation-theory",
+      "title": "Deformation Theory",
+      "pages": [
+        8,
+        10
+      ],
+      "path": "deformation-theory.pdf"
+    },
+    {
+      "slug": "groebner-shirshov-bases",
+      "title": "Gr\u00f6bner\u2013Shirshov Bases",
+      "pages": [
+        11,
+        15
+      ],
+      "path": "groebner-shirshov-bases.pdf"
+    },
+    {
+      "slug": "formal-groups",
+      "title": "Formal Groups",
+      "pages": [
+        16,
+        21
+      ],
+      "path": "formal-groups.pdf"
+    },
+    {
+      "slug": "commutative-approximation",
+      "title": "Commutative Approximation",
+      "pages": [
+        22,
+        31
+      ],
+      "path": "commutative-approximation.pdf"
+    },
+    {
+      "slug": "concluding-remarks",
+      "title": "Concluding Remarks",
+      "pages": [
+        32,
+        33
+      ],
+      "path": "concluding-remarks.pdf"
+    },
+    {
+      "slug": "errata",
+      "title": "Errata",
+      "pages": [
+        34,
+        33
+      ],
+      "path": "errata.pdf"
     },
     {
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        4,
-        7
+        34,
+        45
       ],
       "path": "glossary.pdf"
     },
@@ -28,10 +82,11 @@
       "page_segments": [
         [
           1,
-          2
+          7
         ]
       ],
       "bundled_chapters": [
+        "introduction",
         "glossary"
       ]
     }
