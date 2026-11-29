@@ -1,13 +1,13 @@
 ---
 # qou-veu1
 title: Regenerating a witness can DROP its q0Anchor stamp, removing it from the audit's scope
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:44:57Z
-updated_at: 2026-10-04T15:23:20Z
+updated_at: 2026-11-29T10:07:54Z
 parent: qou-5vkl
 ---
 
@@ -247,3 +247,9 @@ Not fixed here — the fix is either to reclassify the consumer or to stop
 copying a constant the producer does not own, and that is a scoping call. But
 it sharpens the #5500 recommendation: an audit that reads `Q0_OK` does not
 establish that a witness was computed at the anchor it claims.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): The 4 stamp-dropped witnesses named in the bean (probes/flavor-split-alpha-bond-dilog, -dilog-expansion, signed-crossing-feasibility, probes/binding-qgaussian-ell1-ceiling-measurement) all carry q0Anchor 'proton' on main. Refill blocked by ratchet at scripts/precision-gates.sh:71. Mechanism #4 is covered by qou-zk51.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

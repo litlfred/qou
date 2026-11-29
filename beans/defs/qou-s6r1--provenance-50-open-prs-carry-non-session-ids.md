@@ -1,12 +1,12 @@
 ---
 # qou-s6r1
 title: 'Provenance: 50 open batch PRs carry PR-body session links that are not claude.ai session ids'
-status: todo
+status: scrapped
 type: task
 priority: normal
-parent: qou-c20n
 created_at: 2026-11-20T09:30:00Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-11-29T10:07:56Z
+parent: qou-c20n
 ---
 
 Found by the 2026-11-20 session review (W6, `docs/coordination/2026-11-20-session-review.md`).
@@ -20,3 +20,9 @@ No commit on main carries any of the three. So the PRs cannot be traced back to 
 
 Owner workstream: w4 (batch PRs) for the 49, w5 for #8139. Mechanical: record the true producing session (or "unknown")
 in each PR body or in the w4 triage table; do not invent one. No content change.
+
+
+
+## 2026-11-29 — closed by the Stability drain (obsolete)
+Evidence (checked on main 84c93f9fc): The PRs it names are all closed unmerged: #8510 (2026-11-20), #8144, #8139 and #8157 (2026-11-27), via REST. They will not merge, so their session links have no use left.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

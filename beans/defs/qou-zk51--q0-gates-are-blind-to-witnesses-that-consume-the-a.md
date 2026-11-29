@@ -1,13 +1,13 @@
 ---
 # qou-zk51
 title: q0 gates are blind to witnesses that consume the anchor but record only derived numbers
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T08:24:15Z
-updated_at: 2026-10-04T15:13:35Z
+updated_at: 2026-11-29T10:08:03Z
 parent: qou-5vkl
 ---
 
@@ -407,3 +407,8 @@ against a figure recorded on a different base.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+
+
+## 2026-11-29 — fix in PR #10299 (Stability drain)
+https://github.com/litlfred/qou/pull/10299

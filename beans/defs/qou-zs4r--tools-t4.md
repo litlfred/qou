@@ -1,14 +1,14 @@
 ---
 # qou-zs4r
 title: '[TOOLS T4] Parity harness: witness-parity Tool'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-29T10:07:57Z
 parent: qou-k3er
 ---
 
@@ -47,3 +47,9 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): scripts/witness-parity.py on main and `witness:parity` in cat-harness-tools/package.json (bun run cat lists it); calibration recorded: 10/10 pass on env-matched sample, chi-sym-alt unknown (native build differs).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

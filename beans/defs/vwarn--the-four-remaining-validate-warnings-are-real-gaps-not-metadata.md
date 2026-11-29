@@ -1,7 +1,7 @@
 ---
 # vwarn
 title: The 4 remaining validate warnings are content gaps, not metadata defects — and the tempting fix would manufacture vacuity
-status: todo
+status: completed
 type: task
 priority: medium
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - qa
 created_at: 2026-08-08T17:10:00Z
-updated_at: 2026-10-04T15:26:09Z
+updated_at: 2026-11-29T10:07:55Z
 parent: qou-5vkl
 ---
 
@@ -65,3 +65,9 @@ Leave both classes warning until the underlying content exists. They are `⚠`,
 the gate is green, and each is a true statement about the corpus. If the
 warnings are ever to reach zero, the route is: formalise the three propositions,
 and give `H^1(Bring) = 2W` a provable block — not adjust the metadata.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): All four targets now carry the fields: meson-octet-decomposition.ts:29 lean.ref QOU.Eightfold.MesonOctet.meson_octet_at_three; borromean-decuplet-derivation.ts:38 lean.ref; tm-gs-normal-form.ts:46 lean; einstein-ether-substrate.ts:13 interprets conj:calibration-cohomology-alignment.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

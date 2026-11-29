@@ -1,13 +1,13 @@
 ---
 # qou-toi3
 title: 'GAP: regenerate y-lambda-wenzl-bridge-symbolic-witness under D; 3 consumers still sympify its C strings past the gate'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:42:48Z
-updated_at: 2026-10-04T15:20:21Z
+updated_at: 2026-11-29T10:07:53Z
 parent: qou-5vkl
 ---
 
@@ -52,3 +52,9 @@ sympy is slow at n >= 5; the only writer of this file is
 un-deprecating that script or extending `main()`. Budget it: the module
 docstring records ~6 s at n=3 and >60 s at n=6 for symbolic recompute, and
 this goes to n=12 — long-compute logging discipline applies.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): computations/y-lambda-wenzl-bridge-symbolic-witness.json now has markov_convention 'D', scriptFile computations/regenerate_y_lambda_symbolic_convention_d.py, tables n=2..12 with no sqrt(q)/q**(k/2) strings (grep count 0).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

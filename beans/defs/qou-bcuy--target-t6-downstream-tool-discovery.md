@@ -1,7 +1,7 @@
 ---
 # qou-bcuy
 title: '[TARGET T6] Downstream Tool discovery'
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - target
     - upstream-fa
 created_at: 2026-10-04T16:35:40Z
-updated_at: 2026-11-21T13:00:00Z
+updated_at: 2026-11-29T10:07:57Z
 parent: qou-k3er
 ---
 
@@ -29,3 +29,9 @@ From qou with platform 26c5d37: `bun run folio-assistant/cat-harness/scripts/kg-
 Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.
 
 - Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): cat-harness-tools/tools/discover.ts:107 discoverTools walks layerRootsIn(repoRoot); `bun run cat check:tools` run from qou lists qou Tools (crate-qou-clarabel, produce-probes-..., tool-defs/index.ts) and ends with the all-green check line.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

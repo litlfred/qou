@@ -1,14 +1,14 @@
 ---
 # qou-a3l1
 title: '[TOOLS T5] Wrap the 170 content-wired producers as Tool nodes (downstream = witness)'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:42Z
-updated_at: 2026-11-22T11:10:00Z
+updated_at: 2026-11-29T10:08:03Z
 parent: qou-k3er
 ---
 
@@ -80,3 +80,8 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-11-22 — landed (session_01Qmmkt7b8yRZEmMY5Qwa33W)
 
 `tool-defs/producers.json` regenerated and merged via PR #8812 (f9fa0bacd9b), re-run against main `f4ca81d3199` just before merge: 228 producers, 5 name a missing script, 14 name no witness; `--check` passes. Still open for the coverage and edge checks.
+
+
+
+## 2026-11-29 — fix in PR #10299 (Stability drain)
+https://github.com/litlfred/qou/pull/10299

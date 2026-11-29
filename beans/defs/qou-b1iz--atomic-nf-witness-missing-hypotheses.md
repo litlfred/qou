@@ -1,13 +1,13 @@
 ---
 # qou-b1iz
 title: atomic nf witness missing hypotheses
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T00:00:00Z
-updated_at: 2026-11-22T21:55:07Z
+updated_at: 2026-11-29T10:07:56Z
 parent: qou-iqjk
 ---
 
@@ -23,3 +23,9 @@ Also known as `atnw` (its former front-matter header id; the beans CLI uses the 
 ## 2026-11-22 — id renamed `atomic_nf_witness` → `qou-b1iz` (bean-hygiene, owner-approved)
 
 Session https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. The old id contained underscores, which the tracker's id pattern `[A-Za-z0-9-]+` rejects, so `scripts/check-beans.sh` reported this file as having no id and every `beans` query missed it. Renamed on the owner's approval of qou-w3yy (project-chat card, 2026-11-22 21:53Z). Content unchanged; the old id stays greppable here.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): folio/quantum-observable-universe/lean/QOU/Confinement/atomic_nf_witness.lean:92 is now a def (not an unprovable theorem); not_atomic_nf_witness_of_free_data proves it refutable on free data (comment :137 'named rather than carried as a sorry'), plus fPauli_nonneg and groundState_value_unique.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

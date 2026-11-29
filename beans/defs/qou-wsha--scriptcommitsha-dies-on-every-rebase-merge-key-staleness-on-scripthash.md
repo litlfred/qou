@@ -1,14 +1,14 @@
 ---
 # qou-wsha
 title: 'Witness provenance: scriptCommitSha dies on every rebase-merge — key staleness detection on scriptHash instead'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-10T03:45:00Z
-updated_at: 2026-11-27T14:18:50Z
+updated_at: 2026-11-29T10:07:54Z
 parent: qou-5vkl
 ---
 
@@ -142,3 +142,9 @@ The graft-aware measurement above does this and is the reusable form.
 * `computations/witness_dependency_drift.py` — the validator CI runs; already `scriptHash`-only
 * `computations/substrate/witness_base.py` — `WitnessBuilder.stamp_staleness_metadata`, which writes both fields
 * `tools/qou-substrate/python/qou_substrate/witness.py` — `_EPHEMERAL_META_FIELDS`, which already masks `scriptCommitSha`
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Docs fixed: AGENTS.md:1037-1058 says 'Do NOT treat witness.scriptCommitSha drift as' staleness; skills/local/integration-watcher.md:240 'scriptCommitSha is NOT a staleness signal'; scripts/check-sidecars.sh:360 hint says 'NOT scriptCommitSha'. Code already keyed on scriptHash.
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4

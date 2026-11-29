@@ -1,13 +1,13 @@
 ---
 # qou-y98b
 title: 'Gate the q0Anchor refill: ~50% of newly-added witnesses land unstamped'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:24:07Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-11-29T10:07:54Z
 parent: qou-5vkl
 ---
 
@@ -438,3 +438,9 @@ Was in-progress with no bean update since 2026-09-08 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8510, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-04: "audit(qou-y98b): decide a baked q0 pin by VALUE, closing the cone trace's blind spot"). The work may be partly or fully done. Read the bean before you close it.
+
+
+
+## 2026-11-29 — closed by the Stability drain (landed)
+Evidence (checked on main 84c93f9fc): Blocking ratchet 'q0-anchor refill ratchet|computations/audits/q0_anchor_ratchet.py|--strict' at scripts/precision-gates.sh:71, comment cites qou-y98b; built in PR #5891, extended PR #6454 (593bda46cb). Canonical ledger moved to qou-1c4y (2026-09-08).
+Session: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4
