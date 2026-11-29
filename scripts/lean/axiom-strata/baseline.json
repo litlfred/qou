@@ -1,0 +1,93 @@
+{
+ "_note": "Measured 2026-11-29 on main b5e77eea4 (restored olean cache, Lean v4.24.0): 6,968 of 7,062 built modules imported. BASELINE: re-measure before quoting.",
+ "declarations": 79060,
+ "modules_built": 7062,
+ "strata": {
+  "S0-none": 8539,
+  "S1-propext-quot": 8631,
+  "S2-choice": 45141,
+  "S3-zorn": 16732,
+  "X-axiom": 17
+ },
+ "zorn_without_real": 896,
+ "zorn_with_real": 15836,
+ "choice_without_real": 28323,
+ "local_classical": 723,
+ "noncomputable": 4067,
+ "noncomputable_without_real": 1791,
+ "project_axioms": [
+  "QOU.AppendixSurreals.B1HyperbolicRowsTheorem.b1_holds_at_row",
+  "QOU.Archimedean.weierstrass_diff_eq_axiom",
+  "QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.bar_centralIdempotent_transpose_axiom",
+  "QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent_central_axiom",
+  "QOU.BraidKnot.IwahoriHeckeAPI.IwahoriHeckeAlgebra.centralIdempotent_orthogonal_axiom",
+  "QOU.HeckeAlgebra.Formal.heckeFormalGenerator_T_relation",
+  "QOU.HeckeAlgebra.Hoefsmit.HoefsmitMatrix_braid_relation",
+  "QOU.HeckeAlgebra.Hoefsmit.HoefsmitMatrix_hecke_relation",
+  "QOU.HeckeAlgebra.MarkovTrace.MarkovTrace_markov_axiom"
+ ],
+ "project_axiom_dependents": 17,
+ "sorry_dependents": 0,
+ "zorn_entry_points": [
+  [
+   "Real.measureSpace",
+   6806
+  ],
+  [
+   "intervalIntegral",
+   4744
+  ],
+  [
+   "Module.finrank",
+   3473
+  ],
+  [
+   "Real.locallyFinite_volume",
+   1145
+  ],
+  [
+   "Nat.card",
+   1041
+  ],
+  [
+   "instIsSimpleModule",
+   935
+  ],
+  [
+   "Module.free_of_finite_type_torsion_free'",
+   898
+  ],
+  [
+   "Module.Free.of_divisionRing",
+   782
+  ],
+  [
+   "Module.instFiniteDimensionalOfIsReflexive",
+   740
+  ],
+  [
+   "MeasureTheory.integral",
+   659
+  ],
+  [
+   "ContinuousOn.intervalIntegrable",
+   536
+  ],
+  [
+   "Real.hasDerivAt_sin",
+   392
+  ],
+  [
+   "intervalIntegral.integral_eq_sub_of_hasDerivAt",
+   373
+  ],
+  [
+   "ConditionallyCompleteLinearOrder.toCompactIccSpace",
+   361
+  ],
+  [
+   "intervalIntegrable_const",
+   355
+  ]
+ ]
+}
