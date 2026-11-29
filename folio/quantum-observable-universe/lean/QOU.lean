@@ -2349,3 +2349,4 @@ import QOU.EightfoldWay.BaryonOctetDiquarkGmoDerivation
 import QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12
 import QOU.MassTheory.GeneralKGPMTGeneratingFunctionAndPadeResummation
 import QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis
+import QOU.Transcendental.MassTheory.NZVolumeInteriorMax
