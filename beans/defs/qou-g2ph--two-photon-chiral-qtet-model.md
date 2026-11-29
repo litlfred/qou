@@ -7,7 +7,7 @@ priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-11-29T20:12:00Z
+updated_at: 2026-11-29T20:18:00Z
 parent: qou-tpzf
 ---
 
@@ -53,3 +53,12 @@ All in QOU/BraidsAndKnots/QSphereChiralPatch.lean, which builds.
 - **A. Proved.** The GC(2,1) coarse pattern z Z[w], with z = 2 + w, is invariant under 60-degree rotation (`rotation_invariant`). Reflection maps it to the mirror pattern zbar Z[w] (`conj_maps_to_mirror`) and never to itself (`not_self_mirror`), so the patch is chiral and matches facet for facet only its mirror. Concentric GC(2,1) and GC(1,2) share only the coarse lattice (`concentric_only_coarse`). Also `seven_split`: 7 = (2+w)(3-w).
 - **B. Answered: midpoint 1->4 is NOT Kron-exact.** For two unit triangles sharing an edge, eliminating the 5 midpoints gives the coupling -2/21 between the two non-adjacent apices (`midpoint_leak`, an exact rational certificate for unit weights). For general positive weights the same holds by M-matrix positivity of the inverse [L, cited]. Use 1->3 face centres or 1->4 cell centroids, whose new vertices are pairwise non-adjacent.
 - **Photon matrix without division.** `M_sq`: M^2 = ((d^2-1)(d^2-2))^2 times I, and `M_selfadjoint`: M D = D M^T. Both hold over any CommRing.
+
+## Progress 20:18Z
+- #10442 (A, B, CommRing matrix) merged.
+- **(b) proved**, QOU/BraidsAndKnots/ChiralTwistTransfer.lean. In the Hecke convention, T(q) = F diag(1, q^4, q^12) F has vacuum entry T00(q) = (1/D2)(1/D2 + q^4 + q^12 D4/D2). `vacuum_odd_pos` shows T00(q) - T00(1/q) > 0 for real q > 1: the transfer is not mirror-symmetric, and handedness passes through the twist.
+- **Scalene chirality proved**, `scalene_not_self_mirror`: three distinct edge conductances in cyclic order are not a rotation of their reverse. With `glue_cancels_iff`, balls whose faces all show the same cyclic labelling from outside can share a face only with their mirror. This gives Case B on an achiral mesh that the Kron tower can refine, which removes the need for GC(2,1).
+- **Forwarded analysis 20:06Z.**
+  - Its claim that eliminating the 60 hexavalent vertices of GC(2,1) onto the 12 leaks is correct: they form one connected set touching all 12.
+  - Its correction that the capped snub dodecahedron (72 vertices, 140 triangles) is combinatorially GC(2,1) is plausible but unchecked.
+  - Its scalene plus cell-centroid design is sound: the cell 1->4 step leaves boundary faces untouched.
