@@ -40,22 +40,25 @@ The equation (28) is `tq f(qt) + (1 − 2t) f(t) + tq⁻¹ f(q⁻¹t) = 0`. Ever
   `GaroufalidisWheelerSlash.cocycle_eq_of_monodromy_modular`).
 * `cocycle_avU_indep_of_GW17b`: `Ω_{Av(U)}` is independent of `λ` (because `Ω_V` is).
 
-**Source errors found, and the corrections used** (all checked numerically, `|q| ≈ 0.003–0.2`,
-residuals ≤ 1e-12 against an independent double-precision evaluation of the definitions):
+**Source errors found, and the corrections used** (checked numerically at sample points in
+`mpmath` at 60 significant digits, no floating point:
+`computations/audits/gw_modular_qholonomic_checks.py`; every residual below is ≤ 1e-60 against
+values of size `O(1)`. These are checks of the paper's own equations against each other, not
+proofs; the PDF could not be consulted, so 1 and 2 may be extraction artefacts):
 
 1. *(204), as extracted*, reads `(1 − q^{1/2}ξ²)B(ξ) + 2ξ B(q^{1/2}ξ) − B(qξ) = 0`. The
    recursion that (28) and (202)–(203) actually imply is
    `(1 − q^{1/2}ξ²)B(ξ) + 2q^{1/2}ξ B(q^{1/2}ξ) − B(qξ) = 0` (the series (203) violates the
-   printed form at `O(1)` and satisfies the corrected one to 1e-16). Used: the corrected form.
+   printed form at `O(1)` and satisfies the corrected one to 3e-61; the printed form is off by 1.1). Used: the corrected form.
 2. *Sign of (201) versus (211).* With (201) as printed (`(−1)^k`) and (209) as printed,
    `f⁽⁻¹⁾ = −g^{(0,1)}`, so `M₂₂ = −1`, contradicting (211) and (30). The paper's own (200) has
    `α_k ∝ (−1)^{k+1}`, and its derivation (210) gives `f⁽⁻¹⁾ = −g^{(0,1)}` for the printed (201).
    Used: `(−1)^{k+1}` in (201) (consistent with (200)), which makes (211) and (30) hold. With
-   this, `f⁽¹⁾ = −g^{(0,0)} + M₂₁ g^{(0,1)}` holds exactly with `M₂₁` as printed in (31).
+   this, `f⁽¹⁾ = −g^{(0,0)} + M₂₁ g^{(0,1)}` holds (to 1e-60 at three points) with `M₂₁` as printed in (31).
 3. *The weights in (29)/(32).* Under the slash conventions (69)–(70) and `Δ = diag((cτ+d)^κ)`,
    `Δ_{γ,κ}(M|_κ γ) = M` with `κ = (1, 0)` forces `M₂₁(γ·) = (cτ+d) M₂₁`; numerically, at
    `γ = STS` and `γ = TST`, `M₂₁(γ·) = (cτ+d)^{−1} M₂₁` instead (ratio equal to `1/(cτ+d)` to
-   1e-15), which is also what §5.2 says (`M₂₁ |_{−1} γ = M₂₁`, stabiliser `⟨T², TST⟩`). The
+   3e-61, and off from `cτ+d` by 1.7), which is also what §5.2 says (`M₂₁ |_{−1} γ = M₂₁`, stabiliser `⟨T², TST⟩`). The
    weights consistent with §5.2 and with the numerics are `κ = (0, 1)` (`g^{(0,1)}` carries the
    `θ'/θ` term of weight 1, (52)). Used: `κ = (0, 1)`; the source's `(1, 0)` is kept as
    `kappaSource` for reference.
