@@ -272,3 +272,9 @@ Lean: QOU/BringsSurface/HermitianSquarePositivity.lean.
 - **Paper.** rem:waist-pairing-bridge merged (#10469), with the three-choice comparison and two owner-rulings rows.
 - **[S] readings, not in the paper.** The block failures fall on odd-A and odd–odd nuclei and on isolated nucleons; every even–even nucleus passes. Reading that as "the [2,1] defect drives pairing" is a physics interpretation.
 - **Next.** Why Gram rejects every atom from Ne-20 up (12 of 20 unstable under the production rule). Lean: global symmetrizer.
+
+## Progress 22:52Z: why the Gram rule calls Z ≥ 9 unstable (option A)
+- **Already known in production.** pyhecke `molecular.py` (lines ~150–165) says: "For atoms where the full NF is Frobenius-unstable (A > 3 generally), this falls back to molecular_binding_nf", which uses per-generator vertex volumes. So the instability of heavy atoms under the Gram rule is expected by the code. No scorecard mass uses the verdict.
+- **Mechanism (probe, 60 dps, not float error).** The atom NF is a product of A(A−1)/2 pairwise crossings. Its [2,1] component grows fastest: χ_[3]/χ_[2,1] is 0.06 at Ne-20 and 1e-12 at Ca-40. An element dominated by one 2×2 block has Gram rows tr_M(b_i x) ≈ w_[2,1] tr(ρ(b_i) ρ(x)), which test the matrix entries of ρ(x), not its trace. These are of mixed sign (Ca-40: L₋ row −1.0, σ₀ −0.37, σ₁ −0.43 in units of the largest row). The block cone checks only χ_[2,1], which is large and positive, so it passes.
+- **Reading.** For A ≥ 9 the Gram test is a test of the [2,1] matrix shape, not of positivity. That is a reason (L-level, from the Wedderburn decomposition) why the two cones diverge more as A grows.
+- **Next.** B: Lean global symmetrizer.
