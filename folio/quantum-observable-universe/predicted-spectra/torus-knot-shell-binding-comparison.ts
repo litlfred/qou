@@ -1,8 +1,8 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:torus-knot-shell-binding",
+  interprets: "def:inter-shell-operator",
   label: "rem:torus-knot-shell-binding-comparison",
   title: "Comparison of torus-knot shell closures with measurement",
-  uses: ["prop:torus-knot-shell-binding"],
+  uses: ["rem:torus-knot-shell-binding"],
 });

@@ -8,7 +8,7 @@ The :refterm[torus knot generators]{#torus-knot-generators} $T_{m,n} \in \mathca
 
 In particular:
 
-- **:refterm[Proton]{#categorical-proton}** $\mathfrak{p} = [T_{2,3}, T_{2,3}, T_{2,3}^{\sigma}]_p \oplus \mathcal{L}_H$: The :refterm[Coulomb charge]{#coulomb-charge} is $Q(\mathfrak{p}) = +1$. The positive Coulomb correction reduces binding but does not overcome it, leaving $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) < 0$.
+- **:refterm[Proton]{#categorical-proton}**: the argument does not cover it. The proton is the Borromean braid $(\sigma_0\sigma_1^{-1})^3$, with three positive and three negative crossings, so $\mathfrak{E}_{\mathrm{cross}}(\mathfrak{p}) = 3(q - q^{-1}) > 0$ for $q > 1$. Crossing energy does not bind the proton; its stability rests on the Brunnian property of the Borromean link ([topological confinement](#rem:borromean-topological-confinement)).
 - **:refterm[Neutron]{#categorical-neutron}** $\mathfrak{n} = [T_{2,3}, T_{2,3}^{\sigma}, T_{2,3}^{\sigma}]_p \oplus \mathcal{L}_H$: The Coulomb charge is $Q(\mathfrak{n}) = 0$. The strong baseline binding is undiminished.
 
-Both are stable hadrons. $\square$
+The neutron composite is a stable hadron. $\square$

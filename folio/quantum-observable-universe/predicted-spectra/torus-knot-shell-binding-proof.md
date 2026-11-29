@@ -1,4 +1,4 @@
-**Proof sketch.** Steps (i) and (v) use the rule that a closing shell of size $n_s$ is bound by the torus knot $T_{2,n_s}$, which has no derivation (the word $(\sigma_0\sigma_1)^2\sigma_0$ closes to $T(2,4)$, not to $T(2,5)$), so the argument does not establish the [proposition](#prop:torus-knot-shell-binding).
+This remark sketches the construction of the [withdrawn shell-binding proposal](#rem:torus-knot-shell-binding). Steps (i) and (v) use the rule that a closing shell of size $n_s$ is bound by the torus knot $T_{2,n_s}$, which has no derivation (the word $(\sigma_0\sigma_1)^2\sigma_0$ closes to $T(2,4)$, not to $T(2,5)$), so the sketch establishes no shell-binding result.
 
 The construction proceeds by induction on nucleon count, with shell closures detected by palindromic word-length histograms.
 
@@ -22,7 +22,7 @@ The magic numbers are the cumulative sums of shell occupancies. Each shell close
 
 See [Table 3](#tbl:torus-knot-shell-binding-table3-data).
 
-A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — is open and is not established by the induction above. The comparison with the observed magic numbers is in [the comparison remark](#rem:torus-knot-shell-binding-comparison).
+A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — is open; the induction above does not supply it. The comparison with the observed magic numbers is in [the comparison remark](#rem:torus-knot-shell-binding-comparison).
 
 **(v) Energy gap at shell boundaries.**
 The Hecke energy $\Delta E$ jumps by a factor $\sim |\lambda_+(T_{2,n_s})/\lambda_-(T_{2,n_s})|$ at each shell boundary. The ratio $\Delta E_{A_{\mathrm{close}}+1}/\Delta E_{A_{\mathrm{close}}}$ defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio $|\lambda_+/\lambda_-| = q^{2n_s}$ increases exponentially.

@@ -15,7 +15,8 @@
   "title": "Physical interpretation: strong binding and Coulomb repulsion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
-    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
+    "papers/quantum-observable-universe/blocks/rem-mass-comparison-table",
+    "papers/quantum-observable-universe/blocks/rem-borromean-topological-confinement"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
   "tags": [

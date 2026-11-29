@@ -1,7 +1,7 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:torus-knot-shell-binding",
-  "kind": "proposition",
+  "label": "rem:torus-knot-shell-binding",
+  "kind": "remark",
   "paths": {
     "ts": "folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding.ts",
     "md": "folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding.md",

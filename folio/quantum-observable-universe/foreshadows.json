@@ -4,10 +4,10 @@
   "generated_from": "block .md narratives (](#kind:label) links + `kind:label` mentions), filtered to labels later in reading order and absent from uses[], unioned with the manifest's declared foreshadows[]",
   "note": "GENERATED — do not hand-edit. Rebuild with `bun run cat-harness-tools/pipeline/build-foreshadows.ts <paper>`. The QA checkers derive the same data from source on every run and never read this file, so it cannot go stale in a way that changes a verdict.",
   "totals": {
-    "blocks": 211,
-    "derived": 363,
+    "blocks": 212,
+    "derived": 365,
     "declared": 40,
-    "effective": 403
+    "effective": 405
   },
   "blocks": {
     "conj:algebraic-geometric-dilog-equivalence": {
@@ -975,15 +975,26 @@
         "tbl:toffoli-lp-stability-table2-data"
       ]
     },
-    "prop:torus-knot-shell-binding": {
+    "rem:torus-knot-shell-binding": {
       "derived": [
+        "rem:torus-knot-shell-binding-construction",
         "tbl:torus-knot-shell-binding-table2-data",
         "tbl:torus-knot-shell-binding-table3-data"
       ],
       "declared": [],
       "effective": [
+        "rem:torus-knot-shell-binding-construction",
         "tbl:torus-knot-shell-binding-table2-data",
         "tbl:torus-knot-shell-binding-table3-data"
+      ]
+    },
+    "rem:torus-knot-shell-binding-construction": {
+      "derived": [
+        "rem:torus-knot-shell-binding-comparison"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:torus-knot-shell-binding-comparison"
       ]
     },
     "prop:transfer-matrix-identities": {
