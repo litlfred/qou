@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 15,
+  "total_pages": 12,
   "outputs": [
     {
       "slug": "introduction",
@@ -13,28 +13,19 @@
     },
     {
       "slug": "unital-groebner-bases-chapter",
-      "title": "Unital Gr\u00f6bner\u2013Shirshov Bases over Arbitrary Commutative Ground Rings",
+      "title": "Unital Gr\u00f6bner Bases",
       "pages": [
         4,
-        9
+        8
       ],
       "path": "unital-groebner-bases-chapter.pdf"
-    },
-    {
-      "slug": "buchberger-and-pbw",
-      "title": "Buchberger's Theorem and the PBW Corollary",
-      "pages": [
-        10,
-        11
-      ],
-      "path": "buchberger-and-pbw.pdf"
     },
     {
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        12,
-        15
+        9,
+        12
       ],
       "path": "glossary.pdf"
     },

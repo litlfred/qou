@@ -285,16 +285,16 @@
 \usepackage{multicol}
 \InputIfFileExists{lean-doc-links.tex}{}{}
 
-\newcommand{\LM}{\mathrm{LM}}  \newcommand{\LC}{\mathrm{LC}}  \newcommand{\LT}{\mathrm{LT}}  
+\newcommand{\LM}{\mathbf{LM}}  \newcommand{\LC}{\mathbf{LC}}  \newcommand{\LT}{\mathbf{LT}}  
 
 \InputIfFileExists{print-mode.tex}{}{}
 
-\title{Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings}
+\title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner}
 \date{2026-11-29}
 
 \hypersetup{
-  pdftitle  = {Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings},
+  pdftitle  = {Unital Gröbner Bases over Arbitrary Commutative Ground Rings},
   pdfauthor = {Frederick Leitner, Robert Pawloski},
   colorlinks = true,
   linkcolor  = blue,
@@ -307,7 +307,7 @@
 \begin{titlepage}
 \begin{center}
 \vspace*{0.2cm}
-{\LARGE\bfseries Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings}\\[0.8em]
+{\LARGE\bfseries Unital Gröbner Bases over Arbitrary Commutative Ground Rings}\\[0.8em]
 \ifshowaffiliations
   {\large Frederick Leitner\thanks{University of Arizona}}\\[0.4em]
 \else
@@ -337,963 +337,679 @@ This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/
 \label{chap:ugb-introduction}
 
 \chapterannot{unital-groebner-bases/introduction}{chap:ugb-introduction}
-\section{Motivation}
-\label{sec:ugb-motivation}
-\sectionannot{sec:ugb-motivation}
-There have been several generalizations of Gröbner--Shirshov basis theory, coming in one
+\section{Introduction}
+\label{sec:ugb-introduction}
+\sectionannot{sec:ugb-introduction}
+\phantomsection\label{sec:ugb-motivation}
+There have been several generalizations of Gröbner basis theory, coming in one
 of two flavors: noncommutative theory and theories for working over special
-ground rings, e.g. Euclidean domains, PID's or UFD's. Over a field, one of the
-main uses of a Gröbner--Shirshov basis is to find a basis for the quotient of an algebra $A$
-by a (left or two-sided) ideal $I$.
+ground rings, e.g. Euclidean domains, PID's or UFD's. For an overview of the
+theory of such rings see \cite{adamsloustaunau1994}. Over a field, one of the
+main uses of a Gröbner basis is to find a basis for the quotient of an algebra
+$A$ by a (left or two-sided) ideal $I$. Let us consider two examples for $k$ a
+(commutative) field (with unity) whose quotient algebras can be readily
+described through the known Gröbner basis theory.
 
-If one regards the motivating examples closely, one sees that the ground field
-$k$ never enters into the picture. Specifically, one does not need to invert any
-constants, and this leads to the notion of a \textbf{unital Gröbner--Shirshov basis}. The key
-observation is that for many natural quotient algebras — polynomial rings
-modulo monomial ideals, universal enveloping algebras — the Gröbner--Shirshov basis
-argument works over an arbitrary commutative ground ring $R$, provided the
-leading coefficients are units.
+\phantomsection\label{ex:ugb-polynomial-quotient}\phantomsection\label{ex:ugb-pbw-motivation}\phantomsection\label{sec:ugb-intro-discussion}
+A consideration of the first example shows the fact that $k$ was a field was
+not important — one would have a similar statement with the integers
+$\mathbb{Z}$, though not through Gröbner basis techniques. The same holds for
+the second example if we replace $k$ by an arbitrary (commutative) ring.
+However, in this more general setting, one cannot make use of Gröbner basis
+techniques — one must prove this by "ad-hoc" methods as in \cite{serre1965}.
+However, these arguments bear a close relation to those used in the Gröbner
+basis theory. We view the inability of Gröbner basis techniques to apply to
+these mild generalizations as an unsatisfactory state of affairs.
 
-\phantomsection\label{ex:ugb-polynomial-quotient}\phantomsection\label{ex:ugb-pbw-motivation}\section{Main result}
-\label{sec:ugb-main-result}
-\sectionannot{sec:ugb-main-result}
-\begin{theorem}[{Freeness of quotient by unital Gröbner--Shirshov basis}]
+If one regards the above two examples closely, one sees that the ground field
+$k$ never enters into the picture. Specifically, one does not need to invert
+any constants, and this leads to the notion of a \emph{unital Gröbner basis}. We
+will prove the following:
+
+\begin{theorem}[{Theorem 2}]
   \label{thm:ugb-main}
-  \blockannot[compiled]{thm:ugb-main}{UGB.Introduction.main_theorem_statement}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
-  \uses{def:admissible-system, def:unital-groebner-basis}
+  \blockannot[drafted]{thm:ugb-main}{}{unital-groebner-bases/introduction/ugb-main-theorem-statement.md}
+  \uses{def:admissible-system, def:groebner-basis, def:unital}
 Let $R$ be a commutative algebra with unity. Let $A$ be an $R$-algebra which is
-free as an $R$-module and without quasi-zeros. Let $(B, <)$ be an admissible
-system on $A$ and let $I$ be a two-sided ideal of $A$ with a unital Gröbner--Shirshov
-basis $G$. Define $\widetilde{O}(G)$ to be the free $R$-module spanned by the
-monomials which do not occur as leading monomials of members of $G$. Then, as free
-$R$-modules,
+free as an $R$-module and without quasi-zeros. Let $(\mathcal{B},<)$ be an
+\hyperref[def:admissible-system]{admissible system} on $A$ and let $I$ be a two-sided
+ideal of $A$ with a \hyperref[def:unital]{unital} \hyperref[def:groebner-basis]{Gröbner basis}
+$\mathcal{G}$. Define $\tilde{O}(\mathcal{G})$ to be the free $R$-module spanned
+by the monomials which do not occur as leading monomials of members of
+$\mathcal{G}$. Then:
 
-\[
-A/I \;\cong\; \widetilde{O}(G) \qquad\text{and}\qquad A \;=\; I \oplus \widetilde{O}(G).
-\]
+\begin{enumerate}
+  \item There is an $R$-module isomorphism $A/I \simeq \tilde{O}(\mathcal{G})$ of
+free $R$-modules.
+  \item $A = I \oplus \tilde{O}(\mathcal{G})$.
+\end{enumerate}
+
+\emph{Editorial notes.} (a) The source has "a $k$-module isomorphism" in (1); no $k$
+is in scope and the isomorphism is one of free $R$-modules, so $R$ is written.
+(b) "Let $R$ be a commutative algebra with unity" is kept as printed; the
+standing hypothesis of §2 reads "$R$ is a commutative ring with unity". \textbf{Settled 2026-11-29 (delegated by the author):} Read as "commutative ring with unity", the standing hypothesis of §2.
 \end{theorem}
+
+\phantomsection\label{rem:ugb-left-ideals-and-pbw}%
  
 \tableofcontents
 
 \clearpage
-\chapter{Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings}
+\chapter{Unital Gröbner Bases}
 \label{chap:ugb}
 
 \chapterannot{unital-groebner-bases/unital-groebner-bases-chapter}{chap:ugb}
-\section{Introduction}
-\label{sec:ugb-introduction}
-\sectionannot{sec:ugb-introduction}
-\phantomsection\label{sec:ugb-intro}
-There have been several generalizations of Gröbner--Shirshov basis theory,
-coming in one of two flavors: noncommutative theory and theories for
-working over special ground rings, e.g.\textbackslash\{\} Euclidean domains, PID's or
-UFD's. Over a field, one of the main uses of a Gröbner--Shirshov basis is to
-find a basis for the quotient of an algebra $A$ by a (left or
-two-sided) ideal $I$.
+\section{Unital Gröbner Bases}
+\label{sec:ugb-unital-groebner-bases}
+\sectionannot{sec:ugb-unital-groebner-bases}
+\phantomsection\label{sec:ugb-standing-hypothesis}
+Throughout this section $R$ is a commutative ring with unity and $A$ an
+$R$-algebra with no quasi-zeros, i.e. elements $a \in A$ such that for all
+$b, c \in A$ not both $1$ one has $bac = 0$. For brevity, we only state and
+prove the results in the case of a two-sided ideal. We take time to fix
+notation, following closely that of \cite{li2002}.
 
-A consideration of the standard examples shows that the ground field
-$k$ never enters into the picture. Specifically, one does not need to
-invert any constants, and this leads to the notion of a \emph{unital
-Gröbner--Shirshov basis}. We view the inability of classical Gröbner--Shirshov basis
-techniques to apply to these mild generalizations as an unsatisfactory
-state of affairs.
+\emph{Editorial note.} The source ends this sentence with a comma before Definition
+3; a full stop is written.
 
-\phantomsection\label{ex:motivating-examples}\section{Monomials, orderings, and admissible systems}
-\label{sec:ugb-definitions}
-\sectionannot{sec:ugb-definitions}
-\begin{definition}[{Monomials and monomial bases}]
-  \label{def:monomial-basis}
-  \blockannot[compiled]{def:monomial-basis}{UGB.GrobnerShirshov.AlgElement}{unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.md}
-Throughout, $R$ is a commutative ring with unity and $A$ is an
-$R$-algebra without quasi-zeros (i.e.\textbackslash\{\} elements $a \in A$ such that
-$bac = 0$ for all $b, c \in A$ not both $1$).
+\begin{definition}[{Definition 3.1 (monomial)}]
+  \label{def:monomial}
+  \blockannot[compiled]{def:monomial}{UGB.GrobnerShirshov.Monomial}{unital-groebner-bases/unital-groebner-bases-chapter/monomial.md}
+Let $A$ be an $R$-algebra with multiplication $\cdot$ (and without
+quasi-zeros). Choose a set of (algebra) generators
+$A =\allowbreak{} R\langle x_i \mid i \in \Lambda \rangle$ for some index set $\Lambda$.
+Items 3.1–3.6 of Definition 3 are made in this setting.
 
-Choose a set of algebra generators
-$A =\allowbreak{} R\langle x_i \mid i \in \Lambda\rangle$ for some index set
-$\Lambda$.
-
-Let $\alpha =\allowbreak{} \alpha_1 \alpha_2 \cdots \alpha_n$ be a
-finite-length word in $\Lambda$. A \textbf{monomial} in $A$ is the ordered
-product
+Let $\alpha$ be a finite length word in $\Lambda$, i.e. an ordered expression:
 
 \[
-  x_\alpha := x_{\alpha_1} \cdot x_{\alpha_2} \cdots x_{\alpha_n}.
+\alpha = \alpha_1 \alpha_2 \cdots \alpha_n \qquad \alpha_i \in \Lambda
 \]
 
-Suppose $A$ is free as an $R$-module. We say $A$
-has a \textbf{monomial basis} $B$ subordinate to $\Lambda$ if $B$ is a subset
-of all finite-length words in $\Lambda$ such that
+Then a \emph{monomial} in $A$ is the ordered product:
 
 \[
-  A = R\{x_\beta \mid \beta \in B\}.
+x^{\alpha} := x_{\alpha_1} \cdot x_{\alpha_2} \cdots x_{\alpha_n}
 \]
-
-We identify $\beta$ with $x_\beta$ to simplify notation. The admissible subsets $B$ are the \textbf{monomial bases} of $A$.
 \end{definition}
 
-\begin{definition}[{Leading monomial, coefficient, and term}]
+\begin{definition}[{Definition 3.2 (monomial basis)}]
+  \label{def:monomial-basis}
+  \blockannot[compiled]{def:monomial-basis}{UGB.GrobnerShirshov.AlgElement}{unital-groebner-bases/unital-groebner-bases-chapter/monomial-basis.md}
+  \uses{def:monomial}
+Suppose that $A$ is a free $R$-module. We say that $A$ has a \emph{monomial basis
+$\mathcal{B}$ sub-ordinate to $\Lambda$} if $\mathcal{B}$ is a subset of all
+words of finite length in $\Lambda$ such that $A$ has an $R$-basis:
+
+\[
+A = R\{ x^{\beta} \mid \beta \in \mathcal{B} \}
+\]
+
+We identify $\beta$ with $x^{\beta}$ to simplify notation.
+\end{definition}
+
+\begin{definition}[{Definition 3.3 (leading monomial, coefficient and term)}]
   \label{def:leading-term-data}
   \blockannot[compiled]{def:leading-term-data}{QOU.GrobnerShirshov.ContentBlock.LeadingTermData}{unital-groebner-bases/unital-groebner-bases-chapter/leading-term-data.md}
   \uses{def:monomial-basis}
-Let $B$ be a \hyperref[def:monomial-basis]{monomial basis} well-ordered by $<$.
-For $f \in A$, write $f$ uniquely as
+Assume that $\mathcal{B}$ is well ordered by $<$. Let $f \in A$, then we may
+write $f$ uniquely as the finite sum:
 
 \[
-  f = c_1 b_1 + c_2 b_2 + \cdots + c_n b_n,
-  \qquad c_i \in R^* := R \setminus \{0\},\;
-  b_i \in B,\;
-  b_1 > b_2 > \cdots > b_n.
+f = c_1 b_1 + c_2 b_2 + \cdots + c_n b_n \quad \text{for } c_i \in R^{\ast} := R \setminus \{0\} \text{ and } b_i \in \mathcal{B}.
+\]
+such that $b_1 > b_2 > \cdots > b_n$. Then the \emph{leading (or head) monomial of
+$f$ with respect to $\mathcal{B}$ and $<$} is defined as:
+
+\[
+\LM(f) := \LM_{<}(f) := b_1
+\]
+i.e. the largest basis element appearing. The \emph{leading (or head) coefficient of
+$f$ with respect to $\mathcal{B}$ and $<$} is defined as:
+
+\[
+\LC(f) := \LC_{<}(f) := c_1
+\]
+while the \emph{leading (or head) term of $f$ with respect to $\mathcal{B}$ and $<$}
+is defined as:
+
+\[
+\LT(f) := \LT_{<}(f) := \LC(f)\LM(f)
 \]
 
-Then define:
-
-\begin{itemize}
-  \item the \textbf{leading monomial} $\mathrm{LM}(f) := b_1$,
-  \item the \textbf{leading coefficient} $\mathrm{LC}(f) := c_1$,
-  \item the \textbf{leading term} $\mathrm{LT}(f) :=\allowbreak{} \mathrm{LC}(f)\,\mathrm{LM}(f)$.
-\end{itemize}
+\emph{Editorial note.} The source writes the sum as
+"$c_1 b_1 + c_2 b_2 \cdots + c_n b_n$"; the missing $+$ is written.
 \end{definition}
 
-\begin{definition}[{Leading monomial, coefficient, and term}]
-  \label{def:leading-terms}
-  \blockannot[compiled]{def:leading-terms}{UGB.UnitalGroebner.LeadingTerm}{unital-groebner-bases/unital-groebner-bases-chapter/leading-terms.md}
-  \uses{def:monomial-basis}
-Assume that $B$ is well-ordered by $<$. Let $f \in A$, then we may write $f$
-uniquely as the finite sum:
-
-$f =\allowbreak{} c_1 b_1 +\allowbreak{} c_2 b_2 +\allowbreak{} \cdots +\allowbreak{} c_n b_n \quad \text{for } c_i \in R^* :=\allowbreak{} R \setminus \{0\},\; b_i \in B$
-
-such that $b_1 > b_2 > \cdots > b_n$. Then:
-
-\begin{itemize}
-  \item The \textbf{leading monomial} of $f$: $\LM(f) := b_1$
-  \item The \textbf{leading coefficient} of $f$: $\LC(f) := c_1$
-  \item The \textbf{leading term} of $f$: $\LT(f) := \LC(f) \cdot \LM(f)$
-\end{itemize}
-
-We say that $\beta \in B$ \textbf{divides} $f$ (written $\beta \mid f$) if there are
-$u, v \in B$ and $\lambda \in R^*$ such that
-$\lambda \LT(u \cdot \beta \cdot v) =\allowbreak{} \LT(f)$.
-\end{definition}
-
-\begin{definition}[{Monomial ordering and admissible system}]
-  \label{def:admissible-system}
-  \blockannot[compiled]{def:admissible-system}{UGB.GrobnerShirshov.AdmissibleOrder}{unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.md}
-  \uses{def:monomial-basis}
-A \emph{monomial ordering} for a \hyperref[def:monomial-basis]{monomial basis}
-$B$ of an algebra $A$ is a well-ordering $<$ on $B$ such that for
-$b, b', r, s \in B$:
+\begin{definition}[{Definition 3.4 (monomial ordering)}]
+  \label{def:monomial-ordering}
+  \blockannot[compiled]{def:monomial-ordering}{UGB.GrobnerShirshov.AdmissibleOrder}{unital-groebner-bases/unital-groebner-bases-chapter/monomial-ordering.md}
+  \uses{def:monomial-basis, def:leading-term-data}
+A \emph{monomial ordering} for a basis $\mathcal{B}$ of an algebra $A$ is a well
+ordering $<$ on $\mathcal{B}$ such that for $b, b', r, s \in \mathcal{B}$ we
+have:
 
 \begin{enumerate}
-  \item If $b < b'$ then $r \cdot b \cdot s <\allowbreak{} r \cdot b' \cdot s$
-whenever $r \cdot b \cdot s \neq 0$ and
-$\mathrm{LM}(r \cdot b' \cdot s) \neq\allowbreak{} 0$.
-  \item If $b' =\allowbreak{} \mathrm{LM}(r \cdot b \cdot s) \neq\allowbreak{} 0$ with $r$ or
-$s \neq 1$, then $b < \mathrm{LM}(b')$.
+  \item if $b < b'$ then $r \cdot b \cdot s <\allowbreak{} r \cdot b' \cdot s$ whenever
+$r \cdot b \cdot s$ and $\LM(r \cdot b' \cdot s) \ne 0$;
+  \item if $b' = \LM(r \cdot b \cdot s) \ne 0$ with $r$ or $s \ne 1$ then
+$b < \LM(b')$.
 \end{enumerate}
 
-If $B$ admits a monomial ordering $<$, then the pair $(B, <)$ is an
-\textbf{admissible system}.
-
-\textbf{Divisibility.} If $(B, <)$ is an admissible system and
-$0 \neq f \in A$, we say $\beta \in B$ \emph{divides} $f$ (written
-$\beta \mid f$) if there exist $u, v \in B$ and $\lambda \in R^*$
-such that
-
-\[
-  \lambda\,\mathrm{LT}(u \cdot \beta \cdot v) = \mathrm{LT}(f).
-\]
+\emph{Editorial note.} The source reads "a basis $\mathcal{B}$ of an algebra $B$";
+the algebra is $A$.
 \end{definition}
 
-\begin{definition}[{Remainder modules $O(I)$ and $\tilde{O}(I)$}]
+\begin{definition}[{Definition 3.5 (admissible system)}]
+  \label{def:admissible-system}
+  \blockannot[compiled]{def:admissible-system}{UGB.GrobnerShirshov.AdmissibleOrder}{unital-groebner-bases/unital-groebner-bases-chapter/admissible-system.md}
+  \uses{def:monomial-ordering}
+If $\mathcal{B}$ admits a \hyperref[def:monomial-ordering]{monomial ordering} $<$, then
+the pair $(\mathcal{B},<)$ is an \emph{admissible system}.
+\end{definition}
+
+\begin{definition}[{Definition 3.6 (divisibility)}]
+  \label{def:divisibility}
+  \blockannot[compiled]{def:divisibility}{QOU.UnitalGroebner.Divides}{unital-groebner-bases/unital-groebner-bases-chapter/divisibility.md}
+  \uses{def:admissible-system, def:leading-term-data}
+If $(\mathcal{B},<)$ is an \hyperref[def:admissible-system]{admissible system}, and
+$0 \ne f \in A$, then we say that $\beta \in \mathcal{B}$ divides $f$ (and
+write $\beta \mid f$) if there are $u, v \in \mathcal{B}$ and
+$\lambda \in R^{\ast}$ such that:
+
+\[
+\lambda \LT(u \cdot \beta \cdot v) = \LT(f)
+\]
+
+\emph{Editorial note.} The source writes "$(B,<)$" here for $(\mathcal{B},<)$.
+\end{definition}
+
+\phantomsection\label{rem:ugb-division-algorithm-meaning}\begin{definition}[{Definition 4}]
   \label{def:remainder-module}
   \blockannot[compiled]{def:remainder-module}{UGB.GrobnerShirshov.isNormalForm}{unital-groebner-bases/unital-groebner-bases-chapter/remainder-module.md}
-  \uses{def:admissible-system, def:monomial-basis}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which
-is free as an $R$-module and without quasi-zeros, $(B, <)$ an
-\hyperref[def:admissible-system]{admissible system} on $A$, and $I \subseteq A$
-a subset.
-
-Define the $R$-submodule $O(I)$ of $A$ — the \textbf{remainder module} — as the $R$-submodule spanned
-by the set
+  \uses{def:admissible-system, def:leading-term-data}
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
+an $R$-module and without quasi-zeros, $(\mathcal{B},<)$ an admissible system
+on $A$, and a subset $I \subseteq A$. Then define a $R$-submodule $O(I)$ of $A$
+to be the $R$-submodule spanned by the set:
 
 \[
-  o(I) := \bigl\{\lambda\beta \;\big|\;
-    \lambda \in R^*,\; \beta \in B,\;
-    \forall\, h \in I\colon \mathrm{LT}(h) \neq \lambda\beta\bigr\}.
+o(I) := \{ \lambda\beta \mid \lambda \in R^{\ast},\ \beta \in \mathcal{B},\ \forall h \in I \text{ we have } \LT(h) \ne \lambda\beta \}
 \]
 
-Define also the $R$-module $\tilde{O}(I)$ as the $R$-submodule spanned
-by
+We also define the $R$-module $\tilde{O}(I)$ as the $R$-submodule spanned by the
+set:
 
 \[
-  \tilde{o}(I) := B \setminus \{\mathrm{LM}(h) \mid h \in I\}.
+\tilde{o}(I) := \mathcal{B} \setminus \{ \LM(h) \mid h \in I \}
 \]
 
-$\tilde{O}(I)$ is a free $R$-module.
+Clearly $\tilde{O}(I)$ is a free $R$-module.
 \end{definition}
 
-\begin{definition}[{Remainder modules $O(I)$ and $\widetilde{O}(I)$}]
-  \label{def:remainder-modules}
-  \blockannot[compiled]{def:remainder-modules}{UGB.UnitalGroebner.RemainderModule}{unital-groebner-bases/unital-groebner-bases-chapter/remainder-modules.md}
-  \uses{def:admissible-system, def:leading-terms}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as an
-$R$-module and without quasi-zeros, $(B, <)$ an admissible system on $A$, and
-$I \subseteq A$ a subset. Define the $R$-submodule $O(I)$ of $A$ — the
-\textbf{remainder module} — to be the $R$-submodule spanned by the set:
-
-$o(I) :=\allowbreak{} \{\lambda\beta \mid \lambda \in R^*,\; \beta \in B,\; \forall h \in I \text{ we have } \LT(h) \neq\allowbreak{} \lambda\beta\}$
-
-We also define the $R$-module $\widetilde{O}(I)$ as the $R$-submodule spanned by
-the set:
-
-$\widetilde{o}(I) :=\allowbreak{} B \setminus \{\LM(h) \mid h \in I\}$
-
-$\widetilde{O}(I)$ is a free $R$-module.
-\end{definition}
-
-\section{Division algorithm and Gröbner--Shirshov bases}
-\label{sec:ugb-division}
-\sectionannot{sec:ugb-division}
 \begin{definition}[{Division algorithm}]
   \label{def:division-algorithm}
   \blockannot[compiled]{def:division-algorithm}{UGB.GrobnerShirshov.reduce}{unital-groebner-bases/unital-groebner-bases-chapter/division-algorithm.md}
-  \uses{def:admissible-system, def:remainder-module}
-\textbf{Input:} $R$ a commutative ring with unity, $A$ an $R$-algebra
-which is free as an $R$-module and without quasi-zeros, $(B, <)$ an
-\hyperref[def:admissible-system]{admissible system} on $A$, a subset
-$I \subseteq A$, and $f \in A$.
+  \uses{def:admissible-system, def:remainder-module, def:divisibility}
+\textbf{Input:} $R$ a commutative ring with unity, $A$ an $R$-algebra which is free
+as an $R$-module and without quasi-zeros, $(\mathcal{B},<)$ an
+\hyperref[def:admissible-system]{admissible system} on $A$, a subset $I \subseteq A$,
+and $f \in A$.
 
-\textbf{Output:} $\tilde{f} \in I$ and $r \in O(I)$ (the \emph{remainder} of
-$f$ on \textbf{division} by $I$) so that $f = r + \tilde{f}$.
+\textbf{Output:} $\tilde{f} \in I$ and $r \in O(I)$ the \emph{remainder of $f$ on
+division by $I$} so that $f = r + \tilde{f}$.
 
 \begin{enumerate}
-  \item Set $i := 0$, $f_0 := f$.
-  \item \textbf{While} $f_i \neq 0$:
+  \item $i := 0$
+  \item $f_0 := f$.
+  \item \textbf{while} $f_i \ne 0$:
+\begin{enumerate}
+  \item $i := i + 1$
+  \item \textbf{if} there is no $h \in I$ such that $\LT(h) \mid f_{i-1}$:
 \begin{itemize}
-  \item Set $i := i + 1$.
-  \item \textbf{If} there is no $h \in I$ with $\mathrm{LT}(h) \mid f$:
-set $r_i := \mathrm{LT}(f)$ and $f_i := f_{i-1} - r_i$.
-  \item \textbf{Else}: choose $h_i \in I$ with
-$0 \neq\allowbreak{} \mathrm{LT}(h_i) \mid f_{i-1}$; choose
-$\lambda_i \in R^*$, $u_i, v_i \in B$ so that
-$\lambda_i \mathrm{LT}(u_i \cdot h_i \cdot v_i) =\allowbreak{} \mathrm{LT}(f_{i-1})$;
-set $f_i :=\allowbreak{} f_{i-1} -\allowbreak{} \lambda_i u_i \cdot h_i \cdot v_i$ and
-$r_i := 0$.
+  \item $r_i := \LT(f_{i-1})$
+  \item $f_i := f_{i-1} - r_i$
 \end{itemize}
-  \item Return $r := \sum_i r_i$ and
-$\tilde{f} :=\allowbreak{} \sum_i \lambda_i u_i \cdot h_i \cdot v_i =\allowbreak{} f -\allowbreak{} r$.
+  \item \textbf{else}:
+\begin{itemize}
+  \item Choose some $h_i \in I$ such that $0 \ne \LT(h_i) \mid f_{i-1}$
+  \item Choose some $\lambda_i \in R^{\ast}$, $u_i, v_i \in \mathcal{B}$ so
+that $\lambda_i \LT(u_i \cdot h_i \cdot v_i) =\allowbreak{} \LT(f_{i-1})$
+  \item $f_i :=\allowbreak{} f_{i-1} -\allowbreak{} \lambda_i u_i \cdot h_i \cdot v_i$
+  \item $r_i := 0$
+\end{itemize}
+\end{enumerate}
+  \item $r := \sum_i r_i$
+  \item $\tilde{f} :=\allowbreak{} \sum_i \lambda_i u_i \cdot h_i \cdot v_i =\allowbreak{} f -\allowbreak{} r$
 \end{enumerate}
 
-Because we do not specify how to choose $h_i$ (nor $u_i, v_i$),
-the output is not in general unique.
+We note that, because we do not specify how to choose the $h_i$ (nor the $u_i$
+and $v_i$) we do not in general have a unique output.
+
+\emph{Editorial note.} In the test of the \textbf{if} and in the assignment to $r_i$ the
+source writes $\LT(h) \mid f$ and $r_i := \LT(f)$. Inside the loop the element
+being divided is $f_{i-1}$, as in the \textbf{else} branch, so $f_{i-1}$ is written.
 \end{definition}
 
-\begin{definition}[{Gröbner--Shirshov basis}]
+\begin{definition}[{Definition 5.1 (Gröbner basis)}]
   \label{def:groebner-basis}
   \blockannot[compiled]{def:groebner-basis}{UGB.GrobnerShirshov.IsGrobnerShirshovBasis}{unital-groebner-bases/unital-groebner-bases-chapter/groebner-basis.md}
-  \uses{def:admissible-system, def:monomial-basis, def:leading-term-data}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which
-is free as an $R$-module and without quasi-zeros, $(B, <)$ an
-\hyperref[def:admissible-system]{admissible system}, and $I$ a two-sided
-ideal in $A$.
+  \uses{def:admissible-system, def:leading-term-data}
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as a
+$R$-module and without quasi-zeros, and let $(\mathcal{B},<)$ be an
+\hyperref[def:admissible-system]{admissible system} on $A$. Items 5.1–5.3 of
+Definition 5 are made in this setting.
 
-A set of generators
-$G =\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$ for $I$ is a
-\textbf{Gröbner--Shirshov basis} with respect to $(B, <)$ if for every $h \in I$ we have a
-representation
+Let $I$ be a (two-sided) ideal in $A$. Let $I$ have a set of generators:
 
 \[
-  h = \sum_{k \in K} \lambda_k\, u_k \cdot g_{\gamma_k} \cdot v_k
+\mathcal{G} = \{ g_\gamma \mid \gamma \in \Gamma \} \text{ for some index set } \Gamma
 \]
-for $K$ an index set, $\gamma_k \in \Gamma$, $\lambda_k \in R^*$,
-$u_k, v_k \in B$, such that
-$\mathrm{LM}(u_k \cdot g_{\gamma_k} \cdot v_k) \leq\allowbreak{} \mathrm{LM}(h)$
-whenever $u_k \cdot g_{\gamma_k} \cdot v_k \neq\allowbreak{} 0$.
+
+Then we say that $\mathcal{G}$ is a \emph{Gröbner basis with respect to
+$(\mathcal{B},<)$} if for every $h \in I$ we have a representation:
+
+\[
+h = \sum_{k \in K} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k
+\]
+for $K$ an index set, $\gamma_k \in \Gamma$, $\lambda_k \in R^{\ast}$ and
+$u_k, v_k \in \mathcal{B}$ such that
+$\LM(u_k \cdot g_{\gamma_k} \cdot v_k) \le\allowbreak{} \LM(h)$ whenever
+$u_k \cdot g_{\gamma_k} \cdot v_k \ne 0$.
+
+\emph{Editorial notes.} (a) The source reads "a (two-sided) ideal in $I$"; the ideal
+is in $A$. (b) The source's bound reads $\LM(f)$; no $f$ is in scope and the
+element represented is $h$, so $\LM(h)$ is written.
 \end{definition}
 
-\begin{definition}[{Unital subset}]
+\begin{definition}[{Definition 5.2 (unital)}]
   \label{def:unital}
-  \blockannot[compiled]{def:unital}{UGB.UnitalGroebner.UnitalGroebnerBasis}{unital-groebner-bases/unital-groebner-bases-chapter/unital.md}
+  \blockannot[compiled]{def:unital}{QOU.UnitalGroebner.IsUnital}{unital-groebner-bases/unital-groebner-bases-chapter/unital.md}
   \uses{def:groebner-basis, def:leading-term-data}
-Let $R$, $A$, and $(B, <)$ be as in the
-\hyperref[def:groebner-basis]{Gröbner--Shirshov basis} definition, and let
-$G =\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$ be a subset of $A$.
-
-A subset $G \subseteq A$ is \textbf{unital} if:
+We call a subset $\mathcal{G} \subseteq A$ \emph{unital} if:
 
 \begin{enumerate}
-  \item For all $\gamma \in \Gamma$:
-$\mathrm{LC}(g_\gamma) \in R^\times$ (the units of $R$).
-  \item For all $\gamma \in \Gamma$ and $\alpha, \beta \in B$:
-$\mathrm{LC}(\alpha \cdot g_\gamma \cdot \beta) \in R^\times$
-whenever $\alpha \cdot g_\gamma \cdot \beta \neq\allowbreak{} 0$.
+  \item For all $\gamma \in \Gamma$ we have:
+$\LC(g_{\gamma}) \in R^{\times} :=$ units of $R$
+  \item For all $\gamma \in \Gamma$ and for all $\alpha, \beta \in \mathcal{B}$ we
+have $\LC(\alpha \cdot g_{\gamma} \cdot \beta) \in R^{\times}$ whenever
+$\alpha \cdot g_{\gamma} \cdot \beta \ne 0$
 \end{enumerate}
-
-If the ground ring is a field, every Gröbner--Shirshov basis is automatically
-unital. If $B$ is closed under multiplication, condition (b) follows
-from (a).
 \end{definition}
 
-\begin{definition}[{Gröbner--Shirshov basis and unital Gröbner--Shirshov basis}]
-  \label{def:unital-groebner-basis}
-  \blockannot[compiled]{def:unital-groebner-basis}{UGB.UnitalGroebner.UnitalGroebnerBasis}{unital-groebner-bases/unital-groebner-bases-chapter/unital-groebner-basis.md}
-  \uses{def:admissible-system, def:leading-terms}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as an
-$R$-module and without quasi-zeros, and let $(B, <)$ be an admissible system
-on $A$.
-
-Let $I$ be a two-sided ideal in $A$ with a set of generators
-$G =\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$.
-
-We say that $G$ is a \textbf{Gröbner--Shirshov basis} with respect to $(B, <)$ if for every
-$h \in I$ we have a representation:
-
-$h =\allowbreak{} \sum_{k \in K} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k$
-
-for $K$ an index set, $\gamma_k \in \Gamma$, $\lambda_k \in R^*$ and $u_k, v_k \in B$
-such that $\LM(u_k \cdot g_{\gamma_k} \cdot v_k) \leq\allowbreak{} \LM(f)$ whenever
-$u_k \cdot g_{\gamma_k} \cdot v_k \neq\allowbreak{} 0$.
-
-We call a subset $G \subseteq A$ \textbf{unital} if:
-
-\begin{enumerate}
-  \item For all $\gamma \in \Gamma$: $\LC(g_\gamma) \in R^\times$ (the units of $R$).
-  \item For all $\gamma \in \Gamma$ and for all $\alpha, \beta \in B$:
-$\LC(\alpha \cdot g_\gamma \cdot \beta) \in R^\times$ whenever
-$\alpha \cdot g_\gamma \cdot \beta \neq\allowbreak{} 0$.
-\end{enumerate}
-
-Here $\LC(a)$ is the coefficient, in the expansion of $a$ in the $R$-basis $B$, of the
-$<$-greatest basis element occurring in $a$.
-
-An \textbf{S-polynomial} about $f, f' \in A$ is constructible if there exist
-$u, u', v, v' \in B$ and $\lambda, \lambda' \in R^*$ such that
-$\lambda \LT(u \cdot \LT(f) \cdot v) =\allowbreak{} \lambda' \LT(u' \cdot \LT(f') \cdot v')$,
-in which case:
-
-$S(f, f') :=\allowbreak{} \lambda u \cdot f \cdot v -\allowbreak{} \lambda' u' \cdot f' \cdot v'$
-
-The extra conditions of a Gröbner--Shirshov basis being unital are not that strong: if the
-ground ring is a field, then a Gröbner--Shirshov basis is automatically a unital Gröbner--Shirshov
-basis.
-\end{definition}
-
-\begin{definition}[{$S$-polynomial}]
+\begin{definition}[{Definition 5.3 (S-polynomial)}]
   \label{def:s-polynomial}
   \blockannot[compiled]{def:s-polynomial}{UGB.UnitalGroebner.sPolynomial}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial.md}
   \uses{def:admissible-system, def:leading-term-data}
-Let $R$, $A$, and $(B, <)$ be as in the
-\hyperref[def:groebner-basis]{Gröbner--Shirshov basis} definition.
-
-For $f, f' \in A$, an \textbf{$S$-polynomial} is
-constructible about $f$ and $f'$ if there exist
-$u, u', v, v' \in B$, $\lambda, \lambda' \in R^*$ such that
+For $f, f' \in A$ we say that an \emph{S-polynomial is constructible about $f$ and
+$f'$} if there is some $u, u', v, v' \in \mathcal{B}$,
+$\lambda, \lambda' \in R^{\ast}$ such that:
 
 \[
-  \lambda\,\mathrm{LT}(u \cdot \mathrm{LT}(f) \cdot v)
-  = \lambda'\,\mathrm{LT}(u' \cdot \mathrm{LT}(f') \cdot v').
+\lambda \LT(u \cdot \LT(f) \cdot v) = \lambda' \LT(u' \cdot \LT(f') \cdot v')
 \]
 
-In this case,
+In which case we write:
 
 \[
-  S(f, f') := \lambda\, u \cdot f \cdot v
-    - \lambda'\, u' \cdot f' \cdot v'.
+S := S(f, f') := \lambda u \cdot f \cdot v - \lambda' u' \cdot f' \cdot v'
 \]
+
+We say that $S$ is an \emph{$S$-polynomial about $f$ and $f'$}. The choices of
+$u, u', v, v'$ are not in general unique.
+
+\emph{Editorial notes.} (a) The source reads "constructible about $f$ and $g$"; the
+elements are $f$ and $f'$. (b) The source lists the multipliers as
+"$u, u', v', v'$"; they are $u, u', v, v'$.
 \end{definition}
 
-\section{Main results}
-\label{sec:ugb-main-results}
-\sectionannot{sec:ugb-main-results}
-\begin{lemma}[{Generator choice in the division algorithm}]
+\phantomsection\label{rem:ugb-unital-conditions}\begin{lemma}[{Lemma 6 (Madlener–Reinert)}]
   \label{lem:generator-choice}
-  \blockannot[compiled]{lem:generator-choice}{UGB.UnitalGroebner.generator_choice}{unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.md}
-  \uses{def:groebner-basis, def:division-algorithm}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which
-is free as an $R$-module, $(B, <)$ an
-\hyperref[def:admissible-system]{admissible system}, and let $I$ be a
-two-sided ideal of $A$ generated by a unital
-\hyperref[def:groebner-basis]{Gröbner--Shirshov basis}
-$G =\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$.
+  \blockannot[drafted]{lem:generator-choice}{}{unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma.md}
+  \uses{def:division-algorithm, def:groebner-basis, def:unital}
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
+an $R$-module, $(\mathcal{B},<)$ an admissible system on $A$, and let $I$ be a
+two sided ideal of $A$ which is generated by a unital Gröbner basis:
 
-Then in the \hyperref[def:division-algorithm]{division algorithm}, we may
-choose $h_i \in I$ so that $h_i = g_{\gamma_i}$ for some
-$\gamma_i \in \Gamma$.
+\[
+\mathcal{G} = \{ g_{\gamma} \mid \gamma \in \Gamma \}.
+\]
+
+Then in the \hyperref[def:division-algorithm]{division algorithm}, we may choose
+$h_i \in I$ so that $h_i = g_{\gamma_i}$ for some $\gamma_i \in \Gamma$.
+
+The source attributes this lemma to \cite{madlenerreinert1993}.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}[{Proof of Lemma 6}]
   \label{prf:generator-choice}
   \blockannot[drafted]{prf:generator-choice}{}{unital-groebner-bases/unital-groebner-bases-chapter/generator-choice-lemma-proof.md}
-  \uses{lem:generator-choice}
-Set $h := h_i$, $f := f_i$. Since $G$ is a Gröbner--Shirshov basis, write
+  \uses{lem:generator-choice, def:groebner-basis, def:unital, def:s-polynomial}
+Let us set $h := h_i$, $f := f_i$ to stop the proliferation of subscripts. Then
+since $\mathcal{G} =\allowbreak{} \{ g_{\gamma} \mid \gamma \in \Gamma \}$ is a Gröbner
+basis, we may write:
 
 \[
-  h = \sum_{k \in K} \lambda_k\, u_k \cdot g_{\gamma_k} \cdot v_k
+h = \sum_{k \in K} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k \tag{1}
 \]
-with $\lambda_k \in R^*$, $u_k, v_k \in B$, $\gamma_k \in \Gamma$.
-Set $\alpha := \mathrm{LM}(h)$.
-
-Choose a representation with $\alpha$ minimal, and define
-$T :=\allowbreak{} \{k \in K \mid \mathrm{LM}(u_k \cdot g_{\gamma_k} \cdot v_k) =\allowbreak{} \alpha\}$.
-Further choose so that $\vert T\vert $ is minimal. If $\vert T\vert  = 1$, we are done.
-
-Otherwise, let $k_1 \neq k_2 \in T$ and set
-$c_{k_i} :=\allowbreak{} \mathrm{LC}(u_{k_i} \cdot g_{\gamma_{k_i}} \cdot v_{k_i})$.
-By unitality, $c_{k_i} \in R^\times$, so we may form the
-$S$-polynomial
+with $\lambda_k \in R^{\ast}$, $u_k, v_k \in \mathcal{B}$ and
+$\gamma_k \in \Gamma$. Denote:
 
 \[
-  S := \lambda_{k_2}\,\frac{c_{k_2}}{c_{k_1}}\,
-    u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}
-    - \lambda_{k_2}\, u_{k_2} \cdot g_{\gamma_{k_2}} \cdot v_{k_2}.
+\alpha := \LM(h)
 \]
 
-Substituting back, either all terms with leading monomial $\alpha$
-cancel (contradicting minimality of $\alpha$) or we reduce $\vert T\vert $ by
-at least one (contradicting minimality of $\vert T\vert $). Thus $\vert T\vert  = 1$.
+As we are free to choose our representation (Equation 1) of $h$ as we wish, we
+may choose one so that $\alpha$ is minimal with respect to the ordering $<$.
+Denote:
+
+\[
+T := \{ k \in K \mid \LM(u_k \cdot g_{\gamma_k} \cdot v_k) = \alpha \}
+\]
+
+We can further choose a representation of $h$ so that $\vert T\vert $ is minimal. If
+$\vert T\vert  = 1$ we are done. Otherwise, let $k_1 \ne k_2 \in T$, and denote
+$c_{k_i} :=\allowbreak{} \LC(u_{k_i} \cdot g_{\gamma_{k_i}} \cdot v_{k_i})$. By the
+assumption that $\mathcal{G}$ was a unital Gröbner basis, we have that
+$c_{k_i} \in R^{\times}$ so that we may form the $S$-polynomial:
+
+\[
+S := \lambda_{k_2} \frac{c_{k_2}}{c_{k_1}} u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1} - \lambda_{k_2} u_{k_2} \cdot g_{\gamma_{k_2}} \cdot v_{k_2}
+\]
+
+Then we have:
+
+\begin{align*}
+h &= \lambda_{k_1} u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}
+   + \lambda_{k_2} u_{k_2} \cdot g_{\gamma_{k_2}} \cdot v_{k_2}
+   + \sum_{k \ne k_1, k_2} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k \\
+  &= \lambda_{k_1} u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}
+   + \left( \lambda_{k_2} \frac{c_{k_2}}{c_{k_1}} u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}
+   - \lambda_{k_2} \frac{c_{k_2}}{c_{k_1}} u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1} \right)
+   + \lambda_{k_2} u_{k_2} \cdot g_{\gamma_{k_2}} \cdot v_{k_2} \\
+  &\qquad + \sum_{k \ne k_1, k_2} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k \\
+  &= \left( \lambda_{k_1} - \lambda_{k_2} \frac{c_{k_2}}{c_{k_1}} \right) u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}
+   - S + \sum_{k \ne k_1, k_2} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k
+\end{align*}
+
+We have two possibilities. The first is that we may have succeeded in canceling
+all terms with leading monomial $\alpha$, which contradicts the minimality of
+$\alpha$. Otherwise, as $\LM(S) < \alpha$, we have written $h$ with no more than
+$\vert T\vert  - 1$ terms containing $\alpha$, contradicting the minimality of $T$. Thus we
+conclude that for such a minimal representation we must have $\vert T\vert  = 1$ as
+desired.
+
+\emph{Editorial notes.} (a) The source writes
+$\{ g_{\gamma} \mid \gamma \in \mathcal{G} \}$; the index set is $\Gamma$.
+(b) In the displayed computation the source writes the right-hand factor of
+the terms $\lambda_{k_1} u_{k_1} \cdot g_{\gamma_{k_1}} \cdot u_{k_1}$,
+$\lambda_{k_2} u_{k_2} \cdot g_{\gamma_{k_2}} \cdot u_{k_2}$ and
+$\lambda_k u_k \cdot g_{\gamma_k} \cdot u_k$ as $u$; it is $v$, as in Equation 1.
+(c) The coefficient
+$\lambda_{k_1} -\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$ in the last line is kept as
+printed. With $S$ as defined above, collecting the terms in
+$u_{k_1} \cdot g_{\gamma_{k_1}} \cdot v_{k_1}$ gives
+$\lambda_{k_1} +\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$; the argument that follows does
+not depend on this coefficient. \textbf{Settled 2026-11-29 (delegated by the author):} The coefficient is corrected to $\lambda_{k_1} +\allowbreak{} \lambda_{k_2} c_{k_2}/c_{k_1}$.
 \end{proof}
 
-\begin{lemma}[{Generator choice in division}]
-  \label{lem:ugb-generator-choice}
-  \blockannot[compiled]{lem:ugb-generator-choice}{UGB.UnitalGroebner.lemma_generator_choice}{unital-groebner-bases/unital-groebner-bases-chapter/lemma-generator-choice.md}
-  \uses{def:unital-groebner-basis, def:admissible-system}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as an
-$R$-module, $(B, <)$ an admissible system on $A$, and let $I$ be a two-sided
-ideal of $A$ generated by a unital Gröbner--Shirshov basis $G =\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$.
-Then in the division algorithm, we may choose $h_i \in I$ so that
-$h_i = g_{\gamma_i}$ for some $\gamma_i \in \Gamma$.
-
-\emph{Proof.} Set $h := h_i$, $f := f_i$. Since $G$ is a Gröbner--Shirshov basis, we may write:
-
-$h =\allowbreak{} \sum_{k \in K} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k$
-
-with $\lambda_k \in R^*$, $u_k, v_k \in B$ and $\gamma_k \in \Gamma$. Denote
-$\alpha := \LM(h)$. Choose a representation so that $\alpha$ is minimal and let
-$T :=\allowbreak{} \{k \in K \mid \LM(u_k \cdot g_{\gamma_k} \cdot v_k) =\allowbreak{} \alpha\}$ with $\vert T\vert $
-minimal. If $\vert T\vert  = 1$ we are done. Otherwise, for $k_1 \neq k_2 \in T$, the
-unitality condition gives $c_{k_i} :=\allowbreak{} \LC(u_{k_i} \cdot g_{\gamma_{k_i}} \cdot v_{k_i}) \in R^\times$,
-allowing us to form the S-polynomial and reduce $\vert T\vert $ by one — contradicting
-minimality. Thus $\vert T\vert  = 1$. $\square$
-\end{lemma}
-
-\begin{theorem}[{Free module decomposition via unital Gröbner--Shirshov bases}]
-  \label{thm:unital-groebner-decomposition}
-  \blockannot[compiled]{thm:unital-groebner-decomposition}{UGB.UnitalGroebner.unital_groebner_decomposition}{unital-groebner-bases/unital-groebner-bases-chapter/main-theorem.md}
-  \uses{def:admissible-system, def:groebner-basis, def:remainder-module}
-Let $R$ be a commutative ring with unity. Let $A$ be an $R$-algebra
-which is free as an $R$-module and without quasi-zeros. Let $(B, <)$ be
-an \hyperref[def:admissible-system]{admissible system} on $A$ and let $I$ be a
-two-sided ideal of $A$ with a unital
-\hyperref[def:groebner-basis]{Gröbner--Shirshov basis} $G$. Define $\tilde{O}(G)$ to be
-the \hyperref[def:remainder-module]{free $R$-module} spanned by the monomials
-which do not occur as leading monomials of members of $G$. Then, as free
-$R$-modules,
-
-\[
-A/I \;\cong\; \tilde{O}(G) \qquad\text{and}\qquad A \;=\; I \oplus \tilde{O}(G).
-\]
-\end{theorem}
-
-\begin{proof}
-  \label{prf:unital-groebner-decomposition}
-  \blockannot[drafted]{prf:unital-groebner-decomposition}{}{unital-groebner-bases/unital-groebner-bases-chapter/main-theorem-proof.md}
-  \uses{thm:unital-groebner-decomposition, lem:generator-choice, def:division-algorithm}
-Let $f \in A$. The \hyperref[def:division-algorithm]{division algorithm}
-writes $f = r + \tilde{f}$ with $r \in O(I)$ and $\tilde{f} \in I$.
-By \hyperref[lem:generator-choice]{Lemma (generator choice)}, we can take
-$r \in \tilde{O}(G)$. As $f$ is arbitrary, $A = I + \tilde{O}(G)$.
-
-It remains to show the sum is direct, which follows from uniqueness
-of $r$. Suppose the division algorithm produces two representations:
-
-\[
-  f = \tilde{f} + r = \tilde{f}' + r'.
-\]
-
-Then $\tilde{f} - \tilde{f}' \in I$, so $r - r' \in I$. If
-$r - r' \neq 0$, then by
-\hyperref[lem:generator-choice]{Lemma (generator choice)} there exists
-$g_\gamma \in G$ with $\mathrm{LT}(g_\gamma) \mid (r - r')$.
-But by construction of $r$ and $r'$, no such $g_\gamma$ exists —
-contradiction. Thus $r = r'$ and the sum is direct.
-\end{proof}
-
-\begin{proof}[{Proof of the main theorem}]
+\begin{proof}[{Proof of Theorem 2}]
   \label{prf:ugb-main}
   \blockannot[drafted]{prf:ugb-main}{}{unital-groebner-bases/unital-groebner-bases-chapter/ugb-main-theorem-proof.md}
-  \uses{thm:ugb-main, lem:ugb-generator-choice, def:remainder-modules}
-\emph{Proof of \hyperref[thm:ugb-main]{Theorem 2}.} Let $f$ be an element of $A$. The
-division algorithm allows us to write $f = r + \tilde{f}$ with $r \in O(I)$ and
-$\tilde{f} \in I$. By \hyperref[lem:ugb-generator-choice]{Lemma 6} we can take
-$r \in \widetilde{O}(G)$. As $f$ is arbitrary, we have:
+  \uses{thm:ugb-main, def:division-algorithm, def:remainder-module, lem:generator-choice}
+Now we may proceed with the proof of our theorem.
 
-$A = I + \widetilde{O}(G)$
+Let $f$ be an element of $A$. Then the
+\hyperref[def:division-algorithm]{division algorithm} allows us to write:
 
-It remains to show that this sum is direct, which follows from uniqueness of $r$.
-Suppose the algorithm produces two representations:
+\[
+f = r + \tilde{f}
+\]
+with $r \in O(I)$ and $\tilde{f} \in I$. By (\hyperref[lem:generator-choice]{Lemma 6})
+we see that we can take $r \in \tilde{O}(\mathcal{G})$. As $f$ is arbitrary in
+$A$, we then have
 
-$f = \tilde{f} + r = \tilde{f}' + r'$
+\[
+A = I + \tilde{O}(\mathcal{G})
+\]
 
-Then $\tilde{f} - \tilde{f}' \in I$ so that $r - r' \in I$. If $r - r' \neq 0$,
-then \hyperref[lem:ugb-generator-choice]{Lemma 6} shows there is some $g_\gamma \in G$
-with $\LT(g_\gamma) \mid (r - r')$. But by construction of $r$ and $r'$, no such
-$g_\gamma$ exists — a contradiction. $\square$
+The theorem will follow if we can show that this sum is direct, which in turn
+will follow from showing that $r$ is unique. So suppose that the division
+algorithm produces two representations for $f$:
+
+\[
+f = \tilde{f} + r = \tilde{f}' + r'
+\]
+
+Then we have $\tilde{f} - \tilde{f}' \in I$ so that $r - r' \in I$. Now assume
+that $r - r' \ne 0$, then (\hyperref[lem:generator-choice]{Lemma 6}) shows that if there
+is some $h \in I$ such that $\LT(h) \mid r - r'$ then there is some
+$g_{\gamma} \in \mathcal{G}$ such that $\LT(g_{\gamma}) \mid r - r'$. But then,
+by construction of $r$ and $r'$, we know that there is no such $g_{\gamma}$ and
+we will have a contradiction by taking $h = r - r'$.
+
+\emph{Editorial note.} The source writes "$\tilde(f) \in I$"; it is
+$\tilde{f} \in I$.
 \end{proof}
 
-\begin{proposition}[{$S$-polynomial decomposition of cancelling sums}]
+\begin{proposition}[{Proposition 7}]
   \label{prop:s-polynomial-decomposition}
-  \blockannot[compiled]{prop:s-polynomial-decomposition}{UGB.UnitalGroebner.s_polynomial_decomposition}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.md}
-  \uses{def:admissible-system, def:groebner-basis}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which
-is free as an $R$-module, $(B, <)$ an
-\hyperref[def:admissible-system]{admissible system}. Let $\alpha \in B$ and
-suppose $f_1, \ldots, f_n \in A$ satisfy $\mathrm{LM}(f_i) = \alpha$
-and $\mathrm{LC}(f_i) \in R^\times$. If
+  \blockannot[drafted]{prop:s-polynomial-decomposition}{}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition.md}
+  \uses{def:admissible-system, def:leading-term-data, def:s-polynomial}
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
+an $R$-module, $(\mathcal{B},<)$ an admissible system on $A$. Let
+$\alpha \in \mathcal{B}$ and suppose that $f_1, \cdots, f_n \in A$ satisfy
+$\LM(f_i) = \alpha$ and $\LC(f_i) \in R^{\times}$. Then if:
 
 \[
-  f := \sum_i c_i f_i, \qquad c_i \in R^*,
+f := \sum_i c_i f_i \qquad c_i \in R^{\ast}
 \]
-satisfies $\mathrm{LM}(f) < \alpha$, then we may write
+satisfies $\LM(f) < \alpha$ then we may write:
 
 \[
-  f = \sum_{i \neq j} d_{i,j}\, S_{i,j}
+f = \sum_{i \ne j} d_{i,j} S_{i,j}
 \]
-where the $S_{i,j}$ are the $S$-polynomials about $f_i$ and $f_j$:
+where the $S_{i,j}$ are the \hyperref[def:s-polynomial]{$S$-polynomials} about $f_i$
+and $f_j$ given by:
 
 \[
-  S_{i,j} := \frac{1}{a_i} f_i - \frac{1}{a_j} f_j,
-  \qquad a_i := \mathrm{LC}(f_i),\; a_j := \mathrm{LC}(f_j) \in R^\times.
+S_{i,j} := \frac{1}{a_i} f_i - \frac{1}{a_j} f_j \qquad a_i := \LC(f_i), a_j := \LC(f_j) \in R^{\times}
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}[{Proof of Proposition 7}]
   \label{prf:s-polynomial-decomposition}
   \blockannot[drafted]{prf:s-polynomial-decomposition}{}{unital-groebner-bases/unital-groebner-bases-chapter/s-polynomial-decomposition-proof.md}
   \uses{prop:s-polynomial-decomposition}
-Because all terms involving $\alpha$ cancel, $\sum_i c_i = 0$. Then:
+Because we have a cancellation of the terms of $f_i$ involving $\alpha$ we have
+that $\sum_i c_i = 0$. Then:
 
-\[
-  f = c_1 a_1 \cdot \frac{1}{a_1} f_1 + \cdots + c_n a_n \cdot \frac{1}{a_n} f_n.
-\]
+\begin{align*}
+f &= c_1 f_1 + \cdots + c_n f_n \\
+  &= c_1 a_1 \left( \frac{1}{a_1} f_1 \right) + \cdots + c_n a_n \left( \frac{1}{a_n} f_n \right) \\
+  &= c_1 a_1 \left( \frac{1}{a_1} f_1 - \frac{1}{a_2} f_2 \right)
+   + (c_1 a_1 + c_2 a_2) \left( \frac{1}{a_2} f_2 - \frac{1}{a_3} f_3 \right) + \cdots \\
+  &\qquad + (c_1 a_1 + \cdots + c_{n-1} a_{n-1}) \left( \frac{1}{a_{n-1}} f_{n-1} - \frac{1}{a_n} f_n \right)
+   + (c_1 a_1 + \cdots + c_n a_n) \frac{1}{a_n} f_n \\
+  &= c_1 a_1 S_{1,2} + (c_1 a_1 + c_2 a_2) S_{2,3} + \cdots \\
+  &\qquad + (c_1 a_1 + \cdots + c_{n-1} a_{n-1}) S_{n-1,n} + 0 \, \frac{1}{a_n} f_n
+\end{align*}
+which gives the desired result.
 
-Telescoping:
-
-\[
-  f = c_1 a_1\, S_{1,2}
-    + (c_1 a_1 + c_2 a_2)\, S_{2,3}
-    + \cdots
-    + (c_1 a_1 + \cdots + c_{n-1} a_{n-1})\, S_{n-1,n}
-    + \underbrace{(c_1 a_1 + \cdots + c_n a_n)}_{= 0} \cdot \frac{1}{a_n} f_n,
-\]
-giving the desired result.
+\emph{Editorial notes.} (a) The source writes "$c_1 a_1 + \cdots c_{n-1} a_{n-1}$"
+and "$c_1 a_1 + \cdots c_n a_n$"; the missing $+$ is written. (b) The first
+sentence is kept as printed: it states $\sum_i c_i = 0$, while the last line of
+the computation uses $c_1 a_1 + \cdots + c_n a_n = 0$, the coefficient of
+$\alpha$ in $f$. \textbf{Settled 2026-11-29 (delegated by the author):} The hypothesis is read as $c_1 a_1 + \cdots + c_n a_n = 0$, as the proof uses.
 \end{proof}
 
-\begin{theorem}[{Buchberger's theorem over commutative rings}]
+\begin{theorem}[{Theorem 8 (Buchberger)}]
   \label{thm:buchberger}
-  \blockannot[compiled]{thm:buchberger}{UGB.UnitalGroebner.buchberger}{unital-groebner-bases/unital-groebner-bases-chapter/buchberger.md}
-  \uses{def:admissible-system, def:groebner-basis, prop:s-polynomial-decomposition}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which
-is free as an $R$-module, $(B, <)$ an
-\hyperref[def:admissible-system]{admissible system}. Let $I \leq A$ be an
-ideal generated by a unital set
-$G :=\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$.
+  \blockannot[drafted]{thm:buchberger}{}{unital-groebner-bases/unital-groebner-bases-chapter/buchberger.md}
+  \uses{def:admissible-system, def:unital, def:groebner-basis, def:s-polynomial, def:division-algorithm}
+Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as
+an $R$-module, $(\mathcal{B},<)$ an admissible system on $A$. Let $I \le A$ be
+an ideal generated by a \hyperref[def:unital]{unital} set:
 
-Then $G$ is a \hyperref[def:groebner-basis]{Gröbner--Shirshov basis} for $I$ if and
-only if all $S$-polynomials for $G$ have zero remainder under the
-\hyperref[def:division-algorithm]{division algorithm}.
+\[
+\mathcal{G} := \{ g_{\gamma} \mid \gamma \in \Gamma \}
+\]
+for some index set $\Gamma$. Then $\mathcal{G}$ is a
+\hyperref[def:groebner-basis]{Gröbner basis} for $I$ if and only if all
+\hyperref[def:s-polynomial]{$S$-polynomials} for $\mathcal{G}$ have zero remainder
+under the \hyperref[def:division-algorithm]{division algorithm}.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}[{Proof of Theorem 8}]
   \label{prf:buchberger}
   \blockannot[drafted]{prf:buchberger}{}{unital-groebner-bases/unital-groebner-bases-chapter/buchberger-proof.md}
-  \uses{thm:buchberger, prop:s-polynomial-decomposition}
-We show that if all $S$-polynomials reduce to zero and $f \in I$,
-then $f$ has a Gröbner--Shirshov basis representation. Since $G$ generates $I$,
-choose a representation
+  \uses{thm:buchberger, def:groebner-basis, prop:s-polynomial-decomposition}
+We show that if all $S$-polynomials reduce to zero and $f \in I$ then $f$ has a
+Gröbner basis representation — i.e. a representation satisfying
+(\hyperref[def:groebner-basis]{Definition 5.1}). As $\mathcal{G}$ generates $I$ we may
+choose a representation of $f$ as:
 
 \[
-  f = \sum_i h_i \cdot g_{\gamma_i} \cdot h_i', \qquad
-  h_i, h_i' \in A,\; \gamma_i \in \Gamma.
+f = \sum_i h_i \cdot g_{\gamma_i} \cdot h_i' \qquad h_i, h_i' \in A \qquad \gamma_i \in \Gamma \tag{2}
 \]
 
-Expanding in the monomial basis $B$, write
-$f =\allowbreak{} \sum_{i,k,k'} c_k c_{k'}' \beta_k \cdot g_i \cdot \beta_{k'}'$.
-
-If for some representation all terms satisfy
-$\mathrm{LM}(\beta_k \cdot g_i \cdot \beta_{k'}') \leq\allowbreak{} \mathrm{LM}(f)$,
-we are done. Otherwise, define
-$\alpha :=\allowbreak{} \max\{\mathrm{LM}(h_i \cdot g_i \cdot h_i')\}$
-with $\alpha > \mathrm{LM}(f)$; choose $\alpha$ minimal over all
-representations.
-
-Set $T :=\allowbreak{} \{i \mid \mathrm{LM}(h_i \cdot g_i \cdot h_i') =\allowbreak{} \alpha\}$
-and $g :=\allowbreak{} \sum_{i \in T} \mathrm{LT}(h_i) \cdot g_i \cdot \mathrm{LT}(h_i')$.
-By unitality, the leading coefficients are units, so
-\hyperref[prop:s-polynomial-decomposition]{Proposition ($S$-polynomial decomposition)}
-applies:
+As $A$ has an $R$-basis given by $\mathcal{B}$ then we may write
+$h_i = \sum_{k \in K} c_k \beta_k$, $h_i' =\allowbreak{} \sum_{k' \in K'} c'_{k'} \beta'_{k'}$
+with $c_k, c'_{k'} \in R^{\ast}$ and $\beta_k, \beta'_{k'} \in \mathcal{B}$, so
+that we have:
 
 \[
-  g = \sum_{i \neq j \in T} d_{i,j}\, S_{i,j}.
+f = \sum_{i,k,k'} c_k c'_{k'} \beta_k \cdot g_i \cdot \beta'_{k'}
 \]
 
-The $S_{i,j}$ are also $S$-polynomials about $g_i, g_j$; by
-assumption they reduce to zero, i.e.\\$S_{i,j} =\allowbreak{} \sum_l \lambda_l^{i,j}\, u_l^{i,j} \cdot g_{l}^{i,j} \cdot v_l^{i,j}$
-with $\mathrm{LM}(S_{i,j}) < \alpha$. Substituting back gives a new
-representation of $f$ with strictly smaller maximal term —
-contradiction.
+If for some representation of $f$ as in (Equation 2) we have for all
+$\beta_k \cdot g_i \cdot \beta'_{k'} \ne 0$ that
+$\LM(\beta_k \cdot g_i \cdot \beta'_{k'}) \le\allowbreak{} \LM(f)$ then we are done.
+Otherwise, let us suppose that for all such representations of $f$ we have the
+maximal term appearing $\alpha :=\allowbreak{} \max\{ \LM(h_i \cdot g_i \cdot h'_i) \}$ is
+such that $\alpha > \LM(f)$. Over all such representations we may choose one so
+that $\alpha$ is minimal. We will now produce a new representation for $f$ whose
+corresponding maximal term is strictly less than $\alpha$, thereby obtaining a
+contradiction. To this end, let us define
+$T :=\allowbreak{} \{ i \mid \LM(h_i \cdot g_i \cdot h'_i) =\allowbreak{} \alpha \}$ and:
+
+\begin{align*}
+g &:= \sum_{i \in T} \LT(h_i) \cdot g_i \cdot \LT(h_i') \\
+  &= \sum_{i \in T} \LC(h_i) \LC(h'_i) \LM(h_i) \cdot g_i \cdot \LM(h'_i)
+\end{align*}
+so that each term of $f - g$ has leading monomial less than $\alpha$. As
+$\mathcal{G}$ is assumed to be unital, we have that
+$a_i :=\allowbreak{} \LC(\LM(h_i) \cdot g_i \cdot \LM(h'_i)) \in R^{\times}$ so that we may
+apply to (\hyperref[prop:s-polynomial-decomposition]{Proposition 7}) to $g$ and write:
+
+\[
+g = \sum_{i \ne j \in T} d_{i,j} S_{i,j} \tag{3}
+\]
+where the $S_{i,j}$ are the $S$-polynomials about
+$\LM(h_i) \cdot g_i \cdot \LM(h'_i)$ and $\LM(h_j) \cdot g_j \cdot \LM(h'_j)$
+given by:
+
+\[
+S_{i,j} := \frac{1}{a_i} \LM(h_i) \cdot g_i \cdot \LM(h'_i) - \frac{1}{a_j} \LM(h_j) \cdot g_j \cdot \LM(h'_j)
+\]
+
+But then, the $S_{i,j}$'s are also $S$-polynomials about $g_i$ and $g_j$, so
+that we have, by assumption, that they reduce to zero on the division
+algorithm, i.e. that:
+
+\[
+S_{i,j} = \sum_l \lambda_{l_{i,j}} u_{l_{i,j}} \cdot g_{l_{i,j}} \cdot v_{l_{i,j}} \qquad u_{l_{i,j}}, v_{l_{i,j}} \in \mathcal{B}, \ \lambda_{l_{i,j}} \in R^{\ast}, \ g_{l_{i,j}} \in \mathcal{G} \tag{4}
+\]
+
+As $\LM(S_{i,j}) < \alpha$ we see that by substituting (Equation 4) into
+(Equation 3) we are able to write $g$, and thus $f$, in the form of
+(Equation 2) such that the leading monomial of each term is strictly less than
+$\alpha$, our desired contradiction.
+
+\emph{Editorial notes.} (a) The source writes the expansion of the right-hand factor
+as "$h_i =\allowbreak{} \sum_{k' \in K'} c'_{k'} \beta'_{k'}$"; it is $h_i'$. (b) In the
+second term of $S_{i,j}$ the source writes $\LM(h_i) \cdot g_j \cdot \LM(h'_j)$;
+it is $\LM(h_j)$. (c) The source repeats "the the" before "$S$-polynomials";
+one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$.
 \end{proof}
 
-\begin{corollary}[{Poincaré--Birkhoff--Witt theorem over commutative rings}]
+\begin{corollary}[{Corollary 9 (PBW)}]
   \label{cor:pbw}
-  \blockannot[compiled]{cor:pbw}{UGB.UnitalGroebner.pbw_corollary}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md}
-  \uses{thm:unital-groebner-decomposition, thm:buchberger}
-Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with
-unity, which is free as an $R$-module, with Lie bracket $[\,{,}\,]_{\mathfrak{g}}$. Then the universal
-enveloping algebra
+  \blockannot[drafted]{cor:pbw}{}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary.md}
+  \uses{thm:ugb-main, thm:buchberger}
+Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with unity,
+with Lie bracket $[\ ,\ ]_{\mathfrak{g}}$. Then:
 
 \[
-  U\mathfrak{g} = T\mathfrak{g} / J, \qquad
-  J = \bigl(xy - yx - [x,y]_{\mathfrak{g}}
-    \;\big|\; x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g}\bigr)
+\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)
 \]
-is isomorphic as an $R$-module to $S\mathfrak{g}$, the symmetric
-algebra on $\mathfrak{g}$.
-
-In particular, if $R$ is a $\mathbb{Q}$-algebra, we obtain a Gröbner--Shirshov
-basis proof of the equivalence of the category of (finite-dimensional)
-Lie algebras over $R$ and (finite-dimensional) smooth formal groups
-over $R$.
-\end{corollary}
-
-\begin{proof}
-  \label{prf:pbw}
-  \blockannot[drafted]{prf:pbw}{}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.md}
-  \uses{cor:pbw, thm:buchberger}
-Choose a well-ordered basis $\{x_i \mid i \in I\}$ for $\mathfrak{g}$.
-Then $T\mathfrak{g}$ has a multiplicative monomial basis consisting of
-the words of finite length in the $x_i$'s with the graded
-lexicographic ordering. The symmetric algebra $S\mathfrak{g}$ has a
-basis of words written in non-decreasing order.
-
-The ideal $J$ is generated by
-
-\[
-  G := \{g_{i,j} := x_i x_j - x_j x_i - [x_i, x_j]_{\mathfrak{g}}
-    \mid x_i > x_j\}.
-\]
-
-The argument that $G$ is a Gröbner--Shirshov basis is exactly as in the
-classical setting, using
-\hyperref[thm:buchberger]{Buchberger's theorem}. As the leading terms
-$\mathrm{LT}(g_{i,j}) = x_i x_j$ are monic and the basis is
-multiplicative, $G$ is a \emph{unital} Gröbner--Shirshov basis. The corollary then
-follows from the
-\hyperref[thm:unital-groebner-decomposition]{main decomposition theorem}.
-\end{proof}
- \clearpage
-\chapter{Buchberger's Theorem and the PBW Corollary}
-\label{chap:ugb-buchberger}
-
-\chapterannot{unital-groebner-bases/buchberger-and-pbw}{chap:ugb-buchberger}
-\section{S-polynomial cancellation}
-\label{sec:ugb-s-poly-cancel}
-\sectionannot{sec:ugb-s-poly-cancel}
-\begin{proposition}[{S-polynomial decomposition}]
-  \label{prop:ugb-s-poly-decomposition}
-  \blockannot[compiled]{prop:ugb-s-poly-decomposition}{UGB.BuchbergerPBW.s_poly_decomposition}{unital-groebner-bases/buchberger-and-pbw/ugb-s-polynomial-decomposition.md}
-  \uses{def:unital-groebner-basis}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as an
-$R$-module, $(B, <)$ an admissible system on $A$. Let $\alpha \in B$ and suppose
-that $f_1, \ldots, f_n \in A$ satisfy $\LM(f_i) = \alpha$ and
-$\LC(f_i) \in R^\times$. Then if:
-
-$f :=\allowbreak{} \sum_i c_i f_i \quad (c_i \in R^*)$
-
-satisfies $\LM(f) < \alpha$, we may write:
-
-$f = \sum_{i \neq j} d_{i,j} S_{i,j}$
-
-where the $S_{i,j}$ are the S-polynomials about $f_i$ and $f_j$ given by:
-
-$S_{i,j} :=\allowbreak{} \frac{1}{a_{i}} f_i -\allowbreak{} \frac{1}{a_{j}} f_j, \qquad a_i :=\allowbreak{} \LC(f_i),\; a_j :=\allowbreak{} \LC(f_j) \in R^\times$
-
-\emph{Proof.} Because we have cancellation of the terms involving $\alpha$, we have
-$\sum_i c_i = 0$. Then a telescoping argument yields:
-
-$f =\allowbreak{} c_1 a_1 S_{1,2} +\allowbreak{} (c_1 a_1 +\allowbreak{} c_2 a_2) S_{2,3} +\allowbreak{} \cdots +\allowbreak{} (c_1 a_1 +\allowbreak{} \cdots +\allowbreak{} c_{n-1} a_{n-1}) S_{n-1,n}$
-
-which gives the desired result. $\square$
-\end{proposition}
-
-\section{Buchberger's theorem over $R$}
-\label{sec:ugb-buchberger}
-\sectionannot{sec:ugb-buchberger}
-\begin{theorem}[{Buchberger's theorem over a commutative ring}]
-  \label{thm:ugb-buchberger}
-  \blockannot[compiled]{thm:ugb-buchberger}{UGB.BuchbergerPBW.buchberger_theorem}{unital-groebner-bases/buchberger-and-pbw/buchberger-theorem.md}
-  \uses{def:unital-groebner-basis, def:admissible-system, prop:ugb-s-poly-decomposition}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra which is free as an
-$R$-module, $(B, <)$ an admissible system on $A$. Let $I \leq A$ be an ideal
-generated by a unital set $G :=\allowbreak{} \{g_\gamma \mid \gamma \in \Gamma\}$. Then $G$ is
-a Gröbner--Shirshov basis for $I$ if and only if all S-polynomials for $G$ have zero
-remainder under the division algorithm.
-
-\emph{Proof.} We show that if all S-polynomials reduce to zero and $f \in I$, then $f$
-has a Gröbner--Shirshov basis representation. Since $G$ generates $I$, choose:
-
-$f =\allowbreak{} \sum_i h_i \cdot g_{\gamma_i} \cdot h'_i$
-
-Expanding in the basis $B$, if for some representation we have
-$\LM(\beta_k \cdot g_i \cdot \beta'_{k'}) \leq\allowbreak{} \LM(f)$ for all terms, we are done.
-Otherwise, let $\alpha :=\allowbreak{} \max\{\LM(h_i \cdot g_i \cdot h'_i)\} >\allowbreak{} \LM(f)$ be
-minimal over all representations. Applying
-\hyperref[prop:ugb-s-poly-decomposition]{Proposition 7} to the terms with leading
-monomial $\alpha$, we write their sum in terms of S-polynomials. By hypothesis,
-these reduce to zero, giving a representation with strictly smaller maximal
-term — a contradiction. $\square$
-\end{theorem}
-
-\section{Jet-stratified reduction}
-\label{sec:ugb-jet-stratified}
-\sectionannot{sec:ugb-jet-stratified}
-\begin{definition}[{Jet-stratified Gröbner--Shirshov reduction}]
-  \label{def:jet-stratified-reduction}
-  \blockannot[compiled]{def:jet-stratified-reduction}{UGB.GrobnerShirshov.jet_stratified_correct}{unital-groebner-bases/buchberger-and-pbw/jet-stratified-reduction.md}
-  \uses{def:division-algorithm, def:groebner-basis, def:admissible-system, thm:buchberger, unital-groebner-bases:cor:pbw}
-Let $R$ be a commutative ring with unity, $A$ an $R$-algebra
-with \hyperref[def:admissible-system]{admissible system} $(B, <)$, and
-$\{A_n\}_{n \geq 0}$ a jet tower with
-$A_{n+1} = A_n \otimes \Omega^1(A_n)$.  At each level, the jet
-prolongation introduces $k$ new generators (the Kähler
-directions).  Let $\Sigma_n$ be the defining relations of $A_n$
-and suppose $\Sigma_n$ is a
-\hyperref[def:groebner-basis]{Gröbner--Shirshov basis} for the ideal
-it generates.
-
-The \textbf{jet-stratified reduction algorithm} exploits two
-structural features of the jet tower to reduce the cost of
-verifying and applying the GS basis at level $n+1$:
-
-\begin{enumerate}
-  \item \textbf{Descended/transient splitting.} The descent involution
-$\hat{\tau}_n$ classifies each relation in $\Sigma_{n+1}$ as
-\emph{descended} (inherited from level $n$) or \emph{transient} (new at
-level $n+1$).  Descended $S$-polynomials are already resolved.
-  \item \textbf{Degree bucketing.} The deg-lex order compares by word
-length first.  A monomial of degree $d$ can only be reduced
-by a rule whose leading monomial has degree $\leq d$.
-\end{enumerate}
-
-\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
-
-\paragraph{Algorithm 1: Jet-Stratified GS Verification}
-
-\textbf{Input:} Rewriting system $\Sigma_{n+1}$ at level $n+1$,
-partitioned as $\Sigma_{n+1} =\allowbreak{} \Sigma_n^{\mathrm{desc}} \cup \Sigma_{n+1}^{\mathrm{trans}}$; proof that $\Sigma_n$ is a GS
-basis.
-
-\textbf{Output:} Decision whether $\Sigma_{n+1}$ is a GS basis.
-
-\begin{enumerate}
-  \item \textbf{Inherit.} Accept all $\binom{\vert \Sigma_n\vert }{2}$ descended
-$\times$ descended $S$-polynomial pairs as resolved (by the
-level-$n$ GS property).
-  \item \textbf{For each} pair $(g_i, g_j)$ with at least one rule
-transient:
-a. Compute the overlap compositions $S(g_i, g_j)$.
-b. Reduce $S(g_i, g_j)$ to normal form using the
-\hyperref[def:division-algorithm]{division algorithm} applied to
-$\Sigma_{n+1}$ (full system).
-c. \textbf{If} the remainder is nonzero, \textbf{return} "not a GS
-basis".
-  \item \textbf{Return} "$\Sigma_{n+1}$ is a GS basis".
-\end{enumerate}
-
-\textbf{Pair count.} Let $m =\allowbreak{} \vert \Sigma_n^{\mathrm{desc}}\vert$ and
-$k =\allowbreak{} \vert \Sigma_{n+1}^{\mathrm{trans}}\vert$.  Step 2 processes
-$m \cdot k + \binom{k}{2}$ pairs (excluding self-compositions).
-The savings over naive Buchberger are $\binom{m}{2}$ skipped
-pairs.
-
-\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
-
-\paragraph{Algorithm 2: Degree-Bucketed Division}
-
-\textbf{Input:} Element $f \in A_{n+1}$, GS basis $\Sigma_{n+1}$
-partitioned into degree buckets $B_0, B_1, B_2, \ldots$ where
-$B_d$ contains rules whose leading monomial has degree $d$.
-
-\textbf{Output:} Normal form $\mathrm{NF}(f)$.
-
-\begin{enumerate}
-  \item Set $r := 0$, $h := f$.
-  \item \textbf{While} $h \neq 0$:
-a. Let $d := \deg(\mathrm{LM}(h))$.
-b. Scan only buckets $B_0, B_1, \ldots, B_d$ for a rule $g$
-with $\mathrm{LM}(g) \mid \mathrm{LM}(h)$.
-c. \textbf{If} no such $g$ exists: set
-$r := r + \mathrm{LT}(h)$, $h := h - \mathrm{LT}(h)$.
-d. \textbf{Else}: choose $g \in B_{\leq d}$ with
-$\mathrm{LM}(g) \mid \mathrm{LM}(h)$; choose
-$\lambda \in R^*$, $u, v \in B$ with
-$\lambda\,\mathrm{LT}(u \cdot g \cdot v) =\allowbreak{} \mathrm{LT}(h)$;
-set $h :=\allowbreak{} h -\allowbreak{} \lambda\, u \cdot g \cdot v$.
-  \item \textbf{Return} $r$.
-\end{enumerate}
-
-\textbf{Per-step cost.} At degree $d$, the scan in step 2b examines
-$\vert B_{\leq d}\vert $ rules instead of $\vert \Sigma_{n+1}\vert $.  For the
-Hecke algebra, $\vert B_2\vert  = O(n)$ (Hecke + far-commutativity) and
-$\vert B_3\vert  = O(n)$ (Yang--Baxter), so most reductions scan $O(n)$
-rules instead of $O(n^2)$.
-
-\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
-
-\paragraph{Algorithm 3: Combined Jet-Stratified + Degree-Bucketed Reduction}
-
-\textbf{Input:} Element $f \in A_{n+1}$; jet-stratified system
-$(\Sigma_n^{\mathrm{desc}}, \Sigma_{n+1}^{\mathrm{trans}})$;
-degree buckets $B_0, \ldots, B_D$; normal-form cache
-$\mathsf{C}$ from level $n$.
-
-\textbf{Output:} Normal form $\mathrm{NF}(f)$.
-
-\begin{enumerate}
-  \item \textbf{Decompose.}  Write $f =\allowbreak{} f^{\mathrm{desc}} +\allowbreak{} f^{\mathrm{trans}}$ where $f^{\mathrm{desc}}$ contains only
-descended monomials and $f^{\mathrm{trans}}$ contains at least
-one transient generator per monomial.
-  \item \textbf{Cache lookup.}  For each descended monomial $m$ in
-$f^{\mathrm{desc}}$:
-a. \textbf{If} $m \in \mathsf{C}$: replace $m$ by
-$\mathsf{C}[m]$.
-b. \textbf{Else}: reduce $m$ using degree-bucketed division
-(Algorithm 2) restricted to $\Sigma_n^{\mathrm{desc}}$;
-store result in $\mathsf{C}$.
-  \item \textbf{Reduce transient part.}  Apply degree-bucketed division
-(Algorithm 2) to $f^{\mathrm{trans}}$ using the full system
-$\Sigma_{n+1}$.
-  \item \textbf{Combine.}  Set $h :=\allowbreak{} \mathsf{C}[f^{\mathrm{desc}}] +\allowbreak{} \mathrm{NF}(f^{\mathrm{trans}})$.
-  \item \textbf{Final pass.}  Apply degree-bucketed division to $h$ using
-$\Sigma_{n+1}$ (cross-terms between descended and transient
-parts may create new reducible monomials).
-  \item \textbf{Return} $\mathrm{NF}(h)$.
-\end{enumerate}
-
-\textbf{Correctness.}  By the composition lemma
-(\hyperref[thm:buchberger]{Buchberger's theorem}), the normal form is
-unique.  Each sub-step computes a partial normal form; the
-final pass resolves cross-terms.  The cache is valid because
-the descended subsystem's normal forms are stable under
-extension by transient rules (the leading monomials of transient
-rules involve new generators that cannot appear in descended
-monomials).
-
-\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
-
-\paragraph{Complexity summary}\mbox{}\par
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.352\linewidth}l>{\raggedright\arraybackslash}p{0.317\linewidth}}
-\toprule
- & Naive Buchberger & Jet-stratified \\
-\midrule
-\textbf{GS verification} (S-poly pairs) & $\binom{m+k}{2} \approx O((m+k)^2)$ & $mk +\allowbreak{} \binom{k}{2} \approx\allowbreak{} O(mk +\allowbreak{} k^2)$ \\
-\textbf{Per-reduction scan} & $O(m + k)$ rules & $O(\vert B_{\leq d}\vert )$ rules \\
-\textbf{Normal-form cache} & None & $O(m)$ cache hits per element \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-For $\mathrm{SU}(2)$ at level $n$: $m \sim 3n$, $k = O(1)$.
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l}
-\toprule
- & Naive & Jet-stratified \\
-\midrule
-S-poly pairs per level & $O(n^2)$ & $O(n)$ \\
-Per-step rule scan & $O(n^2)$ & $O(n)$ \\
-\textbf{Total per level} & $O(n^4)$ & $O(n^2)$ \\
-\textbf{Cumulative through level $N$} & $O(N^5)$ & $O(N^3)$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-\medskip\noindent\rule{\textwidth}{0.4pt}\medskip
-
-\paragraph{Empirical benchmark}
-
-The Hecke algebra $H_n(q)$ at $q = 1.1097$, starting from
-$H_3(q)$ (3 generators) and adding 3 generators per jet level.
-The rule count includes Hecke ($n$), Yang--Baxter ($\sim n$), and
-far-commutativity ($\sim n^2$) relations.
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l l l l l l}
-\toprule
-Level & Gens & Rules & Naive pairs & Strat pairs & Skipped & Speedup \\
-\midrule
-1 & 6 & 21 & 210 & 195 & 15 & 1.1$\times$ \\
-3 & 12 & 78 & 3,003 & 2,013 & 990 & 1.5$\times$ \\
-6 & 21 & 231 & 26,565 & 12,030 & 14,535 & 2.2$\times$ \\
-9 & 30 & 465 & 107,880 & 36,627 & 71,253 & 3.0$\times$ \\
-12 & 39 & 780 & 303,810 & 82,365 & 221,445 & 3.7$\times$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-Pair counts exclude self-compositions ($i < j$ only, matching
-$\binom{m}{2}$ convention).  Scaling exponents (fitted):
-naive pairs $\sim n^{3.95}$, stratified pairs $\sim n^{3.08}$.
-The pair-count speedup ratio grows linearly with level
-($\approx 0.3 \cdot \text{level}$).  Wall-clock speedup at
-level 12: $3.5\times$.
-
-Caveat: these timings are generated by
-\texttt{jet-\allowbreak{}stratified-\allowbreak{}benchmark.\allowbreak{}py}, which performs a proxy reduction
-(monomial rewriting with first RHS term, not full S-polynomial
-reduction over linear combinations).  The reported wall-clock
-speedups should be read as indicative of pair-screening and
-reduction-structure savings, not as faithful GS verification
-runtimes.
-
-Witness: \texttt{computations/\allowbreak{}jet-\allowbreak{}stratified-\allowbreak{}benchmark.\allowbreak{}witness.\allowbreak{}json}.
-\end{definition}
-
-\section{The PBW theorem over a commutative ring}
-\label{sec:ugb-pbw}
-\sectionannot{sec:ugb-pbw}
-\begin{corollary}[{Poincaré–Birkhoff–Witt theorem over a commutative ring}]
-  \label{cor:ugb-pbw}
-  \blockannot[compiled]{cor:ugb-pbw}{UGB.BuchbergerPBW.ugb_pbw_corollary}{unital-groebner-bases/buchberger-and-pbw/ugb-pbw-corollary.md}
-  \uses{thm:ugb-main, thm:ugb-buchberger}
-Let $\mathfrak{g}$ be a Lie algebra over $R$, a commutative ring with unity, which is free as an
-$R$-module, with Lie bracket $[\,,\,]_{\mathfrak{g}}$. Then:
-
-$U\mathfrak{g} =\allowbreak{} T\mathfrak{g}/J \quad \text{where} \quad J =\allowbreak{} (xy -\allowbreak{} yx -\allowbreak{} [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g})$
-
 is isomorphic as an $R$-module to $S\mathfrak{g}$, the symmetric algebra on
 $\mathfrak{g}$.
 
-\emph{Proof.} Choosing a well-ordered basis $\{x_i \mid i \in I\}$ for $\mathfrak{g}$, the
-tensor algebra $T\mathfrak{g}$ has a multiplicative monomial basis of finite-length
-words with the graded lexicographic ordering, and $S\mathfrak{g}$ has a basis of
-non-decreasing words. The ideal $J$ is generated by:
-
-$G :=\allowbreak{} \{g_{i,j} :=\allowbreak{} x_i x_j -\allowbreak{} x_j x_i -\allowbreak{} [x_i, x_j]_{\mathfrak{g}} \mid x_i >\allowbreak{} x_j\}$
-
-The argument that $G$ is a Gröbner--Shirshov basis follows from
-\hyperref[thm:ugb-buchberger]{Theorem 8}. As the leading terms $\LT(g_{i,j}) = x_i x_j$
-are monic and the basis is multiplicative, $G$ is a unital Gröbner--Shirshov basis. The
-corollary follows from \hyperref[thm:ugb-main]{Theorem 2}. $\square$
+\emph{Editorial note.} The source writes "lie algebra" and "lie bracket";
+capitalised.
 \end{corollary}
+
+\begin{proof}[{Proof of Corollary 9}]
+  \label{prf:pbw}
+  \blockannot[drafted]{prf:pbw}{}{unital-groebner-bases/unital-groebner-bases-chapter/pbw-corollary-proof.md}
+  \uses{cor:pbw, thm:buchberger, thm:ugb-main}
+Choosing a well ordered basis $\{ x_i \mid i \in I \}$ for $\mathfrak{g}$ then
+$T\mathfrak{g}$ has a multiplicative monomial basis consisting of the words of
+finite length in the $x_i$'s with the graded lexicographic ordering. Also
+$S\mathfrak{g}$ has a basis of words of finite length written in non-decreasing
+order. The ideal $J$ is generated by:
+
+\[
+\mathcal{G} := \{ g_{i,j} := x_i x_j - x_j x_i - [x_i, x_j]_{\mathfrak{g}} \mid x_i > x_j \}
+\]
+
+The argument that $\mathcal{G}$ is a Gröbner basis is exactly as in
+\cite{mora1994} or \cite{degraaf2000} which makes use of
+(\hyperref[thm:buchberger]{Theorem 8}). As the leading terms
+$\LT(g_{i,j}) = x_i x_j$ are monic and the basis is multiplicative we have that
+$\mathcal{G}$ is a unital Gröbner basis. The corollary follows.
+\end{proof}
  
 \clearpage
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}
 \bibliographystyle{plain}
-\begin{thebibliography}{}
+\begin{thebibliography}{1}
+
+\bibitem{adamsloustaunau1994}
+W.~Adams and P.~Loustaunau.
+\newblock {\em {An Introduction to Gr{\"o}bner Bases}}.
+\newblock American Mathematical Society, 1994.
+
+\bibitem{degraaf2000}
+W.~de~Graaf.
+\newblock {\em {Lie Algebras: Theory and Algorithms}}.
+\newblock Number~56 in North-Holland Mathematical Library. North-Holland
+  Publishing Co., 2000.
+
+\bibitem{li2002}
+H.~Li.
+\newblock {\em {Noncommutative Gr{\"o}bner Bases and Filtered-Graded
+  Transfer}}.
+\newblock Number 1795 in Lecture Notes in Mathematics. Springer-Verlag, 2002.
+
+\bibitem{madlenerreinert1993}
+K.~Madlener and B.~Reinert.
+\newblock {On Gr{\"o}bner Bases in Monoid and Group Rings}.
+\newblock Technical report, 1993.
+
+\bibitem{mora1994}
+T.~Mora.
+\newblock {An Introduction to Commutative and Noncommutative Gr{\"o}bner
+  Bases}.
+\newblock {\em Theoretical Computer Science}, 134:131--173, 1994.
+
+\bibitem{serre1965}
+J-P. Serre.
+\newblock {\em {Lie Algebras and Lie Groups: 1964 Lectures Given at Harvard
+  University}}.
+\newblock W. A. Benjamin, Inc., 1965.
 
 \end{thebibliography}
  
@@ -1302,28 +1018,20 @@ corollary follows from \hyperref[thm:ugb-main]{Theorem 2}. $\square$
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (12 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (11 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries D}\par\nopagebreak
+\hangindent=1em\hyperref[def:monomial]{Definition 3.1 (monomial)}\dotfill\ref{def:monomial}, p.\,\pageref{def:monomial}\,\folioleanhref{UGB.GrobnerShirshov.Monomial}{$\forall$}\par
+\hangindent=1em\hyperref[def:monomial-basis]{Definition 3.2 (monomial basis)}\dotfill\ref{def:monomial-basis}, p.\,\pageref{def:monomial-basis}\,\folioleanhref{UGB.GrobnerShirshov.AlgElement}{$\forall$}\par
+\hangindent=1em\hyperref[def:leading-term-data]{Definition 3.3 (leading monomial, coefficient and term)}\dotfill\ref{def:leading-term-data}, p.\,\pageref{def:leading-term-data}\,\folioleanhref{QOU.GrobnerShirshov.ContentBlock.LeadingTermData}{$\forall$}\par
+\hangindent=1em\hyperref[def:monomial-ordering]{Definition 3.4 (monomial ordering)}\dotfill\ref{def:monomial-ordering}, p.\,\pageref{def:monomial-ordering}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
+\hangindent=1em\hyperref[def:admissible-system]{Definition 3.5 (admissible system)}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
+\hangindent=1em\hyperref[def:divisibility]{Definition 3.6 (divisibility)}\dotfill\ref{def:divisibility}, p.\,\pageref{def:divisibility}\,\folioleanhref{QOU.UnitalGroebner.Divides}{$\forall$}\par
+\hangindent=1em\hyperref[def:remainder-module]{Definition 4}\dotfill\ref{def:remainder-module}, p.\,\pageref{def:remainder-module}\,\folioleanhref{UGB.GrobnerShirshov.isNormalForm}{$\forall$}\par
+\hangindent=1em\hyperref[def:groebner-basis]{Definition 5.1 (Gröbner basis)}\dotfill\ref{def:groebner-basis}, p.\,\pageref{def:groebner-basis}\,\folioleanhref{UGB.GrobnerShirshov.IsGrobnerShirshovBasis}{$\forall$}\par
+\hangindent=1em\hyperref[def:unital]{Definition 5.2 (unital)}\dotfill\ref{def:unital}, p.\,\pageref{def:unital}\,\folioleanhref{QOU.UnitalGroebner.IsUnital}{$\forall$}\par
+\hangindent=1em\hyperref[def:s-polynomial]{Definition 5.3 (S-polynomial)}\dotfill\ref{def:s-polynomial}, p.\,\pageref{def:s-polynomial}\,\folioleanhref{UGB.UnitalGroebner.sPolynomial}{$\forall$}\par
 \hangindent=1em\hyperref[def:division-algorithm]{Division algorithm}\dotfill\ref{def:division-algorithm}, p.\,\pageref{def:division-algorithm}\,\folioleanhref{UGB.GrobnerShirshov.reduce}{$\forall$}\par
-\par\medskip{\bfseries G}\par\nopagebreak
-\hangindent=1em\hyperref[def:groebner-basis]{Gröbner--Shirshov basis}\dotfill\ref{def:groebner-basis}, p.\,\pageref{def:groebner-basis}\,\folioleanhref{UGB.GrobnerShirshov.IsGrobnerShirshovBasis}{$\forall$}\par
-\hangindent=1em\hyperref[def:unital-groebner-basis]{Gröbner--Shirshov basis and unital Gröbner--Shirshov basis}\dotfill\ref{def:unital-groebner-basis}, p.\,\pageref{def:unital-groebner-basis}\,\folioleanhref{UGB.UnitalGroebner.UnitalGroebnerBasis}{$\forall$}\par
-\par\medskip{\bfseries J}\par\nopagebreak
-\hangindent=1em\hyperref[def:jet-stratified-reduction]{Jet-stratified Gröbner--Shirshov reduction}\dotfill\ref{def:jet-stratified-reduction}, p.\,\pageref{def:jet-stratified-reduction}\,\folioleanhref{UGB.GrobnerShirshov.jet_stratified_correct}{$\forall$}\par
-\par\medskip{\bfseries L}\par\nopagebreak
-\hangindent=1em\hyperref[def:leading-term-data]{Leading monomial, coefficient, and term}\dotfill\ref{def:leading-term-data}, p.\,\pageref{def:leading-term-data}\,\folioleanhref{QOU.GrobnerShirshov.ContentBlock.LeadingTermData}{$\forall$}\par
-\hangindent=1em\hyperref[def:leading-terms]{Leading monomial, coefficient, and term}\dotfill\ref{def:leading-terms}, p.\,\pageref{def:leading-terms}\,\folioleanhref{UGB.UnitalGroebner.LeadingTerm}{$\forall$}\par
-\par\medskip{\bfseries M}\par\nopagebreak
-\hangindent=1em\hyperref[def:admissible-system]{Monomial ordering and admissible system}\dotfill\ref{def:admissible-system}, p.\,\pageref{def:admissible-system}\,\folioleanhref{UGB.GrobnerShirshov.AdmissibleOrder}{$\forall$}\par
-\hangindent=1em\hyperref[def:monomial-basis]{Monomials and monomial bases}\dotfill\ref{def:monomial-basis}, p.\,\pageref{def:monomial-basis}\,\folioleanhref{UGB.GrobnerShirshov.AlgElement}{$\forall$}\par
-\par\medskip{\bfseries R}\par\nopagebreak
-\hangindent=1em\hyperref[def:remainder-module]{Remainder modules $O(I)$ and $\tilde{O}(I)$}\dotfill\ref{def:remainder-module}, p.\,\pageref{def:remainder-module}\,\folioleanhref{UGB.GrobnerShirshov.isNormalForm}{$\forall$}\par
-\hangindent=1em\hyperref[def:remainder-modules]{Remainder modules $O(I)$ and $\widetilde{O}(I)$}\dotfill\ref{def:remainder-modules}, p.\,\pageref{def:remainder-modules}\,\folioleanhref{UGB.UnitalGroebner.RemainderModule}{$\forall$}\par
-\par\medskip{\bfseries S}\par\nopagebreak
-\hangindent=1em\hyperref[def:s-polynomial]{$S$-polynomial}\dotfill\ref{def:s-polynomial}, p.\,\pageref{def:s-polynomial}\,\folioleanhref{UGB.UnitalGroebner.sPolynomial}{$\forall$}\par
-\par\medskip{\bfseries U}\par\nopagebreak
-\hangindent=1em\hyperref[def:unital]{Unital subset}\dotfill\ref{def:unital}, p.\,\pageref{def:unital}\,\folioleanhref{UGB.UnitalGroebner.UnitalGroebnerBasis}{$\forall$}\par
 \end{multicols}
  
 \end{document}
