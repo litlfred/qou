@@ -3350,6 +3350,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cui2016thesis" },
   { id: "blatt-vorderobermeier2019" },
   { id: "silliman1963" },
+
+  // ── Literary epigraphs (enter no proof) ──────────────────────
+  { id: "rucker2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
