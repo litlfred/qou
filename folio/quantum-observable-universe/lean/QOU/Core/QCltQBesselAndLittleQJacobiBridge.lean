@@ -24,6 +24,12 @@ Podleś $S^2_q$ Little $q$-Jacobi spherical harmonics (`OqSU2LittleQJacobiBasis`
 `QBesselAndQJacobiPerturbationJets`):
 
 1. **§1 1D $q$-CLT $\leftrightarrow$ Radial $q$-Bessel Moment, Kurtosis, & Base-Inversion Bridge (`[CommRing R]`):**
+   *Scope note (2026-11-29).* On the CLT side this section proves only
+   second-moment additivity (`centred_sum_second_moment_commRing`) and the
+   algebraic identity `(2 + q) v² − 3 v² = (q − 1) v²`, i.e. `(2 + q) v² > 3 v²`
+   for `q > 1` and `v ≠ 0`. It does not prove a central limit theorem; under `tr_M` the
+   limit is classical and the q-Gaussian reading is refuted for `q ≠ 1`
+   (`QCltCut.not_qCltCut_of_classical_fourth`).
    - `centred_sum_second_moment_commRing`: proves `ω((∑_{i<n} X_i)²) = n · v` over **any `[CommRing R]`**
      (`0 [Field]`, lifting `QCltMarkovSecondMoment.tau_S_sq`).
    - `qGaussian_fourth_moment_kurtosis_and_disk_inversion`: proves `(2 + q) v² - 3 v² = (q - 1) v²`,
